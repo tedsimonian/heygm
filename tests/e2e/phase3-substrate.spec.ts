@@ -110,7 +110,7 @@ test("adopts a local repo by asking the agent and refuses a missing folder", asy
   await input.press("Enter");
   await addFromSetupCard(page, basename(registeredRepo));
   await expect.poll(() => addedProjects(page), { timeout: 30_000 }).toHaveLength(1);
-  const repoName = registeredRepo.split("/").at(-1) as string;
+  const repoName = basename(registeredRepo);
   const link = join(userDataDir, "fleet", repoName);
   expect(lstatSync(link).isSymbolicLink()).toBe(true);
   expect(readlinkSync(link)).toBe(registeredRepo);
@@ -167,7 +167,7 @@ test("creates and clones projects inside the app-owned fleet root", async () => 
     autonomy: false,
   });
   const cloned = repos.find((repo) => repo.setupKind === "clone");
-  expect(cloned).toMatchObject({ origin, delivery: "direct-pr" });
+  expect(cloned).toMatchObject({ origin: askedPath(origin), delivery: "direct-pr" });
   expect(cloned?.path).toBe(join(userDataDir, "fleet", cloned?.name as string));
   expect(existsSync(join(cloned?.path as string, ".git"))).toBe(true);
 });
@@ -179,7 +179,7 @@ test("two commissioned tasks get separate worktrees; discarding one and landing 
   // A project of its own, set up the way Settings' "Folder on this Mac" does.
   const repo = initGitRepo();
   await page.evaluate((path) => window.heygm.repos.setup({ kind: "adopt", path }), repo);
-  const repoName = repo.split("/").at(-1) as string;
+  const repoName = basename(repo);
 
   await test.step("two commissioned tasks on the project get separate worktrees", async () => {
     // No picker exists anywhere: the repo is inferred because the request

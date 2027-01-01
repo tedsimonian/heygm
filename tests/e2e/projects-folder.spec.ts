@@ -144,7 +144,7 @@ test("new projects go in the folder chosen in Settings, and the choice survives 
     const nebula = repos.find((repo) => repo.setupKind === "init");
     const cloned = repos.find((repo) => repo.setupKind === "clone");
     expect(nebula?.path).toBe(join(chosen, "nebula"));
-    expect(cloned).toMatchObject({ origin, delivery: "direct-pr" });
+    expect(cloned).toMatchObject({ origin: askedPath(origin), delivery: "direct-pr" });
     expect(cloned?.path).toBe(join(chosen, cloned?.name as string));
     for (const repo of [nebula, cloned]) {
       const path = repo?.path as string;

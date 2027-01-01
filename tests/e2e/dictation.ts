@@ -24,18 +24,25 @@ export function hintOnThisComputer(hint: KeyHint, key: DictationKey = DICTATION_
   return hint({ key: dictationCap(key) });
 }
 
-/**
- * The first-run hint as this computer shows it, in either form that names its
- * dictation key: the field shows the fullest form that fits its one line
- * (docs/composer.md), and Linux's "right Ctrl" takes the shorter at the
- * default window.
- */
-export function firstRunHintOnThisComputer(key: DictationKey = DICTATION_KEY): RegExp {
-  const forms = [m.shellPromptFirstTaskVoice, m.shellPromptFirstTaskVoiceShort].map((hint) =>
+/** Either of the two fullest forms of a hint that names a dictation key: the field shows the one that fits its one line. */
+function fittingHint(hints: readonly KeyHint[], key: DictationKey): RegExp {
+  const forms = hints.map((hint) =>
     hintOnThisComputer(hint, key).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
   );
   return new RegExp(`^(?:${forms.join("|")})$`);
 }
+
+/**
+ * The first-run hint as this computer shows it, in either form that names its
+ * dictation key (docs/composer.md): Linux's "right Ctrl" takes the shorter at
+ * the default window.
+ */
+export const firstRunHintOnThisComputer = (key: DictationKey = DICTATION_KEY): RegExp =>
+  fittingHint([m.shellPromptFirstTaskVoice, m.shellPromptFirstTaskVoiceShort], key);
+
+/** The standard voice hint, likewise: a Windows keyboard's "right Win" leaves room for the fuller. */
+export const voiceHintOnThisComputer = (key: DictationKey = DICTATION_KEY): RegExp =>
+  fittingHint([m.shellPromptVoice, m.shellPromptVoiceShort], key);
 
 /**
  * Returns once the window has settled what decides whether the dictation key

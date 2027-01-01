@@ -109,8 +109,8 @@ test("an ambiguous request yields one clarifying card whose answer reaches First
   );
   await expect(cardMeta(page, MOCK_WHICH_PROJECT_TITLE)).toHaveCount(0);
 
-  const alphaName = repoAlpha.split("/").at(-1) as string;
-  const betaName = repoBeta.split("/").at(-1) as string;
+  const alphaName = basename(repoAlpha);
+  const betaName = basename(repoBeta);
   // Earlier adoption turns also carry project snapshots. Only the current
   // snapshot supplies actions: no duplicate alpha and no missing beta.
   await expect(page.getByRole("button", { name: alphaName, exact: true })).toHaveCount(1);
@@ -138,7 +138,7 @@ async function expectNoProjectPicker(page: Page, projects: readonly string[]): P
 }
 
 async function setBetaAutonomy(page: Page, autonomy: boolean): Promise<string> {
-  const name = repoBeta.split("/").at(-1) as string;
+  const name = basename(repoBeta);
   return await page.evaluate(
     async ([repoName, flag]) => {
       const repos = await window.heygm.repos.list();
@@ -152,8 +152,8 @@ async function setBetaAutonomy(page: Page, autonomy: boolean): Promise<string> {
 
 test("a request naming repo B lands in repo B with no picker anywhere, and landing it cleans everything up (Q5)", async () => {
   const { page } = launched;
-  const alphaName = repoAlpha.split("/").at(-1) as string;
-  const betaName = repoBeta.split("/").at(-1) as string;
+  const alphaName = basename(repoAlpha);
+  const betaName = basename(repoBeta);
   /** The branch the started task's working copy is on, which the land removes. */
   let betaBranch = "";
   await test.step("a request naming repo B lands in repo B with no picker anywhere", async () => {
@@ -297,7 +297,7 @@ test("an agent-made posture change shows up live in the settings badges", async 
 
 test("the captain can set project policy from a project's page in settings", async () => {
   const { page } = launched;
-  const alphaName = repoAlpha.split("/").at(-1) as string;
+  const alphaName = basename(repoAlpha);
   // Pull requests require an approved address. Keep the accordion journey’s
   // fixture local and disposable, without changing its policy assertions.
   const origin = scratchDir("heygm-policy-origin-");
@@ -489,7 +489,7 @@ test("Scope is saved by keys and shown once in the first mate's next context", a
 
 test("an agent-made removal shows up live in the settings list", async () => {
   const { page } = launched;
-  const alphaName = repoAlpha.split("/").at(-1) as string;
+  const alphaName = basename(repoAlpha);
 
   await page.getByRole("button", { name: "Settings" }).click();
   await openSettingsPlace(page, "games");

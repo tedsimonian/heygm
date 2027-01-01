@@ -2,7 +2,12 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { DICTATION_KEY, dictationCap, hintOnThisComputer } from "./dictation";
+import {
+  DICTATION_KEY,
+  dictationCap,
+  hintOnThisComputer,
+  voiceHintOnThisComputer,
+} from "./dictation";
 import { type LaunchedApp, launchApp } from "./launch";
 import { openSettingsPlace } from "./settingsPlaces";
 
@@ -112,9 +117,7 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
       .poll(() => page.evaluate(() => window.heygm.settings.getDictation()))
       .toEqual({ enabled: true, key: "MetaRight" });
     await page.keyboard.press("Escape");
-    await expect(
-      page.getByPlaceholder(hintOnThisComputer(m.shellPromptVoiceShort, "MetaRight")),
-    ).toBeVisible();
+    await expect(page.getByPlaceholder(voiceHintOnThisComputer("MetaRight"))).toBeVisible();
     await page.keyboard.press(DICTATION_KEY);
     await expect(downloadOffer(page)).toHaveCount(0);
     await page.keyboard.press("MetaRight");
@@ -171,9 +174,7 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
     await openSettingsPlace(page, "general", { item: "dictation" });
     await page.getByRole("switch", { name: m.settingsGeneralDictation(), exact: true }).click();
     await page.keyboard.press("Escape");
-    await expect(
-      page.getByPlaceholder(hintOnThisComputer(m.shellPromptVoiceShort, "MetaRight")),
-    ).toBeVisible();
+    await expect(page.getByPlaceholder(voiceHintOnThisComputer("MetaRight"))).toBeVisible();
     await page.keyboard.press("MetaRight");
     await expect(downloadOffer(page)).toBeVisible();
     if (process.env.HEYGM_TASK_EVIDENCE_DIR) {

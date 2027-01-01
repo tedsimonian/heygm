@@ -300,6 +300,8 @@ if (turns !== null && runsTurns) {
   mkdirSync(configDir, { recursive: true, mode: 0o700 });
   mkdirSync(tmp, { recursive: true });
   const env = { ...process.env };
+  // Windows names the search path "Path", and a copy of the environment tells it from "PATH".
+  for (const name of Object.keys(env)) if (name.toUpperCase() === "PATH") delete env[name];
   for (const name of ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_OAUTH_REFRESH_TOKEN"]) {
     delete env[name];
   }
@@ -311,7 +313,7 @@ if (turns !== null && runsTurns) {
     HEYGM_MOCK_CLAUDE_KEYCHAIN_LOG: join(home, ${JSON.stringify(STATE_DIR)}, "keychain-lookups.log"),
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
     DISABLE_AUTOUPDATER: "1",
-    PATH: turns.shimDir + delimiter + (env.PATH ?? ""),
+    PATH: turns.shimDir + delimiter + (process.env.PATH ?? ""),
   });
   const client = spawn(turns.client, args, { stdio: "inherit", env });
   for (const signal of ["SIGTERM", "SIGINT", "SIGHUP"]) {

@@ -194,7 +194,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
         .locator("dl > div")
         .filter({ has: page.locator("dt").getByText(name, { exact: true }) });
     await expect(line(SECRET_CHECKED_WORDS.program)).toContainText(
-      `${shPath} · ${SECRET_CHECKED_WORDS.inPlace}`,
+      `${shPath} · ${process.platform === "win32" ? SECRET_CHECKED_WORDS.inPlaceWindows : SECRET_CHECKED_WORDS.inPlace}`,
     );
     await expect(line(SECRET_CHECKED_WORDS.file)).toContainText(
       `${join(cwd, "check.sh")} · ${SECRET_CHECKED_WORDS.input}`,
@@ -214,7 +214,9 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
     await expect(open(SECRET_APPROVAL_CARD_WORDS.secret)).toHaveText(
       `${LABEL} ${SECRET_APPROVAL_CARD_WORDS.goesIn} SERVICE_TOKEN`,
     );
-    await expect(open(SECRET_APPROVAL_CARD_WORDS.runs)).toHaveText(`${shPath} check.sh`);
+    await expect(open(SECRET_APPROVAL_CARD_WORDS.runs)).toHaveText(
+      process.platform === "win32" ? `'${shPath}' check.sh` : `${shPath} check.sh`,
+    );
     // INF-7339's plan, piece 4: the folder left the open rows, and the reason is the crewmate's.
     await expect(body.locator('dl[aria-label="The request"] > div > dt')).toHaveText([
       SECRET_APPROVAL_CARD_WORDS.secret,

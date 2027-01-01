@@ -37,7 +37,7 @@ export function writeHookProgram(script: string, body: string): string {
   if (!bash) throw new Error("This computer has no Git Bash to run a hook's script in.");
   const started = startedBy(script);
   const sha = createHash("sha256").update(body).digest("hex");
-  writeFileSync(started, `@rem ${sha}\r\n@"${bash}" "%~dpn0.sh"\r\n`);
+  writeFileSync(started, `@rem ${sha}\r\n@"${bash}" "${script}"\r\n`);
   return started;
 }
 

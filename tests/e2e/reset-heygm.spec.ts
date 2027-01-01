@@ -74,7 +74,10 @@ function heygmSettings(repo: string, userDataDir: string) {
     marks,
     copies: git("worktree", "list", "--porcelain")
       .split("\n")
-      .filter((line) => line.startsWith("worktree ") && line.includes(userDataDir)),
+      // Git writes a path with forward slashes on every system.
+      .filter(
+        (line) => line.startsWith("worktree ") && line.includes(userDataDir.replaceAll("\\", "/")),
+      ),
   };
 }
 
@@ -134,7 +137,6 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
       });
       // On a Mac the data folder also holds the clean checkout copies are cloned from.
       const copy = heygmSettings(repo, userDataDir).copies.find((line) =>
-        // Git writes a path with forward slashes on every system.
         line.includes(join(userDataDir, "worktrees").replaceAll("\\", "/")),
       );
       expect(copy).toBeDefined();

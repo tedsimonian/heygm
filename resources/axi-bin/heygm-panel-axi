@@ -22,7 +22,8 @@
 
 nl='
 '
-tool=${0##*/}
+# Git Bash keeps the backslashes of a Windows path it was given.
+tool=${0##*[/\\]}
 case $tool in
   heygm-axi | heygm-*-axi | fm-*-axi) ;;
   *)
