@@ -171,14 +171,6 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `forge.md`: where a project lives, pull requests, saved change stories, batches and verification requests.
 - `contributions.md`: what enforces `CONTRIBUTING.md`, the GitHub settings only the owner can turn on, and where the rules come from.
 - `public-ci.md`: public CI admission and release credential boundaries.
-- `outside-intake.md`:
-  the daily intake rounds that answer outside issues and pull requests,
-  the method each round's list,
-  reader,
-  proposer and picks task follow,
-  what GitHub's own side answers and hands over,
-  how a large wave is paced,
-  and how an accepted pull request's review starts.
 
 ## Tests, checks and releases
 

@@ -396,8 +396,7 @@ iPad and Android cards carry the same chip.
 
 On github.com,
 `check_change` pull also reads the description,
-and `readPipelineAttestation` beside `pipelineAttestationSection` keeps only HeyGM's own Careful record,
-read as the project check `scripts/careful-review-check.mjs` reads it:
+and `readPipelineAttestation` beside `pipelineAttestationSection` keeps only HeyGM's own Careful record:
 the signature line,
 then the first record,
 naming producer `heygm`,
