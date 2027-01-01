@@ -74,6 +74,8 @@ jobs:
       - run: pnpm build
       # Only Windows can show that a delete leaves alone the folder a link leads to (docs/reset.md, "Your projects").
       - run: pnpm test --project integration src/core/removeWhole.windows.integration.test.ts
+      # Only Windows can show that a command keeps letters beyond English (docs/axi-commands.md).
+      - run: pnpm test --project integration src/core/axi/windowsLauncher.integration.test.ts
 
   tests:
     name: Tests, part ${{ matrix.part }} of 8
