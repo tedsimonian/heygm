@@ -1,0 +1,78 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "windows-links-deleted-alone",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Reset on Windows leaves your own project folders alone",
+      "body": "On a Windows PC, Reset HeyGM now keeps every file of a project you added from your own folder. Before, finishing the reset could empty that folder, even work you had not saved anywhere else.",
+      "noPicture": "The reset looks the same; the files in your own project folders are still there afterward.",
+      "noDocsSite": "The docs describe this as it now works.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "windows-personal-set-follows-changes",
+      "kind": "fix",
+      "area": "devices",
+      "title": "A Windows PC that runs work keeps up with your instructions, skills and hooks",
+      "body": "When you change your own instructions, skills or hooks, a Windows PC that runs work for your GM now takes the change, also when files of its saved copy went missing. A PC in that state puts itself right the next time it connects.",
+      "noPicture": "Nothing on screen changes; the work on that PC reads the newest version.",
+      "noDocsSite": "The docs describe this as it now works.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "redact-spaced-values",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Secrets after a space are hidden in what a helper shows",
+      "body": "A password, token or key that a command takes as a separate word, such as the value after --api-key, is now hidden on the task, as it already was after an equals sign. So are the next entry of a quoted list and the password inside a connection address. A helper’s report is kept with its secrets hidden too. The saved conversation file still holds what a command printed, so replace a secret that was printed.",
+      "noPicture": "Only the hidden value’s characters change, to the marker already used for other secrets.",
+      "noDocsSite": "The docs describe this as it now works.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "computer-keys-add-no-models",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Keys from your other tools no longer add AI models",
+      "body": "When your computer has a key such as OPENAI_API_KEY or GEMINI_API_KEY set for another tool, your accounts and your GM now use only the providers you signed in to or defined in models.json. Before, your GM could pick one of those models by itself and run on that key. A GM already on such a model moves to one of your own at its next start.",
+      "noPicture": "Models that never belonged to an account leave its list; nothing new is drawn.",
+      "noDocsSite": "The docs describe this as it now works.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "discard-asks-first",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Every card button that discards a task asks first",
+      "body": "A button that would end a task without merging now reads Discard and asks you to confirm before anything happens, on every card. A card can no longer send your answers, or your Not now, into a discard.",
+      "noPicture": "The question and its two buttons are the ones a merge card’s Discard already showed.",
+      "noDocsSite": "The docs describe this as it now works.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "repair-base-approved-work",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Your yes for one change no longer brings in another",
+      "body": "When a helper moved a change you had approved onto another task’s work, your yes could move with it, even if you had never approved that other work. Both could then merge. Your yes now moves only onto work already approved for the same branch.",
+      "noPicture": "Nothing on screen changes: the app refuses the move instead of accepting it.",
+      "noDocsSite": "The docs describe this as it now works.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

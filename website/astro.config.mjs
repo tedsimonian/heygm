@@ -4,8 +4,8 @@ import starlight from '@astrojs/starlight';
 import { base, languages, name, repoUrl, site, tagline } from './site.config.mjs';
 import counting from './src/counting/index.mjs';
 
-const wordsOf = (locale) => {
-	const file = new URL(`./src/content/i18n/${locale}.json`, import.meta.url);
+const wordsOf = (lang) => {
+	const file = new URL(`./src/content/i18n/${lang}.json`, import.meta.url);
 	return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
 };
 const english = wordsOf('en');
@@ -14,7 +14,7 @@ const english = wordsOf('en');
 function heading(key) {
 	const others = Object.entries(languages)
 		.filter(([locale]) => locale !== 'root')
-		.map(([locale, { lang }]) => [lang ?? locale, wordsOf(locale)[key] ?? english[key]]);
+		.map(([, { lang }]) => [lang, wordsOf(lang)[key] ?? english[key]]);
 	return { label: english[key], translations: Object.fromEntries(others) };
 }
 
@@ -55,10 +55,14 @@ export default defineConfig({
 			customCss: [
 				'@fontsource-variable/onest',
 				'@fontsource/pixelify-sans/600.css',
+				'@fontsource/handjet/vietnamese-600.css',
+				'@fontsource/handjet/latin-600.css',
+				'@fontsource/handjet/latin-ext-600.css',
 				'./src/look/look.css',
 				'./src/styles/site.css',
 			],
 			components: {
+				LanguageSelect: './src/components/LanguageSelect.astro',
 				Hero: './src/components/Hero.astro',
 				PageTitle: './src/components/PageTitle.astro',
 				SiteTitle: './src/components/SiteTitle.astro',

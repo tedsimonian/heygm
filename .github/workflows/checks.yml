@@ -72,6 +72,8 @@ jobs:
       - *node
       - *install
       - run: pnpm build
+      # Only Windows can show that a delete leaves alone the folder a link leads to (docs/reset.md, "Your projects").
+      - run: pnpm test --project integration src/core/removeWhole.windows.integration.test.ts
 
   tests:
     name: Tests, part ${{ matrix.part }} of 8

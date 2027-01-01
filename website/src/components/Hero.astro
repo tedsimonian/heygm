@@ -702,6 +702,10 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 	}
 
 	/* Sections */
+	section > *,
+	.hold > * {
+		min-width: 0;
+	}
 	section {
 		margin: 0;
 		padding: var(--space) var(--side) 0;
@@ -1019,6 +1023,11 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	.map li {
+		min-width: 0;
+		overflow-wrap: break-word;
+		hyphens: auto;
 	}
 	.map li a {
 		display: block;

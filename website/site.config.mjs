@@ -17,7 +17,21 @@ export const base = process.env.PAGES_BASE_PATH ?? '';
 // Leave it empty while there is nothing to download, so no button leads nowhere.
 export const downloads = { windows: '', linux: '' };
 
-// The languages of this site. English lives at the root. README.md says how to add one.
+// The languages of this site: the ones the app speaks. English lives at the root, and each
+// other language in a folder named by its key. README.md says how to add one.
 export const languages = {
 	root: { label: 'English', lang: 'en' },
+	'zh-hans': { label: '简体中文', lang: 'zh-Hans' },
+	'zh-hant': { label: '繁體中文', lang: 'zh-Hant' },
+	ja: { label: '日本語', lang: 'ja' },
+	ko: { label: '한국어', lang: 'ko' },
+	es: { label: 'Español', lang: 'es' },
+	fr: { label: 'Français', lang: 'fr' },
+	de: { label: 'Deutsch', lang: 'de' },
+	'pt-br': { label: 'Português (Brasil)', lang: 'pt-BR' },
+	vi: { label: 'Tiếng Việt', lang: 'vi' },
+	ru: { label: 'Русский', lang: 'ru' },
+	pl: { label: 'Polski', lang: 'pl' },
+	cs: { label: 'Čeština', lang: 'cs' },
+	ar: { label: 'العربية', lang: 'ar', dir: 'rtl' },
 };

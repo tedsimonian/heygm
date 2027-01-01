@@ -502,6 +502,57 @@
   background: var(--bg-3);
   color: var(--fg-2);
 }
+/* How a round went: its numbers beside each other, then the one thing to fix */
+.fm-round-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+.fm-round-numbers > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-m);
+  background: var(--game-panel);
+}
+.fm-round-numbers dt {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+.fm-round-numbers dd {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.fm-round-fix {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-inline-start: 4px solid var(--warn);
+  border-radius: var(--radius-s);
+  background: var(--game-panel);
+}
+.fm-round-fix h3,
+.fm-round-fix blockquote {
+  margin: 0;
+}
+.fm-round-fix h3 {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+.fm-round-fix blockquote {
+  /* Long words a person typed stay in the box, and scroll in it. */
+  max-height: 8em;
+  overflow: auto;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
 .fm-pixel-icon {
   flex: none;
   width: 18px;

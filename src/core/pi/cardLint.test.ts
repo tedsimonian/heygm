@@ -92,6 +92,23 @@ const DELIVERED_NOTE = [
   "<p>Want me to file that as a follow-up, or is FI3-62 the right place?</p>",
 ].join("");
 
+// #3161: the first mate's cards meet the same refusal a crewmate's do.
+it("refuses the first mate a discard marked as the way to say no", () => {
+  const card = decision({
+    taskId: "chart",
+    actions: [
+      { id: "go", label: "Finish the chart", default: true },
+      {
+        id: "no",
+        label: "Not now",
+        declines: true,
+        effect: { kind: "settle", mode: "discard" },
+      },
+    ],
+  });
+  expect(lintFirstmateCard(card, context())).toContain('"no" is marked declines');
+});
+
 describe("figure text at the emit boundary", () => {
   const figure = (width: number, size: number) =>
     note({

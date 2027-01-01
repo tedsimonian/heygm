@@ -9,7 +9,7 @@ const { locale } = Astro.locals.starlightRoute;
 const hasDownload = Object.values(downloads).some(Boolean);
 ---
 
-<a href={pageUrl(locale, 'start/what-it-is/')}>{t('nav.docs')}</a>
+<a class="docs" href={pageUrl(locale, 'start/what-it-is/')}><Icon name="open-book" /><span class="word">{t('nav.docs')}</span></a>
 <a href={repoUrl} rel="me"><Icon name="github" /><span class="word">{t('nav.github')}</span></a>
 {hasDownload && <a href={pageUrl(locale, '#download')}>{t('nav.download')}</a>}
 {coffeeUrl && <a class="support" href={coffeeUrl}><Heart />{t('nav.support')}</a>}
