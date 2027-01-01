@@ -4446,6 +4446,7 @@ mergeSentForReviewUnnamed	change,place
 mergeSetByFirstMate		
 mergeSetInProject		
 mergeStartHoldChanged	id	
+mergeStartHoldElsewhere	id	
 mergeStartHoldRisk	id	
 mergeStartHoldUnpermitted	id	
 mergeStartHoldUnread	id	
@@ -4459,6 +4460,7 @@ mergeWordsBansSome
 mergeWordsNothing		
 mergeWordsPermits		
 mergeWordsPermitsBansSome		
+mergeWordsPermitsElsewhere		
 mergedAt	at	
 mergedChangeNewerOn	change,place	
 mergedChangeOn	change,place	

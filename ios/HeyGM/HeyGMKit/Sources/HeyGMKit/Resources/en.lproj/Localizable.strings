@@ -4311,6 +4311,7 @@
 "mergeSetByFirstMate" = "Set by your GM for this task.";
 "mergeSetInProject" = "Set in this project's settings.";
 "mergeStartHoldChanged" = "Your direction %1$@ changed or was retired after this task started, so this merge asks you.";
+"mergeStartHoldElsewhere" = "Your direction %1$@ lets changes merge without you only into a branch other than the main branch. The app leaves every merge under it to you.";
 "mergeStartHoldRisk" = "This change's risk ratings do not meet the risk rule in your direction %1$@, so this merge asks you.";
 "mergeStartHoldUnpermitted" = "Your direction %1$@ does not say that changes may merge without you, so this merge asks you.";
 "mergeStartHoldUnread" = "The decision model has no clear reading of what your direction %1$@ says about merging, so this merge asks you.";
@@ -4319,11 +4320,12 @@
 "mergeUnsureAsks" = "HeyGM could not tell whether you allowed this merge, so it asks you.";
 "mergeWaitsForReview" = "This merge waits until you answer the review:";
 "mergeWordsAsks" = "A direction leaves merges to you.";
-"mergeWordsBansAll" = "A direction forbids the app every merge.";
+"mergeWordsBansAll" = "A direction forbids the app every merge into the main branch.";
 "mergeWordsBansSome" = "A direction forbids the app some merges.";
 "mergeWordsNothing" = "A direction does not say who merges.";
 "mergeWordsPermits" = "A direction lets some changes merge without asking you.";
 "mergeWordsPermitsBansSome" = "A direction lets some changes merge without asking you and forbids others.";
+"mergeWordsPermitsElsewhere" = "A direction lets changes merge without asking you only into a branch other than the main branch.";
 "mergedAt" = "Merged at %1$@";
 "mergedChangeNewerOn" = "Merged %1$@ on %2$@, with a push made after the approved version";
 "mergedChangeOn" = "Merged %1$@ on %2$@";

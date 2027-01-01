@@ -4858,6 +4858,7 @@
     <string name="mergeSetByFirstMate">Von deinem GM für diese Aufgabe festgelegt.</string>
     <string name="mergeSetInProject">In den Einstellungen dieses Projekts festgelegt.</string>
     <string name="mergeStartHoldChanged">Deine Anweisung %1$s wurde nach dem Start dieser Aufgabe geändert oder zurückgezogen, daher fragt diese Zusammenführung dich.</string>
+    <string name="mergeStartHoldElsewhere">Deine Anweisung %1$s lässt Änderungen ohne dich nur in einen anderen Branch als den Hauptbranch zusammenführen. Die App überlässt dir jede Zusammenführung unter dieser Anweisung.</string>
     <string name="mergeStartHoldRisk">Die Risikobewertungen dieser Änderung erfüllen die Risikoregel deiner Anweisung %1$s nicht, daher fragt diese Zusammenführung dich.</string>
     <string name="mergeStartHoldUnpermitted">Deine Anweisung %1$s sagt nicht, dass Änderungen ohne dich zusammengeführt werden dürfen, daher fragt diese Zusammenführung dich.</string>
     <string name="mergeStartHoldUnread">Das Entscheidungsmodell hat keine klare Lesart davon, was deine Anweisung %1$s über Zusammenführungen sagt, daher fragt diese Zusammenführung dich.</string>
@@ -4866,11 +4867,12 @@
     <string name="mergeUnsureAsks">HeyGM konnte nicht erkennen, ob du diese Zusammenführung erlaubt hast, daher fragt es dich.</string>
     <string name="mergeWaitsForReview">Das Zusammenführen wartet auf deine Antworten zu diesen Review-Fragen:</string>
     <string name="mergeWordsAsks">Eine Anweisung überlässt dir Zusammenführungen.</string>
-    <string name="mergeWordsBansAll">Eine Anweisung verbietet der App jede Zusammenführung.</string>
+    <string name="mergeWordsBansAll">Eine Anweisung verbietet der App jede Zusammenführung in den Hauptbranch.</string>
     <string name="mergeWordsBansSome">Eine Anweisung verbietet der App manche Zusammenführungen.</string>
     <string name="mergeWordsNothing">Eine Anweisung sagt nicht, wer zusammenführt.</string>
     <string name="mergeWordsPermits">Eine Anweisung lässt manche Änderungen zusammenführen, ohne dich zu fragen.</string>
     <string name="mergeWordsPermitsBansSome">Eine Anweisung lässt manche Änderungen zusammenführen, ohne dich zu fragen, und verbietet andere.</string>
+    <string name="mergeWordsPermitsElsewhere">Eine Anweisung lässt Änderungen nur in einen anderen Branch als den Hauptbranch zusammenführen, ohne dich zu fragen.</string>
     <string name="mergedAt">Um %1$s zusammengeführt</string>
     <string name="mergedChangeNewerOn">%1$s auf %2$s zusammengeführt, mit einem Push nach der freigegebenen Version</string>
     <string name="mergedChangeOn">%1$s auf %2$s zusammengeführt</string>

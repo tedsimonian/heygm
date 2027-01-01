@@ -4722,6 +4722,7 @@
     <string name="mergeSetByFirstMate">このタスクのためにGMが設定しました。</string>
     <string name="mergeSetInProject">このプロジェクトの設定で決まっています。</string>
     <string name="mergeStartHoldChanged">このタスクの開始後に指示 %1$s が変更または廃止されたため、このマージはあなたに確認します。</string>
+    <string name="mergeStartHoldElsewhere">指示 %1$s があなたの確認なしのマージを認めているのは、メインブランチ以外のブランチへのマージだけです。この指示によるマージは、すべてあなたに確認します。</string>
     <string name="mergeStartHoldRisk">この変更のリスク評価が指示 %1$s のリスク条件を満たさないため、このマージはあなたに確認します。</string>
     <string name="mergeStartHoldUnpermitted">指示 %1$s は、あなたの確認なしに変更をマージしてよいとは述べていないため、このマージはあなたに確認します。</string>
     <string name="mergeStartHoldUnread">判断モデルが指示 %1$s のマージについての内容を明確に読み取れていないため、このマージはあなたに確認します。</string>
@@ -4730,11 +4731,12 @@
     <string name="mergeUnsureAsks">このマージが許可されているか HeyGM には判断できなかったため、あなたに確認します。</string>
     <string name="mergeWaitsForReview">このマージは、レビューへのあなたの回答を待っています：</string>
     <string name="mergeWordsAsks">指示により、マージはあなたが判断します。</string>
-    <string name="mergeWordsBansAll">指示は、アプリによるすべてのマージを禁じています。</string>
+    <string name="mergeWordsBansAll">指示は、アプリによるメインブランチへのすべてのマージを禁じています。</string>
     <string name="mergeWordsBansSome">指示は、アプリによる一部のマージを禁じています。</string>
     <string name="mergeWordsNothing">指示は、だれがマージするかを述べていません。</string>
     <string name="mergeWordsPermits">指示は、一部の変更をあなたに確認せずにマージすることを認めています。</string>
     <string name="mergeWordsPermitsBansSome">指示は、一部の変更をあなたに確認せずにマージすることを認め、ほかの変更は禁じています。</string>
+    <string name="mergeWordsPermitsElsewhere">指示は、メインブランチ以外のブランチへのマージに限り、あなたに確認せずに変更をマージすることを認めています。</string>
     <string name="mergedAt">%1$s にマージ</string>
     <string name="mergedChangeNewerOn">%2$s で %1$s をマージしました。承認後のバージョンへのプッシュも含まれています</string>
     <string name="mergedChangeOn">%2$s で %1$s をマージしました</string>

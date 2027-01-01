@@ -309,10 +309,11 @@ At the merge offer the app still asks the merge question,
 and the card waits for the person's click,
 its reason on it,
 when the cited direction changed or was retired between the task's start and the merge card,
-its own words were not read as permitting merges,
+its own words were not read as permitting merges or permit them only into a branch other than the project's main line,
 another direction forbids the merge (`banHolding`),
 its kept risk reading is missing or unsure,
 its risk rule is not met by the declared ratings as `mergeChoice` compares them,
+its words permit merges only into a branch beside the main line,
 or the answer is anything but that this direction covers the change (`startHold`,
 `src/core/decisions/mergeQuestion.ts`).
 So unsure, none, another direction's ask, an abstention or a failed call asks: the app always asks when nothing the person said before clearly permits the merge.

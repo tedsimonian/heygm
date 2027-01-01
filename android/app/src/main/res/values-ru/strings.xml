@@ -5130,6 +5130,7 @@
     <string name="mergeSetByFirstMate">Задано вашим GM для этой задачи.</string>
     <string name="mergeSetInProject">Задано в настройках этого проекта.</string>
     <string name="mergeStartHoldChanged">Ваше указание %1$s изменилось или было отозвано после запуска этой задачи, поэтому это слияние спрашивает вас.</string>
+    <string name="mergeStartHoldElsewhere">Ваше указание %1$s разрешает сливать изменения без вас только в ветку, отличную от основной. Каждое слияние по этому указанию приложение оставляет вам.</string>
     <string name="mergeStartHoldRisk">Оценки риска этого изменения не соответствуют правилу риска в вашем указании %1$s, поэтому это слияние спрашивает вас.</string>
     <string name="mergeStartHoldUnpermitted">В вашем указании %1$s не сказано, что изменения можно сливать без вас, поэтому это слияние спрашивает вас.</string>
     <string name="mergeStartHoldUnread">У модели принятия решений нет ясного понимания того, что в вашем указании %1$s сказано о слияниях, поэтому это слияние спрашивает вас.</string>
@@ -5138,11 +5139,12 @@
     <string name="mergeUnsureAsks">HeyGM не смог определить, разрешили ли вы это слияние, поэтому спрашивает вас.</string>
     <string name="mergeWaitsForReview">Это слияние ждёт, пока вы ответите на ревью:</string>
     <string name="mergeWordsAsks">Указание оставляет слияния за вами.</string>
-    <string name="mergeWordsBansAll">Указание запрещает приложению любое слияние.</string>
+    <string name="mergeWordsBansAll">Указание запрещает приложению любое слияние в основную ветку.</string>
     <string name="mergeWordsBansSome">Указание запрещает приложению некоторые слияния.</string>
     <string name="mergeWordsNothing">В указании не сказано, кто выполняет слияние.</string>
     <string name="mergeWordsPermits">Указание разрешает сливать некоторые изменения, не спрашивая вас.</string>
     <string name="mergeWordsPermitsBansSome">Указание разрешает сливать некоторые изменения, не спрашивая вас, и запрещает другие.</string>
+    <string name="mergeWordsPermitsElsewhere">Указание разрешает сливать изменения, не спрашивая вас, только в ветку, отличную от основной.</string>
     <string name="mergedAt">Слито в %1$s</string>
     <string name="mergedChangeNewerOn">Слит %1$s на %2$s, вместе с отправкой, сделанной после одобренной версии</string>
     <string name="mergedChangeOn">Слит %1$s на %2$s</string>

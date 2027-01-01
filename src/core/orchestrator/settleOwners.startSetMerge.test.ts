@@ -9,7 +9,7 @@
  * (tests/helpers/crewHarnessGit.ts), a real project folder.
  */
 
-import type { DecisionAnswer } from "@shared/decisions";
+import type { DecisionAnswer, DecisionQuestion, DecisionState } from "@shared/decisions";
 import { describe, expect, it, vi } from "vitest";
 import {
   completionBody,
@@ -59,6 +59,10 @@ const DOCS = {
   text: "In meter, ask me before merging any change to the docs.",
 };
 
+type Answered = Pick<DecisionAnswer, "value" | "outcome">;
+/** The merge question's answer, or how a model that follows what the question asks answers it. */
+type MergeAnswer = Answered | ((question: DecisionQuestion, state: DecisionState) => Answered);
+
 /**
  * The merge question answering `merge`, each direction's risk reading
  * answering `reading`, and its words about merging read as `words` says, those
@@ -67,7 +71,7 @@ const DOCS = {
  */
 function directionsRead(
   reading: string,
-  merge: Pick<DecisionAnswer, "value" | "outcome">,
+  merge: MergeAnswer,
   words: Partial<Record<string, MergeWords | "failed">>,
 ) {
   let knowledge: KnowledgeService | undefined;
@@ -89,10 +93,13 @@ function directionsRead(
     if (said) return said;
     const serving = nativeServing(questions, "meter-decision-model");
     return Object.fromEntries(
-      Object.keys(questions).map((id) => [
+      Object.entries(questions).map(([id, question]) => [
         id,
         id === "merge"
-          ? { ...merge, version: serving.versions.merge ?? "" }
+          ? {
+              ...(typeof merge === "function" ? merge(question, state) : merge),
+              version: serving.versions.merge ?? "",
+            }
           : { value: reading, outcome: "answered" as const, version: serving.versions[id] ?? "" },
       ]),
     );
@@ -137,7 +144,7 @@ function directionsRead(
  */
 async function offered(
   reading: string,
-  merge: Pick<DecisionAnswer, "value" | "outcome">,
+  merge: MergeAnswer,
   words: Partial<Record<string, MergeWords | "failed">> = {},
   { waiting = false, unread = false, setBy = "direction" as "direction" | "project" } = {},
 ) {
@@ -236,6 +243,31 @@ describe("a task set at its start to merge by itself under a direction", () => {
     await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
     expect(card()?.body).toContain(
       "Your direction d:d-meter-fixes does not say that changes may merge without you, so this merge asks you.",
+    );
+    expect(h.forge.merges).toEqual([]);
+  });
+
+  it("keeps the card for the user when the direction set at start lets changes merge only beside the main line", async () => {
+    const { h, card } = await offered("none", COVERS, { [FIXES.id]: "permits-elsewhere" });
+    await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
+    expect(card()?.body).toContain(
+      "Your direction d:d-meter-fixes lets changes merge without you only into a branch other than the main branch. The app leaves every merge under it to you.",
+    );
+    expect(h.forge.merges).toEqual([]);
+  });
+
+  // Words naming develop read as permits, since develop is the main line in some projects, so
+  // only the merge question can hold this one, once told which branch the merge goes into.
+  it("keeps the card for the user when a change into main was set at start under leave for develop", async () => {
+    const { h, card } = await offered("none", (_question, { facts }) => ({
+      value: String(facts.merge_goes_into).includes('the branch "develop"')
+        ? `merge:d:${FIXES.id}`
+        : "none",
+      outcome: "answered",
+    }));
+    await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
+    expect(card()?.body).toContain(
+      "HeyGM could not tell whether you allowed this merge, so it asks you.",
     );
     expect(h.forge.merges).toEqual([]);
   });

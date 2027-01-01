@@ -5130,6 +5130,7 @@
     <string name="mergeSetByFirstMate">Nastavil váš GM pro tento úkol.</string>
     <string name="mergeSetInProject">Určeno nastavením tohoto projektu.</string>
     <string name="mergeStartHoldChanged">Vaše zásada %1$s se po spuštění tohoto úkolu změnila nebo byla vyřazena, takže se vás toto sloučení zeptá.</string>
+    <string name="mergeStartHoldElsewhere">Vaše zásada %1$s dovoluje slučovat změny bez vás jen do jiné než hlavní větve. Každé sloučení podle ní nechává aplikace na vás.</string>
     <string name="mergeStartHoldRisk">Hodnocení rizik této změny nesplňuje pravidlo pro rizika ve vaší zásadě %1$s, takže se vás toto sloučení zeptá.</string>
     <string name="mergeStartHoldUnpermitted">Vaše zásada %1$s neříká, že se změny smí slučovat bez vás, takže se vás toto sloučení zeptá.</string>
     <string name="mergeStartHoldUnread">Model pro rozhodování nemá jasno v tom, co vaše zásada %1$s říká o slučování, takže se vás toto sloučení zeptá.</string>
@@ -5138,11 +5139,12 @@
     <string name="mergeUnsureAsks">HeyGM nedokázal určit, zda jste toto sloučení povolili, takže se vás zeptá.</string>
     <string name="mergeWaitsForReview">Toto sloučení čeká na vaše odpovědi k posouzení:</string>
     <string name="mergeWordsAsks">Zásada nechává slučování na vás.</string>
-    <string name="mergeWordsBansAll">Zásada zakazuje aplikaci každé sloučení.</string>
+    <string name="mergeWordsBansAll">Zásada zakazuje aplikaci každé sloučení do hlavní větve.</string>
     <string name="mergeWordsBansSome">Zásada zakazuje aplikaci některá sloučení.</string>
     <string name="mergeWordsNothing">Zásada neříká, kdo slučuje.</string>
     <string name="mergeWordsPermits">Zásada dovoluje sloučit některé změny, aniž by se vás ptala.</string>
     <string name="mergeWordsPermitsBansSome">Zásada dovoluje sloučit některé změny, aniž by se vás ptala, a jiné zakazuje.</string>
+    <string name="mergeWordsPermitsElsewhere">Zásada dovoluje sloučit změny, aniž by se vás ptala, jen do jiné než hlavní větve.</string>
     <string name="mergedAt">Sloučeno v %1$s</string>
     <string name="mergedChangeNewerOn">Sloučeno %1$s ve službě %2$s, včetně pushe provedeného po schválené verzi</string>
     <string name="mergedChangeOn">Sloučeno %1$s ve službě %2$s</string>

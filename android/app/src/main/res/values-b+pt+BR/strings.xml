@@ -4994,6 +4994,7 @@
     <string name="mergeSetByFirstMate">Definido pelo seu GM para esta tarefa.</string>
     <string name="mergeSetInProject">Definido nos ajustes deste projeto.</string>
     <string name="mergeStartHoldChanged">Sua diretriz %1$s mudou ou foi retirada depois que esta tarefa começou, então esta mesclagem pergunta a você.</string>
+    <string name="mergeStartHoldElsewhere">Sua diretriz %1$s permite mesclar mudanças sem você apenas em um branch que não seja o principal. O app deixa com você cada mesclagem feita com base nela.</string>
     <string name="mergeStartHoldRisk">As classificações de risco desta mudança não atendem à regra de risco da sua diretriz %1$s, então esta mesclagem pergunta a você.</string>
     <string name="mergeStartHoldUnpermitted">Sua diretriz %1$s não diz que mudanças podem ser mescladas sem você, então esta mesclagem pergunta a você.</string>
     <string name="mergeStartHoldUnread">O modelo de decisão não tem uma leitura clara do que sua diretriz %1$s diz sobre mesclagens, então esta mesclagem pergunta a você.</string>
@@ -5002,11 +5003,12 @@
     <string name="mergeUnsureAsks">O HeyGM não conseguiu saber se você permitiu esta mesclagem, então pergunta a você.</string>
     <string name="mergeWaitsForReview">Esta mesclagem espera você responder à revisão:</string>
     <string name="mergeWordsAsks">Uma diretriz deixa as mesclagens a seu critério.</string>
-    <string name="mergeWordsBansAll">Uma diretriz proíbe ao app qualquer mesclagem.</string>
+    <string name="mergeWordsBansAll">Uma diretriz proíbe ao app qualquer mesclagem no branch principal.</string>
     <string name="mergeWordsBansSome">Uma diretriz proíbe ao app algumas mesclagens.</string>
     <string name="mergeWordsNothing">Uma diretriz não diz quem mescla.</string>
     <string name="mergeWordsPermits">Uma diretriz permite mesclar algumas mudanças sem perguntar a você.</string>
     <string name="mergeWordsPermitsBansSome">Uma diretriz permite mesclar algumas mudanças sem perguntar a você e proíbe outras.</string>
+    <string name="mergeWordsPermitsElsewhere">Uma diretriz permite mesclar mudanças sem perguntar a você apenas em um branch que não seja o principal.</string>
     <string name="mergedAt">Mesclada às %1$s</string>
     <string name="mergedChangeNewerOn">%1$s mesclada no %2$s, com um envio feito depois da versão aprovada</string>
     <string name="mergedChangeOn">%1$s mesclada no %2$s</string>

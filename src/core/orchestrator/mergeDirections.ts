@@ -28,6 +28,7 @@ import {
   readMergeQuestion,
   type StartHold,
   startHold,
+  unpermittedHold,
 } from "../decisions/mergeQuestion";
 import { MergeReadings, RADAR_READING, WORDS_READING, wordsSha } from "../decisions/mergeReadings";
 import { banHolding, heldByBan, permitsMerging } from "../decisions/mergeWords";
@@ -39,6 +40,7 @@ import {
   type MergeReceipt,
 } from "../storage/decisionStore";
 import type { DirectionApproval, MergeAuthorization, TaskRecord } from "../storage/taskRecords";
+import { changeMergesInto } from "./changeBase";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { MergeQuestionReads, type MergeReadsAhead } from "./mergeQuestionReads";
 import { mergesInOwnBatch } from "./workShape";
@@ -67,7 +69,7 @@ export type MergeDecisionInputs = {
   /** Hears each change that may turn a decision use on or off; the answer stops it. */
   onUsesChanged?(listener: () => void): () => void;
 } & MergeReadsAhead;
-type Host = Pick<CrewSupervisorOptions, "tasks" | "repos" | "copiesOf" | "now">;
+type Host = Pick<CrewSupervisorOptions, "tasks" | "repos" | "copiesOf" | "now" | "projectBranch">;
 /** What the question read of the offered card: its words and the risk radar it declared. */
 type OfferedCard = { title: string; text: string; risk?: RiskDeclaration };
 const sha = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -113,6 +115,7 @@ export function mergeAnswerWords(receipt: MergeReceipt) {
     if (start.hold === "risk") return saidPart("mergeStartHoldRisk", { id });
     if (start.hold === "ask") return saidPart("mergeDirectionAsk");
     if (start.hold === "unpermitted") return saidPart("mergeStartHoldUnpermitted", { id });
+    if (start.hold === "elsewhere") return saidPart("mergeStartHoldElsewhere", { id });
     if (start.hold !== "banned")
       return answerAsks(receipt) ? saidPart("mergeUnsureAsks") : startSetWords(start);
   }
@@ -533,7 +536,7 @@ export class MergeDirections {
     const cited = directions.find((d) => d.id === start.id && d.revision === start.revision);
     const said = cited && words[cited.id];
     if (permitsMerging(said)) return undefined;
-    const hold = !cited ? "changed" : !said || said === "unsure" ? "unread" : "unpermitted";
+    const hold = !cited ? "changed" : !said || said === "unsure" ? "unread" : unpermittedHold(said);
     return { ...held, choice: "unsure", start: { ...start, hold } };
   }
 
@@ -682,19 +685,34 @@ export class MergeDirections {
         if (t.repo !== record.repoId || (t.pull && !t.pull.base && t.pull.branch !== record.branch))
           return fallback;
         const project = this.host.repos.get(t.repo);
-        const branch =
-          t.pull?.base ?? record.delivery?.prBase ?? branchWorkGoesInto(record, project);
+        const requestBase = t.pull?.base ?? record.delivery?.prBase;
+        const branch = requestBase ?? branchWorkGoesInto(record, project);
         // A new rebuild instruction names a possible base for a later commit, not a change to this head’s permission.
         const batchBases =
           facts.batchDelivery && project?.batch
             ? offeredRebuildBases(project.batch, record.id)
             : undefined;
-        const files = await this.host
-          .copiesOf?.(record.deviceId ?? null)
-          .fileStats(record.id, t.head, branch, batchBases);
+        const [files, goesInto] = await Promise.all([
+          this.host
+            .copiesOf?.(record.deviceId ?? null)
+            .fileStats(record.id, t.head, branch, batchBases),
+          changeMergesInto(
+            record,
+            project,
+            requestBase,
+            !review && !opensPullRequest(this.host.tasks.policiesOf(record)?.delivery.value),
+            this.host.projectBranch,
+          ),
+        ]);
         if (!files || controller.signal.aborted) return fallback;
         const { risk, ...card } = offeredCard;
-        const input = { ...facts, card, files, ...(risk ? { risk } : {}) };
+        const input = {
+          ...facts,
+          card,
+          files,
+          goesInto: goesInto ?? null,
+          ...(risk ? { risk } : {}),
+        };
         // Compare the actual question inputs, never the random fence around the card.
         stateSha = sha(input);
         return (

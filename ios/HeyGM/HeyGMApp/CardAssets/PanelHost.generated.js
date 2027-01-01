@@ -159135,6 +159135,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your direction ${id2} changed or was retired after this task started, so this merge asks you.`;
   }
+  function mergeStartHoldElsewhere(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسمح توجيهك ${id2} بدمج التغييرات من دونك في فرع غير الفرع الرئيسي فقط. يترك التطبيق لك كل عملية دمج بموجبه.`;
+      case "cs":
+        return `Vaše zásada ${id2} dovoluje slučovat změny bez vás jen do jiné než hlavní větve. Každé sloučení podle ní nechává aplikace na vás.`;
+      case "de":
+        return `Deine Anweisung ${id2} lässt Änderungen ohne dich nur in einen anderen Branch als den Hauptbranch zusammenführen. Die App überlässt dir jede Zusammenführung unter dieser Anweisung.`;
+      case "es":
+        return `Tu directriz ${id2} permite fusionar cambios sin ti solo en una rama que no sea la principal. La app te deja a ti cada fusión bajo esa directriz.`;
+      case "fr":
+        return `Votre directive ${id2} laisse fusionner des modifications sans vous uniquement dans une branche autre que la branche principale. L’app vous laisse chaque fusion relevant de cette directive.`;
+      case "ja":
+        return `指示 ${id2} があなたの確認なしのマージを認めているのは、メインブランチ以外のブランチへのマージだけです。この指示によるマージは、すべてあなたに確認します。`;
+      case "ko":
+        return `지침 ${id2}은(는) 기본 분기가 아닌 분기로 병합할 때만 직접 확인 없이 병합하도록 허용해요. 이 지침에 따른 병합은 모두 직접 확인을 요청해요.`;
+      case "pl":
+        return `Twoja wytyczna ${id2} pozwala scalać zmiany bez ciebie tylko do gałęzi innej niż główna. Każde scalenie na jej podstawie aplikacja zostawia tobie.`;
+      case "pt-BR":
+        return `Sua diretriz ${id2} permite mesclar mudanças sem você apenas em um branch que não seja o principal. O app deixa com você cada mesclagem feita com base nela.`;
+      case "ru":
+        return `Ваше указание ${id2} разрешает сливать изменения без вас только в ветку, отличную от основной. Каждое слияние по этому указанию приложение оставляет вам.`;
+      case "vi":
+        return `Chỉ dẫn ${id2} của bạn chỉ cho phép hợp nhất thay đổi mà không cần bạn vào một nhánh khác nhánh chính. Ứng dụng để bạn quyết định mọi lần hợp nhất theo chỉ dẫn này.`;
+      case "zh-Hans":
+        return `你的指示 ${id2} 只允许不经你就把更改合并到主分支以外的分支。依据这条指示的每次合并，应用都会留给你决定。`;
+      case "zh-Hant":
+        return `你的指示 ${id2} 只允許不經你就把變更合併到主分支以外的分支。依據這條指示的每次合併，應用程式都會留給你決定。`;
+      case "en-XA":
+        return `[Ýöûŕ ðîŕéçţîöñ ${id2} ļéţš çĥáñĝéš ɱéŕĝé ŵîţĥöûţ ýöû öñļý îñţö á ƀŕáñçĥ öţĥéŕ ţĥáñ ţĥé ɱáîñ ƀŕáñçĥ. Ţĥé áþþ ļéáṽéš éṽéŕý ɱéŕĝé ûñðéŕ îţ ţö ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your direction ‬${id2}‮ lets changes merge without you only into a branch other than the main branch. The app leaves every merge under it to you.‬`;
+    }
+    return `Your direction ${id2} lets changes merge without you only into a branch other than the main branch. The app leaves every merge under it to you.`;
+  }
   function mergeStartHoldRisk(input2) {
     const id2 = input2.id;
     switch (currentLanguage()) {
@@ -159424,37 +159460,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function mergeWordsBansAll() {
     switch (currentLanguage()) {
       case "ar":
-        return `يمنع التوجيه التطبيق من أي دمج.`;
+        return `يمنع التوجيه التطبيق من أي دمج في الفرع الرئيسي.`;
       case "cs":
-        return `Zásada zakazuje aplikaci každé sloučení.`;
+        return `Zásada zakazuje aplikaci každé sloučení do hlavní větve.`;
       case "de":
-        return `Eine Anweisung verbietet der App jede Zusammenführung.`;
+        return `Eine Anweisung verbietet der App jede Zusammenführung in den Hauptbranch.`;
       case "es":
-        return `Una directriz prohíbe a la app todas las fusiones.`;
+        return `Una directriz prohíbe a la app todas las fusiones en la rama principal.`;
       case "fr":
-        return `Une directive interdit à l’app toute fusion.`;
+        return `Une directive interdit à l’app toute fusion dans la branche principale.`;
       case "ja":
-        return `指示は、アプリによるすべてのマージを禁じています。`;
+        return `指示は、アプリによるメインブランチへのすべてのマージを禁じています。`;
       case "ko":
-        return `지침은 앱의 모든 병합을 금지합니다.`;
+        return `지침은 앱이 기본 분기로 병합하는 것을 모두 금지합니다.`;
       case "pl":
-        return `Wytyczna zabrania aplikacji wszystkich scaleń.`;
+        return `Wytyczna zabrania aplikacji wszystkich scaleń do głównej gałęzi.`;
       case "pt-BR":
-        return `Uma diretriz proíbe ao app qualquer mesclagem.`;
+        return `Uma diretriz proíbe ao app qualquer mesclagem no branch principal.`;
       case "ru":
-        return `Указание запрещает приложению любое слияние.`;
+        return `Указание запрещает приложению любое слияние в основную ветку.`;
       case "vi":
-        return `Chỉ dẫn cấm ứng dụng thực hiện mọi lần hợp nhất.`;
+        return `Chỉ dẫn cấm ứng dụng thực hiện mọi lần hợp nhất vào nhánh chính.`;
       case "zh-Hans":
-        return `指示禁止应用进行任何合并。`;
+        return `指示禁止应用把任何更改合并到主分支。`;
       case "zh-Hant":
-        return `指示禁止應用程式進行任何合併。`;
+        return `指示禁止應用程式把任何變更合併到主分支。`;
       case "en-XA":
-        return `[Å ðîŕéçţîöñ ƒöŕƀîðš ţĥé áþþ éṽéŕý ɱéŕĝé. ~~~~~~~~~~~~~~]`;
+        return `[Å ðîŕéçţîöñ ƒöŕƀîðš ţĥé áþþ éṽéŕý ɱéŕĝé îñţö ţĥé ɱáîñ ƀŕáñçĥ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A direction forbids the app every merge.‬`;
+        return `‮A direction forbids the app every merge into the main branch.‬`;
     }
-    return `A direction forbids the app every merge.`;
+    return `A direction forbids the app every merge into the main branch.`;
   }
   function mergeWordsBansSome() {
     switch (currentLanguage()) {
@@ -159595,6 +159631,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A direction lets some changes merge without asking you and forbids others.‬`;
     }
     return `A direction lets some changes merge without asking you and forbids others.`;
+  }
+  function mergeWordsPermitsElsewhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسمح التوجيه بدمج التغييرات دون سؤالك في فرع غير الفرع الرئيسي فقط.`;
+      case "cs":
+        return `Zásada dovoluje sloučit změny, aniž by se vás ptala, jen do jiné než hlavní větve.`;
+      case "de":
+        return `Eine Anweisung lässt Änderungen nur in einen anderen Branch als den Hauptbranch zusammenführen, ohne dich zu fragen.`;
+      case "es":
+        return `Una directriz permite fusionar cambios sin preguntarte solo en una rama que no sea la principal.`;
+      case "fr":
+        return `Une directive laisse fusionner des modifications sans vous demander uniquement dans une branche autre que la branche principale.`;
+      case "ja":
+        return `指示は、メインブランチ以外のブランチへのマージに限り、あなたに確認せずに変更をマージすることを認めています。`;
+      case "ko":
+        return `지침은 기본 분기가 아닌 분기로 병합할 때만 묻지 않고 병합하도록 허용해요.`;
+      case "pl":
+        return `Wytyczna pozwala scalać zmiany bez pytania ciebie tylko do gałęzi innej niż główna.`;
+      case "pt-BR":
+        return `Uma diretriz permite mesclar mudanças sem perguntar a você apenas em um branch que não seja o principal.`;
+      case "ru":
+        return `Указание разрешает сливать изменения, не спрашивая вас, только в ветку, отличную от основной.`;
+      case "vi":
+        return `Chỉ dẫn chỉ cho phép hợp nhất thay đổi mà không hỏi bạn vào một nhánh khác nhánh chính.`;
+      case "zh-Hans":
+        return `指示只允许不询问你就把更改合并到主分支以外的分支。`;
+      case "zh-Hant":
+        return `指示只允許不詢問你就把變更合併到主分支以外的分支。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ļéţš çĥáñĝéš ɱéŕĝé ŵîţĥöûţ ášķîñĝ ýöû öñļý îñţö á ƀŕáñçĥ öţĥéŕ ţĥáñ ţĥé ɱáîñ ƀŕáñçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction lets changes merge without asking you only into a branch other than the main branch.‬`;
+    }
+    return `A direction lets changes merge without asking you only into a branch other than the main branch.`;
   }
   function mergedAt(input2) {
     const at = input2.at;
@@ -421867,6 +421938,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeSetByFirstMate,
     mergeSetInProject,
     mergeStartHoldChanged,
+    mergeStartHoldElsewhere,
     mergeStartHoldRisk,
     mergeStartHoldUnpermitted,
     mergeStartHoldUnread,
@@ -421880,6 +421952,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeWordsNothing,
     mergeWordsPermits,
     mergeWordsPermitsBansSome,
+    mergeWordsPermitsElsewhere,
     mergedAt,
     mergedChangeNewerOn,
     mergedChangeOn,
@@ -432659,6 +432732,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeSetByFirstMate": [],
     "mergeSetInProject": [],
     "mergeStartHoldChanged": ["id"],
+    "mergeStartHoldElsewhere": ["id"],
     "mergeStartHoldRisk": ["id"],
     "mergeStartHoldUnpermitted": ["id"],
     "mergeStartHoldUnread": ["id"],
@@ -432672,6 +432746,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeWordsNothing": [],
     "mergeWordsPermits": [],
     "mergeWordsPermitsBansSome": [],
+    "mergeWordsPermitsElsewhere": [],
     "mergedAt": ["at"],
     "mergedChangeNewerOn": ["change", "place"],
     "mergedChangeOn": ["change", "place"],

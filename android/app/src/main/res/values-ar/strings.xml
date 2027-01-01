@@ -5402,6 +5402,7 @@
     <string name="mergeSetByFirstMate">ضبطه GM لهذه المهمة.</string>
     <string name="mergeSetInProject">مضبوط في إعدادات هذا المشروع.</string>
     <string name="mergeStartHoldChanged">تغيّر توجيهك %1$s أو سُحب بعد بدء هذه المهمة، لذلك يسألك هذا الدمج.</string>
+    <string name="mergeStartHoldElsewhere">يسمح توجيهك %1$s بدمج التغييرات من دونك في فرع غير الفرع الرئيسي فقط. يترك التطبيق لك كل عملية دمج بموجبه.</string>
     <string name="mergeStartHoldRisk">لا تستوفي تقييمات مخاطر هذا التغيير قاعدة المخاطر في توجيهك %1$s، لذلك يسألك هذا الدمج.</string>
     <string name="mergeStartHoldUnpermitted">لا يقول توجيهك %1$s إن التغييرات يمكن دمجها من دونك، لذلك يسألك هذا الدمج.</string>
     <string name="mergeStartHoldUnread">ليس لدى نموذج القرار قراءة واضحة لما يقوله توجيهك %1$s عن الدمج، لذلك يسألك هذا الدمج.</string>
@@ -5410,11 +5411,12 @@
     <string name="mergeUnsureAsks">لم يتمكن HeyGM من معرفة ما إذا كنت قد سمحت بهذا الدمج، لذلك يسألك.</string>
     <string name="mergeWaitsForReview">ينتظر هذا الدمج إجابتك عن المراجعة:</string>
     <string name="mergeWordsAsks">يترك التوجيه قرار الدمج لك.</string>
-    <string name="mergeWordsBansAll">يمنع التوجيه التطبيق من أي دمج.</string>
+    <string name="mergeWordsBansAll">يمنع التوجيه التطبيق من أي دمج في الفرع الرئيسي.</string>
     <string name="mergeWordsBansSome">يمنع التوجيه التطبيق من بعض عمليات الدمج.</string>
     <string name="mergeWordsNothing">لا يذكر التوجيه من يدمج.</string>
     <string name="mergeWordsPermits">يسمح التوجيه بدمج بعض التغييرات دون سؤالك.</string>
     <string name="mergeWordsPermitsBansSome">يسمح التوجيه بدمج بعض التغييرات دون سؤالك ويمنع غيرها.</string>
+    <string name="mergeWordsPermitsElsewhere">يسمح التوجيه بدمج التغييرات دون سؤالك في فرع غير الفرع الرئيسي فقط.</string>
     <string name="mergedAt">دُمج في %1$s</string>
     <string name="mergedChangeNewerOn">دُمج %1$s على %2$s مع دفع أُجري بعد النسخة المعتمدة</string>
     <string name="mergedChangeOn">دُمج %1$s على %2$s</string>

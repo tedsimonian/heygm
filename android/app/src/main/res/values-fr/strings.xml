@@ -4994,6 +4994,7 @@
     <string name="mergeSetByFirstMate">Défini par votre GM pour cette tâche.</string>
     <string name="mergeSetInProject">Défini dans les réglages de ce projet.</string>
     <string name="mergeStartHoldChanged">Votre directive %1$s a été modifiée ou retirée après le démarrage de cette tâche : cette fusion vous est donc demandée.</string>
+    <string name="mergeStartHoldElsewhere">Votre directive %1$s laisse fusionner des modifications sans vous uniquement dans une branche autre que la branche principale. L’app vous laisse chaque fusion relevant de cette directive.</string>
     <string name="mergeStartHoldRisk">Les notes de risque de ce changement ne respectent pas la règle de risque de votre directive %1$s : cette fusion vous est donc demandée.</string>
     <string name="mergeStartHoldUnpermitted">Votre directive %1$s ne dit pas que des modifications peuvent être fusionnées sans vous : cette fusion vous est donc demandée.</string>
     <string name="mergeStartHoldUnread">Le modèle de décision n’a pas de lecture claire de ce que votre directive %1$s dit des fusions : cette fusion vous est donc demandée.</string>
@@ -5002,11 +5003,12 @@
     <string name="mergeUnsureAsks">HeyGM n’a pas pu déterminer si vous avez autorisé cette fusion : elle vous est donc demandée.</string>
     <string name="mergeWaitsForReview">Cette fusion attend que vous répondiez à la revue :</string>
     <string name="mergeWordsAsks">Une directive vous réserve les fusions.</string>
-    <string name="mergeWordsBansAll">Une directive interdit à l’app toute fusion.</string>
+    <string name="mergeWordsBansAll">Une directive interdit à l’app toute fusion dans la branche principale.</string>
     <string name="mergeWordsBansSome">Une directive interdit à l’app certaines fusions.</string>
     <string name="mergeWordsNothing">Une directive ne dit pas qui fusionne.</string>
     <string name="mergeWordsPermits">Une directive laisse fusionner certaines modifications sans vous demander.</string>
     <string name="mergeWordsPermitsBansSome">Une directive laisse fusionner certaines modifications sans vous demander et en interdit d’autres.</string>
+    <string name="mergeWordsPermitsElsewhere">Une directive laisse fusionner des modifications sans vous demander uniquement dans une branche autre que la branche principale.</string>
     <string name="mergedAt">Fusionnée à %1$s</string>
     <string name="mergedChangeNewerOn">%1$s fusionnée sur %2$s, avec un envoi fait après la version approuvée</string>
     <string name="mergedChangeOn">%1$s fusionnée sur %2$s</string>

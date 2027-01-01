@@ -5130,6 +5130,7 @@
     <string name="mergeSetByFirstMate">Ustawione przez twojego GM dla tego zadania.</string>
     <string name="mergeSetInProject">Ustawione w ustawieniach tego projektu.</string>
     <string name="mergeStartHoldChanged">Twoja wytyczna %1$s zmieniła się lub została wycofana po starcie tego zadania, więc to scalenie pyta ciebie.</string>
+    <string name="mergeStartHoldElsewhere">Twoja wytyczna %1$s pozwala scalać zmiany bez ciebie tylko do gałęzi innej niż główna. Każde scalenie na jej podstawie aplikacja zostawia tobie.</string>
     <string name="mergeStartHoldRisk">Oceny ryzyka tej zmiany nie spełniają reguły ryzyka z twojej wytycznej %1$s, więc to scalenie pyta ciebie.</string>
     <string name="mergeStartHoldUnpermitted">Twoja wytyczna %1$s nie mówi, że zmiany można scalać bez ciebie, więc to scalenie pyta ciebie.</string>
     <string name="mergeStartHoldUnread">Model decyzji nie ma jasnego odczytu tego, co twoja wytyczna %1$s mówi o scalaniu, więc to scalenie pyta ciebie.</string>
@@ -5138,11 +5139,12 @@
     <string name="mergeUnsureAsks">HeyGM nie potrafi ustalić, czy to scalenie zostało przez ciebie dozwolone, więc pyta ciebie.</string>
     <string name="mergeWaitsForReview">To scalenie czeka, aż odpowiesz na recenzję:</string>
     <string name="mergeWordsAsks">Wytyczna zostawia scalanie tobie.</string>
-    <string name="mergeWordsBansAll">Wytyczna zabrania aplikacji wszystkich scaleń.</string>
+    <string name="mergeWordsBansAll">Wytyczna zabrania aplikacji wszystkich scaleń do głównej gałęzi.</string>
     <string name="mergeWordsBansSome">Wytyczna zabrania aplikacji niektórych scaleń.</string>
     <string name="mergeWordsNothing">Wytyczna nie mówi, kto scala.</string>
     <string name="mergeWordsPermits">Wytyczna pozwala scalać niektóre zmiany bez pytania ciebie.</string>
     <string name="mergeWordsPermitsBansSome">Wytyczna pozwala scalać niektóre zmiany bez pytania ciebie, a innych zabrania.</string>
+    <string name="mergeWordsPermitsElsewhere">Wytyczna pozwala scalać zmiany bez pytania ciebie tylko do gałęzi innej niż główna.</string>
     <string name="mergedAt">Scalono o %1$s</string>
     <string name="mergedChangeNewerOn">Scalono %1$s w serwisie %2$s, razem z wypchnięciem wykonanym po zatwierdzonej wersji</string>
     <string name="mergedChangeOn">Scalono %1$s w serwisie %2$s</string>

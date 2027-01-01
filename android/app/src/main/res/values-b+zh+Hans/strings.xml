@@ -4722,6 +4722,7 @@
     <string name="mergeSetByFirstMate">由你的 GM 为此任务设置。</string>
     <string name="mergeSetInProject">在此项目的设置中设定。</string>
     <string name="mergeStartHoldChanged">你的指示 %1$s 在此任务开始后被修改或撤销，因此此次合并需要询问你。</string>
+    <string name="mergeStartHoldElsewhere">你的指示 %1$s 只允许不经你就把更改合并到主分支以外的分支。依据这条指示的每次合并，应用都会留给你决定。</string>
     <string name="mergeStartHoldRisk">此变更的风险评级不满足你的指示 %1$s 中的风险规则，因此此次合并需要询问你。</string>
     <string name="mergeStartHoldUnpermitted">你的指示 %1$s 没有说更改可以不经你就合并，因此此次合并需要询问你。</string>
     <string name="mergeStartHoldUnread">决策模型对你的指示 %1$s 关于合并的说法没有明确的解读，因此此次合并需要询问你。</string>
@@ -4730,11 +4731,12 @@
     <string name="mergeUnsureAsks">HeyGM 无法判断你是否允许了此次合并，因此需要询问你。</string>
     <string name="mergeWaitsForReview">此合并会等你回答审查的问题：</string>
     <string name="mergeWordsAsks">指示将合并交由你决定。</string>
-    <string name="mergeWordsBansAll">指示禁止应用进行任何合并。</string>
+    <string name="mergeWordsBansAll">指示禁止应用把任何更改合并到主分支。</string>
     <string name="mergeWordsBansSome">指示禁止应用进行某些合并。</string>
     <string name="mergeWordsNothing">指示没有说明由谁合并。</string>
     <string name="mergeWordsPermits">指示允许部分更改不询问你就合并。</string>
     <string name="mergeWordsPermitsBansSome">指示允许部分更改不询问你就合并，并禁止合并其他更改。</string>
+    <string name="mergeWordsPermitsElsewhere">指示只允许不询问你就把更改合并到主分支以外的分支。</string>
     <string name="mergedAt">已于 %1$s 合并</string>
     <string name="mergedChangeNewerOn">已在 %2$s 上合并 %1$s，其中包含批准版本之后的推送</string>
     <string name="mergedChangeOn">已在 %2$s 上合并 %1$s</string>

@@ -4452,6 +4452,7 @@ public enum PhoneMessages {
     public static func `mergeSetByFirstMate`() -> String { PhoneWords.format("mergeSetByFirstMate", []) }
     public static func `mergeSetInProject`() -> String { PhoneWords.format("mergeSetInProject", []) }
     public static func `mergeStartHoldChanged`(`id`: String) -> String { PhoneWords.format("mergeStartHoldChanged", [`id`]) }
+    public static func `mergeStartHoldElsewhere`(`id`: String) -> String { PhoneWords.format("mergeStartHoldElsewhere", [`id`]) }
     public static func `mergeStartHoldRisk`(`id`: String) -> String { PhoneWords.format("mergeStartHoldRisk", [`id`]) }
     public static func `mergeStartHoldUnpermitted`(`id`: String) -> String { PhoneWords.format("mergeStartHoldUnpermitted", [`id`]) }
     public static func `mergeStartHoldUnread`(`id`: String) -> String { PhoneWords.format("mergeStartHoldUnread", [`id`]) }
@@ -4465,6 +4466,7 @@ public enum PhoneMessages {
     public static func `mergeWordsNothing`() -> String { PhoneWords.format("mergeWordsNothing", []) }
     public static func `mergeWordsPermits`() -> String { PhoneWords.format("mergeWordsPermits", []) }
     public static func `mergeWordsPermitsBansSome`() -> String { PhoneWords.format("mergeWordsPermitsBansSome", []) }
+    public static func `mergeWordsPermitsElsewhere`() -> String { PhoneWords.format("mergeWordsPermitsElsewhere", []) }
     public static func `mergedAt`(`at`: String) -> String { PhoneWords.format("mergedAt", [`at`]) }
     public static func `mergedChangeNewerOn`(`change`: String, `place`: String) -> String { PhoneWords.format("mergedChangeNewerOn", [`change`, `place`]) }
     public static func `mergedChangeOn`(`change`: String, `place`: String) -> String { PhoneWords.format("mergedChangeOn", [`change`, `place`]) }
@@ -16660,6 +16662,7 @@ extension PhoneWords {
         "mergeSetByFirstMate": [],
         "mergeSetInProject": [],
         "mergeStartHoldChanged": ["id"],
+        "mergeStartHoldElsewhere": ["id"],
         "mergeStartHoldRisk": ["id"],
         "mergeStartHoldUnpermitted": ["id"],
         "mergeStartHoldUnread": ["id"],
@@ -16673,6 +16676,7 @@ extension PhoneWords {
         "mergeWordsNothing": [],
         "mergeWordsPermits": [],
         "mergeWordsPermitsBansSome": [],
+        "mergeWordsPermitsElsewhere": [],
         "mergedAt": ["at"],
         "mergedChangeNewerOn": ["change", "place"],
         "mergedChangeOn": ["change", "place"],

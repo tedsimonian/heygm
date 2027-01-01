@@ -4722,6 +4722,7 @@
     <string name="mergeSetByFirstMate">Do GM của bạn đặt cho tác vụ này.</string>
     <string name="mergeSetInProject">Được đặt trong cài đặt của dự án này.</string>
     <string name="mergeStartHoldChanged">Chỉ dẫn %1$s của bạn đã thay đổi hoặc bị rút lại sau khi tác vụ này bắt đầu, nên lần hợp nhất này hỏi bạn.</string>
+    <string name="mergeStartHoldElsewhere">Chỉ dẫn %1$s của bạn chỉ cho phép hợp nhất thay đổi mà không cần bạn vào một nhánh khác nhánh chính. Ứng dụng để bạn quyết định mọi lần hợp nhất theo chỉ dẫn này.</string>
     <string name="mergeStartHoldRisk">Mức đánh giá rủi ro của thay đổi này không đáp ứng quy tắc rủi ro trong chỉ dẫn %1$s của bạn, nên lần hợp nhất này hỏi bạn.</string>
     <string name="mergeStartHoldUnpermitted">Chỉ dẫn %1$s của bạn không nói rằng thay đổi được hợp nhất mà không cần bạn, nên lần hợp nhất này hỏi bạn.</string>
     <string name="mergeStartHoldUnread">Mô hình quyết định chưa đọc rõ chỉ dẫn %1$s của bạn nói gì về việc hợp nhất, nên lần hợp nhất này hỏi bạn.</string>
@@ -4730,11 +4731,12 @@
     <string name="mergeUnsureAsks">HeyGM không xác định được bạn đã cho phép lần hợp nhất này hay chưa, nên hỏi bạn.</string>
     <string name="mergeWaitsForReview">Lần gộp này đang chờ bạn trả lời lượt rà soát:</string>
     <string name="mergeWordsAsks">Chỉ dẫn để bạn quyết định việc hợp nhất.</string>
-    <string name="mergeWordsBansAll">Chỉ dẫn cấm ứng dụng thực hiện mọi lần hợp nhất.</string>
+    <string name="mergeWordsBansAll">Chỉ dẫn cấm ứng dụng thực hiện mọi lần hợp nhất vào nhánh chính.</string>
     <string name="mergeWordsBansSome">Chỉ dẫn cấm ứng dụng thực hiện một số lần hợp nhất.</string>
     <string name="mergeWordsNothing">Chỉ dẫn không nói ai là người hợp nhất.</string>
     <string name="mergeWordsPermits">Chỉ dẫn cho phép hợp nhất một số thay đổi mà không hỏi bạn.</string>
     <string name="mergeWordsPermitsBansSome">Chỉ dẫn cho phép hợp nhất một số thay đổi mà không hỏi bạn và cấm những thay đổi khác.</string>
+    <string name="mergeWordsPermitsElsewhere">Chỉ dẫn chỉ cho phép hợp nhất thay đổi mà không hỏi bạn vào một nhánh khác nhánh chính.</string>
     <string name="mergedAt">Đã gộp lúc %1$s</string>
     <string name="mergedChangeNewerOn">Đã gộp %1$s trên %2$s, kèm một lần đẩy lên sau phiên bản đã phê duyệt</string>
     <string name="mergedChangeOn">Đã gộp %1$s trên %2$s</string>

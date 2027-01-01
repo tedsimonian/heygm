@@ -4994,6 +4994,7 @@
     <string name="mergeSetByFirstMate">Lo configuró tu GM para esta tarea.</string>
     <string name="mergeSetInProject">Se configura en los ajustes de este proyecto.</string>
     <string name="mergeStartHoldChanged">Tu directriz %1$s cambió o se retiró después de empezar esta tarea, así que esta fusión te pregunta.</string>
+    <string name="mergeStartHoldElsewhere">Tu directriz %1$s permite fusionar cambios sin ti solo en una rama que no sea la principal. La app te deja a ti cada fusión bajo esa directriz.</string>
     <string name="mergeStartHoldRisk">Las calificaciones de riesgo de este cambio no cumplen la regla de riesgo de tu directriz %1$s, así que esta fusión te pregunta.</string>
     <string name="mergeStartHoldUnpermitted">Tu directriz %1$s no dice que los cambios puedan fusionarse sin ti, así que esta fusión te pregunta.</string>
     <string name="mergeStartHoldUnread">El modelo de decisión no tiene una lectura clara de lo que tu directriz %1$s dice sobre las fusiones, así que esta fusión te pregunta.</string>
@@ -5002,11 +5003,12 @@
     <string name="mergeUnsureAsks">HeyGM no pudo saber si permitiste esta fusión, así que te pregunta.</string>
     <string name="mergeWaitsForReview">Esta fusión espera a que respondas a la revisión:</string>
     <string name="mergeWordsAsks">Una directriz te reserva las fusiones.</string>
-    <string name="mergeWordsBansAll">Una directriz prohíbe a la app todas las fusiones.</string>
+    <string name="mergeWordsBansAll">Una directriz prohíbe a la app todas las fusiones en la rama principal.</string>
     <string name="mergeWordsBansSome">Una directriz prohíbe a la app algunas fusiones.</string>
     <string name="mergeWordsNothing">Una directriz no dice quién fusiona.</string>
     <string name="mergeWordsPermits">Una directriz permite fusionar algunos cambios sin preguntarte.</string>
     <string name="mergeWordsPermitsBansSome">Una directriz permite fusionar algunos cambios sin preguntarte y prohíbe otros.</string>
+    <string name="mergeWordsPermitsElsewhere">Una directriz permite fusionar cambios sin preguntarte solo en una rama que no sea la principal.</string>
     <string name="mergedAt">Se fusionó a las %1$s</string>
     <string name="mergedChangeNewerOn">Se fusionó %1$s en %2$s, con un envío posterior a la versión aprobada</string>
     <string name="mergedChangeOn">Se fusionó %1$s en %2$s</string>

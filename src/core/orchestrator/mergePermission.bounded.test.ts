@@ -5,7 +5,8 @@
  *
  * 1. A direction merges a change only when its own words were read as letting
  *    changes merge. Words not read, unclear, or about something else permit
- *    nothing, whatever the merge question answers.
+ *    nothing, whatever the merge question answers. Nor do words that let
+ *    changes merge only into a branch beside the main line, such as staging.
  * 2. A ban that applies leaves the merge to the person, whatever would merge
  *    it: another direction, the project's setting, or one set at the task's
  *    start. A ban on every merge always applies. A ban on some merges applies
@@ -45,6 +46,7 @@ type Setting = (typeof SETTINGS)[number];
 const WORDS = [
   "permits",
   "permits-bans-some",
+  "permits-elsewhere",
   "asks",
   "bans-some",
   "bans-all",
@@ -250,10 +252,10 @@ it("merges only under words read as permitting it, and never against a ban that 
         }
     }
   expect(wrong.slice(0, 5)).toEqual([]);
-  expect(cases).toBe(9 * 9 * 8 * 3);
-  // Worked out by hand from the rules: 28 asking first, 77 where the project
-  // merges by itself and 14 set at start, so rules that lost a right merge fail here.
-  expect(merged).toBe(28 + 77 + 14);
+  expect(cases).toBe(10 * 10 * 8 * 3);
+  // Worked out by hand from the rules: 32 asking first, 96 where the project
+  // merges by itself and 16 set at start, so rules that lost a right merge fail here.
+  expect(merged).toBe(32 + 96 + 16);
 });
 
 /**
@@ -315,7 +317,7 @@ it("lets no setting merge past a ban read after the answer, for every reading, a
           cases++;
         }
   expect(wrong.slice(0, 5)).toEqual([]);
-  expect(cases).toBe(2 * 3 * 9 * 2);
+  expect(cases).toBe(2 * 3 * 10 * 2);
 });
 
 /**

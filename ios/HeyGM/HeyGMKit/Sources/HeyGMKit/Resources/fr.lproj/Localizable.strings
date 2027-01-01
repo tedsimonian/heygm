@@ -4311,6 +4311,7 @@
 "mergeSetByFirstMate" = "Défini par votre GM pour cette tâche.";
 "mergeSetInProject" = "Défini dans les réglages de ce projet.";
 "mergeStartHoldChanged" = "Votre directive %1$@ a été modifiée ou retirée après le démarrage de cette tâche : cette fusion vous est donc demandée.";
+"mergeStartHoldElsewhere" = "Votre directive %1$@ laisse fusionner des modifications sans vous uniquement dans une branche autre que la branche principale. L’app vous laisse chaque fusion relevant de cette directive.";
 "mergeStartHoldRisk" = "Les notes de risque de ce changement ne respectent pas la règle de risque de votre directive %1$@ : cette fusion vous est donc demandée.";
 "mergeStartHoldUnpermitted" = "Votre directive %1$@ ne dit pas que des modifications peuvent être fusionnées sans vous : cette fusion vous est donc demandée.";
 "mergeStartHoldUnread" = "Le modèle de décision n’a pas de lecture claire de ce que votre directive %1$@ dit des fusions : cette fusion vous est donc demandée.";
@@ -4319,11 +4320,12 @@
 "mergeUnsureAsks" = "HeyGM n’a pas pu déterminer si vous avez autorisé cette fusion : elle vous est donc demandée.";
 "mergeWaitsForReview" = "Cette fusion attend que vous répondiez à la revue :";
 "mergeWordsAsks" = "Une directive vous réserve les fusions.";
-"mergeWordsBansAll" = "Une directive interdit à l’app toute fusion.";
+"mergeWordsBansAll" = "Une directive interdit à l’app toute fusion dans la branche principale.";
 "mergeWordsBansSome" = "Une directive interdit à l’app certaines fusions.";
 "mergeWordsNothing" = "Une directive ne dit pas qui fusionne.";
 "mergeWordsPermits" = "Une directive laisse fusionner certaines modifications sans vous demander.";
 "mergeWordsPermitsBansSome" = "Une directive laisse fusionner certaines modifications sans vous demander et en interdit d’autres.";
+"mergeWordsPermitsElsewhere" = "Une directive laisse fusionner des modifications sans vous demander uniquement dans une branche autre que la branche principale.";
 "mergedAt" = "Fusionnée à %1$@";
 "mergedChangeNewerOn" = "%1$@ fusionnée sur %2$@, avec un envoi fait après la version approuvée";
 "mergedChangeOn" = "%1$@ fusionnée sur %2$@";
