@@ -524,7 +524,7 @@ describe("the docs site declaration", () => {
       "release-notes/changes/other.json": { exclusions: [{ id: "other", reason: "Docs only." }] },
     });
     expect(() => f.cli("batch", "--base", "main")).toThrow(
-      `release-notes/changes/named.json: "named" names "settings", but this change does not edit ${PAGE}`,
+      `release-notes/changes/named.json: "named" names "setup/settings", but this change does not edit ${PAGE}`,
     );
     f.git("reset", "-q", "--hard", "main");
     f.commit("feat: names and edits the page", {
