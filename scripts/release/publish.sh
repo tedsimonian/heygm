@@ -18,13 +18,9 @@ if draft="$(gh release view "$tag" --json isDraft --jq .isDraft 2> /dev/null)"; 
   gh release delete "$tag" --yes
 fi
 
-# An early version never takes the place of the newest official one.
-kind=()
-if [[ "$VERSION" == *-* ]]; then kind=(--prerelease); fi
-
 shopt -s nullglob
 files=("$release"/files/*)
-gh release create "$tag" --draft "${kind[@]}" --target "$COMMIT" \
+gh release create "$tag" --draft --target "$COMMIT" \
   --title "HeyGM $VERSION" --notes-file "$release/body.md" "${files[@]}"
 gh release edit "$tag" --draft=false
 echo "HeyGM $VERSION is out."

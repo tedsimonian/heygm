@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "plain-version-numbers",
+      "kind": "improvement",
+      "title": "Version numbers are short and plain",
+      "body": "A version is now three numbers, such as 0.2.0, with nothing after them. Everything below 1.0 is a beta. The page of each version on GitHub starts with what is new.",
+      "area": "settings",
+      "noPicture": "Only the version number reads shorter.",
+      "noDocsSite": "The website shows no version number.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
