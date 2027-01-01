@@ -15,6 +15,7 @@ import {
   type PastedFile,
   type PathChange,
   readJourney,
+  stepStart,
 } from "@shared/game/path";
 import {
   askAgain,
@@ -26,6 +27,7 @@ import {
   type PlayersFile,
   playersFileSchema,
 } from "@shared/game/players";
+import type { GameRounds, RoundFix } from "@shared/game/rounds";
 import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
@@ -33,6 +35,7 @@ import { readPlainFile, replaceFile } from "./gameFiles";
 import { keepWholeGame } from "./gameHistory";
 import { gamePages } from "./gamePages";
 import type { KeepBuilding } from "./keepBuilding";
+import type { RoundsKept } from "./roundsKept";
 
 const GAME_FOLDER = "game";
 const JOURNEY_FILE = "journey.json";
@@ -75,6 +78,8 @@ export class GamePaths {
       ended?: (taskId: string) => PlayerNoteView["ended"];
       /** Whether the plan's parts follow each other, which stays with this computer. */
       keepBuilding?: Pick<KeepBuilding, "view" | "choose" | "saved">;
+      /** How each round of building went, which stays with this computer. */
+      rounds?: Pick<RoundsKept, "ready" | "ended" | "card" | "answer" | "rounds">;
     },
   ) {}
 
@@ -133,6 +138,11 @@ export class GamePaths {
       // Only the copy in the game goes; the person's own file stays where it is.
       if (gone)
         await fs.rm(join(await this.folder(repo, "art"), basename(gone.file)), { force: true });
+      if (change.step?.id === "build" && change.step.to !== "active")
+        // Numbers nobody could count never hold the step.
+        await this.deps.rounds
+          ?.ended(repoId, before.round, stepStart("build", before))
+          .catch((error) => console.warn(`[game] could not count a round of ${repo.path}`, error));
       // A change of the game starts with nothing played, and its helper needs what is there now.
       const changing = change.played?.how === null;
       const keep = change.step !== undefined || change.leave === true || changing;
@@ -164,6 +174,37 @@ export class GamePaths {
       );
       return this.view(repo, journey);
     });
+  }
+
+  /**
+   * The person's answer to the card about their last round; `start` begins
+   * the work on the check they said yes to. It holds the game's turn, so two
+   * presses never start the same work twice.
+   */
+  answerRound(
+    repoId: string,
+    round: number,
+    start?: (fix: RoundFix) => Promise<{ taskId: string }>,
+  ): Promise<GameView> {
+    return this.inTurn(repoId, async (repo) => {
+      const journey = this.journeyOf(await this.read(repo));
+      // Its helper works in a copy made from the last save.
+      if (start) await this.keep(repo);
+      await this.deps.rounds?.answer(repoId, round, start);
+      return this.view(repo, journey);
+    });
+  }
+
+  /** How every round of every game went, for Usage. A game with no round yet is left out. */
+  async rounds(): Promise<GameRounds[]> {
+    const games = await Promise.all(
+      (await this.list()).map(async ({ repoId, name }) => ({
+        repoId,
+        name,
+        rounds: (await this.deps.rounds?.rounds(repoId)) ?? [],
+      })),
+    );
+    return games.filter(({ rounds }) => rounds.length > 0);
   }
 
   /** The notes as their file holds them, for what gathers more. */
@@ -394,6 +435,8 @@ export class GamePaths {
     const changed = await git(repo.path, ["status", "--porcelain", "--", GAME_FOLDER]).catch(
       () => "?",
     );
+    await this.deps.rounds?.ready;
+    const roundDone = this.deps.rounds?.card(repo.id);
     return {
       repoId: repo.id,
       folder,
@@ -406,6 +449,7 @@ export class GamePaths {
       ),
       ...(await this.playable(repo)),
       ...(this.deps.keepBuilding ? { keepBuilding: this.deps.keepBuilding.view(repo.id) } : {}),
+      ...(roundDone ? { roundDone } : {}),
     };
   }
 

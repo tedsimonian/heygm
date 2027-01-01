@@ -14,7 +14,7 @@ import { type GameTurns, middleModel } from "./gameTurns";
 import { PlayerMail } from "./playerMail";
 import { readNoteArg } from "./playerMailCard";
 import { PlayerMailStore } from "./playerMailStore";
-import { gatheredNoteTask, playerNoteTask } from "./smallChange";
+import { gatheredNoteTask, playerNoteTask, roundCheckTask } from "./smallChange";
 import { steamReviewsSince } from "./steamReviews";
 
 /** A full batch of messages from a slow model still ends. */
@@ -34,6 +34,25 @@ export function fixPlayerNote(
     });
     return { taskId };
   });
+}
+
+/** The person's answer to the card about their last round: a check for its one thing to fix, or none. */
+export function answerRound(
+  { gamePaths, supervisor }: { gamePaths: GamePaths; supervisor: Pick<CrewSupervisor, "intake"> },
+  repoId: string,
+  round: number,
+  addCheck: boolean,
+): Promise<GameView> {
+  return gamePaths.answerRound(
+    repoId,
+    round,
+    addCheck
+      ? async (fix) => {
+          const { taskId } = await supervisor.intake.commission({ ...roundCheckTask(fix), repoId });
+          return { taskId };
+        }
+      : undefined,
+  );
 }
 
 /** Home wiring for a game's player messages (docs/game-path.md, "Player messages"). */

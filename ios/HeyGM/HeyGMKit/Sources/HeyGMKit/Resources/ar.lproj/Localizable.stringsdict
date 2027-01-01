@@ -2715,6 +2715,30 @@
       <string>%1$ld لاعب</string>
     </dict>
   </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في %1$ld جزء. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+      <key>one</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في جزء واحد (%1$ld). يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+      <key>two</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في جزأين (%1$ld). يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+      <key>few</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في %1$ld أجزاء. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+      <key>many</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في %1$ld جزءًا. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+      <key>other</key>
+      <string>وجد الحكم ما يخالف هذا السطر من رؤيتك في %1$ld جزء. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

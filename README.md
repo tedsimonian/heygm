@@ -18,6 +18,23 @@
 </p>
 
 <p align="center">
+  <b>English</b> ·
+  <a href="docs/readme/zh-Hans.md" lang="zh-Hans">简体中文</a> ·
+  <a href="docs/readme/zh-Hant.md" lang="zh-Hant">繁體中文</a> ·
+  <a href="docs/readme/ja.md" lang="ja">日本語</a> ·
+  <a href="docs/readme/ko.md" lang="ko">한국어</a> ·
+  <a href="docs/readme/es.md" lang="es">Español</a> ·
+  <a href="docs/readme/fr.md" lang="fr">Français</a> ·
+  <a href="docs/readme/de.md" lang="de">Deutsch</a> ·
+  <a href="docs/readme/pt-BR.md" lang="pt-BR">Português (Brasil)</a> ·
+  <a href="docs/readme/vi.md" lang="vi">Tiếng Việt</a> ·
+  <a href="docs/readme/ru.md" lang="ru">Русский</a> ·
+  <a href="docs/readme/pl.md" lang="pl">Polski</a> ·
+  <a href="docs/readme/cs.md" lang="cs">Čeština</a> ·
+  <a href="docs/readme/ar.md" lang="ar">العربية</a>
+</p>
+
+<p align="center">
   <a href="https://heygm.dev">Website</a> ·
   <a href="https://heygm.dev/start/what-it-is/">Docs</a> ·
   <a href="https://heygm.dev/learn/">Lessons</a> ·

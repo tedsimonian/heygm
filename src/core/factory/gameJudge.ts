@@ -234,12 +234,16 @@ export class GameJudge {
       ...(read?.editsVision ? { editsVision: true } : {}),
       ...(model ? { model } : {}),
     };
+    const broke = judged.lines.flatMap(({ line, verdict, shows }) =>
+      verdict === "breaks" ? [{ line, ...(shows ? { shows } : {}) }] : [],
+    );
     this.host.tasks.delivery.recordChangeEvidence(record.id, {
       gameJudgement: judged,
       gameVersions: withVersion(this.host.tasks.get(record.id)?.delivery?.gameVersions, {
         head,
         at: judged.at,
         judge: judgeOutcome(judged),
+        ...(broke.length > 0 ? { broke } : {}),
       }),
     });
     return judged;

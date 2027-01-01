@@ -29,6 +29,7 @@ import { isView } from "../devices/viewWords";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { SettingError } from "./settingRows";
 import { CostPerTask } from "./UsageCostPerTask";
+import { GameRoundsTable } from "./UsageGameRounds";
 import { UsageGlance } from "./UsageGlance";
 import { SpendLess, ToolsAndSkills, type ToolTask } from "./UsageTools";
 import { UsageWrapped } from "./UsageWrapped";
@@ -387,6 +388,7 @@ function UsageBody({
             onAllTasks={() => showTools(null)}
             headingRef={tools}
           />
+          <GameRoundsTable />
           {(summary.query.scope === "all" || summary.query.scope === "task") && (
             <CostPerTask
               period={summary.query.period}

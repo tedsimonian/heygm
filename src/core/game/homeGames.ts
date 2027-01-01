@@ -6,6 +6,7 @@ import type { HostCapabilities } from "../host";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { AppPaths } from "../paths";
 import type { HomeQuestionOptions } from "../session/homeQuestionTurns";
+import { CostLimitStore } from "../storage/costLimitStore";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { FreshChoices } from "./freshChoices";
@@ -16,6 +17,7 @@ import { GamePlay } from "./gamePlay";
 import { type GameTurns, startGameTurns } from "./gameTurns";
 import { homeGameNotebook } from "./homeGameNotebook";
 import { KeepBuilding } from "./keepBuilding";
+import { RoundsKept } from "./roundsKept";
 
 /**
  * What this home keeps and does for its games: their paths and notebooks, playing them, their
@@ -44,7 +46,7 @@ export function startHomeGames({
   note: (line: ReturnType<typeof saidLine>) => void;
   /** Whether the person lets a judge read each version. */
   judges: JudgeAsker["on"];
-  paths: Pick<AppPaths, "gameMemoryFile" | "keepBuildingFile">;
+  paths: Pick<AppPaths, "gameMemoryFile" | "keepBuildingFile" | "gameRoundsFile">;
 } & Pick<Parameters<typeof homeGameNotebook>[0], "db" | "tell" | "now">) {
   const gamePlay = new GamePlay({
     // A copy someone is still writing in is not ready to play.
@@ -85,8 +87,15 @@ export function startHomeGames({
     changed: (repoId) => emit("inf:game:building-changed", repoId),
   });
   tasks.landsByItself = (record) => keepBuilding.lands(record);
+  const costs = new CostLimitStore(notebook.db);
   const gamePaths = new GamePaths({
     keepBuilding,
+    rounds: new RoundsKept({
+      file: paths.gameRoundsFile,
+      tasks: () => tasks.list(),
+      spend: (taskId) => costs.familySpend(taskId),
+      now: notebook.now,
+    }),
     repos,
     playable: async (repo) => (await gamePlay.find(repo)) !== null,
     written: (id) => gameNotebook.look([id]),

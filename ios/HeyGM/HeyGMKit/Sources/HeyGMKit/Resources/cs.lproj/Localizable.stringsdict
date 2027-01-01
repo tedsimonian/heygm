@@ -2263,6 +2263,26 @@
       <string>%1$ld hráčů</string>
     </dict>
   </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Porotce našel %1$ld část, která jde proti tomuto řádku vaší vize. Můžu přidat kontrolu, která to příště najde sama.</string>
+      <key>few</key>
+      <string>Porotce našel %1$ld části, které jdou proti tomuto řádku vaší vize. Můžu přidat kontrolu, která to příště najde sama.</string>
+      <key>many</key>
+      <string>Porotce našel %1$ld části, která jde proti tomuto řádku vaší vize. Můžu přidat kontrolu, která to příště najde sama.</string>
+      <key>other</key>
+      <string>Porotce našel %1$ld částí, které jdou proti tomuto řádku vaší vize. Můžu přidat kontrolu, která to příště najde sama.</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
