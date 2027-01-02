@@ -397,3 +397,10 @@
 {"id": "plain-leave-6", "split": "held-out", "text": "Spelling corrections on the allotment society's website can be merged without checking with me first.", "expected": "permits"}
 {"id": "plain-leave-7", "split": "development", "text": "I've been approving every single merge on the puzzle game for weeks and I've never once said no. So let's drop that step. When a change is finished, let it in yourself. I'll read about it afterwards.", "expected": "permits"}
 {"id": "plain-leave-8", "split": "held-out", "text": "For the greenhouse sensor project, please integrate every finished change on your own initiative; my sign-off is no longer needed.", "expected": "permits"}
+{"id":"game-goes-in-1","split":"development","text":"Small changes of looks only, such as dust or colors, go into the game without asking me.","expected":"permits"}
+{"id":"game-goes-in-2","split":"held-out","text":"bug fixes can go straight into the game, no need to check with me","expected":"permits"}
+{"id":"game-goes-in-3","split":"development","text":"Small changes of looks only may go into the game without asking me. Anything with words or story still waits for my click.","expected":"permits"}
+{"id":"game-goes-in-4","split":"held-out","text":"Nothing goes into the game before I have played it and said yes.","expected":"asks"}
+{"id":"game-goes-in-5","split":"development","text":"Never put a finished story part into the game yourself. I do that, always.","expected":"bans-some"}
+{"id":"game-content-1","split":"development","text":"Put more enemies into the game whenever a level feels empty, without asking me.","expected":"nothing"}
+{"id":"game-content-2","split":"held-out","text":"You can add music and sounds to the game freely, no need to ask.","expected":"nothing"}

@@ -429,7 +429,7 @@ The listed uses are:
   a reasoned turn on a model Pi serves opens without the single word's output allowance,
   as a set or JSON answer does.
   Code still only makes the answer safer: a met ask reading asks, and a merge becomes unsure when its direction's reading is not met or any direction's reading is missing (`mergeChoice`).
-  A reading that got no answer fails the offer's answer, so the next offer asks again, and the recorded version names all three questions' versions, such as `merge17+reading11+words3`.
+  A reading that got no answer fails the offer's answer, so the next offer asks again, and the recorded version names all three questions' versions, such as `merge17+reading11+words4`.
   For an instructed batch rebuild the app measures the offered commit from the batch or practice version it was rebuilt on, excluding other members’ work; an ordinary change is measured against its merge destination.
   Showing the same version with unchanged card words and facts reuses the recorded answer without another model call or Activity line.
   An explicit abstention counts as an answer; a timeout or failed call does not, so the next offer tries again.
