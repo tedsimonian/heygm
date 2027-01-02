@@ -182,7 +182,11 @@ It holds the needed part and not the whole story, since a model given a whole lo
 With a scene, it adds what can be true as that scene starts, followed over every path of choices (`src/shared/story/path.ts`), and marks each secret the player does not know yet.
 
 Each read by a task is recorded with the page's version.
-When a page is approved again, the Story screen names the tasks made with the older version.
+When a page is approved again,
+the Story screen names the tasks made with the older version,
+and each of them still at work is told to read it again (`story-changed`,
+`tellReaders` in `src/core/story/storyService.ts`).
+A page taken out of the story is told to nobody.
 
 A suggestion changes a page or adds one.
 A new page of a name that already waits for the person is refused, so there is no second one; a private note is never spoken of.

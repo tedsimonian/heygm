@@ -775,30 +775,30 @@ async function buildServices(
       recordUsage,
       broadcastEvent,
     });
-  const story = startHomeStory({
+  const gameHome = {
     db,
-    paths,
-    settings,
     repos,
     tasks,
+    emit,
+    now: ticker.now,
+    tell: (taskId: string, facts: TypedWake["facts"]) =>
+      supervisor.steer.programEvent(taskId, { facts }),
+  };
+  const story = startHomeStory({
+    ...gameHome,
+    paths,
+    settings,
     vault,
     baseRuntime: auth.modelRuntime,
     models: questionModels,
     nameOf: (model) => slots.labelOf(model) ?? model.id,
     selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
     recordUsage,
-    emit,
-    now: ticker.now,
   });
   const games = startHomeGames({
+    ...gameHome,
     host,
     paths,
-    db,
-    tasks,
-    repos,
-    emit,
-    now: ticker.now,
-    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
     judges: () => playtests.judges(),
     studio: () => supervisor,
     note: (line) => broadcastEvent({ type: "gm_note", ...line }),

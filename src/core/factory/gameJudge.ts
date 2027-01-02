@@ -12,6 +12,7 @@ import { fencedAnswer } from "@shared/outsideData";
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import { appTool } from "../axi/appToolWords";
+import { settledGame, VISION_PAGE } from "../game/settledGame";
 import type { TypedWake } from "../orchestrator/wakes";
 import { type HomeQuestionOptions, homeQuestionTurns } from "../session/homeQuestionTurns";
 import type { QuestionTurns, QuestionUsage } from "../session/questionTurns";
@@ -22,8 +23,6 @@ import type { GameCheckAsk, GameCheckStep } from "./gameChecks";
 import { gameCheckWords } from "./gameCheckWords";
 import { VersionRuns } from "./versionRuns";
 
-/** The person's own words about how their game must play (docs/game-path.md, "The first version"). */
-const VISION_PAGE = "game/vision.md";
 /** A slow model still ends, and a card never waits longer than this for a second opinion. */
 const JUDGE_TIMEOUT_MS = 2 * 60_000;
 
@@ -155,12 +154,16 @@ export class GameJudge {
     if (!asker || !(await asker.on())) return {};
     const vision = await this.vision(record, base);
     if (vision.length === 0) return {};
+    // What the Roadmap asked them to name as always true, which the vision page need not repeat.
+    const { promises } = await settledGame(this.host.projectDir(record));
+    const lines = [...new Set([...promises.map((line) => cutText(line, MOST.line)), ...vision])];
     let judged: GameJudgement | undefined;
     try {
       judged = await this.runs.result(
         taskId,
         head,
-        (signal) => this.judge({ record, head, base, vision, asker, signal }),
+        (signal) =>
+          this.judge({ record, head, base, vision: lines.slice(0, MOST.lines), asker, signal }),
         { whole: plain },
       );
     } catch {
@@ -404,5 +407,5 @@ export function judgementWords(judged: GameJudgement): string {
   // i18n-exempt: served to the helper as a tool answer
   const lines = [...said("breaks", "Breaks"), ...said("cannot-tell", "Cannot tell")];
   // i18n-exempt: served to the helper as a tool answer
-  return `The judge, another AI, read this version against ${VISION_PAGE}. ${lines.length > 0 ? lines.join(" ") : "It found nothing against it."}`;
+  return `The judge, another AI, read this version against ${VISION_PAGE} and what the user said must always stay true. ${lines.length > 0 ? lines.join(" ") : "It found nothing against it."}`;
 }

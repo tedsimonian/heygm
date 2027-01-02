@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { GameCheck } from "@shared/factory/gameCheck";
+import { type GameStart, newJourney } from "@shared/game/path";
 import { fencedSpans } from "@shared/outsideData";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -131,6 +132,23 @@ describe("the judge", () => {
       model: { id: "judge" },
     });
     expect(at.record.delivery.gameVersions).toMatchObject([{ head, judge: "holds" }]);
+  });
+
+  it("also reads what the person said must always stay true", async () => {
+    const at = game([answer(BREAK)]);
+    const journey = {
+      ...newJourney({ name: "Moth" } as GameStart, "2027-01-02"),
+      answers: { promises: "Nobody ever dies.\nThe night is quiet" },
+    };
+    const head = at.offer({
+      "fall.js": "die();\n",
+      "game/journey.json": JSON.stringify(journey),
+    });
+    expect(await at.judge().step(TASK, head, at.base)).toMatchObject({
+      missing: expect.stringContaining('"Nobody ever dies."'),
+    });
+    // A line on both pages is asked once.
+    expect(at.asked[0]?.text.match(/^\d+\. The night is quiet/gm)).toHaveLength(1);
   });
 
   it("sends a break back once, then goes on with what still stands", async () => {

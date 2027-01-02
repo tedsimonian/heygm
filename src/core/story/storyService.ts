@@ -32,6 +32,7 @@ import {
 import type { TaskStatus } from "@shared/tasks";
 import { StoryMoved, type StoryStore } from "./storyStore";
 import type { StoryToolInput } from "./storyTool";
+import type { StoryChangedFacts } from "./storyWakes";
 import type { StoryWriter } from "./storyWriter";
 
 /**
@@ -56,6 +57,9 @@ export class StoryService {
       /** The ids of a project's tasks made at this moment or later. */
       madeSince: (projectId: string, at: number) => string[];
       changed: () => void;
+      /** Whether a task is started and still open. */
+      atWork: (taskId: string) => boolean;
+      tell: (taskId: string, facts: StoryChangedFacts) => void;
       now: () => number;
     },
   ) {}
@@ -134,10 +138,25 @@ export class StoryService {
 
   /** The person's click, and only that: the draft they were shown becomes what helpers read. */
   approve(pageId: string, revision: number): StorySaved {
-    return this.save(() => {
+    const saved = this.save(() => {
       this.options.store.approve(pageId, revision, this.options.now());
       return { id: pageId, revision };
     });
+    const projectId = this.options.store.page(pageId)?.projectId;
+    if (saved.saved && projectId) this.tellReaders(projectId, [pageId]);
+    return saved;
+  }
+
+  /** Tells each helper at work that read an older version of these pages, once for all of them. */
+  private tellReaders(projectId: string, pageIds: readonly string[]): void {
+    const { store, atWork, tell } = this.options;
+    const old = new Map<string, string[]>();
+    for (const { pageId, taskId, version } of store.uses(projectId)) {
+      const now = pageIds.includes(pageId) ? store.page(pageId)?.approved : undefined;
+      if (!now || now.version <= version || !atWork(taskId)) continue;
+      old.set(taskId, [...(old.get(taskId) ?? []), now.content.title]);
+    }
+    for (const [taskId, pages] of old) tell(taskId, { kind: "story-changed", pages });
   }
 
   /** The person wants these pages in the game: all of them are approved as they were shown, or none is. */
@@ -155,6 +174,11 @@ export class StoryService {
       });
       return { id: projectId, revision: 0 };
     });
+    if (saved)
+      this.tellReaders(
+        projectId,
+        pages.map(({ id }) => id),
+      );
     return { saved };
   }
 

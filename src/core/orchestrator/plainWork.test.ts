@@ -6,10 +6,11 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { mergeEffectOf } from "@shared/cards";
 import type { ChangePresentation, StagedChangePresentation } from "@shared/changePresentation";
+import { type GameStart, newJourney } from "@shared/game/path";
 import { splitSettleFacts } from "@shared/settleFacts";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -40,7 +41,13 @@ fakeStudioTimersEachTest();
 
 const WORDS = "The jump is too low. Make it higher.";
 
-async function started(stop?: string, commands = true, storyPages?: number, notebook?: string[]) {
+async function started(
+  stop?: string,
+  commands = true,
+  storyPages?: number,
+  notebook?: string[],
+  files: Record<string, string> = {},
+) {
   const helper = fakeHelper();
   const stories: StagedChangePresentation[] = [];
   let repoId = "";
@@ -115,6 +122,10 @@ async function started(stop?: string, commands = true, storyPages?: number, note
     },
   });
   const project = gitRepo("jumper");
+  for (const [name, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(project.dir, name)), { recursive: true });
+    writeFileSync(join(project.dir, name), text);
+  }
   const { repo } = await h.repos.setup({ kind: "adopt", path: project.dir, name: "jumper" });
   repoId = repo.id;
   h.repos.configure(repo.id, { delivery: "local-only", rigor: "standard" });
@@ -156,6 +167,22 @@ describe("a plain job", () => {
       expect(h.sessionSpecs[0]?.shellCommands ?? []).toEqual([]);
     },
   );
+
+  it("hears what the person settled about the game, whichever runbooks are on", async () => {
+    const journey = {
+      ...newJourney({ name: "Jumper" } as GameStart, "2027-01-02"),
+      answers: { promises: "Nobody ever dies.", style: "pixel" },
+    };
+    const { helper } = await started(undefined, true, undefined, [], {
+      "game/vision.md": "- The night is quiet\n",
+      "game/journey.json": JSON.stringify(journey),
+    });
+    const brief = helper.promptCalls[0] ?? "";
+    expect(brief).toContain(WORDS);
+    expect(brief).toContain("game/vision.md");
+    expect(brief).toContain("- Nobody ever dies.");
+    expect(brief).toContain("The look they picked: pixel art.");
+  });
 
   it("holds its game's notebook once that has a page, and hears of it only then", async () => {
     const paged = await started(undefined, true, undefined, ["combat"]);

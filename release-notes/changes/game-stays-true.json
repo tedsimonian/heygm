@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "game-stays-true",
+      "kind": "fix",
+      "area": "other",
+      "title": "Helpers keep to what you said must stay true",
+      "body": "Every helper that changes your game now gets the lines you wrote under \"What must always stay true in your game?\" and the look you picked, small changes included, and the judge checks each version against those lines too. When you approve new words for a story page, a helper that is working from the old ones is told.",
+      "noPicture": "Nothing on the screen looks different; the helpers and the judge are told more.",
+      "noDocsSite": "The pages already say that helpers follow what you decided.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -178,6 +178,18 @@ const answered = (label: string, value: string | undefined) =>
 const list = (values: readonly string[] | undefined, none: string) =>
   values === undefined ? undefined : values.length ? values.join(", ") : none;
 
+/** The look the person picked, as a helper's brief says it; undefined while they picked none. */
+export function lookWords({
+  answers: a,
+  own,
+}: Pick<Journey, "answers" | "own">): string | undefined {
+  const parts = [
+    both(a.style && STYLE[a.style], own.style),
+    both(a.palette && PALETTE[a.palette], own.palette),
+  ].filter((part) => part !== undefined);
+  return parts.length ? parts.join("; ") : undefined;
+}
+
 export function gamePages(journey: Journey): Record<string, string> {
   const { answers: a, own, steps } = journey;
   const pages: Record<string, string> = {};

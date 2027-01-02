@@ -882,8 +882,8 @@ is served none of that:
 a plain model got the same result for fewer tokens (`scripts/bench/race/README.md`).
 Its instructions are four lines,
 where to work and what needs the person's yes (`plainJobPrompt`),
-and its brief is the person's words,
-with one line naming `game/vision.md` where the game has it (`plainJobBrief`).
+and its brief is the person's words (`plainJobBrief`),
+with what the person settled about the game after them (`docs/game-path.md`, "What every helper is told").
 A direction the person set still rides its brief, because it is their rule.
 In a game with approved story pages it also holds the `story` tool,
 and in one whose notebook has a page the `game_notebook` tool,

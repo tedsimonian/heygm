@@ -8,6 +8,7 @@ import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { StoryService } from "./storyService";
 import { StoryStore } from "./storyStore";
+import type { StoryChangedFacts } from "./storyWakes";
 import { StoryWriter } from "./storyWriter";
 
 /** The home's stories (docs/story.md), their writing model on the same pool as every bounded question. */
@@ -21,6 +22,7 @@ export function startHomeStory(
     nameOf: (model: StoryModelRef) => string;
     recordUsage: ConstructorParameters<typeof StoryWriter>[0]["recordUsage"];
     emit: CoreEventSink;
+    tell: (taskId: string, facts: StoryChangedFacts) => void;
     now: () => number;
   },
 ): StoryService {
@@ -52,6 +54,11 @@ export function startHomeStory(
         .list()
         .flatMap((one) => (one.repoId === projectId && one.createdAt >= at ? one.id : [])),
     changed,
+    atWork: (taskId) => {
+      const task = tasks.get(taskId);
+      return task?.status === "active" && task.backlogSince == null;
+    },
+    tell: options.tell,
     now: options.now,
   });
 }

@@ -114,20 +114,9 @@ Keep temporary files in ${tempDir}. Never push, merge, publish, sign in, spend m
 Your last message is what the person reads. Keep it short, in plain words, in their language, with no headings.`;
 }
 
-/** The person's own words about how their game must play (docs/game-path.md, "The first version"). */
-const VISION_PAGE = "game/vision.md";
-// i18n-exempt: served to a helper model, not shown to a person
-const VISION_LINE = `What they want from this game is in ${VISION_PAGE}. Keep to it.`;
-
-/** What a plain job is asked: the person's words, the goal where it says more, and their game's vision page by name. */
-export function plainJobBrief(
-  intent: { userWords: string; goal: string },
-  projectFiles: readonly string[],
-): string {
+/** What a plain job is asked: the person's words, and the goal where it says more. */
+export function plainJobBrief(intent: { userWords: string; goal: string }): string {
   const words = intent.userWords.trim();
   const goal = intent.goal.trim();
-  const lines = [words];
-  if (goal && goal !== words) lines.push(goal);
-  if (projectFiles.includes(VISION_PAGE)) lines.push(VISION_LINE);
-  return lines.join("\n\n");
+  return goal && goal !== words ? `${words}\n\n${goal}` : words;
 }

@@ -22,6 +22,7 @@ it("tells an open Story screen when a task is thrown away, and lets the person a
     db,
     tasks,
     emit,
+    tell: vi.fn(),
     now: () => now,
     repos: { list: () => [{ id: projectId, name: "Lantern Keeper", kind: "project" }] },
     paths: { gmHomeDir: "" },
