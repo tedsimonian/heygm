@@ -115,6 +115,21 @@ Deixe que ele sugira uma ou responda com as suas palavras.
   </picture>
 </p>
 
+### Ele se lembra do seu jogo
+
+Peça um chefe novo a uma IA comum, e o estilo de arte pode mudar junto.
+Alguns recursos depois, é o jogo de outra pessoa.
+O HeyGM mantém um registro da sua visão, do seu estilo de arte, da sua história, dos seus personagens, dos seus itens e dos seus sistemas, e os caras trabalham a partir dele.
+Mude de ideia, e quem estiver naquela parte fica sabendo na hora.
+Cada decisão guarda o motivo, então ninguém traz de volta a ideia que você largou na semana passada.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/decisions-light.webp">
+    <img src="../../website/src/look/app/decisions-dark.webp" alt="Uma lista de decisões sobre o jogo de exemplo, cada uma com quem decidiu e por quê" width="820">
+  </picture>
+</p>
+
 ### Ele acha os bugs antes de você
 
 O HeyGM pega o controle e joga cada nova versão, e builds quebradas voltam direto para o cara que as fez.
@@ -126,18 +141,6 @@ Se é divertido, quem decide é você.
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/runs-light.webp">
     <img src="../../website/src/look/app/runs-dark.webp" alt="O HeyGM mostra uma imagem do jogo de exemplo e diz que ele funciona, com um botão para jogar agora" width="820">
-  </picture>
-</p>
-
-### Seu estúdio inteiro fica em sincronia
-
-Mude o nome do vilão ou corte uma chance de drop pela metade, e os caras que trabalham nisso ficam sabendo na hora.
-Cada decisão guarda o motivo, então ninguém traz de volta a ideia que você largou na semana passada.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/roadmap-light.webp">
-    <img src="../../website/src/look/app/roadmap-dark.webp" alt="O roteiro do jogo de exemplo: oito passos como cartuchos em uma placa de circuito, com ajudantes trabalhando na próxima parte" width="820">
   </picture>
 </p>
 

@@ -15,17 +15,23 @@ Geschichten in Spielen verrutschen. Ein Name wird plötzlich anders geschrieben,
 	pick={{ key: 'pick', options: ['Die Lampe nehmen', 'Dem Wald vertrauen'] }}
 />
 
-## Die ganze Geschichte auf einen Blick
+## Die ganze Geschichte auf einer Linie
 
 <Look
-	alt="Der Story-Bildschirm: vier Szenenkarten in zwei Kapiteln namens Lost und The way back. Zwei sind freigegeben, zwei warten auf dich."
+	alt="Die Story-Ansicht: eine grüne Linie vom ersten Kapitel bis zum Ende, darunter vier Szenen. Zwei sind im Spiel, eine wird gerade gebaut, und eine ist bereit dafür."
 	stops={[
-		{ screen: 'story', area: '9 23 42 54', name: 'Szenen', text: 'Dein Spiel, Szene für Szene, Kapitel für Kapitel. Verschieb eine Karte, oder öffne sie, um das Skript und die Verzweigungen zu schreiben.' },
-		{ screen: 'story', area: '9 24 42 24', name: 'Freigegeben', text: 'Das Studio baut nur nach Seiten, die du freigegeben hast. So schleicht sich keine Idee ins Spiel, über die du noch nachdenkst.' },
-		{ screen: 'story', area: '9 52 42 25', name: 'Wartet', text: 'Entwürfe sind dein Spielplatz. Änderst du eine freigegebene Seite, zeigt dir HeyGM, welche fertige Arbeit auf der alten beruhte.' },
-		{ screen: 'story', area: '8 7 40 8', name: 'Schreiben und Welt', text: '„Schreiben“ ist für die Worte. „Welt“ enthält deine Figuren, Orte, Gegenstände und Geheimnisse, mit je einer Seite.' },
+		{ screen: 'story', area: '3 31 95 69', name: 'Die Linie', text: 'Deine Kapitel, vom Anfang bis zum Ende. Die Linie ist so weit grün, wie jedes Kapitel zum nächsten führt.' },
+		{ screen: 'story', area: '4 50 30 26', name: 'Eine Szene', text: 'Wer darin vorkommt und wie weit sie ist: eine Idee, bereit für dein Spiel, im Bau oder in deinem Spiel.' },
+		{ screen: 'story', area: '81 9 17 8', name: 'In deinem Spiel', text: 'Ein Klick gibt eine Szene frei und schickt sie ans Studio. Ist sie gebaut, siehst du, wo Spieler ihr begegnen und ob im Spiel noch ältere Worte stehen.' },
+		{ screen: 'story', area: '12 9 28 8', name: 'Deine Ansichten', text: '<b>Plan</b> zeigt die ganze Geschichte, bei <b>Schreiben</b> geht es Szene für Szene, und mit <b>Lesen</b> liest du alles wie ein Buch.' },
 	]}
 />
+
+Das Studio baut nur nach Worten, die du freigegeben hast. So schleicht sich keine Idee ins Spiel, über die du noch nachdenkst.
+
+## Fang an, wo du willst
+
+Manche Geschichten beginnen mit einem Menschen. Andere mit einem Leuchtturm oder mit der allerletzten Szene. Fang mit dem an, was du hast, und HeyGM stellt eine kurze Frage nach der anderen, jede mit Beispielen zum Anklicken. Schon alles aufgeschrieben? Füg deinen Text ein, und HeyGM findet die Namen darin.
 
 ## Eine Welt, die sich an sich selbst erinnert
 
@@ -42,14 +48,16 @@ Lass dir auf jeder Seite etwas vorschlagen, und nutz es, ändere es oder ignorie
 <Pick
 	title="Was braucht deine Geschichte?"
 	answers={[
-		{ pick: 'Szenen', name: 'Szenen', text: 'Kapitel, Cutscenes, Entscheidungen und Verzweigungen.' },
-		{ pick: 'Dinge zum Finden', name: 'Dinge zum Finden', text: 'Notizen, Hinweise und Geheimnisse, die Spieler zusammensetzen.' },
+		{ pick: 'Kapitel', name: 'Kapitel', text: 'Szenen, Cutscenes, Entscheidungen und Verzweigungen, von der ersten Zeile bis zum Ende.' },
+		{ pick: 'Quests', name: 'Quests', text: 'Kurze Geschichten, denen Spieler in beliebiger Reihenfolge begegnen.' },
+		{ pick: 'Hintergrund zum Finden', name: 'Hintergrund zum Finden', text: 'Bücher, Briefe und Geheimnisse, die Spieler zusammensetzen.' },
 		{ pick: 'Dialogzeilen', name: 'Dialogzeilen', text: 'Dialoge, die sich danach richten, was der Spieler getan hat.' },
+		{ pick: 'Worte auf Gegenständen', name: 'Worte auf Gegenständen', text: 'Ein paar Worte auf einem Schwert, einer Karte oder einer Münze.' },
 		{ pick: 'Erfundene Leute', name: 'Erfundene Leute', text: 'Menschenmengen, Kundschaft und Dorfbewohner, erschaffen nach deinen Regeln.' },
 	]}
 />
 
-Ein Story-Spiel kann alles davon nutzen. Ein Platformer braucht vielleicht vier Szenen und einen Helden.
+Schalte nur ein, was dein Spiel braucht. Drück **Teile ändern**, wann immer sich das ändert, und ein Teil, den du ausschaltest, behält seine Worte. Ein Platformer braucht vielleicht zwei Kapitel und einen Helden. Ein Rätselspiel braucht vielleicht gar keine Geschichte.
 
 ## Nächste Schritte
 

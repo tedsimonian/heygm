@@ -94,6 +94,18 @@ HeyGM이 짧은 질문 몇 가지를 하고 답을 그려 줘서, 마음에 드�
   </picture>
 </p>
 
+### 내 게임을 기억해요
+
+그냥 AI에게 새 보스를 부탁하면 아트 스타일까지 바뀔 수 있어요. 기능 몇 개를 더하고 나면 남의 게임이 돼 있어요.
+HeyGM은 비전, 아트 스타일, 이야기, 인물, 물건, 시스템의 기록을 지키고, 장인들은 그걸 보고 일해요. 마음이 바뀌면 그 부분을 맡은 장인이 바로 알아요. 결정마다 이유가 남아서, 지난주에 버린 아이디어를 다시 들고 오는 일이 없어요.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/decisions-light.webp">
+    <img src="../../website/src/look/app/decisions-dark.webp" alt="예시 게임에 대한 결정 목록. 결정마다 누가 정했는지와 이유가 있어요" width="820">
+  </picture>
+</p>
+
 ### 버그를 먼저 찾아내요
 
 HeyGM이 컨트롤러를 잡고 새 버전마다 플레이하고, 망가진 빌드는 만든 장인에게 곧장 돌려보내요. 그다음 스튜디오 밖에 있는 AI인 심사위원이 비전과 비교하고, 더는 맞지 않는 줄을 짚어 줘요. 제대로 테스트하지 못한 게 있으면 알려 줘요. 재미있는지는 직접 판단하세요.
@@ -102,17 +114,6 @@ HeyGM이 컨트롤러를 잡고 새 버전마다 플레이하고, 망가진 빌�
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/runs-light.webp">
     <img src="../../website/src/look/app/runs-dark.webp" alt="HeyGM이 예시 게임의 화면을 보여 주며 게임이 돌아간다고 말하고, 지금 플레이할 버튼이 있어요" width="820">
-  </picture>
-</p>
-
-### 스튜디오 전체가 늘 같은 내용을 알아요
-
-악당 이름을 바꾸거나 드롭 확률을 반으로 줄이면, 그 일을 하던 장인들이 바로 알아요. 결정마다 이유가 남아서, 지난주에 버린 아이디어를 다시 들고 오는 일이 없어요.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/roadmap-light.webp">
-    <img src="../../website/src/look/app/roadmap-dark.webp" alt="예시 게임의 로드맵. 회로 기판 위에 여덟 단계가 카트리지로 놓여 있고, 도우미들이 다음 부분을 만들고 있어요" width="820">
   </picture>
 </p>
 

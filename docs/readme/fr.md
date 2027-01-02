@@ -117,6 +117,21 @@ Laissez-le en proposer une, ou répondez avec vos propres mots.
   </picture>
 </p>
 
+### Il se souvient de votre jeu
+
+Demandez un nouveau boss à une IA ordinaire, et le style graphique peut changer avec lui.
+Quelques ajouts plus tard, c’est le jeu de quelqu’un d’autre.
+HeyGM tient un registre de votre vision, de votre style graphique, de votre histoire, de vos personnages, de vos objets et de vos systèmes, et les gars travaillent à partir de lui.
+Changez d’avis, et ceux qui sont sur cette partie le savent tout de suite.
+Chaque décision garde sa raison, alors personne ne ramène l’idée que vous avez abandonnée la semaine dernière.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/decisions-light.webp">
+    <img src="../../website/src/look/app/decisions-dark.webp" alt="Une liste de décisions sur le jeu d’exemple, chacune avec son auteur et sa raison" width="820">
+  </picture>
+</p>
+
 ### Il trouve les bugs avant vous
 
 HeyGM prend la manette et joue à chaque nouvelle version, et les builds cassés retournent aussitôt chez le gars qui les a faits.
@@ -129,18 +144,6 @@ Est-ce que c’est amusant ?
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/runs-light.webp">
     <img src="../../website/src/look/app/runs-dark.webp" alt="HeyGM montre une image du jeu d’exemple et dit qu’il tourne, avec un bouton pour y jouer maintenant" width="820">
-  </picture>
-</p>
-
-### Tout votre studio reste au même niveau
-
-Renommez le méchant ou divisez un taux de drop par deux, et les gars qui y travaillent le savent tout de suite.
-Chaque décision garde sa raison, alors personne ne ramène l’idée que vous avez abandonnée la semaine dernière.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/roadmap-light.webp">
-    <img src="../../website/src/look/app/roadmap-dark.webp" alt="La feuille de route du jeu d’exemple : huit étapes en cartouches sur un circuit imprimé, avec des assistants qui travaillent sur la partie suivante" width="820">
   </picture>
 </p>
 

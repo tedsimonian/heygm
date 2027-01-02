@@ -15,17 +15,23 @@ Stories in games drift. A name changes spelling, a character knows a secret two 
 	pick={{ key: 'pick', options: ['Take the lamp', 'Trust the forest'] }}
 />
 
-## The whole story at a glance
+## The whole story on one line
 
 <Look
-	alt="The Story screen: four scene cards in two chapters named Lost and The way back. Two are marked Approved and two Waits for you."
+	alt="The Story screen: one green line from the first chapter to the end, with four scenes under it. Two are in the game, one is being built and one is ready for it."
 	stops={[
-		{ screen: 'story', area: '9 23 42 54', name: 'Scenes', text: 'Your game scene by scene, chapter by chapter. Move a card, or open it to write the script and the branches.' },
-		{ screen: 'story', area: '9 24 42 24', name: 'Approved', text: 'The studio only builds from pages you\'ve approved, so an idea you\'re still turning over never sneaks into the game.' },
-		{ screen: 'story', area: '9 52 42 25', name: 'Waiting', text: 'Drafts are yours to play with. If you change an approved page, HeyGM shows you which finished work was based on the old one.' },
-		{ screen: 'story', area: '8 7 40 8', name: 'Write and World', text: 'Write is for the words. World holds your characters, places, items and secrets, a page for each.' },
+		{ screen: 'story', area: '3 31 95 69', name: 'The line', text: 'Your chapters, from the beginning to the end. The line is green as far as each chapter leads on to the next.' },
+		{ screen: 'story', area: '4 50 30 26', name: 'A scene', text: 'Who is in it, and how far it is: an idea, ready for your game, being built or in your game.' },
+		{ screen: 'story', area: '81 9 17 8', name: 'In your game', text: 'One press approves a scene and sends it to the studio. Once it\'s built, you see where players meet it, and whether the game still has older words.' },
+		{ screen: 'story', area: '12 9 28 8', name: 'Your views', text: '<b>Plan</b> the whole story, <b>Write</b> one scene at a time, or <b>Read</b> it all like a book.' },
 	]}
 />
+
+The studio only builds from words you've approved, so an idea you're still turning over never sneaks into the game.
+
+## Start anywhere
+
+Some stories begin with a person. Others begin with a lighthouse, or with the very last scene. Start with what you have, and HeyGM asks one short question at a time, each with examples to press. Wrote it all down already? Paste your text, and HeyGM finds the names in it.
 
 ## A world that remembers itself
 
@@ -42,14 +48,16 @@ Ask for a suggestion on any page, then use it, change it or ignore it. Can't dec
 <Pick
 	title="What does your story need?"
 	answers={[
-		{ pick: 'Scenes', name: 'Scenes', text: 'Chapters, cutscenes, choices and branches.' },
-		{ pick: 'Things to find', name: 'Things to find', text: 'Notes, clues and secrets that players piece together.' },
+		{ pick: 'Chapters', name: 'Chapters', text: 'Scenes, cutscenes, choices and branches, from the first line to the end.' },
+		{ pick: 'Quests', name: 'Quests', text: 'Short stories that players meet in any order.' },
+		{ pick: 'Lore to find', name: 'Lore to find', text: 'Books, letters and secrets that players piece together.' },
 		{ pick: 'Lines', name: 'Lines', text: 'Dialogue that changes with what the player has done.' },
+		{ pick: 'Item words', name: 'Item words', text: 'A few words on a sword, a card or a coin.' },
 		{ pick: 'Made-up people', name: 'Made-up people', text: 'Crowds, customers and villagers, created from rules you set.' },
 	]}
 />
 
-A story game can use all of it. A platformer might need four scenes and a hero.
+Switch on only what your game needs. Press **Change parts** whenever that changes, and a part you switch off keeps its words. A platformer might need two chapters and a hero. A puzzle game may need no story at all.
 
 ## Next steps
 

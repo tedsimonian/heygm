@@ -1050,7 +1050,8 @@
         "!tests/intake-replay-set.test.ts",
         "!tests/intake-owed-items.test.ts",
         "!tests/file-sizes-tree.test.ts",
-        "!tests/helpers/networkFence.test.ts"
+        "!tests/helpers/networkFence.test.ts",
+        "!tests/website-in-step.integration.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

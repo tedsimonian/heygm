@@ -92,6 +92,17 @@ HeyGM は無料でオープンソースのデスクトップアプリです。�
   </picture>
 </p>
 
+### あなたのゲームを覚えています
+
+普通の AI に新しいボスを頼むと、アートスタイルまで変わってしまうことがあります。いくつか機能を足すころには、誰か別の人のゲーム。HeyGM は、ビジョン、アートスタイル、物語、キャラクター、アイテム、システムの記録を残し、担当はそれをもとに作ります。考えを変えれば、その部分の担当にすぐ伝わります。どの判断にも理由が残るので、先週ボツにしたアイデアを誰かが持ち帰ってくることはありません。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/decisions-light.webp">
+    <img src="../../website/src/look/app/decisions-dark.webp" alt="サンプルゲームについての判断の一覧。それぞれに、誰が決めたかと理由があります" width="820">
+  </picture>
+</p>
+
 ### あなたより先にバグを見つけます
 
 HeyGM がコントローラーを握って、新しいバージョンを毎回遊びます。壊れたビルドは、作った担当へそのまま差し戻し。次に、スタジオの外にいる AI のジャッジがあなたのビジョンと見比べ、合わなくなった行を示します。きちんとテストできなかったことがあれば、お知らせします。面白いかどうかを決めるのは、あなたです。
@@ -100,17 +111,6 @@ HeyGM がコントローラーを握って、新しいバージョンを毎回�
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/runs-light.webp">
     <img src="../../website/src/look/app/runs-dark.webp" alt="HeyGM がサンプルゲームの画面を見せて、ゲームが動いたことを伝えています。今すぐ遊ぶボタンがあります" width="820">
-  </picture>
-</p>
-
-### スタジオ全体が、いつも同じ情報で動きます
-
-悪役の名前を変えても、ドロップ率を半分にしても、その部分を進めている担当にはすぐ伝わります。どの判断にも理由が残るので、先週ボツにしたアイデアを誰かが持ち帰ってくることはありません。
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/roadmap-light.webp">
-    <img src="../../website/src/look/app/roadmap-dark.webp" alt="サンプルゲームのロードマップ。基板の上に 8 つのステップがカートリッジとして並び、ヘルパーが次のパートを作っています" width="820">
   </picture>
 </p>
 

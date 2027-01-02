@@ -15,17 +15,23 @@ Historie w grach dryfują. Imię zmienia pisownię, postać zna tajemnicę dwa r
 	pick={{ key: 'pick', options: ['Weź lampę', 'Zaufaj lasowi'] }}
 />
 
-## Cała historia na jednym ekranie
+## Cała historia na jednej linii
 
 <Look
-	alt="Ekran Historia: cztery karty scen w dwóch rozdziałach o nazwach Lost i The way back. Dwie są oznaczone jako zatwierdzone, a dwie czekają na ciebie."
+	alt="Ekran Historia: jedna zielona linia od pierwszego rozdziału do końca, a pod nią cztery sceny. Dwie są w grze, jedna jest w budowie, a jedna czeka gotowa."
 	stops={[
-		{ screen: 'story', area: '9 23 42 54', name: 'Sceny', text: 'Twoja gra scena po scenie, rozdział po rozdziale. Przesuń kartę albo ją otwórz, żeby napisać scenariusz i rozgałęzienia.' },
-		{ screen: 'story', area: '9 24 42 24', name: 'Zatwierdzona', text: 'Studio buduje tylko ze stron, które mają twoją zgodę, więc pomysł, nad którym wciąż myślisz, nigdy nie prześlizgnie się do gry.' },
-		{ screen: 'story', area: '9 52 42 25', name: 'Czeka', text: 'Szkicami możesz się bawić. Jeśli zmienisz zatwierdzoną stronę, HeyGM pokaże, która gotowa praca opierała się na starej.' },
-		{ screen: 'story', area: '8 7 40 8', name: 'Pisz i Świat', text: 'Pisz jest od słów. Świat trzyma postacie, miejsca, przedmioty i tajemnice, każde na osobnej stronie.' },
+		{ screen: 'story', area: '3 31 95 69', name: 'Linia', text: 'Twoje rozdziały, od początku do końca. Linia jest zielona tak daleko, jak każdy rozdział prowadzi do następnego.' },
+		{ screen: 'story', area: '4 50 30 26', name: 'Scena', text: 'Kto w niej jest i jak daleko zaszła: pomysł, gotowa do gry, w budowie albo w twojej grze.' },
+		{ screen: 'story', area: '81 9 17 8', name: 'W twojej grze', text: 'Jedno naciśnięcie zatwierdza scenę i wysyła ją do studia. Gdy jest gotowa, widzisz, gdzie gracze na nią trafiają i czy w grze nie zostały starsze słowa.' },
+		{ screen: 'story', area: '12 9 28 8', name: 'Twoje widoki', text: '<b>Plan</b> dla całej historii, <b>Pisz</b> dla jednej sceny naraz albo <b>Czytaj</b>, żeby przeczytać wszystko jak książkę.' },
 	]}
 />
+
+Studio buduje tylko ze słów, które mają twoją zgodę, więc pomysł, nad którym wciąż myślisz, nigdy nie prześlizgnie się do gry.
+
+## Zacznij gdziekolwiek
+
+Niektóre historie zaczynają się od człowieka. Inne od latarni morskiej albo od ostatniej sceny. Zacznij od tego, co masz, a HeyGM zadaje po jednym krótkim pytaniu, każde z przykładami do kliknięcia. Wszystko już spisane? Wklej swój tekst, a HeyGM znajdzie w nim imiona i nazwy.
 
 ## Świat, który sam siebie pamięta
 
@@ -42,14 +48,16 @@ Poproś o podpowiedź na dowolnej stronie, a potem jej użyj, zmień ją albo zi
 <Pick
 	title="Czego potrzebuje twoja historia?"
 	answers={[
-		{ pick: 'Scen', name: 'Sceny', text: 'Rozdziały, przerywniki, wybory i rozgałęzienia.' },
-		{ pick: 'Rzeczy do znalezienia', name: 'Rzeczy do znalezienia', text: 'Notatki, wskazówki i tajemnice, które gracze składają w całość.' },
+		{ pick: 'Rozdziałów', name: 'Rozdziały', text: 'Sceny, przerywniki, wybory i rozgałęzienia, od pierwszej linijki do końca.' },
+		{ pick: 'Zadań', name: 'Zadania', text: 'Krótkie historie, na które gracze trafiają w dowolnej kolejności.' },
+		{ pick: 'Dziejów świata do znalezienia', name: 'Dzieje świata do znalezienia', text: 'Książki, listy i tajemnice, które gracze składają w całość.' },
 		{ pick: 'Kwestii', name: 'Kwestie', text: 'Dialogi, które zmieniają się zależnie od tego, co zrobił gracz.' },
+		{ pick: 'Opisów przedmiotów', name: 'Opisy przedmiotów', text: 'Kilka słów na mieczu, karcie albo monecie.' },
 		{ pick: 'Wymyślonych ludzi', name: 'Wymyśleni ludzie', text: 'Tłumy, klienci i mieszkańcy, tworzeni według twoich zasad.' },
 	]}
 />
 
-Gra fabularna może użyć wszystkiego. Platformówce mogą wystarczyć cztery sceny i bohater.
+Włącz tylko to, czego potrzebuje twoja gra. Gdy to się zmieni, naciśnij **Zmień części**, a wyłączona część zachowa swoje słowa. Platformówce mogą wystarczyć dwa rozdziały i bohater. Gra logiczna może w ogóle nie potrzebować historii.
 
 ## Następne kroki
 

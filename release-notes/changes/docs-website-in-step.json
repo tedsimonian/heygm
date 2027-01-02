@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-in-step",
+      "reason": "Docs website and README only: the home page and the docs say how HeyGM keeps a game true to its vision, five pictures show the newest screens, and a script lists what changed in the app since the site was last checked. Nothing in the app changes."
+    }
+  ]
+}

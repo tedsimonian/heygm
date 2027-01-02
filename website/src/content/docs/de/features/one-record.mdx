@@ -6,7 +6,7 @@ import Look from '../../../../components/Look.astro';
 import Pick from '../../../../components/Pick.astro';
 import Try from '../../../../components/Try.astro';
 
-Lass eine KI ein paar Wochen lang ein Spiel bauen, und früher oder später vergisst sie etwas. Der Doppelsprung, den du gestrichen hast, ist wieder da. Der dritte Boss hat noch nie von den ersten beiden gehört.
+Lass eine KI ein paar Wochen lang ein Spiel bauen, und früher oder später vergisst sie etwas. Der Doppelsprung, den du gestrichen hast, ist wieder da. Die neuen Gegner passen nicht zu den alten. Der dritte Boss hat noch nie von den ersten beiden gehört.
 
 HeyGM führt über dein Spiel ein Protokoll, das jedes Gespräch überdauert. Ändere eine Zeile darin und sieh, wohin sie geht:
 
@@ -23,7 +23,7 @@ HeyGM führt über dein Spiel ein Protokoll, das jedes Gespräch überdauert. Ä
 	alt="Eine Liste mit Entscheidungen über das Beispielspiel. Bei jeder steht, wer sie warum getroffen hat, und es gibt einen Ändern-Knopf."
 	stops={[
 		{ screen: 'decisions', area: '1 44 62 30', name: 'Was', text: 'Jede Entscheidung in einfachen Worten. „Ein Sturz kostet drei Sekunden, nie ein Leben.“' },
-		{ screen: 'decisions', area: '1 44 40 10', name: 'Wer und warum', text: 'Du siehst, ob du oder ein Typ es entschieden hat, und den Grund. In sechs Monaten spart dir dieser Grund einen Nachmittag.' },
+		{ screen: 'decisions', area: '2 51 40 10', name: 'Wer und warum', text: 'Du siehst, ob du oder ein Typ es entschieden hat, und den Grund. In sechs Monaten spart dir dieser Grund einen Nachmittag.' },
 		{ screen: 'decisions', area: '60 44 39 30', name: 'Ändere sie', text: 'Drück auf <b>Ändern</b> und sag es auf deine Art. Alle, die an diesem Teil des Spiels sitzen, erfahren, wie es war, wie es jetzt ist und warum. Auch ein Typ, der vor einer Stunde fertig wurde.' },
 	]}
 />
@@ -37,7 +37,7 @@ Was du entscheidest, bleibt entschieden. Die Typen schreiben auf, was sie beim B
 	answers={[
 		{ pick: 'Die Vision', name: 'Die Vision', text: 'Was dein Spiel ist und wie es sich anfühlen soll, in deinen eigenen Worten. <a href="../playtesting/#the-judge">Die Jury</a> legt sie neben jede neue Version.' },
 		{ pick: 'Entscheidungen', name: 'Entscheidungen', text: '„Das Schwert macht 14 Schaden, weil sich Kämpfe zu langsam anfühlten.“' },
-		{ pick: 'Die Geschichte', name: 'Die Geschichte', text: 'Jede freigegebene Szene, jede Figur, jeder Ort und jedes Geheimnis. <a href="../story/">Sieh dir das Storyboard an</a>' },
+		{ pick: 'Die Geschichte', name: 'Die Geschichte', text: 'Jede freigegebene Szene, jede Figur, jeder Ort, jeder Gegenstand und jedes Geheimnis. <a href="../story/">Sieh dir das Storyboard an</a>' },
 		{ pick: 'Deine Systeme', name: 'Deine Systeme', text: 'Loot, Skills, Levels und der Rest, direkt aus den Dateien deines Spiels. <a href="../editors/">Sieh dir die Editoren an</a>' },
 		{ pick: 'Grafik und Sound', name: 'Grafik und Sound', text: 'Deine Stilregeln, und woher jede Datei kommt. <a href="../art-and-sound/">Sieh dir die Bibliothek an</a>' },
 	]}

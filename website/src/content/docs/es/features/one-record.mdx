@@ -6,7 +6,7 @@ import Look from '../../../../components/Look.astro';
 import Pick from '../../../../components/Pick.astro';
 import Try from '../../../../components/Try.astro';
 
-Pídele a una IA que construya un juego durante unas semanas, y tarde o temprano olvida algo. Vuelve el doble salto que quitaste. El tercer jefe no ha oído hablar nunca de los dos primeros.
+Pídele a una IA que construya un juego durante unas semanas, y tarde o temprano olvida algo. Vuelve el doble salto que quitaste. Los enemigos nuevos no pegan con los viejos. El tercer jefe no ha oído hablar nunca de los dos primeros.
 
 HeyGM guarda un registro de tu juego que dura más que cualquier conversación. Cambia una línea y mira adónde va:
 
@@ -23,7 +23,7 @@ HeyGM guarda un registro de tu juego que dura más que cualquier conversación. 
 	alt="Una lista de decisiones sobre el juego de ejemplo. Cada una dice quién la tomó y por qué, y tiene un botón Cambiar."
 	stops={[
 		{ screen: 'decisions', area: '1 44 62 30', name: 'Qué', text: 'Cada decisión en palabras claras. «Una caída cuesta tres segundos, nunca una vida».' },
-		{ screen: 'decisions', area: '1 44 40 10', name: 'Quién y por qué', text: 'Ves si lo decidiste tú o un crack, y el motivo. Dentro de seis meses, ese motivo te ahorra una tarde.' },
+		{ screen: 'decisions', area: '2 51 40 10', name: 'Quién y por qué', text: 'Ves si lo decidiste tú o un crack, y el motivo. Dentro de seis meses, ese motivo te ahorra una tarde.' },
 		{ screen: 'decisions', area: '60 44 39 30', name: 'Cámbialo', text: 'Pulsa <b>Cambiar</b> y dilo a tu manera. Todos los que trabajan en esa parte del juego se enteran de qué era, qué es ahora y por qué. También el crack que terminó hace una hora.' },
 	]}
 />
@@ -37,7 +37,7 @@ Lo que decides se queda decidido. Los cracks anotan lo que aprenden mientras con
 	answers={[
 		{ pick: 'La visión', name: 'La visión', text: 'Qué es tu juego y cómo debe sentirse, con tus propias palabras. <a href="../playtesting/#the-judge">El juez</a> lee cada versión nueva al lado de ella.' },
 		{ pick: 'Decisiones', name: 'Decisiones', text: '«La espada hace 14 de daño, porque las peleas se sentían lentas».' },
-		{ pick: 'La historia', name: 'La historia', text: 'Cada escena, personaje, lugar y secreto aprobado. <a href="../story/">Mira el storyboard</a>' },
+		{ pick: 'La historia', name: 'La historia', text: 'Cada escena, personaje, lugar, objeto y secreto aprobado. <a href="../story/">Mira el storyboard</a>' },
 		{ pick: 'Tus sistemas', name: 'Tus sistemas', text: 'Botín, habilidades, niveles y lo demás, directo de los archivos de tu juego. <a href="../editors/">Mira los editores</a>' },
 		{ pick: 'Arte y sonido', name: 'Arte y sonido', text: 'Tus reglas de estilo, y de dónde salió cada archivo. <a href="../art-and-sound/">Mira la biblioteca</a>' },
 	]}

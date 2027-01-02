@@ -92,6 +92,17 @@ HeyGM 是一款免費的開源桌面應用程式：一個 agent harness，也是
   </picture>
 </p>
 
+### 它記得你的遊戲
+
+讓普通 AI 加一個新 Boss，美術風格可能也跟著變了。再加幾個功能，就成了別人的遊戲。HeyGM 為你的願景、美術風格、故事、角色、物品和系統保存一份記錄，人手都照著它工作。你改了主意，正在做那部分的人手馬上就知道。每個決定都留著理由，所以上週你放棄的點子，不會有人又搬回來。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/decisions-light.webp">
+    <img src="../../website/src/look/app/decisions-dark.webp" alt="範例遊戲的決定清單，每條都寫著是誰決定的、為什麼" width="820">
+  </picture>
+</p>
+
 ### 它比你先找到 bug
 
 HeyGM 拿起手把，把每個新版本都玩一遍，壞掉的版本直接退回給做它的人手。接著由評審，一個工作室之外的 AI，拿它和你的願景對照，指出每一處不再吻合的地方。如果有什麼沒能好好測試，你會知道。好不好玩，由你決定。
@@ -100,17 +111,6 @@ HeyGM 拿起手把，把每個新版本都玩一遍，壞掉的版本直接退�
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/runs-light.webp">
     <img src="../../website/src/look/app/runs-dark.webp" alt="HeyGM 展示範例遊戲的畫面，說明它能執行，還有一個現在就玩的按鈕" width="820">
-  </picture>
-</p>
-
-### 整個工作室始終同步
-
-幫反派改個名字，或者把掉落率砍半，正在做這部分的人手馬上就知道。每個決定都留著理由，所以不會有人把你上週否決的點子又搬回來。
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/roadmap-light.webp">
-    <img src="../../website/src/look/app/roadmap-dark.webp" alt="範例遊戲的路線圖：八個步驟是電路板上的一張張卡匣，幫手正在做下一個部分" width="820">
   </picture>
 </p>
 

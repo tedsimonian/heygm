@@ -114,6 +114,21 @@ Deja que sugiera una, o contesta con tus propias palabras.
   </picture>
 </p>
 
+### Recuerda tu juego
+
+Pídele un jefe nuevo a la IA de siempre, y el estilo artístico puede cambiar con él.
+Unas funciones después, es el juego de otra persona.
+HeyGM guarda un registro de tu visión, tu estilo artístico, tu historia, tus personajes, tus objetos y tus sistemas, y los cracks trabajan a partir de él.
+Si cambias de idea, quien esté en esa parte se entera al momento.
+Cada decisión guarda su motivo, así que nadie trae de vuelta la idea que descartaste la semana pasada.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/decisions-light.webp">
+    <img src="../../website/src/look/app/decisions-dark.webp" alt="Una lista de decisiones sobre el juego de ejemplo, cada una con quién la tomó y por qué" width="820">
+  </picture>
+</p>
+
 ### Encuentra los bugs antes que tú
 
 HeyGM toma los controles y juega cada versión nueva, y las builds rotas vuelven directo al crack que las hizo.
@@ -125,18 +140,6 @@ Si es divertido, lo decides tú.
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/runs-light.webp">
     <img src="../../website/src/look/app/runs-dark.webp" alt="HeyGM muestra una imagen del juego de ejemplo y dice que funciona, con un botón para jugarlo ahora" width="820">
-  </picture>
-</p>
-
-### Todo tu estudio va al mismo ritmo
-
-Cámbiale el nombre al villano o reduce una probabilidad de drop a la mitad, y los cracks que trabajan en eso se enteran al momento.
-Cada decisión guarda su motivo, así que nadie trae de vuelta la idea que descartaste la semana pasada.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="../../website/src/look/app/roadmap-light.webp">
-    <img src="../../website/src/look/app/roadmap-dark.webp" alt="La hoja de ruta del juego de ejemplo: ocho pasos como cartuchos en una placa de circuito, con ayudantes que trabajan en la siguiente parte" width="820">
   </picture>
 </p>
 

@@ -15,17 +15,23 @@ Příběhy se ve hrách rozjíždějí. Jméno změní pravopis, postava zná ta
 	pick={{ key: 'pick', options: ['Vzít lampu', 'Věřit lesu'] }}
 />
 
-## Celý příběh na jeden pohled
+## Celý příběh na jedné čáře
 
 <Look
-	alt="Obrazovka Příběh: čtyři karty scén ve dvou kapitolách jménem Lost a The way back. Dvě jsou označené jako schválené a dvě čekají na vás."
+	alt="Obrazovka Příběh: jedna zelená čára od první kapitoly až do konce a pod ní čtyři scény. Dvě jsou ve hře, jedna se staví a jedna je na hru připravená."
 	stops={[
-		{ screen: 'story', area: '9 23 42 54', name: 'Scény', text: 'Vaše hra scénu po scéně, kapitolu po kapitole. Přesuňte kartu, nebo ji otevřete a pište scénář a větve.' },
-		{ screen: 'story', area: '9 24 42 24', name: 'Schváleno', text: 'Studio staví jen ze stránek, které jste schválili, takže nápad, nad kterým ještě přemýšlíte, se do hry nikdy nevkrade.' },
-		{ screen: 'story', area: '9 52 42 25', name: 'Čeká', text: 'S koncepty si můžete hrát. Když změníte schválenou stránku, HeyGM ukáže, která hotová práce vycházela z té staré.' },
-		{ screen: 'story', area: '8 7 40 8', name: 'Psát a Svět', text: 'Psát je na slova. Svět drží postavy, místa, předměty a tajemství, každé na vlastní stránce.' },
+		{ screen: 'story', area: '3 31 95 69', name: 'Čára', text: 'Vaše kapitoly od začátku do konce. Čára je zelená tak daleko, jak každá kapitola vede k další.' },
+		{ screen: 'story', area: '4 50 30 26', name: 'Scéna', text: 'Kdo v ní je a jak je daleko: nápad, připravená na hru, ve stavbě, nebo ve vaší hře.' },
+		{ screen: 'story', area: '81 9 17 8', name: 'Ve vaší hře', text: 'Jedním stiskem scénu schválíte a pošlete do studia. Až bude hotová, uvidíte, kde na ni hráči narazí a jestli ve hře ještě nejsou starší slova.' },
+		{ screen: 'story', area: '12 9 28 8', name: 'Vaše pohledy', text: '<b>Plán</b> na celý příběh, <b>Psát</b> na jednu scénu po druhé, nebo <b>Číst</b> na všechno jako knihu.' },
 	]}
 />
+
+Studio staví jen ze slov, která jste schválili, takže nápad, nad kterým ještě přemýšlíte, se do hry nikdy nevkrade.
+
+## Začněte kdekoli
+
+Některé příběhy začínají člověkem. Jiné majákem nebo úplně poslední scénou. Začněte tím, co máte, a HeyGM se ptá vždy na jednu krátkou věc, pokaždé s příklady, na které stačí kliknout. Už to máte celé napsané? Vložte svůj text a HeyGM v něm najde jména.
 
 ## Svět, který si sám sebe pamatuje
 
@@ -42,14 +48,16 @@ Na kterékoli stránce si řekněte o návrh a pak ho použijte, změňte, nebo 
 <Pick
 	title="Co váš příběh potřebuje?"
 	answers={[
-		{ pick: 'Scény', name: 'Scény', text: 'Kapitoly, předěly, volby a větve.' },
-		{ pick: 'Věci k nalezení', name: 'Věci k nalezení', text: 'Poznámky, stopy a tajemství, které si hráči skládají dohromady.' },
+		{ pick: 'Kapitoly', name: 'Kapitoly', text: 'Scény, předěly, volby a větve, od prvního řádku až do konce.' },
+		{ pick: 'Úkoly', name: 'Úkoly', text: 'Krátké příběhy, na které hráči narazí v libovolném pořadí.' },
+		{ pick: 'Pozadí světa k nalezení', name: 'Pozadí světa k nalezení', text: 'Knihy, dopisy a tajemství, které si hráči skládají dohromady.' },
 		{ pick: 'Repliky', name: 'Repliky', text: 'Dialogy, které se mění podle toho, co hráč udělal.' },
+		{ pick: 'Slova na předmětech', name: 'Slova na předmětech', text: 'Pár slov na meči, kartě nebo minci.' },
 		{ pick: 'Vymyšlení lidé', name: 'Vymyšlení lidé', text: 'Davy, zákazníci a vesničané, vytvoření podle vašich pravidel.' },
 	]}
 />
 
-Příběhová hra může využít všechno. Plošinovce možná stačí čtyři scény a hrdina.
+Zapněte jen to, co vaše hra potřebuje. Kdykoli se to změní, stiskněte **Změnit části**, a část, kterou vypnete, si svá slova nechá. Plošinovka možná potřebuje dvě kapitoly a hrdinu. Logická hra možná nepotřebuje příběh vůbec.
 
 ## Další kroky
 
