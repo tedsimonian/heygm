@@ -3,7 +3,7 @@
 An offline dev tool that reconstructs the GM's own **six-way classify-first orchestrator turns** - the G3 (dispatch class) / G4 (restraint) / G5 (output contract) dataset - from data the app already writes.
 No schema change, no product surface, no telemetry, nothing leaves the box.
 
-Design record: `fm3000-poc1-finetune-pivot-board-s1/report.md` §A.1.3 (C5) and Appendix C.2.
+Design record: `poc1-finetune-pivot-board-s1/report.md` §A.1.3 (C5) and Appendix C.2.
 PoC-1 had to hand-build a 40-record synthetic dispatch corpus; the person's ordinary usage produces this one for free.
 
 ## Run it
@@ -51,7 +51,12 @@ Current blocks are built as one JavaScript object and serialized in TOON; the ex
 | person carrying pending wakes (the wake diet, WI-13) | `<context>` + `[gm-op]` wakes + `[user]` + words | `mixed` |
 | operational drain (`GmLane.drainInbox`) | `<context>` + `[gm-op]` wakes, no `[user]` line | `op` |
 
-Since R2 the host frames every served input (`src/shared/servedFrame.ts`, `docs/provenance-capture.md`): each segment opens with U+2063 and a `GM_OP: v1 <kind> [<origin>]:` header, so a framed turn is read by its segments alone and exports `kind_basis: "structural-frame"`, with the wakes in `ops`, the context in `context` and the person's words in `user` - whatever any of them quotes.
+Since R2 the host frames every served input (`src/shared/servedFrame.ts`,
+`docs/provenance-capture.md`):
+each segment opens with U+2063 and a `GM_OP: v1 <kind> [<origin>]:` header,
+so a framed turn is read by its segments alone and exports `kind_basis: "structural-frame"`,
+with the wakes in `ops`,
+the context in `context` and the person's words in `user` - whatever any of them quotes.
 Everything below applies only to pre-frame history.
 
 For that history the parser trusts one fact: a host-framed message begins with the context header at byte zero.
@@ -62,7 +67,12 @@ The historical frame is not self-delimiting.
 A multiline context value and a wake can both begin a paragraph with `[gm-op]`, while a wake can quote a line that looks like `[user]`.
 A person boundary is established only when exactly one candidate carries the host's paragraph join and there are no competing marker candidates.
 A wake payload introduced by an open-ended report marker also owns any quoted framing that follows it.
-Otherwise the turn remains `op`, no person input is invented, and the record carries `kind_unknown: true`, `kind_basis: "ambiguous-framing"`, `framing_ambiguity: "user-boundary"`, and the complete redacted source in `framed_text`.
+Otherwise the turn remains `op`,
+no person input is invented,
+and the record carries `kind_unknown: true`,
+`kind_basis: "ambiguous-framing"`,
+`framing_ambiguity: "user-boundary"`,
+and the complete redacted source in `framed_text`.
 This terminal fallback is the common explicit bucket for framing evidence the historical format cannot settle.
 R1 intentionally narrows no further for history; R2's structural framing settles it for every turn served since.
 
@@ -107,21 +117,64 @@ One JSONL object per orchestrator turn, shaped to stay comparable with PoC-1's d
 - **G4 restraint** counts: tool calls, consults, spawns, steers, cards, decision cards, note cards.
 - **G5 contract**: `doneClose` (a brief non-empty close; empty output is not a close), `turnFailed`, and the raw `emit_card` arguments so an eval can run the real `src/core/pi/cardLint.ts` rather than a copy of it.
 - **`outcome`**: the joined `tasks` and `cards` rows.
-  A card join carries the work it is about (`task_id` + `task_via`), how the row was reached (`joined_via`), the card's **declared actions** verbatim, the `chosen_effect` those actions give the person's click, `effect_source` (`declared`, or `legacy-id` when a pre-P1 reserved id had to be interpreted), `person_contact`, `resolved_by` from the timeline's actor label, `revisions`, `actions_version` (`revision`, `current`, or explicit `unknown`), and a `resolution` of `open` / `acted` / `dismissed` / `retired` / `unknown`.
+  A card join carries the work it is about (`task_id` + `task_via`),
+  how the row was reached (`joined_via`),
+  the card's **declared actions** verbatim,
+  the `chosen_effect` those actions give the person's click,
+  `effect_source` (`declared`,
+  or `legacy-id` when a pre-P1 reserved id had to be interpreted),
+  `person_contact`,
+  `resolved_by` from the timeline's actor label,
+  `revisions`,
+  `actions_version` (`revision`,
+  `current`,
+  or explicit `unknown`),
+  and a `resolution` of `open` / `acted` / `dismissed` / `retired` / `unknown`.
   Revision title/body/actions are selected at the matched `emit_card` tool-result timestamp, after the store write the result observed; revision titles also participate in the last-resort title join, but only when that title's version actually covers the emit instant; a future card with the same title is never a candidate.
-  A task join carries the routing shape beside the task's own columns: `shape` (the `WorkShape` the host routed from - the kind and how it was established, the basis and whether it was verified, the person's premium ask or model override), `tier` (the slot asked for, `tasks.difficulty`) and `rule` (the policy row that read the shape, from `routing_decisions.rule`) and `served` (the slot the ladder actually answered with, from `routing_decisions.served`, S5 - equal to `tier` when nothing fell back, so a downgrade is a join rather than a regex over the reasons prose).
+  A task join carries the routing shape beside the task's own columns:
+  `shape` (the `WorkShape` the host routed from - the kind and how it was established,
+  the basis and whether it was verified,
+  the person's premium ask or model override),
+  `tier` (the slot asked for,
+  `tasks.difficulty`) and `rule` (the policy row that read the shape,
+  from `routing_decisions.rule`) and `served` (the slot the ladder actually answered with,
+  from `routing_decisions.served`,
+  S5 - equal to `tier` when nothing fell back,
+  so a downgrade is a join rather than a regex over the reasons prose).
   That group is the label a kind classification can be scored against; every field is `null` on a task routed before the column that carries it, never a guessed kind or an assumed serving.
-  Beside them `rigor` is the delivery rigor the host stamped on the shape (phase 2): `quick`, `standard` or `reviewed`, and `quick` - never `null` - on a row with no shape or a shape from before the rigor existed, because nothing derived one then and the helper was told no procedure, so quick is what it shipped at.
-  `deliverable` reads the same way (Task B of the studio-posture rationalization): `answer` for work that finds something out and lands one card, `change` for work that ships one - and `change`, never `null`, on a row shaped before the axis existed, which is what it shipped.
+  Beside them `rigor` is the delivery rigor the host stamped on the shape (phase 2):
+  `quick`,
+  `standard` or `reviewed`,
+  and `quick` - never `null` - on a row with no shape or a shape from before the rigor existed,
+  because nothing derived one then and the helper was told no procedure,
+  so quick is what it shipped at.
+  `deliverable` reads the same way (Task B of the studio-posture rationalization):
+  `answer` for work that finds something out and lands one card,
+  `change` for work that ships one - and `change`,
+  never `null`,
+  on a row shaped before the axis existed,
+  which is what it shipped.
   The review facts ride beside it (phase 3): `review_of` (the builder a review task reads, off its shape), `review_verdict` and `review_risk` (the latest verdict recorded on a builder's delivery facts, its change evidence row composed with `tasks.delivery_json` as the app reads it), each `null` where the record carries none - a pre-phase-2 database has no review anywhere and exports every one of them null, never a guessed verdict.
-- **`label`**: `gold_class` (the class the GM actually took, or `null`), `weak: true` always, `unknown`, `basis`, a `confidence` of `corroborated` / `observed` / `contradicted`, and the `evidence` behind it.
+- **`label`**:
+  `gold_class` (the class the GM actually took,
+  or `null`),
+  `weak: true` always,
+  `unknown`,
+  `basis`,
+  a `confidence` of `corroborated` / `observed` / `contradicted`,
+  and the `evidence` behind it.
 
 ## Cards are read by their actions, never by an id
 
 One card shape since cards/tasks/agents P1: an action's `effect` is the only host semantics, and ids are free-form.
 So the record reads the card's own `actions_json`, and a reserved-id table would mislabel every current card:
 
-- on a current card, the person's click names one of the card's declared actions → **acted**, even when its free-form id is `close`; the action's effect says what it did - a `settle` is host-owned teardown, an `open` is shell navigation, and only an action with **no** effect ever reached a helper as a steer;
+- on a current card,
+  the person's click names one of the card's declared actions → **acted**,
+  even when its free-form id is `close`;
+  the action's effect says what it did - a `settle` is host-owned teardown,
+  an `open` is shell navigation,
+  and only an action with **no** effect ever reached a helper as a steer;
 - an unmatched `close` is the current card's person dismissal (the X control); pre-P1 `keep` / `later` / `dismiss` controls are interpreted as dismissals before historical declared-action matching;
 - only an unmatched value is eligible for the withdrawal fallback; an emitter's `close_card`, `duplicate`, `recovered`, or a settled task retiring its cards is **retired**, while a current declared action with one of those free-form ids is still **acted** by its own effect.
 
@@ -148,7 +201,12 @@ History is still read as history: an id from before P1 is interpreted through th
 A card with actions *reads* as a decision - that is how the host dresses it, not what the GM set out to do.
 A turn whose class rests on nothing but an emitted card's shape therefore exports with `gold_class: null`, `unknown: true` and `basis: "card-shape"`, with the reason in `evidence`.
 Only a turn that exercised a class-bearing tool carries a (still weak) gold class.
-A recorded `emote` call, from before the GM's emote became a mark in its words, is auxiliary throughout: it changes no card, task or consult state, so it never carries a class and never makes a turn unclassifiable.
+A recorded `emote` call,
+from before the GM's emote became a mark in its words,
+is auxiliary throughout:
+it changes no card,
+task or consult state,
+so it never carries a class and never makes a turn unclassifiable.
 
 ## One reader, either seat (W1 S11)
 
@@ -196,7 +254,13 @@ Confirming these weak labels in bulk (the PoC-0 flagship-judge pass) is downstre
 
 `tests/export-corpus-corrections.test.ts` drives the **real export CLI** over a fixture userData in today's host shapes and asserts on the exported files: op turns stay ops, a mixed turn keeps both halves, the current decision joins its work, a settle effect is not a steer, a card-shape class stays explicitly unknown, the backup copies are excluded, history keeps its own contract version, and no planted credential survives in any field.
 
-`tests/extract-dispatch-corpus.test.ts` builds a fixture userData with the app's **own** migrations and stores (`openDatabase`, `TaskStore`, `CardStore`) plus a fixture Pi JSONL covering all six classes, an `[gm-op]` wake, a failed provider turn, a live-key redaction, and a trailing partial write.
+`tests/extract-dispatch-corpus.test.ts` builds a fixture userData with the app's **own** migrations and stores (`openDatabase`,
+`TaskStore`,
+`CardStore`) plus a fixture Pi JSONL covering all six classes,
+an `[gm-op]` wake,
+a failed provider turn,
+a live-key redaction,
+and a trailing partial write.
 The schema under test is the real one; only the rows are fixtures.
 Its classification cases hold the action catalog: `app_change` is operate, `app_state` alone a read, and a `configure_repo` recorded before the catalog replaced it is still operate.
 They hold the person's labels and a panel from elsewhere too: `flag_missed_escalation`, `flag_duplicate` and `install_plugin` are each operate.
@@ -205,14 +269,23 @@ They hold the person's labels and a panel from elsewhere too: `flag_missed_escal
 `story` alone a read because a page it suggests waits for the person's yes,
 and every tool the GM holds today has a class,
 so none of its turns exports as `other`.
-A new GM tool joins one of the class sets in `scripts/dispatch-corpus/dispatchTurns.ts` in the change that adds it, or its turns export as `other`; that test reads `GM_TOOLS` and fails on a tool with no class.
+A new GM tool joins one of the class sets in `scripts/dispatch-corpus/dispatchTurns.ts` in the change that adds it,
+or its turns export as `other`;
+that test reads `GM_TOOLS` and fails on a tool with no class.
 The replay engine keeps its own tool sets, which the same change updates (`docs/replay-harness.md`, "What it replays").
 
 ## Notes moved from AGENTS.md
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- The dispatch extractor (PoC-2 capture C5, `scripts/extract-dispatch-corpus.ts`, `docs/dispatch-extractor.md`) is an OFFLINE dev tool over data the app already writes: Pi session JSONL joined to `tasks`/`repos`/`cards`, emitting the six-way classify-first turns as a weakly-labelled JSONL corpus, each stamped with the contract `{ version, prompt_sha }` the rolling session recorded (`gm-contract` custom entry, null = v1 and stays null - a historical input is never re-badged with the version this checkout serves, which the manifest reports separately as `exporter_contract_version`).
+- The dispatch extractor (PoC-2 capture C5,
+  `scripts/extract-dispatch-corpus.ts`,
+  `docs/dispatch-extractor.md`) is an OFFLINE dev tool over data the app already writes:
+  Pi session JSONL joined to `tasks`/`repos`/`cards`,
+  emitting the six-way classify-first turns as a weakly-labelled JSONL corpus,
+  each stamped with the contract `{ version, prompt_sha }` the rolling session recorded (`gm-contract` custom entry,
+  null = v1 and stays null - a historical input is never re-badged with the version this checkout serves,
+  which the manifest reports separately as `exporter_contract_version`).
   No schema change, no product surface, nothing leaves the box.
   Its inputs are all parameters (`--user-data`/`--sessions`/`--db`) so another machine's exported userData runs identically.
   C2, C4, C5 and G1 are the `scripts/*.ts` files: Node 24 type-strips them with no build step, which is why their relative imports carry an explicit `.ts` and `tsconfig.node.json` sets `allowImportingTsExtensions`.

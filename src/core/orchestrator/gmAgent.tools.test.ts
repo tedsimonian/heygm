@@ -572,7 +572,7 @@ describe("the graph tools at the GM boundary (task-system P2)", () => {
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
 
-  // Moved from gm-3000's project into HeyGM's,
+  // Moved from heygm's project into HeyGM's,
   // still worked in the old repository and would have opened its pull
   // request there.
   it("moves a planned task with update_task's project into that project's repository, where it starts", async () => {
@@ -585,8 +585,8 @@ describe("the graph tools at the GM boundary (task-system P2)", () => {
     };
     const archive = await repos.setup({
       kind: "adopt",
-      path: folder("archive", "https://github.com/tedsimonian/gm-3000-archive.git"),
-      name: "gm-3000-archive",
+      path: folder("archive", "https://github.com/tedsimonian/heygm-archive.git"),
+      name: "heygm-archive",
       key: "PI3",
     });
     const heygm = await repos.setup({
@@ -610,7 +610,7 @@ describe("the graph tools at the GM boundary (task-system P2)", () => {
     });
     const step = tasks.byKey("PI3-1");
     expect(step?.repoId).toBe(archive.repo.id);
-    // Where gm-3000-archive ran, as its Runs on placed the task before it started.
+    // Where heygm-archive ran, as its Runs on placed the task before it started.
     tasks.placement.setDevice(step?.id as string, "mini-mac");
 
     expect(await text("update_task", { task: "PI3-1", project: "HGM" })).toBe(

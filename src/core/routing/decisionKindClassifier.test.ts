@@ -203,7 +203,7 @@ describe("the kind question", () => {
     const work = {
       ...INPUT,
       constraints: "minimal-diff",
-      repoName: "gm-3000",
+      repoName: "heygm",
       delivery: "direct-pr",
     };
     const state = kindState(work);
@@ -212,7 +212,7 @@ describe("the kind question", () => {
       goal: "Update the linter to the current minor and fix the two new warnings.",
       user_words: "can you bump the linter please",
       how_to_work: "minimal-diff",
-      repository: "gm-3000 (direct-pr)",
+      repository: "heygm (direct-pr)",
       basis: null,
     });
     expect(state.adapterText).toBe(buildClassifierPrompt(work));
@@ -224,12 +224,12 @@ describe("buildClassifierPrompt", () => {
     const prompt = buildClassifierPrompt({
       ...INPUT,
       constraints: "minimal-diff",
-      repoName: "gm-3000",
+      repoName: "heygm",
       delivery: "direct-pr",
     });
     expect(prompt).toContain("Bump the linter");
     expect(prompt).toContain("can you bump the linter please");
-    expect(prompt).toContain("gm-3000 (direct-pr)");
+    expect(prompt).toContain("heygm (direct-pr)");
     expect(prompt).toContain("minimal-diff");
     expect(prompt).not.toMatch(/premium|high|medium|low|tier|model/i);
   });

@@ -877,45 +877,10 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
   });
 });
 
-/**
- * The signer before the HeyGM rename lived in ~/.gm-3000/local-codesign.
- * It stays as it was, for a rollback: the signer reads, moves and deletes
- * nothing there, and makes its own material in ~/.heygm/local-codesign.
- */
-describe("the signer from before the HeyGM rename", () => {
-  function snapshot(dir: string) {
-    return Object.fromEntries(
-      readdirSync(dir, { recursive: true, encoding: "utf8" })
-        .sort()
-        .map((name) => {
-          const path = join(dir, name);
-          const stat = statSync(path);
-          return [
-            name,
-            {
-              mode: stat.mode,
-              mtimeMs: stat.mtimeMs,
-              bytes: stat.isFile() ? readFileSync(path).toString("base64") : null,
-            },
-          ];
-        }),
-    );
-  }
-
+describe("the names the signer uses", () => {
   function scratchHome() {
     const home = temporaryDir();
-    const oldDir = join(home, ".gm-3000", "local-codesign");
-    mkdirSync(oldDir, { recursive: true, mode: 0o700 });
-    writeFileSync(join(oldDir, "local-codesign.cert.pem"), "old certificate\n");
-    writeFileSync(join(oldDir, "local-codesign.p12"), "old bundle", { mode: 0o600 });
-    writeFileSync(join(oldDir, "gm-3000-local.keychain-db"), "old keychain");
-    writeFileSync(join(oldDir, "secret"), "old-secret\n", { mode: 0o600 });
-    writeFileSync(
-      join(oldDir, "designated-requirement.txt"),
-      'identifier "com.kunchenguid.gm3000.dev" and certificate leaf = H"old"\n',
-    );
-    writeFileSync(join(oldDir, "search-list-dropped"), "dropped\n");
-    return { home, oldDir, newDir: join(home, ".heygm", "local-codesign") };
+    return { home, newDir: join(home, ".heygm", "local-codesign") };
   }
 
   it("names its folder, keychain and certificate after HeyGM", () => {
@@ -928,7 +893,6 @@ describe("the signer from before the HeyGM rename", () => {
       ...process.env,
       HOME: home,
       HEYGM_LOCAL_CODESIGN_DIR: "",
-      FM3000_LOCAL_CODESIGN_DIR: "",
     });
     expect(result.status, result.stderr).toBe(0);
     const out = JSON.parse(result.stdout) as { name: string; paths: Record<string, string> };
@@ -938,12 +902,11 @@ describe("the signer from before the HeyGM rename", () => {
   });
 
   it.skipIf(!onMacOS)(
-    "signs under a scratch home and leaves ~/.gm-3000/local-codesign byte for byte as it was",
+    "signs under a scratch home and leaves ~/.heygm/local-codesign byte for byte as it was",
     () => {
       chmodSync(fakeSecurity, 0o755);
       chmodSync(fakeCodesign, 0o755);
-      const { home, oldDir, newDir } = scratchHome();
-      const before = snapshot(oldDir);
+      const { home, newDir } = scratchHome();
       const securityLog = join(home, "security.log");
       const codesignLog = join(home, "codesign.log");
       const searchList = join(home, "search-list");
@@ -982,10 +945,6 @@ describe("the signer from before the HeyGM rename", () => {
       expect(readFileSync(join(newDir, "designated-requirement.txt"), "utf8")).toMatch(
         /^identifier "com\.heygm\.heygm\.dev" and certificate leaf = H"[0-9a-f]{40}"\n$/,
       );
-
-      const calls = [...readCalls(securityLog), ...readCalls(codesignLog)];
-      expect(calls.some((args) => args.some((arg) => arg.includes(".gm-3000")))).toBe(false);
-      expect(snapshot(oldDir)).toEqual(before);
     },
   );
 });

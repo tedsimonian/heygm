@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { PassThrough } from "node:stream";
-import { OWN_IDENTITY } from "@shared/codeNames";
+
 import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { JoinedHome } from "../devices/joinedHome";
@@ -23,11 +23,7 @@ async function run(dataDir: string, args: string[], held: Partial<CliContext> = 
     place: {
       packaged: false,
       flavor: "dev",
-      spelling: OWN_IDENTITY,
       dataDir,
-      folderSpelling: OWN_IDENTITY,
-      move: null,
-      retired: false,
     },
     launcher: { executable: "/usr/bin/heygm", args: [] },
     serviceManager: null,
@@ -62,11 +58,7 @@ describe("the work's run on a Windows PC with no home joined", () => {
       place: {
         packaged: false,
         flavor: "dev",
-        spelling: OWN_IDENTITY,
         dataDir,
-        folderSpelling: OWN_IDENTITY,
-        move: null,
-        retired: false,
       },
       launcher: { executable: "C:\\Programs\\HeyGM\\HeyGM.exe", args: [] },
       serviceManager: {

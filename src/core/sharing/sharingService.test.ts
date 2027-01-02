@@ -116,7 +116,7 @@ function setup(overrides: Partial<SharingServiceOptions> = {}) {
       if (channel === "gm:sharing") pushes.push(payload as PushPayload<"gm:sharing">);
     },
     raw,
-    telemetryConfig: { websiteID: "site-1", app: "gm-3000", version: "1.2.3" },
+    telemetryConfig: { websiteID: "site-1", app: "heygm", version: "1.2.3" },
     destination: "a.example.com",
     decisions: {
       list: (since, limit) => tasks.decisionBacklog(since, limit),
@@ -144,7 +144,7 @@ function relaunch(settings: SettingsStore, raw: RecordingClient): SharingService
     settings,
     emit: () => {},
     raw,
-    telemetryConfig: { websiteID: "site-1", app: "gm-3000", version: "1.2.3" },
+    telemetryConfig: { websiteID: "site-1", app: "heygm", version: "1.2.3" },
     destination: "a.example.com",
     decisions: { list: () => [], count: () => 0 },
     now: () => 10_001,
@@ -182,8 +182,8 @@ describe("SharingService - diagnostics", () => {
       payload: {
         website: "site-1",
         hostname: "app",
-        title: "GM 3000",
-        url: "app://gm-3000/app_launch",
+        title: "HeyGM",
+        url: "app://heygm/app_launch",
         name: "app_launch",
         data: { version: "1.2.3" },
         timestamp: 10,

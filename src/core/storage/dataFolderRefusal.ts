@@ -1,22 +1,17 @@
 import { MOVE_LOCK_MESSAGE, MOVE_LOCK_TITLE, moveLockHeld, moveLockPathFor } from "./moveLock";
 import type { DataFolderPrivacy } from "./ownerOnly";
-import { isProfileRetired, RETIRED_PROFILE_MESSAGE, RETIRED_PROFILE_TITLE } from "./retiredProfile";
 
 /**
  * What a refusal window says: a title, the reason, and what the person can do
  * next. `offersReset` marks a refusal whose window also offers Reset
  * HeyGM (docs/reset.md, "Where a reset can start"); a folder a move
- * retired or holds never does, since its work lives on elsewhere.
- * `forGood` marks a refusal no later start of this version lifts by itself,
- * so a run ends with the code its starter does not start again
- * (`RUN_REFUSED_EXIT`, src/main/runCommand.ts).
+ * holds never does.
  */
 export type DataRefusal = {
   title: string;
   message: string;
   next: string;
   offersReset?: true;
-  forGood?: true;
 };
 
 export const UNSAFE_FOLDER_TITLE = "HeyGM could not keep this folder private";
@@ -47,14 +42,6 @@ export function dataFolderRefusal(
   dataRoot: string,
   privacy?: DataFolderPrivacy | null,
 ): DataRefusal | null {
-  if (isProfileRetired(dataRoot)) {
-    return {
-      title: RETIRED_PROFILE_TITLE,
-      message: RETIRED_PROFILE_MESSAGE,
-      next: "You can close this window.",
-      forGood: true,
-    };
-  }
   if (moveLockHeld(moveLockPathFor(dataRoot))) {
     return {
       title: MOVE_LOCK_TITLE,

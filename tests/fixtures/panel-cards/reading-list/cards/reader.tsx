@@ -1,5 +1,5 @@
-import type { PanelProps } from "@gm/contracts";
-import { Button, MicroLabel } from "@gm/ui";
+import type { PanelProps } from "@heygm/contracts";
+import { Button, MicroLabel } from "@heygm/ui";
 import { notesId, PIECES } from "../pieces";
 
 /** The named card its header button and command put up; it puts up cards of its own. */

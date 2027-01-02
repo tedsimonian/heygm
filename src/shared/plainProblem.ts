@@ -8,6 +8,7 @@ import { CLAUDE_ACCESS_REFUSED_LINE, type ClaudeAccessSource } from "./claudeAcc
 import { type HoldKind, holdNamedIn } from "./holds";
 import { formatTime } from "./i18n/format";
 import { englishOf, type Said, type SaidPart, said, saidPart } from "./i18n/said.ts";
+import { inTodaysWords } from "./olderWords";
 
 /**
  * What a failure means for the person, in the vocabulary's words (roadmap
@@ -345,12 +346,7 @@ const MERGE_HOLD_RULES: readonly WordedRule[] = [
 
 /** The hold a refused merge's own text names (`SettleOutcome.text`), as a catalog line, or undefined when it names none. */
 export function mergeHoldSaid(text: string): SaidPart | undefined {
-  // A refusal saved before the words changed names the person and the helper.
-  // i18n-exempt: read back from a saved refusal, never shown to a person
-  const refusal = text
-    .replace(/^Cannot merge(?: yet)?: /, "")
-    .replace(/\b(the|its) helper\b/g, "$1 helper")
-    .replace(/\bthe person\b/g, "the user");
+  const refusal = inTodaysWords(text.replace(/^Cannot merge(?: yet)?: /, ""));
   return MERGE_HOLD_RULES.find((rule) => rule.test(refusal))?.line;
 }
 

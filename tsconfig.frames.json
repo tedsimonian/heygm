@@ -20,7 +20,7 @@
     }
   },
   // Frame scripts run inside sandboxed plugin frames, not in the renderer
-  // realm: they see `window.gm` (src/shared/plugins/bridge.ts) and nothing
+  // realm: they see `window.inf` (src/shared/plugins/bridge.ts) and nothing
   // of the app. This project checks them as JavaScript against the
   // bridge's own types; the renderer project never sees them.
   "include": ["src/renderer/src/plugins/**/*.frame.js", "src/shared/**/*.ts"],

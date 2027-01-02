@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  chooseUserDataDir,
-  folderSpellingFor,
-  runFlavor,
-  sourceRunIsolated,
-  type UserDataInput,
-} from "./userDataDir";
+import { chooseUserDataDir, runFlavor, sourceRunIsolated, type UserDataInput } from "./userDataDir";
 
 const appData = "/Users/someone/Library/Application Support";
 
@@ -40,12 +34,6 @@ describe("chooseUserDataDir", () => {
     expect(
       chooseUserDataDir(input({ packaged: true, readAppPackageJson: devBundlePackageJson })),
     ).toEqual({ kind: "flavor", flavor: "dev", dir: `${appData}/heygm-dev` });
-    // Stamped under GM 3000's older key, it is still the dev bundle.
-    const older = () =>
-      JSON.stringify({ name: "gm-3000", version: "0.1.1", fm3000BuildFlavor: "dev" });
-    expect(chooseUserDataDir(input({ packaged: true, readAppPackageJson: older }))).toMatchObject({
-      flavor: "dev",
-    });
   });
 
   it("opens the release's own folder, HeyGM's", () => {
@@ -82,7 +70,7 @@ describe("chooseUserDataDir", () => {
       chooseUserDataDir(
         input({
           packaged: true,
-          env: { FM3000_USER_DATA_DIR: "/tmp/e2e" },
+          env: { HEYGM_USER_DATA_DIR: "/tmp/e2e" },
           readAppPackageJson: releasePackageJson,
         }),
       ),
@@ -99,20 +87,6 @@ describe("chooseUserDataDir", () => {
         }),
       ),
     ).toEqual({ kind: "switch" });
-  });
-
-  it("opens GM 3000's own folder when a run from source stands in its spelling", () => {
-    const spelling = folderSpellingFor({ packaged: false, env: { FM3000_FOLDER_SPELLING: "gm" } });
-    expect(chooseUserDataDir(input({ spelling }))).toEqual({
-      kind: "flavor",
-      flavor: "release",
-      dir: `${appData}/gm-3000`,
-    });
-  });
-
-  it("never lets a packaged build stand in another spelling's folders", () => {
-    expect(folderSpellingFor({ packaged: true, env: { HEYGM_FOLDER_SPELLING: "gm" } })).toBe("gm");
-    expect(folderSpellingFor({ packaged: false, env: { FM3000_FOLDER_SPELLING: "x" } })).toBe("gm");
   });
 });
 

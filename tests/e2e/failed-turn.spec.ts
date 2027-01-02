@@ -12,7 +12,7 @@ import {
 
 /**
  * A turn that fails AT THE PROVIDER must be user-visible (scout report
- * fm3000-devmode-auth-message-s1, REPRO A): Pi resolves such turns instead
+ * devmode-auth-message-s1, REPRO A): Pi resolves such turns instead
  * of throwing, so before the turn_failed event existed the app showed no
  * card, no feed line, no log - a message the person sent simply never got
  * an answer. These runs drive the real dev binary against a provider that

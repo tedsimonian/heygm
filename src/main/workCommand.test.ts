@@ -9,7 +9,7 @@ import { workCommand } from "./workCommand";
 describe("starting the app to run work", () => {
   it("reads the words after work, packaged or not", () => {
     expect(
-      workCommand(["/Applications/Gm 3000.app/Contents/MacOS/Gm 3000", "work", "run"], false),
+      workCommand(["/Applications/HeyGM.app/Contents/MacOS/HeyGM", "work", "run"], false),
     ).toEqual(["run"]);
     expect(
       workCommand(
@@ -17,12 +17,12 @@ describe("starting the app to run work", () => {
         true,
       ),
     ).toEqual(["join", "link"]);
-    expect(workCommand(["/app/Gm 3000", "work"], false)).toEqual([]);
+    expect(workCommand(["/app/HeyGM", "work"], false)).toEqual([]);
   });
 
   it("is the app itself for any other start", () => {
-    expect(workCommand(["/app/Gm 3000"], false)).toBeNull();
-    expect(workCommand(["/app/Gm 3000", "-psn_0_12345"], false)).toBeNull();
+    expect(workCommand(["/app/HeyGM"], false)).toBeNull();
+    expect(workCommand(["/app/HeyGM", "-psn_0_12345"], false)).toBeNull();
     expect(workCommand(["/electron", "/repo/out/main/index.js"], true)).toBeNull();
     // The entry itself is never read as the word.
     expect(workCommand(["/electron", "work"], true)).toBeNull();

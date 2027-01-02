@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { type DeviceSsh, deviceLabel } from "@shared/devices";
 import {
   type BackgroundState,
@@ -23,7 +23,6 @@ import { type HomeConnection, startConnection } from "../connection/connection";
 import type { CoreDispatch } from "../dispatcher";
 import { CoreEventBus } from "../events";
 import { WorkDevices } from "../placed/workDevices";
-import { RETIRED_PROFILE_MARKER } from "../storage/retiredProfile";
 import { claimLink, findHomeAgain } from "./dial";
 import { JoinedHome } from "./joinedHome";
 import { DevicePairing } from "./pairing";
@@ -660,23 +659,6 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
       );
     });
 
-    it("its work's folder moving ends the connection, which is made again as connecting, not as a drop", async () => {
-      const sshd = await server();
-      const them = otherUser();
-      const at = await home(sshd.ssh({ remote: them.env }));
-      at.start();
-      const device = await addChecked(at.remote, sshd.address);
-      await vi.waitFor(() => expect(at.forwards()).toBe(1), { timeout: 10_000 });
-
-      // The older app's folder there is retired: its controller says moved on the next beat.
-      const from = at.seen.length;
-      writeFileSync(join(dirname(them.work), RETIRED_PROFILE_MARKER), "{}");
-      await vi.waitFor(() => expect(at.record()).toContain("connect ended"), { timeout: 10_000 });
-      await vi.waitFor(() => expect(at.forwards()).toBeGreaterThanOrEqual(2), { timeout: 10_000 });
-      expect(state(at.connections, device.id)).toEqual({ state: "connecting" });
-      expect(at.seen.slice(from).filter((each) => each?.state === "reconnecting")).toEqual([]);
-    });
-
     it("connecting becomes reconnecting once the limit passes", async () => {
       const sshd = await server();
       const them = otherUser();
@@ -693,25 +675,6 @@ describe.runIf(SSH_SERVER_AVAILABLE)(
       expect(state(at.connections, device.id)).toEqual({ state: "connecting" });
       clock += 60_001;
       expect(state(at.connections, device.id)).toEqual({ state: "reconnecting" });
-    });
-
-    it("a far end that keeps ending as moved keeps backing off, and times out as one", async () => {
-      const sshd = await server();
-      const them = otherUser();
-      const at = await home(sshd.ssh({ remote: them.env }), {
-        retryMs: [300, 10_000],
-        connectingMs: 1_500,
-      });
-      at.start();
-      const device = await addChecked(at.remote, sshd.address);
-      await vi.waitFor(() => expect(at.forwards()).toBe(1), { timeout: 10_000 });
-      writeFileSync(join(dirname(them.work), RETIRED_PROFILE_MARKER), "{}");
-      await vi.waitFor(() => expect(at.record()).toContain("connect ended"), { timeout: 10_000 });
-      // Each ending makes the next wait longer: after the first retry the next is ten seconds off.
-      await vi.waitFor(() => expect(at.forwards()).toBe(2), { timeout: 10_000 });
-      await new Promise((resolve) => setTimeout(resolve, 1_800));
-      expect(at.forwards()).toBe(2);
-      expect(state(at.connections, device.id)?.state).toBe("reconnecting");
     });
 
     it("a welcomed computer whose work stops answering while SSH stays up reads connecting first, then reconnecting after the limit", async () => {

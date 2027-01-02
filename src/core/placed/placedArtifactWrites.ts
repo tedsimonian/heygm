@@ -1,8 +1,7 @@
 import { createHash } from "node:crypto";
-import { speaksHeyGMNames } from "@shared/contractFeatures";
 import type { WorkOrderChannel, WorkOrderResponse } from "@shared/work";
 import { PLACED_COPY_CHUNK_BYTES } from "@shared/work";
-import { ARTIFACTS_FOLDER, artifactPath, OLDER_ARTIFACTS_FOLDER } from "../workspace/artifacts";
+import { artifactPath } from "../workspace/artifacts";
 import type { PlacedCopiesOptions } from "./placedCopies";
 import { sendSourceFile } from "./sourceFiles";
 
@@ -45,7 +44,7 @@ export class PlacedArtifactWrites {
    * (`part`, only to a computer that `writesArtifactParts`), into the
    * task's working copy there, in pieces, as this Mac writes one into its
    * own; a file already there throws `EEXIST`, never written over. Answers
-   * where it is there, in the folder that computer's version writes it in.
+   * where it is there.
    */
   async writeArtifact(
     taskId: string,
@@ -54,10 +53,7 @@ export class PlacedArtifactWrites {
   ): Promise<string> {
     if (artifact.part !== undefined && !this.writesArtifactParts(deviceId))
       throw new Error("That computer cannot write a selection of an artifact's files yet.");
-    const folder = speaksHeyGMNames(this.options.devices.version(deviceId)?.contract ?? "")
-      ? ARTIFACTS_FOLDER
-      : OLDER_ARTIFACTS_FOLDER;
-    const path = artifactPath(artifact.runId, artifact.artifactId, folder, artifact.part);
+    const path = artifactPath(artifact.runId, artifact.artifactId, artifact.part);
     const bytes = Buffer.from(artifact.bytes);
     const sha256 = createHash("sha256").update(bytes).digest("hex");
     let offset = 0;

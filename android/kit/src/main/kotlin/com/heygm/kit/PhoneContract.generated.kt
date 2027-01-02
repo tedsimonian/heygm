@@ -701,7 +701,7 @@ object PhonePastEnding {
 object PhoneSSHCommand {
     const val header = "heygm-phone-link"
     const val version = "1"
-    const val link = "/bin/sh -c 'h=heygm-phone-link; set -- \"\$HEYGM_USER_DATA_DIR\" \"\$HOME/Library/Application Support/heygm\" \"\${XDG_CONFIG_HOME:-\$HOME/.config}/heygm\" \"\$HOME/.config/heygm\" \"\$HOME/Library/Application Support/heygm-dev\" \"\${XDG_CONFIG_HOME:-\$HOME/.config}/heygm-dev\"; d=; for c do if [ -n \"\$c\" ] && [ -r \"\$c/phone-door/key\" ] && [ -r \"\$c/phone-door/address\" ]; then d=\$c; break; fi; done; if [ -z \"\$d\" ]; then for c in \"\$@\" \"\$HOME/Library/Application Support/gm-3000\" \"\$HOME/.config/gm-3000\"; do l=\$(readlink \"\$c/SingletonLock\" 2>/dev/null) && [ -n \"\$c\" ] && kill -0 \"\${l##*-}\" 2>/dev/null && { echo \"\$h 1 none too-old\"; exit 0; }; done; echo \"\$h 1 none not-open\"; exit 0; fi; read -r a < \"\$d/phone-door/address\"; case \$a in 127.0.0.1:*) ;; *) echo \"\$h 1 none not-open\"; exit 0 ;; esac; u=/usr/bin/curl; [ -x \"\$u\" ] || u=\$(command -v curl) || { echo \"\$h 1 none no-curl\"; exit 0; }; r=\$(\"\$u\" -q -s --noproxy \"*\" --max-time 30 -X POST -H \"@\$d/phone-door/key\" \"http://\$a/phone-link\") || { echo \"\$h 1 none not-open\"; exit 0; }; echo \"\$r\"'"
+    const val link = "/bin/sh -c 'h=heygm-phone-link; set -- \"\$HEYGM_USER_DATA_DIR\" \"\$HOME/Library/Application Support/heygm\" \"\${XDG_CONFIG_HOME:-\$HOME/.config}/heygm\" \"\$HOME/.config/heygm\" \"\$HOME/Library/Application Support/heygm-dev\" \"\${XDG_CONFIG_HOME:-\$HOME/.config}/heygm-dev\"; d=; for c do if [ -n \"\$c\" ] && [ -r \"\$c/phone-door/key\" ] && [ -r \"\$c/phone-door/address\" ]; then d=\$c; break; fi; done; if [ -z \"\$d\" ]; then for c in \"\$@\"; do l=\$(readlink \"\$c/SingletonLock\" 2>/dev/null) && [ -n \"\$c\" ] && kill -0 \"\${l##*-}\" 2>/dev/null && { echo \"\$h 1 none too-old\"; exit 0; }; done; echo \"\$h 1 none not-open\"; exit 0; fi; read -r a < \"\$d/phone-door/address\"; case \$a in 127.0.0.1:*) ;; *) echo \"\$h 1 none not-open\"; exit 0 ;; esac; u=/usr/bin/curl; [ -x \"\$u\" ] || u=\$(command -v curl) || { echo \"\$h 1 none no-curl\"; exit 0; }; r=\$(\"\$u\" -q -s --noproxy \"*\" --max-time 30 -X POST -H \"@\$d/phone-door/key\" \"http://\$a/phone-link\") || { echo \"\$h 1 none not-open\"; exit 0; }; echo \"\$r\"'"
     const val placeKey = "/bin/sh -c 'h=heygm-phone-link; umask 077; S=\"\$HOME/.ssh\"; F=\"\$S/authorized_keys\"; mkdir -p \"\$S\" || exit 3; chmod go-w \"\$S\" 2>/dev/null; touch \"\$F\" || exit 3; chmod go-w \"\$F\" 2>/dev/null; grep -qxF -- \"\$1\" \"\$F\" || { if [ -s \"\$F\" ] && [ -n \"\$(tail -c 1 \"\$F\")\" ]; then echo >> \"\$F\" || exit 3; fi; echo \"\$1\" >> \"\$F\" || exit 3; }; echo \"\$h 1 placed\"' heygm-phone-link"
     const val placed = "heygm-phone-link 1 placed"
     const val notOpen = "not-open"
@@ -829,7 +829,6 @@ enum class PhonePanelRequest(val raw: String) {
     `batchesList`("gm:batches:list"),
     `cardsList`("gm:cards:list"),
     `computersResources`("gm:computers:resources"),
-    `studioCounts`("gm:studio:counts"),
     `feedRecent`("gm:feed:recent"),
     `forgesChanges`("gm:forges:changes"),
     `knowledgeCollections`("gm:knowledge:collections"),
@@ -864,13 +863,14 @@ enum class PhonePanelRequest(val raw: String) {
     `settingsCurrent`("gm:settings:current"),
     `shellPreferences`("gm:shell:preferences"),
     `sqlQuery`("gm:sql:query"),
+    `studioCounts`("gm:studio:counts"),
     `taskPin`("gm:task:pin"),
     `taskRun`("gm:task:run"),
     `tasksAsks`("gm:tasks:asks"),
     `tasksBoard`("gm:tasks:board"),
+    `tasksDetail`("gm:tasks:detail"),
     `tasksHelper`("gm:tasks:helper"),
     `tasksHelperLive`("gm:tasks:helper:live"),
-    `tasksDetail`("gm:tasks:detail"),
     `tasksKeys`("gm:tasks:keys"),
     `tasksSearch`("gm:tasks:search"),
     `usageReporting`("gm:usage:reporting"),
@@ -902,7 +902,7 @@ enum class PhonePanelRequest(val raw: String) {
         const val settingsChange = "panel-settings-from-a-view"
         const val pressedChange = "panel-pressed-once"
         /** The settings a panel may be granted that a phone may change: those that live with the GM. */
-        val sharedChanges: Set<String> = setOf("account-pause", "account-prefer", "account-rename", "account-use-on", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "studio-reasoning", "studio-slots", "studio-slots-reset", "studio-speed", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-hours", "device-keep", "device-rename", "device-try-again", "gm-account", "gm-model", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "live-voice-style", "model-pins", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point")
+        val sharedChanges: Set<String> = setOf("account-pause", "account-prefer", "account-rename", "account-use-on", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-hours", "device-keep", "device-rename", "device-try-again", "gm-account", "gm-model", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "live-voice-style", "model-pins", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "studio-reasoning", "studio-slots", "studio-slots-reset", "studio-speed", "summary-point")
 
         fun of(raw: String): PhonePanelRequest? = entries.firstOrNull { it.raw == raw }
     }

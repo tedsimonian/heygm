@@ -71,7 +71,6 @@ export function startWorkModeUpdates({
     | "background"
     | "update"
     | "now"
-    | "moveDeps"
     | "trialSeconds"
     | "sourceRun"
     | "verifier"
@@ -207,7 +206,6 @@ export function startWorkModeUpdates({
             onHomeMac() === false && linkState().homeChanges?.includes("joined-ubuntu-update"),
           background: options.background ?? null,
           fromPackage: packageKind() !== null,
-          ...(options.moveDeps ? { moveDeps: options.moveDeps } : {}),
           log,
           fetchSignal: AbortSignal.any([remoteSignal(), stopUpdating.signal]),
           ...(options.trialSeconds !== undefined ? { trialSeconds: options.trialSeconds } : {}),
@@ -285,7 +283,6 @@ export function startWorkModeUpdates({
         now: options.now,
         homeProtocol: linkState().homeVersion,
         background: options.background ?? null,
-        ...(options.moveDeps ? { moveDeps: options.moveDeps } : {}),
         log,
         download: published,
         signal: AbortSignal.any([remoteSignal(), stopping.signal]),

@@ -248,7 +248,7 @@ test("stable and alpha share Knowledge reads, tools, citations and purge", async
   }
 });
 
-test("unreadable directions pause new Gm work and leave the collection alone", async () => {
+test("unreadable directions pause new GM work and leave the collection alone", async () => {
   const userDataDir = scratchDir("heygm-knowledge-unreadable-");
   const knowledgeDir = join(userDataDir, "knowledge");
   mkdirSync(knowledgeDir, { recursive: true });

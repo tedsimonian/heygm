@@ -15,16 +15,25 @@ An e2e assertion enforces the wording.
 ## Standing product principle (person, 2026-09-19)
 
 Settings → Projects may expose delivery, autonomy, standing rigor, and the project's tags (`docs/task-tags.md`).
-Each project opens its own page from a one-line list, with its repositories as tabs joined to their settings; the person asked for it when the settings inline in an open row had grown too many to read and use, replacing the accordion picked earlier.
+Each project opens its own page from a one-line list,
+with its repositories as tabs joined to their settings;
+the person asked for it when the settings inline in an open row had grown too many to read and use,
+replacing the accordion picked earlier.
 Setup and removal are shared by Settings and `app_change` (`project-setup`, `project-remove`); the GM removes a project only on the person's own words, and Remove asks once in place.
 The personal workspace's row is locked entirely - it is a workspace kind, not a posture, and reads "builds in place".
-Settings writes the same `repos` row `app_change project-settings` writes (`gm:repos:configure`), files an operation the same way talking does, and a refused configure is a feed line, not a silent revert.
+Settings writes the same `repos` row `app_change project-settings` writes (`gm:repos:configure`),
+files an operation the same way talking does,
+and a refused configure is a feed line,
+not a silent revert.
 
 ## Standing product principle (person, 2026-09-24)
 
 Supported subscriptions are only those that run through Pi; Claude, Antigravity and Cursor are the three exceptions.
 The person granted the Antigravity exception on 2026-11-11: it runs on the person's installed Antigravity program, on the sign-in that program holds (`docs/antigravity-client.md`).
-The exception covers helpers only: each runs Antigravity's own agent as Google ships it on a whole delegated task, and the GM never runs on Antigravity, the use Google's reply on its issue tracker allows (https://github.com/google-antigravity/antigravity-cli/issues/2065).
+The exception covers helpers only:
+each runs Antigravity's own agent as Google ships it on a whole delegated task,
+and the GM never runs on Antigravity,
+the use Google's reply on its issue tracker allows (https://github.com/google-antigravity/antigravity-cli/issues/2065).
 The person granted the Cursor exception on 2026-12-11 for pull request #1091: helpers only, through Grok Build, the program a Cursor plan uses, on the sign-in that program holds.
 The GM never runs on Cursor.
 Unlike Antigravity, this grant has no written yes from the vendor: Cursor's acceptable use policy still bans automated access with no exception, and the risk sits on each person's Cursor account.
@@ -53,7 +62,12 @@ Do not build a static parser that tries to understand natural language.
 Ordinary structured and format parsing is unaffected.
 The host carries what the agent declared.
 It does not infer the judgment by parsing the words or by guessing from structure.
-Whether an answer task is an internal step of work the GM is running, or something the person asked to see, is normally that judgment: the instructions teach it, the GM declares it when it creates the task, and the existing settle tool honours the declaration.
+Whether an answer task is an internal step of work the GM is running,
+or something the person asked to see,
+is normally that judgment:
+the instructions teach it,
+the GM declares it when it creates the task,
+and the existing settle tool honours the declaration.
 One typed fact sets the mark by default: the host marks work with an automation origin and none of the person's words along the way as an internal step.
 The GM can explicitly pass `internal_step: false` for an answer the person should see, such as a briefing ([The close rules](task-graph.md#the-close-rules)).
 
@@ -75,7 +89,10 @@ So the host hard-codes only what is closed: a typed fact it holds, consent for a
 Everything else is a verdict: what a person meant, what should happen next, how much is enough.
 A verdict goes to the agent: give it the fact, the primitive and the evidence, say the goal in its instructions, and record what it declared.
 A number, a category or an order the host made up is a verdict, not a fact.
-Where such a limit stays, the agent reads it, a refusal names the fact it rests on ([A refusal carries what passes](#a-refusal-carries-what-passes-person-2026-12-04)), and a way out is typed beside it.
+Where such a limit stays,
+the agent reads it,
+a refusal names the fact it rests on ([A refusal carries what passes](#a-refusal-carries-what-passes-person-2026-12-04)),
+and a way out is typed beside it.
 Code that compensates for what a model cannot yet do is a ceiling: prefer the fact and the primitive, and remove the compensation when no model needs it.
 When a rule breaks on a case, the fix generalizes the primitive or the goal; it never adds the case.
 Instructions follow the same rule: they say goals and boundaries once, not a list of cases, and they are measured by replay, never enforced by a word list.
@@ -83,9 +100,21 @@ This extends "Put ambiguous judgments in agent instructions" (2026-09-23) from w
 
 ## The person decides and the fleet does the work (person, 2026-10-22)
 
-Approved as one shared instruction in both prompts, with gender-neutral references as requested; an earlier task states it as an outcome, so it covers every option and step a card offers, not only a direct ask.
+Approved as one shared instruction in both prompts,
+with gender-neutral references as requested;
+an earlier task states it as an outcome,
+so it covers every option and step a card offers,
+not only a direct ask.
 The person decides and the fleet does the work.
-Whatever reaches the person - a question, an option, a step - leaves them only what the fleet cannot do: choose what they want, give the consent the app holds for their click, use their own sign-in, password, approval or signing material, or reach a device the fleet cannot.
+Whatever reaches the person - a question,
+an option,
+a step - leaves them only what the fleet cannot do:
+choose what they want,
+give the consent the app holds for their click,
+use their own sign-in,
+password,
+approval or signing material,
+or reach a device the fleet cannot.
 Do or check everything else first, yourself or through a helper, and look for a way that needs nothing from them.
 Ask for their part as one click where one exists.
 A step whose cost the person should weigh is a yes they give, never work they do.
@@ -95,16 +124,25 @@ A feature that needs one ships with a way for the studio to do it on the person'
 Where no such way exists, that is a gap in the app to fix, and the studio asks only for the smallest step until it is.
 
 The shared instruction lives in `src/core/prompts/fleetWork.ts`, served once after each persona core.
-A required action holds only a part the person alone can give; work the fleet can do after a merge is an after-merge step on the change's story instead, filed as a `Continue: …` task when the merge goes through (`docs/required-actions.md`).
+A required action holds only a part the person alone can give;
+work the fleet can do after a merge is an after-merge step on the change's story instead,
+filed as a `Continue: …` task when the merge goes through (`docs/required-actions.md`).
 Consent gates, sign-in and signing boundaries remain unchanged.
 
 ## A test runs on the Mac only when it needs a Mac (person, 2026-10-28)
 
-Asked as "is it actually ok to dedup all the mac journeys that are covered by linux journeys, and just rely on linux to test those flows?", with the instruction "make sure this becomes a durable principle for future tests so we don't gradually regress back".
+Asked as "is it actually ok to dedup all the mac journeys that are covered by linux journeys,
+and just rely on linux to test those flows?",
+with the instruction "make sure this becomes a durable principle for future tests so we don't gradually regress back".
 It covers every test.
 A test runs on the Mac only when it needs a Mac.
 Linux runs every test it can.
-The full-check Mac lane runs only the tests that need it, in the run on `main` too; every alpha runs every journey, or reuses the swept batch's (the person: "old set at the release check only, from the first piece on").
+The full-check Mac lane runs only the tests that need it,
+in the run on `main` too;
+every alpha runs every journey,
+or reuses the swept batch's (the person:
+"old set at the release check only,
+from the first piece on").
 The person's an earlier task pick,
 "Repeat on GitHub,
 start now",
@@ -116,7 +154,11 @@ such as one on the Mac list,
 also keeps three on the Mac.
 A journey that needs a Mac carries `MAC_ONLY_TAG` (`tests/e2e/tags.ts`): it skips on Linux, or it has a step only a Mac runs.
 A unit test that needs a Mac is a file of the reviewed list in `scripts/mac-unit-tests.ts` (`docs/test-cohorts.md`).
-The person's an earlier task choice, "One Mac round for each edited journey", bends the rule for an edited journey only: a request for it runs every test of it once on the Mac as well, since eight later failures in one week were edited journeys that passed on Linux and failed on the Mac.
+The person's an earlier task choice,
+"One Mac round for each edited journey",
+bends the rule for an edited journey only:
+a request for it runs every test of it once on the Mac as well,
+since eight later failures in one week were edited journeys that passed on Linux and failed on the Mac.
 The Mac's full-check lane, main's run and every other journey keep the rule.
 
 Three checks hold the rule for journeys, so it does not wear away:
@@ -158,7 +200,9 @@ How a feature does this is `docs/work-mode.md`, "A new feature"; `node scripts/s
 
 ## A new feature works in every setup (person, 2026-12-07)
 
-The person's words: "we should avoid building features that only work in a particular configuration. heygm can be set up in many ways in terms of machine configuration, and new features need to support ALL permutations unless there's a clear reason why it can't."
+The person's words:
+"we should avoid building features that only work in a particular configuration. heygm can be set up in many ways in terms of machine configuration,
+and new features need to support ALL permutations unless there's a clear reason why it can't."
 The person added this rule to an approved plan, which grew from an outside request where a secret's lasting yes worked only on the GM's computer.
 A new feature works in every setup below, and every combination of them:
 
@@ -189,7 +233,9 @@ Every person control - each choice, consent, sign-in, setting, upkeep step and m
 No person step is offered only there, and no feature waits on a prompt or dialog on its screen.
 A consent that needs the person confirmed is confirmed on the computer they are at, under its own confirmation and a key the GM's computer checks.
 A window's own look, keys, voice, frames and files stay its own.
-A control stays on the GM's computer only for one of the seven reasons in "A new feature works in every setup", or where an organization's policy there asks for the person at that computer, and the change names it under Not done.
+A control stays on the GM's computer only for one of the seven reasons in "A new feature works in every setup",
+or where an organization's policy there asks for the person at that computer,
+and the change names it under Not done.
 
 ## A refusal carries what passes (person, 2026-12-04)
 
@@ -242,7 +288,9 @@ A new iPhone check adds its Android counterpart in the same change.
 
 ## The home computer updates first (person, 2026-12-11)
 
-The person's words: "we always let home update first (requires a click), and home then make other machines catch up... don't let each individual machine decide their own update automatically because that would cause a lot of inconsistencies and potential breakage".
+The person's words:
+"we always let home update first (requires a click),
+and home then make other machines catch up... don't let each individual machine decide their own update automatically because that would cause a lot of inconsistencies and potential breakage".
 Every app update design lets the home computer update first, and that update starts only on a click.
 Once the home runs the new version, the home makes every other computer, and the app open on it, catch up to that version.
 No computer or app decides or starts its own update.

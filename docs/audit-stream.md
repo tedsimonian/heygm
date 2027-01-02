@@ -1,6 +1,10 @@
 # The audit stream
 
-An organization that runs HeyGM on many computers sees what the studio did outside the person's projects: each page the studio's browser opened or was refused, each file it downloaded, each integration call, and each shell command the GM or a helper asked for.
+An organization that runs HeyGM on many computers sees what the studio did outside the person's projects:
+each page the studio's browser opened or was refused,
+each file it downloaded,
+each integration call,
+and each shell command the GM or a helper asked for.
 The events go to the collector an administrator's managed Claude Code setup names, beside the organization's errors and heartbeat (`docs/usage-report.md`, "Errors, the heartbeat and kept batches"), and only where that setup exports logs: there is no policy key of its own, and a setup without logs gets none.
 The collector forwards them to the organization's SIEM by event name.
 
@@ -18,15 +22,45 @@ The collector forwards them to the organization's SIEM by event name.
 
 Each event is a log record in Claude Code's event shape: a body naming it (`heygm.browser.page`), `event.name` without the prefix, and `event.timestamp`.
 
-- `heygm.browser.page`: each top-level page the studio's browser opened or was refused, heard where `TaskBrowsers` decides whether a page may load, so the built-in engine and Google Chrome alike, a redirect's every hop included.
+- `heygm.browser.page`:
+  each top-level page the studio's browser opened or was refused,
+  heard where `TaskBrowsers` decides whether a page may load,
+  so the built-in engine and Google Chrome alike,
+  a redirect's every hop included.
   A frame inside a page is not a page.
   A page's own move to a `blob:` address is heard once on the built-in engine, which asks its policy about it; a move to `about:blank` reaches no check on either engine and is not sent, and Google Chrome loads every such move without a request and sends none of them.
   A helper's open the browser refuses before any page loads, such as a `file:` address, is a refused page too.
   It carries `browser.outcome` (`opened` or `refused`) and, for a refusal, `browser.refusal`, the browser policy's reason (`RequestDecision.kind`, or `kept-profile` for a site its task may not use in the kept profile, or the open check's own).
 - `heygm.browser.download`: each download, once at its start and once at its end (`download.phase`), with its size (`file.size`) and, at the end of one that completed, the saved file's SHA-256 (`file.hash.sha256`), read from the evidence folder after the file is whole, so the end may arrive after later pages.
   `download.outcome` is `completed`, `cancelled`, `interrupted`, or `not-saved` where the evidence folder could not take it.
-- `heygm.integration.call`: each call that reached a rule's decision, with the integration's kind, the connection's name, the action and its effect (`reads`, `changes` or `sends`), the caller (`task`, `gm` or `panel`), the yes that let it run (`integration.approval`) and how it ended (`integration.outcome`: `ran`, `refused`, `unknown` or `asked`).
-  The approval is `always` (Always allowed), `group` (a tool the place added after its group was set to Always allowed, `docs/integrations.md`, "Group rules"), `place-asks` (a place that asks the person itself), `place` (a place's Always allow here), `task` (allowed for the rest of the task), `job` (a call an inside job placed), `reader` (an unsafe data reader's rule), `person-once`, `person-task` or `person-always` (the person's pick on its card), `words` (a helper's `github_write` sent on a yes in the person's words that it named, recorded as its sign-in's connection write), or `none` where nothing let it run: a call held for the person's card is `asked`, and one refused for a missing reason is `refused`.
+- `heygm.integration.call`:
+  each call that reached a rule's decision,
+  with the integration's kind,
+  the connection's name,
+  the action and its effect (`reads`,
+  `changes` or `sends`),
+  the caller (`task`,
+  `gm` or `panel`),
+  the yes that let it run (`integration.approval`) and how it ended (`integration.outcome`:
+  `ran`,
+  `refused`,
+  `unknown` or `asked`).
+  The approval is `always` (Always allowed),
+  `group` (a tool the place added after its group was set to Always allowed,
+  `docs/integrations.md`,
+  "Group rules"),
+  `place-asks` (a place that asks the person itself),
+  `place` (a place's Always allow here),
+  `task` (allowed for the rest of the task),
+  `job` (a call an inside job placed),
+  `reader` (an unsafe data reader's rule),
+  `person-once`,
+  `person-task` or `person-always` (the person's pick on its card),
+  `words` (a helper's `github_write` sent on a yes in the person's words that it named,
+  recorded as its sign-in's connection write),
+  or `none` where nothing let it run:
+  a call held for the person's card is `asked`,
+  and one refused for a missing reason is `refused`.
   A helper's `github_write` that asks outside its own project goes through its sign-in's connection write, so it is on the stream as that connection's call whichever tool sent it.
   A call refused before any rule, for an unknown connection, a paused one, an action turned off or an input that does not parse, is not on the stream.
 - `claude_code.tool_result` with `tool_name` `Bash`: each shell command the agent asked for, shaped as Claude's own client sends its own ("Shell commands" below).
@@ -44,7 +78,16 @@ A call id longer than 256 characters, such as one a LiteLLM proxy in front of Ve
 The record goes once the call's answer reaches the agent, or when the session closes on a call still open, which then goes without a duration and as not successful.
 It carries `tool_use_id`, `success`, `duration_ms` and, on Pi, the exit code as `heygm.shell.exit_code` where the command ended (a signal leaves it out).
 On Pi, `success` is `true` only for a call answered without error whose command exited 0; Antigravity tells the app no exit code, so its records carry none, and its `success` is the program's own word that the call completed rather than failed.
-On Pi it also carries, for a command that became a background job (one the agent sent to the background, or still running when the tool stops waiting, `SYNC_CAP_MS` in `src/core/jobs/jobManager.ts`), the job as `heygm.shell.job_id` and no exit code: the job's own `heygm.shell.job_end` follows when it exits on its own, with its `exit_code`, `success` and `duration_ms`, a job its helper stopped by its id sends one too, and a job stopped by its task's end or the app's quit sends none.
+On Pi it also carries,
+for a command that became a background job (one the agent sent to the background,
+or still running when the tool stops waiting,
+`SYNC_CAP_MS` in `src/core/jobs/jobManager.ts`),
+the job as `heygm.shell.job_id` and no exit code:
+the job's own `heygm.shell.job_end` follows when it exits on its own,
+with its `exit_code`,
+`success` and `duration_ms`,
+a job its helper stopped by its id sends one too,
+and a job stopped by its task's end or the app's quit sends none.
 
 A Claude session sends none: Claude's own client sends each of its commands to the same managed setup as `claude_code.tool_result`, so the app never repeats one, and what that record holds is the client's own choice.
 
@@ -63,12 +106,19 @@ An event keeps at most 8,192 characters of an address and of a command, and 1,02
 
 ## The person's hold
 
-Nothing the person does while holding the browser is on the stream (`docs/task-browser.md`, "Taking control"): no page heard while its control is `person`, and no download that started then, even one that ends after the return.
+Nothing the person does while holding the browser is on the stream (`docs/task-browser.md`,
+"Taking control"):
+no page heard while its control is `person`,
+and no download that started then,
+even one that ends after the return.
 While the person waits for a helper's running command (`taking`), that command's pages are still the helper's.
 
 ## On a computer that runs work
 
-The computer where an event happens sends it to its own managed setup with the task's key the home's open named, as it sends its own errors, and crosses it to the home on `gm:work:browser-event` with the computer's name, its account and the logs address it already sent to.
+The computer where an event happens sends it to its own managed setup with the task's key the home's open named,
+as it sends its own errors,
+and crosses it to the home on `gm:work:browser-event` with the computer's name,
+its account and the logs address it already sent to.
 The home sends it to its own managed setup with the task's key and harness from its own record of the task, since the crossing carries the task's id alone, unless that setup's logs address is the one the event was already sent to, so a collector both computers share gets each event once.
 A home that predates the stream does not list `audit-events`, and the computer crosses nothing to it; a home that predates shell commands does not list `audit-shell-commands` (`src/shared/contract-changes/audit-shell-commands.md`), and the computer crosses none of them to it, while still sending them to its own setup.
 A task's browser hears nothing for the stream, and reads no download back for its hash, while nothing would take the event: on the home, while its setup takes no logs (`auditing`, `auditSender`); on a computer that runs work, while neither its own setup takes logs nor its home lists `audit-events`.
@@ -76,8 +126,30 @@ Integration calls happen at the home, which sends them.
 
 ## Tests
 
-`auditStream.integration.test.ts` (`src/core/usageReport/`) holds this page against real local collectors and managed settings files: each page, refusal and download with its hash from a helper's browser, nothing during the person's hold, the content switch, a setup without logs, integration calls asked, run under each of the person's answers, under a task's yes, a place kept, a place that asks itself and Always allow, and a computer that runs work crossing to the home, a shared collector and an older home.
-`shellAudit.integration.test.ts` holds "Shell commands" the same way: a real Pi helper session on a real Pi runtime and the app's own bash runner, with the switch on and off, a setup without logs, a background job that ends and one its task stopped, an Antigravity session against the program's stand-in, the installed Claude client boxed against a stand-in model whose command reaches the collector once, from its own client, and a computer that runs work crossing to the home, a shared collector and an older home; each checks that no broadcast event carries the command.
+`auditStream.integration.test.ts` (`src/core/usageReport/`) holds this page against real local collectors and managed settings files:
+each page,
+refusal and download with its hash from a helper's browser,
+nothing during the person's hold,
+the content switch,
+a setup without logs,
+integration calls asked,
+run under each of the person's answers,
+under a task's yes,
+a place kept,
+a place that asks itself and Always allow,
+and a computer that runs work crossing to the home,
+a shared collector and an older home.
+`shellAudit.integration.test.ts` holds "Shell commands" the same way:
+a real Pi helper session on a real Pi runtime and the app's own bash runner,
+with the switch on and off,
+a setup without logs,
+a background job that ends and one its task stopped,
+an Antigravity session against the program's stand-in,
+the installed Claude client boxed against a stand-in model whose command reaches the collector once,
+from its own client,
+and a computer that runs work crossing to the home,
+a shared collector and an older home;
+each checks that no broadcast event carries the command.
 `shellCalls.test.ts` runs every order of up to five steps of one call, starts, answers, ends, job ends and the session's close, on the real `ShellCalls`: each command is reported once and its job's end at most once, after it.
 `auditFormats.test.ts` checks every event kind and phase against each shape of address, input and command with the switch on and off, and `taskBrowsers.audit.test.ts` every hold phase against every way an event starts.
 `tests/e2e/task-browser-audit.spec.ts` drives the built-in engine on the real Electron host to a local collector, and `chromeEngine.integration.test.ts` the installed Google Chrome.

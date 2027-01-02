@@ -654,7 +654,7 @@ export type SeatMoveReason = SeatPauseClass | "studio_only" | "instructions";
 /** The welcome wake's words for a person new to cards; a scripted stand-in recognizes them. */
 export const WELCOME_WAKE_WORDS = "has never seen a card";
 
-/** Which rule a scheduled wake came from and the project it names: ` by automation 1a2b "Weekly review" for project PI3 (gm-3000)`. */
+/** Which rule a scheduled wake came from and the project it names: ` by automation 1a2b "Weekly review" for project PI3 (heygm)`. */
 function scheduledSource(facts: Extract<WakeFacts, { kind: "scheduled" }>): string {
   const rule = facts.rule
     ? ` by automation ${facts.rule.id}${facts.rule.name ? ` ${JSON.stringify(facts.rule.name)}` : ""}`

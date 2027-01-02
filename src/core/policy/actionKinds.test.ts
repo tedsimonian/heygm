@@ -59,7 +59,7 @@ it("passes and keys a Claude task command the same with or without its descripti
  * line passes the gate's first step through the tool exactly as it would
  * through the shell, never more. Every line of one or two commands drawn
  * from nine a helper writes - the app's task commands, the integrations
- * command, a stop, a GM 3000 name, a path to a command, a push and an
+ * command, a stop, a HeyGM name, a path to a command, a push and an
  * expansion - joined by `;`, `&&` or a pipe: 9 + 9 x 9 x 3 cases.
  */
 it("passes a line through the helper's command tool exactly as through its shell", () => {
@@ -70,7 +70,7 @@ it("passes a line through the helper's command tool exactly as through its shell
     "heygm-browser-axi open https://example.com",
     "heygm-integrations-axi call github issues '{}'",
     "heygm-stops-axi add --label 'Dev server' 'pkill -f vite'",
-    "gm-task-axi progress --text 'Rebased'",
+    "heygm-task-axi progress --text 'Rebased'",
     "/opt/bin/heygm-task-axi progress --text 'Rebased'",
     "git push origin HEAD",
     "echo $HOME",

@@ -78,8 +78,8 @@ function project(overrides: Partial<PanelProject> = {}): PanelProject {
   return {
     id: "proj-r1",
     key: "PI3",
-    name: "gm-3000",
-    repo: { name: "gm-3000" },
+    name: "heygm",
+    repo: { name: "heygm" },
     archived: false,
     counts: { needsYou: 0, waitingOnYou: 0, open: 0, active: 1, doneRecent: 0 },
     ...overrides,
@@ -351,7 +351,7 @@ describe("the Tasks panel's rows", () => {
 
   it("reads the trailing chrome as the project's name, never the task key", () => {
     const current = board({ projects: [project(), scratch] });
-    expect(projectNameOf(current, task())).toBe("gm-3000");
+    expect(projectNameOf(current, task())).toBe("heygm");
     expect(projectNameOf(current, task({ projectId: "scratch" }))).toBe("Scratch");
     expect(projectNameOf(current, task({ projectId: "gone" }))).toBe("");
   });

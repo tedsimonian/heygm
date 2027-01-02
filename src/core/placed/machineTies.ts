@@ -40,7 +40,7 @@ export function machineNames(
 /** One open task here and what can tie a machine to it. */
 export type TaskTies = {
   taskId: string;
-  /** Its key, such as an earlier task, where this computer knows it. */
+  /** Its key, such as HGM-12, where this computer knows it. */
   key?: string;
   /** Its working copy and temporary folder, in their own spellings and real paths. */
   prefixes: readonly string[];

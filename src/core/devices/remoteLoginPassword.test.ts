@@ -216,7 +216,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       address: sshd.address,
       trusted: hostTrustSshOptions(known, sshd.address, other),
       methods: ["password"],
-      publicLine: "ssh-ed25519 AAAA gm-3000",
+      publicLine: "ssh-ed25519 AAAA heygm",
       password,
     });
     // SSH refused the Mac before it signed in, so the askpass was never answered.
@@ -230,7 +230,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         address: sshd.address,
         trusted: [],
         methods: ["password"],
-        publicLine: "ssh-ed25519 AAAA gm-3000",
+        publicLine: "ssh-ed25519 AAAA heygm",
         password: none,
       }),
     ).toEqual({ refusal: "host-unknown" });

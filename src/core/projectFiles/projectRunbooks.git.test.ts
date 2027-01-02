@@ -131,6 +131,9 @@ function runbookFiles(
   };
 }
 
+/** The names a manifest used before HeyGM's own words (`manifestInTodaysNames`). */
+const OLDER = { gm: "firstmate", when: "firstmateWhen", studio: "crew" };
+
 /** A task's facts in a repository: every studio section with no selector serves it. */
 function taskIn(repoId: string): RunbookFacts {
   return {
@@ -309,6 +312,28 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     );
     expect(w.runbooks.gmGuide(id).text).toBe("Guide for release.");
     expect(w.runbooks.studio(taskIn("harbour")).served).toContainEqual({ id, source: "project" });
+  });
+
+  it("serves a runbook whose manifest was written with the older names", async () => {
+    const harbour = repository("harbour");
+    const files = { ...RELEASE };
+    const path = ".heygm/runbooks/release/runbook.json";
+    const { gm, gmWhen, studio, ...rest } = JSON.parse(files[path] ?? "");
+    files[path] = JSON.stringify({
+      ...rest,
+      [OLDER.gm]: gm,
+      [OLDER.when]: gmWhen,
+      [OLDER.studio]: studio,
+    });
+    harbour.push(files);
+    const w = world([harbour], new Map([["harbour", "Harbour"]]));
+    await w.read(harbour);
+    const id = projectRunbookId("harbour", "release");
+    w.runbooks.set(id, true);
+    await w.addIt(id);
+    expect(w.view(id)).toMatchObject({ enabled: true });
+    expect(w.studioText("harbour")).toContain("Tag each release from main.");
+    expect(w.runbooks.gmGuide(id).text).toBe("Guide for release.");
   });
 
   // Plan, done-when 3: a person-merged change reaches the next session with no click; a push outside

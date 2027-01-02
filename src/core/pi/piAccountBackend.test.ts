@@ -188,7 +188,7 @@ describe("PiAccountBackend login hang", () => {
   });
 
   it("an aborted sign-in leaves no orphaned account store once its runtime work settles", async () => {
-    // The leak (fm3000-devmode-auth-message-s1): the login rejects while
+    // The leak (devmode-auth-message-s1): the login rejects while
     // runtime creation is still running, the vault's cleanup deletes the
     // store dir, and the runaway creation then writes it back - two empty
     // store files with no registry entry, forever.

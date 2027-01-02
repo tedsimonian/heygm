@@ -50,7 +50,7 @@ describe("StudioSupervisor direction context", () => {
           return knowledge;
         },
       });
-      const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "gm-3000" });
+      const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "heygm" });
       knowledge?.directions.change({
         op: "add",
         id: "smoke-check",
@@ -91,7 +91,7 @@ describe("StudioSupervisor direction context", () => {
           return knowledge;
         },
       });
-      const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "gm-3000" });
+      const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "heygm" });
       for (const [id, scope, text] of [
         ["secrets-storage", "everywhere", "Keep new secrets in HeyGM's Secrets."],
         ["smoke-check", repo.id, "Check package smoke before publishing."],
@@ -129,7 +129,7 @@ describe("StudioSupervisor direction context", () => {
         return knowledge;
       },
     });
-    const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "gm-3000" });
+    const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "heygm" });
     knowledge?.directions.change({
       op: "add",
       scope: repo.id,
@@ -185,7 +185,7 @@ describe("StudioSupervisor direction context", () => {
           projects: { get: (id) => registry.get(id), list: () => registry.list() },
         }),
     });
-    const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "gm-3000" });
+    const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "heygm" });
     await supervisor.intake.commission({
       title: "Save the retries article",
       intent: intentOf("Save the article about inbox retries as a reference."),

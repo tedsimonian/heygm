@@ -110,7 +110,7 @@ describe("a report goes once, as typed facts only, whatever Diagnostics says, un
           settings,
           emit: () => undefined,
           raw: wire,
-          telemetryConfig: { websiteID: SITE, app: "gm-3000", version: VERSION },
+          telemetryConfig: { websiteID: SITE, app: "heygm", version: VERSION },
           destination,
           decisions: { list: () => [], count: () => 0 },
           newInstallId: () => `00000000-0000-4000-8000-${String(++minted).padStart(12, "0")}`,

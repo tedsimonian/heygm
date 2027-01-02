@@ -172,8 +172,7 @@ describe("one computer's files", () => {
 
   it("refuses the sign-ins in every app folder the app has had, and in one made after the first look", async () => {
     const { home, userData, reach, stagingDir } = computer();
-    // The one-time move leaves the GM 3000 folder in place, its sign-ins still in it.
-    const older = join(dirname(userData), "gm-3000");
+    const older = join(dirname(userData), "heygm");
     mkdirSync(join(older, "forges"), { recursive: true });
     writeFileSync(join(older, "forges", "github.com.json"), "{}");
     mkdirSync(join(older, "work"), { recursive: true });
@@ -189,8 +188,8 @@ describe("one computer's files", () => {
     const refusals = [
       join(older, "forges", "github.com.json"),
       join(older, "work", "home.json"),
-      "~/Library/Application Support/gm-3000/devices/key.json",
-      "~/Library/Application Support/gm-3000-dev/accounts/a1/auth.json",
+      "~/Library/Application Support/heygm/devices/key.json",
+      "~/Library/Application Support/heygm-dev/accounts/a1/auth.json",
       "~/Documents/later/secrets.json",
     ];
     for (const path of refusals)

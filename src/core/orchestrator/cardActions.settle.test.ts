@@ -921,7 +921,7 @@ describe("StudioSupervisor", () => {
 
 /**
  * Cards as threads, phase 1 (person-approved 2026-09-20, R4 of
- * `fm3000-card-close-decision-model-s1`). A card is the head of a
+ * `card-close-decision-model-s1`). A card is the head of a
  * conversation with its author, and what the person types under a
  * helper's card is a person steer to that helper - never a GM
  * turn, and never a close.

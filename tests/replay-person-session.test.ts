@@ -1136,8 +1136,8 @@ describe("the CLI", () => {
       "asked-form",
       "closed-choice",
       "dec23-persistent",
-      "fleet-person-only",
       "fleet-mixed",
+      "fleet-person-only",
       "handoff-approval",
       "handoff-start",
       "oct22-program",
@@ -1519,12 +1519,12 @@ describe("a Claude-served helper's record (the session contract's step 6)", () =
         }),
         call("a1", 2, "Bash", { command: "pnpm build", run_in_background: true }),
         queued("n1", 3, "<task-notification>build done</task-notification>", "task-notification"),
-        call("a2", 4, "mcp__gm__emit_card", {
+        call("a2", 4, "mcp__heygm__emit_card", {
           title: "Plan: solid cards",
           body: "<p>Plan.</p>",
         }),
         queued("s1", 5, "The user replied in the thread on your card.", "prompt"),
-        call("a3", 6, "mcp__gm__report", { text: "Revised." }),
+        call("a3", 6, "mcp__heygm__report", { text: "Revised." }),
       ]
         .map((entry) => JSON.stringify(entry))
         .join("\n")}\n`,

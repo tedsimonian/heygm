@@ -392,7 +392,7 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
               {
                 type: "tool_use",
                 id: `toolu-${n}`,
-                name: `mcp__gm__${turn.tool.name}`,
+                name: `mcp__heygm__${turn.tool.name}`,
                 input: turn.tool.args,
               },
             ],

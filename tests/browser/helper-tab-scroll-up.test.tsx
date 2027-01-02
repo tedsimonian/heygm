@@ -1,4 +1,6 @@
-import { HELPER_WORDS, type StudioLine } from "@shared/studioTranscript";
+import { helperName } from "@shared/helperNames";
+import * as m from "@shared/i18n/messages.generated";
+import type { StudioLine } from "@shared/studioTranscript";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { HELPER_FILES_TASK as TASK_ID } from "../fixtures/helperTabFiles";
@@ -54,7 +56,11 @@ test("a reader's small upward scroll steps in the Helper tab stay, and a new lin
   await openWindow(bridge);
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.getState().openHelperView(TASK_ID);
-  await expect.element(page.getByRole("textbox", { name: HELPER_WORDS.field })).toBeVisible();
+  await expect
+    .element(
+      page.getByRole("textbox", { name: m.helperFieldNamed({ helper: helperName("random") }) }),
+    )
+    .toBeVisible();
   await stageAtRest();
 
   const log = () => {

@@ -6,7 +6,6 @@ import {
   mkdirSync,
   openSync,
   readFileSync,
-  realpathSync,
   renameSync,
   rmSync,
   statSync,
@@ -14,7 +13,6 @@ import {
   writeSync,
 } from "node:fs";
 import { createRequire } from "node:module";
-import { hostname } from "node:os";
 import { dirname, join } from "node:path";
 import type { DownloadedUpdateHelper } from "electron-updater/out/DownloadedUpdateHelper";
 import { describe, expect, it, vi } from "vitest";
@@ -25,12 +23,9 @@ import {
   keepShipItLogs,
   shipItCache,
 } from "../scripts/installer-update-trace";
-import { runMove } from "../src/core/folderMove/move";
 import { hostEnv } from "../src/core/hostEnv";
-import { RETIRED_PROFILE_MARKER } from "../src/core/storage/retiredProfile";
 import { resetMacDownloadCache } from "./fixtures/installed-updates/downloadCache";
 import { readInstalledVersion } from "./fixtures/installed-updates/readVersion";
-import { assertSavedWorkMoved, seedSavedWork } from "./fixtures/installed-updates/savedWork";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // Integration: the actual folder mover uses the system copier and SQLite on
@@ -343,23 +338,4 @@ describe("installed-update observations", () => {
     expect(() => readInstalledVersion(app, snapshot)).toThrow(SyntaxError);
     expect(existsSync(snapshot)).toBe(false);
   });
-
-  // An earlier task's preservation promise follows the existing migration contract:
-  // the retired original is the recovery copy, never a folder to delete.
-  it("checks the real handover and refuses a missing or reopened recovery copy", async () => {
-    const root = realpathSync(scratchDir("gm-installed-handover-"));
-    const from = join(root, "gm-3000");
-    const to = join(root, "heygm");
-    seedSavedWork(from);
-    const result = await runMove(
-      { from, to },
-      { platform: process.platform, hostname: hostname(), claudeConfigDir: join(root, ".claude") },
-    );
-    expect(result.kind).toBe("moved");
-    expect(() => assertSavedWorkMoved(from, to)).not.toThrow();
-    rmSync(join(from, RETIRED_PROFILE_MARKER));
-    expect(() => assertSavedWorkMoved(from, to)).toThrow("The recovery copy must be retired");
-    rmSync(from, { recursive: true });
-    expect(() => assertSavedWorkMoved(from, to)).toThrow();
-  }, 10_000);
 });

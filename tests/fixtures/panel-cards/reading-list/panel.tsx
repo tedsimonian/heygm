@@ -1,5 +1,5 @@
-import type { PanelProps } from "@gm/contracts";
-import { Button, Input, MicroLabel, Row } from "@gm/ui";
+import type { PanelProps } from "@heygm/contracts";
+import { Button, Input, MicroLabel, Row } from "@heygm/ui";
 import { useEffect, useState } from "react";
 import { notesId, PIECES } from "./pieces";
 

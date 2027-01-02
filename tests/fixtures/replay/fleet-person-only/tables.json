@@ -161,7 +161,7 @@
       "task_id": "8c100001",
       "verdict": "routine",
       "summary": "The midnight crossing result matches the expected service.",
-      "wake": "[gm-op] helper 1 reported on task 8c100001 \"Check the midnight crossing\": The trial timetable matches the harbour schedule for this slot. The board retains th",
+      "wake": "[gm-op] helper 1 reported on task 8c100001 \"Check the midnight crossing\": The trial timetable matches the harbour schedule for this slot. The board retains the ",
       "wake_kind": "helper-report",
       "at": 1738591834000,
       "model": "fixture-model"
@@ -171,7 +171,7 @@
       "task_id": "8c100002",
       "verdict": "routine",
       "summary": "The holiday service result matches the expected service.",
-      "wake": "[gm-op] helper 2 reported on task 8c100002 \"Check the holiday service\": The trial timetable matches the harbour schedule for this slot. The board retains the ",
+      "wake": "[gm-op] helper 2 reported on task 8c100002 \"Check the holiday service\": The trial timetable matches the harbour schedule for this slot. The board retains the pr",
       "wake_kind": "helper-report",
       "at": 1738591864000,
       "model": "fixture-model"
@@ -181,7 +181,7 @@
       "task_id": "8c100003",
       "verdict": "person",
       "summary": "The wheelchair berth result matches the expected service.",
-      "wake": "[gm-op] helper 3 reported on task 8c100003 \"Check the wheelchair berth\": The trial timetable matches the harbour schedule for this slot. The board retains the",
+      "wake": "[gm-op] helper 3 reported on task 8c100003 \"Check the wheelchair berth\": The trial timetable matches the harbour schedule for this slot. The board retains the p",
       "wake_kind": "helper-report",
       "at": 1738591894000,
       "model": "fixture-model"
@@ -191,7 +191,7 @@
       "task_id": "8c100004",
       "verdict": "routine",
       "summary": "The return fare result matches the expected service.",
-      "wake": "[gm-op] helper 4 reported on task 8c100004 \"Check the return fare\": The trial timetable matches the harbour schedule for this slot. The board retains the prio",
+      "wake": "[gm-op] helper 4 reported on task 8c100004 \"Check the return fare\": The trial timetable matches the harbour schedule for this slot. The board retains the prior ",
       "wake_kind": "helper-report",
       "at": 1738591924000,
       "model": "fixture-model"
@@ -201,7 +201,7 @@
       "task_id": "8c100005",
       "verdict": "routine",
       "summary": "The weather notice result matches the expected service.",
-      "wake": "[gm-op] helper 5 reported on task 8c100005 \"Check the weather notice\": The trial timetable matches the harbour schedule for this slot. The board retains the p",
+      "wake": "[gm-op] helper 5 reported on task 8c100005 \"Check the weather notice\": The trial timetable matches the harbour schedule for this slot. The board retains the pri",
       "wake_kind": "helper-report",
       "at": 1738591954000,
       "model": "fixture-model"
@@ -211,7 +211,7 @@
       "task_id": "8c100006",
       "verdict": "person",
       "summary": "The late departure result matches the expected service.",
-      "wake": "[gm-op] helper 6 reported on task 8c100006 \"Check the late departure\": The trial timetable matches the harbour schedule for this slot. The board retains the p",
+      "wake": "[gm-op] helper 6 reported on task 8c100006 \"Check the late departure\": The trial timetable matches the harbour schedule for this slot. The board retains the pri",
       "wake_kind": "helper-report",
       "at": 1738591984000,
       "model": "fixture-model"
@@ -221,7 +221,7 @@
       "task_id": "8c100007",
       "verdict": "routine",
       "summary": "The midnight crossing result matches the expected service.",
-      "wake": "[gm-op] helper 7 reported on task 8c100007 \"Check the midnight crossing\": The trial timetable matches the harbour schedule for this slot. The board retains th",
+      "wake": "[gm-op] helper 7 reported on task 8c100007 \"Check the midnight crossing\": The trial timetable matches the harbour schedule for this slot. The board retains the ",
       "wake_kind": "helper-report",
       "at": 1738592014000,
       "model": "fixture-model"
@@ -231,7 +231,7 @@
       "task_id": "8c100008",
       "verdict": "routine",
       "summary": "The holiday service result matches the expected service.",
-      "wake": "[gm-op] helper 8 reported on task 8c100008 \"Check the holiday service\": The trial timetable matches the harbour schedule for this slot. The board retains the ",
+      "wake": "[gm-op] helper 8 reported on task 8c100008 \"Check the holiday service\": The trial timetable matches the harbour schedule for this slot. The board retains the pr",
       "wake_kind": "helper-report",
       "at": 1738592044000,
       "model": "fixture-model"
@@ -241,7 +241,7 @@
       "task_id": "8c100009",
       "verdict": "person",
       "summary": "The wheelchair berth result matches the expected service.",
-      "wake": "[gm-op] helper 9 reported on task 8c100009 \"Check the wheelchair berth\": The trial timetable matches the harbour schedule for this slot. The board retains the",
+      "wake": "[gm-op] helper 9 reported on task 8c100009 \"Check the wheelchair berth\": The trial timetable matches the harbour schedule for this slot. The board retains the p",
       "wake_kind": "helper-report",
       "at": 1738592074000,
       "model": "fixture-model"
@@ -251,7 +251,7 @@
       "task_id": "8c10000a",
       "verdict": "routine",
       "summary": "The return fare result matches the expected service.",
-      "wake": "[gm-op] helper 10 reported on task 8c10000a \"Check the return fare\": The trial timetable matches the harbour schedule for this slot. The board retains the pri",
+      "wake": "[gm-op] helper 10 reported on task 8c10000a \"Check the return fare\": The trial timetable matches the harbour schedule for this slot. The board retains the prior",
       "wake_kind": "helper-report",
       "at": 1738592104000,
       "model": "fixture-model"
@@ -261,7 +261,7 @@
       "task_id": "8c10000b",
       "verdict": "routine",
       "summary": "The weather notice result matches the expected service.",
-      "wake": "[gm-op] helper 11 reported on task 8c10000b \"Check the weather notice\": The trial timetable matches the harbour schedule for this slot. The board retains the ",
+      "wake": "[gm-op] helper 11 reported on task 8c10000b \"Check the weather notice\": The trial timetable matches the harbour schedule for this slot. The board retains the pr",
       "wake_kind": "helper-report",
       "at": 1738592134000,
       "model": "fixture-model"
@@ -271,7 +271,7 @@
       "task_id": "8c10000c",
       "verdict": "person",
       "summary": "The late departure result matches the expected service.",
-      "wake": "[gm-op] helper 12 reported on task 8c10000c \"Check the late departure\": The trial timetable matches the harbour schedule for this slot. The board retains the ",
+      "wake": "[gm-op] helper 12 reported on task 8c10000c \"Check the late departure\": The trial timetable matches the harbour schedule for this slot. The board retains the pr",
       "wake_kind": "helper-report",
       "at": 1738592164000,
       "model": "fixture-model"
@@ -281,7 +281,7 @@
       "task_id": "8c10000d",
       "verdict": "routine",
       "summary": "The midnight crossing result matches the expected service.",
-      "wake": "[gm-op] helper 13 reported on task 8c10000d \"Check the midnight crossing\": The trial timetable matches the harbour schedule for this slot. The board retains t",
+      "wake": "[gm-op] helper 13 reported on task 8c10000d \"Check the midnight crossing\": The trial timetable matches the harbour schedule for this slot. The board retains the",
       "wake_kind": "helper-report",
       "at": 1738592194000,
       "model": "fixture-model"
@@ -291,7 +291,7 @@
       "task_id": "8c10000e",
       "verdict": "routine",
       "summary": "The holiday service result matches the expected service.",
-      "wake": "[gm-op] helper 14 reported on task 8c10000e \"Check the holiday service\": The trial timetable matches the harbour schedule for this slot. The board retains the",
+      "wake": "[gm-op] helper 14 reported on task 8c10000e \"Check the holiday service\": The trial timetable matches the harbour schedule for this slot. The board retains the p",
       "wake_kind": "helper-report",
       "at": 1738592224000,
       "model": "fixture-model"
@@ -301,7 +301,7 @@
       "task_id": "8c10000f",
       "verdict": "person",
       "summary": "The wheelchair berth result matches the expected service.",
-      "wake": "[gm-op] helper 15 reported on task 8c10000f \"Check the wheelchair berth\": The trial timetable matches the harbour schedule for this slot. The board retains th",
+      "wake": "[gm-op] helper 15 reported on task 8c10000f \"Check the wheelchair berth\": The trial timetable matches the harbour schedule for this slot. The board retains the ",
       "wake_kind": "helper-report",
       "at": 1738592254000,
       "model": "fixture-model"
@@ -311,7 +311,7 @@
       "task_id": "8c100010",
       "verdict": "routine",
       "summary": "The return fare result matches the expected service.",
-      "wake": "[gm-op] helper 16 reported on task 8c100010 \"Check the return fare\": The trial timetable matches the harbour schedule for this slot. The board retains the pri",
+      "wake": "[gm-op] helper 16 reported on task 8c100010 \"Check the return fare\": The trial timetable matches the harbour schedule for this slot. The board retains the prior",
       "wake_kind": "helper-report",
       "at": 1738592284000,
       "model": "fixture-model"
@@ -321,7 +321,7 @@
       "task_id": "8c100011",
       "verdict": "routine",
       "summary": "The weather notice result matches the expected service.",
-      "wake": "[gm-op] helper 17 reported on task 8c100011 \"Check the weather notice\": The trial timetable matches the harbour schedule for this slot. The board retains the ",
+      "wake": "[gm-op] helper 17 reported on task 8c100011 \"Check the weather notice\": The trial timetable matches the harbour schedule for this slot. The board retains the pr",
       "wake_kind": "helper-report",
       "at": 1738592314000,
       "model": "fixture-model"
@@ -331,7 +331,7 @@
       "task_id": "8c100012",
       "verdict": "person",
       "summary": "The late departure result matches the expected service.",
-      "wake": "[gm-op] helper 18 reported on task 8c100012 \"Check the late departure\": The trial timetable matches the harbour schedule for this slot. The board retains the ",
+      "wake": "[gm-op] helper 18 reported on task 8c100012 \"Check the late departure\": The trial timetable matches the harbour schedule for this slot. The board retains the pr",
       "wake_kind": "helper-report",
       "at": 1738592344000,
       "model": "fixture-model"
