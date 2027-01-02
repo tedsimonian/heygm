@@ -207,22 +207,22 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
       undefined,
       undefined,
       undefined,
-      "inf/tidy-docs",
+      "heygm/tidy-docs",
     );
-    expect(made.branch).toBe("inf/tidy-docs");
-    expect(await git(made.cwd, ["symbolic-ref", "--short", "HEAD"])).toBe("inf/tidy-docs");
-    await git(repo, ["branch", "inf/someone-elses"]);
+    expect(made.branch).toBe("heygm/tidy-docs");
+    expect(await git(made.cwd, ["symbolic-ref", "--short", "HEAD"])).toBe("heygm/tidy-docs");
+    await git(repo, ["branch", "heygm/someone-elses"]);
     expect(await workspace.listTaskBranches(repo)).toEqual([
-      { branch: "inf/tidy-docs", taskId: "cccc3333" },
+      { branch: "heygm/tidy-docs", taskId: "cccc3333" },
     ]);
-    expect((await workspace.workspaceAt("cccc3333"))?.branch).toBe("inf/tidy-docs");
+    expect((await workspace.workspaceAt("cccc3333"))?.branch).toBe("heygm/tidy-docs");
 
-    await git(made.cwd, ["branch", "-m", "inf/tidy-docs-renamed"]);
+    await git(made.cwd, ["branch", "-m", "heygm/tidy-docs-renamed"]);
     expect(await workspace.listTaskBranches(repo)).toEqual([
-      { branch: "inf/tidy-docs-renamed", taskId: "cccc3333" },
+      { branch: "heygm/tidy-docs-renamed", taskId: "cccc3333" },
     ]);
 
-    await workspace.removeTaskWorktree({ ...made, branch: "inf/tidy-docs-renamed" });
+    await workspace.removeTaskWorktree({ ...made, branch: "heygm/tidy-docs-renamed" });
     expect(await workspace.listTaskBranches(repo)).toEqual([]);
     expect(await git(repo, ["config", "--get-regexp", "heygmtask"]).catch(() => "")).toBe("");
   });
@@ -239,7 +239,7 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
       savedByAnother: (branch) => saved.includes(branch),
     });
 
-  it("takes the exact written name, or inf/ and the title's words with the task's code", async () => {
+  it("takes the exact written name, or heygm/ and the title's words with the task's code", async () => {
     const { paths } = await service();
     const repo = paths.defaultWorkspaceDir;
     const task = {
@@ -257,14 +257,14 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
     ).toBe("work/APP-42");
     // The title's slug stops at a hyphen before it passes 48 characters.
     expect(await named(repo, taskBranchStem(task))).toBe(
-      "inf/build-branch-names-from-the-naming-runbooks-4ab0",
+      "heygm/build-branch-names-from-the-naming-runbooks-4ab0",
     );
     expect(await named(repo, taskBranchStem({ ...task, title: "Réparer l'écran d'accueil" }))).toBe(
-      "inf/reparer-lecran-daccueil-4ab0",
+      "heygm/reparer-lecran-daccueil-4ab0",
     );
     // A title with no Latin letters or digits takes the task's key.
     expect(await named(repo, taskBranchStem({ ...task, title: "修复登录超时" }))).toBe(
-      "inf/inf-4200-4ab0",
+      "heygm/inf-4200-4ab0",
     );
   });
 
@@ -290,7 +290,7 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
   it("grows the code while the name is a branch, a remote-tracking branch or another task's saved branch", async () => {
     const { paths } = await service();
     const repo = paths.defaultWorkspaceDir;
-    const stem = "inf/branch-names-runbook";
+    const stem = "heygm/branch-names-runbook";
     await git(repo, ["branch", `${stem}-4ab0`]);
     await git(repo, ["update-ref", `refs/remotes/origin/${stem}-4ab0c`, "HEAD"]);
     // A branch under a folder of the name holds it as well.
@@ -300,8 +300,8 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
     await expect(named(repo, stem, [`${stem}-4ab0c9d`])).rejects.toThrow(
       `Every branch name from ${stem} for this task is taken in this project.`,
     );
-    await expect(named(repo, "inf/branch-names-runbook-4ab0/deeper")).rejects.toThrow(
-      `The branch ${stem}-4ab0 blocks inf/branch-names-runbook-4ab0/deeper-4ab0`,
+    await expect(named(repo, "heygm/branch-names-runbook-4ab0/deeper")).rejects.toThrow(
+      `The branch ${stem}-4ab0 blocks heygm/branch-names-runbook-4ab0/deeper-4ab0`,
     );
   });
 
@@ -312,9 +312,9 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
       undefined,
       undefined,
       undefined,
-      "inf/first-try-4ab0",
+      "heygm/first-try-4ab0",
     );
-    expect(await named(made.repoDir, "inf/second-try")).toBe("inf/first-try-4ab0");
+    expect(await named(made.repoDir, "heygm/second-try")).toBe("heygm/first-try-4ab0");
     // Sent a name worked out anew, as a computer that runs work is asked
     // again after a lost answer or a changed title, it answers that copy.
     const again = await workspace.createTaskWorktree(
@@ -322,16 +322,16 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
       undefined,
       undefined,
       undefined,
-      "inf/second-try-4ab0",
+      "heygm/second-try-4ab0",
     );
-    expect(again).toMatchObject({ cwd: made.cwd, branch: "inf/first-try-4ab0" });
+    expect(again).toMatchObject({ cwd: made.cwd, branch: "heygm/first-try-4ab0" });
   });
 
   it("refuses in words exactly the names git refuses, and the app's batch branches", async () => {
     const { paths } = await service();
     const repo = paths.defaultWorkspaceDir;
     const names = [
-      "inf/ok-name",
+      "heygm/ok-name",
       "été",
       "a/@",
       "@",
@@ -1127,20 +1127,20 @@ describe("retireTaskBranch (a leftover branch, work saved first)", () => {
 
   // INF-4195's plan: start-up cleanup finds a leftover branch named from a
   // task by its mark, as it finds an fm/task-* one by its name.
-  it("finds and retires a leftover inf/ branch by its mark, its work saved first", async () => {
+  it("finds and retires a leftover heygm/ branch by its mark, its work saved first", async () => {
     const { workspace, paths } = await service();
     const repo = paths.defaultWorkspaceDir;
     const task = await workspace.createTaskWorktree("left3333", undefined, undefined, undefined, {
-      stem: "inf/draft-notes",
+      stem: "heygm/draft-notes",
       savedByAnother: () => false,
     });
-    expect(task.branch).toBe("inf/draft-notes-left");
+    expect(task.branch).toBe("heygm/draft-notes-left");
     writeFileSync(join(task.cwd, "draft.txt"), "draft\n");
     await git(task.cwd, ["add", "-A"]);
     await git(task.cwd, ["commit", "-m", "feat: draft"]);
     await git(repo, ["worktree", "remove", "--force", task.cwd]);
     expect(await workspace.listTaskBranches(repo)).toEqual([
-      { branch: "inf/draft-notes-left", taskId: "left3333" },
+      { branch: "heygm/draft-notes-left", taskId: "left3333" },
     ]);
 
     expect(await workspace.retireTaskBranch(repo, task.branch, "left3333")).toEqual({

@@ -22,7 +22,7 @@ const filled = (ref: string) => ({ github: { ref }, steps: { fill: { outcome: "s
 
 it("keeps a filled image only on main", () => {
   expect(runs(save, filled("refs/heads/main"))).toBe(true);
-  expect(runs(save, filled("refs/heads/inf/linux-package-dependencies-4f2a"))).toBe(false);
+  expect(runs(save, filled("refs/heads/heygm/linux-package-dependencies-4f2a"))).toBe(false);
   expect(runs(save, filled("refs/pull/2557/merge"))).toBe(false);
   expect(runs(save, filled("refs/tags/v0.8.21-alpha.247"))).toBe(false);
 });

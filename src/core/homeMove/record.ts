@@ -15,6 +15,7 @@ import {
 } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
+import { removeTreeSync } from "../removeWhole";
 import { STOPS_FILE_NAME } from "../tasks/taskStops";
 
 /** The old home's staging folder for a move, with its mark; set aside with the record once answered. */
@@ -422,7 +423,7 @@ export function removePlaced(userData: string, also: readonly string[] = []): vo
   for (const root of [...RECORD_ROOTS, ...also]) {
     const at = join(userData, ...root.split("/"));
     for (const each of [at, ...DATABASE_SIDECARS.map((suffix) => `${at}${suffix}`)])
-      rmSync(each, { recursive: true, force: true });
+      removeTreeSync(each);
   }
 }
 

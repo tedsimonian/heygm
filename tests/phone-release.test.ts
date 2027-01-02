@@ -804,7 +804,7 @@ describe("the TestFlight tag", () => {
     expect(writers(workflow.jobs)).toEqual(["phone", "tag"]);
     const phone = yaml.load(readFileSync(workflow.jobs.phone.uses, "utf8"));
     expect(writers(phone.jobs, phone.permissions)).toEqual(["replace-older-request"]);
-    for (const ref of ["refs/heads/main", "refs/heads/inf/release-from-a-branch"])
+    for (const ref of ["refs/heads/main", "refs/heads/heygm/release-from-a-branch"])
       expect(
         eligible(phone.jobs["replace-older-request"].if, {
           github: { workflow: workflow.name, ref, run_attempt: "1" },

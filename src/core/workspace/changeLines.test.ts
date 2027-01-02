@@ -23,7 +23,7 @@ it("counts only the net edits above the batch version the offered change rebuilt
   const earlierBatch = await commit("feat(export): add month totals");
   writeFileSync(join(repo, "export.yml"), "format: csv\ndecimal: point\n");
   const batch = await commit("feat(export): describe the export format");
-  await git(repo, ["switch", "-c", "inf/dates-export"]);
+  await git(repo, ["switch", "-c", "heygm/dates-export"]);
   writeFileSync(join(repo, "dates.csv"), "month,total\nNovember,47\nDecember,51\n");
   const approvedPart = await commit("feat(export): add December totals");
   writeFileSync(join(repo, "export.yml"), "format: csv\ndecimal: comma\n");
@@ -62,7 +62,7 @@ it("counts lines in files .gitattributes marks generated apart from the written 
   await commit("feat(words): greet in English");
   const base = await git(repo, ["rev-parse", "HEAD"]);
 
-  await git(repo, ["switch", "-c", "inf/greet-in-french"]);
+  await git(repo, ["switch", "-c", "heygm/greet-in-french"]);
   writeFileSync(
     join(repo, "greeting.ts"),
     'export const hello = "Hello";\nexport const bonjour = "Bonjour";\n',

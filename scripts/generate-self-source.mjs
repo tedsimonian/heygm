@@ -27,7 +27,6 @@ const excludedFromSelfSource = [
     (path) => `:(top,exclude,literal)${path}`,
   ),
   // The docs site's public folder also holds the policy samples and schemas, which stay.
-  ...["jpg", "png", "webp"].map((type) => `:(top,exclude,glob)docs-site/public/**/*.${type}`),
 ];
 
 // The agents' tool sets come from the tool spec (primitives P7), the same

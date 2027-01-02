@@ -14,6 +14,7 @@ import {
   cardQuestions,
   openingOptions,
   optionValue,
+  questionForms,
   selectOptions,
 } from "@shared/cardQuestions";
 import {
@@ -56,6 +57,8 @@ import { oldNameRefusal } from "./personWords";
  *   and rewrote correct content four times (contract v2.0);
  * - consent: an action never carries the host's own effect, and one that
  *   reads like a merge declares the settle it claims;
+ * - consent: a discard sits on one button that cannot be meant as an answer
+ *   or a no (#3161, `discardRefusal`);
  * - consent: a decision that is not a preview asks a required radio,
  *   checkbox or select question unpicked, its recommendation only marked
  *   (contract 4.56), and ends each question with options with a Something
@@ -120,6 +123,38 @@ function fakeSettleRefusal(actions: EmittedCard["actions"]): string | undefined 
   );
   if (!fake) return undefined;
   return `action "${fake.id}" ("${fake.label}") reads like a merge but carries no merge effect, so the host would run nothing when it is clicked; declare effect { kind: "merge", after: "close" or "continue" } - the host merges the PR or merges locally by the task's posture - or name the action for what it does.`;
+}
+
+/**
+ * Consent (#3161): a card sent both the captain's answers and their Not now
+ * into a discard, so either press ended the task. Read from the declared
+ * effects and the body's named fields alone, never from a label: a discard on
+ * two buttons leaves no way past it, one on the button marked `declines` runs
+ * on a no, and one on the default of a card that asks questions takes the
+ * answers with it.
+ */
+export function discardRefusal(card: Pick<ShapedCard, "body" | "actions">): string | undefined {
+  const discards = card.actions.filter((action) => settleEffectOf(action));
+  const discard = discards[0];
+  if (!discard) return undefined;
+  // i18n-exempt: a refusal served to the authoring model alone, which stays English
+  const passes =
+    "Give the buttons that send answers or say no no effect, so the click returns to you, and put settle discard on one button of its own that is neither, only when you are asking the captain to drop the task's work; the app asks them once more before it runs.";
+  if (discards.length > 1) {
+    // i18n-exempt: a refusal served to the authoring model alone, which stays English
+    return `${discards.length} actions carry settle discard (${discards
+      .map((action) => action.id)
+      .join(", ")}), and each would end the task and drop its work. ${passes}`;
+  }
+  if (discard.declines) {
+    // i18n-exempt: a refusal served to the authoring model alone, which stays English
+    return `action "${discard.id}" is marked declines and carries settle discard, so saying no to the card would end the task and drop its work. ${passes}`;
+  }
+  if (discard.default && questionForms(card.body).length > 0) {
+    // i18n-exempt: a refusal served to the authoring model alone, which stays English
+    return `action "${discard.id}" is the default of a card that asks questions and carries settle discard, so sending the answers would end the task and nobody would act on them. ${passes}`;
+  }
+  return undefined;
 }
 
 /**
@@ -795,6 +830,8 @@ export function lintCardShape(card: ShapedCard): string | undefined {
         .map((action) => action.id)
         .join(", ")}); keep default only on the step you would take.`;
     }
+    const discard = discardRefusal(card);
+    if (discard) return discard;
   }
 
   // A product fact: the app's own box owns its answer's name, in a preview too.

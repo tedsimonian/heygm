@@ -76,7 +76,7 @@ import {
 import { lookAtArt } from "./game/artFolder";
 import { firstVersionTask } from "./game/firstVersion";
 import { lookAtGame } from "./game/gamePlay";
-import { fixPlayerNote } from "./game/homePlayerMail";
+import { answerRound, fixPlayerNote } from "./game/homePlayerMail";
 import { smallChangeTask } from "./game/smallChange";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
@@ -577,6 +577,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { taskId };
     },
     "inf:game:fix-note": (repoId, noteId) => fixPlayerNote(services, repoId, noteId),
+    "inf:game:rounds": () => services.gamePaths.rounds(),
+    "inf:game:round-answer": (repoId, round, addCheck) =>
+      answerRound(services, repoId, round, addCheck),
     // What players said, gathered from the places the person chose.
     "inf:game:mail": (repoId) => services.playerMail.view(repoId),
     "inf:game:mail-save": (repoId, setup) => services.playerMail.save(repoId, setup),
@@ -859,7 +862,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.broadcastEvent({ type: "past_card_shown", cardId });
       return past;
     },
-    // Pointing, as show-card does (primitives/app-actions.md): the window
+    // Pointing, as show-card does (docs/primitives/app-actions.md): the window
     // opens the record or the Settings page, and nothing is stored.
     "inf:tasks:show": (ref) => {
       const task = services.tasks.get(ref) ?? services.tasks.byKey(ref);

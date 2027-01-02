@@ -35,7 +35,7 @@ for (const order of ["left out, then base moved", "base moved, then left out"] a
       id: "first-task",
       key: "METE-1",
       title: chainTask("meterlab", "first"),
-      branch: "inf/meterlab-exercise-following-the-part-under-it-9e7e",
+      branch: "heygm/meterlab-exercise-following-the-part-under-it-9e7e",
       from: chain.firstApproved,
       to: chain.firstRepaired,
     });

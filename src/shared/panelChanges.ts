@@ -3,7 +3,7 @@ import type { ActionName } from "./actions";
 
 /**
  * Which settings a panel may change, by the action catalog's own lines
- * (primitives/app-actions.md, "A panel's changes"; docs/ui-plugins.md,
+ * (docs/primitives/app-actions.md, "A panel's changes"; docs/ui-plugins.md,
  * "Changing settings"): the host allowlist a panel's manifest `actions`
  * grant is read against. Every line answers: `true`, a panel granted it may
  * change it while the captain's own click or key is in the panel, or an excuse whose

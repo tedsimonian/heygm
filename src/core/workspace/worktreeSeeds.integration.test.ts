@@ -93,20 +93,20 @@ describe.runIf(process.platform === "darwin")("cloned working copies", () => {
       repo,
       undefined,
       undefined,
-      "inf/one",
+      "heygm/one",
     );
     const two = await workspace.createTaskWorktree(
       "seedtwo2",
       repo,
       undefined,
       undefined,
-      "inf/two",
+      "heygm/two",
     );
 
     const seed = seedOf(paths.worktreeSeedsDir);
     for (const [copy, branch] of [
-      [one.cwd, "inf/one"],
-      [two.cwd, "inf/two"],
+      [one.cwd, "heygm/one"],
+      [two.cwd, "heygm/two"],
     ] as const) {
       expect(await git(copy, ["branch", "--show-current"])).toBe(branch);
       expect(await git(copy, ["rev-parse", "HEAD"])).toBe(main);
@@ -125,7 +125,7 @@ describe.runIf(process.platform === "darwin")("cloned working copies", () => {
   it("moves the kept checkout to a newer base before cloning", async () => {
     const { root, paths, workspace } = setup();
     const repo = await project(root);
-    await workspace.createTaskWorktree("seedold1", repo, undefined, undefined, "inf/old");
+    await workspace.createTaskWorktree("seedold1", repo, undefined, undefined, "heygm/old");
     writeFileSync(join(repo, "README.md"), "second\n");
     await git(repo, ["commit", "--quiet", "-am", "second"]);
 
@@ -134,7 +134,7 @@ describe.runIf(process.platform === "darwin")("cloned working copies", () => {
       repo,
       undefined,
       undefined,
-      "inf/new",
+      "heygm/new",
     );
 
     expect(await git(next.cwd, ["rev-parse", "HEAD"])).toBe(await git(repo, ["rev-parse", "main"]));
@@ -165,7 +165,7 @@ describe.runIf(process.platform === "darwin")("cloned working copies", () => {
   it("makes a kept checkout that is not clean again before cloning from it", async () => {
     const { root, paths, workspace } = setup();
     const repo = await project(root);
-    await workspace.createTaskWorktree("seedfst1", repo, undefined, undefined, "inf/first");
+    await workspace.createTaskWorktree("seedfst1", repo, undefined, undefined, "heygm/first");
     const seed = seedOf(paths.worktreeSeedsDir);
     writeFileSync(join(seed, "README.md"), "changed in the kept checkout\n");
     writeFileSync(join(seed, "stray.txt"), "stray\n");
@@ -175,7 +175,7 @@ describe.runIf(process.platform === "darwin")("cloned working copies", () => {
       repo,
       undefined,
       undefined,
-      "inf/second",
+      "heygm/second",
     );
 
     expect(readFileSync(join(next.cwd, "README.md"), "utf8")).toBe("first\n");
@@ -194,10 +194,10 @@ describe.runIf(process.platform === "darwin")("cloned working copies", () => {
       repo,
       undefined,
       undefined,
-      "inf/plain",
+      "heygm/plain",
     );
 
-    expect(await git(copy.cwd, ["branch", "--show-current"])).toBe("inf/plain");
+    expect(await git(copy.cwd, ["branch", "--show-current"])).toBe("heygm/plain");
     expect(await status(copy.cwd)).toBe("");
     expect(existsSync(paths.worktreeSeedsDir)).toBe(false);
   });
@@ -225,20 +225,20 @@ describe.runIf(process.platform === "darwin")("cloned working copies", () => {
       repo,
       undefined,
       undefined,
-      "inf/c1",
+      "heygm/c1",
     );
     const two = await workspace.createTaskWorktree(
       "seedcas2",
       repo,
       undefined,
       undefined,
-      "inf/c2",
+      "heygm/c2",
     );
     await workspace.deletionsSettled();
 
     for (const [copy, branch] of [
-      [one.cwd, "inf/c1"],
-      [two.cwd, "inf/c2"],
+      [one.cwd, "heygm/c1"],
+      [two.cwd, "heygm/c2"],
     ] as const) {
       expect(await git(copy, ["branch", "--show-current"])).toBe(branch);
       expect(await git(copy, ["rev-parse", "HEAD"])).toBe(main);
@@ -262,7 +262,7 @@ describe.runIf(process.platform === "darwin")("cloned working copies", () => {
       [old, "seedold1"],
       [gone, "seedgon1"],
     ] as const)
-      await workspace.createTaskWorktree(task, repo, undefined, undefined, `inf/${task}`);
+      await workspace.createTaskWorktree(task, repo, undefined, undefined, `heygm/${task}`);
     const seeds = readdirSync(paths.worktreeSeedsDir).map((key) =>
       join(paths.worktreeSeedsDir, key),
     );

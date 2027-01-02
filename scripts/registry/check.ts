@@ -14,7 +14,7 @@ import type * as ListingCheck from "../../src/core/plugins/listingCheck.ts";
 import type * as PluginSource from "../../src/core/plugins/pluginSource.ts";
 import type * as Listings from "../../src/shared/listings.ts";
 import type * as Rules from "./rules.mjs";
-import { LISTING_REPORT } from "../intake-labels.mjs";
+import { LISTING_REPORT } from "./labels.mjs";
 import { openModuleRunner, REPO_ROOT } from "../moduleRunner.ts";
 import { fileAt, gitHub } from "./github.mjs";
 import {

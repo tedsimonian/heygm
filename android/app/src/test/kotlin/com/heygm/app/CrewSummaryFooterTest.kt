@@ -94,7 +94,7 @@ class CrewSummaryFooterTest(language: String) : PhoneScreenFixture() {
 
     // This task's own branch, which the summary names in full while the change has no pull request.
     @Test fun aLongBranchNameGivesWayOnceTheModelKeepsOnlyItsLabelsWidth() {
-        summary(row("a branch with no reading", model = LONG_MODEL, branch = "inf/keep-the-pull-request-number-whole-in-androids-59ff"))
+        summary(row("a branch with no reading", model = LONG_MODEL, branch = "heygm/keep-the-pull-request-number-whole-in-androids-59ff"))
         assertEquals(
             mapOf("the model's name" to CUT, "its width" to AT_LEAST_ITS_LABEL, "the branch" to CUT, "the checks" to WHOLE),
             mapOf(

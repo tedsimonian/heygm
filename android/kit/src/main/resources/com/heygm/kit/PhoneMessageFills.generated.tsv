@@ -3521,7 +3521,18 @@ gameRoughBuild
 gameRoughTitle		
 gameRoughWhy		
 gameRound	number	
+gameRoundCheckTask	what	
+gameRoundCost		
+gameRoundCostDown	before	
+gameRoundCostUp	before	
+gameRoundDone	number	
+gameRoundFirst		
+gameRoundFixAdd		
+gameRoundFixJudge	count	count
+gameRoundFixPerson		
+gameRoundFixTitle		
 gameRoundGo		
+gameRoundJudge		
 gameRoundStart	number	
 gameRounds		
 gameSafeAsk		
@@ -10309,6 +10320,16 @@ settingsUsageReportsClaudeTo	host
 settingsUsageReportsConnectionTo	host	
 settingsUsageReportsTo	host	
 settingsUsageReread	percent	
+settingsUsageRounds		
+settingsUsageRoundsCheck		
+settingsUsageRoundsCost		
+settingsUsageRoundsFirst		
+settingsUsageRoundsJudge		
+settingsUsageRoundsLead		
+settingsUsageRoundsNoPrice		
+settingsUsageRoundsParts		
+settingsUsageRoundsRound		
+settingsUsageRoundsYou		
 settingsUsageScopeAll		
 settingsUsageScopeFirstmate		
 settingsUsageScopeOther		

@@ -7,7 +7,7 @@ name: registry
 # submitted is ever checked out into a job or run.
 #
 # Fences, held by tests/registry-workflow.test.ts: the check holds no secret
-# and writes nothing; the reviewer's token is a secret of the intake-agents
+# and writes nothing; the reviewer's token is a secret of the registry-review
 # environment, which admits only main, and only the review step reads it, in a
 # job that can write nothing; only the last job can write a branch, and its
 # scripts write the registry branch alone. Every job runs on GitHub's hosted
@@ -122,7 +122,7 @@ jobs:
     name: ${{ github.event_name == 'workflow_dispatch' && 'Manual request' || 'Pull request' }} · Review the listing
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    environment: intake-agents
+    environment: registry-review
     permissions:
       contents: read
     steps:
@@ -137,7 +137,7 @@ jobs:
         with:
           name: registry-check
           path: ${{ runner.temp }}/registry
-      - run: bash scripts/intake/shadow/install-claude.sh "$RUNNER_TEMP/claude-code"
+      - run: bash scripts/registry/install-claude.sh "$RUNNER_TEMP/claude-code"
       - name: Reviewer, with no tools
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

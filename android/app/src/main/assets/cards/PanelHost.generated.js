@@ -134068,6 +134068,457 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Round ${number2}`;
   }
+  function gameRoundCheckTask(input2) {
+    const what = input2.what;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة فحص: ${what}`;
+      case "cs":
+        return `Přidat kontrolu: ${what}`;
+      case "de":
+        return `Prüfung hinzufügen: ${what}`;
+      case "es":
+        return `Añadir una comprobación: ${what}`;
+      case "fr":
+        return `Ajouter une vérification : ${what}`;
+      case "ja":
+        return `チェックを追加：${what}`;
+      case "ko":
+        return `검사 추가: ${what}`;
+      case "pl":
+        return `Dodać kontrolę: ${what}`;
+      case "pt-BR":
+        return `Adicionar uma verificação: ${what}`;
+      case "ru":
+        return `Добавить проверку: ${what}`;
+      case "vi":
+        return `Thêm một lượt kiểm tra: ${what}`;
+      case "zh-Hans":
+        return `添加检查：${what}`;
+      case "zh-Hant":
+        return `新增檢查：${what}`;
+      case "en-XA":
+        return `[Åðð á çĥéçķ: ${what} ~~~~~]`;
+      case "ar-XB":
+        return `‮Add a check: ‬${what}`;
+    }
+    return `Add a check: ${what}`;
+  }
+  function gameRoundCost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لكل جزء مكتمل`;
+      case "cs":
+        return `za každou hotovou část`;
+      case "de":
+        return `für jeden fertigen Teil`;
+      case "es":
+        return `por cada parte terminada`;
+      case "fr":
+        return `pour chaque partie terminée`;
+      case "ja":
+        return `完成したパート1つあたり`;
+      case "ko":
+        return `완성한 부분 하나당`;
+      case "pl":
+        return `za każdą gotową część`;
+      case "pt-BR":
+        return `por parte terminada`;
+      case "ru":
+        return `за каждую готовую часть`;
+      case "vi":
+        return `cho mỗi phần đã xong`;
+      case "zh-Hans":
+        return `每个完成的部分`;
+      case "zh-Hant":
+        return `每個完成的部分`;
+      case "en-XA":
+        return `[ƒöŕ éáçĥ ƒîñîšĥéð þáŕţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮for each finished part‬`;
+    }
+    return `for each finished part`;
+  }
+  function gameRoundCostDown(input2) {
+    const before = input2.before;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لكل جزء مكتمل، وكانت ${before}`;
+      case "cs":
+        return `za každou hotovou část, předtím ${before}`;
+      case "de":
+        return `für jeden fertigen Teil, vorher ${before}`;
+      case "es":
+        return `por cada parte terminada, antes ${before}`;
+      case "fr":
+        return `pour chaque partie terminée, avant ${before}`;
+      case "ja":
+        return `完成したパート1つあたり、前回は ${before}`;
+      case "ko":
+        return `완성한 부분 하나당, 지난번엔 ${before}`;
+      case "pl":
+        return `za każdą gotową część, wcześniej ${before}`;
+      case "pt-BR":
+        return `por parte terminada, antes ${before}`;
+      case "ru":
+        return `за каждую готовую часть, раньше ${before}`;
+      case "vi":
+        return `cho mỗi phần đã xong, trước đó là ${before}`;
+      case "zh-Hans":
+        return `每个完成的部分，之前是 ${before}`;
+      case "zh-Hant":
+        return `每個完成的部分，之前是 ${before}`;
+      case "en-XA":
+        return `[ƒöŕ éáçĥ ƒîñîšĥéð þáŕţ, ðöŵñ ƒŕöɱ ${before} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮for each finished part, down from ‬${before}`;
+    }
+    return `for each finished part, down from ${before}`;
+  }
+  function gameRoundCostUp(input2) {
+    const before = input2.before;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لكل جزء مكتمل، وكانت ${before}`;
+      case "cs":
+        return `za každou hotovou část, předtím ${before}`;
+      case "de":
+        return `für jeden fertigen Teil, vorher ${before}`;
+      case "es":
+        return `por cada parte terminada, antes ${before}`;
+      case "fr":
+        return `pour chaque partie terminée, avant ${before}`;
+      case "ja":
+        return `完成したパート1つあたり、前回は ${before}`;
+      case "ko":
+        return `완성한 부분 하나당, 지난번엔 ${before}`;
+      case "pl":
+        return `za każdą gotową część, wcześniej ${before}`;
+      case "pt-BR":
+        return `por parte terminada, antes ${before}`;
+      case "ru":
+        return `за каждую готовую часть, раньше ${before}`;
+      case "vi":
+        return `cho mỗi phần đã xong, trước đó là ${before}`;
+      case "zh-Hans":
+        return `每个完成的部分，之前是 ${before}`;
+      case "zh-Hant":
+        return `每個完成的部分，之前是 ${before}`;
+      case "en-XA":
+        return `[ƒöŕ éáçĥ ƒîñîšĥéð þáŕţ, ûþ ƒŕöɱ ${before} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮for each finished part, up from ‬${before}`;
+    }
+    return `for each finished part, up from ${before}`;
+  }
+  function gameRoundDone(input2) {
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت الجولة ${number2}`;
+      case "cs":
+        return `${number2}. kolo je hotové`;
+      case "de":
+        return `Runde ${number2} ist fertig`;
+      case "es":
+        return `La ronda ${number2} está terminada`;
+      case "fr":
+        return `Le tour ${number2} est terminé`;
+      case "ja":
+        return `ラウンド ${number2} が完了しました`;
+      case "ko":
+        return `라운드 ${number2}이(가) 끝났어요`;
+      case "pl":
+        return `Runda ${number2} jest gotowa`;
+      case "pt-BR":
+        return `A rodada ${number2} terminou`;
+      case "ru":
+        return `Круг ${number2} закончен`;
+      case "vi":
+        return `Vòng ${number2} đã xong`;
+      case "zh-Hans":
+        return `第 ${number2} 轮完成了`;
+      case "zh-Hant":
+        return `第 ${number2} 輪完成了`;
+      case "en-XA":
+        return `[Ŕöûñð ${number2} îš ðöñé ~~~~~]`;
+      case "ar-XB":
+        return `‮Round ‬${number2}‮ is done‬`;
+    }
+    return `Round ${number2} is done`;
+  }
+  function gameRoundFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجحت من أول مرة`;
+      case "cs":
+        return `dobře napoprvé`;
+      case "de":
+        return `beim ersten Mal bestanden`;
+      case "es":
+        return `bien a la primera`;
+      case "fr":
+        return `du premier coup`;
+      case "ja":
+        return `一度で合格`;
+      case "ko":
+        return `한 번에 통과`;
+      case "pl":
+        return `dobre za pierwszym razem`;
+      case "pt-BR":
+        return `certas de primeira`;
+      case "ru":
+        return `прошли с первого раза`;
+      case "vi":
+        return `đạt ngay lần đầu`;
+      case "zh-Hans":
+        return `一次通过`;
+      case "zh-Hant":
+        return `一次通過`;
+      case "en-XA":
+        return `[þáššéð ţĥé ƒîŕšţ ţîɱé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮passed the first time‬`;
+    }
+    return `passed the first time`;
+  }
+  function gameRoundFixAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة الفحص`;
+      case "cs":
+        return `Přidat kontrolu`;
+      case "de":
+        return `Die Prüfung hinzufügen`;
+      case "es":
+        return `Añadir la comprobación`;
+      case "fr":
+        return `Ajouter la vérification`;
+      case "ja":
+        return `チェックを追加`;
+      case "ko":
+        return `검사 추가`;
+      case "pl":
+        return `Dodaj kontrolę`;
+      case "pt-BR":
+        return `Adicionar a verificação`;
+      case "ru":
+        return `Добавить проверку`;
+      case "vi":
+        return `Thêm lượt kiểm tra`;
+      case "zh-Hans":
+        return `添加检查`;
+      case "zh-Hant":
+        return `新增檢查`;
+      case "en-XA":
+        return `[Åðð ţĥé çĥéçķ ~~~~~]`;
+      case "ar-XB":
+        return `‮Add the check‬`;
+    }
+    return `Add the check`;
+  }
+  function gameRoundFixJudge(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `وجد الحكم ما يخالف هذا السطر من رؤيتك في ${count} جزء. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.`;
+          case "one":
+            return `وجد الحكم ما يخالف هذا السطر من رؤيتك في جزء واحد (${count}). يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.`;
+          case "two":
+            return `وجد الحكم ما يخالف هذا السطر من رؤيتك في جزأين (${count}). يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.`;
+          case "few":
+            return `وجد الحكم ما يخالف هذا السطر من رؤيتك في ${count} أجزاء. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.`;
+          case "many":
+            return `وجد الحكم ما يخالف هذا السطر من رؤيتك في ${count} جزءًا. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.`;
+          default:
+            return `وجد الحكم ما يخالف هذا السطر من رؤيتك في ${count} جزء. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Porotce našel ${count} část, která jde proti tomuto řádku vaší vize. Můžu přidat kontrolu, která to příště najde sama.`;
+          case "few":
+            return `Porotce našel ${count} části, které jdou proti tomuto řádku vaší vize. Můžu přidat kontrolu, která to příště najde sama.`;
+          case "many":
+            return `Porotce našel ${count} části, která jde proti tomuto řádku vaší vize. Můžu přidat kontrolu, která to příště najde sama.`;
+          default:
+            return `Porotce našel ${count} částí, které jdou proti tomuto řádku vaší vize. Můžu přidat kontrolu, která to příště najde sama.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Der Juror fand diese Zeile deiner Vision in ${count} Teil verletzt. Ich kann eine Prüfung hinzufügen, die es beim nächsten Mal von selbst findet.`;
+          default:
+            return `Der Juror fand diese Zeile deiner Vision in ${count} Teilen verletzt. Ich kann eine Prüfung hinzufügen, die es beim nächsten Mal von selbst findet.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `El juez vio que ${count} parte no cumple esta línea de tu visión. Puedo añadir una comprobación que lo encuentre por sí sola la próxima vez.`;
+          case "many":
+            return `El juez vio que ${count} de partes no cumplen esta línea de tu visión. Puedo añadir una comprobación que lo encuentre por sí sola la próxima vez.`;
+          default:
+            return `El juez vio que ${count} partes no cumplen esta línea de tu visión. Puedo añadir una comprobación que lo encuentre por sí sola la próxima vez.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Le juge a vu que ${count} partie ne respecte pas cette ligne de ta vision. Je peux ajouter une vérification qui le trouve toute seule la prochaine fois.`;
+          case "many":
+            return `Le juge a vu que ${count} de parties ne respectent pas cette ligne de ta vision. Je peux ajouter une vérification qui le trouve toute seule la prochaine fois.`;
+          default:
+            return `Le juge a vu que ${count} parties ne respectent pas cette ligne de ta vision. Je peux ajouter une vérification qui le trouve toute seule la prochaine fois.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個のパートで、ビジョンのこの行に反する点が見つかりました。次からは自動で見つかるように、チェックを追加できます。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `부분 ${count}개에서 비전의 이 줄에 어긋나는 점이 나왔어요. 다음엔 저절로 찾아내도록 검사를 추가할 수 있어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Sędzia znalazł ${count} część sprzeczną z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.`;
+          case "few":
+            return `Sędzia znalazł ${count} części sprzeczne z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.`;
+          case "many":
+            return `Sędzia znalazł ${count} części sprzecznych z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.`;
+          default:
+            return `Sędzia znalazł ${count} części sprzecznej z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `O juiz viu que ${count} parte não segue esta linha da sua visão. Posso adicionar uma verificação que encontre isso sozinha na próxima vez.`;
+          case "many":
+            return `O juiz viu que ${count} de partes não seguem esta linha da sua visão. Posso adicionar uma verificação que encontre isso sozinha na próxima vez.`;
+          default:
+            return `O juiz viu que ${count} partes não seguem esta linha da sua visão. Posso adicionar uma verificação que encontre isso sozinha na próxima vez.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Судья нашёл, что ${count} часть нарушает эту строку вашего видения. Я могу добавить проверку, которая в следующий раз найдёт это сама.`;
+          case "few":
+            return `Судья нашёл, что ${count} части нарушают эту строку вашего видения. Я могу добавить проверку, которая в следующий раз найдёт это сама.`;
+          case "many":
+            return `Судья нашёл, что ${count} частей нарушают эту строку вашего видения. Я могу добавить проверку, которая в следующий раз найдёт это сама.`;
+          default:
+            return `Судья нашёл, что ${count} части нарушают эту строку вашего видения. Я могу добавить проверку, которая в следующий раз найдёт это сама.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Giám khảo thấy ${count} phần trái với dòng này trong tầm nhìn của bạn. Tôi có thể thêm một lượt kiểm tra để lần sau tự tìm ra.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `评审发现有 ${count} 个部分违背了你愿景中的这一行。我可以添加一项检查，下次自动发现它。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `評審發現有 ${count} 個部分違背了你願景中的這一行。我可以新增一項檢查，下次自動發現它。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ţĥé ĵûðĝé ƒöûñð ţĥîš ļîñé öƒ ýöûŕ ṽîšîöñ ƀŕöķéñ îñ ${count} þáŕţ. Î çáñ áðð á çĥéçķ ţĥáţ ƒîñðš îţ ƀý îţšéļƒ ñéẋţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ţĥé ĵûðĝé ƒöûñð ţĥîš ļîñé öƒ ýöûŕ ṽîšîöñ ƀŕöķéñ îñ ${count} þáŕţš. Î çáñ áðð á çĥéçķ ţĥáţ ƒîñðš îţ ƀý îţšéļƒ ñéẋţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮The judge found this line of your vision broken in ‬${count}‮ part. I can add a check that finds it by itself next time.‬`;
+          default:
+            return `‮The judge found this line of your vision broken in ‬${count}‮ parts. I can add a check that finds it by itself next time.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `The judge found this line of your vision broken in ${count} part. I can add a check that finds it by itself next time.`;
+      default:
+        return `The judge found this line of your vision broken in ${count} parts. I can add a check that finds it by itself next time.`;
+    }
+  }
+  function gameRoundFixPerson() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعدت جزءًا وكتبت هذا. يمكنني إضافة فحص يكتشفه تلقائيًا في المرة القادمة.`;
+      case "cs":
+        return `Jednu část jste vrátili a napsali jste toto. Můžu přidat kontrolu, která to příště najde sama.`;
+      case "de":
+        return `Du hast einen Teil zurückgeschickt und das geschrieben. Ich kann eine Prüfung hinzufügen, die es beim nächsten Mal von selbst findet.`;
+      case "es":
+        return `Devolviste una parte y escribiste esto. Puedo añadir una comprobación que lo encuentre por sí sola la próxima vez.`;
+      case "fr":
+        return `Tu as renvoyé une partie et écrit ceci. Je peux ajouter une vérification qui le trouve toute seule la prochaine fois.`;
+      case "ja":
+        return `あなたはパートを差し戻して、こう書きました。次からは自動で見つかるように、チェックを追加できます。`;
+      case "ko":
+        return `부분 하나를 돌려보내며 이렇게 쓰셨어요. 다음엔 저절로 찾아내도록 검사를 추가할 수 있어요.`;
+      case "pl":
+        return `Ta część wróciła od ciebie z tymi słowami. Mogę dodać kontrolę, która następnym razem sama to znajdzie.`;
+      case "pt-BR":
+        return `Você devolveu uma parte e escreveu isto. Posso adicionar uma verificação que encontre isso sozinha na próxima vez.`;
+      case "ru":
+        return `Вы вернули часть и написали это. Я могу добавить проверку, которая в следующий раз найдёт это сама.`;
+      case "vi":
+        return `Bạn đã gửi trả lại một phần và viết điều này. Tôi có thể thêm một lượt kiểm tra để lần sau tự tìm ra.`;
+      case "zh-Hans":
+        return `你退回了一个部分，并写了这句话。我可以添加一项检查，下次自动发现它。`;
+      case "zh-Hant":
+        return `你退回了一個部分，並寫了這句話。我可以新增一項檢查，下次自動發現它。`;
+      case "en-XA":
+        return `[Ýöû šéñţ á þáŕţ ƀáçķ áñð ŵŕöţé ţĥîš. Î çáñ áðð á çĥéçķ ţĥáţ ƒîñðš îţ ƀý îţšéļƒ ñéẋţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You sent a part back and wrote this. I can add a check that finds it by itself next time.‬`;
+    }
+    return `You sent a part back and wrote this. I can add a check that finds it by itself next time.`;
+  }
+  function gameRoundFixTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أمر واحد للإصلاح`;
+      case "cs":
+        return `Jedna věc ke zlepšení`;
+      case "de":
+        return `Eine Sache zum Verbessern`;
+      case "es":
+        return `Una cosa que mejorar`;
+      case "fr":
+        return `Une chose à améliorer`;
+      case "ja":
+        return `直したいことが1つ`;
+      case "ko":
+        return `고칠 점 하나`;
+      case "pl":
+        return `Jedna rzecz do poprawy`;
+      case "pt-BR":
+        return `Uma coisa para melhorar`;
+      case "ru":
+        return `Что стоит исправить`;
+      case "vi":
+        return `Một điều cần sửa`;
+      case "zh-Hans":
+        return `有一处可以改进`;
+      case "zh-Hant":
+        return `有一處可以改進`;
+      case "en-XA":
+        return `[Öñé ţĥîñĝ ţö ƒîẋ ~~~~~~]`;
+      case "ar-XB":
+        return `‮One thing to fix‬`;
+    }
+    return `One thing to fix`;
+  }
   function gameRoundGo() {
     switch (currentLanguage()) {
       case "ar":
@@ -134102,6 +134553,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Yes, build the next part‬`;
     }
     return `Yes, build the next part`;
+  }
+  function gameRoundJudge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعادها الحكم`;
+      case "cs":
+        return `vrácené porotcem`;
+      case "de":
+        return `vom Juror zurückgeschickt`;
+      case "es":
+        return `devueltas por el juez`;
+      case "fr":
+        return `renvoyées par le juge`;
+      case "ja":
+        return `ジャッジが差し戻し`;
+      case "ko":
+        return `심사가 돌려보냄`;
+      case "pl":
+        return `odesłane przez sędziego`;
+      case "pt-BR":
+        return `devolvidas pelo juiz`;
+      case "ru":
+        return `вернул судья`;
+      case "vi":
+        return `bị giám khảo gửi trả lại`;
+      case "zh-Hans":
+        return `被评审退回`;
+      case "zh-Hant":
+        return `被評審退回`;
+      case "en-XA":
+        return `[šéñţ ƀáçķ ƀý ţĥé ĵûðĝé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮sent back by the judge‬`;
+    }
+    return `sent back by the judge`;
   }
   function gameRoundStart(input2) {
     const number2 = input2.number;
@@ -345454,6 +345940,356 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${percent}% of these tokens are the AI reading the same conversation again. That costs less per token, but long conversations add up.`;
   }
+  function settingsUsageRounds() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف سار العمل`;
+      case "cs":
+        return `Jak dobře šla práce`;
+      case "de":
+        return `Wie gut die Arbeit lief`;
+      case "es":
+        return `Cómo de bien fue el trabajo`;
+      case "fr":
+        return `Comment le travail s’est passé`;
+      case "ja":
+        return `作業の出来ばえ`;
+      case "ko":
+        return `작업이 얼마나 잘됐는지`;
+      case "pl":
+        return `Jak dobrze szła praca`;
+      case "pt-BR":
+        return `Como o trabalho foi`;
+      case "ru":
+        return `Насколько хорошо шла работа`;
+      case "vi":
+        return `Công việc diễn ra tốt đến đâu`;
+      case "zh-Hans":
+        return `工作完成得怎么样`;
+      case "zh-Hant":
+        return `工作完成得怎麼樣`;
+      case "en-XA":
+        return `[Ĥöŵ ŵéļļ ţĥé ŵöŕķ ŵéñţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How well the work went‬`;
+    }
+    return `How well the work went`;
+  }
+  function settingsUsageRoundsCheck() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعادها فحص HeyGM`;
+      case "cs":
+        return `Vrácené kontrolou HeyGM`;
+      case "de":
+        return `Von der Prüfung zurückgeschickt`;
+      case "es":
+        return `Devueltas por la comprobación de HeyGM`;
+      case "fr":
+        return `Renvoyées par la vérification de HeyGM`;
+      case "ja":
+        return `HeyGM のチェックが差し戻し`;
+      case "ko":
+        return `HeyGM 검사가 돌려보냄`;
+      case "pl":
+        return `Odesłane przez kontrolę HeyGM`;
+      case "pt-BR":
+        return `Devolvidas pela verificação do HeyGM`;
+      case "ru":
+        return `Вернула проверка HeyGM`;
+      case "vi":
+        return `Bị kiểm tra của HeyGM gửi trả lại`;
+      case "zh-Hans":
+        return `被 HeyGM 的检查退回`;
+      case "zh-Hant":
+        return `被 HeyGM 的檢查退回`;
+      case "en-XA":
+        return `[Šéñţ ƀáçķ ƀý ĤéýĜṀ'š çĥéçķ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sent back by HeyGM's check‬`;
+    }
+    return `Sent back by HeyGM's check`;
+  }
+  function settingsUsageRoundsCost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تكلفة الجزء`;
+      case "cs":
+        return `Cena části`;
+      case "de":
+        return `Kosten eines Teils`;
+      case "es":
+        return `Coste de una parte`;
+      case "fr":
+        return `Coût d’une partie`;
+      case "ja":
+        return `パート1つの費用`;
+      case "ko":
+        return `부분 하나의 비용`;
+      case "pl":
+        return `Koszt części`;
+      case "pt-BR":
+        return `Custo de uma parte`;
+      case "ru":
+        return `Цена части`;
+      case "vi":
+        return `Chi phí một phần`;
+      case "zh-Hans":
+        return `每个部分的费用`;
+      case "zh-Hant":
+        return `每個部分的費用`;
+      case "en-XA":
+        return `[Çöšţ öƒ á þáŕţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Cost of a part‬`;
+    }
+    return `Cost of a part`;
+  }
+  function settingsUsageRoundsFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجحت من أول مرة`;
+      case "cs":
+        return `Dobře napoprvé`;
+      case "de":
+        return `Beim ersten Mal bestanden`;
+      case "es":
+        return `Bien a la primera`;
+      case "fr":
+        return `Du premier coup`;
+      case "ja":
+        return `一度で合格`;
+      case "ko":
+        return `한 번에 통과`;
+      case "pl":
+        return `Dobre za pierwszym razem`;
+      case "pt-BR":
+        return `Certas de primeira`;
+      case "ru":
+        return `Прошли с первого раза`;
+      case "vi":
+        return `Đạt ngay lần đầu`;
+      case "zh-Hans":
+        return `一次通过`;
+      case "zh-Hant":
+        return `一次通過`;
+      case "en-XA":
+        return `[Þáššéð ţĥé ƒîŕšţ ţîɱé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Passed the first time‬`;
+    }
+    return `Passed the first time`;
+  }
+  function settingsUsageRoundsJudge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعادها الحكم`;
+      case "cs":
+        return `Vrácené porotcem`;
+      case "de":
+        return `Vom Juror zurückgeschickt`;
+      case "es":
+        return `Devueltas por el juez`;
+      case "fr":
+        return `Renvoyées par le juge`;
+      case "ja":
+        return `ジャッジが差し戻し`;
+      case "ko":
+        return `심사가 돌려보냄`;
+      case "pl":
+        return `Odesłane przez sędziego`;
+      case "pt-BR":
+        return `Devolvidas pelo juiz`;
+      case "ru":
+        return `Вернул судья`;
+      case "vi":
+        return `Bị giám khảo gửi trả lại`;
+      case "zh-Hans":
+        return `被评审退回`;
+      case "zh-Hant":
+        return `被評審退回`;
+      case "en-XA":
+        return `[Šéñţ ƀáçķ ƀý ţĥé ĵûðĝé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sent back by the judge‬`;
+    }
+    return `Sent back by the judge`;
+  }
+  function settingsUsageRoundsLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل جولة بناء، الأحدث أولًا. الجزء هو عمل مكتمل دخل لعبتك.`;
+      case "cs":
+        return `Každé kolo stavění, od nejnovějšího. Část je hotová práce, která přišla do vaší hry.`;
+      case "de":
+        return `Jede Runde beim Bauen, die neueste zuerst. Ein Teil ist fertige Arbeit, die in dein Spiel gekommen ist.`;
+      case "es":
+        return `Cada ronda de construcción, la más reciente primero. Una parte es trabajo terminado que entró en tu juego.`;
+      case "fr":
+        return `Chaque tour de construction, le plus récent d’abord. Une partie est un travail terminé qui est entré dans ton jeu.`;
+      case "ja":
+        return `制作のラウンドを新しい順に並べています。パートは、完成してゲームに入った作業です。`;
+      case "ko":
+        return `만들기 라운드를 최신순으로 보여줘요. 부분은 완성되어 게임에 들어간 작업이에요.`;
+      case "pl":
+        return `Każda runda budowania, od najnowszej. Część to gotowa praca, która trafiła do twojej gry.`;
+      case "pt-BR":
+        return `Cada rodada de construção, a mais nova primeiro. Uma parte é trabalho terminado que entrou no seu jogo.`;
+      case "ru":
+        return `Каждый круг сборки, сначала новые. Часть — это готовая работа, которая вошла в вашу игру.`;
+      case "vi":
+        return `Từng vòng làm game, mới nhất ở trên. Một phần là việc đã xong và đã vào game của bạn.`;
+      case "zh-Hans":
+        return `每一轮制作，最新的在前。部分是指已完成并放进游戏的工作。`;
+      case "zh-Hant":
+        return `每一輪製作，最新的在前。部分是指已完成並放進遊戲的工作。`;
+      case "en-XA":
+        return `[Éáçĥ ŕöûñð öƒ ƀûîļðîñĝ, ñéŵéšţ ƒîŕšţ. Å þáŕţ îš ƒîñîšĥéð ŵöŕķ ţĥáţ ŵéñţ îñţö ýöûŕ ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each round of building, newest first. A part is finished work that went into your game.‬`;
+    }
+    return `Each round of building, newest first. A part is finished work that went into your game.`;
+  }
+  function settingsUsageRoundsNoPrice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا سعر`;
+      case "cs":
+        return `bez ceny`;
+      case "de":
+        return `kein Preis`;
+      case "es":
+        return `sin precio`;
+      case "fr":
+        return `sans prix`;
+      case "ja":
+        return `価格なし`;
+      case "ko":
+        return `가격 없음`;
+      case "pl":
+        return `bez ceny`;
+      case "pt-BR":
+        return `sem preço`;
+      case "ru":
+        return `нет цены`;
+      case "vi":
+        return `không có giá`;
+      case "zh-Hans":
+        return `无价格`;
+      case "zh-Hant":
+        return `無價格`;
+      case "en-XA":
+        return `[ñö þŕîçé ~~~]`;
+      case "ar-XB":
+        return `‮no price‬`;
+    }
+    return `no price`;
+  }
+  function settingsUsageRoundsParts() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأجزاء المكتملة`;
+      case "cs":
+        return `Hotové části`;
+      case "de":
+        return `Fertige Teile`;
+      case "es":
+        return `Partes terminadas`;
+      case "fr":
+        return `Parties terminées`;
+      case "ja":
+        return `完成したパート`;
+      case "ko":
+        return `완성한 부분`;
+      case "pl":
+        return `Gotowe części`;
+      case "pt-BR":
+        return `Partes terminadas`;
+      case "ru":
+        return `Готовые части`;
+      case "vi":
+        return `Phần đã xong`;
+      case "zh-Hans":
+        return `完成的部分`;
+      case "zh-Hant":
+        return `完成的部分`;
+      case "en-XA":
+        return `[Ƒîñîšĥéð þáŕţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Finished parts‬`;
+    }
+    return `Finished parts`;
+  }
+  function settingsUsageRoundsRound() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الجولة`;
+      case "cs":
+        return `Kolo`;
+      case "de":
+        return `Runde`;
+      case "es":
+        return `Ronda`;
+      case "fr":
+        return `Tour`;
+      case "ja":
+        return `ラウンド`;
+      case "ko":
+        return `라운드`;
+      case "pl":
+        return `Runda`;
+      case "pt-BR":
+        return `Rodada`;
+      case "ru":
+        return `Круг`;
+      case "vi":
+        return `Vòng`;
+      case "zh-Hans":
+        return `轮次`;
+      case "zh-Hant":
+        return `輪次`;
+      case "en-XA":
+        return `[Ŕöûñð ~~]`;
+      case "ar-XB":
+        return `‮Round‬`;
+    }
+    return `Round`;
+  }
+  function settingsUsageRoundsYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعدتها أنت`;
+      case "cs":
+        return `Vrácené vámi`;
+      case "de":
+        return `Von dir zurückgeschickt`;
+      case "es":
+        return `Devueltas por ti`;
+      case "fr":
+        return `Renvoyées par toi`;
+      case "ja":
+        return `あなたが差し戻し`;
+      case "ko":
+        return `내가 돌려보냄`;
+      case "pl":
+        return `Odesłane przez ciebie`;
+      case "pt-BR":
+        return `Devolvidas por você`;
+      case "ru":
+        return `Вернули вы`;
+      case "vi":
+        return `Bị bạn gửi trả lại`;
+      case "zh-Hans":
+        return `被你退回`;
+      case "zh-Hant":
+        return `被你退回`;
+      case "en-XA":
+        return `[Šéñţ ƀáçķ ƀý ýöû ~~~~~~]`;
+      case "ar-XB":
+        return `‮Sent back by you‬`;
+    }
+    return `Sent back by you`;
+  }
   function settingsUsageScopeAll() {
     switch (currentLanguage()) {
       case "ar":
@@ -419987,7 +420823,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameRoughTitle,
     gameRoughWhy,
     gameRound,
+    gameRoundCheckTask,
+    gameRoundCost,
+    gameRoundCostDown,
+    gameRoundCostUp,
+    gameRoundDone,
+    gameRoundFirst,
+    gameRoundFixAdd,
+    gameRoundFixJudge,
+    gameRoundFixPerson,
+    gameRoundFixTitle,
     gameRoundGo,
+    gameRoundJudge,
     gameRoundStart,
     gameRounds,
     gameSafeAsk,
@@ -425543,6 +426390,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageReportsConnectionTo,
     settingsUsageReportsTo,
     settingsUsageReread,
+    settingsUsageRounds,
+    settingsUsageRoundsCheck,
+    settingsUsageRoundsCost,
+    settingsUsageRoundsFirst,
+    settingsUsageRoundsJudge,
+    settingsUsageRoundsLead,
+    settingsUsageRoundsNoPrice,
+    settingsUsageRoundsParts,
+    settingsUsageRoundsRound,
+    settingsUsageRoundsYou,
     settingsUsageScopeAll,
     settingsUsageScopeFirstmate,
     settingsUsageScopeOther,
@@ -430748,7 +431605,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameRoughTitle": [],
     "gameRoughWhy": [],
     "gameRound": ["number"],
+    "gameRoundCheckTask": ["what"],
+    "gameRoundCost": [],
+    "gameRoundCostDown": ["before"],
+    "gameRoundCostUp": ["before"],
+    "gameRoundDone": ["number"],
+    "gameRoundFirst": [],
+    "gameRoundFixAdd": [],
+    "gameRoundFixJudge": ["count"],
+    "gameRoundFixPerson": [],
+    "gameRoundFixTitle": [],
     "gameRoundGo": [],
+    "gameRoundJudge": [],
     "gameRoundStart": ["number"],
     "gameRounds": [],
     "gameSafeAsk": [],
@@ -436304,6 +437172,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageReportsConnectionTo": ["host"],
     "settingsUsageReportsTo": ["host"],
     "settingsUsageReread": ["percent"],
+    "settingsUsageRounds": [],
+    "settingsUsageRoundsCheck": [],
+    "settingsUsageRoundsCost": [],
+    "settingsUsageRoundsFirst": [],
+    "settingsUsageRoundsJudge": [],
+    "settingsUsageRoundsLead": [],
+    "settingsUsageRoundsNoPrice": [],
+    "settingsUsageRoundsParts": [],
+    "settingsUsageRoundsRound": [],
+    "settingsUsageRoundsYou": [],
     "settingsUsageScopeAll": [],
     "settingsUsageScopeFirstmate": [],
     "settingsUsageScopeOther": [],
@@ -441840,7 +442718,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * card it words; no agent declares it, and a body's script cannot press it.
      */
     care: rigorSchema.optional(),
-    /** Only the host marks its merge card’s Discard for inline confirmation. */
+    /** The press asks inline before it is sent. The host marks every discard (`discardsAsk`); no agent declares it. */
     confirmDiscard: literal(true).optional(),
     /**
      * The soft hold the captain's click passes at the card's version before
@@ -461225,7 +462103,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       invalidate: { valueFromPush: "inf:shell:preferences" },
       description: "The theme, the rail layout, and the panels switch the host applies for the user."
     }),
-    // The app settings a panel may read (primitives/live-reads.md,
+    // The app settings a panel may read (docs/primitives/live-reads.md,
     // "settings.current"): each named action catalog line's panel value, and
     // never a line without one. A look change pushes the whole preferences;
     // every other catalog change leaves a `personalized` line.

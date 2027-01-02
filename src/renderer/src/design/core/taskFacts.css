@@ -144,6 +144,7 @@
    next. A review's verdict takes its own row under it. */
 .fm-task-facts .cells.summary {
   flex-wrap: nowrap;
+  column-gap: var(--space-2); /* close together, so a wide label and the checks' time both fit */
 }
 .fm-task-facts .cells + .cells {
   margin-top: var(--space-2);
@@ -491,7 +492,7 @@
 .fm-task-facts .plan-list .item {
   display: grid;
   grid-template-columns: 12px minmax(0, 1fr) auto;
-  column-gap: var(--space-2);
+  column-gap: var(--space-2); /* close together, so a wide label and the checks' time both fit */
   align-items: center;
   padding: 3px 0;
   position: relative;

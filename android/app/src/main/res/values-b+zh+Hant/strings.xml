@@ -3751,7 +3751,20 @@
     <string name="gameRoughTitle">遊戲的核心好玩嗎？</string>
     <string name="gameRoughWhy">核心就是玩家反覆在做的事，也是你的遊戲與眾不同的地方。先只做這一部分。</string>
     <string name="gameRound">第 %1$s 輪</string>
+    <string name="gameRoundCheckTask">新增檢查：%1$s</string>
+    <string name="gameRoundCost">每個完成的部分</string>
+    <string name="gameRoundCostDown">每個完成的部分，之前是 %1$s</string>
+    <string name="gameRoundCostUp">每個完成的部分，之前是 %1$s</string>
+    <string name="gameRoundDone">第 %1$s 輪完成了</string>
+    <string name="gameRoundFirst">一次通過</string>
+    <string name="gameRoundFixAdd">新增檢查</string>
+    <plurals name="gameRoundFixJudge">
+        <item quantity="other">評審發現有 %1$s 個部分違背了你願景中的這一行。我可以新增一項檢查，下次自動發現它。</item>
+    </plurals>
+    <string name="gameRoundFixPerson">你退回了一個部分，並寫了這句話。我可以新增一項檢查，下次自動發現它。</string>
+    <string name="gameRoundFixTitle">有一處可以改進</string>
     <string name="gameRoundGo">好，做下一部分</string>
+    <string name="gameRoundJudge">被評審退回</string>
     <string name="gameRoundStart">開始第 %1$s 輪</string>
     <string name="gameRounds">一輪接一輪</string>
     <string name="gameSafeAsk">和 GM 一起準備這些</string>
@@ -10955,6 +10968,16 @@
     <string name="settingsUsageReportsConnectionTo">依照你在設定 → AI 和花費中的回報連線，助手的用量也會回報給 %1$s。</string>
     <string name="settingsUsageReportsTo">依照你 GM 電腦上的 Claude Code 設定，助手的用量也會回報給 %1$s：在那台電腦上完成的 Claude 工作，以及其他所有模型的工作。其他電腦上的 Claude 工作依各自的設定。</string>
     <string name="settingsUsageReread">這些 token 中有 %1$s%% 是 AI 在重新讀取同一段對話。每個 token 的費用較低，但對話長了會越積越多。</string>
+    <string name="settingsUsageRounds">工作完成得怎麼樣</string>
+    <string name="settingsUsageRoundsCheck">被 HeyGM 的檢查退回</string>
+    <string name="settingsUsageRoundsCost">每個部分的費用</string>
+    <string name="settingsUsageRoundsFirst">一次通過</string>
+    <string name="settingsUsageRoundsJudge">被評審退回</string>
+    <string name="settingsUsageRoundsLead">每一輪製作，最新的在前。部分是指已完成並放進遊戲的工作。</string>
+    <string name="settingsUsageRoundsNoPrice">無價格</string>
+    <string name="settingsUsageRoundsParts">完成的部分</string>
+    <string name="settingsUsageRoundsRound">輪次</string>
+    <string name="settingsUsageRoundsYou">被你退回</string>
     <string name="settingsUsageScopeAll">所有工作</string>
     <string name="settingsUsageScopeFirstmate">GM</string>
     <string name="settingsUsageScopeOther">其他工作</string>

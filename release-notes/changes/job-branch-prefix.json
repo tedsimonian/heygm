@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "job-branch-prefix",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Branches for new jobs start with heygm/",
+      "body": "When a helper starts a job, HeyGM makes a branch for it in your game's repository. Its name now starts with heygm/, such as heygm/add-loot-drops. Jobs that already have a branch keep their name.",
+      "noDocsSite": "No page names the start of a branch.",
+      "noPicture": "A branch name is not drawn anywhere new in the app.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

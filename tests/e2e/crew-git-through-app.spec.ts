@@ -112,12 +112,12 @@ test("a crewmate's git reaches GitHub through the app, holding only its own key"
   expect(section(readings, "host fill")).not.toContain("password=");
   // The task's git still fetches and pushes its own branch; main is refused.
   expect(section(readings, "ls-remote")).toContain(`${mainBefore}\trefs/heads/main`);
-  expect(section(readings, "push own")).toContain("* [new branch]      HEAD -> inf/journey-push");
+  expect(section(readings, "push own")).toContain("* [new branch]      HEAD -> heygm/journey-push");
   expect(section(readings, "push main")).toMatch(
     /\[remote rejected\] [0-9a-f]{40} -> main \(refused: main is the default branch; changes reach it through the merge card\)/,
   );
   expect(git(bare, "rev-parse", "main")).toBe(mainBefore);
-  expect(git(bare, "rev-parse", "--verify", "refs/heads/inf/journey-push")).toMatch(
+  expect(git(bare, "rev-parse", "--verify", "refs/heads/heygm/journey-push")).toMatch(
     /^[0-9a-f]{40}$/,
   );
   // The host received the app's sign-in on every request it answered.

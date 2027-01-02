@@ -431,12 +431,12 @@ export function phonePanelControls(
       git("config", "user.email", "test@localhost");
       git("commit", "--quiet", "--allow-empty", "-m", "init");
       const title = "fix(parser): read dates with a time zone";
-      git("checkout", "--quiet", "-b", "inf/parser");
+      git("checkout", "--quiet", "-b", "heygm/parser");
       writeFileSync(join(repoDir, "parser.txt"), `${title}\n`);
       git("add", "parser.txt");
       git("commit", "--quiet", "-m", title);
       git("checkout", "--quiet", "main");
-      const head = git("rev-parse", "inf/parser").toString().trim();
+      const head = git("rev-parse", "heygm/parser").toString().trim();
       const db = openDatabase(core.paths.userData);
       try {
         seedProject(db, {
@@ -458,7 +458,7 @@ export function phonePanelControls(
         title,
         repoId: PHONE_BATCHED_REPO,
         repoDir,
-        branch: "inf/parser",
+        branch: "heygm/parser",
         status: "idle",
         startPolicy: "on-request",
       });
@@ -475,7 +475,7 @@ export function phonePanelControls(
             host: "github.com",
             owner: "o",
             name: "meterlab",
-            branch: "inf/parser",
+            branch: "heygm/parser",
             delivery: "direct-pr",
             method: "squash",
           },
@@ -489,7 +489,7 @@ export function phonePanelControls(
         line: [
           {
             taskId: "t-parser",
-            branch: "inf/parser",
+            branch: "heygm/parser",
             head,
             title,
             body: "",

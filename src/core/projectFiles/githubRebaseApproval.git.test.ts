@@ -174,7 +174,7 @@ describe("a GitHub rebase merge's project file changes", () => {
   it("counts only the matching suffix ending at the reported merge", async () => {
     const dir = project();
     const base = git(dir, "rev-parse", "HEAD");
-    git(dir, "checkout", "-qb", "inf/tides");
+    git(dir, "checkout", "-qb", "heygm/tides");
     function commit(scope: string) {
       writeFileSync(join(dir, SETTINGS), settingsFile(scope, "quick"));
       git(dir, "commit", "-qam", "Chart the tides");
@@ -217,9 +217,9 @@ describe("a GitHub rebase merge's project file changes", () => {
             title: "Chart the tides",
             status: "idle",
             repoId: "harbour",
-            branch: "inf/tides",
+            branch: "heygm/tides",
           });
-          git(dir, "checkout", "-q", "-b", "inf/tides");
+          git(dir, "checkout", "-q", "-b", "heygm/tides");
           let scope = BASE_SCOPE;
           const own: string[] = [];
           for (const [i, kind] of shape.entries()) {
@@ -303,7 +303,13 @@ describe("a GitHub rebase merge's project file changes", () => {
             [],
           );
           const answer = await forge.putIn(
-            { number: 23, url: null, branch: "inf/tides", headSha: head, title: "Chart the tides" },
+            {
+              number: 23,
+              url: null,
+              branch: "heygm/tides",
+              headSha: head,
+              title: "Chart the tides",
+            },
             head,
             "rebase",
           );

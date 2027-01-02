@@ -26,7 +26,7 @@ function readings(out: string, repository: string): string {
     `echo "== fill"; printf 'url=%s\\n\\n' "$(git ls-remote --get-url "$url")" | git credential fill`,
     `echo "== host fill"; printf 'url=%s\\n\\n' "$url" | git credential fill`,
     'echo "== ls-remote"; git ls-remote "$url"',
-    'echo "== push own"; git push "$url" HEAD:refs/heads/inf/journey-push',
+    'echo "== push own"; git push "$url" HEAD:refs/heads/heygm/journey-push',
     // Git reads the endpoint's ref list first, and over a commit it has not
     // fetched it rejects the push itself before sending it; a commit on top of
     // the host's main reaches the endpoint's rule.

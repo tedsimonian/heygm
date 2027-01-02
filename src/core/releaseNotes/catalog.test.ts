@@ -173,9 +173,9 @@ describe("note files", () => {
         },
         "a.json",
       );
-    const pages = parse({ docsSite: ["settings", "get-help"] });
+    const pages = parse({ docsSite: ["settings", "features/studio"] });
     expect(pages.problems).toEqual([]);
-    expect(pages.file.entries[0]?.docsSite).toEqual(["settings", "get-help"]);
+    expect(pages.file.entries[0]?.docsSite).toEqual(["settings", "features/studio"]);
     expect(parse({ noDocsSite: "No page covers automation logs." }).problems).toEqual([]);
     expect(
       parse({ docsSite: ["settings"], noDocsSite: "Settings already says this." }).problems,
@@ -184,15 +184,11 @@ describe("note files", () => {
       "docsSite: expected a non-empty list",
     );
     expect(parse({ docsSite: ["settings.md"] }).problems.join()).toContain(
-      "docsSite[0]: expected a page's file name without its extension",
+      "docsSite[0]: expected a page's path without its extension",
     );
     expect(parse({ docsSite: ["settings", "settings"] }).problems.join()).toContain(
       'names "settings" twice',
     );
-    for (const generated of ["keyboard", "whats-new"])
-      expect(parse({ docsSite: [generated] }).problems.join()).toContain(
-        `"${generated}" is written by a script`,
-      );
     expect(parse({ noDocsSite: "" }).problems.join()).toContain("noDocsSite: expected non-empty");
   });
 
@@ -323,8 +319,8 @@ describe("what a change declares", () => {
  */
 describe("the docs site declaration", () => {
   const pages = new Map([
-    ["settings", "docs-site/src/content/docs/settings.md"],
-    ["install", "docs-site/src/content/docs/install.md"],
+    ["settings", "website/src/content/docs/settings.md"],
+    ["install", "website/src/content/docs/install.md"],
   ]);
   const own = (entries: NoteEntry[]) => file("release-notes/changes/a.json", entries, true);
   const bare = (kind: NoteEntry["kind"], extra: Partial<NoteEntry> = {}): NoteEntry => ({
@@ -367,9 +363,9 @@ describe("the docs site declaration", () => {
   it("holds each named page to a hand-written page the same change edited", () => {
     const named = own([bare("feature", { docsSite: ["settings", "install"] })]);
     expect(
-      docsSiteProblems(named, pages, new Set(["docs-site/src/content/docs/settings.md"])),
+      docsSiteProblems(named, pages, new Set(["website/src/content/docs/settings.md"])),
     ).toEqual([
-      'release-notes/changes/a.json: "a-feature" names "install", but this change does not edit docs-site/src/content/docs/install.md: update the page in the same change, or say in "noDocsSite" why it needs no change',
+      'release-notes/changes/a.json: "a-feature" names "install", but this change does not edit website/src/content/docs/install.md: update the page in the same change, or say in "noDocsSite" why it needs no change',
     ]);
     expect(docsSiteProblems(named, pages, new Set([...pages.values()]))).toEqual([]);
     expect(

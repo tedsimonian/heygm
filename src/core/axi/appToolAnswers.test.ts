@@ -484,7 +484,7 @@ describe("appToolAnswers AXI output shaping", () => {
   it("shapes check_change with real ForgeCheckState values, keeps batch detail and link, and handles 0 checks", () => {
     const rawCheck = [
       "Diagnosis recorded with evidence.",
-      "the pushed branch inf/fix-foo head 5548f702",
+      "the pushed branch heygm/fix-foo head 5548f702",
       `facts: ${JSON.stringify({
         change: { id: "3e63919a", base: "main" },
         headSha: "5548f702",
@@ -565,7 +565,7 @@ describe("appToolAnswers AXI output shaping", () => {
     ).toBe(true);
 
     const emptyCheck = [
-      "the pushed branch inf/empty head abc",
+      "the pushed branch heygm/empty head abc",
       `facts: ${JSON.stringify({
         change: { id: "c1", base: null },
         headSha: "abc",
@@ -597,7 +597,7 @@ describe("appToolAnswers AXI output shaping", () => {
   // waiting in its CI's queue and since when, as the checks line says "for 40m".
   it("keeps a check waiting in its CI's queue and since when in check_change", () => {
     const raw = [
-      "the pushed branch inf/fix-foo head 6c88a6c0",
+      "the pushed branch heygm/fix-foo head 6c88a6c0",
       `facts: ${JSON.stringify({
         change: { id: "3e63919a", base: "main" },
         headSha: "6c88a6c0",

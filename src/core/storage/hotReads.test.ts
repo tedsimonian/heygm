@@ -288,7 +288,7 @@ it("finds the approved versions under a change in one pass over the project's ve
         title: `Add the ${id}`,
         status: "idle",
         repoId: "meter",
-        branch: `inf/${id}`,
+        branch: `heygm/${id}`,
         worktreeDir: scratchDir(`heygm-approved-${id}-`),
       });
     seedDelivery(tasks, "exports", {
@@ -329,7 +329,7 @@ it("finds the project's approved versions through its live tasks and its last cl
         title: `Add the ${id}`,
         status: "idle",
         repoId: "meter",
-        branch: `inf/${id}`,
+        branch: `heygm/${id}`,
         worktreeDir: scratchDir(`heygm-approved-${id}-`),
         createdAt,
       });

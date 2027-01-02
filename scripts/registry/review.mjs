@@ -1,6 +1,6 @@
 /**
- * The registry's review (docs/public-ci.md, "The registry"): the intake shadow's Claude Code with no
- * tools (../intake/shadow/agent.mjs) reads a submission as data, once for harm and, on a pull
+ * The registry's review (docs/public-ci.md, "The registry"): Claude Code with no
+ * tools (./agent.mjs) reads a submission as data, once for harm and, on a pull
  * request, once for whether the files do what the listing says. Anything but two clear passes
  * lists nothing.
  */
@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { claudeArgs, claudeEnv, readResult, runClaude, settingsFor } from "../intake/shadow/agent.mjs";
+import { claudeArgs, claudeEnv, readResult, runClaude, settingsFor } from "./agent.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 /** "Claude Opus 5.5, no fallback"; the settings end a flagged turn rather than switching model. */

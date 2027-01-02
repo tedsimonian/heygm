@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
  * `managed-policy.json` and its `managed-policy.d/` beside the Mac profile
  * and the Windows templates.
  */
-export const SAMPLES = fileURLToPath(new URL("../../docs-site/public/policy/", import.meta.url));
+export const SAMPLES = fileURLToPath(new URL("../../docs/policy-samples/", import.meta.url));
 
 /** The switches every sample sets, as the docs site's guide shows them. */
 export const SAMPLE_SWITCHES = {

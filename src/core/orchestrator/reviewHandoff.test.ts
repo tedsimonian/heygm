@@ -37,7 +37,7 @@ const checklist = [
   ),
   ...["en", "de", "es", "fr", "ja", "ko", "pt-BR", "zh-CN"].flatMap((language) =>
     ["devices", "remote-access", "phone", "settings", "security", "pairing"].map(
-      (page) => `docs-site/src/content/docs/${language}/${page}.md`,
+      (page) => `website/src/content/docs/${language}/${page}.md`,
     ),
   ),
   ...[
@@ -181,7 +181,7 @@ const record = (overrides: Partial<LiveValidation> = {}): LiveValidation =>
 
 const facts = (overrides: Partial<ReviewBriefFacts> = {}): ReviewBriefFacts => ({
   builderTitle: "Add a switch that stops every remote connection",
-  branch: "inf/remote-off-switch",
+  branch: "heygm/remote-off-switch",
   headSha: HEAD,
   changedFiles: checklist,
   builderReport:

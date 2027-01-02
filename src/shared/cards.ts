@@ -177,7 +177,7 @@ export const cardActionSchema = z.object({
    * card it words; no agent declares it, and a body's script cannot press it.
    */
   care: rigorSchema.optional(),
-  /** Only the host marks its merge card’s Discard for inline confirmation. */
+  /** The press asks inline before it is sent. The host marks every discard (`discardsAsk`); no agent declares it. */
   confirmDiscard: z.literal(true).optional(),
   /**
    * The soft hold the captain's click passes at the card's version before
@@ -1229,6 +1229,19 @@ export function cardWord(card: { actions: readonly unknown[] }): "decision" | "n
 /** The discard a card action asks for, if any. */
 export function settleEffectOf(action: Pick<CardAction, "effect">): SettleEffect | undefined {
   return action.effect?.kind === "settle" ? action.effect : undefined;
+}
+
+/**
+ * A card's actions with every discard marked to ask before it is sent (#3161),
+ * whoever wrote the card. Each card write passes it (`CardEvidence.stamp`), and
+ * so does each stored card's read, so a card saved before the mark asks too.
+ */
+export function discardsAsk<A extends Pick<CardAction, "effect" | "confirmDiscard">>(
+  actions: A[],
+): A[] {
+  return actions.map((action) =>
+    settleEffectOf(action) && !action.confirmDiscard ? { ...action, confirmDiscard: true } : action,
+  );
 }
 
 /**

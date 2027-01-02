@@ -237,7 +237,7 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
       const base = tasks.create({ id: "base", title: "Add the export", prompt: "p", repoId: null });
       tasks.placement.setBuiltOn(builderId, {
         task: base.key,
-        branch: "inf/export",
+        branch: "heygm/export",
         head: APPROVED,
       });
       tasks.close(base.id, { status: "done", reason: "merged", actor: "host" });
@@ -301,7 +301,7 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
         title: "Add the exports",
         status: "idle",
         repoId: view.id,
-        branch: "inf/exports",
+        branch: "heygm/exports",
         worktreeDir: scratchDir("heygm-review-under-"),
       });
       seedDelivery(tasks, "exports", {

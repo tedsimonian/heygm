@@ -6,7 +6,7 @@ type HostInvokeChannel = Exclude<InvokeChannel, CoreInvokeChannel>;
 
 /**
  * Why the first mate does not run a request or a setting itself, from a
- * closed set (primitives/app-actions.md, "What stays outside the
+ * closed set (docs/primitives/app-actions.md, "What stays outside the
  * catalog"): a credential (a sign-in, key, secret value or joining link),
  * the captain's consent the app holds for their own click, an act that
  * cannot be undone or ends running work (destructive), another computer's
@@ -175,6 +175,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:game:fix-note": [
     "not-a-setting",
     "The person asks to fix what a player said about their game, which starts a task (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:round-answer": [
+    "not-a-setting",
+    "The person answers the card about a round of building, which may start a task (docs/game-path.md), not an app setting",
   ],
   "inf:game:mail-save": [
     "not-a-setting",

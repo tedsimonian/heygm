@@ -394,7 +394,7 @@ The main process's own commands, the size keys, are never refused by the page.
   A finished job's card whose merge is held back offers Discard and no default, so it leaves ⌘1 free and its buttons start at ⌘2 (`choicePlaces`): the key that merges never lands on Discard.
   On Linux Ctrl takes ⌘'s place.
   A fifth button has no key.
-  On a merge card, the key for Discard opens the same inline question as a click, with focus on Cancel.
+  On any card, the key for a button that discards the task opens the same inline question as a click, with focus on Cancel.
   On the card of a job past its cost limit, No limit for this task asks the same way.
   A card that opens by itself takes neither a click nor these keys on its buttons for its first 0.7 seconds,
   so a press meant for what stood there before never answers it (`src/renderer/src/app/stage/cardSettling.ts`);
