@@ -31,7 +31,7 @@ export type QuotaAccountRef = {
    * The row's provider: a quota provider's id, or a custom connection's own
    * provider id, whose only reading is its allowance reader's.
    */
-  quotaId: QuotaProviderId | `fm-custom-${string}`;
+  quotaId: QuotaProviderId | `gm-custom-${string}`;
   piId: string;
   providerLabel: string;
 };

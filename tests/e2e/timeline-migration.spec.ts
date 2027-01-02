@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { CardService } from "../../src/core/orchestrator/cardService";
-import { appPathsFor, crewmateSessionsDir } from "../../src/core/paths";
+import { appPathsFor, helperSessionsDir } from "../../src/core/paths";
 import { CardStore } from "../../src/core/storage/cardStore";
 import {
   type AppDatabase,
@@ -11,22 +11,22 @@ import {
 } from "../../src/core/storage/db";
 import { markDeferredQueryIndexes } from "../../src/core/storage/queryIndexes";
 import { RETIRED_TASK_COLUMNS } from "../../src/core/storage/taskRecordProjection";
-import { CrewActions } from "../../src/core/tasks/crewActions";
 import { seedTask } from "../../src/core/tasks/seedTask";
+import { StudioActions } from "../../src/core/tasks/studioActions";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { TaskTimeline } from "../../src/core/tasks/taskTimeline";
 import type { Card } from "../../src/shared/cards";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { timelineActorWords } from "../../src/shared/timelineWords";
 import { scratchDir } from "../helpers/scratchDirs";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { sinceLastUser } from "./providerRequest";
 import { expandDock, openGroup, pressRow, recordFrame, recordTab } from "./rails";
 import { readSavedData } from "./savedData";
 import { UPGRADED_TIMELINE_PROMPT, upgradedTimelineRead } from "./scenarios/upgradedTimelineRead";
 import { starterFor } from "./starters";
-import { seedCrewTranscript } from "./transcriptFixtures";
+import { seedStudioTranscript } from "./transcriptFixtures";
 import { pressKey } from "./windowKeys";
 
 const ID = "retained-timeline";
@@ -39,7 +39,7 @@ const REVISED = "Only the queue flush passes the Windows check.";
  * Today's card and thread writers name every column `cards` and
  * `card_messages` have now, so each one a migration after the older schema
  * added is lent to it here. The columns are read from today's schema rather
- * than listed, so a new card column, as INF-2796's `after_merge_json` was,
+ * than listed, so a new card column, as an earlier task's `after_merge_json` was,
  * reaches this fixture with no edit. Each of those migrations adds its column
  * through `addColumn`, which leaves a lent one in place. The current card
  * projection also requires the origin index when reading the old fixture.
@@ -76,7 +76,7 @@ function columnsOf(db: AppDatabase, table: string) {
 }
 
 /**
- * INF-1296 B piece 5, captain: good e2e coverage so existing users do not regress.
+ * An earlier task B piece 5, person: good e2e coverage so existing users do not regress.
  * Promise: upgrade, keyboard reading and restart preserve exact historical sources,
  * legacy overlap and unknown times; Activity and the real agent tool read the same
  * normalized entries, without repeating a choice or granting permission.
@@ -99,11 +99,11 @@ function olderProfile() {
     tasks,
     cardStore,
     now,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
@@ -126,9 +126,9 @@ function olderProfile() {
       { id: "retry", label: "Keep the retry" },
     ],
   };
-  const cardId = cards.emitCrewmateCard(ID, offer, "Rerun");
-  cards.addMessage(cardId, "captain", "does the flush cover Windows too?");
-  cards.addMessage(cardId, "crewmate", "Yes: the flush runs on every platform.");
+  const cardId = cards.emitHelperCard(ID, offer, "Rerun");
+  cards.addMessage(cardId, "person", "does the flush cover Windows too?");
+  cards.addMessage(cardId, "helper", "Yes: the flush runs on every platform.");
   cards.resolve(cards.get(cardId) as Card, "flush", "flush");
   // A release before piece 1 recorded this overlap without an explicit alias.
   db.prepare(
@@ -141,20 +141,20 @@ function olderProfile() {
   const currentRule = olderWriter.refuseAnsweredRevision;
   olderWriter.refuseAnsweredRevision = () => {};
   try {
-    cards.emitCrewmateCard(ID, { ...offer, body: `<p>${REVISED}</p>` }, "Rerun");
+    cards.emitHelperCard(ID, { ...offer, body: `<p>${REVISED}</p>` }, "Rerun");
   } finally {
     olderWriter.refuseAnsweredRevision = currentRule;
   }
-  cards.resolve(cards.get(cardId) as Card, "flush", "flush", undefined, "crewmate");
+  cards.resolve(cards.get(cardId) as Card, "flush", "flush", undefined, "helper");
   tasks.noteProgress(ID, "The Mac and Windows checks pass.");
   tasks.turns.recordReport(ID, {
     text: "The queue flush passes both checks. I kept it and removed the retry.",
     summary: "The queue flush passes both checks.",
     declared: { result: { kept: "flush" } },
   });
-  const sessions = crewmateSessionsDir(appPathsFor(userDataDir), ID);
+  const sessions = helperSessionsDir(appPathsFor(userDataDir), ID);
   const file = "2026-10-20T16-00-00-000Z_practice.jsonl";
-  seedCrewTranscript(userDataDir, ID, file, [
+  seedStudioTranscript(userDataDir, ID, file, [
     { type: "session", version: 3, id: "practice", cwd: "/work/practice" },
     {
       type: "message",
@@ -189,7 +189,7 @@ function olderProfile() {
   tasks.turns.setSessionFile(ID, join(sessions, file));
   tasks.close(ID, { status: "done", reason: "finished", actor: "host" });
   tasks.placement.markWorkspaceRemoved(ID);
-  const actions = new CrewActions({ recordDirOf: () => sessions, appTools: new Set() });
+  const actions = new StudioActions({ recordDirOf: () => sessions, appTools: new Set() });
   const timeline = new TaskTimeline({
     tasks,
     cards: cardStore,
@@ -216,7 +216,7 @@ function effects(userDataDir: string) {
 
 async function agentTimeline(app: LaunchedApp, key: string) {
   const prompt = `${UPGRADED_TIMELINE_PROMPT} ${key}`;
-  await askFirstmate(app.page, prompt);
+  await askGm(app.page, prompt);
   const results = (app.mockProvider?.requestBodies() ?? [])
     .map(sinceLastUser)
     .filter(
@@ -334,7 +334,7 @@ test("existing-user history stays exact, complete and effect-free through upgrad
     expect(read.map(({ entry }) => entry)).toEqual(
       current.timeline?.filter(({ entry }) => readIds.has(entry.id)).map(({ entry }) => entry),
     );
-    // The first mate can append its own decision after its read; it cannot rewrite the read's cut.
+    // The GM can append its own decision after its read; it cannot rewrite the read's cut.
     const cut = Math.max(
       ...read.flatMap(({ entry }) =>
         entry.content.ref.source === "task-event" ? [entry.content.ref.eventId] : [],

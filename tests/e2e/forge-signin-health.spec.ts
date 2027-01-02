@@ -44,11 +44,6 @@ import { openAdvancedTab, putInLine, reportLine, taskKey } from "./rails";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import { continueChange } from "./scenarios/continueChange";
 import {
-  CREW_GIT_ROUTE_MARKER,
-  CREW_GIT_ROUTE_REPORT,
-  crewGitRoute,
-} from "./scenarios/crewGitRoute";
-import {
   forgeSignin,
   LOCATE_PROJECTS_PROMPT_MARKER,
   MOCK_LOCATED_CARD_TITLE,
@@ -63,6 +58,11 @@ import {
   MOCK_GITHUB_CHANGE_CARD_TITLE,
 } from "./scenarios/githubChange";
 import { mergeWriteGuard } from "./scenarios/mergeWriteGuard";
+import {
+  STUDIO_GIT_ROUTE_MARKER,
+  STUDIO_GIT_ROUTE_REPORT,
+  studioGitRoute,
+} from "./scenarios/studioGitRoute";
 import { unsafeDataReader } from "./scenarios/unsafeDataReader";
 import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, factsStrip, noteDone, shownCard } from "./stack";
@@ -86,12 +86,12 @@ async function cardsTitled(page: Page, title: string): Promise<number> {
   return cards.filter((card) => card.title === title).length;
 }
 
-/** The context's `lives` fact for each project, as the Firstmate was served it (PR 1.3). */
+/** The context's `lives` fact for each project, as the GM was served it (PR 1.3). */
 async function servedLives(page: Page): Promise<string[]> {
   await send(page, PROJECT_LIVES_PROMPT_MARKER);
   const card = cardBody(page, MOCK_PROJECT_LIVES_CARD_TITLE);
   await expect(card.locator("li").first()).toBeVisible({ timeout: 30_000 });
-  // The personal workspace lives nowhere else; these journeys read the projects the captain added.
+  // The personal workspace lives nowhere else; these journeys read the projects the person added.
   const lives = (await card.locator("li").allTextContents()).filter(
     (line) => !line.startsWith(`${PERSONAL_WORKSPACE_NAME}:`),
   );
@@ -133,7 +133,7 @@ async function arrange(options: ArrangeOptions, gitRepository?: string): Promise
   }
   ({ launched, github, userDataDir, bare } = await arrangeSignin(
     { ...options, ...(gitHost ? { gitUpstream: gitHost.origin } : {}) },
-    gitRepository ? [...scenarios, crewGitRoute(gitReadings, gitRepository)] : scenarios,
+    gitRepository ? [...scenarios, studioGitRoute(gitReadings, gitRepository)] : scenarios,
   ));
   // `launched` is read when the test ends, so a relaunch is the one stopped.
   stop = async () => {
@@ -145,14 +145,14 @@ async function arrange(options: ArrangeOptions, gitRepository?: string): Promise
 }
 
 /**
- * The sign-ins a crewmate's git sends the host through the app's git
- * endpoint, read by a crewmate that runs `git ls-remote` of the test's
- * repository (`crewGitRoute`).
+ * The sign-ins a helper's git sends the host through the app's git
+ * endpoint, read by a helper that runs `git ls-remote` of the test's
+ * repository (`studioGitRoute`).
  */
-async function signInsCrewGitSends(page: Page): Promise<string[]> {
-  await send(page, `${SPAWN_PROMPT_MARKER} ${CREW_GIT_ROUTE_MARKER}`);
-  const key = await taskKey(page, CREW_GIT_ROUTE_MARKER);
-  await expect(reportLine(page, key).filter({ hasText: CREW_GIT_ROUTE_REPORT })).toBeVisible({
+async function signInsStudioGitSends(page: Page): Promise<string[]> {
+  await send(page, `${SPAWN_PROMPT_MARKER} ${STUDIO_GIT_ROUTE_MARKER}`);
+  const key = await taskKey(page, STUDIO_GIT_ROUTE_MARKER);
+  await expect(reportLine(page, key).filter({ hasText: STUDIO_GIT_ROUTE_REPORT })).toBeVisible({
     timeout: 60_000,
   });
   return [...(gitHost?.seen ?? [])];
@@ -315,8 +315,8 @@ test("a sign-in GitHub makes short-lived renews itself when its eight hours run 
   await page.keyboard.press("Escape");
   await expectNoCard(page, SIGN_IN_AGAIN);
 
-  // A crewmate's git reaches GitHub with the renewed sign-in, added by the app's git endpoint.
-  expect(await signInsCrewGitSends(page)).toContain(`x-access-token:${stubRenewedToken(1)}`);
+  // A helper's git reaches GitHub with the renewed sign-in, added by the app's git endpoint.
+  expect(await signInsStudioGitSends(page)).toContain(`x-access-token:${stubRenewedToken(1)}`);
   expect(healthLines()).toContainEqual(
     expect.stringMatching(/^github\.com sign-in renewed, short-lived until \d{4}-\d\d-\d\dT/),
   );
@@ -325,11 +325,11 @@ test("a sign-in GitHub makes short-lived renews itself when its eight hours run 
 const ENTERPRISE = "github.example.com";
 const ENTERPRISE_KEY = "ghp_e2e_enterprise_key_0123456789";
 
-test("a GitHub Enterprise host: signed in with a key made there, its projects are GitHub projects, listed, and a crewmate's change opens there for the captain to merge", async () => {
+test("a GitHub Enterprise host: signed in with a key made there, its projects are GitHub projects, listed, and a helper's change opens there for the person to merge", async () => {
   await arrange({ signedIn: false, host: ENTERPRISE }, `https://${ENTERPRISE}/octo/journey.git`);
   const { page } = launched;
   const opened = () =>
-    launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+    launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
 
   // Before the app knows the host, its projects are a plain Git host's.
   expect(await servedLives(page)).toEqual([`meterlab: git (${ENTERPRISE})`, "ledger: git"]);
@@ -398,7 +398,7 @@ test("a GitHub Enterprise host: signed in with a key made there, its projects ar
   expect(healthLines()).toContain(
     `${ENTERPRISE} sign-in none -> ok (signed in with a key, answered 200)`,
   );
-  expect(await signInsCrewGitSends(page)).toContain(`x-access-token:${ENTERPRISE_KEY}`);
+  expect(await signInsStudioGitSends(page)).toContain(`x-access-token:${ENTERPRISE_KEY}`);
 
   expect((await addedProjects(page)).map((repo) => repo.host)).toEqual([
     { kind: "github", name: ENTERPRISE },
@@ -439,7 +439,7 @@ test("a GitHub Enterprise host: signed in with a key made there, its projects ar
       sha: sentUp,
       method: "squash",
       title: MOCK_GITHUB_CHANGE.title,
-      // INF-1965: Enterprise squashes the saved story's summary, like public GitHub.
+      // Enterprise squashes the saved story's summary, like public GitHub.
       message: presentationCommitMessage(MOCK_GITHUB_STORY),
     },
   ]);

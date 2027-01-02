@@ -102,7 +102,7 @@ export async function keepValidationEvidence(
         throw new Error("A validation recording needs its still poster.");
       const image = `<img src="${attribute(moving ? source.poster! : source.path)}" alt="${attribute(source.description)}">`;
       const body = moving
-        ? `<figure data-inf-demo="${attribute(source.path)}">${image}</figure>`
+        ? `<figure data-gm-demo="${attribute(source.path)}">${image}</figure>`
         : image;
       const kept = await verifyCardImages(body, root);
       const picture = kept.pictures[0];
@@ -143,7 +143,7 @@ export async function keepValidationEvidence(
 
 /**
  * Where a kept proof file is, or the refusal naming the way out when it is
- * gone: a missing copy is never a bare file-system error (INF-3323).
+ * gone: a missing copy is never a bare file-system error.
  */
 function keptPath(path: string): string {
   try {
@@ -194,7 +194,7 @@ export function verifyKeptValidationEvidenceSync(
     ]) {
       if (!file || !expected || basename(file) !== file || !file.startsWith(`${taskId}-`))
         throw new Error("The proof does not belong to this task.");
-      // An identical copy left in the folder stands in for a lost one (INF-3672).
+      // An identical copy left in the folder stands in for a lost one.
       restoreKeptCopy(home, file, {
         taskId,
         sha256: expected,
@@ -286,7 +286,7 @@ export function readKeptValidationEvidence(
 }
 
 /**
- * A takeover's copy of the proof an earlier task kept (INF-6536 finding 3):
+ * A takeover's copy of the proof an earlier task kept:
  * each kept file is checked where it is, then copied into the takeover's
  * own folder under its id, so every later gate reads it as that task's own
  * (`verifyKeptValidationEvidenceSync` holds proof to its task's folder and

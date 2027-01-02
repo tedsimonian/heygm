@@ -99,7 +99,7 @@ export class VoiceStandIn {
   }
 
   /**
-   * The captain asked for something aloud: the voice asks for work with
+   * The person asked for something aloud: the voice asks for work with
    * these words, `finishesLast` when they finish its last request. A Live
    * session marks instead, and its mark carries no flag.
    */
@@ -124,7 +124,7 @@ export class VoiceStandIn {
     return callId;
   }
 
-  /** The captain asked aloud for a move on the card stack: the voice presses it, as a realtime voice does. */
+  /** The person asked aloud for a move on the card stack: the voice presses it, as a realtime voice does. */
   press(move: string, card?: string, more: Readonly<Record<string, string>> = {}): string {
     const callId = `call-${++this.calls}`;
     this.speak([
@@ -147,8 +147,8 @@ export class VoiceStandIn {
     return tools.map((tool) => tool.name ?? "");
   }
 
-  /** The captain says something on a Live call, which the voice has not answered yet. */
-  captainSays(words: string): void {
+  /** The person says something on a Live call, which the voice has not answered yet. */
+  personSays(words: string): void {
     this.speak([this.transcript("input", words)]);
   }
 
@@ -167,7 +167,7 @@ export class VoiceStandIn {
     return callId;
   }
 
-  /** The provider wrote out what the captain said, in the turn `item` names when given. */
+  /** The provider wrote out what the person said, in the turn `item` names when given. */
   hears(words: string, item?: string): void {
     this.speak([
       {
@@ -178,7 +178,7 @@ export class VoiceStandIn {
     ]);
   }
 
-  /** The provider writes out turn `item` as the captain speaks: the whole of it so far, which may still change. */
+  /** The provider writes out turn `item` as the person speaks: the whole of it so far, which may still change. */
   writes(words: string, item: string): void {
     this.speak([
       {
@@ -189,7 +189,7 @@ export class VoiceStandIn {
     ]);
   }
 
-  /** The provider took the captain's turn into the conversation, naming it `item` when given. */
+  /** The provider took the person's turn into the conversation, naming it `item` when given. */
   takesTurn(item?: string): void {
     this.speak([{ type: "input_audio_buffer.committed", ...(item ? { item_id: item } : {}) }]);
   }
@@ -208,7 +208,7 @@ export class VoiceStandIn {
     ]);
   }
 
-  /** The captain started talking over the voice. */
+  /** The person started talking over the voice. */
   talkOver(): void {
     this.speak([{ type: "input_audio_buffer.speech_started" }]);
   }

@@ -46,7 +46,7 @@ export function useColumnBand(band: ColumnBand): CenterView | null {
   useLayoutEffect(() => standColumns(band), [band]);
   // Whenever the layer is down (Settings in front, the stack emptied) the
   // stage stands one view, so the empty stage and what reads the band
-  // (the strip, `firstmate.reply`) see no columns.
+  // (the strip, `gm.reply`) see no columns.
   useEffect(
     () => () => {
       standColumns(1);

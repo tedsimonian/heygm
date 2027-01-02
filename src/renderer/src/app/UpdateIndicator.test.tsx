@@ -14,7 +14,7 @@ import { UpdatePanel } from "./UpdateIndicator";
  * The update panel (docs/alpha.md "Update channels"): it names the channel,
  * the offered version and the version this Mac has, so an offer reads as
  * new or not at a glance, and the channel's upgrade command with Copy
- * command (INF-2670: the same update part as the Version row).
+ * command (the same update part as the Version row).
  */
 
 const ALPHA_OFFER: UpdateStatus = {
@@ -23,8 +23,8 @@ const ALPHA_OFFER: UpdateStatus = {
   latestVersion: "0.1.27-alpha.15",
   updateAvailable: true,
   releaseUrl:
-    "https://github.com/kunchenguid/homebrew-tap/releases/tag/firstmate-3000-alpha-v0.1.27-alpha.15",
-  upgradeCommand: "brew update && brew upgrade --cask firstmate-3000@alpha",
+    "https://github.com/kunchenguid/homebrew-tap/releases/tag/gm-3000-alpha-v0.1.27-alpha.15",
+  upgradeCommand: "brew update && brew upgrade --cask gm-3000@alpha",
 };
 
 /** The panel's visible text per hook, with React's text separators removed. */
@@ -53,7 +53,7 @@ describe("UpdatePanel", () => {
     expect(markup).toContain(ALPHA_OFFER.upgradeCommand.replaceAll("&", "&amp;"));
     expect(markup).toContain('data-update-action="copy"');
     expect(markup).toContain(UPDATE_WORDS.copy);
-    // INF-3405, the captain's direction B: Check for updates beside the next step, and the
+    // The person's direction B: Check for updates beside the next step, and the
     // offered version is the link to its release page.
     expect(markup).toContain('data-update-action="check"');
     expect(markup).not.toContain('data-update-action="release"');
@@ -72,9 +72,9 @@ describe("UpdatePanel", () => {
   });
 });
 
-// INF-2245: while the update saves the crew's work, the panel says whose
+// While the update saves the studio's work, the panel says whose
 // running work it waits for and offers Update later beside the pending install.
-describe("UpdatePanel around the crew's work", () => {
+describe("UpdatePanel around the studio's work", () => {
   const INSTALLABLE: UpdateStatus = { ...ALPHA_OFFER, install: { asksPassword: false } };
 
   function renderInstall(status: UpdateStatus, extra: { later?: string } = {}): string {
@@ -120,7 +120,7 @@ describe("UpdatePanel around the crew's work", () => {
   });
 });
 
-// INF-4014's review: a command-started first mate opens its window to install a view's update and
+// A review: a command-started GM opens its window to install a view's update and
 // asks right after the window's main process says it is here, before the page listens for the
 // push, so the first reading that names who asked opens the notice instead.
 describe("the update notice on a view's update", () => {

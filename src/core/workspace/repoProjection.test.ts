@@ -3,7 +3,7 @@ import { freshDatabase, rowsRead } from "../../../tests/helpers/database";
 import { RepoRegistry } from "./repoRegistry";
 import { seedProject } from "./seedProject";
 
-// INF-2186: placement, policy and move facts read the same project's row for every task.
+// Placement, policy and move facts read the same project's row for every task.
 it("shares project facts for one read and refreshes them after a placement change", () => {
   const db = freshDatabase();
   seedProject(db, {

@@ -14,7 +14,6 @@ import { taskStatusLabel, taskStatusOf } from "../../src/shared/taskPresentation
 import { taskWaitText } from "../../src/shared/taskWaits";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { crewLooks } from "./crew";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
@@ -32,6 +31,7 @@ import {
   rowSummary,
 } from "./rails";
 import { minimizeForLegacyView } from "./stack";
+import { studioLooks } from "./studio";
 import {
   boardConfirm,
   boardEntry,
@@ -50,7 +50,7 @@ const BLOCKER =
 const CHECKS = "The pull request checks are still running.";
 
 /**
- * A zone where it is about noon at `at` (INF-4246). A wait's time names its day only when that
+ * A zone where it is about noon at `at`. A wait's time names its day only when that
  * day is not today, and the app reads today from a minute clock (useMinute) that can trail this
  * test's by up to a minute, so around midnight the two could disagree on today. A checks watch
  * is armed at the real moment and reads a minute later, so no seeded time can keep its day off
@@ -76,7 +76,7 @@ function fixture(): string {
     mkdirSync(worktreeDir, { recursive: true });
     seedTask(tasks, { id, title, status: "idle", worktreeDir });
     tasks.turns.recordReport(id, { text, summary: text, declared: { wait: { reason: text } } });
-    tasks.placement.setGate(id, { kind: "captain" });
+    tasks.placement.setGate(id, { kind: "person" });
   }
   // The durable watch reads a real head. Its first read stands an hour out, past the journey
   // however slowly the machine runs: a read due within it would reach for a forge this fixture
@@ -113,9 +113,9 @@ function fixture(): string {
   const note = {
     id: "past-note",
     taskId: "blocked",
-    author: "firstmate" as const,
+    author: "gm" as const,
     title: "The work is paused",
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>The helper stopped.</p>",
     actions: [],
     priority: 0,
@@ -132,9 +132,9 @@ function fixture(): string {
   cards.upsert({
     id: "real-choice",
     taskId: "choice",
-    author: "firstmate",
+    author: "gm",
     title: "Which map should we use?",
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>Choose the map.</p>",
     priority: 0,
     actions: [
@@ -158,7 +158,7 @@ test("a cardless wait opens its record with the reported reason, while a real ch
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1440, height: 1000 });
-    // The stage reads below read the crew's live picture, which the figures
+    // The stage reads below read the studio's live picture, which the figures
     // give back while a card covers them (docs/renderer.md, "When the figures
     // can be seen"), so the real choice's card is put aside first.
     await minimizeForLegacyView(page, "Which map should we use?");
@@ -169,8 +169,8 @@ test("a cardless wait opens its record with the reported reason, while a real ch
       if (!row) throw new Error(`Missing fixture task ${id}`);
       return row.key;
     };
-    // INF-676, the captain's direction A, and INF-1777, the captain's plan:
-    // the crewmate waiting on its checks keeps Working and its group, banked
+    // The person's direction A, and an earlier task, the person's plan:
+    // the helper waiting on its checks keeps Working and its group, banked
     // ice cyan - never ember - inside the wait ring on the stage, an accent
     // dot in the dashed accent ring and the dim word "checks" in its row; a
     // decision's row keeps its own mark.
@@ -188,28 +188,28 @@ test("a cardless wait opens its record with the reported reason, while a real ch
       "data-task-wait",
       /.*/,
     );
-    // The crewmate under Waiting on you asks from its slot, the one on its checks shows them
+    // The helper under Waiting on you asks from its slot, the one on its checks shows them
     // running in its own, and the idle one whose wait is only reported rests in the case.
     await expect(nowRow(page, key("choice")).locator("[data-task-mark]")).toHaveAttribute(
       "data-task-mark",
       "waiting",
     );
     await expect
-      .poll(() => crewLooks(page))
+      .poll(() => studioLooks(page))
       .toEqual({ blocked: "resting", choice: "asking", checks: "checking" });
-    const dir = process.env.FM_WAIT_PICTURES;
+    const dir = process.env.GM_WAIT_PICTURES;
     if (dir) {
       mkdirSync(dir, { recursive: true });
       await regionShot(dockFrameElement(page, "now"), join(dir, "panel.png"));
       await focusOn(nowRow(page, key("blocked")));
       await expect(rowSummary(page)).toBeVisible();
-      await regionShot(rowSummary(page).locator("[data-crew-summary]"), join(dir, "summary.png"));
+      await regionShot(rowSummary(page).locator("[data-studio-summary]"), join(dir, "summary.png"));
     }
     await pressRow(page, key("blocked"));
     await expect(recordCard(page)).toHaveAttribute("data-task-record", "blocked");
     await expectRecordBody(page);
     if (dir) await regionShot(recordCard(page), join(dir, "record.png"));
-    if (process.env.FM_WAIT_HERO)
+    if (process.env.GM_WAIT_HERO)
       await heroShot(app.app, page, { region: recordCard(page), name: "task-wait-reason" });
     await hideRecord(page).click();
     await openBoardButton(page).click();
@@ -266,12 +266,12 @@ test("a queued premium ask held for premium allowance says in its record why it 
   // A premium ask that no premium model with allowance can serve waits on
   // the premium reset instead of starting lower (P7 + R1). Its record named
   // no reason for that wait, since the work never started and so never
-  // reported one (FI3-1749).
+  // reported one.
   const userDataDir = scratchDir("heygm-held-ask-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   // Held since yesterday, so the day its wait was recorded is off today on the app's minute clock
-  // and this test's alike, even around midnight (INF-4246, see middayZone).
+  // and this test's alike, even around midnight (see middayZone).
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
   seedTask(tasks, {
@@ -297,29 +297,29 @@ test("a queued premium ask held for premium allowance says in its record why it 
     await expect(recordCard(page)).toHaveAttribute("data-task-record", "premium");
     const words = taskHoldWords({ kind: "premium" });
     const frame = recordCard(page);
-    // INF-1605: the queued title is the home's dated wait; the hold still owns its guidance.
+    // The queued title is the home's dated wait; the hold still owns its guidance.
     const wait = held.queueWait;
     if (!wait) throw new Error("The held premium ask has no dated queue wait");
-    // INF-2215 replaces the repeated queue reason with the full typed wait and its unknown reset.
+    // An earlier task replaces the repeated queue reason with the full typed wait and its unknown reset.
     if (!held.waits?.length) throw new Error("Missing the allowance wait projection");
     await expect(frame.locator("[data-record-attention-title]")).toHaveText(
       held.waits.map((wait) => taskWaitText(wait, Date.now())).join("; "),
     );
     await expect(nowRow(page, held.key)).toContainText(wait.line);
     await expect(frame.locator("[data-record-attention-guidance]")).toHaveText(words.text);
-    const dir = process.env.FM_WAIT_PICTURES;
+    const dir = process.env.GM_WAIT_PICTURES;
     if (dir) {
       mkdirSync(dir, { recursive: true });
       await regionShot(recordCard(page), join(dir, "held-record.png"));
     }
-    if (process.env.FM_WAIT_HERO)
+    if (process.env.GM_WAIT_HERO)
       await heroShot(app.app, page, { region: recordCard(page), name: "held-task-says-why" });
   } finally {
     await app.close();
   }
 });
 
-/** INF-2197 item 3 / approved INF-2215: permitted views agree; lists stay unchanged.
+/** An earlier task / approved in an earlier task: permitted views agree; lists stay unchanged.
  * Real task/gate/link writers, private HOME, no provider or forge requests.
  * Completion is DOM text on the three views and a live cleared dependency after a confirmed drop.
  * Uses only this isolated app, its keyboard and disposable saved tasks.
@@ -329,7 +329,7 @@ test("grouped waits reconcile into kanban and task card, the hover stays short, 
   const db = openDatabase(dir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the
-  // two could disagree on today (INF-4246). These tasks were written yesterday and the
+  // two could disagree on today. These tasks were written yesterday and the
   // continuation starts in two days: every day printed here is off today on both clocks.
   const today = new Date();
   const yesterday = new Date(today);
@@ -352,7 +352,7 @@ test("grouped waits reconcile into kanban and task card, the hover stays short, 
   tasks.turns.recordReport("waiter", {
     text: "The website update is ready after its prerequisite.",
   });
-  tasks.graph.link("owner", "waiter", "blocks", "crewmate", true);
+  tasks.graph.link("owner", "waiter", "blocks", "helper", true);
   const continuation = new Date(today);
   continuation.setDate(today.getDate() + 2);
   tasks.placement.setGate("waiter", { kind: "at-time", until: continuation.getTime() });
@@ -388,14 +388,14 @@ test("grouped waits reconcile into kanban and task card, the hover stays short, 
     await expect(tile.locator("[data-board-wait]")).toContainText(owner.key);
     await expect(tile.locator("[data-board-wait]")).toContainText(startEvent);
     await focusOn(tile);
-    // INF-2528, the captain's direction B: the preview names the blocker by
+    // The person's direction B: the preview names the blocker by
     // its key and keeps the short status; every wait's wording and time is
     // the task card's, read below.
-    await expect(rowSummary(page).locator("[data-crew-blocked-wait]")).toHaveText(owner.key);
+    await expect(rowSummary(page).locator("[data-studio-blocked-wait]")).toHaveText(owner.key);
     await expect(rowSummary(page).locator("[data-task-fact=status]")).toHaveText(
       taskStatusLabel(taskStatusOf(waiter)),
     );
-    await expect(rowSummary(page).locator("[data-crew-summary]")).not.toContainText(startEvent);
+    await expect(rowSummary(page).locator("[data-studio-summary]")).not.toContainText(startEvent);
     await pressKey(tile, "Enter");
     await expect(recordCard(page)).toHaveAttribute("data-task-record", waiter.id);
     await expectRecordBody(page);

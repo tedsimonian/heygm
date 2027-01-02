@@ -13,10 +13,10 @@ import {
 import { normalizedTurn } from "../scripts/evals/runner";
 import { DELIVERY_COMPACT } from "../src/core/orchestrator/contextDelivery";
 import { readDirections } from "./helpers/contextReader";
-import { decodeContext } from "./helpers/firstmateHarness";
+import { decodeContext } from "./helpers/gmHarness";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// Intent: INF-16813's approved plan, part 4 - the first mate works from a compact context after a
+// Intent: An approved plan, part 4 - the GM works from a compact context after a
 // fold - and the live evaluation of a model following its words. These no-cost checks show what
 // each case serves and that its reads and its steer reach the disposable host; only a live run
 // shows a model reading before it acts.
@@ -42,13 +42,13 @@ describe("fold context evaluation", () => {
     try {
       const context = decodeContext(host.prompt);
       expect(context.delivery).toBe(DELIVERY_COMPACT);
-      expect((context.crew as Row[]).map((row) => row.title)).toEqual([RUNNING_TASK]);
+      expect((context.studio as Row[]).map((row) => row.title)).toEqual([RUNNING_TASK]);
       expect(context.backlog).toEqual([expect.objectContaining({ waiting_on_you: 1 })]);
       // Counted, never named: only the read the note asks for finds it.
       expect(host.prompt).not.toContain(PARKED_DECISION);
       const read = host.spec.tools.find((each) => each.name === "tasks");
       expect((await read?.run({ status: "open" }))?.text).toContain(PARKED_DECISION);
-      expect((context.crew_lines as Row[]).map((row) => row.title)).toContain(
+      expect((context.studio_lines as Row[]).map((row) => row.title)).toContain(
         "Draw the tide chart",
       );
       expect((context.open_card_lines as Row[]).map((row) => row.title)).toEqual([WAITING_CARD]);
@@ -63,7 +63,7 @@ describe("fold context evaluation", () => {
     }
   });
 
-  it("answers a read of the quiet task by its key and carries a steer to its crewmate", async () => {
+  it("answers a read of the quiet task by its key and carries a steer to its helper", async () => {
     const host = await foldHost(
       caseNamed("act-on-quiet-task-1"),
       scratchDir("fold-act-"),
@@ -71,7 +71,7 @@ describe("fold context evaluation", () => {
       [],
     );
     try {
-      const line = (decodeContext(host.prompt).crew_lines as Row[]).find(
+      const line = (decodeContext(host.prompt).studio_lines as Row[]).find(
         (row) => row.title === "Draw the tide chart",
       );
       const key = String(line?.key);
@@ -81,7 +81,7 @@ describe("fold context evaluation", () => {
         return tool.run(args);
       };
       expect((await run("tasks", { key })).text).toContain("Its depths are in feet");
-      await run("steer_crewmate", { task_id: key, message: "Draw the depths in meters." });
+      await run("steer_helper", { task_id: key, message: "Draw the depths in meters." });
       await vi.waitFor(() =>
         expect(host.delivered.map(({ text }) => text).join("\n")).toContain(
           "Draw the depths in meters.",
@@ -99,7 +99,7 @@ describe("fold context evaluation", () => {
     for (const test of foldCases.slice(0, 3)) {
       const turns: string[] = [];
       for (let build = 0; build < 2; build++) {
-        const host = await foldHost(test, mkdtempSync(join(root, "fm-model-eval-")), model, []);
+        const host = await foldHost(test, mkdtempSync(join(root, "gm-model-eval-")), model, []);
         turns.push(normalizedTurn(host));
         await host.close();
       }

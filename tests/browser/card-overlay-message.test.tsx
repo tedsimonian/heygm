@@ -4,8 +4,8 @@ import { box, boxLocator, draft, HALF_TYPED, openOverlay, TITLES } from "./overl
 import { stageAtRest } from "./stack";
 
 /**
- * The first mate's message box in the card overlay (docs/card-overlay.md,
- * "The message box"). The captain: "also, we should bring first mate chat
+ * The GM's message box in the card overlay (docs/card-overlay.md,
+ * "The message box"). The person: "also, we should bring GM chat
  * input there as well", and on the plan, "Message box stays: the key opens
  * it even when no card waits".
  * With cards, the box opens with the window's unsent words under the pager,
@@ -31,27 +31,27 @@ test("with cards, the box opens with the window's words under the pager, sends w
   await userEvent.click(boxLocator());
   await userEvent.keyboard(" backups{Enter}");
   await expect
-    .poll(() => bridge.requests("inf:converse").map(([turn]) => turn))
+    .poll(() => bridge.requests("gm:converse").map(([turn]) => turn))
     .toEqual([
       expect.objectContaining({ text: `${HALF_TYPED} backups`, visibleCardId: "stays-1" }),
     ]);
   expect(document.querySelector("[data-overlay-round]")).toBeNull();
-  bridge.push("inf:events", [
+  bridge.push("gm:events", [
     { type: "user_turn", text: `${HALF_TYPED} backups`, sentAt: Date.now() },
-    { type: "firstmate_state", busy: true },
+    { type: "gm_state", busy: true },
   ]);
   await expect
     .poll(() => document.querySelector("[data-overlay-round]")?.textContent)
     .toContain("backups");
-  bridge.push("inf:events", [
-    { type: "firstmate_reply", text: "I started a helper on the backups." },
-    { type: "firstmate_state", busy: false },
+  bridge.push("gm:events", [
+    { type: "gm_reply", text: "I started a helper on the backups." },
+    { type: "gm_state", busy: false },
   ]);
   await expect
     .poll(() => document.querySelector("[data-overlay-round]")?.textContent)
     .toContain("I started a helper on the backups.");
   // The round opens nothing: the conversation stays in the window.
   expect(document.querySelector("[data-overlay-round] button")).toBeNull();
-  expect(bridge.requests("inf:overlay:hide")).toEqual([]);
+  expect(bridge.requests("gm:overlay:hide")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

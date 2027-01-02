@@ -18,8 +18,8 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-11857: the message area's rounds come from the conversation's newest page, as the iPhone's strip does (INF-6366),
- * so a card the captain answered stands as a round beside the messages. The session reads the page when it comes into
+ * The message area's rounds come from the conversation's newest page, as the iPhone's strip does,
+ * so a card the person answered stands as a round beside the messages. The session reads the page when it comes into
  * reach and again when a card, a card's thread or the last turn changes, or the project focus moves, against a stand-in
  * computer on virtual time replaying the core's own conversation recording (`scripts/generate-phone-conversation.ts`).
  */
@@ -59,7 +59,7 @@ class PhoneSessionStripTest {
         runCurrent()
     }
 
-    @Test fun aCardTheCaptainAnsweredStandsAsARoundBesideTheMessage() = runTest {
+    @Test fun aCardThePersonAnsweredStandsAsARoundBesideTheMessage() = runTest {
         val (session, computer) = joined()
         val read = computer.conversationReads().single()
         // As many rounds as the strip shows, for every project while no focus is held.
@@ -82,13 +82,13 @@ class PhoneSessionStripTest {
         assertEquals(listOf("also remind me to check usage on friday", "move it to Monday"), session.stripRounds.value.map { it.you })
         assertTrue(session.stripRounds.value.none { it.card != null })
         // It is not asked again on this connection: a card's press reads nothing more.
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(StandInComputer.home.list.drop(1)))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(StandInComputer.home.list.drop(1)))
         runCurrent()
         assertEquals(1, computer.conversationReads().size)
     }
 
     /**
-     * The rules, in INF-6366's words for the strip ("read again when a card is answered or a turn lands") and the focus
+     * The rules, in an earlier task's words for the strip ("read again when a card is answered or a turn lands") and the focus
      * the Conversation reads for (docs/project-focus.md): after any order of focus moves, card changes and page answers,
      * once every read is answered the strip shows a page read for the focus now held and asked after the last change;
      * and a page that lands after the focus moved from the one it was read for never shows, as the iPhone's strip drops
@@ -136,7 +136,7 @@ class PhoneSessionStripTest {
                     seq += 1
                     // A press takes the card off the stack; the next brings the stack back as it was.
                     val payload = JsonArray(if (seq % 2 == 1) cards.drop(1) else cards)
-                    computer.frame("t" to "push", "seq" to seq, "channel" to "inf:cards", "payload" to payload)
+                    computer.frame("t" to "push", "seq" to seq, "channel" to "gm:cards", "payload" to payload)
                     runCurrent()
                 }
                 "answer" -> if (answered < computer.conversationReads().size) answerNext()
@@ -159,10 +159,10 @@ class PhoneSessionStripTest {
     }
 
     /**
-     * INF-13078's rule, as the iPhone's `conversationRevision` keeps it: an open Conversation is told to read again each
+     * An earlier task's rule, as the iPhone's `conversationRevision` keeps it: an open Conversation is told to read again each
      * time the message area takes a newest page unlike the one it showed, and at no other step, whatever order card
      * changes, focus moves and answers come in. Every sequence of up to five steps runs on the real session, with the
-     * recording's own strip on each side of the captain's Got it on a note; a focus is answered the same rounds, since
+     * recording's own strip on each side of the person's Got it on a note; a focus is answered the same rounds, since
      * none of them is about a project.
      */
     @Test fun anOpenConversationIsToldToReadAgainExactlyWhenTheStripTakesAnotherPage() {
@@ -187,7 +187,7 @@ class PhoneSessionStripTest {
             when (step) {
                 "card" -> {
                     seq += 1
-                    computer.frame("t" to "push", "seq" to seq, "channel" to "inf:cards", "payload" to pressed["after"]["cards"])
+                    computer.frame("t" to "push", "seq" to seq, "channel" to "gm:cards", "payload" to pressed["after"]["cards"])
                     runCurrent()
                 }
                 "answer before", "answer after" -> if (answered < computer.conversationReads().size) {

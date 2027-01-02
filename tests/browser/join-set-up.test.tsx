@@ -8,9 +8,9 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * Set up from your first mate's computer, at the first launch (INF-4931's plan, round 3; design
+ * Set up from your GM's computer, at the first launch (a plan, round 3; design
  * skill components/devices/JoinAnotherMac): a Mac or an x64 or ARM64 Linux computer leads with a
- * third chip whose aside shows the address to type on the first mate's computer, its private
+ * third chip whose aside shows the address to type on the GM's computer, its private
  * network address first, whether Remote Login is on here, and the line to compare there; a
  * Windows PC keeps the two chips it had. The window asks the shell to follow along while the
  * gate is up.
@@ -18,10 +18,10 @@ import { openSize, openWindow } from "./window";
 
 /** What this computer reads of itself, as `freshHome` gives a Mac on a private network. */
 function hereOf(answers: Answers): SetUpHere {
-  return answers["inf:devices:set-up-here"] as SetUpHere;
+  return answers["gm:devices:set-up-here"] as SetUpHere;
 }
 
-test("a Mac leads with set up from the first mate's computer, its private address first", async () => {
+test("a Mac leads with set up from the GM's computer, its private address first", async () => {
   const home = freshHome();
   const here = hereOf(home);
   const bridge = fakeBridge(home);
@@ -35,7 +35,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
     const group = await shown('[data-join-another-mac="closed"]');
     // The chip comes once this computer has read itself.
     await shown("[data-join-set-up-chip]");
-    const chips = [...group.querySelectorAll<HTMLElement>(".fm-gate-choice-name")];
+    const chips = [...group.querySelectorAll<HTMLElement>(".gm-gate-choice-name")];
     expect(chips.map((chip) => chip.textContent)).toEqual([
       m.devicesJoinSetUpChip(),
       m.devicesJoinPasteChip(),
@@ -43,11 +43,11 @@ test("a Mac leads with set up from the first mate's computer, its private addres
     ]);
     expect(group.querySelector("[data-join-chips-alone]")).not.toBeNull();
     // The chip came from the quick read alone: no account, address or key is read while closed.
-    const reads = bridge.requests("inf:devices:set-up-here");
+    const reads = bridge.requests("gm:devices:set-up-here");
     expect(reads.length).toBeGreaterThan(0);
     expect(reads.every(([what]) => what === "offered")).toBe(true);
     // The window asks to follow along while its first launch is up.
-    await expect.poll(() => bridge.requests("inf:devices:follow-added").length).toBeGreaterThan(0);
+    await expect.poll(() => bridge.requests("gm:devices:follow-added").length).toBeGreaterThan(0);
   }
 
   // Section: the aside shows the private network address first, then the local name, each with Copy.
@@ -56,7 +56,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
     const aside = await shown("[data-join-set-up]");
     expect(aside.textContent).toContain(m.devicesJoinSetUpHead());
     // The addresses are read at once and the keys beside them, not after them.
-    expect(bridge.requests("inf:devices:set-up-here").slice(-2)).toEqual([["addresses"], ["keys"]]);
+    expect(bridge.requests("gm:devices:set-up-here").slice(-2)).toEqual([["addresses"], ["keys"]]);
     const addresses = [...aside.querySelectorAll<HTMLElement>("[data-join-set-up-address]")];
     expect(addresses.map((line) => line.querySelector("code")?.textContent)).toEqual([
       `${here.user}@${here.privateAddress}`,
@@ -73,7 +73,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
     copied.refuse();
     await userEvent.click(button(addresses[1] as HTMLElement, m.devicesJoinSetUpCopy()));
     expect((await shown("[role=alert]")).textContent).toContain(m.devicesJoinSetUpCopyFailed());
-    // Remote Login is on here, with the line its first mate's computer asks about.
+    // Remote Login is on here, with the line its GM's computer asks about.
     expect(aside.querySelector('[data-join-remote-login="on"]')?.textContent).toBe(
       m.devicesJoinSetUpOn(),
     );
@@ -89,7 +89,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
 
   // Section: Remote Login off says so, with Open Sharing settings, and no line to compare.
   {
-    bridge.answer("inf:devices:set-up-here", {
+    bridge.answer("gm:devices:set-up-here", {
       ...here,
       remoteLogin: "off",
       line: null,
@@ -100,7 +100,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
     expect(state.textContent).toContain(m.devicesJoinSetUpOff());
     expect(document.querySelector("[data-join-set-up-line]")).toBeNull();
     await userEvent.click(button(state, m.devicesJoinSetUpOpenSharing()));
-    await expect.poll(() => bridge.requests("inf:devices:open-sharing")).toEqual([[]]);
+    await expect.poll(() => bridge.requests("gm:devices:open-sharing")).toEqual([[]]);
     await userEvent.click(button(await shown("[data-join-set-up]"), m.devicesJoinCancel()));
     await gone("[data-join-set-up]");
   }
@@ -109,7 +109,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
   {
     const keys = held<SetUpHere>();
     const addressesOnly = { ...here, remoteLogin: "unknown" as const, line: null, lineAt: null };
-    bridge.answer("inf:devices:set-up-here", (what: string) =>
+    bridge.answer("gm:devices:set-up-here", (what: string) =>
       what === "keys" ? keys.promise : what === "addresses" ? addressesOnly : here,
     );
     await userEvent.click(await shown("[data-join-set-up-chip]"));
@@ -127,7 +127,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
   // Section: addresses that cannot be read say so, and a later read shows them.
   {
     let fails = true;
-    bridge.answer("inf:devices:set-up-here", (what: string) => {
+    bridge.answer("gm:devices:set-up-here", (what: string) => {
       if (what !== "offered" && fails) throw new Error("this computer could not be read");
       return here;
     });

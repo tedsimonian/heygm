@@ -68,9 +68,9 @@ async function settingsOn(row: IntegrationView) {
       integrations: [row],
       addable: [{ kind: "mcp", name: "MCP server" }],
     };
-    bridge.answer("inf:integrations:list", () => view);
+    bridge.answer("gm:integrations:list", () => view);
     // The home sets the group's actions it does not mark destructive and answers the view.
-    bridge.answer("inf:integrations:group-rule", (_id, effect, allowed) => {
+    bridge.answer("gm:integrations:group-rule", (_id, effect, allowed) => {
       const now = view.integrations[0] as IntegrationView;
       view = {
         ...view,
@@ -94,7 +94,7 @@ async function settingsOn(row: IntegrationView) {
       bridge,
       show: (next) => {
         view = { ...view, integrations: next ? [next] : [] };
-        bridge.push("inf:integrations", view);
+        bridge.push("gm:integrations", view);
       },
     };
   }
@@ -104,7 +104,7 @@ async function settingsOn(row: IntegrationView) {
     .poll(() => document.querySelector('[data-integration-toggle="mcp-tracker"]'))
     .toBeNull();
   shared.show(row);
-  const sent = shared.bridge.requests("inf:integrations:group-rule").length;
+  const sent = shared.bridge.requests("gm:integrations:group-rule").length;
   await expect
     .poll(() => document.querySelector('[data-integration-toggle="mcp-tracker"]'))
     .not.toBeNull();
@@ -112,7 +112,7 @@ async function settingsOn(row: IntegrationView) {
   if (head.getAttribute("aria-expanded") !== "true")
     await userEvent.click(page.elementLocator(head));
   const bridge = shared.bridge;
-  return { requests: () => bridge.requests("inf:integrations:group-rule").slice(sent) };
+  return { requests: () => bridge.requests("gm:integrations:group-rule").slice(sent) };
 }
 
 test("reaches a folded group, opens it and sets the whole group from the keyboard", async () => {
@@ -222,7 +222,7 @@ test("offers the Sends line Asks you only", async () => {
   expect(f.requests()).toHaveLength(1);
 });
 
-// The captain's answer on the review of group rules: a line shows the rule a tool the server adds takes.
+// The person's answer on the review of group rules: a line shows the rule a tool the server adds takes.
 test("names a standing Always allowed on its group's line while every action there asks", async () => {
   await settingsOn(tracker(actions(RECORDS.slice(0, 2)), ["changes"]));
   const changes = document.querySelector('[data-integration-group="changes"]') as HTMLElement;

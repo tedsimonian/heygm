@@ -4,7 +4,7 @@ import { failed, passed, REPO, running, setup } from "../../../tests/helpers/bat
 import { BRANCH, HEAD, home, TASK } from "../../../tests/helpers/ownBatchChangeHome";
 import type { ForgeCheck } from "../forge";
 
-// Intent: outside issue #355 and INF-10303's plan, with the captain's answers "Only the
+// Intent: outside issue #355 and a plan, with the person's answers "Only the
 // project's no-checks record; a change's declaration covers its branch" and "Count it as no
 // checks only a minute after the batch's push". The rule, in one sentence: a batch merges on
 // a reading where no check ran - none at all, or only skipped ones - only when its project's
@@ -18,7 +18,7 @@ import type { ForgeCheck } from "../forge";
 const CHANGES: BatchChange[] = [
   {
     taskId: "t-parser",
-    branch: "fm/task-parser",
+    branch: "heygm/task-parser",
     head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
     title: "fix(parser): read dates with a time zone",
     body: "- Dates with a time zone are read as written.",
@@ -26,7 +26,7 @@ const CHANGES: BatchChange[] = [
   },
   {
     taskId: "t-export",
-    branch: "fm/task-export",
+    branch: "heygm/task-export",
     head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
     title: "feat(export): add a CSV export",
     body: "- A report exports as CSV.",
@@ -89,7 +89,7 @@ describe("when a batch merges with no check run (bounded check)", () => {
   }, 30_000);
 });
 
-// The same rule over a crewmate's declaration that its pushed branch runs no checks, made
+// The same rule over a helper's declaration that its pushed branch runs no checks, made
 // through the real check_change on the app's own records: the cause of #355 was a batch
 // counting its members' declarations, so this check varies one beside the project's record.
 describe("when a batch merges with no check run, whatever its members declared (bounded check)", () => {
@@ -105,7 +105,7 @@ describe("when a batch merges with no check run, whatever its members declared (
           await at.confirmed();
           if (declared)
             expect(
-              await at.service.checkTool.checkForCrew(TASK, {
+              await at.service.checkTool.checkForStudio(TASK, {
                 absentChecks: {
                   headSha: HEAD,
                   evidence:

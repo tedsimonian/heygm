@@ -47,7 +47,7 @@ export class SentWrites {
   /**
    * The workflow's dispatched runs before a GitHub dispatch that will not
    * return its run's number (no `"return_run_details": true`), so the run
-   * it starts can still be watched (INF-1428): afterwards, the one run of
+   * it starts can still be watched: afterwards, the one run of
    * that workflow on that ref missing here is its run. It never takes the
    * last call the host has left, which is the dispatch's; a failed read only
    * means no run is found.
@@ -92,7 +92,7 @@ export class SentWrites {
   }
 
   /**
-   * The run a dispatch with no run number started (INF-1428): the one
+   * The run a dispatch with no run number started: the one
    * dispatched run of its workflow, on its ref, that was not there before
    * it was sent. Reread a few times while GitHub queues it; two new runs
    * are someone else's race, and the app never guesses between them.
@@ -123,7 +123,7 @@ export class SentWrites {
   }
 
   /**
-   * A comment, reply or review this task's crewmate sent, on whichever
+   * A comment, reply or review this task's helper sent, on whichever
    * project it went to, is kept on the task, so the comment reading never
    * wakes it about its own words, which appear under the same sign-in as the
    * person's own (docs/forge.md, "Comments on a pull request").
@@ -170,7 +170,7 @@ export class SentWrites {
     const dispatch = isDispatch(target.forge, rest);
     const pipeline = isPipelineStart(target.forge, rest);
     const started = startsRun(target.forge, route);
-    // A reservation bound to a workflow run is dated only by that run's rerun (INF-688).
+    // A reservation bound to a workflow run is dated only by that run's rerun.
     const bound = route.rerun
       ? this.options.tasks.get(taskId)?.delivery?.ciRepair?.rerun?.runId
       : undefined;
@@ -240,7 +240,7 @@ export class SentWrites {
 
   /**
    * Date the task's one reservation when this rerun is the one it reserved:
-   * a rerun of the run it names (INF-688), or else a rerun at the change's
+   * a rerun of the run it names, or else a rerun at the change's
    * current head.
    */
   private spendRerun(taskId: string, runId: number | undefined): void {
@@ -262,7 +262,7 @@ export class SentWrites {
     this.options.tasks.delivery.recordChangeEvidence(
       taskId,
       { ciRepair: ledger },
-      { kind: "ci", text: "Failed-job rerun started", actor: "crewmate" },
+      { kind: "ci", text: "Failed-job rerun started", actor: "helper" },
     );
   }
 
@@ -343,7 +343,7 @@ export const KIND_REST: Record<
     commentWrite: /^pullrequests\/\d+\/comments$/,
     numberedProject: {
       path: /^\/repositories\/(?:%7B|\{)/i,
-      // i18n-exempt: served to the crewmate in the kept ask's answer
+      // i18n-exempt: served to the helper in the kept ask's answer
       hint: "name it by its workspace and repository slugs instead of an id in braces",
     },
   },
@@ -360,7 +360,7 @@ export const KIND_REST: Record<
  * A start or rerun of a run on the task's own project: a workflow dispatch
  * or a run or job rerun on GitHub, a pipeline start, a pipeline or job
  * retry or a manual job's play on GitLab. A task that only answers sends
- * these at once (INF-729).
+ * these at once.
  */
 export function startsRun(forge: Forge, route: ApiRoute): boolean {
   return route.own && startsAnyRun(forge, route);

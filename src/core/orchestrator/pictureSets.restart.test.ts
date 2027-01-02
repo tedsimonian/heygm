@@ -1,7 +1,7 @@
 /**
- * A quit in the middle of a steer's picture copies (INF-8095; docs/inbox.md, "A lane behind a
+ * A quit in the middle of a steer's picture copies (docs/inbox.md, "A lane behind a
  * hand-over of files"): the steer's row keeps what was still crossing, so the next launch holds
- * its lane and copies them again before the crewmate reads it, and the crewmate gets every
+ * its lane and copies them again before the helper reads it, and the helper gets every
  * picture named by its path. Each case quits the real supervisor after a number of the five
  * copies arrived, builds the next launch over the same database and runs its boot recovery.
  */
@@ -11,28 +11,28 @@ import { join } from "node:path";
 import { type Card, withAnythingElse } from "@shared/cards";
 import { placedTaskFolders } from "@shared/work";
 import { describe, expect, it, vi } from "vitest";
+import { solidPng } from "../../../tests/helpers/images";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { stopPoints } from "../../../tests/helpers/stopPoints";
 import {
-  type FakeCrewmate,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  type FakeHelper,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   setup,
   tick,
   workComputer,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import {
   copiesUntil,
   heard,
   nextLaunch,
   restartDuringCopies,
   waitingOnCards,
-} from "../../../tests/helpers/crewRestart";
-import { solidPng } from "../../../tests/helpers/images";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { stopPoints } from "../../../tests/helpers/stopPoints";
+} from "../../../tests/helpers/studioRestart";
 import { keepImages, loadImages } from "../attachments";
 import { CLAUDE_CONTROL_PROFILE } from "../claude/claudeQueryCore";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const MINI = "mini-device";
 const WORDS = "Match all of these";
@@ -46,12 +46,11 @@ const sha = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
 
 type Sent = { taskId: string; decision: Card; note: Card; h: ReturnType<typeof setup> };
 
-/** Each way a message with nine pictures reaches a crewmate, sent and left running. */
+/** Each way a message with nine pictures reaches a helper, sent and left running. */
 const KINDS: [string, (sent: Sent) => void][] = [
   [
     "a Helper tab line",
-    ({ h, taskId }) =>
-      void h.supervisor.steer.steerFromCrewmateTab(taskId, WORDS, { images: nine }),
+    ({ h, taskId }) => void h.supervisor.steer.steerFromHelperTab(taskId, WORDS, { images: nine }),
   ],
   [
     "a card reply",
@@ -78,15 +77,8 @@ const KINDS: [string, (sent: Sent) => void][] = [
     ({ h, taskId }) => {
       const kept = keepImages(randomUUID(), nine);
       h.tasks.capture.openAsk({ id: "ask-layout", text: WORDS, attachments: kept });
-      h.tasks.capture.attachAsk(
-        "ask-layout",
-        taskId,
-        "tool:steer_crewmate",
-        undefined,
-        false,
-        true,
-      );
-      void h.supervisor.steer.steerCrewmate(taskId, WORDS, "firstmate", {
+      h.tasks.capture.attachAsk("ask-layout", taskId, "tool:steer_helper", undefined, false, true);
+      void h.supervisor.steer.steerHelper(taskId, WORDS, "gm", {
         response: { mode: "expected" },
         images: loadImages(kept),
         attachments: kept,
@@ -98,11 +90,11 @@ const KINDS: [string, (sent: Sent) => void][] = [
 ];
 
 /**
- * The crewmate's read of the steer: four pictures ride with it, and the other five are each named
+ * The helper's read of the steer: four pictures ride with it, and the other five are each named
  * by the path of a copy whose bytes match.
  */
-function expectEveryPicture(crewmate: FakeCrewmate) {
-  const read = heard(crewmate).find((request) => request.text.includes(WORDS));
+function expectEveryPicture(helper: FakeHelper) {
+  const read = heard(helper).find((request) => request.text.includes(WORDS));
   if (!read) throw new Error("The helper never read the steer.");
   expect(read.images?.map((image) => image.data)).toEqual(nine.slice(0, 4).map((p) => p.data));
   expect(read.text).toContain("This message carries 5 more pictures than ride with it.");
@@ -132,7 +124,7 @@ describe("a quit while a steer's other pictures cross to a task on this computer
 
 describe("a quit while a steer's other pictures cross to a computer that is away at the next launch", () => {
   // The spec check's order: quit with the computer in reach, launch while it is away, it comes
-  // back, the captain sends another line, and only then does the computer catch up.
+  // back, the person sends another line, and only then does the computer catch up.
   it("holds the lane until it is back and its copies arrive, then reads the steer whole before the later line", async () => {
     const mini = scratchDir("heygm-mini-handover-");
     const toMini = async (_machine: string, _task: string, file: string, from: string) => {
@@ -141,23 +133,23 @@ describe("a quit while a steer's other pictures cross to a computer that is away
     };
     const folders = (_machine: string, taskId: string) => placedTaskFolders(mini, taskId);
     const first = copiesUntil(2, toMini);
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate, {
+    const helper = fakeHelper();
+    const h = setup(helper, {
       machines: workComputer(MINI, "Studio Mac mini", {
         sourceFile: first.copy,
         takesHandover: () => true,
         folders,
       }),
     });
-    const { taskId } = await waitingOnCards(h, crewmate);
+    const { taskId } = await waitingOnCards(h, helper);
     h.tasks.placement.setDevice(taskId, MINI);
-    void h.supervisor.steer.steerFromCrewmateTab(taskId, WORDS, { images: nine });
+    void h.supervisor.steer.steerFromHelperTab(taskId, WORDS, { images: nine });
     await vi.waitFor(() => expect(first.started()).toBe(3));
     await h.supervisor.disposeAll();
 
     let reachable = false;
     const second = copiesUntil(5, toMini);
-    const next = fakeCrewmate();
+    const next = fakeHelper();
     const factory = {
       backend: "claude" as const,
       controlProfile: CLAUDE_CONTROL_PROFILE,
@@ -178,7 +170,7 @@ describe("a quit while a steer's other pictures cross to a computer that is away
 
     // Back in reach, before it has caught up: a later line waits behind the cut-off steer.
     reachable = true;
-    await fresh.steer.steerFromCrewmateTab(taskId, "Then keep the header");
+    await fresh.steer.steerFromHelperTab(taskId, "Then keep the header");
     await tick();
     expect(heard(next)).toEqual([]);
 
@@ -201,18 +193,18 @@ describe("a quit while a steer's other pictures cross to a task in the backlog",
   // A launch forgets which sends a backlog task let through, so the copies it makes again wait
   // for the task's Start with its conversation closed, and that Start reads every picture.
   it("copies them again without opening its conversation, and its Start reads every picture", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
-    const { taskId } = await waitingOnCards(h, crewmate);
-    h.supervisor.hostOps.moveToBacklog(taskId, { actor: "firstmate", via: "tool", decision: null });
+    const helper = fakeHelper();
+    const h = setup(helper);
+    const { taskId } = await waitingOnCards(h, helper);
+    h.supervisor.hostOps.moveToBacklog(taskId, { actor: "gm", via: "tool", decision: null });
     await tick();
     const first = copiesUntil(2, h.supervisor.sessions.deliverHandover.bind(h.supervisor.sessions));
     vi.spyOn(h.supervisor.sessions, "deliverHandover").mockImplementation(first.copy);
-    void h.supervisor.steer.steerFromCrewmateTab(taskId, WORDS, { images: nine });
+    void h.supervisor.steer.steerFromHelperTab(taskId, WORDS, { images: nine });
     await vi.waitFor(() => expect(first.started()).toBe(3));
     await h.supervisor.disposeAll();
 
-    const next = fakeCrewmate();
+    const next = fakeHelper();
     const { fresh, boot, open } = nextLaunch(h, next);
     const second = copiesUntil(5, fresh.sessions.deliverHandover.bind(fresh.sessions));
     vi.spyOn(fresh.sessions, "deliverHandover").mockImplementation(second.copy);

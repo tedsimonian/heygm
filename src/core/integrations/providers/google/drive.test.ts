@@ -14,8 +14,8 @@ import { allowIntegrationReads } from "../../../../../tests/helpers/integrationA
 import { GOOGLE_SCOPES } from "./client";
 
 /**
- * INF-7012's approved plan, piece 2: Drive joins the Google row through
- * Google's Drive MCP server, with the captain's answers on INF-6447 - "All
+ * An approved plan, piece 2: Drive joins the Google row through
+ * Google's Drive MCP server, with the person's answers on an earlier task - "All
  * of Drive, including folders", and "Keep Gmail and Calendar; Drive waits
  * for a new sign-in" for a sign-in that leaves Drive out. Its three actions
  * only read: search, read a file's text, and save one file into the task's
@@ -282,7 +282,7 @@ describe("Drive on the Google row", () => {
     );
   });
 
-  // The captain's answer 2a on INF-6447: "Keep Gmail and Calendar; Drive waits for a new sign-in".
+  // The person's answer 2a on an earlier task: "Keep Gmail and Calendar; Drive waits for a new sign-in".
   it("keeps a sign-in that leaves Drive out, says so on the row, and refuses Drive before any card while Gmail works", async () => {
     const world = await signedIn(GOOGLE_SCOPES.filter((scope) => scope !== DRIVE));
     const { google, integrations, tasks } = world;
@@ -290,7 +290,7 @@ describe("Drive on the Google row", () => {
     expect(row).toMatchObject({ id: "google", health: "ok" });
     expect(row?.client?.withoutDrive).toBe(true);
 
-    // Even with no rule allowing it, the refusal comes before the captain is asked.
+    // Even with no rule allowing it, the refusal comes before the person is asked.
     integrations.setRule("google", "search_files", false);
     const refused = await call(world, "search_files", { name: "shot", max: 5 });
     expect(refused).toEqual({

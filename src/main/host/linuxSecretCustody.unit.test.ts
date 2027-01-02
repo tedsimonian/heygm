@@ -8,7 +8,7 @@ import {
   libsecretFromService,
 } from "./linuxSecretCustody";
 
-// Intent: INF-1109's explicit instruction: a lookup never unlocks, and only an
+// Intent: An earlier task's explicit instruction: a lookup never unlocks, and only an
 // explicit request may unlock. This fake models Secret Service's locked paths,
 // separate GetSecret and Unlock calls, and an item locking between those calls.
 // It is not native-service or human-confirmation proof.
@@ -253,7 +253,7 @@ describe("noninteractive Linux custody", () => {
     expect(f.service.unlock).not.toHaveBeenCalled();
   });
 
-  // Intent: INF-16357 - on a keyring loaded locked, as after an automatic
+  // Intent: On a keyring loaded locked, as after an automatic
   // login, the search naming Chromium's schema finds nothing, and Reset read
   // the window key as absent while it stayed. It reads locked, starts no
   // unlock, and removes the key once the keyring is unlocked elsewhere.
@@ -410,7 +410,7 @@ describe("noninteractive Linux custody", () => {
     expect(f.service.replace).not.toHaveBeenCalled();
   });
 
-  // INF-1109 recovery cannot discard staged files on a lost D-Bus write reply.
+  // An earlier task recovery cannot discard staged files on a lost D-Bus write reply.
   it.each(["create", "replace"] as const)(
     "does not turn a lost native write reply during %s into a definite refusal",
     async (operation) => {
@@ -460,7 +460,7 @@ describe("noninteractive Linux custody", () => {
   });
 });
 
-// Intent: issue #179, INF-7921's approved plan: on Linux a store with no
+// Intent: issue #179, an approved plan: on Linux a store with no
 // default keyring, or no store at all, is read before anyone types a value,
 // with no prompt; only the person's Unlock gesture makes the keyring, through
 // the store's own prompt. The fake models the bus facts and the prompt's two
@@ -499,7 +499,7 @@ describe("a Linux store that lacks what a first key needs", () => {
   });
 
   // Intent: KWallet's cancelled new-wallet prompt never answers, and the
-  // captain's choice that it never blocks a new window: Unlock stops waiting
+  // person's choice that it never blocks a new window: Unlock stops waiting
   // at the limit and says the keyring is still missing, holds no read
   // meanwhile, and a press after the limit opens a fresh prompt.
   it("stops waiting on a prompt the store never answers at the limit, and opens a fresh one after", async () => {
@@ -580,7 +580,7 @@ describe("a Linux store that lacks what a first key needs", () => {
   });
 });
 
-// Intent: the approved plan for a first mate's computer with no screen (part
+// Intent: the approved plan for a GM's computer with no screen (part
 // 4, keyring-from-window): a GNOME Keyring opens, or makes its login keyring,
 // with the password typed in a window on another computer, through the
 // store's own password methods and never a prompt; the lock state read after

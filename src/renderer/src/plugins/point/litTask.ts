@@ -3,14 +3,14 @@ import { useSyncExternalStore } from "react";
 /**
  * Who lit the task: a task the pointer or the keyboard rests on in a
  * panel, a card body or a key the window draws (`peek`, written by
- * `taskPeek`), or the crewmate the stage inspects (`stage`).
+ * `taskPeek`), or the helper the stage inspects (`stage`).
  */
 export type LitSource = "peek" | "stage";
 
 export type LitTask = { taskId: string; by: LitSource };
 
 /**
- * The lit task (INF-237): the one task the pointer or the keyboard rests
+ * The lit task: the one task the pointer or the keyboard rests
  * on, on any surface that shows tasks, so every other surface that shows
  * it lights it too. One at a time, and the last rest wins; a source lets
  * go only of what it lit, so a rest elsewhere stays. Lit the instant a rest

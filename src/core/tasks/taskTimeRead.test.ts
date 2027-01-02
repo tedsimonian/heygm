@@ -32,11 +32,11 @@ function world() {
     now,
     tasks,
     cardStore,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
@@ -121,11 +121,11 @@ describe("a task's time, read from its records", () => {
     tasks.close("harbour-review", {
       status: "done",
       reason: "answered",
-      actor: "crewmate",
+      actor: "helper",
       text: "passed",
     });
     // A card with two choices was up from 65 to 80 minutes.
-    const cardId = cards.emitCrewmateCard(
+    const cardId = cards.emitHelperCard(
       "harbour",
       {
         id: "which-datum",
@@ -206,7 +206,7 @@ describe("a task's time, read from its records", () => {
     setClock(2);
     start("soundings");
     setClock(30);
-    cards.emitCrewmateCard(
+    cards.emitHelperCard(
       "soundings",
       {
         id: "boat",
@@ -265,7 +265,7 @@ describe("a task's time, read from its records", () => {
     expect(minutesOf(time, "nothing-recorded")).toEqual([]);
   });
 
-  // The captain's answer on this change's review: "Working runs to now while
+  // The person's answer on this change's review: "Working runs to now while
   // the record says the turn runs".
   it("runs the turn the record says runs from its own start to now, leaving earlier turns as recorded", () => {
     const { tasks, setClock } = world();
@@ -318,7 +318,7 @@ describe("a task's time, read from its records", () => {
     ]);
   });
 
-  it("ends a plan's limit at the crewmate's next turn when it starts before the reset", () => {
+  it("ends a plan's limit at the helper's next turn when it starts before the reset", () => {
     const { tasks, setClock } = world();
     setClock(0);
     seedTask(tasks, {
@@ -366,7 +366,7 @@ describe("a task's time, read from its records", () => {
       version: 1,
       id: "approval-quay",
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: at(10),
       card: { id: "merge-quay", offerId: "offer-1", actionId: "merge" },
       target: {
@@ -429,7 +429,7 @@ describe("a task's time, read from its records", () => {
       cutOff: { class: "no_headroom" },
     });
     setClock(20);
-    tasks.close("tide", { status: "done", reason: "answered", actor: "captain", text: "answered" });
+    tasks.close("tide", { status: "done", reason: "answered", actor: "person", text: "answered" });
     const record = tasks.get("tide");
     if (!record) throw new Error("no record");
     const time = taskTimeFrom({
@@ -490,7 +490,7 @@ describe("a task's time, read from its records", () => {
       ]),
     ).toEqual(["6e3d2c1b-0a9f-4b8c-9d7e-6f5a4b3c2d1e"]);
     setClock(60);
-    tasks.close("soundings", { status: "done", reason: "answered", actor: "crewmate" });
+    tasks.close("soundings", { status: "done", reason: "answered", actor: "helper" });
     const record = tasks.get("soundings");
     if (!record) throw new Error("no record");
     const events = tasks.timeline("soundings");

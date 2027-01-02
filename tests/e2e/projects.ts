@@ -5,9 +5,9 @@ import { showCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
- * The projects the captain added, oldest first: every registered one but the
+ * The projects the person added, oldest first: every registered one but the
  * personal workspace, which is a project from the first start so a panel
- * instruction can be a direction scoped to it (INF-1054).
+ * instruction can be a direction scoped to it.
  */
 export async function addedProjects(page: Page) {
   return (await page.evaluate(() => window.heygm.repos.list())).filter(
@@ -68,8 +68,8 @@ export async function openProject(page: Page, id: string): Promise<Locator> {
 }
 
 /**
- * The setup card a Firstmate proposal put up for the project named `name`
- * (docs/fleet.md, "Asking the first mate to add a project"), as the stage shows it.
+ * The setup card a GM proposal put up for the project named `name`
+ * (docs/fleet.md, "Asking the GM to add a project"), as the stage shows it.
  */
 export function setupCard(page: Page, name: string): Locator {
   return shownCard(page, SETUP_CARD_WORDS.title(name));
@@ -88,7 +88,7 @@ export async function showSetupCard(page: Page, name: string): Promise<void> {
 }
 
 /**
- * The captain's Add project on the setup card for `name`: its own footer
+ * The person's Add project on the setup card for `name`: its own footer
  * button, which alone adds the project, with whatever its questions hold.
  * The card leaves the stage on the click.
  */
@@ -105,7 +105,7 @@ export async function addFromSetupCard(page: Page, name: string): Promise<void> 
  * The task working copies git lists for a project: every working copy on a
  * branch but the project's own folder, which git lists first. The warm
  * pool's spare copies are detached (`worktreePool.ts`), so they are none. A
- * task's branch is named from the first mate's words or the task's title
+ * task's branch is named from the GM's words or the task's title
  * (docs/architecture.md, "A task's branch"), so a task's working copy is
  * never told by its branch's name.
  */

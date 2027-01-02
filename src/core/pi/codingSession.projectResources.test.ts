@@ -18,8 +18,8 @@ import { SettingsStore } from "../storage/settingsStore";
 import { createPiSessionFactory } from "./session";
 
 /**
- * What a Pi crewmate's coding session carries of its working copy
- * (FI3-789): real Pi, in process, opened through the factory the way the
+ * What a Pi helper's coding session carries of its working copy:
+ * real Pi, in process, opened through the factory the way the
  * supervisor opens it, against a local stub API that keeps the request -
  * so what is checked is the system prompt Pi actually sent. The working
  * copy's AGENTS.md (or its CLAUDE.md) and the skills under its
@@ -28,7 +28,7 @@ import { createPiSessionFactory } from "./session";
  * Pi's own loader would look, never does.
  */
 
-const PROVIDER = "fm-project";
+const PROVIDER = "gm-project";
 const MODEL = "stub-1";
 
 let api: StubApi;
@@ -115,7 +115,7 @@ async function world() {
   return { cwd, served, open, system, home: root };
 }
 
-describe("a Pi crewmate's working copy", () => {
+describe("a Pi helper's working copy", () => {
   it("reaches the model as its AGENTS.md and the skills in both of its skill folders, and nothing from above or the agentDir", async () => {
     const { cwd, served } = await world();
     put(join(cwd, "AGENTS.md"), "Rivets are counted in pairs.\n");
@@ -182,8 +182,8 @@ it("opts in only to this Mac's file and skills, with project names winning and n
   console.info("Pi served personal resources:", on);
 });
 
-// The captain's feature request: the skills of the Claude Code plugins turned
-// on in ~/.claude/settings.json reach other crewmates by their bare names.
+// The person's feature request: the skills of the Claude Code plugins turned
+// on in ~/.claude/settings.json reach other helpers by their bare names.
 it("serves a turned-on Claude Code plugin's skills below the person's own, naming its folder", async () => {
   const { served, home } = await world();
   // The client library's settings reader reads this HOME's settings file.
@@ -258,7 +258,7 @@ it("serves no Claude Code plugin skill under the plugin skills policy, keeping t
   expect(off).not.toContain("claude-security");
 });
 
-it("INF-2054 keeps a session's runbook skills where its prompt names them while another session of its task opens", async () => {
+it("HGM-2054 keeps a session's runbook skills where its prompt names them while another session of its task opens", async () => {
   // Every session of a task records into one folder, and two can be open at
   // once (FIRS-5); the next one opens here after the runbooks were switched
   // off, so it serves none.
@@ -267,7 +267,7 @@ it("INF-2054 keeps a session's runbook skills where its prompt names them while 
   const runbookSkills = new Runbooks(
     join(process.cwd(), "resources/runbooks"),
     new SettingsStore(openInMemoryDatabase()),
-  ).crew({
+  ).studio({
     kind: "implement",
     place: "project",
     delivery: "direct-pr",

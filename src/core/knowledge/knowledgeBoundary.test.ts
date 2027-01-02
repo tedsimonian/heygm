@@ -4,9 +4,9 @@ import { KnowledgeService } from "./knowledgeService";
 import type { RecordInput } from "./writes";
 
 /**
- * The boundary saved on FI3-1338: knowledge holds personal context and
- * deliberately saved references. Project facts are refused. Firstmate writes
- * personal statements on the captain's words. Every crewmate reads and writes factual knowledge, but cannot retire an entry.
+ * The boundary saved on an earlier task: knowledge holds personal context and
+ * deliberately saved references. Project facts are refused. GM writes
+ * personal statements on the person's words. Every helper reads and writes factual knowledge, but cannot retire an entry.
  */
 
 const ALPHA = { id: "repo-alpha", name: "harbor", path: "/alpha" };
@@ -31,16 +31,16 @@ function service(): KnowledgeService {
 }
 
 describe("user-owned knowledge", () => {
-  const captain: KnowledgeActor = { kind: "firstmate", origin: "captain-turn", canCreate: true };
+  const person: KnowledgeActor = { kind: "gm", origin: "person-turn", canCreate: true };
   const reported: KnowledgeActor = {
-    kind: "firstmate",
-    origin: "crewmate-report:task-1",
+    kind: "gm",
+    origin: "helper-report:task-1",
     canCreate: true,
   };
-  const harbor: KnowledgeActor = { kind: "crewmate", taskId: "task-a", repoId: ALPHA.id };
-  const other: KnowledgeActor = { kind: "crewmate", taskId: "task-b", repoId: BETA.id };
+  const harbor: KnowledgeActor = { kind: "helper", taskId: "task-a", repoId: ALPHA.id };
+  const other: KnowledgeActor = { kind: "helper", taskId: "task-b", repoId: BETA.id };
   const importer: KnowledgeActor = {
-    kind: "crewmate",
+    kind: "helper",
     taskId: "task-import",
     repoId: ALPHA.id,
   };
@@ -49,9 +49,9 @@ describe("user-owned knowledge", () => {
     return svc.record(actor, input);
   }
 
-  it("keeps personal context readable by every crewmate while refusing project collections and report-origin writes", async () => {
+  it("keeps personal context readable by every helper while refusing project collections and report-origin writes", async () => {
     const svc = service();
-    const saved = await publish(svc, captain, {
+    const saved = await publish(svc, person, {
       action: "publish",
       requestId: "day",
       kind: "concept",
@@ -76,7 +76,7 @@ describe("user-owned knowledge", () => {
     ).toContain("only on the user's words");
     expect(
       (
-        await publish(svc, captain, {
+        await publish(svc, person, {
           action: "publish",
           requestId: "project",
           kind: "concept",
@@ -90,7 +90,7 @@ describe("user-owned knowledge", () => {
       (
         await publish(svc, harbor, {
           action: "publish",
-          requestId: "crew",
+          requestId: "studio",
           kind: "concept",
           title: "User context",
           explanation: "The user asked to keep this.",
@@ -108,9 +108,9 @@ describe("user-owned knowledge", () => {
     expect(svc.search(other, { query: "deploy Tuesdays" }).total).toBe(1);
   });
 
-  it("saves an article once, keeps it findable, and lets the same crewmate read personal context", async () => {
+  it("saves an article once, keeps it findable, and lets the same helper read personal context", async () => {
     const svc = service();
-    const personal = await publish(svc, captain, {
+    const personal = await publish(svc, person, {
       action: "publish",
       requestId: "plans",
       kind: "concept",
@@ -209,9 +209,9 @@ describe("user-owned knowledge", () => {
       ).text,
     ).toContain("waits for the user");
 
-    const retired = await publish(svc, captain, {
+    const retired = await publish(svc, person, {
       action: "retire",
-      requestId: "drop-captain",
+      requestId: "drop-person",
       id: conceptId,
       expectedRevision: 1,
       reason: "the user asked",

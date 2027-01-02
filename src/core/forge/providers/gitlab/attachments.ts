@@ -95,7 +95,7 @@ export function gitlabStoryDestination(
 }
 
 /**
- * Native gitlab.com uploads (INF-132): multipart `POST /projects/:id/uploads`
+ * Native gitlab.com uploads: multipart `POST /projects/:id/uploads`
  * with the app's own sign-in, to the numeric project the fresh read confirmed.
  * A private or internal project's file is sent only while GitLab reads its
  * media protection as on; production publication never changes that setting.

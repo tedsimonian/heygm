@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
-import { launchClaudeCrew } from "./claudeCrew";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
+import { launchClaudeStudio } from "./claudeStudio";
 import type { LaunchedApp } from "./launch";
 import { promptInput } from "./prompt";
 import {
@@ -17,13 +17,13 @@ import {
 // cardless hand-off on a client-side backend, through real typed state.
 let launched: LaunchedApp;
 test.beforeAll(async () => {
-  launched = await launchClaudeCrew({ scenarios: [sequences] });
+  launched = await launchClaudeStudio({ scenarios: [sequences] });
 });
 test.afterAll(async () => {
   await launched.close();
 });
 
-test("a cardless reproduction on Claude starts its fix without a captain turn", async () => {
+test("a cardless reproduction on Claude starts its fix without a person turn", async () => {
   const { page, mockProvider } = launched;
   const input = promptInput(page);
   await expect(input).toBeEnabled();
@@ -51,16 +51,16 @@ test("a cardless reproduction on Claude starts its fix without a captain turn", 
   // arrived. Wait for the consumer to receive the grounded brief.
   const fixBriefReceived = () =>
     (mockProvider?.requestBodies() ?? []).find(
-      (body) => !body.includes(FIRSTMATE_PERSONA) && body.includes(seqGoal(SEQ_BUG_YES.fix)),
+      (body) => !body.includes(GM_PERSONA) && body.includes(seqGoal(SEQ_BUG_YES.fix)),
     );
   await expect.poll(fixBriefReceived, { timeout: 30_000 }).toBeDefined();
   const bodies = mockProvider?.requestBodies() ?? [];
-  const crewBrief = bodies.find(
-    (body) => !body.includes(FIRSTMATE_PERSONA) && body.includes(seqGoal(SEQ_BUG_YES.reproduce)),
+  const studioBrief = bodies.find(
+    (body) => !body.includes(GM_PERSONA) && body.includes(seqGoal(SEQ_BUG_YES.reproduce)),
   );
-  expect(crewBrief).toMatch(/"model"\s*:\s*"claude-/);
+  expect(studioBrief).toMatch(/"model"\s*:\s*"claude-/);
   expect(
-    bodies.some((body) => body.includes(FIRSTMATE_PERSONA) && body.includes(SEQ_REPRODUCED_YES)),
+    bodies.some((body) => body.includes(GM_PERSONA) && body.includes(SEQ_REPRODUCED_YES)),
   ).toBe(true);
   const fixBrief = fixBriefReceived();
   expect(fixBrief).toContain(SEQ_REPRODUCED_YES);
@@ -73,7 +73,7 @@ test("a cardless reproduction on Claude starts its fix without a captain turn", 
       {
         reproduce: await detail(reproduce.id),
         fix: await detail(fix.id),
-        crewBrief,
+        studioBrief,
         fixBrief,
       },
       null,

@@ -13,7 +13,7 @@ import { integrationEvents, withTaskEvents } from "./taskEvents";
 /**
  * An Automation rule that names a service with several connections by the
  * service's own name gets the integrations' refusal, which lists each
- * connection, never "Nothing connected" (INF-14501 part 1; docs/integrations.md,
+ * connection, never "Nothing connected" (docs/integrations.md,
  * "Several accounts"; AGENTS.md: a refusal carries what passes).
  */
 /** Slack's mention event, which needs no filter. */

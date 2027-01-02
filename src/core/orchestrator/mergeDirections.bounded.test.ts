@@ -1,12 +1,12 @@
 import { expect, it } from "vitest";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
-import { approved } from "../../../tests/helpers/crewHarnessGit";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
+import { approved } from "../../../tests/helpers/studioHarnessGit";
 import { type MergeDirection, mergeChoice } from "../decisions/mergeQuestion";
 import { mergeGate } from "./settleRefusals";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-/** The merge-offer ruling: only a heard captain direction for this head adds permission; an ask, an unsure answer and every existing merge hold still win. */
+/** The merge-offer ruling: only a heard person direction for this head adds permission; an ask, an unsure answer and every existing merge hold still win. */
 it("checks both project modes across answer, provenance, exact version, card ask and withdrawal", async () => {
   const h = await approved();
   const task = h.tasks.get(h.taskId)!;
@@ -35,7 +35,7 @@ it("checks both project modes across answer, provenance, exact version, card ask
     bool.map((checking) => [project, checking] as const),
   ))
     for (const heard of bool)
-      for (const captain of bool)
+      for (const person of bool)
         for (const same of bool)
           for (const asks of bool)
             for (const pin of ["offered", "different", "policy"])
@@ -52,7 +52,7 @@ it("checks both project modes across answer, provenance, exact version, card ask
                     text: "Merge meter fixes",
                     scope: "everywhere",
                     revision: 1,
-                    origin: captain ? "captain-turn" : "agent",
+                    origin: person ? "person-turn" : "agent",
                     ...(heard ? { heard: { from: "turn" as const } } : {}),
                   };
                   const choice = mergeChoice(
@@ -102,7 +102,7 @@ it("checks both project modes across answer, provenance, exact version, card ask
                       ? project
                       : pin === "offered" &&
                         same &&
-                        captain &&
+                        person &&
                         heard &&
                         answer === "merge:d:d-meter");
                   expect(
@@ -111,7 +111,7 @@ it("checks both project modes across answer, provenance, exact version, card ask
                       checking,
                       project,
                       heard,
-                      captain,
+                      person,
                       same,
                       asks,
                       withdrawn,

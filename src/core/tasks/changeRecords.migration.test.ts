@@ -21,7 +21,7 @@ import { CHANGES_VERSION, openDatabase } from "../storage/db";
 import { type TaskDelivery, TaskStore } from "../storage/taskRecords";
 import { seedTask } from "./seedTask";
 
-// INF-1868 piece 1, the captain's approved plan: the host's typed change
+// The person's approved plan: the host's typed change
 // record - repository, base, head, versions, and per-version check facts,
 // review verdict, story and consent - with a read-through migration that
 // makes one change per open task with a pull request or branch, while every
@@ -49,7 +49,7 @@ describe("the migration of an older release's open changes", () => {
     expect(facts(changes.kept)).toEqual({
       repoId: "chart",
       base: "main",
-      head: { branch: "fm/task-kept" },
+      head: { branch: "heygm/task-kept" },
       handle: {
         kind: "pr",
         number: 88,
@@ -114,11 +114,11 @@ describe("the migration of an older release's open changes", () => {
         },
       ],
     });
-    // A crewmate that has only started: the branch is the change, with nothing read yet.
+    // A helper that has only started: the branch is the change, with nothing read yet.
     expect(facts(changes.fresh)).toEqual({
       repoId: "chart",
       base: null,
-      head: { branch: "fm/task-fresh" },
+      head: { branch: "heygm/task-fresh" },
       handle: null,
       raisedBy: { kind: "task", task: "fresh" },
       taskId: "fresh",
@@ -171,7 +171,7 @@ describe("the migration of an older release's open changes", () => {
   });
 
   it("leaves out what an older release saved without its pull request in a slot that records a referenced one - a selection's head and checks, the override given there, a head left beside the own number when a selection cleared, and an override at the own head - and binds the upgraded writers' stamped reading by its number", () => {
-    // INF-1884 R2 (round 4) and INF-1873: the older declareOverride writer
+    // An earlier task (round 4) and an earlier task: the older declareOverride writer
     // saved an override without its pull request, and the older check readers
     // a head and checks without theirs; the older noteChange writer named the
     // own change again without moving the head and checks the selection
@@ -207,7 +207,7 @@ describe("the migration of an older release's open changes", () => {
       id: `review-${task}`,
       number,
       headSha: own,
-      branch: `fm/task-${task}`,
+      branch: `heygm/task-${task}`,
       at: 6_500,
     });
     const legacyOverride = (head: string) =>
@@ -242,7 +242,7 @@ describe("the migration of an older release's open changes", () => {
         title: `Label the axis (${task})`,
         status: "running",
         repoId: "chart",
-        branch: `fm/task-${task}`,
+        branch: `heygm/task-${task}`,
       });
     // The release selected and reviewed at its first head, re-read at its moved head, and the override given there.
     seedDelivery(tasks, "selected", {
@@ -294,7 +294,7 @@ describe("the migration of an older release's open changes", () => {
     expect(summary(changes.again)).toEqual(ownOnly(63));
     expect(summary(changes.cleared)).toEqual(ownOnly(62));
     expect(summary(changes.kept)).toEqual(ownOnly(64));
-    // The release pull request a task selected is a change of its own beside the task's (INF-2490).
+    // The release pull request a task selected is a change of its own beside the task's.
     expect(
       new TaskStore(upgraded).changes
         .allForTask("selected")

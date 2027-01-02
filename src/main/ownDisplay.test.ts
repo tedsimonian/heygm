@@ -45,10 +45,10 @@ vi.mock("node:fs", async (importOriginal) => {
 });
 
 /**
- * Where Xvfb was installed but would not start, the work said it needs Xvfb
- * (INF-8200); the words now give the line that says why it stopped.
+ * Where Xvfb was installed but would not start, the work said it needs Xvfb;
+ * the words now give the line that says why it stopped.
  * Data: Ubuntu 24.04's Xvfb under WSLg's read-only socket folder, the end of
- * its output in INF-8501's journal, and with a library it needs gone, on a
+ * its output in an earlier task's journal, and with a library it needs gone, on a
  * hosted Ubuntu 24.04 runner.
  */
 it.each([
@@ -78,7 +78,7 @@ it.each([
 });
 
 /**
- * Intent: INF-15783 - the run and the controller the home's SSH connection starts begin on one
+ * Intent: The run and the controller the home's SSH connection starts begin on one
  * folder at once. A start that removed and re-created the display key failed on the file the other
  * had just made and stayed running with nothing on stdout or in its work log, and a fresh key at
  * each start replaced the one the other's Xvfb had loaded, so that display refused the next
@@ -103,7 +103,7 @@ describe("two work modes starting on one folder", () => {
   const keyHeldFrom: Folder[] = ["no key", "a whole key of this user's"];
 
   function overlapping(folder: Folder, linksRefused: boolean, landing: number) {
-    const dir = scratchDir("inf-display-key-");
+    const dir = scratchDir("gm-display-key-");
     const auth = join(dir, "display.auth");
     folders[folder](auth);
     const before = existsSync(auth) ? readFileSync(auth) : null;

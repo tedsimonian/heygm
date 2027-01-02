@@ -1,8 +1,8 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { describe, expect, it } from "vitest";
-import { BatchTurns, CREW_WRITE_TURN_MS, type TurnRequest } from "./turns";
+import { BatchTurns, STUDIO_WRITE_TURN_MS, type TurnRequest } from "./turns";
 
-// Intent: the captain's ask after INF-17002, "once we understood it, we should figure out a
+// Intent: the person's ask after an earlier task, "once we understood it, we should figure out a
 // durable fix so this doesn't happen again", and its plan's part 1. The rules, in plain words,
 // for one project's batch record:
 // 1. One turn runs at a time.
@@ -11,33 +11,33 @@ import { BatchTurns, CREW_WRITE_TURN_MS, type TurnRequest } from "./turns";
 //    without a pass asked after the first one started.
 // 4. Each ask of a pass is answered only once a pass has ended that started after the ask and
 //    after every job asked before it, such as an early run with a held batch's fix.
-// 5. A crewmate's write leaves unrun, and says why, exactly when it was still waiting 2 minutes
+// 5. A helper's write leaves unrun, and says why, exactly when it was still waiting 2 minutes
 //    after it was asked or when the home gave up on its request; no other write is dropped.
 // 6. Every turn not dropped runs once the turns ahead of it end.
 // 7. A write asked inside a request while a turn runs names what it waits behind, and names
 //    the record it writes once it starts.
 // 8. Each turn's work runs in the async context it was asked in, never the context of the
-//    turn before it, so a pass waiting behind a crewmate's request never runs inside that
+//    turn before it, so a pass waiting behind a helper's request never runs inside that
 //    request's limit.
 //
 // Bounded check: every sequence of up to 6 events below, run on the real `BatchTurns`, with
-// each rule checked after every event and once the queue drained. Every write, a crewmate's
+// each rule checked after every event and once the queue drained. Every write, a helper's
 // or not, is asked inside a request of its own, as the app's own reading of a project's merge
 // ways can be, and `giveUp` ends the newest write's request.
 
-type Event = "pass" | "job" | "write" | "crew" | "end" | "wait" | "giveUp";
-const EVENTS: readonly Event[] = ["pass", "job", "write", "crew", "end", "wait", "giveUp"];
+type Event = "pass" | "job" | "write" | "studio" | "end" | "wait" | "giveUp";
+const EVENTS: readonly Event[] = ["pass", "job", "write", "studio", "end", "wait", "giveUp"];
 const BOUND = 6;
 
 type Ask = {
-  kind: "pass" | "job" | "write" | "crew";
+  kind: "pass" | "job" | "write" | "studio";
   tick: number;
   askedAt: number;
   started?: number;
   ended?: number;
   answered?: number;
   error?: string;
-  /** A crewmate's write may be dropped: it was still waiting at its 2 minutes or at its give-up. */
+  /** A helper's write may be dropped: it was still waiting at its 2 minutes or at its give-up. */
   droppable?: boolean;
   steps: string[];
   abort?: AbortController;
@@ -81,7 +81,7 @@ async function play(sequence: readonly Event[]): Promise<string[]> {
   const waitingWrites = () =>
     asks.filter(
       (ask) =>
-        (ask.kind === "write" || ask.kind === "crew") &&
+        (ask.kind === "write" || ask.kind === "studio") &&
         ask.started === undefined &&
         ask.error === undefined,
     );
@@ -92,7 +92,7 @@ async function play(sequence: readonly Event[]): Promise<string[]> {
     if (runningNow > 1) broken.push(`rule 1: two turns ran at once (${sequence.join(" ")})`);
     if ((ask.kind === "pass" || ask.kind === "job") && waitingWrites().length)
       broken.push(`rule 2: a ${ask.kind} started while a write waited (${sequence.join(" ")})`);
-    if (ask.kind === "write" || ask.kind === "crew") {
+    if (ask.kind === "write" || ask.kind === "studio") {
       const earlier = waitingWrites().find((other) => other.tick < ask.tick && other !== ask);
       if (earlier)
         broken.push(`rule 2: a write started before one asked earlier (${sequence.join(" ")})`);
@@ -126,7 +126,7 @@ async function play(sequence: readonly Event[]): Promise<string[]> {
     tick += 1;
     const entry: Ask = { kind, tick, askedAt: clock, steps: [], queued: runningNow > 0 };
     asks.push(entry);
-    if (kind === "crew" || kind === "write") {
+    if (kind === "studio" || kind === "write") {
       entry.abort = new AbortController();
       request = { step: (step) => entry.steps.push(step), signal: entry.abort.signal };
     }
@@ -149,11 +149,11 @@ async function play(sequence: readonly Event[]): Promise<string[]> {
 
   const check = () => {
     for (const entry of asks) {
-      if (entry.error !== undefined && (entry.kind !== "crew" || !entry.droppable))
+      if (entry.error !== undefined && (entry.kind !== "studio" || !entry.droppable))
         broken.push(`rule 5: a ${entry.kind} was dropped (${sequence.join(" ")})`);
       if (entry.error !== undefined && entry.started !== undefined)
         broken.push(`rule 5: a write that ran was dropped (${sequence.join(" ")})`);
-      if (entry.kind === "crew" && entry.droppable && entry.started === undefined && !entry.error)
+      if (entry.kind === "studio" && entry.droppable && entry.started === undefined && !entry.error)
         broken.push(`rule 5: a waiting write was kept past its drop (${sequence.join(" ")})`);
       if (entry.kind === "pass" && entry.answered !== undefined) {
         const jobsBefore = asks.filter((job) => job.kind === "job" && job.tick < entry.tick);
@@ -175,18 +175,24 @@ async function play(sequence: readonly Event[]): Promise<string[]> {
   for (const event of sequence) {
     if (event === "end") ends.shift()?.();
     else if (event === "wait") {
-      clock += CREW_WRITE_TURN_MS;
+      clock += STUDIO_WRITE_TURN_MS;
       for (const entry of waitingWrites())
-        if (entry.kind === "crew" && entry.queued && clock - entry.askedAt >= CREW_WRITE_TURN_MS)
+        if (
+          entry.kind === "studio" &&
+          entry.queued &&
+          clock - entry.askedAt >= STUDIO_WRITE_TURN_MS
+        )
           entry.droppable = true;
       for (const timer of armed.filter((each) => each.due <= clock)) {
         armed.splice(armed.indexOf(timer), 1);
         timer.run();
       }
     } else if (event === "giveUp") {
-      const newest = asks.filter((entry) => entry.kind === "crew" || entry.kind === "write").at(-1);
+      const newest = asks
+        .filter((entry) => entry.kind === "studio" || entry.kind === "write")
+        .at(-1);
       if (
-        newest?.kind === "crew" &&
+        newest?.kind === "studio" &&
         newest.started === undefined &&
         newest.error === undefined &&
         newest.queued
@@ -206,7 +212,7 @@ async function play(sequence: readonly Event[]): Promise<string[]> {
   for (const entry of asks) {
     if (entry.answered === undefined)
       broken.push(`rule 6: a ${entry.kind} was never answered (${sequence.join(" ")})`);
-    if (entry.kind !== "crew" && entry.kind !== "write") continue;
+    if (entry.kind !== "studio" && entry.kind !== "write") continue;
     if (!entry.queued && entry.steps[0]?.startsWith("waiting for"))
       broken.push(`rule 7: a write that ran at once said it waited (${sequence.join(" ")})`);
     const first = entry.steps[0] ?? "";

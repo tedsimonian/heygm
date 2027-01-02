@@ -1,6 +1,6 @@
 /**
  * Whether a listed commit is still served (docs/public-ci.md, "The registry"). The intent is the
- * approved registry plan's repo part (INF-17153, filed as INF-17176): "Nightly, mark listings whose
+ * approved registry plan's repo part (filed as an earlier task): "Nightly, mark listings whose
  * repository or commit is gone". A wrong "gone" withdraws a listing with no person, so this asks
  * real git about real repositories.
  */

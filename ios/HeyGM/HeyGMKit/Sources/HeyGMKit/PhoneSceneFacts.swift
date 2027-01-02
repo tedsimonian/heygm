@@ -20,7 +20,7 @@ public struct PhoneSceneSignal: Sendable {
         switch type {
         case "task_report": return Self(kind: .report, taskID: id, tokens: 0)
         case "task_event" where event["reached"] as? Bool == true: return Self(kind: .steer, taskID: id, tokens: 0)
-        case "turn_failed" where event["crewmate"] as? Bool == true: return Self(kind: .failed, taskID: id, tokens: 0)
+        case "turn_failed" where event["helper"] as? Bool == true: return Self(kind: .failed, taskID: id, tokens: 0)
         case "turn_end":
             guard let usage = event["usage"] as? [String: Any] else { return nil }
             let total = ["input", "output", "cacheRead", "cacheWrite"].reduce(0.0) { $0 + ((usage[$1] as? NSNumber)?.doubleValue ?? 0) }

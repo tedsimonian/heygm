@@ -36,7 +36,7 @@ function read(home: string): Saved {
       .prepare("SELECT repo_dir, worktree_dir FROM tasks WHERE id = 'task-1'")
       .get() as { repo_dir: string; worktree_dir: string };
     const setting = db
-      .prepare("SELECT value FROM settings WHERE key = 'firstmate-session-file'")
+      .prepare("SELECT value FROM settings WHERE key = 'gm-session-file'")
       .get() as { value: string };
     return {
       personal: path("personal"),
@@ -75,8 +75,8 @@ function seedArrivedHome(home: string): void {
       status: "idle",
     });
     db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)").run(
-      "firstmate-session-file",
-      JSON.stringify(other.join(oldData, "firstmate", "sessions", "rolling.jsonl")),
+      "gm-session-file",
+      JSON.stringify(other.join(oldData, "gm", "sessions", "rolling.jsonl")),
     );
   } finally {
     db.close();
@@ -93,7 +93,7 @@ describe("the repair of a home moved from another kind of computer", () => {
       api: landedApi(home),
       worktree: join(home, "worktrees", "task-1"),
       repoDir: landedApi(home),
-      session: join(home, "firstmate", "sessions", "rolling.jsonl"),
+      session: join(home, "gm", "sessions", "rolling.jsonl"),
     };
     expect(read(home)).toEqual(repaired);
     // Opening again changes nothing.

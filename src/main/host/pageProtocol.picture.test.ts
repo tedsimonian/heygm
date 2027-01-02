@@ -12,7 +12,7 @@ import {
 import { cropPng } from "./pngCrop";
 
 /**
- * Pictures from the page's picture stream (INF-9921's approved plan,
+ * Pictures from the page's picture stream (an approved plan,
  * approach stop-flashes: on Linux a picture never brings Chrome's minimized
  * window onto the screen; docs/task-browser.md, "Installed browser
  * engines"). The engine is a stand-in that answers the protocol as Chrome

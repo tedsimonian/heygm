@@ -30,7 +30,7 @@ import {
 } from "./windowKeys";
 
 /**
- * Keyboard presets (docs/keyboard.md, "Presets"; INF-3547's accepted plan,
+ * Keyboard presets (docs/keyboard.md, "Presets"; an accepted plan,
  * piece 4: "Each preset keeps its own changes, and Reset all keys returns
  * to the chosen preset", "Each preset has its own e2e journey driven by its
  * keys"; piece 6: tmux, whose prefix "the person changes in one place", "has
@@ -221,7 +221,7 @@ test("Emacs: picked in the Preset row, and driven by ⌥X, ⌃G, ⌃H, ⌃X and 
       await presetIsChosen(page, "emacs");
     });
 
-    // INF-3547's later piece 5, the captain's approved Linux keys: outside a
+    // An earlier task's later piece 5, the person's approved Linux keys: outside a
     // message Ctrl+X starts Emacs's commands, and in one Ctrl+K deletes to the
     // end of the line, on Linux as on a Mac.
     await test.step("⌃K deletes to the end of the line, and ⌃X ⌃B opens the task board", async () => {

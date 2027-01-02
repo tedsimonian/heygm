@@ -10,7 +10,7 @@ import { writeMoveRecord } from "./record";
 import { rewriteDatabases } from "./rewrite";
 
 /**
- * INF-416 piece C (finding R8): a folder move rewrites every task's project
+ * An earlier task (finding R8): a folder move rewrites every task's project
  * folder and working copy, and keeps a placed task's conversation file.
  * A home that already moved, and so still names the older folder on that
  * row, is repaired the next time it opens.
@@ -47,7 +47,7 @@ function seedMovedHome(dir: string, from: string, to: string): void {
       title: "Here",
       repoDir: join(to, "fleet", "site"),
       worktreeDir: join(to, "worktrees", "here"),
-      sessionFile: join(to, "crewmates", "here", "sessions", "pi.jsonl"),
+      sessionFile: join(to, "helpers", "here", "sessions", "pi.jsonl"),
       status: "idle",
     });
     // A task held on another computer. Its project folder and working copy
@@ -60,7 +60,7 @@ function seedMovedHome(dir: string, from: string, to: string): void {
       deviceId: "mini",
       repoDir: join(from, "fleet", "site"),
       worktreeDir: join(from, "worktrees", "placed"),
-      sessionFile: join(from, "crewmates", "placed", "sessions", "pi.jsonl"),
+      sessionFile: join(from, "helpers", "placed", "sessions", "pi.jsonl"),
       status: "idle",
     });
   } finally {
@@ -83,13 +83,13 @@ describe("the folder move's rewrite of a task's folders", () => {
         id: "here",
         repo_dir: join(to, "fleet", "site"),
         worktree_dir: join(to, "worktrees", "here"),
-        session_file: join(to, "crewmates", "here", "sessions", "pi.jsonl"),
+        session_file: join(to, "helpers", "here", "sessions", "pi.jsonl"),
       },
       {
         id: "placed",
         repo_dir: join(to, "fleet", "site"),
         worktree_dir: join(to, "worktrees", "placed"),
-        session_file: join(from, "crewmates", "placed", "sessions", "pi.jsonl"),
+        session_file: join(from, "helpers", "placed", "sessions", "pi.jsonl"),
       },
     ]);
   });
@@ -109,13 +109,13 @@ describe("the folder move's rewrite of a task's folders", () => {
         id: "here",
         repo_dir: join(home, "fleet", "site"),
         worktree_dir: join(home, "worktrees", "here"),
-        session_file: join(home, "crewmates", "here", "sessions", "pi.jsonl"),
+        session_file: join(home, "helpers", "here", "sessions", "pi.jsonl"),
       },
       {
         id: "placed",
         repo_dir: join(home, "fleet", "site"),
         worktree_dir: join(home, "worktrees", "placed"),
-        session_file: join(from, "crewmates", "placed", "sessions", "pi.jsonl"),
+        session_file: join(from, "helpers", "placed", "sessions", "pi.jsonl"),
       },
     ];
     expect(readTasks(home)).toEqual(repaired);
@@ -126,18 +126,18 @@ describe("the folder move's rewrite of a task's folders", () => {
         id: "here",
         repo_dir: join(kept, "fleet", "site"),
         worktree_dir: join(kept, "worktrees", "here"),
-        session_file: join(kept, "crewmates", "here", "sessions", "pi.jsonl"),
+        session_file: join(kept, "helpers", "here", "sessions", "pi.jsonl"),
       },
       {
         id: "placed",
         repo_dir: join(from, "fleet", "site"),
         worktree_dir: join(from, "worktrees", "placed"),
-        session_file: join(from, "crewmates", "placed", "sessions", "pi.jsonl"),
+        session_file: join(from, "helpers", "placed", "sessions", "pi.jsonl"),
       },
     ]);
   });
 
-  // INF-17565: a start holds the main thread under 50 ms at a time while it opens the record, also
+  // A start holds the main thread under 50 ms at a time while it opens the record, also
   // when the system's file cache holds none of its pages. The repair reads every task's row, so the
   // main thread never makes it, and each move is repaired once.
   it("repairs a moved home once per move at a start, on the database thread", async () => {
@@ -227,7 +227,7 @@ describe("the folder move's rewrite of a task's folders", () => {
         title: "Here",
         repoDir: other.join(from, "fleet", "site"),
         worktreeDir: other.join(from, "worktrees", "here"),
-        sessionFile: other.join(from, "crewmates", "here", "sessions", "pi.jsonl"),
+        sessionFile: other.join(from, "helpers", "here", "sessions", "pi.jsonl"),
         status: "idle",
       });
     } finally {
@@ -240,7 +240,7 @@ describe("the folder move's rewrite of a task's folders", () => {
         id: "here",
         repo_dir: join(staged, "fleet", "site"),
         worktree_dir: join(staged, "worktrees", "here"),
-        session_file: join(staged, "crewmates", "here", "sessions", "pi.jsonl"),
+        session_file: join(staged, "helpers", "here", "sessions", "pi.jsonl"),
       },
     ]);
   });

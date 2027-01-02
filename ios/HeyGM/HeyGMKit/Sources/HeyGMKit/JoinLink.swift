@@ -2,7 +2,7 @@ import Foundation
 
 public enum PhoneError: LocalizedError, Sendable {
     case damagedLink, unsupportedLink, wrongMac, unavailable, invalidReply, refused(String)
-    /// A change was sent and its result never came back: its outcome is unknown (INF-2553 keeps it shown until the
+    /// A change was sent and its result never came back: its outcome is unknown (an earlier task keeps it shown until the
     /// next snapshot after reconnecting says otherwise).
     case unconfirmed
     /// This phone keeps an approval record it must never sign with, a software key on a physical device. Unlike
@@ -43,7 +43,7 @@ public struct JoinLink: Equatable, Sendable {
     public let pin: String
     public let code: String
     public let kind: String
-    /// INF-1183: the address its person typed, at the link's port, tried before the link's own.
+    /// The address its person typed, at the link's port, tried before the link's own.
     public private(set) var first: String?
     public var computer: String { (try? Self.url(first ?? addresses[0], path: "/").host) ?? PhoneMessages.phoneJoinYourComputer() }
 
@@ -114,7 +114,7 @@ public struct JoinedMac: Codable, Equatable, Sendable {
     public let pin: String
     public let deviceID: String
     public var name: String
-    /// The highest home number this phone heard (docs/devices.md, "Moving the first mate"); none before a move.
+    /// The highest home number this phone heard (docs/devices.md, "Moving the GM"); none before a move.
     public var homeNumber: Int?
     /// The takeover that made the home with that number (docs/devices.md, "Two homes with one number"); none when a
     /// move or the first join made it.
@@ -129,7 +129,7 @@ public struct JoinedMac: Codable, Equatable, Sendable {
     }
 }
 
-/// INF-1156 option A: route preference survives a successful local fallback and a relaunch.
+/// Route preference survives a successful local fallback and a relaunch.
 /// Only the existing shared IPv4 range is recognized; names are not resolved or guessed.
 public enum PhoneAddresses {
     public static func isPrivate(_ address: String) -> Bool {

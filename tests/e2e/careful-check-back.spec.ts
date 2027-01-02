@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 import { carefulReviewStatus } from "../../src/core/orchestrator/carefulReview";
 import { REVIEW_BRIEF_OPENING } from "../../src/core/orchestrator/intentBrief";
 import { carefulUnreviewedText } from "../../src/core/orchestrator/reportWakes";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { DecisionStore } from "../../src/core/storage/decisionStore";
 import type { TaskView } from "../../src/shared/tasks";
@@ -30,30 +30,30 @@ import {
 } from "./scenarios/carefulCheckBack";
 
 /**
- * A Careful builder's report while its work still runs starts no review
- * (INF-11936), end to end through the real app: the builder's own task
+ * A Careful builder's report while its work still runs starts no review,
+ * end to end through the real app: the builder's own task
  * branch in a real git repository, the report tool's check_back and
- * needs_firstmate, the whose-turn sort and the wake the first mate's model
+ * needs_gm, the whose-turn sort and the wake the GM's model
  * is served. The journey commits on the builder's branch before each steer,
  * so each report reads a newer version. A report naming a check-back, one
  * naming a check-back beside an ask, and a turn's closing words while a
  * background job runs each start no review; the next plain report wakes the
- * first mate to start it at the newest commit, and the review it starts
- * reads that version. The builder's crew status the first mate reads says
- * the same (INF-11989): never that the review waits until that plain report.
+ * GM to start it at the newest commit, and the review it starts
+ * reads that version. The builder's studio status the GM reads says
+ * the same: never that the review waits until that plain report.
  *
- * Stand-ins: the models (the mock provider scripts the builder, the first
- * mate and the reviewer, `scenarios/carefulCheckBack.ts`) and GitHub, which
+ * Stand-ins: the models (the mock provider scripts the builder, the
+ * GM and the reviewer, `scenarios/carefulCheckBack.ts`) and GitHub, which
  * the builder never reaches since it pushes nothing.
  */
 
-/** The sort's rule that wakes the first mate to start a Careful review (report sort row 0e). */
+/** The sort's rule that wakes the GM to start a Careful review (report sort row 0e). */
 const CAREFUL_RULE = "rule:careful-unreviewed";
-/** The wake's line asking the first mate to start the review of `head` now. */
+/** The wake's line asking the GM to start the review of `head` now. */
 const startNow = (head: string) => carefulUnreviewedText({ head });
 /** The wake's line telling it to start none while the builder is not done with `head`. */
 const holdBack = (head: string) => carefulUnreviewedText({ head, held: true });
-/** The builder's crew status while its Careful review waits at `head`. */
+/** The builder's studio status while its Careful review waits at `head`. */
 const reviewWaits = (head: string) => carefulReviewStatus({ head });
 /** The same status while its newest report says its work still runs. */
 const reviewNotDue = (head: string) => carefulReviewStatus({ head }, undefined, true);
@@ -117,16 +117,16 @@ async function sortedReport(taskId: string, words: string, head?: string) {
   return rows();
 }
 
-/** Each turn the first mate's model was served, as its segments. */
-function firstmateTurns(): string[][] {
+/** Each turn the GM's model was served, as its segments. */
+function gmTurns(): string[][] {
   return (launched.mockProvider?.requestBodies() ?? [])
-    .filter((body) => body.includes(FIRSTMATE_PERSONA))
+    .filter((body) => body.includes(GM_PERSONA))
     .map((body) => (latestServedTurn(body)?.segments ?? []).map((segment) => segment.body));
 }
 
-/** Every segment of every turn the first mate's model was served. */
-function servedToFirstmate(): string[] {
-  return firstmateTurns().flat();
+/** Every segment of every turn the GM's model was served. */
+function servedToGm(): string[] {
+  return gmTurns().flat();
 }
 
 test.beforeAll(async () => {
@@ -191,8 +191,8 @@ test("a Careful builder's reports while its work runs start no review; its next 
     }
     expect(await reviewsOf(builder.id)).toEqual([]);
 
-    // 3. Another commit, then a check-back beside a needs_firstmate ask: the
-    //    ask wakes the first mate, whose wake tells it to start no review.
+    // 3. Another commit, then a check-back beside a needs_gm ask: the
+    //    ask wakes the GM, whose wake tells it to start no review.
     const second = commitOnBranch(branch, "fix: keep the empty-state copy");
     await steer(ASK_STEP.steer);
     const asks = await sortedReport(builder.id, ASK_STEP.ask, second);
@@ -203,13 +203,13 @@ test("a Careful builder's reports while its work runs start no review; its next 
     expect(asks.some((row) => row.wake.includes(holdBack(second)))).toBe(true);
     await expect
       .poll(() =>
-        servedToFirstmate().some(
+        servedToGm().some(
           (segment) => segment.includes(ASK_STEP.ask) && segment.includes(holdBack(second)),
         ),
       )
       .toBe(true);
     // The context those wakes came with names the builder's review as not due yet.
-    const asked = firstmateTurns()
+    const asked = gmTurns()
       .filter((turn) => turn.some((segment) => segment.includes(ASK_STEP.ask)))
       .flat();
     expect(
@@ -229,7 +229,7 @@ test("a Careful builder's reports while its work runs start no review; its next 
     }
     expect(await reviewsOf(builder.id)).toEqual([]);
 
-    // 5. One more commit and a plain report: the first mate is woken to
+    // 5. One more commit and a plain report: the GM is woken to
     //    start the review at the newest commit, and starts it there.
     const last = commitOnBranch(branch, "fix: read the meter once the suite passes");
     await steer(READY_STEP.steer);
@@ -246,10 +246,10 @@ test("a Careful builder's reports while its work runs start no review; its next 
       )
       .toBe(true);
 
-    // The first mate was asked to start the review at the newest commit and
-    // never at the three before it, by a wake or its crew status, and one
+    // The GM was asked to start the review at the newest commit and
+    // never at the three before it, by a wake or its studio status, and one
     // review stands.
-    const served = servedToFirstmate();
+    const served = servedToGm();
     expect(served.some((segment) => segment.includes(startNow(last)))).toBe(true);
     expect(served.some((segment) => segment.includes(reviewWaits(last)))).toBe(true);
     for (const earlier of [first, second, third]) {
@@ -260,7 +260,7 @@ test("a Careful builder's reports while its work runs start no review; its next 
     await expect(reportLine(page, builder.key).first()).toBeVisible();
     await page.screenshot({ path: test.info().outputPath("evidence/careful-check-back.png") });
   } finally {
-    // What each report sorted to and what the first mate was served, kept with the run.
+    // What each report sorted to and what the GM was served, kept with the run.
     const evidence = test.info().outputPath("evidence");
     mkdirSync(evidence, { recursive: true });
     writeFileSync(
@@ -268,9 +268,7 @@ test("a Careful builder's reports while its work runs start no review; its next 
       JSON.stringify(
         {
           sorts: builderId ? sortsOf(builderId) : [],
-          firstmateServed: servedToFirstmate().filter((segment) =>
-            segment.includes(CAREFUL_CHECK_BACK_TITLE),
-          ),
+          gmServed: servedToGm().filter((segment) => segment.includes(CAREFUL_CHECK_BACK_TITLE)),
         },
         null,
         2,

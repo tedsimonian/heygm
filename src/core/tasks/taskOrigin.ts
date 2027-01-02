@@ -6,16 +6,15 @@ import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 
 /**
- * Where a task's work began, when it was not a message of the captain's
- * (INF-2326, docs/card-authoring.md "The You asked line"). The first mate's
+ * Where a task's work began, when it was not a message of the person's
+ * (docs/card-authoring.md "The You asked line"). The GM's
  * tools save one when they file or start a task while answering one of
  * these, at that moment: an automation keeps the name it had when it ran,
  * since a one-time automation leaves Settings once it has run and runs are
- * kept only 30 days; a click keeps the button's words and what the captain
- * wrote with it; a crewmate's report keeps the task that reported, whose own
- * origin the line then reads, and the captain's words the report passed on
- * with when he typed them on that task, when its crewmate named where
- * (INF-3202).
+ * kept only 30 days; a click keeps the button's words and what the person
+ * wrote with it; a helper's report keeps the task that reported, whose own
+ * origin the line then reads, and the person's words the report passed on
+ * with when he typed them on that task, when its helper named where.
  */
 export type SavedOrigin =
   | {
@@ -39,19 +38,19 @@ export type SavedOrigin =
 export type AutomationOrigin = Extract<SavedOrigin, { kind: "automation" }>;
 
 /**
- * The captain's words a report passed on, when they were typed, and the
- * number of their line in the card's thread when they were a reply there
- * (INF-6115 piece 3); a click or a Crewmate tab line has none.
+ * The person's words a report passed on, when they were typed, and the
+ * number of their line in the card's thread when they were a reply there;
+ * a click or a Helper tab line has none.
  */
 export type RelayedWords = { text: string; at: number; line?: number };
 
 export const ORIGIN_NOTE_KEY = "origin";
 
 /**
- * The automation run a task's work came from, kept beside its origin
- * (INF-7712 part 1): on a report origin's note, and on the note that files
- * work whose origin says nothing of it, such as a Build row the captain
- * chose or a program a crewmate started. It names provenance only - rule
+ * The automation run a task's work came from, kept beside its origin:
+ * on a report origin's note, and on the note that files
+ * work whose origin says nothing of it, such as a Build row the person
+ * chose or a program a helper started. It names provenance only - rule
  * notes and the run's history read it - never who the answer is for.
  */
 export const RUN_NOTE_KEY = "run";
@@ -78,12 +77,12 @@ export function startedRunOf(event: TaskEvent): AutomationOrigin | undefined {
 
 /**
  * Set on the origin note when the host marked the task an internal step
- * from that origin (INF-7712 part 1), never when the first mate declared it:
- * a captain's accepted Start clears the host's mark alone.
+ * from that origin, never when the GM declared it:
+ * a person's accepted Start clears the host's mark alone.
  */
-export const HOST_MARK_KEY = "crewStarted";
+export const HOST_MARK_KEY = "studioStarted";
 
-/** The name the first mate gives one run with `origin`: its rule's id and its number. */
+/** The name the GM gives one run with `origin`: its rule's id and its number. */
 export function runSelector(run: AutomationOrigin): string {
   return run.run === undefined ? run.ruleId : `${run.ruleId}#${run.run}`;
 }
@@ -119,8 +118,8 @@ export function originNoteSaid(origin: SavedOrigin, reporter?: string): Said {
     case "report":
       if (reporter === undefined)
         return origin.words
-          ? said("recordNoteTaskFiledAfterCrewmateReportWords")
-          : said("recordNoteTaskFiledAfterCrewmateReport");
+          ? said("recordNoteTaskFiledAfterHelperReportWords")
+          : said("recordNoteTaskFiledAfterHelperReport");
       return origin.words
         ? said("recordNoteTaskFiledAfterReportWords", { reporter })
         : said("recordNoteTaskFiledAfterReport", { reporter });
@@ -153,7 +152,7 @@ export function savedOriginOf(event: TaskEvent): SavedOrigin | undefined {
   return undefined;
 }
 
-/** The card and captain reply line recorded by `recordStartedFromCard`. */
+/** The card and person reply line recorded by `recordStartedFromCard`. */
 export function startedFromCardOf(event: TaskEvent): { cardId: string; reply: number } | undefined {
   if (event.kind !== "note") return undefined;
   const start = event.data?.startedFromCard as { cardId?: unknown; reply?: unknown } | undefined;
@@ -164,8 +163,8 @@ export function startedFromCardOf(event: TaskEvent): { cardId: string; reply: nu
 }
 
 /**
- * What a card's line says about where its work came from, nearest first
- * (INF-2326): the captain's message that filed or started the work (`asked`),
+ * What a card's line says about where its work came from, nearest first:
+ * the person's message that filed or started the work (`asked`),
  * an automation that filed it, a card click it was filed from (`chose`), else
  * a steer or question of theirs aimed at that work alone (`said`), else the
  * nearest task it came from (`from`). `through` counts the tasks between the
@@ -205,24 +204,24 @@ export type OriginReader = {
   /** The tasks it follows up: those it was discovered from, other than those in `foundOn`. */
   followsUp(id: string): string[];
   /**
-   * The tasks a crewmate found it on (`file_followup`): a defect or risk
+   * The tasks a helper found it on (`file_followup`): a defect or risk
    * found outside that task's work, so a message that started that work
-   * never asked for this one. A program the crewmate started for its own
+   * never asked for this one. A program the helper started for its own
    * work, which its task waits on, is never one.
    */
   foundOn(id: string): string[];
   /**
    * Whether the app filed it when a merge card that listed it merged
-   * (`TaskDeliveries.activateAfterMergeSteps`): the captain's merge started
-   * it, so the walk goes on past it (INF-4574).
+   * (`TaskDeliveries.activateAfterMergeSteps`): the person's merge started
+   * it, so the walk goes on past it.
    */
   filedAtMerge(id: string): boolean;
   /** Its `ask` events and the `note` events that save an origin, oldest first. */
   events(id: string): TaskEvent[];
   ask(id: string): AskRecord | undefined;
-  /** The captain message typed under a card at a given thread line (`captain_asks.typed_card_id`/`typed_line`). */
+  /** The person message typed under a card at a given thread line (`person_asks.typed_card_id`/`typed_line`). */
   typedAsk?: (cardId: string, line: number) => AskRecord | undefined;
-  /** The captain reply's own text and time in a card's thread, when no typed message names it. */
+  /** The person reply's own text and time in a card's thread, when no typed message names it. */
   cardReply?: (cardId: string, line: number) => { text: string; at: number } | undefined;
   /** The saved title of the card a reply was typed under. */
   cardTitle?: (cardId: string) => string | undefined;
@@ -233,21 +232,21 @@ export type OriginReader = {
 /**
  * The attachments that are never where a task's work came from: a settle or
  * an interruption, and the work the update to one thread per message carried
- * (INF-6115, `CARRIED_VIA` in `askThreads.ts`).
+ * (`CARRIED_VIA` in `askThreads.ts`).
  */
-const NEVER_QUOTED = new Set(["tool:settle_task", "tool:interrupt_crewmate", "host:carried"]);
+const NEVER_QUOTED = new Set(["tool:settle_task", "tool:interrupt_helper", "host:carried"]);
 
 /**
  * Whether an `ask` event filed or started its task. A newer event says so
  * itself (`starts`); an event saved before it did counts when the tool that
  * attached it files or starts work, or when it was the message's first task
- * and attached by a card the first mate raised for it or the host's fallback.
+ * and attached by a card the GM raised for it or the host's fallback.
  */
 function startedBy(event: TaskEvent): boolean {
   const data = event.data ?? {};
   if (typeof data.starts === "boolean") return data.starts;
   const via = data.via;
-  if (via === "tool:spawn_crewmate" || via === "tool:create_task") return true;
+  if (via === "tool:spawn_helper" || via === "tool:create_task") return true;
   return data.first === true && (via === "tool:emit_card" || via === "host:fallback");
 }
 
@@ -267,26 +266,26 @@ export type OwnOriginReader = Pick<
  * A task's own origin: the oldest message that filed or started it, or the
  * oldest origin saved on it, whichever came first. A report origin is a
  * route, not a source: the walk follows it to the reporting task. One that
- * keeps the captain's words its report passed on is a source: those words,
- * typed on the reporting task (INF-3202). The host's own delivery child (a
+ * keeps the person's words its report passed on is a source: those words,
+ * typed on the reporting task. The host's own delivery child (a
  * review, a repair assessment) has none: it is always part of its builder,
- * whatever turn filed it (INF-6115).
+ * whatever turn filed it.
  */
 function ownOrigin(reader: OwnOriginReader, id: string): Found | undefined {
   const found = savedOrAsked(reader, id);
   // Read the task's shape only when it holds an origin, so a walk over parts
-  // with none reads no task row (INF-2278).
+  // with none reads no task row.
   if (found && reader.hostRaised(id)) return undefined;
   return found;
 }
 
 /**
- * The automation a task's work leads back to with none of the captain's
- * words on the way (INF-7712 part 1): its own saved automation origin, or,
- * through a report that passed on none of the captain's words, the automation the
- * reporting task leads back to. A message of the captain's that started the task
+ * The automation a task's work leads back to with none of the person's
+ * words on the way: its own saved automation origin, or,
+ * through a report that passed on none of the person's words, the automation the
+ * reporting task leads back to. A message of the person's that started the task
  * ends the walk, since they then asked for it themselves. A task with no
- * origin of its own, such as a Build row the captain chose, leads back to
+ * origin of its own, such as a Build row the person chose, leads back to
  * the run it keeps (`keptRun`): who its own answer is for does not change
  * where the work it leads to came from.
  */
@@ -339,10 +338,10 @@ function savedOrAsked(reader: OwnOriginReader, id: string): Found | undefined {
 }
 
 /**
- * The origin that decides which captain's message a task's work belongs to
- * (INF-6115, docs/task-capture.md "How a message ends"): the message that
+ * The origin that decides which person's message a task's work belongs to
+ * (docs/task-capture.md "How a message ends"): the message that
  * filed or started it (`asked`), an automation run, the card whose choice
- * filed it (`card`), or the task whose report passed the captain's words on
+ * filed it (`card`), or the task whose report passed the person's words on
  * (`report`). A click and passed-on words continue the thread of the card
  * or report they were made on; a message or an automation is a thread's
  * own start. Undefined when the task has no origin of its own, so it
@@ -382,19 +381,19 @@ function ownSaying(reader: OriginReader, id: string): AskRecord | undefined {
 }
 
 /**
- * Whether the first mate marked this change its own (`shape.internal_step`
- * on a change, INF-1467): the captain did not ask for it, the fact that
- * writes "the captain did not ask for it" into its brief. The walk reads no
- * task beyond it, so its cards never quote a message of the captain's from
- * the work it followed (INF-3653, the captain's rule A). An answer step of
+ * Whether the GM marked this change its own (`shape.internal_step`
+ * on a change): the person did not ask for it, the fact that
+ * writes "the person did not ask for it" into its brief. The walk reads no
+ * task beyond it, so its cards never quote a message of the person's from
+ * the work it followed (the person's rule A). An answer step of
  * a sequence carries the same mark and still reads the message it answers.
  */
-function startedByFirstMate(reader: OriginReader, record: TaskRecord | undefined): boolean {
+function startedByGm(reader: OriginReader, record: TaskRecord | undefined): boolean {
   return (
     record?.shape?.internal_step === true &&
     (record.shape.deliverable ?? "change") === "change" &&
-    // A step the app filed at the captain's merge carries the same mark, and
-    // its line still reads where that merge came from (INF-4574).
+    // A step the app filed at the person's merge carries the same mark, and
+    // its line still reads where that merge came from.
     !reader.filedAtMerge(record.id)
   );
 }
@@ -427,17 +426,17 @@ function sources(reader: OriginReader, id: string): { id: string; named: boolean
  * (each task before any task one step further away), through the work it
  * took over, its parent, its plan and the task it follows up. The first
  * origin wins; with none anywhere, the nearest message aimed at one task
- * alone; with nothing of the captain's, the nearest task it came from.
+ * alone; with nothing of the person's, the nearest task it came from.
  * Work handed over is tried before the task's own origin, so a replacement's
  * own message about the move never takes the first message's place. The
- * walk goes no further than a change the first mate marked its own, or than
- * the task a crewmate found a follow-up on, which then reads "From" the
+ * walk goes no further than a change the GM marked its own, or than
+ * the task a helper found a follow-up on, which then reads "From" the
  * task it came from.
  */
 export function originAbout(reader: OriginReader, id: string): TaskOriginLine | undefined {
   if (!reader.get(id)) return undefined;
-  // `beyond` marks a task reached past a change the first mate marked its
-  // own, or one a crewmate found this work on: the walk names it as where
+  // `beyond` marks a task reached past a change the GM marked its
+  // own, or one a helper found this work on: the walk names it as where
   // the work came from, never quotes it.
   const order: { id: string; through: number; beyond: boolean }[] = [];
   const seen = new Set<string>([id]);
@@ -455,14 +454,14 @@ export function originAbout(reader: OriginReader, id: string): TaskOriginLine | 
   // ends the walk: the walk only appends, so every task it would place
   // later comes after this one in the same order. The card stack walks once
   // for each open card on every rebuild; reading the graph past the nearest
-  // origin was a fifth to a third of a rebuild on a long record (INF-6958).
+  // origin was a fifth to a third of a rebuild on a long record.
   for (let index = 0; index < order.length; index += 1) {
     const at = order[index] as { id: string; through: number; beyond: boolean };
     if (at.beyond) continue;
     const found = ownOrigin(reader, at.id);
     const line = found && originLine(reader, found, at.through);
     if (line) return line;
-    const beyond = startedByFirstMate(reader, reader.get(at.id));
+    const beyond = startedByGm(reader, reader.get(at.id));
     for (const next of sources(reader, at.id)) {
       if (seen.has(next.id) || !reader.get(next.id)) continue;
       seen.add(next.id);

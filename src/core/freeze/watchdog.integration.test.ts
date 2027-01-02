@@ -48,7 +48,7 @@ async function workerResources(): Promise<unknown> {
   }
 }
 
-// INF-15562: an armed watchdog no recorder has taken does not poll. An
+// An armed watchdog no recorder has taken does not poll. An
 // alpha's window armed one it never handed to a recorder, and its look every
 // 20 ms woke the window about 90 times a second at rest.
 it("holds no timer while no recorder has taken it, waiting only for its record", async () => {

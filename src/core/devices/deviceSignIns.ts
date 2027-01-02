@@ -4,7 +4,7 @@ import { hasSince16, speaksCustomApi } from "@shared/contractFeatures";
 import type { CustomHomeDefinition } from "@shared/customApiFile";
 import { HERE } from "@shared/deviceNames";
 import { type ComputerReach, type DeviceView, deviceRunsWork, reachFrom } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { hostOfAddress } from "@shared/forge";
 import {
   type CommitIdentity,
@@ -52,11 +52,11 @@ import type { WorkDevices } from "../placed/workDevices";
 
 /**
  * The home's side of a computer that runs work signing in to its own
- * subscriptions (docs/helper.md, "Its own sign-ins"): Settings ->
+ * subscriptions (docs/work-mode.md, "Its own sign-ins"): Settings ->
  * Intelligence asks here, and this asks that computer (src/shared/signIns.ts).
  *
  * What it keeps is only in memory, and only what the computer said of
- * itself: its account rows and the allowance it read. The captain's answer
+ * itself: its account rows and the allowance it read. The person's answer
  * to a prompt - a pasted code, a key - passes through `answer` into one
  * order and is held nowhere: not here, not in an event, a feed line, the
  * action trail or a saved file. The home has no store for these accounts,
@@ -99,10 +99,10 @@ const CUSTOM_CHECKS_AT_ONCE = contractChange("custom-checks-at-once");
 /** A computer that signs in to GitLab and GitHub Enterprise from here (`computer-forge-servers.md`). */
 const COMPUTER_FORGE_SERVERS = contractChange("computer-forge-servers");
 
-/** A computer that accepts a GitHub Copilot Enterprise host on `inf:sign-ins:start` (`computer-sign-in-enterprise-host.md`). */
+/** A computer that accepts a GitHub Copilot Enterprise host on `gm:sign-ins:start` (`computer-sign-in-enterprise-host.md`). */
 const SIGN_IN_ENTERPRISE_HOST = contractChange("computer-sign-in-enterprise-host");
 
-/** A computer that signs an account in with another of its provider's on `inf:sign-ins:start` (`computer-sign-in-another.md`). */
+/** A computer that signs an account in with another of its provider's on `gm:sign-ins:start` (`computer-sign-in-another.md`). */
 const SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 
 type Running = DeviceSignInFlow & {
@@ -117,7 +117,7 @@ export type DeviceSignInsOptions = {
   devices: () => DeviceView[];
   work: Pick<WorkDevices, "ask" | "onWorkDevice" | "inReach" | "version">;
   emit: CoreEventSink;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   /**
    * A computer said something new of its sign-ins: a task there waits on a
    * cut-off it names, and goes on once it no longer does.
@@ -269,7 +269,7 @@ export class DeviceSignIns {
 
   /**
    * What one computer last said of its sign-ins, for routing a task there
-   * (docs/helper.md, "Its own sign-ins"): asked now when it has said nothing
+   * (docs/work-mode.md, "Its own sign-ins"): asked now when it has said nothing
    * yet and is in reach, as a task about to run there would load them
    * anyway. Null when it cannot say.
    */
@@ -306,13 +306,13 @@ export class DeviceSignIns {
     return {
       missing: async () => {
         this.computer(deviceId);
-        return this.send(deviceId, "inf:sign-ins:missing-clients", [], this.who(deviceId));
+        return this.send(deviceId, "gm:sign-ins:missing-clients", [], this.who(deviceId));
       },
       install: async (client) => {
         this.computer(deviceId);
         const ready = await this.send(
           deviceId,
-          "inf:sign-ins:install-client",
+          "gm:sign-ins:install-client",
           [client],
           this.who(deviceId),
         );
@@ -339,7 +339,7 @@ export class DeviceSignIns {
     return this.options.work.inReach(deviceId) ? this.ask(deviceId) : false;
   }
 
-  /** Starts a sign-in on that computer; its steps arrive as `inf:devices:sign-in`. */
+  /** Starts a sign-in on that computer; its steps arrive as `gm:devices:sign-in`. */
   async start(
     deviceId: string,
     providerId: string,
@@ -391,7 +391,7 @@ export class DeviceSignIns {
         throw new Error(m.accountsConnectAntigravityAgySignIn({ here: words.who }));
       if (another && !listsChange(this.options.work.version(deviceId)?.changes, SIGN_IN_ANOTHER))
         throw new Error(m.settingsDevicesSignInsAnotherUpdate({ here: words.who }));
-      await this.options.work.ask(deviceId, "inf:sign-ins:start", [
+      await this.options.work.ask(deviceId, "gm:sign-ins:start", [
         {
           signInId,
           providerId,
@@ -454,7 +454,7 @@ export class DeviceSignIns {
   /**
    * Starts that computer's own sign-in where a project lives (GitHub's
    * device flow) there; its code to read and its end arrive as
-   * `inf:devices:sign-in`, and `cancel` stops it.
+   * `gm:devices:sign-in`, and `cancel` stops it.
    */
   async startForge(deviceId: string, host: string): Promise<{ signInId: string }> {
     const device = this.computer(deviceId);
@@ -480,7 +480,7 @@ export class DeviceSignIns {
         throw new Error(
           `${words.who} does not offer a sign-in there. It may need ${HERE.this}'s version of HeyGM.`,
         );
-      await this.options.work.ask(deviceId, "inf:sign-ins:forge", [{ signInId, host }]);
+      await this.options.work.ask(deviceId, "gm:sign-ins:forge", [{ signInId, host }]);
     } catch (error) {
       this.end(signInId, {
         kind: "ended",
@@ -515,11 +515,11 @@ export class DeviceSignIns {
       throw new Error(`${words.who} is out of reach, so nothing was asked.`);
     let answer: unknown;
     try {
-      answer = await this.options.work.ask(deviceId, "inf:sign-ins:forge-cli", [{ host }]);
+      answer = await this.options.work.ask(deviceId, "gm:sign-ins:forge-cli", [{ host }]);
     } catch (error) {
       throw reachable(error, words.who);
     }
-    const parsed = signInOrders["inf:sign-ins:forge-cli"].response.safeParse(answer);
+    const parsed = signInOrders["gm:sign-ins:forge-cli"].response.safeParse(answer);
     if (!parsed.success)
       throw new Error(`${words.who} answered in a shape ${HERE.this} does not know.`);
     return parsed.data;
@@ -536,11 +536,11 @@ export class DeviceSignIns {
     const who = this.offersServers(deviceId, input.kind);
     let answer: unknown;
     try {
-      answer = await this.options.work.ask(deviceId, "inf:sign-ins:forge-key", [input]);
+      answer = await this.options.work.ask(deviceId, "gm:sign-ins:forge-key", [input]);
     } catch (error) {
       throw reachable(error, who);
     }
-    const parsed = signInOrders["inf:sign-ins:forge-key"].response.safeParse(answer);
+    const parsed = signInOrders["gm:sign-ins:forge-key"].response.safeParse(answer);
     if (!parsed.success) throw new Error(`${who} answered in a shape ${HERE.this} does not know.`);
     if (parsed.data.ok) await this.refresh(deviceId);
     return parsed.data;
@@ -549,7 +549,7 @@ export class DeviceSignIns {
   /**
    * Starts GitLab's browser code sign-in on that computer with the public
    * application the person registered on the host; its code and end arrive
-   * as `inf:devices:sign-in`, as the device flow's do, and `cancel` stops it.
+   * as `gm:devices:sign-in`, as the device flow's do, and `cancel` stops it.
    */
   async forgeBrowser(deviceId: string, input: ForgeBrowserSignIn): Promise<{ signInId: string }> {
     const who = this.offersServers(deviceId, input.kind);
@@ -565,7 +565,7 @@ export class DeviceSignIns {
       name: host,
     });
     try {
-      await this.options.work.ask(deviceId, "inf:sign-ins:forge-browser", [{ signInId, ...input }]);
+      await this.options.work.ask(deviceId, "gm:sign-ins:forge-browser", [{ signInId, ...input }]);
     } catch (error) {
       this.end(signInId, {
         kind: "ended",
@@ -613,7 +613,7 @@ export class DeviceSignIns {
     if (!speaksCustomApi(version?.contract ?? "")) throw new Error(`Update HeyGM on ${who} first.`);
     // Sign-in orders cross majors, so an older computer has token commands only by their name.
     if (
-      channel === "inf:sign-ins:custom-connect" &&
+      channel === "gm:sign-ins:custom-connect" &&
       args[0] &&
       typeof args[0] === "object" &&
       "tokenCommand" in args[0] &&
@@ -622,7 +622,7 @@ export class DeviceSignIns {
       throw new Error(`Update HeyGM on ${who} before saving a token command.`);
     // An older computer would drop the reader and save the connection without it.
     if (
-      channel === "inf:sign-ins:custom-connect" &&
+      channel === "gm:sign-ins:custom-connect" &&
       args[0] &&
       typeof args[0] === "object" &&
       "allowanceReader" in args[0] &&
@@ -631,7 +631,7 @@ export class DeviceSignIns {
       throw new Error(`Update HeyGM on ${who} before saving an allowance reader.`);
     // An older computer would drop the link and save a connection that never follows this one.
     if (
-      channel === "inf:sign-ins:custom-connect" &&
+      channel === "gm:sign-ins:custom-connect" &&
       args[0] &&
       typeof args[0] === "object" &&
       "home" in args[0] &&
@@ -639,7 +639,7 @@ export class DeviceSignIns {
     )
       throw new Error(`Update HeyGM on ${who} to use this connection there.`);
     if (
-      channel === "inf:sign-ins:custom-check" &&
+      channel === "gm:sign-ins:custom-check" &&
       !listsChange(version?.changes, CUSTOM_CHECKS_AT_ONCE)
     ) {
       // A computer from before refuses a second check while one runs, so its checks wait in line here.
@@ -693,7 +693,7 @@ export class DeviceSignIns {
     if (!this.said.get(deviceId)?.signIns?.accounts.some((account) => account.id === accountId))
       throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     try {
-      await this.options.work.ask(deviceId, "inf:sign-ins:keep-going", [{ accountId, on }]);
+      await this.options.work.ask(deviceId, "gm:sign-ins:keep-going", [{ accountId, on }]);
     } catch (error) {
       throw reachable(error, who);
     }
@@ -722,7 +722,7 @@ export class DeviceSignIns {
     if (!this.said.get(deviceId)?.signIns?.accounts.some((account) => account.id === accountId))
       throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     try {
-      await this.options.work.ask(deviceId, "inf:sign-ins:allowance-reader", [
+      await this.options.work.ask(deviceId, "gm:sign-ins:allowance-reader", [
         { accountId, command },
       ]);
     } catch (error) {
@@ -753,9 +753,7 @@ export class DeviceSignIns {
       throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     const saved = savedUseOn(projects) ?? null;
     try {
-      await this.options.work.ask(deviceId, "inf:sign-ins:use-on", [
-        { accountId, projects: saved },
-      ]);
+      await this.options.work.ask(deviceId, "gm:sign-ins:use-on", [{ accountId, projects: saved }]);
     } catch (error) {
       throw reachable(error, who);
     }
@@ -781,7 +779,7 @@ export class DeviceSignIns {
       throw new Error(`${who} is out of reach, so nothing was sent.`);
     if (!this.takesAllowanceReader(deviceId))
       throw new Error(`Update HeyGM on ${who} to read an allowance there.`);
-    return this.send(deviceId, "inf:sign-ins:allowance-reader-check", [{ command }], who);
+    return this.send(deviceId, "gm:sign-ins:allowance-reader-check", [{ command }], who);
   }
 
   /**
@@ -804,11 +802,11 @@ export class DeviceSignIns {
       throw new Error(m.viewModelCheckUpdateThere({ mac: this.who(deviceId) }));
     let answer: unknown;
     try {
-      answer = await this.options.work.ask(deviceId, "inf:sign-ins:model-check", [{ accountId }]);
+      answer = await this.options.work.ask(deviceId, "gm:sign-ins:model-check", [{ accountId }]);
     } catch {
       return { outcome: "failed" };
     }
-    const parsed = signInOrders["inf:sign-ins:model-check"].response.safeParse(answer);
+    const parsed = signInOrders["gm:sign-ins:model-check"].response.safeParse(answer);
     if (!parsed.success) return { outcome: "failed" };
     // Its lists reach the home's board only in its rows, so a read that
     // landed is told once the home has heard them.
@@ -816,12 +814,12 @@ export class DeviceSignIns {
     return parsed.data;
   }
 
-  /** Whether that computer takes `inf:sign-ins:model-check` (`model-check-on-computers.md`). */
+  /** Whether that computer takes `gm:sign-ins:model-check` (`model-check-on-computers.md`). */
   takesModelCheck(deviceId: string): boolean {
     return this.takes(deviceId, MODEL_CHECK_ON_COMPUTERS);
   }
 
-  /** Whether that computer takes `inf:sign-ins:allowance-reader` (`allowance-reader.md`). */
+  /** Whether that computer takes `gm:sign-ins:allowance-reader` (`allowance-reader.md`). */
   takesAllowanceReader(deviceId: string): boolean {
     return this.takes(deviceId, ALLOWANCE_READER);
   }
@@ -879,7 +877,7 @@ export class DeviceSignIns {
       phase: "running",
     });
     try {
-      await this.options.work.ask(deviceId, "inf:sign-ins:use-saved-reset", [
+      await this.options.work.ask(deviceId, "gm:sign-ins:use-saved-reset", [
         { signInId, accountId, signIn },
       ]);
     } catch (error) {
@@ -969,7 +967,7 @@ export class DeviceSignIns {
     // Turning it off signs nothing in: that computer saves it and answers, with no flow under the row.
     if (!on) {
       try {
-        await this.options.work.ask(deviceId, "inf:sign-ins:use-saved-resets", [
+        await this.options.work.ask(deviceId, "gm:sign-ins:use-saved-resets", [
           { signInId, accountId, on, signIn: false },
         ]);
       } catch (error) {
@@ -990,7 +988,7 @@ export class DeviceSignIns {
       phase: "running",
     });
     try {
-      await this.options.work.ask(deviceId, "inf:sign-ins:use-saved-resets", [
+      await this.options.work.ask(deviceId, "gm:sign-ins:use-saved-resets", [
         { signInId, accountId, on, signIn },
       ]);
     } catch (error) {
@@ -1007,17 +1005,17 @@ export class DeviceSignIns {
     return { ok: true };
   }
 
-  /** Whether that computer takes `inf:sign-ins:use-saved-resets` (`auto-saved-resets.md`). */
+  /** Whether that computer takes `gm:sign-ins:use-saved-resets` (`auto-saved-resets.md`). */
   takesAutoSavedResets(deviceId: string): boolean {
     return this.takes(deviceId, AUTO_SAVED_RESETS);
   }
 
-  /** Whether that computer takes `inf:sign-ins:use-saved-reset` (`use-saved-reset.md`). */
+  /** Whether that computer takes `gm:sign-ins:use-saved-reset` (`use-saved-reset.md`). */
   takesSavedReset(deviceId: string): boolean {
     return this.takes(deviceId, USE_SAVED_RESET);
   }
 
-  /** Whether that computer takes `inf:sign-ins:custom-definitions` (`custom-connection-from-home.md`). */
+  /** Whether that computer takes `gm:sign-ins:custom-definitions` (`custom-connection-from-home.md`). */
   takesCustomFromHome(deviceId: string): boolean {
     return this.takes(deviceId, CUSTOM_FROM_HOME);
   }
@@ -1060,7 +1058,7 @@ export class DeviceSignIns {
       this.customSent.set(deviceId, key);
       this.customSending.add(deviceId);
       void this.options.work
-        .ask(deviceId, "inf:sign-ins:custom-definitions", [share])
+        .ask(deviceId, "gm:sign-ins:custom-definitions", [share])
         .catch(() => undefined)
         .finally(() => {
           this.customSending.delete(deviceId);
@@ -1071,7 +1069,7 @@ export class DeviceSignIns {
 
   /**
    * Records that the provider refused one of that computer's own accounts,
-   * or ends that refusal on the captain's word, saved only there
+   * or ends that refusal on the person's word, saved only there
    * (`computer-account-refusal.md`). Resolves once that computer's rows
    * came back.
    */
@@ -1087,7 +1085,7 @@ export class DeviceSignIns {
     try {
       await this.options.work.ask(
         deviceId,
-        refused ? "inf:sign-ins:hold-refused" : "inf:sign-ins:try-again",
+        refused ? "gm:sign-ins:hold-refused" : "gm:sign-ins:try-again",
         [{ accountId }],
       );
     } catch (error) {
@@ -1097,7 +1095,7 @@ export class DeviceSignIns {
     return { ok: true };
   }
 
-  /** Whether that computer takes `inf:sign-ins:use-on` (`account-use-on.md`). */
+  /** Whether that computer takes `gm:sign-ins:use-on` (`account-use-on.md`). */
   takesUseOn(deviceId: string): boolean {
     return this.takes(deviceId, ACCOUNT_USE_ON);
   }
@@ -1112,7 +1110,7 @@ export class DeviceSignIns {
     if (!this.options.work.inReach(deviceId)) throw new Error(`${who} is out of reach.`);
     if (!this.takesNewProjectChoices(deviceId)) throw new Error("Update HeyGM there first.");
     try {
-      await this.options.work.ask(deviceId, "inf:sign-ins:allow-new-project", [
+      await this.options.work.ask(deviceId, "gm:sign-ins:allow-new-project", [
         { accountId, projectId },
       ]);
     } catch (error) {
@@ -1124,14 +1122,14 @@ export class DeviceSignIns {
       throw new Error(`${who} has not confirmed the new project.`);
   }
 
-  /** Whether that computer takes `inf:sign-ins:keep-going` (`computer-keep-going.md`). */
+  /** Whether that computer takes `gm:sign-ins:keep-going` (`computer-keep-going.md`). */
   takesKeepGoing(deviceId: string): boolean {
     return this.takes(deviceId, COMPUTER_KEEP_GOING);
   }
 
   /**
    * Renames, pauses or resumes, or prefers one of that computer's own
-   * accounts (docs/helper.md, "Its own sign-ins"), saved only there. Its
+   * accounts (docs/work-mode.md, "Its own sign-ins"), saved only there. Its
    * rows come back as that computer's sign-ins, whole, and this resolves
    * once they have.
    */
@@ -1153,15 +1151,15 @@ export class DeviceSignIns {
       throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     try {
       if (order.kind === "rename")
-        await this.options.work.ask(deviceId, "inf:sign-ins:rename", [
+        await this.options.work.ask(deviceId, "gm:sign-ins:rename", [
           { accountId: order.accountId, label: order.label },
         ]);
       else if (order.kind === "set-enabled")
-        await this.options.work.ask(deviceId, "inf:sign-ins:set-enabled", [
+        await this.options.work.ask(deviceId, "gm:sign-ins:set-enabled", [
           { accountId: order.accountId, enabled: order.enabled },
         ]);
       else
-        await this.options.work.ask(deviceId, "inf:sign-ins:pin", [
+        await this.options.work.ask(deviceId, "gm:sign-ins:pin", [
           { providerId: order.providerId, accountId: order.accountId },
         ]);
     } catch (error) {
@@ -1173,7 +1171,7 @@ export class DeviceSignIns {
 
   /**
    * Has every computer in reach read its accounts' allowance now, as
-   * Settings' Refresh and the first mate's refresh read this Mac's
+   * Settings' Refresh and the GM's refresh read this Mac's
    * (docs/quota.md). A computer without `computer-account-settings` is
    * only asked for its sign-ins again. Resolves once each answered or
    * could not; a refusal leaves that computer's last reading as it was.
@@ -1190,7 +1188,7 @@ export class DeviceSignIns {
         .map(async (device) => {
           if (this.takesAccountSettings(device.id))
             await this.options.work
-              .ask(device.id, "inf:sign-ins:read-allowance", [])
+              .ask(device.id, "gm:sign-ins:read-allowance", [])
               .catch(() => undefined);
           await this.refresh(device.id);
         }),
@@ -1211,7 +1209,7 @@ export class DeviceSignIns {
     this.computer(deviceId);
     if (!listsChange(this.options.work.version(deviceId)?.changes, FORGE_COMMIT_IDENTITY))
       throw new Error(`${this.who(deviceId)} needs an update before it can set a commit identity.`);
-    await this.options.work.ask(deviceId, "inf:sign-ins:commit-identity", [
+    await this.options.work.ask(deviceId, "gm:sign-ins:commit-identity", [
       host,
       identity,
       revision,
@@ -1228,7 +1226,7 @@ export class DeviceSignIns {
         `${this.who(deviceId)} has no sign-in to ${host}. Signed in: ${forges.signIns.map((signIn) => signIn.host).join(", ") || "none"}.`,
       );
     try {
-      await this.options.work.ask(deviceId, "inf:sign-ins:forge-out", [{ host }]);
+      await this.options.work.ask(deviceId, "gm:sign-ins:forge-out", [{ host }]);
     } catch (error) {
       throw reachable(error, this.who(deviceId));
     }
@@ -1243,7 +1241,7 @@ export class DeviceSignIns {
   }
 
   /**
-   * What the captain typed or chose for one prompt, sent to that computer
+   * What the person typed or chose for one prompt, sent to that computer
    * once. Nothing here keeps it, and it never rides an event.
    */
   async answer(signInId: string, promptId: string, value: string | null): Promise<{ ok: true }> {
@@ -1255,7 +1253,7 @@ export class DeviceSignIns {
     this.running.set(signInId, answered);
     this.push();
     try {
-      await this.options.work.ask(running.deviceId, "inf:sign-ins:answer", [
+      await this.options.work.ask(running.deviceId, "gm:sign-ins:answer", [
         { signInId, promptId, value },
       ]);
     } catch (error) {
@@ -1282,7 +1280,7 @@ export class DeviceSignIns {
     // A saved reset's use may be spending the reset there: it stays until that computer says how it ended.
     if (!this.uses.has(signInId)) this.end(signInId, { kind: "ended", outcome: "cancelled" });
     try {
-      await this.options.work.ask(running.deviceId, "inf:sign-ins:cancel", [{ signInId }]);
+      await this.options.work.ask(running.deviceId, "gm:sign-ins:cancel", [{ signInId }]);
     } catch {
       // The computer stops old work when contact is lost or welcomed again.
     }
@@ -1301,12 +1299,12 @@ export class DeviceSignIns {
       ?.signIns?.accounts.find((account) => account.id === accountId)?.providerId;
     let answer: unknown;
     try {
-      answer = await this.options.work.ask(deviceId, "inf:sign-ins:remove", [{ accountId }]);
+      answer = await this.options.work.ask(deviceId, "gm:sign-ins:remove", [{ accountId }]);
     } catch (error) {
       throw reachable(error, this.who(deviceId));
     }
     await this.refresh(deviceId);
-    const parsed = signInOrders["inf:sign-ins:remove"].response.safeParse(answer);
+    const parsed = signInOrders["gm:sign-ins:remove"].response.safeParse(answer);
     const login = parsed.success ? parsed.data.login : undefined;
     if (providerId)
       this.options.broadcastEvent({
@@ -1319,7 +1317,7 @@ export class DeviceSignIns {
     return { ok: true };
   }
 
-  /** `inf:work:sign-in`: one step of a sign-in that computer runs for this home. */
+  /** `gm:work:sign-in`: one step of a sign-in that computer runs for this home. */
   step(deviceId: string, request: { signInId: string; step: SignInStep }): { ok: true } {
     const running = this.running.get(request.signInId);
     if (!running || running.deviceId !== deviceId)
@@ -1341,12 +1339,12 @@ export class DeviceSignIns {
     return { ok: true };
   }
 
-  /** `inf:work:sign-ins`: that computer's sign-ins, whole, after a change. */
+  /** `gm:work:sign-ins`: that computer's sign-ins, whole, after a change. */
   changed(deviceId: string, signIns: ComputerSignIns): { ok: true } {
     this.computer(deviceId);
     this.said.set(deviceId, { signIns, asOf: this.now() });
     this.push();
-    this.options.emit("inf:models:changed", { ok: true });
+    this.options.emit("gm:models:changed", { ok: true });
     this.options.changed?.(deviceId);
     this.reported(deviceId);
     return { ok: true };
@@ -1402,7 +1400,7 @@ export class DeviceSignIns {
         });
       if (contact.contact === "in-reach")
         void this.options.work
-          .ask(contact.deviceId, "inf:sign-ins:cancel", [{ signInId }])
+          .ask(contact.deviceId, "gm:sign-ins:cancel", [{ signInId }])
           .catch(() => {});
     }
     if (contact.contact === "in-reach" && this.said.has(contact.deviceId))
@@ -1414,7 +1412,7 @@ export class DeviceSignIns {
     let pending = this.reading.get(deviceId);
     if (pending) return pending;
     pending = this.options.work
-      .ask(deviceId, "inf:sign-ins:list", [])
+      .ask(deviceId, "gm:sign-ins:list", [])
       .then(
         (answer) => {
           const parsed = computerSignInsSchema.safeParse(answer);
@@ -1425,7 +1423,7 @@ export class DeviceSignIns {
               : { ...this.said.get(deviceId), signIns: null, unanswered: true },
           );
           if (parsed.success) {
-            this.options.emit("inf:models:changed", { ok: true });
+            this.options.emit("gm:models:changed", { ok: true });
             this.options.changed?.(deviceId);
             this.reported(deviceId);
           } else {
@@ -1517,7 +1515,7 @@ export class DeviceSignIns {
         : {}),
       step,
     };
-    this.options.emit("inf:devices:sign-in", event);
+    this.options.emit("gm:devices:sign-in", event);
   }
 
   private reachSaid = "";
@@ -1568,7 +1566,7 @@ export class DeviceSignIns {
   private push(): void {
     this.projection?.own.clear();
     this.projection?.narrowed.clear();
-    this.options.emit("inf:devices:sign-ins", this.view());
+    this.options.emit("gm:devices:sign-ins", this.view());
   }
 
   private computers(): DeviceView[] {

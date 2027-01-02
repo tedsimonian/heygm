@@ -6,9 +6,9 @@ import { candidateHead, keptMergeRests } from "./mergeAuthorization";
 /**
  * Where a task's standing kept merge stopped, in the host's own typed facts: the wait its
  * newest run stopped on, the version it stopped at, and, for a checks stop, the names of the
- * change's own checks the host's reading of that version found red. Never a crewmate's words:
- * on Dec 11 a crewmate's "every check at that version passed" hid one cancelled check that
- * kept its approved change out of every batch (INF-12323).
+ * change's own checks the host's reading of that version found red. Never a helper's words:
+ * on Dec 11 a helper's "every check at that version passed" hid one cancelled check that
+ * kept its approved change out of every batch.
  */
 export type KeptMergeStop = { on: MergeWait; head: string; red: string[] };
 

@@ -18,7 +18,7 @@ import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 
-// INF-8749: every card asking to sign in to a model account lands on that
+// Every card asking to sign in to a model account lands on that
 // account's row in this computer's own group, or for a new account on its
 // Add account foot: scrolled into view, marked, with focus on its action, and
 // its sign-in started once. The mark leaves when focus does.
@@ -173,7 +173,7 @@ test("a card's Sign in for a new account lands on the Add account foot and start
     useShellStore.setState({
       accountArrival: { group: HOME_GROUP, providerId: "anthropic-claude" },
     });
-    const foot = await shown(".fm-subs-add[data-arrived]");
+    const foot = await shown(".gm-subs-add[data-arrived]");
     await expect.poll(() => foot.contains(document.activeElement)).toBe(true);
     await expect.poll(() => adds).toEqual(["anthropic-claude"]);
     expect(signIns).toEqual([]);
@@ -237,13 +237,13 @@ test("focus the landing fell back to while Sign in is pending moves to the step 
   }
 });
 
-// INF-16741: the Add account foot holds every new account's open sign-in, so
+// The Add account foot holds every new account's open sign-in, so
 // a second landing in a row, such as the next card asking for a sign-in, must
 // take its own provider's step or chip, never the step still open above it.
 // The providers are the ones a real core lists, so OpenRouter offers two ways
 // in and Bedrock one, as in Settings.
 function listedProviders(): ProviderView[] {
-  const listed = freshHome()["inf:auth:providers"];
+  const listed = freshHome()["gm:auth:providers"];
   if (!Array.isArray(listed)) throw new Error("The fresh home gave no provider list.");
   return listed.filter((provider) =>
     [BEDROCK_PROVIDER_ID, OPENROUTER_PROVIDER_ID, CODEX_PROVIDER_ID].includes(provider.id),
@@ -285,7 +285,7 @@ test("a landing on a provider with two ways in focuses its own chip while anothe
     expect(bedrock.contains(document.activeElement)).toBe(false);
     // Asking which way in starts nothing yet.
     expect(adds).toEqual([]);
-    expect(mount.querySelector(".fm-subs-add[data-arrived]")).not.toBeNull();
+    expect(mount.querySelector(".gm-subs-add[data-arrived]")).not.toBeNull();
   } finally {
     close();
   }

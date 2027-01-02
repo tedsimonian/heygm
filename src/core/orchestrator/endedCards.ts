@@ -11,17 +11,17 @@ import type { CardStore } from "../storage/cardStore";
 import type { StackOrder } from "./stackRanks";
 
 /**
- * What `close_card` adds when the captain had seen the card (INF-3071): it
+ * What `close_card` adds when the person had seen the card: it
  * stays in front of them, ended, with the reason the author gave.
  */
 export const ENDED_STAYS =
   "The user had seen it, so it stays on their screen marked ended, with your reason, until they close it.";
 
 /**
- * Cards their author ended while the captain had seen them (INF-3071), as
+ * Cards their author ended while the person had seen them, as
  * the stage last showed them, with how they ended. The record closed each
  * one when its author ended it: nothing reads them but the stack the views
- * draw (`CardService.stack`), until the captain closes one. Saved on the
+ * draw (`CardService.stack`), until the person closes one. Saved on the
  * resolved row (`CardStore.markEnded`), so a restart keeps them. The card
  * service is the one writer.
  */
@@ -61,14 +61,14 @@ export class EndedCards {
 
   /**
    * The card as its author ends it: kept, ended, when the stage shows it and
-   * the captain has seen it in this lifecycle; undefined for one they never
+   * the person has seen it in this lifecycle; undefined for one they never
    * saw or put aside, which leaves as before. Saved in the caller's write.
-   * A card the captain's reply settled (`settled`, #454) says so in its line;
-   * one it put off (`putOff`, INF-13176) says what brings it back.
+   * A card the person's reply settled (`settled`, #454) says so in its line;
+   * one it put off (`putOff`) says what brings it back.
    */
   end(
     shown: Card | undefined,
-    by: "crewmate" | "firstmate",
+    by: "helper" | "gm",
     reason: string | undefined,
     at: number,
     settled = false,
@@ -91,7 +91,7 @@ export class EndedCards {
 
   /**
    * The stack the views draw, and only they: the stage's snapshot, which
-   * every reader in the crew reads, less the cards a run card lists, and
+   * every reader in the studio reads, less the cards a run card lists, and
    * the ended cards in their places.
    */
   stack(): Card[] {
@@ -109,7 +109,7 @@ export class EndedCards {
   }
 
   /**
-   * The captain closes an ended card: it leaves the stack and tells nobody,
+   * The person closes an ended card: it leaves the stack and tells nobody,
    * since the record closed it when its author ended it. A card put back on
    * the stack under the same id leaves the ended ones the same way
    * (`CardService.placed`). False for a card that is not ended.
@@ -128,7 +128,7 @@ export class EndedCards {
 }
 
 /**
- * An ended card as the stack draws it: as the captain last saw it, with no
+ * An ended card as the stack draws it: as the person last saw it, with no
  * actions, no hold, update or merge parts to act on, no line saying what a
  * merge would do, no steps of a plan to do, and one Close, as a note's button
  * and in the corner.

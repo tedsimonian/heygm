@@ -60,7 +60,7 @@ export class ShellTailscale {
   }
 
   /**
-   * The window's Tailscale for a link to another first mate. Where this
+   * The window's Tailscale for a link to another GM. Where this
    * computer's own core runs, the window follows the core's Tailscale and
    * looks at this computer's private network on the process's rest clock,
    * which the core keeps stepping (docs/architecture.md, "The rest clock").
@@ -83,12 +83,12 @@ export class ShellTailscale {
   }
 
   startView(
-    broadcast: (channel: "inf:devices:local-tailscale", payload: TailscaleStatus) => void,
+    broadcast: (channel: "gm:devices:local-tailscale", payload: TailscaleStatus) => void,
   ): void {
     const dialer = this.source.dialTailscale;
     if (!dialer) return;
     this.unsub?.();
-    this.unsub = dialer.subscribe((status) => broadcast("inf:devices:local-tailscale", status));
+    this.unsub = dialer.subscribe((status) => broadcast("gm:devices:local-tailscale", status));
     void dialer.startIfEnabled().catch(() => {});
   }
 

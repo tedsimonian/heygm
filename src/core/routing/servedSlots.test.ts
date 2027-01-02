@@ -3,7 +3,7 @@ import { freshDatabase, rowsRead } from "../../../tests/helpers/database";
 import { DecisionStore } from "../storage/decisionStore";
 import { servedSlots } from "./router";
 
-// INF-2186: the board's tier read decoded every historical routing decision.
+// The board's tier read decoded every historical routing decision.
 it("reads only the latest chosen slot per requested task, not its routing history", () => {
   const db = freshDatabase();
   const decisions = new DecisionStore(db);
@@ -21,7 +21,7 @@ it("reads only the latest chosen slot per requested task, not its routing histor
           rule: "R8",
           reasons: ["Serve the task at its available slot."],
         });
-    // A later attempt that chose nothing did not change what the crewmate was served.
+    // A later attempt that chose nothing did not change what the helper was served.
     for (const taskId of taskIds)
       decisions.recordRouting({
         taskId,
@@ -38,7 +38,7 @@ it("reads only the latest chosen slot per requested task, not its routing histor
     });
     expect(slots).toEqual(new Map(taskIds.map((id) => [id, served])));
     console.info(
-      JSON.stringify({ intent: "INF-2186 served slots", histories: 40, reads, slots: [...slots] }),
+      JSON.stringify({ intent: "HGM-2186 served slots", histories: 40, reads, slots: [...slots] }),
     );
     expect(reads).toBe(slots.size);
   } finally {

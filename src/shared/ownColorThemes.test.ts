@@ -5,8 +5,8 @@ import { checkOwnTheme, type OwnThemeAsk } from "./ownColorThemes";
 import { NO_OWN_LIST, type OwnList } from "./ownList";
 import type { Appearance } from "./preferences";
 
-// The approved plan for color themes (INF-6888, part 2): a person's own theme is made by
-// asking the first mate. Its five sample asks are the fixtures, each as the plan's trial wrote
+// The approved plan for color themes: a person's own theme is made by
+// asking the GM. Its five sample asks are the fixtures, each as the plan's trial wrote
 // it from one sentence: the old green terminal saves; Solarized dark has its text lifted to
 // 7:1 and is sent back for danger too close to hot; soft pink and dim grey are sent back for
 // hot too close to accent; all orange for hot and danger both too close to accent.
@@ -29,7 +29,7 @@ const SOLARIZED: OwnThemeAsk = {
     accent: "#2aa198",
     hot: "#cb4b16",
     danger: "#dc322f",
-    captain: "#6c71c4",
+    person: "#6c71c4",
   },
 };
 const SOFT_PINK: OwnThemeAsk = {
@@ -52,13 +52,13 @@ const refusal = (ask: OwnThemeAsk) => {
 };
 
 describe("checking a person's own theme", () => {
-  it("saves the old green terminal, filling captain from Dark and naming what it moved", () => {
+  it("saves the old green terminal, filling person from Dark and naming what it moved", () => {
     const checked = checkOwnTheme(TERMINAL);
     if ("refusal" in checked) throw new Error(checked.refusal);
     expect(checked.theme).toEqual({
       id: "own-old-terminal",
       name: "Old terminal",
-      colors: { ...TERMINAL.colors, captain: shippedTokens("dark")["--captain"] },
+      colors: { ...TERMINAL.colors, person: shippedTokens("dark")["--person"] },
     });
     expect(checked.worked.base).toBe("dark");
     expect(checked.worked.moved).toEqual([
@@ -103,7 +103,7 @@ describe("checking a person's own theme", () => {
       accent: "#94e2d5",
       hot: "#fab387",
       danger: "#f38ba8",
-      captain: "#89b4fa",
+      person: "#89b4fa",
     });
   });
 
@@ -125,9 +125,9 @@ const wear = (value: Record<string, unknown>, look: Appearance) =>
   theme.toRequest(value, look, (path) => path)[0] as Appearance;
 const start: Appearance = { theme: "light", washStrength: 20, colorTheme: "one-light" };
 
-// INF-9312's approved plan, part 2: own themes are one list every computer's
+// An approved plan, part 2: own themes are one list every computer's
 // window shows; saving one wears nothing until the theme line picks it at a window.
-describe("the first mate's own color themes", () => {
+describe("the GM's own color themes", () => {
   it("saves a described theme to the list without wearing it, naming what the app moved", () => {
     const list = save({ save: TERMINAL }, NO_OWN_LIST);
     expect(list.themes.map((saved) => saved.name)).toEqual(["Old terminal"]);

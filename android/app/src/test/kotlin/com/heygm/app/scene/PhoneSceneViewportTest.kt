@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * Port the crew scene's painters and replay the desktop traces from generate-phone-scene.ts. The iPhone's own intent
+ * Port the studio scene's painters and replay the desktop traces from generate-phone-scene.ts. The iPhone's own intent
  * (PhoneSceneRosterTests): the approved pan-and-zoom plan keeps the camera's zoom between the scale that fits the whole
  * stage and full size, around the point under the pinch.
  */
@@ -27,7 +27,7 @@ class PhoneSceneViewportTest {
 
     @Test
     fun aMouseWheelNotchZoomsAboutThePointerAndANotchBackReturns() {
-        // The goal for tablets and foldables: the crew scene zooms with a mouse wheel, as the desktop's does.
+        // The goal for tablets and foldables: the studio scene zooms with a mouse wheel, as the desktop's does.
         val full = PhoneSceneViewport(PenSize(1200.0, 560.0), Pt(420.0, 280.0), PenSize(400.0, 500.0), 1)
         val pointer = Pt(300.0, 250.0)
         val (away, point) = PhoneSceneTouches.wheel(1.0, full, full.centered, pointer)

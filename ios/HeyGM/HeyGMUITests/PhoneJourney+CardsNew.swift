@@ -1,7 +1,7 @@
 import XCTest
 
-/// INF-7399, from a report of an iPhone Duo whose "N new" went round its new cards without end, skipping some, with its
-/// count never falling. Data: four new first mate cards on an emptied stack (`new-cards-fixture`), put up three times.
+/// From a report of an iPhone Duo whose "N new" went round its new cards without end, skipping some, with its
+/// count never falling. Data: four new GM cards on an emptied stack (`new-cards-fixture`), put up three times.
 /// Completion: with the computer taking each sighting, three presses show the other three cards in order as the count
 /// falls to none; with the computer refusing every sighting (`refuse-seen`), three presses show each of the other three
 /// once, and then "N new" goes away rather than going round; once the computer takes sightings again and the phone is
@@ -42,7 +42,7 @@ extension PhoneJourney {
         try await waitForSeen(Set(refused), "Back in reach, the phone sent each refused sighting again")
         picture("cards-new-sent-again")
 
-        // The captain's pick on the review: a card passed before its body drew was never read, so once N new has shown
+        // The person's pick on the review: a card passed before its body drew was never read, so once N new has shown
         // every new card it comes back to that one, then goes away.
         let passed = try await newCards(round: 3, slowFirst: true)
         try await pressNew(passed, counts: ["3 new", "2 new", "1 new"], fresh: fresh)
@@ -86,7 +86,7 @@ extension PhoneJourney {
     /// Presses "N new" once for each card after the first, waiting each time for the card it shows to draw at rest,
     /// which the home reads as that card's sighting arriving, and reads the count that card leaves; nil is no count.
     /// Each press waits for the bodies beside the shown card to draw first: a body still loading there when the press
-    /// shows it can stay undrawn for longer than these waits, a fault outside "N new" (INF-7511).
+    /// shows it can stay undrawn for longer than these waits, a fault outside "N new".
     private func pressNew(_ titles: [String], counts: [String?], fresh: XCUIElement) async throws {
         let headings = app.staticTexts.matching(identifier: "card-title")
         let probe = app.descendants(matching: .any).matching(identifier: "card-row-probe").firstMatch

@@ -113,7 +113,7 @@ describe("what a panel keeps for its next page", () => {
   it("draws an age part in the feed's words at the time it is drawn", () => {
     const at = 1_766_000_000_000;
     railProp("desk", true, false).summarize([
-      { line: "merged: Fixed the footer.", lead: "INF-12", tone: "ok" },
+      { line: "merged: Fixed the footer.", lead: "HGM-12", tone: "ok" },
       { since: at },
     ]);
     const summary = panelRail.get("desk").summary ?? [];

@@ -7,13 +7,13 @@ import { leaveWorkHome, type WorkHomeSeams } from "./workHome";
 
 /**
  * A reset leaves the home this computer runs work for (docs/reset.md,
- * "Before it quits"; the approved plan's "Leave" for a first mate this
+ * "Before it quits"; the approved plan's "Leave" for a GM this
  * computer works for): the home hears Leave when it answers, and the work
  * lets it go either way, so the fresh install is joined to nothing.
  */
 
 function joinedWork() {
-  const dataDir = scratchDir("inf-reset-work-");
+  const dataDir = scratchDir("gm-reset-work-");
   const identity = createKeyIdentity("work device");
   new JoinedHome(dataDir, () => {}).join(
     {
@@ -75,7 +75,7 @@ describe("leaving the home this computer works for", () => {
   });
 
   it("dials nothing where this computer works for no home", async () => {
-    const dataDir = scratchDir("inf-reset-work-none-");
+    const dataDir = scratchDir("gm-reset-work-none-");
     const { heard, seams } = home(true);
     expect(await leaveWorkHome({ dataDir, background: null }, seams)).toBe(true);
     expect(heard).toEqual([]);

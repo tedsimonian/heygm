@@ -20,22 +20,22 @@ import {
 } from "./taskBrowser";
 
 /**
- * What a site asks for while the captain holds a task's browser
+ * What a site asks for while the person holds a task's browser
  * (docs/task-browser.md, "A site's asks"), on the built-in engine.
- * INF-4585's plan has a site's permission asks reach the captain as Allow
+ * A plan has a site's permission asks reach the person as Allow
  * once or Not now, and a passkey request on the built-in engine end as not
- * allowed with the captain told ("Tell the site no passkey is available, so
+ * allowed with the person told ("Tell the site no passkey is available, so
  * it offers a password or a code, and tell me").
  *
  * The promised result: Allow once lets the page's notifications through,
  * Not now ends its clipboard read as not allowed, its passkey request ends
  * at once with a line saying so while the page is told no quiet passkey
- * request is offered (INF-5199's plan), and Return control takes the
+ * request is offered (a plan), and Return control takes the
  * permission back. The data is one page this Mac serves on a loopback port; the
  * completion signal is the page's own answers and the view's rows; it needs
  * no Mac (the built-in engine runs on Linux too) and shares nothing but the
- * hermetic launcher's throwaway home. The crewmate is the take journey's
- * script, which waits on the page until the captain takes it.
+ * hermetic launcher's throwaway home. The helper is the take journey's
+ * script, which waits on the page until the person takes it.
  */
 
 const PAGE = `<!doctype html><html><head><title>Video call</title>
@@ -58,12 +58,12 @@ document.getElementById('passkey').addEventListener('click', () => {
 });
 </script></body></html>`;
 
-test("a site's asks reach the captain as Allow once or Not now, and a passkey ends with a line saying so", async () => {
+test("a site's asks reach the person as Allow once or Not now, and a passkey ends with a line saying so", async () => {
   test.setTimeout(180_000);
   const launched = await launchApp({ withMockProvider: true, scenarios: [taskBrowserJourneys] });
   const { page, app } = launched;
   const site = createServer((request, response) => {
-    // The take journey's crewmate waits for words this page never says.
+    // The take journey's helper waits for words this page never says.
     if (request.url === "/ready") {
       response.end("no");
       return;
@@ -83,7 +83,7 @@ test("a site's asks reach the captain as Allow once or Not now, and a passkey en
     }, title);
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });
-    const task = await test.step("the captain takes a task's browser on the page", async () => {
+    const task = await test.step("the person takes a task's browser on the page", async () => {
       await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await promptInput(page).press("Enter");
       await expect
@@ -98,7 +98,7 @@ test("a site's asks reach the captain as Allow once or Not now, and a passkey en
         .locator("[data-browser-chrome]")
         .getByRole("button", { name: m.cardPageTake() })
         .click();
-      await expect(view(page, opened.id)).toHaveAttribute("data-browser-state", "captain", {
+      await expect(view(page, opened.id)).toHaveAttribute("data-browser-state", "person", {
         timeout: 30_000,
       });
       return opened;
@@ -110,7 +110,7 @@ test("a site's asks reach the captain as Allow once or Not now, and a passkey en
       await clickOnPage(app, page, task.id, url, "notify");
       await expect(ask).toHaveAttribute("data-browser-ask", "notifications");
       await expect(ask).toHaveAccessibleName(askWords({ kind: "notifications", site: siteName }));
-      // The page's call waits on the captain.
+      // The page's call waits on the person.
       expect(await pageSays(app, url, "notified")).toBe("Notifications not asked");
       await ask.getByRole("button", { name: ALLOW_ONCE_LABEL }).click();
       await expect.poll(() => pageSays(app, url, "notified")).toBe("Notifications: granted");
@@ -146,7 +146,7 @@ test("a site's asks reach the captain as Allow once or Not now, and a passkey en
         .locator("[data-browser-chrome]")
         .getByRole("button", { name: m.cardPageGive() })
         .click();
-      await expect(shown).not.toHaveAttribute("data-browser-state", "captain");
+      await expect(shown).not.toHaveAttribute("data-browser-state", "person");
       await expect.poll(() => onPage(app, url, "Notification.permission")).toBe("denied");
       await expect(shown.locator("[data-browser-told]")).toHaveCount(0);
     });

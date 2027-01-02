@@ -6,7 +6,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { FIRSTMATE_CARD_META } from "../../src/shared/cards";
+import { GM_CARD_META } from "../../src/shared/cards";
 import {
   refuseNoCardsAreOpen,
   refuseNoOtherCardIsNew,
@@ -78,8 +78,8 @@ function seedDecisions(userDataDir: string): string {
     store.upsert({
       id: "release-checklist",
       title: SHOWN,
-      author: "firstmate",
-      meta: FIRSTMATE_CARD_META,
+      author: "gm",
+      meta: GM_CARD_META,
       body: "<p>The checklist covers the desktop and website releases.</p>",
       actions: [],
       status: "ready",
@@ -90,7 +90,7 @@ function seedDecisions(userDataDir: string): string {
       id: "offline-results",
       taskId: aside.id,
       title: ASIDE,
-      author: "crewmate",
+      author: "helper",
       meta: aside.title,
       body: "<p>The local queue keeps edits until the connection returns.</p>",
       actions: [{ id: "keep", label: "Keep the current behavior", default: true }],
@@ -103,7 +103,7 @@ function seedDecisions(userDataDir: string): string {
       id: "pricing-review",
       taskId: held.id,
       title: HELD,
-      author: "crewmate",
+      author: "helper",
       meta: held.title,
       body: "<p>The annual price now sits beside the monthly price.</p>",
       actions: [{ id: "approve", label: "Approve the pricing page", default: true }],
@@ -122,7 +122,7 @@ function cardPicker(page: Page) {
   return { dialog, field: dialog.getByRole("combobox"), rows: dialog.getByRole("option") };
 }
 
-// INF-7877 part 3: find a put-aside card by its words, focus it with Enter,
+// Find a put-aside card by its words, focus it with Enter,
 // then use Go to a card to find every card, including one the project focus holds back.
 test("search restores a put-aside card and the cards-only picker finds another project's card", async () => {
   const userDataDir = scratchDir("heygm-card-search-");
@@ -192,7 +192,7 @@ test("search restores a put-aside card and the cards-only picker finds another p
   }
 });
 
-// INF-7877 part 3: Enter cannot open a replacement when the selected card ends.
+// Enter cannot open a replacement when the selected card ends.
 test("Enter leaves card search open when the selected card ends", async () => {
   const userDataDir = scratchDir("heygm-card-search-removal-");
   seedDecisions(userDataDir);
@@ -217,7 +217,7 @@ test("Enter leaves card search open when the selected card ends", async () => {
   }
 });
 
-// INF-7877 part 3: Go to a card is discoverable but unavailable with no open cards.
+// Go to a card is discoverable but unavailable with no open cards.
 test("Go to a card says why it cannot run when no cards are open", async () => {
   const { app, page, close } = await launchApp({ withMockProvider: true });
   try {

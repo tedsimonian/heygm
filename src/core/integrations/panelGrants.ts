@@ -8,7 +8,7 @@ import type { IntegrationRow } from "./connectionNames";
 
 /**
  * Each panel grant tied to its exact connection (docs/integrations.md,
- * "Several accounts"; the captain's pick on INF-14551's review, "Tie each
+ * "Several accounts"; the person's pick on a review, "Tie each
  * panel grant to its exact connection, saved ones included"). The first
  * time a manifest entry reaches a connection, by its name, id or
  * reference, through the lookup every caller gets, the entry is tied to

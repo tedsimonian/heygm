@@ -107,7 +107,7 @@ export const JOURNEY_VERSION = 4;
 export const GAME_NAME_MAX = 80;
 export const gameNameSchema = z.string().trim().min(1).max(GAME_NAME_MAX);
 
-/** `game/journey.json`. The first mate's computer alone writes it. */
+/** `game/journey.json`. The GM's computer alone writes it. */
 export const journeySchema = z.strictObject({
   version: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(JOURNEY_VERSION)]),
   name: gameNameSchema,
@@ -139,7 +139,7 @@ export function readJourney(raw: unknown): Journey | null {
 /** A game as a window reads it. */
 export const gameViewSchema = z.object({
   repoId: z.string(),
-  /** Where its files are, on the first mate's computer. */
+  /** Where its files are, on the GM's computer. */
   folder: z.string(),
   journey: journeySchema,
   /** Pages the person changed by hand, which the app no longer writes. */

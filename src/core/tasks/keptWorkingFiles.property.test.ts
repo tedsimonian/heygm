@@ -16,7 +16,7 @@ import { TaskService } from "./taskService";
 import { provisionTaskTemp, TaskTempFiles, TEMP_DIR_NAME } from "./taskTemp";
 
 /**
- * The three keep rules of INF-8658's approved plan (docs/task-retention.md,
+ * The three keep rules of an approved plan (docs/task-retention.md,
  * "Keeping working files longer"), checked over seeded random histories of
  * closes, passing time and changed choices, each step running the real
  * passes over a scratch userData:
@@ -118,7 +118,7 @@ async function runCase(seed: number): Promise<{ closes: number; kept: number; go
   const close = () => {
     const id = `t-${planted.length}`;
     seedTask(tasks, { id, title: id, status: "idle" });
-    const folder = join(paths.crewmatesDir, id);
+    const folder = join(paths.helpersDir, id);
     for (const part of APP_KEPT_PARTS) {
       mkdirSync(join(folder, part), { recursive: true });
       writeFileSync(join(folder, part, "app.txt"), part);
@@ -148,7 +148,7 @@ async function runCase(seed: number): Promise<{ closes: number; kept: number; go
         closeGoes.push(`answer-${id}.txt`);
       }
     }
-    tasks.close(id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close(id, { status: "dropped", reason: "cancelled", actor: "person" });
     const record = tasks.get(id) as { key: string; closedAt: number };
     planted.push({
       id,
@@ -177,7 +177,7 @@ async function runCase(seed: number): Promise<{ closes: number; kept: number; go
     const keptFiles = walk(paths.keptFilesDir);
     maxKept = Math.max(maxKept, keptFiles.length);
     for (const task of planted) {
-      const inFolder = walk(join(paths.crewmatesDir, task.id));
+      const inFolder = walk(join(paths.helpersDir, task.id));
       const present = (name: string) =>
         [...inFolder, ...keptFiles].some((file) => file.split("/").pop() === name);
       // Rule 1.
@@ -193,7 +193,7 @@ async function runCase(seed: number): Promise<{ closes: number; kept: number; go
         expect(present(name), `${task.id} still holds ${name} (seed ${seed})`).toBe(false);
       // Rule 3: the app's parts stay where they are, as they were.
       for (const part of APP_KEPT_PARTS)
-        expect(readFileSync(join(paths.crewmatesDir, task.id, part, "app.txt"), "utf8")).toBe(part);
+        expect(readFileSync(join(paths.helpersDir, task.id, part, "app.txt"), "utf8")).toBe(part);
     }
     for (const file of keptFiles) {
       const top = file.split("/")[1] ?? "";
@@ -229,7 +229,7 @@ describe("the keep rules over random histories", () => {
       gone += result.gone;
     }
     console.info(
-      JSON.stringify({ intent: "INF-8658 keep rules", cases: CASES, closes, kept, gone }),
+      JSON.stringify({ intent: "HGM-8658 keep rules", cases: CASES, closes, kept, gone }),
     );
     // The histories reach every rule: files were kept apart and files went.
     expect(kept).toBeGreaterThan(0);

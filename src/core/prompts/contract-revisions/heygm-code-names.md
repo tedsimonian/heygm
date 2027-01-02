@@ -1,12 +1,12 @@
 # The code names the contract teaches are HeyGM's
 
-FI3-1790, step 8 of the HeyGM rename (FI3-1780's plan): every code name becomes HeyGM's and the old names stay readable, the captain's answer "All of them, with the old names kept as aliases".
-The card contract now teaches HeyGM's hooks: `data-inf-*` marks (`data-inf-recommended`, `data-inf-write-in`, `data-inf-options-only`, `data-inf-new`, `data-inf-no-picture`, `data-inf-demo`, `data-inf-draft`, `data-inf-action`), the `inf-*` classes (`inf-mono`, `inf-muted`, `inf-row`, `inf-grid`, `inf-panel`, `inf-pictures`) and `inf.action` and `inf.stage` in a body's script.
-The Firstmate's tools reach a Claude seat under the server `heygm`, so each is `mcp__heygm__<name>`.
-A crewmate's browser command is `heygm-browser-axi`, and its scratch signing folder is named by `HEYGM_LOCAL_CODESIGN_DIR`.
-A body, a transcript or a shell that still uses Firstmate 3000's names (`data-fm-*`, `fm-*`, `fm.*`, `mcp__firstmate__`, `fm-browser-axi`) works as before, so nothing the Firstmate wrote earlier needs rewriting.
-The fixed context grows by about the count of renamed hooks in characters, a few dozen tokens: each `inf` is one letter longer than the `fm` it replaces.
+Step 8 of the HeyGM rename (a plan): every code name becomes HeyGM's and the old names stay readable, the person's answer "All of them, with the old names kept as aliases".
+The card contract now teaches HeyGM's hooks: `data-gm-*` marks (`data-gm-recommended`, `data-gm-write-in`, `data-gm-options-only`, `data-gm-new`, `data-gm-no-picture`, `data-gm-demo`, `data-gm-draft`, `data-gm-action`), the `gm-*` classes (`gm-mono`, `gm-muted`, `gm-row`, `gm-grid`, `gm-panel`, `gm-pictures`) and `gm.action` and `gm.stage` in a body's script.
+The GM's tools reach a Claude seat under the server `heygm`, so each is `mcp__heygm__<name>`.
+A helper's browser command is `heygm-browser-axi`, and its scratch signing folder is named by `HEYGM_LOCAL_CODESIGN_DIR`.
+A body, a transcript or a shell that still uses GM 3000's names (`data-gm-*`, `gm-*`, `gm.*`, `mcp__gm__`, `gm-browser-axi`) works as before, so nothing the GM wrote earlier needs rewriting.
+The fixed context grows by about the count of renamed hooks in characters, a few dozen tokens: each `gm` is one letter longer than the `gm` it replaces.
 
 The ledger entry that comes with it:
 
-FI3-1790. The card contract teaches data-inf-* hooks, inf-* classes and inf.action/inf.stage; the Claude seat's tools are mcp__heygm__; a crewmate's browser command is heygm-browser-axi. Firstmate 3000's names still work.
+The card contract teaches data-gm-* hooks, gm-* classes and gm.action/gm.stage; the Claude seat's tools are mcp__heygm__; a helper's browser command is heygm-browser-axi. GM 3000's names still work.

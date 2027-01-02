@@ -194,7 +194,7 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
   const taskButton = (id: string, task: PanelBatchTask) => (
     <button
       type="button"
-      className="fm-batches-panel-chip"
+      className="gm-batches-panel-chip"
       data-batches-stop={id}
       title={task.title}
       tabIndex={id === current ? 0 : -1}
@@ -208,18 +208,18 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
 
   if (repos !== null && shown.length === 0)
     return (
-      <div className="fm-batches-details">
+      <div className="gm-batches-details">
         <style>{styles}</style>
-        <p className="fm-batches-details-said">{m.batchesPanelEmpty()}</p>
+        <p className="gm-batches-details-said">{m.batchesPanelEmpty()}</p>
       </div>
     );
 
   return (
-    <div ref={rootRef} className="fm-batches-details" data-batches-details="">
+    <div ref={rootRef} className="gm-batches-details" data-batches-details="">
       <style>{styles}</style>
       {shown.map((repo) => (
-        <section key={repo.repoId} className="fm-batches-details-repo" aria-label={repo.name}>
-          {shown.length > 1 && <h2 className="fm-batches-details-repo-name">{repo.name}</h2>}
+        <section key={repo.repoId} className="gm-batches-details-repo" aria-label={repo.name}>
+          {shown.length > 1 && <h2 className="gm-batches-details-repo-name">{repo.name}</h2>}
           {repo.open && (() => {
             const open = repo.open;
             const hold = holdOf(open, rows);
@@ -230,7 +230,7 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
               hold === "approve" || hold === "card" ? (repairRow?.waitingCardId ?? null) : null;
             return (
             <div
-              className="fm-batches-details-group"
+              className="gm-batches-details-group"
               data-batches-details-open=""
               aria-current={marked === `open:${repo.repoId}` ? "true" : undefined}
             >
@@ -241,7 +241,7 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
               <p>{stateFull(open)}</p>
               {hold && <p data-batches-details-who={hold}>{holdSentence(open, hold)}</p>}
               {open.checks && (
-                <p className="fm-batches-details-mono">
+                <p className="gm-batches-details-mono">
                   {m.batchesPanelChecksFull({
                     passed: String(open.checks.passed),
                     failed: String(open.checks.failed),
@@ -296,7 +296,7 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
                   )}
                 </div>
               )}
-              <ul className="fm-batches-details-tasks" aria-label={m.batchesPanelMembersLabel()}>
+              <ul className="gm-batches-details-tasks" aria-label={m.batchesPanelMembersLabel()}>
                 {open.members.map((member) => (
                   <li key={member.taskId}>
                     {taskButton(`member:${member.taskId}`, member)}
@@ -308,7 +308,7 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
             );
           })()}
           {(repo.starting !== undefined || repo.startFailed) && (
-            <div className="fm-batches-details-group" data-batches-details-start="">
+            <div className="gm-batches-details-group" data-batches-details-start="">
               {repo.starting !== undefined && (
                 <p>{m.batchesPanelStartingLine({ time: clock(repo.starting) })}</p>
               )}
@@ -316,34 +316,34 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
             </div>
           )}
           {repo.paused != null && (
-            <div className="fm-batches-details-group" data-batches-details-paused="">
+            <div className="gm-batches-details-group" data-batches-details-paused="">
               <h3>
-                <StatusDot tone="captain" label={m.batchesPanelPausedHeading()} />{" "}
+                <StatusDot tone="person" label={m.batchesPanelPausedHeading()} />{" "}
                 {m.batchesPanelPausedHeading()}
               </h3>
               <p>{m.batchesPanelPausedLine({ time: clock(repo.paused) })}</p>
             </div>
           )}
           {repo.line.length > 0 && (
-            <div className="fm-batches-details-group" data-batches-details-line="">
+            <div className="gm-batches-details-group" data-batches-details-line="">
               <h3 id={`batches-line-${repo.repoId}`}>
                 {m.batchesPanelWaiting({ count: repo.line.length })}
               </h3>
-              <p className="fm-batches-details-said" data-batches-details-line-practice="">
+              <p className="gm-batches-details-said" data-batches-details-line-practice="">
                 {practiceSummary(repo, false, now).join(" · ")}
               </p>
               {repo.practiceOnTrial && repo.open?.number != null && (
-                <p className="fm-batches-details-said" data-batches-details-trial-practice="">
+                <p className="gm-batches-details-said" data-batches-details-trial-practice="">
                   {m.batchesPanelPracticeTrialNote({ number: String(repo.open.number) })}
                 </p>
               )}
               {!repo.practiceOnTrial && repo.practiceOnHeld && repo.open?.number != null && (
-                <p className="fm-batches-details-said" data-batches-details-held-practice="">
+                <p className="gm-batches-details-said" data-batches-details-held-practice="">
                   {m.batchesPanelPracticeHeldNote({ number: String(repo.open.number) })}
                 </p>
               )}
               <table
-                className="fm-batches-details-changes"
+                className="gm-batches-details-changes"
                 aria-labelledby={`batches-line-${repo.repoId}`}
               >
                 <thead>
@@ -364,15 +364,15 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
                         data-batches-details-change={change.taskId}
                         data-batches-details-state={cells.kind}
                       >
-                        <td className="fm-batches-details-key">
+                        <td className="gm-batches-details-key">
                           {taskButton(`line:${change.taskId}`, change)}
                         </td>
-                        <td className="fm-batches-details-title">{change.title}</td>
-                        <td className="fm-batches-details-state">
+                        <td className="gm-batches-details-title">{change.title}</td>
+                        <td className="gm-batches-details-state">
                           <StateMark tone={cells.tone} words={cells.state} />
                           {keepKeys(cells.state, change)}
                         </td>
-                        <td className="fm-batches-details-joins">{keepKeys(cells.joins, change)}</td>
+                        <td className="gm-batches-details-joins">{keepKeys(cells.joins, change)}</td>
                       </tr>
                     );
                   })}
@@ -381,12 +381,12 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
             </div>
           )}
           {repo.leftOut.length > 0 && (
-            <div className="fm-batches-details-group" data-batches-details-left-out="">
+            <div className="gm-batches-details-group" data-batches-details-left-out="">
               <h3 id={`batches-left-out-${repo.repoId}`}>
                 {m.batchesPanelLeftOutCount({ count: repo.leftOut.length })}
               </h3>
               <table
-                className="fm-batches-details-changes"
+                className="gm-batches-details-changes"
                 aria-labelledby={`batches-left-out-${repo.repoId}`}
               >
                 <thead>
@@ -404,15 +404,15 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
                     const sentence = nextSentence(entry, next);
                     return (
                       <tr key={entry.taskId} data-batches-details-change={entry.taskId}>
-                        <td className="fm-batches-details-key">
+                        <td className="gm-batches-details-key">
                           {taskButton(`left:${entry.taskId}`, entry)}
                         </td>
-                        <td className="fm-batches-details-title">{entry.title}</td>
-                        <td className="fm-batches-details-state fm-batches-details-sentence">
+                        <td className="gm-batches-details-title">{entry.title}</td>
+                        <td className="gm-batches-details-state gm-batches-details-sentence">
                           <StateMark tone={nextTone(next)} words={sentence} />
                           <span data-batches-details-next={entry.taskId}>{sentence}</span>
                         </td>
-                        <td className="fm-batches-details-why fm-batches-details-sentence">
+                        <td className="gm-batches-details-why gm-batches-details-sentence">
                           <span data-batches-details-why={entry.taskId}>{leftOutWhy(entry)}</span>
                         </td>
                       </tr>
@@ -423,9 +423,9 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
             </div>
           )}
           {repo.finished.length > 0 && (
-            <div className="fm-batches-details-group" data-batches-details-last-day="">
+            <div className="gm-batches-details-group" data-batches-details-last-day="">
               <h3>{m.batchesPanelLastDay()}</h3>
-              <table className="fm-batches-details-table">
+              <table className="gm-batches-details-table">
                 <thead>
                   <tr>
                     <th scope="col">{m.batchesPanelColumnBatch()}</th>
@@ -480,7 +480,7 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
  */
 function StateMark({ tone, words }: { tone: StatusDotTone; words: string }) {
   return (
-    <span className="fm-batches-details-dot" aria-hidden="true">
+    <span className="gm-batches-details-dot" aria-hidden="true">
       <StatusDot tone={tone} label={words} nativeTitle={false} />
     </span>
   );
@@ -499,7 +499,7 @@ function keepKeys(words: string, change: PanelBatchRepo["line"][number]): ReactN
   return (
     <>
       {words.slice(0, at)}
-      <span className="fm-batches-details-key-words">{key}</span>
+      <span className="gm-batches-details-key-words">{key}</span>
       {words.slice(at + key.length)}
     </>
   );

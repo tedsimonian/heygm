@@ -5,12 +5,12 @@ They sit below the rows that must stay on screen in the smallest window, as the 
 Each is HeyGM's own font until chosen.
 
 - **App font**: the window's own words, its panels, buttons and Settings (`--font-ui`).
-- **Reading font**: what the crew writes on cards, the bodies of cards and of panels drawn from a template (`--font-text`).
+- **Reading font**: what the studio writes on cards, the bodies of cards and of panels drawn from a template (`--font-text`).
   Until chosen it follows the app font.
 - **Code font**: code, keys and task keys (`--font-mono`).
 
 Each row offers HeyGM's own font, this computer's own font (`system-ui`, or `ui-monospace` for code: San Francisco on a Mac, Segoe UI on Windows, the desktop's own font on Linux), and every font installed on the computer, by its family name.
-A choice changes the window at once, lasts across a restart, and the first mate makes it too when asked (the `font` action in `src/shared/actions.ts`).
+A choice changes the window at once, lasts across a restart, and the GM makes it too when asked (the `font` action in `src/shared/actions.ts`).
 
 ## The choice
 

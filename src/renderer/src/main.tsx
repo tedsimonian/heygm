@@ -26,7 +26,7 @@ import "./design/styles.css";
 const container = document.getElementById("root");
 if (!container) throw new Error("Renderer root element missing");
 
-// The captain's presses are counted before anything else listens, so a
+// The person's presses are counted before anything else listens, so a
 // card pointed at knows whether a press began since (app/presses.ts).
 countPresses();
 // The text cursor blinks only for a while after the last key or press (app/caretBlink.ts).
@@ -46,7 +46,7 @@ startPrivateOnScreen(
 // The app's own UI is the first plugin (docs/ui-plugins.md); it registers
 // before the first render so every registry is populated when read.
 registerBuiltinPlugin(pluginHost);
-// The card overlay's page draws the stack and the first mate's message box
+// The card overlay's page draws the stack and the GM's message box
 // (docs/card-overlay.md): no panel, no music, nothing else of the window's own.
 const overlay = isCardOverlayPage();
 // The call's chip over other apps draws the chip alone (docs/live-voice/chip-over-other-apps.md).
@@ -54,11 +54,11 @@ const chip = isCallChipPage();
 if (!overlay && !chip) startWindow();
 
 function startWindow(): void {
-  // The core's snapshot mounts the captain's own panels and the ones he
+  // The core's snapshot mounts the person's own panels and the ones he
   // added through the same host, each drawn in a frame of its own.
   // The app's own panels that wait on a gate - Knowledge, in an alpha or
   // development build with knowledge to show (docs/knowledge.md) - take a
-  // rail's place after the captain's own panels have theirs.
+  // rail's place after the person's own panels have theirs.
   startPersonalPlugins(pluginHost, undefined, () => startGatedPanels(pluginHost));
   // Every panel's commands join the window's keys and command search
   // (docs/keyboard.md, "A panel's commands"), as the panels come and go.
@@ -71,9 +71,9 @@ function startWindow(): void {
 }
 
 // The persisted theme and layout are read before the first paint, so the
-// window opens the way the captain left it rather than correcting itself a
+// window opens the way the person left it rather than correcting itself a
 // frame later. A failed read has already fallen back to the defaults.
-// The window's language is the one the captain chose, or the computer's own
+// The window's language is the one the person chose, or the computer's own
 // its preload marked on the document, read before anything is worded and
 // followed after (docs/i18n.md, "The language choice"); only that language's
 // words load (docs/i18n.md, "The catalog").

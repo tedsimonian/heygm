@@ -1,14 +1,14 @@
 import {
   ANSWER_MISSING_OPENING,
   TAKEN_BACK_OPENING,
-} from "../../../src/core/orchestrator/captainWakes";
+} from "../../../src/core/orchestrator/personWakes";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import type { Scenario, ScenarioRequest } from "../mockProvider";
 import { providerMessages } from "../providerRequest";
 
 /**
  * Taking back a message (docs/task-capture.md, "Taking back a message"): a
- * scripted first mate whose turn for a marked message is held before it
+ * scripted GM whose turn for a marked message is held before it
  * files that task and an unrelated one with `ask_id` "", one that files a
  * task at once, one whose answer retry for a marked message is held so a
  * new message waits unread on the lane, and one that undoes what the
@@ -29,8 +29,8 @@ const fileTaskCall = (title: string, askId?: string): ScriptedCall => ({
 });
 
 /**
- * The taken-back wake among the messages the request brings since the first
- * mate's last answer. A replacement's words can ride the same turn as a
+ * The taken-back wake among the messages the request brings since the
+ * GM's last answer. A replacement's words can ride the same turn as a
  * message of their own after the wake (docs/task-capture.md, "Taking back a
  * message"), so the newest message alone can miss it.
  */
@@ -49,8 +49,8 @@ function namedTaskId(wake: string): string | undefined {
 
 export const takeBack: Scenario = () => {
   let undoing = false;
-  return ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  return ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (hasToolResults) {
       if (!undoing) return undefined;
       undoing = false;
@@ -86,13 +86,13 @@ export const takeBack: Scenario = () => {
 
 /**
  * Holds the answer retry for a message carrying `TAKE_BACK_ALONE_MARKER`.
- * It answers the first mate's own wake, so it is asked before the stand-in's
+ * It answers the GM's own wake, so it is asked before the stand-in's
  * handling of the retry (`answersFirst`).
  */
 export const takeBackAlone: Scenario = Object.assign(
   () =>
-    ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }: ScenarioRequest) =>
-      isFirstmate &&
+    ({ isGm, wantsStream, latestUserTail, hasToolResults }: ScenarioRequest) =>
+      isGm &&
       wantsStream &&
       !hasToolResults &&
       latestUserTail.includes(ANSWER_MISSING_OPENING) &&

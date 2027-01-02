@@ -30,8 +30,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * INF-14080: in Android run 49750993623 two journeys tapped a field about 0.8 s after the keyboard closed, and the keyboard
- * never came up. A field whose keyboard never came gets it, and a keyboard the person closed stays closed. INF-14149, in
+ * In Android run 49750993623 two journeys tapped a field about 0.8 s after the keyboard closed, and the keyboard
+ * never came up. A field whose keyboard never came gets it, and a keyboard the person closed stays closed. In
  * run 49810393269: the window could report that keyboard up for a moment first, and a fix that trusted it left it down.
  * The keyboard journeys close a keyboard only once no look is to come, since one closed before its look comes back: in
  * Android run 50157376041 the keyboard-pinned journey's Back came 11 ms before the look, and its keyboard came back.

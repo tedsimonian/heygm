@@ -9,7 +9,7 @@ import { type ProcessReading, processesFromPs } from "../placed/processResources
 import { ShellGroups } from "../placed/shellGroups";
 import { ANSWER_WAIT_MS, CaptureWatch, NAMING_LIMIT_MS, ownerIn } from "./captureWatch";
 
-// INF-17679: "a program a crewmate runs cannot open the microphone on the
+// "a program a helper runs cannot open the microphone on the
 // strength of the permission a person gave HeyGM for dictation and calls,
 // or the app names it and stops it at once", and the app's own dictation and
 // calls are left alone. Every case below runs on the real watch.
@@ -28,29 +28,29 @@ const row = (pid: number, parent: number): ProcessReading => ({
 });
 const TABLE = [
   row(APP, 1),
-  row(4201, APP), // a crewmate's shell
+  row(4201, APP), // a helper's shell
   row(4202, 4201), // a recorder under it
   row(4203, 1), // a recorder left behind by its shell
-  row(4204, 4201), // the app's own file, run under a crewmate's shell
-  row(4205, APP), // a crewmate's shell that became the app's own file
+  row(4204, 4201), // the app's own file, run under a helper's shell
+  row(4205, APP), // a helper's shell that became the app's own file
   row(4300, APP), // the app's own helper
   row(4400, APP), // the task browser's Chrome
   row(4401, 4400), // the helper Chrome opens a device in
-  row(4500, 4201), // a crewmate's test browser
+  row(4500, 4201), // a helper's test browser
   row(4501, 4500), // the helper it opens a made-up microphone in
   row(4502, 4500), // the helper it opens a real one in
   row(4503, 4500), // the helper it opens two made-up microphones in
 ];
 
-/** `crew` programs are stopped; `own` programs are the app's, the person's or take in no sound, and go on. */
+/** `studio` programs are stopped; `own` programs are the app's, the person's or take in no sound, and go on. */
 const PROGRAMS = [
-  { name: "recorder", pid: 4202, path: "/opt/example/bin/recorder", side: "crew" },
-  { name: "left behind", pid: 4203, path: "/opt/example/recorder", side: "crew" },
-  { name: "app's file under a shell", pid: 4204, path: HELPER, side: "crew" },
-  { name: "app's file as a shell", pid: 4205, path: HELPER, side: "crew" },
+  { name: "recorder", pid: 4202, path: "/opt/example/bin/recorder", side: "studio" },
+  { name: "left behind", pid: 4203, path: "/opt/example/recorder", side: "studio" },
+  { name: "app's file under a shell", pid: 4204, path: HELPER, side: "studio" },
+  { name: "app's file as a shell", pid: 4205, path: HELPER, side: "studio" },
   { name: "app's helper", pid: 4300, path: HELPER, side: "own" },
   { name: "app itself", pid: APP, path: `${BUNDLE}Contents/MacOS/HeyGM`, side: "own" },
-  { name: "test browser", pid: 4502, path: "/opt/example/Chromium Helper", side: "crew" },
+  { name: "test browser", pid: 4502, path: "/opt/example/Chromium Helper", side: "studio" },
   { name: "made-up microphone", pid: 4501, path: "/opt/example/Chromium Helper", side: "own" },
   { name: "made-up ones", pid: 4503, path: "/opt/example/Chromium Helper", side: "own" },
   { name: "allowed site", pid: 4401, path: "/opt/example/Chrome Helper", side: "own" },
@@ -115,7 +115,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-it("stops every crewmate's program macOS did not refuse, and nothing else, in every case", async () => {
+it("stops every helper's program macOS did not refuse, and nothing else, in every case", async () => {
   let cases = 0;
   for (const program of PROGRAMS)
     for (const service of ["kTCCServiceMicrophone", "kTCCServiceSystemPolicyAppData"])
@@ -124,7 +124,7 @@ it("stops every crewmate's program macOS did not refuse, and nothing else, in ev
           for (const answer of [2, 1, 0, undefined] as const)
             for (const answerMs of answer === undefined ? [0] : [0, 12, 200])
               for (const { naming, table } of READINGS) {
-                // A crewmate's shell is known to the app by what it started, so
+                // A helper's shell is known to the app by what it started, so
                 // the one case that needs its name to tell it from a helper has it.
                 if (program.pid === 4205 && naming !== "found") continue;
                 cases += 1;
@@ -153,7 +153,7 @@ it("stops every crewmate's program macOS did not refuse, and nothing else, in ev
                 if (!opened) {
                   expect(signals, label).toEqual([]);
                   expect(told, label).toEqual([]);
-                } else if (program.side === "crew" && answer !== 0) {
+                } else if (program.side === "studio" && answer !== 0) {
                   expect(signals, label).toEqual(["SIGSTOP", "SIGKILL"]);
                   expect(told, label).toHaveLength(1);
                   expect(told[0]?.taskId, label).toBe(
@@ -179,7 +179,7 @@ it("leaves the app's own helper alone in every order of its lines beside a recor
     return [captureContext(asked), captureAttribution(asked), captureResult(request, 2)];
   };
   const own = lines(4300, HELPER, "210.8");
-  const crew = lines(4202, "/opt/example/bin/recorder", "210.9");
+  const studio = lines(4202, "/opt/example/bin/recorder", "210.9");
   const orders: string[][] = [];
   const merge = (a: string[], b: string[], made: string[]): void => {
     if (!a.length || !b.length) {
@@ -189,7 +189,7 @@ it("leaves the app's own helper alone in every order of its lines beside a recor
     merge(a.slice(1), b, [...made, a[0] ?? ""]);
     merge(a, b.slice(1), [...made, b[0] ?? ""]);
   };
-  merge(own, crew, []);
+  merge(own, studio, []);
   expect(orders).toHaveLength(20);
   for (const order of orders)
     for (const gapMs of [0, 5, 60]) {
@@ -232,7 +232,7 @@ it("names a program started again in a loop once, and stops it each time", async
   expect(told).toHaveBeenCalledTimes(1);
 });
 
-// The disposable virtual Mac of INF-17679: once the app that started a program
+// The disposable virtual Mac of an earlier task: once the app that started a program
 // had ended, macOS named the program itself as responsible, beside the app's file.
 it("stops a program that outlived the background app that started it, and no other app's", async () => {
   const background = `${BUNDLE}Contents/MacOS/HeyGM`;
@@ -260,7 +260,7 @@ it("stops a program that outlived the background app that started it, and no oth
 });
 
 // The process table in macOS's own format, shaped like shellGroups.test.ts's:
-// crewmate shell 59297 ended, and its number now leads another program's group.
+// helper shell 59297 ended, and its number now leads another program's group.
 it("names a program its shell left behind, never one in a group that took the shell's number", () => {
   const shells = new ShellGroups();
   shells.add(59297, "task-a")();

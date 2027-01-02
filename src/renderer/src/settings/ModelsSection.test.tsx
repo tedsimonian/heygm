@@ -147,7 +147,7 @@ describe("ModelsSection - slot taglines", () => {
     );
     expect(hint("low")).toContain("Config, docs, cosmetic chores");
     // An ask for premium waits rather than running lower on its own
-    // (crewSupervisor's reasoning wait), so the empty level says so.
+    // (studioSupervisor's reasoning wait), so the empty level says so.
     expect(hint("premium")).toContain(
       "Empty. Work that asks for an on demand model waits until you add a model here or choose to run it lower.",
     );
@@ -251,7 +251,7 @@ describe("ModelsSection - where a control sits says how far it reaches", () => {
     expect(render(slots)).toContain("hard 1 · normal 1 · 1 not in use");
   });
 
-  it("says all crew work goes to a model set to always use, in the order routing tries them", () => {
+  it("says all studio work goes to a model set to always use, in the order routing tries them", () => {
     const html = render(slots, DECISIONS, {
       dynamicRouting: true,
       pins: [
@@ -313,10 +313,10 @@ describe("ModelsSection - Decisions under Models", () => {
     html.match(new RegExp(`<button[^>]*data-decision-choice="${id}"[\\s\\S]*?</button>`))?.[0] ??
     "";
 
-  // INF-17677, candidate 23: each use says what it does in a few words with what it reads on rest.
+  // Candidate 23: each use says what it does in a few words with what it reads on rest.
   it("draws Decisions under Models, each use in a few words with what it reads on rest", () => {
     const html = render(slots, DECISIONS, ROUTING);
-    expect(html.indexOf('id="fm-subs-models-panel"')).toBeLessThan(
+    expect(html.indexOf('id="gm-subs-models-panel"')).toBeLessThan(
       html.indexOf('data-slot-group="decisions"'),
     );
     expect(html).toContain('data-slot-group="decisions"');
@@ -339,7 +339,7 @@ describe("ModelsSection - Decisions under Models", () => {
     expect(html).not.toContain("decisions auto");
   });
 
-  // The captain's version rule: a controlling computer shows the Uses list
+  // The person's version rule: a controlling computer shows the Uses list
   // only when the home has this version too.
   it("draws the choices without Uses for a home on an older version", () => {
     const { approvalVersion: _approval, uses: _uses, ...older } = DECISIONS;
@@ -442,7 +442,7 @@ describe("inline reasoning capability states", () => {
     );
     expect(html).toContain('value="xhigh" disabled=""');
     expect(html).toContain(`<option value="">${REASONING_WORDS.useLevelDefault}</option>`);
-    expect(html).not.toContain('class="fm-models-hint"');
+    expect(html).not.toContain('class="gm-models-hint"');
     expect(html.match(/<option /g)).toHaveLength(5);
   });
   it("fixed models and unknown capabilities have no invented menu, and lost choices can be cleared", () => {
@@ -468,7 +468,7 @@ describe("inline reasoning capability states", () => {
   });
 });
 
-// INF-27 (FI3-1540): a fact that sits inside a pill reaches the keyboard and
+// A fact that sits inside a pill reaches the keyboard and
 // assistive technology through the control that holds it, not a native title.
 describe("ModelsSection - facts a pill holds", () => {
   const slots: ModelSlotsView = {
@@ -492,7 +492,7 @@ describe("ModelsSection - facts a pill holds", () => {
   const describedBy = (html: string, key: string) => {
     const pill =
       html.match(new RegExp(`data-model-row="${key}"[\\s\\S]*?<\\/span><\\/span>`))?.[0] ?? "";
-    const ids = pill.match(/fm-models-chip-name"[^>]*aria-describedby="([^"]+)"/)?.[1] ?? "";
+    const ids = pill.match(/gm-models-chip-name"[^>]*aria-describedby="([^"]+)"/)?.[1] ?? "";
     return ids
       .split(" ")
       .map((id) =>
@@ -513,7 +513,7 @@ describe("ModelsSection - facts a pill holds", () => {
     expect(pillOf(html)).not.toContain("title=");
   });
 
-  // INF-94: Not in use is where the note's "not in use" is true, so a new
+  // Not in use is where the note's "not in use" is true, so a new
   // model there carries it too, as the "new" mark it explains does.
   it("reads a new model's note on its pill in Not in use", () => {
     const html = render({
@@ -563,7 +563,7 @@ describe("ModelsSection - facts a pill holds", () => {
   });
 });
 
-// INF-910 direction A applies to every shared board chip, without renaming its controls.
+// An earlier task applies to every shared board chip, without renaming its controls.
 describe("ModelsSection - muted provider display", () => {
   it("separates provider words in every level and Not in use, preserving full accessible names", () => {
     const models: ModelSlotsView["models"] = [
@@ -592,7 +592,7 @@ describe("ModelsSection - muted provider display", () => {
     ];
     const html = render({ models, byName: [], usingDefaults: false });
     expect(
-      html.match(/<span>Claude<\/span><span class="fm-models-chip-label">Fable 5.1<\/span>/g),
+      html.match(/<span>Claude<\/span><span class="gm-models-chip-label">Fable 5.1<\/span>/g),
     ).toHaveLength(4);
     expect(html.match(/aria-label="Claude Fable 5.1"/g)).toHaveLength(4);
     for (const [provider, label] of [
@@ -601,7 +601,7 @@ describe("ModelsSection - muted provider display", () => {
       ["OpenRouter", "Anthropic: Claude Fable Latest"],
     ]) {
       expect(html).toContain(
-        `<span>${provider}</span><span class="fm-models-chip-label">${label}</span>`,
+        `<span>${provider}</span><span class="gm-models-chip-label">${label}</span>`,
       );
     }
     expect(html).toContain('aria-label="Remove Claude Fable 5.1 from on demand tasks"');
@@ -623,17 +623,17 @@ describe("ModelsSection - muted provider display", () => {
     };
     const html = render(slots);
     expect(html).toContain("<span>Claude</span>");
-    expect(html).not.toContain('<span class="fm-models-chip-label"></span>');
+    expect(html).not.toContain('<span class="gm-models-chip-label"></span>');
     const pinned = render(slots, DECISIONS, {
       ...ROUTING,
       pins: [{ provider: "claude", id: "claude" }],
     });
     expect(pinned).toContain('aria-label="Claude ✱"');
-    expect(pinned).toContain('<span class="fm-models-chip-label"> ✱</span>');
+    expect(pinned).toContain('<span class="gm-models-chip-label"> ✱</span>');
   });
 });
 
-// INF-10279's recommendation, carried by INF-16365: while a write is out the board says so, not only greys out.
+// An earlier task's recommendation, carried by an earlier task: while a write is out the board says so, not only greys out.
 describe("ModelsSection - a write still out", () => {
   const slots: ModelSlotsView = {
     models: [
@@ -656,7 +656,7 @@ describe("ModelsSection - a write still out", () => {
   });
 });
 
-// INF-16365's review: the Decisions group draws its own save error, but it mounts only with the
+// A review: the Decisions group draws its own save error, but it mounts only with the
 // panel open and both views read, so the error must still show when the group is not there.
 describe("ModelsSection - a decisions error with the group not drawn", () => {
   const slots: ModelSlotsView = {

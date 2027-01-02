@@ -23,29 +23,29 @@ const CANCEL: HostDialogAnswer = { accept: false };
 
 /**
  * A page's own dialogs, raised with `alert`, `confirm` or `prompt`
- * (docs/task-browser.md, "A page's dialog"). While the captain holds the
+ * (docs/task-browser.md, "A page's dialog"). While the person holds the
  * browser in a window that shows them, one waits at a time for the
- * captain's OK or Cancel; every other dialog is Cancel at once and told to
- * the crewmate, and a page leaving is let go. Return control, a stop and
+ * person's OK or Cancel; every other dialog is Cancel at once and told to
+ * the helper, and a page leaving is let go. Return control, a stop and
  * the page's going end a dialog still waiting as Cancel.
  */
 export class PageDialogs {
   constructor(private readonly core: BrowsersCore) {}
 
   /**
-   * Whether the captain's window that last took, drove or answered the
+   * Whether the person's window that last took, drove or answered the
    * task's browser shows a page's dialog. An older window never draws one,
-   * so a dialog still waiting when the captain turns to it is Cancel rather
+   * so a dialog still waiting when the person turns to it is Cancel rather
    * than a page held with nothing to answer it.
    */
-  captainShows(taskId: string, shows: boolean): void {
+  personShows(taskId: string, shows: boolean): void {
     const browser = this.core.browsers.get(taskId);
     if (!browser) return;
     browser.showsDialogs = shows;
     if (!shows) browser.dialog?.answer?.(CANCEL);
   }
 
-  /** One dialog a page raised: held for the captain, or answered at once. */
+  /** One dialog a page raised: held for the person, or answered at once. */
   pageDialog(
     taskId: string,
     browser: Browser,
@@ -53,12 +53,12 @@ export class PageDialogs {
     dialog: HostPageDialog,
   ): Promise<HostDialogAnswer> {
     const live = this.core.browsers.get(taskId) === browser;
-    // Told whatever the answer; notices pause while the captain holds the browser, so the captain's own dialogs are kept for nobody.
+    // Told whatever the answer; notices pause while the person holds the browser, so the person's own dialogs are kept for nobody.
     // A key hidden before the message is cut, so no piece of one is left to read.
     browser.notices.keep(
       "dialogs",
       entry.hidden
-        ? // i18n-exempt: a command answer served to the crewmate, not shown to a person
+        ? // i18n-exempt: a command answer served to the helper, not shown to a person
           `${dialog.kind} (its words are hidden with the page)`
         : `${dialog.kind} ${quoted(clip(signedIn(browser) ? hidePageKeys(dialog.message) : dialog.message))}`,
     );
@@ -68,7 +68,7 @@ export class PageDialogs {
     if (
       !live ||
       !kind ||
-      browser.control !== "captain" ||
+      browser.control !== "person" ||
       browser.showsDialogs !== true ||
       browser.dialog ||
       !browser.pages.includes(entry)
@@ -100,7 +100,7 @@ export class PageDialogs {
   }
 
   /**
-   * The captain's OK or Cancel on the dialog numbered `id`; OK on a prompt
+   * The person's OK or Cancel on the dialog numbered `id`; OK on a prompt
    * gives the page `text`, or the answer it filled in when none came.
    */
   answer(
@@ -119,10 +119,10 @@ export class PageDialogs {
     return { ok: true };
   }
 
-  /** The dialog the page waits on, as the captain's view draws it, in the browser's fact. */
+  /** The dialog the page waits on, as the person's view draws it, in the browser's fact. */
   factOf(browser: Browser): { dialog?: TaskBrowserDialog } {
     const waiting = browser.dialog;
-    if (browser.control !== "captain" || !waiting) return {};
+    if (browser.control !== "person" || !waiting) return {};
     return {
       dialog: {
         id: waiting.id,
@@ -135,9 +135,9 @@ export class PageDialogs {
   }
 
   /**
-   * The browser leaves the captain's hands, or a page of it goes: a dialog
+   * The browser leaves the person's hands, or a page of it goes: a dialog
    * still waiting there is Cancel, and no later one waits for a window
-   * until the captain's next take or input says it shows one.
+   * until the person's next take or input says it shows one.
    */
   end(browser: Browser, entry?: PageEntry): void {
     const waiting = browser.dialog;

@@ -10,12 +10,12 @@ import {
 } from "./antigravityFolder";
 
 /**
- * Formal verification (bounded check, INF-9071 part 2):
+ * Formal verification (bounded check):
  * Rule: "Every agy run the app starts for a folder account carries that account's
  * folder and the file switch."
  *
  * Exhaustively checks every combination of:
- * - all 6 launcher kinds (`crewmate`, `login`, `sign-in-check`, `offer-check`, `logout`, `usage`)
+ * - all 6 launcher kinds (`helper`, `login`, `sign-in-check`, `offer-check`, `logout`, `usage`)
  * - all 3 platforms (`darwin`, `linux`, `win32`)
  * - all 4 hostile pre-existing environment states (unset, file switch forced off,
  *   auto-update set to "1", and real user HOME/USERPROFILE)
@@ -34,7 +34,7 @@ describe("Antigravity folder launch invariant (bounded check)", () => {
     const accountDir = "/vault/accounts/google-antigravity/acct_folder_1";
     const geminiDir = antigravityGeminiDir(accountDir);
     const accountHome = dirname(geminiDir);
-    const crewHome = "/vault/tasks/task-1/sessions/antigravity";
+    const studioHome = "/vault/tasks/task-1/sessions/antigravity";
     let checked = 0;
 
     for (const kind of AGY_LAUNCHER_KINDS) {
@@ -44,12 +44,12 @@ describe("Antigravity folder launch invariant (bounded check)", () => {
           const launch =
             kind === "usage"
               ? buildAgyFolderLaunch({ kind, baseArgs: [], geminiDir, env, platform })
-              : kind === "crewmate"
+              : kind === "helper"
                 ? buildAgyFolderLaunch({
                     kind,
                     baseArgs: ["acp"],
                     geminiDir,
-                    crewHome,
+                    studioHome,
                     env,
                     platform,
                   })
@@ -67,8 +67,8 @@ describe("Antigravity folder launch invariant (bounded check)", () => {
             if (platform === "win32") {
               expect(launch.env.USERPROFILE, `${kind}/${platform}`).toBe(accountHome);
             }
-          } else if (kind === "crewmate") {
-            const expectedHost = crewHome;
+          } else if (kind === "helper") {
+            const expectedHost = studioHome;
             const flagAt = launch.args.indexOf("--gemini-dir");
             expect(flagAt, `${kind}/${platform}`).toBeGreaterThanOrEqual(0);
             expect(launch.args[flagAt + 1], `${kind}/${platform}`).toBe(expectedHost);

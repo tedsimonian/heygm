@@ -2,8 +2,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import { compareToBaseline } from "../scripts/interaction-metrics.ts";
 import { replaySession } from "../scripts/replay/engine.ts";
-import { discoverFixtures, readBaseline } from "../scripts/replay-captain-session.ts";
-import { CrewSteer } from "../src/core/orchestrator/crewSteer.ts";
+import { discoverFixtures, readBaseline } from "../scripts/replay-person-session.ts";
+import { StudioSteer } from "../src/core/orchestrator/studioSteer.ts";
 
 /**
  * The P3 exit check, kept honest past S7c. The Sep 14 failure mode was a
@@ -18,7 +18,7 @@ const FIXTURES = fileURLToPath(new URL("./fixtures/replay/", import.meta.url));
 
 describe("the replay gate catches a lock-refusal regression", () => {
   it("counts the refused steers again and fails the baseline on them", async () => {
-    vi.spyOn(CrewSteer.prototype, "steerCrewmate").mockImplementation(async (taskId) => {
+    vi.spyOn(StudioSteer.prototype, "steerHelper").mockImplementation(async (taskId) => {
       throw new Error(
         `task ${taskId} is being triaged by fleet supervision right now; try again in a moment`,
       );

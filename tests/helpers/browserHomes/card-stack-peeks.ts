@@ -9,11 +9,11 @@ const MOST = 3;
 
 /** Each note's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = Array.from({ length: MOST }, (_, i) => [
-  "inf:cards:thread",
+  "gm:cards:thread",
   [`stacked-${i + 1}`],
 ]);
 
-/** Ordinary ready notes from the first mate, the first on top. */
+/** Ordinary ready notes from the GM, the first on top. */
 export default function seed(userDataDir: string, { count }: Input): void {
   const db = openDatabase(userDataDir);
   try {
@@ -21,8 +21,8 @@ export default function seed(userDataDir: string, { count }: Input): void {
     for (let n = 1; n <= count; n++)
       cards.upsert({
         id: `stacked-${n}`,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 50,
         title: `Stacked card ${n}`,
         body: `<p>Card ${n} of ${count} in the stack.</p>`,

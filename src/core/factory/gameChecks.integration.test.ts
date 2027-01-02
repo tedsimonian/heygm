@@ -80,7 +80,7 @@ function game(checks: GameMap["checks"], rule = "exports.jump = () => 1;") {
       head = commit(files);
       return head;
     },
-    refusal: () => gameCheckRefusal(record as unknown as TaskRecord, head, "crewmate"),
+    refusal: () => gameCheckRefusal(record as unknown as TaskRecord, head, "helper"),
     results: () =>
       Object.fromEntries((record.delivery?.gameCheck?.rows ?? []).map((r) => [r.id, r.result])),
   };
@@ -106,7 +106,7 @@ describe("HeyGM's own check of a game", () => {
     ]);
     const step = await at.checksOf().step(TASK, at.head());
     expect(step).toMatchObject({
-      by: "crewmate",
+      by: "helper",
       missing: expect.stringContaining("the hero stayed on the ground"),
     });
     expect(at.results()).toEqual({ jump: "failed", round: "not-tested" });
@@ -168,13 +168,13 @@ describe("HeyGM's own check of a game", () => {
       { ...rules, run: `node -e "require('fs').writeFileSync('game.js','changed')"` },
     ]);
     expect(await at.checksOf().step(TASK, at.head())).toMatchObject({
-      by: "crewmate",
+      by: "helper",
       missing: expect.stringContaining("files changed while HeyGM checked it"),
     });
     expect(at.record.delivery?.gameCheck).toBeUndefined();
   });
 
-  it("goes on without a crewmate that waited, and wakes it once with the result", async () => {
+  it("goes on without a helper that waited, and wakes it once with the result", async () => {
     const at = game([{ ...rules, run: `node -e "setTimeout(()=>{},400)"` }, play]);
     const checks = at.checksOf(10);
     expect(await checks.step(TASK, at.head())).toMatchObject({ by: "checks" });
@@ -489,7 +489,7 @@ describe("a game with no map", () => {
     const at = plainGame(PAGE);
     const checks = at.checksOf(30_000, watches(saw()), IS_GAME);
     expect(await checks.step(TASK, at.head())).toMatchObject({
-      by: "crewmate",
+      by: "helper",
       missing: expect.stringContaining("game-map skill"),
     });
     expect(await checks.step(TASK, at.head())).toEqual({});

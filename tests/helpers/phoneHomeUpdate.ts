@@ -1,8 +1,8 @@
 import { type HomeUpdate, homeUpdateSchema } from "@shared/homeUpdate";
 
 /**
- * INF-4012's direction 1 on the test home: the home's own update as `home-update` sets it, standing in for an updater
- * with a newer version out; null answers from the core's own updater. Install moves it to saving the crew's work and
+ * An earlier task on the test home: the home's own update as `home-update` sets it, standing in for an updater
+ * with a newer version out; null answers from the core's own updater. Install moves it to saving the studio's work and
  * Update later back to offered; nothing is ever installed. A check reaches the release source and answers with a newer
  * checkedAt, as the core's updater does; a control body marked `checkFails` stands in for an unreachable source, whose
  * answer keeps the checkedAt the phone already read.
@@ -12,15 +12,15 @@ export function phoneHomeUpdateStandIn() {
   let checkFails = false;
   const asks: string[] = [];
   return {
-    /** The stand-in's answer to an `inf:home-update:*` request, or undefined when the core's own updater answers. */
+    /** The stand-in's answer to an `gm:home-update:*` request, or undefined when the core's own updater answers. */
     answer(channel: string): HomeUpdate | undefined {
-      if (!update || !channel.startsWith("inf:home-update:")) return undefined;
+      if (!update || !channel.startsWith("gm:home-update:")) return undefined;
       asks.push(channel);
-      if (channel === "inf:home-update:install" && update.step === "offered")
+      if (channel === "gm:home-update:install" && update.step === "offered")
         update = { ...update, step: "saving", waitingFor: update.stops.tasks };
-      if (channel === "inf:home-update:later" && update.step === "saving")
+      if (channel === "gm:home-update:later" && update.step === "saving")
         update = { ...update, step: "offered", waitingFor: [] };
-      if (channel === "inf:home-update:check" && !checkFails)
+      if (channel === "gm:home-update:check" && !checkFails)
         update = { ...update, checkedAt: Date.now() };
       return update;
     },

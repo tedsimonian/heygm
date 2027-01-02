@@ -277,7 +277,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | tag (a project's name for a kind of task) | 태그 | The app's own word and the usual Korean software loanword, never 라벨; no plural form. "Tag a task" is 작업에 태그를 붙이다, taking one off is 태그를 떼다, "By tag" is 태그별. |
 | task | 작업 | |
 | task board | 작업 보드 | 보드 alone for the board itself. |
-| task key (a project's task numbering, "INF") | 작업 키 | The project's own key is 프로젝트의 키 |
+| task key (a project's task numbering, "HGM") | 작업 키 | The project's own key is 프로젝트의 키 |
 | tenant (a Microsoft Entra tenant) | 테넌트 | Microsoft's own Korean word; in the administrator guide's section on the helpers' browser. |
 | test call (when a live voice model is picked) | 테스트 통화 | One short call that sends fixed words, not the person's voice. |
 | Text size; Text Size, Control Center (iOS's own names) | 텍스트 크기; 텍스트 크기, 제어 센터 | iOS's own Korean names for the control. |

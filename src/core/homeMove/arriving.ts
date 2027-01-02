@@ -81,7 +81,7 @@ import {
 } from "./packs";
 import {
   ARRIVING_FILES,
-  firstMateLivesIn,
+  gmLivesIn,
   HOME_ARRIVING_DIR,
   hashFile,
   landingOf,
@@ -142,7 +142,7 @@ type Arriving = {
   clones: string[];
   /** The last git that copied a project here, which may outlive an app that stopped meanwhile. */
   copying?: CopyingGit;
-  /** Set before the first mate is started here: from then on it may run on the placed record. */
+  /** Set before the GM is started here: from then on it may run on the placed record. */
   starting?: boolean;
   addresses?: string[];
   addingAddress?: true;
@@ -161,24 +161,24 @@ type Arriving = {
 
 export type IncomingHomeMoveOptions = {
   remoteAccessSignal?: () => AbortSignal;
-  /** The data folder the first mate's record lands in: the app's own, beside the work folder. */
+  /** The data folder the GM's record lands in: the app's own, beside the work folder. */
   homeData: string;
   /**
-   * Where each move's files wait until the first mate starts here, and its
+   * Where each move's files wait until the GM starts here, and its
    * arrival is kept after: `HOME_ARRIVING_DIR` in the work folder, which
    * stays this computer's own, so nothing is written outside the app's folders.
    */
   arrivingDir: string;
   /** This user's home folder, where a project kept under the old one's lands at the same place. */
   homeDir: string;
-  /** Claude's own folder here, where the first mate's Claude conversations land; none without one. */
+  /** Claude's own folder here, where the GM's Claude conversations land; none without one. */
   claudeDir: string | null;
   appVersion: string | null;
-  /** Where a first mate here answers its devices. */
+  /** Where a GM here answers its devices. */
   addresses: () => string[];
-  /** Whether this computer can start a first mate in the background. */
+  /** Whether this computer can start a GM in the background. */
   background: boolean;
-  /** Whether a first mate started here could update itself; undefined says nothing. */
+  /** Whether a GM started here could update itself; undefined says nothing. */
   selfUpdate?: () => Promise<boolean | undefined>;
   /**
    * Listens at `addresses` for the old home's reach check
@@ -186,16 +186,16 @@ export type IncomingHomeMoveOptions = {
    */
   reach: { answer: (signal?: AbortSignal) => Promise<HomeReachAnswer>; close: () => void };
   /**
-   * This computer's side of your devices' check of another computer a first
-   * mate moves to (`inf:home:dial`, `answerDial`); absent where it cannot dial.
+   * This computer's side of your devices' check of another computer a
+   * GM moves to (`gm:home:dial`, `answerDial`); absent where it cannot dial.
    */
   dial?: (ask: HomeDialAsk, signal?: AbortSignal) => Promise<HomeDialAnswer>;
   /** Reads a disk's free space; `statfsFree` unless a test stands in a disk of known room. */
   free?: FreeBytes;
-  /** Starts the first mate here in the background; answers whether it started. */
+  /** Starts the GM here in the background; answers whether it started. */
   startHome: () => Promise<boolean>;
   /**
-   * Start at login for a first mate here, read and set as its own computer's
+   * Start at login for a GM here, read and set as its own computer's
    * Settings does; absent where nothing here can start one at login.
    */
   homeAtLogin?: HomeAtLogin;
@@ -205,13 +205,13 @@ export type IncomingHomeMoveOptions = {
    */
   env?: () => NodeJS.ProcessEnv;
   /**
-   * This computer's own lock for the first mate's Secrets, the custody a
+   * This computer's own lock for the GM's Secrets, the custody a
    * copy's lock lives in (docs/devices.md, "Secrets in a move"); absent, no
    * Secrets cross to it.
    */
   lock?: SecretCustody;
   /**
-   * The work service this arrive runs in, whose work the first mate takes
+   * The work service this arrive runs in, whose work the GM takes
    * over (docs/devices.md, "The work already there"); absent, the record is
    * placed beside it and the service runs on.
    */
@@ -224,14 +224,14 @@ export type HomeAtLogin = { get: () => boolean; set: (on: boolean) => Promise<vo
 /** What the arrive asks of the work service whose work it hands over. */
 export type HandOverHost = {
   workDir: string;
-  /** The service's device id, as the first mate's record lists it; null when it has none. */
+  /** The service's device id, as the GM's record lists it; null when it has none. */
   deviceId: () => string | null;
   /** Stops each conversation and sign-in it holds where nothing is lost; none loads again until `resume`. */
   stop: () => Promise<void>;
   /** The arrive was undone: it takes its own work up again. */
   resume: () => void;
   /**
-   * The first mate started on what it handed over, and the move's old home
+   * The GM started on what it handed over, and the move's old home
    * heard it, or it was a takeover: it lets go of the rest and ends.
    */
   finished: () => void;
@@ -250,22 +250,22 @@ function keepsSecrets(homeData: string): boolean {
   }
 }
 
-/** As `inf:home:arrive` answers: an arrival is only kept once its first mate started. */
+/** As `gm:home:arrive` answers: an arrival is only kept once its GM started. */
 type Arrived = { addresses: string[]; started: true };
 
 /**
- * A computer that runs work taking the first mate in (docs/devices.md,
- * "Moving the first mate"): it says what it has before a move, keeps each
+ * A computer that runs work taking the GM in (docs/devices.md,
+ * "Moving the GM"): it says what it has before a move, keeps each
  * piece of the record the old home sends in a folder of the move's own, and
  * at the commit checks every file, puts the record in place as its own data
  * folder's with the next home number, clones each project from its bundle,
- * and starts the first mate in the background. An order asked again after
+ * and starts the GM in the background. An order asked again after
  * it was answered answers the same.
  */
 export class IncomingHomeMove {
   /** Each arrive running now, by move: asked again, it answers the same one. */
   private readonly arriving = new Map<string, Promise<Arrived>>();
-  /** Where each running arrive stands, by move, as `inf:home:arrive-steps` answers it. */
+  /** Where each running arrive stands, by move, as `gm:home:arrive-steps` answers it. */
   private readonly steps = new Map<string, HomeArriveStep>();
   /** Each move's abandon while it runs, so a re-ask or an arrive never settles it twice. */
   private readonly abandoning = new Map<string, Promise<{ dropped: boolean }>>();
@@ -333,8 +333,8 @@ export class IncomingHomeMove {
   }
 
   /**
-   * Which local servers' programs are not here (`inf:home:programs`), each
-   * found as the first mate here would start it: from the home folder, on
+   * Which local servers' programs are not here (`gm:home:programs`), each
+   * found as the GM here would start it: from the home folder, on
    * the search path its command sets or this computer's own.
    */
   private programs(programs: readonly HomeProgramAsk[]): { missing: number[] } {
@@ -353,10 +353,10 @@ export class IncomingHomeMove {
   }
 
   /**
-   * The lock the first mate's Secrets cross sealed to (docs/devices.md,
+   * The lock the GM's Secrets cross sealed to (docs/devices.md,
    * "Secrets in a move"): this computer's own, or one made now when it keeps
    * none, whose public half alone leaves. The person here is not asked: the
-   * captain confirms on the computer the Secrets leave. A lock made for a
+   * person confirms on the computer the Secrets leave. A lock made for a
    * move is noted in its folder, so the move's abandon removes it. A
    * `hybrid` ask answers the lock's ML-KEM half too, kept in its own item
    * (docs/devices.md, "The post-quantum half").
@@ -414,14 +414,14 @@ export class IncomingHomeMove {
     });
   }
 
-  /** Whether a first mate answers at this computer's local door now. */
-  firstMateRunning(): Promise<boolean> {
-    return firstMateAnswers(join(this.options.homeData, LOCAL_DOOR_FOLDER));
+  /** Whether a GM answers at this computer's local door now. */
+  gmRunning(): Promise<boolean> {
+    return gmAnswers(join(this.options.homeData, LOCAL_DOOR_FOLDER));
   }
 
   /**
    * A takeover cut short by a restart, taken up again at start: one that
-   * arrived, or whose first mate started or starts again here, answers its
+   * arrived, or whose GM started or starts again here, answers its
    * addresses and the home number it took; any other is undone, its set-aside folders put back and its
    * files dropped, and answers null.
    */
@@ -459,9 +459,9 @@ export class IncomingHomeMove {
   /**
    * Drops what arrived of a move that did not finish, undoing an arrive cut
    * short first. Refused while its arrive runs, and once it arrived: the
-   * first mate is then in place here, and the old home must not start again.
-   * An arrive cut short while the first mate started is settled first: a
-   * first mate running here keeps the move.
+   * GM is then in place here, and the old home must not start again.
+   * An arrive cut short while the GM started is settled first: a
+   * GM running here keeps the move.
    */
   private abandon(
     move: string,
@@ -472,7 +472,7 @@ export class IncomingHomeMove {
     if (running) return running;
     const abandoned = this.abandonOnce(move, signal)
       .then((answer) => {
-        // The captain cancelled: what earlier unfinished moves left goes too.
+        // The person cancelled: what earlier unfinished moves left goes too.
         if (!signal?.aborted && answer.dropped && cancelled) void this.dropUnfinished(move);
         return answer;
       })
@@ -495,9 +495,9 @@ export class IncomingHomeMove {
   }
 
   /**
-   * An arrive cut short, by a restart, after it began to start the first
-   * mate: a first mate already answering here is left as it is, and one not
-   * answering is started again. A first mate running here is the move
+   * An arrive cut short, by a restart, after it began to start the
+   * GM: a GM already answering here is left as it is, and one not
+   * answering is started again. A GM running here is the move
    * arrived; one that cannot start is left for the undo. Answers the
    * arrival, or null. `fromMove` says an old home asks after it, as for
    * `arrived`.
@@ -514,7 +514,7 @@ export class IncomingHomeMove {
     const state = JSON.parse(readFileSync(arrivingFile, "utf8")) as Arriving;
     if (!state.starting || !state.addresses?.length) return null;
     this.steps.set(move, { phase: "starting" });
-    let started = await firstMateAnswers(join(this.options.homeData, LOCAL_DOOR_FOLDER));
+    let started = await gmAnswers(join(this.options.homeData, LOCAL_DOOR_FOLDER));
     try {
       if (!started) {
         // The stop may have come between the note and the setting itself.
@@ -524,7 +524,7 @@ export class IncomingHomeMove {
         started = await this.options.startHome();
       }
     } catch (caught) {
-      this.options.log(`could not start the first mate here: ${String(caught)}`);
+      this.options.log(`could not start the GM here: ${String(caught)}`);
     }
     if (!started) return null;
     return this.arrived(
@@ -536,7 +536,7 @@ export class IncomingHomeMove {
   }
 
   /**
-   * Sets Start at login for the first mate here. One the system refuses is
+   * Sets Start at login for the GM here. One the system refuses is
    * logged and never undoes the move; Activity then says what it really is.
    */
   private async setAtLogin(on: boolean): Promise<void> {
@@ -550,7 +550,7 @@ export class IncomingHomeMove {
     }
   }
 
-  /** Leaves the new first mate what its first Activity line says of the move. */
+  /** Leaves the new GM what its first Activity line says of the move. */
   private tellMoved(from: string): void {
     const atLogin = this.options.homeAtLogin;
     if (atLogin) keepMovedToTell(this.options.homeData, { from, atLogin: atLogin.get() });
@@ -589,7 +589,7 @@ export class IncomingHomeMove {
   }
 
   /**
-   * The work service this arrive runs in hands its work to the first mate
+   * The work service this arrive runs in hands its work to the GM
    * (docs/devices.md, "The work already there"): its conversations stop
    * first, then its sign-ins, tasks and working copies move over, each step
    * noted in its step log (`HAND_OVER_STEPS_FILE`) before it is taken.
@@ -622,12 +622,12 @@ export class IncomingHomeMove {
     const copies = handed.tasks.map((task) => task.copy);
     this.options.log(
       // i18n-exempt: a line of the work log, never shown
-      `handed this computer's work to the first mate: ${Object.keys(handed.accounts).length} account(s), ${handed.forges.moved.length} host sign-in(s), ${handed.web.profiles.length} browser profile(s), ${handed.tasks.length} task(s), ${copies.filter((how) => how === "linked").length} working copies re-linked, ${copies.filter((how) => how === "unpacked").length} unpacked anew, ${copies.filter((how) => how === "clone").length} left on their clone`,
+      `handed this computer's work to the GM: ${Object.keys(handed.accounts).length} account(s), ${handed.forges.moved.length} host sign-in(s), ${handed.web.profiles.length} browser profile(s), ${handed.tasks.length} task(s), ${copies.filter((how) => how === "linked").length} working copies re-linked, ${copies.filter((how) => how === "unpacked").length} unpacked anew, ${copies.filter((how) => how === "clone").length} left on their clone`,
     );
   }
 
   /**
-   * The hand-over's last step once the first mate started and, for a move,
+   * The hand-over's last step once the GM started and, for a move,
    * its old home heard it (`finishHandOver`), taken again by
    * `finishHandOvers` after a restart cut it short.
    */
@@ -648,7 +648,7 @@ export class IncomingHomeMove {
 
   /**
    * At the service's start, before it loads any work of its own: a
-   * hand-over a restart cut short is taken back, unless the first mate may
+   * hand-over a restart cut short is taken back, unless the GM may
    * already run on it (`starting`), which holds the service's own work until
    * the move settles (`settleStarting`, then `arrived` or `undo`). A move
    * that arrived holds it until its old home heard (`oldHomeHeard`). Answers
@@ -748,9 +748,9 @@ export class IncomingHomeMove {
   }
 
   /**
-   * The old home heard where the first mate runs now (docs/devices.md, "The
+   * The old home heard where the GM runs now (docs/devices.md, "The
    * work already there"): this service heard a home number at or above
-   * `homeNumber`, which only the move's `inf:home:moved` or a later start
+   * `homeNumber`, which only the move's `gm:home:moved` or a later start
    * tells it, or, with none, the old home dropped it. Each arrival waiting
    * for that takes the hand-over's last step, and the service then ends.
    * Answers whether one did.
@@ -781,7 +781,7 @@ export class IncomingHomeMove {
    * stopped, with no order of theirs being answered, and no takeover laying
    * out its files there (`filesOf`). A move that reached
    * the stop is left for its own old home, since only this computer's answer
-   * to it decides whether the first mate starts again there.
+   * to it decides whether the GM starts again there.
    */
   private unfinished(except: string): string[] {
     let names: string[];
@@ -819,7 +819,7 @@ export class IncomingHomeMove {
 
   /**
    * Removes every folder an earlier unfinished move left, once `move`
-   * arrived or the captain cancelled it. A lock made for such a move stays:
+   * arrived or the person cancelled it. A lock made for such a move stays:
    * it is this computer's lock now, which a later move or the copy kept here
    * may have sealed Secrets to.
    * The files go off the event loop's thread, since a folder may hold a
@@ -847,7 +847,7 @@ export class IncomingHomeMove {
   }
 
   /**
-   * Which of these files this move lacks (`inf:home:holds`): one it kept
+   * Which of these files this move lacks (`gm:home:holds`): one it kept
    * whole already is not lacking, nor one an earlier unfinished move left
    * with the same path, size and SHA-256, which is renamed into this move's
    * files. Any other copy an earlier move left of that path is removed, so
@@ -1008,7 +1008,7 @@ export class IncomingHomeMove {
   }
 
   /**
-   * Bytes of the record crossing (`inf:home:pack`): whole small files, each
+   * Bytes of the record crossing (`gm:home:pack`): whole small files, each
    * checked against its size and SHA-256 before any of them is written, or
    * one piece of a larger file, checked whole once its last piece is in.
    * Each file kept whole is noted with the hash it was checked against.
@@ -1083,8 +1083,8 @@ export class IncomingHomeMove {
       freeBytes: freeAt(homeData, free),
       ...(oneDisk(arrivingDir, homeData) ? {} : { holdingFreeBytes: freeAt(arrivingDir, free) }),
       addresses: this.options.addresses().slice(0, 9),
-      ownRecord: firstMateLivesIn(homeData),
-      firstMateRunning: await this.firstMateRunning(),
+      ownRecord: gmLivesIn(homeData),
+      gmRunning: await this.gmRunning(),
       background: this.options.background,
       ...(selfUpdate === undefined ? {} : { selfUpdate }),
       secrets: { lock: this.options.lock !== undefined, own: keepsSecrets(homeData) },
@@ -1129,7 +1129,7 @@ export class IncomingHomeMove {
   }): Promise<Arrived> {
     const running = this.arriving.get(order.move);
     if (running) return running;
-    // The first mate started here listens at the same addresses.
+    // The GM started here listens at the same addresses.
     this.options.reach.close();
     // An arrive asked while its abandon runs waits for it, and then answers from what it left.
     const abandoning = this.abandoning.get(order.move);
@@ -1144,7 +1144,7 @@ export class IncomingHomeMove {
   }
 
   /**
-   * Puts the record in place and starts the first mate, or leaves this
+   * Puts the record in place and starts the GM, or leaves this
    * computer as it was: anything that fails after its own record went aside
    * is undone before the refusal answers, and an arrive cut short by a
    * restart is undone when the old home asks again.
@@ -1221,7 +1221,7 @@ export class IncomingHomeMove {
     signal?.throwIfAborted();
     keep();
     try {
-      // What this data folder held of a first mate of its own, the window's
+      // What this data folder held of a GM of its own, the window's
       // own grant to another home and its local-only repository go aside:
       // nothing here is deleted.
       setAsideRecord(
@@ -1272,8 +1272,8 @@ export class IncomingHomeMove {
       if (checked && !ownAddresses.includes(checked.at)) {
         state.addingAddress = true;
         keep();
-        // Install the route before the new first mate reads its pairing records. The old home
-        // checked it with our joined key before handing over its first mate key.
+        // Install the route before the new GM reads its pairing records. The old home
+        // checked it with our joined key before handing over its GM key.
         const added = new PairingAdded(
           devices,
           (file, value) => writePrivate(join(devices, file), `${JSON.stringify(value, null, 2)}\n`),
@@ -1291,7 +1291,7 @@ export class IncomingHomeMove {
           ...(manifest.startAtLogin === undefined ? {} : { asked: manifest.startAtLogin }),
         };
       keep();
-      // Before the start: a first mate that runs already has its Start at login, and reads the
+      // Before the start: a GM that runs already has its Start at login, and reads the
       // note its first Activity line comes from.
       if (state.login?.asked !== undefined) await this.setAtLogin(state.login.asked);
       if (state.login) this.tellMoved(manifest.name);
@@ -1300,7 +1300,7 @@ export class IncomingHomeMove {
       await this.undo(order.move);
       throw caught;
     }
-    this.options.log(`the first mate moved here from ${manifest.name}`);
+    this.options.log(`the GM moved here from ${manifest.name}`);
     return this.arrived(
       order.move,
       { addresses, started: true },
@@ -1311,29 +1311,29 @@ export class IncomingHomeMove {
 
   /**
    * An arrive asked again once it arrived, such as by an old home that slept
-   * through the answer while this computer restarted: a first mate not
+   * through the answer while this computer restarted: a GM not
    * answering here is started again, since an arrival is only answered while
-   * its first mate runs.
+   * its GM runs.
    */
   private async arrivedAgain(
     move: string,
     arrived: Arrived,
     signal?: AbortSignal,
   ): Promise<Arrived> {
-    if (await this.firstMateRunning()) return arrived;
+    if (await this.gmRunning()) return arrived;
     signal?.throwIfAborted();
     await this.startHere(move);
     return arrived;
   }
 
-  /** Starts the first mate here, or refuses the arrive; a start that throws is logged. */
+  /** Starts the GM here, or refuses the arrive; a start that throws is logged. */
   private async startHere(move: string): Promise<void> {
     this.steps.set(move, { phase: "starting" });
     let started = false;
     try {
       started = await this.options.startHome();
     } catch (caught) {
-      this.options.log(`could not start the first mate here: ${String(caught)}`);
+      this.options.log(`could not start the GM here: ${String(caught)}`);
     }
     if (!started) throw new Error("This computer could not start the GM.");
   }
@@ -1464,8 +1464,8 @@ function numberUnheard(file: string): number {
   return typeof read?.homeNumber === "number" ? read.homeNumber : Number.POSITIVE_INFINITY;
 }
 
-/** Whether a first mate answers at this data folder's local door now. */
-async function firstMateAnswers(doorDir: string): Promise<boolean> {
+/** Whether a GM answers at this data folder's local door now. */
+async function gmAnswers(doorDir: string): Promise<boolean> {
   const door = readLocalDoor(doorDir);
   if (!door) return false;
   const [host, port] = door.address.split(":");

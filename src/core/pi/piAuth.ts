@@ -91,7 +91,7 @@ export class PiAuthService {
   }
 
   /**
-   * What the crew reads of an account-less session here: whether it serves
+   * What the studio reads of an account-less session here: whether it serves
    * any model, and which, so a model a task's user named that it serves is
    * the one it opens on.
    */

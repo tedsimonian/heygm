@@ -5,7 +5,7 @@ import { selectEntries } from "./select";
 import { catalogFor, ENTRIES, entry, RELEASES, release } from "./testCatalog";
 
 /**
- * The Briefing the captain chose on FI3-608 and extended on FI3-745, as an
+ * The Briefing the person chose on an earlier task and extended on an earlier task, as an
  * ordinary card body: the version range, one line on what it covers,
  * numbered highlights with their area and hero picture (the first across
  * the card, the next two side by side), then every change behind one
@@ -61,7 +61,7 @@ describe("the Briefing of an upgrade", () => {
 
   it("is titled with the version it covers and opens on the range, the current version lit", () => {
     expect(title).toBe("What’s new in 0.1.27");
-    expect(body.startsWith('<p class="inf-mono inf-muted"')).toBe(true);
+    expect(body.startsWith('<p class="gm-mono gm-muted"')).toBe(true);
     const range = all(body, "p")[0];
     expect(range).toBe("0.1.25 → 0.1.27");
     expect(body).toContain('<span style="color:var(--accent)">0.1.27</span>');
@@ -77,7 +77,7 @@ describe("the Briefing of an upgrade", () => {
     const section = highlightsOf(body);
     expect(all(section, "h6")).toEqual(["01 / Added · Cards", "02 / Fixed · Tasks"]);
     expect(all(section, "h3")).toEqual(["Change change-d", "Change change-c"]);
-    const [lead, grid] = section.split('<div class="inf-grid"');
+    const [lead, grid] = section.split('<div class="gm-grid"');
     expect(all(lead ?? "", "h3")).toEqual(["Change change-d"]);
     expect(all(grid ?? "", "h3")).toEqual(["Change change-c"]);
   });
@@ -223,11 +223,11 @@ describe("hero pictures", () => {
     ["change-c", pair("c", "The c view")],
   ]);
   const section = highlightsOf(note("0.1.25", "0.1.27", {}, pictures).body);
-  const [lead = "", side = ""] = section.split('<div class="inf-grid"');
+  const [lead = "", side = ""] = section.split('<div class="gm-grid"');
   const images = (html: string) => [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
 
   it("rides the note as both themes' pictures, each marked with its theme, sized from its header", () => {
-    expect(images(lead).map((tag) => /data-inf-theme="(\w+)"/.exec(tag)?.[1])).toEqual([
+    expect(images(lead).map((tag) => /data-gm-theme="(\w+)"/.exec(tag)?.[1])).toEqual([
       "dark",
       "light",
     ]);
@@ -287,7 +287,7 @@ describe("escaping", () => {
   });
 });
 
-/** The star ask the captain chose on INF-6429: a panel after the highlights linking to the project's page. */
+/** The star ask the person chose on an earlier task: a panel after the highlights linking to the project's page. */
 describe("the star ask", () => {
   const withAsk = (from: string, to: string, starAsk: boolean) =>
     renderNote({
@@ -308,7 +308,7 @@ describe("the star ask", () => {
   it("sits between the highlights and the full list, its button a link to the project's page", () => {
     const body = withAsk("0.1.25", "0.1.27", true);
     const panel =
-      /<div class="inf-panel" data-star-ask=""[^>]*>.*?<\/a><\/div>/.exec(body)?.[0] ?? "";
+      /<div class="gm-panel" data-star-ask=""[^>]*>.*?<\/a><\/div>/.exec(body)?.[0] ?? "";
     expect(text(panel)).toBe(
       "Open sourceHeyGM is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
     );

@@ -83,7 +83,7 @@ sqlite3 "$TCC_DB" "INSERT OR REPLACE INTO access (service, client, client_type, 
 test "$(sqlite3 "$TCC_DB" "SELECT auth_value FROM access WHERE service = 'kTCCServiceMicrophone' AND client = '$AGENT'")" = 2
 killall -u "$(whoami)" tccd || true
 
-# What every project's Mac jobs find in a virtual place (INF-603): one image
+# What every project's Mac jobs find in a virtual place: one image
 # serves them all (docs/testing.md, "One image for every project"). These are
 # the tools their workflows name: a project's simulator suite checks node,
 # python3, perl, gh, git, xcodebuild and swift; the phone check and the suite
@@ -91,10 +91,10 @@ killall -u "$(whoami)" tccd || true
 for tool in git gh python3 perl swift xcodebuild xcrun; do
   command -v "$tool"
 done
-# The phone check's pin (scripts/phone-pin.json, INF-1645): the base's
+# The phone check's pin (scripts/phone-pin.json): the base's
 # Xcode and every iOS simulator build the pin names for its devices, the only
 # ones the check accepts. Xcode's own simulator cannot host the check's
-# devices, so Apple's download adds each pinned build beside it. INF-4241
+# devices, so Apple's download adds each pinned build beside it. An earlier task
 # piece 8: iOS 27.0 runs the iPhone and iPad and iOS 27.1 only the iPhone
 # Duo, so the image holds both.
 : "${PIN_XCODE:?}" "${PIN_IOS_BUILDS:?}"
@@ -108,7 +108,7 @@ done
 # only its own Xcode's simulators, which are not a substitute for that job's fixture.
 /bin/bash "$SHARE/runtime.sh" install "${IOS_RUNTIME_VERSION:?}" "${IOS_RUNTIME_DMG:?}"
 
-# Nothing that signs as the captain: a job that signs with his Apple
+# Nothing that signs as the person: a job that signs with his Apple
 # certificates asks for the real Mac, and the image holds no identity.
 signing_tool security find-identity -v -p codesigning | grep '^ *0 valid identities found' > /dev/null
 

@@ -2,21 +2,21 @@ import XCTest
 
 /// The cards-notes part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-3296, the captain: "something closer to lavish-axi where a small popover shows when i annotate something. i can
+    /// The person: "something closer to lavish-axi where a small popover shows when i annotate something. i can
     /// then either queue it as-is, or add a comment along with it. then i can queue multiple things before a final send",
     /// and "when i only annotated a range of text, it should be only the range of text that gets highlighted", built for
-    /// the phone. INF-3746, the captain: "the annotation related UI on the ios app is ugly.. all kinds of overflow and not
+    /// the phone. The person: "the annotation related UI on the ios app is ugly.. all kinds of overflow and not
     /// appearing cohesive", built as direction B, and "pay attention to keeping the focused text input in viewport not
-    /// scrolled away". INF-4353, the captain: "this annotate button doesn't work at all.. bug?", on a card the pager moved
-    /// to. The captain: "after the "point at" annotation selects an element, we should deactivate annotation, not leaving
-    /// it still activated". Data: a first mate card whose body holds two paragraphs and a list, behind a card shown ahead
+    /// scrolled away". HGM-4353, the person: "this annotate button doesn't work at all.. bug?", on a card the pager moved
+    /// to. The person: "after the "point at" annotation selects an element, we should deactivate annotation, not leaving
+    /// it still activated". Data: a GM card whose body holds two paragraphs and a list, behind a card shown ahead
     /// of it. Completion: the pager moves to the notes card, whose body drew beside the shown card, and words long-pressed
     /// there open the note editor from the selection's Annotate with nothing on it touched before;
     /// Point at, then a tap on the first paragraph, opens the note editor under it inside the card, whose
     /// comment stays in view above the keyboard and queues one note, and Point at is off once it picked; words
     /// long-pressed in the second paragraph open it again from the selection's Annotate, and it queues as-is; on an
     /// iPhone on its side the editor's comment stays in view too; the field counts two notes not sent; one send gives
-    /// the computer one captain line holding a paragraph note with its comment and a text note with its range; and a
+    /// the computer one person line holding a paragraph note with its comment and a text note with its range; and a
     /// press on a sent note turns the card to its face with nothing reported stale.
     func testCardNotes() async throws {
         app.launchEnvironment["HEYGM_TEST_CARD_ROW_PROBE"] = "1"
@@ -112,7 +112,7 @@ extension PhoneJourney {
         picture("4-notes-in-the-thread")
         let thread = try await home("note-thread", method: "GET")
         let lines = try XCTUnwrap(thread["messages"] as? [[String: Any]])
-        let notes = try XCTUnwrap(lines.last { ($0["who"] as? String) == "captain" }?["notes"] as? [[String: Any]])
+        let notes = try XCTUnwrap(lines.last { ($0["who"] as? String) == "person" }?["notes"] as? [[String: Any]])
         XCTAssertEqual(notes.count, 2, "The reply did not carry both notes: \(notes)")
         let whole = notes.first { $0["span"] == nil }
         let ranged = notes.first { $0["span"] != nil }
@@ -130,13 +130,13 @@ extension PhoneJourney {
         picture("5-note-revealed-on-the-face")
     }
 
-    /// INF-4353: the pager moves from the card shown first to the notes card, whose body drew beside it with no pane
+    /// The pager moves from the card shown first to the notes card, whose body drew beside it with no pane
     /// listening. Words long-pressed there, before Point at, any note or any other touch on that card, open the note editor
     /// from the selection's Annotate.
     private func verifyAnnotateAfterPaging(from lead: String, line: String, to title: String, words: String, editor: XCUIElement) {
         XCTAssertTrue(cardHeading(lead).waitForPresence(timeout: 10), "\(lead) is not the card shown first\n\(app.debugDescription)")
         waitForShownBodyRevealed()
-        // INF-6042: the first long press in a card body sets up UIKit's keyboard tracking and opens its keyboard
+        // The first long press in a card body sets up UIKit's keyboard tracking and opens its keyboard
         // connection, once per launch, on the main thread; a tap does neither. On a busy runner that setup held the main
         // thread 0.57 s, against 0.02 s on a quiet one, so the notes card's selection began after its 1.2 s hold had
         // ended and no menu came. A long press on the shown card's words pays it here, and a tap beside its selection

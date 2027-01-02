@@ -35,17 +35,17 @@ import {
 import { ClaudeRollingSession } from "../claude/claudeRollingSession";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { CONTRACT_CHANGES, ComputerBehindError } from "../connection/contractChanges";
-import { PlacedTasks } from "../helper/placedTasks";
-import { crewmateRenewedNote } from "../orchestrator/crewSession";
-import { UNHEARD_END_NOTE } from "../orchestrator/crewTurns";
-import { QUIET_CARD_MS } from "../orchestrator/crewWatch";
+import { helperRenewedNote } from "../orchestrator/studioSession";
+import { UNHEARD_END_NOTE } from "../orchestrator/studioTurns";
+import { QUIET_CARD_MS } from "../orchestrator/studioWatch";
 import { RESTART_REPLAY_NOTE, renderWake } from "../orchestrator/wakes";
-import { crewmatePlacedDir } from "../paths";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
-import { crewmateComputersNote } from "../pi/piResources";
+import { helperPlacedDir } from "../paths";
+import { HELPER_TOOLS } from "../pi/helperTaskTools";
+import { helperComputersNote } from "../pi/piResources";
 import { answeredReadText } from "../session/openReads";
 import { createOrgTelemetry } from "../usageReport/createOrgTelemetry";
 import type { OrgTelemetry } from "../usageReport/orgTelemetry";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { PlacedLedger } from "./placedLedger";
 
 /**
@@ -84,7 +84,7 @@ placedWorldHooks({
 });
 
 describe("a task that runs on a computer that runs work", () => {
-  // The captain's answer on the audit stream's review: a computer that runs
+  // The person's answer on the audit stream's review: a computer that runs
   // work gets each task's key with its open, which its own audit records
   // and errors carry (docs/audit-stream.md).
   it("opens the task's conversation there with the task's key", async () => {
@@ -141,10 +141,10 @@ describe("a task that runs on a computer that runs work", () => {
     }
   });
 
-  it("keeps the captain's reply waiting after a still-working line from that computer, as it does here (INF-1623)", async () => {
-    // INF-1595's exchange: the crewmate there said what it was checking,
+  it("keeps the person's reply waiting after a still-working line from that computer, as it does here", async () => {
+    // An earlier task's exchange: the helper there said what it was checking,
     // marked as still working, and the mark was lost on the way home, so
-    // that line ended the captain's wait.
+    // that line ended the person's wait.
     const at = await world();
     const home = at.home();
     model([
@@ -210,7 +210,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
 
     // The Tasks row says it is out of reach; while its connection is being
-    // made it says connecting instead, with no warn mark (INF-49).
+    // made it says connecting instead, with no warn mark.
     const dropped = home.tasks.get("t-drop");
     if (!dropped) throw new Error("no task");
     expect(home.supervisor.placement.taskPlace(dropped)).toMatchObject({ reach: "out-of-reach" });
@@ -222,23 +222,23 @@ describe("a task that runs on a computer that runs work", () => {
 
     // Out of reach: words wait on its lane, nothing calls it stuck, and after
     // a minute the feed says so once.
-    expect(await home.supervisor.steer.steerCrewmate("t-drop", "Make it blue too.")).toBe(
+    expect(await home.supervisor.steer.steerHelper("t-drop", "Make it blue too.")).toBe(
       "recorded-held",
     );
-    // INF-4165 finding 2: the hold is named as the computer, never as its account.
+    // The hold is named as the computer, never as its account.
     expect(home.supervisor.facts.laneHold("t-drop")).toEqual({ kind: "out-of-reach" });
     const before = kinds(home, "t-drop").length;
     home.supervisor.watch.checkQuietTasks(now() + 3 * 60 * 60 * 1000);
     expect(kinds(home, "t-drop").slice(before)).not.toContain("note");
     const lines = () =>
-      home.events.flatMap((event) => (event.type === "firstmate_note" ? [event.text] : []));
+      home.events.flatMap((event) => (event.type === "gm_note" ? [event.text] : []));
     connectingNow.add(at.deviceId);
     home.placed.tick(now() + 61_000);
     expect(lines().filter((line) => line.includes("out of reach"))).toEqual([]);
     connectingNow.clear();
     // While the home follows its update, its task reads updating with no warn
     // mark, the line is held, and its minute counts from the update's end
-    // (the captain's ask: an update should not read as out of reach).
+    // (the person's ask: an update should not read as out of reach).
     updatingNow.add(at.deviceId);
     expect(home.supervisor.placement.taskPlace(dropped)).toMatchObject({
       reach: "out-of-reach",
@@ -254,7 +254,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(lines().filter((line) => line.includes("out of reach"))).toEqual([
       "Mac mini is out of reach. Its work on website catches up here when it is back.",
     ]);
-    // INF-3676: here is a place a computer that controls the first mate names.
+    // Here is a place a computer that controls the GM names.
     expect(feedNamedThere(home, "out of reach", "MacBook Pro")).toBe(
       "Mac mini is out of reach. Its work on website catches up on MacBook Pro when it is back.",
     );
@@ -291,7 +291,7 @@ describe("a task that runs on a computer that runs work", () => {
     let most = 0;
     const copied = new Set<string>();
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args, options) => {
-      if (channel !== "inf:session:copy") return ask(device, channel, args, options);
+      if (channel !== "gm:session:copy") return ask(device, channel, args, options);
       inFlight += 1;
       most = Math.max(most, inFlight);
       copied.add((args as [{ task: string }])[0].task);
@@ -306,22 +306,22 @@ describe("a task that runs on a computer that runs work", () => {
     expect(most).toBe(1);
   });
 
-  it("never says the work of a computer that runs work for another Firstmate now catches up when it is back", async () => {
+  it("never says the work of a computer that runs work for another GM now catches up when it is back", async () => {
     let left = false;
-    const at = await world(undefined, { runsForAnotherFirstmate: () => left });
+    const at = await world(undefined, { runsForAnotherGm: () => left });
     model([{ text: "Waiting for review." }]);
     await at.start("t-left");
     const home = at.home();
     await expect.poll(() => home.tasks.get("t-left")?.activity).toBe("idle");
 
-    // It left this Firstmate for another one, and this Mac's SSH connection found that.
+    // It left this GM for another one, and this Mac's SSH connection found that.
     await home.drop();
     await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
     left = true;
     home.placed.tick(now() + 61_000);
     home.placed.tick(now() + 120_000);
     const lines = home.events.flatMap((event) =>
-      event.type === "firstmate_note" && event.text.startsWith("Mac mini") ? [event.text] : [],
+      event.type === "gm_note" && event.text.startsWith("Mac mini") ? [event.text] : [],
     );
     expect(lines).toEqual([
       "Mac mini runs work for another GM now. Its work on website stops when you remove it here.",
@@ -347,7 +347,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(home.tasks.get("t-idle")?.recoveryRung ?? 0).toBe(0);
   });
 
-  it("INF-2214 keeps a remote requested answer through a home restart and later progress, with one notification", async () => {
+  it("HGM-2214 keeps a remote requested answer through a home restart and later progress, with one notification", async () => {
     const at = await world();
     const slow = gate();
     model([{ held: slow.held, text: "Still checking the remover." }, { text: "Checks finished." }]);
@@ -356,10 +356,10 @@ describe("a task that runs on a computer that runs work", () => {
     await expect.poll(() => api.openRequests()).toBe(1);
     await at
       .home()
-      .supervisor.steer.steerCrewmate(
+      .supervisor.steer.steerHelper(
         taskId,
         "What is the full path to setup/shell-pc/shell-pc-job-host-remove.cmd?",
-        "firstmate",
+        "gm",
         { response: { mode: "expected" } },
       );
     const request = at.home().inbox.pendingResponses(taskId)[0]!;
@@ -374,7 +374,7 @@ describe("a task that runs on a computer that runs work", () => {
         ],
       },
     };
-    await at.home().placed.answer(at.deviceId, "inf:work:report", submitted);
+    await at.home().placed.answer(at.deviceId, "gm:work:report", submitted);
     const saved = at.home().inbox.savedResponse("remote-path-answer")!;
     expect(saved.text).toBe(text);
     expect(at.home().inbox.get(saved.wakeId)?.facts).toMatchObject({
@@ -382,7 +382,7 @@ describe("a task that runs on a computer that runs work", () => {
       contributorTask: taskId,
       excerpt: text,
     });
-    await at.home().placed.answer(at.deviceId, "inf:work:report", {
+    await at.home().placed.answer(at.deviceId, "gm:work:report", {
       task: taskId,
       callId: "later-progress",
       text: "The checks are still running.",
@@ -390,11 +390,11 @@ describe("a task that runs on a computer that runs work", () => {
     await at.restartHome();
     await at.inReach(taskId);
     expect(at.home().inbox.savedResponse("remote-path-answer")).toEqual(saved);
-    await at.home().placed.answer(at.deviceId, "inf:work:report", submitted);
+    await at.home().placed.answer(at.deviceId, "gm:work:report", submitted);
     expect(
       at
         .home()
-        .inbox.allFor("firstmate")
+        .inbox.allFor("gm")
         .filter((row) => row.facts?.kind === "requested-response"),
     ).toHaveLength(1);
     slow.open();
@@ -403,7 +403,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(
       at
         .home()
-        .inbox.allFor("firstmate")
+        .inbox.allFor("gm")
         .filter((row) => row.facts?.kind === "response-missing"),
     ).toEqual([]);
   });
@@ -419,7 +419,7 @@ describe("a task that runs on a computer that runs work", () => {
     await at.start("t-restart");
     // The report is answered here, and the turn goes on there.
     await expect
-      .poll(() => existsSync(join(crewmatePlacedDir(at.home().paths, "t-restart"), "calls.jsonl")))
+      .poll(() => existsSync(join(helperPlacedDir(at.home().paths, "t-restart"), "calls.jsonl")))
       .toBe(true);
     await expect.poll(() => api.openRequests()).toBe(1);
 
@@ -445,10 +445,10 @@ describe("a task that runs on a computer that runs work", () => {
     slow.open();
     await expect.poll(() => home.tasks.get("t-restart")?.activity).toBe("idle");
     expect(home.tasks.get("t-restart")?.outcome).toBe("Reported before the restart.");
-    // The turn's end opens it there again (INF-2332). That open's settle lets
+    // The turn's end opens it there again. That open's settle lets
     // the lane go without the caught-up word, which puts back in-flight rows
     // no turn holds here: a brief put back while its turn runs there goes
-    // twice (docs/helper.md, "Back in reach").
+    // twice (docs/work-mode.md, "Back in reach").
     await expect.poll(() => settles).toBeGreaterThan(settledBefore);
     expect(words).toBe(1);
     // One brief, asked of the model once: no turn ran twice.
@@ -457,7 +457,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(home.inbox.allFor("t-restart")).toEqual([]);
   });
 
-  it("reads a task whose connected computer the home is catching up with after a restart as in reach, catching up since that contact, then caught up (INF-1810 finding 7)", async () => {
+  it("reads a task whose connected computer the home is catching up with after a restart as in reach, catching up since that contact, then caught up", async () => {
     const at = await world();
     model([{ text: "The footer is fixed." }]);
     await at.start("t-catch");
@@ -469,7 +469,7 @@ describe("a task that runs on a computer that runs work", () => {
     await at.restartHome(undefined, (home) => {
       const ask = home.devices.ask.bind(home.devices);
       home.devices.ask = (deviceId, channel, args, options) =>
-        channel === "inf:session:roster"
+        channel === "gm:session:roster"
           ? roster.held.then(() => ask(deviceId, channel, args, options))
           : ask(deviceId, channel, args, options);
     });
@@ -497,7 +497,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(place()).not.toHaveProperty("catchingUpSince");
   });
 
-  // Captain's INF-352 W1: the helper owns the ending of a continuation its restart cut off.
+  // Person's an earlier task W1: the helper owns the ending of a continuation its restart cut off.
   it.each(["copy-loop", "home-turn"] as const)(
     "ends a Claude continuation after a helper restart: %s",
     async (check) => {
@@ -522,13 +522,13 @@ describe("a task that runs on a computer that runs work", () => {
       const sent = vi
         .spyOn(home.devices, "ask")
         .mockImplementation(async (device, channel, args) => {
-          if (channel === "inf:session:copy") copying += 1;
+          if (channel === "gm:session:copy") copying += 1;
           try {
             const answer = await ask(device, channel, args);
-            if (channel === "inf:session:copy") copies += 1;
+            if (channel === "gm:session:copy") copies += 1;
             return answer;
           } finally {
-            if (channel === "inf:session:copy") copying -= 1;
+            if (channel === "gm:session:copy") copying -= 1;
           }
         });
       const fireNext = () => {
@@ -558,17 +558,17 @@ describe("a task that runs on a computer that runs work", () => {
             return copies;
           })
           .toBeGreaterThan(before);
-        // The crewmate carried on after the restart answers in words and ends its turn.
+        // The helper carried on after the restart answers in words and ends its turn.
         claude.answer({ text: "Picked the background check up again." });
         await at.restartComputer();
         await at.inReach(taskId);
-        // continuation-cut.md: the restart cut the turn the crewmate carried
+        // continuation-cut.md: the restart cut the turn the helper carried
         // on by itself, as the home's own quit cuts one, so the home ends it
-        // with no failure and carries the crewmate on.
+        // with no failure and carries the helper on.
         // Its computer reopened, so the conversation there may have started
         // over or folded: the computers paragraph rides the turn again.
         await claude.receivedInput(
-          `${renderWake({ facts: { kind: "turn-resumed", stopped: "quit" } })}\n\n${crewmateComputersNote(
+          `${renderWake({ facts: { kind: "turn-resumed", stopped: "quit" } })}\n\n${helperComputersNote(
             { here: "Builder", workers: [{ name: "Builder", sameComputer: true }] },
           )}`,
         );
@@ -597,16 +597,16 @@ describe("a task that runs on a computer that runs work", () => {
     },
   );
 
-  // INF-2332, FIRS-6: a Claude crewmate carried on by itself on the Mac mini
+  // FIRS-6: a Claude helper carried on by itself on the Mac mini
   // while the home was away, and its report waited for the home. The home came
   // back with updated instructions, the Mac mini closed that conversation for
   // them, the report was lost and the task showed working for a day. Now the
   // computer keeps the turn - a carried-on one, or a prompt's - and the home
   // asks again once it ends, so the conversation starts over for the new
-  // instructions as INF-296 carries one: the record names it, the timeline
+  // instructions as an earlier task carries one: the record names it, the timeline
   // says why, and the next turn hears its brief and earlier transcript.
   it.each(["carried-on", "prompt"] as const)(
-    "keeps a %s turn through the home's return with new instructions, so its report arrives and the task leaves working with no stop, then starts over for them once it ends (INF-2332, FIRS-6)",
+    "keeps a %s turn through the home's return with new instructions, so its report arrives and the task leaves working with no stop, then starts over for them once it ends (HGM-2332, FIRS-6)",
     async (turn) => {
       const claude = await scriptedClaudeWorld();
       stops.push(scriptedClaudeCleanup);
@@ -631,7 +631,7 @@ describe("a task that runs on a computer that runs work", () => {
           waiting = vi
             .spyOn(away.placed, "answer")
             .mockImplementation(((device, channel, request) =>
-              channel === "inf:work:report"
+              channel === "gm:work:report"
                 ? new Promise(() => {})
                 : answer(device, channel, request)) as typeof away.placed.answer);
         };
@@ -649,7 +649,7 @@ describe("a task that runs on a computer that runs work", () => {
         }
         await expect.poll(() => told("tool_start", "report")).toBe(true);
         await expect
-          .poll(() => waiting?.mock.calls.some(([, channel]) => channel === "inf:work:report"))
+          .poll(() => waiting?.mock.calls.some(([, channel]) => channel === "gm:work:report"))
           .toBe(true);
         const earlier = at.home().tasks.get(taskId)?.sessionFile ?? "";
         expect(earlier).not.toBe("");
@@ -662,7 +662,7 @@ describe("a task that runs on a computer that runs work", () => {
             // The home comes back updated: the instructions it opens with changed.
             const ask = home.devices.ask.bind(home.devices);
             vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
-              if (channel !== "inf:session:open") return ask(device, channel, args);
+              if (channel !== "gm:session:open") return ask(device, channel, args);
               const [open] = args as [{ spec: PlacedSpec }];
               const updated = open.spec.instructions.endsWith(" Updated.")
                 ? open.spec.instructions
@@ -694,12 +694,12 @@ describe("a task that runs on a computer that runs work", () => {
           home.tasks
             .timeline(taskId)
             .filter(
-              (event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal).text,
+              (event) => event.kind === "note" && event.text === helperRenewedNote(renewal).text,
             ),
         ).toHaveLength(1);
         const asked = claude.served().length;
         claude.answer({ text: "Carrying on." });
-        await home.supervisor.steer.steerCrewmate(taskId, "Now the header.");
+        await home.supervisor.steer.steerHelper(taskId, "Now the header.");
         await expect.poll(() => claude.served().length).toBeGreaterThan(asked);
         const said = claude.served().at(-1)?.said ?? "";
         expect(said).toContain(join(at.folders(taskId).sessions, `${earlier}.jsonl`));
@@ -721,20 +721,20 @@ describe("a task that runs on a computer that runs work", () => {
     },
   );
 
-  // INF-2332: whether a turn is working comes from the live session on the
+  // Whether a turn is working comes from the live session on the
   // computer that runs it. A turn whose end never reaches the home ends here
   // as interrupted once that computer says it is not working with every event
   // in - when the computer comes back, after twenty quiet minutes, or right
   // after a stop - and the idle ladder takes the task from there.
   it.each(["return", "quiet", "stop"] as const)(
-    "ends a turn whose end never arrived once its computer says it is not working: %s (INF-2332)",
+    "ends a turn whose end never arrived once its computer says it is not working: %s",
     async (trigger) => {
       const claude = await scriptedClaudeWorld();
       stops.push(scriptedClaudeCleanup);
       const at = await world(undefined, { claude });
       const home = at.home();
       const taskId = `t-unheard-${trigger}`;
-      // The end of the crewmate's carried-on turn is lost on its way home,
+      // The end of the helper's carried-on turn is lost on its way home,
       // while every other event arrives, as FIRS-6's end never did.
       const answer = home.placed.answer.bind(home.placed);
       /** Whether the home has taken the events up to the one in place of the lost end. */
@@ -744,7 +744,7 @@ describe("a task that runs on a computer that runs work", () => {
         channel,
         request,
       ) => {
-        if (channel !== "inf:work:events") return answer(device, channel, request);
+        if (channel !== "gm:work:events") return answer(device, channel, request);
         const { events, ...rest } = request as { task: string; events: PlacedEventRecord[] };
         const losing = events.some(({ event }) => event.type === "continuation_ended");
         const taken = answer(device, channel, {
@@ -781,7 +781,7 @@ describe("a task that runs on a computer that runs work", () => {
         } else if (trigger === "quiet") {
           home.supervisor.watch.checkQuietTasks(now() + QUIET_CARD_MS);
         } else {
-          await home.supervisor.sessions.interruptCrewmate(taskId, "interrupt");
+          await home.supervisor.sessions.interruptHelper(taskId, "interrupt");
         }
         await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
         expect(home.tasks.timeline(taskId).map((event) => event.text)).toContain(UNHEARD_END_NOTE);
@@ -793,7 +793,7 @@ describe("a task that runs on a computer that runs work", () => {
               (wake) => wake.facts?.kind === "turn-failed" || wake.facts?.kind === "outage-failed",
             ),
         ).toBe(false);
-        // The captain's "Ask first, then alert": an answer that the turn is
+        // The person's "Ask first, then alert": an answer that the turn is
         // over raises no quiet alert.
         expect(home.wakes.slice(wakes).some((wake) => wake.facts?.kind === "quiet")).toBe(false);
         expect(
@@ -806,12 +806,12 @@ describe("a task that runs on a computer that runs work", () => {
     },
   );
 
-  // INF-2332 leaves alone: a turn that is really running is never stopped.
-  // The captain's "Ask first, then alert": the twenty-minute pass asks the
+  // An earlier task leaves alone: a turn that is really running is never stopped.
+  // The person's "Ask first, then alert": the twenty-minute pass asks the
   // computer first, and raises the quiet alert only on its answer that the
   // turn still works, or on no answer.
   it.each(["working", "no answer"] as const)(
-    "keeps a quiet turn its helper really carries on by itself, alerting only after the computer's answer (%s), and its words arrive when it ends (INF-2332)",
+    "keeps a quiet turn its helper really carries on by itself, alerting only after the computer's answer (%s), and its words arrive when it ends",
     async (answer) => {
       const heldCall = gate();
       const claude = await scriptedClaudeWorld({ beforeToolRecord: () => heldCall.held });
@@ -844,14 +844,14 @@ describe("a task that runs on a computer that runs work", () => {
         const asked = vi
           .spyOn(home.devices, "ask")
           .mockImplementation(async (device, channel, args) => {
-            if (channel !== "inf:session:roster") return ask(device, channel, args);
+            if (channel !== "gm:session:roster") return ask(device, channel, args);
             await roster.held;
             if (answer === "no answer") throw new Error("The computer did not answer.");
             return ask(device, channel, args);
           });
         home.supervisor.watch.checkQuietTasks(now() + QUIET_CARD_MS);
         await expect
-          .poll(() => asked.mock.calls.some(([, channel]) => channel === "inf:session:roster"))
+          .poll(() => asked.mock.calls.some(([, channel]) => channel === "gm:session:roster"))
           .toBe(true);
         expect(alerted()).toBe(false);
         roster.open();
@@ -928,7 +928,7 @@ describe("a task that runs on a computer that runs work", () => {
       await at.start(taskId);
       await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
 
-      const ledger = new PlacedLedger(crewmatePlacedDir(home.paths, taskId));
+      const ledger = new PlacedLedger(helperPlacedDir(home.paths, taskId));
       const lastEnd = (await savedPlaceAtHome(home, at.deviceId, taskId)).ended;
       let terminalSeq: number | undefined;
       let firstStarted: number | undefined;
@@ -941,7 +941,7 @@ describe("a task that runs on a computer that runs work", () => {
         channel,
         request,
       ) => {
-        if (channel !== "inf:work:events") return answer(device, channel, request);
+        if (channel !== "gm:work:events") return answer(device, channel, request);
         const { events, ...rest } = request as { task: string; events: PlacedEventRecord[] };
         if (consecutive) {
           const finishing = finishingJoined;
@@ -977,8 +977,8 @@ describe("a task that runs on a computer that runs work", () => {
           channel,
           args,
         ) => {
-          if (channel === "inf:session:prompt") {
-            const [{ orderId, text }] = workOrders["inf:session:prompt"].request.parse(args);
+          if (channel === "gm:session:prompt") {
+            const [{ orderId, text }] = workOrders["gm:session:prompt"].request.parse(args);
             promptIds.push(orderId);
             if (!raced) {
               raced = true;
@@ -995,13 +995,13 @@ describe("a task that runs on a computer that runs work", () => {
             }
           }
           const reply = await ask(device, channel, args);
-          if (channel === "inf:session:abort") abortAnswered = true;
+          if (channel === "gm:session:abort") abortAnswered = true;
           return reply;
         }) as typeof home.devices.ask);
       };
       let orders = observe(home);
       try {
-        await home.supervisor.steer.steerCrewmate(taskId, guidance);
+        await home.supervisor.steer.steerHelper(taskId, guidance);
         await expect
           .poll(() => received || home.tasks.get(taskId)?.status === "dropped")
           .toBe(true);
@@ -1024,7 +1024,7 @@ describe("a task that runs on a computer that runs work", () => {
             await expect.poll(() => at.home().tasks.get(taskId)?.activity).toBe("running");
           }
           const owner = at.home();
-          await owner.supervisor.sessions.interruptCrewmate(taskId, "cancel");
+          await owner.supervisor.sessions.interruptHelper(taskId, "cancel");
           expect(interruptReceived).toBe(true);
           expect(abortAnswered).toBe(true);
           expect(ledger.place().ended).toBe(lastEnd);
@@ -1071,7 +1071,7 @@ describe("a task that runs on a computer that runs work", () => {
           expect(saved.kept).toBeLessThan(terminalSeq ?? 0);
           expect(saved.ended).toBe(lastEnd);
           // The computer saves its state on the outbox's thread, after it may
-          // already have sent the home the end that state counts (INF-17284).
+          // already have sent the home the end that state counts.
           // One saved before the turn started shows nothing running either.
           await expect
             .poll(() => {
@@ -1155,11 +1155,11 @@ describe("a task that runs on a computer that runs work", () => {
           originalId = home.inbox.inFlight(taskId).find((row) => row.text === guidance)?.id;
           expect(originalId).toBeDefined();
           if (ending === "crashes") claude.endClient(new Error(error));
-          else void home.supervisor.sessions.interruptCrewmate(taskId, "cancel");
+          else void home.supervisor.sessions.interruptHelper(taskId, "cancel");
           return joined;
         });
       try {
-        await home.supervisor.steer.steerCrewmate(taskId, guidance);
+        await home.supervisor.steer.steerHelper(taskId, guidance);
         if (ending === "is cancelled") {
           await expect.poll(() => home.tasks.get(taskId)?.closedReason).toBe("cancelled");
           expect(home.tasks.timeline(taskId).map((event) => event.text)).toContainEqual(
@@ -1191,7 +1191,7 @@ describe("a task that runs on a computer that runs work", () => {
     stops.push(scriptedClaudeCleanup);
     const at = await world(undefined, {
       claude,
-      changes: CONTRACT_CHANGES.names.filter((name) => name !== "joined-crew-prompt"),
+      changes: CONTRACT_CHANGES.names.filter((name) => name !== "joined-studio-prompt"),
     });
     const home = at.home();
     const taskId = "t-older-claude-worker";
@@ -1206,22 +1206,22 @@ describe("a task that runs on a computer that runs work", () => {
     expect(claude.served().at(-1)?.said).toContain("Fix the footer.");
   });
 
-  // INF-2603, the captain's approved direction B: "Name the wait and settle
-  // the app's own calls". A read the crewmate there asked its home and the
-  // home never answered (INF-2550's 13 hours inside one github_read) is
+  // The person's approved direction B: "Name the wait and settle
+  // the app's own calls". A read the helper there asked its home and the
+  // home never answered (an earlier task's 13 hours inside one github_read) is
   // answered "ask again" at the twenty-minute check on the computer that runs
   // the turn, so the turn goes on and reads the steer queued behind it.
-  it("answers a read the home never answered at the twenty-minute check, and the steer behind it reaches the carried-on turn (INF-2603)", async () => {
+  it("answers a read the home never answered at the twenty-minute check, and the steer behind it reaches the carried-on turn", async () => {
     const claude = await scriptedClaudeWorld();
     stops.push(scriptedClaudeCleanup);
     const at = await world(undefined, { claude });
     const home = at.home();
     const taskId = "t-lost-read";
-    // The home never answers the crewmate's task read: lost on the way.
+    // The home never answers the helper's task read: lost on the way.
     const answer = home.placed.answer.bind(home.placed);
     let readAsked = false;
     const lost = vi.spyOn(home.placed, "answer").mockImplementation(((device, channel, request) => {
-      if (channel !== "inf:work:tasks") return answer(device, channel, request);
+      if (channel !== "gm:work:tasks") return answer(device, channel, request);
       readAsked = true;
       return new Promise(() => {});
     }) as typeof home.placed.answer);
@@ -1232,8 +1232,8 @@ describe("a task that runs on a computer that runs work", () => {
       claude.answer({ tool: "tasks", args: { status: "open" }, answer: "Done reading." });
       claude.continueTurn();
       await expect.poll(() => readAsked).toBe(true);
-      // INF-2558: a steer reaches the turn the crewmate carries on by itself.
-      await home.supervisor.steer.steerCrewmate(taskId, "Check the header too.");
+      // A steer reaches the turn the helper carries on by itself.
+      await home.supervisor.steer.steerHelper(taskId, "Check the header too.");
       const asked = claude.served().length;
       home.supervisor.watch.checkQuietTasks(now() + QUIET_CARD_MS);
       await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("Done reading.");
@@ -1255,11 +1255,11 @@ describe("a task that runs on a computer that runs work", () => {
     }
   });
 
-  // The captain's "Ask first, then alert": the alert is held back only when
+  // The person's "Ask first, then alert": the alert is held back only when
   // the computer's answer ends the turn here. An answer that it is not
   // working while the home is still behind its events ends nothing yet, so
   // the twenty-minute alert goes as before.
-  it("raises the quiet alert at twenty minutes when the computer's answer ends nothing here (INF-2332)", async () => {
+  it("raises the quiet alert at twenty minutes when the computer's answer ends nothing here", async () => {
     const claude = await scriptedClaudeWorld();
     stops.push(scriptedClaudeCleanup);
     const at = await world(undefined, { claude });
@@ -1267,7 +1267,7 @@ describe("a task that runs on a computer that runs work", () => {
     const taskId = "t-answer-ends-nothing";
     claude.answer({ text: "The background check started." });
     // The turn ends there, but its last events never reach the home: every
-    // events request waits once the crewmate's note_progress reaches the home.
+    // events request waits once the helper's note_progress reaches the home.
     // That computer sends a tool's call only after the home has every event
     // written before it (`SessionHostAsks.call`), so the hold catches only what
     // the turn wrote after its call. A hold that started when the home first
@@ -1282,8 +1282,8 @@ describe("a task that runs on a computer that runs work", () => {
       channel,
       request,
     ) => {
-      if (channel === "inf:work:progress") holding = true;
-      else if (holding && channel === "inf:work:events") await events.held;
+      if (channel === "gm:work:progress") holding = true;
+      else if (holding && channel === "gm:work:events") await events.held;
       return answer(device, channel, request);
     }) as typeof home.placed.answer);
     try {
@@ -1311,7 +1311,7 @@ describe("a task that runs on a computer that runs work", () => {
       const asked = vi.spyOn(home.devices, "ask");
       home.supervisor.watch.checkQuietTasks(now() + QUIET_CARD_MS);
       await expect
-        .poll(() => asked.mock.calls.some(([, channel]) => channel === "inf:session:roster"))
+        .poll(() => asked.mock.calls.some(([, channel]) => channel === "gm:session:roster"))
         .toBe(true);
       asked.mockRestore();
       await expect
@@ -1333,10 +1333,10 @@ describe("a task that runs on a computer that runs work", () => {
     }
   });
 
-  it("gives a crewmate prepare_change after its computer restarts with that tool available (INF-398, INF-416 L)", async () => {
+  it("gives a helper prepare_change after its computer restarts with that tool available (HGM-398, HGM-416 L)", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)), {
-      tools: CREWMATE_TOOLS.filter((tool) => tool.name !== "prepare_change"),
+      tools: HELPER_TOOLS.filter((tool) => tool.name !== "prepare_change"),
     });
     const home = at.home();
     const { repo } = await adoptHere(home.repos, project.home);
@@ -1349,13 +1349,13 @@ describe("a task that runs on a computer that runs work", () => {
     expect(opened).not.toContain("prepare_change");
     expect(home.placed.takesChangePresentations(at.deviceId)).toBe(true);
 
-    await at.restartComputer({ tools: CREWMATE_TOOLS, protocolVersion: PROTOCOL_VERSION });
+    await at.restartComputer({ tools: HELPER_TOOLS, protocolVersion: PROTOCOL_VERSION });
     // The old connection can still be in reach when the restart returns.
     await expect.poll(() => home.devices.version(at.deviceId)?.contract).toBe(PROTOCOL_VERSION);
     await at.inReach("t-contract");
     expect(home.placed.takesChangePresentations(at.deviceId)).toBe(true);
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate("t-contract", "Fix the header too.");
+    await home.supervisor.steer.steerHelper("t-contract", "Fix the header too.");
     await expect.poll(() => home.tasks.get("t-contract")?.outcome).toBe("The header is next.");
     const served = api.requests.at(-1)?.body.tools?.map((tool) => tool.name) ?? [];
     expect(api.requests.length).toBeGreaterThan(requests);
@@ -1364,7 +1364,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(said(api.requests.at(-1))).toContain("Fix the header too.");
   });
 
-  // INF-8661's disagreement 19, settled by INF-8738: the computer's restart
+  // An earlier task's disagreement 19, settled by an earlier task: the computer's restart
   // cuts the turn as this Mac's own quit cuts one, so its brief goes again
   // with its attempt given back and the restart said, and no provider failed.
   it("cuts a turn the computer's restart stopped, as this Mac's quit does, and its lane runs the words there again", async () => {
@@ -1394,10 +1394,10 @@ describe("a task that runs on a computer that runs work", () => {
     expect(said(api.requests.at(-1))).toContain("Fix the footer.");
   });
 
-  // INF-721 friction 9: the captain asked three times to pause and resume
-  // the crew around an update, and two turns still failed; the update now
-  // pauses the crew on that computer and carries it on by itself.
-  it("pauses a turn running on a computer for its update and carries it on once it is back, with no failed turn (INF-721 friction 9)", async () => {
+  // The person asked three times to pause and resume
+  // the studio around an update, and two turns still failed; the update now
+  // pauses the studio on that computer and carries it on by itself.
+  it("pauses a turn running on a computer for its update and carries it on once it is back, with no failed turn", async () => {
     const at = await world();
     const never = gate();
     model([{ held: never.held, text: "Never said." }, { text: "Picked the footer up again." }]);
@@ -1438,10 +1438,10 @@ describe("a task that runs on a computer that runs work", () => {
     never.open();
   });
 
-  // INF-721 friction 9: a computer updated over Remote Login while out of
+  // A computer updated over Remote Login while out of
   // reach of its connection cannot be asked to stop its turn first; the
   // turn the update cut there is a pause too, and its words go again.
-  it("reads a turn its computer's update cut out of reach as a pause, and sends its words again once the update is over (INF-721 friction 9)", async () => {
+  it("reads a turn its computer's update cut out of reach as a pause, and sends its words again once the update is over", async () => {
     const at = await world();
     const never = gate();
     model([{ held: never.held, text: "Never said." }, { text: "Picked the footer up again." }]);
@@ -1481,12 +1481,12 @@ describe("a task that runs on a computer that runs work", () => {
     never.open();
   });
 
-  // INF-5142: this Mac restarted on a newer version two minutes before its
+  // This Mac restarted on a newer version two minutes before its
   // work computer did, and that computer could not yet confirm a working
   // copy's project address. Ten tasks took a turn meanwhile and each closed
   // as failed. A task now waits, open, for that computer's update, and
   // carries on by itself once the computer runs the version it needs.
-  it("keeps a task open while its computer must be updated first, and carries it on by itself once it is (INF-5142)", async () => {
+  it("keeps a task open while its computer must be updated first, and carries it on by itself once it is", async () => {
     const project = await gitProject();
     const older = CONTRACT_CHANGES.names.filter((name) => name !== "placed-project-address");
     const at = await world(() => project.forge(Buffer.alloc(0)), { changes: older });
@@ -1504,9 +1504,9 @@ describe("a task that runs on a computer that runs work", () => {
       );
     expect(home.tasks.get("t-behind")).toMatchObject({ status: "active", activity: "idle" });
     expect(api.requests.length).toBe(requests);
-    // The wait brings back that computer's one Update card (INF-5442 behavior 1).
+    // The wait brings back that computer's one Update card (an earlier task behavior 1).
     expect(home.updateCards).toEqual([at.deviceId]);
-    expect(await home.supervisor.steer.steerCrewmate("t-behind", "Make it blue.")).toBe(
+    expect(await home.supervisor.steer.steerHelper("t-behind", "Make it blue.")).toBe(
       "recorded-held",
     );
     expect(home.supervisor.facts.laneHold("t-behind")).toEqual({ kind: "update" });
@@ -1527,11 +1527,11 @@ describe("a task that runs on a computer that runs work", () => {
     expect(home.inbox.allFor("t-behind")).toEqual([]);
   });
 
-  // INF-5142, as it happened: tasks already underway, this Mac restarted on
+  // As it happened: tasks already underway, this Mac restarted on
   // the newer version while their computer still ran the older one, and the
   // next turn each took closed it as failed. The task now waits, says so
   // once, and goes on exactly once when that computer comes back updated.
-  it("keeps an underway task open after this Mac restarts on a newer version than its computer, and carries it on once at that computer's catch-up (INF-5142)", async () => {
+  it("keeps an underway task open after this Mac restarts on a newer version than its computer, and carries it on once at that computer's catch-up", async () => {
     const project = await gitProject();
     const older = CONTRACT_CHANGES.names.filter((name) => name !== "placed-project-address");
     const at = await world(() => project.forge(Buffer.alloc(0)));
@@ -1548,7 +1548,7 @@ describe("a task that runs on a computer that runs work", () => {
     const wakes = home.wakes.length;
     const waits =
       "website waits for HeyGM on Mac mini to be updated. It carries on once Mac mini is.";
-    await home.supervisor.steer.steerCrewmate("t-underway", "Make it blue.");
+    await home.supervisor.steer.steerHelper("t-underway", "Make it blue.");
     await expect.poll(() => feed(home).filter((line) => line === waits)).toHaveLength(1);
     expect(home.tasks.get("t-underway")).toMatchObject({ status: "active", activity: "idle" });
     expect(api.requests.length - requests).toBe(1);
@@ -1573,10 +1573,10 @@ describe("a task that runs on a computer that runs work", () => {
     expect(home.inbox.allFor("t-underway")).toEqual([]);
   });
 
-  // INF-5142: a computer whose connection dropped says nothing of its
+  // A computer whose connection dropped says nothing of its
   // version, so the order waits for it to be back, as any order does; only
   // a connected computer whose hello lacks the change must be updated first.
-  it("tells a computer out of reach apart from one connected without the change it needs before a turn (INF-5142)", async () => {
+  it("tells a computer out of reach apart from one connected without the change it needs before a turn", async () => {
     const project = await gitProject();
     const older = CONTRACT_CHANGES.names.filter((name) => name !== "placed-project-address");
     const at = await world(() => project.forge(Buffer.alloc(0)));
@@ -1598,10 +1598,10 @@ describe("a task that runs on a computer that runs work", () => {
     );
   });
 
-  // INF-17850: a computer out of reach says nothing of its version, so a first mate message
+  // A computer out of reach says nothing of its version, so a GM message
   // asking for a tracked answer waits for it as any message does; only one connected on
   // another major is refused, naming the update it needs.
-  it("keeps a tracked first mate message for a computer out of reach and gives it once it is back, and refuses one connected on another major (INF-17850)", async () => {
+  it("keeps a tracked GM message for a computer out of reach and gives it once it is back, and refuses one connected on another major", async () => {
     const at = await world();
     const home = at.home();
     model([{ text: "Started the footer." }, { text: "The footer counts long presses." }]);
@@ -1612,14 +1612,9 @@ describe("a task that runs on a computer that runs work", () => {
     await expect.poll(() => home.devices.version(at.deviceId)).toBeUndefined();
     const requests = api.requests.length;
     expect(
-      await home.supervisor.steer.steerCrewmate(
-        "t-away",
-        "Does it count long presses?",
-        "firstmate",
-        {
-          response: { mode: "expected" },
-        },
-      ),
+      await home.supervisor.steer.steerHelper("t-away", "Does it count long presses?", "gm", {
+        response: { mode: "expected" },
+      }),
     ).toBe("recorded-held");
     const [request] = home.inbox.pendingResponses("t-away");
     expect(request?.body).toBe("Does it count long presses?");
@@ -1636,7 +1631,7 @@ describe("a task that runs on a computer that runs work", () => {
     await at.restartComputer({ protocolVersion: "1.0.0" });
     await expect.poll(() => home.devices.version(at.deviceId)?.contract).toBe("1.0.0");
     await expect(
-      home.supervisor.steer.steerCrewmate("t-away", "Is the header done?", "firstmate", {
+      home.supervisor.steer.steerHelper("t-away", "Is the header done?", "gm", {
         response: { mode: "expected" },
       }),
     ).rejects.toThrow(
@@ -1645,10 +1640,10 @@ describe("a task that runs on a computer that runs work", () => {
     expect(home.inbox.pendingResponses("t-away")).toHaveLength(1);
   });
 
-  // INF-721 friction 9: the turns that failed were Claude clients' own
+  // The turns that failed were Claude clients' own
   // continuations, which a computer's restart cuts with no message to send
   // again; paused for the update, each is carried on once it is back.
-  it("pauses a Claude continuation running on a computer for its update and carries it on after, with no failed turn (INF-721 friction 9)", async () => {
+  it("pauses a Claude continuation running on a computer for its update and carries it on after, with no failed turn", async () => {
     const heldCall = gate();
     const claude = await scriptedClaudeWorld({ beforeToolRecord: () => heldCall.held });
     stops.push(scriptedClaudeCleanup);

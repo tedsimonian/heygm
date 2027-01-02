@@ -3,7 +3,7 @@ import { copyCount } from "./appArchive";
 
 /**
  * The copy's count (docs/devices.md, "How far the copy has gone"): what
- * Settings -> Devices and the feed say while this Mac's Firstmate goes to
+ * Settings -> Devices and the feed say while this Mac's GM goes to
  * another Mac. The copy over a real SSH server is
  * `remoteLogin.test.ts`; this is the count's own rule.
  */

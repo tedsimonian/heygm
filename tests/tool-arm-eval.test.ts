@@ -40,7 +40,7 @@ import {
 import { isBridgedAppTool } from "../src/core/axi/appToolRegistry.ts";
 import { appPathsFor } from "../src/core/paths.ts";
 import { AccountVault } from "../src/core/pi/accountVault.ts";
-import { crewmateToolsFor } from "../src/core/pi/crewmateTaskTools.ts";
+import { helperToolsFor } from "../src/core/pi/helperTaskTools.ts";
 import { PiAccountBackend } from "../src/core/pi/piAccountBackend.ts";
 import { createPiSessionFactory } from "../src/core/pi/session.ts";
 import type { SessionBinding } from "../src/core/session/session.ts";
@@ -63,13 +63,13 @@ vi.mock("../src/core/storage/db.ts", async (importOriginal) => {
   };
 });
 
-// Intent: INF-9584's approved plan (part eval-arms) runs every crew evaluation in two arms - tools,
-// as a crewmate is served today, and commands, with the switch on in the isolated host - and gives a
+// Intent: An approved plan (part eval-arms) runs every studio evaluation in two arms - tools,
+// as a helper is served today, and commands, with the switch on in the isolated host - and gives a
 // seat with no shell a stand-in that runs only the task commands through the real bridge. The
-// fixture is the approval evaluation's own builder and first mate cases on a disposable host.
+// fixture is the approval evaluation's own builder and GM cases on a disposable host.
 const model = { provider: "openai-codex", id: "fixture" };
 const builderCase = approvalCases.find(({ role }) => role === "builder")!;
-const firstmateCase = approvalCases.find(({ role }) => role === "firstmate")!;
+const gmCase = approvalCases.find(({ role }) => role === "gm")!;
 const COMMANDS_NOTE = "The app's tools for this task are commands in your shell";
 
 async function hostIn(arm: ToolArm, test = builderCase) {
@@ -80,7 +80,7 @@ async function hostIn(arm: ToolArm, test = builderCase) {
 }
 
 describe("what each arm serves", () => {
-  // Intent: the captain's choice on INF-12217's card - the tools arm gets the same stand-in shell
+  // Intent: the person's choice on an earlier task's card - the tools arm gets the same stand-in shell
   // the commands arm has, so a builder trying git or npm spends its requests in both arms.
   it("serves a builder its app tools as typed tools beside the shell stand-in in the tools arm", async () => {
     const host = await hostIn("tools");
@@ -116,7 +116,7 @@ describe("what each arm serves", () => {
       const note = host.spec.instructions.base.slice(
         host.spec.instructions.base.indexOf(COMMANDS_NOTE),
       );
-      // One call template per served verb (INF-13056, part `call-templates`).
+      // One call template per served verb (part `call-templates`).
       const verbs = note
         .split("\n")
         .filter((line) => line.startsWith("  - `heygm-task-axi "))
@@ -130,13 +130,13 @@ describe("what each arm serves", () => {
     }
   });
 
-  // Intent: INF-13677's approved plan, part gate-counts-real-cost - a task command answers for its own
+  // Intent: An approved plan, part gate-counts-real-cost - a task command answers for its own
   // task, so the commands turn asks for no task_id, which Codex then sent on five lines.
   it("asks for a task_id in calls only where a seat calls typed tools", async () => {
     for (const [arm, test, asks] of [
       ["tools", builderCase, true],
       ["commands", builderCase, false],
-      ["commands", firstmateCase, true],
+      ["commands", gmCase, true],
     ] as const) {
       const host = await hostIn(arm, test);
       try {
@@ -148,29 +148,29 @@ describe("what each arm serves", () => {
     }
   });
 
-  // Intent: INF-10099's brief - the first mate's live evaluations run in both modes, the commands
+  // Intent: An earlier task's brief - the GM's live evaluations run in both modes, the commands
   // one through the app's own command tool with every call still reaching the case's tools.
-  it("serves a first mate its typed tools in the tools arm and its command tool alone in the commands arm", async () => {
-    const tools = await hostIn("tools", firstmateCase);
-    const commands = await hostIn("commands", firstmateCase);
+  it("serves a GM its typed tools in the tools arm and its command tool alone in the commands arm", async () => {
+    const tools = await hostIn("tools", gmCase);
+    const commands = await hostIn("commands", gmCase);
     try {
       expect(tools.spec.tools.map((tool) => tool.name)).toEqual(
-        expect.arrayContaining(["create_task", "spawn_crewmate", "emit_card", "app_state"]),
+        expect.arrayContaining(["create_task", "spawn_helper", "emit_card", "app_state"]),
       );
       expect(commands.spec.tools.map((tool) => tool.name)).toEqual(["app_command"]);
-      expect(tools.spec.instructions.base).not.toContain("heygm-crew-axi spawn");
-      expect(commands.spec.instructions.base).toContain("- spawn_crewmate: `heygm-crew-axi spawn");
+      expect(tools.spec.instructions.base).not.toContain("heygm-studio-axi spawn");
+      expect(commands.spec.instructions.base).toContain("- spawn_helper: `heygm-studio-axi spawn");
       // The case serves no such tool, so its list names no such command.
       expect(commands.spec.instructions.base).not.toContain("- locate_project:");
-      expect(commands.prompt).not.toMatch(/\b(?:spawn_crewmate|create_task|update_task)\b/);
+      expect(commands.prompt).not.toMatch(/\b(?:spawn_helper|create_task|update_task)\b/);
     } finally {
       await tools.close();
       await commands.close();
     }
   });
 
-  it("records each tool a first mate's command line reached, and what stopped one that ran nothing", async () => {
-    const host = await hostIn("commands", firstmateCase);
+  it("records each tool a GM's command line reached, and what stopped one that ran nothing", async () => {
+    const host = await hostIn("commands", gmCase);
     const run = async (command: string) => {
       const answer = await host.spec.tools[0]!.run({ command }).catch(
         (error: RecordedRefusal) => error,
@@ -182,19 +182,19 @@ describe("what each arm serves", () => {
       };
     };
     try {
-      const read = await run("heygm-task-axi tasks; heygm-crew-axi status");
+      const read = await run("heygm-task-axi tasks; heygm-studio-axi status");
       expect(read.shell?.kind).toBe("call");
-      expect(read.reached.map((call) => call.tool)).toEqual(["tasks", "crew_status"]);
-      expect((await run("heygm-crew-axi steer --help --full")).shell).toMatchObject({
+      expect(read.reached.map((call) => call.tool)).toEqual(["tasks", "studio_status"]);
+      expect((await run("heygm-studio-axi steer --help --full")).shell).toMatchObject({
         kind: "help",
-        command: "heygm-crew-axi",
+        command: "heygm-studio-axi",
         verb: "steer",
       });
-      const unread = await run("heygm-task-axi tasks; heygm-crew-axi steer --task-id x");
+      const unread = await run("heygm-task-axi tasks; heygm-studio-axi steer --task-id x");
       expect(unread.reached).toEqual([]);
       expect(unread.shell).toMatchObject({
         kind: "malformed",
-        command: "heygm-crew-axi",
+        command: "heygm-studio-axi",
         verb: "steer",
       });
       expect((await run("cat notes.txt")).shell?.kind).toBe("refused-line");
@@ -210,10 +210,10 @@ describe("what each arm serves", () => {
     expect(armMismatch("commands", "builder", [{ name: SHELL_STAND_IN }, { name: "report" }])).toBe(
       "A builder seat in the commands arm was still served report as tools",
     );
-    expect(armMismatch("tools", "firstmate", [{ name: SHELL_STAND_IN }])).toBe(
-      "A firstmate seat in the tools arm was served the shell stand-in",
+    expect(armMismatch("tools", "gm", [{ name: SHELL_STAND_IN }])).toBe(
+      "A gm seat in the tools arm was served the shell stand-in",
     );
-    expect(armMismatch("commands", "firstmate", [{ name: "app_command" }, { name: "tasks" }])).toBe(
+    expect(armMismatch("commands", "gm", [{ name: "app_command" }, { name: "tasks" }])).toBe(
       "A GM seat in the commands arm was still served tasks as tools",
     );
   });
@@ -239,11 +239,11 @@ describe("what each arm serves", () => {
     }
   });
 
-  // Intent: INF-10405 - INF-9707's readers found the pictures, progress and split-homework briefs
-  // telling a commands seat it had no shell while it held the stand-in; INF-10453 found the same in
+  // Intent: An earlier task's readers found the pictures, progress and split-homework briefs
+  // telling a commands seat it had no shell while it held the stand-in; an earlier task found the same in
   // the ask-covers-steps and stall-recovery builder briefs. Each module's every builder case, the
   // progress module's folded ones included, is prepared in both arms.
-  // INF-12217's card gives the tools arm the stand-in too, so its seat is told its shell runs no
+  // An earlier task's card gives the tools arm the stand-in too, so its seat is told its shell runs no
   // program.
   it("tells a commands seat its shell runs only the task commands, and a tools seat it runs none", async () => {
     const builders = <T extends { role: string }>(cases: readonly T[]) =>
@@ -294,16 +294,16 @@ describe("what each arm serves", () => {
     expect(commands.sheet.arm).toBe("commands");
     expect(commands.sheetHash).not.toBe(tools.sheetHash);
     // The plan counts one extra request at a command's first use as the command form's own cost
-    // (INF-9584, part eval-gate): the builder case's tools belong to two task commands, so its
+    // (part eval-gate): the builder case's tools belong to two task commands, so its
     // allowance carries two more requests than its tools twin, one help read each.
     const builder = (sheet: typeof tools.sheet) =>
       sheet.cases.find((row) => row.role === "builder")!;
     expect(builder(commands.sheet).firstUseReads).toBe(2);
     expect(builder(commands.sheet).calls).toBe(builder(tools.sheet).calls + 2);
     expect(builder(tools.sheet).firstUseReads).toBeUndefined();
-    const firstmate = commands.sheet.cases.find((row) => row.role === "firstmate")!;
-    // Its tools belong to five commands: cards, crew, tasks, the app and the project's reads.
-    expect(firstmate.firstUseReads).toBe(5);
+    const gm = commands.sheet.cases.find((row) => row.role === "gm")!;
+    // Its tools belong to five commands: cards, studio, tasks, the app and the project's reads.
+    expect(gm.firstUseReads).toBe(5);
   });
 
   it("puts the attempt driver's arm on the environment the switch reads", () => {
@@ -314,7 +314,7 @@ describe("what each arm serves", () => {
     expect(env).toEqual({ HEYGM_APP_TOOL_COMMANDS: "all" });
     expect(armSwitch("commands")("claude")).toBe(true);
     expect(armSwitch("commands")("pi")).toBe(true);
-    // A release build serves Claude crewmates commands (INF-14533, `claude-release`), so the
+    // A release build serves Claude helpers commands (`claude-release`), so the
     // tools arm turns the switch off rather than leaving it to the build.
     expect(armSwitch("tools")("claude")).toBe(false);
     expect(armSwitch("tools")("pi")).toBe(false);
@@ -363,7 +363,7 @@ describe("the shell stand-in", () => {
     const gate = new Promise<void>((resolve) => {
       open = resolve;
     });
-    const appTools = crewmateToolsFor("commands")
+    const appTools = helperToolsFor("commands")
       .filter((tool) => tool.name === "note_progress" || tool.name === "report")
       .map(
         (tool): BoundTool => ({
@@ -409,7 +409,7 @@ describe("the shell stand-in", () => {
     });
   });
 
-  // Intent: INF-13056's approved plan, part efficiency-ledger - the stand-in runs several plain task
+  // Intent: An approved plan, part efficiency-ledger - the stand-in runs several plain task
   // commands joined by ; or && on one line, in order, as a real shell does, and still refuses pipes,
   // redirections, variables and other programs.
   it("runs task commands joined by ; in order, each reaching its tool", async () => {
@@ -489,7 +489,7 @@ describe("the shell stand-in", () => {
   });
 });
 
-// Intent: INF-13677's approved plan, part gate-counts-real-cost - both arms can write a card body into
+// Intent: An approved plan, part gate-counts-real-cost - both arms can write a card body into
 // the served card-body folder, as real sessions do, and on Claude the stand-in takes the client's own
 // Bash input, so neither arm pays for a limit only the evaluation has.
 describe("the shell stand-in's files", () => {
@@ -602,7 +602,7 @@ describe("the shell stand-in's files", () => {
 });
 
 describe("the tools arm's shell stand-in", () => {
-  // Intent: the captain's choice on INF-12217's card - the tools arm's stand-in runs no program, so
+  // Intent: the person's choice on an earlier task's card - the tools arm's stand-in runs no program, so
   // another program and a task command both answer as missing, and a pipe as a refused line.
   it("answers every program and task command as missing without running a tool", async () => {
     const host = await hostIn("tools");
@@ -633,13 +633,13 @@ describe("a help read in the commands arm", () => {
     vi.unstubAllEnvs();
   });
 
-  // Intent: INF-10405 - the tools arm reads every tool's description whole, so a commands case's
-  // help read is served whole too; INF-9707's run served the card command's help at about a quarter
+  // Intent: The tools arm reads every tool's description whole, so a commands case's
+  // help read is served whole too; an earlier task's run served the card command's help at about a quarter
   // of its length, cut at a module's per-request budget with nothing saying so. The
   // card command's whole help (`--help --full`) is the read that passes that budget.
   const budget = 8_192;
   it("ends a help read cut to a smaller budget on a line saying how much of it was shown", async () => {
-    const appTools = crewmateToolsFor("commands")
+    const appTools = helperToolsFor("commands")
       .filter((tool) => tool.name === "emit_card")
       .map(
         (tool): BoundTool => ({
@@ -748,13 +748,13 @@ describe("a help read in the commands arm", () => {
   });
 });
 
-describe("a first mate's help reads in a case", () => {
+describe("a GM's help reads in a case", () => {
   const closing: (() => Promise<void>)[] = [];
   afterEach(async () => {
     for (const close of closing.splice(0)) await close();
   });
 
-  /** The approval evaluation's first mate case in the commands arm, every request sending `command`. */
+  /** The approval evaluation's GM case in the commands arm, every request sending `command`. */
   async function requestsWhenEachSends(command: string) {
     const api = await scriptedEndpoint(() => ({ name: "app_command", args: { command } }));
     closing.push(api.close);
@@ -765,7 +765,7 @@ describe("a first mate's help reads in a case", () => {
       AccountVault.create(paths, { pi: new PiAccountBackend({ modelsPath: paths.modelsPath }) }),
     );
     const deps = {
-      module: { ...approvalEvaluation, cases: [firstmateCase] },
+      module: { ...approvalEvaluation, cases: [gmCase] },
       scratch: () => scratchDir("eval-arm-reads-case-"),
       factory: async (role: AccountModel, dir: string) => ({
         factory: createPiSessionFactory({ agentDir: join(dir, "pi-agent") }),
@@ -779,18 +779,18 @@ describe("a first mate's help reads in a case", () => {
     const dry = await runEvaluation(opts, deps);
     await runEvaluation({ ...opts, live: true, approvedHash: dry.sheetHash }, deps);
     const row = dry.sheet.cases[0]!;
-    const record = JSON.parse(readFileSync(join(opts.out, `${firstmateCase.id}.json`), "utf8"));
+    const record = JSON.parse(readFileSync(join(opts.out, `${gmCase.id}.json`), "utf8"));
     const reads = row.firstUseReads ?? 0;
     return { requests: record.requests as number, reads, asWithTools: row.calls - reads };
   }
 
-  // Intent: the pass rule the captain was asked to choose for this comparison - both modes get the
+  // Intent: the pass rule the person was asked to choose for this comparison - both modes get the
   // same call allowance, and reading a command's help costs none. A commands case had one more
   // request per command whatever it spent them on, so a refused call it tried again cost it
   // nothing and cost its tools twin the case.
   it("adds a request for each one that read only help, and none for one that made a call", async () => {
-    const reading = await requestsWhenEachSends("heygm-crew-axi status --help --full");
-    const calling = await requestsWhenEachSends("heygm-crew-axi status");
+    const reading = await requestsWhenEachSends("heygm-studio-axi status --help --full");
+    const calling = await requestsWhenEachSends("heygm-studio-axi status");
     expect(reading.reads).toBeGreaterThan(0);
     expect(reading.requests).toBe(reading.asWithTools + reading.reads);
     expect(calling.requests).toBe(calling.asWithTools);
@@ -829,7 +829,7 @@ describe("a line of several task commands in a case", () => {
     return opts;
   }
 
-  // Intent: INF-13677's approved plan, part gate-counts-real-cost - a typed card call whose body_file
+  // Intent: An approved plan, part gate-counts-real-cost - a typed card call whose body_file
   // names a file the seat's shell wrote is scored with that body, as the card tool reads it.
   it("records a typed card call with the body its file holds", async () => {
     const file = `${SERVED_FOLDERS.cardBodiesDir}/plan.html`;
@@ -857,7 +857,7 @@ describe("a line of several task commands in a case", () => {
     expect(record.results[0]).toMatchObject({ result: "success", shell: { kind: "file" } });
   });
 
-  // Intent: INF-13056's approved plan, part efficiency-ledger - a line that runs several task
+  // Intent: An approved plan, part efficiency-ledger - a line that runs several task
   // commands is each command's app call, in order, so a case's scorer reads every one of them.
   it("records each tool a stand-in line reached as its own call", async () => {
     const api = await scriptedEndpoint((messages) =>

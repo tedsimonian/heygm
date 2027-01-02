@@ -1,6 +1,6 @@
 /**
  * The rule behind one wake per computer for a lost connection (docs/inbox.md,
- * "A computer that cannot reach the provider"; the captain's "Start a task now
+ * "A computer that cannot reach the provider"; the person's "Start a task now
  * to build it" on the session audit's finding 3): on each computer, the first
  * failure to reach the provider after a turn there went through is the only
  * one told, and the first turn there that goes through after it is told once,

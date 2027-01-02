@@ -76,17 +76,17 @@ describe("FrameController", () => {
       composing: false,
       repeat: false,
     };
-    controller.receive({ fm: 2, type: "ready", document: "shown" });
-    controller.receive({ fm: 2, type: "key", document: "old", press });
-    controller.receive({ fm: 2, type: "key", document: "shown", press: { ...press, key: 7 } });
+    controller.receive({ gm: 2, type: "ready", document: "shown" });
+    controller.receive({ gm: 2, type: "key", document: "old", press });
+    controller.receive({ gm: 2, type: "key", document: "shown", press: { ...press, key: 7 } });
     expect(onKey).not.toHaveBeenCalled();
-    controller.receive({ fm: 2, type: "key", document: "shown", press });
+    controller.receive({ gm: 2, type: "key", document: "shown", press });
     expect(onKey).toHaveBeenCalledExactlyOnceWith(press);
     expect(spec.onAction).not.toHaveBeenCalled();
     controller.dispose();
   });
 
-  it("INF-7877: displays typing only from the current frame document and forgets it on replacement", () => {
+  it("displays typing only from the current frame document and forgets it on replacement", () => {
     const typing: (boolean | undefined)[] = [];
     const onKey = vi.fn();
     const { controller, spec } = harness({ onTyping: (value) => typing.push(value), onKey });
@@ -94,7 +94,7 @@ describe("FrameController", () => {
       for (const document of ["note", "replacement", "other-card"]) {
         for (const value of [false, true, "false", null, undefined]) {
           typing.length = 0;
-          controller.receive({ fm: 2, type: "typing", document, typing: value });
+          controller.receive({ gm: 2, type: "typing", document, typing: value });
           expect(typing, `${current}: ${document} reported ${value}`).toEqual(
             document === current && typeof value === "boolean" ? [value] : [],
           );
@@ -102,12 +102,12 @@ describe("FrameController", () => {
       }
     };
     checkReports();
-    controller.receive({ fm: 2, type: "ready", document: "note" });
+    controller.receive({ gm: 2, type: "ready", document: "note" });
     checkReports("note");
     controller.expectDocument();
     expect(typing).toEqual([undefined]);
     checkReports();
-    controller.receive({ fm: 2, type: "ready", document: "replacement" });
+    controller.receive({ gm: 2, type: "ready", document: "replacement" });
     checkReports("replacement");
     controller.dispose();
     expect(typing).toEqual([undefined]);
@@ -121,11 +121,11 @@ describe("FrameController", () => {
     const onDrawn = vi.fn();
     const onInteraction = vi.fn();
     const { controller, posted } = harness({ onResize, onDrawn, onInteraction, width: "wide" });
-    controller.receive({ fm: 2, type: "ready", document: "old" });
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "initialize", document: "old" });
+    controller.receive({ gm: 2, type: "ready", document: "old" });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "initialize", document: "old" });
     expect(posted.findIndex((m) => m.type === "width")).toBeLessThan(posted.length - 1);
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "resize",
       document: "old",
       height: 48,
@@ -133,7 +133,7 @@ describe("FrameController", () => {
       initialized: false,
     });
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "resize",
       document: "old",
       height: 0,
@@ -144,22 +144,22 @@ describe("FrameController", () => {
     expect(onDrawn).not.toHaveBeenCalled();
     controller.expectDocument();
     const births = posted.length;
-    controller.receive({ fm: 2, type: "ready", document: "old" });
+    controller.receive({ gm: 2, type: "ready", document: "old" });
     expect(posted).toHaveLength(births);
-    controller.receive({ fm: 2, type: "ready", document: "new" });
+    controller.receive({ gm: 2, type: "ready", document: "new" });
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "resize",
       document: "old",
       height: 900,
       width: 510,
       initialized: true,
     });
-    controller.receive({ fm: 2, type: "interaction", document: "old" });
+    controller.receive({ gm: 2, type: "interaction", document: "old" });
     expect(onResize).toHaveBeenCalledTimes(2);
     expect(onInteraction).not.toHaveBeenCalled();
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "resize",
       document: "new",
       height: 410.2,
@@ -167,16 +167,16 @@ describe("FrameController", () => {
       initialized: true,
     });
     expect(onDrawn).toHaveBeenCalledWith(410.2, 752, false);
-    controller.receive({ fm: 2, type: "interaction", document: "new" });
+    controller.receive({ gm: 2, type: "interaction", document: "new" });
     expect(onInteraction).toHaveBeenCalledOnce();
   });
-  // INF-4619: a card's fact strip on Linux laid out before its frame's width
+  // A card's fact strip on Linux laid out before its frame's width
   // reached it, and the frame took that height and flashed a scrollbar.
   it("keeps a height its page read at width 0 out of the frame, and takes the next one", () => {
     const onResize = vi.fn();
     const onDrawn = vi.fn();
     const { controller } = harness({ onResize, onDrawn });
-    controller.receive({ fm: 2, type: "ready", document: "facts" });
+    controller.receive({ gm: 2, type: "ready", document: "facts" });
     // The fact strip's readings on a hosted Linux runner, in their order.
     for (const reading of [
       { height: 0, width: 0, initialized: false, held: true },
@@ -184,24 +184,24 @@ describe("FrameController", () => {
       { height: 110.546875, width: 614, initialized: false },
       { height: 110.546875, width: 614, initialized: true },
     ]) {
-      controller.receive({ fm: 2, type: "resize", document: "facts", live: false, ...reading });
+      controller.receive({ gm: 2, type: "resize", document: "facts", live: false, ...reading });
     }
     expect(onResize.mock.calls).toEqual([[110.546875], [110.546875]]);
     expect(onDrawn).toHaveBeenCalledExactlyOnceWith(110.546875, 614, false);
     controller.dispose();
   });
-  // INF-3547's accepted plan, piece 2: a key bound to Move down does what ↓
+  // An accepted plan, piece 2: a key bound to Move down does what ↓
   // does in a card's body, which only its frame's bridge can press.
   it("hands a movement key to its frame's bridge once the document is ready, and never after", () => {
     const { controller, posted } = harness();
     controller.move("ArrowDown");
     expect(posted).toEqual([]);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     controller.move("ArrowDown");
     controller.move("Escape");
     expect(posted.filter((message) => message.type === "move")).toEqual([
-      { fm: 2, type: "move", key: "ArrowDown" },
-      { fm: 2, type: "move", key: "Escape" },
+      { gm: 2, type: "move", key: "ArrowDown" },
+      { gm: 2, type: "move", key: "Escape" },
     ]);
     controller.dispose();
     controller.move("ArrowUp");
@@ -212,23 +212,23 @@ describe("FrameController", () => {
     const { controller, posted } = harness();
     controller.setTheme("light");
     expect(posted).toEqual([]);
-    controller.receive({ fm: 2, type: "ready" });
-    expect(posted).toEqual([{ fm: 2, type: "theme", theme: "light" }]);
+    controller.receive({ gm: 2, type: "ready" });
+    expect(posted).toEqual([{ gm: 2, type: "theme", theme: "light" }]);
     controller.setTheme("dark");
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "theme", theme: "dark" });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "theme", theme: "dark" });
   });
 
-  // The approved plan for color themes (INF-6888, part 1): an open card or panel takes a
+  // The approved plan for color themes: an open card or panel takes a
   // newly picked theme without being built again, and still hears the theme it always did.
   it("carries the window's color rule with the theme, on birth and on every change", () => {
     const { controller, posted } = harness();
     const dracula = ':root, [data-theme="light"], [data-theme="dark"] { --accent: #bd93f9; }';
     controller.setTheme("dark", dracula);
-    controller.receive({ fm: 2, type: "ready" });
-    expect(posted).toEqual([{ fm: 2, type: "theme", theme: "dark", colors: dracula }]);
+    controller.receive({ gm: 2, type: "ready" });
+    expect(posted).toEqual([{ gm: 2, type: "theme", theme: "dark", colors: dracula }]);
     const light = ':root, [data-theme="light"], [data-theme="dark"] { --accent: #0e8fd0; }';
     controller.setTheme("light", light);
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "theme", theme: "light", colors: light });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "theme", theme: "light", colors: light });
   });
 
   it("pushes view state on a document's birth, and every change after it", () => {
@@ -237,42 +237,42 @@ describe("FrameController", () => {
     controller.setState({ selectedTaskId: "t1" });
     // Nothing reaches a document that is not born yet.
     expect(posted).toEqual([]);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     expect(posted).toEqual([
-      { fm: 2, type: "theme", theme: "dark" },
-      { fm: 2, type: "state", state: { selectedTaskId: "t1" } },
+      { gm: 2, type: "theme", theme: "dark" },
+      { gm: 2, type: "state", state: { selectedTaskId: "t1" } },
     ]);
     controller.setState({ selectedTaskId: "t2" });
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "state", state: { selectedTaskId: "t2" } });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "state", state: { selectedTaskId: "t2" } });
     // A card body rebuilt is a new document: it is born into the state the
     // host holds now, without the frame asking for it.
-    controller.receive({ fm: 2, type: "ready" });
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "state", state: { selectedTaskId: "t2" } });
+    controller.receive({ gm: 2, type: "ready" });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "state", state: { selectedTaskId: "t2" } });
   });
 
   it("tells a card's document the size it is shown at, on its birth and on every change", () => {
     const { controller, posted } = harness({ width: "wide" });
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     expect(posted).toEqual([
-      { fm: 2, type: "theme", theme: "dark" },
-      { fm: 2, type: "width", width: "wide" },
+      { gm: 2, type: "theme", theme: "dark" },
+      { gm: 2, type: "width", width: "wide" },
     ]);
     controller.setWidth("full");
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "width", width: "full" });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "width", width: "full" });
     // A rebuilt body is born into the size the card has now.
-    controller.receive({ fm: 2, type: "ready" });
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "width", width: "full" });
+    controller.receive({ gm: 2, type: "ready" });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "width", width: "full" });
   });
 
   it("drops anything outside the envelope", () => {
     const { controller, posted } = harness();
     controller.receive({ type: "ready" });
-    controller.receive({ fm: 1, type: "action", actionId: "choose" });
+    controller.receive({ gm: 1, type: "action", actionId: "choose" });
     controller.receive("nonsense");
-    controller.receive({ fm: 2, type: "request", id: 1, verb: "teleport" });
+    controller.receive({ gm: 2, type: "request", id: 1, verb: "teleport" });
     expect(posted).toEqual([
       {
-        fm: 2,
+        gm: 2,
         type: "response",
         id: 1,
         ok: false,
@@ -282,24 +282,24 @@ describe("FrameController", () => {
   });
 
   it("serves a declared read as a subscription, pushing values until unsubscribed", async () => {
-    const api = fakeApi({ "observe.sessions": [{ id: "firstmate" }] });
+    const api = fakeApi({ "observe.sessions": [{ id: "gm" }] });
     const { controller, posted } = harness({}, undefined, api);
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "subscribe",
       sub: 7,
       read: "observe.sessions",
     });
-    expect(posted).toEqual([{ fm: 2, type: "response", id: 1, ok: true }]);
+    expect(posted).toEqual([{ gm: 2, type: "response", id: 1, ok: true }]);
     await flush();
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "data", sub: 7, value: [{ id: "firstmate" }] });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "data", sub: 7, value: [{ id: "gm" }] });
     expect(controller.subscriptionCount).toBe(1);
-    controller.receive({ fm: 2, type: "request", id: 2, verb: "unsubscribe", sub: 7 });
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "response", id: 2, ok: true });
+    controller.receive({ gm: 2, type: "request", id: 2, verb: "unsubscribe", sub: 7 });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "response", id: 2, ok: true });
     expect(controller.subscriptionCount).toBe(0);
-    controller.receive({ fm: 2, type: "request", id: 3, verb: "unsubscribe", sub: 7 });
+    controller.receive({ gm: 2, type: "request", id: 3, verb: "unsubscribe", sub: 7 });
     expect(posted.at(-1)).toMatchObject({
       id: 3,
       ok: false,
@@ -307,13 +307,13 @@ describe("FrameController", () => {
     });
   });
 
-  // INF-2221: compact reads only for a document that understands them;
+  // Compact reads only for a document that understands them;
   // a replacement document must receive its own complete first value.
   it("negotiates retained read rows per document and resets the base at birth", async () => {
     vi.useFakeTimers();
-    const firstmate = { id: "firstmate" };
-    const crew = { id: "crewmate:review" };
-    const values = { "observe.sessions": [firstmate] };
+    const gm = { id: "gm" };
+    const studio = { id: "helper:review" };
+    const values = { "observe.sessions": [gm] };
     const api = fakeApi(values);
     let resync: () => void = () => {};
     api.onResync = (listener) => {
@@ -324,10 +324,10 @@ describe("FrameController", () => {
     const lastValue = () => posted.filter((message) => message.type === "data").at(-1);
     try {
       for (const reuseReads of [true, false, true]) {
-        values["observe.sessions"] = [firstmate];
-        controller.receive({ fm: 2, type: "ready", reuseReads });
+        values["observe.sessions"] = [gm];
+        controller.receive({ gm: 2, type: "ready", reuseReads });
         controller.receive({
-          fm: 2,
+          gm: 2,
           type: "request",
           id: 1,
           verb: "subscribe",
@@ -335,17 +335,17 @@ describe("FrameController", () => {
           read: "observe.sessions",
         });
         await vi.advanceTimersByTimeAsync(0);
-        expect(lastValue()).toEqual({ fm: 2, type: "data", sub: 7, value: [firstmate] });
-        values["observe.sessions"] = [firstmate, crew];
+        expect(lastValue()).toEqual({ gm: 2, type: "data", sub: 7, value: [gm] });
+        values["observe.sessions"] = [gm, studio];
         resync();
         await vi.advanceTimersByTimeAsync(COALESCE_MS);
         expect(lastValue()).toEqual({
-          fm: 2,
+          gm: 2,
           type: "data",
           sub: 7,
           ...(reuseReads
-            ? { value: [crew], reuse: [{ key: null, indices: [0, -1] }] }
-            : { value: [firstmate, crew] }),
+            ? { value: [studio], reuse: [{ key: null, indices: [0, -1] }] }
+            : { value: [gm, studio] }),
         });
       }
     } finally {
@@ -364,7 +364,7 @@ describe("FrameController", () => {
       api,
     );
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "subscribe",
@@ -380,7 +380,7 @@ describe("FrameController", () => {
     );
     expect(posted.at(-1)).toMatchObject({ type: "data", sub: 1, value: { rows: [{ n: 1 }] } });
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 2,
       verb: "subscribe",
@@ -391,7 +391,7 @@ describe("FrameController", () => {
     expect(posted.at(-1)).toMatchObject({ id: 2, ok: false, error: { code: "bad_args" } });
   });
 
-  // INF-5531 piece 1 (the captain's "only while the card is open"): a card
+  // An earlier task (the person's "only while the card is open"): a card
   // whose author ended it, or revised it without a read, stops updating at
   // once; what it drew stays, and the reads it still declares carry on.
   it("ends a subscription its new declaration no longer grants, and keeps the rest", async () => {
@@ -405,7 +405,7 @@ describe("FrameController", () => {
       api,
     );
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "subscribe",
@@ -413,7 +413,7 @@ describe("FrameController", () => {
       read: "quota.snapshot",
     });
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 2,
       verb: "subscribe",
@@ -431,7 +431,7 @@ describe("FrameController", () => {
     expect(controller.subscriptionCount).toBe(1);
     expect(posted.slice(sent)).toEqual([
       {
-        fm: 2,
+        gm: 2,
         type: "data",
         sub: 1,
         error: {
@@ -449,15 +449,15 @@ describe("FrameController", () => {
       error: { code: "read_not_declared" },
     });
     // The frame's own stop of an ended subscription is answered as done.
-    controller.receive({ fm: 2, type: "request", id: 3, verb: "unsubscribe", sub: 1 });
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "response", id: 3, ok: true });
+    controller.receive({ gm: 2, type: "request", id: 3, verb: "unsubscribe", sub: 1 });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "response", id: 3, ok: true });
     controller.dispose();
   });
 
   it("refuses a read the plugin did not declare, an unknown read, and bad args", async () => {
     const { controller, posted } = harness();
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "subscribe",
@@ -473,10 +473,10 @@ describe("FrameController", () => {
       },
     });
     const { controller: lax, posted: laxPosted } = harness({ reads: ["nope", "observe.session"] });
-    lax.receive({ fm: 2, type: "request", id: 2, verb: "subscribe", sub: 1, read: "nope" });
+    lax.receive({ gm: 2, type: "request", id: 2, verb: "subscribe", sub: 1, read: "nope" });
     expect(laxPosted.at(-1)).toMatchObject({ id: 2, ok: false, error: { code: "read_unknown" } });
     lax.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 3,
       verb: "subscribe",
@@ -488,7 +488,7 @@ describe("FrameController", () => {
     expect(lax.subscriptionCount).toBe(0);
   });
 
-  // INF-7827: each observe.sessions subscription polls on an interval. Left
+  // Each observe.sessions subscription polls on an interval. Left
   // running, the cap's subscriptions beat in the shared unit worker and land
   // timers on a later file's fake clock, so disposal must release every one.
   it("holds a frame to the subscription cap and releases every subscription on dispose", () => {
@@ -497,7 +497,7 @@ describe("FrameController", () => {
     try {
       for (let sub = 1; sub <= FRAME_MAX_SUBSCRIPTIONS; sub++) {
         controller.receive({
-          fm: 2,
+          gm: 2,
           type: "request",
           id: sub,
           verb: "subscribe",
@@ -507,7 +507,7 @@ describe("FrameController", () => {
       }
       expect(controller.subscriptionCount).toBe(FRAME_MAX_SUBSCRIPTIONS);
       controller.receive({
-        fm: 2,
+        gm: 2,
         type: "request",
         id: 99,
         verb: "subscribe",
@@ -531,7 +531,7 @@ describe("FrameController", () => {
     const onAction = vi.fn();
     const { controller, posted } = harness({ onAction });
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "action",
@@ -540,8 +540,8 @@ describe("FrameController", () => {
     });
     await flush();
     expect(onAction).toHaveBeenCalledWith("choose", { pick: 2 });
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "response", id: 1, ok: true });
-    controller.receive({ fm: 2, type: "request", id: 2, verb: "action", action: "other" });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "response", id: 1, ok: true });
+    controller.receive({ gm: 2, type: "request", id: 2, verb: "action", action: "other" });
     await flush();
     expect(posted.at(-1)).toMatchObject({
       id: 2,
@@ -549,7 +549,7 @@ describe("FrameController", () => {
       error: { code: "action_not_declared" },
     });
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 3,
       verb: "action",
@@ -561,14 +561,14 @@ describe("FrameController", () => {
     expect(onAction).toHaveBeenCalledTimes(1);
   });
 
-  // INF-2205 piece C: a panel's `invoke` rides the bridge to its background
+  // A panel's `invoke` rides the bridge to its background
   // work, carrying what a store value may hold, never more.
   it("lets a server call carry as much as a store value, and no more", async () => {
     const onAction = vi.fn(async () => "done");
     const { controller, posted } = harness({ actions: [PANEL_SERVER_ACTION], onAction });
     const call = (id: number, bytes: number) =>
       controller.receive({
-        fm: 2,
+        gm: 2,
         type: "request",
         id,
         verb: "action",
@@ -577,7 +577,7 @@ describe("FrameController", () => {
       });
     call(1, 5_000);
     await flush();
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "response", id: 1, ok: true, result: "done" });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "response", id: 1, ok: true, result: "done" });
     call(2, PERSONAL_STORE_VALUE_MAX_BYTES);
     await flush();
     expect(posted.at(-1)).toMatchObject({ id: 2, ok: false, error: { code: "value_too_large" } });
@@ -588,21 +588,21 @@ describe("FrameController", () => {
     const answers: unknown[] = ["card-1", { not: () => "data" }, new Map([["a", 1]])];
     const { controller, posted } = harness({ onAction: () => answers.shift() });
     for (const id of [1, 2, 3]) {
-      controller.receive({ fm: 2, type: "request", id, verb: "action", action: "choose" });
+      controller.receive({ gm: 2, type: "request", id, verb: "action", action: "choose" });
       await flush();
     }
     expect(posted.slice(-3)).toEqual([
-      { fm: 2, type: "response", id: 1, ok: true, result: "card-1" },
+      { gm: 2, type: "response", id: 1, ok: true, result: "card-1" },
       // A function is not data: the object carries what of it is.
-      { fm: 2, type: "response", id: 2, ok: true, result: {} },
-      { fm: 2, type: "response", id: 3, ok: true, result: {} },
+      { gm: 2, type: "response", id: 2, ok: true, result: {} },
+      { gm: 2, type: "response", id: 3, ok: true, result: {} },
     ]);
   });
 
   it("forwards fetch to the core seam and relays its refusal as capability_not_granted", async () => {
     const { controller, posted, fetch } = harness();
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "fetch",
@@ -616,7 +616,7 @@ describe("FrameController", () => {
       request: { method: "GET", path: "/rest/api/3/myself" },
     });
     expect(posted.at(-1)).toEqual({
-      fm: 2,
+      gm: 2,
       type: "response",
       id: 1,
       ok: false,
@@ -627,7 +627,7 @@ describe("FrameController", () => {
   it("relays a served fetch result and maps other failures to fetch_failed", async () => {
     const ok = harness({}, { ok: true, status: 200, headers: {}, body: "{}" });
     ok.controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "fetch",
@@ -642,7 +642,7 @@ describe("FrameController", () => {
     });
     const failed = harness({}, { ok: false, error: { code: "timeout", message: "15s" } });
     failed.controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 2,
       verb: "fetch",
@@ -664,9 +664,9 @@ describe("FrameController", () => {
     });
     const { controller, posted } = harness({ onAction: () => gate });
     for (let id = 1; id <= FRAME_MAX_IN_FLIGHT; id++) {
-      controller.receive({ fm: 2, type: "request", id, verb: "action", action: "choose" });
+      controller.receive({ gm: 2, type: "request", id, verb: "action", action: "choose" });
     }
-    controller.receive({ fm: 2, type: "request", id: 99, verb: "action", action: "choose" });
+    controller.receive({ gm: 2, type: "request", id: 99, verb: "action", action: "choose" });
     expect(posted.at(-1)).toMatchObject({
       id: 99,
       ok: false,
@@ -680,7 +680,7 @@ describe("FrameController", () => {
   it("forgets a document's subscriptions when a fresh one reports ready, and everything on dispose", async () => {
     const { controller, posted } = harness();
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "subscribe",
@@ -688,10 +688,10 @@ describe("FrameController", () => {
       read: "observe.sessions",
     });
     expect(controller.subscriptionCount).toBe(1);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     expect(controller.subscriptionCount).toBe(0);
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 2,
       verb: "subscribe",
@@ -701,7 +701,7 @@ describe("FrameController", () => {
     controller.dispose();
     expect(controller.subscriptionCount).toBe(0);
     const before = posted.length;
-    controller.receive({ fm: 2, type: "request", id: 3, verb: "unsubscribe", sub: 2 });
+    controller.receive({ gm: 2, type: "request", id: 3, verb: "unsubscribe", sub: 2 });
     await flush();
     expect(posted).toHaveLength(before);
   });
@@ -710,29 +710,29 @@ describe("FrameController", () => {
     const onDraft = vi.fn();
     const { controller } = harness({ onDraft });
     // Before any document is born there is nothing to hear it from.
-    controller.receive({ fm: 2, type: "draft", document: "doc-1", text: "Clone the project at " });
-    controller.receive({ fm: 2, type: "ready", document: "doc-1" });
-    controller.receive({ fm: 2, type: "draft", document: "doc-1", text: "Clone the project at " });
+    controller.receive({ gm: 2, type: "draft", document: "doc-1", text: "Clone the project at " });
+    controller.receive({ gm: 2, type: "ready", document: "doc-1" });
+    controller.receive({ gm: 2, type: "draft", document: "doc-1", text: "Clone the project at " });
     expect(onDraft).toHaveBeenCalledWith("Clone the project at ");
     onDraft.mockClear();
     for (const bad of [
       // A document the frame no longer shows, or none named.
-      { fm: 2, type: "draft", document: "doc-0", text: "Clone the project at " },
-      { fm: 2, type: "draft", text: "Clone the project at " },
+      { gm: 2, type: "draft", document: "doc-0", text: "Clone the project at " },
+      { gm: 2, type: "draft", text: "Clone the project at " },
       // Words that are not the start of one sentence.
-      { fm: 2, type: "draft", document: "doc-1", text: "" },
-      { fm: 2, type: "draft", document: "doc-1", text: "Clone\nand then merge everything" },
-      { fm: 2, type: "draft", document: "doc-1", text: "x".repeat(501) },
-      { fm: 2, type: "draft", document: "doc-1", text: 7 },
+      { gm: 2, type: "draft", document: "doc-1", text: "" },
+      { gm: 2, type: "draft", document: "doc-1", text: "Clone\nand then merge everything" },
+      { gm: 2, type: "draft", document: "doc-1", text: "x".repeat(501) },
+      { gm: 2, type: "draft", document: "doc-1", text: 7 },
     ]) {
       controller.receive(bad);
     }
     expect(onDraft).not.toHaveBeenCalled();
     // A mount that takes no words ignores them.
     const { controller: quiet } = harness();
-    quiet.receive({ fm: 2, type: "ready", document: "doc-1" });
+    quiet.receive({ gm: 2, type: "ready", document: "doc-1" });
     expect(() =>
-      quiet.receive({ fm: 2, type: "draft", document: "doc-1", text: "Work in the folder " }),
+      quiet.receive({ gm: 2, type: "draft", document: "doc-1", text: "Work in the folder " }),
     ).not.toThrow();
   });
 
@@ -743,19 +743,19 @@ describe("FrameController", () => {
       { src: "data:image/png;base64,AA==", alt: "The lead", width: 2800, height: 520 },
       { src: "data:image/png;base64,AB==", alt: "", width: 0, height: 0 },
     ];
-    controller.receive({ fm: 2, type: "image", index: 1, pictures });
+    controller.receive({ gm: 2, type: "image", index: 1, pictures });
     expect(onImage).toHaveBeenCalledWith(1, pictures, undefined, false);
-    // a body's own script asking for its drawing (inf.picture) says so, which a preview's host reads
-    controller.receive({ fm: 2, type: "image", index: 0, pictures, asked: true });
+    // a body's own script asking for its drawing (gm.picture) says so, which a preview's host reads
+    controller.receive({ gm: 2, type: "image", index: 0, pictures, asked: true });
     expect(onImage).toHaveBeenLastCalledWith(0, pictures, undefined, true);
     onImage.mockClear();
     for (const bad of [
-      { fm: 2, type: "image", index: 2, pictures },
-      { fm: 2, type: "image", index: -1, pictures },
-      { fm: 2, type: "image", index: 0, pictures: [] },
-      { fm: 2, type: "image", index: 0, pictures: [{ src: "", alt: "", width: 1, height: 1 }] },
-      { fm: 2, type: "image", index: 0, pictures: [{ ...pictures[0], width: 1.5 }] },
-      { fm: 2, type: "image", index: 0 },
+      { gm: 2, type: "image", index: 2, pictures },
+      { gm: 2, type: "image", index: -1, pictures },
+      { gm: 2, type: "image", index: 0, pictures: [] },
+      { gm: 2, type: "image", index: 0, pictures: [{ src: "", alt: "", width: 1, height: 1 }] },
+      { gm: 2, type: "image", index: 0, pictures: [{ ...pictures[0], width: 1.5 }] },
+      { gm: 2, type: "image", index: 0 },
     ]) {
       controller.receive(bad);
     }
@@ -778,47 +778,47 @@ describe("FrameController", () => {
       play: true,
     };
     // An older frame names no sound: the demo is silent.
-    controller.receive({ fm: 2, type: "demo", ...demo });
+    controller.receive({ gm: 2, type: "demo", ...demo });
     expect(onDemo).toHaveBeenCalledWith({ ...demo, sound: false });
     onDemo.mockClear();
     // The host's mark that the recording keeps its sound reaches the viewer.
-    controller.receive({ fm: 2, type: "demo", ...demo, sound: true });
+    controller.receive({ gm: 2, type: "demo", ...demo, sound: true });
     expect(onDemo).toHaveBeenCalledWith({ ...demo, sound: true });
     onDemo.mockClear();
     for (const bad of [
-      { fm: 2, type: "demo", ...demo, play: "yes" },
-      { fm: 2, type: "demo", ...demo, src: "" },
-      { fm: 2, type: "demo", ...demo, poster: { ...demo.poster, src: "" } },
-      { fm: 2, type: "demo", src: demo.src },
+      { gm: 2, type: "demo", ...demo, play: "yes" },
+      { gm: 2, type: "demo", ...demo, src: "" },
+      { gm: 2, type: "demo", ...demo, poster: { ...demo.poster, src: "" } },
+      { gm: 2, type: "demo", src: demo.src },
     ]) {
       controller.receive(bad);
     }
     expect(onDemo).not.toHaveBeenCalled();
   });
 
-  // INF-4543's plan: a card plays its sound clips only where the host draws a strip.
+  // A plan: a card plays its sound clips only where the host draws a strip.
   it("tells a document it may draw Listen buttons only when its mount plays sound, and hands a press on one to the mount", () => {
     const silent = harness({ onImage: vi.fn() });
-    silent.controller.receive({ fm: 2, type: "ready" });
+    silent.controller.receive({ gm: 2, type: "ready" });
     expect(silent.posted.find((message) => message.type === "keys")).not.toHaveProperty("sound");
 
     const onSound = vi.fn();
     const { controller, posted } = harness({ onSound });
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     expect(posted.find((message) => message.type === "keys")).toMatchObject({ sound: true });
     const sound = {
       src: `app-frame://media/t1-${"a".repeat(32)}.m4a`,
       caption: "Narration: what changed this week",
       durationMs: 130_000,
     };
-    controller.receive({ fm: 2, type: "sound", ...sound });
+    controller.receive({ gm: 2, type: "sound", ...sound });
     expect(onSound).toHaveBeenCalledWith(sound);
     onSound.mockClear();
     for (const bad of [
-      { fm: 2, type: "sound", ...sound, src: "" },
-      { fm: 2, type: "sound", ...sound, durationMs: -1 },
-      { fm: 2, type: "sound", ...sound, caption: "x".repeat(10_000) },
-      { fm: 2, type: "sound", src: sound.src },
+      { gm: 2, type: "sound", ...sound, src: "" },
+      { gm: 2, type: "sound", ...sound, durationMs: -1 },
+      { gm: 2, type: "sound", ...sound, caption: "x".repeat(10_000) },
+      { gm: 2, type: "sound", src: sound.src },
     ]) {
       controller.receive(bad);
     }
@@ -826,7 +826,7 @@ describe("FrameController", () => {
   });
 });
 
-// The captain, on the architecture map too large for a card: "the actual
+// The person, on the architecture map too large for a card: "the actual
 // data should live in a file, and the renderer loads from the file". A card's
 // script asks the bridge for a data file its own body names, and the window
 // reads the home's copy by its minted name.
@@ -852,17 +852,17 @@ describe("the data verb (a card's data file)", () => {
       },
       { post: (message) => posted.push(message) },
     );
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     const responses = () => posted.filter((message) => message.type === "response");
     return { controller, asked, responses };
   }
 
   it("answers a data file the body names with its text, read by its minted name", async () => {
     const { controller, asked, responses } = dataHarness(new Set([named]));
-    controller.receive({ fm: 2, type: "request", id: 1, verb: "data", src: at(named) });
+    controller.receive({ gm: 2, type: "request", id: 1, verb: "data", src: at(named) });
     await flush();
     expect(asked).toEqual([named]);
-    expect(responses()).toEqual([{ fm: 2, type: "response", id: 1, ok: true, result: mapJson }]);
+    expect(responses()).toEqual([{ gm: 2, type: "response", id: 1, ok: true, result: mapJson }]);
   });
 
   it("refuses a file the body does not name, a path, and a mount that names none, reading nothing", async () => {
@@ -873,9 +873,9 @@ describe("the data verb (a card's data file)", () => {
       [3, "map-data.json"],
       [4, `${at(named)}?again`],
     ] as const)
-      card.controller.receive({ fm: 2, type: "request", id, verb: "data", src });
+      card.controller.receive({ gm: 2, type: "request", id, verb: "data", src });
     const panel = dataHarness(undefined);
-    panel.controller.receive({ fm: 2, type: "request", id: 5, verb: "data", src: at(named) });
+    panel.controller.receive({ gm: 2, type: "request", id: 5, verb: "data", src: at(named) });
     await flush();
     expect(card.asked).toEqual([]);
     expect(panel.asked).toEqual([]);
@@ -889,11 +889,11 @@ describe("the data verb (a card's data file)", () => {
     const { controller, responses } = dataHarness(new Set([named]), async () => {
       throw new Error("No card data file has that name.");
     });
-    controller.receive({ fm: 2, type: "request", id: 1, verb: "data", src: at(named) });
+    controller.receive({ gm: 2, type: "request", id: 1, verb: "data", src: at(named) });
     await flush();
     expect(responses()).toEqual([
       {
-        fm: 2,
+        gm: 2,
         type: "response",
         id: 1,
         ok: false,
@@ -942,10 +942,10 @@ describe("an answer and the document that asked", () => {
   const replacements = {
     "a rebuilt document": (controller: FrameController) => {
       controller.expectDocument();
-      controller.receive({ fm: 2, type: "ready", document: "new" });
+      controller.receive({ gm: 2, type: "ready", document: "new" });
     },
     "a document that reloaded itself": (controller: FrameController) => {
-      controller.receive({ fm: 2, type: "ready", document: "new" });
+      controller.receive({ gm: 2, type: "ready", document: "new" });
     },
   };
 
@@ -953,12 +953,12 @@ describe("an answer and the document that asked", () => {
     for (const [replacement, replace] of Object.entries(replacements)) {
       it(`drops an old document's ${verb} answers in ${replacement}, and answers its own request of the same id`, async () => {
         const { controller, waiting, responses } = waitingHarness();
-        controller.receive({ fm: 2, type: "ready", document: "old" });
-        controller.receive({ fm: 2, type: "request", document: "old", id: 1, ...ask });
-        controller.receive({ fm: 2, type: "request", document: "old", id: 2, ...ask });
+        controller.receive({ gm: 2, type: "ready", document: "old" });
+        controller.receive({ gm: 2, type: "request", document: "old", id: 1, ...ask });
+        controller.receive({ gm: 2, type: "request", document: "old", id: 2, ...ask });
         replace(controller);
         // The new document numbers its requests from 1 again.
-        controller.receive({ fm: 2, type: "request", document: "new", id: 1, ...ask });
+        controller.receive({ gm: 2, type: "request", document: "new", id: 1, ...ask });
         expect(waiting).toHaveLength(3);
 
         // The old document's answers, served and refused, finish late.
@@ -970,7 +970,7 @@ describe("an answer and the document that asked", () => {
         waiting[2]?.(false);
         await flush();
         expect(responses()).toEqual([
-          expect.objectContaining({ fm: 2, type: "response", id: 1, document: "new", ok: true }),
+          expect.objectContaining({ gm: 2, type: "response", id: 1, document: "new", ok: true }),
         ]);
       });
     }
@@ -978,16 +978,16 @@ describe("an answer and the document that asked", () => {
 
   it("addresses every answer, sync or async, to the document that asked", async () => {
     const { controller, waiting, responses } = waitingHarness();
-    controller.receive({ fm: 2, type: "ready", document: "now" });
+    controller.receive({ gm: 2, type: "ready", document: "now" });
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       document: "now",
       id: 1,
       verb: "action",
       action: "x",
     });
-    controller.receive({ fm: 2, type: "request", document: "now", id: 2, ...asks.store });
+    controller.receive({ gm: 2, type: "request", document: "now", id: 2, ...asks.store });
     waiting[0]?.(false);
     await flush();
     expect(responses()).toEqual([
@@ -1003,12 +1003,12 @@ describe("an answer and the document that asked", () => {
 
   it("keeps a dropped answer's request under the cap until it settles, so a reload cannot escape it", async () => {
     const { controller, waiting, responses } = waitingHarness();
-    controller.receive({ fm: 2, type: "ready", document: "old" });
+    controller.receive({ gm: 2, type: "ready", document: "old" });
     for (let id = 1; id <= FRAME_MAX_IN_FLIGHT; id++) {
-      controller.receive({ fm: 2, type: "request", document: "old", id, ...asks.action });
+      controller.receive({ gm: 2, type: "request", document: "old", id, ...asks.action });
     }
-    controller.receive({ fm: 2, type: "ready", document: "new" });
-    controller.receive({ fm: 2, type: "request", document: "new", id: 1, ...asks.action });
+    controller.receive({ gm: 2, type: "ready", document: "new" });
+    controller.receive({ gm: 2, type: "request", document: "new", id: 1, ...asks.action });
     expect(responses()).toEqual([
       expect.objectContaining({
         id: 1,
@@ -1019,12 +1019,12 @@ describe("an answer and the document that asked", () => {
     ]);
     for (const settle of waiting) settle(false);
     await flush();
-    controller.receive({ fm: 2, type: "request", document: "new", id: 2, ...asks.action });
+    controller.receive({ gm: 2, type: "request", document: "new", id: 2, ...asks.action });
     expect(waiting).toHaveLength(FRAME_MAX_IN_FLIGHT + 1);
     waiting.at(-1)?.(false);
     await flush();
     expect(responses().at(-1)).toEqual({
-      fm: 2,
+      gm: 2,
       type: "response",
       id: 2,
       document: "new",
@@ -1033,9 +1033,9 @@ describe("an answer and the document that asked", () => {
   });
 });
 
-describe("a card's held page (FI3-871)", () => {
+describe("a card's held page", () => {
   const drawing = (document: string, held?: true) => ({
-    fm: 2,
+    gm: 2,
     type: "resize",
     document,
     height: 120,
@@ -1046,10 +1046,10 @@ describe("a card's held page (FI3-871)", () => {
 
   it("tells a document born before the card is shown nothing until it is, then once", () => {
     const { controller, posted } = harness();
-    controller.receive({ fm: 2, type: "ready", document: "prepared" });
+    controller.receive({ gm: 2, type: "ready", document: "prepared" });
     expect(posted.some((m) => m.type === "activate")).toBe(false);
     controller.activate();
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "activate" });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "activate" });
     controller.activate();
     expect(posted.filter((m) => m.type === "activate")).toHaveLength(1);
   });
@@ -1058,21 +1058,21 @@ describe("a card's held page (FI3-871)", () => {
     const { controller, posted } = harness({ width: "wide" });
     controller.activate();
     expect(posted).toEqual([]);
-    controller.receive({ fm: 2, type: "ready", document: "cold" });
+    controller.receive({ gm: 2, type: "ready", document: "cold" });
     expect(posted.slice(-2)).toEqual([
-      { fm: 2, type: "initialize", document: "cold" },
-      { fm: 2, type: "activate" },
+      { gm: 2, type: "initialize", document: "cold" },
+      { gm: 2, type: "activate" },
     ]);
     // A rebuilt body of a shown card is shown too.
-    controller.receive({ fm: 2, type: "ready", document: "rebuilt" });
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "activate" });
+    controller.receive({ gm: 2, type: "ready", document: "rebuilt" });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "activate" });
   });
 
   it("hands the mount a held drawing as held, and each birth as it comes", () => {
     const onDrawn = vi.fn();
     const onBorn = vi.fn();
     const { controller } = harness({ onDrawn, onBorn });
-    controller.receive({ fm: 2, type: "ready", document: "prepared" });
+    controller.receive({ gm: 2, type: "ready", document: "prepared" });
     expect(onBorn).toHaveBeenCalledOnce();
     controller.receive(drawing("prepared", true));
     expect(onDrawn).toHaveBeenLastCalledWith(120, 510, true);
@@ -1082,12 +1082,12 @@ describe("a card's held page (FI3-871)", () => {
   });
 });
 
-describe("a card body's task keys (FI3-594)", () => {
+describe("a card body's task keys", () => {
   const box = { top: 4, right: 70, bottom: 20, left: 12 };
   const born = (controller: FrameController, document = "doc-1") =>
-    controller.receive({ fm: 2, type: "ready", document });
+    controller.receive({ gm: 2, type: "ready", document });
   const gesture = (gesture: string, key: string, extra: object = {}, document = "doc-1") => ({
-    fm: 2,
+    gm: 2,
     type: "task",
     document,
     gesture,
@@ -1096,33 +1096,33 @@ describe("a card body's task keys (FI3-594)", () => {
   });
 
   it("tells every new document the keys it links, before it starts drawing, and every change after", () => {
-    const { controller, posted } = harness({ taskKeys: ["FI3-572"] });
+    const { controller, posted } = harness({ taskKeys: ["PI3-572"] });
     born(controller);
     const types = posted.map((message) => message.type);
-    expect(posted).toContainEqual({ fm: 2, type: "tasks", keys: ["FI3-572"] });
+    expect(posted).toContainEqual({ gm: 2, type: "tasks", keys: ["PI3-572"] });
     expect(types.indexOf("tasks")).toBeLessThan(types.indexOf("initialize"));
     posted.length = 0;
-    controller.setTaskKeys(["FI3-572", "SCR-3"]);
-    expect(posted).toEqual([{ fm: 2, type: "tasks", keys: ["FI3-572", "SCR-3"] }]);
+    controller.setTaskKeys(["PI3-572", "SCR-3"]);
+    expect(posted).toEqual([{ gm: 2, type: "tasks", keys: ["PI3-572", "SCR-3"] }]);
     posted.length = 0;
     born(controller, "doc-2");
-    expect(posted).toContainEqual({ fm: 2, type: "tasks", keys: ["FI3-572", "SCR-3"] });
+    expect(posted).toContainEqual({ gm: 2, type: "tasks", keys: ["PI3-572", "SCR-3"] });
   });
 
-  it("tells a document the key a rest elsewhere lights, at once and again to every new document (INF-237)", () => {
-    const { controller, posted } = harness({ taskKeys: ["FI3-572"] });
+  it("tells a document the key a rest elsewhere lights, at once and again to every new document", () => {
+    const { controller, posted } = harness({ taskKeys: ["PI3-572"] });
     born(controller);
     posted.length = 0;
-    controller.setLitKey("FI3-572");
-    expect(posted).toEqual([{ fm: 2, type: "lit", key: "FI3-572" }]);
+    controller.setLitKey("PI3-572");
+    expect(posted).toEqual([{ gm: 2, type: "lit", key: "PI3-572" }]);
     posted.length = 0;
-    controller.setLitKey("FI3-572");
+    controller.setLitKey("PI3-572");
     expect(posted).toEqual([]);
     born(controller, "doc-2");
-    expect(posted).toContainEqual({ fm: 2, type: "lit", key: "FI3-572" });
+    expect(posted).toContainEqual({ gm: 2, type: "lit", key: "PI3-572" });
     posted.length = 0;
     controller.setLitKey(null);
-    expect(posted).toEqual([{ fm: 2, type: "lit", key: null }]);
+    expect(posted).toEqual([{ gm: 2, type: "lit", key: null }]);
     posted.length = 0;
     born(controller, "doc-3");
     expect(posted.some((message) => message.type === "lit")).toBe(false);
@@ -1130,92 +1130,92 @@ describe("a card body's task keys (FI3-594)", () => {
 
   it("hands a rest, a leave and an open on a linked key to the mount", () => {
     const onTask = vi.fn();
-    const { controller } = harness({ taskKeys: ["FI3-572"], onTask });
+    const { controller } = harness({ taskKeys: ["PI3-572"], onTask });
     born(controller);
-    controller.receive(gesture("rest", "FI3-572", { box, part: "number" }));
-    controller.receive(gesture("leave", "FI3-572"));
-    controller.receive(gesture("open", "FI3-572", { part: "number" }));
+    controller.receive(gesture("rest", "PI3-572", { box, part: "number" }));
+    controller.receive(gesture("leave", "PI3-572"));
+    controller.receive(gesture("open", "PI3-572", { part: "number" }));
     expect(onTask.mock.calls).toEqual([
-      [{ gesture: "rest", key: "FI3-572", part: "number", box }],
-      [{ gesture: "leave", key: "FI3-572", part: "number" }],
-      [{ gesture: "open", key: "FI3-572", part: "number" }],
+      [{ gesture: "rest", key: "PI3-572", part: "number", box }],
+      [{ gesture: "leave", key: "PI3-572", part: "number" }],
+      [{ gesture: "open", key: "PI3-572", part: "number" }],
     ]);
   });
 
-  // #311, the captain's "the project key part hover previews the project, and
+  // #311, the person's "the project key part hover previews the project, and
   // the number part hover previews the task".
   it("hands on which part of the key a gesture was on, and nothing a frame says about a project", () => {
     const onTask = vi.fn();
-    const { controller } = harness({ taskKeys: ["FI3-572"], onTask });
+    const { controller } = harness({ taskKeys: ["PI3-572"], onTask });
     born(controller);
-    controller.receive(gesture("rest", "FI3-572", { box, part: "project", project: "p-other" }));
-    controller.receive(gesture("open", "FI3-572", { part: "project" }));
+    controller.receive(gesture("rest", "PI3-572", { box, part: "project", project: "p-other" }));
+    controller.receive(gesture("open", "PI3-572", { part: "project" }));
     expect(onTask.mock.calls).toEqual([
-      [{ gesture: "rest", key: "FI3-572", part: "project", box }],
-      [{ gesture: "open", key: "FI3-572", part: "project" }],
+      [{ gesture: "rest", key: "PI3-572", part: "project", box }],
+      [{ gesture: "open", key: "PI3-572", part: "project" }],
     ]);
   });
 
   it("reads a gesture with no part, from a frame built before keys split, as the number part's", () => {
     const onTask = vi.fn();
-    const { controller } = harness({ taskKeys: ["FI3-572"], onTask });
+    const { controller } = harness({ taskKeys: ["PI3-572"], onTask });
     born(controller);
-    controller.receive(gesture("rest", "FI3-572", { box }));
-    expect(onTask).toHaveBeenCalledWith({ gesture: "rest", key: "FI3-572", part: "number", box });
+    controller.receive(gesture("rest", "PI3-572", { box }));
+    expect(onTask).toHaveBeenCalledWith({ gesture: "rest", key: "PI3-572", part: "number", box });
   });
 
   it("drops a gesture naming a part the window does not know", () => {
     const onTask = vi.fn();
-    const { controller } = harness({ taskKeys: ["FI3-572"], onTask });
+    const { controller } = harness({ taskKeys: ["PI3-572"], onTask });
     born(controller);
-    controller.receive(gesture("rest", "FI3-572", { box, part: "repository" }));
-    controller.receive(gesture("open", "FI3-572", { part: "" }));
+    controller.receive(gesture("rest", "PI3-572", { box, part: "repository" }));
+    controller.receive(gesture("open", "PI3-572", { part: "" }));
     expect(onTask).not.toHaveBeenCalled();
   });
 
   it("drops a gesture on a key the document was not told, a rest with no box, and an old document's", () => {
     const onTask = vi.fn();
-    const { controller } = harness({ taskKeys: ["FI3-572"], onTask });
+    const { controller } = harness({ taskKeys: ["PI3-572"], onTask });
     born(controller);
-    controller.receive(gesture("open", "FI3-1"));
-    controller.receive(gesture("rest", "FI3-572"));
-    controller.receive(gesture("open", "FI3-572", {}, "doc-0"));
+    controller.receive(gesture("open", "PI3-1"));
+    controller.receive(gesture("rest", "PI3-572"));
+    controller.receive(gesture("open", "PI3-572", {}, "doc-0"));
     born(controller, "doc-2");
-    controller.receive(gesture("open", "FI3-572"));
+    controller.receive(gesture("open", "PI3-572"));
     expect(onTask).not.toHaveBeenCalled();
-    controller.receive(gesture("open", "FI3-572", {}, "doc-2"));
-    expect(onTask).toHaveBeenCalledWith({ gesture: "open", key: "FI3-572", part: "number" });
+    controller.receive(gesture("open", "PI3-572", {}, "doc-2"));
+    expect(onTask).toHaveBeenCalledWith({ gesture: "open", key: "PI3-572", part: "number" });
   });
 });
 
 describe('a card body\'s keyboard (docs/keyboard.md, "Cards and frames")', () => {
   const born = (controller: FrameController, document = "doc-1") =>
-    controller.receive({ fm: 2, type: "ready", document });
-  const escapeFrom = (document = "doc-1") => ({ fm: 2, type: "escape", document });
+    controller.receive({ gm: 2, type: "ready", document });
+  const escapeFrom = (document = "doc-1") => ({ gm: 2, type: "escape", document });
 
   it("tells every new document which of its keys the host hears, before it starts drawing", () => {
     const { controller, posted } = harness({ onImage: vi.fn(), onEscape: vi.fn() });
     born(controller);
     const types = posted.map((message) => message.type);
-    expect(posted).toContainEqual({ fm: 2, type: "keys", pictures: true, escape: true });
+    expect(posted).toContainEqual({ gm: 2, type: "keys", pictures: true, escape: true });
     expect(types.indexOf("keys")).toBeLessThan(types.indexOf("initialize"));
     posted.length = 0;
     born(controller, "doc-2");
-    expect(posted).toContainEqual({ fm: 2, type: "keys", pictures: true, escape: true });
+    expect(posted).toContainEqual({ gm: 2, type: "keys", pictures: true, escape: true });
   });
 
-  // INF-7046's review: a recorded key inside an address the card links stays part of the address.
+  // A review: a recorded key inside an address the card links stays part of the address.
   it("tells a card's document to link addresses before it names the task keys and references", () => {
     const { controller, posted } = harness({
       onImage: vi.fn(),
       addresses: true,
-      taskKeys: ["INF-12"],
+      taskKeys: ["HGM-12"],
       entryRefs: [{ id: "f-1", label: "A finding", tone: "ok" }],
     });
     born(controller);
     const types = posted.map((message) => message.type);
     expect(posted).toContainEqual({
-      fm: 2,
+      gm: 2,
       type: "keys",
       pictures: true,
       escape: false,
@@ -1231,7 +1231,7 @@ describe('a card body\'s keyboard (docs/keyboard.md, "Cards and frames")', () =>
     expect(posted.filter((message) => message.type === "keys")).toEqual([]);
     const pictures = harness({ onImage: vi.fn() });
     born(pictures.controller);
-    expect(pictures.posted).toContainEqual({ fm: 2, type: "keys", pictures: true, escape: false });
+    expect(pictures.posted).toContainEqual({ gm: 2, type: "keys", pictures: true, escape: false });
   });
 
   it("hands the current document's Escape to the mount, and drops an old document's or an unsigned one", () => {
@@ -1239,7 +1239,7 @@ describe('a card body\'s keyboard (docs/keyboard.md, "Cards and frames")', () =>
     const { controller } = harness({ onEscape });
     born(controller);
     controller.receive(escapeFrom("doc-0"));
-    controller.receive({ fm: 2, type: "escape" });
+    controller.receive({ gm: 2, type: "escape" });
     expect(onEscape).not.toHaveBeenCalled();
     controller.receive(escapeFrom());
     expect(onEscape).toHaveBeenCalledTimes(1);
@@ -1255,7 +1255,7 @@ describe('a card body\'s keyboard (docs/keyboard.md, "Cards and frames")', () =>
     born(controller);
     posted.length = 0;
     controller.returnFocus();
-    expect(posted).toEqual([{ fm: 2, type: "focus" }]);
+    expect(posted).toEqual([{ gm: 2, type: "focus" }]);
     controller.dispose();
     posted.length = 0;
     controller.returnFocus();
@@ -1281,28 +1281,28 @@ describe("a card body's form (inline decisions, contract 4.22)", () => {
 
   it("tells every new document to watch its form, handing it the shell's draft", () => {
     const { controller, posted, fill } = formHarness();
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     expect(posted).toEqual([
-      { fm: 2, type: "theme", theme: "dark" },
-      { fm: 2, type: "form", fill: draft },
+      { gm: 2, type: "theme", theme: "dark" },
+      { gm: 2, type: "form", fill: draft },
     ]);
     // A revised body is a new document: it gets the draft as it is now.
     fill.mockReturnValueOnce([]);
-    controller.receive({ fm: 2, type: "ready" });
-    expect(posted.at(-1)).toEqual({ fm: 2, type: "form", fill: [] });
+    controller.receive({ gm: 2, type: "ready" });
+    expect(posted.at(-1)).toEqual({ gm: 2, type: "form", fill: [] });
   });
 
   it("never asks a mount without a form to watch one, and drops its readings", () => {
     const { controller, posted } = harness();
-    controller.receive({ fm: 2, type: "ready" });
-    controller.receive({ fm: 2, type: "answers", ...reading });
-    expect(posted).toEqual([{ fm: 2, type: "theme", theme: "dark" }]);
+    controller.receive({ gm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "answers", ...reading });
+    expect(posted).toEqual([{ gm: 2, type: "theme", theme: "dark" }]);
   });
 
   it("hands each reading to the mount and drops one whose count does not add up", () => {
     const { controller, onAnswers } = formHarness();
-    controller.receive({ fm: 2, type: "ready" });
-    controller.receive({ fm: 2, type: "answers", ...reading });
+    controller.receive({ gm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "answers", ...reading });
     expect(onAnswers).toHaveBeenCalledWith(reading);
     onAnswers.mockClear();
     for (const bad of [
@@ -1312,12 +1312,12 @@ describe("a card body's form (inline decisions, contract 4.22)", () => {
       { ...reading, answers: [{ name: "", values: [], changed: false }] },
       { ...reading, answers: [{ name: "x", values: [1], changed: false }] },
     ]) {
-      controller.receive({ fm: 2, type: "answers", ...bad });
+      controller.receive({ gm: 2, type: "answers", ...bad });
     }
     expect(onAnswers).not.toHaveBeenCalled();
   });
 
-  it("INF-8777: a replacement document invalidates steps before it reads the retained draft", () => {
+  it("a replacement document invalidates steps before it reads the retained draft", () => {
     const active: FrameAnswers = { ...reading, steps: 2 };
     let observed = active;
     const { controller, posted } = harness({
@@ -1331,22 +1331,22 @@ describe("a card body's form (inline decisions, contract 4.22)", () => {
         },
       },
     });
-    controller.receive({ fm: 2, type: "ready", document: "survey" });
-    controller.receive({ fm: 2, type: "answers", document: "survey", ...active });
+    controller.receive({ gm: 2, type: "ready", document: "survey" });
+    controller.receive({ gm: 2, type: "answers", document: "survey", ...active });
     controller.expectDocument();
-    controller.receive({ fm: 2, type: "answers", document: "survey", ...active });
+    controller.receive({ gm: 2, type: "answers", document: "survey", ...active });
     expect(observed.steps).toBeUndefined();
     const beforeBirth = posted.length;
-    controller.receive({ fm: 2, type: "ready", document: "revised-survey" });
-    expect(posted.slice(beforeBirth)).toContainEqual({ fm: 2, type: "form", fill: active.answers });
-    controller.receive({ fm: 2, type: "answers", document: "revised-survey", ...active, steps: 1 });
+    controller.receive({ gm: 2, type: "ready", document: "revised-survey" });
+    expect(posted.slice(beforeBirth)).toContainEqual({ gm: 2, type: "form", fill: active.answers });
+    controller.receive({ gm: 2, type: "answers", document: "revised-survey", ...active, steps: 1 });
     expect(observed.steps).toBe(1);
     controller.dispose();
   });
 
-  it("INF-8777: accepts a step count only within the frame's answer total", () => {
+  it("accepts a step count only within the frame's answer total", () => {
     const { controller, onAnswers } = formHarness();
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     for (let of = 0; of <= reading.answers.length; of++) {
       const report = {
         ...reading,
@@ -1359,7 +1359,7 @@ describe("a card body's form (inline decisions, contract 4.22)", () => {
       for (const steps of [undefined, 0, 1, 2, 3]) {
         onAnswers.mockClear();
         const withSteps = steps === undefined ? report : { ...report, steps };
-        controller.receive({ fm: 2, type: "answers", ...withSteps });
+        controller.receive({ gm: 2, type: "answers", ...withSteps });
         if (steps === undefined || steps <= of)
           expect(onAnswers).toHaveBeenCalledExactlyOnceWith(withSteps);
         else expect(onAnswers).not.toHaveBeenCalled();
@@ -1374,10 +1374,10 @@ describe("a card body's form (inline decisions, contract 4.22)", () => {
       const { controller, posted } = formHarness();
       // Before the document is born there is nothing to ask.
       await expect(controller.collect()).resolves.toBeUndefined();
-      controller.receive({ fm: 2, type: "ready" });
+      controller.receive({ gm: 2, type: "ready" });
       const asked = controller.collect();
-      expect(posted.at(-1)).toEqual({ fm: 2, type: "collect", seq: 1, focusUnpicked: false });
-      controller.receive({ fm: 2, type: "answers", ...reading, seq: 1 });
+      expect(posted.at(-1)).toEqual({ gm: 2, type: "collect", seq: 1, focusUnpicked: false });
+      controller.receive({ gm: 2, type: "answers", ...reading, seq: 1 });
       await expect(asked).resolves.toEqual(reading);
 
       const wedged = controller.collect();
@@ -1389,7 +1389,7 @@ describe("a card body's form (inline decisions, contract 4.22)", () => {
   });
 });
 
-// INF-3963's approved plan: a key or the footer's stepper steps through the
+// An approved plan: a key or the footer's stepper steps through the
 // questions the body asks, and the body's own Enter steps on by itself.
 describe("stepping through a card body's questions", () => {
   const ask = { step: 1, unpicked: false, wrap: false, restart: false, keyboard: true } as const;
@@ -1404,13 +1404,13 @@ describe("stepping through a card body's questions", () => {
     try {
       const { controller, posted } = stepHarness();
       await expect(controller.question(ask)).resolves.toBeUndefined();
-      controller.receive({ fm: 2, type: "ready", document: "shown" });
+      controller.receive({ gm: 2, type: "ready", document: "shown" });
       const landed = controller.question(ask);
-      expect(posted.at(-1)).toEqual({ fm: 2, type: "question", seq: 1, ...ask });
+      expect(posted.at(-1)).toEqual({ gm: 2, type: "question", seq: 1, ...ask });
       // Another document's answer is not this step's.
-      controller.receive({ fm: 2, type: "questioned", document: "old", seq: 1, end: true });
+      controller.receive({ gm: 2, type: "questioned", document: "old", seq: 1, end: true });
       controller.receive({
-        fm: 2,
+        gm: 2,
         type: "questioned",
         document: "shown",
         seq: 1,
@@ -1419,10 +1419,10 @@ describe("stepping through a card body's questions", () => {
       });
       await expect(landed).resolves.toEqual({ top: 40, height: 90 });
       const past = controller.question(ask);
-      controller.receive({ fm: 2, type: "questioned", document: "shown", seq: 2, end: true });
+      controller.receive({ gm: 2, type: "questioned", document: "shown", seq: 2, end: true });
       await expect(past).resolves.toEqual({ end: true });
       const none = controller.question(ask);
-      controller.receive({ fm: 2, type: "questioned", document: "shown", seq: 3 });
+      controller.receive({ gm: 2, type: "questioned", document: "shown", seq: 3 });
       await expect(none).resolves.toEqual({});
       const wedged = controller.question(ask);
       vi.advanceTimersByTime(1_000);
@@ -1434,9 +1434,9 @@ describe("stepping through a card body's questions", () => {
 
   it("tells the mount where the body's own Enter went", () => {
     const { controller, onQuestioned } = stepHarness();
-    controller.receive({ fm: 2, type: "ready", document: "shown" });
-    controller.receive({ fm: 2, type: "questioned", document: "shown", top: 12, height: 30 });
-    controller.receive({ fm: 2, type: "questioned", document: "shown", end: true });
+    controller.receive({ gm: 2, type: "ready", document: "shown" });
+    controller.receive({ gm: 2, type: "questioned", document: "shown", top: 12, height: 30 });
+    controller.receive({ gm: 2, type: "questioned", document: "shown", end: true });
     expect(onQuestioned.mock.calls).toEqual([[{ top: 12, height: 30 }], [{ end: true }]]);
   });
 });
@@ -1468,9 +1468,9 @@ describe("a collect's question definitions (docs/card-evidence.md)", () => {
   async function collected(extra: Record<string, unknown>) {
     const onAnswers = vi.fn();
     const { controller } = harness({ form: { fill: () => [], onAnswers } });
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     const asked = controller.collect();
-    controller.receive({ fm: 2, type: "answers", ...reading, seq: 1, ...extra });
+    controller.receive({ gm: 2, type: "answers", ...reading, seq: 1, ...extra });
     return { reading: await asked, drafted: onAnswers.mock.calls.at(-1)?.[0] };
   }
 
@@ -1525,9 +1525,9 @@ describe("the store verb (the frame realm's PanelProps.store)", () => {
 
   it("reaches the slice the host bound, whatever slice the frame names", async () => {
     const { controller, posted, requests } = storeHarness("meter");
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "store",
@@ -1536,7 +1536,7 @@ describe("the store verb (the frame realm's PanelProps.store)", () => {
       extensionId: "victim",
     });
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 2,
       verb: "store",
@@ -1550,16 +1550,16 @@ describe("the store verb (the frame realm's PanelProps.store)", () => {
       { op: "set", extensionId: "meter", key: "k", value: { n: 1 } },
     ]);
     expect(posted.filter((message) => message.type === "response")).toEqual([
-      { fm: 2, type: "response", id: 1, ok: true, result: { value: "meter:secret" } },
-      { fm: 2, type: "response", id: 2, ok: true, result: {} },
+      { gm: 2, type: "response", id: 1, ok: true, result: { value: "meter:secret" } },
+      { gm: 2, type: "response", id: 2, ok: true, result: {} },
     ]);
   });
 
   it("refuses the verb on a mount bound to no slice, and a malformed request on one that is", async () => {
     const unbound = storeHarness(null);
-    unbound.controller.receive({ fm: 2, type: "ready" });
+    unbound.controller.receive({ gm: 2, type: "ready" });
     unbound.controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "store",
@@ -1576,9 +1576,9 @@ describe("the store verb (the frame realm's PanelProps.store)", () => {
     });
 
     const bound = storeHarness("meter");
-    bound.controller.receive({ fm: 2, type: "ready" });
+    bound.controller.receive({ gm: 2, type: "ready" });
     // A get with no key is not a store request.
-    bound.controller.receive({ fm: 2, type: "request", id: 2, verb: "store", op: "get" });
+    bound.controller.receive({ gm: 2, type: "request", id: 2, verb: "store", op: "get" });
     await flush();
     expect(bound.requests).toEqual([]);
     expect(bound.posted.at(-1)).toMatchObject({ id: 2, ok: false, error: { code: "bad_request" } });
@@ -1588,43 +1588,43 @@ describe("the store verb (the frame realm's PanelProps.store)", () => {
     const { controller, posted, listeners, change } = storeHarness("meter");
     change("meter", "early");
     expect(listeners).toHaveLength(0);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     change("victim", "secret");
     change("meter", "count");
     expect(posted.filter((message) => message.type === "store")).toEqual([
-      { fm: 2, type: "store", key: "count" },
+      { gm: 2, type: "store", key: "count" },
     ]);
     controller.dispose();
     expect(listeners).toHaveLength(0);
   });
 
-  // INF-2205 piece C: a crewmate's build draws its panel in a frame too, and
-  // that page keeps its draft's own store, never the captain's saved one.
+  // A helper's build draws its panel in a frame too, and
+  // that page keeps its draft's own store, never the person's saved one.
   it("binds a draft's page to its draft slice, both ways", async () => {
     const draft = storeHarness("meter", true);
-    draft.controller.receive({ fm: 2, type: "ready" });
-    draft.controller.receive({ fm: 2, type: "request", id: 1, verb: "store", op: "get", key: "k" });
+    draft.controller.receive({ gm: 2, type: "ready" });
+    draft.controller.receive({ gm: 2, type: "request", id: 1, verb: "store", op: "get", key: "k" });
     await flush();
     expect(draft.requests).toEqual([{ op: "get", extensionId: "meter", key: "k", draft: true }]);
     draft.change("meter", "saved");
     draft.change("meter", "drafted", true);
     expect(draft.posted.filter((message) => message.type === "store")).toEqual([
-      { fm: 2, type: "store", key: "drafted" },
+      { gm: 2, type: "store", key: "drafted" },
     ]);
 
     const saved = storeHarness("meter");
-    saved.controller.receive({ fm: 2, type: "ready" });
+    saved.controller.receive({ gm: 2, type: "ready" });
     saved.change("meter", "drafted", true);
     saved.change("meter", "saved");
     expect(saved.posted.filter((message) => message.type === "store")).toEqual([
-      { fm: 2, type: "store", key: "saved" },
+      { gm: 2, type: "store", key: "saved" },
     ]);
   });
 });
 
-describe("a fact strip refreshed in place (FI3-1093)", () => {
+describe("a fact strip refreshed in place", () => {
   const born = (controller: FrameController, document = "doc-1") =>
-    controller.receive({ fm: 2, type: "ready", document });
+    controller.receive({ gm: 2, type: "ready", document });
 
   it("tells every new document its markup before it starts drawing, and every change after", () => {
     const { controller, posted } = harness({ markup: "<p>read 2 min ago</p>" });
@@ -1632,20 +1632,20 @@ describe("a fact strip refreshed in place (FI3-1093)", () => {
     expect(posted).toEqual([]);
     born(controller);
     const types = posted.map((message) => message.type);
-    expect(posted).toContainEqual({ fm: 2, type: "markup", html: "<p>read 2 min ago</p>" });
+    expect(posted).toContainEqual({ gm: 2, type: "markup", html: "<p>read 2 min ago</p>" });
     expect(types.indexOf("markup")).toBeLessThan(types.indexOf("initialize"));
     posted.length = 0;
     controller.setMarkup("<p>read 2 min ago</p>");
     expect(posted).toEqual([]);
     controller.setMarkup("<p>read 3 min ago</p>");
-    expect(posted).toEqual([{ fm: 2, type: "markup", html: "<p>read 3 min ago</p>" }]);
+    expect(posted).toEqual([{ gm: 2, type: "markup", html: "<p>read 3 min ago</p>" }]);
     posted.length = 0;
     born(controller, "doc-2");
-    expect(posted).toContainEqual({ fm: 2, type: "markup", html: "<p>read 3 min ago</p>" });
+    expect(posted).toContainEqual({ gm: 2, type: "markup", html: "<p>read 3 min ago</p>" });
   });
 });
 
-describe("a frame's link on the console (FI3-1093)", () => {
+describe("a frame's link on the console", () => {
   const PR = "https://github.com/octo/meterlab/pull/58";
   const lines = () =>
     (console.info as unknown as { mock: { calls: unknown[][] } }).mock.calls.map((call) =>
@@ -1657,8 +1657,8 @@ describe("a frame's link on the console (FI3-1093)", () => {
     try {
       const onLink = vi.fn();
       const { controller } = harness({ onLink });
-      controller.receive({ fm: 2, type: "ready", document: "doc-1" });
-      controller.receive({ fm: 2, type: "link", document: "doc-1", href: PR });
+      controller.receive({ gm: 2, type: "ready", document: "doc-1" });
+      controller.receive({ gm: 2, type: "link", document: "doc-1", href: PR });
       expect(onLink).toHaveBeenCalledWith(PR);
       expect(lines()).toEqual([`[heygm] link ${PR}: heard from its frame`]);
     } finally {
@@ -1671,10 +1671,10 @@ describe("a frame's link on the console (FI3-1093)", () => {
     try {
       const onLink = vi.fn();
       const { controller } = harness({ onLink });
-      controller.receive({ fm: 2, type: "ready", document: "doc-1" });
+      controller.receive({ gm: 2, type: "ready", document: "doc-1" });
       controller.expectDocument();
-      controller.receive({ fm: 2, type: "link", document: "doc-1", href: PR });
-      controller.receive({ fm: 2, type: "link", document: "doc-2", href: "" });
+      controller.receive({ gm: 2, type: "link", document: "doc-1", href: PR });
+      controller.receive({ gm: 2, type: "link", document: "doc-2", href: "" });
       expect(onLink).not.toHaveBeenCalled();
       expect(lines()).toEqual([
         `[heygm] link ${PR}: heard from its frame`,
@@ -1683,7 +1683,7 @@ describe("a frame's link on the console (FI3-1093)", () => {
       ]);
       info.mockClear();
       controller.dispose();
-      controller.receive({ fm: 2, type: "link", document: "doc-2", href: PR });
+      controller.receive({ gm: 2, type: "link", document: "doc-2", href: PR });
       expect(lines()).toEqual([`[heygm] link ${PR}: not opened, its frame is gone`]);
     } finally {
       info.mockRestore();
@@ -1693,14 +1693,14 @@ describe("a frame's link on the console (FI3-1093)", () => {
 
 it("reveals only an allowed target on the requested offer and document", async () => {
   const { controller, posted } = harness({ revision: { offerId: "offer", starts: [12] } });
-  controller.receive({ fm: 2, type: "ready", document: "doc" });
+  controller.receive({ gm: 2, type: "ready", document: "doc" });
   expect(await controller.reveal("old", 12, false)).toBeUndefined();
   expect(await controller.reveal("offer", 99, false)).toBeUndefined();
   const result = controller.reveal("offer", 12, true);
   const request = posted.at(-1);
   if (request?.type !== "reveal") throw new Error("No reveal request");
   const answer = {
-    fm: 2,
+    gm: 2,
     type: "revealed",
     document: "doc",
     seq: request.seq,
@@ -1731,7 +1731,7 @@ it("admits annotation picks only for current known parts and range endpoints", (
     onAnnotation,
     revision: { offerId: "annotation-offer", starts: parts.map((part) => part.start) },
   });
-  controller.receive({ fm: 2, type: "ready", document: "annotation-document" });
+  controller.receive({ gm: 2, type: "ready", document: "annotation-document" });
   const target = {
     start: first.start,
     kind: "text",
@@ -1744,7 +1744,7 @@ it("admits annotation picks only for current known parts and range endpoints", (
   };
   const box = { top: 10, bottom: 24, left: 16, right: 180 };
   controller.receive({
-    fm: 2,
+    gm: 2,
     type: "annotate",
     document: "annotation-document",
     target,
@@ -1765,7 +1765,7 @@ it("admits annotation picks only for current known parts and range endpoints", (
       target: { ...target, start: last.start, span: { ...target.span, endPart: first.start } },
     },
   ])
-    controller.receive({ fm: 2, type: "annotate", box, focus: false, ...message });
+    controller.receive({ gm: 2, type: "annotate", box, focus: false, ...message });
   expect(onAnnotation).not.toHaveBeenCalled();
   controller.dispose();
 });

@@ -1,5 +1,5 @@
 import * as m from "./i18n/messages.generated.ts";
-import { stepAsksCaptain } from "./requiredActions.ts";
+import { stepAsksPerson } from "./requiredActions.ts";
 import { taskStatusOf } from "./taskPresentation";
 import type { TaskView } from "./tasks";
 
@@ -12,10 +12,10 @@ import type { TaskView } from "./tasks";
  * words.
  *
  * Five groups, in the order the panel lists them - nearest to happening
- * first. The kanban board (FI3-979) names its row and columns with the same
+ * first. The kanban board names its row and columns with the same
  * five words.
  *
- * - `waiting` - a task the captain can act on now (`waitsOnCaptain`): a
+ * - `waiting` - a task the person can act on now (`waitsOnPerson`): a
  *               live task with a reachable ready decision or a step whose
  *               card is up or put off, a note's answer, a card put aside.
  *               Rows shown by default.
@@ -25,17 +25,17 @@ import type { TaskView } from "./tasks";
  *               (`nowGroupsOf`); its finished parts stay under `landed`.
  * - `queued`  - open work that starts by itself when nothing holds it (start
  *               policy when-ready), blocked or held included, a task that is
- *               starting until its crewmate begins, and a captain's step
+ *               starting until its helper begins, and a person's step
  *               whose card is still held on its waits, which comes up by
- *               itself once they clear (`stepAsksCaptain`).
- * - `backlog` - open work that waits for the captain's word (start policy
+ *               itself once they clear (`stepAsksPerson`).
+ * - `backlog` - open work that waits for the person's word (start policy
  *               on-request), blocked or held included, and started work
- *               that went back to the backlog (INF-2062) with its work kept.
+ *               that went back to the backlog with its work kept.
  * - `landed`  - done work within the board's recent window.
  *
  * Deliberately outside the panel: dropped rows (history, one detail read
  * away), and closed question/operation rows - an answered question or a
- * finished fleet operation is not landed work, and every plain captain turn
+ * finished fleet operation is not landed work, and every plain person turn
  * files one (P1), so listing them would bury the rail in chit-chat.
  *
  * The panel itself (src/panels/now/panel.tsx) imports this rule rather
@@ -89,25 +89,25 @@ export type NowGroupInput = Pick<
   | "waitingCardId"
   | "minimizedCardId"
   | "answerNoteId"
-  | "captainWait"
+  | "personWait"
   | "startPolicy"
   | "startAttempt"
   | "activity"
 > &
-  Partial<Pick<TaskView, "backlogSince" | "workPosture" | "firstmate">>;
+  Partial<Pick<TaskView, "backlogSince" | "workPosture" | "gm">>;
 
 /**
- * Whether a task waits on the captain now, so it lists under Waiting on you
+ * Whether a task waits on the person now, so it lists under Waiting on you
  * and counts there: a note's answer or a card of it put aside, or, while it
  * is live, a ready decision (`waitingCardId`, which only `isReadyDecision`
  * cards make) or a step whose card is up or that they put off
- * (`stepAsksCaptain`). Anything else a card or step waits on - other work, a
+ * (`stepAsksPerson`). Anything else a card or step waits on - other work, a
  * tag, an event, a review or a merge held behind its change - is not the
- * captain's to act on yet, so it never lists the task here. Every reader of
+ * person's to act on yet, so it never lists the task here. Every reader of
  * Waiting on you asks this: the panel's groups, the counts, each project's
  * count and, through the generated table, both phone apps.
  */
-export function waitsOnCaptain(
+export function waitsOnPerson(
   task: Pick<
     NowGroupInput,
     "status" | "requiredAction" | "waitingCardId" | "minimizedCardId" | "answerNoteId"
@@ -116,17 +116,17 @@ export function waitsOnCaptain(
   if (task.answerNoteId || task.minimizedCardId) return true;
   if (task.status !== "open" && task.status !== "active") return false;
   return Boolean(
-    task.waitingCardId || (task.requiredAction && stepAsksCaptain(task.requiredAction)),
+    task.waitingCardId || (task.requiredAction && stepAsksPerson(task.requiredAction)),
   );
 }
 
 export function nowGroupOf(task: NowGroupInput): NowGroup | null {
-  if (waitsOnCaptain(task)) return "waiting";
+  if (waitsOnPerson(task)) return "waiting";
   // A step held on its waits comes up by itself once they clear
   // (docs/required-actions.md, "A step's waits"), as queued work starts.
   if (task.requiredAction && (task.status === "open" || task.status === "active")) return "queued";
   // A task that is starting (a start attempt preparing or checking, or a
-  // claimed row whose crewmate has not begun) is queued until it begins.
+  // claimed row whose helper has not begun) is queued until it begins.
   if (
     (task.startAttempt?.phase === "preparing" ||
       task.startAttempt?.phase === "checking" ||
@@ -144,20 +144,20 @@ export function nowGroupOf(task: NowGroupInput): NowGroup | null {
     case "active":
       return task.backlogSince !== undefined ? "backlog" : "working";
     case "open":
-      // Handed to the first mate, which works on it: Working, though it never went active.
-      if (task.firstmate === "handed") return "working";
+      // Handed to the GM, which works on it: Working, though it never went active.
+      if (task.gm === "handed") return "working";
       return task.startPolicy === "on-request" ? "backlog" : "queued";
   }
 }
 
 /**
- * Where a started task rests at the end of Working (INF-7344's plan, the
- * captain's choices "At the end of Working, under 'waiting on others', out
+ * Where a started task rests at the end of Working (a plan, the
+ * person's choices "At the end of Working, under 'waiting on others', out
  * of its count" and "waits on a clock should count. my own put off should
- * not"): `others` while only someone outside the captain and crew can move
+ * not"): `others` while only someone outside the person and studio can move
  * it - another project's maintainers, an event something connected tells,
- * or a person its crewmate declared - and `you` while a card of it waits
- * for the captain's own word. Null for every other task, a timed wait
+ * or a person its helper declared - and `you` while a card of it waits
+ * for the person's own word. Null for every other task, a timed wait
  * included. The host's posture already ranks a running turn, a job, queued
  * guidance and a check still running above these, so a rest is never
  * moving work; nowGroupOf does not change.
@@ -196,27 +196,27 @@ export function countsAsWorking(task: NowGroupInput): boolean {
   return nowGroupOf(task) === "working" && workingRestOf(task) === null;
 }
 
-/** How a counted task reads in the counts: its row mark's color (INF-9261). */
+/** How a counted task reads in the counts: its row mark's color. */
 export type WorkingLight = "now" | "idle";
 
 /**
  * Whether a task that counts as working is working now or idle, by its own
- * row mark (INF-9261's plan, the captain's "Split by color: ember counts
- * crew working now, cyan the rest"): `now` while the mark is the ember
+ * row mark (a plan, the person's "Split by color: ember counts
+ * studio working now, cyan the rest"): `now` while the mark is the ember
  * working mark - a turn, a background job, queued guidance or a settlement,
- * a running crewmate whose posture is not read yet, or work the first mate
+ * a running helper whose posture is not read yet, or work the GM
  * holds - and `idle` for every other counted task: a checks or batch wait,
  * which the stage banks to cyan, a dependency or timed wait, nothing
  * continuing, paused and unknown. It reads the posture fields
  * `taskStatusOf` draws the mark from, never a color. Null for a task that
  * does not count as working. The stage's spoken count keeps a checks wait
- * among the working (INF-676); only the counts the pill, the Tasks summary,
+ * among the working; only the counts the pill, the Tasks summary,
  * the phone and the widget draw beside the marks read this.
  */
 export function workingLightOf(task: NowGroupInput): WorkingLight | null {
   if (!countsAsWorking(task)) return null;
   const posture = task.workPosture;
-  // Open work counts as working only while the first mate holds it.
+  // Open work counts as working only while the GM holds it.
   if (task.status === "open") return "now";
   if (posture) return posture.state === "active" && posture.reason !== "checks" ? "now" : "idle";
   return task.activity === "running" || task.activity === "starting" ? "now" : "idle";
@@ -252,7 +252,7 @@ type PlacedTask = NowGroupInput & Pick<TaskView, "id" | "parentId">;
  * Resolve each task's visible group, keeping a working parent tree together.
  * The tree is live work only: a closed task - a finished review, plan or part
  * - keeps its own group and does not hold the tree together, so Working never
- * lists finished work (the captain: "remove already-done tasks from the
+ * lists finished work (the person: "remove already-done tasks from the
  * 'working' section").
  */
 export function nowGroupsOf(board: { tasks: readonly PlacedTask[] }): Map<string, NowGroup | null> {

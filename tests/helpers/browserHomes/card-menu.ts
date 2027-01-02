@@ -5,10 +5,10 @@ import type { HomeRead } from "../browserFreshHome";
 const CARD_ID = "card-menu-release";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /**
- * One of the first mate's decisions, as its turn writes one: it takes a reply, so its head
+ * One of the GM's decisions, as its turn writes one: it takes a reply, so its head
  * carries Point at, and a person could share it, so its ⋯ menu holds Share beside Find.
  */
 export default function seed(userDataDir: string, { title }: { title: string }): void {
@@ -16,8 +16,8 @@ export default function seed(userDataDir: string, { title }: { title: string }):
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title,
       body:

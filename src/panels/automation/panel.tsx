@@ -29,7 +29,7 @@ import styles from "./panel.css";
  * read them stay, under the panel's own line saying so in the frame's
  * language, and the panel stays on its rail.
  *
- * Below the rules, under Kept running, it lists the jobs the captain asked
+ * Below the rules, under Kept running, it lists the jobs the person asked
  * to keep running past their task's close (`automation.kept`;
  * docs/leftover-programs.md, "Kept running"), by label and computer, and
  * counts them in its header. A kept job's row opens Settings → Automation
@@ -62,7 +62,7 @@ export default function AutomationPanel({ reads, rail, asks, point }: PanelProps
   useEffect(
     () =>
       reads.subscribe("automation.list", (list) => {
-        // The core's reason stays English for the first mate; the panel says it in its own words.
+        // The core's reason stays English for the GM; the panel says it in its own words.
         setUnreadable(list.state === "unavailable");
         // Unreadable keeps the rules last read; with none known, the panel stays as it was.
         if (list.state === "ready" || list.rules.length > 0) setRules(list.rules);
@@ -141,14 +141,14 @@ export default function AutomationPanel({ reads, rail, asks, point }: PanelProps
   };
 
   return (
-    <div ref={rootRef} className="fm-automation-panel" data-automation-panel="">
+    <div ref={rootRef} className="gm-automation-panel" data-automation-panel="">
       <style>{styles}</style>
       {unreadable && (
-        <p className="fm-automation-panel-said" data-automation-unavailable="">
+        <p className="gm-automation-panel-said" data-automation-unavailable="">
           {m.automationPanelUnreadable()}
         </p>
       )}
-      <ul className="fm-automation-panel-list" aria-label={m.automationPanelListLabel()}>
+      <ul className="gm-automation-panel-list" aria-label={m.automationPanelListLabel()}>
         {shown.map((rule) => (
           <li key={rule.id} data-automation-rule={rule.id} data-automation-stop={`rule:${rule.id}`}>
             <Row
@@ -167,10 +167,10 @@ export default function AutomationPanel({ reads, rail, asks, point }: PanelProps
       </ul>
       {kept.length > 0 && (
         <section data-automation-kept="" aria-labelledby="automation-panel-kept">
-          <h3 id="automation-panel-kept" className="fm-automation-panel-heading">
+          <h3 id="automation-panel-kept" className="gm-automation-panel-heading">
             {m.automationPanelKeptHeading()}
           </h3>
-          <ul className="fm-automation-panel-list" aria-label={m.automationPanelKeptHeading()}>
+          <ul className="gm-automation-panel-list" aria-label={m.automationPanelKeptHeading()}>
             {kept.map((job) => (
               <li
                 key={job.id}

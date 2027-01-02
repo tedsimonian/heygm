@@ -76,7 +76,7 @@ function fixtureRuns() {
     HEYGM_FIXTURE_RELEASE: release,
     // Their specs open no microphone. In a virtual Mac the global setup's
     // check would boot Electron first, for up to 20 s, past the wait for the
-    // held spec on a slow guest (INF-726).
+    // held spec on a slow guest.
     [MIC_PREFLIGHT]: "0",
   };
   // This suite's run owns its own temp root; the fixture runs open theirs.

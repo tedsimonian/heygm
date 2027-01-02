@@ -21,11 +21,11 @@ export class PanelGraphTooLarge extends Error {
 /**
  * Reads a panel's compiled graph once, for the window that draws it (the
  * frame realm, docs/ui-plugins.md): every `.mjs` under its version
- * directory, by forward-slashed relative path. The first mate reads it
+ * directory, by forward-slashed relative path. The GM reads it
  * here, where the files are, and sends the bytes; what the window's mount
  * serves afterwards is exactly these bytes, hashed into the document's
  * import map - a file written to the cache later reaches no frame. Each
- * file opens with the frame's WebRTC guard (INF-14701, frameWebRtc.ts): a
+ * file opens with the frame's WebRTC guard (frameWebRtc.ts): a
  * panel's module can run again in a frame the panel makes, where nothing
  * else ran before it, so every one of its files takes the guard.
  */

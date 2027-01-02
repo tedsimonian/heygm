@@ -9,7 +9,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { FIND_ELSEWHERE_MS, ProjectSetups } from "./projectSetups";
 
 /**
- * INF-15297's approved plan, part folder-elsewhere: a folder on a computer
+ * An approved plan, part folder-elsewhere: a folder on a computer
  * that runs work, proposed by that computer's name. The card names the
  * computer and says the folder there stays as it is, and a folder that is
  * not there is refused with the folders of a similar name on each computer.
@@ -206,7 +206,7 @@ describe("a proposed folder on another computer", () => {
 });
 
 /**
- * INF-14675's approved plan, part 1: the setup card for a folder whose own
+ * An approved plan, part 1: the setup card for a folder whose own
  * `.heygm/runbooks/` brings runbooks says how many, and that they arrive
  * off; a folder bringing none, or one git cannot read, gets no such line.
  */

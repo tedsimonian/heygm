@@ -16,7 +16,7 @@ import type { SettleServiceHost } from "./settleHost";
 
 /**
  * A task's change where the project lives, by owner: its checks read, its
- * merge sent, the captain's merge reviews prepared and sent, the crewmate's
+ * merge sent, the person's merge reviews prepared and sent, the helper's
  * check_change, and the change story published with the change opened.
  * Every owner shares one context: the task, project and forge it acts on.
  */

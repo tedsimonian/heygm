@@ -18,7 +18,7 @@ import org.junit.runner.RunWith
 import java.util.Collections
 
 /**
- * The approved Android plan's crew scene part (INF-10376): the scene draws on its own render thread with its own
+ * The approved Android plan's studio scene part: the scene draws on its own render thread with its own
  * Choreographer clock, never the main thread, so a stalled main thread never holds the motion. The renderer draws into
  * an offscreen surface while the main thread sleeps for two seconds; every frame is painted on the render thread and
  * the frames keep coming through the stall at no less than half the slowest moving level's rate.
@@ -60,7 +60,7 @@ class SceneRendererThreadTest {
             val during = synchronized(frames) { frames.filter { it.first in stallStart..stallEnd } }
             val threads = synchronized(frames) { frames.map { it.second }.toSet() }
 
-            assertEquals(setOf("crew-scene-render"), threads)
+            assertEquals(setOf("studio-scene-render"), threads)
             // The slowest moving level, Lean, draws 30 frames a second: 60 over the stall, so 30 leaves room for a busy emulator.
             assertTrue("only ${during.size} frames drew while the main thread slept", during.size >= 30)
         } finally {

@@ -41,21 +41,21 @@ export type FreshHomeAnswers = {
 
 /** One push main forwards to the window, as the core emitted it. */
 export type StoryPush =
-  | { channel: "inf:event"; payload: PushPayload<"inf:event"> }
-  | { channel: "inf:tasks"; payload: PushPayload<"inf:tasks"> }
-  | { channel: "inf:tasks:delta"; payload: PushPayload<"inf:tasks:delta"> };
+  | { channel: "gm:event"; payload: PushPayload<"gm:event"> }
+  | { channel: "gm:tasks"; payload: PushPayload<"gm:tasks"> }
+  | { channel: "gm:tasks:delta"; payload: PushPayload<"gm:tasks:delta"> };
 
 /**
- * A crewmate sent out and then cancelled, as the fresh home's core played it
+ * A helper sent out and then cancelled, as the fresh home's core played it
  * (./browserFreshHome.ts): each board the window reads on the way, and the
  * pushes between them in the order the core sent them.
  */
-export type CrewStory = {
+export type StudioStory = {
   fresh: TaskBoard;
-  /** Sent as one crewmate goes out and goes idle. */
+  /** Sent as one helper goes out and goes idle. */
   arrive: StoryPush[];
-  /** The board with that idle crewmate. */
-  crewed: TaskBoard;
+  /** The board with that idle helper. */
+  staffed: TaskBoard;
   cancel: StoryPush[];
   dropped: TaskBoard;
 };
@@ -75,7 +75,7 @@ export type LayoutReading = { losses: string[]; accepted: boolean };
  */
 export type LoadReading = { grades: boolean; share: number };
 
-/** One reading of the first mate idle wait: the label it read last, and whether it resolved. */
+/** One reading of the GM idle wait: the label it read last, and whether it resolved. */
 export type IdleReading = { read: string | null; resolved: boolean };
 
 /**
@@ -102,15 +102,15 @@ export type GuardCopyReading = { case: GuardCopyCase; told: string[]; after: str
 
 /**
  * One click on a site's copy button in `pageGuardHolds`: whether the guard
- * was never held (the crewmate drives), held (the captain holds the browser),
- * held and released (the captain returned it) or only told to hold by the
+ * was never held (the helper drives), held (the person holds the browser),
+ * held and released (the person returned it) or only told to hold by the
  * page itself (forged), what the button does, and whose
  * function it calls: the page's own, one from a window the page opened, one
  * from a window that window opened, or the browser's own copy command kept
  * from before the guard ran.
  */
 export type GuardHoldCase = {
-  who: "crewmate" | "captain" | "returned" | "forged";
+  who: "helper" | "person" | "returned" | "forged";
   action:
     | {
         kind: "command";
@@ -127,14 +127,14 @@ export type GuardHoldReading = { case: GuardHoldCase; answered: string; after: s
 
 /**
  * One clipboard read in `pageGuardReads`: whether the host answers its ask
- * no (the crewmate drives) or yes (the captain allowed it), which call reads,
+ * no (the helper drives) or yes (the person allowed it), which call reads,
  * whose function it calls - the page's own, one from a window the page opened
  * (on the page's clipboard or that window's own), one from a window that
  * window opened, or one from a frame on the page - and how the page tampers
  * with its built-ins or the guard first.
  */
 export type GuardReadCase = {
-  who: "crewmate" | "captain";
+  who: "helper" | "person";
   call: "readText" | "read";
   path: "own" | "opened" | "opened's own" | "nested" | "frame";
   tamper:
@@ -154,7 +154,7 @@ export type GuardReadReading = { case: GuardReadCase; answered: string; asks: nu
 
 /**
  * One camera or microphone request in `pageGuardMedia`: whether the host
- * answers its ask no (the crewmate drives) or yes (the captain allowed it),
+ * answers its ask no (the helper drives) or yes (the person allowed it),
  * which tracks the request asks for as the browser reads it, how its
  * constraints are written, and whose function it calls. A `getter` or
  * `proxy` request reads its last wanted member (video, or audio for the
@@ -162,7 +162,7 @@ export type GuardReadReading = { case: GuardReadCase; answered: string; asks: nu
  * that answers the guard and the browser differently would.
  */
 export type GuardMediaCase = {
-  who: "crewmate" | "captain";
+  who: "helper" | "person";
   wants: "camera" | "microphone" | "both";
   form: "plain" | "track constraints" | "null" | "document.all" | "inherited" | "getter" | "proxy";
   path: "own" | "frame" | "webkitGetUserMedia" | "navigator.getUserMedia";
@@ -181,7 +181,7 @@ export type GuardMediaReading = {
 
 /**
  * One passkey call in `pageGuardPasskeys`: whether the host answers its ask
- * no (the crewmate drives) or yes (the captain allowed it), which call the
+ * no (the helper drives) or yes (the person allowed it), which call the
  * page makes - a sign-in with a passkey (`get`), a new passkey (`create`),
  * the device check (`platform`, `isUserVerifyingPlatformAuthenticatorAvailable`)
  * or whether the quiet sign-in-field request is offered (`offer`,
@@ -193,7 +193,7 @@ export type GuardMediaReading = {
  * that answers the guard and the browser differently would.
  */
 export type GuardPasskeyCase = {
-  who: "crewmate" | "captain";
+  who: "helper" | "person";
   call: "get" | "create" | "platform" | "offer";
   form:
     | "plain"
@@ -226,7 +226,7 @@ export type WordGesture =
 declare module "vitest" {
   interface ProvidedContext {
     freshHome: FreshHomeAnswers;
-    crewStory: CrewStory;
+    studioStory: StudioStory;
   }
 }
 
@@ -268,7 +268,7 @@ declare module "vitest/browser" {
     collectGarbage(): Promise<void>;
     seededHome(input?: unknown): Promise<FreshHomeAnswers>;
     layoutReadings(probes: LayoutProbe[]): Promise<LayoutReading[]>;
-    firstmateIdleReadings(released?: boolean): Promise<IdleReading[]>;
+    gmIdleReadings(released?: boolean): Promise<IdleReading[]>;
     pageGuardCopies(held: string, cases: GuardCopyCase[]): Promise<GuardCopyReading[]>;
     pageGuardHolds(held: string, cases: GuardHoldCase[]): Promise<GuardHoldReading[]>;
     pageGuardReads(words: string, cases: GuardReadCase[]): Promise<GuardReadReading[]>;

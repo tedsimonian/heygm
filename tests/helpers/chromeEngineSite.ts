@@ -172,7 +172,7 @@ export const APP = "dict://word";
 export const UNCLAIMED = "heygm-unclaimed-probe://word";
 /** A button whose presses the page counts, which only reach it while the page takes input. */
 const PROBE = `<button id="probe" onclick="window.pressed=(window.pressed||0)+1;document.getElementById('presses').textContent='presses '+window.pressed">Probe</button><p id="presses">presses 0</p>`;
-/** A page with every way it can move itself, or a frame of its own, to another app (INF-10590's lab). */
+/** A page with every way it can move itself, or a frame of its own, to another app (an earlier task's lab). */
 const APP_PAGES: Record<string, string> = {
   "/app": `<!doctype html><title>App</title>
 <a href="${APP}">Link</a>
@@ -272,7 +272,7 @@ new WebSocket("ws://localhost:${other.port}/elsewhere");
   response.end(page ?? "not here");
 }
 
-/** Other ports on this computer a case's browser opened, as a crewmate opening them registers them. */
+/** Other ports on this computer a case's browser opened, as a helper opening them registers them. */
 export const openedPorts = new Set<number>();
 
 /** A server on another port of this computer, which no browser opened: each connection it was asked for. */
@@ -496,11 +496,11 @@ export async function press(page: HostBrowserPage, name: string, role = "button"
 }
 
 /**
- * The captain's press on a button, as the view sends it: the pointer moves onto it first. The
- * captain presses what a picture showed, and Chrome drops a press that reaches a new document
+ * The person's press on a button, as the view sends it: the pointer moves onto it first. The
+ * person presses what a picture showed, and Chrome drops a press that reaches a new document
  * before its first frame, so the page is drawn before the press.
  */
-export async function captainPress(page: HostBrowserPage, name: string): Promise<void> {
+export async function personPress(page: HostBrowserPage, name: string): Promise<void> {
   await page.capture({ fullPage: false });
   const box = await page.box(await targetNamed(page, name, "button"));
   if (!box) throw new Error(`${name} has no box`);

@@ -3,7 +3,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { shareAddresses, startShareServers } from "./server";
 
 /**
- * INF-16006's goal: two working copies can run the shared page browser tests at once. Each run's servers start on
+ * An earlier task's goal: two working copies can run the shared page browser tests at once. Each run's servers start on
  * ports of their own, and what a card sends to one run's collector reaches only that run.
  */
 test("two runs' servers start side by side, each collecting only what reaches its own collector", async () => {

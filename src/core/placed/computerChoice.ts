@@ -14,7 +14,7 @@ import { deliverableFor } from "../orchestrator/intentBrief";
 import type { TaskRecord } from "../storage/taskRecords";
 
 /**
- * The computer question (INF-1729, direction A; docs/helper.md, "Which
+ * The computer question (docs/work-mode.md, "Which
  * computer a new task starts on"): when two or more computers can run a new
  * Automatic task, the decision model reads the person's standing directions
  * beside the task, its priority and each computer's facts, and picks where it
@@ -25,7 +25,7 @@ import type { TaskRecord } from "../storage/taskRecords";
  *
  * Two shapes: two questions per computer, whether it can run the task and
  * what the directions say about running it there, which the app combines
- * with each computer's room (`cc16`, INF-10678), and the earlier two narrow
+ * with each computer's room (`cc16`), and the earlier two narrow
  * questions (`cc13`). Which answerer gets which is `QUESTION_FOR`, set from
  * the scored gate.
  */
@@ -264,7 +264,7 @@ export function computerChoiceQuestions(
 }
 
 /**
- * Which question version each answerer gets, from the scored gate (INF-10678,
+ * Which question version each answerer gets, from the scored gate (an earlier task,
  * docs/decision-models.md, "Scoring it"): an answerer gets the signals only
  * when, on the held-out cases, it lands at least as many tasks right as
  * `cc13` with no more confident wrong picks, keeps normal work off a reserved
@@ -280,9 +280,9 @@ export const QUESTION_FOR: {
 } = { chat: "cc19", native: "cc13" };
 
 /**
- * `cc18` (INF-14796) answers avoid for every computer but the one a plain
+ * `cc18` answers avoid for every computer but the one a plain
  * "run X on Y" sends the work to: read as none, another computer with room
- * would start the task while Y is busy. `cc19` (INF-16603's plan) is given
+ * would start the task while Y is busy. `cc19` (a plan) is given
  * no time and leaves out a sentence that gives a computer hours, which the
  * app checks itself; not now is only for a computer someone is using.
  */
@@ -415,8 +415,8 @@ export function signalQuestions(
  */
 export type ComputerAnswerDepends = { notNow: boolean; someone: boolean };
 
-/** Reading a pick again: a captain's Start now treats not now as avoid. */
-export type PickReading = { captainStart?: boolean };
+/** Reading a pick again: a person's Start now treats not now as avoid. */
+export type PickReading = { personStart?: boolean };
 
 /**
  * The pick from the signals. A computer the task's own words need (`only`)
@@ -424,7 +424,7 @@ export type PickReading = { captainStart?: boolean };
  * "can it run this task" is out, unless none would be left; among the rest,
  * one answered avoid or not now is out. When that leaves none, the task
  * waits for a not now computer (a hold, whatever its room), unless the
- * captain started it, and otherwise the avoided ones come back. Among those
+ * person started it, and otherwise the avoided ones come back. Among those
  * left, each set keeps to computers serving the best model when any does: a
  * computer answered use with room starts the task (the one the task
  * continues, else the most room); else another with room; else the task
@@ -461,7 +461,7 @@ export function readSignalPick(
   const able = capable.length ? capable : rows;
   const allowed = able.filter((row) => row.says !== DIRECTS.avoid && row.says !== DIRECTS.notNow);
   const later = able.filter((row) => row.says === DIRECTS.notNow);
-  if (!needed.length && !allowed.length && later.length && !reading.captainStart) {
+  if (!needed.length && !allowed.length && later.length && !reading.personStart) {
     const waitFor =
       best(later.filter((row) => row.computer.status !== "away"))[0] ?? best(later)[0];
     return waitFor ? at(waitFor.computer, "hold") : undefined;

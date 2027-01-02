@@ -6,10 +6,10 @@ Every line said while a computer is added, updated or removed over Remote Login,
 - A step's `device_setup` or `device_update` event keeps the English as `text` and the fact as `said` (`remoteLoginLineFacts`),
   so Activity and Settings,
   Devices word it in the reader's language,
-  and a window on another computer names the first mate's computer where the line says this computer (`placesAs`).
+  and a window on another computer names the GM's computer where the line says this computer (`placesAs`).
 - A refusal (`RemoteLoginRefusedError`) answers the window with its `lines` in the language the core speaks,
   keeps its facts as `said` for the update card,
-  and tells the first mate its `english` when an add began on the first mate's card.
+  and tells the GM its `english` when an add began on the GM's card.
 - The line that a computer joined is a fact too (`deviceJoinedSaid` in `src/shared/deviceJoined.ts`),
   one whole message for each way it reached this computer,
   since `placesAs` renames only a blank one level deep.

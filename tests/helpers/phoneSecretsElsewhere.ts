@@ -6,7 +6,7 @@ import { SECRET_DEVICE_WORDS, SECRETS_WORDS } from "@shared/secrets";
 const IPAD = { device: "6F2C8A31-4B7E-4D90-9A15-3E8B7C2D1F64", label: "Planning iPad" };
 
 /**
- * INF-9917, grown from outside report #347: the test home as a computer that
+ * Grown from outside report #347: the test home as a computer that
  * cannot confirm the person, such as a headless Linux start, with another
  * device already set up to approve there. `confirms` is what the home's
  * confirmation stand-in answers when Secrets asks whether it can confirm now.
@@ -48,7 +48,7 @@ export const phoneSecretsElsewhere = {
 
 /** The person's click on the home's own card whose id starts with `card` and offers `label`. */
 async function press(core: Core, card: string, label: string): Promise<void> {
-  const shown = (await core.dispatch("inf:cards:list", [])).find(
+  const shown = (await core.dispatch("gm:cards:list", [])).find(
     (one) => one.id.startsWith(card) && one.actions.some((action) => action.label === label),
   );
   const action = shown?.actions.find((one) => one.label === label);
@@ -58,12 +58,12 @@ async function press(core: Core, card: string, label: string): Promise<void> {
   // The click returns before its decision ends; Secrets says it changed once the device list is saved.
   const changed = new Promise<void>((resolve, reject) => {
     stop = core.events.subscribe((channel) => {
-      if (channel === "inf:secrets:changed") resolve();
+      if (channel === "gm:secrets:changed") resolve();
     });
     timer = setTimeout(() => reject(new Error(`${label} did not end on this computer`)), 20_000);
   });
   try {
-    await core.dispatch("inf:cards:act", [shown.id, action.id, "chrome"]);
+    await core.dispatch("gm:cards:act", [shown.id, action.id, "chrome"]);
     await changed;
   } finally {
     clearTimeout(timer);

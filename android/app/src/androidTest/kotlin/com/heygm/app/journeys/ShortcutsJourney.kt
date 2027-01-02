@@ -32,12 +32,12 @@ import kotlin.math.abs
 /**
  * The `shortcuts` part (scripts/android-test-plan.ts), the app shortcuts of docs/android.md, "App shortcuts": each of the
  * three is started from the emulator's own launcher before any join and says to join, then, joined to the test home,
- * Message your first mate ends each way a send can end, Check what's waiting answers from the computer and from the
+ * Message your GM ends each way a send can end, Check what's waiting answers from the computer and from the
  * record, Open a waiting card and a waiting card's own shortcut open their cards, a placed card shortcut loses its title
  * once its card no longer waits, and Leave takes every card shortcut away.
  *
  * Data: the test home's reading note and a card `homes-card` adds wait on Home; `talk-fixture` seeds the task whose talk
- * state counts the messages the first mate kept; `lose-reply`, `offline` and `online` take the answer or the computer
+ * state counts the messages the GM kept; `lose-reply`, `offline` and `online` take the answer or the computer
  * away. Joined, the shortcuts are started by the intents Android keeps for them, the same ones the launcher starts.
  * Completion: each check reads the panel's words, the stage, Android's shortcut lists or the test home's talk state.
  */
@@ -78,7 +78,7 @@ class ShortcutsJourney : CardLayoutJourney() {
         }
         assertTrue("No card is offered before a join", shortcuts.dynamicShortcuts.isEmpty())
 
-        // Joined: two cards wait, and the first mate's talk state counts the messages it kept.
+        // Joined: two cards wait, and the GM's talk state counts the messages it kept.
         home("talk-fixture")
         launch()
         join()
@@ -87,7 +87,7 @@ class ShortcutsJourney : CardLayoutJourney() {
         val record = recordWhere("holds two waiting cards") { it.computer?.pin == pin && it.cards.size >= 2 }
         val computer = record.computer!!.name
 
-        // Message your first mate: Sent only once the computer kept the message, which it kept once; the panel closes.
+        // Message your GM: Sent only once the computer kept the message, which it kept once; the panel closes.
         device.pressHome()
         val sentWords = "Ask the harbour master when the night ferry sails."
         val sent = send(sentWords)
@@ -195,7 +195,7 @@ class ShortcutsJourney : CardLayoutJourney() {
     private class Answered(val words: String, val waitedMs: Long)
 
     /**
-     * Starts Message your first mate, types `words` and presses Send over the keyboard, as a person does; the answer and how
+     * Starts Message your GM, types `words` and presses Send over the keyboard, as a person does; the answer and how
      * long it took.
      * With `outOfReach`, it first waits until the session the panel started has lost the computer.
      */
@@ -319,7 +319,7 @@ class ShortcutsJourney : CardLayoutJourney() {
     }
 
     /**
-     * How many messages the test home's first mate kept with exactly `words`, after `settleMs` in which a send the phone
+     * How many messages the test home's GM kept with exactly `words`, after `settleMs` in which a send the phone
      * might wrongly repeat would arrive.
      */
     private fun kept(words: String, settleMs: Long = 0): Int {

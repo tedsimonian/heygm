@@ -13,7 +13,7 @@ import { describe, expect, it } from "vitest";
 import { hookInput, wireCall } from "../hooks/hookWire";
 
 /**
- * INF-11292's approved plan, part personal-hooks: a hook written for Claude
+ * An approved plan, part personal-hooks: a hook written for Claude
  * Code reads every runtime's call as Claude Code names it - "normalization
  * against tool calls from each runtime". Each Pi call here is first checked
  * against the parameters Pi's own coding tools declare, so a renamed Pi

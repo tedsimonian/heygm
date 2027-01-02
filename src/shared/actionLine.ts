@@ -4,12 +4,12 @@ import type { Said, SaidPart } from "./i18n/said";
 import type { CoreInvokeChannel } from "./ipc";
 
 /**
- * Stable permissions, independent of Settings tabs. Captain can run every
- * line. `asked` and `own-words` are the first mate's at any wake, on its
- * judgment that the captain asked - in any form for `asked`, in his typed
- * words for `own-words` - with that evidence (INF-751). `judgment` is the
- * first mate's own judgment of what the captain wants, whatever began its
- * turn (INF-638), with its reason as evidence.
+ * Stable permissions, independent of Settings tabs. Person can run every
+ * line. `asked` and `own-words` are the GM's at any wake, on its
+ * judgment that the person asked - in any form for `asked`, in his typed
+ * words for `own-words` - with that evidence. `judgment` is the
+ * GM's own judgment of what the person wants, whatever began its
+ * turn, with its reason as evidence.
  */
 export type ActionTier = "asked" | "own-words" | "hands" | "yours" | "judgment";
 export type ActionLine = {
@@ -32,7 +32,7 @@ export type ActionLine = {
   /**
    * Of `fields`, those this value's request sets, when it sets fewer than
    * all: what a window checks and sets of its own value (docs/view.md, "What
-   * the first mate asks of a window"). Absent, every one of `fields`.
+   * the GM asks of a window"). Absent, every one of `fields`.
    */
   sets?: (value: Record<string, unknown>) => string[];
   area:
@@ -45,28 +45,28 @@ export type ActionLine = {
     | "integrations";
   tier: ActionTier;
   /** A core request, or a window's own that only a window answers (`WINDOW_ONLY_CHANNELS`). */
-  change: CoreInvokeChannel | "inf:keyboard:reminders:set" | null;
+  change: CoreInvokeChannel | "gm:keyboard:reminders:set" | null;
   channels?: CoreInvokeChannel[];
   handover?: "settings" | "subscriptions" | "projects" | "devices";
   /**
    * A multi-machine line (docs/devices.md): with no host to hand it over,
-   * the Firstmate is told the line alone, since no button it can put on a
+   * the GM is told the line alone, since no button it can put on a
    * card opens what the line needs. Every line whose handover is `devices`
    * is one already.
    */
   multiMachine?: boolean;
   /**
    * A hands line whose card the host writes from the checked request, at
-   * any wake (the setup card, docs/fleet.md "Asking the first mate to add a
+   * any wake (the setup card, docs/fleet.md "Asking the GM to add a
    * project"): app_change puts it up through its delegate's `propose`, and
-   * only the captain's click on it runs the line's change. `when-asked`
-   * puts it up only at a wake the captain began, as `handover` does, for a
+   * only the person's click on it runs the line's change. `when-asked`
+   * puts it up only at a wake the person began, as `handover` does, for a
    * card that asks their consent to a setting (`SETTING_PRESS_ACTIONS`).
    */
   proposes?: true | "when-asked";
   /**
    * The card a hands line offers in place of acting, from the value the
-   * Firstmate passed and the line's current value: its words and its one
+   * GM passed and the line's current value: its words and its one
    * button. Absent, the host offers a plain Open Settings card. It throws a
    * reason when the value names nothing it can offer.
    */
@@ -81,7 +81,7 @@ export type ActionLine = {
   ) => HandoverOffer;
   /** A second read an offer needs beside `current`, as the Settings row it opens reads it. */
   offerReads?: CoreInvokeChannel;
-  current: CoreInvokeChannel | "inf:keyboard:reminders" | null;
+  current: CoreInvokeChannel | "gm:keyboard:reminders" | null;
   value: z.ZodType;
   line: string;
   /** The line as served on a home of this system, where its words differ by system; `line` elsewhere. */
@@ -90,7 +90,7 @@ export type ActionLine = {
     value: Record<string, unknown>,
     current: unknown,
     expandHome: (path: string) => string,
-    /** The first mate's evidence, for a line whose request keeps it. */
+    /** The GM's evidence, for a line whose request keeps it. */
     evidence?: string,
   ) => unknown[];
   readValue: (current: unknown) => Record<string, unknown>;
@@ -122,7 +122,7 @@ export type ActionLine = {
    */
   donePart?: (value: Record<string, unknown>) => SaidPart;
   /**
-   * A setting with a scale: the words of the captain's settled run
+   * A setting with a scale: the words of the person's settled run
    * (docs/orchestrator-contract.md, "Settled runs"), from the value where
    * the run started to the value where it settled, each as `readValue`
    * reads it. Absent, a run says `done` of where it settled.
@@ -144,25 +144,25 @@ export type ActionLine = {
   /**
    * A `trailOf` line whose act changes one setting of several (an
    * integration's action, a computer's switch): which one, and its state
-   * before and after, from the value `trailOf` said, so the captain's steps
+   * before and after, from the value `trailOf` said, so the person's steps
    * on it settle as one run and steps on another never join it
    * (docs/orchestrator-contract.md, "Settled runs"). Absent, each act is a
    * line of its own.
    */
   settlesAs?: (said: Record<string, unknown>) => { target: string; from: unknown; to: unknown };
-  /** What the handler's answer tells the first mate beside the value read after, for an act. */
+  /** What the handler's answer tells the GM beside the value read after, for an act. */
   answers?: (result: unknown) => Record<string, unknown>;
   /**
-   * A line that runs only part of its request's acts: why the first mate's
+   * A line that runs only part of its request's acts: why the GM's
    * request asks another of them, or null when it is this line's act. The
-   * dispatcher checks it before every first mate request on the channel.
+   * dispatcher checks it before every GM request on the channel.
    */
   refuses?: (args: readonly unknown[]) => string | null;
 };
 /**
- * The card the host files for the captain when the Firstmate asks for a
+ * The card the host files for the person when the GM asks for a
  * hands action (app_change): built by the host from typed facts, never by
- * the Firstmate, so its button does exactly what its words say.
+ * the GM, so its button does exactly what its words say.
  */
 export type HandoverOffer = {
   /** Stable, so asking twice revises one card. */

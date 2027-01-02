@@ -34,7 +34,7 @@ const WINDOWS_PROGRAM_ENDINGS = ".COM;.EXE;.BAT;.CMD";
 /**
  * The files a search-path folder may hold program `name` as. Elsewhere it
  * is the name itself; on Windows also the name with each ending Windows
- * runs a program by (PATHEXT), so `git` is `git.exe` there. A crewmate's
+ * runs a program by (PATHEXT), so `git` is `git.exe` there. A helper's
  * Git Bash runs the bare name too, as an npm shim without an ending.
  */
 export function programFiles(

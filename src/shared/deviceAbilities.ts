@@ -2,8 +2,8 @@ import { z } from "zod";
 import { type RemoteKind, remoteKindForAbility } from "./remoteAccess.ts";
 
 /**
- * What the captain allows each computer on the list (docs/devices.md, "What
- * a computer can do"): two switches, Can control your first mate and Can take
+ * What the person allows each computer on the list (docs/devices.md, "What
+ * a computer can do"): two switches, Can control your GM and Can take
  * work, beside its kind, which stays what the computer has installed. A
  * computer does a thing only when it has the part and its switch is on.
  * This file imports nothing of the device shapes, so `devices.ts` can build
@@ -13,7 +13,7 @@ import { type RemoteKind, remoteKindForAbility } from "./remoteAccess.ts";
 /** The kinds, as `deviceKindSchema` names them (`src/shared/devices.ts`). */
 type Kind = "mac" | "work" | "view";
 
-/** The two switches: Can control your first mate, and Can take work. */
+/** The two switches: Can control your GM, and Can take work. */
 export const deviceAbilitySchema = z.enum(["control", "work"]);
 export type DeviceAbility = z.infer<typeof deviceAbilitySchema>;
 
@@ -22,17 +22,17 @@ export type DeviceAbility = z.infer<typeof deviceAbilitySchema>;
  * lacks (no switch waits on another):
  *
  * - `phone`: a phone only controls, so it never takes work.
- * - `another-user`: another user on the first mate's computer; HeyGM
+ * - `another-user`: another user on the GM's computer; HeyGM
  *   opened as that user is its own, so it never controls.
- * - `own-first-mate`: it runs a first mate of its own, or takes work for
+ * - `own-gm`: it runs a GM of its own, or takes work for
  *   another, so it joined to control this one only; the join does not say
  *   which.
- * - `same-computer`: a second app on the first mate's own computer, whose
- *   work is the first mate's own, so it only controls.
+ * - `same-computer`: a second app on the GM's own computer, whose
+ *   work is the GM's own, so it only controls.
  * - `joined-before`: it joined before a computer could both control and take
  *   work, so it lacks the other part until it is added again.
- * - `runs-first-mate`: the first mate's own computer always controls it.
- * - `runner-work`: the first mate's own computer always takes work.
+ * - `runs-gm`: the GM's own computer always controls it.
+ * - `runner-work`: the GM's own computer always takes work.
  * - `policy`: the organization's policy does not allow this kind of remote
  *   connection (`allowRemoteAccess`, docs/managed-policy.md), so the switch
  *   reads off until it does; only a view that lists `remote-allow-list`
@@ -41,10 +41,10 @@ export type DeviceAbility = z.infer<typeof deviceAbilitySchema>;
 export const abilityFixedSchema = z.enum([
   "phone",
   "another-user",
-  "own-first-mate",
+  "own-gm",
   "same-computer",
   "joined-before",
-  "runs-first-mate",
+  "runs-gm",
   "runner-work",
   "policy",
 ]);
@@ -84,7 +84,7 @@ export const abilityGrantSchema = z
   .refine((grant) => grant.control || grant.work);
 
 /**
- * The add form's two switches after the captain turns one: turning off the
+ * The add form's two switches after the person turns one: turning off the
  * only switch that is on turns the other on.
  */
 export function turnInForm(
@@ -189,7 +189,7 @@ export function abilitiesLeft(kind: Kind, choice: AbilityChoice): DeviceAbility[
  */
 export function fixedFor(
   ability: DeviceAbility,
-  device: { kind: Kind; phone: boolean; onThisMac?: boolean | undefined; ownFirstMate?: boolean },
+  device: { kind: Kind; phone: boolean; onThisMac?: boolean | undefined; ownGm?: boolean },
   allows?: (kind: RemoteKind) => boolean,
 ): AbilityFixed | undefined {
   const lacks = partFixed(ability, device);
@@ -201,13 +201,13 @@ export function fixedFor(
 
 function partFixed(
   ability: DeviceAbility,
-  device: { kind: Kind; phone: boolean; onThisMac?: boolean | undefined; ownFirstMate?: boolean },
+  device: { kind: Kind; phone: boolean; onThisMac?: boolean | undefined; ownGm?: boolean },
 ): AbilityFixed | undefined {
   if (ability === "work") {
     if (kindHasWork(device.kind)) return undefined;
     if (device.phone) return "phone";
-    if (device.ownFirstMate) return "own-first-mate";
-    // Adding it again changes nothing there: that computer's work is the first mate's own.
+    if (device.ownGm) return "own-gm";
+    // Adding it again changes nothing there: that computer's work is the GM's own.
     return device.onThisMac ? "same-computer" : "joined-before";
   }
   if (kindHasControl(device.kind)) return undefined;
@@ -216,7 +216,7 @@ function partFixed(
 
 /** Both switches as a row shows them. */
 export function abilitiesOf(
-  device: { kind: Kind; phone: boolean; onThisMac?: boolean | undefined; ownFirstMate?: boolean },
+  device: { kind: Kind; phone: boolean; onThisMac?: boolean | undefined; ownGm?: boolean },
   choice: AbilityChoice,
   allows?: (kind: RemoteKind) => boolean,
 ): DeviceAbilities {
@@ -229,8 +229,8 @@ export function abilitiesOf(
 }
 
 /**
- * Turning one switch, as the first mate's computer answers it
- * (`inf:devices:set-ability`): `last` when it would leave the device with
+ * Turning one switch, as the GM's computer answers it
+ * (`gm:devices:set-ability`): `last` when it would leave the device with
  * nothing to do, which Settings asks to remove it instead; `fixed` when the
  * device lacks the part; `unknown` for a device not on the list; `unreadable`
  * while the list or its sibling file cannot be read, which nothing writes
@@ -247,10 +247,10 @@ export type AbilityAnswer = z.infer<typeof abilityAnswerSchema>;
 
 /**
  * Whether turning `ability` to `on` is allowed for a device of `kind` whose
- * switches are `choice` now, and why not: the one rule both the first mate's
- * computer and the row read. `keepsCopy`: its Can run your first mate is on,
+ * switches are `choice` now, and why not: the one rule both the GM's
+ * computer and the row read. `keepsCopy`: its Can run your GM is on,
  * which also keeps it on the list (docs/devices.md, "Can run and Runs your
- * first mate").
+ * GM").
  */
 export function abilityChange(
   kind: Kind,

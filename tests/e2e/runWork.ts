@@ -12,9 +12,9 @@ import { JoinedHome } from "../../src/core/devices/joinedHome";
 import { DevicePairing } from "../../src/core/devices/pairing";
 import type { CoreDispatch } from "../../src/core/dispatcher";
 import { CoreEventBus } from "../../src/core/events";
-import { serviceLabel } from "../../src/core/helper/background";
-import { HomeRoute } from "../../src/core/helper/route";
 import { hostEnv } from "../../src/core/hostEnv";
+import { serviceLabel } from "../../src/core/workMode/background";
+import { HomeRoute } from "../../src/core/workMode/route";
 import { DEV_USER_DATA_FOLDER } from "../../src/shared/userDataFolders";
 import { claimedPort } from "../helpers/claimedPort";
 import type { PlacedHome } from "../helpers/placedHome";
@@ -30,7 +30,7 @@ import type { MockProviderServer } from "./mockProvider";
 import { writeWorkServiceManager } from "./workFixtures";
 
 /**
- * What the work mode's journeys share (docs/helper.md): the home on this
+ * What the work mode's journeys share (docs/work-mode.md): the home on this
  * Mac's loopback, a throwaway user whose work runs as `<app> work ...` from
  * Terminal, the commands a person types there, and what each test leaves
  * running, which `endRunWork` stops after each test.
@@ -45,7 +45,7 @@ export const THIS_MAC = { thisMac: true, host: "127.0.0.1" };
  * How long a run the test just started has to say whether its home is in
  * reach. The built app's own start comes before the first contact: on a
  * GitHub Linux runner whose other journeys were starting theirs it took 4.3 to
- * 4.6 s, which left `expect`'s 5 s nothing for the contact (INF-16209).
+ * 4.6 s, which left `expect`'s 5 s nothing for the contact.
  */
 export const RUN_START_TIMEOUT_MS = 10_000 + FIRST_CONTACT_TIMEOUT_MS;
 
@@ -87,7 +87,7 @@ function startedCommand(label: string, child: ChildProcess, env: NodeJS.ProcessE
     child,
     startedAt: Date.now(),
     said: [],
-    dataDir: env.HEYGM_HELPER_DATA_DIR,
+    dataDir: env.HEYGM_WORK_MODE_DATA_DIR,
   };
   const heard = (stream: "stdout" | "stderr") => (chunk: unknown) => {
     for (const line of String(chunk).split("\n").filter(Boolean))
@@ -207,19 +207,19 @@ export async function home(
       connection = listen();
       await connection.settled();
     },
-    /** Firstmate quits there, and later opens again where it was. */
+    /** GM quits there, and later opens again where it was. */
     quit: () => connection.close(),
     reopen: async () => {
       connection = listen();
       await connection.settled();
     },
-    /** Firstmate there is gone for good: nothing answers where it was. */
+    /** GM there is gone for good: nothing answers where it was. */
     gone: () => connection.close(),
     /**
      * A computer joined to this home as one that reaches it only through the
      * home's own SSH connection, with the far end of that connection on this
      * Mac (`forwardSocket`) and the home's name heard, as the join keeps them.
-     * The test uses the link where the work mode there would (docs/helper.md,
+     * The test uses the link where the work mode there would (docs/work-mode.md,
      * "Through the home's SSH").
      */
     overSsh: async (dataDir: string) => {
@@ -262,7 +262,7 @@ const SYSTEMD = process.platform === "linux";
 
 /**
  * The background as this system's service manager keeps it
- * (src/core/helper/background.ts), for a user whose home folder is
+ * (src/core/workMode/background.ts), for a user whose home folder is
  * `homeDir`: the agent's label and file, and each call its stand-in is asked
  * for setting it up, stopping its run, starting it again and taking it away.
  */
@@ -275,7 +275,7 @@ function backgroundOf(homeDir: string) {
       file: join(homeDir, ".config", "systemd", "user", unit),
       /** The agent's file names a word of its command line. */
       holds: (word: string) => `"${word}"`,
-      // Runtime/session checks precede setup and the actual manager load (INF-1617).
+      // Runtime/session checks precede setup and the actual manager load.
       started: [
         "--user show-environment",
         "--user show-environment",
@@ -339,7 +339,7 @@ export function user(model?: MockProviderServer) {
     env: hostEnv({
       HOME: homeDir,
       CFFIXED_USER_HOME: homeDir,
-      HEYGM_HELPER_DATA_DIR: dataDir,
+      HEYGM_WORK_MODE_DATA_DIR: dataDir,
       // Where this user's own systemd reads their services, inside its home.
       ...(SYSTEMD
         ? { XDG_CONFIG_HOME: join(homeDir, ".config"), HEYGM_SYSTEMCTL: manager }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loudness } from "./loudness";
 
-// The approved plan for a person's own ambient styles (INF-5541): the app
+// The approved plan for a person's own ambient styles: the app
 // sets a style's loudness by measuring it, so the meter must read as the
 // broadcast standard does. ITU-R BS.1770-4's calibration: a 997 Hz sine at
 // full scale in one channel reads -3.01 LUFS.

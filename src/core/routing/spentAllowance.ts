@@ -33,7 +33,7 @@ export type RoomOffer = {
  * whose allowance at that level is spent, when the first of them resets,
  * and the models signed in there whose allowance is not spent, which the
  * level's ladder never reached (docs/routing.md, "A start a spent allowance
- * stops"). The captain can name one of those for the work.
+ * stops"). The person can name one of those for the work.
  */
 export type SpentAllowance = {
   /** Pi provider ids whose spent allowance at the asked level left nothing to serve it. */
@@ -55,7 +55,7 @@ export type SpentAllowance = {
   room: { model: `${string}/${string}`; label: string }[];
   /**
    * Every model served there with room, by its Pi key, uncut: `room` names
-   * only the first few, and the captain's Run on fits a task whose own stop
+   * only the first few, and the person's Run on fits a task whose own stop
    * had the model anywhere in this list.
    */
   withRoom: `${string}/${string}`[];

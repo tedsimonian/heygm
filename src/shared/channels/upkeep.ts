@@ -26,20 +26,20 @@ const homeLoginSchema = z.strictObject({ startAtLogin: z.boolean(), platform: z.
 
 /** Decisions and their keys, the app's own updates, release notes, presence and retention. */
 export const upkeepChannels = {
-  "inf:admin-step:home": {
+  "gm:admin-step:home": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([adminRequestSchema]),
     response: adminAnswerSchema,
   },
-  "inf:admin-step:read": {
+  "gm:admin-step:read": {
     effect: "read",
     surface: "host",
     request: z.tuple([adminSourceSchema]),
     response: adminOfferSchema.nullable(),
   },
-  "inf:admin-step:run": {
+  "gm:admin-step:run": {
     effect: "change",
     surface: "host",
     request: z.tuple([adminOfferSchema, z.instanceof(Uint8Array)]),
@@ -49,21 +49,21 @@ export const upkeepChannels = {
   // split between them is the point: the ROW travels on the first pair and
   // carries no secret, so it can be read, logged and pushed; the KEY has
   // its own write-only call and is never returned by any of them.
-  "inf:settings:decisions": {
+  "gm:settings:decisions": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: decisionsViewSchema,
   },
-  "inf:settings:decisions:set": {
+  "gm:settings:decisions:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([decisionsSettingsSchema]),
     response: decisionsViewSchema,
   },
-  "inf:decisions:key:set": {
+  "gm:decisions:key:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -71,7 +71,7 @@ export const upkeepChannels = {
     request: z.tuple([decisionModelIdSchema, z.string().min(1)]),
     response: decisionsViewSchema,
   },
-  "inf:decisions:key:remove": {
+  "gm:decisions:key:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -79,14 +79,14 @@ export const upkeepChannels = {
     response: decisionsViewSchema,
   },
   /** One decision model use switched in Settings (`src/shared/decisionUses.ts`). */
-  "inf:decisions:use:set": {
+  "gm:decisions:use:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([decisionUseRequestSchema]),
     response: decisionsViewSchema,
   },
-  "inf:update:status": {
+  "gm:update:status": {
     effect: "read",
     surface: "core",
     reach: "home",
@@ -96,21 +96,21 @@ export const upkeepChannels = {
   // Check for updates in Settings: reads the release source now, past the
   // saved answer, and says when it could not (docs/alpha.md "Update channels").
   // An app controlling another computer checks its own, never the other's.
-  "inf:update:check": {
+  "gm:update:check": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([]),
     response: updateStatusSchema,
   },
-  "inf:update:channel": {
+  "gm:update:channel": {
     effect: "change",
     surface: "core",
     reach: "home",
     request: z.tuple([updateChannelSchema]),
     response: updateStatusSchema,
   },
-  "inf:update:open-release": {
+  "gm:update:open-release": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -122,7 +122,7 @@ export const upkeepChannels = {
   // it could not (docs/alpha.md "Updates on Linux"). An app controlling
   // another computer installs its own, never the other's. `now` is Update
   // now, after a save let the update go: running work is cut, not waited for.
-  "inf:update:install": {
+  "gm:update:install": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -134,7 +134,7 @@ export const upkeepChannels = {
   // account's rule with no password, as the rule allows, and answers the
   // status, whose Install asks for the password again. An app controlling
   // another computer turns off its own, never the other's.
-  "inf:update:password-free-off": {
+  "gm:update:password-free-off": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -142,10 +142,10 @@ export const upkeepChannels = {
     response: updateStatusSchema,
   },
   // Update later (docs/alpha.md, "Saving work before an update"): lets an
-  // update go while it saves the crew's work, so nothing is replaced and
+  // update go while it saves the studio's work, so nothing is replaced and
   // the work carries on. An app controlling another computer lets its own
   // update go, never the other's.
-  "inf:update:later": {
+  "gm:update:later": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -155,20 +155,20 @@ export const upkeepChannels = {
   // A window says whether it holds words not yet sent (docs/view.md,
   // "Following the home's version"): an app catching up with the computer it
   // controls starts again only while none of its windows holds any.
-  "inf:update:unsent": {
+  "gm:update:unsent": {
     effect: "change",
     surface: "host",
     request: z.tuple([z.boolean()]),
     response: okSchema,
   },
-  // The first mate's computer's own update, read and started from any paired
+  // The GM's computer's own update, read and started from any paired
   // view, a phone or a Mac that controls this one (docs/view.md, "Updating the
-  // first mate's computer"; `home-update.md`). Asked across every major, so
+  // GM's computer"; `home-update.md`). Asked across every major, so
   // their names and shapes never change: the version rule lets Update and
   // Update later past its read-only gate (`READ_ONLY_ASKS`). The home offers
-  // only what its own Version row offers, and its update saves the crew's
+  // only what its own Version row offers, and its update saves the studio's
   // work as one started at the home does.
-  "inf:home-update:status": {
+  "gm:home-update:status": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -176,31 +176,31 @@ export const upkeepChannels = {
     response: homeUpdateSchema,
   },
   // `now`, an older view's Update now (`update-save-limit.md`), installs as without it.
-  "inf:home-update:install": {
+  "gm:home-update:install": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([updateInstallOptionsSchema.optional()]),
     response: homeUpdateSchema,
   },
-  "inf:home-update:later": {
+  "gm:home-update:later": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: homeUpdateSchema,
   },
-  // A view leads with the first mate's computer's update (`home-update-check.md`):
+  // A view leads with the GM's computer's update (`home-update-check.md`):
   // Check for updates reads that computer's release source now, and the
   // Update channel row sets that computer's channel, which every computer follows.
-  "inf:home-update:check": {
+  "gm:home-update:check": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: homeUpdateSchema,
   },
-  "inf:home-update:channel": {
+  "gm:home-update:channel": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -211,7 +211,7 @@ export const upkeepChannels = {
   // now (docs/release-notes.md "Reading a note again"): what Settings lists
   // and what tells the window and the Help menu whether What's new can open one.
   // The home's own: a view runs a version of its own, so it asks neither.
-  "inf:release-notes:list": {
+  "gm:release-notes:list": {
     effect: "read",
     surface: "core",
     reach: "home",
@@ -222,8 +222,8 @@ export const upkeepChannels = {
   // version or else the newest that listed changes. An open note comes to the
   // front of the stack, a closed one comes back read-only as a past card; it
   // saves nothing and raises no card. No note yet is refused in words. The one
-  // door the Help menu, command search, Settings and Firstmate share.
-  "inf:release-notes:show": {
+  // door the Help menu, command search, Settings and GM share.
+  "gm:release-notes:show": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -232,7 +232,7 @@ export const upkeepChannels = {
   },
   // The star on the project, for Settings' Community tab (docs/release-notes.md
   // "The star ask"): reads GitHub when no answer is a day old yet, then answers.
-  "inf:star:get": {
+  "gm:star:get": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -240,35 +240,35 @@ export const upkeepChannels = {
     response: starViewSchema,
   },
   // The person opened the project's page, from any window: main asks it, no page does.
-  "inf:star:opened": {
+  "gm:star:opened": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: okSchema,
   },
-  "inf:home-login:get": {
+  "gm:home-login:get": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: homeLoginSchema,
   },
-  "inf:home-login:set": {
+  "gm:home-login:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.boolean()]),
     response: homeLoginSchema,
   },
-  "inf:presence:get": {
+  "gm:presence:get": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([]),
     response: presenceSettingsSchema,
   },
-  "inf:presence:set": {
+  "gm:presence:set": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -278,9 +278,9 @@ export const upkeepChannels = {
   /**
    * What Reset HeyGM's question counts before the person answers it
    * (docs/reset.md), asked by this computer's window or by a computer that
-   * controls this first mate, whose own row resets both.
+   * controls this GM, whose own row resets both.
    */
-  "inf:app:reset-scope": {
+  "gm:app:reset-scope": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -288,12 +288,12 @@ export const upkeepChannels = {
     response: resetScopeSchema,
   },
   /**
-   * The first mate's own side of a reset the person confirmed: devices
+   * The GM's own side of a reset the person confirmed: devices
    * removed, tasks discarded, kept jobs removed, accounts signed out and
    * integrations removed, before the window quits and the next start wipes
    * the folder. Only the window's own program asks it (docs/reset.md).
    */
-  "inf:app:reset-prepare": {
+  "gm:app:reset-prepare": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -301,21 +301,21 @@ export const upkeepChannels = {
     response: okSchema,
   },
   /**
-   * Reset HeyGM from a computer that controls this first mate, once the
+   * Reset HeyGM from a computer that controls this GM, once the
    * person there confirmed it with that computer's own system confirmation
-   * (docs/reset.md, "From a computer that controls the first mate"). Only
+   * (docs/reset.md, "From a computer that controls the GM"). Only
    * that computer's window program asks it, over the connection; the home
    * answers no phone and no request of its own, then resets itself as its
    * own row would.
    */
-  "inf:home-reset:start": {
+  "gm:home-reset:start": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: okSchema,
   },
-  "inf:retention:purge": {
+  "gm:retention:purge": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -328,7 +328,7 @@ export const upkeepChannels = {
    * while, which Settings → General can delete on their own
    * (docs/task-retention.md, "Words from outside").
    */
-  "inf:retention:scope": {
+  "gm:retention:scope": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -345,7 +345,7 @@ export const upkeepChannels = {
    * from outside"). With a kind's fence label, only that kind's words go
    * (the `x-integration` change); without one, every kind's.
    */
-  "inf:retention:delete-outside": {
+  "gm:retention:delete-outside": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -356,9 +356,9 @@ export const upkeepChannels = {
    * Keep a closed task's working files (docs/task-retention.md, "Keeping
    * working files longer"): the chosen length, what the Kept working files
    * folder holds, and how many tasks' kept files each length would delete
-   * now. The folder is on the first mate's computer.
+   * now. The folder is on the GM's computer.
    */
-  "inf:retention:kept-files:get": {
+  "gm:retention:kept-files:get": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -366,7 +366,7 @@ export const upkeepChannels = {
     response: keptFilesViewSchema,
   },
   /** Saves the length; a shorter one deletes at once the kept files whose time it ends. */
-  "inf:retention:kept-files:set": {
+  "gm:retention:kept-files:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -374,7 +374,7 @@ export const upkeepChannels = {
     response: keptFilesViewSchema,
   },
   /** Deletes every kept working file for good. */
-  "inf:retention:kept-files:remove": {
+  "gm:retention:kept-files:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -382,11 +382,11 @@ export const upkeepChannels = {
     response: keptFilesViewSchema,
   },
   /**
-   * What each computer keeps in bytes and tasks: the first mate's computer
+   * What each computer keeps in bytes and tasks: the GM's computer
    * first, then each computer that runs work keeping any, as its last
    * answer said (`kept-files-there.md`).
    */
-  "inf:retention:kept-files:computers": {
+  "gm:retention:kept-files:computers": {
     effect: "read",
     surface: "core",
     reach: "views",

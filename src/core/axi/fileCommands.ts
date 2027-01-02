@@ -6,7 +6,7 @@ import type { ChannelReply } from "./protocol";
 
 /**
  * `heygm-files-axi`, the files command (docs/axi-commands.md, "The
- * files command"; docs/files.md): read a file on another of the captain's
+ * files command"; docs/files.md): read a file on another of the person's
  * computers. The bare command names the computers, `ls` lists a folder on
  * one, and `get` copies one file into the task's hand-over folder. Every
  * decision - which computer, what is refused, where the copy lands - is the
@@ -154,7 +154,7 @@ export function filesAxi(
     description: DESCRIPTION,
     version,
     commands: COMMANDS,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     bare: "the user's computers by name",
     home,
     connect,

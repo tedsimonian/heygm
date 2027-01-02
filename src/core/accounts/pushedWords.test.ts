@@ -23,7 +23,7 @@ function wordsHere() {
   return allowance.pushedWords(new PushedQuotaStore());
 }
 
-// INF-8661's disagreement 18, settled by INF-8738: the Claude client on a
+// An earlier task's disagreement 18, settled by an earlier task: the Claude client on a
 // computer that runs work pushes plan-window readings the home acts on at
 // once for its own accounts; there, a refusal moves the allowance now too.
 describe("a computer hearing its Claude client's plan windows", () => {
@@ -48,7 +48,7 @@ describe("a computer hearing its Claude client's plan windows", () => {
     expect(reads).toEqual(["pushed", "pushed"]);
   });
 
-  // INF-11370 (gap 6 of INF-11366's plan): a work computer's own reading
+  // An earlier task (gap 6 of a plan): a work computer's own reading
   // carries a session's refusal, as the home's own does.
   it("lays a refused window over its own reading at no room until its reset", () => {
     const words = wordsHere();

@@ -40,7 +40,7 @@ export const LEFT_BEHIND: ReadonlySet<string> = new Set([
 
 /**
  * What the move leaves behind in `work/`, the folder a computer that runs
- * work keeps (docs/helper.md, "Where it keeps its data"): what Electron
+ * work keeps (docs/work-mode.md, "Where it keeps its data"): what Electron
  * itself writes there, the logs its run and its service manager append to,
  * what the guard outside it writes (docs/run.md, "When the system pauses it"),
  * the route a live controller renews, the lock of the run that holds it and
@@ -89,7 +89,7 @@ export function leftBehind(parts: readonly string[]): boolean {
 export const COPIED_ONE_BY_ONE: ReadonlySet<string> = new Set([
   "worktrees",
   "worktree-pool",
-  "crewmates",
+  "helpers",
   "fleet",
   "work",
 ]);
@@ -149,7 +149,7 @@ export function unitKindOf(unit: string): { kind: UnitKind; name?: string } {
   if (child === undefined) return { kind: "saved-work" };
   if (top === "worktrees" && grandchild === undefined) return { kind: "working-copy", name: child };
   if (top === "worktree-pool" && grandchild !== undefined) return { kind: "spare-working-copy" };
-  if (top === "crewmates" && grandchild === undefined) return { kind: "task-records", name: child };
+  if (top === "helpers" && grandchild === undefined) return { kind: "task-records", name: child };
   if (top === "fleet" && grandchild === undefined) return { kind: "project", name: child };
   return { kind: "saved-work" };
 }

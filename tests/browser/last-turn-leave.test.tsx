@@ -13,8 +13,8 @@ import { openSize, openWindow } from "./window";
  * its leave. A bug left it in the page, unseen, until the next new round: a
  * change to the strip during the leave, such as its page read again after the
  * message or a card coming up, called off the clock that takes it away.
- * Fixture: four messages the captain sends from a fresh home, each paged
- * back as the core keeps it, and the first mate's note that comes up as the
+ * Fixture: four messages the person sends from a fresh home, each paged
+ * back as the core keeps it, and the GM's note that comes up as the
  * fourth message pushes the second one out. Failure: a pushed-out round's
  * words still in the strip after its leave.
  */
@@ -34,16 +34,16 @@ type Sent = 0 | 1 | 2 | 3;
 const NOTE: Card = {
   id: "card-backup-report",
   status: "ready",
-  author: "firstmate",
+  author: "gm",
   priority: 10,
   title: "Last night's backup took 41 minutes",
-  meta: "first mate",
+  meta: "GM",
   body: "<p>One folder of build caches, 18 GB, took 33 of the 41 minutes.</p>",
   actions: [],
   createdAt: Date.now(),
 };
 
-/** The captain's words in each message round the strip holds, the round leaving included. */
+/** The person's words in each message round the strip holds, the round leaving included. */
 const stripWords = () =>
   [
     ...document.querySelectorAll(
@@ -58,22 +58,22 @@ test("a round a new message pushes out of the strip goes once its leave has run,
   /** The conversation as the core pages it, newest first. */
   let rounds: ConversationRound[] = [];
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:conversation:thread", (request?: ConversationPageRequest) => ({
+  bridge.answer("gm:conversation:thread", (request?: ConversationPageRequest) => ({
     rounds: rounds.slice(0, request?.limit ?? rounds.length),
     more: rounds.length > (request?.limit ?? rounds.length),
   }));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   // The note's thread, which nobody has written in yet.
-  bridge.answer("inf:cards:thread", (cardId) => ({ cardId, messages: [] }));
+  bridge.answer("gm:cards:thread", (cardId) => ({ cardId, messages: [] }));
   await openSize();
   await openWindow(bridge);
 
-  /** The captain sends message `n`: the core keeps it, then tells the window. */
+  /** The person sends message `n`: the core keeps it, then tells the window. */
   const send = (n: Sent) => {
     const askId = `ask-${n + 1}`;
     const at = start + n * 60_000;
     rounds = [{ id: askId, at, kind: "message", you: MESSAGES[n].you, reply: null }, ...rounds];
-    bridge.push("inf:event", { type: "user_turn", text: MESSAGES[n].you, askId, sentAt: at });
+    bridge.push("gm:event", { type: "user_turn", text: MESSAGES[n].you, askId, sentAt: at });
   };
   /** The turn that read message `n` closes with its reply line. */
   const reply = (n: Sent) => {
@@ -82,7 +82,7 @@ test("a round a new message pushes out of the strip goes once its leave has run,
     rounds = rounds.map((round) =>
       round.id === askId && round.kind === "message" ? { ...round, reply: line } : round,
     );
-    bridge.push("inf:event", { type: "firstmate_reply", askId, ...line });
+    bridge.push("gm:event", { type: "gm_reply", askId, ...line });
   };
 
   send(0);
@@ -99,8 +99,8 @@ test("a round a new message pushes out of the strip goes once its leave has run,
   await expect.poll(stripWords).toEqual([MESSAGES[1].you, MESSAGES[2].you]);
   expect(leaving()).toBeNull();
 
-  // Section: the fourth message pushes the second round out, and the first
-  // mate's note comes up as it starts to leave; it still goes.
+  // Section: the fourth message pushes the second round out, and the
+  // GM's note comes up as it starts to leave; it still goes.
   // The note is pushed as the leaving round enters the page, and whether
   // that round was still there is read as the strip first draws one round.
   let noteSent = false;
@@ -108,7 +108,7 @@ test("a round a new message pushes out of the strip goes once its leave has run,
   const watch = new MutationObserver(() => {
     if (!noteSent && leaving()) {
       noteSent = true;
-      bridge.push("inf:cards", [NOTE]);
+      bridge.push("gm:cards", [NOTE]);
     }
     const strip = document.querySelector("[data-last-turn]");
     if (noteSent && cardUpWhileLeaving === undefined)

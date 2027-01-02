@@ -10,7 +10,7 @@ import type { TASK_CARD_VIA } from "@shared/provenance";
 import { catalogEntry } from "@shared/providers";
 import { opensPullRequest } from "@shared/repos";
 import {
-  assignedToFirstmate,
+  assignedToGm,
   isFolderRepair,
   isFolderWork,
   isPullRepair,
@@ -21,7 +21,7 @@ import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealt
 import { DeviceOutOfReachError } from "../connection/connection";
 import { computerBehind } from "../connection/contractChanges";
 import { capWithOverflow, type MessageFile } from "../overflow";
-import { crewmateReaderDir } from "../paths";
+import { helperReaderDir } from "../paths";
 import { type PlacedCopy, PreparationUnknown } from "../placed/placedCopies";
 import { localYesRefusalOf } from "../policy/localYes";
 import { KIND_SOURCE, kindEstablished } from "../routing/kindClassifier";
@@ -38,11 +38,7 @@ import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
 import { taskRemoteName } from "../workspace/git";
 import { type TaskBranchStem, taskBranchStem } from "../workspace/taskBranches";
 import type { DispatchBase, WorktreeAcquisition } from "../workspace/workspaceService";
-import { briefCarriesPictures, type CrewBrief } from "./crewBrief";
-import type { CrewCore } from "./crewCore";
-import type { TaskRuntime } from "./crewRuntime";
-import { CrewTurn } from "./crewTurn";
-import { handToFirstmate } from "./firstmateHandoff";
+import { handToGm } from "./gmHandoff";
 import type { RunningJob } from "./idleLadder";
 import { levelGateEnd } from "./intake";
 import {
@@ -65,6 +61,10 @@ import { noModelHere, noModelThere, SpentStarts } from "./spentStarts";
 import { StartFailure, StartSettle, startFailureReason } from "./startSettle";
 import { StartsBehind } from "./startsBehind";
 import { computerLeftOutWake, namedModelWaitWake, systemWaitWake } from "./startWakes";
+import { briefCarriesPictures, type StudioBrief } from "./studioBrief";
+import type { StudioCore } from "./studioCore";
+import type { TaskRuntime } from "./studioRuntime";
+import { StudioTurn } from "./studioTurn";
 import { heldForUseOn, heldWithNoModel } from "./useOnHold";
 import { withAttachmentsKept } from "./wakes";
 import {
@@ -101,25 +101,25 @@ function worktreeSaid(acquired: WorktreeAcquisition, where?: string, branch?: st
   const copy =
     acquired.source === "pool"
       ? where
-        ? saidPart("recordNoteCrewWarmCopyReusedOn", { computer: where })
-        : saidPart("recordNoteCrewWarmCopyReused")
+        ? saidPart("recordNoteStudioWarmCopyReusedOn", { computer: where })
+        : saidPart("recordNoteStudioWarmCopyReused")
       : where
-        ? saidPart("recordNoteCrewNewCopyMadeOn", { computer: where })
-        : saidPart("recordNoteCrewNewCopyMade");
+        ? saidPart("recordNoteStudioNewCopyMadeOn", { computer: where })
+        : saidPart("recordNoteStudioNewCopyMade");
   const { base } = acquired;
   const prefix = branch ? `${taskRemoteName(branch)}/` : "";
   const ref = prefix && base.ref.startsWith(prefix) ? base.ref.slice(prefix.length) : base.ref;
   switch (base.fetch) {
     case "fetched":
-      return said("recordNoteCrewCopyFromLatest", { copy, ref });
+      return said("recordNoteStudioCopyFromLatest", { copy, ref });
     case "failed":
       return base.fetchError === undefined
-        ? said("recordNoteCrewCopyRefreshFailedUnknown", { copy, ref })
-        : said("recordNoteCrewCopyRefreshFailed", { copy, ref, error: base.fetchError });
+        ? said("recordNoteStudioCopyRefreshFailedUnknown", { copy, ref })
+        : said("recordNoteStudioCopyRefreshFailed", { copy, ref, error: base.fetchError });
     case "none":
       return ref === "HEAD"
-        ? said("recordNoteCrewCopyFromCurrentCommit", { copy })
-        : said("recordNoteCrewCopyFrom", { copy, ref });
+        ? said("recordNoteStudioCopyFromCurrentCommit", { copy })
+        : said("recordNoteStudioCopyFrom", { copy, ref });
   }
 }
 
@@ -152,16 +152,16 @@ export function downgradeLine(
   return `${held} right now.`;
 }
 
-/** How one queued row is dispatched (`CrewStarts.dispatchQueuedTask`). */
+/** How one queued row is dispatched (`StudioStarts.dispatchQueuedTask`). */
 export type DispatchOptions = {
   ignoreAsk?: boolean;
   /**
-   * `behind` is a start the first mate's tool answered before it ran
-   * (`CrewStarts.startBehind`); `spawned` marks the start of a task it
+   * `behind` is a start the GM's tool answered before it ran
+   * (`StudioStarts.startBehind`); `spawned` marks the start of a task it
    * spawned just now, which posts no Starting line, as a spawn never has.
    */
   requested?: {
-    by: "firstmate" | "captain";
+    by: "gm" | "person";
     from?: typeof TASK_CARD_VIA;
     panel?: string;
     behind?: boolean;
@@ -175,26 +175,26 @@ export type DispatchOptions = {
 /**
  * Starting a task (docs/task-graph.md, docs/inbox.md): classifying a queued
  * row and its brief, dispatching it when it is ready, the waits a start
- * holds on - a reasoning level, a gate - and the jobs a started crewmate
- * runs. Starting it on the captain's or the first mate's request and again
+ * holds on - a reasoning level, a gate - and the jobs a started helper
+ * runs. Starting it on the person's or the GM's request and again
  * after a failed start is `RequestedStarts`'s, and a start that runs behind
- * the first mate's answer `StartsBehind`'s. Shares the crew's state through
- * `CrewCore`.
+ * the GM's answer `StartsBehind`'s. Shares the studio's state through
+ * `StudioCore`.
  */
-export class CrewStarts {
+export class StudioStarts {
   /** Starts on different computers can overlap before either has recorded its branch. */
   private readonly startingBranches = new Map<string, string>();
   /** Dispatches running now, by task, so a sweep never starts the same row twice at once. */
   private readonly dispatching = new Map<string, Promise<boolean | undefined>>();
   /**
-   * Starts the captain asked for that were accepted and wait to reach a
-   * crewmate, such as for room on a computer or after a start that went
-   * back in line: the brief makes a mark the host set the captain's answer
-   * again, and until then the task stays the crew's (INF-7712 part 1); only
+   * Starts the person asked for that were accepted and wait to reach a
+   * helper, such as for room on a computer or after a start that went
+   * back in line: the brief makes a mark the host set the person's answer
+   * again, and until then the task stays the studio's; only
    * that brief's write uses one up. Lost on restart, as a pending Start is;
-   * the task then stays the crew's.
+   * the task then stays the studio's.
    */
-  private readonly captainStarts = new Set<string>();
+  private readonly personStarts = new Set<string>();
   /**
    * Each start that went back in line after losing a computer it needs:
    * the step it lost it at and that computer, which its next start waits
@@ -204,7 +204,7 @@ export class CrewStarts {
    * started backlog task once it starts, and a Start past a reasoning wait
    * (`ignoreAsk`). Kept until the task starts or fails otherwise, and while
    * an Automatic order is reconciled: a second loss of the same computer at
-   * the same step is news for the first mate (INF-5142 part 4). Kept in
+   * the same step is news for the GM. Kept in
    * memory, so a restart here begins again, as any start after a restart does.
    */
   private readonly lostAt = new Map<
@@ -231,7 +231,7 @@ export class CrewStarts {
   /**
    * Whether a lost start still needs the computer it lost: the task still
    * runs there, or its brief still reads that source's live work there
-   * (`CrewBrief.liveSources`). One whose need changed - its Runs on moved,
+   * (`StudioBrief.liveSources`). One whose need changed - its Runs on moved,
    * its basis or replacement link changed, its source closed or moved -
    * waits no more, and its next loss starts the count again.
    */
@@ -252,13 +252,13 @@ export class CrewStarts {
   private readonly startsBehind: StartsBehind;
   private readonly requested: RequestedStarts;
 
-  constructor(private readonly core: CrewCore) {
+  constructor(private readonly core: StudioCore) {
     this.settle = new StartSettle(core, this.lostAt);
     this.reasoning = new ReasoningHolds(core);
     this.spent = new SpentStarts(core);
     this.rooms = new RoomRetries(core);
     this.startsBehind = new StartsBehind(core, this.settle, this.spent, this);
-    this.requested = new RequestedStarts(core, this.settle, this.captainStarts, this);
+    this.requested = new RequestedStarts(core, this.settle, this.personStarts, this);
   }
 
   /**
@@ -280,7 +280,7 @@ export class CrewStarts {
         fromSource: false,
       };
     // A part that starts at an earlier part's approval begins on the version
-    // the captain approved, before it merges (docs/task-graph.md).
+    // the person approved, before it merges (docs/task-graph.md).
     const approved = this.core.options.tasks.graph.approvedBase(record);
     if (approved) {
       const base = await this.core.options.workspace.approvedBaseAt(
@@ -372,7 +372,7 @@ export class CrewStarts {
 
   /**
    * What a new task's branch is named from (docs/architecture.md, "A
-   * task's branch"): the first mate's written name or `heygm/` and its
+   * task's branch"): the GM's written name or `heygm/` and its
    * title's slug, and the names its project's other tasks saved.
    */
   private branchStem(
@@ -409,13 +409,13 @@ export class CrewStarts {
     /** A record born this instant (immediate commission) vs a dispatched queued row. */
     fresh: boolean;
     /**
-     * A start the first mate asked for (INF-3060): one that fails keeps its
+     * A start the GM asked for: one that fails keeps its
      * task open, and its working copy, for update_task start_now to retry.
      */
     asked?: boolean;
     /**
-     * A start behind the first mate's answer that queued a backlog task
-     * (`startBehind`), such as the captain's held Start: one that fails goes
+     * A start behind the GM's answer that queued a backlog task
+     * (`startBehind`), such as the person's held Start: one that fails goes
      * back to the backlog with Could not start, as an asked one does.
      */
     backlog?: boolean;
@@ -427,9 +427,9 @@ export class CrewStarts {
     /** Pictures the brief carries beyond those the task's messages keep (`TaskIntake.commission`). */
     messageFiles?: readonly MessageFile[];
     attachments?: readonly AttachmentRef[];
-    /** A start the captain asked for: its brief makes a mark the host set theirs (`captainStarts`). */
-    captainStart?: boolean;
-  }): Promise<{ taskId: string; crewmate: string }> {
+    /** A start the person asked for: its brief makes a mark the host set theirs (`personStarts`). */
+    personStart?: boolean;
+  }): Promise<{ taskId: string; helper: string }> {
     const { taskId, title, brief } = spec;
     if (spec.repoId) await this.core.hostOps.projectChange?.inspect(spec.repoId);
     const repoDir = spec.repoId ? this.core.options.repos.get(spec.repoId)?.path : undefined;
@@ -439,7 +439,7 @@ export class CrewStarts {
     if (this.core.tasks.has(taskId)) {
       throw new Error(`Task ${taskId} already has a running helper.`);
     }
-    const crewmate = this.core.sessions.nameCrewmate();
+    const helper = this.core.sessions.nameHelper();
     const record = this.core.options.tasks.get(taskId);
     if (record && TaskService.isClosed(record))
       throw new Error("The task closed before it could start.");
@@ -447,10 +447,10 @@ export class CrewStarts {
       id: taskId,
       title,
       key: record?.key || taskId,
-      crewmate,
+      helper,
       currentTurnText: "",
       lastCompleteText: "",
-      turn: new CrewTurn("opening"),
+      turn: new StudioTurn("opening"),
       filedThisTurn: [],
       withdrawnThisTurn: [],
       lastEventAt: this.core.now(),
@@ -463,7 +463,7 @@ export class CrewStarts {
       openReads: new OpenReads(this.core.now),
     };
     this.core.tasks.set(taskId, task);
-    this.core.facts.broadcastCrewCounts();
+    this.core.facts.broadcastStudioCounts();
 
     // Create workspace and session before resolving, so a spawn failure
     // returns as a loud tool error instead of a phantom task.
@@ -473,20 +473,20 @@ export class CrewStarts {
     const placed = machine !== LOCAL_MACHINE_ID;
     // Before any order of the start reaches that computer (`TaskStarts.beginStay`).
     this.core.options.tasks.starts.beginStay(taskId, record?.deviceId ?? null);
-    // A folder repair (INF-549) works in its project's own folder, as the
+    // A folder repair works in its project's own folder, as the
     // personal workspace does, with none of that workspace's own rules.
     const inPlace = !live && !placed && this.core.facts.worksInPlace(taskId);
     const readerFolder = !spec.repoId && record?.shape?.unsafe_data_reader === true;
     // On a computer that runs work, its working copy is there, made by that
-    // computer from where the project lives (docs/helper.md, "Its working
+    // computer from where the project lives (docs/work-mode.md, "Its working
     // copies"). This Mac makes none, so the runtime holds no workspace a
     // failed start could remove here.
     let cwd: string | undefined;
     let elsewhere: PlacedCopy | undefined;
     let minted: BriefPart[];
     let briefRowId: number;
-    let pictures: Awaited<ReturnType<CrewBrief["briefPictures"]>>;
-    // Where the start is, so a start that loses a computer names the step (INF-5142 part 4).
+    let pictures: Awaited<ReturnType<StudioBrief["briefPictures"]>>;
+    // Where the start is, so a start that loses a computer names the step.
     let step: StartStep = "checks";
     // Whether the working copy begins at its branch_from source (the brief says so).
     let fromSource = false;
@@ -559,7 +559,7 @@ export class CrewStarts {
         const approved =
           record && !builder && !restart ? this.placedApprovedBase(record, machine) : undefined;
         // A task that branches from work kept here starts there all the
-        // same: its brief carries that work across (INF-5142 part 5). One
+        // same: its brief carries that work across. One
         // whose source has nothing to branch from is refused as here. A
         // review's version or an approved base wins, as it does here.
         fromSource = !restart && !!record?.shape?.branch_from && !(builder && headSha) && !approved;
@@ -607,11 +607,11 @@ export class CrewStarts {
         );
         cwd = elsewhere.cwd;
       } else if ((live || inPlace) && repoDir) {
-        // The personal workspace (Step 4), or a folder repair: the crewmate
+        // The personal workspace (Step 4), or a folder repair: the helper
         // works in the repository itself. No worktree, no branch; the record's
         // workspace columns stay empty so no close ever tries to remove one.
         // Other work in the folder is refused while it is missing, as a task
-        // needing it is below; only the repair bringing it back starts (INF-584).
+        // needing it is below; only the repair bringing it back starts.
         if (
           inPlace &&
           spec.repoId &&
@@ -632,12 +632,12 @@ export class CrewStarts {
         // An unsafe data reader with no project reads in an empty folder of
         // its own: a copy of the default workspace would hand it files other
         // tasks' work left there (docs/agents-reach.md, "An unsafe data reader").
-        const cwd = crewmateReaderDir(this.core.options.paths, taskId);
+        const cwd = helperReaderDir(this.core.options.paths, taskId);
         mkdirSync(cwd, { recursive: true });
         task.workspace = { taskId, cwd, branch: "", repoDir: cwd };
       } else {
         // A task that needs the project's folder here is refused while it
-        // is missing, naming it and the repair that brings it back (INF-572).
+        // is missing, naming it and the repair that brings it back.
         if (spec.repoId && repoDir && !existsSync(repoDir)) {
           throw new Error(
             this.core.inPlaceWork.folderMissing(
@@ -648,7 +648,7 @@ export class CrewStarts {
           );
         }
         const headSha = this.core.reviewBuilderOf(record) ? record?.delivery?.headSha : undefined;
-        // A task that branches from another starts at that task's last commit (INF-799).
+        // A task that branches from another starts at that task's last commit.
         const branchFrom = headSha
           ? { fromSource: false }
           : await this.branchFromBase(record, repoDir, restart?.ref);
@@ -676,7 +676,7 @@ export class CrewStarts {
       // lesser bucket than it called for says so in the feed.
       if (routed?.servedBucket && isDowngrade(routed.bucket, routed.servedBucket)) {
         this.core.options.broadcastEvent({
-          type: "firstmate_note",
+          type: "gm_note",
           text: downgradeLine(title, routed.servedBucket, routed),
         });
       }
@@ -714,7 +714,7 @@ export class CrewStarts {
       // already carries the model's chosen effort.
       const rigor = this.core.briefs.deriveRigor(taskId);
       const servedLevel = routed?.servedBucket ?? routed?.bucket ?? "medium";
-      // The captain's word on this task's effort outranks the model's
+      // The person's word on this task's effort outranks the model's
       // Settings choice, which outranks the level's default. Read as the
       // record stands now, as the requested speed is, never from the copy
       // taken before the working copy was prepared.
@@ -730,7 +730,7 @@ export class CrewStarts {
       // A close during the workspace lookup must not send an open to another computer.
       this.core.sessions.endIfLetGo(task);
       step = "conversation";
-      const session = await this.core.sessions.openCrewmate(
+      const session = await this.core.sessions.openHelper(
         task,
         {
           taskId,
@@ -743,12 +743,12 @@ export class CrewStarts {
                 thinkingLevel: chosenReasoning ?? levelDefaultReasoning(servedLevel),
               }
             : {}),
-          ...this.core.toolHooks.crewmateHooks(task, personal),
+          ...this.core.toolHooks.helperHooks(task, personal),
         },
         accountId,
         undefined,
         undefined,
-        // The captain may have placed the part's model at premium while its
+        // The person may have placed the part's model at premium while its
         // working copy, account and session were prepared: read last, at the open.
         (model) => stopUnaskedPremium(this.core, taskId, model),
       );
@@ -758,7 +758,7 @@ export class CrewStarts {
       // Done can close the task while its session opens. Check before the
       // dispatch write, with no await between the check and the write.
       this.core.sessions.endIfLetGo(task);
-      // The record's dispatch facts, once the crewmate really exists: the
+      // The record's dispatch facts, once the helper really exists: the
       // model the session runs on outranks the routing choice it came from.
       this.core.options.tasks.starts.dispatch(taskId, {
         workspace: {
@@ -768,7 +768,7 @@ export class CrewStarts {
           ...(elsewhere ? { elsewhere: true } : {}),
         },
         accountId: accountId ?? null,
-        assignee: crewmate,
+        assignee: helper,
         model: session.modelRef() ?? routedModel,
         reasoning: session.reasoning(),
       });
@@ -783,7 +783,7 @@ export class CrewStarts {
         opened.id === accountless.id
       )
         this.core.options.router?.recordNamedAccountless(taskId, opened, routed);
-      this.core.sessions.recordCrewSession(task, session, task.conversationBegan ?? "start");
+      this.core.sessions.recordStudioSession(task, session, task.conversationBegan ?? "start");
       // Right after `dispatched`, so the timeline reads in a fixed order:
       // where the working copy came from and the commit it starts at.
       const acquired = task.workspace?.acquired ?? elsewhere?.acquired;
@@ -826,24 +826,24 @@ export class CrewStarts {
       );
       if (this.core.tasks.get(taskId) !== task)
         throw new Error("The task closed while its source work was being copied.");
-      // The brief rides the durable inbox as the task's first row (captain
+      // The brief rides the durable inbox as the task's first row (person
       // refinement on review): the first turn gets the same retry ladder and
       // boot re-presentation as every later steer. Queued rows keep their
       // brief in tasks.prompt while gated; this row is minted only here, at
       // dispatch, so nothing is bookkept twice. Active repo notes append
       // here, origin-labeled (stage 0 / Q5).
-      // The captain's pictures ride the row by reference, so a retried or
+      // The person's pictures ride the row by reference, so a retried or
       // re-presented first turn still carries them (docs/inbox.md).
       // Who the answer is for is decided, worded and saved in the one write
-      // that hands the brief to the inbox: a captain's start clears the
+      // that hands the brief to the inbox: a person's start clears the
       // host's mark only there (`TaskCapture.commitBrief`). A failed write
       // rolls back and is a failed start like any other here.
       const ready = minted;
       briefRowId = this.core.options.tasks.capture.commitBrief(
         taskId,
-        spec.captainStart === true,
-        (crewAnswer) => {
-          minted = this.core.briefs.withAudience(taskId, ready, crewAnswer);
+        spec.personStart === true,
+        (studioAnswer) => {
+          minted = this.core.briefs.withAudience(taskId, ready, studioAnswer);
           const rowId = this.core.options.inbox.enqueue(
             taskId,
             pictures.riding.length > 0
@@ -854,7 +854,7 @@ export class CrewStarts {
           return rowId;
         },
       );
-      this.captainStarts.delete(taskId);
+      this.personStarts.delete(taskId);
       this.heldAfterNotNow.delete(taskId);
       personal?.beginLiveTask(taskId);
     } catch (caught) {
@@ -862,7 +862,7 @@ export class CrewStarts {
       const current = this.core.tasks.get(taskId) === task;
       // The computer it runs on refused the start until it is updated: it
       // goes back in line with its computer and waits for that update, as a
-      // turn it refused does (`CrewUpdates.waitForUpdate`); no loss is counted.
+      // turn it refused does (`StudioUpdates.waitForUpdate`); no loss is counted.
       // Only another computer refuses this way, so naming `machine` implies it is placed.
       const behind = current ? computerBehind(caught) : undefined;
       const updateFirst = behind?.deviceId === machine ? behind : undefined;
@@ -871,7 +871,7 @@ export class CrewStarts {
       // began. While it waits, it goes back in line with the refusal's
       // words. After Not now, Automatic placement chooses another computer
       // for it; a task named for that computer waits in the backlog for the
-      // captain's Start, so the person there is not asked again on its own
+      // person's Start, so the person there is not asked again on its own
       // (`heldAfterNotNow`).
       const yes = current && placed && !updateFirst ? localYesRefusalOf(caught) : undefined;
       if (yes) {
@@ -914,13 +914,13 @@ export class CrewStarts {
         // A Start from the backlog keeps its go: the next sweep starts it again.
         if (!held) this.core.options.tasks.starts.queueForStart(taskId);
         this.core.cards.scheduleBroadcast();
-        this.core.facts.broadcastCrewCounts();
-        return { taskId, crewmate: "queued" };
+        this.core.facts.broadcastStudioCounts();
+        return { taskId, helper: "queued" };
       }
       // A start that lost a computer it needs - the one it runs on, or the
       // one its brief reads from - goes back in line and waits for that
       // computer, once per step: lost again at the same step, it could not
-      // start, and the first mate hears which step (INF-5142 part 4).
+      // start, and the GM hears which step.
       const loss = current && !updateFirst ? lostComputer(caught) : undefined;
       const needs = loss ? (loss.deviceId ?? (placed ? machine : undefined)) : undefined;
       const prior = this.lostAt.get(taskId);
@@ -961,7 +961,7 @@ export class CrewStarts {
         // A Start from the backlog keeps its go: the next sweep reconciles it.
         this.core.options.tasks.starts.queueForStart(taskId);
         this.core.placement.sayAutomaticWait(this.core.options.tasks.get(taskId) ?? record);
-        return { taskId, crewmate: "queued" };
+        return { taskId, helper: "queued" };
       }
       const backInLine = needs !== undefined && !lostAgain;
       // A start that goes back in line keeps its computer choice and order.
@@ -980,13 +980,13 @@ export class CrewStarts {
         );
       if (!current) throw new StartFailure(message, { cause: caught });
       const forge = caught instanceof ForgeAuthRequiredError;
-      // Its answer named the task, or the captain started it from the
+      // Its answer named the task, or the person started it from the
       // backlog: the working copy stays for the start that tries again.
       const held = caught instanceof PremiumUnasked || caught instanceof SourceNotHome;
       const keep = !forge && !held && (spec.asked || spec.backlog);
       if (spec.fresh && !forge && !keep && !backInLine && !held && !updateFirst) {
         await this.core.sessions.cleanupFailedSpawn(task);
-        this.spent.failed(taskId, caught); // Asks the captain, as a queued start does; nothing is listed.
+        this.spent.failed(taskId, caught); // Asks the person, as a queued start does; nothing is listed.
         throw new StartFailure(message, { cause: caught });
       }
       await task.unsubscribe?.();
@@ -1010,7 +1010,7 @@ export class CrewStarts {
           heldForSourceHome(this.core, taskId, now, false, caught.wait);
         else if (now && caught instanceof PremiumUnasked)
           heldForPremium(this.core, taskId, now, false, caught.wait);
-        return { taskId, crewmate: "queued" };
+        return { taskId, helper: "queued" };
       }
       if (updateFirst) {
         const name = this.core.options.machines?.nameOf(machine) ?? machine;
@@ -1020,12 +1020,12 @@ export class CrewStarts {
         });
         this.core.updates.waitForUpdate(taskId, updateFirst);
         this.core.cards.scheduleBroadcast();
-        this.core.facts.broadcastCrewCounts();
-        return { taskId, crewmate: "queued" };
+        this.core.facts.broadcastStudioCounts();
+        return { taskId, helper: "queued" };
       }
       if (backInLine) {
         // A working copy there stays for the start that tries again, which
-        // the computer answers where it is; nothing began a crewmate turn.
+        // the computer answers where it is; nothing began a helper turn.
         this.core.options.tasks.starts.returnStart(taskId, {
           kind: "lost",
           text: lostStartLine(who, step),
@@ -1033,8 +1033,8 @@ export class CrewStarts {
           keepWorkspace: placed,
         });
         this.core.cards.scheduleBroadcast();
-        this.core.facts.broadcastCrewCounts();
-        return { taskId, crewmate: "queued" };
+        this.core.facts.broadcastStudioCounts();
+        return { taskId, helper: "queued" };
       }
       const reason = lostAgain ? lostTwiceReason(who, step, startFailureReason(caught)) : undefined;
       this.settle.settleFailedStart(
@@ -1044,7 +1044,7 @@ export class CrewStarts {
         spec.swept === true,
       );
       // A review held for its sign-in is queued: nobody waits on it to fail.
-      if (forge && spec.fresh) return { taskId, crewmate: "queued" };
+      if (forge && spec.fresh) return { taskId, helper: "queued" };
       throw new StartFailure(reason ?? message, { cause: caught });
     } finally {
       if (claim && this.startingBranches.get(claim) === taskId) this.startingBranches.delete(claim);
@@ -1056,11 +1056,11 @@ export class CrewStarts {
       taskId,
       title,
       machineId: machine,
-      crewmate,
+      helper,
     });
-    this.core.facts.broadcastCrewCounts();
+    this.core.facts.broadcastStudioCounts();
     void this.core.turns.prepareFirstTurn(task, minted, [briefRowId], pictures.images);
-    return { taskId, crewmate };
+    return { taskId, helper };
   }
 
   /**
@@ -1071,7 +1071,7 @@ export class CrewStarts {
    * no feed line: it explains a routing decision, it is not one.
    *
    * The verdict is written as the host's stamp onto the row as it stands
-   * when the call returns (INF-83, INF-416 piece F): a model, a basis or
+   * when the call returns: a model, a basis or
    * any other field a person owns, named or cleared while the classifier
    * ran, stays, and the tier is computed from that row. The shape the
    * classifier was asked about is never written back. A skip asks nothing,
@@ -1117,9 +1117,9 @@ export class CrewStarts {
   /**
    * A queued row's shape as its record holds it now, with its basis
    * verdict derived now: what it was commissioned with - its basis, its
-   * premium ask and the model the captain named. A commissioned row written
+   * premium ask and the model the person named. A commissioned row written
    * before the shape existed is read as the judgment it carried. A
-   * crewmate's follow-up is filed with no shape and no intent: it never
+   * helper's follow-up is filed with no shape and no intent: it never
    * carried a judgment, so its shape is built here the way a planned row's
    * is, and `rigorFor` derives its rigor like any other row's - never the
    * legacy quick.
@@ -1143,9 +1143,9 @@ export class CrewStarts {
    * happens, and always renders ordinary tasks from saved intent to avoid
    * template drift after goal edits. An escalation (whose brief carries a
    * host-written section the intent alone cannot rebuild) keeps it. A row
-   * with no intent - a crewmate's follow-up - keeps the brief it was filed
+   * with no intent - a helper's follow-up - keeps the brief it was filed
    * with, its Delivery line written again: the posture its own merge takes
-   * now (FI3-733), or none when it is an answer (FI3-598), which gets no
+   * now, or none when it is an answer, which gets no
    * delivery tools and so must not be told to ship.
    */
   private queuedBrief(record: TaskRecord, shape: WorkShape): string {
@@ -1156,7 +1156,7 @@ export class CrewStarts {
     const repo = record.repoId ? this.core.options.repos.get(record.repoId) : undefined;
     if (shape.in_place && repo) {
       const where = { project: repo.name, folder: repo.path };
-      // Folder work (INF-567) is the first mate's intent, told the folder.
+      // Folder work is the GM's intent, told the folder.
       if (isFolderWork(shape.in_place)) {
         return record.intent
           ? renderIntentBrief(record.intent, undefined, undefined, where)
@@ -1185,7 +1185,7 @@ export class CrewStarts {
    * when the start failed and its failure was told. `requested` is a start
    * someone asked for (`startQueuedNow`): its asker already knows, so no
    * queued-started wake follows, and a failure says who asked. `from` writes
-   * the start on the history as the captain's task card click. `message` is
+   * the start on the history as the person's task card click. `message` is
    * the spawning message's pictures and files, for a start made before that
    * message attaches to the task; a later one reads them from the record.
    */
@@ -1194,7 +1194,7 @@ export class CrewStarts {
     options: DispatchOptions = {},
   ): Promise<boolean | undefined> {
     // The ready sweep finds a row whose start is already running - one the
-    // first mate started behind its answer, or the captain's Start - and
+    // GM started behind its answer, or the person's Start - and
     // waits on that start instead of comparing computers for it again.
     const running = this.dispatching.get(taskId);
     if (running && !options.requested) return running;
@@ -1208,12 +1208,12 @@ export class CrewStarts {
     }
   }
 
-  /** A start the first mate asked for, run behind its answer (`startsBehind.ts`). */
+  /** A start the GM asked for, run behind its answer (`startsBehind.ts`). */
   startBehind(taskId: string, options?: Parameters<StartsBehind["startBehind"]>[1]): Promise<void> {
     return this.startsBehind.startBehind(taskId, options);
   }
 
-  /** The start running behind the first mate's answer, while it runs (`startsBehind.ts`). */
+  /** The start running behind the GM's answer, while it runs (`startsBehind.ts`). */
   startingBehind(taskId: string): Promise<void> | undefined {
     return this.startsBehind.startingBehind(taskId);
   }
@@ -1223,7 +1223,7 @@ export class CrewStarts {
     return this.startsBehind.nextStart(taskId);
   }
 
-  /** A record born active whose start the first mate's answer did not wait for (`startsBehind.ts`). */
+  /** A record born active whose start the GM's answer did not wait for (`startsBehind.ts`). */
   startTaskBehind(
     taskId: string,
     title: string,
@@ -1239,12 +1239,12 @@ export class CrewStarts {
   ): Promise<boolean | undefined> {
     // The quit starts nothing; the next launch's sweep starts it.
     if (this.core.disposed()) return;
-    // A Start waiting for the Firstmate's directions begins only through it.
+    // A Start waiting for the GM's directions begins only through it.
     if (this.core.hostOps.pendingStarts.has(taskId)) return;
     let record = this.core.options.tasks.get(taskId);
     if (record?.status !== "open" || record.kind !== "work") return;
     // Tag-moment work, a program's included, starts only once a matching tag
-    // holds its merged work; it is checked again just before the crewmate
+    // holds its merged work; it is checked again just before the helper
     // starts, since a start can wait while the record changes.
     if (!this.core.options.tasks.graph.tagStartable(record)) return;
     // A program runs in the host's runner, never on a model; a running one is left alone.
@@ -1252,13 +1252,13 @@ export class CrewStarts {
       this.core.programs.run(taskId);
       return;
     }
-    // The ready sweep's start, or any other, on a task assigned to the first mate.
-    if (assignedToFirstmate(record))
-      return void handToFirstmate(this.core, record, options.requested ?? { by: "host" });
+    // The ready sweep's start, or any other, on a task assigned to the GM.
+    if (assignedToGm(record))
+      return void handToGm(this.core, record, options.requested ?? { by: "host" });
     if (heldForGo(this.core, record, options.requested)) return;
     // A start that lost a computer it needs waits for that computer to be
-    // back, and its next start is a recovery nobody needs to hear of
-    // (INF-5142 part 4). One whose computer is gone from the list waits no more.
+    // back, and its next start is a recovery nobody needs to hear of.
+    // One whose computer is gone from the list waits no more.
     const lost = this.lostAt.get(taskId);
     if (lost?.device) {
       if (!this.stillNeeds(record, lost)) {
@@ -1270,8 +1270,8 @@ export class CrewStarts {
     }
     const originalTitle = record.title;
     const gate = liveGate(record);
-    // A start the first mate asked for, which its answer already named.
-    const asked = options.requested?.behind === true && options.requested.by !== "captain";
+    // A start the GM asked for, which its answer already named.
+    const asked = options.requested?.behind === true && options.requested.by !== "person";
     if (options.requested) this.settle.beginAttempt(taskId);
     const blockers = this.core.options.tasks.graph.blockers(taskId);
     try {
@@ -1284,8 +1284,8 @@ export class CrewStarts {
       const shape = this.queuedShape(record);
       this.restampGroundedTier(record.id, shape);
       // Placement and routing can wait on a computer, and a model or basis
-      // named or cleared meanwhile (INF-83), or a move of where it runs
-      // (INF-409), decides this start: it starts over from the record as it
+      // named or cleared meanwhile, or a move of where it runs,
+      // decides this start: it starts over from the record as it
       // now stands.
       const routedFrom = record.shape;
       const startsAt = this.core.placement.startPlace(record);
@@ -1311,7 +1311,7 @@ export class CrewStarts {
       // Nor for one whose source's work is still on its way home.
       if (heldForSourceHome(this.core, taskId, record, ignoreAsk)) return;
       const repo = record.repoId ? this.core.options.repos.get(record.repoId) : undefined;
-      // The captain's pictures its brief will carry: a model that takes text only is skipped.
+      // The person's pictures its brief will carry: a model that takes text only is skipped.
       const images = briefCarriesPictures(
         this.core.options.tasks,
         taskId,
@@ -1325,13 +1325,13 @@ export class CrewStarts {
               repo,
               this.queuedBrief(record, shape),
               shape,
-              { ignoreAsk, images, captainStart: this.captainStarts.has(taskId) },
+              { ignoreAsk, images, personStart: this.personStarts.has(taskId) },
             )
           : undefined;
       const selected = choice && "computerId" in choice ? choice : undefined;
       // An added computer left out for a reason only a change ends: the
-      // first mate hears it once per project, computer and reason, whichever
-      // computer took the task (INF-1456).
+      // GM hears it once per project, computer and reason, whichever
+      // computer took the task.
       if (repo)
         for (const left of choice?.leftOut ?? [])
           this.core
@@ -1357,7 +1357,7 @@ export class CrewStarts {
         this.core.options.tasks.placement.waitForPlacement(taskId, ignoreAsk, wait);
         this.core.placement.sayAutomaticWait(record, wait);
         // No computer runs a system it requires, which no room or reading
-        // changes: the first mate hears it at once, once (INF-720).
+        // changes: the GM hears it at once, once.
         if (waiting?.unserved)
           this.core
             .hooks()
@@ -1369,8 +1369,8 @@ export class CrewStarts {
               "agent",
               taskId,
             );
-        // No computer serves the model the captain named: it waits instead of
-        // starting on another one, and the first mate hears it once to ask.
+        // No computer serves the model the person named: it waits instead of
+        // starting on another one, and the GM hears it once to ask.
         if (waiting?.namedUnserved)
           this.core
             .hooks()
@@ -1391,9 +1391,9 @@ export class CrewStarts {
             gateFacts(gate).allowance,
             waiting.held,
           );
-          this.core.facts.broadcastCrewCounts();
+          this.core.facts.broadcastStudioCounts();
         }
-        // Only a sign-in where its project lives ends it: held on it and asked for (INF-9012).
+        // Only a sign-in where its project lives ends it: held on it and asked for.
         const { computerId, host, place } = waiting?.signIn ?? {};
         if (host && place)
           this.settle.holdForSignIn(taskId, computerId ?? LOCAL_MACHINE_ID, host, place);
@@ -1419,7 +1419,7 @@ export class CrewStarts {
         if (moved()) return this.dispatchOnce(taskId, options);
         if (waitFor) {
           this.core.placement.waitForSetup(taskId, target, waitFor);
-          this.core.facts.broadcastCrewCounts();
+          this.core.facts.broadcastStudioCounts();
           return;
         }
       }
@@ -1432,7 +1432,7 @@ export class CrewStarts {
       if (this.core.disposed()) return;
       if (moved()) return this.dispatchOnce(taskId, options);
       if (!routed?.choice && signInWait()) return;
-      // A named model runs only where served, never silently as another; the first mate hears once.
+      // A named model runs only where served, never silently as another; the GM hears once.
       const named = shape.override_model_id?.trim();
       if (routed && named && !this.core.placement.servesNamed(named, target, routed)) {
         if (heldForUseOn(this.core, record, routed, ignoreAsk)) return;
@@ -1452,7 +1452,7 @@ export class CrewStarts {
             "agent",
             taskId,
           );
-        this.core.facts.broadcastCrewCounts();
+        this.core.facts.broadcastStudioCounts();
         return;
       }
       if (heldWithNoModel(this.core, record, routed, ignoreAsk)) return;
@@ -1467,7 +1467,7 @@ export class CrewStarts {
         !this.core.tasks.has(taskId) &&
         this.core.placement.waitsForSignInHere(record, ignoreAsk)
       ) {
-        this.core.facts.broadcastCrewCounts();
+        this.core.facts.broadcastStudioCounts();
         return;
       }
       // A wait it said before, such as for the named model, is over.
@@ -1479,7 +1479,7 @@ export class CrewStarts {
         // protection, applied at dispatch too. update_task start_now passes
         // ignoreAsk.
         this.reasoning.holdForReasoning(taskId, record.title, gateFacts(gate).allowance, routed);
-        this.core.facts.broadcastCrewCounts();
+        this.core.facts.broadcastStudioCounts();
         return;
       }
       if (this.core.tasks.has(taskId)) return;
@@ -1504,12 +1504,12 @@ export class CrewStarts {
         return;
       // Kept until its brief is written (`startTask`): any failure before
       // that, the project's checks included, leaves it for the next start.
-      const captainStart = this.captainStarts.has(taskId);
+      const personStart = this.personStarts.has(taskId);
       const start = await this.startTask({
         taskId,
         title: record.title,
         brief: this.queuedBrief.bind(this, record, shape),
-        ...(captainStart ? { captainStart } : {}),
+        ...(personStart ? { personStart } : {}),
         repoId: record.repoId,
         routed,
         placementAccount: selected?.accountId,
@@ -1522,7 +1522,7 @@ export class CrewStarts {
           : {}),
         ...(options.message?.files.length ? { messageFiles: options.message.files } : {}),
       });
-      if (start.crewmate === "queued") {
+      if (start.helper === "queued") {
         // Its next start carries this one's routing authorization.
         const back = this.lostAt.get(taskId);
         if (back && ignoreAsk) back.ignoreAsk = true;
@@ -1538,18 +1538,18 @@ export class CrewStarts {
           : undefined;
       if (!options.requested?.spawned)
         this.core.options.broadcastEvent({
-          type: "firstmate_note",
+          type: "gm_note",
           text: `Starting "${record.title}"${because ? ` - ${because}` : ""}.`,
         });
-      // A start wakes the Firstmate with this line only when a task named a
-      // model it did not start on, or none is recorded to confirm it
-      // (INF-5123): any other start is no news, since the next context
-      // block's crew rows show the task running and the model it runs on.
-      // A start whose wait ended follows the same rule (INF-6536): a wake
-      // of its own cost the first mate a turn that did nothing. The captain's
-      // Start reaches the next context block the way the captain's card
-      // choices do (FI3-695), and a program's part was started by its
-      // program, which is what waits on it (INF-799). A failure, or a wait
+      // A start wakes the GM with this line only when a task named a
+      // model it did not start on, or none is recorded to confirm it:
+      // any other start is no news, since the next context
+      // block's studio rows show the task running and the model it runs on.
+      // A start whose wait ended follows the same rule: a wake
+      // of its own cost the GM a turn that did nothing. The person's
+      // Start reaches the next context block the way the person's card
+      // choices do, and a program's part was started by its
+      // program, which is what waits on it. A failure, or a wait
       // its tile does not name, wakes it from `startBehind`.
       const started = this.core.options.tasks.get(taskId);
       const model = started && namedModelServed(started, this.core.options.router);
@@ -1557,7 +1557,7 @@ export class CrewStarts {
         // A start that recovered from a lost computer: its record says so.
       } else if (options.requested?.behind) {
         if (model && namedModelDiffers(model))
-          this.core.routeCrewEvent(
+          this.core.routeStudioEvent(
             taskId,
             {
               facts: {
@@ -1575,7 +1575,7 @@ export class CrewStarts {
         model &&
         namedModelDiffers(model)
       ) {
-        this.core.routeCrewEvent(
+        this.core.routeStudioEvent(
           taskId,
           {
             facts: {
@@ -1601,7 +1601,7 @@ export class CrewStarts {
       this.settle.settleOutsideStart(taskId, caught, asked, !options.requested);
       const current = this.core.options.tasks.get(taskId);
       if (!this.spent.failed(taskId, caught))
-        this.core.routeCrewEvent(
+        this.core.routeStudioEvent(
           taskId,
           this.settle.failedWake(
             {
@@ -1610,7 +1610,7 @@ export class CrewStarts {
                 options.requested?.behind ? startFailureReason(caught) : message,
                 "queue-start-failure",
               ),
-              ...(options.requested?.by === "captain" ? { by: "captain" } : {}),
+              ...(options.requested?.by === "person" ? { by: "person" } : {}),
               ...(options.requested?.behind ? { asked: true } : {}),
               ...(asked && current?.status === "open" ? { open: true } : {}),
             },
@@ -1618,23 +1618,23 @@ export class CrewStarts {
           ),
           "agent",
         );
-      this.core.facts.broadcastCrewCounts();
+      this.core.facts.broadcastStudioCounts();
       return true;
     }
-    this.core.facts.broadcastCrewCounts();
+    this.core.facts.broadcastStudioCounts();
   }
 
   /**
    * An allowance reading for a computer: failed starts that found no room
    * there are weighed first (`RoomRetries`), so a task queued to start again
-   * is no longer one a spent allowance's group tells the first mate to start.
+   * is no longer one a spent allowance's group tells the GM to start.
    */
   async allowanceRead(deviceId: string): Promise<void> {
     await this.rooms.read(deviceId);
     await this.spent.allowanceRead(deviceId);
   }
 
-  /** update_task start_now and the captain's Start (`requestedStarts.ts`). */
+  /** update_task start_now and the person's Start (`requestedStarts.ts`). */
   startQueuedNow(
     taskRef: string,
     options?: Parameters<RequestedStarts["startQueuedNow"]>[1],
@@ -1645,16 +1645,16 @@ export class CrewStarts {
   /** Dropped work started again as a fresh record (`requestedStarts.ts`). */
   startAgain(
     taskRef: string,
-    audience?: "tool" | "captain",
+    audience?: "tool" | "person",
     panel?: string,
-    captainAsked?: boolean,
+    personAsked?: boolean,
   ): ReturnType<RequestedStarts["startAgain"]> {
-    return this.requested.startAgain(taskRef, audience, panel, captainAsked);
+    return this.requested.startAgain(taskRef, audience, panel, personAsked);
   }
 
   /**
    * A queued task whose wait can never end (its blocker was dropped) is one
-   * wake to the Firstmate, not a card and not a hold: its tools already
+   * wake to the GM, not a card and not a hold: its tools already
    * express every way out. The ordinary wake dedupe expires after an ack;
    * the edge's once-name lasts as long as this wait does.
    */
@@ -1692,7 +1692,7 @@ export class CrewStarts {
 
   /**
    * The host's longest-running job, or the client's work when it has no job
-   * list: by the job its runner named (INF-1536), else by where it runs - a
+   * list: by the job its runner named, else by where it runs - a
    * Claude client here, or the computer that runs the task's work.
    */
   oldestJob(taskId: string): RunningJob | undefined {
@@ -1716,8 +1716,7 @@ export class CrewStarts {
 
 /**
  * Whether an edit since `before` named or cleared a queued row's model or
- * its basis: the asks of its shape that decide its tier and its model
- * (INF-83).
+ * its basis: the asks of its shape that decide its tier and its model.
  */
 function routingAskMoved(
   before: WorkShape | null | undefined,

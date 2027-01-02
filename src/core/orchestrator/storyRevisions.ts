@@ -55,13 +55,13 @@ export function atVersion(
       head: toHead,
       afterApplicability: story.afterApplicability ?? applicability,
     },
-    // i18n-exempt: refusal served only to the crewmate
+    // i18n-exempt: refusal served only to the helper
     { prefix: "story", lead: "Story refused" },
   );
 }
 
 /**
- * The revision a named one stands for now (INF-2509): itself while it is the
+ * The revision a named one stands for now: itself while it is the
  * newest, or the host's republication of it at a later version, on a pull
  * request or confirmed again on a pushed branch.
  */
@@ -84,8 +84,8 @@ export function shownRevision(
  * merge approval's card showed, whose after-merge steps its merge files. Where
  * the story has a publication, the last complete revision is the one published,
  * or the opening one while its outcome is unknown, even beside an older
- * confirmation on the pushed branch from before its pull request opened
- * (INF-14959): `republishLocked` resumes from it. Otherwise it is the one
+ * confirmation on the pushed branch from before its pull request opened:
+ * `republishLocked` resumes from it. Otherwise it is the one
  * confirmed on the pushed branch or kept locally.
  */
 export function keptRevisions(

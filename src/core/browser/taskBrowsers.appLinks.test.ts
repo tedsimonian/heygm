@@ -5,9 +5,9 @@ import { type FakePage, harness } from "../../../tests/helpers/taskBrowserStandI
  * A page's move to another app (docs/task-browser.md, "Where a page may
  * go"), against the stand-in host. Outside request #743: a person who held a
  * task's browser could not finish a sign-in that opened a desktop
- * authenticator app, and nothing said why. INF-10590's plan, as the captain
- * approved it, refuses the move and tells the captain ("Refuse it and tell
- * me, as the browser promises today"), and the crewmate's first look after
+ * authenticator app, and nothing said why. A plan, as the person
+ * approved it, refuses the move and tells the person ("Refuse it and tell
+ * me, as the browser promises today"), and the helper's first look after
  * the return names the site ("Yes, name the site and that it asked for an
  * app, nothing more"). The engines' own refusals are driven against real
  * Chrome by src/main/host/chrome/chromeEngine.integration.test.ts.
@@ -26,8 +26,8 @@ async function held() {
   return { ...h, browser, page, handle };
 }
 
-describe("a page's move to another app while the captain holds the browser", () => {
-  it("is refused, and the captain's view names the page's site", async () => {
+describe("a page's move to another app while the person holds the browser", () => {
+  it("is refused, and the person's view names the page's site", async () => {
     const { browsers, page } = await held();
     expect(page.opened.allow({ url: APP, topLevel: true })).toBe(false);
     expect(browsers.fact("t1")).toMatchObject({ toldApp: { site: SITE } });
@@ -59,7 +59,7 @@ describe("a page's move to another app while the captain holds the browser", () 
     expect(browsers.fact("t1")).not.toHaveProperty("toldApp");
   });
 
-  it("goes at Return control, and the crewmate's first look names only the site", async () => {
+  it("goes at Return control, and the helper's first look names only the site", async () => {
     const { browsers, browser, page, handle } = await held();
     page.opened.allow({ url: APP, topLevel: true });
     page.dialog("alert", "Welcome back, Sam");
@@ -86,8 +86,8 @@ describe("a page's move to another app while the captain holds the browser", () 
   });
 });
 
-describe("a page's move to another app while the crewmate drives", () => {
-  it("is refused and told to the crewmate, never to the captain's view", async () => {
+describe("a page's move to another app while the helper drives", () => {
+  it("is refused and told to the helper, never to the person's view", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: `https://${SITE}/sign-in` });

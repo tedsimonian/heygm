@@ -1,7 +1,7 @@
 import type { GateAction, GateRecord, GateVerdict, ReviewVerdict } from "@shared/actionGate";
 import { GATE_INPUT_MAX } from "@shared/actionGate";
-import type { CrewApproval } from "@shared/approvalMode";
-import type { CrewLine } from "@shared/crewTranscript";
+import type { StudioApproval } from "@shared/approvalMode";
+import type { StudioLine } from "@shared/studioTranscript";
 import { cutTextEnd } from "@shared/textCut";
 import {
   ACTION_REVIEW_LIMITS,
@@ -11,29 +11,29 @@ import {
 } from "../decisions/actionReview";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
-import { captainSentWords } from "../tasks/crewTranscript";
+import { personSentWords } from "../tasks/studioTranscript";
 import { actionKey, gateOrder, keyOf, recordsStep, verdictOf } from "./actionOrder";
 import { stricterApproval } from "./sessionPolicy";
 
 /**
- * The home's action gate (docs/action-gate.md): every crewmate call a
+ * The home's action gate (docs/action-gate.md): every helper call a
  * runtime cannot pass on its own comes here, from this Mac's sessions or,
- * over `inf:work:action-gate`, from a computer that runs work. It reads the
- * crew's mode on the task's computer, the captain's unused yes naming the
+ * over `gm:work:action-gate`, from a computer that runs work. It reads the
+ * studio's mode on the task's computer, the person's unused yes naming the
  * call, and under Automatic review the reviewer; it uses up a yes the call
  * ran on and puts every deciding verdict on the task's timeline.
  */
 
 export type ActionGateOptions = {
   task: (taskId: string) => TaskRecord | undefined;
-  /** The crew's mode and review rules on a computer, by its machine id. */
-  approval: (machineId: string) => CrewApproval;
-  /** The card of the captain's unused yes naming this call's key. */
+  /** The studio's mode and review rules on a computer, by its machine id. */
+  approval: (machineId: string) => StudioApproval;
+  /** The card of the person's unused yes naming this call's key. */
   grant: (taskId: string, key: string) => string | undefined;
   /** Use that yes up; false when it went meanwhile. */
   spendGrant: (taskId: string, card: string, key: string) => boolean;
-  /** The crewmate's newest transcript lines and the captain's lines sent to it. */
-  transcript: (task: TaskRecord) => readonly CrewLine[];
+  /** The helper's newest transcript lines and the person's lines sent to it. */
+  transcript: (task: TaskRecord) => readonly StudioLine[];
   /** The project's remotes and their hosts. */
   trusted: (task: TaskRecord) => Promise<readonly string[]>;
   models: ActionReviewModels;
@@ -41,7 +41,7 @@ export type ActionGateOptions = {
 };
 
 /** One transcript line as the reviewer reads it. */
-function lineText(line: CrewLine): string | undefined {
+function lineText(line: StudioLine): string | undefined {
   switch (line.kind) {
     case "said":
       return `assistant: ${line.text}`;
@@ -49,7 +49,7 @@ function lineText(line: CrewLine): string | undefined {
       // i18n-exempt: served to the reviewer model, never shown.
       return `tool ${line.name}: ${line.target}${line.result ? ` -> ${line.result.error ? "error: " : ""}${line.result.preview}` : ""}`;
     case "sent":
-      return line.from === "captain" ? undefined : `${line.from} said: ${line.text}`;
+      return line.from === "person" ? undefined : `${line.from} said: ${line.text}`;
     case "plan":
       return `plan: ${line.text}`;
     case "report":
@@ -59,15 +59,15 @@ function lineText(line: CrewLine): string | undefined {
   }
 }
 
-/** The captain's own words: the task's ask and each line they sent it (`captainSentWords`). */
-export function captainWords(task: TaskRecord, sent: readonly string[]): string {
+/** The person's own words: the task's ask and each line they sent it (`personSentWords`). */
+export function personWords(task: TaskRecord, sent: readonly string[]): string {
   return [task.intent?.userWords ?? "", ...sent]
     .filter((words) => words.trim() !== "")
     .join("\n\n");
 }
 
-/** The crewmate's recent work, oldest first, cut from the front. */
-export function transcriptTail(lines: readonly CrewLine[]): string {
+/** The helper's recent work, oldest first, cut from the front. */
+export function transcriptTail(lines: readonly StudioLine[]): string {
   const text = lines.flatMap((line) => lineText(line) ?? []).join("\n");
   return cutTextEnd(text, ACTION_REVIEW_LIMITS.transcript);
 }
@@ -101,7 +101,7 @@ export function verdictLine(record: GateRecord): string {
 
 /**
  * A timeline line for the reviewer's verdict on an outside write, which the
- * one consent check asked: an allow lets the write go on to the captain's
+ * one consent check asked: an allow lets the write go on to the person's
  * yeses, so it may still wait for a click.
  */
 export function writeReviewLine(record: GateRecord): string {
@@ -117,7 +117,7 @@ export function writeReviewLine(record: GateRecord): string {
   return `Action gate: reviewed the outside write ${record.tool} (${record.key}): ${read}; ${next}.`;
 }
 
-/** Whether the captain's yes can lift a stop: every stop but an administrator's refusal, a hard deny and a hook's stop. */
+/** Whether the person's yes can lift a stop: every stop but an administrator's refusal, a hard deny and a hook's stop. */
 function liftable(record: Pick<GateRecord, "run" | "step" | "review" | "hook">): boolean {
   return (
     !record.run &&
@@ -129,7 +129,7 @@ function liftable(record: Pick<GateRecord, "run" | "step" | "review" | "hook">):
 
 /**
  * The newest stopped call on a task's timeline whose key is `key` and that
- * the captain's yes can lift, with the whole input it was stopped with;
+ * the person's yes can lift, with the whole input it was stopped with;
  * `too-long` for such a call too long to carry (`GATE_CALL_MAX`), which no
  * card can show; or undefined: a consent card's `allows.gate` must name one.
  */
@@ -151,7 +151,7 @@ export class ActionGate {
   constructor(private readonly options: ActionGateOptions) {}
 
   /**
-   * Decide one call of the task's crewmate, running on `machineId`, under
+   * Decide one call of the task's helper, running on `machineId`, under
    * the stricter of the home's approval for it and `there`, the one the call
    * is held under on that computer.
    */
@@ -160,7 +160,7 @@ export class ActionGate {
     machineId: string,
     action: GateAction,
     signal?: AbortSignal,
-    there?: CrewApproval,
+    there?: StudioApproval,
   ): Promise<GateVerdict> {
     const key = actionKey(action);
     const task = this.options.task(taskId);
@@ -226,7 +226,7 @@ export class ActionGate {
         ...(answer?.version ? { version: answer.version } : {}),
       };
       // A cut call keeps its whole input, or none when too long to carry:
-      // never the cut text, which would show the captain only part of it.
+      // never the cut text, which would show the person only part of it.
       if (liftable(record)) {
         if (action.cut && action.whole === undefined) record.uncarried = true;
         else record.input = action.whole ?? action.input;
@@ -237,7 +237,7 @@ export class ActionGate {
   }
 
   /**
-   * The reviewer on one outside write of a task's crewmate, which the one
+   * The reviewer on one outside write of a task's helper, which the one
    * consent check reads before any yes under Automatic review
    * (`coverReviewed`), under the review rules of the computer the task runs
    * on. A write longer than the reviewer reads is not asked about: it fails
@@ -257,7 +257,7 @@ export class ActionGate {
       ? { verdict: "failed" }
       : await this.review(task, call, approval, signal);
     // Never the input: no consent card may name this key, since the
-    // captain's yes on the write is its own approval card.
+    // person's yes on the write is its own approval card.
     const record: GateRecord = {
       tool: call.tool,
       key: keyOf(call.tool, call.input),
@@ -276,10 +276,10 @@ export class ActionGate {
   private async review(
     task: TaskRecord,
     action: Pick<GateAction, "tool" | "input">,
-    approval: CrewApproval,
+    approval: StudioApproval,
     signal?: AbortSignal,
   ): Promise<ReviewAnswer> {
-    let lines: readonly CrewLine[] = [];
+    let lines: readonly StudioLine[] = [];
     try {
       lines = this.options.transcript(task);
     } catch {
@@ -298,7 +298,7 @@ export class ActionGate {
         tool: action.tool,
         input: action.input,
         goal: task.goal ?? task.title,
-        captain: captainWords(task, captainSentWords(lines)),
+        person: personWords(task, personSentWords(lines)),
         transcript: transcriptTail(lines),
         trusted,
         rules: approval.autoReview ?? { environment: [], allow: [], soft_deny: [], hard_deny: [] },

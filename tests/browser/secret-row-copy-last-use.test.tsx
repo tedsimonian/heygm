@@ -7,7 +7,7 @@ import { freshHome } from "./freshHome";
 import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
-// Intent: INF-13473's finding - a secret's row in Settings → Secrets names
+// Intent: An earlier task's finding - a secret's row in Settings → Secrets names
 // only a use that gave the secret out, so a request refused after a copy
 // leaves the row on that copy. A copy confirmed from another computer still
 // says so (docs/secrets.md, "Copying a value"), though the newer refused
@@ -22,7 +22,7 @@ test("a copy from another computer stays the row's last use when a later request
   await openSize();
   const home = freshHome();
   const view: SecretsView = {
-    ...(home["inf:secrets:view"] as SecretsView),
+    ...(home["gm:secrets:view"] as SecretsView),
     availability: "available",
     entries: [
       {
@@ -63,14 +63,14 @@ test("a copy from another computer stays the row's last use when a later request
   };
   const bridge = fakeBridge({
     ...home,
-    "inf:secrets:shown": { shown: true },
-    "inf:secrets:view": view,
+    "gm:secrets:shown": { shown: true },
+    "gm:secrets:view": view,
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
   await openSettingsPlace("keys-kept");
   const status = () =>
-    document.querySelector('[data-secret-row="website-staging"] .fm-secrets-key-status')
+    document.querySelector('[data-secret-row="website-staging"] .gm-secrets-key-status')
       ?.textContent ?? "";
 
   await expect.poll(status).toBe(m.settingsSecretsCopyAuthorizedDate({ when: "Dec 14" }));

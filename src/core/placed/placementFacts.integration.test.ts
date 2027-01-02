@@ -36,7 +36,7 @@ import type { WorkDevices } from "./workDevices";
 vi.setConfig({ testTimeout: 15_000 });
 
 /**
- * INF-3150, from a user's report: a project set to Automatic whose host was
+ * From a user's report: a project set to Automatic whose host was
  * slow to answer left ready tasks waiting with every check of this computer
  * unknown: "This computer: system or architecture unknown; a required
  * program could not be checked; project access could not be checked;
@@ -209,7 +209,7 @@ const signedInThere: ComputerSignIns = {
 };
 
 /**
- * INF-3164, filed from INF-3150's fix: a computer that runs work answers
+ * Filed from a fix: a computer that runs work answers
  * the home's placement ask with the same read, but nothing ended it at
  * Automatic's limit. Its project-access check has its own 5 s limit, while
  * the home's 5 s limit on the ask runs from before the ask leaves and covers

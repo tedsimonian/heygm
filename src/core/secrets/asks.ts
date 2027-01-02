@@ -4,8 +4,8 @@ import { z } from "zod";
 import { secretAskHow } from "./askHow";
 
 /**
- * Asking the captain to keep a secret (docs/secrets.md, "Asking to keep a
- * secret"; INF-4239, direction A): an agent names each secret, an optional
+ * Asking the person to keep a secret (docs/secrets.md, "Asking to keep a
+ * secret"): an agent names each secret, an optional
  * place and the kept secret it replaces, with a reason, and never a value.
  * HeyGM raises its own card, whose window draws one masked field per
  * secret; the values go from that field straight to the protected owner.
@@ -17,14 +17,14 @@ export type SecretAskInput = {
   /** Each secret by name and place, or by the reference of a kept one it replaces. */
   secrets: { name?: string; place?: string; replace?: string }[];
   /**
-   * How the captain gets the secrets, when they must make or find them
+   * How the person gets the secrets, when they must make or find them
    * themselves: an HTML fragment the asker designs, drawn under "How to get
    * it" once it passes `secretAskHow`'s checks.
    */
   how?: string;
 };
 
-/** One secret the captain kept for an ask: what the asker hears, never the value. */
+/** One secret the person kept for an ask: what the asker hears, never the value. */
 export type KeptSecret = { ref: string; name: string; place: string; version: number };
 
 /** What an ask answers at once. */
@@ -38,12 +38,12 @@ export type SecretAskAnswer =
 /** What the asker hears once, through its inbox, when the ask ends. */
 export type SecretAskEnded =
   | { ask: string; state: "kept"; secrets: KeptSecret[] }
-  /** The captain chose Don't keep. */
+  /** The person chose Don't keep. */
   | { ask: string; state: "not-kept" }
   /** The asker cancelled it, or it named something that no longer exists. */
   | { ask: string; state: "withdrawn"; why: string };
 
-/** What `status <ask>` reads: the ask still waiting for the captain, or how it ended. */
+/** What `status <ask>` reads: the ask still waiting for the person, or how it ended. */
 export type SecretAskStatus = { ask: string; state: "waiting" } | SecretAskEnded;
 
 /** The shape of a secret's reference, and of an ask's own id. */
@@ -101,7 +101,7 @@ const fieldSchema = z.strictObject({
 const askSchema = z.strictObject({
   /** The book's own key: the asker and its id together. */
   key: z.string(),
-  /** The asking task, or null for the first mate. */
+  /** The asking task, or null for the GM. */
   task: z.string().nullable(),
   id: z.string(),
   reason: z.string(),
@@ -119,7 +119,7 @@ export type WaitingSecretAsk = z.infer<typeof askSchema>;
 const bookSchema = z.strictObject({ asks: z.array(askSchema) });
 
 /**
- * The asks still waiting for the captain, kept beside Secrets in one small
+ * The asks still waiting for the person, kept beside Secrets in one small
  * file (`<userData>/secret-asks.json`) so a card comes back after a restart
  * with a new pass. It holds names, places, reasons, how-tos and references,
  * never a value. `SecretsSettings` is its one writer.
@@ -138,7 +138,7 @@ export class SecretAskBook {
   }
 
   static key(task: string | null, id: string): string {
-    return `${task ?? "firstmate"}:${id}`;
+    return `${task ?? "gm"}:${id}`;
   }
 
   get(key: string): WaitingSecretAsk | undefined {

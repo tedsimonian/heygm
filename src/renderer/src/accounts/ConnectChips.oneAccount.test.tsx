@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ProviderChips } from "./ConnectChips";
 
-// The captain's words: "disable the multi-account feature all together".
+// The person's words: "disable the multi-account feature all together".
 // A provider kept to one account (`ProviderView.oneAccount`, Antigravity on
 // agy's own sign-in) offers no second account once one is there, here or
 // on a computer that runs work.

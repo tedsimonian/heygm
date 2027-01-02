@@ -18,7 +18,7 @@ import kotlin.system.exitProcess
  * it with the release build's rules. Outside request #1955: a Play build could not find its saved facts' table, so it
  * refused every board with a start wait saved with its fact and showed no card label or line saved with one.
  *
- * Arguments: a board the computer answered, from a task record holding a crewmate's follow-up whose start wait carries
+ * Arguments: a board the computer answered, from a task record holding a helper's follow-up whose start wait carries
  * its fact, and `PhoneWords.generated.json`, the desktop's own words for every saved fact.
  */
 object ReleaseBuildCheck {

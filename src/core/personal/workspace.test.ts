@@ -25,7 +25,7 @@ describe("seedPersonalWorkspace", () => {
     expect(await git(dir, ["status", "--porcelain"])).toBe("");
   });
 
-  it("heals an edited or missing managed file and leaves the captain's files alone", async () => {
+  it("heals an edited or missing managed file and leaves the person's files alone", async () => {
     const dir = join(scratchDir("heygm-personal-ws-"), "personal");
     await seedPersonalWorkspace({ dir });
     writeFileSync(join(dir, "AGENTS.md"), "scribbled over");
@@ -37,7 +37,7 @@ describe("seedPersonalWorkspace", () => {
     expect(readFileSync(join(dir, "AGENTS.md"), "utf8")).toBe(MANAGED_FILES[0]?.content);
     expect(readFileSync(join(dir, "notes.md"), "utf8")).toBe("mine");
     expect(readFileSync(join(dir, "clock-panel.txt"), "utf8")).toBe("also mine");
-    // Restoring the committed text needs no commit; the captain's untracked
+    // Restoring the committed text needs no commit; the person's untracked
     // files stay untracked and unstaged.
     expect(await git(dir, ["log", "--format=%s"])).toBe("seed the personal workspace");
     expect(await git(dir, ["status", "--porcelain"])).toBe("?? clock-panel.txt\n?? notes.md");
@@ -45,16 +45,16 @@ describe("seedPersonalWorkspace", () => {
     expect(third.healed).toEqual([]);
   });
 
-  // The HeyGM rename (step 8 of FI3-1780's plan): the workspace's
-  // types file takes HeyGM's name, and the one Firstmate 3000 kept goes.
-  it("retires the types file a workspace kept under Firstmate 3000's name", async () => {
+  // The HeyGM rename (step 8 of a plan): the workspace's
+  // types file takes HeyGM's name, and the one GM 3000 kept goes.
+  it("retires the types file a workspace kept under GM 3000's name", async () => {
     const dir = join(scratchDir("heygm-personal-ws-"), "personal");
     await seedPersonalWorkspace({ dir });
-    writeFileSync(join(dir, "firstmate-env.d.ts"), 'declare module "@firstmate/contracts" {}\n');
-    await git(dir, ["add", "firstmate-env.d.ts"]);
+    writeFileSync(join(dir, "gm-env.d.ts"), 'declare module "@gm/contracts" {}\n');
+    await git(dir, ["add", "gm-env.d.ts"]);
     await git(dir, ["-c", "user.name=t", "-c", "user.email=t@localhost", "commit", "-qm", "older"]);
     await seedPersonalWorkspace({ dir });
-    expect(await git(dir, ["ls-files", "--", "firstmate-env.d.ts"])).toBe("");
+    expect(await git(dir, ["ls-files", "--", "gm-env.d.ts"])).toBe("");
     expect(readFileSync(join(dir, "heygm-env.d.ts"), "utf8")).toContain(
       'declare module "@heygm/contracts"',
     );
@@ -62,13 +62,13 @@ describe("seedPersonalWorkspace", () => {
     expect(await git(dir, ["status", "--porcelain"])).toBe("");
   });
 
-  // The app's start never waits for git to commit a heal (INF-4680's start
+  // The app's start never waits for git to commit a heal (an earlier task's start
   // cuts): it hands the commit to the workspace's queue of git writes.
   it("hands a heal's commit to commitLater with the files already on disk, and commits when it runs", async () => {
     const dir = join(scratchDir("heygm-personal-ws-"), "personal");
     await seedPersonalWorkspace({ dir });
-    writeFileSync(join(dir, "firstmate-env.d.ts"), 'declare module "@firstmate/contracts" {}\n');
-    await git(dir, ["add", "firstmate-env.d.ts"]);
+    writeFileSync(join(dir, "gm-env.d.ts"), 'declare module "@gm/contracts" {}\n');
+    await git(dir, ["add", "gm-env.d.ts"]);
     await git(dir, ["-c", "user.name=t", "-c", "user.email=t@localhost", "commit", "-qm", "older"]);
     const handed: Array<() => Promise<void>> = [];
     await seedPersonalWorkspace({ dir, commitLater: (commit) => handed.push(commit) });

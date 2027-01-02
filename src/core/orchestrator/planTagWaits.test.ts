@@ -1,13 +1,12 @@
 /**
- * A plan card's part and step that wait for a tag (INF-12051 finding 2, which the captain
+ * A plan card's part and step that wait for a tag (which the person
  * started; docs/task-graph.md, "A part or step that waits for a tag"). The card names the same
- * tag wait update_task sets on filed work, moment tag and moment_tag, so the captain reads it
- * before approving and the first mate never has to add it after filing. That the filed wait
+ * tag wait update_task sets on filed work, moment tag and moment_tag, so the person reads it
+ * before approving and the GM never has to add it after filing. That the filed wait
  * holds the part and the step until a matching tag holds the merge is tagWaits.test.ts's.
  */
 import { describe, expect, it } from "vitest";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
-import { firstmateSeat } from "../../../tests/helpers/firstmateTools";
+import { gmSeat } from "../../../tests/helpers/gmTools";
 import {
   GOOGLE_REQUEST,
   GUARD,
@@ -15,9 +14,10 @@ import {
   plannerWithPlanCard,
   strip,
 } from "../../../tests/helpers/planCards";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import { seedTask } from "../tasks/seedTask";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const ALPHA = "^v[0-9]+\\.[0-9]+\\.[0-9]+-alpha";
 /** A part that follows the guard into an alpha, as the admin guide's delivery did on Dec 10. */
@@ -88,7 +88,7 @@ describe("a plan card's part and step that wait for a tag", () => {
   });
 
   it("names the tag wait in start_plan's answer for each part and step it set it on", async () => {
-    const { tools, tasks } = await firstmateSeat();
+    const { tools, tasks } = await gmSeat();
     seedTask(tasks, { id: "guard-fix", title: "Add the sign-in guard", status: "running" });
     seedTask(tasks, {
       id: "guide-plan",

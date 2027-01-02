@@ -2,8 +2,8 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// A call from the phone (docs/live-voice.md, "From a phone"): the captain's "it should feel like a phone call with the
-/// first mate", and the plan's rule that the microphone is open only while a call is on.
+/// A call from the phone (docs/live-voice.md, "From a phone"): the person's "it should feel like a phone call with the
+/// GM", and the plan's rule that the microphone is open only while a call is on.
 @MainActor @Suite struct PhoneCallTests {
     /// The home's side, answering when a test says so, and what it was asked.
     final class Home: PhoneCallLink {
@@ -96,10 +96,10 @@ import Testing
         }
     }
 
-    /// What a first mate's computer says of calls when the phone reaches it.
+    /// What a GM's computer says of calls when the phone reaches it.
     enum Build: CaseIterable { case alpha, stable, beforeCalls }
 
-    /// A first mate's computer on one build. The sample's home answers every read but the one about calls.
+    /// A GM's computer on one build. The sample's home answers every read but the one about calls.
     final class Computer: PhoneSocket, @unchecked Sendable {
         private let build: Build, home = PhoneSampleHome(), socket: PhoneSampleSocket
         private let lock = NSLock()
@@ -107,7 +107,7 @@ import Testing
         private var greetings = 0, questions = 0, lists: [String] = [], outputs: [String] = [], speech: [String] = [], unanswered: [(id: Any, heardAt: Double)] = []
         /// The pieces of speech the phone sent it.
         var heard: [String] { lock.withLock { speech } }
-        /// The `inf:call:output` requests the phone sent it, by call and output.
+        /// The `gm:call:output` requests the phone sent it, by call and output.
         var toldOutputs: [String] { lock.withLock { outputs } }
         /// The contract changes the phone's greeting lists.
         var phoneReads: [String] { lock.withLock { lists } }
@@ -164,7 +164,7 @@ import Testing
         var closeCode: URLSessionWebSocketTask.CloseCode { .invalid }
     }
 
-    // Formal verification, bounded: the captain's "let's gate this to alpha builds for now", over every order of up to
+    // Formal verification, bounded: the person's "let's gate this to alpha builds for now", over every order of up to
     // three computers a phone reaches in turn: an alpha, a stable release and one from before calls.
     @Test func aCallIsOfferedOnlyWhileTheComputerInReachOffersCalls() async throws {
         var orders: [[Build]] = [], longest: [[Build]] = [[]]
@@ -211,14 +211,14 @@ import Testing
             try await Task.sleep(for: .milliseconds(1))
         }
         #expect(computer.phoneReads.contains(PhoneContract.liveVoiceSources))
-        // INF-15533's plan, part voice-phone-calls: the home sends this phone's call the voice's moves and lights.
+        // A plan, part voice-phone-calls: the home sends this phone's call the voice's moves and lights.
         #expect(computer.phoneReads.contains(PhoneContract.callVoiceMoves))
         #expect(computer.phoneReads.contains(PhoneContract.callVoiceHeldPresses))
-        // INF-17557: the home sends this phone's call between the parts of a long board.
+        // The home sends this phone's call between the parts of a long board.
         #expect(computer.phoneReads.contains(PhoneContract.callBetweenParts))
     }
 
-    // INF-16277's plan, part iphone-call-speaker: the phone tells the home "their output kind at the call's start and on
+    // A plan, part iphone-call-speaker: the phone tells the home "their output kind at the call's start and on
     // each change (loudspeaker, earpiece, wired, Bluetooth, other; never a device name)".
     @Test func tellsTheHomeWhereTheVoicePlaysAtTheStartAndOnEachChange() async {
         let bench = Bench()
@@ -373,7 +373,7 @@ import Testing
         #expect(kept == 200)
     }
 
-    // INF-15533's plan, part voice-phone-calls: the phone holding the call runs the voice's moves on its own cards and
+    // A plan, part voice-phone-calls: the phone holding the call runs the voice's moves on its own cards and
     // answers each, in the order the voice made them.
     @Test func runsTheVoicesMovesInOrderAndAnswersEach() async {
         let bench = Bench()
@@ -420,7 +420,7 @@ import Testing
         #expect(bench.home.moved == ["move-1": .refused("No card is in front")])
     }
 
-    // INF-15533's plan: the button held for the captain's click is lit while the voice waits for their yes.
+    // A plan: the button held for the person's click is lit while the voice waits for their yes.
     @Test func lightsTheArmedButtonUntilTheHomePutsItOutOrTheCallEnds() async {
         let bench = Bench()
         await bench.connect(card: "card-footer")
@@ -433,7 +433,7 @@ import Testing
         #expect(bench.call.armed == nil)
     }
 
-    // The home reads `inf:call:moved` strictly (`callMovedSchema`), so each answer has exactly the window's shape.
+    // The home reads `gm:call:moved` strictly (`callMovedSchema`), so each answer has exactly the window's shape.
     @Test func answersAMoveInTheShapeTheHomeReads() throws {
         func json(_ moved: PhoneVoiceMoved) throws -> NSDictionary {
             try JSONSerialization.jsonObject(with: JSONSerialization.data(withJSONObject: moved.payload)) as! NSDictionary
@@ -572,7 +572,7 @@ import Testing
         #expect(await problem { for _ in 0..<3 { await $0.answer() }; $0.sound.lost?() } == .notStarted)
     }
 
-    @Test func speechThatArrivesBeforeTheLoudspeakerOpensIsPlayedOnceItDoesUnlessTheCaptainTalkedOverIt() async {
+    @Test func speechThatArrivesBeforeTheLoudspeakerOpensIsPlayedOnceItDoesUnlessThePersonTalkedOverIt() async {
         let bench = Bench()
         await bench.press()
         for _ in 0..<3 { await bench.answer() }
@@ -586,14 +586,14 @@ import Testing
     @Test func theCaptionGivesWayToTheRoundItsWordsBecame() {
         var captions = PhoneCallCaptions()
         captions.heard(" What is waiting? "); captions.said("Two "); captions.said("cards.")
-        #expect(captions.shown == PhoneCallCaption(you: "What is waiting?", mate: "Two cards."))
+        #expect(captions.shown == PhoneCallCaption(you: "What is waiting?", gm: "Two cards."))
         captions.round(spoken: true)
         // The provider often writes the words out after the request they became.
         captions.heard("Start the top one")
         #expect(captions.shown == nil)
         captions.answered()
         captions.heard("And the next?")
-        #expect(captions.shown == PhoneCallCaption(you: "And the next?", mate: ""))
+        #expect(captions.shown == PhoneCallCaption(you: "And the next?", gm: ""))
     }
 
     @Test func onlyAMessageSaidOnTheCallTakesTheWordsHeardAfterIt() async throws {
@@ -607,14 +607,14 @@ import Testing
         bench.call.turned(from: nil, to: typed)
         #expect(bench.call.caption == nil)
         bench.push(.heard("Start it"))
-        #expect(bench.call.caption == PhoneCallCaption(you: "Start it", mate: ""))
+        #expect(bench.call.caption == PhoneCallCaption(you: "Start it", gm: ""))
         bench.call.turned(from: typed, to: said)
         bench.push(.heard("Start it"))
         #expect(bench.call.caption == nil)
         bench.push(.said("Started."))
         bench.push(.heard("Thanks"))
         bench.call.turned(from: said, to: answered)
-        #expect(bench.call.caption == PhoneCallCaption(you: "Thanks", mate: ""))
+        #expect(bench.call.caption == PhoneCallCaption(you: "Thanks", gm: ""))
     }
 
     /// The frames as `src/shared/liveVoice.ts` writes them.
@@ -626,8 +626,8 @@ import Testing
         #expect(try read(#"{"callId":"c","kind":"state","state":"ended","ended":"busy"}"#) == .ended("busy"))
         #expect(try read(#"{"callId":"c","kind":"audio","pcm":"AQI="}"#) == .audio(Data([1, 2])))
         #expect(try read(#"{"callId":"c","kind":"cut"}"#) == .cut)
-        #expect(try read(#"{"callId":"c","kind":"words","who":"captain","text":"Hi"}"#) == .heard("Hi"))
-        #expect(try read(#"{"callId":"c","kind":"words","who":"first-mate","text":"Aye"}"#) == .said("Aye"))
+        #expect(try read(#"{"callId":"c","kind":"words","who":"person","text":"Hi"}"#) == .heard("Hi"))
+        #expect(try read(#"{"callId":"c","kind":"words","who":"gm","text":"Aye"}"#) == .said("Aye"))
         #expect(try read(#"{"callId":"c","kind":"working","open":2}"#) == .working(2))
         #expect(try read(#"{"callId":"c","kind":"move","moveId":"m","move":"cards.go-to","card":"release"}"#)
             == .move(PhoneVoiceMove(id: "m", move: "cards.go-to", card: "release")))

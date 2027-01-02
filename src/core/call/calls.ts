@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Card } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import {
   type CallEnd,
   type CallLive,
@@ -56,9 +56,9 @@ import {
 } from "./voiceSession";
 
 /**
- * A call with the first mate (docs/live-voice.md): the live voice model the
+ * A call with the GM (docs/live-voice.md): the live voice model the
  * person picked talks and listens, knows the card in front, and sends
- * anything the app or the crew must do to the first mate's own turn as a
+ * anything the app or the studio must do to the GM's own turn as a
  * message marked spoken, whose reply it speaks as its own. One call at a
  * time; it belongs to the window that started it, and ends when that window
  * goes. Its audio is only ever in memory.
@@ -67,7 +67,7 @@ import {
 /** The usage purpose a call's voice tokens land under (docs/usage.md). */
 export const LIVE_VOICE_CALL_PURPOSE = "live-voice-call";
 
-/** How long a work request waits for the first mate before the voice says it goes on a card. */
+/** How long a work request waits for the GM before the voice says it goes on a card. */
 export const WORK_WAIT_MS = 3 * 60_000;
 
 /** How long a move waits for its window to say what it came to. */
@@ -82,7 +82,7 @@ export type CallListener = {
   viewSwitch?: boolean;
   /** It brings a go-to's card forward by the id the move names (`call-voice-card-ids`). */
   ids?: boolean;
-  /** It lights a held button while it waits for the captain's yes, and opens a hand-off's browser (`call-voice-held-presses`). */
+  /** It lights a held button while it waits for the person's yes, and opens a hand-off's browser (`call-voice-held-presses`). */
   held?: boolean;
   /** It is a phone, whose own tap leaves some buttons to the computer, so its voice leaves them there too. */
   phone?: boolean;
@@ -106,12 +106,12 @@ export function callCapabilities(changes: readonly string[] | null | undefined) 
   };
 }
 
-/** What a call asks of the first mate. */
-export type CallFirstMate = {
+/** What a call asks of the GM. */
+export type CallGm = {
   /**
-   * One spoken request as a captain message; `onAsk` names its message as it
+   * One spoken request as a person message; `onAsk` names its message as it
    * opens. `replaces` names the message it takes the place of, which the
-   * first mate takes back only while it is still the newest.
+   * GM takes back only while it is still the newest.
    */
   converse(turn: {
     text: string;
@@ -128,7 +128,7 @@ export type CallFirstMate = {
 
 export type CallsOptions = {
   voices: Pick<LiveVoiceModels, "open">;
-  firstMate: CallFirstMate;
+  gm: CallGm;
   card(cardId: string): Card | undefined;
   /**
    * The cards a moving call's voice can bring up (`callCards.ts`), as the
@@ -136,8 +136,8 @@ export type CallsOptions = {
    * list and a go-to moves nothing.
    */
   cards?(): readonly CallCard[];
-  /** Every event the first mate broadcasts; answers the unsubscribe. */
-  onEvent(listener: (event: FmEvent) => void): () => void;
+  /** Every event the GM broadcasts; answers the unsubscribe. */
+  onEvent(listener: (event: GmEvent) => void): () => void;
   recordUsage(input: {
     taskId: string;
     accountId?: string;
@@ -157,10 +157,10 @@ export type CallsOptions = {
 };
 
 /**
- * A button held for the captain's click that the voice pressed once
+ * A button held for the person's click that the voice pressed once
  * (docs/live-voice.md, "Buttons held for the click"): the card, its version
  * and the button, and where on the call's own order of events it was armed,
- * its read-back was said and the captain's next words were heard. The press
+ * its read-back was said and the person's next words were heard. The press
  * runs only on a confirm once both happened, in that order.
  */
 type Arm = {
@@ -206,11 +206,11 @@ type Call = {
   turnTimer?: NodeJS.Timeout;
   ended: boolean;
   unsubscribe: () => void;
-  /** The held press waiting for the captain's yes, if any. */
+  /** The held press waiting for the person's yes, if any. */
   arm?: Arm;
   /** The call's own order of events an arm reads: each arm, read-back, heard turn and taken turn moves it on. */
   tick: number;
-  /** The captain's turns the provider took, by its item id, at the tick each was taken. */
+  /** The person's turns the provider took, by its item id, at the tick each was taken. */
   taken: Map<string, number>;
 };
 
@@ -228,10 +228,10 @@ function endOf(why: NoVoice["why"]): CallEnd {
 }
 
 /**
- * Whether the call can hold a press for the captain's yes: its window lights
- * the button, and its voice names the captain's turns, without which a late
- * transcript of an earlier turn could pass for the yes (the captain's answer
- * on the review of INF-15546).
+ * Whether the call can hold a press for the person's yes: its window lights
+ * the button, and its voice names the person's turns, without which a late
+ * transcript of an earlier turn could pass for the yes (the person's answer
+ * on the review of an earlier task).
  */
 function canArm(call: Call): boolean {
   return call.listener.held === true && call.opened?.namesTurns === true;
@@ -239,7 +239,7 @@ function canArm(call: Call): boolean {
 
 type Refusal = Extract<VoiceCardActResult, { refused: string }>;
 
-/** What the voice hears for an act that did not happen: one it mends by pressing again, or one it tells the captain. */
+/** What the voice hears for an act that did not happen: one it mends by pressing again, or one it tells the person. */
 function refusedWords(refusal: Refusal): string {
   return refusal.pressAgain
     ? cardPressAgainResult(refusal.refused)
@@ -301,7 +301,7 @@ export class Calls {
     return { started: true, callId: call.id };
   }
 
-  /** A piece of the captain's speech, 16 kHz 16-bit mono as base64. */
+  /** A piece of the person's speech, 16 kHz 16-bit mono as base64. */
   audio(callId: string, pcm: string): void {
     const call = this.current(callId);
     if (!call?.opened) return;
@@ -331,7 +331,7 @@ export class Calls {
   }
 
   /**
-   * What the window's run of a move came to (`inf:call:moved`): the card in
+   * What the window's run of a move came to (`gm:call:moved`): the card in
    * front is told first, then the result, which the voice says.
    */
   moved(callId: string, moveId: string, moved: CallMoved): void {
@@ -354,7 +354,7 @@ export class Calls {
   }
 
   /**
-   * The first mate's answer said before its turn ends (docs/live-voice.md,
+   * The GM's answer said before its turn ends (docs/live-voice.md,
    * "Speaking before the turn ends"), beside the newest message its turn
    * read. It takes the reply line's own path, so it answers the same
    * requests and counts the same way; the line at the turn's end then finds
@@ -364,7 +364,7 @@ export class Calls {
     const call = this.call;
     if (!call || call.ended || !call.opened) return false;
     const open = call.bridge.open;
-    this.heard(call, { type: "firstmate_reply", text: words, askId });
+    this.heard(call, { type: "gm_reply", text: words, askId });
     return call.bridge.open < open;
   }
 
@@ -475,7 +475,7 @@ export class Calls {
         call.listener.hear({
           kind: "words",
           callId: call.id,
-          who: "captain",
+          who: "person",
           text,
         });
       },
@@ -496,7 +496,7 @@ export class Calls {
         call.listener.hear({
           kind: "words",
           callId: call.id,
-          who: "first-mate",
+          who: "gm",
           text,
         });
       },
@@ -532,9 +532,9 @@ export class Calls {
   }
 
   /**
-   * The voice asked for work: one message to the first mate, marked spoken,
+   * The voice asked for work: one message to the GM, marked spoken,
    * with the card in front. A request that finishes the voice's last one,
-   * before that one's answer, replaces its message, so the first mate acts on
+   * before that one's answer, replaces its message, so the GM acts on
    * the whole request once (docs/live-voice.md, "The bridge").
    */
   private work(call: Call, request: { id: string; request: string; finishesLast?: true }): void {
@@ -548,7 +548,7 @@ export class Calls {
         { at, kind: "request", id: request.id, text, ...(replaces ? { replaces } : {}) },
       ]);
       const callTurn = call.turns.turnOf(request.id);
-      void this.options.firstMate
+      void this.options.gm
         .converse({
           text,
           ...(call.cardId ? { visibleCardId: call.cardId } : {}),
@@ -570,7 +570,7 @@ export class Calls {
     else delete call.lastAsk;
     call.bridge.requested(request.id, askId);
     if (!askId) {
-      // Nothing reached the first mate, so nothing will answer it.
+      // Nothing reached the GM, so nothing will answer it.
       this.send(call, call.bridge.unsent(request.id));
       return;
     }
@@ -586,7 +586,7 @@ export class Calls {
 
   /**
    * The voice pressed a move: the window holding the call runs it, with no
-   * first mate turn. Anything that is not a move on the card stack, or a
+   * GM turn. Anything that is not a move on the card stack, or a
    * window that runs none, moves nothing and the voice hears so.
    */
   private press(call: Call, press: { id: string; move: string } & VoicePressArgs): void {
@@ -602,7 +602,7 @@ export class Calls {
       this.confirm(call, press.id, press);
       return;
     }
-    // Any other press drops a held press that waited for the captain's yes.
+    // Any other press drops a held press that waited for the person's yes.
     this.disarm(call);
     if (call.listener.moves && isVoiceCardAct(press.move) && press.move !== "card.confirm") {
       this.answer(call, press.id, press.move, press);
@@ -662,7 +662,7 @@ export class Calls {
   /**
    * The voice answered the card in front (docs/live-voice.md, "Answering the
    * card in front"): run at once on the home, marked as the voice's, with no
-   * first mate turn. The card note goes again with what changed before the
+   * GM turn. The card note goes again with what changed before the
    * voice hears the result.
    */
   private answer(
@@ -718,10 +718,10 @@ export class Calls {
   }
 
   /**
-   * The voice pressed a button held for the captain's click (docs/live-voice.md,
+   * The voice pressed a button held for the person's click (docs/live-voice.md,
    * "Buttons held for the click"): nothing runs yet. The call keeps the card,
    * its version and the button, the window holding the call lights it, and
-   * the voice hears to read it back and wait for the captain's yes. A window
+   * the voice hears to read it back and wait for the person's yes. A window
    * that cannot light it, or a voice that names no turns, leaves the button
    * to the click (`canArm`).
    */
@@ -750,7 +750,7 @@ export class Calls {
   }
 
   /**
-   * The captain's words, as the provider heard them: the first after an armed
+   * The person's words, as the provider heard them: the first after an armed
    * press's read-back counts as their answer to it. A turn the provider took
    * at or before the read-back is one said before it, whose words were only
    * written out late, so it never counts.
@@ -766,7 +766,7 @@ export class Calls {
   /**
    * The voice confirmed the held press it armed (docs/live-voice.md, "Buttons
    * held for the click"). It runs only for the same card, version and button,
-   * once the voice's read-back was said and the captain spoke after it; the
+   * once the voice's read-back was said and the person spoke after it; the
    * voice judged that what they said was yes. A confirm uses up the arm
    * whether or not it runs.
    */
@@ -824,12 +824,12 @@ export class Calls {
     return undefined;
   }
 
-  private heard(call: Call, event: FmEvent): void {
+  private heard(call: Call, event: GmEvent): void {
     if (call.ended) return;
     if (event.type === "user_turn") {
       if (event.askId) call.bridge.opened(event.askId);
       if (!event.spoken) this.turn(call, [{ at: this.clock(call), kind: "typed" }]);
-    } else if (event.type === "firstmate_reply" && event.askId && !event.withdrawn) {
+    } else if (event.type === "gm_reply" && event.askId && !event.withdrawn) {
       // An answered request is no longer under way, so nothing said after its
       // answer finishes it: real voices flagged a new request as finishing an
       // answered one, which would take that one back and undo what it did.
@@ -847,8 +847,8 @@ export class Calls {
           spoken: results.some((result) => result.speak),
         },
       ]);
-      if (answered.length > 0) this.options.firstMate.spokenOnCall(answered);
-    } else if (event.type === "turn_failed" && event.taskId === "firstmate")
+      if (answered.length > 0) this.options.gm.spokenOnCall(answered);
+    } else if (event.type === "turn_failed" && event.taskId === "gm")
       this.failed(call, call.bridge.failed());
   }
 

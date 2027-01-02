@@ -4,7 +4,7 @@ import Security
 import Testing
 @testable import HeyGMKit
 
-/// INF-64 piece 2: joins use the Mac's link and public-key pin, not an untrusted URL or certificate envelope.
+/// Joins use the Mac's link and public-key pin, not an untrusted URL or certificate envelope.
 struct TrustTests {
     private struct Fixture: Decodable { let link: String; let pin: String; let certificate: String }
     private func fixture() throws -> Fixture {
@@ -47,7 +47,7 @@ struct TrustTests {
     }
 }
 
-/// INF-1156: saved ordering is policy, not a claim that any private route is reachable.
+/// Saved ordering is policy, not a claim that any private route is reachable.
 struct PhoneAddressTests {
     @Test func privatePreferenceSurvivesLocalSuccessAndRecordRestoration() throws {
         let local = "test-mac.local:47623", ip = "192.168.1.20:47623", privateIP = "100.101.7.3:47623"

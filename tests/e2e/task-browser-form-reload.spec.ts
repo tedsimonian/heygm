@@ -3,10 +3,10 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import type { BrowserAnswer } from "../../src/core/browser/crewmateCommands";
+import type { BrowserAnswer } from "../../src/core/browser/helperCommands";
 import {
-  type CrewmateBrowser,
-  FORM_RESEND_CAPTAIN_WORDS,
+  FORM_RESEND_PERSON_WORDS,
+  type HelperBrowser,
   type TaskBrowsers,
 } from "../../src/core/browser/taskBrowsers";
 import {
@@ -38,7 +38,7 @@ const SITE = `<!doctype html><title>Form result</title>
 type Probe = { browsers: TaskBrowsers; reloads: HostLoadOutcome[] };
 
 /**
- * INF-1113: a POST response opened in a popup refuses reload honestly,
+ * A POST response opened in a popup refuses reload honestly,
  * without resending its body. The real session sees a noopener popup's
  * first request and commit before the host adopts its window; only a real
  * Electron journey observes that ordering. The server's methods and bodies,
@@ -140,7 +140,7 @@ test("POST popups refuse reload for both drivers while GET documents still reloa
       },
       { bundle, dir },
     );
-    const call = async (method: keyof CrewmateBrowser, input: unknown): Promise<BrowserAnswer> => {
+    const call = async (method: keyof HelperBrowser, input: unknown): Promise<BrowserAnswer> => {
       const answer = await launched.app.evaluate(
         async (_electron, args) => {
           const { browsers } = (globalThis as typeof globalThis & { __formProbe: Probe })
@@ -187,16 +187,16 @@ test("POST popups refuse reload for both drivers while GET documents still reloa
           // taskBrowsers.handoff.test.ts owns the exact refusal wording; the real
           // host's refusal must reach the command's answer about this form.
           expect(reloaded.page?.did).toContain("form");
-          const captain = await launched.app.evaluate(async () => {
+          const person = await launched.app.evaluate(async () => {
             const { browsers } = (globalThis as typeof globalThis & { __formProbe: Probe })
               .__formProbe;
             await browsers.takeControl("forms");
-            const answer = await browsers.captainInput("forms", { kind: "go", go: "reload" });
+            const answer = await browsers.personInput("forms", { kind: "go", go: "reload" });
             await browsers.returnControl("forms", { session: browsers.session, generation: 1 });
             return answer;
           });
-          answers.push({ action: "user reload", answer: captain });
-          expect(captain).toEqual({ ok: false, text: FORM_RESEND_CAPTAIN_WORDS });
+          answers.push({ action: "user reload", answer: person });
+          expect(person).toEqual({ ok: false, text: FORM_RESEND_PERSON_WORDS });
           expect(await lastReload()).toEqual({ ok: false, code: FORM_RESEND });
           expect(requests.filter((request) => request.path === path)).toHaveLength(1);
         } else {

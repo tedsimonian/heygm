@@ -29,7 +29,7 @@ async function openClosing(app: LaunchedApp, task: { key: string; title: string 
   return { activity, closing };
 }
 
-/** INF-1484 E1: existing-user answers and operation results remain on their closing Activity row.
+/** An earlier task E1: existing-user answers and operation results remain on their closing Activity row.
  * Data: completed question/operation records written by their actual owners, with no report.
  * Signal: exact saved outcome visible after keyboard expansion. Isolated app/data; no shared resources.
  * Platform: the desktop hermetic launcher only, with no native input, real sign-in or device prerequisites.

@@ -18,7 +18,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * commit, worked out from the project folder's git at read time (the plan
  * recording the first release of merged work, Part 2: "the record shows the
  * first tag"). Tags are named the way a project with a desktop and a phone
- * app tags them. Since INF-12051's finding 1 the read lists origin's tags,
+ * app tags them. Since an earlier task the read lists origin's tags,
  * as a tag wait does, because the folder's own fetches never bring tags, and
  * says when origin cannot be read instead of answering that no tag holds the
  * work.
@@ -85,7 +85,7 @@ describe("a merged task's first tag", () => {
     merged("t1", change);
 
     expect((await read({ key: "t1" }))[0]?.first_tag).toBe("v0.8.14-alpha.88");
-    // A list row is compact (INF-9156) and shows no first_tag, so a list runs no git read for it.
+    // A list row is compact and shows no first_tag, so a list runs no git read for it.
     expect((await read({}))[0]?.first_tag).toBeUndefined();
   });
 

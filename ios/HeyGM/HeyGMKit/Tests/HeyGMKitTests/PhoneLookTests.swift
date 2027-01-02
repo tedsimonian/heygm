@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// The captain's Approve and build on the phone's own theme: Device, Dark, Light or a built-in color theme, saved on the
+/// The person's Approve and build on the phone's own theme: Device, Dark, Light or a built-in color theme, saved on the
 /// device and starting on Device, so nobody's app looks different after the update.
 struct PhoneLookTests {
     /// A defaults domain of this test's own, removed after it, so the app's real choice is never read or changed.
@@ -34,11 +34,11 @@ struct PhoneLookTests {
         #expect(PhoneLook.saved(in: defaults) == .device)
     }
 
-    @Test func wordsAreTheCaptainsShortOnes() {
+    @Test func wordsAreThePersonsShortOnes() {
         #expect(PhoneLook.allCases.prefix(3).map(\.words) == ["Device", "Dark", "Light"])
     }
 
-    /// INF-6888's part 3: the phone offers the built-in themes the computer shipped, under the makers' names the captain
+    /// The phone offers the built-in themes the computer shipped, under the makers' names the person
     /// chose, in the computer's order.
     @Test func offersTheBuiltInThemesUnderTheirMakersNames() {
         #expect(PhoneLook.allCases.dropFirst(3).map(\.words) == [
@@ -58,7 +58,7 @@ struct PhoneLookTests {
         #expect(PhoneLook.saved(in: defaults) == .theme(.tokyoNight))
     }
 
-    /// Yours on the phone (INF-6888's part 3): a pick of the person's own theme is kept by the computer's `own-` id, and
+    /// Yours on the phone: a pick of the person's own theme is kept by the computer's `own-` id, and
     /// the last list the computer sent survives the next launch whole. Fixture: the plan trial's old green terminal, as
     /// the computer's own-themes read answers it, cut to three of its tokens.
     @Test func keepsAnOwnThemePickAndTheLastListAcrossLaunches() {
@@ -76,7 +76,7 @@ struct PhoneLookTests {
             tokens: ["--bg-0": "#020a03", "--accent": "#8dff9c", "--line-1": "rgba(131, 202, 141, 0.2)"])]])
     }
 
-    /// The captain's choice on the review of own themes on the phone: Yours lists every kept computer's themes, the
+    /// The person's choice on the review of own themes on the phone: Yours lists every kept computer's themes, the
     /// computer heard last first, and a theme whose id an earlier list gave once.
     @Test func listsEveryKeptComputersOwnThemesOnce() {
         func theme(_ id: String, _ name: String) -> PhoneOwnTheme { PhoneOwnTheme(id: id, name: name, base: "dark", tokens: [:]) }

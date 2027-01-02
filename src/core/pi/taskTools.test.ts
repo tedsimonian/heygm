@@ -26,7 +26,7 @@ import {
 import { piToolsOf } from "./toolSpec";
 
 /**
- * The Firstmate's graph tools (task-system P2): each routes into the
+ * The GM's graph tools (task-system P2): each routes into the
  * delegate with the flat params translated once, a refusal comes back as
  * result text, and malformed input throws (the loud tool error).
  */
@@ -60,7 +60,7 @@ function toolset(overrides: Partial<TaskToolsDelegate> = {}) {
 }
 
 describe("task tools", () => {
-  // INF-3167, the captain's choice A: a blocks link holds the start and the merge.
+  // The person's choice A: a blocks link holds the start and the merge.
   it("says a blocks link holds the start and the merge, and keeps related for work neither task waits on", () => {
     const link = createTaskTools({
       plan: () => ({ taskId: "ab12cd34", key: "SCR-3", text: "planned" }),
@@ -104,7 +104,7 @@ describe("task tools", () => {
     expect(delegate.startNow).not.toHaveBeenCalled();
   });
 
-  // Intent: INF-1177 piece 2 keeps the same declared facts when work is filed before it starts.
+  // Intent: An earlier task keeps the same declared facts when work is filed before it starts.
   it.each([true, false])(
     "files ongoing %s and requested intelligence without a special kind",
     async (ongoing) => {
@@ -122,7 +122,7 @@ describe("task tools", () => {
     },
   );
 
-  // #401 and INF-10746: a filed answer kind without read-only started as a change told to open a
+  // #401 and an earlier task: a filed answer kind without read-only started as a change told to open a
   // pull request, so the tool refuses the contradiction and files nothing.
   it("refuses an answer kind without the read-only constraint, and files one that has it", async () => {
     const { delegate, byName } = toolset();
@@ -177,7 +177,7 @@ describe("task tools", () => {
     expect(checkInto).toHaveBeenNthCalledWith(2, { into: "release", task: "SCR-3" });
   });
 
-  // Review INF-10247, F8: with no checker wired, nothing vouches for the branch.
+  // Review an earlier task, F8: with no checker wired, nothing vouches for the branch.
   it("refuses into when no checker is wired, and files or changes nothing", async () => {
     const { delegate, byName } = toolset();
     const filed = await byName.get("create_task")?.execute("into4", {
@@ -240,10 +240,10 @@ describe("task tools", () => {
     ).rejects.toThrow(/goal is required/);
   });
 
-  // INF-143: declaration presence, not the words of the task, controls automatic admission.
+  // Declaration presence, not the words of the task, controls automatic admission.
   it("keeps safe drafting and explicitly independent automatic creation available", async () => {
     const input = JSON.parse(
-      readFileSync("tests/fixtures/accepted-plan/inf143-early-starts.json", "utf8"),
+      readFileSync("tests/fixtures/accepted-plan/hgm143-early-starts.json", "utf8"),
     ).calls[0].args;
     const { delegate, byName } = toolset();
     const refused = await byName.get("create_task")?.execute("undeclared", input);
@@ -260,7 +260,7 @@ describe("task tools", () => {
     expect(delegate.plan).toHaveBeenCalledTimes(2);
   });
 
-  // INF-188 F2: an update must not turn an unfinished graph into automatic work.
+  // An earlier task F2: an update must not turn an unfinished graph into automatic work.
   it("requires declared prerequisites before an automatic update or combined start", async () => {
     const { delegate, byName } = toolset();
     const update = byName.get("update_task")!;
@@ -271,7 +271,7 @@ describe("task tools", () => {
         ...extra,
       });
       expect(refused).toHaveProperty("details.refusal.kind", "undeclared-prerequisites");
-      // INF-461: the refusal points to the one home of what [] declares.
+      // The refusal points to the one home of what [] declares.
       expect(refused?.content[0]?.text).toContain("as create_task's blocked_by says");
       expect(delegate.update).not.toHaveBeenCalled();
       expect(delegate.startNow).not.toHaveBeenCalled();
@@ -345,7 +345,7 @@ describe("task tools", () => {
     ).rejects.toThrow(/reason is required/);
   });
 
-  it("update_task withdraw_merge takes back the captain's kept merge and edits nothing else (FI3-304)", async () => {
+  it("update_task withdraw_merge takes back the person's kept merge and edits nothing else", async () => {
     const { delegate, byName } = toolset();
     const result = await byName.get("update_task")?.execute("w1", {
       task: "SCR-3",
@@ -357,7 +357,7 @@ describe("task tools", () => {
     expect(delegate.drop).not.toHaveBeenCalled();
   });
 
-  // INF-3127, the captain's choice "The first mate pins and unpins by your words".
+  // The person's choice "The GM pins and unpins by your words".
   it("update_task pinned pins or unpins alone and refuses beside another edit", async () => {
     const { delegate, byName } = toolset();
     const result = await byName.get("update_task")?.execute("p1", { task: "SCR-3", pinned: true });
@@ -371,7 +371,7 @@ describe("task tools", () => {
     expect(delegate.update).not.toHaveBeenCalled();
   });
 
-  // INF-5145 part 1: a hold goes alone, so no other action runs beside it.
+  // A hold goes alone, so no other action runs beside it.
   it("update_task hold refuses beside another action and runs none of them", async () => {
     const hold = vi.fn(async () => "Held SCR-3.");
     const { delegate, byName } = toolset({ hold });
@@ -425,7 +425,7 @@ describe("task tools", () => {
     expect(served[0]).not.toContain("Original scope");
   });
 
-  it("names the user's model on the filed row before starting it, in one call (FI3-436)", async () => {
+  it("names the user's model on the filed row before starting it, in one call", async () => {
     const order: string[] = [];
     const { delegate, byName } = toolset({
       update: vi.fn((input) => {
@@ -453,7 +453,7 @@ describe("task tools", () => {
     expect(delegate.startNow).toHaveBeenCalledTimes(1);
   });
 
-  it("names the user's reasoning effort on the filed row before starting it, in one call (FI3-1812)", async () => {
+  it("names the user's reasoning effort on the filed row before starting it, in one call", async () => {
     const order: string[] = [];
     const { delegate, byName } = toolset({
       update: vi.fn((input) => {
@@ -562,7 +562,7 @@ describe("update_task policies", () => {
 });
 
 describe("update_task runs_on", () => {
-  it("passes the computer the captain named, and project as a reset, without starting", async () => {
+  it("passes the computer the person named, and project as a reset, without starting", async () => {
     const { delegate, byName } = toolset();
     await byName.get("update_task")?.execute("named", { task: "SCR-3", runs_on: "mini-id" });
     expect(delegate.update).toHaveBeenLastCalledWith({ task: "SCR-3", runsOn: "mini-id" });
@@ -574,12 +574,12 @@ describe("update_task runs_on", () => {
   });
 });
 
-// INF-416 piece K (T4): a long by-key read pages by field and offset.
+// An earlier task (T4): a long by-key read pages by field and offset.
 // The retired $ref / $text format must not return, and a distinct closing card stays whole.
 it.each([false, true])(
   "pages a long accepted plan and keeps a distinct closing card (revised=%s)",
   (revised) => {
-    const fixture = JSON.parse(readFileSync("tests/fixtures/accepted-plan/inf64.json", "utf8"));
+    const fixture = JSON.parse(readFileSync("tests/fixtures/accepted-plan/hgm64.json", "utf8"));
     const db = openInMemoryDatabase();
     try {
       const tasks = new TaskService({ db });
@@ -595,7 +595,7 @@ it.each([false, true])(
       const card = {
         id: "card-plan",
         taskId: task.id,
-        author: "crewmate",
+        author: "helper",
         priority: 1,
         title: fixture.title,
         meta: "",
@@ -651,11 +651,11 @@ it.each([false, true])(
   },
 );
 
-// INF-416 piece K: the production INF-91 row is larger than one page. Paging keeps the
-// report, answers and offer, and INF-133's 100,000-token cap stays the outer limit.
+// The production an earlier task row is larger than one page. Paging keeps the
+// report, answers and offer, and an earlier task's 100,000-token cap stays the outer limit.
 it("pages the large design record without losing the report, answers or offer", async () => {
   expect(TASK_QUERY_PAGE_CHARACTERS).toBe(CLAUDE_MCP_UNCONDITIONAL_TEXT_CHARACTERS);
-  const rows = JSON.parse(readFileSync("tests/fixtures/accepted-plan/inf91.json", "utf8"));
+  const rows = JSON.parse(readFileSync("tests/fixtures/accepted-plan/hgm91.json", "utf8"));
   const original = structuredClone(rows);
   const tool = createTasksQueryTool(() => ({ rows, total: 1 }));
   const first = await tool.run({ key: "182c1d82" });
@@ -680,18 +680,18 @@ it("pages the large design record without losing the report, answers or offer", 
   );
 });
 
-// INF-8684 fix 3: a by-key read is an overview. On the production INF-91 record its
+// A by-key read is an overview. On the production an earlier task record its
 // brief, card and closing markup are each named, one field read away, while its
 // short fields - outcome and reports among them - are read at once.
 it("names a key read's long fields and keeps its short ones", async () => {
-  const rows = JSON.parse(readFileSync("tests/fixtures/accepted-plan/inf91.json", "utf8"));
+  const rows = JSON.parse(readFileSync("tests/fixtures/accepted-plan/hgm91.json", "utf8"));
   const tool = createTasksQueryTool(() => ({ rows, total: 1 }));
   const overview = (await tool.run({ key: "182c1d82" })).text;
   const read = parseTasksQueryText(overview);
   expect(read.omitted.map((item) => item.field)).toEqual(["brief", "card", "resolution"]);
   expect(read.rows[0]?.outcome).toBe(rows[0].outcome);
   expect(read.rows[0]?.goal).toBe(rows[0].goal);
-  // INF-17284: the closing resolution stays with its body as words; its markup passed a page.
+  // The closing resolution stays with its body as words; its markup passed a page.
   expect(read.rows[0]?.resolution?.answers).toEqual(rows[0].resolution.answers);
   expect(read.rows[0]?.resolution?.offer?.body).toBe(cardWords(rows[0].resolution.offer.body));
   const brief = await pageTaskField((args) => tool.run(args), "182c1d82", "brief");
@@ -699,7 +699,7 @@ it("names a key read's long fields and keeps its short ones", async () => {
   expect(parseTasksFieldPage(brief[0]!)?.text).toBe(rows[0].brief);
 });
 
-// INF-133 F2 narrowed by INF-8684 fix 3: a by-key record whose fields are each 1,000
+// An earlier task F2 narrowed by an earlier task: a by-key record whose fields are each 1,000
 // characters or fewer keeps the original heading and indented JSON byte for byte.
 it("leaves a by-key read with no long field byte for byte as before", () => {
   const db = openInMemoryDatabase();
@@ -721,9 +721,9 @@ it("leaves a by-key read with no long field byte for byte as before", () => {
   }
 });
 
-// INF-1217, direction A: a crewmate asks for project folders instead of
+// A helper asks for project folders instead of
 // searching the whole disk for one, which made macOS ask about other apps' data.
-it("answers project folders, and where they are, when a crewmate asks for projects", async () => {
+it("answers project folders, and where they are, when a helper asks for projects", async () => {
   const asked: unknown[] = [];
   const tool = bindTool(TASKS_QUERY_TOOL, {
     onQueryTasks: (input) => {
@@ -731,7 +731,7 @@ it("answers project folders, and where they are, when a crewmate asks for projec
       return {
         rows: [],
         total: 0,
-        projects: [{ key: "INF", name: "heygm", folder: "/fleet/heygm" }],
+        projects: [{ key: "HGM", name: "heygm", folder: "/fleet/heygm" }],
       };
     },
   });
@@ -742,7 +742,7 @@ it("answers project folders, and where they are, when a crewmate asks for projec
   expect(text).not.toBe("No tasks match.");
 });
 
-// INF-1746 R11 (the captain chose one consistent snapshot across pages): a
+// An earlier task (the person chose one consistent snapshot across pages): a
 // remote home answers a page later; a new first page of the same list that
 // lands meanwhile replaces the kept cut, and the page still reading must
 // keep its own cut's total and continuation.
@@ -785,9 +785,9 @@ it("keeps a page's own cut while a new first page replaces it before the home an
   }
 });
 
-// INF-1746 R6 and R12: a `next` names its cut, never a filter the caller
-// must repeat, and a tool rebuilt for a new session (a reattached first
-// mate resumes a conversation that kept an old `next`) takes cuts no old
+// An earlier task and R12: a `next` names its cut, never a filter the caller
+// must repeat, and a tool rebuilt for a new session (a reattached
+// GM resumes a conversation that kept an old `next`) takes cuts no old
 // `next` can name.
 it("continues a filtered list from next alone, and refuses a next from an earlier binding", async () => {
   const db = openInMemoryDatabase();

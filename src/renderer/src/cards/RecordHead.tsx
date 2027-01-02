@@ -14,7 +14,7 @@ import { KeyedText, useKeyRest } from "./TaskKey";
 import "./recordHead.css";
 
 /**
- * The top of the task record's Info tab (INF-2261), drawn by the window
+ * The top of the task record's Info tab, drawn by the window
  * above the shared task facts: a charted filing's Why, the attention
  * sentence when something is wrong or the task waits, and how a closed task
  * closed. A failure or a wait leads, above the Why.
@@ -50,7 +50,7 @@ export function RecordAttention({
     </section>
   );
   return (
-    <div className="fm-record-head" data-record-overview="">
+    <div className="gm-record-head" data-record-overview="">
       {attention?.urgent && box}
       {charted && filing && (
         <section className="why" data-record-section="filing">
@@ -108,7 +108,7 @@ function Row({ label, hook, children }: { label: string; hook?: string; children
 }
 
 /**
- * How a close as done delivered the work (INF-3169's plan, piece 3): the
+ * How a close as done delivered the work (a plan, piece 3): the
  * first of the record's rows on a closed task, one fact a line, each with
  * how it is known at the line's right edge, where Now keeps its age.
  */
@@ -132,9 +132,9 @@ export function RecordDelivered({ detail }: { detail: TaskDetail }) {
 }
 
 /**
- * The task's place among other tasks, as rows of keys above the goal
- * (INF-2261): what it is part of, what it waits on, what it holds up, and
- * its parts. Each key links to its task (FI3-1271).
+ * The task's place among other tasks, as rows of keys above the goal:
+ * what it is part of, what it waits on, what it holds up, and
+ * its parts. Each key links to its task.
  */
 export function RecordRelations({
   detail,
@@ -198,11 +198,11 @@ function barState(part: TaskView): "done" | "waiting" | "working" | "rest" {
 }
 
 /**
- * A parent's parts (INF-6805's plan, item 1; the captain: "the parts list
+ * A parent's parts (a plan, item 1; the person: "the parts list
  * should be foldable"): how many closed with a bar of each part's state,
  * folding a row per part in filing order. A row opens that part's record,
  * where its own Start or card is; it carries no button of its own (the
- * captain's answer row_step: open). An older home sends no parts, and the
+ * person's answer row_step: open). An older home sends no parts, and the
  * row keeps its count alone.
  */
 function RecordParts({
@@ -227,7 +227,7 @@ function RecordParts({
   const shown = folds && !closedShown ? parts.filter((part) => !isClosed(part)) : parts;
   return (
     <details
-      className="fm-record-fold fm-record-parts"
+      className="gm-record-fold gm-record-parts"
       data-record-parts=""
       open={open}
       onToggle={(event) => {
@@ -268,7 +268,7 @@ function RecordParts({
 /**
  * One part: its status mark, title, key and word. Resting on it or
  * focusing it opens its summary as a key does; a click or Enter - only the
- * captain's own - opens its record.
+ * person's own - opens its record.
  */
 function PartRow({ part }: { part: TaskView }) {
   const rest = useKeyRest(part.id);
@@ -325,9 +325,9 @@ export function recordAsksOf(detail: TaskDetail): TaskDetail["asks"] {
 }
 
 /**
- * The fold's name (INF-2261, the captain's pick: "Folded under the goal,
+ * The fold's name (the person's pick: "Folded under the goal,
  * closed, with their count in the fold's name"): what it holds, with how
- * many of the captain's messages are in it.
+ * many of the person's messages are in it.
  */
 export function recordWordsFoldName(detail: TaskDetail): string | null {
   const words = detail.intent?.userWords ?? "";
@@ -343,10 +343,10 @@ export function recordWordsFoldName(detail: TaskDetail): string | null {
 }
 
 /**
- * The goal, whole, with the captain's words folded under it, closed until
- * opened and remembered per task (INF-2261). The fold holds why a crew
- * filing was filed and the first mate's verdict, why the first mate built
- * without a plan, and the captain's words with their ages.
+ * The goal, whole, with the person's words folded under it, closed until
+ * opened and remembered per task. The fold holds why a studio
+ * filing was filed and the GM's verdict, why the GM built
+ * without a plan, and the person's words with their ages.
  */
 export function RecordGoal({
   detail,
@@ -375,7 +375,7 @@ export function RecordGoal({
         )}
         {fold && (
           <details
-            className="fm-record-fold"
+            className="gm-record-fold"
             data-record-section="words"
             open={open}
             onToggle={(event) => {

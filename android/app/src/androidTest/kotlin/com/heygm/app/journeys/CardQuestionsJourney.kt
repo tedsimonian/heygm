@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
  * the questions still to answer between a previous and a next arrow, which bring each question into the card's view and
  * go round at the ends, a tap on the count brings the next unanswered question, and Ctrl+J and Ctrl+Shift+J step with the
  * keyboard, and the count on the card's back steps the same way, turning the card to its face; a playable card steps the
- * same way and a card of staged settings shows no stepper; a select the captain may skip counts as a default; Google's
+ * same way and a card of staged settings shows no stepper; a select the person may skip counts as a default; Google's
  * four choices fit the screen as buttons that cover no other; a plan's approach question names no careful review, its
  * parts' ticks do, and its body runs opening, question, ticks, step and fold top to bottom; and a batch of project
  * setups adds only the ticked project with the setting picked on the phone.

@@ -2,9 +2,9 @@ import { HOME_ARRIVE_PHASES, type HomeArriveStep, moveShare } from "@shared/home
 import { describe, expect, it } from "vitest";
 import { type MeasuredMove, MoveSteps } from "./steps";
 
-// INF-13037's approved plan, part move-panel ("Formal verification: across
+// An approved plan, part move-panel ("Formal verification: across
 // one move's progress, the whole-move share never goes down and reaches 100%
-// only once the first mate runs there"). The captain asked for "a proper
+// only once the GM runs there"). The person asked for "a proper
 // progress bar"; a bar that steps back or reads full early is not one.
 // Checked across generated moves: each case is one move's calls to its
 // steps in the order the move makes them, with calls said again out of turn.
@@ -143,8 +143,8 @@ function oneMove(next: () => number, move: MeasuredMove): { calls: Call[]; moves
   return { calls, moves: true };
 }
 
-describe("a first mate move's whole share", () => {
-  it(`never goes down and reaches the whole only once the first mate runs there, across ${CASES} generated moves (seed ${SEED})`, () => {
+describe("a GM move's whole share", () => {
+  it(`never goes down and reaches the whole only once the GM runs there, across ${CASES} generated moves (seed ${SEED})`, () => {
     const next = seededRandom(SEED);
     let clock = 0;
     for (let index = 0; index < CASES; index += 1) {

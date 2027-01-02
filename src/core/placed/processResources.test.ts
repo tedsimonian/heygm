@@ -7,7 +7,7 @@ import {
 } from "./processResources";
 import { ProcessRoots } from "./processRoots";
 
-// INF-1621 piece 1: metadata fields from this Mac's ps reading, not %CPU or arguments.
+// Metadata fields from this Mac's ps reading, not %CPU or arguments.
 const PS = `    1     0     1   2:01.03  23008 Tue Oct 27 11:03:29 2026
   118     1   118   1:17.87  45040 Tue Oct 27 11:03:36 2026
   119     1   119   0:01.46   6320 Tue Oct 27 11:03:36 2026
@@ -24,7 +24,7 @@ describe("accepted load plan: explicit task process shares", () => {
     );
   });
 
-  // INF-2228: a retained zombie PID is not evidence of a living payload launch.
+  // A retained zombie PID is not evidence of a living payload launch.
   it("keeps birth identity separate from a recorded exited process state", () => {
     // Disposable fork retained with waitid(WNOWAIT), captured by this Mac's ps.
     const row = processesFromPs("81662 81648 81644 0:00.00 0 Sun Nov 1 19:09:50 2026 Z")?.[0];
@@ -59,7 +59,7 @@ describe("accepted load plan: explicit task process shares", () => {
     ).toBe(rows.reduce((sum, row) => sum + row.residentBytes, 0));
   });
 
-  // INF-1621 piece 2: a declared group is not an everlasting claim on its leader's PID.
+  // A declared group is not an everlasting claim on its leader's PID.
   it("attributes a registered group without claiming an unrelated process that reuses its leader PID", () => {
     const rows = processesFromPs(PS) ?? [];
     const [launchd, leader, other] = rows;
@@ -90,7 +90,7 @@ describe("accepted load plan: explicit task process shares", () => {
     expect(roots.readGroups().size).toBe(0);
   });
 
-  // INF-4072 finding 3: a running task's test programs, left behind when their shell
+  // A running task's test programs, left behind when their shell
   // ended, held 59 GB that the memory warning blamed on programs no task owns.
   it("counts a program reparented out of every task tree against the task whose folder it works in", () => {
     // A vitest left running after its shell exited, reparented to launchd, and its worker.
@@ -156,7 +156,7 @@ describe("accepted load plan: explicit task process shares", () => {
     expect(facts.tasks[0]?.residentBytes).toBe(45040 * 1024);
   });
 
-  // INF-2123, the captain's "why most cards show processor use unavailable": a wait
+  // The person's "why most cards show processor use unavailable": a wait
   // loop's new process keeps the task's figure, counted from that process's start.
   it("counts a process born inside the window, or reborn under its number, from its start", () => {
     const first = processesFromPs(PS)!;
@@ -193,7 +193,7 @@ describe("accepted load plan: explicit task process shares", () => {
 });
 
 /**
- * #740 (INF-10486): Linux reads the table from /proc in one pass instead of
+ * #740: Linux reads the table from /proc in one pass instead of
  * starting ps, and its rows keep the meanings ps gave them. Fixture: one
  * Ubuntu 24.04 VM's /proc files (kernel 6.18, 4096-byte pages, 100 ticks a
  * second) and, read the same moment, `ps -o pid,ppid,pgid,time,rss,lstart,stat`:

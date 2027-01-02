@@ -3,10 +3,10 @@ import { basename, dirname, join } from "node:path";
 import { z } from "zod";
 import { writePrivate } from "../devices/identity";
 import { DevicePairing } from "../devices/pairing";
-import { readInstalled } from "../helper/background";
-import { takeFolderWithin } from "../helper/lock";
-import { homeWorkId } from "../helper/movedHomeWork";
 import { removeTreeSync } from "../removeWhole";
+import { readInstalled } from "../workMode/background";
+import { takeFolderWithin } from "../workMode/lock";
+import { homeWorkId } from "../workMode/movedHomeWork";
 import { finishHandOver, handedOverDir, handOverWork, madeSinceOf } from "./handOver";
 import {
   HandOverJournal,
@@ -19,9 +19,9 @@ import { MOVED_AWAY_DIR } from "./record";
 export { JoinHeldError } from "./joinHeld";
 
 /**
- * A first mate that a move put beside its own computer's work service
+ * A GM that a move put beside its own computer's work service
  * before a move took that work over (docs/devices.md, "Work a move left
- * beside the first mate"): at its start, before its record opens, it stops
+ * beside the GM"): at its start, before its record opens, it stops
  * that service as a hand-over does and takes its work over with the move's
  * own hand-over (`handOverWork`), so the computer is one device with one set
  * of sign-ins and one pool of tasks. Every change is noted first in the
@@ -31,7 +31,7 @@ export { JoinHeldError } from "./joinHeld";
  * back and starts the service again.
  */
 
-/** The join's journal while it runs, in the first mate's data folder. */
+/** The join's journal while it runs, in the GM's data folder. */
 export const JOINING_FILE = "work-joining.json";
 /**
  * The journal's steps as they are taken and taken back, one line each
@@ -46,12 +46,12 @@ export const JOIN_FAILED_FILE = "work-join-failed.json";
 export const JOINED_FILE = "work-joined.json";
 
 /** The record's own database files, which change in place through SQLite (`openDatabase`). */
-const DATABASE_FILES = ["firstmate.db", "firstmate.db-wal", "firstmate.db-shm"];
+const DATABASE_FILES = ["gm.db", "gm.db-wal", "gm.db-shm"];
 /** The device list, its pins, names and copies, which the hand-over changes in place (`forgetDevice`). */
 const DEVICE_FILES = "devices";
 /**
  * How long the service's run gets to let its folder go once paused: its own
- * stop waits up to `HELPER_LET_GO_MS` for what it holds, and more for an
+ * stop waits up to `WORK_MODE_LET_GO_MS` for what it holds, and more for an
  * update it was finishing.
  */
 export const SERVICE_STOP_WAIT_MS = 60_000;
@@ -60,14 +60,14 @@ export const SERVICE_STOP_WAIT_MS = 60_000;
  * How long the service's run gives its conversations to stop where nothing
  * is lost once a join stops it (`joinNotedBeside`): inside the 20 seconds
  * launchd waits after asking a stop before it kills the run, and inside the
- * run's own let-go limit (`HELPER_LET_GO_MS`), so what it saves is written
+ * run's own let-go limit (`WORK_MODE_LET_GO_MS`), so what it saves is written
  * before either cuts it.
  */
 export const JOIN_SAVE_MS = 15_000;
 
 /**
- * Whether the run on `workDir` stops for a join (`JOINING_FILE` in the first
- * mate's folder it sits in): it then stops each conversation as a hand-over
+ * Whether the run on `workDir` stops for a join (`JOINING_FILE` in the
+ * GM's folder it sits in): it then stops each conversation as a hand-over
  * does (`saveForHandOver`) before letting go.
  */
 export function joinNotedBeside(workDir: string): boolean {
@@ -122,7 +122,7 @@ function removeJoining(homeData: string): void {
   rmSync(join(homeData, JOINING_FILE), { force: true });
 }
 
-/** What the service's background start can do from the first mate's start. */
+/** What the service's background start can do from the GM's start. */
 export type ServiceControl = {
   /** Stops the service's run, keeping its background start, as an update does first (`pauseInBackground`). */
   pause: () => Promise<void>;
@@ -131,13 +131,13 @@ export type ServiceControl = {
 };
 
 export type JoinWorkOptions = {
-  /** The first mate's data folder. */
+  /** The GM's data folder. */
   homeData: string;
   /** This app's version, kept with a failure so only a later version tries again. */
   version: string;
   /** Null where nothing is set up in the background, as in a development run with no stand-in. */
   service: ServiceControl | null;
-  /** The service beside this first mate, as the device list names it (`homeWorkId`). */
+  /** The service beside this GM, as the device list names it (`homeWorkId`). */
   findService?: () => string | undefined;
   stopWaitMs?: number;
   log: (line: string) => void;
@@ -155,16 +155,16 @@ export type JoinWorkOptions = {
 export class JoinCutShort extends Error {}
 
 /**
- * `none`: no service of this first mate's own runs beside it. `joined`: its
- * work is the first mate's now. `failed`: the join was taken back and the
+ * `none`: no service of this GM's own runs beside it. `joined`: its
+ * work is the GM's now. `failed`: the join was taken back and the
  * service runs as before. `held`: a step could not be taken back yet; the
  * next start tries again, and the service stays stopped meanwhile, since
- * what it held may be in the first mate's folders.
+ * what it held may be in the GM's folders.
  */
 export type JoinOutcome = "none" | "joined" | "failed" | "held";
 
 /**
- * The service beside the first mate, by the device list's pin of its grant
+ * The service beside the GM, by the device list's pin of its grant
  * (`homeWorkId`). Before the record opens the list is read here; once the
  * core runs, `pinOf` asks the device list's one writer.
  */
@@ -183,7 +183,7 @@ export function serviceBeside(
 }
 
 /**
- * The service beside the first mate whose join failed and was wholly put
+ * The service beside the GM whose join failed and was wholly put
  * back (`JOIN_FAILED_FILE`), while it is still beside it.
  */
 export function joinFailedBeside(
@@ -261,13 +261,13 @@ export async function joinWorkHere(options: JoinWorkOptions): Promise<JoinOutcom
     finishJoin(options, joining);
     log(
       // i18n-exempt: a line of the log, never shown
-      `joined this computer's work service to the first mate: ${Object.keys(handed.accounts).length} account(s), ${handed.tasks.length} task(s)`,
+      `joined this computer's work service to the GM: ${Object.keys(handed.accounts).length} account(s), ${handed.tasks.length} task(s)`,
     );
     return "joined";
   } catch (caught) {
     if (caught instanceof JoinCutShort) throw caught;
     // i18n-exempt: a line of the log, never shown
-    log(`could not join this computer's work service to the first mate: ${String(caught)}`);
+    log(`could not join this computer's work service to the GM: ${String(caught)}`);
     if (joining.finished) {
       // Only the service's start was left to set aside: the next start does it (`settleCutShort`).
       return "joined";

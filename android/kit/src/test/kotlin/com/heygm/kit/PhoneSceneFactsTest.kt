@@ -15,10 +15,10 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-10376's goal ports the iPhone's crew scene, which reads each computer's presence and plays the effects heard live
- * (`PhoneSceneFacts.swift`): a report, a steer that reached its crewmate, a crewmate's failed turn and a turn's tokens.
- * A replay while reconnecting plays none of them, as on the iPhone (INF-2773). The first mate's activity is unknown until
- * the computer says it, and the crew grouping follows the computer's look, as the iPhone's `ReadOnlySession` reads them.
+ * An earlier task's goal ports the iPhone's studio scene, which reads each computer's presence and plays the effects heard live
+ * (`PhoneSceneFacts.swift`): a report, a steer that reached its helper, a helper's failed turn and a turn's tokens.
+ * A replay while reconnecting plays none of them, as on the iPhone. The GM's activity is unknown until
+ * the computer says it, and the studio grouping follows the computer's look, as the iPhone's `ReadOnlySession` reads them.
  */
 class PhoneSceneFactsTest {
     private val mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio")
@@ -47,20 +47,20 @@ class PhoneSceneFactsTest {
         computer.welcome(seq = 1, catchUp = "replay", changes = listOf(PhoneContract.sceneObservations)); runCurrent()
         computer.answer(); runCurrent()
         // The replay's own push, read once the phone is in reach: its effect is not played.
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "task_report", "taskId" to "t-old"))
-        computer.frame("t" to "push", "seq" to 2, "channel" to "inf:computers:presence", "payload" to listOf(
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:event", "payload" to mapOf("type" to "task_report", "taskId" to "t-old"))
+        computer.frame("t" to "push", "seq" to 2, "channel" to "gm:computers:presence", "payload" to listOf(
             mapOf("id" to "mac-1", "name" to "Studio", "inReach" to true),
             mapOf("id" to "mac-2", "name" to "Laptop", "inReach" to false),
             mapOf("name" to "No id"),
         ))
-        computer.frame("t" to "push", "seq" to 3, "channel" to "inf:event", "payload" to mapOf("type" to "task_report", "taskId" to "t-1"))
-        computer.frame("t" to "push", "seq" to 4, "channel" to "inf:event", "payload" to mapOf("type" to "task_event", "taskId" to "t-2", "reached" to true))
-        computer.frame("t" to "push", "seq" to 5, "channel" to "inf:event", "payload" to mapOf("type" to "task_event", "taskId" to "t-2"))
-        computer.frame("t" to "push", "seq" to 6, "channel" to "inf:event", "payload" to mapOf("type" to "turn_failed", "taskId" to "t-3", "crewmate" to true))
-        computer.frame("t" to "push", "seq" to 7, "channel" to "inf:event", "payload" to mapOf(
+        computer.frame("t" to "push", "seq" to 3, "channel" to "gm:event", "payload" to mapOf("type" to "task_report", "taskId" to "t-1"))
+        computer.frame("t" to "push", "seq" to 4, "channel" to "gm:event", "payload" to mapOf("type" to "task_event", "taskId" to "t-2", "reached" to true))
+        computer.frame("t" to "push", "seq" to 5, "channel" to "gm:event", "payload" to mapOf("type" to "task_event", "taskId" to "t-2"))
+        computer.frame("t" to "push", "seq" to 6, "channel" to "gm:event", "payload" to mapOf("type" to "turn_failed", "taskId" to "t-3", "helper" to true))
+        computer.frame("t" to "push", "seq" to 7, "channel" to "gm:event", "payload" to mapOf(
             "type" to "turn_end", "taskId" to "t-4", "usage" to mapOf("input" to 1200, "output" to 300, "cacheRead" to 50, "cacheWrite" to 0),
         ))
-        computer.frame("t" to "push", "seq" to 8, "channel" to "inf:event", "payload" to mapOf("type" to "turn_end", "taskId" to "t-5", "usage" to mapOf("input" to 0)))
+        computer.frame("t" to "push", "seq" to 8, "channel" to "gm:event", "payload" to mapOf("type" to "turn_end", "taskId" to "t-5", "usage" to mapOf("input" to 0)))
         runCurrent()
 
         assertEquals(
@@ -79,7 +79,7 @@ class PhoneSceneFactsTest {
     }
 
     @Test fun anEmoteHeardLiveReachesTheSceneButAReplayedOneDoesNot() = runTest {
-        // The iPhone plays the desktop first mate's emotes on every shown character (PhoneModel.swift, onEmote).
+        // The iPhone plays the desktop GM's emotes on every shown character (PhoneModel.swift, onEmote).
         val computer = StandInComputer()
         val session = session(computer)
         val heard = mutableListOf<String>()
@@ -87,48 +87,48 @@ class PhoneSceneFactsTest {
         session.start(); runCurrent()
         computer.welcome(seq = 1, catchUp = "replay"); runCurrent()
         computer.answer(); runCurrent()
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "firstmate_emote", "emote" to "wave"))
-        computer.frame("t" to "push", "seq" to 2, "channel" to "inf:event", "payload" to mapOf("type" to "firstmate_emote", "emote" to "cheer"))
-        computer.frame("t" to "push", "seq" to 3, "channel" to "inf:event", "payload" to mapOf("type" to "firstmate_emote"))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:event", "payload" to mapOf("type" to "gm_emote", "emote" to "wave"))
+        computer.frame("t" to "push", "seq" to 2, "channel" to "gm:event", "payload" to mapOf("type" to "gm_emote", "emote" to "cheer"))
+        computer.frame("t" to "push", "seq" to 3, "channel" to "gm:event", "payload" to mapOf("type" to "gm_emote"))
         runCurrent()
         assertEquals(listOf("cheer"), heard)
     }
 
-    @Test fun theFirstMatesActivityIsUnknownUntilTheComputerSaysIt() = runTest {
-        // An older computer reads no busy state: only a numbered firstmate_state tells the phone, as on the iPhone.
+    @Test fun theGmsActivityIsUnknownUntilTheComputerSaysIt() = runTest {
+        // An older computer reads no busy state: only a numbered gm_state tells the phone, as on the iPhone.
         val older = StandInComputer()
         val session = session(older)
         session.start(); runCurrent()
         older.welcome(seq = 0, catchUp = "reload"); runCurrent()
         older.answer(); runCurrent()
-        assertFalse(session.firstmateObserved.value)
-        older.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "firstmate_state", "busy" to true))
+        assertFalse(session.gmObserved.value)
+        older.frame("t" to "push", "seq" to 1, "channel" to "gm:event", "payload" to mapOf("type" to "gm_state", "busy" to true))
         runCurrent()
-        assertTrue(session.firstmateBusy.value)
-        assertTrue(session.firstmateObserved.value)
+        assertTrue(session.gmBusy.value)
+        assertTrue(session.gmObserved.value)
         session.stop(); runCurrent()
-        assertFalse(session.firstmateObserved.value)
+        assertFalse(session.gmObserved.value)
 
         // A current computer answers the busy read as the phone comes in reach.
         val current = StandInComputer(mapOf(PhoneRequest.`conversationState`.raw to PhoneJson.obj("busy" to JsonPrimitive(false))))
         val again = session(current)
         again.start(); runCurrent()
         current.welcome(seq = 0, catchUp = "reload", changes = listOf(PhoneContract.sceneObservations)); runCurrent()
-        assertFalse(again.firstmateObserved.value)
+        assertFalse(again.gmObserved.value)
         current.answer(); runCurrent()
-        assertFalse(again.firstmateBusy.value)
-        assertTrue(again.firstmateObserved.value)
+        assertFalse(again.gmBusy.value)
+        assertTrue(again.gmObserved.value)
     }
 
     /**
-     * INF-17523's goal: a phone that reconnects, having missed nothing too, shows whether the first mate is working, as
-     * the iPhone app does. Whatever the first mate did while the phone was away or as it came back, the phone ends with
+     * An earlier task's goal: a phone that reconnects, having missed nothing too, shows whether the GM is working, as
+     * the iPhone app does. Whatever the GM did while the phone was away or as it came back, the phone ends with
      * the computer's own state. Every case of a connection that dropped or was closed as the app left the screen, with
      * or without a further one cut before it answered; up to two starts or endings of a turn missed, beside another
      * push or not; and up to two more once it is back, the answer read before or after any of them and arriving at any
      * point among them.
      */
-    @Test fun everyReconnectEndsWithTheComputersOwnStateOfTheFirstMate() {
+    @Test fun everyReconnectEndsWithTheComputersOwnStateOfTheGm() {
         val answers = (0..2).flatMap { live -> (0..live).flatMap { read -> (0..live).map { arrives -> Triple(live, read, arrives) } } }
         for (first in listOf(true, false)) for (left in listOf(true, false)) for (cutAgain in listOf(true, false))
             for (missed in 0..2) for (other in listOf(true, false)) for ((live, read, arrives) in answers) runTest {
@@ -152,8 +152,8 @@ class PhoneSceneFactsTest {
                 if (cutAgain) { cut.back(0, "replay"); runCurrent(); end(cut); runCurrent() }
 
                 var seq = 0
-                fun push(event: Map<String, Any>) = after.frame("t" to "push", "seq" to ++seq, "channel" to "inf:event", "payload" to event)
-                fun change(number: Int) = push(mapOf("type" to "firstmate_state", "busy" to working(number)))
+                fun push(event: Map<String, Any>) = after.frame("t" to "push", "seq" to ++seq, "channel" to "gm:event", "payload" to event)
+                fun change(number: Int) = push(mapOf("type" to "gm_state", "busy" to working(number)))
                 after.back(missed + (if (other) 1 else 0), "replay")
                 if (other) push(mapOf("type" to "task_report", "taskId" to "t-1"))
                 for (number in 1..missed) change(number)
@@ -162,54 +162,54 @@ class PhoneSceneFactsTest {
                     if (number > 0) { change(missed + number); runCurrent() }
                     if (number == arrives) { after.answer(); runCurrent() }
                 }
-                assertTrue("$case: the first mate's activity is unknown", session.firstmateObserved.value)
-                assertEquals(case, working(missed + live), session.firstmateBusy.value)
+                assertTrue("$case: the GM's activity is unknown", session.gmObserved.value)
+                assertEquals(case, working(missed + live), session.gmBusy.value)
             }
     }
 
     /**
-     * INF-14053's plan: the phone hears the computer's own crew grouping, No grouping included, only so a phone that has
+     * A plan: the phone hears the computer's own studio grouping, No grouping included, only so a phone that has
      * not chosen its own starts from it; the phone's own choice is never sent to the computer.
      */
-    @Test fun theComputersCrewGroupingIsHeardFromItsLookAndNeverSet() = runTest {
+    @Test fun theComputersStudioGroupingIsHeardFromItsLookAndNeverSet() = runTest {
         val computer = StandInComputer(mapOf(
-            PhoneRequest.`crewGrouping`.raw to PhoneJson.obj("grouping" to JsonPrimitive("project")),
+            PhoneRequest.`studioGrouping`.raw to PhoneJson.obj("grouping" to JsonPrimitive("project")),
         ))
         val session = session(computer)
         session.start(); runCurrent()
         val hello = computer.sent.first { it["t"].text == "hello" }
-        assertTrue("The hello lists the grouping, or the computer leaves it out of the look", hello["changes"].list.any { it.text == PhoneContract.crewGrouping })
-        assertTrue("The hello lists No grouping, or the computer sends none as by computer", hello["changes"].list.any { it.text == PhoneContract.crewGroupingNone })
-        computer.welcome(seq = 0, catchUp = "reload", changes = listOf(PhoneContract.crewGrouping, PhoneContract.crewGroupingNone)); runCurrent()
+        assertTrue("The hello lists the grouping, or the computer leaves it out of the look", hello["changes"].list.any { it.text == PhoneContract.studioGrouping })
+        assertTrue("The hello lists No grouping, or the computer sends none as by computer", hello["changes"].list.any { it.text == PhoneContract.studioGroupingNone })
+        computer.welcome(seq = 0, catchUp = "reload", changes = listOf(PhoneContract.studioGrouping, PhoneContract.studioGroupingNone)); runCurrent()
         computer.answer(); runCurrent()
         // The grouping is read once the phone is in reach.
         computer.answer(); runCurrent()
-        assertTrue(session.homeGroupsCrew.value)
-        assertEquals("project", session.crewGrouping.value)
+        assertTrue(session.homeGroupsStudio.value)
+        assertEquals("project", session.studioGrouping.value)
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "none")))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:shell:preferences", "payload" to mapOf("appearance" to mapOf("studioGrouping" to "none")))
         runCurrent()
-        assertEquals("none", session.crewGrouping.value)
-        computer.frame("t" to "push", "seq" to 2, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "project")))
+        assertEquals("none", session.studioGrouping.value)
+        computer.frame("t" to "push", "seq" to 2, "channel" to "gm:shell:preferences", "payload" to mapOf("appearance" to mapOf("studioGrouping" to "project")))
         runCurrent()
-        assertEquals("project", session.crewGrouping.value)
+        assertEquals("project", session.studioGrouping.value)
         // A look without the grouping groups by computer, as the computer's own default.
-        computer.frame("t" to "push", "seq" to 3, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("theme" to "dark")))
+        computer.frame("t" to "push", "seq" to 3, "channel" to "gm:shell:preferences", "payload" to mapOf("appearance" to mapOf("theme" to "dark")))
         runCurrent()
-        assertEquals("computer", session.crewGrouping.value)
-        assertTrue(computer.invokes.none { it["channel"].text == "inf:settings:crew-grouping:set" })
+        assertEquals("computer", session.studioGrouping.value)
+        assertTrue(computer.invokes.none { it["channel"].text == "gm:settings:studio-grouping:set" })
     }
 
-    @Test fun aComputerThatDoesNotGroupTheCrewIsNeverAsked() = runTest {
+    @Test fun aComputerThatDoesNotGroupTheStudioIsNeverAsked() = runTest {
         val computer = StandInComputer()
         val session = session(computer)
         session.start(); runCurrent()
         computer.welcome(seq = 0, catchUp = "reload"); runCurrent()
         computer.answer(); runCurrent()
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "project")))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:shell:preferences", "payload" to mapOf("appearance" to mapOf("studioGrouping" to "project")))
         runCurrent()
-        assertFalse(session.homeGroupsCrew.value)
-        assertNull(session.crewGrouping.value)
-        assertTrue(computer.invokes.none { it["channel"].text == PhoneRequest.`crewGrouping`.raw })
+        assertFalse(session.homeGroupsStudio.value)
+        assertNull(session.studioGrouping.value)
+        assertTrue(computer.invokes.none { it["channel"].text == PhoneRequest.`studioGrouping`.raw })
     }
 }

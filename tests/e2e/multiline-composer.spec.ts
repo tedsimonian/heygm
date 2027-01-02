@@ -29,7 +29,7 @@ test.afterAll(async () => {
   await launched.close();
 });
 
-/** The captain's words in each request that reached the provider, as sent. */
+/** The person's words in each request that reached the provider, as sent. */
 function sentTexts(): string[] {
   return (launched.mockProvider?.requestBodies() ?? []).flatMap((body) => {
     if (!body.trimStart().startsWith("{")) return [];
@@ -104,7 +104,7 @@ test("a long paste sends as a removable file with exact full text and recalls it
   await pasteText(page, log);
   const chip = page.locator("[data-voice-input-paste]");
   await expect(chip).toHaveCount(1);
-  const evidence = process.env.FM_PASTE_EVIDENCE;
+  const evidence = process.env.GM_PASTE_EVIDENCE;
   if (evidence) await page.screenshot({ path: join(evidence, "composer-file.png") });
   await input.press("Enter");
   await expect(chip).toHaveCount(0);

@@ -76,7 +76,7 @@ export async function importAssets(
   sound: ReadonlySet<string>,
   plan: ImportPlan,
 ): Promise<ImportResult> {
-  // i18n-exempt: every sentence below is read by a crewmate, in English
+  // i18n-exempt: every sentence below is read by a helper, in English
   const { row, project } = plan;
   const base = inside(project.folder);
   const web = project.engine === "web";

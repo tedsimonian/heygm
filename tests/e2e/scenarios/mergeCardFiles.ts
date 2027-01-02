@@ -4,8 +4,8 @@ import { mockStory } from "./changeStory";
 import { mergeShellCall, mergeShellTurn } from "./mergeShell";
 
 /**
- * INF-7850: a merge card offers the change's own files. A scripted
- * crewmate on a local project commits a meter guide, keeps a chart it
+ * A merge card offers the change's own files. A scripted
+ * helper on a local project commits a meter guide, keeps a chart it
  * rendered from that first version, edits the guide in a second commit and
  * renders a second chart from it. Its story names the guide by its project
  * path and both charts with the version each was made from, and its merge
@@ -21,7 +21,7 @@ export const METER_GUIDE = {
   second: "The meter reads once a minute, on the minute.\n",
 } as const;
 
-/** The charts the crewmate rendered, outside the working copy, beside it. */
+/** The charts the helper rendered, outside the working copy, beside it. */
 export const METER_CHARTS = {
   earlier: { name: "chart-first.csv", text: "minute,reading\n09:00,412\n" },
   current: { name: "chart.csv", text: "minute,reading\n09:00,412\n09:01,413\n" },
@@ -31,8 +31,8 @@ const RENDERS = "../meter-renders";
 
 export const mergeCardFiles: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(MERGE_CARD_FILES_MARKER)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(MERGE_CARD_FILES_MARKER)) return undefined;
     const { results, pending } = mergeShellTurn(body, MERGE_CARD_FILES_MARKER);
     if (pending) return { text: "" };
     // The reading lists the first commit, the base, then the head: the story takes the last two.

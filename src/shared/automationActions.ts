@@ -27,8 +27,8 @@ export const automationLines = {
     fields: ["id", "name", "spec", "prompt", "projectId", "standingStarts", "enable", "reconnect"],
     area: "automation",
     tier: "asked",
-    change: "inf:automation:save",
-    current: "inf:automation:list",
+    change: "gm:automation:save",
+    current: "gm:automation:list",
     value: z.strictObject({
       id: automationIdSchema,
       name: z.string().max(80).optional(),
@@ -64,8 +64,8 @@ export const automationLines = {
   "automation-state": {
     area: "automation",
     tier: "judgment",
-    change: "inf:automation:state",
-    current: "inf:automation:list",
+    change: "gm:automation:state",
+    current: "gm:automation:list",
     value: z.strictObject({ id: automationIdSchema, change: z.enum(["pause", "resume"]) }),
     line: "Pause or resume one automation by id on your own judgment: a paused one sends nothing, and its unsent prompts are taken back. A draft turns on only through automation-edit.",
     toRequest: (v, current) => {
@@ -83,36 +83,36 @@ export const automationLines = {
   "automation-pause-all": {
     area: "automation",
     tier: "judgment",
-    change: "inf:automation:pause-all",
-    current: "inf:automation:list",
+    change: "gm:automation:pause-all",
+    current: "gm:automation:list",
     value: z.strictObject({}),
     line: "Pause every running automation at once on your own judgment; drafts and paused ones stay as they are.",
     toRequest: () => [],
     readValue: (current) => automationValue(current),
     done: (v) => String(v.text),
   },
-  // A rule's notes are the captain's to change in Settings and its runs'
-  // crewmates' by file (docs/automation.md, "A rule's notes"); never the
-  // first mate's.
+  // A rule's notes are the person's to change in Settings and its runs'
+  // helpers' by file (docs/automation.md, "A rule's notes"); never the
+  // GM's.
   "automation-notes": {
     area: "automation",
     tier: "yours",
     // A notes save changes nothing the list reads back, so it always trails.
     alwaysTrail: true,
-    change: "inf:automation:notes-save",
-    current: "inf:automation:list",
+    change: "gm:automation:notes-save",
+    current: "gm:automation:list",
     value: z.strictObject({ id: automationIdSchema, text: z.string() }),
     line: "An automation's notes change only in Settings or by its run's helper.",
     toRequest: (v, current) => [automationRule(current, v.id).id, v.text],
     readValue: (current) => automationValue(current),
     done: (v) => String(v.text),
   },
-  // A file rule's waiting change is the captain's to apply (docs/project-files.md, "Apply").
+  // A file rule's waiting change is the person's to apply (docs/project-files.md, "Apply").
   "automation-apply": {
     area: "automation",
     tier: "yours",
-    change: "inf:automation:apply",
-    current: "inf:automation:list",
+    change: "gm:automation:apply",
+    current: "gm:automation:list",
     value: z.strictObject({ id: automationIdSchema, commit: commitSchema }),
     line: "A change to a project file rule that the user did not merge runs only after their Apply in Settings.",
     toRequest: (v, current) => [automationRule(current, v.id).id, v.commit],
@@ -122,8 +122,8 @@ export const automationLines = {
   "automation-delete": {
     area: "automation",
     tier: "judgment",
-    change: "inf:automation:delete",
-    current: "inf:automation:list",
+    change: "gm:automation:delete",
+    current: "gm:automation:list",
     value: z.strictObject({ id: automationIdSchema }),
     line: "Delete one automation and its run history by id on your own judgment, as cancel_schedule does.",
     toRequest: (v, current) => [automationRule(current, v.id).id],

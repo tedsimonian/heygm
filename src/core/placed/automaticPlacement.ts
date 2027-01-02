@@ -104,8 +104,8 @@ export type AutomaticWait = {
   held?: RouteResult;
   unserved?: SystemUnserved;
   /**
-   * The model the captain named, which no computer whose models were read
-   * serves now: the first mate asks the captain instead of a silent swap.
+   * The model the person named, which no computer whose models were read
+   * serves now: the GM asks the person instead of a silent swap.
    */
   namedUnserved?: string;
   /**
@@ -163,7 +163,7 @@ export class AutomaticPlacement {
       resources: ComputerResourceFeed;
       work: WorkDevices;
       devices: () => readonly DeviceView[];
-      /** Whether a computer is connected on an older Firstmate and takes no new work. */
+      /** Whether a computer is connected on an older GM and takes no new work. */
       takesNoWorkUntilUpdated?: (deviceId: string) => boolean;
       /** The one reach value (`reachFrom`). Absent, out of reach. */
       reachOf?: (deviceId: string) => ComputerReach;
@@ -235,7 +235,7 @@ export class AutomaticPlacement {
           if (record.deviceId === deviceId) this.runningSince.delete(record.id);
       }),
       // Witnessed before every sample, so the next reading can free a running
-      // task's room, however long since the last start (FI3-1757).
+      // task's room, however long since the last start.
       options.resources.onSample(() => this.witness()),
     ];
   }
@@ -271,7 +271,7 @@ export class AutomaticPlacement {
    * The chosen computer never changes, including when the first answer was lost.
    * A wait carries its words when every computer was compared and none chosen,
    * and the held route when it waits for the level its task asked for.
-   * `images` says the captain's pictures ride its first turn, so each
+   * `images` says the person's pictures ride its first turn, so each
    * computer's model is one that reads them (docs/routing.md, "Pictures").
    */
   async choose(
@@ -283,11 +283,11 @@ export class AutomaticPlacement {
       ignoreAsk?: boolean;
       images?: boolean;
       /**
-       * The captain started it with Start now: it starts as it did before
+       * The person started it with Start now: it starts as it did before
        * directions could keep a task off every computer, never held for
        * their hours, and an only computer is not asked about.
        */
-      captainStart?: boolean;
+      personStart?: boolean;
     } = {},
   ): Promise<AutomaticChoice | AutomaticWait | undefined> {
     const needs = options.images ? { images: true } : {};
@@ -330,7 +330,7 @@ export class AutomaticPlacement {
           ...prepared,
           taskId: record.id,
         });
-        // The computer it chose no longer serves the model the captain named:
+        // The computer it chose no longer serves the model the person named:
         // it waits there for it, as a new start waits, and never swaps. That
         // includes a computer that lost the named whole key and now serves
         // only another model whose own id is that text. Only such an own-id
@@ -468,7 +468,7 @@ export class AutomaticPlacement {
       (saved.quarter === quarter ||
         (!saved.depends.notNow &&
           (!saved.depends.someone || saved.using === this.usingNow(computers))));
-    const reading = { captainStart: options.captainStart === true };
+    const reading = { personStart: options.personStart === true };
     let ask: ComputerChoiceComputer[] | undefined;
     const result = await this.options.router.inOrder(async () => {
       const routingOptions = await Promise.all(
@@ -502,7 +502,7 @@ export class AutomaticPlacement {
           inReach: computer.computerId === null || this.options.work.inReach(computer.computerId),
           ...(computer.computerId !== null &&
           this.options.takesNoWorkUntilUpdated?.(computer.computerId)
-            ? { olderFirstmate: true }
+            ? { olderGm: true }
             : {}),
           ...(computer.computerId !== null && this.options.reachOf
             ? { reach: this.options.reachOf(computer.computerId) }
@@ -519,7 +519,7 @@ export class AutomaticPlacement {
             ?.reading ?? { status: "unknown", reason: "missing" },
           model,
           // The home starts a task with no routed model on its runtime default;
-          // a computer that runs work refuses one (`CrewStarts.startTask`).
+          // a computer that runs work refuses one (`StudioStarts.startTask`).
           runtimeDefault: computer.computerId === null,
         };
       });
@@ -528,16 +528,16 @@ export class AutomaticPlacement {
       const keptPick = kept?.reread
         ? kept.reread(this.choices(record, requirements, computers, candidates), reading)
         : kept;
-      // A captain's Start now is never held for a direction.
-      const pick = keptPick?.mode === "hold" && reading.captainStart ? undefined : keptPick;
+      // A person's Start now is never held for a direction.
+      const pick = keptPick?.mode === "hold" && reading.personStart ? undefined : keptPick;
       // Ask once per task, and again only when what it was asked about
       // changed, or its quarter hour or who uses a computer for an answer
       // that depends on them, while two or more computers can run it; one
-      // computer too while a direction applies, unless the captain started
+      // computer too while a direction applies, unless the person started
       // it. A committed task is never asked about.
       if (!existing && !current && allowed) {
         const choices = this.choices(record, requirements, computers, candidates);
-        const alone = !reading.captainStart && (this.options.chooser?.alone?.(repo) ?? false);
+        const alone = !reading.personStart && (this.options.chooser?.alone?.(repo) ?? false);
         if (choices.length >= (alone ? 1 : 2)) {
           ask = choices;
           return undefined;
@@ -592,9 +592,9 @@ export class AutomaticPlacement {
             ...(pick && !existing ? { pick } : {}),
           });
         let decision = evaluate(candidates);
-        // A captain's Start now starts at once: inside its computer's hours
+        // A person's Start now starts at once: inside its computer's hours
         // when one can take it, else on one outside them.
-        if (!decision.chosen && reading.captainStart && closed.size > 0) {
+        if (!decision.chosen && reading.personStart && closed.size > 0) {
           candidates = candidates.map(({ outsideHours: _closed, ...open }) => open);
           decision = evaluate(candidates);
         }
@@ -635,7 +635,7 @@ export class AutomaticPlacement {
               system: candidates[index]?.system ?? computer.system,
             })),
           );
-          // The model the captain named, served on no computer whose models were read.
+          // The model the person named, served on no computer whose models were read.
           const named = decision.candidates.find((row) => row.model?.named)?.model?.named?.model;
           const namedUnserved =
             named && !decision.candidates.some((row) => row.model?.named?.served)
@@ -797,8 +797,8 @@ export class AutomaticPlacement {
       return this.choose(record, repo, prompt, shape, options);
     }
     if (result && "computerId" in result) {
-      // The captain's Start now runs until the task closes, through hours its computer takes no work.
-      if (options.captainStart) {
+      // The person's Start now runs until the task closes, through hours its computer takes no work.
+      if (options.personStart) {
         const watch = this.options.tasks.get(record.id)?.shape?.hours_watch;
         if (!watch?.startNow)
           this.options.tasks.placement.setHoursWatch(record.id, { ...watch, startNow: true });
@@ -915,7 +915,7 @@ export class AutomaticPlacement {
    * This computer fetches that version from its pushed branch
    * (`WorkspaceService.approvedBaseAt`), while a computer that runs work
    * reads it only from the working copy it holds, by the earlier part's
-   * recorded computer (`CrewStarts.placedApprovedBase`).
+   * recorded computer (`StudioStarts.placedApprovedBase`).
    */
   private approvedBaseReaders(current: TaskRecord | undefined): (string | null)[] | undefined {
     const approved = current ? this.options.tasks.graph.approvedBase(current) : undefined;
@@ -1094,7 +1094,7 @@ export class AutomaticPlacement {
 
   /**
    * Why a started task cannot run on `computerId` (null is this Mac) once
-   * moved there, read from the facts a start reads (docs/helper.md, "Moving
+   * moved there, read from the facts a start reads (docs/work-mode.md, "Moving
    * a started task"): the system and chip the project and task allow, the
    * programs they require, and, for a project that lives on a forge, that
    * computer's own sign-in there. A fact that cannot be read refuses too.
@@ -1139,7 +1139,7 @@ export class AutomaticPlacement {
     const missing = requirements.tools.filter((tool) => tools[tool] !== "available");
     if (missing.length)
       return { text: `${name} does not have ${missing.join(", ")}, which this task needs.` };
-    // Only a forge's sign-in refuses (INF-1772 R8, the captain: "except for when the project
+    // Only a forge's sign-in refuses (the person: "except for when the project
     // is on a forge that isn't signed in on the destination machine"), read from that
     // computer's own sign-ins, never from whether the project answered; a project in a
     // plain folder or kept here only crosses in a bundle.

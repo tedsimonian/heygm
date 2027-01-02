@@ -11,11 +11,11 @@ import {
 /**
  * The task browser's right click (docs/task-browser.md, "Copy"): a right
  * click the page leaves to the browser answers `menu`, and the view opens the
- * window's own Copy, Paste and Select All. The captain's words: "currently i
- * can't copy some text from within a task browser to my desktop"; INF-7386
- * found a right click showed no menu, INF-8565 found the menu missing on
+ * window's own Copy, Paste and Select All. The person's words: "currently i
+ * can't copy some text from within a task browser to my desktop"; an earlier task
+ * found a right click showed no menu, an earlier task found the menu missing on
  * Linux once the page's report of the right click came after the release's
- * answer, and INF-13300 found the same race inside a frame from another site.
+ * answer, and an earlier task found the same race inside a frame from another site.
  *
  * The rule, checked in every order the engine may run and deliver things in:
  * a right click's release answers `menu` exactly when the document under the
@@ -117,7 +117,7 @@ async function settle(progress: () => number): Promise<void> {
 }
 
 /**
- * The captain's right clicks, one after another as a person makes them,
+ * The person's right clicks, one after another as a person makes them,
  * the next once the last one's release answered, with the engine making the
  * move `choices` names at each step, and its first move past them.
  */
@@ -137,7 +137,7 @@ async function run(scenario: Scenario, choices: number[]): Promise<Run> {
   // attached and prepared as the host prepares one.
   let moving = false;
   const grants = new AskGrants();
-  // The captain holds the browser, so each press first lets the site write the clipboard.
+  // The person holds the browser, so each press first lets the site write the clipboard.
   grants.holdWrites();
   const shared: ProtocolPage = {
     sendTo: <T>(method: string, params: Record<string, unknown> = {}, sessionId?: string) =>

@@ -30,7 +30,7 @@ export const EPOCH = "4f0c2a8e-6b1d-4c3e-9a57-2d8f1e0b7c64";
 
 /**
  * This Mac's reading, as Electron reported it on a 24 GiB Mac in ordinary
- * use (FI3-1733, SCR-380): room for 6.2 cores and 4.8 GiB once 20% of idle
+ * use (SCR-380): room for 6.2 cores and 4.8 GiB once 20% of idle
  * CPU and 2.4 GiB are kept back. Two standard starts' room leaves 0.8 GiB.
  */
 export function reading(sequence: number): ResourceObservation {

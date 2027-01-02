@@ -10,7 +10,7 @@ import { openWindow } from "./window";
 // Outside issue #1538, as its reproduction found it: with the
 // create-your-own-panel slot up and every side panel collapsed, a maximized
 // card stood between two empty bands, 1,120 px in a 1,920 px window. The
-// recorded rule (docs/renderer.md, "Maximized cards"; INF-11199's approved
+// recorded rule (docs/renderer.md, "Maximized cards"; an earlier task's approved
 // plan) is that only expanded panels keep a maximized card between them;
 // with none expanded the card takes the window. The slot keeps its room on
 // the ordinary stage (docs/first-launch.md, "The create-your-own-panel slot").
@@ -32,16 +32,16 @@ async function press(label: string): Promise<void> {
 
 test("the create-your-own-panel slot alone keeps no room beside a maximized card, while an expanded panel does", async () => {
   const home = await seededHome({ title: TITLE, body: BODY });
-  const firstRun = home["inf:app:first-run"];
+  const firstRun = home["gm:app:first-run"];
   if (!firstRun || typeof firstRun === "function") throw new Error("The home answers no first run");
   const bridge = fakeBridge({
     ...home,
-    // The third crewmate finished its task, so the slot shows (src/shared/createPanelSlot.ts).
-    "inf:app:first-run": { ...firstRun, gateOpen: false, thirdCrewmateDoneAt: Date.now() },
+    // The third helper finished its task, so the slot shows (src/shared/createPanelSlot.ts).
+    "gm:app:first-run": { ...firstRun, gateOpen: false, thirdHelperDoneAt: Date.now() },
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:settings:layout:set", (layout) => layout);
-  bridge.answer("inf:frames:alive", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
+  bridge.answer("gm:settings:layout:set", (layout) => layout);
+  bridge.answer("gm:frames:alive", { ok: true });
   await page.viewport(WINDOW, 1_080);
   await openWindow(bridge);
   await showCard(TITLE);

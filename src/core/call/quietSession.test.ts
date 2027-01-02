@@ -4,7 +4,7 @@ import type { SpeechDetector } from "./speechDetector";
 import type { Carry, VoiceEvents, VoiceSession } from "./voiceSession";
 
 /**
- * The captain's ask (INF-14717, option B, for every voice): "when the user is
+ * The person's ask (for every voice): "when the user is
  * not talking at all, we pause the stream to avoid cost". A call's session
  * closes after a quiet stretch and reopens on speech or a result, carrying the
  * conversation, and moves to a new session before its provider's limit.
@@ -153,7 +153,7 @@ describe("a quiet call", () => {
   });
 
   it("tells each run of speech once as it starts and once as it stops, also while its session is closed", async () => {
-    // A call's turn opens at the captain's first sound (INF-15922, rule 2),
+    // A call's turn opens at the person's first sound (rule 2),
     // which a closed session's provider has not heard yet.
     const { session, sessions, spoke } = await harness();
     session.sendAudio(piece(1, true));
@@ -255,7 +255,7 @@ describe("a quiet call", () => {
   });
 
   it("passes on the words the provider is still writing out, and tells the next session only the completed words", async () => {
-    // Part call-interim-words of INF-15922's approved plan: interim words
+    // Part call-interim-words of an approved plan: interim words
     // reach the call's turns; what a new session is told stays what was said.
     const { session, sessions, words } = await harness();
     const first = sessions[0];
@@ -378,7 +378,7 @@ describe("a session near its provider's limit", () => {
   });
 
   it("ends the words a session it leaves was still writing out: a turn it took keeps them, one it sends on goes", async () => {
-    // INF-16755's review: the next session writes the resent turn out again
+    // A review: the next session writes the resent turn out again
     // under its own item, so the old copy is withdrawn rather than drawn twice.
     const { session, sessions, words } = await harness({ limits });
     let n = await talk(session, 1, 5_000);
@@ -490,9 +490,9 @@ describe("a change in how the call sounds", () => {
 });
 
 /**
- * The rules, from the plan the captain approved ("hold the last 0.5 s and
+ * The rules, from the plan the person approved ("hold the last 0.5 s and
  * everything said during the reconnect, and send it in order", "losing
- * nothing"; "a first mate answer that comes while closed reopens the session
+ * nothing"; "a GM answer that comes while closed reopens the session
  * first"):
  * 1. When a provider takes the person's turn into the conversation, that
  *    session has been sent every piece of the turn, in the order it was said;
@@ -501,7 +501,7 @@ describe("a change in how the call sounds", () => {
  * 2. A session whose provider took a turn stays open until its voice
  *    answers, unless the take stretch passes (out of reach here) or its
  *    limit, its end notice or a quiet stretch closes it.
- * 3. Every first mate result reaches exactly one session, once.
+ * 3. Every GM result reaches exactly one session, once.
  * 4. Nothing reaches a session after the call closed it.
  * Every order of up to five events runs on the real layer, from speech, room
  * sound, a moment's pause, a quiet stretch, the provider taking the turn, the

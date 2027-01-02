@@ -24,9 +24,9 @@ function aboutBrowser<T extends z.ZodRawShape>(shape: T) {
 /**
  * The orders a home asks a computer that runs work about its tasks'
  * browsers (docs/task-browser.md, "On another computer"), from
- * `TASK_BROWSERS_THERE_SINCE` on: the captain's side of a browser that runs
+ * `TASK_BROWSERS_THERE_SINCE` on: the person's side of a browser that runs
  * there - his view's pictures and room, his Take control, input and Return
- * control, Stop browser and Open again, a crewmate's request card, a
+ * control, Stop browser and Open again, a helper's request card, a
  * signed-in site he lets it use, its rule or its removal, and the task's
  * close. Each answers live and none is kept: a browser is gone once that
  * computer quits. From `kept-sign-ins` on, that computer keeps its own
@@ -35,13 +35,13 @@ function aboutBrowser<T extends z.ZodRawShape>(shape: T) {
  */
 export const browserOrders = {
   /** The home's browser policy applies in addition to this computer's own. */
-  "inf:task-browser:policy": {
+  "gm:task-browser:policy": {
     effect: "change",
     request: z.tuple([z.strictObject({ disabled: z.boolean() })]),
     response: doneSchema,
   },
   /** Every browser fact it keeps, by task: asked each time it comes into reach. */
-  "inf:task-browser:facts": {
+  "gm:task-browser:facts": {
     effect: "read",
     request: z.tuple([]),
     response: z.object({
@@ -55,28 +55,28 @@ export const browserOrders = {
       ),
     }),
   },
-  /** Whether the captain watches the task's browser now: pictures come while he does. */
-  "inf:task-browser:watch": {
+  /** Whether the person watches the task's browser now: pictures come while he does. */
+  "gm:task-browser:watch": {
     effect: "change",
     request: aboutBrowser({ watching: z.boolean() }),
     response: doneSchema,
   },
   /** The room his maximized view gives the page, or null for its own size. */
-  "inf:task-browser:size": {
+  "gm:task-browser:size": {
     effect: "change",
     request: aboutBrowser({ size: taskBrowserSizeSchema.nullable() }),
     response: doneSchema,
   },
   /**
-   * The captain's input and Take control. With `here` (`browser-asks`), whether
-   * the window the captain used is on that computer, where only Chrome can show
+   * The person's input and Take control. With `here` (`browser-asks`), whether
+   * the window the person used is on that computer, where only Chrome can show
    * a passkey's prompt (docs/task-browser.md, "A site's asks"). With
    * `dialogs` (`browser-page-dialogs`), whether that window shows a page's
-   * dialog for the captain to answer (docs/task-browser.md, "A page's
+   * dialog for the person to answer (docs/task-browser.md, "A page's
    * dialog"). The input's answer carries what the page copied there and a
    * right click left to the browser (`browser-copy-carried`).
    */
-  "inf:task-browser:input": {
+  "gm:task-browser:input": {
     effect: "change",
     request: aboutBrowser({
       input: taskBrowserInputSchema,
@@ -87,14 +87,14 @@ export const browserOrders = {
   },
   /**
    * What the outline of the task's page names on screen now (`card-note-places`), for the
-   * captain's Point at (docs/task-browser.md, "Pointing at a page"). Nothing is recorded.
+   * person's Point at (docs/task-browser.md, "Pointing at a page"). Nothing is recorded.
    */
-  "inf:task-browser:places": {
+  "gm:task-browser:places": {
     effect: "read",
     request: aboutBrowser({}),
     response: taskBrowserPlacesSchema,
   },
-  "inf:task-browser:take": {
+  "gm:task-browser:take": {
     effect: "change",
     request: aboutBrowser({
       handle: taskBrowserHandleSchema.optional(),
@@ -103,8 +103,8 @@ export const browserOrders = {
     }),
     response: taskBrowserCommandResultSchema,
   },
-  /** The captain's answer to what a page there asks (`browser-asks`): Allow once (Use passkey), Not now, or Show Chrome window. */
-  "inf:task-browser:ask": {
+  /** The person's answer to what a page there asks (`browser-asks`): Allow once (Use passkey), Not now, or Show Chrome window. */
+  "gm:task-browser:ask": {
     effect: "change",
     request: aboutBrowser({
       handle: taskBrowserHandleSchema,
@@ -119,9 +119,9 @@ export const browserOrders = {
    * site he signed in to in that computer's kept profile, which it keeps
    * there. `remember` was the retired copies' tick: a computer with
    * `kept-sign-ins` takes none. With `hidePage` (`return-hides-page`), the
-   * page is kept from the crewmate until it reloads it.
+   * page is kept from the helper until it reloads it.
    */
-  "inf:task-browser:return": {
+  "gm:task-browser:return": {
     effect: "change",
     request: aboutBrowser({
       handle: taskBrowserHandleSchema,
@@ -144,28 +144,28 @@ export const browserOrders = {
       z.object({ ok: z.literal(false), text: z.string() }),
     ]),
   },
-  "inf:task-browser:stop": {
+  "gm:task-browser:stop": {
     effect: "change",
     request: aboutBrowser({}),
     response: taskBrowserCommandResultSchema,
   },
-  "inf:task-browser:reopen": {
+  "gm:task-browser:reopen": {
     effect: "change",
     request: aboutBrowser({}),
     response: taskBrowserCommandResultSchema,
   },
   /**
-   * A turn of the task's crewmate began or ended at the home (`page-start`):
+   * A turn of the task's helper began or ended at the home (`page-start`):
    * a build HeyGM started there lives through the turn, and stops at its
    * end if the browser is still stopped.
    */
-  "inf:task-browser:turn": {
+  "gm:task-browser:turn": {
     effect: "change",
     request: aboutBrowser({ running: z.boolean() }),
     response: doneSchema,
   },
-  /** A crewmate's card asks the captain to take over: the browser pauses before the card goes up. */
-  "inf:task-browser:request": {
+  /** A helper's card asks the person to take over: the browser pauses before the card goes up. */
+  "gm:task-browser:request": {
     effect: "change",
     request: aboutBrowser({ request: taskBrowserRequestSchema.extend({ site: z.string() }) }),
     response: z.union([
@@ -177,7 +177,7 @@ export const browserOrders = {
    * The retired lending of a saved sign-in's copy: a computer with
    * `kept-sign-ins` refuses it in words, and uses `use-sign-in` instead.
    */
-  "inf:task-browser:grant": {
+  "gm:task-browser:grant": {
     effect: "change",
     request: aboutBrowser({
       handle: taskBrowserHandleSchema,
@@ -190,19 +190,19 @@ export const browserOrders = {
     response: taskBrowserCommandResultSchema,
   },
   /** The retired sign-out of a lent copy: a computer with `kept-sign-ins` does nothing. */
-  "inf:task-browser:sign-out": {
+  "gm:task-browser:sign-out": {
     effect: "change",
     request: z.tuple([z.object({ site: z.string().min(1) })]),
     response: doneSchema,
   },
   /**
-   * The captain's click on a request card's signed-in site
+   * The person's click on a request card's signed-in site
    * (`kept-sign-ins`): the browser opens its page in that computer's kept
-   * profile, signed in, and goes back to its crewmate. `offered` is the
+   * profile, signed in, and goes back to its helper. `offered` is the
    * site the card's button named, the only one it may use
    * (`saved-sign-in-offered`).
    */
-  "inf:task-browser:use-sign-in": {
+  "gm:task-browser:use-sign-in": {
     effect: "change",
     request: aboutBrowser({
       handle: taskBrowserHandleSchema,
@@ -210,52 +210,52 @@ export const browserOrders = {
     }),
     response: taskBrowserCommandResultSchema,
   },
-  /** The crewmate said the signed-in site it was given did not sign its page in (`kept-sign-ins`). */
-  "inf:task-browser:sign-in-failed": {
+  /** The helper said the signed-in site it was given did not sign its page in (`kept-sign-ins`). */
+  "gm:task-browser:sign-in-failed": {
     effect: "change",
     request: aboutBrowser({ site: z.string().min(1) }),
     response: z.object({ ok: z.boolean() }),
   },
   /** The signed-in sites that computer keeps, for Settings (`kept-sign-ins`). */
-  "inf:task-browser:sign-ins": {
+  "gm:task-browser:sign-ins": {
     effect: "read",
     request: z.tuple([]),
     response: z.object({ signIns: z.array(savedSignInSchema) }),
   },
-  /** The captain's rule for a site there, bound to the entry Settings showed (`kept-sign-ins`). */
-  "inf:task-browser:sign-in-rule": {
+  /** The person's rule for a site there, bound to the entry Settings showed (`kept-sign-ins`). */
+  "gm:task-browser:sign-in-rule": {
     effect: "change",
     request: z.tuple([
       z.object({ site: z.string().min(1), id: z.string().min(1), automatic: z.boolean() }),
     ]),
     response: taskBrowserCommandResultSchema,
   },
-  /** The captain's Remove in Settings: that computer's kept profile signs the site out (`kept-sign-ins`). */
-  "inf:task-browser:sign-in-remove": {
+  /** The person's Remove in Settings: that computer's kept profile signs the site out (`kept-sign-ins`). */
+  "gm:task-browser:sign-in-remove": {
     effect: "change",
     request: z.tuple([z.object({ site: z.string().min(1) })]),
     response: taskBrowserCommandResultSchema,
   },
-  /** The captain's Remove all in Settings: that computer's kept profile signs out of every site (`kept-sign-ins`). */
-  "inf:task-browser:sign-in-remove-all": {
+  /** The person's Remove all in Settings: that computer's kept profile signs out of every site (`kept-sign-ins`). */
+  "gm:task-browser:sign-in-remove-all": {
     effect: "change",
     request: z.tuple([]),
     response: taskBrowserCommandResultSchema,
   },
-  /** The captain changed the private sites list: every browser there checks names against it at once. */
-  "inf:task-browser:private-sites": {
+  /** The person changed the private sites list: every browser there checks names against it at once. */
+  "gm:task-browser:private-sites": {
     effect: "change",
     request: z.tuple([z.strictObject({ sites: z.array(privateSiteSchema) })]),
     response: doneSchema,
   },
   /** The task closed: its browser there goes, and its command answers nothing more. */
-  "inf:task-browser:close": {
+  "gm:task-browser:close": {
     effect: "change",
     request: aboutBrowser({}),
     response: doneSchema,
   },
 } as const satisfies Record<
-  `inf:task-browser:${string}`,
+  `gm:task-browser:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 

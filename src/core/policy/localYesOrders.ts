@@ -16,11 +16,11 @@ import { type LocalYes, LocalYesRefusal } from "./localYes";
  * did: what it does stays on this computer or only reads its state.
  */
 export const LOCAL_YES_ORDERS: Readonly<Record<string, LocalYesKind>> = {
-  "inf:session:open": "session",
-  "inf:session:prompt": "session",
-  "inf:session:steer": "session",
+  "gm:session:open": "session",
+  "gm:session:prompt": "session",
+  "gm:session:steer": "session",
   ...Object.fromEntries(
-    FILE_ORDER_CHANNELS.filter((channel) => channel !== "inf:files:release").map((channel) => [
+    FILE_ORDER_CHANNELS.filter((channel) => channel !== "gm:files:release").map((channel) => [
       channel,
       "files" as const,
     ]),

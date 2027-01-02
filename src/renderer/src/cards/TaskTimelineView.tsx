@@ -56,7 +56,7 @@ export function TaskTimelineView({ time }: { time: TaskTime }) {
   };
 
   return (
-    <div className="fm-task-timeline" data-task-timeline="" data-open={time.open || undefined}>
+    <div className="gm-task-timeline" data-task-timeline="" data-open={time.open || undefined}>
       <p className="whole" data-time-whole="">
         {wholeBefore}
         <span className="whole-length">{whole}</span>

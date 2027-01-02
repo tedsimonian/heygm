@@ -3,18 +3,18 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 
-// Intent: INF-11899's approved part I, an app change: after a builder's rebuild moves the
+// Intent: An app change: after a builder's rebuild moves the
 // task's change to a new branch, "the review assignment names the new branch". The review
-// goes through the real CrewSupervisor on real git, with the workspace wired as the app
+// goes through the real StudioSupervisor on real git, with the workspace wired as the app
 // wires it; changeRebuild.test.ts owns the declaration itself.
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -23,7 +23,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // The case chains a start, real git and a review's start: 2.0 s at its fastest (docs/test-cohorts.md).
 vi.setConfig({ testTimeout: 10_000 });
@@ -41,10 +41,10 @@ describe("the review of a task rebuilt on a new branch", () => {
   it("names the new branch and its head, not the old branch", async () => {
     const repo = gitRepo();
     try {
-      const [builder, reviewer] = [fakeCrewmate(), fakeCrewmate()];
+      const [builder, reviewer] = [fakeHelper(), fakeHelper()];
       const { supervisor, tasks, repos } = setup(builder, {
         realWorkspace: true,
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });

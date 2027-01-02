@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { fixedHoldWords, softHoldWords } from "./holds";
 import * as m from "./i18n/messages.generated";
 import {
-  crewProblem,
   isProviderRefusal,
   isRunawayProviderError,
   PLAIN_PROBLEM_FALLBACK,
   plainProblem,
   refusalWords,
+  studioProblem,
   turnRefusalWords,
   typedFailureOf,
 } from "./plainProblem";
@@ -137,7 +137,7 @@ describe("plainProblem", () => {
       ],
       ["GitHub answered 404 to GET /repos/o/r", missing],
       [
-        "GitHub answered 405 to PUT /repos/kunchenguid/firstmate-3000/pulls/335/merge: Pull Request has merge conflicts",
+        "GitHub answered 405 to PUT /repos/kunchenguid/gm-3000/pulls/335/merge: Pull Request has merge conflicts",
         conflicts,
       ],
       [
@@ -194,7 +194,7 @@ describe("plainProblem", () => {
         "your project is not on a named branch - switch to one first",
       ],
       [
-        "Merging fm/task-1 into main hit a conflict; resolve it manually. CONFLICT (content)",
+        "Merging heygm/task-1 into main hit a conflict; resolve it manually. CONFLICT (content)",
         "could not bring it up to date - the work and your project changed the same place",
       ],
       [
@@ -203,7 +203,7 @@ describe("plainProblem", () => {
       ],
       [
         // Git's own words stay behind the line, whatever another rule would read in them.
-        "Git did not merge fm/task-1 into main: hook: line 1: godot: command not found",
+        "Git did not merge heygm/task-1 into main: hook: line 1: godot: command not found",
         "Git on this computer refused the merge - the task's Activity tab has its reason",
       ],
       [
@@ -226,12 +226,12 @@ describe("plainProblem", () => {
   // Outside issue #1408: the merge boundary's refusal of a local merge the
   // app took read "something went wrong - try again" in Activity.
   it("names the merge boundary's soft hold a local merge was refused by", () => {
-    const decisions = softHoldWords("decisions", "firstmate");
-    const story = softHoldWords("story", "firstmate");
+    const decisions = softHoldWords("decisions", "gm");
+    const story = softHoldWords("story", "gm");
     const cases: Array<[string, string]> = [
       [
         `the helper is waiting on the user: merge the change. ${decisions}`,
-        m.settleHoldCrewmateWaiting(),
+        m.settleHoldHelperWaiting(),
       ],
       [
         `the open question "Which meter reads first?" needs an answer. ${decisions}`,
@@ -247,7 +247,7 @@ describe("plainProblem", () => {
   // still read the fallback. A reader's own names for the tools can reword the
   // rest of a hold's sentence, never the kind it opens with.
   it("names every other refusal of the last look, by its opening or by its hold's kind", () => {
-    const decisions = softHoldWords("decisions", "firstmate");
+    const decisions = softHoldWords("decisions", "gm");
     const cases: Array<[string, string]> = [
       [`the task is parked on the user. ${decisions}`, m.settleHoldDecision()],
       [`the task is waiting for your plan's allowance. ${decisions}`, m.settleHoldAllowance()],
@@ -354,30 +354,30 @@ describe("plainProblem for a typed failure", () => {
   });
 });
 
-// INF-3714: a crewmate's request the provider refused (its 400) reads as that,
+// A helper's request the provider refused (its 400) reads as that,
 // and three identical ones make the task stuck. The review of that change
 // found the Claude client's words missed and the line reaching failures that
-// are not a crewmate's.
-describe("a crewmate's refused request", () => {
+// are not a helper's.
+describe("a helper's refused request", () => {
   /** The Claude client's result text for a 400, as its turn failure carries it. */
   const claudeRefusal = (requestId: string) =>
     `API Error: 400 {"type":"error","error":{"type":"invalid_request_error","message":"messages.3: tool_use ids must be unique"},"request_id":"${requestId}"}`;
 
-  it("reads Pi's and the Claude client's 400 as the provider refusing the crewmate's request", () => {
+  it("reads Pi's and the Claude client's 400 as the provider refusing the helper's request", () => {
     for (const words of [
       '{"detail":"Bad Request"}',
       "400 status code (no body)",
       claudeRefusal("req_011CVabc"),
     ]) {
-      expect(crewProblem(words)).toBe("the provider refused the helper's request");
+      expect(studioProblem(words)).toBe("the provider refused the helper's request");
       expect(isProviderRefusal(words)).toBe(true);
     }
     expect(isProviderRefusal("upstream 529 overloaded")).toBe(false);
     expect(isProviderRefusal("401 Unauthorized")).toBe(false);
   });
 
-  it("leaves the first mate's own failure and a forge's answer to the plain fallback", () => {
-    // feed.ts and firstmateAgent.ts read the first mate's failure, and
+  it("leaves the GM's own failure and a forge's answer to the plain fallback", () => {
+    // feed.ts and gmAgent.ts read the GM's failure, and
     // settleService.ts and taskClose.ts a forge's answer, through plainProblem.
     expect(plainProblem('{"detail":"Bad Request"}')).toBe(PLAIN_PROBLEM_FALLBACK);
     expect(plainProblem("400 Bad request - Merge request is not mergeable")).toBe(
@@ -385,13 +385,13 @@ describe("a crewmate's refused request", () => {
     );
   });
 
-  it("says a crewmate's full conversation goes on in a new one, and leaves the first mate's own line as it was", () => {
-    // A user report: a crewmate's fresh conversation overflowed too, and the
-    // stall card told the captain to try again in the full one. The first
-    // mate keeps its full conversation after a second overflow
-    // (docs/firstmate-runaway-hardening.md, "Conversation length").
+  it("says a helper's full conversation goes on in a new one, and leaves the GM's own line as it was", () => {
+    // A user report: a helper's fresh conversation overflowed too, and the
+    // stall card told the person to try again in the full one. The
+    // GM keeps its full conversation after a second overflow
+    // (docs/gm-runaway-hardening.md, "Conversation length").
     const overflow = "This request exceeds the context window. Shorten it before trying again.";
-    expect(crewProblem(overflow)).toBe(
+    expect(studioProblem(overflow)).toBe(
       "the conversation grew too long for the model - it goes on in a new conversation",
     );
     expect(plainProblem(overflow)).toBe("the conversation grew too long for the model - try again");
@@ -413,7 +413,7 @@ describe("a crewmate's refused request", () => {
       '{"error":{"code":404,"message":"models/gemini-9-pro is not found for API version v1beta, or is not supported for generateContent.","status":"NOT_FOUND"}}',
       "You do not have access to the model with the specified model ID.",
     ]) {
-      expect(crewProblem(words)).toBe("the provider refused the helper's request");
+      expect(studioProblem(words)).toBe("the provider refused the helper's request");
       expect(isProviderRefusal(words)).toBe(true);
     }
     // Statuses with a way back of their own keep it.
@@ -426,7 +426,7 @@ describe("a crewmate's refused request", () => {
   it("reads a request too big for the provider's connection as the context limit, never an outage", () => {
     const tooBig = "WebSocket closed 1009 message too big";
     expect(isProviderRefusal(tooBig)).toBe(false);
-    expect(crewProblem(tooBig)).toBe(
+    expect(studioProblem(tooBig)).toBe(
       "the conversation grew too long for the model - it goes on in a new conversation",
     );
     expect(plainProblem(tooBig)).toBe("the conversation grew too long for the model - try again");

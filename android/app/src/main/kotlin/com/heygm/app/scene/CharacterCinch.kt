@@ -16,14 +16,14 @@ import kotlin.math.sin
  * Folding is a parameter over working, never a state: the machine never hears it.
  */
 data class CharacterFold(
-    /** The first mate is shortening its conversation now. */
+    /** The GM is shortening its conversation now. */
     val folding: Boolean = false,
     /** Each shortening heard starting, so one heard starting and ending at once still plays. */
     val starts: Int = 0,
 )
 
 /**
- * The cinch the desktop's first mate plays while it shortens its conversation (src/renderer/src/character/cinch.ts). A
+ * The cinch the desktop's GM plays while it shortens its conversation (src/renderer/src/character/cinch.ts). A
  * ring is drawn tight round the body, motes stream in to its centre, and at the end the body springs back with a lift of
  * light. Every number is the desktop's, generated into the catalog (`cinch`), so the two draw the same look.
  */

@@ -6,7 +6,7 @@ import type { SETTINGS_SECTION_NAMES } from "./showActions";
  * with the few options most people change, the rest behind More options, and
  * inner pages behind an Open button.
  *
- * A card, the first mate, a panel or a command names a place by its section
+ * A card, the GM, a panel or a command names a place by its section
  * and row (`settingsPlaces.ts`). Those names are kept forever, since saved
  * cards and other people's panels hold them, so `settingsSpotOf` turns each
  * into the page that shows it now.
@@ -121,8 +121,8 @@ const ITEM_SPOTS: Readonly<Record<string, SettingsSpot>> = {
   "general/keep-building": { page: "helpers" },
   "general/hooks": { page: "helpers", more: true },
   "general/kept-working-files": { page: "helpers" },
-  "general/claude-policy-crew": { page: "helpers", more: true },
-  "general/claude-policy-first-mate": { page: "helpers", more: true },
+  "general/claude-policy-studio": { page: "helpers", more: true },
+  "general/claude-policy-gm": { page: "helpers", more: true },
   "general/dictation": { page: "keyboard-voice" },
   "panels/keep-work": { page: "look", inner: "keep-open" },
   "panels/keep-activity": { page: "look", inner: "keep-open" },
@@ -138,8 +138,8 @@ const ITEM_SPOTS: Readonly<Record<string, SettingsSpot>> = {
   "appearance/keep-cards-maximized": { page: "look", more: true },
   "appearance/side-by-side-views": { page: "look", more: true },
   "appearance/keep-studio-open": { page: "look", more: true },
-  "appearance/crew-labels": { page: "look", more: true },
-  "appearance/crew-grouping": { page: "look", more: true },
+  "appearance/studio-labels": { page: "look", more: true },
+  "appearance/studio-grouping": { page: "look", more: true },
   "appearance/font-app": { page: "look", more: true },
   "appearance/font-reading": { page: "look", more: true },
   "appearance/font-code": { page: "look", more: true },
@@ -153,7 +153,7 @@ const ITEM_SPOTS: Readonly<Record<string, SettingsSpot>> = {
   "keyboard/keyboard-typing-mark": { page: "keyboard-voice", more: true },
   "keyboard/keyboard-card-overlay": { page: "keyboard-voice", more: true },
   "keyboard/keyboard-call-mute": { page: "keyboard-voice", more: true },
-  "subscriptions/firstmate-model": { page: "ai" },
+  "subscriptions/gm-model": { page: "ai" },
   "subscriptions/cost-limit": { page: "ai" },
   "subscriptions/personal-resources": { page: "helpers", more: true },
   "subscriptions/paid-job-limit": { page: "ai", inner: "paid" },

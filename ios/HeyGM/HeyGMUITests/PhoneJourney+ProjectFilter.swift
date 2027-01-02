@@ -2,13 +2,13 @@ import XCTest
 
 /// The project-filter part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-2820 piece 2, the captain's approved plan: "the phone's Filter button and sheet, Tasks, the tag row,
-    /// Activity, the crew's light, Panels and messages follow a project focus saved on the phone per computer."
-    /// INF-12223's phone piece, the captain's "when i use the project filter control at the top, only related panels would
+    /// The person's approved plan: "the phone's Filter button and sheet, Tasks, the tag row,
+    /// Activity, the studio's light, Panels and messages follow a project focus saved on the phone per computer."
+    /// An earlier task's phone piece, the person's "when i use the project filter control at the top, only related panels would
     /// show": a panel set to other projects leaves the Panels column under the focus, one on All projects stays, All
     /// projects brings it back in its place with its fold, and a tab left with no panel gives way to Home.
     /// Data: three projects (tests/helpers/phoneProjectFilter.ts), each with its tasks, a tag and an Activity line, one
-    /// task in south-pier waiting on the captain, the Panels fixture that reads the board on All projects, and a runbook's
+    /// task in south-pier waiting on the person, the Panels fixture that reads the board on All projects, and a runbook's
     /// reading panel set to show only in south-pier.
     /// Completion: a pick in the Filter sheet narrows Tasks, its tag row and Activity to north-pier and shows the focus
     /// row on every tab, counting the one task waiting elsewhere, whose pill opens the sheet again; the panel hears the
@@ -33,8 +33,8 @@ extension PhoneJourney {
         XCTAssertTrue(filter.waitForPresence(timeout: 20), "Two projects or more: Filter shows\n\(app.debugDescription)")
         XCTAssertEqual(filter.value as? String, "All projects")
         XCTAssertFalse(app.otherElements["project-focus-row"].exists, "All projects: no focus row")
-        // Home draws its crew scene only on an empty stage, so the home's note and south-pier's decision are put aside;
-        // the decision still waits on the captain, and its crewmate shows the light the focus sets. The decision is put
+        // Home draws its studio scene only on an empty stage, so the home's note and south-pier's decision are put aside;
+        // the decision still waits on the person, and its helper shows the light the focus sets. The decision is put
         // aside only once the home has recorded the stage's seen mark for it: the phone clears its new-card notice before
         // sending that mark, so no notice is left over Tasks.
         let aside = app.buttons["put-aside-card"]
@@ -45,8 +45,8 @@ extension PhoneJourney {
         _ = try await home("seen-wait", body: decision.label)
         tapOnPhone(aside)
         XCTAssertTrue(aside.waitForAbsence(timeout: 10), "Both cards are put aside\n\(app.debugDescription)")
-        let crewmate = app.buttons["crew-task-project-filter-spr-0"]
-        XCTAssertTrue(crewmate.waitForPresence(timeout: 20), "South-pier's waiting crewmate shows on Home\n\(app.debugDescription)")
+        let helper = app.buttons["studio-task-project-filter-spr-0"]
+        XCTAssertTrue(helper.waitForPresence(timeout: 20), "South-pier's waiting helper shows on Home\n\(app.debugDescription)")
         picture("1-all-projects")
 
         // At All projects both panels show; the south-pier panel is folded before the focus, to come back folded.
@@ -70,7 +70,7 @@ extension PhoneJourney {
         XCTAssertTrue(row.waitForAbsence(timeout: 10), "A pick closes the sheet")
         focused(on: northName, elsewhere: 1)
         XCTAssertEqual(filter.value as? String, northName)
-        XCTAssertTrue(crewmate.exists, "Focused on north-pier, south-pier's crewmate stays on Home")
+        XCTAssertTrue(helper.exists, "Focused on north-pier, south-pier's helper stays on Home")
         picture("3-home-focused")
 
         narrowed()
@@ -110,7 +110,7 @@ extension PhoneJourney {
 
         // The iPad on its side keeps the release note's hero pair: Tasks narrowed under the focus row.
         if phoneTurnedLayout(app) == .wide {
-            // Home's crew scene moves on its empty stage, so the window never holds still; the turn waits on the Filter
+            // Home's studio scene moves on its empty stage, so the window never holds still; the turn waits on the Filter
             // button, which the turn moves across the top bar and which draws still.
             turnPhone(to: .landscapeLeft, in: app, moving: filter)
             // The wide layout lists Tasks in its sidebar, with no tab strip. north-pier's tasks wait in Backlog, which
@@ -203,7 +203,7 @@ extension PhoneJourney {
         XCTAssertTrue(app.buttons["tab-panels"].waitForPresence(timeout: 20), "All projects brings the tab back\n\(app.debugDescription)")
     }
 
-    /// The focus row under the bar names `name` and how many tasks wait on the captain in other projects.
+    /// The focus row under the bar names `name` and how many tasks wait on the person in other projects.
     private func focused(on name: String, elsewhere: Int) {
         let pill = app.buttons["project-focus-pill"]
         XCTAssertTrue(pill.waitForPresence(timeout: 20), app.debugDescription)

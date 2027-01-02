@@ -3,11 +3,11 @@ import type { ComputerResourcesView } from "@shared/resources";
 import { expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import type { TypedWake } from "../orchestrator/wakes";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { DiskWarning, type DiskWarningVolume } from "./diskWarning";
 
 it("tells one warning across home restart, waits for confirmed clear, and tells a later warning", () => {
-  // INF-7973: one home notice per warning and a 30-minute quiet stretch, read back from the inbox.
+  // One home notice per warning and a 30-minute quiet stretch, read back from the inbox.
   const db = freshDatabase();
   const inbox = new InboxStore(db);
   const activity: boolean[] = [];
@@ -18,7 +18,7 @@ it("tells one warning across home restart, waits for confirmed clear, and tells 
   const start = () =>
     new DiskWarning({
       notify: (wake) => {
-        const row = inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "scheduled");
+        const row = inbox.enqueueWake(GM_RECIPIENT, wake, "scheduled");
         if (row !== null) wakes.push(wake);
         return row;
       },
@@ -77,7 +77,7 @@ it("tells one warning across home restart, waits for confirmed clear, and tells 
     watch.observe(view);
   };
   try {
-    // INF-7973: include all volumes already qualifying when the first warning starts.
+    // Include all volumes already qualifying when the first warning starts.
     const filling: DiskWarningVolume = {
       id: 2,
       state: "filling",

@@ -144,7 +144,7 @@ test("command search opens from inside a card, says why a command cannot run, an
   await note.fill("half a thought");
   // The fill moves focus inside the card's own page, and the window hears
   // of it a moment later: a key that reaches the window first opens search
-  // over the main message (INF-1132; docs/e2e-contracts.md, "Input waits
+  // over the main message (docs/e2e-contracts.md, "Input waits
   // for focus").
   await focusOn(note);
   await pressWindowKey(app, "k", ["meta"]);
@@ -161,9 +161,9 @@ test("command search opens from inside a card, says why a command cannot run, an
     ])
       await expect(search.row(command).locator("kbd")).toHaveCount(1);
     await expect(search.row("cards.maximize").locator("kbd")).toHaveCount(0);
-    // The arrows go round past either end (INF-4541), so neither refuses;
+    // The arrows go round past either end, so neither refuses;
     // the shown card has no revised areas, so going to the next one does
-    // and waits for typed words (INF-17677).
+    // and waits for typed words.
     await expect(search.row("cards.next")).not.toHaveAttribute("aria-disabled", "true");
     await expect(search.row("cards.previous")).not.toHaveAttribute("aria-disabled", "true");
     await expect(search.row("focus.card-reply")).not.toHaveAttribute("aria-disabled", "true");
@@ -317,15 +317,15 @@ test("the window's keys go to the reply, page the cards, find a task and open Se
   });
 });
 
-test("INF-1879: putting the shown card away from command search retains its unsent answers", async () => {
+test("putting the shown card away from command search retains its unsent answers", async () => {
   const { app, page } = launched;
   const search = commandSearch(page);
   const prompt = promptInput(page);
   await prompt.fill(`${SPAWN_PROMPT_MARKER} ${INLINE_QUESTIONS_PROMPT_MARKER}`);
   await prompt.press("Enter");
-  // The crewmate's card joins the stack once its turn is done.
+  // The helper's card joins the stack once its turn is done.
   await expect(() => showCard(page, INLINE_QUESTIONS_TITLE)).toPass({ timeout: 60_000 });
-  // Picked inside the frame, where the captain's click lands: Chromium drops
+  // Picked inside the frame, where the person's click lands: Chromium drops
   // a native click into a hidden window's sandboxed frame.
   await shownCardFrame(page)
     .locator('input[name="writes"][value="any"]')

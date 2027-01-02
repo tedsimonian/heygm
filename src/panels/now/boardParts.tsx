@@ -66,10 +66,10 @@ export function BoardPager({
     onTurn(page);
   };
   return (
-    <span className="fm-board-pager">
+    <span className="gm-board-pager">
       <button
         type="button"
-        className="fm-board-page"
+        className="gm-board-page"
         data-board-page-prev={name}
         aria-disabled={at.page === 0 ? "true" : undefined}
         aria-label={m.nowPanelBoardPreviousPage({ lane })}
@@ -79,7 +79,7 @@ export function BoardPager({
       </button>
       <button
         type="button"
-        className="fm-board-page"
+        className="gm-board-page"
         data-board-page-next={name}
         aria-disabled={at.page === at.pages - 1 ? "true" : undefined}
         aria-label={m.nowPanelBoardNextPage({ lane })}

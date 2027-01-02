@@ -1,7 +1,7 @@
 import HeyGMKit
 import SwiftUI
 
-/// The captain's pick "Direction 1: Maximize card, as on the Mac": the card's size control, just before its minus,
+/// The person's pick "Direction 1: Maximize card, as on the Mac": the card's size control, just before its minus,
 /// wherever a side panel shares the window with Home's card, an open iPhone Duo or an iPad on its side. It reads
 /// Maximize card with outward arrows; maximized, the card takes Home's room and the control reads Restore card with
 /// inward arrows (the Mac's `CardSize.tsx`). The choice is this device's own (`PhoneCardMaximized`), so it holds from

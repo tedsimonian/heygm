@@ -38,7 +38,7 @@ export const keptEntrySchema = z.object({
   /**
    * The home's clock when the first of these files moved here since the
    * person's last Remove, which a later Remove compares with (`keptBy`).
-   * Absent from entries the first mate's computer kept before it recorded
+   * Absent from entries the GM's computer kept before it recorded
    * any Remove's time.
    */
   keptAt: z.number().optional(),

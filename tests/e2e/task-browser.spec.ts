@@ -40,8 +40,8 @@ import { closeSite, stopTaskBrowsers, windowCount } from "./taskBrowser";
 
 /**
  * A task's own browser (docs/task-browser.md). A project serves a sign-up
- * page on this Mac; the captain asks for it to be checked, and the
- * crewmate opens its task's browser there, types a name, clicks Send,
+ * page on this Mac; the person asks for it to be checked, and the
+ * helper opens its task's browser there, types a name, clicks Send,
  * reloads, photographs the page and closes the browser. The page counts
  * only a real click (`isTrusted`), keeps the name in its own site data,
  * says whether it can reach the app, and asks for a logo from a public name
@@ -49,7 +49,7 @@ import { closeSite, stopTaskBrowsers, windowCount } from "./taskBrowser";
  * another server on this Mac, which the browser must all refuse - the first
  * at the connection itself, since its address names a public host.
  *
- * The crewmate is the mock provider's script (`taskBrowserStep`): it acts
+ * The helper is the mock provider's script (`taskBrowserStep`): it acts
  * only on refs the real outline gave it and reports what the real page
  * said, so the report is the page's own words passed through the product.
  */
@@ -94,7 +94,7 @@ const READING_PAGE = `<!doctype html>
   <head><title>Releases</title><style>pre { white-space: pre-wrap; word-break: break-all; }</style></head>
   <body>
     <h1 id="title">Releases</h1>
-    <a id="rel" href="/reading/one">Firstmate 3000 0.2.1-alpha.52 (private alpha, alpha channel)</a>
+    <a id="rel" href="/reading/one">GM 3000 0.2.1-alpha.52 (private alpha, alpha channel)</a>
     <p id="when"><time datetime="2026-10-08T21:52:52Z" title="Oct 8, 2026, 2:52 PM PDT">2 hours ago</time></p>
     <pre id="notes"></pre>
     <div id="pad" style="height: 2000px"></div>
@@ -109,8 +109,8 @@ const READING_PAGE = `<!doctype html>
           back.href = "/reading";
           back.textContent = "Back to releases";
           document.body.prepend(back);
-          document.title = "Firstmate 3000 0.2.1-alpha.52";
-          document.getElementById("title").textContent = "Firstmate 3000 0.2.1-alpha.52";
+          document.title = "GM 3000 0.2.1-alpha.52";
+          document.getElementById("title").textContent = "GM 3000 0.2.1-alpha.52";
           document.getElementById("notes").textContent = "${"a".repeat(2100)} ${READING_NOTES_TAIL}";
         }, 700);
       });
@@ -189,7 +189,7 @@ test.afterAll(async () => {
   await closeSite(site);
 });
 
-/** Ask for one check, and wait for the crewmate's report on the task's record. */
+/** Ask for one check, and wait for the helper's report on the task's record. */
 async function check(name: string): Promise<TaskDetail> {
   const { page } = launched;
   const title = `${TASK_BROWSER_PROMPT_MARKER}${siteUrl} as ${name}`;
@@ -208,11 +208,11 @@ async function check(name: string): Promise<TaskDetail> {
   return (await detail()) as TaskDetail;
 }
 
-test("a crewmate checks a local page in its task's own browser, and the next task's starts empty", async () => {
+test("a helper checks a local page in its task's own browser, and the next task's starts empty", async () => {
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const before = await windowCount(launched.app);
 
-  const first = await test.step("the crewmate uses the page with real input", async () => {
+  const first = await test.step("the helper uses the page with real input", async () => {
     const task = await check("Sam");
     // The page's own words, step by step: empty, then a real click's
     // answer, then the name kept in the browser's site data across a reload.
@@ -222,7 +222,7 @@ test("a crewmate checks a local page in its task's own browser, and the next tas
     // The page has no way into the app: no bridge, no Node.
     expect(task.outcome).toContain('"This page cannot reach the app"');
     // One logo's public name leads to this Mac, the other comes over plain
-    // http, and the data is on a server the crewmate never opened: the
+    // http, and the data is on a server the helper never opened: the
     // task's browser reaches none of them, the first refused by its
     // connection guard, since the address itself names a public host.
     expect(task.outcome).toContain(
@@ -239,7 +239,7 @@ test("a crewmate checks a local page in its task's own browser, and the next tas
   await test.step("its picture is in the task's evidence folder, at the check's size", async () => {
     const picture = join(
       launched.userDataDir,
-      "crewmates",
+      "helpers",
       first.id,
       "evidence",
       `${MOCK_BROWSER_PICTURE}.png`,
@@ -300,7 +300,7 @@ test("a click that opens a page without a full reload reads that page, refuses a
   expect(task.outcome).toContain(REF_FROM_EARLIER_PAGE);
   const picture = join(
     launched.userDataDir,
-    "crewmates",
+    "helpers",
     task.id,
     "evidence",
     `${MOCK_BROWSER_READING_PICTURE}.png`,
@@ -320,7 +320,7 @@ test("a click that opens a page without a full reload reads that page, refuses a
   expect(png.readUInt32BE(20)).toBeGreaterThan(TASK_BROWSER_PAGE.height);
 });
 
-test("a crewmate reads a page too long for one answer by its map, finds words past the cut, reads on and scrolls", async () => {
+test("a helper reads a page too long for one answer by its map, finds words past the cut, reads on and scrolls", async () => {
   const { page } = launched;
   const title = `${TASK_BROWSER_LONG_MARKER}${siteUrl}long`;
   const input = promptInput(page);
@@ -351,11 +351,11 @@ test("a crewmate reads a page too long for one answer by its map, finds words pa
   }
   expect(task.outcome).toContain(MOCK_BROWSER_LONG_PASSES.join(", "));
   // The picture taken after the scroll shows the rows on screen, never the
-  // rows above them as a blank band (INF-2375): every release fills its row
+  // rows above them as a blank band: every release fills its row
   // with color, so a row that is white from edge to edge was not drawn.
   const picture = join(
     launched.userDataDir,
-    "crewmates",
+    "helpers",
     task.id,
     "evidence",
     `${MOCK_BROWSER_LONG_PICTURE}.png`,

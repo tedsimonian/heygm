@@ -22,7 +22,7 @@ function longCards(n: number) {
     {
       id: `card-soundings-${n}`,
       title: "Soundings of the whole coast",
-      author: "firstmate",
+      author: "gm",
       priority: 15,
       meta: "GM",
       body: line.repeat(Math.ceil(1_001_035 / line.length)),
@@ -48,10 +48,10 @@ describe("a link that slows while the home is sending", () => {
     const view = follow({ ...grant, at: link.at, also: [] }, { pingMs });
     view.link.start();
     await view.until(() => view.catchUps.length === 1);
-    const cards = () => view.pushes.filter((push) => push.channel === "inf:cards").length;
+    const cards = () => view.pushes.filter((push) => push.channel === "gm:cards").length;
     // One at a time: a newer card list replaces one still waiting, and measures nothing.
     for (const n of [1, 2, 3]) {
-      at.events.emit("inf:cards", longCards(n));
+      at.events.emit("gm:cards", longCards(n));
       await view.until(() => cards() === n);
     }
     return { at, link, view, cards };
@@ -61,7 +61,7 @@ describe("a link that slows while the home is sending", () => {
   it("stays up on one connection until the whole push has arrived", async () => {
     const { at, link, view, cards } = await measuredFast(250);
     link.slowTo(512 * 1024);
-    at.events.emit("inf:cards", longCards(4));
+    at.events.emit("gm:cards", longCards(4));
     await view.until(() => cards() === 4);
     expect(view.drops).toEqual([]);
     expect(view.sockets).toHaveLength(1);
@@ -70,7 +70,7 @@ describe("a link that slows while the home is sending", () => {
   it("is cut when nothing arrives any more, and comes back once the link does", async () => {
     const { at, link, view } = await measuredFast(100);
     link.slowTo(0);
-    at.events.emit("inf:cards", longCards(4));
+    at.events.emit("gm:cards", longCards(4));
     await view.until(() => view.drops.length === 1);
     link.slowTo(256 * 1024 * 1024);
     await view.until(() => view.catchUps.length === 2);

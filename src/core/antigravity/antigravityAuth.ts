@@ -54,7 +54,7 @@ import { usageEnv } from "./antigravityUsage";
 
 /**
  * The account backend for a Google AI plan run through the Antigravity
- * program the person installed (INF-3776; per-account folders in INF-9071
+ * program the person installed (per-account folders in an earlier task
  * part 2; docs/antigravity-client.md). The program holds the person's Google
  * sign-in and is the only thing that reads it: each folder account keeps its
  * agy folder at `accounts/google-antigravity/<id>/home/.gemini` (mode 0700),
@@ -422,7 +422,7 @@ export class AntigravityAuthBackend implements AccountBackend {
   }
 
   /**
-   * The background offer check (INF-8664's approved plan, part 1;
+   * The background offer check (an approved plan, part 1;
    * docs/antigravity-client.md, "The model list"): the sign-in check's
    * exchange with no sign-in after it. A session it opened names the models
    * the program offers this sign-in and the plan tier, which it saves for
@@ -566,7 +566,7 @@ export class AntigravityAuthBackend implements AccountBackend {
   /**
    * For a folder account, sends ACP `logout` on its folder (best-effort),
    * empties the token inode across any Windows hard links in task folders or
-   * kept first mate folders, and removes the account folder. For a legacy terminal account,
+   * kept GM folders, and removes the account folder. For a legacy terminal account,
    * unbinds only so the person's Terminal Keychain sign-in stays untouched.
    *
    * While Antigravity keeps one account, removing one unbinds it and never

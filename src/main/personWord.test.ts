@@ -29,7 +29,7 @@ import {
 } from "./personWordArg";
 
 /**
- * The review of INF-5409: a window launch refused the folder's lock never sees Electron become
+ * The review of an earlier task: a window launch refused the folder's lock never sees Electron become
  * ready, so its words to the person come from a copy of the program that shows one word. The copy
  * is started by its own word alone, the boxes keep the question's Leave it as its first and
  * closing answer, and a word taken away before it is shown starts no copy at all.
@@ -99,7 +99,7 @@ describe("a refused launch's word to the person", () => {
     expect(readReply("once-closed", replyLine(OPEN_ONCE_CLOSED), 1, null)).toBe("unshown");
     expect(readReply("once-closed", replyLine(OPEN_ONCE_CLOSED), null, "SIGKILL")).toBe("unshown");
     // Electron on Windows writes an empty line of its own to a copy's output, as a copy there that
-    // wrote nothing said "\r\n" (the Windows check of INF-4930): a press beside it still counts,
+    // wrote nothing said "\r\n" (the Windows check of an earlier task): a press beside it still counts,
     // and it alone is no press.
     expect(readReply("once-closed", `\r\n${replyLine(0)}`, 0, null)).toBe(0);
     expect(readReply("once-closed", `${replyLine(OPEN_ONCE_CLOSED)}\r\n`, 0, null)).toBe(

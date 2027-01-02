@@ -3,13 +3,13 @@ import { answering, calledTool } from "../providerRequest";
 import { GITHUB_CHANGE_PROMPT_MARKER } from "./githubChange";
 
 /**
- * INF-8759 piece 2: "When the captain names a reviewer in a reply, the crew
+ * "When the person names a reviewer in a reply, the studio
  * requests that person's review on the pull request" (docs/forge.md, "A
- * project whose merges need a review"). The crewmate of the GitHub change
- * reads the captain's reply under its merge card, requests that reviewer's
+ * project whose merges need a review"). The helper of the GitHub change
+ * reads the person's reply under its merge card, requests that reviewer's
  * review with its write tool, and answers in the thread.
  */
-// e2e-typed-words: the captain's own reply that names a reviewer
+// e2e-typed-words: the person's own reply that names a reviewer
 export const REVIEWER_REPLY = "Please ask @bob to review it too";
 export const REVIEWER_REPLY_ANSWER = "I asked @bob to review the pull request.";
 
@@ -18,9 +18,8 @@ export const FIRST_PULL = 100;
 
 export const reviewerReply: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream || !body.includes(GITHUB_CHANGE_PROMPT_MARKER))
-      return undefined;
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream || !body.includes(GITHUB_CHANGE_PROMPT_MARKER)) return undefined;
     if (!latestUserTail.includes(REVIEWER_REPLY)) return undefined;
     // The card the reply came under, as the wake names it.
     const card =

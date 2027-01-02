@@ -1,5 +1,5 @@
 /**
- * The holds registry check (INF-242's plan, INF-473; docs/delivery-rigor.md,
+ * The holds registry check (a plan, an earlier task; docs/delivery-rigor.md,
  * "The holds"). Every hold the app places on work is one entry of `HOLDS`
  * in `src/shared/holds.ts`, and every site cites its entry through
  * `overridePasses`, `softHoldWords` or `fixedHoldWords`. This keeps the

@@ -18,7 +18,7 @@ import * as m from "./i18n/messages.generated.ts";
  * (`src/core/forge/signIns.ts`), and only the core and the app's own git
  * helper read it.
  *
- * A sign-in is OPTIONAL by the captain's standing constraint: a project
+ * A sign-in is OPTIONAL by the person's standing constraint: a project
  * kept on this Mac never needs one, so no state here is a warning when
  * nothing is signed in.
  */
@@ -334,7 +334,7 @@ export const forgeCliSignInResultSchema = z.discriminatedUnion("ok", [
 ]);
 export type ForgeCliSignInResult = z.infer<typeof forgeCliSignInResultSchema>;
 
-/** The words for GitHub CLI's sign-in: GitHub's own name for the program, as the captain chose. */
+/** The words for GitHub CLI's sign-in: GitHub's own name for the program, as the person chose. */
 export const FORGE_CLI_WORDS = {
   offer: forgeCliOffer(),
   use: "Use GitHub CLI",

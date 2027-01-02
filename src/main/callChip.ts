@@ -124,7 +124,7 @@ export class CallChipController {
   private setExclusive(now: boolean): void {
     if (now === this.exclusive) return;
     this.exclusive = now;
-    // The first mate still speaks; only the microphone shuts, and opens as the person left it.
+    // The GM still speaks; only the microphone shuts, and opens as the person left it.
     this.deps.hush(now);
   }
 

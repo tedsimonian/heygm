@@ -21,7 +21,7 @@ import type { ModelRuntime } from "./types";
 import { rememberReportedCounts, type UsageCount } from "./usagePresence";
 
 /**
- * The captain's ask: long crewmate sessions pay again to re-read their
+ * The person's ask: long helper sessions pay again to re-read their
  * conversation. The ledger judges a turn after a pause from the counts the
  * provider reported and the cache retention the request sent, and records
  * each model request a summary made.
@@ -283,7 +283,7 @@ describe("the requests a session's runtime sent", () => {
   describe("a custom connection with no listed price or lifetime", () => {
     const custom: Model<"openai-completions"> = {
       ...model,
-      provider: "fm-custom-0123456789abcdef",
+      provider: "gm-custom-0123456789abcdef",
       cost: {
         input: Number.NaN,
         output: Number.NaN,
@@ -531,7 +531,7 @@ describe("the requests a session's runtime sent", () => {
           saved.push({ type: "custom", customType: REQUEST_END_ENTRY, data: { endedAt } }),
       };
       const first = piSessionEvents("task", () => model.provider, clock);
-      // A disposed crewmate's closing listener subscribes while the summary runs.
+      // A disposed helper's closing listener subscribes while the summary runs.
       const closing = piSessionEvents("task", () => model.provider, clock);
       let translate = first;
       const before = {
@@ -783,8 +783,8 @@ describe("the requests a session's runtime sent", () => {
 
 /**
  * The ChatGPT sign-in's catalog lists no cache lifetime. Its cache was
- * measured on the sign-in itself (part 3 of the plan behind the captain's
- * ask that long crewmate sessions pay again to re-read their conversation):
+ * measured on the sign-in itself (part 3 of the plan behind the person's
+ * ask that long helper sessions pay again to re-read their conversation):
  * a re-read there is judged against what was measured, not an assumption.
  */
 describe("the ChatGPT sign-in's cache lifetime", () => {

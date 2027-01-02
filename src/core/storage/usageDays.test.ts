@@ -6,7 +6,7 @@ import { type AppDatabase, openInMemoryDatabase } from "./db";
 import { localZone } from "./usageDays";
 import { localDate, type UsageNames, UsageStore } from "./usageStore";
 
-// INF-4404 (built on INF-4393's freeze diagnosis): the usage figures add up
+// An earlier task (built on an earlier task's freeze diagnosis): the usage figures add up
 // daily totals instead of every ledger record on each read, and answer
 // exactly as the ledger does.
 
@@ -24,7 +24,7 @@ function figures(store: UsageStore, period: UsageQuery["period"]) {
   };
 }
 
-/** A crewmate's turns over two days on one model, its review on another, and the first mate's. */
+/** A helper's turns over two days on one model, its review on another, and the GM's. */
 function ledger(): { db: AppDatabase; store: UsageStore } {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db });
@@ -56,7 +56,7 @@ function ledger(): { db: AppDatabase; store: UsageStore } {
     at: NOW - 3 * HOUR,
   });
   store.record({
-    taskId: "firstmate",
+    taskId: "gm",
     model: { provider: "openai-codex", id: "gpt-5.5" },
     usage: { input: 300, output: 30 },
     at: NOW - 2 * HOUR,
@@ -72,7 +72,7 @@ describe("the usage ledger's daily totals", () => {
     const { db, store } = ledger();
     const first = figures(store, "all");
     expect(first.summary.total.records).toBe(14);
-    // Twelve crewmate turns on two days, one review and one first mate turn.
+    // Twelve helper turns on two days, one review and one GM turn.
     expect(count(db, "usage_events")).toBe(14);
     expect(count(db, "usage_days")).toBe(4);
 

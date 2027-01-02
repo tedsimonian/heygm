@@ -15,28 +15,27 @@ type Bubble = {
   state: string | null;
   title: string | null;
   words: string;
-  /** The mark beside the line shows the GM at work (INF-2483). */
+  /** The mark beside the line shows the GM at work. */
   markWorking: boolean;
-  /** A reply the Firstmate keeps working after. */
+  /** A reply the GM keeps working after. */
   working: boolean;
 };
 
 function render(
   round: LastRound,
   options: { busy?: boolean; older?: boolean } = {},
-): { html: string; you?: Bubble; mate?: Bubble } {
+): { html: string; you?: Bubble; gm?: Bubble } {
   const html = renderToStaticMarkup(
     <LastTurnRound round={round} busy={options.busy ?? false} older={options.older ?? false} />,
   );
-  const bubble = (who: "you" | "firstmate"): Bubble | undefined => {
+  const bubble = (who: "you" | "gm"): Bubble | undefined => {
     // Each line is its own row, so a line's markup ends where its row does.
     const found = html.match(
       new RegExp(`<([a-z]+)([^>]*data-last-turn-bubble="${who}"[^>]*)>(.*?)</div>`),
     );
     if (!found) return undefined;
     const [, , open = "", inner = ""] = found;
-    const mark =
-      who === "firstmate" ? html.match(/<svg[^>]*data-last-turn-mark=""[^>]*>/)?.[0] : "";
+    const mark = who === "gm" ? html.match(/<svg[^>]*data-last-turn-mark=""[^>]*>/)?.[0] : "";
     const attr = (name: string) => open.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? null;
     return {
       state: attr("data-state"),
@@ -46,12 +45,12 @@ function render(
       working: attr("data-working") !== null,
     };
   };
-  return { html, you: bubble("you"), mate: bubble("firstmate") };
+  return { html, you: bubble("you"), gm: bubble("gm") };
 }
 
 describe("a round of the last turn above the input", () => {
-  // INF-3898 piece 2, the captain's answer: "From heygm-axi" beside his line in the conversation.
-  it("names heygm-axi beside words the captain's command sent, and nothing beside the window's", () => {
+  // The person's answer: "From heygm-axi" beside his line in the conversation.
+  it("names heygm-axi beside words the person's command sent, and nothing beside the window's", () => {
     const fromTheCommand = render({ you: "What is waiting?", reply: null, through: "command" });
     expect(fromTheCommand.you?.words).toBe("What is waiting?");
     expect(fromTheCommand.html).toMatch(/data-last-turn-through="">From heygm-axi</);
@@ -60,10 +59,10 @@ describe("a round of the last turn above the input", () => {
     );
   });
 
-  // INF-2483's plan, the captain's Approve and build: "instead of using dot
+  // A plan, the person's Approve and build: "instead of using dot
   // dot dot, we should simply turn the mark to orange and spin it".
-  it("shows the Firstmate working while it is busy with no reply yet, with the working mark and the working words", () => {
-    const { you, mate } = render(
+  it("shows the GM working while it is busy with no reply yet, with the working mark and the working words", () => {
+    const { you, gm } = render(
       { you: "How is the alpha coming along?", reply: null },
       { busy: true },
     );
@@ -71,7 +70,7 @@ describe("a round of the last turn above the input", () => {
       words: "How is the alpha coming along?",
       title: "How is the alpha coming along?",
     });
-    expect(mate).toEqual({
+    expect(gm).toEqual({
       state: "working",
       title: WORKING_WORDS,
       words: WORKING_WORDS,
@@ -80,17 +79,17 @@ describe("a round of the last turn above the input", () => {
     });
   });
 
-  // INF-1771, the captain's ask: "'working' should not block the user from
-  // seeing the last message if there is one"; INF-2483's chosen answer: "The
+  // The person's ask: "'working' should not block the user from
+  // seeing the last message if there is one"; HGM-2483's chosen answer: "The
   // reply's own mark turns orange and spins".
-  it("keeps the reply's words while the Firstmate works, with the reply's own mark at work", () => {
-    const { mate } = render(
+  it("keeps the reply's words while the GM works, with the reply's own mark at work", () => {
+    const { gm } = render(
       { you: "Check the Linux lane", reply: { text: "Noted" } },
       { busy: true },
     );
     // A reply is a button: its cut words show in the app's own label on
-    // rest, never the browser's title (INF-3019's plan, direction A).
-    expect(mate).toEqual({
+    // rest, never the browser's title (a plan, direction A).
+    expect(gm).toEqual({
       state: "reply",
       title: null,
       words: "Noted",
@@ -101,7 +100,7 @@ describe("a round of the last turn above the input", () => {
 
   it("shows the reply once the turn has ended, read out once, and a problem in its own state", () => {
     const reply = render({ you: "Remember that I squash", reply: { text: "Noted" } });
-    expect(reply.mate).toEqual({
+    expect(reply.gm).toEqual({
       state: "reply",
       title: null,
       words: "Noted",
@@ -113,29 +112,29 @@ describe("a round of the last turn above the input", () => {
       you: "Merge it",
       reply: { text: "Something went wrong", problem: true },
     });
-    expect(problem.mate).toMatchObject({ state: "problem", words: "Something went wrong" });
+    expect(problem.gm).toMatchObject({ state: "problem", words: "Something went wrong" });
   });
 
-  it("names a message of pictures alone, and leaves the Firstmate's line out until it works or replies", () => {
-    const { you, mate } = render({ you: "", reply: null });
+  it("names a message of pictures alone, and leaves the GM's line out until it works or replies", () => {
+    const { you, gm } = render({ you: "", reply: null });
     expect(you).toMatchObject({ words: PICTURE_ONLY_WORDS });
-    expect(mate).toBeUndefined();
+    expect(gm).toBeUndefined();
   });
 
-  // INF-1770's plan: the older round is drawn faded, never read out, and the
+  // A plan: the older round is drawn faded, never read out, and the
   // working signal belongs to the newest round alone.
   it("marks the older round, never reads it out, and never sets its mark to work", () => {
-    const { html, mate } = render(
+    const { html, gm } = render(
       { you: "Remember that I squash", reply: { text: "Noted" } },
       { busy: true, older: true },
     );
     expect(html).toMatch(/^<div[^>]*data-older=""/);
     expect(html).not.toContain('role="status"');
-    expect(mate).toMatchObject({ state: "reply", markWorking: false, working: false });
+    expect(gm).toMatchObject({ state: "reply", markWorking: false, working: false });
   });
 
-  // INF-1103, the captain's Approve and build on INF-1102's plan: the reply
-  // line is a button that opens the whole reply; the captain's own line and
+  // The person's Approve and build on a plan: the reply
+  // line is a button that opens the whole reply; the person's own line and
   // the working words stay plain text.
   it("makes a finished or failed reply line the one button, and leaves the rest plain text", () => {
     const working = render({ you: "Cut another alpha", reply: null }, { busy: true });
@@ -145,16 +144,16 @@ describe("a round of the last turn above the input", () => {
       for (const older of [false, true]) {
         const { html } = render({ you: "Cut another alpha", reply }, { older });
         expect(html.match(/<button\b[^>]*>/g)).toEqual([
-          expect.stringMatching(/data-last-turn-bubble="firstmate"/),
+          expect.stringMatching(/data-last-turn-bubble="gm"/),
         ]);
         expect(html).toMatch(/<span[^>]*data-last-turn-bubble="you"/);
       }
     }
   });
 
-  // INF-9586's plan, the captain's Approve and build (option A): a press of a
+  // A plan, the person's Approve and build (option A): a press of a
   // card's button is one row with the card's name before Chose “…” in the
-  // filled bubble, with no reply line. INF-6623's plan, the captain's Approve
+  // filled bubble, with no reply line. A plan, the person's Approve
   // and build ("always open up the conversation first"): the name is the
   // round's one button, which opens the conversation, not the card.
   it("draws a press of a card's button as one row naming the card, its choice as Chose “…” and no reply line", () => {
@@ -174,12 +173,12 @@ describe("a round of the last turn above the input", () => {
     expect(html).toMatch(
       /data-last-turn-bubble="you" data-choice=""[^>]*>.*Chose “Approve and build”/,
     );
-    expect(html).not.toContain('data-last-turn-bubble="firstmate"');
+    expect(html).not.toContain('data-last-turn-bubble="gm"');
     expect(html).not.toContain("data-last-turn-mark");
   });
 
-  // INF-6623's plan: each round keeps one Tab stop, so a message that names a
-  // card (a line typed under the first mate's own card) keeps its reply line
+  // A plan: each round keeps one Tab stop, so a message that names a
+  // card (a line typed under the GM's own card) keeps its reply line
   // as the button and draws the card's name as plain text.
   it("draws the card's name as plain text in a message round, whose one button is its reply line", () => {
     const html = renderToStaticMarkup(
@@ -190,14 +189,14 @@ describe("a round of the last turn above the input", () => {
       />,
     );
     expect(html.match(/<button\b[^>]*>/g)).toEqual([
-      expect.stringMatching(/data-last-turn-bubble="firstmate"/),
+      expect.stringMatching(/data-last-turn-bubble="gm"/),
     ]);
     expect(html).toMatch(/<span[^>]*data-last-turn-card="card-backlog"/);
   });
 
-  // INF-6365's review, the captain's choice: while the first mate works
+  // A review, the person's choice: while the GM works
   // after a card round, the row starts with its working mark, with no words.
-  it("starts a card round's row with the working mark and no words while the first mate works", () => {
+  it("starts a card round's row with the working mark and no words while the GM works", () => {
     const round = (older: boolean) =>
       renderToStaticMarkup(
         <LastTurnRound
@@ -212,11 +211,11 @@ describe("a round of the last turn above the input", () => {
     expect(newest.match(/data-last-turn-mark=""/g)).toHaveLength(1);
     expect(newest).toMatch(/data-last-turn-mark="" data-working=""/);
     expect(newest).not.toContain(WORKING_WORDS);
-    expect(newest).not.toContain('data-last-turn-bubble="firstmate"');
+    expect(newest).not.toContain('data-last-turn-bubble="gm"');
     expect(round(true)).not.toContain("data-last-turn-mark");
   });
 
-  // INF-6763's approved plan, part 2, and the captain's words on it: "don't
+  // An approved plan, part 2, and the person's words on it: "don't
   // make the button literally "take back". use a "revert" icon or something
   // like that".
   it("puts a revert icon with no words of its own beside a message that may be taken back", () => {
@@ -243,7 +242,7 @@ describe("a round of the last turn above the input", () => {
     });
     expect(unread.html).toMatch(/data-taken-back=""/);
     expect(unread.html).toMatch(/data-last-turn-reverted="">Reverted</);
-    expect(unread.mate?.words).toBe("Reverted before your GM read it");
+    expect(unread.gm?.words).toBe("Reverted before your GM read it");
     // The review of the desktop take back: a message a turn was reading
     // has no line yet, and is never called unread for that.
     const reading = render({ you: "Delete the old logs", reply: null, takenBack: true });
@@ -253,7 +252,7 @@ describe("a round of the last turn above the input", () => {
       reply: { text: "Took it back: dropped its task." },
       takenBack: true,
     });
-    expect(undone.mate?.words).toBe("Took it back: dropped its task.");
+    expect(undone.gm?.words).toBe("Took it back: dropped its task.");
     expect(render({ you: "Delete the old logs", reply: null }).html).not.toContain("Reverted");
   });
 

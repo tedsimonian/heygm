@@ -141,7 +141,7 @@ internal fun escapeOrBackCloses(onClose: () -> Unit): Modifier {
 }
 
 /**
- * Words a person, the first mate or the crew wrote, and the names they gave things, take their direction from their own
+ * Words a person, the GM or the studio wrote, and the names they gave things, take their direction from their own
  * first letter, as all the iPhone's text does, rather than from the app's language: in Arabic an English sentence keeps
  * its full stop at its end, and a log reads left to right with its line numbers first. Words with no letter, such as a
  * merge request's `!612`, read left to right there too, which `TextDirection.Content` would leave to the app's language.
@@ -211,7 +211,7 @@ internal fun ViewerHead(title: String, onDone: () -> Unit, done: String = PhoneM
 }
 
 /**
- * A card's picture or diagram full screen (INF-3107 on the iPhone): fitted, with pinch from fitted to eight times
+ * A card's picture or diagram full screen (an earlier task on the iPhone): fitted, with pinch from fitted to eight times
  * fitted, a double-tap to its own size centred where tapped and back, a drag to pan a zoomed one, a refit when the phone
  * turns, and Done, Back, Escape or a swipe down while fitted to close. Several pictures page with Previous and Next.
  */
@@ -260,7 +260,7 @@ fun CardPictureViewer(
                     PhoneButton(PhoneMessages.`phoneMediaPreviousPicture`(), enabled = index > 0, tag = "picture-previous") { onPage(index - 1) }
                     Text(PhoneMessages.`phoneMediaPicturePosition`(`count` = pictures.size, `position` = NumberFormat.getIntegerInstance(PhoneFormats.locale).format(index + 1)),
                         style = PhoneFonts.callout, color = palette.text, modifier = Modifier.testTag("picture-position"))
-                    // The card's own name for the picture's column or section, such as After (INF-7148).
+                    // The card's own name for the picture's column or section, such as After.
                     picture["where"].text?.let { Text(it, style = PhoneFonts.caption.ownDirection(), color = palette.secondary) }
                     PhoneButton(PhoneMessages.`phoneMediaNextPicture`(), enabled = index < pictures.size - 1, tag = "picture-next") { onPage(index + 1) }
                 }

@@ -23,7 +23,7 @@ import {
 } from "./tapPublication";
 import {
   buildUpdateTarget,
-  FIRSTMATE_TAP,
+  GM_TAP,
   parseUpdateTargets,
   type UpdateTarget,
   type UpdateTargets,
@@ -123,7 +123,7 @@ describe("the channel casks", () => {
       expect(readCask(cask).quit).toBe(BUNDLE_ID);
       expect(cask).toContain('"~/Library/Application Support/heygm",');
       expect(cask).not.toContain("heygm-dev");
-      // INF-643 captain-approved replacement: the real Homebrew consumer test executes
+      // An earlier task person-approved replacement: the real Homebrew consumer test executes
       // both hooks and verifies that the ownership receipt leaves quarantine and app bytes intact.
     }
   });
@@ -442,7 +442,7 @@ describe("the tap files of one publication", () => {
     ).toEqual({});
   });
 
-  // INF-42: HeyGM's tap carries no stable cask from its first alpha
+  // HeyGM's tap carries no stable cask from its first alpha
   // (rename step 12) until its first stable (step 14), so until then no
   // caveat may tell a person to uninstall the alpha for a stable cask.
   it("names in every cask's caveats only a cask the tap carries, and the other channel once it does", () => {
@@ -591,7 +591,7 @@ describe("republishing the casks", () => {
     });
   });
 
-  // INF-42: an alpha cask published while the tap named no stable target,
+  // An alpha cask published while the tap named no stable target,
   // by a generator that always named the stable cask, loses that way back
   // at its next republication.
   it("drops the stable switch from an alpha cask while the tap names no stable target", () => {
@@ -704,8 +704,8 @@ describe("activating the alpha channel", () => {
     ).toBeNull();
   });
 
-  // HeyGM's own tap starts empty after Firstmate 3000's stables (the
-  // HeyGM rename, FI3-1780 steps 7 and 12): the record of past releases
+  // HeyGM's own tap starts empty after GM 3000's stables (the
+  // HeyGM rename): the record of past releases
   // names the protected stable every stable the tap will carry numbers above.
   it("lets HeyGM's first alpha publish when the archived stable is protected", () => {
     expect(alphaActivationProblem(undefined, { archivedStable: "0.4.1" })).toBeNull();
@@ -720,11 +720,11 @@ describe("activating the alpha channel", () => {
   });
 });
 
-// The old-cask switch (FI3-1780 step 10, FI3-1729): Firstmate 3000's casks,
+// The old-cask switch: GM 3000's casks,
 // under their own tokens on their own tap, install HeyGM for the people
-// who installed Firstmate 3000, and their marker says so, so HeyGM's
+// who installed GM 3000, and their marker says so, so HeyGM's
 // update notice keeps naming the command those people use.
-describe("Firstmate 3000's casks after the old-cask switch", () => {
+describe("GM 3000's casks after the old-cask switch", () => {
   const oldDownload = (tag: string, version: string) =>
     `https://github.com/kunchenguid/homebrew-tap/releases/download/${tag}/HeyGM-${version}-universal.zip`;
   const switched = renderCask(
@@ -732,26 +732,24 @@ describe("Firstmate 3000's casks after the old-cask switch", () => {
     {
       version: "0.4.2-alpha.3",
       sha256: SHA_A,
-      downloadUrl: oldDownload("firstmate-3000-alpha-v0.4.2-alpha.3", "0.4.2-alpha.3"),
+      downloadUrl: oldDownload("gm-3000-alpha-v0.4.2-alpha.3", "0.4.2-alpha.3"),
     },
     NOTICE,
-    FIRSTMATE_TAP,
+    GM_TAP,
   );
 
   it("installs HeyGM under the old token and says it came through the old cask", () => {
     expect(readCask(switched)).toMatchObject({
-      token: "firstmate-3000@alpha",
+      token: "gm-3000@alpha",
       version: "0.4.2-alpha.3",
-      conflicts: "firstmate-3000",
+      conflicts: "gm-3000",
       quit: BUNDLE_ID,
       markerPath: MARKER_HOME_PATH,
       marker: { schemaVersion: 1, channel: "alpha", cameThroughOldCask: true },
     });
     expect(switched).toContain('app "HeyGM.app"');
-    expect(caskPathFor("alpha", FIRSTMATE_TAP)).toBe("Casks/firstmate-3000@alpha.rb");
-    expect(readCask(switched).caveats).toContain(
-      "  brew install --cask kunchenguid/tap/firstmate-3000",
-    );
+    expect(caskPathFor("alpha", GM_TAP)).toBe("Casks/gm-3000@alpha.rb");
+    expect(readCask(switched).caveats).toContain("  brew install --cask kunchenguid/tap/gm-3000");
   });
 
   it("refuses a download from HeyGM's own tap under the old cask", () => {
@@ -764,52 +762,50 @@ describe("Firstmate 3000's casks after the old-cask switch", () => {
           downloadUrl: download("heygm-alpha-v0.4.2-alpha.3", "0.4.2-alpha.3"),
         },
         NOTICE,
-        FIRSTMATE_TAP,
+        GM_TAP,
       ),
     ).toThrow(TapPublicationRefusal);
   });
 
-  it("moves the old update file forward with releases an installed Firstmate 3000 accepts", () => {
+  it("moves the old update file forward with releases an installed GM 3000 accepts", () => {
     const current = {
       schemaVersion: 1,
       targets: {
         stable: buildUpdateTarget(
           {
             version: "0.4.1",
-            assetName: "Firstmate-3000-0.4.1-universal.zip",
+            assetName: "Gm-3000-0.4.1-universal.zip",
             sha256: SHA_B,
             sourceCommit: OTHER_COMMIT,
           },
-          FIRSTMATE_TAP,
+          GM_TAP,
         ),
       },
     };
     const result = tapFilesFor(current, publication("stable", "0.4.2"), NOTICE, {
-      tap: FIRSTMATE_TAP,
+      tap: GM_TAP,
     });
     expect(Object.keys(result.files).sort()).toEqual([
-      "Casks/firstmate-3000.rb",
-      "Casks/firstmate-3000@alpha.rb",
-      "firstmate-3000-updates.json",
+      "Casks/gm-3000.rb",
+      "Casks/gm-3000@alpha.rb",
+      "gm-3000-updates.json",
     ]);
     const written = parseUpdateTargets(
-      JSON.parse(result.files["firstmate-3000-updates.json"] ?? ""),
-      FIRSTMATE_TAP,
+      JSON.parse(result.files["gm-3000-updates.json"] ?? ""),
+      GM_TAP,
     );
     expect(written?.targets.stable).toEqual({
       version: "0.4.2",
-      releaseUrl: "https://github.com/kunchenguid/homebrew-tap/releases/tag/firstmate-3000-v0.4.2",
-      downloadUrl: oldDownload("firstmate-3000-v0.4.2", "0.4.2"),
+      releaseUrl: "https://github.com/kunchenguid/homebrew-tap/releases/tag/gm-3000-v0.4.2",
+      downloadUrl: oldDownload("gm-3000-v0.4.2", "0.4.2"),
       sha256: SHA_A,
       sourceCommit: COMMIT,
     });
     // HeyGM's own reader refuses that file: it names the old tap's releases.
-    expect(
-      parseUpdateTargets(JSON.parse(result.files["firstmate-3000-updates.json"] ?? "")),
-    ).toBeNull();
+    expect(parseUpdateTargets(JSON.parse(result.files["gm-3000-updates.json"] ?? ""))).toBeNull();
   });
 
-  // INF-9050 part arm64-publish: heygm-builds.json carries linux -> arm64
+  // An earlier task part arm64-publish: heygm-builds.json carries linux -> arm64
   // beside linux -> x64 and enforces channel-neutral byte agreement on both chips.
   it("writes linux x64 and arm64 builds into heygm-builds.json and enforces arm64 channel agreement", () => {
     const version = "0.8.15";

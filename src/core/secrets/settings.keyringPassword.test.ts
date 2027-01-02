@@ -13,7 +13,7 @@ const INPUT = {
   expectedRevision: null,
   environment: "staging",
 } satisfies SecretEntryInput;
-/** The first mate's computer as its paired windows name it. */
+/** The GM's computer as its paired windows name it. */
 const HOME_NAME = "Lab server";
 const PASSWORD = "invented-keyring-password";
 const AIR = "paired-macbook-air";
@@ -56,7 +56,7 @@ function fixture(options: { screen?: boolean } = {}) {
 const unlockWith = (value: string, create = false) =>
   ({ kind: "unlock", password: { value, create } }) as const;
 
-// Intent: the approved plan for a first mate's computer with no screen (part 4,
+// Intent: the approved plan for a GM's computer with no screen (part 4,
 // keyring-from-window): a home whose store is GNOME Keyring unlocks, or makes
 // its login keyring, from Settings -> Secrets in a window on another computer,
 // the password sent once inside the request; a wrong password says so; any
@@ -191,7 +191,7 @@ it("offers the same restart step to each window only while the startup lock last
         const pending = offered && next !== "open";
         expect(own.restartLock, reading).toEqual(pending ? start.restartLock : undefined);
         expect(paired.restartLock, reading).toEqual(own.restartLock);
-        expect(home.firstMateAsks().restartLocked(), reading).toBe(pending);
+        expect(home.gmAsks().restartLocked(), reading).toBe(pending);
       }
     }
     expect(f.prompt).not.toHaveBeenCalled();

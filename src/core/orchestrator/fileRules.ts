@@ -9,7 +9,7 @@ import { normalized } from "./scheduleTimes";
  * "In Settings and on the phone"): its name, times, prompt and project are the
  * file's and the repository's, so a save that changes one is refused,
  * naming the file. Turning it on or off, its standing answers and its notes
- * stay the captain's. A save that sends the fields unchanged, as Settings
+ * stay the person's. A save that sends the fields unchanged, as Settings
  * does with Turn on, passes.
  */
 export function fileRuleRefusal(

@@ -9,7 +9,7 @@ import { isCardOverlayPage } from "../overlay/overlayPage";
  * Settings -> Projects adds one (docs/first-launch.md, "The stage greeting";
  * docs/fleet.md, "A folder that is not there"): the stage greeting's folder
  * starter, a saved welcome card's folder starter, and a card's Choose folder
- * button share it. Only a window on the first mate's own computer runs it,
+ * button share it. Only a window on the GM's own computer runs it,
  * since the picker shows this computer's folders; a view keeps its typed way.
  */
 export type FolderPick =
@@ -61,7 +61,7 @@ export function sayFolderAdded(cardId: string, words: string | null): void {
 
 /**
  * A folder dropped on the main message box (docs/composer.md, "Files"): its
- * setup card goes up with Add project, where the captain adds it; a folder
+ * setup card goes up with Add project, where the person adds it; a folder
  * already on the list, or one the app refuses, answers the notice the box shows.
  */
 export async function offerDroppedFolder(path: string): Promise<ComposerNotice | null> {

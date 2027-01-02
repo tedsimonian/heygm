@@ -1,34 +1,34 @@
 /**
- * Who owns a wait (INF-15889's approved plan, part owner-first;
- * docs/report-sort.md, "Who owns a wait"). The captain's words: "in general,
- * the first mate needs to try to resolve such gaps by itself here, not
- * letting a meaningless decision reach the user". A wait the first mate owns
- * wakes it again while it stands and never reaches the captain; a waiter
+ * Who owns a wait (an approved plan, part owner-first;
+ * docs/report-sort.md, "Who owns a wait"). The person's words: "in general,
+ * the GM needs to try to resolve such gaps by itself here, not
+ * letting a meaningless decision reach the user". A wait the GM owns
+ * wakes it again while it stands and never reaches the person; a waiter
  * behind a chain is read through to the chain's end.
  *
- * Each case drives a real CrewSupervisor through the crew harness on seeded
- * tasks and reads what the first mate was served, the cards and the record.
+ * Each case drives a real StudioSupervisor through the studio harness on seeded
+ * tasks and reads what the GM was served, the cards and the record.
  */
 
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import {
   idleLadderHarness,
   minutes,
   settle,
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
+import { fakeHelper, fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import { seedTask } from "../tasks/seedTask";
 import { IDLE_IGNORED_MS, JOB_BOUND_MS, STALL_WAKE_MS } from "./idleLadder";
 import { nextMoveCardId } from "./nextMove";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("a wait the first mate owns wakes it again and never asks the captain (INF-15889)", () => {
+describe("a wait the GM owns wakes it again and never asks the person", () => {
   const { clock, clockedSetup } = idleLadderHarness();
 
   function harness() {
-    const h = wakesThroughInbox(clockedSetup(fakeCrewmate()));
+    const h = wakesThroughInbox(clockedSetup(fakeHelper()));
     const start = clock.now;
     const at = async (ms: number) => {
       clock.now = start + ms;
@@ -40,9 +40,9 @@ describe("a wait the first mate owns wakes it again and never asks the captain (
     return { ...h, start, at, cardsAbout };
   }
 
-  // INF-14128 and INF-13321: side-effect tasks whose waits closed with
+  // Side-effect tasks whose waits closed with
   // nothing merged got one wake and then nothing for days.
-  it("wakes the first mate about a side-effect task waiting for its go each repeat time, with no card", async () => {
+  it("wakes the GM about a side-effect task waiting for its go each repeat time, with no card", async () => {
     const h = harness();
     seedTask(h.tasks, {
       id: "plan",
@@ -75,8 +75,8 @@ describe("a wait the first mate owns wakes it again and never asks the captain (
   });
 
   // Review finding at the first version: the go's repeats ignored the owner,
-  // so they went on while the captain held the question.
-  it("stops waking the first mate about a task's go once its card asks the captain", async () => {
+  // so they went on while the person held the question.
+  it("stops waking the GM about a task's go once its card asks the person", async () => {
     const h = harness();
     seedTask(h.tasks, {
       id: "plan",
@@ -97,7 +97,7 @@ describe("a wait the first mate owns wakes it again and never asks the captain (
     const told = () => h.inbox.wokenTimes("tell-item", "nothing-merged:plan").length;
     await h.at(0);
     expect(told()).toBe(1);
-    h.supervisor.cards.addFirstmateCard({
+    h.supervisor.cards.addGmCard({
       taskId: "tell-item",
       title: "Tell the issue the plan ended with nothing merged?",
       body: "<p>The plan was answered without a fix.</p>",
@@ -106,12 +106,12 @@ describe("a wait the first mate owns wakes it again and never asks the captain (
         { id: "drop", label: "Drop it" },
       ],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     for (const later of [30, 60, 120, 240, 600]) await h.at(minutes(later));
     expect(told()).toBe(1);
   });
 
-  it("wakes the first mate about a crew stop it owns each repeat time, with no card", async () => {
+  it("wakes the GM about a studio stop it owns each repeat time, with no card", async () => {
     const h = harness();
     seedTask(h.tasks, {
       id: "review",
@@ -119,11 +119,11 @@ describe("a wait the first mate owns wakes it again and never asks the captain (
       status: "idle",
       createdAt: h.start,
     });
-    const stopped = h.supervisor.hostOps.crewStop("review", {
-      by: "crewmate",
+    const stopped = h.supervisor.hostOps.studioStop("review", {
+      by: "helper",
       why: "the reply on #519 is the GM's to send",
       until: "the GM sends the reply on #519",
-      owner: "firstmate",
+      owner: "gm",
     });
     expect(stopped.ok).toBe(true);
     await settle();
@@ -141,7 +141,7 @@ describe("a wait the first mate owns wakes it again and never asks the captain (
   });
 });
 
-describe("a waiter behind a chain is read through to the chain's end (INF-15889)", () => {
+describe("a waiter behind a chain is read through to the chain's end", () => {
   const { clock, clockedSetup } = idleLadderHarness();
 
   /**
@@ -149,7 +149,7 @@ describe("a waiter behind a chain is read through to the chain's end (INF-15889)
    * the part at the chain's end, which waits on nothing.
    */
   async function chain() {
-    const h = wakesThroughInbox(clockedSetup(fakeCrewmate()));
+    const h = wakesThroughInbox(clockedSetup(fakeHelper()));
     const start = clock.now;
     seedTask(h.tasks, {
       id: "callers",
@@ -168,10 +168,10 @@ describe("a waiter behind a chain is read through to the chain's end (INF-15889)
         startPolicy: "on-request",
         createdAt: start,
       });
-    h.tasks.graph.link("schema", "owner", "blocks", "firstmate");
-    h.tasks.graph.link("owner", "callers", "blocks", "firstmate");
+    h.tasks.graph.link("schema", "owner", "blocks", "gm");
+    h.tasks.graph.link("owner", "callers", "blocks", "gm");
     h.supervisor.hostOps.moveToBacklog("callers", {
-      actor: "firstmate",
+      actor: "gm",
       via: "tool",
       decision: null,
     });
@@ -187,7 +187,7 @@ describe("a waiter behind a chain is read through to the chain's end (INF-15889)
     return { ...h, at, key, told };
   }
 
-  it("wakes the first mate about the chain's end alone", async () => {
+  it("wakes the GM about the chain's end alone", async () => {
     const h = await chain();
     for (let repeat = 0; repeat <= 2; repeat += 1)
       await h.at(STALL_WAKE_MS + repeat * IDLE_IGNORED_MS);
@@ -198,7 +198,7 @@ describe("a waiter behind a chain is read through to the chain's end (INF-15889)
     expect(h.cards().map((card) => card.id)).toEqual([nextMoveCardId("schema")]);
   });
 
-  it("names the chain's end in the refusal of the first mate's start of a waiter", async () => {
+  it("names the chain's end in the refusal of the GM's start of a waiter", async () => {
     const h = await chain();
     const refused = await h.supervisor.starts.startQueuedNow("callers");
     expect(refused).toContain(`it waits on ${h.key("owner")} "Add the secrets owner".`);
@@ -215,11 +215,11 @@ describe("a waiter behind a chain is read through to the chain's end (INF-15889)
 
 // Review finding at the second version: the check-back rule reached the
 // backlog, where on main a timed gate keeps parked work quiet.
-describe("a check-back past a job's bound leaves no owner only on started work outside the backlog (INF-15889)", () => {
+describe("a check-back past a job's bound leaves no owner only on started work outside the backlog", () => {
   const { clock, clockedSetup } = idleLadderHarness();
 
-  it("keeps parked work with its crewmate's check-back quiet past the bound", async () => {
-    const h = wakesThroughInbox(clockedSetup(fakeCrewmate()));
+  it("keeps parked work with its helper's check-back quiet past the bound", async () => {
+    const h = wakesThroughInbox(clockedSetup(fakeHelper()));
     const start = clock.now;
     seedTask(h.tasks, { id: "parked", title: "Tidy the export", status: "idle", createdAt: start });
     h.tasks.turns.recordReport("parked", {
@@ -227,7 +227,7 @@ describe("a check-back past a job's bound leaves no owner only on started work o
       declared: { checkBack: { minutes: 24 * 60, waitingFor: "the nightly run" } },
     });
     h.supervisor.hostOps.moveToBacklog("parked", {
-      actor: "firstmate",
+      actor: "gm",
       via: "tool",
       decision: null,
     });

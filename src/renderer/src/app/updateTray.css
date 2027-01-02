@@ -1,5 +1,5 @@
 /* HeyGM's own update: the word in the top bar and the tray it opens (./UpdateTray.tsx). */
-.fm-update-chip {
+.gm-update-chip {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -17,11 +17,11 @@
   -webkit-app-region: no-drag;
 }
 
-.fm-update-chip:hover {
+.gm-update-chip:hover {
   background: var(--bg-3);
 }
 
-.fm-update-sheet {
+.gm-update-sheet {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -33,7 +33,7 @@
   -webkit-app-region: no-drag;
 }
 
-.fm-update-tray {
+.gm-update-tray {
   box-sizing: border-box;
   width: min(560px, 100%);
   max-height: 100%;
@@ -45,7 +45,7 @@
   box-shadow: var(--shadow-2);
 }
 
-.fm-update-body {
+.gm-update-body {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -53,7 +53,7 @@
   color: var(--fg-2);
 }
 
-.fm-update-body h2 {
+.gm-update-body h2 {
   margin: var(--space-2) 0 0;
   font-family: var(--font-title);
   font-size: var(--text-xl);
@@ -63,11 +63,11 @@
   color: var(--fg-1);
 }
 
-.fm-update-body p {
+.gm-update-body p {
   margin: 0;
 }
 
-.fm-update-acts {
+.gm-update-acts {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -75,7 +75,7 @@
   margin-top: var(--space-1);
 }
 
-.fm-update-details summary {
+.gm-update-details summary {
   width: fit-content;
   padding: var(--space-1) 0;
   font-size: var(--text-sm);
@@ -84,11 +84,11 @@
   cursor: pointer;
 }
 
-.fm-update-details summary:hover {
+.gm-update-details summary:hover {
   color: var(--fg-1);
 }
 
-.fm-update-details > div {
+.gm-update-details > div {
   font-size: var(--text-sm);
   display: flex;
   flex-direction: column;

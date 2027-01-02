@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 
-// INF-1614: the captain approved load time for ordinary boxed classifier
+// The person approved load time for ordinary boxed classifier
 // runs, native wall time for graded runs, and no changed production deadline.
 const reading = vi.hoisted(() => ({ milliseconds: 0, grades: false, stop: vi.fn() }));
 vi.mock("./helpers/budgets.ts", async (importOriginal) => ({

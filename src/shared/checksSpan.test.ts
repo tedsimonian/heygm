@@ -16,7 +16,7 @@ import { setCurrentLanguage } from "./i18n/current.ts";
 import { formatTime } from "./i18n/format.ts";
 import { englishOf, saidPart, wordSaid } from "./i18n/said.ts";
 
-// The captain's ask (INF-587): the checks cell says how long the checks have
+// The person's ask: the checks cell says how long the checks have
 // been running, or took, rather than when the app last read them. The times
 // are main's own checks on a0cf68a2, as GitHub gave them.
 const started = Date.parse("2026-10-20T03:30:47Z");
@@ -74,7 +74,7 @@ describe("the checks cell's time", () => {
     expect(checksSpanOf({})).toBeNull();
   });
 
-  // INF-1555 F21: a refused list is unknown, not a check continuing from the last reported start.
+  // An earlier task F21: a refused list is unknown, not a check continuing from the last reported start.
   it("does not attach a growing duration to an unreadable reading", () => {
     expect(
       checksSpanOf({
@@ -113,8 +113,8 @@ describe("the checks cell's time", () => {
   });
 });
 
-// INF-17000: a merge card's strip words these times in the reader's
-// language; their English is what the crew and an English window read.
+// A merge card's strip words these times in the reader's
+// language; their English is what the studio and an English window read.
 describe("the checks cell's time as facts", () => {
   afterEach(() => setCurrentLanguage("en"));
   const clock = (at: number) => formatTime(at, { hour: "numeric", minute: "2-digit" });

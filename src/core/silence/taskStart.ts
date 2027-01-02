@@ -3,8 +3,8 @@ import { access, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { powerShellWord } from "../devices/joinCommand";
-import { startOutsideTask } from "../helper/windowsCopy";
 import { windowsPowerShell } from "../storage/ownerOnly";
+import { startOutsideTask } from "../workMode/windowsCopy";
 
 /** How a server is started again once the guard ended it. */
 export type StartAgain = {

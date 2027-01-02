@@ -8,7 +8,7 @@ import { indexedBy } from "./indexReadiness";
  * written: `TaskService` writes the judgments. Every read answers the next
  * task's pairs only, newest task first, so a long record is never loaded.
  *
- * A pair is judged when its row was set by a person or the first mate, or
+ * A pair is judged when its row was set by a person or the GM, or
  * set by the decision model at the tag's current description revision. A
  * decision-model row with no revision is one whose task's words changed or
  * whose task moved on its own into the project, which automatic tagging

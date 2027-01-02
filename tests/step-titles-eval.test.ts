@@ -4,8 +4,8 @@ import { approvalHost } from "../scripts/evals/host";
 import { scoreStepTitleTrace, stepTitleCases } from "../scripts/evals/stepTitles";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// Intent: INF-10099, the captain's ruling on the plan pieces case - its start is the one the
-// host's queue made. The first mate is served "Acceptance queues approved plan pieces
+// Intent: The person's ruling on the plan pieces case - its start is the one the
+// host's queue made. The GM is served "Acceptance queues approved plan pieces
 // (when-ready); the host starts each as its prerequisites clear", so a build queued when-ready
 // with nothing in its way is started as surely as one started by call. Each run below replays
 // the effect calls of one recorded live run of the case through the case's production host.
@@ -66,7 +66,7 @@ async function replay(
   const host = await approvalHost(
     structuredClone(planPieces),
     scratchDir("step-titles-pieces-"),
-    { provider: "fm-mock", id: "mock-1" },
+    { provider: "gm-mock", id: "mock-1" },
     [],
   );
   const calls: EvalCall[] = [];
@@ -91,7 +91,7 @@ async function replay(
   }
 }
 
-it("counts the build the queue started when the first mate queued it when-ready with nothing in its way", async () => {
+it("counts the build the queue started when the GM queued it when-ready with nothing in its way", async () => {
   const run = await replay(async (call, starts) => {
     await call(...startPlan);
     await call("update_task", { ...buildEdit, start_policy: "when-ready", blocked_by: [] });

@@ -3,7 +3,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { DEFAULT_COST_LIMIT } from "@shared/costLimit";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import { PolicyLocked } from "@shared/managedPolicy";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -25,9 +25,9 @@ import {
 } from "./usageConnection";
 
 /**
- * INF-6587's approved plan, piece 3: the reporting connection a person adds
+ * An approved plan, piece 3: the reporting connection a person adds
  * in Settings → Intelligence, its headers kept in Secrets, sending the
- * crew's usage once saved. The collector is a real local HTTP server and
+ * studio's usage once saved. The collector is a real local HTTP server and
  * Secrets the real controller over disposable custody.
  */
 
@@ -100,7 +100,7 @@ function setup(
   return { secrets, file, connection, usage };
 }
 
-/** A Codex crewmate call as Pi reports it. */
+/** A Codex helper call as Pi reports it. */
 const CODEX_CALL = {
   taskId: "task-1",
   accountId: "acct-codex",
@@ -115,7 +115,7 @@ const CODEX_CALL = {
   },
 };
 
-/** A Claude crewmate result as the normalizer reports it. */
+/** A Claude helper result as the normalizer reports it. */
 const CLAUDE_CALL = {
   taskId: "task-1",
   accountId: "acct-claude",
@@ -300,7 +300,7 @@ describe("usageConnection", () => {
     expect(received).toEqual([]);
   });
 
-  // INF-6587's approved plan, piece 3: "If the content choice is offered: off by default."
+  // An approved plan, piece 3: "If the content choice is offered: off by default."
   it("keeps prompts and replies off unless the person turns them on, and drops what waits when they turn them off", async () => {
     const { url, received } = await collector();
     const { file, connection, usage } = setup();
@@ -333,7 +333,7 @@ describe("usageConnection", () => {
     expect(received).toEqual([]);
   });
 
-  // INF-6587's approved plan, piece 3: "the person's content switch reaches only the person's connection."
+  // An approved plan, piece 3: "the person's content switch reaches only the person's connection."
   it("sends prompts and replies to the person's connection and never to the company's setup beside it", async () => {
     const company = await collector();
     const mine = await collector();
@@ -384,7 +384,7 @@ describe("usageConnection", () => {
       startPolicy: "on-request",
       shape: { kind: "fix" },
     });
-    let hear: (event: FmEvent) => void = () => {};
+    let hear: (event: GmEvent) => void = () => {};
     const words = new SessionWords(() => [session]);
     const usage = homeUsage(db, {
       appLimit: () => DEFAULT_COST_LIMIT,
@@ -399,10 +399,10 @@ describe("usageConnection", () => {
       ],
       turnWords: (taskId, since, until) => words.between(taskId, since, until),
     });
-    const changed = (activity: "running" | "idle", seq: number): FmEvent => ({
+    const changed = (activity: "running" | "idle", seq: number): GmEvent => ({
       type: "task_changed",
       taskId: "task-1",
-      key: "INF-1",
+      key: "HGM-1",
       kind: "work",
       status: "active",
       from: "active",

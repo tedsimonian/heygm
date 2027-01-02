@@ -331,7 +331,7 @@ it.each(["openai-completions", "openai-responses"] as const)(
         provider: account.providerId,
         id: "operator-model",
         name: "operator-model",
-        // No profile: nothing is sent, so the model reasons at its own default (INF-7872).
+        // No profile: nothing is sent, so the model reasons at its own default.
         reasoningCapabilities: { levels: [], fixed: "default" },
       },
     ]);
@@ -453,7 +453,7 @@ it.each(["openai-completions", "openai-responses"] as const)(
     const runtime = await world.vault.runtimeFor(account.id);
     const model = runtime.getModel(account.providerId, "operator-model");
     if (!model) throw new Error("Checked model is missing");
-    // A crewmate session that has read files back as tool results.
+    // A helper session that has read files back as tool results.
     const file = "export const line = 'a line of synthetic source code';\n".repeat(1000);
     const session = (files: number): Message[] => [
       { role: "user", content: "Read the project's files.", timestamp: Date.now() },
@@ -500,7 +500,7 @@ it.each(["openai-completions", "openai-responses"] as const)(
     const sent = JSON.stringify(api.requests.at(-1)?.body);
     expect(sent.split("a line of synthetic source code").length - 1).toBe(50 * 1000);
     expect(Buffer.byteLength(sent)).toBeGreaterThan(2 * 1024 * 1024);
-    // INF-202: a session the old check refused, about 3.3 MB, is sent.
+    // A session the old check refused, about 3.3 MB, is sent.
     const count = api.requests.length;
     const over = await runtime.completeSimple(model, { messages: session(60) });
     expect(over.stopReason).toBe("stop");
@@ -630,7 +630,7 @@ it.each(["openai-completions", "openai-responses"] as const)(
     session.subscribe((event) => events.push(event));
     const db = openInMemoryDatabase();
     try {
-      // INF-1996: a real compaction drops this early picture, not silent per-request trimming.
+      // A real compaction drops this early picture, not silent per-request trimming.
       await session.prompt("Inspect the earlier crop.", [
         { data: customPicture(32, 24), mimeType: "image/png" },
       ]);
@@ -872,7 +872,7 @@ it.each(["openai-completions", "openai-responses"] as const)(
         })),
       );
 
-      // INF-202: a prompt the old check refused is sent, and the model answers it.
+      // A prompt the old check refused is sent, and the model answers it.
       const failures = events.length;
       const before = api.requests.length;
       await session.prompt(`Oversized:\n${file.repeat(8)}`);
@@ -1176,7 +1176,7 @@ it.each(["openai-completions", "openai-responses"] as const)(
   },
 );
 
-// The captain's ask: long crewmate sessions pay again to re-read their conversation. A
+// The person's ask: long helper sessions pay again to re-read their conversation. A
 // custom connection's requests ask for its own cache retention, which a pause is measured against.
 it("keeps the cache retention each saved model's requests send until the connection is removed", async () => {
   const api = await fixture();
@@ -1194,7 +1194,7 @@ it("keeps the cache retention each saved model's requests send until the connect
   expect(customCacheRetention(account.providerId, "operator-model")).toBeUndefined();
 });
 
-// INF-6581's plan, piece 1: a stated name and price win over the catalog, a
+// A plan, piece 1: a stated name and price win over the catalog, a
 // free model is priced at nothing, and editing them never checks again.
 it("uses a model's stated name and prices, and keeps its saved check when only those change", async () => {
   const api = await fixture();
@@ -1253,7 +1253,7 @@ it("uses a model's stated name and prices, and keeps its saved check when only t
     costSource: "listed-prices",
   });
 
-  // INF-8364's plan, part 1: Save checks only the models whose saved check no
+  // A plan, part 1: Save checks only the models whose saved check no
   // longer counts. A changed size costs that line alone its check, an added
   // model is the only one unchecked, a removed one costs nothing, a new key
   // costs every model's, and a Save that changes nothing checks every model
@@ -1315,7 +1315,7 @@ it("uses a model's stated name and prices, and keeps its saved check when only t
   await world.vault.customSave(retried.draftId ?? "", false);
   expect(api.requests).toHaveLength(sentBeforeRetry);
 
-  // The captain's answer to INF-8406's review: once an unchanged Save's draft
+  // The person's answer to a review: once an unchanged Save's draft
   // has run a check, a Save from it builds on that draft, so a model whose
   // check just failed, or never ran, is checked again rather than saved on
   // its old check.
@@ -1369,7 +1369,7 @@ it("uses a model's stated name and prices, and keeps its saved check when only t
   ]);
 });
 
-// INF-6581's plan: a catalog match with nothing stated prices as before. Pi's
+// A plan: a catalog match with nothing stated prices as before. Pi's
 // bundled Qwen token-plan entry lists every rate at zero while the model is
 // paid elsewhere, so only a person's own Free may record a turn as costing nothing.
 it("leaves a turn unpriced when the model's catalog match lists every rate at zero", async () => {

@@ -7,7 +7,7 @@ type PricedModel = { name?: string; cost: { tiers?: readonly { inputTokensAbove:
 /**
  * The models on the person's accounts whose input price rises past a step,
  * each by its first one, for Settings to name the models a chosen summary
- * point lets run past it (INF-6693). Copilot's plan counts premium requests,
+ * point lets run past it. Copilot's plan counts premium requests,
  * not tokens (docs/quota.md), so its listed prices are no cost; two
  * accounts serving one model name it once.
  */

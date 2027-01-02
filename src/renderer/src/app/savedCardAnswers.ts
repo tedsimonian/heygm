@@ -3,7 +3,7 @@ import { type FrameAnswers, frameAnswersSchema } from "@shared/plugins/bridge";
 /**
  * Each open card's unsent picks, saved in this window's own storage on this
  * computer, so a restart or a reopened window gives them back until the card
- * closes (INF-2710; the captain chose "Keep picks across restarts",
+ * closes (the person chose "Keep picks across restarts",
  * reversing Q4 A). The shell's `cardAnswers` stays the one live reading:
  * this file only mirrors it, so the stack's own retirement of a card that
  * left takes its saved picks with it. Storage that is missing, full or

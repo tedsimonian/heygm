@@ -5,7 +5,7 @@ import { Button, Switch } from "../design";
 import { awakeWords } from "./ownComputerNames";
 
 /**
- * What a computer that runs work does while its crew works, under What it
+ * What a computer that runs work does while its studio works, under What it
  * can do on its row (docs/devices.md, "While it works"): its awake line and
  * its System resource scheduler switch. Turning the switch on asks nothing;
  * turning it off asks in place only when the home refuses because runs wait
@@ -18,7 +18,7 @@ export function WhileItWorks({
   scheduler,
   onChanged,
 }: {
-  /** The computer's device id, or null for the first mate's own computer. */
+  /** The computer's device id, or null for the GM's own computer. */
   computerId: string | null;
   /** The computer's own name, never "This computer": each language's sentences take a name in place. */
   label: string;
@@ -67,17 +67,17 @@ export function WhileItWorks({
   };
 
   return (
-    <fieldset className="fm-device-abilities" data-device-while={computerId ?? "this"}>
-      <legend className="fm-device-abilities-label">{m.settingsDevicesWhileItWorks()}</legend>
+    <fieldset className="gm-device-abilities" data-device-while={computerId ?? "this"}>
+      <legend className="gm-device-abilities-label">{m.settingsDevicesWhileItWorks()}</legend>
       {awake && (
-        <span className="fm-device-ability-line" data-device-awake="" title={awake.direction}>
+        <span className="gm-device-ability-line" data-device-awake="" title={awake.direction}>
           {awakeWords(awake)}
         </span>
       )}
       {on !== undefined && (
         // biome-ignore lint/a11y/noStaticElementInteractions: Escape bubbles from the question's buttons.
         <div
-          className="fm-device-ability"
+          className="gm-device-ability"
           data-device-scheduler={on ? "on" : "off"}
           ref={row}
           onKeyDown={(event) => {
@@ -86,10 +86,10 @@ export function WhileItWorks({
             close();
           }}
         >
-          <span className="fm-device-ability-text">
-            <span className="fm-device-ability-title">{m.settingsDevicesScheduler()}</span>
+          <span className="gm-device-ability-text">
+            <span className="gm-device-ability-title">{m.settingsDevicesScheduler()}</span>
             {waiting === null && (
-              <span className="fm-device-ability-line">
+              <span className="gm-device-ability-line">
                 {m.settingsDevicesSchedulerLine({ device: label })}
               </span>
             )}
@@ -102,15 +102,15 @@ export function WhileItWorks({
             onChange={(next) => turn(next, false)}
           />
           {waiting !== null && (
-            <div className="fm-device-ability-question" data-scheduler-question="">
-              <span className="fm-devices-question">
+            <div className="gm-device-ability-question" data-scheduler-question="">
+              <span className="gm-devices-question">
                 {m.settingsDevicesSchedulerOffAsk({ device: label })}
               </span>
-              <span className="fm-devices-question">
+              <span className="gm-devices-question">
                 {m.settingsDevicesSchedulerOffWaiting({ count: waiting })}
               </span>
-              <span className="fm-devices-question">{m.settingsDevicesSchedulerOffGoing()}</span>
-              <span className="fm-device-ability-acts">
+              <span className="gm-devices-question">{m.settingsDevicesSchedulerOffGoing()}</span>
+              <span className="gm-device-ability-acts">
                 <Button variant="ghost" size="sm" autoFocus onClick={close}>
                   {m.settingsDevicesAbilityKeepOn()}
                 </Button>
@@ -131,7 +131,7 @@ export function WhileItWorks({
         </div>
       )}
       {problem && (
-        <span className="fm-device-ability-problem" role="alert">
+        <span className="gm-device-ability-problem" role="alert">
           {problem}
         </span>
       )}

@@ -1,7 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { JobManager } from "../../src/core/jobs/jobManager";
-import { FIRSTMATE_CONTRACT_ENTRY } from "../../src/core/pi/session";
+import { GM_CONTRACT_ENTRY } from "../../src/core/pi/session";
 import { createPiSessionFactory } from "../../src/core/pi/sessionFactory";
 import type { ModelRuntime } from "../../src/core/pi/types";
 import { BoundsWatcher } from "../../src/core/session/bounds";
@@ -21,7 +21,7 @@ import { type ContractWorld, servedByStub, stubReply } from "./sessionContract";
  * held on another computer runs it there (`placedContractWorld.ts`).
  */
 
-const PROVIDER = "fm-contract";
+const PROVIDER = "gm-contract";
 const MODEL = "stub-1";
 
 function filesUnder(dir: string): string[] {
@@ -38,11 +38,11 @@ function contractEntries(dir: string): Record<string, unknown>[] {
     .filter((name) => name.endsWith(".jsonl"))
     .flatMap((name) => readFileSync(join(dir, name), "utf8").trim().split("\n"))
     .map((line) => JSON.parse(line) as { type?: string; customType?: string; data?: unknown })
-    .filter((entry) => entry.type === "custom" && entry.customType === FIRSTMATE_CONTRACT_ENTRY)
+    .filter((entry) => entry.type === "custom" && entry.customType === GM_CONTRACT_ENTRY)
     .map((entry) => entry.data as Record<string, unknown>);
 }
 
-export const PI_CONTRACT_MODEL = { provider: "fm-contract", id: "stub-1" } as const;
+export const PI_CONTRACT_MODEL = { provider: "gm-contract", id: "stub-1" } as const;
 
 /** The stub's one provider, as a Pi models file names it, for a runtime the caller builds. */
 export function piContractModels(api: StubApi): string {
@@ -77,7 +77,7 @@ export async function piContractWorld(api: StubApi, runtime: ModelRuntime): Prom
   const jobs = new JobManager({ onExit: () => {}, belowUi: false });
   return {
     factory: new BoundsWatcher(clock).factory(
-      // The shell production gives a crewmate: Pi's own bash, as a custom tool.
+      // The shell production gives a helper: Pi's own bash, as a custom tool.
       createPiSessionFactory({
         agentDir: join(root, "pi-agent"),
         runBash: (input) => jobs.run(input),
@@ -89,9 +89,9 @@ export async function piContractWorld(api: StubApi, runtime: ModelRuntime): Prom
     model: { provider: PROVIDER, id: MODEL },
     homeDir,
     paths: {
-      firstmateHomeDir: homeDir,
-      firstmateSessionsDir: sessionsDir,
-      firstmateClaudeDir: join(root, "claude"),
+      gmHomeDir: homeDir,
+      gmSessionsDir: sessionsDir,
+      gmClaudeDir: join(root, "claude"),
     },
     answer: (reply) => api.answer(stubReply(reply)),
     reached: async () => {

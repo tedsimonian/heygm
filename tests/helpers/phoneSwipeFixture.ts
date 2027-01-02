@@ -4,11 +4,11 @@ import { seedTask } from "@core/tasks/seedTask";
 import { textOf } from "@shared/cardHeadings";
 import { CRITIQUE_LINE } from "@shared/quietRevision";
 import { parseDocument } from "htmlparser2";
-import { clearPhoneCards } from "./phoneCrewCards";
+import { clearPhoneCards } from "./phoneStudioCards";
 
 const seededCardIds = new WeakMap<Core, Map<string, string>>();
 
-/** INF-9611: seeds six real cards for the `cards-swipe` phone journey part. */
+/** Seeds six real cards for the `cards-swipe` phone journey part. */
 export async function seedSwipeDecideFixture(core: Core): Promise<Record<string, string>> {
   await clearPhoneCards(core);
   const directTitle = "Confirm the harbour notice";
@@ -22,10 +22,10 @@ export async function seedSwipeDecideFixture(core: Core): Promise<Record<string,
   const ids = new Map<string, string>();
   ids.set(
     "swipe-direct",
-    cards.addFirstmateCard({
+    cards.addGmCard({
       id: "swipe-direct",
       title: directTitle,
-      body: "<p>The morning notice is ready to post for the harbour crew.</p>",
+      body: "<p>The morning notice is ready to post for the harbour studio.</p>",
       actions: [
         { id: "not-now", label: "Not now", declines: true },
         { id: "send-notice", label: "Send notice", default: true },
@@ -34,7 +34,7 @@ export async function seedSwipeDecideFixture(core: Core): Promise<Record<string,
   );
   ids.set(
     "swipe-menu",
-    cards.addFirstmateCard({
+    cards.addGmCard({
       id: "swipe-menu",
       title: menuTitle,
       body: "<p>The morning schedule drops the weather line and folds finished tasks.</p>",
@@ -47,7 +47,7 @@ export async function seedSwipeDecideFixture(core: Core): Promise<Record<string,
   );
   ids.set(
     "swipe-red",
-    cards.addFirstmateCard({
+    cards.addGmCard({
       id: "swipe-red",
       title: redTitle,
       body: "<p>The test buoy finished its run and can be removed from the channel.</p>",
@@ -59,7 +59,7 @@ export async function seedSwipeDecideFixture(core: Core): Promise<Record<string,
   );
   ids.set(
     "swipe-onmac",
-    cards.addFirstmateCard({
+    cards.addGmCard({
       id: "swipe-onmac",
       title: onMacTitle,
       body: "<p>Sign in again on your computer so checks can continue.</p>",
@@ -76,11 +76,11 @@ export async function seedSwipeDecideFixture(core: Core): Promise<Record<string,
   );
   ids.set(
     "swipe-question",
-    cards.addFirstmateCard({
+    cards.addGmCard({
       id: "swipe-question",
       title: questionTitle,
       body: `<p>Choose how often the harbour beacon reports.</p>
-      <fieldset data-inf-options-only><legend>Interval</legend>
+      <fieldset data-gm-options-only><legend>Interval</legend>
       <label><input type="radio" required name="interval" value="short"> Every 15 minutes</label>
       <label><input type="radio" required name="interval" value="long"> Every hour</label></fieldset>`,
       actions: [{ id: "apply-interval", label: "Apply interval", default: true }],
@@ -88,7 +88,7 @@ export async function seedSwipeDecideFixture(core: Core): Promise<Record<string,
   );
   ids.set(
     "swipe-note",
-    cards.addFirstmateCard({
+    cards.addGmCard({
       id: "swipe-note",
       title: noteTitle,
       body: "<p>Light winds and clear visibility through noon.</p>",
@@ -96,7 +96,7 @@ export async function seedSwipeDecideFixture(core: Core): Promise<Record<string,
     }),
   );
   seededCardIds.set(core, ids);
-  cards.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  cards.cards.closeOut({ kind: "gm" }, "turn-end");
   cards.cards.flushBroadcast();
 
   return {
@@ -110,7 +110,7 @@ export async function seedSwipeDecideFixture(core: Core): Promise<Record<string,
 }
 
 /**
- * INF-11143: five real cards in stack order for the deck-order steps of the `cards-swipe` journey part. The second
+ * Five real cards in stack order for the deck-order steps of the `cards-swipe` journey part. The second
  * carries a diagram, which a tap opens full screen. Each throws right to its one main choice.
  */
 export async function seedSwipeDeckOrderFixture(core: Core): Promise<Record<string, string>> {
@@ -128,7 +128,7 @@ export async function seedSwipeDeckOrderFixture(core: Core): Promise<Record<stri
   const add = (id: string, title: string, body: string, action: { id: string; label: string }) =>
     ids.set(
       id,
-      cards.addFirstmateCard({
+      cards.addGmCard({
         id,
         title,
         body,
@@ -159,7 +159,7 @@ export async function seedSwipeDeckOrderFixture(core: Core): Promise<Record<stri
     label: "Sign log",
   });
   seededCardIds.set(core, ids);
-  cards.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  cards.cards.closeOut({ kind: "gm" }, "turn-end");
   cards.cards.flushBroadcast();
   return { ...titles, diagramLabel: "Mooring plan in three berths" };
 }
@@ -179,7 +179,7 @@ const heldDeck = {
   menu: {
     id: "held-menu",
     title: "Plan the harbour clean-up",
-    body: "<p>The clean-up crew can start on Saturday.</p>",
+    body: "<p>The clean-up studio can start on Saturday.</p>",
   },
   arrival: {
     id: "held-arrival",
@@ -189,7 +189,7 @@ const heldDeck = {
 };
 
 const lock = (core: Core, body: string) =>
-  core.services.supervisor.addFirstmateCard({
+  core.services.supervisor.addGmCard({
     id: heldDeck.first.id,
     title: heldDeck.first.title,
     body,
@@ -200,7 +200,7 @@ const lock = (core: Core, body: string) =>
   });
 
 /**
- * INF-11143's held-deck steps of the `cards-swipe` journey part: three cards in stack order, the last with a menu of
+ * An earlier task's held-deck steps of the `cards-swipe` journey part: three cards in stack order, the last with a menu of
  * two other choices, so a left throw parks it while a card arrives.
  */
 export async function seedSwipeHeldDeckFixture(core: Core): Promise<Record<string, string>> {
@@ -210,7 +210,7 @@ export async function seedSwipeHeldDeckFixture(core: Core): Promise<Record<strin
   ids.set(heldDeck.first.id, lock(core, heldDeck.first.body));
   ids.set(
     heldDeck.middle.id,
-    cards.addFirstmateCard({
+    cards.addGmCard({
       id: heldDeck.middle.id,
       title: heldDeck.middle.title,
       body: heldDeck.middle.body,
@@ -222,7 +222,7 @@ export async function seedSwipeHeldDeckFixture(core: Core): Promise<Record<strin
   );
   ids.set(
     heldDeck.menu.id,
-    cards.addFirstmateCard({
+    cards.addGmCard({
       id: heldDeck.menu.id,
       title: heldDeck.menu.title,
       body: heldDeck.menu.body,
@@ -234,7 +234,7 @@ export async function seedSwipeHeldDeckFixture(core: Core): Promise<Record<strin
     }),
   );
   seededCardIds.set(core, ids);
-  cards.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  cards.cards.closeOut({ kind: "gm" }, "turn-end");
   cards.cards.flushBroadcast();
   return {
     first: heldDeck.first.title,
@@ -247,7 +247,7 @@ export async function seedSwipeHeldDeckFixture(core: Core): Promise<Record<strin
 /** A new card, with no mark to come forward, arrives at the end of the stack while the phone's deck is held. */
 function raiseHeldDeckArrival(core: Core): Record<string, string> {
   const cards = core.services.supervisor;
-  const id = cards.addFirstmateCard({
+  const id = cards.addGmCard({
     id: heldDeck.arrival.id,
     title: heldDeck.arrival.title,
     body: heldDeck.arrival.body,
@@ -257,7 +257,7 @@ function raiseHeldDeckArrival(core: Core): Record<string, string> {
     ],
   });
   seededCardIds.get(core)?.set(heldDeck.arrival.id, id);
-  cards.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  cards.cards.closeOut({ kind: "gm" }, "turn-end");
   cards.cards.flushBroadcast();
   return { arrival: heldDeck.arrival.title };
 }
@@ -265,7 +265,7 @@ function raiseHeldDeckArrival(core: Core): Record<string, string> {
 /** The first card's body changes on the computer, in place under its id, while the phone holds its thrown choice. */
 function changeHeldDeckFirst(core: Core): Record<string, string> {
   lock(core, "<p>The fuel dock closes at noon tomorrow instead.</p>");
-  core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
   core.services.supervisor.cards.flushBroadcast();
   return { changed: heldDeck.first.title };
 }
@@ -285,7 +285,7 @@ const planner = {
 /**
  * A planning task's ready plan card, which the computer gives Critique just before Approve and build (#426, "Critique
  * on plan cards"), raised through the same steps a planner's emit takes, with a card behind it, which comes up when a
- * Critique tap takes the plan off the deck until its critique ends (INF-16580).
+ * Critique tap takes the plan off the deck until its critique ends.
  */
 export async function seedSwipePlanFixture(core: Core): Promise<Record<string, string>> {
   await clearPhoneCards(core);
@@ -306,7 +306,7 @@ export async function seedSwipePlanFixture(core: Core): Promise<Record<string, s
     ],
   };
   const cards = core.services.supervisor.cards;
-  const id = cards.emitCrewmateCard(
+  const id = cards.emitHelperCard(
     planner.id,
     withPlanCritique(tasks, planner.id, declared, declared),
     "Plan the tide board",
@@ -314,7 +314,7 @@ export async function seedSwipePlanFixture(core: Core): Promise<Record<string, s
     "on Mac mini",
   );
   keepPlanShown(tasks, planner.id, id, declared);
-  const behind = core.services.supervisor.addFirstmateCard({
+  const behind = core.services.supervisor.addGmCard({
     ...planner.behind,
     actions: [
       { id: "not-now", label: "Not now", declines: true },
@@ -328,8 +328,8 @@ export async function seedSwipePlanFixture(core: Core): Promise<Record<string, s
       [planner.behind.id, behind],
     ]),
   );
-  cards.closeOut({ kind: "crewmate", taskId: planner.id }, "idle");
-  cards.closeOut({ kind: "firstmate" }, "turn-end");
+  cards.closeOut({ kind: "helper", taskId: planner.id }, "idle");
+  cards.closeOut({ kind: "gm" }, "turn-end");
   cards.flushBroadcast();
   return { plan: planner.title, behind: planner.behind.title };
 }
@@ -339,14 +339,14 @@ async function seedSwipeStoppedNoteFixture(core: Core): Promise<Record<string, s
   await clearPhoneCards(core);
   const title = "The mooring log stopped loading";
   const cards = core.services.supervisor;
-  const id = cards.addFirstmateCard({
+  const id = cards.addGmCard({
     id: "swipe-stopped-note",
     title,
     body: "<p>The mooring log is ready.</p><script>while (true) {}</script>",
     actions: [],
   });
   seededCardIds.set(core, new Map([["swipe-stopped-note", id]]));
-  cards.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  cards.cards.closeOut({ kind: "gm" }, "turn-end");
   cards.cards.flushBroadcast();
   return { title };
 }
@@ -399,7 +399,7 @@ export async function phoneSwipeCommand(core: Core, route: string): Promise<unkn
     });
     const cards = core.services.supervisor.cards;
     const title = "The chart shows the buoy";
-    const id = cards.emitCrewmateCard(
+    const id = cards.emitHelperCard(
       task.id,
       {
         id: "buoy-merge",
@@ -423,7 +423,7 @@ export async function phoneSwipeCommand(core: Core, route: string): Promise<unkn
       task.title,
     );
     seededCardIds.set(core, new Map([["buoy-merge", id]]));
-    cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
+    cards.closeOut({ kind: "helper", taskId: task.id }, "idle");
     cards.flushBroadcast();
     return { title };
   }

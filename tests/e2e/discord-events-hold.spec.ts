@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
@@ -8,13 +8,13 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { DISCORD_STAND_IN as S, serveDiscord } from "../helpers/discordStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, SHORT_TICK } from "./launch";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { readSavedData } from "./savedData";
 import { launchSecrets } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { waitForGmIdle } from "./studio";
 import {
   focusOn,
   pickByTyping,
@@ -30,7 +30,7 @@ import {
  * Discord integration, part 2: "one journey where a stand-in message ends a
  * task's hold"; docs/automation.md, "A hold that ends on an event").
  *
- * - Promised result: the first mate holds a started task until one member
+ * - Promised result: the GM holds a started task until one member
  *   posts in a Discord channel; the bot's own message and another member's
  *   there leave the hold standing, and that member's first message ends it,
  *   the rule completing with that message's summary and none of its words.
@@ -145,7 +145,7 @@ test("a task's hold until a member posts in a Discord channel ends on that membe
       await pressWindowKey(app, "Escape", []);
     });
 
-    await test.step("the first mate holds the task until the member posts in the channel", async () => {
+    await test.step("the GM holds the task until the member posts in the channel", async () => {
       const words = "Hold the launch task until Jo posts in #general.";
       const calls: ScriptedCall[] = [
         {
@@ -167,9 +167,9 @@ test("a task's hold until a member posts in a Discord channel ends on that membe
           },
         },
       ];
-      await waitForFirstmateIdle(page);
-      const answer = mockProvider.scriptFirstmateTurn(
-        served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+      await waitForGmIdle(page);
+      const answer = mockProvider.scriptGmTurn(
+        served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
         calls,
       );
       const input = promptInput(page);

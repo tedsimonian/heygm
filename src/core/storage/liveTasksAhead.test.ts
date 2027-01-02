@@ -11,7 +11,7 @@ import { recordsOfTasks } from "./taskRecords";
 
 afterEach(() => vi.restoreAllMocks());
 
-// INF-17504: the start's first lists of open and active tasks hold the main
+// The start's first lists of open and active tasks hold the main
 // thread under 50 ms at a time, also when the system's file cache holds none
 // of the record's pages. So the main thread waits for no page itself: the
 // database thread has read every row those lists ask for.

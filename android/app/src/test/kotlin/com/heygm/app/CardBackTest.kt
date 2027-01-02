@@ -52,7 +52,7 @@ import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 
 /**
- * INF-13097, the captain: "ok we should start working on those missing features and then put the journeys back". A card's
+ * The person: "ok we should start working on those missing features and then put the journeys back". A card's
  * back on Android as the iPhone's: each thread line names who wrote it and when, a card its author ended carries the app's
  * line in its thread, a live ask to keep a secret has a back that Chat turns to with the caret in its field, a caret in one
  * side's field goes on to the other side's as the card turns, and lines that come while a finger still drags the thread up
@@ -128,14 +128,14 @@ class CardBackTest {
     private fun inThread(text: String, substring: Boolean = false) =
         compose.onNode(hasText(text, substring = substring) and hasAnyAncestor(hasTestTag("card-thread")))
 
-    /** The fixture's first mate card alone, so its face is the only one beside its back. */
+    /** The fixture's GM card alone, so its face is the only one beside its back. */
     private val chart: JsonElement get() = json(listOf(StandInComputer.home.list.first { it["id"].text == "c-chart" }))
 
-    /** Its thread: a question, the captain's answer and a crewmate's line. */
+    /** Its thread: a question, the person's answer and a helper's line. */
     private val chartThread = json(mapOf("cardId" to "c-chart", "messages" to listOf(
-        line("firstmate", "Should the chart mark the new buoy at the bar?", 1_793_000_100_000),
-        line("captain", "Yes, mark it with its light.", 1_793_000_160_000),
-        line("crewmate", "Added the buoy and its light to the chart.", 1_793_000_400_000),
+        line("gm", "Should the chart mark the new buoy at the bar?", 1_793_000_100_000),
+        line("person", "Yes, mark it with its light.", 1_793_000_160_000),
+        line("helper", "Added the buoy and its light to the chart.", 1_793_000_400_000),
     )))
 
     @Test fun eachThreadLineNamesWhoWroteItAndWhen() {
@@ -143,8 +143,8 @@ class CardBackTest {
         turnToBack()
         // 2026-10-26 at 07:35, 07:36 and 07:40 UTC.
         for ((who, time) in listOf(
-            PhoneMessages.`cardThreadWhoFirstmate`() to "7:35", PhoneMessages.`cardThreadWhoCaptain`() to "7:36",
-            PhoneMessages.`cardThreadWhoCrewmate`() to "7:40",
+            PhoneMessages.`cardThreadWhoGm`() to "7:35", PhoneMessages.`cardThreadWhoPerson`() to "7:36",
+            PhoneMessages.`cardThreadWhoHelper`() to "7:40",
         )) {
             inThread(who).assertIsDisplayed()
             inThread(time, substring = true).assertIsDisplayed()
@@ -153,7 +153,7 @@ class CardBackTest {
     }
 
     /**
-     * INF-15145: the thread cue at a card's foot ends in an arrow pointing the way a line reads, as the iPhone's
+     * The thread cue at a card's foot ends in an arrow pointing the way a line reads, as the iPhone's
      * chevron.forward does: right in English, and in Arabic left. The cue speaks as one control, so its arrow is read at
      * its end.
      */
@@ -169,18 +169,18 @@ class CardBackTest {
     @Test @Config(qualifiers = "+ar") fun theThreadCuesArrowPointsLeftInArabic() = threadCuePoints(Pointing.Left, "card-thread-cue-arabic")
 
     @Test fun anEndedCardsThreadCarriesTheAppsLine() {
-        val ended = "Your first mate ended this card: The crewmate on this task answered it under its own card. Nothing on it waits on you."
+        val ended = "Your GM ended this card: The helper on this task answered it under its own card. Nothing on it waits on you."
         val card = mapOf(
-            "id" to "meter-plan", "title" to "The meter reads kWh", "author" to "firstmate",
+            "id" to "meter-plan", "title" to "The meter reads kWh", "author" to "gm",
             "body" to "<p>The meter reads kilowatt-hours.</p>", "actions" to emptyList<Any>(),
             "noteDone" to mapOf("label" to "Close", "restWords" to "Close · nothing on it waits on you", "closesTask" to false),
-            "ended" to mapOf("by" to "firstmate", "reason" to "The crewmate on this task answered it under its own card.",
+            "ended" to mapOf("by" to "gm", "reason" to "The helper on this task answered it under its own card.",
                 "at" to 1_793_000_300_000, "line" to ended),
             "lifecycleId" to "life-meter-1", "offerId" to "offer-meter-1",
         )
         val thread = json(mapOf("cardId" to "meter-plan", "messages" to listOf(
-            line("captain", "Do the bills read kWh too?", 1_793_000_100_000),
-            line("firstmate", "I asked the crewmate on the meter task.", 1_793_000_200_000),
+            line("person", "Do the bills read kWh too?", 1_793_000_100_000),
+            line("gm", "I asked the helper on the meter task.", 1_793_000_200_000),
         )))
         inReach(StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to thread)), json(listOf(card)))
         turnToBack()
@@ -193,7 +193,7 @@ class CardBackTest {
         val fields = """{"fields":[{"id":"s1","name":"Stripe test key","place":"Test"}]}"""
         val ask = mapOf(
             "id" to "card-secrets-ask-t1", "title" to "Add Stripe test key to Secrets?", "author" to "host",
-            "body" to "<p>A crewmate asks to keep a secret.</p>",
+            "body" to "<p>A helper asks to keep a secret.</p>",
             "actions" to listOf(
                 mapOf("id" to "pass-1", "label" to "Save secret", "effect" to mapOf("kind" to "host", "op" to "secrets-keep", "arg" to fields)),
                 mapOf("id" to "dont", "label" to "Don’t save", "effect" to mapOf("kind" to "host", "op" to "secrets-decision", "arg" to "{}")),
@@ -247,7 +247,7 @@ class CardBackTest {
     }
 
     /**
-     * INF-15150: Card, which turns the back to the face, starts with an arrow pointing toward the side it goes back to, as
+     * Card, which turns the back to the face, starts with an arrow pointing toward the side it goes back to, as
      * the iPhone's chevron.backward does: left in English, and in Arabic right.
      */
     private fun cardReturnPoints(way: Pointing, name: String) {
@@ -268,14 +268,14 @@ class CardBackTest {
 
     @Test fun linesThatComeWhileAFingerDragsTheThreadUpFromItsFootAreCounted() {
         val said = listOf(
-            "firstmate" to "Here is the whole plan for the move, from the first check to the release itself.",
-            "captain" to "walk me through it, step by step",
+            "gm" to "Here is the whole plan for the move, from the first check to the release itself.",
+            "person" to "walk me through it, step by step",
         ) + (1..12).map {
-            "firstmate" to "Step $it: the long check runs again on the newest version, and the release waits for its result before anything moves on to the next part of the plan."
+            "gm" to "Step $it: the long check runs again on the newest version, and the release waits for its result before anything moves on to the next part of the plan."
         }
         val lines = said.mapIndexed { index, (who, text) -> line(who, text, 1_793_000_000_000 + index * 60_000L) }
         val card = mapOf(
-            "id" to "phone-place", "title" to "The release window moves to Thursday", "author" to "firstmate",
+            "id" to "phone-place", "title" to "The release window moves to Thursday", "author" to "gm",
             "body" to "<p>The release window moves to Thursday, after the long check finishes.</p>",
             "actions" to listOf(mapOf("id" to "wait", "label" to "Wait for Thursday", "default" to true), mapOf("id" to "now", "label" to "Release today")),
             "lifecycleId" to "life-place-1", "offerId" to "offer-place-1",
@@ -289,8 +289,8 @@ class CardBackTest {
         compose.onNodeWithTag("card-thread").performTouchInput { down(center); moveBy(Offset(0f, 120f)); moveBy(Offset(0f, 120f)) }
         compose.waitForIdle()
         val more = lines + listOf(
-            line("firstmate", "The long check passed on the newest version.", 1_793_000_900_000),
-            line("firstmate", "One more thing: the notes for the release are ready for you to read.", 1_793_000_960_000),
+            line("gm", "The long check passed on the newest version.", 1_793_000_900_000),
+            line("gm", "One more thing: the notes for the release are ready for you to read.", 1_793_000_960_000),
         )
         computer.frame("t" to "push", "seq" to 1, "channel" to PhoneCardRequest.`thread`.raw, "payload" to mapOf("cardId" to "phone-place", "messages" to more))
         until { jump() == "↓ 2 NEW" }

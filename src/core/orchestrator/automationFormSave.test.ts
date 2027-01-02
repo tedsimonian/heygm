@@ -8,7 +8,7 @@ import { Scheduler } from "./scheduler";
 // docs/automation.md, "Timing": "an edit to only the name, the prompt or the
 // project keeps the next run where it was." Settings' Setup form round-trips
 // a one-time rule's instant through a minute-wide local `datetime-local`
-// field; saving it with the date untouched must not move the run (INF-8424).
+// field; saving it with the date untouched must not move the run.
 const zone = process.env.TZ;
 afterEach(() => {
   if (zone === undefined) delete process.env.TZ;
@@ -35,7 +35,7 @@ function renameInSettings(at: string) {
   const { scheduler, created, form } = openInSettings(at);
   const request = saveOf({ ...form, name: "New" });
   if (typeof request === "string") throw new Error(request);
-  // The fields the inf:automation:save handler passes (src/core/dispatcher.ts).
+  // The fields the gm:automation:save handler passes (src/core/dispatcher.ts).
   const saved = scheduler.update(created.id, {
     name: request.name,
     spec: request.spec,

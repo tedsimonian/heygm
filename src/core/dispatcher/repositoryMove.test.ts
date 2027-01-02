@@ -1,5 +1,5 @@
 /**
- * A move's rules (INF-8221's approved plan, the project-file-rules part:
+ * A move's rules (an approved plan, the project-file-rules part:
  * a repository joining a project, by adding or a move, brings its rules
  * turned off; docs/project-files.md, "Projects and moves"). The move runs
  * through the real Scheduler; the registry and task record answer the move.
@@ -66,7 +66,7 @@ describe("moving a repository with rules in its files", () => {
       expect(scheduler.rule(rule.id)).toMatchObject({
         projectId: SEA.id,
         state: "draft",
-        captainRequested: false,
+        personRequested: false,
         revision: rule.revision,
       });
       expect(scheduler.rule(app.id)).toMatchObject({

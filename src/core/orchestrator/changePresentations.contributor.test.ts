@@ -110,8 +110,8 @@ describe("contributor review stories", () => {
       expect(c.comments[0]?.body).toContain(
         presentationMarkdownText(c.at.draft.whatChanged[0] ?? ""),
       );
-      // The captain's ask: a reply to an outside contributor always says an
-      // HeyGM crewmate made it. The line opens the crew's story, above its title.
+      // The person's ask: a reply to an outside contributor always says an
+      // HeyGM helper made it. The line opens the studio's story, above its title.
       const { start } = presentationRegionMarkers(TASK);
       expect(c.comments[0]?.body).toContain(
         `${start}\n\n_Written by a HeyGM helper, an AI agent working for this project's maintainer._\n\n` +
@@ -139,11 +139,11 @@ describe("contributor review stories", () => {
       expect(afterSelection.title).toBe(c.at.draft.title);
     },
   );
-  // The captain's follow-up: a project can turn the line off or write its own.
+  // The person's follow-up: a project can turn the line off or write its own.
   it.each([
     {
-      disclosure: "_Drafted by our project's AI crew._",
-      shown: "_Drafted by our project's AI crew._",
+      disclosure: "_Drafted by our project's AI studio._",
+      shown: "_Drafted by our project's AI studio._",
     },
     { disclosure: undefined, shown: undefined },
   ])(

@@ -119,7 +119,7 @@ export class BrokeredUses {
     for (const ref of refs) {
       const entry = await ready.vault.entry(ref);
       // A registered app service may use hidden credentials; registration alone is not approval.
-      // A hand-over copies only a secret the crew's catalog lists.
+      // A hand-over copies only a secret the studio's catalog lists.
       if (!entry || (adapter.handsOver && !entry.discoverable)) {
         await prepared.dispose?.();
         return { gone: true };
@@ -141,7 +141,7 @@ export class BrokeredUses {
     // `signIn` (docs/secrets.md, "App sign-ins"), or keys given with a program,
     // started by one declaring `givenWithProgram` ("Programs that keep running").
     // Every secret is hidden, and kept for a program exactly when the adapter
-    // starts one; anything else, a crew-visible entry above all, is evaluated as
+    // starts one; anything else, a studio-visible entry above all, is evaluated as
     // always.
     const hidden = entries.every((entry) => !entry.discoverable);
     const consent: "sign-in" | "given" | undefined = !hidden
@@ -153,7 +153,7 @@ export class BrokeredUses {
           : undefined;
     const evaluate = () => ready.authority.evaluate(refs, operation, this.host.standing());
     const saved: Evaluation = consent ? { effect: "allow", matched: [] } : evaluate();
-    // Always allowed lets a secret into runs of the crew's, never into a connection for good.
+    // Always allowed lets a secret into runs of the studio's, never into a connection for good.
     const evaluation: Evaluation =
       adapter.handsOver && saved.effect === "allow" ? { effect: "ask", matched: [] } : saved;
     const versions = entries.map(({ ref, version, revision }) => ({ ref, version, revision }));
@@ -223,7 +223,7 @@ export class BrokeredUses {
       ended = true;
       await ready.journal.append({ kind: "ended", request, state });
     };
-    // A give waits for the captain however long, so an unrelated decision must
+    // A give waits for the person however long, so an unrelated decision must
     // not end it, as it ends other uses; a Never for its own secret does.
     const handOver = () => !this.host.stopped() && evaluate().effect !== "never";
     const authorized = () =>

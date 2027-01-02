@@ -27,7 +27,7 @@ const START_MS = 90_000;
 vi.setConfig({ testTimeout: START_MS + 30_000 });
 
 /**
- * INF-15530: on Windows, a crewmate cancelled its running heavy run by its id and the
+ * On Windows, a helper cancelled its running heavy run by its id and the
  * cancel ended every program in the run's job with status 143, but a run whose program
  * was one of Git Bash's own, such as a bash script or its sleep, exited 0 with no ended
  * line, since Git Bash reads such a program ended from outside as exiting 0; a native
@@ -35,7 +35,7 @@ vi.setConfig({ testTimeout: START_MS + 30_000 });
  * a run whose program ends on its own keeps its status (docs/heavy-runs.md, "Cancelling a run").
  * Fixture: the real load launcher and wrapper under Git Bash, the task channel and its
  * command process, the line with Windows' own process table and jobs, and the
- * cancel a crewmate runs. Failure: a cancelled run that exits other than 143, says its end
+ * cancel a helper runs. Failure: a cancelled run that exits other than 143, says its end
  * other than once, prints its end after its peak line or lets its script run on, or a
  * run that ends on its own said to be cancelled. Windows only: other systems end a run's
  * group with a real signal, which loadCancel.integration.test.ts covers.
@@ -74,7 +74,7 @@ afterEach(async () => {
 
 /**
  * A run of `file` (written with `text`) through the load command in Git Bash, as a
- * crewmate's shell starts it, and the task's shell for its other load commands.
+ * helper's shell starts it, and the task's shell for its other load commands.
  */
 async function started(file: string, text: string, command: (file: string) => string[]) {
   const bash = windowsBash();
@@ -143,7 +143,7 @@ async function started(file: string, text: string, command: (file: string) => st
     ended,
     output: () => output,
     errors: () => errors,
-    /** The load command in the task's shell, as a crewmate runs it. */
+    /** The load command in the task's shell, as a helper runs it. */
     load: async (args: string[]) =>
       (
         await exec(bash, [LAUNCHER, ...args], {

@@ -1,7 +1,7 @@
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { REQUESTED_GO_LINES } from "../tasks/taskStarts";
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 
 /**
  * Whether this start is a task's first and needs a go (docs/task-graph.md,
@@ -10,7 +10,7 @@ import type { CrewCore } from "./crewCore";
  * with no go, no earlier start and no wait for room on record (a wait saved
  * before goes were recorded had its go).
  */
-export function awaitsGo(core: CrewCore, record: TaskRecord): boolean {
+export function awaitsGo(core: StudioCore, record: TaskRecord): boolean {
   return (
     firstStartTakesGo(record) &&
     record.shape?.placement_wait === undefined &&
@@ -32,30 +32,30 @@ export function firstStartTakesGo(record: TaskRecord): boolean {
  * A first start reaches placement only on a go. One someone asked for is
  * that go, which its claim's starting line keeps, or its own line when it
  * ends short of the claim (`keepAskedGo`); the ready sweep's waits
- * for the first mate's (`HostOps.askFirstmateForGo`), which a start as is
- * stands in for when the first mate cannot answer. True when this start
- * waits for the first mate.
+ * for the GM's (`HostOps.askGmForGo`), which a start as is
+ * stands in for when the GM cannot answer. True when this start
+ * waits for the GM.
  */
 export function heldForGo(
-  core: CrewCore,
+  core: StudioCore,
   record: TaskRecord,
-  requested: { by: "captain" | "firstmate" } | undefined,
+  requested: { by: "person" | "gm" } | undefined,
 ): boolean {
   if (!awaitsGo(core, record) || requested) return false;
-  return core.hostOps.askFirstmateForGo(record);
+  return core.hostOps.askGmForGo(record);
 }
 
 /**
  * A requested first start that ends short of its claim - waiting for its
  * computer, a sign-in, setup or an update, or failed - keeps its asker's
- * go, so the ready sweep that later takes it never asks the first mate
+ * go, so the ready sweep that later takes it never asks the GM
  * again. Only once the dispatch ends: one that reached its claim has the
  * claim's starting line as its go and gets no second line.
  */
 export function keepAskedGo<T>(
-  core: CrewCore,
+  core: StudioCore,
   taskId: string,
-  options: { requested?: { by: "captain" | "firstmate" } },
+  options: { requested?: { by: "person" | "gm" } },
   dispatch: Promise<T>,
 ): Promise<T> {
   const asker = options.requested?.by;

@@ -12,14 +12,14 @@ import {
   readLinuxInstallation,
 } from "./linuxInstall";
 
-// INF-2245 (INF-2223's approved stop-and-resume update): an in-app Linux
-// update saves the crew's work once its download is checked and before it
+// An earlier task (an earlier task's approved stop-and-resume update): an in-app Linux
+// update saves the studio's work once its download is checked and before it
 // replaces anything; when that save does not finish, nothing is replaced.
 
 const NEW_BUILD = "the new build's bytes";
 
 function installer(spawnImpl = vi.fn()) {
-  const root = scratchDir("inf-linux-install-");
+  const root = scratchDir("gm-linux-install-");
   const dataRoot = join(root, "data");
   const appFolder = join(root, "apps");
   mkdirSync(dataRoot, { recursive: true });
@@ -47,7 +47,7 @@ function installer(spawnImpl = vi.fn()) {
   return { install, plan, target, appFolder, dataRoot, relaunch, spawnImpl };
 }
 
-describe("the in-app Linux update saves the crew's work before replacing the copy", () => {
+describe("the in-app Linux update saves the studio's work before replacing the copy", () => {
   it("replaces the AppImage only after the save, then starts the new build", async () => {
     const f = installer();
     const beforeReplace = vi.fn(async () => {
@@ -95,7 +95,7 @@ describe("an rpm update on openSUSE", () => {
   };
 
   function pathWith(...programs: string[]) {
-    const bin = scratchDir("inf-linux-path-");
+    const bin = scratchDir("gm-linux-path-");
     for (const program of programs) {
       writeFileSync(join(bin, program), "#!/bin/sh\n", { mode: 0o755 });
     }

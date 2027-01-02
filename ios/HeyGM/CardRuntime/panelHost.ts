@@ -40,7 +40,7 @@ import { phoneTextRule, textScale } from "./textSize";
 import { type PhoneColorTheme, phoneThemeRule } from "./themeRule";
 
 /**
- * INF-3830 piece 2: the trusted parent page of one of the captain's panels on the phone (docs/ios.md, "Panels"). It
+ * The trusted parent page of one of the person's panels on the phone (docs/ios.md, "Panels"). It
  * builds the panel's document with the desktop's own owners (`buildPanelDocument`, `panelFrameCsp`, the panel
  * stylesheet), frames it in a sandboxed frame at its own host, and answers it with the desktop's own frame controller
  * and read executor. Every read, press and store call crosses to native code, which asks the computer over the pinned
@@ -48,11 +48,11 @@ import { type PhoneColorTheme, phoneThemeRule } from "./themeRule";
  *
  * Piece 3: the same page draws one of the panel's cards on Home (`cards/<view>.mjs`, the desktop's `FramedCard`), and
  * either page puts up, closes and lists the panel's cards and points at a task, each answered by native code, which
- * holds the cards and opens the task. A card comes to the front, and a task opens, only from the captain's own tap in
+ * holds the cards and opens the task. A card comes to the front, and a task opens, only from the person's own tap in
  * the page, read as the card host reads one (cardHost.ts): the page has focus and the browser's own user activation.
  *
- * `files.show` on the captain's own panel with background work, from its page or its card, asks native code to open a
- * file that work kept, again only from the captain's own tap: native code reads it from the computer into the system
+ * `files.show` on the person's own panel with background work, from its page or its card, asks native code to open a
+ * file that work kept, again only from the person's own tap: native code reads it from the computer into the system
  * viewer (docs/ios.md, "Files a panel shows"), so neither this page nor the panel's frame ever holds its bytes.
  */
 interface NativeHost { postMessage(value: unknown): Promise<unknown> }
@@ -119,7 +119,7 @@ function cspOnSite(csp: string, site: string | undefined): string {
 }
 
 /**
- * The plugin id the frame controller passes on with a fetch: the captain's own panel's, an added plugin's, or, for one of
+ * The plugin id the frame controller passes on with a fetch: the person's own panel's, an added plugin's, or, for one of
  * the app's own, which fetch nothing, the built-in plugin's (`BUILTIN_PLUGIN_ID`), which no panel added from elsewhere
  * may take.
  */
@@ -145,11 +145,11 @@ let changes: ReturnType<typeof phonePanelChanges> | undefined;
 /** The factor the panel draws at now: the mount's, then each Text Size change since. */
 let scale = 1;
 /** Hands the frame the factor, which its own rule reads; one sent before its document loaded is sent again once it draws. */
-const sendScale = () => frame?.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, type: "text-scale", scale }, "*");
+const sendScale = () => frame?.contentWindow?.postMessage({ gm: FRAME_BRIDGE_VERSION, type: "text-scale", scale }, "*");
 let state: { collapsed: boolean; shown: boolean; asks: Record<string, number> } = { collapsed: false, shown: true, asks: {} };
 const NO_VIEW: { openTaskIds: string[]; shownTaskId: null; litTaskId: null; focusedProjectId: string | null } =
   { openTaskIds: [], shownTaskId: null, litTaskId: null, focusedProjectId: null };
-/** The phone's project focus (INF-2820 piece 2), heard with each state; null at All projects. */
+/** The phone's project focus, heard with each state; null at All projects. */
 let focusedProjectId: string | null = null;
 /** As on the desktop, only a panel that reads the board is handed the view, here only the focus; the rest stays empty. */
 function viewOf(): typeof NO_VIEW {
@@ -175,7 +175,7 @@ function shownOf(value: unknown): boolean | undefined {
   return undefined;
 }
 
-/** The captain's own tap holds this page, read as the card host reads one: the page has focus and the browser's own activation. */
+/** The person's own tap holds this page, read as the card host reads one: the page has focus and the browser's own activation. */
 const pressed = () => document.hasFocus() && navigator.userActivation.isActive;
 /** The same check as the gate a window's panel actions take (`panelSettings`, `panelTasks`). */
 const tapped = async () => pressed();
@@ -220,8 +220,8 @@ async function onCardAction(id: string, value: unknown): Promise<unknown> {
 
 /**
  * The pointing a panel that reads the board gets (`framePointAction`), and the draft and Settings opening every panel
- * gets. Opening a task, its record, its waiting card or Settings, and starting a message, move the captain's view or
- * words, so each counts only from the captain's own tap and answers false otherwise; each is checked as the desktop
+ * gets. Opening a task, its record, its waiting card or Settings, and starting a message, move the person's view or
+ * words, so each counts only from the person's own tap and answers false otherwise; each is checked as the desktop
  * checks it, and a value it refuses throws as there. A rest has no pointer to follow on a phone, and the phone keeps no
  * aim or project focus, so those answer nothing.
  */
@@ -264,18 +264,18 @@ async function onAction(id: string, value: unknown): Promise<unknown> {
   if (id === PANEL_SERVER_ACTION && panel.server) {
     const call = value as { action?: unknown; input?: unknown } | null;
     if (typeof call?.action !== "string" || call.action.length === 0 || call.action.length > 64) throw new Error("server.invoke: an action name");
-    const result = await ask("inf:plugins:invoke", [panel.id, call.action, call.input ?? null]) as { ok: boolean; result?: unknown; error?: string };
+    const result = await ask("gm:plugins:invoke", [panel.id, call.action, call.input ?? null]) as { ok: boolean; result?: unknown; error?: string };
     if (!result.ok) throw new Error(result.error ?? "The panel's background work refused.");
     return result.result;
   }
   if (id === PANEL_FILES_SHOW_ACTION && panel.server && panel.source === "yours") {
     const fileId = (value as { id?: unknown } | null)?.id;
     if (typeof fileId !== "string" || !PANEL_KEPT_FILE_ID.test(fileId)) throw new Error("files.show: a kept file's id");
-    // The viewer covers the screen: only the captain's own tap in this page opens it.
+    // The viewer covers the screen: only the person's own tap in this page opens it.
     if (!pressed()) return false;
     return (await native({ type: "files", op: "show", id: fileId })) === true;
   }
-  if (id === PANEL_INTEGRATIONS_ACTION && panel.source !== "app") return ask("inf:plugins:integrations", [panel.id, value as PanelIntegrationsRequest]);
+  if (id === PANEL_INTEGRATIONS_ACTION && panel.source !== "app") return ask("gm:plugins:integrations", [panel.id, value as PanelIntegrationsRequest]);
   if (id.startsWith("cards.") || id === "card.keep") return onCardAction(id, value);
   if (id.startsWith("point.")) return onPointAction(id, value);
   if (id === "rail.show") {
@@ -370,7 +370,7 @@ window.phonePanel = {
       value.theme,
       {
         executor: reads.executor,
-        fetch: (call: MediatedFetchCall) => ask("inf:plugins:fetch", [call]) as Promise<MediatedFetchResult>,
+        fetch: (call: MediatedFetchCall) => ask("gm:plugins:fetch", [call]) as Promise<MediatedFetchResult>,
         store,
         // A folded panel, or one on a tab that is not showing, keeps running out of sight and is never stopped for missed pings.
         paused: () => (!card && state.collapsed) || !state.shown || document.hidden,
@@ -403,7 +403,7 @@ window.phonePanel = {
   // The device's Text Size changed while the panel shows: it redraws at it in place.
   textScale(value) { scale = textScale(value); sendScale(); },
   // The finger on the panel moved on the screen as the column's scroller takes it: the press does nothing.
-  pressMoved() { frame?.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, type: "press-moved" }, "*"); },
+  pressMoved() { frame?.contentWindow?.postMessage({ gm: FRAME_BRIDGE_VERSION, type: "press-moved" }, "*"); },
 };
 
 void native({ type: "loaded" }).catch(() => {});

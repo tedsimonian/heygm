@@ -3,7 +3,7 @@ import type { ProcessReading } from "./processResources";
 /**
  * The processor use, in processor equivalents, under which a running run counts
  * as quiet: its group's processes together used at most this on average since
- * its quiet stretch began (INF-11418, "a run that uses almost no processor").
+ * its quiet stretch began ("a run that uses almost no processor").
  */
 export const QUIET_CPU = 0.05;
 

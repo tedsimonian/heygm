@@ -5,7 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import { shown } from "./devicesTab";
 import { account, openIntelligence, question } from "./oneActiveHome";
 
-// Intent: INF-9589's approved plan (the captain's ask to make clear that "active" holds within one
+// Intent: An approved plan (the person's ask to make clear that "active" holds within one
 // provider): a one-at-a-time provider's accounts read as one group, and a press on a hollow stop,
 // by pointer or key, only arms the question under the group; only its Make {to} active switches
 // the account in use, and Cancel or Escape changes nothing.
@@ -23,7 +23,7 @@ test("a hollow stop asks before switching, and only the question's Make active s
   expect(
     personal.querySelector("[data-one-active-stop][data-lit]")?.getAttribute("aria-label"),
   ).toBe("Personal, the active Antigravity account");
-  expect(work.querySelector(".fm-subs-verdict")?.textContent).toBe("not active");
+  expect(work.querySelector(".gm-subs-verdict")?.textContent).toBe("not active");
 
   const stop = page.getByRole("button", { name: "Work, not active", exact: true });
   const make = page.getByRole("button", { name: "Make Work active", exact: true });
@@ -34,7 +34,7 @@ test("a hollow stop asks before switching, and only the question's Make active s
   expect(question()?.textContent).toContain(
     "Tasks on Personal move to Work and start a new conversation.",
   );
-  expect(bridge.requests("inf:accounts:pin")).toEqual([]);
+  expect(bridge.requests("gm:accounts:pin")).toEqual([]);
   await userEvent.click(
     page.getByRole("group", { name: "Switch the active Antigravity account" }).getByRole("button", {
       name: m.settingsSubscriptionsResetSlotsCancel(),
@@ -54,7 +54,7 @@ test("a hollow stop asks before switching, and only the question's Make active s
   await expect
     .element(page.getByRole("tab", { name: "AI and spending", exact: true }))
     .toBeVisible();
-  expect(bridge.requests("inf:accounts:pin")).toEqual([]);
+  expect(bridge.requests("gm:accounts:pin")).toEqual([]);
 
   // The row menu's Make active names what it replaces and asks the same question.
   await userEvent.click(page.getByRole("button", { name: "Work actions", exact: true }));
@@ -63,7 +63,7 @@ test("a hollow stop asks before switching, and only the question's Make active s
   await userEvent.click(menuMake);
   await expect.poll(question).not.toBeNull();
   await expect.element(make).toHaveFocus();
-  expect(bridge.requests("inf:accounts:pin")).toEqual([]);
+  expect(bridge.requests("gm:accounts:pin")).toEqual([]);
   await userEvent.keyboard("{Escape}");
   await expect.poll(question).toBeNull();
   await expect.element(stop).toHaveFocus();
@@ -71,6 +71,6 @@ test("a hollow stop asks before switching, and only the question's Make active s
   await userEvent.keyboard(" ");
   await expect.poll(question).not.toBeNull();
   await userEvent.click(make);
-  expect(bridge.requests("inf:accounts:pin")).toEqual([[ANTIGRAVITY_PROVIDER_ID, "acct_agy_work"]]);
+  expect(bridge.requests("gm:accounts:pin")).toEqual([[ANTIGRAVITY_PROVIDER_ID, "acct_agy_work"]]);
   await expect.poll(question).toBeNull();
 });

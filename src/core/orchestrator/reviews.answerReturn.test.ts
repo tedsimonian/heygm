@@ -2,25 +2,25 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import type { LiveValidation, ValidationScenario } from "@shared/liveValidation";
 import { describe, expect, it, type Mock, vi } from "vitest";
+import { standingApproval } from "../../../tests/helpers/settleHarness";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
   setup,
   tick,
   typedReview,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { standingApproval } from "../../../tests/helpers/settleHarness";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { CLOSE_CARD_TOOL, EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
 import { decideValidation, recordValidation } from "../tasks/liveValidation";
-import type { CrewmateSpec } from "./crewSession";
 import { REVIEW_HANDOFF_NEXT, REVIEW_NEW_HEAD_NEXT } from "./reportWakes";
 import { Reviews } from "./reviews";
+import type { HelperSpec } from "./studioSession";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -28,14 +28,14 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// INF-9867: on Dec 6 review INF-9846 returned findings on INF-9808, whose
-// one warning's fix was to hand another task's coordination to the first
-// mate. INF-9808 answered with needs_firstmate and no commit; nothing had
-// changed, so the host returned nothing to the reviewer, the first mate was
+// On Dec 6 review an earlier task returned findings on an earlier task, whose
+// one warning's fix was to hand another task's coordination to the
+// GM. An earlier task answered with needs_gm and no commit; nothing had
+// changed, so the host returned nothing to the reviewer, the GM was
 // told the host owns re-review handoffs, and both sides waited until the
-// captain asked. The captain's words: "start a separate investigation + plan
+// person asked. The person's words: "start a separate investigation + plan
 // for how we avoid the fault that stalled our repair here"; its approved plan
 // chose that the host returns such a report to the reviewer once per verdict.
 const F1 = {
@@ -46,7 +46,7 @@ const F1 = {
   text: "The held batch's coordination with the other repair belongs to the GM, not this change.",
   action: "auto-fix" as const,
 };
-// A finding for the captain, which the reviewer puts on its card in a turn
+// A finding for the person, which the reviewer puts on its card in a turn
 // of its own after the verdict.
 const ASK = {
   id: "F2",
@@ -87,13 +87,13 @@ type Verdict = Extract<Event, "newFinding" | "sameFinding">;
 /** A Careful builder whose open review returned F1 at its committed head. */
 async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) {
   const repo = gitRepo();
-  const builder = fakeCrewmate();
-  const reviewer = fakeCrewmate();
+  const builder = fakeHelper();
+  const reviewer = fakeHelper();
   // A background job of the builder's, as the job registry reports it.
   const job = { running: false };
   const env = setup(builder, {
     routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-    crewmates: [reviewer],
+    helpers: [reviewer],
     hasRunningJobs: () => job.running,
   });
   const { supervisor, tasks, repos, workspace, specs } = env;
@@ -119,11 +119,11 @@ async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) 
   await tick();
   // The reviewer's own Review finding card, put up in its verdict's turn.
   if (options.card)
-    await bindTool(EMIT_CARD_TOOL, specs[1] as CrewmateSpec).run({
+    await bindTool(EMIT_CARD_TOOL, specs[1] as HelperSpec).run({
       title: "Review of the repair set",
       body: "<p>Who coordinates the other repair?</p>",
       actions: [
-        { id: "first-mate", label: "The GM", default: true },
+        { id: "gm", label: "The GM", default: true },
         { id: "builder", label: "This change" },
       ],
     });
@@ -131,13 +131,13 @@ async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) 
     code: "findings",
     findings: options.ask ? [F1, ASK] : [F1],
   });
-  const handoffs = (crew: ReturnType<typeof fakeCrewmate>, stage: string) =>
-    [...crew.promptCalls, ...vi.mocked(crew.steer).mock.calls.map(([text]) => text)].filter(
+  const handoffs = (studio: ReturnType<typeof fakeHelper>, stage: string) =>
+    [...studio.promptCalls, ...vi.mocked(studio.steer).mock.calls.map(([text]) => text)].filter(
       (text) => text.startsWith("Host handoff from") && text.includes(stage),
     );
   const builderTurn = async () => {
     const turns = builder.promptCalls.length;
-    await supervisor.steer.steerCrewmate(taskId, "Say where F1 stands.");
+    await supervisor.steer.steerHelper(taskId, "Say where F1 stands.");
     await vi.waitFor(() => expect(builder.promptCalls).toHaveLength(turns + 1));
   };
   // A fix handoff starts the builder's turn; a later report needs a turn of its own.
@@ -147,11 +147,11 @@ async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) 
     if (!inTurn) await builderTurn();
     inTurn = false;
     if (kind === "call") await specs[0]?.onReport?.(text);
-    if (kind === "ask") await specs[0]?.onReport?.(text, undefined, { needsFirstmate: text });
+    if (kind === "ask") await specs[0]?.onReport?.(text, undefined, { needsGm: text });
     if (kind === "checkBack" || kind === "checkBackAsk")
       await specs[0]?.onReport?.(text, undefined, {
         checkBack: { minutes: 20, waitingFor: "the other repair's checks" },
-        ...(kind === "checkBackAsk" ? { needsFirstmate: text } : {}),
+        ...(kind === "checkBackAsk" ? { needsGm: text } : {}),
       });
     if (kind === "validationCheckBack")
       await specs[0]?.onReport?.(text, undefined, {
@@ -176,7 +176,7 @@ async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) 
   };
   /** The reviewer's typed review of the same findings, as its report tool takes it. */
   const recordReview = (findings: (typeof F1 | typeof ASK)[]) =>
-    (specs[1] as CrewmateSpec).onReport?.("The answer leaves a finding.", undefined, {
+    (specs[1] as HelperSpec).onReport?.("The answer leaves a finding.", undefined, {
       validation: typedReview(tasks, reviewId, { code: "findings", findings }),
     });
   return {
@@ -193,11 +193,11 @@ async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) 
     reverdict,
     recordReview,
     job,
-    /** The builder's completion card, which puts the merge to the captain. */
+    /** The builder's completion card, which puts the merge to the person. */
     showMergeCard: async () => {
-      await bindTool(EMIT_CARD_TOOL, specs[0] as CrewmateSpec).run({
+      await bindTool(EMIT_CARD_TOOL, specs[0] as HelperSpec).run({
         title: "The repair set merges at the reviewed version",
-        body: `<h3>Why</h3><p>The held batch needs one repair set.</p><h3>What changed</h3><p>The fixes travel together.</p><h3>Before</h3><p>Each fix went alone.</p><h3>After</h3><p>One set carries them.</p><p data-inf-no-picture>Nothing on screen changes.</p>`,
+        body: `<h3>Why</h3><p>The held batch needs one repair set.</p><h3>What changed</h3><p>The fixes travel together.</p><h3>Before</h3><p>Each fix went alone.</p><h3>After</h3><p>One set carries them.</p><p data-gm-no-picture>Nothing on screen changes.</p>`,
         actions: [{ id: "merge", default: true, effect: { kind: "merge", after: "close" } }],
         risk: Object.fromEntries(
           ["blast", "behavior", "undo", "evidence", "sensitivity", "novelty", "deps"].map(
@@ -210,7 +210,7 @@ async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) 
     closeReviewCard: async () => {
       const card = env.cardStore.listOpen().find((entry) => entry.taskId === reviewId);
       if (!card) throw new Error("no review card is up");
-      await bindTool(CLOSE_CARD_TOOL, specs[1] as CrewmateSpec).run({ card_id: card.id });
+      await bindTool(CLOSE_CARD_TOOL, specs[1] as HelperSpec).run({ card_id: card.id });
       await tick();
     },
   };
@@ -237,8 +237,8 @@ async function commit(env: Awaited<ReturnType<typeof reviewedBuilder>>, message:
   return head;
 }
 
-describe("a builder's no-commit answer to its review's findings (INF-9867)", () => {
-  it("returns to the reviewer once at the same version, and a second report wakes the first mate instead", async () => {
+describe("a builder's no-commit answer to its review's findings", () => {
+  it("returns to the reviewer once at the same version, and a second report wakes the GM instead", async () => {
     const env = await reviewedBuilder();
     try {
       const { ops, sorts, tasks, reviewId } = env;
@@ -250,7 +250,7 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
       expect(env.rereads()).toHaveLength(1);
       expect(env.rereads()[0]).toContain(`at ${env.head}: ${HAND_OVER}`);
       expect(tasks.get(reviewId)?.delivery?.headSha).toBe(env.head);
-      // The first mate still hears the hand-over, told the host returned it.
+      // The GM still hears the hand-over, told the host returned it.
       const asked = ops.slice(before).filter((line) => line.includes(HAND_OVER));
       expect(asked).toHaveLength(1);
       // A relay made mid-turn says the turn's end returns it; that end then
@@ -287,7 +287,7 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
     }
   });
 
-  // While the reviewer's own question card is up it is the captain's turn:
+  // While the reviewer's own question card is up it is the person's turn:
   // a report then is not returned, and once the card is gone the next is.
   it("returns no report while the reviewer's own card is up, and the next one once it is closed", async () => {
     const env = await reviewedBuilder({ card: true });
@@ -296,7 +296,7 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
       await env.builderReports("call", AGAIN);
       expect(env.rereads()).toHaveLength(0);
       expect(env.ops.slice(ops)).toContainEqual(
-        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.captain),
+        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.person),
       );
       await env.closeReviewCard();
       await env.builderReports("call", HAND_OVER);
@@ -307,31 +307,31 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
     }
   });
 
-  // A verdict holding a finding for the captain is the captain's turn from
+  // A verdict holding a finding for the person is the person's turn from
   // the verdict on: the builder's fix report can land before the reviewer's
   // card turn puts the question up, and is still not read early (the batch
   // journey rigor-reviewed.spec.ts saw a same-version re-review from it).
-  it("returns no report while its verdict asks the captain, even before the reviewer's card is up", async () => {
+  it("returns no report while its verdict asks the person, even before the reviewer's card is up", async () => {
     const env = await reviewedBuilder({ ask: true });
     try {
       expect(env.cardStore.listOpen().filter((card) => card.taskId === env.reviewId)).toEqual([]);
       const ops = env.ops.length;
       await env.builderReports("call", HAND_OVER);
       expect(env.ops.slice(ops)).toContainEqual(
-        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.captain),
+        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.person),
       );
       const again = env.ops.length;
       await env.builderReports("call", AGAIN);
       expect(env.ops.slice(again)).toContainEqual(
-        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.captain),
+        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.person),
       );
     } finally {
       env.repo.dispose();
     }
   });
 
-  // The builder's merge card up puts the version to the captain, as on the
-  // captain's "stop the review and merge it" (the batch journey
+  // The builder's merge card up puts the version to the person, as on the
+  // person's "stop the review and merge it" (the batch journey
   // agents-reach.spec.ts saw each report then re-reviewed): its report then
   // is not returned.
   it("returns no report while the builder's merge card is up", async () => {
@@ -342,19 +342,19 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
       await env.builderReports("call", HAND_OVER);
       expect(env.rereads()).toHaveLength(0);
       expect(env.ops.slice(ops)).toContainEqual(
-        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.captain),
+        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.person),
       );
     } finally {
       env.repo.dispose();
     }
   });
 
-  // Batch #805 sent this change back: on the captain's "stop the review and
+  // Batch #805 sent this change back: on the person's "stop the review and
   // merge it" the merge click took the builder's merge card down, and the
   // builder's next report was re-reviewed at the same version
   // (agents-reach.spec.ts saw a fifth review row). A merge click after the
   // verdict already decided it.
-  it("returns no report once the captain's merge click after the verdict took the card down", async () => {
+  it("returns no report once the person's merge click after the verdict took the card down", async () => {
     const env = await reviewedBuilder();
     try {
       const builderId = env.taskId;
@@ -370,7 +370,7 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
       await env.builderReports("call", HAND_OVER);
       expect(env.rereads()).toHaveLength(0);
       expect(env.ops.slice(ops)).toContainEqual(
-        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.captain),
+        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.person),
       );
     } finally {
       env.repo.dispose();
@@ -378,17 +378,17 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
   });
 
   // A held batch's Mac journey (agents-reach.spec.ts:411) saw a fifth
-  // reviewer steer: the captain's merge click landed while the host read
+  // reviewer steer: the person's merge click landed while the host read
   // the builder's branch for its next report, and the report went to the
   // reviewer as a re-read at the version already judged. Bounded check: the
   // click lands inside each workspace read of that branch reading in turn,
   // until a run whose reads end before it lands, where the merge card stays up.
-  it("returns no report wherever in the host's read of the branch the captain's merge click lands", async () => {
+  it("returns no report wherever in the host's read of the branch the person's merge click lands", async () => {
     const outcomes: {
       landedAt: number | null;
       chosen: string | null;
       rereads: number;
-      captain: boolean;
+      person: boolean;
     }[] = [];
     for (let at = 1; outcomes.at(-1)?.landedAt !== null; at++) {
       const env = await reviewedBuilder();
@@ -465,7 +465,7 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
           landedAt: reads >= at ? at : null,
           chosen: env.cardStore.chosenAction(card.id) ?? null,
           rereads: env.rereads().length,
-          captain: env.ops.slice(ops).some((op) => op.includes(REVIEW_NEW_HEAD_NEXT.captain)),
+          person: env.ops.slice(ops).some((op) => op.includes(REVIEW_NEW_HEAD_NEXT.person)),
         });
       } finally {
         for (const spy of spies) spy.mockRestore();
@@ -480,7 +480,7 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
           landedAt: landed ? index + 1 : null,
           chosen: landed ? "merge" : null,
           rereads: 0,
-          captain: true,
+          person: true,
         };
       }),
     );
@@ -497,17 +497,17 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
       await env.builderReports("call", HAND_OVER);
       expect(env.rereads()).toHaveLength(0);
       expect(env.ops.slice(ops)).toContainEqual(
-        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.captain),
+        expect.stringContaining(REVIEW_NEW_HEAD_NEXT.person),
       );
     } finally {
       env.repo.dispose();
     }
   });
 
-  // #2120: the captain's answer on the reviewer's own card is new to the
+  // #2120: the person's answer on the reviewer's own card is new to the
   // review, so a finding already sent at this version may go again as the
-  // fix the captain chose.
-  it("sends a finding already sent at this version again once the captain answered the reviewer's card", async () => {
+  // fix the person chose.
+  it("sends a finding already sent at this version again once the person answered the reviewer's card", async () => {
     const env = await reviewedBuilder({ card: true });
     try {
       const card = env.cardStore.listOpen().find((entry) => entry.taskId === env.reviewId);
@@ -524,9 +524,9 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
     }
   });
 
-  // A Review finding card the captain decides by a reply is settled by its
-  // reviewer, so the reply is the captain's answer to that card.
-  it("sends a finding already sent at this version again once the captain replied under the reviewer's card", async () => {
+  // A Review finding card the person decides by a reply is settled by its
+  // reviewer, so the reply is the person's answer to that card.
+  it("sends a finding already sent at this version again once the person replied under the reviewer's card", async () => {
     const env = await reviewedBuilder({ card: true });
     try {
       const card = env.cardStore.listOpen().find((entry) => entry.taskId === env.reviewId);
@@ -543,19 +543,19 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
 
   // Rule: after a review returns findings, every builder report made with
   // nothing changed - except a check-back or closing words while its work
-  // still moves - is followed by a reviewer turn or by a first-mate wake
+  // still moves - is followed by a reviewer turn or by a gm wake
   // saying the host did not return it; exactly the first report after each
   // verdict goes to the reviewer, except while the decision is the
-  // captain's (the verdict holds an ask-user finding, the reviewer's card
-  // or the builder's merge card is up, the captain's merge click came after
+  // person's (the verdict holds an ask-user finding, the reviewer's card
+  // or the builder's merge card is up, the person's merge click came after
   // the verdict, or the builder closed), when none does: the five example
   // cases above own that exception. And (#2120) at one version, with no
-  // answer of the captain's since, each auto-fix finding id goes to the
+  // answer of the person's since, each auto-fix finding id goes to the
   // builder at most once: a verdict with a new finding id sends its fix,
   // while one keeping the newest sent id as auto-fix is refused and records
-  // nothing, and its ask-user record then returns nothing until the captain
+  // nothing, and its ask-user record then returns nothing until the person
   // answers. Bounded: every sequence of up to three events over a report
-  // call, a needs_firstmate report, closing words and the reviewer's
+  // call, a needs_gm report, closing words and the reviewer's
   // verdict with a new finding or every finding sent so far (only while it
   // reads a returned answer), and of four over a call and both verdicts,
   // each from a fresh review at an unchanged version.
@@ -570,15 +570,15 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
   const cases = [...[1, 2, 3].flatMap((length) => sequences(length)), ...sequences(4, FOUR)]
     // A verdict needs the reviewer reading a returned answer: the first
     // report after each verdict is the one returned, and none is once the
-    // same finding went to the captain.
+    // same finding went to the person.
     .filter((sequence) => {
       let returned = false;
-      let captain = false;
+      let person = false;
       for (const event of sequence) {
         if (event === "newFinding" || event === "sameFinding") {
-          if (!returned || captain) return false;
+          if (!returned || person) return false;
           returned = false;
-          captain = event === "sameFinding";
+          person = event === "sameFinding";
         } else returned = true;
       }
       return true;
@@ -590,8 +590,8 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
       try {
         // Whether a report since the last findings verdict already went back.
         let spent = false;
-        // Whether the last verdict put the repeated finding to the captain.
-        let captain = false;
+        // Whether the last verdict put the repeated finding to the person.
+        let person = false;
         // Every auto-fix finding the builder got at this version.
         const sent = [F1];
         for (const [step, event] of sequence.entries()) {
@@ -620,7 +620,7 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
               sent.map((finding) => ({ ...finding, action: "ask-user" as const })),
             );
             expect(env.fixes(), label).toHaveLength(fixes);
-            captain = true;
+            person = true;
             continue;
           }
           const rereads = env.rereads().length;
@@ -628,10 +628,10 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
           const text = `${event} ${step}: no new commit for ${sent.at(-1)?.id}.`;
           await env.builderReports(event, text);
           const woke = env.ops.slice(ops);
-          if (captain) {
+          if (person) {
             expect(env.rereads(), label).toHaveLength(rereads);
             expect(woke, label).toContainEqual(
-              expect.stringContaining(REVIEW_NEW_HEAD_NEXT.captain),
+              expect.stringContaining(REVIEW_NEW_HEAD_NEXT.person),
             );
           } else if (!spent) {
             expect(env.rereads(), label).toHaveLength(rereads + 1);
@@ -650,12 +650,12 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
   }, 200_000);
 });
 
-// INF-17203: on Dec 23 a builder reported a new commit while its reviewer was
+// On Dec 23 a builder reported a new commit while its reviewer was
 // already reading it, so the host queued that report behind the reviewer's
 // turn. The turn returned a finding, the queued report was delivered next as
-// the builder's answer to it, and the reviewer put to the captain a dispute
+// the builder's answer to it, and the reviewer put to the person a dispute
 // the builder never made; it withdrew the card once the builder's fix came.
-// The captain asked why the finding was reported and then withdrawn at once.
+// The person asked why the finding was reported and then withdrawn at once.
 describe("a builder's report made before a finding reached it", () => {
   it("is taken back from the reviewer's lane once the verdict it waited behind read its version, and the builder's own answer returns", async () => {
     const env = await reviewedBuilder();
@@ -663,8 +663,8 @@ describe("a builder's report made before a finding reached it", () => {
       const { supervisor, specs, reviewer, reviewId, builder, taskId } = env;
       const version = await commit(env, "fix: hand F1 over");
       const claim = "F1 is handed over; the other repair's wait is an accepted risk.";
-      await specs[0]?.onReport?.(claim, undefined, { needsFirstmate: "Start its review." });
-      await supervisor.steer.steerCrewmate(reviewId, "Read the builder's new version.");
+      await specs[0]?.onReport?.(claim, undefined, { needsGm: "Start its review." });
+      await supervisor.steer.steerHelper(reviewId, "Read the builder's new version.");
       await tick();
       await reportTurn(builder, taskId, claim);
       const waiting = () =>
@@ -689,14 +689,14 @@ describe("a builder's report made before a finding reached it", () => {
   // The report answers F1 at the version F1's own verdict read, so the queued
   // handoff matches the last verdict's version: only new findings take it back.
   // A blocked verdict sends the builder none, so its report stays the
-  // reviewer's to read (INF-17542's finding R1).
+  // reviewer's to read.
   it.each(["recorded no verdict", "recorded a blocked verdict"])(
     "still reaches the reviewer when the turn it waited behind %s",
     async (ending) => {
       const env = await reviewedBuilder();
       try {
         const { supervisor, reviewer, reviewId, head } = env;
-        await supervisor.steer.steerCrewmate(reviewId, "Read the hand-over again.");
+        await supervisor.steer.steerHelper(reviewId, "Read the hand-over again.");
         await tick();
         await env.builderReports("call", "F1 is handed over.");
         expect(env.rereads()).toHaveLength(0);
@@ -711,21 +711,21 @@ describe("a builder's report made before a finding reached it", () => {
     },
   );
 
-  // INF-17542's finding R2: a handoff the lane gave up on, as a lost sign-in
-  // leaves it, stays there until the task closes, and the first mate passes
+  // A handoff the lane gave up on, as a lost sign-in
+  // leaves it, stays there until the task closes, and the GM passes
   // its findings on instead.
-  it("returns the builder's answer to findings the first mate passed on once their handoff was set aside", async () => {
+  it("returns the builder's answer to findings the GM passed on once their handoff was set aside", async () => {
     const env = await reviewedBuilder();
     try {
       const { supervisor, reviewId, builder, taskId, head } = env;
-      await supervisor.steer.steerCrewmate(reviewId, "Read the hand-over again.");
+      await supervisor.steer.steerHelper(reviewId, "Read the hand-over again.");
       await tick();
       vi.mocked(builder.steer).mockRejectedValueOnce(new Error("The sign-in ended."));
       await env.reverdict([{ ...F1, id: "F3", text: "The hand-over names no owner." }]);
       const fix = env.inbox.allFor(taskId).find((row) => row.facts?.kind === "review-handoff");
       if (!fix) throw new Error("The refused handoff left the lane.");
       env.inbox.markEscalated(fix.id);
-      await supervisor.steer.steerCrewmate(taskId, "The review found F3: name the owner.");
+      await supervisor.steer.steerHelper(taskId, "The review found F3: name the owner.");
       const answer = "F3's owner is the GM's to name; nothing to commit here.";
       await env.builderReports("call", answer);
       expect(env.rereads()).toHaveLength(1);
@@ -735,11 +735,11 @@ describe("a builder's report made before a finding reached it", () => {
     }
   });
 
-  it("is not returned when its turn ends after the verdict, and the first mate is told it answers nothing", async () => {
+  it("is not returned when its turn ends after the verdict, and the GM is told it answers nothing", async () => {
     const env = await reviewedBuilder();
     try {
       const { supervisor, specs, reviewId, builder, taskId } = env;
-      await supervisor.steer.steerCrewmate(reviewId, "Read the hand-over again.");
+      await supervisor.steer.steerHelper(reviewId, "Read the hand-over again.");
       await tick();
       await specs[0]?.onReport?.("F1 is handed over; nothing to commit.");
       await env.reverdict([{ ...F1, id: "F3", text: "The hand-over names no owner." }]);
@@ -900,7 +900,7 @@ describe("a builder's report made before a finding reached it", () => {
           if (move === "commit") versions.push(await commit(env, `fix: move ${at}`));
           if (move === "report") await specs[0]?.onReport?.(words(at));
           if (move === "read") {
-            await supervisor.steer.steerCrewmate(reviewId, "Read the newest version.");
+            await supervisor.steer.steerHelper(reviewId, "Read the newest version.");
             await tick();
           }
           if (move === "verdict")
@@ -943,7 +943,7 @@ describe("a builder's report made before a finding reached it", () => {
   }, 240_000);
 });
 
-// INF-11907 (INF-11899's approved plan, part a-review-when-ready): on Dec 10
+// An earlier task (an approved plan, part a-review-when-ready): on Dec 10
 // a rebuild's reviewer was handed 6 versions while all 17 of the builder's
 // reports named a check-back, and 27 of its 42 rounds read no new code. The
 // served fix rule says a report naming a check-back returns to no reviewer,
@@ -970,10 +970,10 @@ describe("a builder's report while its work still runs returns nothing to its re
     }
   });
 
-  // INF-16745: in a Mac journey a Careful builder recorded its validation
+  // In a Mac journey a Careful builder recorded its validation
   // plan with a check-back while its card waited. The report kept no
   // check-back, so the turn's closing words went to the reviewer as a plain
-  // report and its review landed before the captain's click, against
+  // report and its review landed before the person's click, against
   // docs/delivery-rigor.md: "A report naming a check-back ... returns
   // nothing to the reviewer".
   it("keeps the check-back of a validation report at a new head, so neither it nor its turn's closing words return, and the next report does", async () => {
@@ -997,10 +997,10 @@ describe("a builder's report while its work still runs returns nothing to its re
     }
   });
 
-  // A held-back report that still wakes the first mate (needs_firstmate
-  // beside its check-back) must not invite a steer of the reviewer: a first
-  // mate steer records no once name, so the version would be read twice.
-  it("tells the first mate a check-back report at a new head is held back, not to steer the reviewer", async () => {
+  // A held-back report that still wakes the GM (needs_gm
+  // beside its check-back) must not invite a steer of the reviewer: a
+  // GM steer records no once name, so the version would be read twice.
+  it("tells the GM a check-back report at a new head is held back, not to steer the reviewer", async () => {
     const env = await reviewedBuilder();
     try {
       await commit(env, "fix: hand F1 over");
@@ -1101,7 +1101,7 @@ describe("a builder's report while its work still runs returns nothing to its re
     prerequisitePublication: false,
   });
 
-  it("returns a new effect request and the captain's yes, and none of the effect's started and succeeded records", async () => {
+  it("returns a new effect request and the person's yes, and none of the effect's started and succeeded records", async () => {
     const env = await reviewedBuilder();
     try {
       const { tasks, taskId, head } = env;
@@ -1136,7 +1136,7 @@ describe("a builder's report while its work still runs returns nothing to its re
       expect(env.rereads()).toHaveLength(2);
       await read();
 
-      // Another reader clears the exact effect, and the captain says yes on its card.
+      // Another reader clears the exact effect, and the person says yes on its card.
       record((state) => {
         const cleared = recordValidation(
           state,

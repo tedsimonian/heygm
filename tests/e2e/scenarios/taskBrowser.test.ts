@@ -3,7 +3,7 @@ import recorded from "../../fixtures/task-browser-local-refusal.json";
 import { MOCK_BROWSER_REPORT_PREFIX, TASK_BROWSER_PROMPT_MARKER, taskBrowser } from "./taskBrowser";
 
 /**
- * INF-1765, established by INF-1764's recorded Claude request replay:
+ * Established by an earlier task's recorded Claude request replay:
  * the local-server refusal arrived with fill and reload, not open.
  * Replay the captured state/refusal excerpts at the scenario's report
  * boundary; the existing journeys own browser actions and security.
@@ -26,7 +26,7 @@ for (const indices of [[0], [1, 4], [4], [6], []]) {
     });
     const answer = taskBrowser()({
       body,
-      isFirstmate: false,
+      isGm: false,
       wantsStream: true,
       latestUserTail: body,
       hasToolResults: true,

@@ -5,15 +5,15 @@ import { calledTool, providerMessages } from "../providerRequest";
 import { MOCK_GITHUB_STORY, preparedRevision, prepareMockStory } from "./changeStory";
 
 /**
- * INF-2796: a local-only crewmate commits the meter fix and offers its merge
+ * A local-only helper commits the meter fix and offers its merge
  * with a story that lists one after-merge step, or none. The step's own
- * crewmate, once the app starts it, keeps its turn open, the way a crewmate
+ * helper, once the app starts it, keeps its turn open, the way a helper
  * goes on working.
  */
 export const AFTER_MERGE_STORY_MARKER = "offer the meter fix with what comes after";
 export const NO_AFTER_MERGE_STORY_MARKER = "offer the meter fix with nothing after";
 export const WAITING_AFTER_MERGE_STORY_MARKER = "offer the meter fix with work that waits";
-export const FIRSTMATE_AFTER_MERGE_STORY_MARKER = "offer the meter fix with an app change after";
+export const GM_AFTER_MERGE_STORY_MARKER = "offer the meter fix with an app change after";
 export const AFTER_MERGE_STORY_TITLE = "fix: the meter reads on time";
 
 export const METER_AFTER_MERGE_STEP = {
@@ -37,12 +37,12 @@ export const WAITING_AFTER_MERGE_STEPS = [
 ] satisfies AfterMergeStep[];
 
 /**
- * INF-3060's finding 4: the meter fix also leaves an Automation rule behind,
- * a change in the app that no crewmate can reach, so its story names the
- * first mate as the one who removes it once the fix merges.
+ * The meter fix also leaves an Automation rule behind,
+ * a change in the app that no helper can reach, so its story names the
+ * GM as the one who removes it once the fix merges.
  */
-export const FIRSTMATE_AFTER_MERGE_STEP = {
-  doer: "firstmate",
+export const GM_AFTER_MERGE_STEP = {
+  doer: "gm",
   title: "Delete the meter lag Automation rule",
   goal: "Automation no longer runs the rule that adds a lag correction to each meter reading.",
   why: "That rule made up for the meter's old lag; once this fix reads on time, it double-counts.",
@@ -50,16 +50,16 @@ export const FIRSTMATE_AFTER_MERGE_STEP = {
 
 export function afterMergeStory(): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream }) => {
-      if (isFirstmate || !wantsStream) return undefined;
-      // The filed step's crewmate: its brief says who filed it and why.
+    ({ body, isGm, wantsStream }) => {
+      if (isGm || !wantsStream) return undefined;
+      // The filed step's helper: its brief says who filed it and why.
       if (body.includes(FOLLOWUP_PROVENANCE_OPENING) && body.includes(METER_AFTER_MERGE_STEP.why))
         return { held: true };
       const waiting = body.includes(WAITING_AFTER_MERGE_STORY_MARKER);
       const steps = waiting
         ? WAITING_AFTER_MERGE_STEPS
-        : body.includes(FIRSTMATE_AFTER_MERGE_STORY_MARKER)
-          ? [FIRSTMATE_AFTER_MERGE_STEP]
+        : body.includes(GM_AFTER_MERGE_STORY_MARKER)
+          ? [GM_AFTER_MERGE_STEP]
           : body.includes(AFTER_MERGE_STORY_MARKER)
             ? [METER_AFTER_MERGE_STEP]
             : undefined;

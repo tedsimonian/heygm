@@ -415,7 +415,7 @@ describe("opt-in custom transport on actual sockets", () => {
     expect(String(missed)).not.toContain("exceeds the context window");
   });
 
-  // A provider's 4xx refusal reaches the form with its own reason (INF-6842):
+  // A provider's 4xx refusal reaches the form with its own reason:
   // cut, on one line, and never carrying a key or secret header it echoed.
   it("keeps a short, one-line, secret-free excerpt of a generation refusal's reason", async () => {
     const key = "opaque-synthetic-secret";
@@ -531,7 +531,7 @@ describe("opt-in custom transport on actual sockets", () => {
     await expect(consume).rejects.toMatchObject({ category: "cancelled" });
   });
 
-  // INF-3100: the person's exception for an address whose DNS answers are
+  // The person's exception for an address whose DNS answers are
   // reserved or mixed still holds every request to what no exception reaches.
   it("holds an excepted address's every request away from this computer and metadata answers", async () => {
     let reached = 0;

@@ -1,14 +1,14 @@
 /**
- * WI-19 - the replay engine behind `scripts/replay-captain-session.ts`.
+ * WI-19 - the replay engine behind `scripts/replay-person-session.ts`.
  *
- * A captain session is replayed against the CURRENT host code: the real
- * FirstmateAgent (its emit_card lint, ownership rules and ask capture) and
- * the real CrewSupervisor (the whose-turn sort, wake routing, closes,
+ * A person session is replayed against the CURRENT host code: the real
+ * GmAgent (its emit_card lint, ownership rules and ask capture) and
+ * the real StudioSupervisor (the whose-turn sort, wake routing, closes,
  * hygiene) run over an in-memory database built by the app's own
- * migrations. Only the MODELS are recorded: every Firstmate turn plays back
- * the tool calls the orchestrator made (crew_status, supervision_log,
+ * migrations. Only the MODELS are recorded: every GM turn plays back
+ * the tool calls the orchestrator made (studio_status, supervision_log,
  * check_pr_ci and the other read or outside-world tools answer from the
- * recording) and every crewmate turn plays back its recorded session.
+ * recording) and every helper turn plays back its recorded session.
  * Nothing reaches a provider, the network, or a real repository.
  *
  * Since S7c there is no recorded triage to play: what a report earns is the
@@ -23,8 +23,8 @@
  *
  * Its parts sit beside it: the recording and the refs a recorded answer is
  * matched by (`./recording.ts`), the recorded inputs in playback order
- * (`./timeline.ts`), the id maps (`./ids.ts`), crewmates' recorded sessions
- * (`./crew.ts`), recorded calls in today's vocabulary (`./translation.ts`)
+ * (`./timeline.ts`), the id maps (`./ids.ts`), helpers' recorded sessions
+ * (`./studio.ts`), recorded calls in today's vocabulary (`./translation.ts`)
  * and what the report observes (`./observations.ts`).
  *
  * Loaded through Vite's module runner by the CLI (core modules use path
@@ -38,18 +38,18 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CardChoiceUnavailableError } from "../../src/core/orchestrator/cardActions.ts";
-import { CrewSupervisor } from "../../src/core/orchestrator/crewSupervisor.ts";
-import { crewmateSessionSpec } from "../../src/core/orchestrator/crewSession.ts";
+import { StudioSupervisor } from "../../src/core/orchestrator/studioSupervisor.ts";
+import { helperSessionSpec } from "../../src/core/orchestrator/studioSession.ts";
 import {
   actionTookEffect,
   type DeliveryNote,
 } from "../../src/core/orchestrator/answerDelivery.ts";
 import { emoteMark } from "../../src/core/orchestrator/emoteMarks.ts";
-import { FirstmateAgent } from "../../src/core/orchestrator/firstmateAgent.ts";
+import { GmAgent } from "../../src/core/orchestrator/gmAgent.ts";
 import { appPathsFor } from "../../src/core/paths.ts";
 import {
-  buildCrewmateSystemPrompt,
-  buildFirstmateSystemPrompt,
+  buildHelperSystemPrompt,
+  buildGmSystemPrompt,
 } from "../../src/core/pi/piResources.ts";
 import { PI_CONTROL_PROFILE } from "../../src/core/pi/session.ts";
 import type { BoundTool } from "../../src/core/session/tools.ts";
@@ -62,7 +62,7 @@ import type {
 import { CardStore } from "../../src/core/storage/cardStore.ts";
 import { openInMemoryDatabase } from "../../src/core/storage/db.ts";
 import {
-  FIRSTMATE_RECIPIENT,
+  GM_RECIPIENT,
   InboxStore,
   WAKE_COALESCE_MS,
   wakeIdentity,
@@ -74,12 +74,12 @@ import { seedTask } from "../../src/core/tasks/seedTask.ts";
 import { TaskService } from "../../src/core/tasks/taskService.ts";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry.ts";
 import { type Card, type CardAnswer, cardPresentation } from "../../src/shared/cards.ts";
-import { resolveFirstmateCardId } from "../../src/core/pi/cardTool.ts";
+import { resolveGmCardId } from "../../src/core/pi/cardTool.ts";
 import { parseTasksQueryText } from "../../src/core/pi/taskTools.ts";
 import { renderWake, type WakeFacts } from "../../src/core/orchestrator/wakes.ts";
-import { FIRSTMATE_EMOTES } from "../../src/shared/emotes.ts";
+import { GM_EMOTES } from "../../src/shared/emotes.ts";
 import { UNSTATED_TURN_ERROR } from "../../src/shared/events.ts";
-import { FIRSTMATE_SESSION_ID } from "../../src/shared/observe.ts";
+import { GM_SESSION_ID } from "../../src/shared/observe.ts";
 import { cardIdFromEmitResult } from "../dispatch-corpus/cards.ts";
 import { taskIdFromSpawnResult } from "../extract-dispatch-corpus.ts";
 import {
@@ -106,7 +106,7 @@ import {
 } from "../recorded-tables.ts";
 import { recordedAllowances } from "./allowances.ts";
 import { type PlayedTool, playedTools } from "./commandCalls.ts";
-import { CrewPlayback } from "./crew.ts";
+import { StudioPlayback } from "./studio.ts";
 import { ReplayIds } from "./ids.ts";
 import {
   CardObserver,
@@ -116,18 +116,18 @@ import {
   sha,
 } from "./observations.ts";
 import {
-  type CrewRecording,
-  type CrewSegment,
+  type StudioRecording,
+  type StudioSegment,
   factsWakeRef,
-  firstmatePromptParts,
+  gmPromptParts,
   type JsonRecord,
   type LiveWake,
   MATCH_LOOKAHEAD_MS,
   normalizeWording,
   type RecordedCall,
-  type RecordedFirstmateTurn,
-  readCrewRecording,
-  readFirstmateRecording,
+  type RecordedGmTurn,
+  readStudioRecording,
+  readGmRecording,
   refAliases,
   samePrefix,
   TASK_WAKE_KINDS,
@@ -154,16 +154,16 @@ import { type ReplayWindow, windowTables } from "./window.ts";
 export type ReplaySources = {
   /** The session's name in reports and in the baseline file. */
   name: string;
-  /** The Firstmate's rolling session transcripts. */
+  /** The GM's rolling session transcripts. */
   orchestratorFiles: string[];
-  /** Recorded task id -> that crewmate's session transcripts. */
-  crewmateFiles: Record<string, string[]>;
+  /** Recorded task id -> that helper's session transcripts. */
+  helperFiles: Record<string, string[]>;
   /**
    * The retired supervision session's transcripts. Still discovered so an
    * existing fixture directory loads unchanged; nothing replays them.
    */
   supervisionFiles: string[];
-  /** firstmate.db, or a scrubbed tables.json dump. */
+  /** gm.db, or a scrubbed tables.json dump. */
   tablesPath: string | null;
   /** Replay only this stretch of the recording (`--from` / `--to`, `./window.ts`). */
   window?: ReplayWindow | null;
@@ -174,7 +174,7 @@ export type ReplaySources = {
    */
   plainLabels?: string | null;
   /**
-   * The hand-labelled captain choices (the plan-to-build handoff), one row
+   * The hand-labelled person choices (the plan-to-build handoff), one row
    * per card and action: `tests/fixtures/approval-labels/labels.jsonl` by
    * default. A choice with no row is not scored.
    */
@@ -182,22 +182,22 @@ export type ReplaySources = {
 };
 
 /**
- * Why a recorded crewmate turn never played: the input it answered never
- * reached it under the current host (`docs/replay-harness.md`, "Crewmate
+ * Why a recorded helper turn never played: the input it answered never
+ * reached it under the current host (`docs/replay-harness.md`, "Helper
  * turns").
  */
-export type UnplayedCrewReason =
-  /** The Firstmate turn whose spawn started the crewmate never played. */
+export type UnplayedStudioReason =
+  /** The GM turn whose spawn started the helper never played. */
   | "spawn-not-played"
-  /** The replay never started the crewmate for any other reason. */
+  /** The replay never started the helper for any other reason. */
   | "not-started"
-  /** It answered the captain's choice on a card the replay never showed. */
+  /** It answered the person's choice on a card the replay never showed. */
   | "card-not-shown"
-  /** It answered the captain's thread reply under a card the replay never showed, or one the host refused. */
+  /** It answered the person's thread reply under a card the replay never showed, or one the host refused. */
   | "reply-not-delivered"
-  /** It answered a Firstmate steer whose recorded turn never played. */
+  /** It answered a GM steer whose recorded turn never played. */
   | "steer-not-played"
-  /** It answered a Firstmate steer whose turn played, but whose words never reached it within ten minutes of its recorded moment. */
+  /** It answered a GM steer whose turn played, but whose words never reached it within ten minutes of its recorded moment. */
   | "steer-not-received"
   /** None of the above: an input the replay never served, with no named cause. */
   | "unserved";
@@ -216,47 +216,47 @@ export type SessionReport = {
   /** The window the recording was trimmed to, as ISO times; null for the whole recording. */
   window: { from: string | null; to: string | null } | null;
   provenance: {
-    firstmate_prompt_sha: string;
-    crewmate_prompt_sha: string;
+    gm_prompt_sha: string;
+    helper_prompt_sha: string;
   };
   /** How much of the recording the current code actually exercised. */
   fidelity: {
-    recorded_captain_turns: number;
-    replayed_captain_turns: number;
+    recorded_person_turns: number;
+    replayed_person_turns: number;
     recorded_op_turns: number;
     played_op_turns: number;
-    unrecorded_firstmate_wakes: number;
-    crewmate_sessions: number;
-    /** Every turn the crewmates' recordings hold, and those the replay played. */
-    recorded_crewmate_turns: number;
-    played_crewmate_turns: number;
-    unrecorded_crewmate_turns: number;
+    unrecorded_gm_wakes: number;
+    helper_sessions: number;
+    /** Every turn the helpers' recordings hold, and those the replay played. */
+    recorded_helper_turns: number;
+    played_helper_turns: number;
+    unrecorded_helper_turns: number;
     missing_tools: string[];
     skipped_card_resolutions: number;
-    /** The captain's replies in card threads, and those the current host never took. */
+    /** The person's replies in card threads, and those the current host never took. */
     recorded_thread_replies: number;
     skipped_thread_replies: number;
-    /** The folds the first mate's recording holds, and those its replayed session went through. */
+    /** The folds the GM's recording holds, and those its replayed session went through. */
     recorded_folds: number;
     replayed_folds: number;
     settle_timeouts: number;
   };
   metrics: MetricScores;
   details: {
-    /** Captain turns in playback order, with their recorded timestamps. */
-    captain_turn_order: { at: string; user: string }[];
+    /** Person turns in playback order, with their recorded timestamps. */
+    person_turn_order: { at: string; user: string }[];
     /** Recorded choices current admission refuses; never force them through. */
     refused_card_choices: string[];
-    /** Recorded resolutions that were the emitter's own close_card, by title: never captain inputs. */
+    /** Recorded resolutions that were the emitter's own close_card, by title: never person inputs. */
     withdrawn_cards: string[];
     /** Recorded resolutions written by task retirement, by title: host output, never choices. */
     retired_cards: string[];
-    /** Every recorded crewmate turn the replay never played, by crewmate and turn, and why. */
-    unplayed_crewmate_turns: {
-      crewmate: string;
+    /** Every recorded helper turn the replay never played, by helper and turn, and why. */
+    unplayed_helper_turns: {
+      helper: string;
       turn: number;
       at: string;
-      reason: UnplayedCrewReason;
+      reason: UnplayedStudioReason;
     }[];
     lock_refusals: { tool: string; task: string | null }[];
     duplicate_pairs: { task: string | null; first: string; second: string; similarity: number }[];
@@ -264,7 +264,7 @@ export type SessionReport = {
     escalations: ObservedEscalation[];
     unrecorded_wakes: string[];
     /**
-     * What each by-key task read the first mate played said of the captain's
+     * What each by-key task read the GM played said of the person's
      * newest choice there: the action, the answers sent with it and the words
      * or markup of the offer they were given on, where the read carries it.
      */
@@ -289,7 +289,7 @@ export type SessionReport = {
       grounded_starts: number;
     }[];
     /**
-     * Every program the replayed first mate filed (INF-799 piece 3), in
+     * Every program the replayed GM filed, in
      * filing order: its title, whether it sits under a parent, the bound it
      * proposed, and whether the host's runner started it. Its script never
      * runs here (`unplayedProgram`), so it has no parts.
@@ -314,12 +314,12 @@ export type SessionReport = {
  * installer or knowledge store either: `personalize`, `install_plugin` and
  * the knowledge pair answer as recorded too, as does `story`, whose pages it
  * does not hold, and so does the integrations
- * pair, which reaches GitHub through the captain's sign-in. `check_pr_ci` is
+ * pair, which reaches GitHub through the person's sign-in. `check_pr_ci` is
  * retired and answers as recorded for the same reason. No call is live in a
  * replay, so `say_on_call` answers as recorded too.
  */
 const RECORDED_ANSWER_TOOLS = new Set([
-  "crew_status",
+  "studio_status",
   "supervision_log",
   "check_pr_ci",
   "locate_project",
@@ -342,15 +342,15 @@ const RECORDED_ANSWER_TOOLS = new Set([
   "say_on_call",
 ]);
 
-/** The first mate's emote tool, retired when its emote became a mark in its words. */
+/** The GM's emote tool, retired when its emote became a mark in its words. */
 const RETIRED_EMOTE_TOOL = "emote";
 
-/** A successful call to one of these is the Firstmate acting on a wake. */
+/** A successful call to one of these is the GM acting on a wake. */
 const ACTION_TOOLS = new Set([
-  "steer_crewmate",
-  "interrupt_crewmate",
+  "steer_helper",
+  "interrupt_helper",
   "settle_task",
-  "spawn_crewmate",
+  "spawn_helper",
   "create_task",
   "update_task",
   "link_tasks",
@@ -369,7 +369,7 @@ const REFUSAL_TEXT =
   /^(refused|could not|cannot|can't|unable|not allowed)\b|answer ownership conflict|being triaged|try again in a moment/i;
 
 /**
- * Whether a played call was the Firstmate acting. A refusal never is, and
+ * Whether a played call was the GM acting. A refusal never is, and
  * `app_change` answers its refusals and its Settings handover in words, so
  * only its applied answer - the action and the value it now holds - acts.
  */
@@ -433,7 +433,7 @@ type PlayedTurn = {
   cardsShown: string[];
   actions: number;
   spawned: boolean;
-  /** What the recording shows took effect (or was refused) after the captain's message, in order. */
+  /** What the recording shows took effect (or was refused) after the person's message, in order. */
   delivery: DeliveryNote[];
 };
 
@@ -456,55 +456,55 @@ class Replay {
   private readonly inbox = new InboxStore(this.db);
   private readonly ledger = new DecisionStore(this.db);
   private readonly settings = new SettingsStore(this.db);
-  private supervisor!: CrewSupervisor;
-  private firstmate!: FirstmateAgent;
-  /** The prompt the replayed first mate was served: its commands' list is part of it. */
-  private firstmatePromptSha: string | undefined;
+  private supervisor!: StudioSupervisor;
+  private gm!: GmAgent;
+  /** The prompt the replayed GM was served: its commands' list is part of it. */
+  private gmPromptSha: string | undefined;
   /**
    * The wakes the whose-turn rule escalated this run (S7c). The rule's
-   * `captain` verdict IS the escalation now - the retired session's
+   * `person` verdict IS the escalation now - the retired session's
    * "fleet event escalated to you" prefix has no writer - so the op-turn
    * loop scores a payload as an escalation when the rule recorded it.
    */
-  /** A `captain` sort's wake with no typed facts, by its words. */
+  /** A `person` sort's wake with no typed facts, by its words. */
   private readonly ruleEscalations = new Set<string>();
-  /** A `captain` sort's typed wake, by its identity (P6): what the Firstmate is served is that row. */
+  /** A `person` sort's typed wake, by its identity (P6): what the GM is served is that row. */
   private readonly escalatedWakes = new Set<string>();
 
   /** The task rows that existed before the session, seeded rather than commissioned. */
   private readonly seeded = new Set<string>();
   private readonly ids = new ReplayIds();
   private pendingSpawnAlias: string | null = null;
-  /** Firstmate turns still playing; a crewmate's turns count in `crewPlayback.inflight`. */
+  /** GM turns still playing; a helper's turns count in `studioPlayback.inflight`. */
   private inflight = 0;
-  /** Streams words into the replayed first mate session, once it is open. */
-  private streamFirstmate: ((text: string) => void) | undefined;
+  /** Streams words into the replayed GM session, once it is open. */
+  private streamGm: ((text: string) => void) | undefined;
 
-  private readonly captainTurns: RecordedFirstmateTurn[] = [];
-  /** The captain's thread replies the replay never delivered, with the crewmate whose card they were under. */
+  private readonly personTurns: RecordedGmTurn[] = [];
+  /** The person's thread replies the replay never delivered, with the helper whose card they were under. */
   private readonly skippedReplies: { taskAlias: string | null; text: string }[] = [];
-  private readonly opTurns: RecordedFirstmateTurn[] = [];
+  private readonly opTurns: RecordedGmTurn[] = [];
   private readonly folds: number[] = [];
-  /** Folds the replayed first mate session; undefined until that session opens. */
-  private foldFirstmate: (() => void) | undefined;
-  private readonly captainPlays = new Map<RecordedFirstmateTurn, PlayedTurn>();
-  private readonly captainTurnOrder: RecordedFirstmateTurn[] = [];
-  private readonly pendingCaptainSteers: string[] = [];
-  private readonly crew = new Map<string, CrewRecording>();
+  /** Folds the replayed GM session; undefined until that session opens. */
+  private foldGm: (() => void) | undefined;
+  private readonly personPlays = new Map<RecordedGmTurn, PlayedTurn>();
+  private readonly personTurnOrder: RecordedGmTurn[] = [];
+  private readonly pendingPersonSteers: string[] = [];
+  private readonly studio = new Map<string, StudioRecording>();
   private tables!: RecordedTables;
   /** What the recording says happened, read once before it plays (`./timeline.ts`). */
   private recorded!: RecordedTimeline;
 
   private readonly fidelity: SessionReport["fidelity"] = {
-    recorded_captain_turns: 0,
-    replayed_captain_turns: 0,
+    recorded_person_turns: 0,
+    replayed_person_turns: 0,
     recorded_op_turns: 0,
     played_op_turns: 0,
-    unrecorded_firstmate_wakes: 0,
-    crewmate_sessions: 0,
-    recorded_crewmate_turns: 0,
-    played_crewmate_turns: 0,
-    unrecorded_crewmate_turns: 0,
+    unrecorded_gm_wakes: 0,
+    helper_sessions: 0,
+    recorded_helper_turns: 0,
+    played_helper_turns: 0,
+    unrecorded_helper_turns: 0,
     missing_tools: [],
     skipped_card_resolutions: 0,
     recorded_thread_replies: 0,
@@ -525,9 +525,9 @@ class Replay {
     approvals: [] as (ObservedApproval & { card: string; choice: string; plan: string | null })[],
   };
 
-  private readonly crewPlayback = new CrewPlayback({
+  private readonly studioPlayback = new StudioPlayback({
     ids: this.ids,
-    crew: this.crew,
+    studio: this.studio,
     fidelity: this.fidelity,
     steersTo: (alias) => this.recorded.steers.get(alias) ?? [],
     pendingSpawnAlias: () => this.pendingSpawnAlias,
@@ -537,16 +537,16 @@ class Replay {
 
   constructor(
     private readonly sources: ReplaySources,
-    private readonly firstmateCommands: boolean,
+    private readonly gmCommands: boolean,
   ) {}
 
   async run(): Promise<SessionReport> {
     this.load();
     this.recorded = recordedTimeline({
-      captainTurns: this.captainTurns,
+      personTurns: this.personTurns,
       opTurns: this.opTurns,
       folds: this.folds,
-      crew: this.crew,
+      studio: this.studio,
       tables: this.tables,
     });
     this.fidelity.recorded_thread_replies = this.recorded.threadReplies;
@@ -571,7 +571,7 @@ class Replay {
       await this.flush();
       return this.report();
     } finally {
-      this.firstmate?.dispose();
+      this.gm?.dispose();
       this.supervisor?.disposeAll();
       this.clock.restore();
       rmSync(this.dir, { recursive: true, force: true });
@@ -584,18 +584,18 @@ class Replay {
       this.sources.tablesPath ? readRecordedTables(this.sources.tablesPath) : emptyTables(),
       window,
     );
-    const recording = readFirstmateRecording(this.sources.orchestratorFiles, window);
-    this.captainTurns.push(...recording.captain);
+    const recording = readGmRecording(this.sources.orchestratorFiles, window);
+    this.personTurns.push(...recording.person);
     this.opTurns.push(...recording.op);
     this.folds.push(...recording.folds);
     this.fidelity.recorded_folds = this.folds.length;
-    this.fidelity.recorded_captain_turns = this.captainTurns.length;
+    this.fidelity.recorded_person_turns = this.personTurns.length;
     this.fidelity.recorded_op_turns = this.opTurns.length;
-    for (const [alias, files] of Object.entries(this.sources.crewmateFiles)) {
-      this.crew.set(alias, readCrewRecording(alias, files, window));
+    for (const [alias, files] of Object.entries(this.sources.helperFiles)) {
+      this.studio.set(alias, readStudioRecording(alias, files, window));
     }
-    this.fidelity.crewmate_sessions = this.crew.size;
-    this.fidelity.recorded_crewmate_turns = [...this.crew.values()].reduce(
+    this.fidelity.helper_sessions = this.studio.size;
+    this.fidelity.recorded_helper_turns = [...this.studio.values()].reduce(
       (sum, recording) => sum + recording.segments.length,
       0,
     );
@@ -604,25 +604,25 @@ class Replay {
   private wire(): void {
     const workspace = isolatedWorkspace(this.paths, true);
     // The replay's one session factory: a session with the coding set is a
-    // crewmate's recorded session, any other the Firstmate's recorded turns.
+    // helper's recorded session, any other the GM's recorded turns.
     const sessions: SessionFactory = {
       backend: "pi",
       controlProfile: PI_CONTROL_PROFILE,
       open: async (spec) => {
-        if (spec.builtins === "coding") return this.crewPlayback.open(spec);
-        this.firstmatePromptSha = sha(spec.instructions.base);
-        return this.firstmateSession(spec.tools);
+        if (spec.builtins === "coding") return this.studioPlayback.open(spec);
+        this.gmPromptSha = sha(spec.instructions.base);
+        return this.gmSession(spec.tools);
       },
     };
     const cardStore = new CardStore(this.db);
-    const crewOptions: ConstructorParameters<typeof CrewSupervisor>[0] = {
+    const studioOptions: ConstructorParameters<typeof StudioSupervisor>[0] = {
       sessions: { pi: sessions },
       bind: async () => ({ backend: "pi", runtime: {} as ModelRuntime }),
-      // The crewmate preset, keeping each crewmate's callbacks for its
+      // The helper preset, keeping each helper's callbacks for its
       // recorded tool calls to play into.
-      sessionSpec: (crewmate, binding) => {
-        this.crewPlayback.specs.set(crewmate.taskId, crewmate);
-        return crewmateSessionSpec(this.paths, crewmate, binding);
+      sessionSpec: (helper, binding) => {
+        this.studioPlayback.specs.set(helper.taskId, helper);
+        return helperSessionSpec(this.paths, helper, binding);
       },
       workspace,
       repos: this.repos,
@@ -632,16 +632,16 @@ class Replay {
       paths: this.paths,
       mergePullRequest: async () => ({ ok: true, text: "merged (replay)" }),
       programProcess: unplayedProgram,
-      hasRunningJobs: (taskId) => this.crewPlayback.hasRunningJobs(taskId),
+      hasRunningJobs: (taskId) => this.studioPlayback.hasRunningJobs(taskId),
       // The whose-turn sort's record (S7c), exactly as services.ts wires
       // it, plus the set the escalation metric reads: an escalation is a
-      // `captain` verdict now, not a prefix in the wake's wording.
+      // `person` verdict now, not a prefix in the wake's wording.
       recordSort: ({ taskId, wake, facts, verdict, summary, rule, wakeKind, effect }) => {
         this.ledger.transaction(() => {
           this.ledger.recordSort({ taskId, wake, facts, verdict, summary, rule, wakeKind });
           effect?.();
         });
-        if (verdict !== "captain") return;
+        if (verdict !== "person") return;
         if (facts) this.escalatedWakes.add(wakeIdentity({ facts }, wakeKind));
         else this.ruleEscalations.add(wake);
       },
@@ -651,7 +651,7 @@ class Replay {
     };
     const selfSourceDir = join(this.dir, "self-source");
     mkdirSync(selfSourceDir, { recursive: true });
-    const seatOptions: Omit<ConstructorParameters<typeof FirstmateAgent>[0], "supervisor"> = {
+    const seatOptions: Omit<ConstructorParameters<typeof GmAgent>[0], "supervisor"> = {
       paths: this.paths,
       inbox: this.inbox,
       settings: this.settings,
@@ -665,19 +665,19 @@ class Replay {
       selfSourceDir,
       supervisionLog: (limit) => this.ledger.recent(limit),
       flagMissedEscalation: (input) => this.ledger.flagMissedEscalation(input),
-      // The captain's duplicate label lands on the replay's own card, as
+      // The person's duplicate label lands on the replay's own card, as
       // services.ts wires it, so the duplicate metric counts it.
       flagDuplicate: (input) => this.supervisor.flagDuplicate(input),
       seats: { pi: sessions },
-      appToolCommands: () => this.firstmateCommands,
+      appToolCommands: () => this.gmCommands,
     };
-    const host = wireIsolatedHost(crewOptions, seatOptions);
+    const host = wireIsolatedHost(studioOptions, seatOptions);
     this.supervisor = host.supervisor;
-    this.firstmate = host.firstmate;
+    this.gm = host.gm;
   }
 
   /** Repos the recorded context block names, adopted from empty folders under the recorded names. */
-  private async ensureRepos(fleet: RecordedFirstmateTurn["fleet"]): Promise<void> {
+  private async ensureRepos(fleet: RecordedGmTurn["fleet"]): Promise<void> {
     for (const repo of fleet?.repos ?? []) {
       if (this.ids.toReplay.has(repo.id)) continue;
       const path = join(this.dir, "repos", repo.name);
@@ -708,7 +708,7 @@ class Replay {
 
   /** Task rows that existed before the session, driven through the one writer. */
   private async seedBefore(startAt: number): Promise<void> {
-    const firstFleet = this.captainTurns.find((turn) => turn.fleet)?.fleet ?? null;
+    const firstFleet = this.personTurns.find((turn) => turn.fleet)?.fleet ?? null;
     await this.ensureRepos(firstFleet);
     for (const row of this.tables.tasks) {
       const id = stringColumn(row, "id");
@@ -739,7 +739,7 @@ class Replay {
         createdAt: created,
         repoId: repoId ? (this.ids.toReplay.get(repoId) ?? null) : null,
         worktreeDir: legacy.worktree ? join(this.paths.worktreesDir, id) : "",
-        branch: legacy.worktree ? `fm/task-${id}` : "",
+        branch: legacy.worktree ? `heygm/task-${id}` : "",
       });
       this.ids.alias(id, id);
       this.seeded.add(id);
@@ -757,19 +757,19 @@ class Replay {
     if (key && replayKey) this.ids.alias(key, replayKey);
   }
 
-  private firstmateSession(served: readonly BoundTool[]): ModelSession {
+  private gmSession(served: readonly BoundTool[]): ModelSession {
     const tools = playedTools(served);
     const listeners = new Set<(event: SessionEvent) => void>();
-    this.streamFirstmate = (text) => {
-      const event: SessionEvent = { type: "assistant_delta", taskId: FIRSTMATE_SESSION_ID, text };
+    this.streamGm = (text) => {
+      const event: SessionEvent = { type: "assistant_delta", taskId: GM_SESSION_ID, text };
       for (const listener of listeners) listener(event);
     };
-    this.foldFirstmate = () => {
+    this.foldGm = () => {
       for (const listener of listeners) listener({ type: "context_compacted" });
     };
     let streaming = false;
     const endTurn = (closing: { text: string; failed: boolean; error: string | null }) => {
-      const taskId = FIRSTMATE_SESSION_ID;
+      const taskId = GM_SESSION_ID;
       const text = closing.text.trim();
       const events: SessionEvent[] = [
         ...(closing.failed
@@ -783,7 +783,7 @@ class Replay {
       }
     };
     return {
-      sessionId: "replay-firstmate",
+      sessionId: "replay-gm",
       controlProfile: PI_CONTROL_PROFILE,
       // The recorded turns are the record: the replay keeps none of its own.
       resume: () => undefined,
@@ -799,7 +799,7 @@ class Replay {
         streaming = true;
         this.inflight += 1;
         // The recorded model read each input it played, as a live session
-        // says: the host takes the captain's authority only from messages the
+        // says: the host takes the person's authority only from messages the
         // turn read (docs/task-capture.md, "Mechanics").
         const read = (input: string) => {
           const event: SessionEvent = {
@@ -810,11 +810,11 @@ class Replay {
         };
         try {
           read(text);
-          endTurn(await this.onFirstmatePrompt(text, tools));
-          while (this.pendingCaptainSteers.length > 0) {
-            const steer = this.pendingCaptainSteers.shift() as string;
+          endTurn(await this.onGmPrompt(text, tools));
+          while (this.pendingPersonSteers.length > 0) {
+            const steer = this.pendingPersonSteers.shift() as string;
             read(steer);
-            endTurn(await this.onFirstmatePrompt(steer, tools));
+            endTurn(await this.onGmPrompt(steer, tools));
           }
         } finally {
           streaming = false;
@@ -826,11 +826,11 @@ class Replay {
         // of accepting into a closed prompt: steerRecorded keeps the inbox
         // row pending, and the host drains it when this turn closes.
         if (!streaming) throw new Error("The replay prompt has finished reading steers");
-        this.pendingCaptainSteers.push(text);
+        this.pendingPersonSteers.push(text);
       },
       // If a prompt exits with unread steers, hand ownership back to the
       // host once instead of keeping them for an unrelated later prompt.
-      takeUndeliveredSteers: () => this.pendingCaptainSteers.splice(0),
+      takeUndeliveredSteers: () => this.pendingPersonSteers.splice(0),
       // The recorded turns ran at whatever level they ran at, on whatever
       // instructions they were served.
       setThinkingLevel: () => {},
@@ -846,11 +846,11 @@ class Replay {
   }
 
   /**
-   * Count the operational wakes a captain turn carried (WI-13): the text
-   * before its [user] line holds the pending `[fm-op]` payloads the turn
+   * Count the operational wakes a person turn carried (WI-13): the text
+   * before its [user] line holds the pending `[gm-op]` payloads the turn
    * absorbed. They are not a standalone op wake, but an escalation among them
-   * still reached the Firstmate, so it is scored like any other - `handled`
-   * from this captain turn's own play. The leading context (never `[fm-op]`)
+   * still reached the GM, so it is scored like any other - `handled`
+   * from this person turn's own play. The leading context (never `[gm-op]`)
    * is skipped.
    *
    * A live wake is read by its typed facts (P6; `liveWakes`), and only a
@@ -862,10 +862,10 @@ class Replay {
    */
   private countCarriedWakes(wakes: LiveWake[], handled: boolean): void {
     for (const wake of wakes) {
-      if (!wake.facts && !wake.payload.startsWith("[fm-op]")) continue;
+      if (!wake.facts && !wake.payload.startsWith("[gm-op]")) continue;
       this.countWakeFacts(wake);
       if (this.isEscalation(wake)) {
-        // Carried by a captain turn: that turn's own play IS the answer.
+        // Carried by a person turn: that turn's own play IS the answer.
         this.observed.escalations.push(this.escalation(wake, handled, true));
       }
     }
@@ -907,9 +907,9 @@ class Replay {
   }
 
   /**
-   * An escalation is a wake the host decided the Firstmate must answer.
+   * An escalation is a wake the host decided the GM must answer.
    * Two writers, because a replay mixes eras: the whose-turn rule's own
-   * `captain` verdict (S7c - the record says so, not the wording), read by
+   * `person` verdict (S7c - the record says so, not the wording), read by
    * the typed wake's identity (P6), and the retired supervision session's
    * prefix, which pre-S7c recordings carry.
    */
@@ -919,19 +919,19 @@ class Replay {
     }
     return (
       this.ruleEscalations.has(wake.payload) ||
-      /^\[fm-op\] fleet event escalated to you/.test(wake.payload)
+      /^\[gm-op\] fleet event escalated to you/.test(wake.payload)
     );
   }
 
   /**
    * The turn's wakes joined to the rows they were served from - the rows
-   * the Firstmate still holds, awaiting their ack - so each is classified
+   * the GM still holds, awaiting their ack - so each is classified
    * by its typed facts (P6). The session hears only the framed text, and a
    * served wake is its row's rendering byte for byte (the one renderer), so
    * the join is by those bytes; a wake no row renders is read by its words.
    */
   private liveWakes(payloads: string[]): LiveWake[] {
-    const rows = this.inbox.inFlight(FIRSTMATE_RECIPIENT);
+    const rows = this.inbox.inFlight(GM_RECIPIENT);
     return payloads.map((payload) => {
       const at = rows.findIndex((row) => renderWake(row).trim() === payload);
       const row = at >= 0 ? rows.splice(at, 1)[0] : undefined;
@@ -946,15 +946,15 @@ class Replay {
     return ref ? refAliases(ref) : [];
   }
 
-  private async onFirstmatePrompt(
+  private async onGmPrompt(
     text: string,
     tools: Map<string, PlayedTool>,
   ): Promise<{ text: string; failed: boolean; error: string | null }> {
-    const parts = firstmatePromptParts(text);
+    const parts = gmPromptParts(text);
     if (parts.user !== null) {
       const user = parts.user;
-      const choiceRow = this.inbox.inFlight(FIRSTMATE_RECIPIENT).find(
-        (row) => row.origin === "captain" && row.facts?.kind === "card-choice" &&
+      const choiceRow = this.inbox.inFlight(GM_RECIPIENT).find(
+        (row) => row.origin === "person" && row.facts?.kind === "card-choice" &&
           renderWake(row).replace(/^\[user\]\n/, "").trim() === user,
       );
       if (choiceRow?.facts?.kind === "card-choice") {
@@ -967,13 +967,13 @@ class Replay {
               : ref !== null && candidate.refs.includes(ref)),
         );
         if (!turn) {
-          this.fidelity.unrecorded_firstmate_wakes += 1;
+          this.fidelity.unrecorded_gm_wakes += 1;
           return { text: "", failed: false, error: null };
         }
         turn.consumed = true;
         if (this.recorded.cardChoiceTurns.has(turn)) {
-          this.fidelity.replayed_captain_turns += 1;
-          this.captainTurnOrder.push(turn);
+          this.fidelity.replayed_person_turns += 1;
+          this.personTurnOrder.push(turn);
         } else this.fidelity.played_op_turns += 1;
         await this.ensureRepos(turn.fleet);
         const approvals = this.pendingApprovals([facts]);
@@ -981,21 +981,21 @@ class Replay {
         this.settleApprovals(approvals);
         return { text: turn.closing, failed: turn.failed, error: turn.error };
       }
-      const turn = this.captainTurns.find((candidate) => !candidate.consumed && candidate.user === user);
+      const turn = this.personTurns.find((candidate) => !candidate.consumed && candidate.user === user);
       if (!turn) return { text: "", failed: false, error: null };
       turn.consumed = true;
-      this.fidelity.replayed_captain_turns += 1;
-      this.captainTurnOrder.push(turn);
+      this.fidelity.replayed_person_turns += 1;
+      this.personTurnOrder.push(turn);
       await this.ensureRepos(turn.fleet);
       const approvals = this.pendingApprovals(
         this.liveWakes(parts.payloads).map((wake) => wake.facts),
       );
       const play = await this.playCalls(turn.calls, tools);
       this.settleApprovals(approvals);
-      this.captainPlays.set(turn, play);
-      // The wake diet (WI-13): a captain turn carries the pending operational
+      this.personPlays.set(turn, play);
+      // The wake diet (WI-13): a person turn carries the pending operational
       // wakes before its [user] line, so those escalations DID reach the
-      // Firstmate - count them as escalations (handled by this turn's play),
+      // GM - count them as escalations (handled by this turn's play),
       // just not as a standalone op wake. Without this the carry would look
       // like escalations simply vanishing.
       this.countCarriedWakes(
@@ -1006,12 +1006,12 @@ class Replay {
     }
 
     const wakes = this.liveWakes(parts.payloads);
-    const matched: RecordedFirstmateTurn[] = [];
+    const matched: RecordedGmTurn[] = [];
     const answered: (WakeFacts | null)[] = [];
     const escalations: { wake: LiveWake; scored: boolean }[] = [];
     // The wake diet (WI-13) is measured in interruptions, not facts: an
     // operational drain that hears several wakes together is ONE wake of the
-    // Firstmate, matching the report's "turns on operations" framing. The
+    // GM, matching the report's "turns on operations" framing. The
     // per-payload loop below still counts every distinct fact (guidance,
     // wakes-after-cancel, escalations) and matches each to its recorded turn.
     if (wakes.length > 0) this.observed.opWakes += 1;
@@ -1034,12 +1034,12 @@ class Replay {
         answered.push(wake.facts);
         if (escalated) escalations.push({ wake, scored: true });
       } else {
-        // No recorded answer: the recording cannot say what the Firstmate
+        // No recorded answer: the recording cannot say what the GM
         // would have done, so this counts under fidelity and is NOT scored
         // for precision. An unanswerable escalation is unknown, never a
         // failure - the same denominator rule the rigor metrics keep.
         if (escalated) escalations.push({ wake, scored: false });
-        this.fidelity.unrecorded_firstmate_wakes += 1;
+        this.fidelity.unrecorded_gm_wakes += 1;
         this.observed.unrecordedWakes.push(excerpt(normalized));
       }
     }
@@ -1088,30 +1088,30 @@ class Replay {
         args.actions = recordedActions(args.actions);
         // A recorded note named its task as its own; today it is related.
         recordedAttribution(args);
-        // Its reply names the captain message it answered, as the host read it then.
+        // Its reply names the person message it answered, as the host read it then.
         const id = typeof args.id === "string" ? args.id : "";
         const answers =
           typeof args.reply === "string" && id
-            ? this.recordedAnswer(args, [id, resolveFirstmateCardId(id)])
+            ? this.recordedAnswer(args, [id, resolveGmCardId(id)])
             : undefined;
         if (answers !== undefined) args.answers_message = answers;
       }
       // The same for a spawn recorded under the pre-v2.8 contract: its
       // judged `difficulty` and `model_id` become the shape facts they
-      // meant, so the replay exercises today's tool with what the captain
+      // meant, so the replay exercises today's tool with what the person
       // actually asked for.
-      if (call.name === "spawn_crewmate") recordedShape(args);
+      if (call.name === "spawn_helper") recordedShape(args);
       // These recordings predate correlated response expectations, just as
       // their spawns predate care. Preserve that recorded contract instead
       // of inventing questions their fixed model outputs could never answer.
       // An explicitly recorded response policy is never replaced.
-      if (call.name === "steer_crewmate" && args.response_mode === undefined)
+      if (call.name === "steer_helper" && args.response_mode === undefined)
         args.response_mode = "guidance-only";
       // The retired emote tool's call plays as the mark that replaced it,
       // streamed in the answer's words (src/core/orchestrator/emoteMarks.ts).
       if (call.name === RETIRED_EMOTE_TOOL) {
-        const emote = FIRSTMATE_EMOTES.find((name) => name === args.emote);
-        if (emote) this.streamFirstmate?.(emoteMark(emote));
+        const emote = GM_EMOTES.find((name) => name === args.emote);
+        if (emote) this.streamGm?.(emoteMark(emote));
         continue;
       }
       const recorded = call.result;
@@ -1141,7 +1141,7 @@ class Replay {
         try {
           [text, isError] = await attempt();
           // A recorded call that left its source to a turn holding the
-          // captain's message beside another source is refused today
+          // person's message beside another source is refused today
           // (docs/task-capture.md, "Mechanics"); the live model names the
           // message the refusal lists and calls again, so the replay does too.
           const listed = isError && args.ask_id === undefined ? refusedMessage(text) : undefined;
@@ -1185,7 +1185,7 @@ class Replay {
         const now = refused ? null : taskIdFromSpawnResult(text);
         if (was && now) this.aliasTask(was, now);
         if (now) played.spawned = true;
-        if (call.name === "spawn_crewmate" && (refused || /could not start/i.test(text))) {
+        if (call.name === "spawn_helper" && (refused || /could not start/i.test(text))) {
           this.observed.spawnStartFailures += 1;
         }
       }
@@ -1206,7 +1206,7 @@ class Replay {
 
   /**
    * The labelled choices among the wakes a turn answers: an answer task the
-   * captain's choice closed, or a choice returned to the Firstmate on a card
+   * person's choice closed, or a choice returned to the GM on a card
    * of its own. The card, the choice and the task are the wake's typed
    * facts; whether the choice authorized a build is the label's, never the
    * card's words. What was started before the turn is taken now.
@@ -1256,9 +1256,9 @@ class Replay {
   }
 
   /**
-   * The captain message a recorded line answers. A line recorded before a
+   * The person message a recorded line answers. A line recorded before a
    * line named the message it answers (`answers_message`) was its author's
-   * answer to the newest captain message on the card it waited on, as the
+   * answer to the newest person message on the card it waited on, as the
    * host then read it; today's host ends a question only on a line naming
    * it (docs/card-threads.md, "Shared cards"), so the line stands in naming
    * it. An explicitly recorded name passes through.
@@ -1269,7 +1269,7 @@ class Replay {
       .cards.snapshot()
       .find((shown) => ids.includes(shown.id) && shown.awaiting === "answer");
     if (!card) return undefined;
-    return this.supervisor.cards.thread(card.id).messages.findLast((line) => line.who === "captain")
+    return this.supervisor.cards.thread(card.id).messages.findLast((line) => line.who === "person")
       ?.id;
   }
 
@@ -1308,17 +1308,17 @@ class Replay {
 
   private async apply(event: TimelineEvent): Promise<void> {
     switch (event.type) {
-      case "captain":
+      case "person":
         await this.ensureRepos(event.turn.fleet);
-        await this.firstmate.converse(event.turn.user);
+        await this.gm.converse(event.turn.user);
         return;
       case "fold":
-        if (!this.foldFirstmate) return;
-        this.foldFirstmate();
+        if (!this.foldGm) return;
+        this.foldGm();
         this.fidelity.replayed_folds += 1;
         return;
-      case "crew-start": {
-        const recording = this.crew.get(event.alias);
+      case "studio-start": {
+        const recording = this.studio.get(event.alias);
         const brief = recording?.segments[0]?.user ?? "";
         const goal = /^Goal: (.*)$/m.exec(brief)?.[1] ?? brief.split("\n")[0] ?? "Recorded task";
         const words =
@@ -1326,7 +1326,7 @@ class Replay {
         this.pendingSpawnAlias = event.alias;
         try {
           // The production spawn answers before its start; the replay plays
-          // on once that start has run, as the recording did (INF-3060).
+          // on once that start has run, as the recording did.
           const handle = await this.supervisor.intake.commission({
             title: goal.slice(0, 64),
             intent: { goal, userWords: words },
@@ -1337,13 +1337,13 @@ class Replay {
         }
         return;
       }
-      case "crew-input": {
-        const state = this.crewPlayback.states.get(event.alias);
+      case "studio-input": {
+        const state = this.studioPlayback.states.get(event.alias);
         const taskId = this.ids.toReplay.get(event.alias);
         if (state) state.cursor = Math.max(state.cursor, event.segment);
         if (!taskId) return;
         if (event.input.kind === "job") {
-          this.crewPlayback.jobFinished(taskId, event.input.text);
+          this.studioPlayback.jobFinished(taskId, event.input.text);
           this.supervisor.watch.deliverJobResult(taskId, event.input.text);
         } else if (event.input.kind === "choice") {
           const title = event.input.title;
@@ -1355,17 +1355,17 @@ class Replay {
         }
         return;
       }
-      case "crew-cancel": {
+      case "studio-cancel": {
         const taskId = this.ids.toReplay.get(event.alias);
         const record = taskId ? this.tasks.get(taskId) : undefined;
         if (!taskId || !record || TaskService.isClosed(record)) return;
-        await this.supervisor.sessions.interruptCrewmate(taskId, "cancel").catch(() => {});
+        await this.supervisor.sessions.interruptHelper(taskId, "cancel").catch(() => {});
         return;
       }
       case "allowance-spent":
         this.supervisor.reconcileCutOffs();
         await this.settle();
-        // The Firstmate hears it once the coalescing window passed, before the next recorded input.
+        // The GM hears it once the coalescing window passed, before the next recorded input.
         await this.tick(this.clock.advanceTo(Date.now() + WAKE_COALESCE_MS + 1));
         return;
       case "card-resolution": {
@@ -1375,7 +1375,7 @@ class Replay {
           return;
         }
         // A note's recorded close is its read, which is now the note's own
-        // Got it or Done; the corner only puts a card aside (INF-2794).
+        // Got it or Done; the corner only puts a card aside.
         if (event.action === "close" && cardPresentation(card) === "note")
           this.supervisor.pressNote(card.id);
         else if (event.action === "close") this.supervisor.close(card.id);
@@ -1393,8 +1393,8 @@ class Replay {
         }
         if (event.turn) await this.ensureRepos(event.turn.fleet);
         try {
-          // The host's own reply path: a steer to the crewmate that wrote
-          // the card, or a captain turn about the Firstmate's own.
+          // The host's own reply path: a steer to the helper that wrote
+          // the card, or a person turn about the GM's own.
           this.supervisor.cardActions.replyToCard(card.id, event.text);
         } catch {
           // The recording is an input, not permission to bypass a refusal.
@@ -1430,13 +1430,13 @@ class Replay {
    * end it advances the clock past the window and settles, repeatedly, until
    * both lanes are empty. Each pass drains one hop - a held wake, then the
    * escalations it cascades into, then those - so a bounded loop covers the
-   * supervision -> firstmate chain without waiting on wall time.
+   * supervision -> gm chain without waiting on wall time.
    */
   private async flush(): Promise<void> {
     for (let pass = 0; pass < 6; pass += 1) {
       await this.tick(this.clock.advanceTo(Date.now() + WAKE_COALESCE_MS + 1));
       await this.settle();
-      const pending = this.inbox.pending(FIRSTMATE_RECIPIENT, Date.now(), { limit: 1 }).length;
+      const pending = this.inbox.pending(GM_RECIPIENT, Date.now(), { limit: 1 }).length;
       if (pending === 0) return;
     }
   }
@@ -1444,7 +1444,7 @@ class Replay {
   /**
    * The supervisor's shared tick, on recorded time. The idle ladder's
    * reconcile, whose last step is the next-move check, runs before the gate
-   * sweep, in the order `CrewWatch.startWatchdog` registers them.
+   * sweep, in the order `StudioWatch.startWatchdog` registers them.
    *
    * It runs at the moment the clock advanced to, never a fresh reading: the
    * real time between the advance and a reading adds a millisecond now and
@@ -1456,7 +1456,7 @@ class Replay {
     await this.supervisor.watch.sweepInbox(now).catch(() => {});
     this.supervisor.watch.reconcileIdle(now);
     await this.supervisor.watch.sweepGates(now).catch(() => {});
-    this.firstmate.pokeInbox();
+    this.gm.pokeInbox();
   }
 
   /** Wait until every actor is idle and nothing due is left undrained. */
@@ -1467,17 +1467,17 @@ class Replay {
     while (performance.now() < deadline) {
       await realSleep(2);
       const busy =
-        this.firstmate.isBusy() || this.inflight > 0 || this.crewPlayback.inflight > 0;
+        this.gm.isBusy() || this.inflight > 0 || this.studioPlayback.inflight > 0;
       if (busy) {
         quiet = 0;
         continue;
       }
       const now = Date.now();
-      const due = this.inbox.pending(FIRSTMATE_RECIPIENT, now, { limit: 1 }).length;
+      const due = this.inbox.pending(GM_RECIPIENT, now, { limit: 1 }).length;
       if (due > 0 && pokes < 3) {
         pokes += 1;
         quiet = 0;
-        this.firstmate.pokeInbox();
+        this.gm.pokeInbox();
         continue;
       }
       quiet += 1;
@@ -1486,13 +1486,13 @@ class Replay {
     this.fidelity.settle_timeouts += 1;
   }
 
-  private unplayedCrewTurns(): SessionReport["details"]["unplayed_crewmate_turns"] {
-    const unplayed: SessionReport["details"]["unplayed_crewmate_turns"] = [];
-    for (const [alias, recording] of [...this.crew].sort(([a], [b]) => a.localeCompare(b))) {
+  private unplayedStudioTurns(): SessionReport["details"]["unplayed_helper_turns"] {
+    const unplayed: SessionReport["details"]["unplayed_helper_turns"] = [];
+    for (const [alias, recording] of [...this.studio].sort(([a], [b]) => a.localeCompare(b))) {
       for (const [turn, segment] of recording.segments.entries()) {
-        if (this.crewPlayback.played.has(segment)) continue;
+        if (this.studioPlayback.played.has(segment)) continue;
         unplayed.push({
-          crewmate: alias,
+          helper: alias,
           turn,
           at: new Date(segment.at).toISOString(),
           reason: this.unplayedReason(alias, segment),
@@ -1503,14 +1503,14 @@ class Replay {
   }
 
   /**
-   * Why one recorded crewmate turn never played, read off what the replay
-   * did with the input it answered: the crewmate never started, the card
-   * its choice or thread reply was on was never shown, or the Firstmate
+   * Why one recorded helper turn never played, read off what the replay
+   * did with the input it answered: the helper never started, the card
+   * its choice or thread reply was on was never shown, or the GM
    * steer it answered never played or never reached it in time. The host
-   * serves a thread reply with the captain's words verbatim.
+   * serves a thread reply with the person's words verbatim.
    */
-  private unplayedReason(alias: string, segment: CrewSegment): UnplayedCrewReason {
-    if (!this.crewPlayback.states.has(alias)) {
+  private unplayedReason(alias: string, segment: StudioSegment): UnplayedStudioReason {
+    if (!this.studioPlayback.states.has(alias)) {
       return this.recorded.spawnTurns.get(alias)?.consumed === false ? "spawn-not-played" : "not-started";
     }
     // A batched input is read by its first part, the one its turn opened on.
@@ -1542,12 +1542,12 @@ class Replay {
 
   /**
    * The task a card is counted on, which only the repeat count reads: its
-   * own, or for a first mate note, which names its tasks as related
-   * (INF-2714), the one task its record names, so a restatement of a
-   * crewmate's card still counts as one.
+   * own, or for a GM note, which names its tasks as related,
+   * the one task its record names, so a restatement of a
+   * helper's card still counts as one.
    */
   private pairedOn(card: ObservedCard): ObservedCard {
-    if (card.taskId || card.author !== "firstmate") return card;
+    if (card.taskId || card.author !== "gm") return card;
     const record = this.tasks.capture.taskForCard(card.id);
     const related = record ? new TaskLinkStore(this.db).listFrom(record.id, "related") : [];
     return related.length === 1 ? { ...card, taskId: related[0]?.toId ?? null } : card;
@@ -1555,12 +1555,12 @@ class Replay {
 
   private report(): SessionReport {
     const rows = this.db.prepare("SELECT * FROM cards").all() as TableRow[];
-    const observer = new CardObserver(this.sources.plainLabels ?? null, this.crewPlayback.cardIds);
+    const observer = new CardObserver(this.sources.plainLabels ?? null, this.studioPlayback.cardIds);
     const cards: ObservedCard[] = rows.map((row) => this.pairedOn(observer.observe(row)));
-    const questions: ObservedQuestion[] = this.captainTurns
+    const questions: ObservedQuestion[] = this.personTurns
       .filter((turn) => isQuestion(turn.user))
       .map((turn) => {
-        const played = this.captainPlays.get(turn);
+        const played = this.personPlays.get(turn);
         return {
           at: turn.at,
           text: turn.user,
@@ -1571,7 +1571,7 @@ class Replay {
     const records = this.tasks.list();
     const closed = records.filter((record) => TaskService.isClosed(record));
     const observation: SessionObservation = {
-      captainTurns: this.captainTurns.length,
+      personTurns: this.personTurns.length,
       questions,
       cards,
       opWakes: this.observed.opWakes,
@@ -1596,7 +1596,7 @@ class Replay {
       ),
       reviews: replayedReviews(this.db, records),
       approvals: this.observed.approvals,
-      asksWithoutAction: [...this.captainPlays.values()].filter(
+      asksWithoutAction: [...this.personPlays.values()].filter(
         (play) => !actionTookEffect(play.delivery.map((note) => ({ ...note, at: 0 }))),
       ).length,
     };
@@ -1609,20 +1609,20 @@ class Replay {
       session: this.sources.name,
       window: window ? { from: iso(window.from), to: iso(window.to) } : null,
       provenance: {
-        firstmate_prompt_sha: this.firstmatePromptSha ?? sha(buildFirstmateSystemPrompt()),
-        crewmate_prompt_sha: sha(buildCrewmateSystemPrompt()),
+        gm_prompt_sha: this.gmPromptSha ?? sha(buildGmSystemPrompt()),
+        helper_prompt_sha: sha(buildHelperSystemPrompt()),
       },
       fidelity: { ...this.fidelity, missing_tools: [...this.fidelity.missing_tools].sort() },
       metrics: scoreSession(observation),
       details: {
-        captain_turn_order: this.captainTurnOrder.map((turn) => ({
+        person_turn_order: this.personTurnOrder.map((turn) => ({
           at: new Date(turn.at).toISOString(),
           user: turn.user,
         })),
         refused_card_choices: this.refusedCardChoices,
         withdrawn_cards: this.recorded.withdrawnCards,
         retired_cards: this.recorded.retiredCards,
-        unplayed_crewmate_turns: this.unplayedCrewTurns(),
+        unplayed_helper_turns: this.unplayedStudioTurns(),
         lock_refusals: this.observed.lockRefusals,
         choice_reads: this.observed.choiceReads,
         // Ordered by the recorded ids, never the replay's own: those are
@@ -1687,12 +1687,12 @@ function refusedMessage(text: string): string | undefined {
 }
 
 /**
- * `firstmateCommands` serves the first mate its tools as commands (docs/axi-commands.md, "The first
- * mate's commands"), and its recorded calls play as those commands' lines.
+ * `gmCommands` serves the GM its tools as commands (docs/axi-commands.md, "The 
+ * GM's commands"), and its recorded calls play as those commands' lines.
  */
 export async function replaySession(
   sources: ReplaySources,
-  firstmateCommands = false,
+  gmCommands = false,
 ): Promise<SessionReport> {
-  return new Replay(sources, firstmateCommands).run();
+  return new Replay(sources, gmCommands).run();
 }

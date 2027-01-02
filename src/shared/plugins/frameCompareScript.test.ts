@@ -34,7 +34,7 @@ const CASES = 2000;
 const near = (a: number, b: number) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
 
 /**
- * The rule (INF-16998's approved plan, "Sizes"): for any two picture sizes and
+ * The rule (an approved plan, "Sizes"): for any two picture sizes and
  * any card width, both pictures are drawn at one scale, fit the width and the
  * 480 px height, are never drawn larger than the larger picture's own pixels,
  * and are as large as those limits allow; a pair of one shape is drawn at one
@@ -95,7 +95,7 @@ describe("a Before and After pair's shared scale", () => {
 
   it(`holds the rule for ${CASES} generated pairs and card widths (seed ${SEED})`, () => {
     const random = seeded(SEED);
-    // Screenshot sizes a crewmate keeps: a strip of a view up to a whole
+    // Screenshot sizes a helper keeps: a strip of a view up to a whole
     // Retina window, and card widths from the smallest window to a wide one.
     const side = (low: number, high: number) => Math.round(low + random() * (high - low));
     for (let index = 0; index < CASES; index++) {

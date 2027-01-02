@@ -5,37 +5,37 @@ import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { devicePlace } from "@shared/signIns";
 import { placedTaskFolders } from "@shared/work";
 import { expect, it } from "vitest";
+import { deferred } from "../../../tests/helpers/deferred";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   reboot,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { deferred } from "../../../tests/helpers/deferred";
-import type { CrewMachines } from "../placed/crewMachines";
+} from "../../../tests/helpers/studioHarness";
 import { accountKeyOn } from "../placed/placedAccounts";
+import type { StudioMachines } from "../placed/studioMachines";
 import type { ServedPool } from "../routing/computerPool";
 import type { SessionFactory } from "../session/session";
 import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
 
-// Intent: the approved whole-move check (INF-15289; docs/helper.md, “Moving a started task”).
+// Intent: the approved whole-move check (docs/work-mode.md, “Moving a started task”).
 // A started task has exactly one computer that may run its turns and at most one open conversation.
 // No pack, working copy, branch or task folder is removed before its replacement is verified and committed.
-// A move lands, stays with a reason, or is called off exactly once; the crewmate hears the ending once and the first mate at most once.
+// A move lands, stays with a reason, or is called off exactly once; the helper hears the ending once and the GM at most once.
 // Restarting the app or either computer at any step reaches one of those endings.
 // Nothing left by an earlier stay is later read as the task's current state.
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const SOURCE = "source-mac";
 const DESTINATION = "destination-mac";
 const TASK = "meter-units";
 const BRANCH = "heygm/meter-units";
 const HEAD = "383bd2ef035efca835177f7e0a3863aeec7643aa";
-const MODEL = { provider: "fm-mock", id: "mock-1" };
+const MODEL = { provider: "gm-mock", id: "mock-1" };
 const NEXT_MODEL = { ...MODEL, id: "mock-2" };
 const REFUSAL = "the destination ran out of disk space while restoring the index";
 
@@ -48,14 +48,14 @@ function world() {
   const deliverRemoval = deferred<void>();
   let holdRemoval = false;
   const ready = new Set([SOURCE, DESTINATION]);
-  const conversations: { computer: string; client: ReturnType<typeof fakeCrewmate> }[] = [];
+  const conversations: { computer: string; client: ReturnType<typeof fakeHelper> }[] = [];
   const removals: { computer: string; owner: string; verified: boolean }[] = [];
   let verified = false;
   let failLanding = false;
   let packPath = "";
   function open(computer: string) {
     const id = `${computer}-${conversations.length}`;
-    const client = fakeCrewmate({
+    const client = fakeHelper({
       sessionId: id,
       resume: { backend: "pi", sessionFile: `${id}.jsonl` },
     });
@@ -75,13 +75,13 @@ function world() {
     { id: SOURCE, name: "Source Mac" },
     { id: DESTINATION, name: "Destination Mac" },
   ];
-  const machines: CrewMachines = {
+  const machines: StudioMachines = {
     computers: () => devices.map(({ id }) => id),
     ready: (id) => ready.has(id),
     takesMoves: () => true,
     nameOf: (id) => (id === SOURCE ? "Source Mac" : "Destination Mac"),
     placeOf: (id) => devicePlace(devices, id),
-    folders: (id, task) => placedTaskFolders(join(h.paths.crewmatesDir, id), task),
+    folders: (id, task) => placedTaskFolders(join(h.paths.helpersDir, id), task),
     factories: (id) => ({
       pi: {
         backend: "pi",
@@ -121,7 +121,7 @@ function world() {
       await deliverCopy.promise;
       if (failLanding) throw new Error(REFUSAL);
       verified = true;
-      return { cwd: join(h.paths.crewmatesDir, DESTINATION, TASK, "work"), branch: BRANCH };
+      return { cwd: join(h.paths.helpersDir, DESTINATION, TASK, "work"), branch: BRANCH };
     },
     retireMoved: async (computer) => {
       if (holdRemoval) {
@@ -131,7 +131,7 @@ function world() {
       removals.push({ computer, owner: owner(), verified });
     },
   };
-  const local = fakeCrewmate();
+  const local = fakeHelper();
   const h = setup(local, {
     machines,
     routedModel: MODEL,
@@ -236,7 +236,7 @@ async function interleave(w: ReturnType<typeof world>, actor: Actor) {
   const { moves, steer, watch } = w.h.supervisor;
   switch (actor) {
     case "turn":
-      await steer.steerCrewmate(TASK, "Keep the meter's readout in watt-hours.");
+      await steer.steerHelper(TASK, "Keep the meter's readout in watt-hours.");
       break;
     case "stream ended":
       await expect(w.h.supervisor.adoptPlaced(TASK)).rejects.toThrow(
@@ -263,7 +263,7 @@ async function interleave(w: ReturnType<typeof world>, actor: Actor) {
       watch.deliverJobResult(TASK, {
         facts: {
           kind: "job-exit",
-          to: "crewmate",
+          to: "helper",
           jobId: "meter-check",
           command: "pnpm test meter",
           exitCode: 1,
@@ -272,10 +272,10 @@ async function interleave(w: ReturnType<typeof world>, actor: Actor) {
       });
       break;
     case "second move":
-      expect((await moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "captain")).ok).toBe(false);
+      expect((await moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "person")).ok).toBe(false);
       break;
     case "cancel":
-      expect((await moves.cancelComputerMove(TASK, "captain")).ok).toBe(false);
+      expect((await moves.cancelComputerMove(TASK, "person")).ok).toBe(false);
       break;
     case "source drops":
       w.ready.delete(SOURCE);
@@ -299,7 +299,7 @@ it.each(schedules)("$actor during $step: the move $end once", async ({ actor, st
     await w.h.supervisor.adoptPlaced(TASK);
     expect(w.live()).toEqual([SOURCE]);
     const oldSession = w.record().sessionFile;
-    expect((await w.h.supervisor.moves.requestComputerMove(TASK, DESTINATION, "captain")).ok).toBe(
+    expect((await w.h.supervisor.moves.requestComputerMove(TASK, DESTINATION, "person")).ok).toBe(
       true,
     );
     await w.packing.promise;
@@ -347,7 +347,7 @@ it.each(schedules)("$actor during $step: the move $end once", async ({ actor, st
 
 // A close, a discard or a cancel of the task asked while its work crosses waits behind the move,
 // then closes the task where the move left it: the move still lands or stays once, and the task's
-// stay ends with its record (docs/helper/stay-holder.md).
+// stay ends with its record (docs/work-mode/stay-holder.md).
 type Ask = "close" | "discard" | "cancel task" | "stronger-model retry";
 async function askClose(w: ReturnType<typeof world>, ask: Ask) {
   if (ask === "stronger-model retry")
@@ -357,11 +357,11 @@ async function askClose(w: ReturnType<typeof world>, ask: Ask) {
       shape: { escalate_from: TASK },
       startAfter: { at: Date.now() + 3_600_000, reason: "the user starts it later" },
     });
-  if (ask === "cancel task") return w.h.supervisor.sessions.interruptCrewmate(TASK, "cancel");
+  if (ask === "cancel task") return w.h.supervisor.sessions.interruptHelper(TASK, "cancel");
   return w.h.supervisor.settling.closing.closeTask(TASK, {
     status: ask === "close" ? "done" : "dropped",
     reason: ask === "close" ? "answered" : "discarded",
-    actor: "captain",
+    actor: "person",
   });
 }
 
@@ -378,9 +378,9 @@ it.each(closes)(
     const w = world();
     try {
       await w.h.supervisor.adoptPlaced(TASK);
-      expect(
-        (await w.h.supervisor.moves.requestComputerMove(TASK, DESTINATION, "captain")).ok,
-      ).toBe(true);
+      expect((await w.h.supervisor.moves.requestComputerMove(TASK, DESTINATION, "person")).ok).toBe(
+        true,
+      );
       await w.packing.promise;
       if (step === "landing") {
         w.deliverPack.resolve();
@@ -424,7 +424,7 @@ it.each(asks)(
       w.deliverPack.resolve();
       w.deliverCopy.resolve();
       await w.h.supervisor.adoptPlaced(TASK);
-      await w.h.supervisor.moves.requestComputerMove(TASK, DESTINATION, "captain");
+      await w.h.supervisor.moves.requestComputerMove(TASK, DESTINATION, "person");
       await w.retiring.promise;
       const closing = askClose(w, ask);
       await tick();
@@ -451,7 +451,7 @@ it("a stronger-model retry that starts at once is not recorded until the crossin
   const retries = () => tasks.list().filter(({ id }) => id !== TASK);
   try {
     await supervisor.adoptPlaced(TASK);
-    await supervisor.moves.requestComputerMove(TASK, DESTINATION, "captain");
+    await supervisor.moves.requestComputerMove(TASK, DESTINATION, "person");
     await w.packing.promise;
     const retrying = supervisor.intake.commission({
       title: "Correct the meter units again",
@@ -488,10 +488,7 @@ it.each(["cancel", "review closes", "turn ends"] as const)(
       const client = w.latestClient();
       if (!client) throw new Error("the source conversation did not open");
       if (event === "turn ends") {
-        await w.h.supervisor.steer.steerCrewmate(
-          TASK,
-          "Keep the original input unit in the report.",
-        );
+        await w.h.supervisor.steer.steerHelper(TASK, "Keep the original input unit in the report.");
         await tick();
         expect(client.isStreaming()).toBe(true);
       }
@@ -505,12 +502,12 @@ it.each(["cancel", "review closes", "turn ends"] as const)(
               parentId: TASK,
               shape: { kind: "review" },
             });
-      expect((await moves.requestComputerMove(TASK, DESTINATION, "captain")).ok).toBe(true);
+      expect((await moves.requestComputerMove(TASK, DESTINATION, "person")).ok).toBe(true);
       await w.drain();
       expect(w.phase()).toBe("waiting");
       expect(w.live()).toEqual([SOURCE]);
       if (event === "cancel") {
-        expect((await moves.cancelComputerMove(TASK, "captain")).ok).toBe(true);
+        expect((await moves.cancelComputerMove(TASK, "person")).ok).toBe(true);
         await moves.driveComputerMoves();
         await tick();
         expect(w.phase()).toBeUndefined();
@@ -542,7 +539,7 @@ it("moves off an unreachable computer from the home copy without retiring its on
     const at = Date.now();
     w.ready.delete(SOURCE);
     expect(
-      (await w.h.supervisor.moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "captain", [], true))
+      (await w.h.supervisor.moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "person", [], true))
         .ok,
     ).toBe(true);
     await w.drain();
@@ -564,14 +561,14 @@ it("moves off an unreachable computer from the home copy without retiring its on
 });
 
 // A restart at any step of a move leaves its task's stay open and the move one written ending
-// (docs/helper/stay-holder.md). Each phase is saved with the stay as the app saves it.
+// (docs/work-mode/stay-holder.md). Each phase is saved with the stay as the app saves it.
 it.each(["moving", "undoing", "retiring"] as const)(
   "a new home process recovers the saved %s phase",
   async (phase) => {
     const w = world();
     const { tasks } = w.h;
-    const move = { from: SOURCE, to: DESTINATION, by: "captain", at: Date.now(), phase } as const;
-    const ending = { move: move.at, from: SOURCE, to: DESTINATION, by: "captain" } as const;
+    const move = { from: SOURCE, to: DESTINATION, by: "person", at: Date.now(), phase } as const;
+    const ending = { move: move.at, from: SOURCE, to: DESTINATION, by: "person" } as const;
     const { stay } = tasks.stays.hold(TASK);
     expect(tasks.stays.take(TASK, "move")).toBe(true);
     if (phase === "retiring") {
@@ -582,7 +579,7 @@ it.each(["moving", "undoing", "retiring"] as const)(
         branch: BRANCH,
         move,
         ending: { ...ending, outcome: "landed" },
-        actor: "captain",
+        actor: "person",
         text: "The task moved to Destination Mac.",
       });
     } else if (phase === "undoing") {
@@ -594,7 +591,7 @@ it.each(["moving", "undoing", "retiring"] as const)(
     const fresh = w.relaunch();
     try {
       const wakes: string[] = [];
-      fresh.setFirstmateHooks({
+      fresh.setGmHooks({
         notifyOp: (wake) => {
           wakes.push(wake.facts.kind);
         },
@@ -640,7 +637,7 @@ it("a new home process opens again the stay a waiting move took, and the move st
   tasks.placement.setComputerMove(TASK, {
     from: SOURCE,
     to: DESTINATION,
-    by: "captain",
+    by: "person",
     at: Date.now(),
     phase: "waiting",
   });
@@ -659,8 +656,8 @@ it("a new home process opens again the stay a waiting move took, and the move st
   }
 });
 
-// The move's one ending reaches the crewmate for a move an older build committed too, which
-// saved no ending with its commit (docs/helper/stay-holder.md).
+// The move's one ending reaches the helper for a move an older build committed too, which
+// saved no ending with its commit (docs/work-mode/stay-holder.md).
 it("tells a landed move whose commit saved no ending, once", async () => {
   const w = world();
   w.h.tasks.placement.commitComputerMove(TASK, {
@@ -671,12 +668,12 @@ it("tells a landed move whose commit saved no ending, once", async () => {
     move: {
       from: SOURCE,
       to: DESTINATION,
-      by: "captain",
+      by: "person",
       at: Date.now(),
       phase: "retiring",
       restartFrom: "source-before",
     },
-    actor: "captain",
+    actor: "person",
     text: "The task moved to Destination Mac.",
   });
   expect(w.h.tasks.placement.moveEnding(TASK)).toBeUndefined();
@@ -699,7 +696,7 @@ it("tells a landed move whose commit saved no ending, once", async () => {
 });
 
 /**
- * The crewmate's client in its first turn where the task landed, the copy it left still being removed.
+ * The helper's client in its first turn where the task landed, the copy it left still being removed.
  * The turn and the removal start together and neither waits for the other, so the removal's start
  * does not say that the client has its prompt.
  */
@@ -714,7 +711,7 @@ async function goingOnWhereItLanded(w: ReturnType<typeof world>) {
   return landed;
 }
 
-// A failure closes the record itself, with no close asked first (docs/helper/stay-holder.md).
+// A failure closes the record itself, with no close asked first (docs/work-mode/stay-holder.md).
 it("a turn that fails where the task landed closes it only once the copy it left is gone", async () => {
   const w = world();
   try {
@@ -722,11 +719,11 @@ it("a turn that fails where the task landed closes it only once the copy it left
     w.deliverPack.resolve();
     w.deliverCopy.resolve();
     await w.h.supervisor.adoptPlaced(TASK);
-    await w.h.supervisor.moves.requestComputerMove(TASK, DESTINATION, "captain");
+    await w.h.supervisor.moves.requestComputerMove(TASK, DESTINATION, "person");
     const landed = await goingOnWhereItLanded(w);
-    // The close purges every wake queued about the task, so the first mate's notice comes after it.
+    // The close purges every wake queued about the task, so the GM's notice comes after it.
     const told: { kind: string; record: string }[] = [];
-    w.h.supervisor.setFirstmateHooks({
+    w.h.supervisor.setGmHooks({
       notifyOp: ({ facts }) => {
         told.push({ kind: facts.kind, record: w.record().status });
       },
@@ -767,7 +764,7 @@ it.each(
     w.deliverPack.resolve();
     w.deliverCopy.resolve();
     await w.h.supervisor.adoptPlaced(TASK);
-    await w.h.supervisor.moves.requestComputerMove(TASK, DESTINATION, "captain");
+    await w.h.supervisor.moves.requestComputerMove(TASK, DESTINATION, "person");
     const landed = await goingOnWhereItLanded(w);
     const failFirst = c.order === "the turn fails first";
     if (failFirst) landed.failPrompt("the model client stopped answering");

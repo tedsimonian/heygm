@@ -13,11 +13,11 @@ import {
 } from "./appToolWords";
 
 /**
- * INF-9584 part 3 (`served-words`): every served mention of the 27 bridged
- * crewmate app tools goes through one helper, naming tools until a runtime's
+ * An earlier task (`served-words`): every served mention of the 27 bridged
+ * helper app tools goes through one helper, naming tools until a runtime's
  * switch is on and `<command> <verb>` once it is on.
  */
-describe("appToolWords (INF-9584 part 3)", () => {
+describe("appToolWords", () => {
   it("defaults to tools mode and maps every bridged tool to itself", () => {
     expect(appToolWordsMode()).toBe("tools");
     expect(BRIDGED_APP_TOOL_NAMES).toHaveLength(27);
@@ -85,7 +85,7 @@ describe("appToolWords (INF-9584 part 3)", () => {
   });
 });
 
-// The captain's answer on INF-9705's review (fix-here): a brief one task
+// The person's answer on a review (fix-here): a brief one task
 // files for another is kept whole and read in its reader's words.
 describe("a kept brief", () => {
   it("keeps every mention a placeholder until its reader renders it", () => {
@@ -100,19 +100,19 @@ describe("a kept brief", () => {
     );
   });
 
-  it("leaves a placeholder the captain's own words hold that names no tool", () => {
+  it("leaves a placeholder the person's own words hold that names no tool", () => {
     expect(renderKeptAppToolMentions("They typed {{tool:x}}.", "commands")).toBe(
       "They typed {{tool:x}}.",
     );
   });
 });
 
-// Intent: INF-10069's approved plan, part `firstmate-commands`: "Served words name commands".
-describe("fixed text in the first mate's commands", () => {
+// Intent: An approved plan, part `gm-commands`: "Served words name commands".
+describe("fixed text in the GM's commands", () => {
   it("names a tool by its command where the wording can only mean the tool, once", () => {
     const REWORDED = {
-      "Use crew_status, or the tasks query, which reads the backlog.":
-        "Use heygm-crew-axi status, or heygm-task-axi tasks, which reads the backlog.",
+      "Use studio_status, or the tasks query, which reads the backlog.":
+        "Use heygm-studio-axi status, or heygm-task-axi tasks, which reads the backlog.",
       "Read saved plans with tasks by key.": "Read saved plans with heygm-task-axi tasks by key.",
       "Search it with the knowledge tool.": "Search it with heygm-knowledge-axi search.",
       "The integrations tool lists each one's events.":
@@ -123,12 +123,12 @@ describe("fixed text in the first mate's commands", () => {
         "on_event (integration/event; event_filter from heygm-app-axi integrations).",
       "Read its key from the task board or tasks.":
         "Read its key from the task board or heygm-task-axi tasks.",
-      "Read the result through tasks/crew_status.":
-        "Read the result through heygm-task-axi tasks/heygm-crew-axi status.",
+      "Read the result through tasks/studio_status.":
+        "Read the result through heygm-task-axi tasks/heygm-studio-axi status.",
       "Use personalize to remove a panel.": "Use heygm-app-axi personalize to remove a panel.",
       "Keys come from app_state read models.offered, provider-qualified.":
         "Keys come from heygm-app-axi state --read models.offered, provider-qualified.",
-      'Read it with app_state read firstmate.guide, args {"name": "<guide>"}, and follow it.': `Read it with heygm-app-axi state --read firstmate.guide --args '{"name": "<guide>"}', and follow it.`,
+      'Read it with app_state read gm.guide, args {"name": "<guide>"}, and follow it.': `Read it with heygm-app-axi state --read gm.guide --args '{"name": "<guide>"}', and follow it.`,
     };
     for (const [tools, commands] of Object.entries(REWORDED)) {
       expect(inSeatCommands(tools)).toBe(commands);

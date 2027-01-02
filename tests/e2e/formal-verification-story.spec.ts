@@ -38,7 +38,7 @@ import { clickInBody, factsStrip, showCard, shownCard, stageAtRest } from "./sta
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-8227, the captain's ask to make it obvious that formal verification
+ * The person's ask to make it obvious that formal verification
  * ran: a merge card names a checked rule in a labeled block and in its foot,
  * and a change with no rule says so in one line. With the
  * formal-verification runbook on, a fix whose story says nothing of it is
@@ -46,22 +46,22 @@ import { pressKey } from "./windowKeys";
  * names the rule in that language while the story's block keeps the
  * English it was saved with.
  *
- * INF-8259 moved the block into the runbook's own card section files
- * (docs/runbooks.md, "Card sections"), and INF-8540's approved plan redrew it
+ * An earlier task moved the block into the runbook's own card section files
+ * (docs/runbooks.md, "Card sections"), and an approved plan redrew it
  * as a list of rules: each rule a row led by its method label and what the
  * check covered, closed until a press or Enter, each point not checked its
  * own row shown without a press, and one Your part row. A story in the data
  * shape older builds send draws in the same rows. The words expected here are
  * typed from that plan, never computed from those files. A person's copy of
  * the runbook with an edited card template draws the edited block, and the
- * crewmate's own section draws at its place.
+ * helper's own section draws at its place.
  *
- * Its data is a disposable local project and the scripted crewmate in
+ * Its data is a disposable local project and the scripted helper in
  * `scenarios/formalVerificationStory.ts`. Its completion signals are the
  * merge cards' bodies, read in their frames, and their foot strips.
  */
 
-// e2e-typed-words: typed from INF-8540's approved plan card, so this journey fails if the
+// e2e-typed-words: typed from an approved plan card, so this journey fails if the
 // runbook's own files ever draw different words.
 const APPROVED = {
   count: "1 rule that must always hold",
@@ -77,7 +77,7 @@ const APPROVED = {
 /** The heading the person's copy of the runbook draws in its edited card template. */
 const MY_HEADING = "Formal verification, my way";
 const MY_CARD = `<section data-my-checks><h4>{{title}}, my way</h4>{{#rules}}<p data-my-rule>{{rule}} ({{>strength}})</p>{{/rules}}</section>\n`;
-/** The crewmate's own section, as its scenario writes it to the card body folder. */
+/** The helper's own section, as its scenario writes it to the card body folder. */
 const LOAD_TEST_WORDS = "Held 200 readings a second for ten minutes with no reading lost.";
 
 test("a merge card names the rule formal verification checked, or why there was none", async () => {
@@ -189,7 +189,7 @@ test("a merge card names the rule formal verification checked, or why there was 
     await test.step("a change with no rule", async () => {
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${FORMAL_NO_RULE_MARKER}`);
       await input.press("Enter");
-      // The pager pages once through the cards up now; this one joins when its crewmate shows it.
+      // The pager pages once through the cards up now; this one joins when its helper shows it.
       await expect(() => showCard(page, FORMAL_NO_RULE_TITLE)).toPass({ timeout: 60_000 });
       const card = shownCard(page, FORMAL_NO_RULE_TITLE);
       await expect(card).toBeVisible({ timeout: 60_000 });
@@ -210,10 +210,10 @@ test("a merge card names the rule formal verification checked, or why there was 
     await test.step("a fix whose story says nothing while the runbook asks", async () => {
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${FORMAL_ASKED_MARKER} ${FIX_KIND_MARKER}`);
       await input.press("Enter");
-      // The pager pages once through the cards up now; this one joins when its crewmate shows it.
+      // The pager pages once through the cards up now; this one joins when its helper shows it.
       await expect(() => showCard(page, FORMAL_ASKED_TITLE)).toPass({ timeout: 60_000 });
       await expect(shownCard(page, FORMAL_ASKED_TITLE)).toBeVisible({ timeout: 60_000 });
-      // The scripted crewmate shows this second story only after the refusal of its first.
+      // The scripted helper shows this second story only after the refusal of its first.
       await expect((await openCardRest(page)).locator("body")).toContainText(
         `${APPROVED.noRule} ${FORMAL_NO_RULE_REASON}`,
       );
@@ -282,7 +282,7 @@ test("a merge card names the rule formal verification checked, or why there was 
         });
     });
 
-    await test.step("a section the crewmate writes itself", async () => {
+    await test.step("a section the helper writes itself", async () => {
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${FREE_SECTION_MARKER}`);
       await input.press("Enter");
       await expect(() => showCard(page, FREE_SECTION_TITLE)).toPass({ timeout: 60_000 });
@@ -294,8 +294,8 @@ test("a merge card names the rule formal verification checked, or why there was 
       await expect(checked).toBeVisible();
       const own = frame.getByText(LOAD_TEST_WORDS);
       await expect(own).toBeVisible();
-      // Its title, as the crewmate gave it, heads its body on the card.
-      // e2e-typed-words: the scripted crewmate's own section title
+      // Its title, as the helper gave it, heads its body on the card.
+      // e2e-typed-words: the scripted helper's own section title
       const title = frame.getByRole("heading", { name: "Load test", exact: true });
       await expect(title).toBeVisible();
       const [headingTop, titleTop, ownTop] = await Promise.all([

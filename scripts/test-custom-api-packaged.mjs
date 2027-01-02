@@ -34,7 +34,7 @@ const serverFor = async (cert) => {
     wire.push({ path: req.url, authorizationMatchesLiteral: req.headers.authorization === "Bearer $(never-a-command) ${SYNTHETIC_NOT_AN_ENV_KEY}", body });
     const isCheck = JSON.stringify(body).includes("synthetic API connection check");
     const hasResult = JSON.stringify(body).includes('"type":"function_call_output"');
-    sendCustomStream(res, isCheck && !hasResult ? customResponsesCall("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}') : customResponsesText(isCheck ? "FIRSTMATE_CUSTOM_API_OK" : "Synthetic packaged answer."));
+    sendCustomStream(res, isCheck && !hasResult ? customResponsesCall("gm_echo", '{"text":"GM_CUSTOM_API_OK"}') : customResponsesText(isCheck ? "GM_CUSTOM_API_OK" : "Synthetic packaged answer."));
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   servers.push(server);
@@ -48,7 +48,7 @@ try {
   writeFileSync(config, JSON.stringify({ stateRoot: join(scratch, "state"), baseUrl, expiredUrl, ca: fixture.ca, otherCa: fixture.otherCa, fingerprints: [new X509Certificate(fixture.ca).fingerprint256], otherFingerprints: [new X509Certificate(fixture.otherCa).fingerprint256] }), { mode: 0o600 });
   const appDir = join(scratch, "app"); mkdirSync(appDir, { mode: 0o700 });
   const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-  writeFileSync(join(appDir, "package.json"), JSON.stringify({ name: "firstmate-custom-api-probe", version: pkg.version, main: "bootstrap.cjs", type: "module", description: "Synthetic packaged transport probe", author: pkg.author, packageManager: pkg.packageManager, dependencies: pkg.dependencies }));
+  writeFileSync(join(appDir, "package.json"), JSON.stringify({ name: "gm-custom-api-probe", version: pkg.version, main: "bootstrap.cjs", type: "module", description: "Synthetic packaged transport probe", author: pkg.author, packageManager: pkg.packageManager, dependencies: pkg.dependencies }));
   writeFileSync(join(appDir, "bootstrap.cjs"), `const { app } = require("electron"); process.on("uncaughtException", error => { console.error("PROBE_BOOTSTRAP_FAILED", error.message); app.exit(1); }); import("./probe.mjs").catch(error => { console.error("PROBE_BOOTSTRAP_FAILED", error.message); app.exit(1); });`);
   symlinkSync(join(root, "node_modules"), join(appDir, "node_modules"), "dir");
   await bundle({ entryPoints: [join(root, "tests/helpers/customApiPackagedProbe.ts")], outfile: join(appDir, "probe.mjs"), bundle: true, platform: "node", format: "esm", alias: { "@shared": join(root, "src/shared") }, external: ["electron", ...Object.keys(pkg.dependencies)], logLevel: "warning" });
@@ -69,14 +69,14 @@ try {
   MacTargetHelper.prototype.findSigningIdentity = async () => new Identity("-");
   const { build, Platform, Arch } = require("electron-builder");
   const output = join(scratch, "package");
-  await build({ projectDir: root, targets: Platform.MAC.createTarget("dir", Arch.arm64), config: { extends: join(root, "electron-builder.dev.yml"), appId: "com.firstmate.synthetic.transport-probe", productName: "Firstmate transport probe", directories: { app: appDir, output }, npmRebuild: false, electronDist: join(dirname(require.resolve("electron/package.json")), "dist"), files: ["bootstrap.cjs", "probe.mjs", "package.json"], extraResources: [], mac: { identity: "-", hardenedRuntime: false, notarize: false, sign: async (options) => {
+  await build({ projectDir: root, targets: Platform.MAC.createTarget("dir", Arch.arm64), config: { extends: join(root, "electron-builder.dev.yml"), appId: "com.gm.synthetic.transport-probe", productName: "GM transport probe", directories: { app: appDir, output }, npmRebuild: false, electronDist: join(dirname(require.resolve("electron/package.json")), "dist"), files: ["bootstrap.cjs", "probe.mjs", "package.json"], extraResources: [], mac: { identity: "-", hardenedRuntime: false, notarize: false, sign: async (options) => {
     assert(resolve(options.app).startsWith(`${scratch}/`), "Sign only the disposable bundle");
     await signAsync({ ...options, identity: "-", identityValidation: false, preAutoEntitlements: false, gatekeeperAssess: false, optionsForFile: (file) => { assert(realpathSync(file).startsWith(`${realpathSync(scratch)}/`), "Never sign outside the disposable bundle"); return { hardenedRuntime: false }; } });
   } } } });
   const { extractFile } = libRequire("@electron/asar");
-  const manifest = JSON.parse(extractFile(join(output, "mac-arm64", "Firstmate transport probe.app", "Contents", "Resources", "app.asar"), "package.json").toString());
+  const manifest = JSON.parse(extractFile(join(output, "mac-arm64", "GM transport probe.app", "Contents", "Resources", "app.asar"), "package.json").toString());
   assert.equal(manifest.main, "bootstrap.cjs");
-  const executable = join(output, "mac-arm64", "Firstmate transport probe.app", "Contents", "MacOS", "Firstmate transport probe");
+  const executable = join(output, "mac-arm64", "GM transport probe.app", "Contents", "MacOS", "GM transport probe");
   const child = childProcess.spawn(executable, [`--fixture-config=${config}`, `--user-data-dir=${join(scratch, "profile")}`], { env: { ...hostEnv(), HOME: scratch, CFFIXED_USER_HOME: scratch, HEYGM_LOCAL_CODESIGN_DIR: join(scratch, "signing"), PI_OFFLINE: "1" }, stdio: ["ignore", "pipe", "pipe"] });
   const deadline = setTimeout(() => child.kill("SIGTERM"), 90000);
   let stdout = ""; let stderr = "";

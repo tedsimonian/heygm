@@ -20,7 +20,7 @@ const cities = [
 const RUNBOOK = "reading-desk";
 const RUNBOOK_PANEL = `${RUNBOOK}-reading`;
 
-/** A runbook of the captain's own that is on and shows one panel, the panel-cards fixture. */
+/** A runbook of the person's own that is on and shows one panel, the panel-cards fixture. */
 function seedRunbookPanel(userDataDir: string): void {
   const folder = join(userDataDir, "fleet", "personal", "runbooks", RUNBOOK);
   mkdirSync(folder, { recursive: true });
@@ -80,18 +80,18 @@ async function carryToZone(page: Page, id: string): Promise<Locator> {
 }
 
 /**
- * The captain's report: "there's no way for the user to manually remove a
+ * The person's report: "there's no way for the user to manually remove a
  * custom panel". The approved plan: a remove zone above the message box
- * while one of the captain's own or added panels is held, ⌫ on its chevron,
+ * while one of the person's own or added panels is held, ⌫ on its chevron,
  * and a Remove button on its Settings → Panels row, each asking first with
  * Cancel focused; the app's own panels are only hidden, and a runbook's
- * shows no zone and leaves with its runbook (the captain's answer). Data: the clock
+ * shows no zone and leaves with its runbook (the person's answer). Data: the clock
  * skill fixture with three real cities on the left rail's top group, the
  * app's own Activity, and a runbook's panel, the panel-cards fixture. Completion: the rails, the question, the feed
  * line, focus, and the panel's folder in the personal workspace. Platform:
  * hermetic hidden Electron at the default size; nothing Mac-only.
  */
-test("a panel of the captain's own is removed from the remove zone, its chevron and its Settings row, each after its question", async () => {
+test("a panel of the person's own is removed from the remove zone, its chevron and its Settings row, each after its question", async () => {
   const userDataDir = scratchDir("heygm-panels-remove-");
   seedClockPanels(userDataDir, cities);
   seedRunbookPanel(userDataDir);

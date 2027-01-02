@@ -2,7 +2,7 @@ import SwiftUI
 import XCTest
 @testable import HeyGM
 
-/// The captain's Approve and build on INF-4713 ("can you add font size options for the iOS app too? I feel old squinting
+/// The person's Approve and build on an earlier task ("can you add font size options for the iOS app too? I feel old squinting
 /// at some of the text"): a card's body reads at the phone's own 17 points at iOS's default Text Size, grows to 23 at the
 /// largest standard size and holds there at the accessibility sizes; at the smallest it matches the Mac's 14.
 final class PhoneTextSizeTests: XCTestCase {

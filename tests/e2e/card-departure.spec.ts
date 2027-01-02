@@ -8,7 +8,7 @@ import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { cardLeave, clickInBody, closeQuestion, shownCard, shownEntry } from "./stack";
 
-const evidence = process.env.FM_CARD_DEPARTURE_EVIDENCE;
+const evidence = process.env.GM_CARD_DEPARTURE_EVIDENCE;
 /** The two seeded cards: the one a choice closes and the successor the stage prepares. */
 const CHOSEN_PLAN = "The chosen plan";
 const NEXT_PREVIEW = "The next preview";
@@ -30,7 +30,7 @@ for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"])
         '<p>The next preview is ready.</p><script>document.documentElement.dataset.preview = "ready";</script>',
         2,
       ],
-      // INF-1961: three cards leave a decorative peek after Close. Two
+      // Three cards leave a decorative peek after Close. Two
       // cards alone cannot expose the border-first presentation defect.
       ["last", "The final note", "<p>One more note waits behind the preview.</p>", 3],
     ] as const) {
@@ -39,8 +39,8 @@ for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"])
         title,
         body,
         createdAt,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 50,
         status: "ready",
         actions: [
@@ -58,7 +58,7 @@ for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"])
       // successor the stage prepares while the chosen plan is read cannot be
       // served until this test releases it. No busy loop or clock race.
       await app.evaluate(({ ipcMain }) => {
-        const channel = "inf:frames:mount";
+        const channel = "gm:frames:mount";
         const handlers = (
           ipcMain as typeof ipcMain & {
             _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;
@@ -97,7 +97,7 @@ for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"])
           const chosen = document.querySelector(`[data-response-card][aria-label="${title}"]`);
           if (!chosen) probe.gone = true;
           if (chosen && document.querySelector("[data-stage-shield]")) probe.held = true;
-          // INF-1961's natural recording exposed peeks even before outgoing
+          // An earlier task's natural recording exposed peeks even before outgoing
           // opacity reached zero. Decoration cannot outshine every drawing.
           const surface = Math.max(
             0,
@@ -178,7 +178,7 @@ for (const action of [APPROVE_AND_BUILD, "Put aside", "Put aside with a draft"])
         false,
       );
       await expect(shownEntry(page)).toHaveCSS("opacity", "0");
-      // Captain's border-first report (INF-1961): no decorative surface may
+      // Person's border-first report: no decorative surface may
       // remain painted after the dismissed drawing retires, while the next
       // body is still held. Read effective opacity through its real parents.
       expect(

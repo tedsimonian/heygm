@@ -10,10 +10,10 @@ import { privateCopy } from "./privateCopy";
 // clone where the disk allows one, which must stay as private as a full copy.
 describe("privateCopy", () => {
   it("copies a database whose later changes on either side never reach the other", () => {
-    const dir = scratchDir("fm-private-copy-");
+    const dir = scratchDir("gm-private-copy-");
     openDatabase(dir).close();
-    const source = join(dir, "firstmate.db");
-    const copy = join(scratchDir("fm-private-copy-to-"), "copy.db");
+    const source = join(dir, "gm.db");
+    const copy = join(scratchDir("gm-private-copy-to-"), "copy.db");
     const original = readFileSync(source);
 
     privateCopy(source, copy);

@@ -9,7 +9,7 @@ import { UsageStore } from "@core/storage/usageStore";
 import { seedTask } from "@core/tasks/seedTask";
 import { TaskService } from "@core/tasks/taskService";
 import type { AutomationSave } from "@shared/automation";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { checkOwnTheme, type OwnThemeAsk } from "@shared/ownColorThemes";
 import type { WorkKind } from "@shared/routingPolicy";
 import { projectRunbookId } from "@shared/runbooks";
@@ -24,7 +24,7 @@ import { seedQuotaFixture } from "../e2e/quotaFixtures";
 import { starterFor } from "../e2e/starters";
 
 /**
- * INF-3563: what the phone check's computer holds for the phone's Settings
+ * What the phone check's computer holds for the phone's Settings
  * pages (docs/ios.md, "Settings pages in the computer's words"), each
  * written by the writer the app uses before the computer starts: three
  * accounts with their allowance readings, two projects, a few weeks of
@@ -193,8 +193,8 @@ const WORK: readonly [string, keyof typeof PHONE_SETTINGS_PROJECTS, WorkKind, nu
 
 /**
  * Two projects and a few weeks of recorded usage, through the registry's
- * and the ledger's own writers: tasks a crewmate started and finished three
- * days apart, the first mate's own conversation and one model call made for
+ * and the ledger's own writers: tasks a helper started and finished three
+ * days apart, the GM's own conversation and one model call made for
  * no task.
  */
 function seedWork(userData: string, now: number): void {
@@ -261,7 +261,7 @@ function seedWork(userData: string, now: number): void {
     });
   });
   usage.record({
-    taskId: "firstmate",
+    taskId: "gm",
     accountId: PHONE_SETTINGS_ACCOUNTS.personal,
     model,
     usage: {
@@ -275,18 +275,18 @@ function seedWork(userData: string, now: number): void {
     },
     at: now - 2 * HOUR,
   });
-  // The pay-per-use account's month (INF-10022): one priced reply and one with no price, small enough
+  // The pay-per-use account's month: one priced reply and one with no price, small enough
   // that the Usage page's totals read as before.
   const metered = { provider: "openrouter", id: "openai/gpt-4o-mini" };
   usage.record({
-    taskId: "firstmate",
+    taskId: "gm",
     accountId: PHONE_SETTINGS_ACCOUNTS.metered,
     model: metered,
     usage: { input: 1_500, output: 500, cost: 0.0036, costSource: "listed-prices" },
     at: now - 60_000,
   });
   usage.record({
-    taskId: "firstmate",
+    taskId: "gm",
     accountId: PHONE_SETTINGS_ACCOUNTS.metered,
     model: metered,
     usage: { input: 1_500, output: 500 },
@@ -320,7 +320,7 @@ export const PHONE_SETTINGS_COMPUTER = { id: "dev_phone_builder", name: "Builder
 /**
  * A Mac that runs work, paired a week ago and out of reach since this
  * computer started, so Intelligence offers a pick of two computers and marks
- * the one it cannot reach (INF-16373's phone tabs). It has said nothing of its
+ * the one it cannot reach (an earlier task's phone tabs). It has said nothing of its
  * sign-ins, as a computer this one has not reached since starting.
  */
 function seedOtherComputer(userData: string, now: number): void {
@@ -346,7 +346,7 @@ function seedOtherComputer(userData: string, now: number): void {
   );
 }
 
-/** INF-6888's own-theme fixture: the old green terminal, as the first mate's trial wrote it from one sentence. */
+/** An earlier task's own-theme fixture: the old green terminal, as the GM's trial wrote it from one sentence. */
 const OLD_TERMINAL: OwnThemeAsk = {
   name: "Old terminal",
   colors: {
@@ -360,7 +360,7 @@ const OLD_TERMINAL: OwnThemeAsk = {
 
 /**
  * The test home's commands that set the computer's appearance: the music on,
- * which a panel reading settings.current shows, and INF-7024's own theme saved
+ * which a panel reading settings.current shows, and an earlier task's own theme saved
  * and removed again, which the phone lists under Yours. Any other command goes
  * on to `next`.
  */
@@ -371,14 +371,14 @@ export async function phoneAppearanceCommand(
 ): Promise<unknown> {
   const checked = checkOwnTheme(OLD_TERMINAL);
   if ("refusal" in checked) throw new Error(checked.refusal);
-  // Own themes are the one list the first mate's computer keeps, saved and removed as the first mate and Settings do.
+  // Own themes are the one list the GM's computer keeps, saved and removed as the GM and Settings do.
   if (command === "POST own-theme-save")
-    return core.dispatch("inf:settings:own-list:set", [{ themes: [checked.theme] }]);
+    return core.dispatch("gm:settings:own-list:set", [{ themes: [checked.theme] }]);
   if (command === "POST own-theme-remove")
-    return core.dispatch("inf:settings:own-list:remove", [{ kind: "theme", id: checked.theme.id }]);
+    return core.dispatch("gm:settings:own-list:remove", [{ kind: "theme", id: checked.theme.id }]);
   if (command !== "POST panel-music-on") return next.command(command);
-  const look = await core.dispatch("inf:settings:appearance:get", []);
-  return core.dispatch("inf:settings:appearance:set", [{ ...look, ambientMusic: true }]);
+  const look = await core.dispatch("gm:settings:appearance:get", []);
+  return core.dispatch("gm:settings:appearance:set", [{ ...look, ambientMusic: true }]);
 }
 
 /** What is left of the first account's session window once the computer reads its allowance again. */
@@ -390,7 +390,7 @@ export const PHONE_SETTINGS_SESSION_LATER = 41;
  */
 export async function readPhoneAllowanceAgain(core: Core, root: string): Promise<void> {
   seedAllowance(allowanceDir(root), Date.now(), PHONE_SETTINGS_SESSION_LATER);
-  await core.dispatch("inf:quota:refresh", []);
+  await core.dispatch("gm:quota:refresh", []);
 }
 
 /** The prompt of the one automation that has run, with the detail the computer fills in as it runs. */
@@ -398,19 +398,19 @@ export const PHONE_SETTINGS_REMINDER =
   "Remind me to send the release notes. It is {{scheduled time}}.";
 
 /**
- * Resolves once a first mate turn has taken the rule's newest run and ended.
+ * Resolves once a GM turn has taken the rule's newest run and ended.
  * The turn waits out the inbox's gathering window first (`WAKE_COALESCE_MS`),
- * and it books the first mate's model in Usage even when it fails, as it does
+ * and it books the GM's model in Usage even when it fails, as it does
  * on this computer's invented sign-in, so a page read while it is still to
  * come counts one model fewer than a page read after it.
  */
-function firstmateTook(core: Core, ruleId: string): Promise<void> {
+function gmTook(core: Core, ruleId: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const stop = core.events.subscribe((channel, payload) => {
-      if (channel !== "inf:event") return;
-      const event = payload as FmEvent;
-      if (event.type !== "firstmate_state" || event.busy) return;
-      core.dispatch("inf:automation:history", [ruleId]).then(([run]) => {
+      if (channel !== "gm:event") return;
+      const event = payload as GmEvent;
+      if (event.type !== "gm_state" || event.busy) return;
+      core.dispatch("gm:automation:history", [ruleId]).then(([run]) => {
         if (run?.delivery === "waiting") return;
         stop();
         resolve();
@@ -424,12 +424,12 @@ function firstmateTook(core: Core, ruleId: string): Promise<void> {
  * Settings → Automation saves with. One runs each morning, one is paused,
  * one is a draft waiting for its review, and one was due once and has run:
  * the computer's own schedule pass fires it at its minute, with no wait, and
- * the computer is handed on once the first mate's turn on it has ended.
+ * the computer is handed on once the GM's turn on it has ended.
  */
 async function seedPhoneAutomations(core: Core): Promise<Record<string, string>> {
   // A rule names its project as the tasks do, by the project's own id.
   const website = repoProjectId(PHONE_SETTINGS_PROJECTS.website);
-  const save = (rule: AutomationSave) => core.dispatch("inf:automation:save", [rule]);
+  const save = (rule: AutomationSave) => core.dispatch("gm:automation:save", [rule]);
   const morning = await save({
     name: "Morning summary",
     spec: { kind: "daily", hour: 8, minute: 0, timeZone: "America/Los_Angeles" },
@@ -444,7 +444,7 @@ async function seedPhoneAutomations(core: Core): Promise<Record<string, string>>
     projectId: website,
     enable: true,
   });
-  await core.dispatch("inf:automation:state", [weekly.id, "pause"]);
+  await core.dispatch("gm:automation:state", [weekly.id, "pause"]);
   const draft = await save({
     name: "Friday wrap-up",
     spec: { kind: "weekly", days: [5], hour: 16, minute: 0, timeZone: "America/Los_Angeles" },
@@ -457,7 +457,7 @@ async function seedPhoneAutomations(core: Core): Promise<Record<string, string>>
     prompt: PHONE_SETTINGS_REMINDER,
     enable: true,
   });
-  const taken = firstmateTook(core, once.id);
+  const taken = gmTook(core, once.id);
   core.services.scheduler.tick(due + 1_000);
   await taken;
   return { morning: morning.id, weekly: weekly.id, draft: draft.id, once: once.id };
@@ -471,7 +471,7 @@ export const PHONE_PROJECT_RUNBOOKS = {
 
 /**
  * Once the computer runs: the runbooks the website project's own files bring
- * (INF-14675's approved plan, part 1, done-when 7), read by the computer's
+ * (an approved plan, part 1, done-when 7), read by the computer's
  * own reader. Release is added as its add card's Add it adds it, then
  * changed straight on the default branch, so its change waits for Apply.
  */
@@ -490,19 +490,19 @@ async function seedPhoneProjectRunbooks(core: Core): Promise<void> {
     return execFileSync("git", ["-C", dir, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   };
   const manifest = (id: string, name: string, description: string) =>
-    JSON.stringify({ id, name, description, crew: { file: "crew.md" } });
+    JSON.stringify({ id, name, description, studio: { file: "studio.md" } });
   const release = ".heygm/runbooks/release";
   const review = ".heygm/runbooks/review";
   const added = commit({
     [`${release}/runbook.json`]: manifest("release", "Release", "How a website release goes out."),
-    [`${release}/crew.md`]: "Tag each release from main.\n",
+    [`${release}/studio.md`]: "Tag each release from main.\n",
     [`${review}/runbook.json`]: manifest("review", "Review", "What a website review looks at."),
-    [`${review}/crew.md`]: "Read each page on a phone too.\n",
+    [`${review}/studio.md`]: "Read each page on a phone too.\n",
   });
   await projectFiles.read(repoId, { fetch: false });
   projectRunbooks.set(PHONE_PROJECT_RUNBOOKS.release, true);
   await projectRunbooks.add(`${PROJECT_RUNBOOK_CONSENT}${PHONE_PROJECT_RUNBOOKS.release}#${added}`);
-  commit({ [`${release}/crew.md`]: "Tag each release from main after its checks pass.\n" });
+  commit({ [`${release}/studio.md`]: "Tag each release from main after its checks pass.\n" });
   await projectFiles.read(repoId, { fetch: false });
 }
 
@@ -514,9 +514,9 @@ export async function seedRunningPhoneSettings(core: Core): Promise<Record<strin
 
 /** What the computer holds now, for a journey to compare with what the phone asked it to change. */
 export async function phoneSettingsState(core: Core, rules: Record<string, string>) {
-  const list = await core.dispatch("inf:automation:list", []);
-  const repos = await core.dispatch("inf:repos:list", []);
-  const books = await core.dispatch("inf:settings:runbooks:get", []);
+  const list = await core.dispatch("gm:automation:list", []);
+  const repos = await core.dispatch("gm:repos:list", []);
+  const books = await core.dispatch("gm:settings:runbooks:get", []);
   return {
     rules: Object.fromEntries(
       Object.entries(rules).map(([name, id]) => [

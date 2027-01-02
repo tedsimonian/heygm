@@ -12,8 +12,8 @@ import {
 } from "./recipient";
 
 /**
- * Intent: part 1 of INF-7917's approved plan (protected-run-check), with the
- * captain's choice "Allow for this task in place, and native programs where
+ * Intent: part 1 of an approved plan (protected-run-check), with the
+ * person's choice "Allow for this task in place, and native programs where
  * they are". Two rules, each checked over every case up to its bound on the
  * real code:
  *

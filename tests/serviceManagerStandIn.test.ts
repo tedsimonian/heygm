@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { processAlive } from "../src/core/helper/lock";
+import { processAlive } from "../src/core/workMode/lock";
 import {
   afterStandIn,
   type ServiceManagerStandIn,
@@ -12,7 +12,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 /**
  * The journeys' stand-in for this account's service manager
- * (tests/e2e/serviceManagerStandIn.ts; the review of INF-5409): a stop says a
+ * (tests/e2e/serviceManagerStandIn.ts; the review of an earlier task): a stop says a
  * job is unloaded only once its supervisor exited having seen its run exit.
  * A supervisor that dies before its run exits, as one that crashed, leaves
  * the job as it was: its stop fails, the job still shows as loaded or active,

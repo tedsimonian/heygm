@@ -122,9 +122,7 @@ it("records one operation and refreshes the target group without forwarding a co
       }),
       ask: async (...args) => {
         calls.push(args);
-        return args[1] === "inf:sign-ins:list"
-          ? { providers: [], accounts: [], quota: null }
-          : true;
+        return args[1] === "gm:sign-ins:list" ? { providers: [], accounts: [], quota: null } : true;
       },
     },
     emit: () => {},
@@ -152,8 +150,8 @@ it("records one operation and refreshes the target group without forwarding a co
     expect(await first).toBe(true);
     expect(tasks.list()).toMatchObject([{ kind: "operation", deviceId: "studio", status: "done" }]);
     expect(calls).toEqual([
-      ["studio", "inf:sign-ins:install-client", ["codex"]],
-      ["studio", "inf:sign-ins:list", []],
+      ["studio", "gm:sign-ins:install-client", ["codex"]],
+      ["studio", "gm:sign-ins:list", []],
     ]);
   } finally {
     signIns.dispose();

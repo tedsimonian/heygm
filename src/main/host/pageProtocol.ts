@@ -104,7 +104,7 @@ const ASK_PERMISSIONS: Record<HostAskKind, readonly AskPermission[]> = {
   clipboard: ["clipboard-read"],
 };
 
-/** A permission an ask, or the captain's hold (`AskGrants.allowWrites`), may grant, by its name in the browser's own protocol. */
+/** A permission an ask, or the person's hold (`AskGrants.allowWrites`), may grant, by its name in the browser's own protocol. */
 export type AskPermission =
   | "camera"
   | "microphone"
@@ -120,7 +120,7 @@ export type AskPermission =
  */
 export class AskGrants {
   private readonly held = new Set<string>();
-  /** Whether the captain holds the browser, so a site his input reaches may write the clipboard. */
+  /** Whether the person holds the browser, so a site his input reaches may write the clipboard. */
   private writing = false;
   /** Counts revokes, so a grant still being made when one runs is taken back too. */
   private revokes = 0;
@@ -150,13 +150,13 @@ export class AskGrants {
     }
   }
 
-  /** The captain holds the browser: `allowWrites` grants a site the clipboard until the revoke. */
+  /** The person holds the browser: `allowWrites` grants a site the clipboard until the revoke. */
   holdWrites(): void {
     this.writing = true;
   }
 
   /**
-   * The captain's input is about to reach a site: while he holds the
+   * The person's input is about to reach a site: while he holds the
    * browser, it may write the clipboard, as a person's click on a site's
    * copy button lets it. A revoke that runs meanwhile takes it back.
    */
@@ -263,7 +263,7 @@ export type ProtocolState = {
   pickerBinding: string;
   /** The guard's function the host answers an ask through, in the asking document. */
   answerName: string;
-  /** Whether the captain holds the browser, which its documents' clipboard follows. */
+  /** Whether the person holds the browser, which its documents' clipboard follows. */
   holding: Holding;
   /** Each ask let run or still waiting, by its document's session and number. */
   asking: Map<string, { context: number; sessionId?: string; end: () => void }>;
@@ -272,9 +272,9 @@ export type ProtocolState = {
    * own document): what ends it for the core once it closed, answered or not.
    */
   dialogs: Map<string, () => void>;
-  /** What the page's guard told of its clipboard and its menu since the page opened, which each captain input compares at its own turn. */
+  /** What the page's guard told of its clipboard and its menu since the page opened, which each person input compares at its own turn. */
   copying: Copying;
-  /** The captain's last input to reach the page, which the next one waits for. */
+  /** The person's last input to reach the page, which the next one waits for. */
   inputs: Promise<void>;
   frames: PageFrames;
   /** A picture's stream (`streamPicture`): every frame goes to it, none to the watcher. */
@@ -355,7 +355,7 @@ export function protocolState(
 /**
  * What every document of the page gets before its own script runs: the
  * guard against the Mac's pickers and passkey prompts, held for the
- * clipboard while the captain holds the browser, the in-page lists, a
+ * clipboard while the person holds the browser, the in-page lists, a
  * request for a file brought to the host, the belief that it is in front,
  * and its own frames from other sites attached the same way.
  */
@@ -405,7 +405,7 @@ async function prepareDocument(
  * Hear the events every engine reports the same way: a file request, a
  * picker or passkey the page asked for, a picture, a dialog, the network
  * list, an error and the console. `sessionId` names a frame from another
- * site, whose own requests and logs are not the crewmate's. Answers whether
+ * site, whose own requests and logs are not the helper's. Answers whether
  * the event was one of them.
  */
 export function protocolMessage(
@@ -480,7 +480,7 @@ export function protocolMessage(
     endDialog(state, sessionId ?? "");
     return true;
   }
-  // The rest is the page's own: a frame from another site logs nothing to the crewmate.
+  // The rest is the page's own: a frame from another site logs nothing to the helper.
   if (sessionId) return false;
   if (method === "Page.screencastFrame") {
     // Acknowledged at once, so the stream never stalls on a slow window:
@@ -993,7 +993,7 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
     }
   };
 
-  /** The captain's mouse buttons held now. */
+  /** The person's mouse buttons held now. */
   const buttonsHeld = new Set<string>();
 
   const movePointer = ({ x, y }: { x: number; y: number }) =>
@@ -1041,7 +1041,7 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
   };
 
   /**
-   * Waits until the captain's press would land, before it is sent. A page
+   * Waits until the person's press would land, before it is sent. A page
    * stopped on a dialog answers nothing, so the wait has its own end. A press
    * while another button is held, or the later ones of a double click, go
    * where the pointer already is: a move sent then would say no button is held.
@@ -1248,8 +1248,8 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
       const size = state.size;
       // A clip is in document coordinates, so the visible page starts where
       // the page is scrolled to, never at the document's top: a clip at
-      // 0,0 of a scrolled page photographs the rows above the view as blank
-      // (INF-2375). A whole page starts at the top.
+      // 0,0 of a scrolled page photographs the rows above the view as blank.
+      // A whole page starts at the top.
       let clip = { x: 0, y: 0, width: size.width, height: size.height, scale: 1 };
       if (target !== undefined || !fullPage) {
         const box = target === undefined ? { x: 0, y: 0, ...size } : await boxOf(target);
@@ -1305,8 +1305,8 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
       // overtakes the press that waits for its site's grant; each is issued
       // without waiting for the one before it to run.
       const turn = state.inputs.then(async () => {
-        // The site the captain's press reaches may write the clipboard while
-        // the captain holds the browser, once its documents hear so.
+        // The site the person's press reaches may write the clipboard while
+        // the person holds the browser, once its documents hear so.
         if (pressed) await state.holding.queue;
         if (pressed) await page.grants.allowWrites(originOf(page.url())).catch(() => undefined);
         await aimPress(input);
@@ -1482,7 +1482,7 @@ async function copiedText(clipboard: PageClipboard): Promise<string> {
 }
 
 /**
- * How long after the captain's press a page's write may still start for it
+ * How long after the person's press a page's write may still start for it
  * to come back to his window on another computer: a copy button that first
  * does work of its own writes within it.
  */

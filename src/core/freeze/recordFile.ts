@@ -5,8 +5,8 @@
  * have `fs` in scope. It loads nothing, as the watchdog does.
  *
  * A day of minute passes measured 38 MB on one alpha user's computer, and
- * asking for one text that size while memory was short ended the whole app
- * (INF-17458). So nothing here joins a record: a pass is appended, a trim
+ * asking for one text that size while memory was short ended the whole app.
+ * So nothing here joins a record: a pass is appended, a trim
  * copies pieces, and a rewrite hands over each line's own bytes.
  */
 // i18n-exempt: code the recorder's thread runs

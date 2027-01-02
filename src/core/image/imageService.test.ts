@@ -17,7 +17,7 @@ import {
 } from "./imageService";
 
 /**
- * The rule INF-11689's approved plan names for pictures, which INF-12002's
+ * The rule an approved plan names for pictures, which an earlier task's
  * approved plan grows to Grok: no picture request reaches a Codex account
  * whose Image generation switch is off, whose plan is a Free plan, or whose
  * allowance is spent while Keep going on credits is off; none reaches a Grok
@@ -193,7 +193,7 @@ describe("generate_image's accounts", () => {
     // Five times the fastest measured run (60 s), as docs/test-cohorts.md "Budgets" sizes it.
   }, 300_000);
 
-  it("tries the crewmate's own account first, then Codex with allowance left, then Codex on credits, then Grok", async () => {
+  it("tries the helper's own account first, then Codex with allowance left, then Codex on credits, then Grok", async () => {
     const cwd = folder();
     const { reached, options } = world(
       () => ({}),
@@ -212,7 +212,7 @@ describe("generate_image's accounts", () => {
     expect(reached).toEqual(["own", "left", "on-credits", "grok"]);
   });
 
-  it("tries a crewmate's own Grok subscription before Codex", async () => {
+  it("tries a helper's own Grok subscription before Codex", async () => {
     const cwd = folder();
     const { reached, options } = world(
       () => ({}),
@@ -689,7 +689,7 @@ describe("a Codex account's picture facts", () => {
 
   // The review's finding on this change: the switch is read from the reading's
   // stamp alone, which drops it once the provider refused the account, here
-  // and on a computer that runs work alike (docs/helper.md, "A new feature").
+  // and on a computer that runs work alike (docs/work-mode.md, "A new feature").
   it("reads Keep going on credits from the reading alone, not from the account's own switch", () => {
     // A vault row as the vault keeps it, with its own switch on.
     const switchedOn = {

@@ -149,13 +149,13 @@
         {
           "id": "backlog",
           "kind": "backlog",
-          "label": "Your first mate has not looked at it yet"
+          "label": "Your GM has not looked at it yet"
         }
       ],
       "closedReason": null,
       "startPolicy": "on-request",
       "queueWait": {
-        "line": "Your first mate has not looked at it yet · since Jan 10, 4:00 PM",
+        "line": "Your GM has not looked at it yet · since Jan 10, 4:00 PM",
         "said": {
           "m": "taskQueueWaitFilingUnread"
         },
@@ -189,7 +189,7 @@
       "closedAt": null,
       "foundOn": "NIA-1",
       "filingNew": true,
-      "crewFiling": {
+      "studioFiling": {
         "state": "unread"
       },
       "moves": {

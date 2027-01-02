@@ -61,7 +61,7 @@ const WEB = {
   limits: LIMITS,
 };
 
-/** Asks for a test as the crew's checks do, straight at the app's own playtester. */
+/** Asks for a test as the studio's checks do, straight at the app's own playtester. */
 function runInApp(app: ElectronApplication, gameDir: string, plan: unknown) {
   return app.evaluate(
     (_electron, asked) =>

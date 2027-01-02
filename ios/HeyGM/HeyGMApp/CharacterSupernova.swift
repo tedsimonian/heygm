@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// The supernova fidget of character/supernova.ts and crew/supernova.ts on the Mac: the first mate collapses, goes
+/// The supernova fidget of character/supernova.ts and studio/supernova.ts on the Mac: the GM collapses, goes
 /// dark for a beat, bursts into a flash of straight rays, a shell of sparks and the broken pieces of its frame, and
-/// falls back together, while the blast's front kicks each home crewmate out and lets it swing back to its seat.
+/// falls back together, while the blast's front kicks each home helper out and lets it swing back to its seat.
 /// The blast has no outline, ring or filled edge anywhere. The settings, the schedule and every spark, ray, shard and
 /// flight come generated from the desktop owner; the shapes are ported here.
 enum CharacterSupernova {
     struct Data: Decodable, Sendable {
-        let durationMs, flash, crewKickPx, reachPx, streakMs, kickMs, releaseMs: Double
+        let durationMs, flash, studioKickPx, reachPx, streakMs, kickMs, releaseMs: Double
         let pulsar: Bool
         let schedule: [String: Double]
         /// Each spark: direction, share of the front, nearness, radius, alpha, bright (1), glints (1).
@@ -120,7 +120,7 @@ enum CharacterSupernova {
         return v
     }
 
-    // MARK: the first mate's own light
+    // MARK: the GM's own light
 
     /// A light run toward white-hot; on a light background white would vanish, so it keeps its own ink.
     static func blaze(_ wire: RGB, background: RGB, _ k: Double) -> RGB {
@@ -147,9 +147,9 @@ enum CharacterSupernova {
         }
     }
 
-    // MARK: the blast and the crew
+    // MARK: the blast and the studio
 
-    /// One supernova on the crew's stage this frame, as the Mac's SupernovaFrame.
+    /// One supernova on the studio's stage this frame, as the Mac's SupernovaFrame.
     struct Frame {
         var et, t, release, coreR, heat: Double
     }
@@ -158,7 +158,7 @@ enum CharacterSupernova {
         return Frame(et: pose.progress, t: pose.milliseconds / 1000, release: 1, coreR: coreR, heat: pose.heat)
     }
 
-    /// The crew's side (the Mac's CrewSupernova): a supernova cut short lets the crew go home over the release.
+    /// The studio's side (the Mac's StudioSupernova): a supernova cut short lets the studio go home over the release.
     struct Ride {
         private var last: Frame?
         private var cutAt: Double?
@@ -176,16 +176,16 @@ enum CharacterSupernova {
 
     /// The peak of sin(pi x) e^(-2.4 x) on 0..1, so the swing's peak is the whole kick.
     private static let swingPeak = 0.394
-    /// How far the front's kick has a crewmate `d` desktop pixels from the center out: zero before the front reaches
-    /// it and once its swing has settled, so every crewmate ends on its own seat.
+    /// How far the front's kick has a helper `d` desktop pixels from the center out: zero before the front reaches
+    /// it and once its swing has settled, so every helper ends on its own seat.
     static func kick(_ d: Double, _ f: Frame) -> Double {
         let reach = data.reachPx
-        guard d < reach, data.crewKickPx > 0 else { return 0 }
+        guard d < reach, data.studioKickPx > 0 else { return 0 }
         let x = (f.et - frontAt(d / reach)) * data.durationMs / data.kickMs
         guard x > 0, x < 2 else { return 0 }
-        return data.crewKickPx * sin(.pi * x) * exp(-2.4 * x) / swingPeak * (1 - 0.5 * d / reach) * f.release
+        return data.studioKickPx * sin(.pi * x) * exp(-2.4 * x) / swingPeak * (1 - 0.5 * d / reach) * f.release
     }
-    /// Light and kick one home crewmate after the orbit placed it: the flash brightens it at once, and the passing
+    /// Light and kick one home helper after the orbit placed it: the flash brightens it at once, and the passing
     /// front pushes it straight out from the center and lets it swing back. The desktop's pixels are drawn at `scale`.
     static func kick(_ g: inout PhoneSceneMotion.Glyph, around center: CGPoint, f: Frame, scale: Double) {
         let dx = g.point.x - center.x, dy = g.point.y - center.y, distance = hypot(dx, dy)
@@ -193,12 +193,12 @@ enum CharacterSupernova {
         let push = kick(distance / scale, f)
         if push != 0 && distance > 0 {
             g.point = CGPoint(x: g.point.x + dx / distance * push * scale, y: g.point.y + dy / distance * push * scale)
-            lit = max(lit, push / data.crewKickPx)
+            lit = max(lit, push / data.studioKickPx)
         }
         g.flash = max(g.flash, min(1, lit))
     }
 
-    /// The blast, under every crewmate and the first mate: the flash's bloom, rays and spikes; the afterglow, a soft
+    /// The blast, under every helper and the GM: the flash's bloom, rays and spikes; the afterglow, a soft
     /// light with no edge; the pulsar's beams; the frame's shards; and the shell of sparks, each streaking while it
     /// is fast and, for the brightest, glinting once it slows. `scale` is the phone's share of the desktop's orbits.
     static func drawBlast(_ f: Frame, at center: CGPoint, scale: Double, palette: CharacterPainter.Palette, in context: inout ScenePen) {

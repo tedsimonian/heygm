@@ -1,6 +1,6 @@
 import { said, saidLine } from "@shared/i18n/said";
 import type { KnowledgeDirectionChange } from "@shared/knowledge";
-import { assignedToFirstmate } from "@shared/routingPolicy";
+import { assignedToGm } from "@shared/routingPolicy";
 import type { StandingDirections } from "../knowledge/directions";
 import { mergingClose } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecordTypes";
@@ -25,7 +25,7 @@ function shipped(graph: Pick<TaskGraph, "workShipped">, task: TaskRecord): boole
 /**
  * Whether a closed task met a direction's until. A task that ships a change
  * meets it only when that change shipped. A task that ships nothing by
- * design - side-effect work or work assigned to the first mate, such as one
+ * design - side-effect work or work assigned to the GM, such as one
  * waiting for a tag that holds a build's merge or for an outside event -
  * meets it by closing done, unless that close stopped or replaced it.
  */
@@ -37,13 +37,13 @@ export function untilMet(graph: Pick<TaskGraph, "workShipped">, task: TaskRecord
 
 /** Work that ships no change of its own: its done close is what a direction waits for. */
 export function shipsNothing(task: Pick<TaskRecord, "shape">): boolean {
-  return Boolean(task.shape?.side_effect) || assignedToFirstmate(task);
+  return Boolean(task.shape?.side_effect) || assignedToGm(task);
 }
 
 /**
  * A direction change's `until`, resolved to the open task it names, as
  * `StandingDirections.change` keeps it: the dispatcher runs every
- * `inf:knowledge:direction:set` through this, so a key, a closed task or
+ * `gm:knowledge:direction:set` through this, so a key, a closed task or
  * none is refused before anything is saved, naming what passes.
  */
 export function resolveDirectionUntil(
@@ -53,11 +53,11 @@ export function resolveDirectionUntil(
   if (change.op === "retire" || !change.until) return change;
   const ref = change.until.task;
   const task = tasks.resolve(ref);
-  // i18n-exempt: a refusal served to the first mate, never shown to a person
+  // i18n-exempt: a refusal served to the GM, never shown to a person
   if (!task)
     throw new Error(`No task ${ref}: until names an open task by its key. Nothing was saved.`);
   if (task.status !== "open" && task.status !== "active")
-    // i18n-exempt: a refusal served to the first mate, never shown to a person
+    // i18n-exempt: a refusal served to the GM, never shown to a person
     throw new Error(
       `${task.key} is closed (${task.closedReason ?? task.status}): until names an open task whose finish retires the direction. Nothing was saved.`,
     );
@@ -68,8 +68,8 @@ export function resolveDirectionUntil(
  * Directions kept until a task is done (docs/knowledge.md, "Kept until a
  * task is done"): when the named task closes having met it (`untilMet`), the
  * host retires the direction and says so on that task's timeline; when it
- * closes any other way, the direction stands and the first mate is told once
- * to ask the captain. The named task carries every wait a task can hold - a
+ * closes any other way, the direction stands and the GM is told once
+ * to ask the person. The named task carries every wait a task can hold - a
  * build's merge, a tag that holds it, an outside event - so the direction
  * waits for whatever that task waits for. It reads only typed facts it holds
  * - the task's shape, status and close reason, and the graph's merged work -
@@ -129,7 +129,7 @@ export class DirectionsUntilTask {
         op: "retire",
         id: direction.id,
         expectedRevision: direction.revision,
-        // i18n-exempt: the reason the direction's history keeps, read by the first mate
+        // i18n-exempt: the reason the direction's history keeps, read by the GM
         reason: `${task.key} ${shipped(this.options.tasks.graph, task) ? "shipped" : "is done"}, which this direction was kept until.`,
       });
     } catch (caught) {

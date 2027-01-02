@@ -14,7 +14,7 @@ export type PersonalVersion = z.infer<typeof personalVersionSchema>;
 
 /**
  * The version a task's newest conversation read, and the computer it read
- * it on: `home` for the computer where the first mate lives, which each
+ * it on: `home` for the computer where the GM lives, which each
  * window words in its own language and names from a view (docs/i18n.md,
  * "Saved facts"), or another computer by its name.
  */

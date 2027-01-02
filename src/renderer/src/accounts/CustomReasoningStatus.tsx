@@ -99,7 +99,7 @@ export function CustomReasoningHint({
   protocol: CustomApiView["protocol"];
 }) {
   return (
-    <p className="fm-custom-hint">
+    <p className="gm-custom-hint">
       {!defined &&
       !model.reasoningProfile &&
       model.reasoningChoice !== "own" &&
@@ -125,7 +125,7 @@ export function CustomReasoningRefused({
   onFind: (picked: PickedReasoning) => void;
 }) {
   return text ? (
-    <p role="alert" className="fm-custom-field-error" data-custom-reasoning-refused>
+    <p role="alert" className="gm-custom-field-error" data-custom-reasoning-refused>
       {text}
       {!locked && (
         <Button
@@ -166,8 +166,8 @@ export function CustomReasoningPicker({
 }) {
   const canFind = !locked && canFindCustomReasoning(model, profiles, protocol);
   return (
-    <label className="fm-custom-field">
-      <span className="fm-custom-field-head">
+    <label className="gm-custom-field">
+      <span className="gm-custom-field-head">
         {m.accountsCustomApiReasoning()}
         <CustomReasoningStatus
           way={model.state === "ok" ? model.statedReasoning?.discovered : undefined}
@@ -227,7 +227,7 @@ export function CustomReasoningPicker({
 
 export function CustomReasoningDetail({ way }: { way?: CustomReasoningWay }) {
   return way ? (
-    <details className="fm-custom-hint">
+    <details className="gm-custom-hint">
       <summary>{m.accountsCustomApiReasoningDetail()}</summary>
       <span>{customReasoningWayLabel(way)}</span>
     </details>
@@ -255,7 +255,7 @@ export function CustomListedLevels({
   const refused = model.statedReasoning?.discovered ? model.statedReasoning.refused : undefined;
   if (refused?.length)
     return (
-      <p className="fm-custom-hint" data-custom-listed-levels="refused">
+      <p className="gm-custom-hint" data-custom-listed-levels="refused">
         {m.accountsCustomApiServerRefusedLevels({ levels: words(refused) })}
       </p>
     );
@@ -266,7 +266,7 @@ export function CustomListedLevels({
     !model.statedReasoning?.discovered &&
     canFindCustomReasoning(model, profiles, protocol);
   return finds && levels ? (
-    <p className="fm-custom-hint" data-custom-listed-levels="listed">
+    <p className="gm-custom-hint" data-custom-listed-levels="listed">
       {m.accountsCustomApiServerListsLevels({ levels: words(levels) })}
     </p>
   ) : null;

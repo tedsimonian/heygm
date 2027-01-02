@@ -2,9 +2,9 @@ import { quotaBudgetSchema } from "@shared/budget";
 import {
   type CandidateOutcome,
   candidateOutcomeSchema,
-  crewBandSchema,
   type ModelChoice,
   type ModelChoiceCandidate,
+  studioBandSchema,
 } from "@shared/modelChoice";
 import { slotSchema } from "@shared/modelSlots";
 import { compareBandRank } from "@shared/quotaSignals";
@@ -14,11 +14,11 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { chosen } from "./modelReason";
 
 /**
- * How a task's crewmate got its model (`TaskDetail.modelChoice`, INF-1714):
+ * How a task's helper got its model (`TaskDetail.modelChoice`):
  * the comparison its newest routing decision that chose something saved when
  * it was made - the same row `modelReasonOf` reads - so a later reading or a
  * restart never rewrites it. Absent when that row saved no selection (made
- * before INF-1714) or the crewmate runs on another model than it chose.
+ * before an earlier task) or the helper runs on another model than it chose.
  */
 export function modelChoiceOf(
   task: Pick<TaskRecord, "id" | "model">,
@@ -34,7 +34,7 @@ export function modelChoiceOf(
   const candidateOf = (fact: RoutingCandidateFact): ModelChoiceCandidate => {
     // Routing's credits band is published as near_floor with its mark (`onCredits`).
     const onCredits = fact.band === "credits";
-    const band = crewBandSchema.safeParse(onCredits ? "near_floor" : fact.band);
+    const band = studioBandSchema.safeParse(onCredits ? "near_floor" : fact.band);
     const points = fact.charge?.windows.reduce((most, window) => Math.max(most, window.points), 0);
     const measuredAt = fact.measuredAt ?? fact.charge?.measuredAt;
     // A saved row is read, never trusted: an older or damaged one names no budget.
@@ -81,7 +81,7 @@ export function modelChoiceOf(
 }
 
 /**
- * A decision saved before outcomes (INF-11730) still says what became of each
+ * A decision saved before outcomes still says what became of each
  * model in its status, which the routing engine writes from a closed set of
  * forms (`routingEngine.ts`); a form it does not know says nothing. Order
  * matters: an eligible model's suffix says more than its prefix.

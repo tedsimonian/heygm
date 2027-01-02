@@ -4,10 +4,10 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { JoinedHome } from "./joinedHome";
 import { eachKept, keepInWorkFolder } from "./reachAnother";
 
-// Outside request #386 (INF-10489's approved plan, part reach-another-address):
-// an address Try it reached the first mate at is kept in this computer's
+// Outside request #386 (an approved plan, part reach-another-address):
+// an address Try it reached the GM at is kept in this computer's
 // window and in its work's grant, and only in a work joined to that same
-// first mate.
+// GM.
 const grant: DeviceGrant = {
   at: "192.168.1.20:47623",
   also: ["100.101.7.3:47623"],
@@ -26,7 +26,7 @@ function workJoinedTo(joined: DeviceGrant): JoinedHome {
   return work;
 }
 
-it("keeps the address that answered first in a work joined to the same first mate", () => {
+it("keeps the address that answered first in a work joined to the same GM", () => {
   const work = workJoinedTo(grant);
   keepInWorkFolder(work.folder(), grant.homeKey, given);
   expect(work.read()?.grant).toEqual({
@@ -36,7 +36,7 @@ it("keeps the address that answered first in a work joined to the same first mat
   });
 });
 
-it("leaves a work joined to another first mate, or reaching it through SSH, as it was", () => {
+it("leaves a work joined to another GM, or reaching it through SSH, as it was", () => {
   const other = workJoinedTo({ ...grant, homeKey: "o".repeat(43) });
   keepInWorkFolder(other.folder(), grant.homeKey, given);
   expect(other.read()?.grant.at).toBe(grant.at);

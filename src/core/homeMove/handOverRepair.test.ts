@@ -7,7 +7,7 @@ import { git } from "../workspace/git";
 import { repairHandedOver } from "./handOverRepair";
 
 /**
- * INF-14072: a computer whose work an earlier version handed over, leaving
+ * A computer whose work an earlier version handed over, leaving
  * behind what a working copy's index and history log name, is repaired from
  * the clone the hand-over set aside.
  */

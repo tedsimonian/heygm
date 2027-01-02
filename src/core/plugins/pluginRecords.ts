@@ -9,12 +9,12 @@ import { blockedIds, limitsSources } from "./installSources";
  * The installed-plugin record (one plugin vehicle, Phase A item 2;
  * migration 43): the ONE writer of the `plugins` table. A row says where a
  * panel or guidance runbook came from, what it was pinned to, and - the part that matters -
- * the capabilities the captain CONSENTED to, and for a runbook what each
+ * the capabilities the person CONSENTED to, and for a runbook what each
  * of its panels may do. The host serves a plugin those
  * and nothing else, whatever the files on disk later ask for.
  *
  * `pending` is an install or an update the installer has staged and put
- * in front of the captain on the consent card; it becomes the installed
+ * in front of the person on the consent card; it becomes the installed
  * row only on his "Add it". A row with no `installedAt` was never added:
  * it is a pending install alone, and turning it down deletes it.
  */
@@ -25,7 +25,7 @@ export type PluginInstallSource = (typeof PLUGIN_INSTALL_SOURCES)[number];
 export type StagedPlugin = {
   kind?: "panel" | "runbook";
   source: PluginInstallSource;
-  /** What the captain named: a package spec, a git address, a folder. */
+  /** What the person named: a package spec, a git address, a folder. */
   spec: string;
   /** npm `<name>@<version> <integrity>`, a git commit, or `sha256:<hex>` of a folder's files. */
   pinned: string;
@@ -50,10 +50,10 @@ export type PluginRecord = {
   pinned: string | null;
   name: string | null;
   version: string | null;
-  /** What the captain agreed to; null while it was never added. */
+  /** What the person agreed to; null while it was never added. */
   capabilities: PluginCapabilities | null;
   /**
-   * What the captain agreed each of an added runbook's panels may do, by
+   * What the person agreed each of an added runbook's panels may do, by
    * folder; null for a panel, or a runbook added before its card asked.
    */
   panels: Record<string, PluginCapabilities> | null;
@@ -105,7 +105,7 @@ export class PluginRecords {
   /**
    * Each policy's blocked set, kept until the policy object or an added item
    * changes: serving reads this on the core's main thread for every pull
-   * request read, story and crew brief, and judging a folder source follows
+   * request read, story and studio brief, and judging a folder source follows
    * its links on disk, which a network share can hold for its timeout.
    */
   private judged = new WeakMap<ManagedPolicy, ReadonlySet<string>>();
@@ -221,7 +221,7 @@ export class PluginRecords {
     return this.get(id) as PluginRecord;
   }
 
-  /** The captain turned the staged plugin down: an update leaves the installed one as it was. */
+  /** The person turned the staged plugin down: an update leaves the installed one as it was. */
   dropPending(id: string): void {
     this.db.transaction(() => {
       this.db

@@ -1,16 +1,16 @@
 /**
- * Where an approved plan's parts came from (INF-9788 finding 1): the
- * captain's click on the plan card is each part's own origin, so its cards'
+ * Where an approved plan's parts came from: the
+ * person's click on the plan card is each part's own origin, so its cards'
  * You chose line names that card, and a part that is itself a plan reads in
- * its brief what the captain chose and answered there (docs/card-authoring.md,
+ * its brief what the person chose and answered there (docs/card-authoring.md,
  * "The You asked line"; docs/task-graph.md, "An approved plan's chain").
  */
 import { ANYTHING_ELSE_ANSWER } from "@shared/cards";
 import { describe, expect, it } from "vitest";
-import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
 import { GUARD, plannerWithPlanCard } from "../../../tests/helpers/planCards";
+import { fakeStudioTimersEachTest, tick } from "../../../tests/helpers/studioHarness";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** A part that is itself a plan, as a plan card declares one. */
 const SECOND_PLAN = {
@@ -27,7 +27,7 @@ async function approvedPlan() {
   const h = await plannerWithPlanCard({
     parts: [GUARD, SECOND_PLAN],
     required_actions: [],
-    body: '<fieldset><legend>How far to trim</legend><label><input type="radio" name="trim" value="45k" data-inf-recommended> To 45,000 tokens</label><label><input type="radio" name="trim" value="other" data-inf-write-in> Something else</label></fieldset>',
+    body: '<fieldset><legend>How far to trim</legend><label><input type="radio" name="trim" value="45k" data-gm-recommended> To 45,000 tokens</label><label><input type="radio" name="trim" value="other" data-gm-write-in> Something else</label></fieldset>',
   });
   const answers = [
     { name: "trim", values: ["45k"], labels: ["To 45,000 tokens"], changed: true },
@@ -47,9 +47,9 @@ async function approvedPlan() {
 }
 
 describe("an approved plan's parts and the click that approved them", () => {
-  // INF-9788 finding 1: INF-9559, a plan filed from the captain's choice on INF-4201's plan card,
+  // A plan filed from the person's choice on a plan card,
   // put its card up without naming that choice.
-  it("saves the captain's approval as each part's origin, so its line names the plan card and the choice", async () => {
+  it("saves the person's approval as each part's origin, so its line names the plan card and the choice", async () => {
     const { h, partOf } = await approvedPlan();
     for (const id of [GUARD.id, SECOND_PLAN.id])
       expect(h.tasks.capture.originAbout(partOf(id).id)).toMatchObject({
@@ -65,7 +65,7 @@ describe("an approved plan's parts and the click that approved them", () => {
     const { h, partOf } = await approvedPlan();
     const part = partOf(SECOND_PLAN.id);
     expect(h.tasks.get(part.id)?.startedAt).not.toBeNull();
-    const brief = h.crewmate.promptCalls.find((call) => call.includes(SECOND_PLAN.goal)) ?? "";
+    const brief = h.helper.promptCalls.find((call) => call.includes(SECOND_PLAN.goal)) ?? "";
     const section = brief.slice(brief.indexOf("This work is built on"));
     expect(section).toContain(`This work is built on ${h.tasks.get(h.taskId)?.key}`);
     expect(section).toContain('The user closed it by choosing "Approve and build".');

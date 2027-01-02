@@ -37,7 +37,7 @@ const probe: MediaProbe = async ({ bytes, contentType }) => {
 const card = (id: string, createdAt: number, extra: Partial<Card>): Card => ({
   id,
   taskId: "t1",
-  author: "crewmate",
+  author: "helper",
   priority: 30,
   title: `Card ${id}`,
   meta: "helper 1",
@@ -49,10 +49,10 @@ const card = (id: string, createdAt: number, extra: Partial<Card>): Card => ({
 });
 
 describe("taskCardRowsWithHolds: what each card holds for the Files tab", () => {
-  // INF-9315's plan, part files-place-mac: every picture, demo recording and
+  // A plan, part files-place-mac: every picture, demo recording and
   // sound clip a card holds, from what it already keeps.
   it("reads a card's verified pictures, demo and clip at the addresses its body names them by", async () => {
-    const base = scratchDir("fm-card-holds-");
+    const base = scratchDir("gm-card-holds-");
     const worktree = join(base, "worktree");
     await mkdir(join(worktree, "shots"), { recursive: true });
     const gauge = encodePng(64, 36, (x) => [x * 4, 80, 120]);
@@ -66,11 +66,11 @@ describe("taskCardRowsWithHolds: what each card holds for the Files tab", () => 
     const verified = await verifyCardImages(
       [
         '<p>The boiler is fixed.</p><img src="shots/gauge.png" alt="The gauge back at 1.5 bar">',
-        '<figure data-inf-demo="shots/start.mp4"><img src="shots/poster.png" alt="The boiler lighting">',
+        '<figure data-gm-demo="shots/start.mp4"><img src="shots/poster.png" alt="The boiler lighting">',
         "<figcaption>The boiler lights after the reset.</figcaption></figure>",
-        '<figure data-inf-sound="shots/knock.m4a"><figcaption>The knock before the fix</figcaption></figure>',
+        '<figure data-gm-sound="shots/knock.m4a"><figcaption>The knock before the fix</figcaption></figure>',
       ].join(""),
-      { worktree, dir: join(base, "crewmates", "t1", "cards"), taskId: "t1", probe },
+      { worktree, dir: join(base, "helpers", "t1", "cards"), taskId: "t1", probe },
     );
     const store = new CardStore(openInMemoryDatabase());
     store.upsert(card("c1", 1000, verified));
@@ -118,7 +118,7 @@ describe("taskCardRowsWithHolds: what each card holds for the Files tab", () => 
   });
 
   it("says which picture of a pair shows how it looked before", async () => {
-    const base = scratchDir("fm-card-holds-pair-");
+    const base = scratchDir("gm-card-holds-pair-");
     const worktree = join(base, "worktree");
     await mkdir(join(worktree, "shots"), { recursive: true });
     for (const [at, name] of ["old", "new", "old2", "new2", "lone"].entries())
@@ -129,11 +129,11 @@ describe("taskCardRowsWithHolds: what each card holds for the Files tab", () => 
     const img = (name: string) => `<img src="shots/${name}.png" alt="${name}">`;
     const verified = await verifyCardImages(
       [
-        `<table data-inf-compare><tbody><tr><td><figure>${img("old")}</figure></td><td><figure>${img("new")}</figure></td></tr></tbody></table>`,
-        `<figure data-inf-compare>${img("old2")}${img("new2")}<figcaption>Now it glows</figcaption></figure>`,
+        `<table data-gm-compare><tbody><tr><td><figure>${img("old")}</figure></td><td><figure>${img("new")}</figure></td></tr></tbody></table>`,
+        `<figure data-gm-compare>${img("old2")}${img("new2")}<figcaption>Now it glows</figcaption></figure>`,
         `<table><tbody><tr><td>${img("lone")}</td></tr></tbody></table>`,
       ].join(""),
-      { worktree, dir: join(base, "crewmates", "t1", "cards"), taskId: "t1", probe },
+      { worktree, dir: join(base, "helpers", "t1", "cards"), taskId: "t1", probe },
     );
     const store = new CardStore(openInMemoryDatabase());
     store.upsert(card("c1", 1000, verified));
@@ -147,10 +147,10 @@ describe("taskCardRowsWithHolds: what each card holds for the Files tab", () => 
     ]);
   });
 
-  // INF-9315's plan: "each card's latest version". A revision that drops a
+  // A plan: "each card's latest version". A revision that drops a
   // file and a picture lists only what the revision holds.
   it("reads only a revised card's latest version, never what an earlier version held", async () => {
-    const base = scratchDir("fm-card-holds-revised-");
+    const base = scratchDir("gm-card-holds-revised-");
     const worktree = join(base, "worktree");
     await mkdir(join(worktree, "shots"), { recursive: true });
     const gauge = encodePng(64, 36, (x) => [x * 4, 80, 120]);
@@ -169,7 +169,7 @@ describe("taskCardRowsWithHolds: what each card holds for the Files tab", () => 
     const keep = (body: string) =>
       verifyCardImages(body, {
         worktree,
-        dir: join(base, "crewmates", "t1", "cards"),
+        dir: join(base, "helpers", "t1", "cards"),
         taskId: "t1",
         probe,
       });
@@ -193,7 +193,7 @@ describe("taskCardRowsWithHolds: what each card holds for the Files tab", () => 
     ]);
   });
 
-  // INF-9315's plan: a merge card's files come from its saved story, open or past.
+  // A plan: a merge card's files come from its saved story, open or past.
   it("reads a merge card's files from its saved story, and a past card's as an open one's", () => {
     const letter = "Dear Ms. Alvarez,\n\nThe heating in flat 4 has been off since Monday.\n";
     const digest = sha256(letter);

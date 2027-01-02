@@ -71,7 +71,7 @@ export class PairingSshRecords {
   }
 
   /**
-   * The computers this Mac removed whose Firstmate it has yet to remove over
+   * The computers this Mac removed whose GM it has yet to remove over
    * SSH, bound to the removed computer's id and the address it was reached
    * at (docs/devices.md, "Removing it there"). None when what was kept cannot
    * be read.
@@ -80,7 +80,7 @@ export class PairingSshRecords {
     return [...this.cleanupRecords].map(([deviceId, cleanup]) => ({ deviceId, ...cleanup }));
   }
 
-  /** What Firstmate set up on a removed computer is gone there, or this Mac stopped trying. */
+  /** What GM set up on a removed computer is gone there, or this Mac stopped trying. */
   cleanedUp(deviceId: string): void {
     if (!this.cleanupRecords.delete(deviceId)) return;
     this.save();

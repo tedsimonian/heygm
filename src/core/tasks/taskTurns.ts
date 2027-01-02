@@ -1,6 +1,4 @@
 import { createHash } from "node:crypto";
-import type { CrewResponse } from "@shared/crewResponses";
-import type { CrewStopOwner } from "@shared/crewStopOwners";
 import { reportSummary } from "@shared/feed";
 import { englishOf, type Said, type SaidPart, said, saidLine, saidPart } from "@shared/i18n/said";
 import type { KeptValidationInput } from "@shared/liveValidation";
@@ -8,6 +6,8 @@ import { providerOutageFold, type TypedFailure, typedFailureOf } from "@shared/p
 import type { DecisionRecord, InterruptEventData, SteerEventData } from "@shared/provenance";
 import type { IntelligenceBucket } from "@shared/quota";
 import { type KeptRecoveryWay, recoveryWay, type WorkWait } from "@shared/recovery";
+import type { StudioResponse } from "@shared/studioResponses";
+import type { StudioStopOwner } from "@shared/studioStopOwners";
 import type { HandoverFile } from "@shared/work";
 import { redactObserveText } from "../observe/redact";
 import type { ConversationLane } from "../orchestrator/repairLane";
@@ -18,9 +18,9 @@ import { withoutOutsideWords } from "../storage/outsideDataScrub";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { AppUpdateWait, TaskActivity, TaskRecord } from "../storage/taskRecords";
 import type { TaskSession } from "../storage/taskSessionStore";
-import { promptDigest } from "./crewTranscript";
 import { eventStartWait, gateAfterEventWait, waitingStep } from "./queueWait";
 import { declaredWorkWait, type WholeAsks } from "./reportEntry";
+import { promptDigest } from "./studioTranscript";
 import { liveGate, liveGates, matchesTimedHold } from "./taskHolds";
 import type { RelayedWords } from "./taskOrigin";
 import type { TaskService } from "./taskService";
@@ -41,83 +41,83 @@ export type KeptReport = {
   eventId: number;
   at: number;
   text: string;
-  /** Its one-line headline: the crewmate's own summary, else its first sentence. */
+  /** Its one-line headline: the helper's own summary, else its first sentence. */
   summary: string;
 };
 
 /**
- * What a crewmate's report declared about whose turn follows it (FI3-435):
- * a wait on the captain, with its reason and the card he is to read, or its
+ * What a helper's report declared about whose turn follows it:
+ * a wait on the person, with its reason and the card he is to read, or its
  * work finished - at most one; the report tool refuses both. Beside either,
- * a request that the Firstmate act on this report, with its reason
- * (FI3-710): kept on that report's event, and on the record's delivery
+ * a request that the GM act on this report, with its reason:
+ * kept on that report's event, and on the record's delivery
  * facts until the next turn starts, like the others, so the idle ladder
- * can raise it again while the Firstmate leaves it unanswered (FI3-714).
+ * can raise it again while the GM leaves it unanswered.
  */
 /**
- * The captain's words a report passes on, where and when they were typed
- * (INF-3202), with their line's number when they were a reply under a card.
+ * The person's words a report passes on, where and when they were typed,
+ * with their line's number when they were a reply under a card.
  */
-export type RelayedCaptainWords = { from: string } & RelayedWords;
+export type RelayedPersonWords = { from: string } & RelayedWords;
 
 export type ReportDeclaration = {
   /** Explicit individually correlated answers, saved immediately by the inbox owner. */
-  responses?: CrewResponse[];
+  responses?: StudioResponse[];
   workWait?: WorkWait;
   recoveryWays?: KeptRecoveryWay[];
   validation?: KeptValidationInput;
   wait?: { reason: string; cardId?: string };
   finished?: boolean;
-  needsFirstmate?: string;
+  needsGm?: string;
   /** The whole words of each ask whose delivered copy here was cut, kept on the report's event. */
   whole?: WholeAsks;
   /**
-   * Where the captain typed the words this report passes on (INF-3202,
-   * `captain_words_from`): a card of its own task by id, or `crewmate-tab`.
+   * Where the person typed the words this report passes on (an earlier task,
+   * `person_words_from`): a card of its own task by id, or `helper-tab`.
    */
-  captainWordsFrom?: string;
+  personWordsFrom?: string;
   /**
    * Those words as the host read them there, with when he typed them: kept
    * on the report's event, and offered to work filed from the report as
    * its origin (docs/card-authoring.md "The You asked line").
    */
-  captainWords?: RelayedCaptainWords;
+  personWords?: RelayedPersonWords;
   /**
-   * The report's typed result (INF-799 piece 1), already checked against
+   * The report's typed result, already checked against
    * the task's `result_schema` when it has one: kept on the report's event,
-   * the one record of it (`latestResult` reads the newest, INF-1296).
+   * the one record of it (`latestResult` reads the newest).
    */
   result?: Record<string, unknown>;
   /**
-   * Files the report hands on (INF-992), as kept and verified: kept name,
-   * size and sha256, never content. The first mate's steer delivers them.
+   * Files the report hands on, as kept and verified: kept name,
+   * size and sha256, never content. The GM's steer delivers them.
    */
   files?: HandoverFile[];
   /**
-   * When its crewmate looks again at a job still running, in minutes from
-   * the report, and what it waits for (INF-1244, `check_back`): the task's
+   * When its helper looks again at a job still running, in minutes from
+   * the report, and what it waits for (`check_back`): the task's
    * `at-time` gate until then, whose end steers it with the job's facts.
    */
   checkBack?: { minutes: number; waitingFor: string };
   /**
-   * The tasks its crewmate says its task waits on (INF-1428, `waits_on`),
+   * The tasks its helper says its task waits on (`waits_on`),
    * already resolved to live tasks: each is recorded as a `blocks` link
    * from it, a recorded wait that holds its start and merge (`TaskService.graph.linkWaits`).
    */
   waitsOn?: string[];
   /**
-   * A stop its crewmate declares (INF-10347's plan, part crew-stop): the
-   * project's instructions, a check asking for a person or the captain's
+   * A stop its helper declares (a plan, part studio-stop): the
+   * project's instructions, a check asking for a person or the person's
    * words said to pause or ask, named in `why`, with what it waits until.
    * The task - for a review, the change it reads - goes to the backlog
-   * until a recorded start (`HostOps.crewStop`). `owner` says who ends the
+   * until a recorded start (`HostOps.studioStop`). `owner` says who ends the
    * wait; a task owner is named in `waitsOn`.
    */
-  stop?: { why: string; until: string; owner?: CrewStopOwner };
+  stop?: { why: string; until: string; owner?: StudioStopOwner };
 };
 
 /**
- * F4/F5 of INF-1554: one durable boundary for recovery facts. Scalar excerpts
+ * F4/F5 of an earlier task: one durable boundary for recovery facts. Scalar excerpts
  * use the existing 300-character declaration band; the list uses the shared
  * message band. Full details spill through the existing overflow owner.
  * A long fact keeps its content digest, so a changed tail is never mistaken
@@ -192,15 +192,15 @@ function reportRecoveryOf(declared: ReportDeclaration | undefined) {
 
 function hasDeclaration(record: TaskRecord): boolean {
   return (
-    Boolean(record.delivery?.captainWait) ||
+    Boolean(record.delivery?.personWait) ||
     record.delivery?.finishedAt !== undefined ||
-    Boolean(record.delivery?.needsFirstmate) ||
+    Boolean(record.delivery?.needsGm) ||
     Boolean(record.delivery?.checkBack)
   );
 }
 
 /**
- * A crewmate's turns: its activity and idle clock, its session file, the
+ * A helper's turns: its activity and idle clock, its session file, the
  * reports and declarations it makes, and the steers, interrupts, replies and
  * escalations around them. Reached as `tasks.turns`.
  */
@@ -363,7 +363,7 @@ export class TaskTurns {
 
   /**
    * A turn ended with a report: the outcome columns and a `report` event.
-   * The headline is the report's own one-line summary when the crewmate gave
+   * The headline is the report's own one-line summary when the helper gave
    * one, else its first sentence past any Intent section (`reportSummary`).
    */
   recordReport(
@@ -373,9 +373,9 @@ export class TaskTurns {
       summary?: string;
       actor?: TaskEventActor;
       usage?: Record<string, unknown>;
-      /** What the report declared about whose turn follows it (FI3-435). */
+      /** What the report declared about whose turn follows it. */
       declared?: ReportDeclaration;
-      /** When its relay woke the first mate, if before the turn ended (INF-3926's finding 2). */
+      /** When its relay woke the GM, if before the turn ended. */
       askedAt?: number;
     },
   ): number {
@@ -388,7 +388,7 @@ export class TaskTurns {
       : words;
     const wait = input.declared?.wait;
     const finished = input.declared?.finished === true;
-    const request = input.declared?.needsFirstmate;
+    const request = input.declared?.needsGm;
     const result = input.declared?.result;
     const declaredBack = input.declared?.checkBack;
     const checkBack = declaredBack
@@ -397,19 +397,19 @@ export class TaskTurns {
     const run = this.writer.write(() => {
       const record = this.writer.mustGet(id);
       const declaring = Boolean(wait) || finished || Boolean(request) || Boolean(checkBack);
-      // The result rides the report's event alone (INF-1296 piece 1): the
+      // The result rides the report's event alone: the
       // latest one stands until a later report carries another.
       const delivery =
         declaring || hasDeclaration(record)
           ? this.writer.mergeDelivery(record, {
-              captainWait: wait ? { at, ...wait } : undefined,
+              personWait: wait ? { at, ...wait } : undefined,
               finishedAt: finished ? at : undefined,
-              needsFirstmate: request ? { at: input.askedAt ?? at, request } : undefined,
+              needsGm: request ? { at: input.askedAt ?? at, request } : undefined,
               checkBack,
             })
           : undefined;
-      // A check-back is the task's timed wait (INF-1244): the sweep turns its
-      // end into a steer. The gate is one slot, so a captain gate already
+      // A check-back is the task's timed wait: the sweep turns its
+      // end into a steer. The gate is one slot, so a person gate already
       // standing keeps it, and the sweep reads the check-back's time beside
       // it from `delivery.checkBack` (`TimedWaits.endCheckBackUnderCard`).
       const timed =
@@ -432,22 +432,20 @@ export class TaskTurns {
       return this.writer.addEvent({
         taskId: id,
         at,
-        actor: input.actor ?? "crewmate",
+        actor: input.actor ?? "helper",
         kind: "report",
         text,
         data: {
           ...(summary ? { summary } : {}),
           ...(input.usage ? { usage: input.usage } : {}),
-          ...(wait ? { waitingOnCaptain: wait } : {}),
+          ...(wait ? { waitingOnPerson: wait } : {}),
           ...(finished ? { finished: true } : {}),
-          ...(input.declared?.needsFirstmate
-            ? { needsFirstmate: input.declared.needsFirstmate }
-            : {}),
+          ...(input.declared?.needsGm ? { needsGm: input.declared.needsGm } : {}),
           ...(checkBack
             ? { checkBack: { until: checkBack.until, waitingFor: checkBack.waitingFor } }
             : {}),
           ...(input.declared?.whole ? { whole: input.declared.whole } : {}),
-          ...(input.declared?.captainWords ? { captainWords: input.declared.captainWords } : {}),
+          ...(input.declared?.personWords ? { personWords: input.declared.personWords } : {}),
           ...(result ? { result } : {}),
           ...(input.declared?.responses?.length ? { responses: input.declared.responses } : {}),
           ...(recovery.workWait ? { workWait: recovery.workWait } : {}),
@@ -460,17 +458,17 @@ export class TaskTurns {
 
   /**
    * A new turn started on the task: whatever its last report declared about
-   * whose turn followed it no longer stands (FI3-435). Returns whether there
-   * was a declaration to clear, so the caller re-reads the captain gate.
+   * whose turn followed it no longer stands. Returns whether there
+   * was a declaration to clear, so the caller re-reads the person gate.
    */
   clearDeclaration(id: string): boolean {
     const run = this.writer.write(() => {
       const record = this.writer.store.get(id);
       if (!record) return false;
-      // A timed wait on started work - a check-back's or the first mate's
+      // A timed wait on started work - a check-back's or the GM's
       // hold - ends with any turn but a quiet look or a priority notice's,
-      // which never call here (`CrewTurns.beginTurn`): the task is moving again, so the
-      // wait no longer stands and the idle reminders count from this turn (INF-5145).
+      // which never call here (`StudioTurns.beginTurn`): the task is moving again, so the
+      // wait no longer stands and the idle reminders count from this turn.
       const timed = record.status === "active" && liveGates(record).continuation !== null;
       const declared = hasDeclaration(record);
       if (!declared && !timed) return false;
@@ -478,9 +476,9 @@ export class TaskTurns {
         ...(declared
           ? {
               delivery: this.writer.mergeDelivery(record, {
-                captainWait: undefined,
+                personWait: undefined,
                 finishedAt: undefined,
-                needsFirstmate: undefined,
+                needsGm: undefined,
                 checkBack: undefined,
               }),
             }
@@ -494,12 +492,12 @@ export class TaskTurns {
   }
 
   /**
-   * The first mate holds a started, idle task until a time (INF-5145): the
+   * The GM holds a started, idle task until a time: the
    * task's `at-time` gate, the timed wait a check-back writes, so the idle
    * ladder reads it as moving until then and the sweep ends it with one
    * steer. `null` lifts it. Refused, with nothing written, for a task that
    * is not started, sits in the backlog, has a turn running, or waits on
-   * the captain or an allowance, and for a time already past. `ref` names
+   * the person or an allowance, and for a time already past. `ref` names
    * the Automation rule that ends it sooner on an event (`HoldRules`), and
    * `update` the app update that ends it sooner (`HoldRules.appRan`).
    */
@@ -523,7 +521,7 @@ export class TaskTurns {
           this.writer.addEvent({
             taskId: id,
             at,
-            actor: "firstmate",
+            actor: "gm",
             kind: "status",
             text: englishOf(line),
             data: { gate, said: line },
@@ -531,7 +529,7 @@ export class TaskTurns {
           });
           return {
             ok: true as const,
-            // i18n-exempt: a tool answer served to the first mate, not shown to a person
+            // i18n-exempt: a tool answer served to the GM, not shown to a person
             text: `Lifted ${name}'s wait for ${event}; ${gate ? "its card shows" : "it starts"} once its other waits clear.`,
           };
         }
@@ -541,7 +539,7 @@ export class TaskTurns {
         this.writer.addEvent({
           taskId: id,
           at,
-          actor: "firstmate",
+          actor: "gm",
           kind: "status",
           text: englishOf(HOLD_LIFTED_SAID),
           data: { gate: null, said: HOLD_LIFTED_SAID },
@@ -563,7 +561,7 @@ export class TaskTurns {
         gate,
         // The hold owns the task's next move, as a park does: an earlier
         // check-back no longer stands (its time would read as this gate's,
-        // the crewmate's own check-back), and the ladder's rungs start over.
+        // the helper's own check-back), and the ladder's rungs start over.
         ...(record.delivery?.checkBack
           ? { delivery: this.writer.mergeDelivery(record, { checkBack: undefined }) }
           : {}),
@@ -576,7 +574,7 @@ export class TaskTurns {
       this.writer.addEvent({
         taskId: id,
         at,
-        actor: "firstmate",
+        actor: "gm",
         kind: "status",
         text: englishOf(line),
         data: { gate, said: line },
@@ -591,19 +589,17 @@ export class TaskTurns {
   }
 
   /**
-   * When the first mate set the task's current hold: the newest status line
-   * that wrote a gate, when it is the first mate's `at-time` hold with the
+   * When the GM set the task's current hold: the newest status line
+   * that wrote a gate, when it is the GM's `at-time` hold with the
    * gate's time. Undefined for a task not held that way, such as one whose
-   * timed wait is its crewmate's check-back.
+   * timed wait is its helper's check-back.
    */
   holdSetAt(record: TaskRecord): number | undefined {
     const gate = liveGates(record).continuation;
     if (!gate || gate.until === undefined) return undefined;
     const line = this.writer.events.latestWithObject(record.id, "status", "gate");
     const written = line?.data?.gate as { kind?: unknown; until?: unknown } | undefined;
-    return line?.actor === "firstmate" && matchesTimedHold(written, gate.until)
-      ? line.at
-      : undefined;
+    return line?.actor === "gm" && matchesTimedHold(written, gate.until) ? line.at : undefined;
   }
 
   /** Why a hold of the task would be refused now, or undefined when it would be written. */
@@ -674,8 +670,8 @@ export class TaskTurns {
   }
 
   /**
-   * A crewmate's report, saved on the record the moment it calls the report
-   * tool (INF-3165, docs/inbox.md "A report a failed turn kept"): it counts
+   * A helper's report, saved on the record the moment it calls the report
+   * tool (docs/inbox.md "A report a failed turn kept"): it counts
    * as the turn's result only when the turn ends clean (`recordReport`), but
    * a turn the provider fails, or a quit or crash cuts, after the call no
    * longer loses its words. A `note` with no feed line, so nothing routes
@@ -691,7 +687,7 @@ export class TaskTurns {
       return this.writer.addEvent({
         taskId: id,
         at,
-        actor: "crewmate",
+        actor: "helper",
         kind: "note",
         text: line.text,
         data: {
@@ -729,7 +725,7 @@ export class TaskTurns {
    * A prompt that serves the brief - one whose rows include the brief's own lane row: how long what
    * its turn added after the lane's messages is - directions, pending requests, a review
    * assignment - and the lane rows it carried, kept on the receipt under that prompt's digest, so
-   * the Crewmate transcript reads that context with the brief, never as a message, matches only
+   * the Helper transcript reads that context with the brief, never as a message, matches only
    * those rows' steers in it, and an attempt the session refused before it
    * held it never speaks for the prompt it does hold. A receipt that names no row, kept before
    * receipts named it, takes no length: its transcript reads the first prompt file-safe instead.
@@ -745,8 +741,8 @@ export class TaskTurns {
   }
 
   /**
-   * A fold of the crewmate's conversation that no input has told it yet
-   * (docs/orchestrator-contract.md, "A crewmate's fold sends it back to its
+   * A fold of the helper's conversation that no input has told it yet
+   * (docs/orchestrator-contract.md, "A helper's fold sends it back to its
    * record"), kept on the record so a conversation reopened after a quit,
    * an update or a move still tells it. `conversation` is the resume token
    * the record names, which a renewal replaces. A `note` with no feed line;
@@ -756,7 +752,7 @@ export class TaskTurns {
     this.foldNote(id, said("recordNoteTaskConversationFolded"), { fold: { conversation } });
   }
 
-  /** The crewmate read an input telling it that fold: nothing is left to tell. */
+  /** The helper read an input telling it that fold: nothing is left to tell. */
   foldTold(id: string, conversation: string): void {
     this.foldNote(id, said("recordNoteTaskFoldTold"), { foldTold: { conversation } });
   }
@@ -799,19 +795,19 @@ export class TaskTurns {
   }
 
   /**
-   * A steer the crew control plane accepted - delivered into the turn,
+   * A steer the studio control plane accepted - delivered into the turn,
    * queued for the next one, recorded for retry, or queued behind a
    * supervision claim (R2 forward capture: this is how a direct steer
    * becomes observable). The message is redacted at capture, and words
    * from outside it carries - a hold's event, fenced - stay only in the
-   * steer the crewmate's conversation holds, which the outside-data pass
+   * steer the helper's conversation holds, which the outside-data pass
    * visits; the timeline keeps a note in their place (docs/automation.md,
    * "A rule that ends a hold"). Returns the
    * event id, which the issuing decision lists in its `controls`.
    */
   recordSteer(
     id: string,
-    input: { text: string; actor: TaskEventActor; captainText?: string } & SteerEventData,
+    input: { text: string; actor: TaskEventActor; personText?: string } & SteerEventData,
   ): number | undefined {
     const at = this.writer.now();
     const run = this.writer.write((): number | undefined => {
@@ -832,13 +828,11 @@ export class TaskTurns {
         inboxId: input.inboxId,
         ...(input.panel ? { panel: input.panel } : {}),
         ...(input.words ? spanIn(text, input.text, input.words) : {}),
-        ...(input.actor === "captain" && input.pictures?.length
-          ? { pictures: input.pictures }
-          : {}),
+        ...(input.actor === "person" && input.pictures?.length ? { pictures: input.pictures } : {}),
         ...(head !== undefined ? { filesAt: head.length } : {}),
         ...(input.handoff ? { handoff: input.handoff } : {}),
         ...(typeof input.inboxId === "number" ? { prompts: [] } : {}),
-        ...(input.actor === "captain" && input.files?.length
+        ...(input.actor === "person" && input.files?.length
           ? {
               files: input.files,
               // Scrubbed and redacted as the steer's text is, so it keeps nothing that text drops.
@@ -858,8 +852,8 @@ export class TaskTurns {
         kind: "steered",
         text,
         data,
-        ...(input.actor === "captain" && input.captainText !== undefined
-          ? { captainText: input.captainText }
+        ...(input.actor === "person" && input.personText !== undefined
+          ? { personText: input.personText }
           : {}),
         ...(input.decision ? { ref: input.decision } : {}),
         feed: false,
@@ -942,10 +936,10 @@ export class TaskTurns {
   }
 
   /**
-   * A reply in the thread of one of the task's cards, by its crewmate or by
-   * Firstmate (docs/card-threads.md): a row on the task's Activity, as the
-   * captain's own reply is through its steer. The words are the author's;
-   * the captain's are never copied here.
+   * A reply in the thread of one of the task's cards, by its helper or by
+   * GM (docs/card-threads.md): a row on the task's Activity, as the
+   * person's own reply is through its steer. The words are the author's;
+   * the person's are never copied here.
    */
   recordReply(
     id: string,
@@ -953,7 +947,7 @@ export class TaskTurns {
       cardId: string;
       title: string;
       text: string;
-      actor: "crewmate" | "firstmate";
+      actor: "helper" | "gm";
       /** Who wrote it when not the card's author (docs/card-threads.md, "Shared cards"). */
       contributor?: { taskId?: string; label: string };
     },
@@ -1006,7 +1000,7 @@ export class TaskTurns {
       this.writer.addEvent({
         taskId: input.from.id,
         at,
-        actor: "captain",
+        actor: "person",
         kind: "escalated",
         text: left.text,
         data: {
@@ -1021,7 +1015,7 @@ export class TaskTurns {
       this.writer.addEvent({
         taskId: input.to.id,
         at,
-        actor: "captain",
+        actor: "person",
         kind: "escalated",
         text: opened.text,
         data: {
@@ -1046,7 +1040,7 @@ function holdRefusal(
 ): string | undefined {
   const name = record.key || record.id;
   if (waitingStep(record))
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     return `${name} is a step for the user, which no time holds: its card waits for an outside event with hold.on_event, or for a tag with side_effect and moment tag.`;
   return record.kind !== "work" || record.status !== "active"
     ? `${name} has not started; only a started task is held. A queued task waits on its start instead.`
@@ -1064,7 +1058,7 @@ function holdRefusal(
 }
 
 /**
- * The captain's words' span in the text the timeline keeps. It stands on
+ * The person's words' span in the text the timeline keeps. It stands on
  * the text it was measured on; when redaction changed that text, such as a
  * secret in a pasted log, it is measured again on the redacted words, so
  * their line still shows their words and the file's row, never the

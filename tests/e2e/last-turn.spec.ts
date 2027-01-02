@@ -9,7 +9,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { seedReplyReading } from "../helpers/replyReading";
 import { scratchDir } from "../helpers/scratchDirs";
 import {
-  askFirstmate,
+  askGm,
   bubbleWords,
   cardRound,
   conversation,
@@ -17,7 +17,7 @@ import {
   conversationTile,
   conversationView,
   conversationYou,
-  mateBubble,
+  gmBubble,
   olderRound,
   selectFirstLine,
   yourBubble,
@@ -27,7 +27,7 @@ import { intersects, minimumWindowSize, resizeWindow, settled } from "./layout";
 import {
   ANSWER_PROMPT_MARKER,
   MOCK_ANSWER_TITLE,
-  MOCK_FM_DONE_TEXT,
+  MOCK_GM_DONE_TEXT,
   SPAWN_PROMPT_MARKER,
   TALL_ANSWER_PROMPT_MARKER,
 } from "./mockProvider";
@@ -59,23 +59,23 @@ import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * The last turn above the input (docs/composer.md "The last turn"): the
- * captain's message shows at once, the Firstmate's bubble says it is working
+ * person's message shows at once, the GM's bubble says it is working
  * while its turn runs and turns into its reply as the turn ends - the turn's
- * closing words, or the app's typed line when it closed with none (INF-772) -
- * a new message makes the newest round the older one above it (INF-1771:
+ * closing words, or the app's typed line when it closed with none -
+ * a new message makes the newest round the older one above it (an earlier task:
  * "allow last two rounds of messages instead of one round, with the older
  * one fading a bit"), a card leaves only the newest round, and both rounds
- * come back after a relaunch. Driven through the real Firstmate session and
+ * come back after a relaunch. Driven through the real GM session and
  * the mock provider.
  *
  * Every timing claim is an ORDER on the page's own log, never a window: the
- * page records the Firstmate's busy signal and reply line as the shell hears
- * them, and every state the Firstmate's bubble takes as the DOM shows it.
+ * page records the GM's busy signal and reply line as the shell hears
+ * them, and every state the GM's bubble takes as the DOM shows it.
  */
 
 declare global {
   interface Window {
-    __fmTurnLog?: string[];
+    __gmTurnLog?: string[];
   }
 }
 
@@ -87,27 +87,27 @@ test.afterEach(async () => {
 
 /**
  * One entry per thing the page saw, in order: `busy:<true|false>` and
- * `reply` from the Firstmate's own events, `mate:<state>` each time the
- * Firstmate's bubble in the pair that stays appears or changes state, and
+ * `reply` from the GM's own events, `gm:<state>` each time the
+ * GM's bubble in the pair that stays appears or changes state, and
  * `state:<name>` when the character's canvas changes state.
  */
 async function recordOnPage(page: Page): Promise<void> {
   await page.evaluate(() => {
     const log: string[] = [];
-    window.__fmTurnLog = log;
+    window.__gmTurnLog = log;
     window.heygm.events.on((event) => {
-      if (event.type === "firstmate_state") log.push(`busy:${event.busy}`);
-      if (event.type === "firstmate_reply") log.push("reply");
-      if (event.type === "firstmate_emote" && !event.automatic) log.push("emote");
+      if (event.type === "gm_state") log.push(`busy:${event.busy}`);
+      if (event.type === "gm_reply") log.push("reply");
+      if (event.type === "gm_emote" && !event.automatic) log.push("emote");
     });
-    const isMate = (node: Element) =>
-      node.getAttribute("data-last-turn-bubble") === "firstmate" &&
+    const isGm = (node: Element) =>
+      node.getAttribute("data-last-turn-bubble") === "gm" &&
       node.closest("[data-leaving]") === null;
     new MutationObserver((records) => {
       for (const record of records) {
         if (record.type === "attributes") {
-          if (record.target instanceof HTMLElement && isMate(record.target)) {
-            log.push(`mate:${record.target.dataset.state}`);
+          if (record.target instanceof HTMLElement && isGm(record.target)) {
+            log.push(`gm:${record.target.dataset.state}`);
           }
           if (record.attributeName === "aria-label" && record.target instanceof HTMLCanvasElement) {
             const name = record.target.getAttribute("aria-label") ?? "";
@@ -121,8 +121,8 @@ async function recordOnPage(page: Page): Promise<void> {
           if (!(node instanceof HTMLElement)) continue;
           const bubbles = [node, ...node.querySelectorAll("[data-last-turn-bubble]")];
           for (const bubble of bubbles) {
-            if (bubble instanceof HTMLElement && isMate(bubble)) {
-              log.push(`mate:${bubble.dataset.state}`);
+            if (bubble instanceof HTMLElement && isGm(bubble)) {
+              log.push(`gm:${bubble.dataset.state}`);
             }
           }
         }
@@ -136,7 +136,7 @@ async function recordOnPage(page: Page): Promise<void> {
   });
 }
 
-const log = (page: Page) => page.evaluate(() => [...(window.__fmTurnLog ?? [])]);
+const log = (page: Page) => page.evaluate(() => [...(window.__gmTurnLog ?? [])]);
 
 async function saw(page: Page, entry: string, from: number): Promise<string[]> {
   await expect
@@ -167,7 +167,7 @@ const box = async (target: ReturnType<typeof promptInput>) => {
   return measured;
 };
 
-test("a turn shows your message, the Firstmate working, then its reply, and comes back after a relaunch", async () => {
+test("a turn shows your message, the GM working, then its reply, and comes back after a relaunch", async () => {
   launched = await launchApp({ withMockProvider: true, scenarios: [lastTurnWords, fileTask] });
   const { page } = launched;
   await recordOnPage(page);
@@ -175,22 +175,22 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
   await expect(input).toBeEnabled({ timeout: 30_000 });
   const inputBefore = await box(input);
 
-  await test.step("your message shows at once, and the Firstmate's bubble works, then replies in its closing words", async () => {
+  await test.step("your message shows at once, and the GM's bubble works, then replies in its closing words", async () => {
     const sent = `${SALUTE_PROMPT_MARKER}, ${SLOW_CLOSE_PROMPT_MARKER}`;
     const from = await say(page, sent);
     await expect(bubbleWords(yourBubble(page))).toHaveText(sent);
-    const seen = await saw(page, "mate:reply", from);
+    const seen = await saw(page, "gm:reply", from);
     const said = seen.join(" > ");
     // Working while the turn runs with no reply yet; the reply line arrives
     // before busy falls, and the bubble turns into it as it arrives: working
-    // never holds a reply back (INF-1771).
+    // never holds a reply back.
     const reply = seen.indexOf("reply");
     expect(reply, said).toBeGreaterThan(0);
-    expect(seen.slice(0, reply), said).toContain("mate:working");
+    expect(seen.slice(0, reply), said).toContain("gm:working");
     expect(seen.indexOf("busy:false", reply), said).toBeGreaterThan(reply);
-    await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);
-    // Once the turn is over, the mark rests (INF-2483).
-    await expect(mateBubble(page)).not.toHaveAttribute("data-working");
+    await expect(bubbleWords(gmBubble(page))).toHaveText(MOCK_GM_DONE_TEXT);
+    // Once the turn is over, the mark rests.
+    await expect(gmBubble(page)).not.toHaveAttribute("data-working");
     await expect(page.locator("[data-last-turn] [data-last-turn-mark][data-working]")).toHaveCount(
       0,
     );
@@ -203,10 +203,10 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
     await expect(bubbleWords(yourBubble(page, "older"))).toHaveText(
       `${SALUTE_PROMPT_MARKER}, ${SLOW_CLOSE_PROMPT_MARKER}`,
     );
-    await expect(bubbleWords(mateBubble(page, "older"))).toHaveText(MOCK_FM_DONE_TEXT);
-    await saw(page, "mate:reply", from);
-    await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);
-    // The older round at the strength the captain chose, above the newest.
+    await expect(bubbleWords(gmBubble(page, "older"))).toHaveText(MOCK_GM_DONE_TEXT);
+    await saw(page, "gm:reply", from);
+    await expect(bubbleWords(gmBubble(page))).toHaveText(MOCK_GM_DONE_TEXT);
+    // The older round at the strength the person chose, above the newest.
     await expect(olderRound(page)).toHaveCSS("opacity", "0.5");
     const older = await box(yourBubble(page, "older"));
     expect(older.y + older.height).toBeLessThanOrEqual((await box(yourBubble(page))).y);
@@ -217,9 +217,9 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
     expect(inputAfter).toEqual(inputBefore);
     for (const bubble of [
       yourBubble(page, "older"),
-      mateBubble(page, "older"),
+      gmBubble(page, "older"),
       yourBubble(page),
-      mateBubble(page),
+      gmBubble(page),
     ]) {
       const at = await box(bubble);
       expect(at.y + at.height).toBeLessThanOrEqual(inputAfter.y);
@@ -230,11 +230,11 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
   await test.step("a turn that closed with no words replies with its card's title, and with the card up only the newest round shows", async () => {
     const from = await say(page, wordless);
     await expect(bubbleWords(yourBubble(page))).toHaveText(wordless);
-    await saw(page, "mate:reply", from);
-    await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_ANSWER_TITLE);
+    await saw(page, "gm:reply", from);
+    await expect(bubbleWords(gmBubble(page))).toHaveText(MOCK_ANSWER_TITLE);
     await expect(olderRound(page)).toHaveCount(0);
     const card = await settled(page, () => box(cardSurface(page)));
-    for (const bubble of [yourBubble(page), mateBubble(page)]) {
+    for (const bubble of [yourBubble(page), gmBubble(page)]) {
       expect(intersects(card, await box(bubble))).toBe(false);
     }
   });
@@ -250,10 +250,10 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
     });
     const again = launched.page;
     await expect(bubbleWords(yourBubble(again))).toHaveText(wordless);
-    await expect(mateBubble(again)).toHaveAttribute("data-state", "reply");
-    await expect(bubbleWords(mateBubble(again))).toHaveText(MOCK_ANSWER_TITLE);
+    await expect(gmBubble(again)).toHaveAttribute("data-state", "reply");
+    await expect(bubbleWords(gmBubble(again))).toHaveText(MOCK_ANSWER_TITLE);
     const kept = await again.evaluate(() => window.heygm.conversation.lastTurn());
-    expect(kept?.previous).toMatchObject({ you: second, reply: { text: MOCK_FM_DONE_TEXT } });
+    expect(kept?.previous).toMatchObject({ you: second, reply: { text: MOCK_GM_DONE_TEXT } });
     // The card is still up, so only the newest round shows; putting it
     // aside brings the older round back. Aside is not a round, where Got it
     // on the card would be (docs/composer.md "Card rounds").
@@ -266,27 +266,27 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
   });
 });
 
-// The task's ask: the first mate's reply shows its first words as they arrive,
+// The task's ask: the GM's reply shows its first words as they arrive,
 // in the reply line's place, while the turn is still open, and stays one reply.
-test("the reply line shows the first mate's first words while its turn is still open, then its whole reply", async () => {
+test("the reply line shows the GM's first words while its turn is still open, then its whole reply", async () => {
   launched = await launchApp({ withMockProvider: true, scenarios: [lastTurnWords] });
   const { page } = launched;
   await recordOnPage(page);
   const from = await say(page, WRITING_PROMPT_MARKER);
-  await saw(page, "mate:writing", from);
-  await expect(bubbleWords(mateBubble(page))).toHaveText(WRITING_LEAD);
+  await saw(page, "gm:writing", from);
+  await expect(bubbleWords(gmBubble(page))).toHaveText(WRITING_LEAD);
   // Seen before the turn ended: no reply line yet, and the busy signal is still up.
   const writing = await log(page);
   expect(writing.slice(from), writing.join(" > ")).not.toContain("reply");
   expect(writing.slice(from), writing.join(" > ")).not.toContain("busy:false");
-  await expect(mateBubble(page)).toHaveAttribute("data-working", "");
+  await expect(gmBubble(page)).toHaveAttribute("data-working", "");
   // The rest arrives as the same one reply, which the turn's end keeps.
-  const seen = await saw(page, "mate:reply", from);
-  expect(seen.indexOf("mate:writing"), seen.join(" > ")).toBeLessThan(seen.indexOf("reply"));
+  const seen = await saw(page, "gm:reply", from);
+  expect(seen.indexOf("gm:writing"), seen.join(" > ")).toBeLessThan(seen.indexOf("reply"));
   await expect
     .poll(async () => {
       const kept = await page.evaluate(() => window.heygm.conversation.lastTurn());
-      const shown = await bubbleWords(mateBubble(page)).textContent();
+      const shown = await bubbleWords(gmBubble(page)).textContent();
       return kept?.reply?.text !== undefined && shown === kept.reply.text;
     })
     .toBe(true);
@@ -302,7 +302,7 @@ async function settleReducedMotion(page: Page): Promise<void> {
       // Two drawing frames put this witness after the motion loop's static
       // frame, whichever media listener ran first.
       requestAnimationFrame(() =>
-        requestAnimationFrame(() => window.__fmTurnLog?.push("motion:painted")),
+        requestAnimationFrame(() => window.__gmTurnLog?.push("motion:painted")),
       );
     };
     if (query.matches) afterPaint();
@@ -318,9 +318,9 @@ test("under reduced motion a turn still shows working, then the reply, while the
   await recordOnPage(page);
   await settleReducedMotion(page);
   const from = await say(page, `${SALUTE_PROMPT_MARKER}, ${SLOW_CLOSE_PROMPT_MARKER}`);
-  const seen = await saw(page, "mate:reply", from);
-  expect(seen, seen.join(" > ")).toContain("mate:working");
-  await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);
+  const seen = await saw(page, "gm:reply", from);
+  expect(seen, seen.join(" > ")).toContain("gm:working");
+  await expect(bubbleWords(gmBubble(page))).toHaveText(MOCK_GM_DONE_TEXT);
   // The console stood still: its face went to listening, working and rest,
   // and no passing face, the asked salute included, came between them.
   expect(
@@ -340,9 +340,9 @@ test("a message sent mid-turn receives its own card answer, not the running turn
   // new message closes with no words, so its line is its own card's title.
   const later = `${ANSWER_PROMPT_MARKER} ${WORDLESS_CLOSE_PROMPT_MARKER}`;
   const sent = await say(page, later);
-  await saw(page, "mate:reply", sent);
+  await saw(page, "gm:reply", sent);
   await expect(bubbleWords(yourBubble(page))).toHaveText(later);
-  await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_ANSWER_TITLE);
+  await expect(bubbleWords(gmBubble(page))).toHaveText(MOCK_ANSWER_TITLE);
   const kept = await page.evaluate(() => window.heygm.conversation.lastTurn());
   writeFileSync(test.info().outputPath("mid-turn-state.json"), JSON.stringify(kept, null, 2));
   expect(kept).toMatchObject({
@@ -351,7 +351,7 @@ test("a message sent mid-turn receives its own card answer, not the running turn
   });
   await regionShot(page.locator("[data-last-turn]"), test.info().outputPath("mid-turn.png"));
   await page.screenshot({ path: test.info().outputPath("mid-turn-window.png") });
-  if (process.env.FM_REPLY_HERO === "1") {
+  if (process.env.GM_REPLY_HERO === "1") {
     await heroShot(launched.app, page, {
       region: page.locator("[data-last-turn]"),
       anchors: [promptInput(page)],
@@ -366,9 +366,9 @@ test("both lines remain in sight with a tallest card at the smallest window", as
   await resizeWindow(launched.app, page, await minimumWindowSize(launched.app));
   await recordOnPage(page);
   const from = await say(page, TALL_ANSWER_PROMPT_MARKER);
-  await saw(page, "mate:reply", from);
+  await saw(page, "gm:reply", from);
   const card = await settled(page, () => box(cardSurface(page)));
-  for (const bubble of [yourBubble(page), mateBubble(page)]) {
+  for (const bubble of [yourBubble(page), gmBubble(page)]) {
     const at = await box(bubble);
     expect(intersects(card, at)).toBe(false);
     expect(
@@ -393,9 +393,9 @@ test("starting work with no closing words replies with what happened rather than
   await resizeWindow(launched.app, page, { width: 1280, height: 800 });
   const title = "Promote alpha 0.1.31-alpha.46 to the stable release";
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
-  await askFirstmate(page, `${WORDLESS_CLOSE_PROMPT_MARKER}, ${SPAWN_PROMPT_MARKER} ${title}`);
+  await askGm(page, `${WORDLESS_CLOSE_PROMPT_MARKER}, ${SPAWN_PROMPT_MARKER} ${title}`);
   const turn = await page.evaluate(() => window.heygm.conversation.lastTurn());
-  await expect(bubbleWords(mateBubble(page))).toHaveText(turn?.reply?.text ?? "");
+  await expect(bubbleWords(gmBubble(page))).toHaveText(turn?.reply?.text ?? "");
   await regionShot(page.locator("[data-last-turn]"), test.info().outputPath("started-reply.png"));
   writeFileSync(test.info().outputPath("started-reply.json"), JSON.stringify(turn, null, 2));
   const task = await page.evaluate(async (title) => {
@@ -413,22 +413,22 @@ test("filing work with no closing words replies with the filed task instead of a
   await resizeWindow(launched.app, page, { width: 1280, height: 800 });
   const title = "Build personal panels in isolation, swap in when ready";
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
-  await askFirstmate(page, `${WORDLESS_CLOSE_PROMPT_MARKER}, ${FILE_TASK_PROMPT_MARKER} ${title}`);
+  await askGm(page, `${WORDLESS_CLOSE_PROMPT_MARKER}, ${FILE_TASK_PROMPT_MARKER} ${title}`);
   const turn = await page.evaluate(() => window.heygm.conversation.lastTurn());
   const task = await page.evaluate(
     async (title) => (await window.heygm.tasks.board()).tasks.find((row) => row.title === title),
     title,
   );
   expect(task?.title).toBe(title);
-  await expect(bubbleWords(mateBubble(page))).toHaveText(turn?.reply?.text ?? "");
+  await expect(bubbleWords(gmBubble(page))).toHaveText(turn?.reply?.text ?? "");
   await regionShot(page.locator("[data-last-turn]"), test.info().outputPath("filed-reply.png"));
   writeFileSync(
     test.info().outputPath("filed-reply.json"),
     JSON.stringify({ turn, task }, null, 2),
   );
-  // Filing should identify the task a captain can refer to next, not merely acknowledge the ask.
+  // Filing should identify the task a person can refer to next, not merely acknowledge the ask.
   expect(turn?.reply?.text).toContain(task?.key);
-  if (process.env.FM_ACTION_REPLY_HERO === "1") {
+  if (process.env.GM_ACTION_REPLY_HERO === "1") {
     await heroShot(launched.app, page, {
       region: page.locator("[data-last-turn]"),
       anchors: [promptInput(page)],
@@ -437,11 +437,11 @@ test("filing work with no closing words replies with the filed task instead of a
   }
 });
 
-// INF-1103, the captain's words on INF-1102: "we should allow the first mate
+// The person's words on an earlier task: "we should allow the GM
 // response message here to be clickable", which opened the reply as a note.
-// INF-6337's plan, the captain's Approve and build, opens the conversation
+// A plan, the person's Approve and build, opens the conversation
 // instead: "clicking would open up a full card with something more like a
-// chat UX", with the reply as the first mate wrote it beside the captain's
+// chat UX", with the reply as the GM wrote it beside the person's
 // own words, and the strip hidden while it is shown. Opening it sends nothing.
 test("the reply line opens the conversation with the whole reply, by click, Enter, Space and command search, and Esc closes it", async () => {
   launched = await launchApp({ withMockProvider: true, scenarios: [replyNote, fileTask] });
@@ -449,12 +449,12 @@ test("the reply line opens the conversation with the whole reply, by click, Ente
   await resizeWindow(launched.app, page, { width: 1280, height: 800 });
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   const sent = `Can the Mac mini run our Linux checks, ${REPLY_NOTE_MARKER}`;
-  await askFirstmate(page, sent);
+  await askGm(page, sent);
   const kept = await page.evaluate(() => window.heygm.conversation.lastTurn());
   // The line is one line; the words as written are kept beside it.
   expect(kept?.reply?.words).toBe(REPLY_NOTE_WORDS);
   expect(kept?.reply?.text).not.toContain("\n");
-  await expect(bubbleWords(mateBubble(page))).toHaveText(kept?.reply?.text ?? "");
+  await expect(bubbleWords(gmBubble(page))).toHaveText(kept?.reply?.text ?? "");
 
   const shown = conversation(page);
   const newestReply = conversationReplies(page).last();
@@ -463,7 +463,7 @@ test("the reply line opens the conversation with the whole reply, by click, Ente
     page.evaluate(async () => (await window.heygm.conversation.lastTurn())?.you);
 
   await test.step("a click opens the conversation at the front, with your words and the reply as written", async () => {
-    await mateBubble(page).click();
+    await gmBubble(page).click();
     await expect(shown).toBeVisible();
     await expect(newestYou).toHaveText(sent);
     await expect(
@@ -481,13 +481,13 @@ test("the reply line opens the conversation with the whole reply, by click, Ente
     await stageAtRest(page);
     await page.keyboard.press("Escape");
     await expect(shown).toHaveCount(0);
-    await expect(mateBubble(page)).toBeVisible();
+    await expect(gmBubble(page)).toBeVisible();
     expect(await turnsSent()).toBe(sent);
   });
 
   await test.step("Enter and Space on the focused line open it too", async () => {
     for (const key of ["Enter", " "]) {
-      await pressKey(mateBubble(page), key);
+      await pressKey(gmBubble(page), key);
       await expect(shown).toBeVisible();
       expect(await newestReply.textContent()).toBe(REPLY_NOTE_WORDS);
       await stageAtRest(page);
@@ -506,8 +506,8 @@ test("the reply line opens the conversation with the whole reply, by click, Ente
       homeDir,
     });
     const again = launched.page;
-    await expect(mateBubble(again)).toHaveAttribute("data-state", "reply");
-    await runFromSearch(launched.app, again, "firstmate.reply");
+    await expect(gmBubble(again)).toHaveAttribute("data-state", "reply");
+    await runFromSearch(launched.app, again, "gm.reply");
     const reopened = conversationReplies(again).last();
     await expect(reopened).toBeVisible();
     expect(await reopened.textContent()).toBe(REPLY_NOTE_WORDS);
@@ -515,34 +515,34 @@ test("the reply line opens the conversation with the whole reply, by click, Ente
   });
 });
 
-// INF-6337, the captain's words: "a thread that has everything the user
-// directly interacted with - their own prompts, first mate's response, cards
+// The person's words: "a thread that has everything the user
+// directly interacted with - their own prompts, GM's response, cards
 // they interacted etc", which "should become a place for people to find
 // their recent cards"; the approved plan: "A press opens the card in front,
 // and Hide returns to the conversation".
-test("the conversation holds a card the captain answered, lists it under Cards, and its tile opens it and returns", async () => {
+test("the conversation holds a card the person answered, lists it under Cards, and its tile opens it and returns", async () => {
   launched = await launchApp({ withMockProvider: true, scenarios: [conversationRounds] });
   const { page } = launched;
   await resizeWindow(launched.app, page, { width: 1280, height: 800 });
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
-  await askFirstmate(page, BACKLOG_ASK);
+  await askGm(page, BACKLOG_ASK);
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-  // A first mate's note offers Got it; its words are the press the conversation keeps.
+  // A GM's note offers Got it; its words are the press the conversation keeps.
   const pressed = NOTE_GOT_IT_LABEL;
   await noteDone(page).click();
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toHaveCount(0);
-  await askFirstmate(page, REMINDER_ASK);
+  await askGm(page, REMINDER_ASK);
   const chose = m.shellConversationChose({ label: pressed });
 
   await test.step("Everything holds both messages, their replies, and the card with the press", async () => {
-    await mateBubble(page).click();
+    await gmBubble(page).click();
     await expect(conversation(page)).toBeVisible();
     await expect(page.locator("[data-last-turn]")).toHaveCount(0);
     await expect(conversationYou(page)).toHaveText([BACKLOG_ASK, chose, REMINDER_ASK]);
     await expect(conversationReplies(page)).toHaveText([BACKLOG_REPLY, REMINDER_REPLY]);
     await expect(conversationTile(page)).toHaveText([new RegExp(BACKLOG_CARD_TITLE)]);
     await regionShot(cardSurface(page), test.info().outputPath("everything.png"));
-    if (process.env.FM_CONVERSATION_HERO === "1") {
+    if (process.env.GM_CONVERSATION_HERO === "1") {
       await heroShot(launched.app, page, {
         region: cardSurface(page),
         anchors: [promptInput(page)],
@@ -583,7 +583,7 @@ test("the Cards view opens with Waiting on you in view, and Everything returns t
   await resizeWindow(launched.app, page, { width: 1280, height: 800 });
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   for (let n = 1; n <= ANSWERED + WAITING; n++) {
-    await askFirstmate(page, reviewAsk(n));
+    await askGm(page, reviewAsk(n));
     if (n <= ANSWERED + 1)
       await expect(shownCard(page, reviewTitle(n))).toBeVisible({ timeout: 30_000 });
     else await expect(pager(page, n - ANSWERED)).toBeVisible({ timeout: 30_000 });
@@ -607,7 +607,7 @@ test("the Cards view opens with Waiting on you in view, and Everything returns t
   };
 
   await test.step("Cards pressed at Everything's foot opens at Waiting on you", async () => {
-    await mateBubble(page).click();
+    await gmBubble(page).click();
     await expect(conversation(page)).toHaveAttribute("data-conversation", "everything");
     await atNewest();
     await conversationView(page, m.shellConversationCards()).click();
@@ -629,7 +629,7 @@ test("the Cards view opens with Waiting on you in view, and Everything returns t
   await test.step("Cards pressed after opening the conversation from command search opens at Waiting on you", async () => {
     await page.keyboard.press("Escape");
     await expect(conversation(page)).toHaveCount(0);
-    await runFromSearch(launched.app, page, "firstmate.reply");
+    await runFromSearch(launched.app, page, "gm.reply");
     await expect(conversation(page)).toBeVisible();
     await atNewest();
     await conversationView(page, m.shellConversationCards()).click();
@@ -654,9 +654,9 @@ test("the Cards view opens with Waiting on you in view, and Everything returns t
   });
 });
 
-// Intent: INF-6337's plan, the captain's Approve and build, part 2: a press of
+// Intent: A plan, the person's Approve and build, part 2: a press of
 // a card's button shows above the message box as one row with the card's
-// name. INF-6623's plan, the captain's Approve and build: every press on the
+// name. A plan, the person's Approve and build: every press on the
 // row, the name included, opens the conversation at that round first ("people
 // can open cards from within the conversation UI"), and resting on the strip
 // lights the whole strip as one area ("highlight the whole area"). Fixture: the
@@ -669,7 +669,7 @@ test("a press of a card's button shows on the strip with the card's name, and ev
   const { page } = launched;
   await resizeWindow(launched.app, page, { width: 1280, height: 800 });
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
-  await askFirstmate(page, BACKLOG_ASK);
+  await askGm(page, BACKLOG_ASK);
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   await noteDone(page).click();
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toHaveCount(0);
@@ -708,7 +708,7 @@ test("a press of a card's button shows on the strip with the card's name, and ev
     });
     expect(shape.border).toBe("0px");
     expect(shape.background).not.toBe("rgba(0, 0, 0, 0)");
-    await expect(mateBubble(page)).toHaveCount(0);
+    await expect(gmBubble(page)).toHaveCount(0);
     // The message it answered is the older round above it, at half strength.
     await expect(bubbleWords(yourBubble(page, "older"))).toHaveText(BACKLOG_ASK);
   });
@@ -763,7 +763,7 @@ test("a press of a card's button shows on the strip with the card's name, and ev
   });
 });
 
-// Intent: the captain's choice on INF-6624's review, "Light the whole newest
+// Intent: the person's choice on a review, "Light the whole newest
 // row and open on any click there": once the older round has dissolved, the
 // newest round alone lights as one area wherever the pointer rests on it, and
 // a press on its blank part opens the conversation there. Fixture: the
@@ -775,7 +775,7 @@ test("once the older round has dissolved, the whole newest row lights and a pres
   const { page } = launched;
   await resizeWindow(launched.app, page, { width: 1280, height: 800 });
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
-  await askFirstmate(page, BACKLOG_ASK);
+  await askGm(page, BACKLOG_ASK);
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   // The buttons take a press 0.7 seconds after the card came up, on the clock paused here.
   await stageAtRest(page);
@@ -811,11 +811,11 @@ test("once the older round has dissolved, the whole newest row lights and a pres
   await expect(landed).toHaveAttribute("data-kind", "choice");
 });
 
-// Intent: INF-2218's accepted plan keeps saved words and picture-only and
-// problem replies; INF-6337's plan, the captain's Approve and build, draws
-// the captain's words whole in the conversation, so a long question no
+// Intent: An accepted plan keeps saved words and picture-only and
+// problem replies; a plan, the person's Approve and build, draws
+// the person's words whole in the conversation, so a long question no
 // longer folds, and the older round's line opens the conversation there.
-// Fixture: the captain's actual long request and existing screenshot reply,
+// Fixture: the person's actual long request and existing screenshot reply,
 // saved by TaskService beside a picture-only failed round. Completion is the
 // drawn words, selected literal reply text and unchanged saved rounds.
 // Hidden desktop and private data only; no account or device prerequisite.
@@ -831,7 +831,7 @@ for (const theme of ["dark", "light"] as const) {
     await resizeWindow(launched.app, page, await minimumWindowSize(launched.app));
     const saved = await page.evaluate(() => window.heygm.conversation.lastTurn());
     expect(saved?.reply?.text).toBe(fixture.problemWords);
-    await mateBubble(page).click();
+    await gmBubble(page).click();
     const yours = conversationYou(page);
     const replies = conversationReplies(page);
     await expect(yours).toHaveCount(2);
@@ -852,7 +852,7 @@ for (const theme of ["dark", "light"] as const) {
     await stageAtRest(page);
     await page.keyboard.press("Escape");
     await expect(conversation(page)).toHaveCount(0);
-    await mateBubble(page, "older").click();
+    await gmBubble(page, "older").click();
     await expect(yours.first()).toBeInViewport();
     await expect(yours.first()).toHaveText(saved?.previous?.you ?? "");
     expect(await replies.first().textContent()).toBe(saved?.previous?.reply?.words);

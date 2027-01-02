@@ -16,24 +16,22 @@ import type { TaskWriter } from "./taskWriter";
  * tags writes one quiet line on its timeline, with no feed line.
  */
 
-/** A tag change refused, in words Settings and the first mate both show. */
+/** A tag change refused, in words Settings and the GM both show. */
 export class TaskTagRefusal extends Error {}
 
 const ACTOR: Record<TagSetter, TaskEventActor> = {
-  captain: "captain",
-  firstmate: "firstmate",
+  person: "person",
+  gm: "gm",
   decision: "host",
 };
 
 /** One timeline line for tags a setter added or took off a task. */
 function tagLine(by: TagSetter, added: boolean, names: readonly string[]) {
   const tags = names.join(", ");
-  if (by === "captain")
+  if (by === "person")
     return saidLine(said(added ? "taskTagsAddedByYou" : "taskTagsRemovedByYou", { tags }));
-  if (by === "firstmate")
-    return saidLine(
-      said(added ? "taskTagsAddedByFirstMate" : "taskTagsRemovedByFirstMate", { tags }),
-    );
+  if (by === "gm")
+    return saidLine(said(added ? "taskTagsAddedByGm" : "taskTagsRemovedByGm", { tags }));
   return saidLine(said(added ? "taskTagsAddedByDecision" : "taskTagsRemovedByDecision", { tags }));
 }
 
@@ -41,7 +39,7 @@ export type TagsSet = { added: string[]; removed: string[] };
 
 /**
  * Turn tags on or off on one task. Each tag must be its project's own. The
- * decision model never changes a tag a person or the first mate set or
+ * decision model never changes a tag a person or the GM set or
  * removed; theirs is kept for good, off rows included, so a tag removed by
  * hand stays removed. A tag already in the asked state is left as it is.
  */
@@ -60,7 +58,7 @@ export function setTaskTags(
     for (const { tagId, on } of wanted) {
       const tag = writer.projects.tags.get(tagId);
       if (!tag || tag.projectId !== record.projectId)
-        // i18n-exempt: a refusal served to the first mate; Settings checks a tag in its own words first
+        // i18n-exempt: a refusal served to the GM; Settings checks a tag in its own words first
         throw new TaskTagRefusal(`${record.key} has no tag ${tagId} in its project.`);
       const row = rows.get(tagId);
       if (by === "decision" && row && row.by !== "decision") continue;
@@ -111,8 +109,8 @@ export type TagJudgment = { tagId: string; revision: number; answer: "yes" | "no
  * on, and unsure leaves the tag as it is. Each answer is kept with the
  * description revision it read, so the same task, tag and description are
  * never asked twice; an answer read at an older description, about a tag
- * no longer the task's project's, or about a tag a person or the first
- * mate set or removed, is dropped. `kept` counts the answers recorded.
+ * no longer the task's project's, or about a tag a person or the
+ * GM set or removed, is dropped. `kept` counts the answers recorded.
  */
 export function judgeTaskTags(
   writer: TaskWriter,
@@ -152,7 +150,7 @@ export function judgeTaskTags(
 
 /**
  * The tag ids a task's project knows by these names, ignoring case, or a
- * refusal naming the project's tags: the first mate's tools name tags by name.
+ * refusal naming the project's tags: the GM's tools name tags by name.
  */
 export function tagIdsByName(
   writer: TaskWriter,
@@ -170,9 +168,9 @@ export function tagIdsByName(
   if (unknown.length > 0)
     throw new TaskTagRefusal(
       tags.length === 0
-        ? // i18n-exempt: a refusal served to the first mate; Settings checks a tag in its own words first
+        ? // i18n-exempt: a refusal served to the GM; Settings checks a tag in its own words first
           `${record.key}'s project has no tags; Settings or ${seatTool("app_change")} project-tags adds them.`
-        : // i18n-exempt: a refusal served to the first mate; Settings checks a tag in its own words first
+        : // i18n-exempt: a refusal served to the GM; Settings checks a tag in its own words first
           `${record.key}'s project has no tag ${unknown.join(", ")}. Its tags: ${tags.map((tag) => tag.name).join(", ")}.`,
     );
   return ids;
@@ -214,16 +212,16 @@ export function changeProjectTags(
     const tags = writer.projects.tags;
     if (change.op === "add") {
       const project = writer.projects.get(change.projectId);
-      // i18n-exempt: a refusal served to the first mate; Settings checks a tag in its own words first
+      // i18n-exempt: a refusal served to the GM; Settings checks a tag in its own words first
       if (!project) throw new TaskTagRefusal(`There is no project ${change.projectId}.`);
       if (project.archivedAt !== null)
-        // i18n-exempt: a refusal served to the first mate; Settings checks a tag in its own words first
+        // i18n-exempt: a refusal served to the GM; Settings checks a tag in its own words first
         throw new TaskTagRefusal(`${project.name} was removed, so it takes no tags.`);
       const tag = tags.add(project.id, change.name, change.description, at);
       return { projectId: project.id, done: { op: "add", name: tag.name } };
     }
     const tag = tags.get(change.tagId);
-    // i18n-exempt: a refusal served to the first mate; Settings checks a tag in its own words first
+    // i18n-exempt: a refusal served to the GM; Settings checks a tag in its own words first
     if (!tag) throw new TaskTagRefusal(`There is no tag ${change.tagId}.`);
     if (change.op === "edit") {
       const edited = tags.edit(tag, change, at);

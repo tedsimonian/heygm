@@ -10,7 +10,7 @@ import { seedProject } from "../workspace/seedProject";
  * The rule (the weekly reach audit's finding; the goal: "A task that reviews
  * or checks someone else's pull request can close while that pull request
  * stays open, and the proof refusal only names a pull request the task
- * itself opened"): the first mate's own close as done is held by an open
+ * itself opened"): the GM's own close as done is held by an open
  * pull request only when the task opened it - its own branch's, one its
  * open_change opened on another branch, or one open_change opened in another
  * project the app manages - never by one it only reviewed or checked, from a
@@ -39,7 +39,7 @@ type Case = {
 };
 
 const TASK = "bounded";
-const BRANCH = "fm/task-bounded";
+const BRANCH = "heygm/task-bounded";
 const OWN = 71;
 const OWN_HEAD = "a".repeat(40);
 
@@ -70,7 +70,7 @@ const REVIEWS = {
     owner: "octo",
     name: "dotfiles",
     headRepo: "octo/dotfiles",
-    branch: "fm/dotfiles-aliases",
+    branch: "heygm/dotfiles-aliases",
     opened: true,
   }),
   fork: review(164, { headRepo: "contributor/meter", headRepoId: 991, branch: "whole-paste" }),

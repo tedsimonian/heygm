@@ -5,10 +5,10 @@ import { CardList } from "../app/stage/CardList";
 import { CardProjectParts } from "./TaskKey";
 
 /**
- * #311, part first-mate-card-project of the approved plan: a first mate
- * card's head names each project before "first mate" - one, `INF · first
- * mate`; two, `INF · DOP · first mate`; three or more, the first two then
- * `+1` - and the Cards list's first mate rows read the same.
+ * #311, part gm-card-project of the approved plan: a GM
+ * card's head names each project before "GM" - one, `HGM ·
+ * GM`; two, `HGM · DOP · GM`; three or more, the first two then
+ * `+1` - and the Cards list's GM rows read the same.
  */
 const APP: CardProject = { projectId: "proj-desktop", key: "APP", taskId: "release" };
 const WEB: CardProject = { projectId: "proj-website", key: "WEB", taskId: "copy" };
@@ -16,7 +16,7 @@ const DOC: CardProject = { projectId: "proj-docs", key: "DOC", taskId: "freeze" 
 const PAD: CardProject = { projectId: "proj-pad", key: "PAD", taskId: "pad" };
 
 const head = (projects: CardProject[]) =>
-  renderToStaticMarkup(<CardProjectParts projects={projects} cardId="fm-1" />);
+  renderToStaticMarkup(<CardProjectParts projects={projects} cardId="gm-1" />);
 
 /** The words markup reads as, its tags left out and its entities read. */
 const words = (html: string) =>
@@ -35,7 +35,7 @@ const parts = (html: string) =>
 
 const more = (html: string) => /<span [^>]*data-card-projects-more=""[^>]*>([^<]*)</.exec(html);
 
-describe("a first mate card's project parts", () => {
+describe("a GM card's project parts", () => {
   it("draws one project as one link", () => {
     const at = head([APP]);
     expect(parts(at)).toEqual([["APP", "Project APP", "0"]]);
@@ -60,13 +60,13 @@ describe("a first mate card's project parts", () => {
   });
 });
 
-describe("a first mate card's row in the Cards list", () => {
+describe("a GM card's row in the Cards list", () => {
   const card = (id: string, projects?: CardProject[]): Card => ({
     id,
     title: `Answer ${id}`,
     body: "<p>An answer.</p>",
-    author: "firstmate",
-    meta: "firstmate",
+    author: "gm",
+    meta: "gm",
     priority: 20,
     status: "ready",
     actions: [],
@@ -74,10 +74,10 @@ describe("a first mate card's row in the Cards list", () => {
     ...(projects ? { projects } : {}),
   });
 
-  it("reads its projects before First mate, as its head does", () => {
+  it("reads its projects before GM, as its head does", () => {
     const html = renderToStaticMarkup(
       <CardList
-        entries={[card("fm-two", [APP, WEB]), card("fm-three", [APP, WEB, DOC]), card("fm-none")]}
+        entries={[card("gm-two", [APP, WEB]), card("gm-three", [APP, WEB, DOC]), card("gm-none")]}
         aside={[]}
         lit={0}
         unreadIds={[]}
@@ -100,8 +100,8 @@ describe("a first mate card's row in the Cards list", () => {
         .replace(/<span[\s\S]*$/, "")
         .trim();
     };
-    expect(key("fm-two")).toBe("APP · WEB · GM");
-    expect(key("fm-three")).toBe("APP · WEB · +1 · GM");
-    expect(key("fm-none")).toBe("GM");
+    expect(key("gm-two")).toBe("APP · WEB · GM");
+    expect(key("gm-three")).toBe("APP · WEB · +1 · GM");
+    expect(key("gm-none")).toBe("GM");
   });
 });

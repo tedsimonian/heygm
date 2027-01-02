@@ -2,7 +2,7 @@ import type { AccountView } from "@shared/accounts";
 import type { Card } from "@shared/cards";
 import { DEVICE_SETUP_ACTIONS, deviceSetupCardId } from "@shared/deviceSetup";
 import type { DeviceView } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { forgeOf } from "@shared/forge";
 import { inLanguage } from "@shared/i18n/current";
 import { type RepoView, repoHostFrom } from "@shared/repos";
@@ -63,7 +63,7 @@ function world() {
   const stored = new Map<string, Pick<Card, "body" | "actions">>();
   const chosen = new Map<string, string>();
   const withdrawn: [string, string][] = [];
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
   const said = new Map<string, ComputerSignIns | null>();
   const asked: string[] = [];
   const unanswered = new Set<string>();
@@ -113,8 +113,7 @@ function world() {
     [...(stack.get(CARD)?.body.matchAll(/data-setup-row="(\w+)" data-done="(\w+)"/g) ?? [])].map(
       ([, id, done]) => `${id}:${done}`,
     );
-  const notes = () =>
-    events.flatMap((event) => (event.type === "firstmate_note" ? [event.text] : []));
+  const notes = () => events.flatMap((event) => (event.type === "gm_note" ? [event.text] : []));
   return {
     setup,
     raised,
@@ -202,10 +201,10 @@ describe("finishing a computer's setup", () => {
     expect(actions()).toEqual([DEVICE_SETUP_ACTIONS.notNow]);
   });
 
-  // A first mate set up from another computer's first launch has no
+  // A GM set up from another computer's first launch has no
   // subscription yet: that window's subscription step comes first, and the
   // card for the computer that joined it follows.
-  it("waits for a computer that joined from its own first launch while no subscription answers the Firstmate, then goes up with the rows as they stand", () => {
+  it("waits for a computer that joined from its own first launch while no subscription answers the GM, then goes up with the rows as they stand", () => {
     const at = world();
     at.gate.up = true;
     at.devices.push({ ...MINI, id: "d2", name: "Mac Studio" });
@@ -223,27 +222,27 @@ describe("finishing a computer's setup", () => {
     at.setup.signInsChanged("d1");
     expect(at.raised).toEqual([]);
     at.gate.up = false;
-    at.setup.firstmateAnswers();
+    at.setup.gmAnswers();
     // Only the computer that joined this run: Mac Studio joined before it and never had the card.
     expect(at.raised).toEqual([CARD]);
     expect(at.rows()).toEqual(["subscription:true", "github:false", "project:false"]);
-    at.setup.firstmateAnswers();
+    at.setup.gmAnswers();
     expect(at.raised).toEqual([CARD]);
   });
 
-  // A window a command joined controls this Firstmate rather than signing it
+  // A window a command joined controls this GM rather than signing it
   // in: its card is what that window shows while no subscription answers.
-  it("raises the card at once for a computer a command joined, while no subscription answers the Firstmate", () => {
+  it("raises the card at once for a computer a command joined, while no subscription answers the GM", () => {
     const at = world();
     at.gate.up = true;
     at.setup.joined(MINI, { git: true, claudeCode: true }, false);
     expect(at.raised).toEqual([CARD]);
     at.gate.up = false;
-    at.setup.firstmateAnswers();
+    at.setup.gmAnswers();
     expect(at.raised).toEqual([CARD]);
   });
 
-  it("raises nothing for a Mac that controls this Firstmate, or a computer that found this Mac again", () => {
+  it("raises nothing for a Mac that controls this GM, or a computer that found this Mac again", () => {
     const at = world();
     at.setup.joined({ ...MINI, id: "v1", kind: "view" }, undefined, false);
     at.setup.joined(MINI, { git: true, claudeCode: true }, true);
@@ -289,7 +288,7 @@ describe("finishing a computer's setup", () => {
     at.setup.joined(MINI, undefined, false);
     at.click(DEVICE_SETUP_ACTIONS.subscription);
     // A disconnect, an unanswered read and a reconnect with the same facts
-    // never reopen a card the captain already answered (INF-4843).
+    // never reopen a card the person already answered.
     at.devices[0] = { ...MINI, inReach: false };
     at.setup.reachChanged(at.devices);
     expect(at.stack.has(CARD)).toBe(false);

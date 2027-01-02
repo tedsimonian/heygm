@@ -6,7 +6,7 @@ const now = (autonomy: boolean, rigor: EffectiveTaskPolicies["rigor"]["value"]) 
   rigor: { value: rigor, source: "task" as const, requested: rigor },
 });
 
-describe("policy edit consequences (INF-416 piece H)", () => {
+describe("policy edit consequences", () => {
   it("names an ask-first cancel only when merging was set to ask first", () => {
     const text = policyEditConsequences({
       edits: { autonomy: false },

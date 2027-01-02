@@ -48,14 +48,14 @@ sealed class PanelStatusPress {
     data object Retry : PanelStatusPress()
     data object Update : PanelStatusPress()
     data object Allow : PanelStatusPress()
-    data object AskFirstmate : PanelStatusPress()
+    data object AskGm : PanelStatusPress()
     data class AskAgain(val integration: String, val action: String) : PanelStatusPress()
 
     fun key(panel: String): String = when (this) {
         Retry -> "$panel/retry"
         Update -> "$panel/update"
         Allow -> "$panel/allow"
-        AskFirstmate -> "$panel/ask-firstmate"
+        AskGm -> "$panel/ask-gm"
         is AskAgain -> "$panel/ask-again/$integration/$action"
     }
 }
@@ -188,7 +188,7 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
         val (snapshot, prefs, shownApp) = coroutineScope {
             val list = async { ask(PhonePanelRequest.`pluginsPersonalList`) }
             val preferences = async { ask(PhonePanelRequest.`shellPreferences`) }
-            // An older computer serves only the captain's panels: none of the app's own.
+            // An older computer serves only the person's panels: none of the app's own.
             val appList = async { if (session.servesAppPanels) ask(PhonePanelRequest.`pluginsAppPanels`) else JsonNull }
             Triple(list.await(), preferences.await(), appList.await())
         }
@@ -209,16 +209,16 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
 
     private fun heardList(channel: String, payload: JsonElement) {
         when (channel) {
-            "inf:plugins:personal" -> {
+            "gm:plugins:personal" -> {
                 val next = PhonePanelList.decode(payload)
                 apply(next, app.filter { panel -> next.none { it.id == panel.id } }, layout)
-                // A panel of the captain's that leaves gives an app panel of its id back: the computer's list says it.
+                // A panel of the person's that leaves gives an app panel of its id back: the computer's list says it.
                 if (session.servesAppPanels) scope.launch {
                     ask(PhonePanelRequest.`pluginsAppPanels`)?.let { apply(personal, PhoneAppPanelList.decode(it, personal), layout) }
                 }
             }
-            "inf:plugins:app-panels" -> apply(personal, PhoneAppPanelList.decode(payload, personal), layout)
-            "inf:shell:preferences" -> apply(personal, app, PhonePanelLayout.of(payload))
+            "gm:plugins:app-panels" -> apply(personal, PhoneAppPanelList.decode(payload, personal), layout)
+            "gm:shell:preferences" -> apply(personal, app, PhonePanelLayout.of(payload))
         }
     }
 
@@ -291,7 +291,7 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
         changedCards()
     }
 
-    /** A header button's press, the captain's own tap: its named card at the front of Home, or an ask into the panel. */
+    /** A header button's press, the person's own tap: its named card at the front of Home, or an ask into the panel. */
     fun press(button: PhonePanelHeaderButton, panel: PhonePanel) {
         val name = button.emits
         if (name != null) {
@@ -319,7 +319,7 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
     }
 
     /**
-     * A page's pointing, from the captain's own tap in it: a task opens its record; a waiting card comes forward on Home;
+     * A page's pointing, from the person's own tap in it: a task opens its record; a waiting card comes forward on Home;
      * words start the message on Home, unsent; Settings opens at a section the phone has. Each names something the phone
      * holds, or does nothing.
      */
@@ -423,7 +423,7 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
                     PanelStatusPress.Update -> ask(PhonePanelRequest.`pluginsUpdate`, listOf(id))
                     // A project panel's newer version asks for more: the computer puts up its add card.
                     PanelStatusPress.Allow -> ask(PhonePanelRequest.`pluginsAllow`, listOf(id))
-                    PanelStatusPress.AskFirstmate -> ask(PhonePanelRequest.`pluginsAskFirstmate`, listOf(id))
+                    PanelStatusPress.AskGm -> ask(PhonePanelRequest.`pluginsAskGm`, listOf(id))
                     is PanelStatusPress.AskAgain ->
                         ask(PhonePanelRequest.`pluginsAskAgain`, listOf(id, JsonPrimitive(press.integration), JsonPrimitive(press.action)))
                 }

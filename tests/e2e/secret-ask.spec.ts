@@ -28,12 +28,12 @@ const REASON = "Charge the test card in the checkout tests";
 const DASHBOARD = "https://dashboard.stripe.com/test/apikeys";
 const HOW = `<ol><li>Open <a href="${DASHBOARD}">dashboard.stripe.com/test/apikeys</a>.</li><li>Reveal the <strong>Secret key</strong> and copy it.</li><li>Under <em>Webhooks</em>, copy the signing secret of <code>checkout-tests</code>.</li></ol>`;
 
-// Intent: INF-4239, the captain's direction A and "all macs windows and phone
-// app in one build piece", here on the first mate's computer: a crewmate asks
+// Intent: The person's direction A and "all macs windows and phone
+// app in one build piece", here on the GM's computer: a helper asks
 // by name, place and reason; HeyGM raises its own card with one masked
-// field per secret; the captain reaches the fields with Tab and keeps both
-// with Enter in the last; the values go straight into Secrets. INF-5516 with
-// the captain's write-in: the asker's own "How to get it" layout is drawn,
+// field per secret; the person reaches the fields with Tab and keeps both
+// with Enter in the last; the values go straight into Secrets. An earlier task with
+// the person's write-in: the asker's own "How to get it" layout is drawn,
 // each link showing its address and the part saying who wrote it, and a
 // how-to holding a script asks nothing.
 // Data: invented keys and the real app, renderer, IPC, task command and sealed
@@ -43,7 +43,7 @@ const HOW = `<ol><li>Open <a href="${DASHBOARD}">dashboard.stripe.com/test/apike
 // folder finds neither value outside the sealed values.
 // Prerequisites: Electron and the built renderer; no account, native store or
 // network. Shared resources: none beyond its own scratch folders.
-test("a crewmate's ask is kept from HeyGM's own card by keys alone", async () => {
+test("a helper's ask is kept from HeyGM's own card by keys alone", async () => {
   const launched = await launchSecrets();
   const { app, page, userDataDir } = launched;
   try {
@@ -98,7 +98,7 @@ test("a crewmate's ask is kept from HeyGM's own card by keys alone", async () =>
     await expect(card.getByText(SECRET_ASK_CARD_WORDS.place(KEY.place))).toHaveCount(1);
     // The card's own page holds no field, and its line for older windows is hidden here.
     await expect(cardBody(page, title).locator("input")).toHaveCount(0);
-    await expect(cardBody(page, title).locator("[data-inf-secret-elsewhere]")).toBeHidden();
+    await expect(cardBody(page, title).locator("[data-gm-secret-elsewhere]")).toBeHidden();
     const [keyField, hookField] = [
       card.locator('[data-secret-ask-field="s1"]'),
       card.locator('[data-secret-ask-field="s2"]'),
@@ -162,8 +162,8 @@ test("a crewmate's ask is kept from HeyGM's own card by keys alone", async () =>
   }
 });
 
-// Intent: INF-4239 piece 3, the captain's "all macs windows and phone app in
-// one build piece": the first mate's ask is answered at another Mac's window.
+// Intent: The person's "all macs windows and phone app in
+// one build piece": the GM's ask is answered at another Mac's window.
 // A view that lists the change reads the card's Keep and sends the typed value
 // over the connection with its pass; a view that does not list it gets the card
 // without Keep. Data: an invented key; the real app, connection, pairing and
@@ -172,7 +172,7 @@ test("a crewmate's ask is kept from HeyGM's own card by keys alone", async () =>
 // Completion: the view's Keep answers kept, the card goes on this window, and
 // Secrets lists the key under the asked name and place.
 // Prerequisites: Electron and the built renderer. Shared resources: none.
-test("another Mac's window keeps the first mate's ask over the connection", async () => {
+test("another Mac's window keeps the GM's ask over the connection", async () => {
   const launched = await launchSecrets();
   const { app, page, userDataDir } = launched;
   const views: Awaited<ReturnType<typeof connectClient>>[] = [];
@@ -208,7 +208,7 @@ test("another Mac's window keeps the first mate's ask over the connection", asyn
       actions: { id: string; effect?: unknown }[];
     };
     const cardOn = async (view: Awaited<ReturnType<typeof connectClient>>) =>
-      ((await view.invoke("inf:cards:list", [])) as Listed[]).find((one) => one.title === title);
+      ((await view.invoke("gm:cards:list", [])) as Listed[]).find((one) => one.title === title);
 
     // An older window gets the card without Keep in Secrets, so it never sends a value it cannot.
     const older = await cardOn(await pair([]));
@@ -221,14 +221,14 @@ test("another Mac's window keeps the first mate's ask over the connection", asyn
     if (!keep) throw new Error("The other Mac's window reads no Keep on the ask's card.");
     expect(keep.fields.map((field) => [field.name, field.place])).toEqual([[KEY.name, KEY.place]]);
     expect(
-      await view.invoke("inf:secrets:keep", [
+      await view.invoke("gm:secrets:keep", [
         { pass: keep.pass, values: [{ field: keep.fields[0]?.id, value: KEY.value }] },
       ]),
     ).toEqual({ kept: true });
     await expect(shownCard(page, title)).toHaveCount(0);
     // A spent pass sent again keeps nothing.
     expect(
-      await view.invoke("inf:secrets:keep", [
+      await view.invoke("gm:secrets:keep", [
         { pass: keep.pass, values: [{ field: keep.fields[0]?.id, value: KEY.value }] },
       ]),
     ).toEqual({ kept: false, words: SECRET_ASK_CARD_WORDS.gone });

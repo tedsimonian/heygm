@@ -10,9 +10,9 @@ import { useShellStore } from "./store";
 import { card, DECIDE, resetShell, settle } from "./storeTestKit";
 
 /**
- * A window that controls the first mate on another computer (docs/view.md):
+ * A window that controls the GM on another computer (docs/view.md):
  * what it takes down when changes come back on, and what it reads again when
- * that computer could not replay what it missed. Guardrails for INF-2625's
+ * that computer could not replay what it missed. Guardrails for an earlier task's
  * renderer piece, which moves this code out of store.ts: they hold what a
  * person sees before and after the move.
  */
@@ -51,13 +51,13 @@ function onceReads() {
 }
 
 function line(cardId: string, text: string): CardMessage {
-  return { id: 7, cardId, who: "firstmate", text, at: 3_000 };
+  return { id: 7, cardId, who: "gm", text, at: 3_000 };
 }
 
 function task(id: string, activity: TaskView["activity"]): TaskView {
   return {
     id,
-    key: `INF-${id}`,
+    key: `HGM-${id}`,
     projectId: "heygm",
     parentId: null,
     kind: "work",
@@ -235,7 +235,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
       cards: [card({ id: "card-a", title: "Pick a welcome", status: "ready", actions: DECIDE })],
       cardsSnapshotLoaded: true,
       threads: { "card-a": [] },
-      firstmateBusy: true,
+      gmBusy: true,
     });
   });
 
@@ -251,7 +251,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     expect(heygm.cards.list).toHaveBeenCalledTimes(1);
     expect(heygm.tasks.board).toHaveBeenCalledTimes(1);
 
-    expect(state()).toMatchObject({ firstmateBusy: false, cardsSnapshotLoaded: false });
+    expect(state()).toMatchObject({ gmBusy: false, cardsSnapshotLoaded: false });
     expect(resynced).toBe(1);
     await settle();
 
@@ -259,7 +259,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     expect(state().cardsSnapshotLoaded).toBe(true);
     expect(heygm.cards.thread).toHaveBeenCalledWith("card-a");
     expect(state().threads["card-a"]?.map((m) => m.text)).toEqual(["Read again after the gap."]);
-    expect(state().crewActivity).toEqual({ "t-busy": "running", "t-idle": "idle" });
+    expect(state().studioActivity).toEqual({ "t-busy": "running", "t-idle": "idle" });
     expect(heygm.releaseNotes.list).toHaveBeenCalledTimes(1);
     expect(heygm.app.firstRun).toHaveBeenCalledTimes(1);
     expect(heygm.conversation.lastTurn).toHaveBeenCalledTimes(1);
@@ -267,16 +267,16 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     expect(state().firstRunSettled).toBe(true);
   });
 
-  // INF-17886, the captain's "why you stayed idle after my last message?": a
-  // window back from a gap asks whether the first mate works, in place of
+  // The person's "why you stayed idle after my last message?": a
+  // window back from a gap asks whether the GM works, in place of
   // assuming rest.
-  it("goes on showing the first mate working when the home says its turn still runs", async () => {
+  it("goes on showing the GM working when the home says its turn still runs", async () => {
     const state = vi.fn(async () => ({ busy: true }));
     vi.stubGlobal("window", {
       heygm: { ...heygm, conversation: { ...heygm.conversation, state } },
     });
     const seen: boolean[] = [];
-    const stop = useShellStore.subscribe((s) => seen.push(s.firstmateBusy));
+    const stop = useShellStore.subscribe((s) => seen.push(s.gmBusy));
 
     useShellStore.getState().applyThisMac(view("in-reach", 3));
     await settle();
@@ -284,7 +284,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
 
     expect(state).toHaveBeenCalledTimes(1);
     expect(seen).not.toContain(false);
-    expect(useShellStore.getState().firstmateBusy).toBe(true);
+    expect(useShellStore.getState().gmBusy).toBe(true);
   });
 
   it("stops showing a turn the home says ended while the window was away, and shows one that began", async () => {
@@ -294,12 +294,12 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     });
     useShellStore.getState().applyThisMac(view("in-reach", 3));
     await settle();
-    expect(useShellStore.getState().firstmateBusy).toBe(false);
+    expect(useShellStore.getState().gmBusy).toBe(false);
 
     state.mockResolvedValue({ busy: true });
     useShellStore.getState().applyThisMac(view("in-reach", 4));
     await settle();
-    expect(useShellStore.getState().firstmateBusy).toBe(true);
+    expect(useShellStore.getState().gmBusy).toBe(true);
   });
 
   it("keeps what a push said while the home's answer was on its way", async () => {
@@ -314,17 +314,17 @@ describe("reading everything again after a gap (docs/view.md)", () => {
       heygm: { ...heygm, conversation: { ...heygm.conversation, state } },
     });
     useShellStore.getState().applyThisMac(view("in-reach", 3));
-    useShellStore.getState().applyEvent({ type: "firstmate_state", busy: false });
+    useShellStore.getState().applyEvent({ type: "gm_state", busy: false });
     answer({ busy: true });
     await settle();
-    expect(useShellStore.getState().firstmateBusy).toBe(false);
+    expect(useShellStore.getState().gmBusy).toBe(false);
   });
 
   // Intent: outside request #341 and docs/view.md, "A computer that cannot
-  // control": a window whose control is turned off stops showing the first
-  // mate at once, its command search and Settings included, and needs no new
+  // control": a window whose control is turned off stops showing the
+  // GM at once, its command search and Settings included, and needs no new
   // link once control is back on.
-  it("forgets the first mate's cards and leaves Settings while its control is off, and reads the cards again once it is back", async () => {
+  it("forgets the GM's cards and leaves Settings while its control is off, and reads the cards again once it is back", async () => {
     vi.stubGlobal("window", { heygm: { ...onceReads(), ...heygm } });
     useShellStore.setState({ view: "settings" });
 
@@ -341,7 +341,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     expect(state().cards.map((c) => c.id)).toEqual(["card-b"]);
   });
 
-  // INF-4207 piece 2: live waits until what was missed is applied.
+  // Live waits until what was missed is applied.
   it("says it reads everything again until the reads answer, and only then live", async () => {
     useShellStore.setState({ rereadThrough: 2 });
     let answer: (cards: Card[]) => void = () => {};
@@ -384,10 +384,10 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     expect(state().cardsSnapshotLoaded).toBe(true);
   });
 
-  // The window on the first mate's own computer missed pushes the local door
-  // could not replay, or lost the door (docs/view.md, "The window on the first
-  // mate's own computer"): it reads everything again as a view does.
-  it("reads everything again on the first mate's own computer when its window caught up again", async () => {
+  // The window on the GM's own computer missed pushes the local door
+  // could not replay, or lost the door (docs/view.md, "The window on the
+  // GM's own computer"): it reads everything again as a view does.
+  it("reads everything again on the GM's own computer when its window caught up again", async () => {
     useShellStore.setState({ thisMac: { role: "home", left: null } });
 
     state().applyThisMac({ role: "home", left: null, caughtUp: 1 });
@@ -399,7 +399,7 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     expect(resynced).toBe(1);
   });
 
-  // INF-13019: a re-read that failed after a Mac woke left the stack unloaded,
+  // A re-read that failed after a Mac woke left the stack unloaded,
   // so the window reported no sighting until the next reload catch-up.
   it("reads the cards again when the link comes back after a failed read, within grace too", async () => {
     vi.stubGlobal("window", { heygm: { ...onceReads(), ...heygm } });
@@ -445,6 +445,6 @@ describe("reading everything again after a gap (docs/view.md)", () => {
 
     expect(heygm.cards.list).not.toHaveBeenCalled();
     expect(resynced).toBe(0);
-    expect(state().firstmateBusy).toBe(true);
+    expect(state().gmBusy).toBe(true);
   });
 });

@@ -2,11 +2,7 @@ import type { QuotaSnapshotView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
 import type { ModelRuntime } from "../pi/types";
 import { Flagship, type FlagshipVaultView } from "./flagship";
-import {
-  firstmatePauseCard,
-  KEEP_GOING_ON_CREDITS_LABEL,
-  RECHECK_ALLOWANCE_LABEL,
-} from "./hostCards";
+import { gmPauseCard, KEEP_GOING_ON_CREDITS_LABEL, RECHECK_ALLOWANCE_LABEL } from "./hostCards";
 
 type FakeAccount = {
   id: string;
@@ -55,8 +51,8 @@ function vaultOf(accounts: FakeAccount[]): FlagshipVaultView & { runtimes: strin
 function settingsOf(initial: string | null = null) {
   let value = initial;
   return {
-    getFirstmateAccount: () => value,
-    setFirstmateAccount: (accountId: string | null) => {
+    getGmAccount: () => value,
+    setGmAccount: (accountId: string | null) => {
       value = accountId;
     },
   };
@@ -118,7 +114,7 @@ describe("Flagship", () => {
     const binding = await flagship.resolveBinding("xai");
 
     expect(binding.accountId).toBe("acct_grok");
-    expect(settings.getFirstmateAccount()).toBe("acct_grok");
+    expect(settings.getGmAccount()).toBe("acct_grok");
   });
 
   it("clears a persisted account when the selected provider has no matching account", async () => {
@@ -135,7 +131,7 @@ describe("Flagship", () => {
     const binding = await flagship.resolveBinding("xai");
 
     expect(binding.accountId).toBeUndefined();
-    expect(settings.getFirstmateAccount()).toBeNull();
+    expect(settings.getGmAccount()).toBeNull();
   });
 
   it("derives the most-headroom account once and persists it (never silently changes)", async () => {
@@ -161,7 +157,7 @@ describe("Flagship", () => {
       accountId: "acct_high",
       runtime: { kind: "runtime-acct_high" },
     });
-    expect(settings.getFirstmateAccount()).toBe("acct_high");
+    expect(settings.getGmAccount()).toBe("acct_high");
   });
 
   it("falls back to the base runtime when no eligible account exists", async () => {
@@ -171,7 +167,7 @@ describe("Flagship", () => {
       quota: { latest: () => undefined },
       baseRuntime,
     });
-    const binding = await flagship.resolveBinding("fm-mock");
+    const binding = await flagship.resolveBinding("gm-mock");
     expect(binding).toEqual({ backend: "pi", runtime: baseRuntime });
   });
 
@@ -258,7 +254,7 @@ describe("Flagship", () => {
     expect(flagship.sibling("acct_a")).toEqual({ id: "acct_b", label: "Work #2" });
   });
 
-  // INF-8296's plan: the target is the sibling with the most room, not the
+  // A plan: the target is the sibling with the most room, not the
   // first one connected, so the next run-out comes as late as it can.
   it("moves the seat to the sibling with the most measured room, not the first connected", () => {
     const flagship = new Flagship({
@@ -303,7 +299,7 @@ describe("Flagship", () => {
     expect(flagship.sibling("acct_a", "measured")).toEqual({ id: "acct_c", label: "Personal C" });
   });
 
-  // The captain's account Use on ask: the first mate's seat, tied to no
+  // The person's account Use on ask: the GM's seat, tied to no
   // project, never moves by itself onto an account limited to some projects.
   it("never moves the seat by itself to a sibling whose Use on is Selected projects", () => {
     const useOns: Record<string, string[]> = { acct_b: ["proj_work"] };
@@ -444,14 +440,14 @@ describe("a paused seat's class, words and ledger (W1 S9)", () => {
       baseRuntime,
     });
     expect(flagship.resolveAccountId("openai-codex")).toBe("acct");
-    expect(settings.getFirstmateAccount()).toBe("acct");
-    // Paused by the captain in Settings is not a fact the seat waits out.
+    expect(settings.getGmAccount()).toBe("acct");
+    // Paused by the person in Settings is not a fact the seat waits out.
     paused.enabled = false;
     expect(flagship.resolveAccountId("openai-codex")).toBeUndefined();
-    expect(settings.getFirstmateAccount()).toBeNull();
+    expect(settings.getGmAccount()).toBeNull();
   });
 
-  it("says why a withheld account cannot be the Firstmate in its class's words", () => {
+  it("says why a withheld account cannot be the GM in its class's words", () => {
     expect(over(account({ withheld: "refused" })).flagship.ineligibilityReason("acct")).toBe(
       "Codex is not answering your GM right now.",
     );
@@ -474,7 +470,7 @@ describe("a paused seat's class, words and ledger (W1 S9)", () => {
     flagship.record("paused", "acct", ["Personal: refused", "nothing else can serve"]);
     expect(ledger).toEqual([
       {
-        taskId: "firstmate",
+        taskId: "gm",
         provider: "openai-codex",
         accountId: "acct",
         reasons: [
@@ -484,7 +480,7 @@ describe("a paused seat's class, words and ledger (W1 S9)", () => {
         ],
       },
       {
-        taskId: "firstmate",
+        taskId: "gm",
         provider: "openai-codex",
         accountId: "acct",
         reasons: ["seat paused", "Personal: refused", "nothing else can serve"],
@@ -493,7 +489,7 @@ describe("a paused seat's class, words and ledger (W1 S9)", () => {
   });
 });
 
-describe("a Claude account seats the Firstmate on the machine's login (W1 S12)", () => {
+describe("a Claude account seats the GM on the machine's login (W1 S12)", () => {
   const claude = (overrides: Partial<FakeAccount> = {}): FakeAccount => ({
     id: "acct_claude",
     providerId: "anthropic-claude",
@@ -559,7 +555,7 @@ describe("a Claude account seats the Firstmate on the machine's login (W1 S12)",
       backend: "claude",
       accountId: "acct_claude",
     });
-    expect(settings.getFirstmateAccount()).toBe("acct_claude");
+    expect(settings.getGmAccount()).toBe("acct_claude");
     expect(vault.runtimes).toEqual([]);
   });
 
@@ -570,7 +566,7 @@ describe("a Claude account seats the Firstmate on the machine's login (W1 S12)",
       accountId: "acct_codex",
       runtime: { kind: "runtime-acct_codex" },
     });
-    expect(settings.getFirstmateAccount()).toBe("acct_codex");
+    expect(settings.getGmAccount()).toBe("acct_codex");
   });
 
   it("stands on a Claude login a fact pauses, so admission pauses and asks, without pinning it", async () => {
@@ -579,7 +575,7 @@ describe("a Claude account seats the Firstmate on the machine's login (W1 S12)",
       backend: "claude",
       accountId: "acct_claude",
     });
-    expect(settings.getFirstmateAccount()).toBeNull();
+    expect(settings.getGmAccount()).toBeNull();
     expect(flagship.pause("acct_claude")).toEqual({ class: "client" });
   });
 
@@ -606,17 +602,17 @@ describe("a Claude account seats the Firstmate on the machine's login (W1 S12)",
     ).toBeUndefined();
   });
 
-  it("serves the Firstmate only while an account the seat can stand on is there", () => {
-    expect(flagshipOver([claude()]).flagship.servesFirstmate("anthropic-claude")).toBe(true);
+  it("serves the GM only while an account the seat can stand on is there", () => {
+    expect(flagshipOver([claude()]).flagship.servesGm("anthropic-claude")).toBe(true);
     expect(
-      flagshipOver([claude({ withheld: "refused" })]).flagship.servesFirstmate("anthropic-claude"),
+      flagshipOver([claude({ withheld: "refused" })]).flagship.servesGm("anthropic-claude"),
     ).toBe(false);
     // No Claude login: nothing serves a Claude model, while a custom
     // provider with no accounts rides the base runtime.
-    expect(flagshipOver([codex]).flagship.servesFirstmate("anthropic-claude")).toBe(false);
-    expect(flagshipOver([codex]).flagship.servesFirstmate("fm-mock")).toBe(true);
+    expect(flagshipOver([codex]).flagship.servesGm("anthropic-claude")).toBe(false);
+    expect(flagshipOver([codex]).flagship.servesGm("gm-mock")).toBe(true);
     // A retired provider serves no role at all.
-    expect(flagshipOver([codex]).flagship.servesFirstmate("cursor")).toBe(false);
+    expect(flagshipOver([codex]).flagship.servesGm("cursor")).toBe(false);
   });
 
   it("stands on a login a typed cut-off pauses, not one with no client or never signed in", () => {
@@ -652,9 +648,9 @@ describe("a Claude account seats the Firstmate on the machine's login (W1 S12)",
   });
 });
 
-describe("an Antigravity account never seats the Firstmate", () => {
-  // Intent: INF-11256's approved plan - Antigravity runs crewmates only, on
-  // the program as Google ships it, and never the first mate's seat.
+describe("an Antigravity account never seats the GM", () => {
+  // Intent: An approved plan - Antigravity runs helpers only, on
+  // the program as Google ships it, and never the GM's seat.
   const antigravity = (overrides: Partial<FakeAccount> = {}): FakeAccount => ({
     id: "acct_google",
     providerId: "google-antigravity",
@@ -679,7 +675,7 @@ describe("an Antigravity account never seats the Firstmate", () => {
     for (const via of ["antigravity-login", "antigravity-folder"] as const) {
       const flagship = flagshipOver([antigravity({ via })]);
       expect(flagship.isEligible("acct_google")).toBe(false);
-      expect(flagship.servesFirstmate("google-antigravity")).toBe(false);
+      expect(flagship.servesGm("google-antigravity")).toBe(false);
       expect(flagship.ineligibilityReason("acct_google")).toBe(
         "Antigravity accounts cannot run your GM.",
       );
@@ -736,7 +732,7 @@ describe("a seat whose allowance is spent but whose provider has credits", () =>
   });
 
   it("puts Keep going on credits first on the run-out card, with Recheck beside it", () => {
-    const card = firstmatePauseCard("card-fm-no-headroom", {
+    const card = gmPauseCard("card-gm-no-headroom", {
       pause: "no_headroom",
       body: "",
       accountId: "acct",

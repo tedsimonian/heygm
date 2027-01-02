@@ -4,7 +4,7 @@ import type { Said } from "@shared/i18n/said";
 import type { HostChildSpawner } from "../host";
 import { hostEnv } from "../hostEnv";
 import type { AppPaths } from "../paths";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { FileReach, privateFolders, protectedPlaces } from "./fileReach";
 import { type FileComputer, FileRouter } from "./fileRouter";
@@ -29,7 +29,7 @@ export function startHomeFiles(options: {
   /** This computer's own name, which the command answers to beside `homeName`. */
   homeOwnName?: string;
   /** `ownWordOf`: the word that still selects a renamed computer, which the command answers to too. */
-  machines: Pick<CrewMachines, "computers" | "nameOf" | "ownWordOf" | "placeOf"> & {
+  machines: Pick<StudioMachines, "computers" | "nameOf" | "ownWordOf" | "placeOf"> & {
     answersFiles(machine: string): boolean;
   };
   /** Whether a computer on the devices list runs as another macOS user on this Mac (`DevicePairing.onThisMac`). */
@@ -47,8 +47,8 @@ export function startHomeFiles(options: {
    * app's own locks (`FileReachOptions.setAsideProcess`).
    */
   setAsideProcess?: HostChildSpawner;
-  /** The crew, set up after this. */
-  crew: () => {
+  /** The studio, set up after this. */
+  studio: () => {
     sessions: {
       deliverHandover(
         taskId: string,
@@ -71,7 +71,7 @@ export function startHomeFiles(options: {
   });
   const computers = (): FileComputer[] =>
     machines.computers().map((id) => {
-      // Named as the crewmate's computers paragraph names it (`computersFor`).
+      // Named as the helper's computers paragraph names it (`computersFor`).
       const place = machines.placeOf(id);
       return {
         id,
@@ -89,9 +89,9 @@ export function startHomeFiles(options: {
     computers,
     ask: (machine, channel, args) => options.work.ask(machine, channel, args),
     machineOf: (taskId) => options.tasks.get(taskId)?.deviceId ?? LOCAL_MACHINE_ID,
-    refusal: (taskId) => options.crew().sessions.outsideFileRefusal(taskId),
+    refusal: (taskId) => options.studio().sessions.outsideFileRefusal(taskId),
     deliver: (taskId, path, name, sha256) =>
-      options.crew().sessions.deliverHandover(taskId, path, name, sha256),
+      options.studio().sessions.deliverHandover(taskId, path, name, sha256),
     // Each copy is one row of the task's Activity.
     note: (taskId, text) => options.tasks.note(taskId, text, { news: true }),
     stagingDir: join(fileReachDir(paths), "fetched"),

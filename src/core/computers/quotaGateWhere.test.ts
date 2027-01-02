@@ -8,12 +8,12 @@ import { buildModelsCatalog } from "../quota/catalog";
 import { quotaGateWhere } from "./quotaGateWhere";
 
 /**
- * INF-8661 part 3 (disagreement 10): a task waiting for an allowance's reset
+ * An earlier task (disagreement 10): a task waiting for an allowance's reset
  * waits on the allowance of the computer it runs on. A task on a computer
  * that runs work goes on once that computer's own sign-in has room again,
  * whatever this Mac's reads; a task here still reads this Mac's.
  *
- * INF-11366's plan, part 2 (gap 9): an account whose Use on leaves the
+ * A plan, part 2 (gap 9): an account whose Use on leaves the
  * task's project out never clears its gate, on this Mac or on a computer
  * that runs work alike.
  */
@@ -84,7 +84,7 @@ function says(signs: readonly Sign[]): ComputerSignIns {
 }
 
 /**
- * The gate as the home wires it (`startHomeCrew`), with this Mac's own
+ * The gate as the home wires it (`startHomeStudio`), with this Mac's own
  * accounts as `home` says them and the Mac mini's as `mini` says them; every
  * task is in `PROJECT`. This Mac serves GPT-6 Astra while one of its own
  * sign-ins does, and its catalog is built from its readings, as routing's.

@@ -3,7 +3,7 @@ import type { RepoMoveResult, RepoMoveTarget, RepoView } from "@shared/repos";
 import { useState } from "react";
 import { KeyedText } from "../cards/TaskKey";
 import { Button } from "../design";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { GM_SELECT_STYLE } from "./GeneralTab";
 import type { GroupProject } from "./projectGroups";
 import { RowTitle } from "./RowTitle";
 
@@ -12,11 +12,11 @@ const OWN = "\u0000own";
 
 /**
  * The Move line just above Remove on a repository's settings (design skill
- * `components/projects/MoveRepository`, INF-5005's part 2). A project is
+ * `components/projects/MoveRepository`). A project is
  * chosen from every other live project, or a project of its own when the
  * repository shares its project; Move then turns the line into one question
  * with Cancel focused, so Enter never moves. Its Move runs the same
- * `inf:repos:move` the move card applies, at once on the captain's click.
+ * `gm:repos:move` the move card applies, at once on the person's click.
  */
 type Phase = { kind: "rest" } | { kind: "asking" } | { kind: "moving" };
 
@@ -117,7 +117,7 @@ export function MoveRepository({
               setChosen(event.target.value);
               setNotice(null);
             }}
-            style={FIRSTMATE_SELECT_STYLE}
+            style={GM_SELECT_STYLE}
           >
             <option value="">{m.settingsProjectsMoveChoose()}</option>
             {targets.map((project) => (

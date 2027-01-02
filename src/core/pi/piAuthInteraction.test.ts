@@ -98,7 +98,7 @@ describe("buildAuthInteraction", () => {
     expect(capture.prompts[0]).toMatchObject({ kind: "manual_code", accountId: "acct_1" });
   });
 
-  // Intent: issue #616 (INF-9630) - when openExternal fails, keep the sign-in
+  // Intent: issue #616 - when openExternal fails, keep the sign-in
   // alive and notify openFailed so the UI shows the alert and copyable URL,
   // setting deviceCodeOption only when Pi's select offered device_code.
   it("notifies openFailed with deviceCodeOption when Pi's select offered device_code", async () => {

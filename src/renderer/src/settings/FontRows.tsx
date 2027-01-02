@@ -3,7 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
 import { SelectGroup } from "../design/core/SelectGroup";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { GM_SELECT_STYLE } from "./GeneralTab";
 import { SettingRow } from "./settingRows";
 
 /** The picker's value for HeyGM's own font: never a family name. */
@@ -76,9 +76,9 @@ function FontRow({ slot, families }: { slot: FontSlot; families: string[] | null
           value={chosen ?? OWN}
           onChange={(event) => setFont(slot, event.target.value || null)}
           style={{
-            ...FIRSTMATE_SELECT_STYLE,
+            ...GM_SELECT_STYLE,
             // One width for the three, whichever font each names.
-            width: FIRSTMATE_SELECT_STYLE.maxWidth,
+            width: GM_SELECT_STYLE.maxWidth,
             fontFamily: slot === "code" ? "var(--font-mono)" : "var(--font-ui)",
           }}
         >

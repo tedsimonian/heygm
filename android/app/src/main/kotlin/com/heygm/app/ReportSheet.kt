@@ -152,7 +152,7 @@ private fun ReasonRow(words: String, chosen: Boolean, enabled: Boolean, tag: Str
 
 /**
  * Report on a card's bar, face and back, beside the card's size: a flag that opens Report for a card a model wrote, the
- * first mate's or a crewmate's, past cards among them. It shows whatever the computer's version, since the sheet says
+ * GM's or a helper's, past cards among them. It shows whatever the computer's version, since the sheet says
  * when the computer needs an update. A tap the card's scroll or the row took still lands (`tapThroughScroll`).
  */
 @Composable

@@ -7,14 +7,14 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { LoadLine, UNCOLLECTED_MS } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// INF-9225: the line saves an admission before any wrapper hears it. On a
+// The line saves an admission before any wrapper hears it. On a
 // computer whose command channel stopped answering, a run's wrapper asked
 // every two seconds and was never answered, and the admission its timer pass
 // saved held four processors for 55 minutes. An admission no verified claim
 // collects stops counting once two minutes pass; a run whose wrapper may have
 // been told to start keeps its place while its group lives.
 // Fixture: the recorded 14-core, 24 GB Mac reading and ps rows loadLine.test.ts
-// uses, each run's group led by its wrapper under the crewmate's shell.
+// uses, each run's group led by its wrapper under the helper's shell.
 const gib = 1024 ** 3;
 const busy: Extract<ResourceObservation, { status: "sampled" }> = {
   epoch: "4f0c2a8e-6b1d-4c3e-9a57-2d8f1e0b7c64",

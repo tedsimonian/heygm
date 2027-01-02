@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { SKILL_TEXT } from "@core/axi/captainCommands";
+import { SKILL_TEXT } from "@core/axi/personCommands";
 import type { CustodyRemove, SecretCustody } from "@core/secrets/custody";
 import { appIdOf } from "@shared/codeNames";
 import { describe, expect, it } from "vitest";
@@ -135,7 +135,7 @@ describe("Chromium's window key a reset clears", () => {
     return { removed, darwin: () => api };
   }
   function folders(...beside: string[]) {
-    const parent = scratchDir("inf-reset-safe-storage-");
+    const parent = scratchDir("gm-reset-safe-storage-");
     for (const name of beside) mkdirSync(join(parent, name));
     return join(parent, "heygm");
   }
@@ -196,9 +196,9 @@ describe("the phone keys a reset clears", () => {
     "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYPhoneKey heygm-phone";
 
   function account(lines: string[], beside: string[] = []) {
-    const parent = scratchDir("inf-reset-phone-keys-");
+    const parent = scratchDir("gm-reset-phone-keys-");
     for (const name of beside) mkdirSync(join(parent, name));
-    const homeDir = scratchDir("inf-reset-phone-home-");
+    const homeDir = scratchDir("gm-reset-phone-home-");
     mkdirSync(join(homeDir, ".ssh"), { mode: 0o700 });
     const file = join(homeDir, ".ssh", "authorized_keys");
     writeFileSync(file, `${lines.join("\n")}\n`, { mode: 0o600 });
@@ -214,7 +214,7 @@ describe("the phone keys a reset clears", () => {
 
   it("keeps a linked file a link, and clears the lines in the file it leads to", () => {
     const at = account([PERSON, PHONE]);
-    const dotfiles = join(scratchDir("inf-reset-phone-dotfiles-"), "authorized_keys");
+    const dotfiles = join(scratchDir("gm-reset-phone-dotfiles-"), "authorized_keys");
     renameSync(at.file, dotfiles);
     symlinkSync(dotfiles, at.file);
     expect(clearPhoneKeys({ platform: "darwin", flavor: "release", ...at })).toBe(true);
@@ -227,7 +227,7 @@ describe("the phone keys a reset clears", () => {
     const at = account([PERSON, PHONE], ["heygm-dev"]);
     expect(clearPhoneKeys({ platform: "linux", flavor: "release", ...at })).toBe(true);
     expect(readFileSync(at.file, "utf8")).toContain(PHONE);
-    const none = scratchDir("inf-reset-phone-none-");
+    const none = scratchDir("gm-reset-phone-none-");
     expect(
       clearPhoneKeys({
         platform: "darwin",
@@ -241,10 +241,10 @@ describe("the phone keys a reset clears", () => {
 
 describe("the command's link and skill a reset clears", () => {
   function place(beside: string[] = []) {
-    const parent = scratchDir("inf-reset-command-");
+    const parent = scratchDir("gm-reset-command-");
     for (const name of beside) mkdirSync(join(parent, name));
-    const linkDir = scratchDir("inf-reset-command-bin-");
-    const homeDir = scratchDir("inf-reset-command-home-");
+    const linkDir = scratchDir("gm-reset-command-bin-");
+    const homeDir = scratchDir("gm-reset-command-home-");
     const skillDir = join(homeDir, ".claude", "skills", "heygm-axi");
     mkdirSync(skillDir, { recursive: true });
     writeFileSync(join(skillDir, "SKILL.md"), SKILL_TEXT);

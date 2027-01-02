@@ -9,7 +9,7 @@ import {
 
 /**
  * Bounded checks of a spending budget's two rules (docs/quota.md, "A spending
- * budget"; INF-9941's plan, part 2, with the captain's "missing spend is
+ * budget"; HGM-9941's plan, part 2, with the person's "missing spend is
  * never zero").
  *
  * 1. A budget's reading never treats missing spend as zero: a period with

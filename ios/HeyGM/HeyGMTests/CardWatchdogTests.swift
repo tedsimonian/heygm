@@ -1,7 +1,7 @@
 import XCTest
 @testable import HeyGM
 
-/// INF-1338: the card watchdog counts only once a card's body can answer, so a body still loading on a busy device stays.
+/// The card watchdog counts only once a card's body can answer, so a body still loading on a busy device stays.
 /// The readings are the iPad cards journey's late picture card, which this watchdog closed as stopped responding before the fix.
 final class CardWatchdogTests: XCTestCase {
     /// Its page took 19 seconds to commit, its web process then ran nothing for 3 seconds, and its body frame loaded
@@ -32,7 +32,7 @@ final class CardWatchdogTests: XCTestCase {
         XCTAssertEqual(watch.look(shown: true), .stalled)
     }
 
-    /// INF-2076: phone run 41007625484's iPad join part, the card the app showed again after its long trip away. Its page
+    /// Phone run 41007625484's iPad join part, the card the app showed again after its long trip away. Its page
     /// finished loading at 06:33:34.30, then waited 7.9 seconds for WebKit's GPU process, which took 7.7 seconds to launch,
     /// before it ran the card's mount and the three pings at 06:33:42.17. The look at 06:33:41.20 had closed the card first.
     func testALoadedPageWebKitIsStillStartingIsNeverStalled() {

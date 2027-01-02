@@ -1,5 +1,5 @@
 /**
- * The phone contract flag (INF-4500's weekly audit, addition 4;
+ * The phone contract flag (an earlier task's weekly audit, addition 4;
  * docs/testing.md, "What a task branch requests"). A change that moves the
  * published contract's major or its view floor (`PROTOCOL_VERSION` and
  * `VIEW_FLOOR` in src/shared/protocolVersion.ts) can leave the next alpha waiting for a

@@ -25,8 +25,8 @@ const lineOf = (version: string, floor: number) =>
   contractLine(withLine(version, floor)) as ContractLine;
 
 /**
- * The phone contract flag (INF-4500's weekly audit, addition 4, which the
- * captain chose: "Flag a contract change that breaks phone views"). Seven
+ * The phone contract flag (an earlier task's weekly audit, addition 4, which the
+ * person chose: "Flag a contract change that breaks phone views"). Seven
  * alpha cuts failed after a change moved the contract from major 14 to 15
  * and raised the view floor to 15 on purpose, and no phone build followed.
  */

@@ -57,7 +57,7 @@ export const placementRequirementsSchema = z.strictObject({
   profile: placementProfileSchema.optional(),
 });
 export type PlacementRequirements = z.infer<typeof placementRequirementsSchema>;
-/** A platform field filled from this computer's own because nobody declared it (INF-1456). */
+/** A platform field filled from this computer's own because nobody declared it. */
 export const placementInheritedSchema = z.enum(["systems", "chips"]);
 export type PlacementInherited = z.infer<typeof placementInheritedSchema>;
 
@@ -74,7 +74,7 @@ export type PlacementFact = "available" | "unavailable" | "unknown";
 export const placementRejectionSchema = z.enum([
   "requirements-invalid",
   "out-of-reach",
-  "older-firstmate",
+  "older-gm",
   "work-disabled",
   "outside-hours",
   "bound-elsewhere",
@@ -102,7 +102,7 @@ export type PlacementRejection = z.infer<typeof placementRejectionSchema>;
 
 export const AUTOMATIC_COMPUTER = "automatic";
 export const AUTOMATIC_WORD = "Automatic";
-export const PLACEMENT_FACTS_ORDER = "inf:computer:placement";
+export const PLACEMENT_FACTS_ORDER = "gm:computer:placement";
 export const PLACEMENT_FACTS_SINCE = "8.0.0";
 export const PLACEMENT_FACT_MAX_AGE_MS = 10_000;
 /**
@@ -114,7 +114,7 @@ const PLACEMENT_FACTS_TRAVEL_MS = 1_000;
 /**
  * How long a computer that runs work reads its placement facts before it
  * answers with what it has (`answerPlacementFacts`), so the answer reaches
- * the home within the home's limit (INF-3164).
+ * the home within the home's limit.
  */
 export const PLACEMENT_FACTS_ANSWER_MS = RESOURCE_READ_TIMEOUT_MS - PLACEMENT_FACTS_TRAVEL_MS;
 
@@ -189,7 +189,7 @@ export function directionQuote(direction: string): string {
 
 /**
  * What the newest computer answer naming a standing direction said of one
- * computer, for its Settings -> Devices row (docs/helper.md, "Which computer
+ * computer, for its Settings -> Devices row (docs/work-mode.md, "Which computer
  * a new task starts on"): use it, avoid it, or not now. `computerId` null is
  * the home computer.
  */
@@ -294,7 +294,7 @@ type PlacementReasonOf = Pick<
 
 /**
  * The commitment's reason as a saved fact (docs/i18n.md, "Saved facts").
- * The first mate's own computer (`computerId` null) fills its blank as a
+ * The GM's own computer (`computerId` null) fills its blank as a
  * place (`PLACE_SAID.this`), never by its row's English name, so the line
  * says this computer in the reader's language and another computer's window
  * names it (`placesAs`).
@@ -342,13 +342,13 @@ function waitSaid(kind: PlacementWaitKind, fact: SaidPart): PlacementWait {
 /** A wait whose computers have not been compared yet. */
 export const UNCOMPARED_WAIT = waitSaid("room", saidPart("placeUncomparedWait"));
 export const MODEL_WAIT = waitSaid("model", saidPart("placeModelWait"));
-/** The model wait of a task whose model the captain named, which runs only where it is served. */
+/** The model wait of a task whose model the person named, which runs only where it is served. */
 export function placementNamedModelWait(model: string): PlacementWait {
   return waitSaid("model", saidPart("placeNamedModelWait", { model }));
 }
 /**
- * A program part's named model the captain placed at premium without its
- * program's premium ask (INF-7694), saved as a fact beside its English.
+ * A program part's named model the person placed at premium without its
+ * program's premium ask, saved as a fact beside its English.
  */
 export function placementPremiumModelWait(model: string): PlacementWait {
   return waitSaid("model", saidPart("placePremiumModelWait", { model }));
@@ -363,7 +363,7 @@ export function placementUseOnWait(project: string): PlacementWait {
 }
 /**
  * A task that only a sign-in a cut-off withholds on this computer would
- * serve (docs/helper.md, "Runs on"): it waits, as a task for another
+ * serve (docs/work-mode.md, "Runs on"): it waits, as a task for another
  * computer waits for that computer's own sign-in, and starts by itself once
  * it serves again. Saved as a fact beside its English.
  */
@@ -371,7 +371,7 @@ export function placementSignInWait(provider: string): PlacementWait {
   return waitSaid("model", saidPart("placeSignInWait", { provider }));
 }
 /**
- * A task that branches from another whose crewmate closed while its work
+ * A task that branches from another whose helper closed while its work
  * is still on the computer that ran it: it waits for that work to come
  * home and be saved (docs/task-record.md, "A typed result and where a
  * working copy starts"), saved as a fact beside its English.
@@ -391,7 +391,7 @@ export const HELD_ROOM_WAIT = waitSaid("room", saidPart("placeHeldRoomWait"));
  */
 
 /**
- * The wait for the computer the decision model picked from the captain's
+ * The wait for the computer the decision model picked from the person's
  * standing directions: for it to come back in reach, or for room on it,
  * quoting the direction that decided when the answer named one. This
  * computer is never out of its own reach, so it waits only for room.
@@ -594,7 +594,7 @@ function spareWait(cpu: boolean, memory: boolean, held: boolean): PlacementWait 
 export function placementWait(
   rows: readonly PlacementWaitRow[],
   demand: PlacementDemand,
-  /** The model the captain named, when no computer whose models were read serves it: its model wait names it. */
+  /** The model the person named, when no computer whose models were read serves it: its model wait names it. */
   named?: string,
 ): PlacementWait {
   const rejections = rows.map((row) => waitRejections(row.rejections));
@@ -663,9 +663,9 @@ export function placementFloorHold(
 const REJECTION_WORDS: Record<PlacementRejection, string> = {
   "requirements-invalid": "requirements could not be resolved",
   "out-of-reach": "out of reach",
-  "older-firstmate": "has an older HeyGM",
+  "older-gm": "has an older HeyGM",
   "work-disabled": "not taking work",
-  // i18n-exempt: an English reason the record's candidate lines and the crew read, as this table's others are
+  // i18n-exempt: an English reason the record's candidate lines and the studio read, as this table's others are
   "outside-hours": "outside the hours it takes work the app sends it",
   "bound-elsewhere": "the task can start only on another computer",
   "platform-unknown": "system or architecture unknown",
@@ -710,8 +710,8 @@ function rejectionWords(
 }
 
 /**
- * A refusal for a system or chip nobody declared, in the words that say so
- * (INF-1456): "Intel, while this task was held to Apple silicon, inherited
+ * A refusal for a system or chip nobody declared, in the words that say so:
+ * "Intel, while this task was held to Apple silicon, inherited
  * from this computer". Only for a reason the snapshot says was inherited and
  * a row that said what it runs.
  */
@@ -781,7 +781,7 @@ export function placementCandidateLines(snapshot: PlacementSnapshot): string[] {
 
 /**
  * A started task's move to another computer, kept on its record so a
- * restart finds it (docs/helper.md, "Moving a started task"). `from` and
+ * restart finds it (docs/work-mode.md, "Moving a started task"). `from` and
  * `to` are a computer that runs work by its device id, or `this-mac`.
  * `waiting`: asked for, until a safe pause. `moving`: its work is crossing;
  * the record still names `from`. `retiring`: the record names `to`, and the
@@ -796,8 +796,8 @@ export function placementCandidateLines(snapshot: PlacementSnapshot): string[] {
  * `keep`: files git ignores in the working copy that must move too, by
  * their paths in it, as the move's ask named them; every other ignored file
  * stays and goes with the old copy.
- * `away`: the captain moved it while `from` was out of reach, leaving
- * behind what `from` holds (docs/helper.md, "Moving a task off a computer
+ * `away`: the person moved it while `from` was out of reach, leaving
+ * behind what `from` holds (docs/work-mode.md, "Moving a task off a computer
  * that is out of reach"): it continues on `to` from `head`, the commit this
  * Mac held of its branch, brought home at `at` when that is known.
  * `listed`: an `away` move that replaced a move or cancel `from`'s line
@@ -807,25 +807,25 @@ export function placementCandidateLines(snapshot: PlacementSnapshot): string[] {
  * after the move, one listing the task as moving or, while its independent
  * review is open, leaving it out, so the move does not look for its safe
  * pause (docs/heavy-runs.md, "A task that moves").
- * `card`: the card whose captain choice asked the move (move_task's
- * `from_card`); a cancel by the first mate writes its why in that thread.
- * `joined`: `from` was the work service on the computer the first mate
+ * `card`: the card whose person choice asked the move (move_task's
+ * `from_card`); a cancel by the GM writes its why in that thread.
+ * `joined`: `from` was the work service on the computer the GM
  * arrived on, which handed its work over (docs/devices.md, "The work
  * already there"): the working copy stayed where it was, so nothing is
  * installed again or removed on `from`, which is gone.
  * `hours`: the app asked it itself, because the hours `from` takes work the
  * app places ended (`workHours`; docs/devices.md, "Work hours"); `by` is
- * then `firstmate`, which an older app reads without this field. Its
+ * then `gm`, which an older app reads without this field. Its
  * `direction` is only in a move an earlier version asked for the hours a
  * standing direction gave.
  * `waited`: the app asked it itself, because the task's heavy run had waited
  * that many whole minutes in `from`'s line and `to` had room
- * (docs/heavy-runs.md, "Waiting work that moves"); `by` is then `firstmate` too.
+ * (docs/heavy-runs.md, "Waiting work that moves"); `by` is then `gm` too.
  */
 export const computerMoveSchema = z.object({
   from: z.string().min(1),
   to: z.string().min(1),
-  by: z.enum(["captain", "firstmate"]),
+  by: z.enum(["person", "gm"]),
   at: z.number(),
   phase: z.enum(["waiting", "moving", "retiring", "undoing"]),
   fromDir: z.string().optional(),
@@ -850,19 +850,19 @@ export type ComputerMove = z.infer<typeof computerMoveSchema>;
 
 /**
  * What the app keeps of a started Automatic task for its computer's own work
- * hours (docs/helper/computer-work-hours.md). `moved`: the local quarter
+ * hours (docs/work-mode/computer-work-hours.md). `moved`: the local quarter
  * hour (`quarterHourOf`) its last move for the hours was asked in, so it
  * moves at most once a quarter hour. `paused`: it holds no turn on `on` (a
- * device id, null for the first mate's own computer) until that computer's
+ * device id, null for the GM's own computer) until that computer's
  * hours open again or another inside its hours takes it. `watched` and a
  * pause's `direction` are only in records an earlier version saved, for the
  * hours a standing direction gave; nothing writes them now, and such a pause
  * ends at the next look at open hours. Written only by the host; a move the
- * captain asks drops it.
+ * person asks drops it.
  */
 export const hoursWatchSchema = z.object({
   watched: z.literal(true).optional(),
-  /** The captain's Start now placed it, or a move for the hours was cancelled: its computer's own hours never keep it off until it closes or the app moves it. */
+  /** The person's Start now placed it, or a move for the hours was cancelled: its computer's own hours never keep it off until it closes or the app moves it. */
   startNow: z.literal(true).optional(),
   moved: z.number().optional(),
   paused: z
@@ -877,13 +877,13 @@ export const hoursWatchSchema = z.object({
 export type HoursWatch = z.infer<typeof hoursWatchSchema>;
 
 /**
- * The captain's keep of a task in a computer's heavy-run line
+ * The person's keep of a task in a computer's heavy-run line
  * (docs/heavy-runs.md, "A keep"): `on` the computer it waits on, by its
- * device id or null for the first mate's own; `from` the card the captain
+ * device id or null for the GM's own; `from` the card the person
  * chose it on, the `d:` id of the standing direction that already says
- * where such work runs, or `report:` and the event of the crewmate's report
+ * where such work runs, or `report:` and the event of the helper's report
  * that its next steps need that computer. Later line waits on `on` leave the
- * task off their move card and the app never moves it off for one; a move the captain asks still goes. Written only by the host.
+ * task off their move card and the app never moves it off for one; a move the person asks still goes. Written only by the host.
  */
 export const lineKeepSchema = z.object({
   on: z.string().min(1).nullable(),
@@ -894,13 +894,13 @@ export type LineKeep = z.infer<typeof lineKeepSchema>;
 
 /**
  * What the app keeps of a started task's moves so it never moves its waiting
- * run too soon or against the captain (docs/heavy-runs.md, "Waiting work that
+ * run too soon or against the person (docs/heavy-runs.md, "Waiting work that
  * moves"). `asked`: when it last asked a move for a wait, with `demand`, the
  * most any of its waiting runs declared, whose room is held where the task
  * goes until its run joins that line. `landed`: when its last move of any kind
  * landed, since a run that kept its place carries the wait it brought.
- * `stays`: the computer the captain moved it to, or kept it on by cancelling a
- * move the app asked, by its device id or null for the first mate's own; the
+ * `stays`: the computer the person moved it to, or kept it on by cancelling a
+ * move the app asked, by its device id or null for the GM's own; the
  * app moves it off that computer for no wait. Written only by the host.
  */
 export const waitMoveSchema = z.object({
@@ -948,7 +948,7 @@ export type LinePlace = z.infer<typeof linePlaceSchema>;
 
 /**
  * The commit this Mac last brought home of the branch of a task that runs
- * on a computer that runs work, and when (docs/helper.md, "Moving a task off
+ * on a computer that runs work, and when (docs/work-mode.md, "Moving a task off
  * a computer that is out of reach"): what a move continues from when that
  * computer is out of reach. Written only by the host.
  */
@@ -957,12 +957,12 @@ export type HomeCopy = z.infer<typeof homeCopySchema>;
 
 /**
  * What a task left on a computer it moved off while that computer was out
- * of reach (docs/helper.md, "Moving a task off a computer that is out of
+ * of reach (docs/work-mode.md, "Moving a task off a computer that is out of
  * reach"): `from` by its device id, `head` the commit the move continued
  * from, `at` when it moved. Once that computer is back, `kept` is what
  * this Mac saved of the copy's unmerged work - its commit, the ref here
  * that holds it, and the working copy's folder there - and `told` says the
- * task's crewmate was told where. The copy stays there until the task
+ * task's helper was told where. The copy stays there until the task
  * moves back to that computer or closes; `removed` says when it went.
  */
 export const awayCopySchema = z.object({

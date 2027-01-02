@@ -5,7 +5,7 @@ import { FileKeys } from "./downloadKeys";
 
 /**
  * The keys in a file a signed-in task browser downloads never reach its
- * crewmate (INF-4121's approved plan, the downloads part;
+ * helper (an approved plan, the downloads part;
  * docs/task-browser.md, "A key in a download"), on made-up keys only.
  */
 

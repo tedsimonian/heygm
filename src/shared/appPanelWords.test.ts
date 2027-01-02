@@ -20,7 +20,7 @@ import { APP_PANEL_FOLDERS } from "./surfaces.ts";
 /**
  * The app's own panels' command names come from the catalog in every
  * language, so command search and Keyboard settings show them translated
- * (INF-5299, the captain's "Translate the names in both the app and docs").
+ * (the person's "Translate the names in both the app and docs").
  * Each panel's manifest keeps its English as its author's format; these
  * hold the manifests and the catalog's table to one another.
  */
@@ -101,7 +101,7 @@ describe("the app's own panels' titles", () => {
 
 /**
  * The header buttons' names and the cards they put up read English in a
- * German window beside the panel's German title (INF-16921, found while
+ * German window beside the panel's German title (found while
  * wording the titles): each comes from the catalog now, its English the
  * manifest's.
  */
@@ -158,7 +158,7 @@ describe("the app's own panels' header buttons and named cards", () => {
   });
 });
 
-// INF-16926: Activity's line for a change the captain made in one of these panels keeps the
+// Activity's line for a change the person made in one of these panels keeps the
 // panel's title as a saved fact, which its reader words; the fact must say what the title says.
 describe("the app's own panels' titles as saved facts", () => {
   it("word as each panel's title in every catalog language", () => {

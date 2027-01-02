@@ -19,14 +19,14 @@
         "type": "string"
       }
     },
-    "firstmate": {
+    "gm": {
       "type": "string"
     },
-    "firstmateWhen": {
+    "gmWhen": {
       "type": "string",
       "minLength": 1
     },
-    "crew": {
+    "studio": {
       "anyOf": [
         {
           "type": "object",

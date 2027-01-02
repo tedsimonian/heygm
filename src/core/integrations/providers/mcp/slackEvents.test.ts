@@ -13,7 +13,7 @@ import { hostEnv } from "../../../hostEnv";
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
 import { ScheduleStore } from "../../../storage/scheduleStore";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
@@ -22,7 +22,7 @@ import { mcpIntegration } from "./mcpIntegration";
 import { slackApiFetch, tsOf } from "./slackEvents";
 
 /**
- * Slack's three events (INF-8274's approved plan, part slack-events): a
+ * Slack's three events (an approved plan, part slack-events): a
  * reply in a thread, a message in a conversation and a mention, which
  * Automation rules, task holds and plan parts wait on. These drive a rule
  * through the real Scheduler, the integrations service and the Slack row
@@ -99,7 +99,7 @@ async function slackEvents() {
   const store = new ScheduleStore(db);
   const scheduler = new Scheduler({
     store,
-    notify: (wake, origin) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin),
+    notify: (wake, origin) => inbox.enqueueWake(GM_RECIPIENT, wake, origin),
     inbox,
     broadcastEvent: () => {},
     now: () => now,
@@ -127,7 +127,7 @@ async function slackEvents() {
       await scheduler.settled();
     }
   };
-  const served = () => inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => renderWake(row));
+  const served = () => inbox.allFor(GM_RECIPIENT).map((row) => renderWake(row));
   const rule = (event: string, filter?: Record<string, string>, task?: string) =>
     scheduler.create(
       { kind: "event", integration: "Slack", event, ...(filter ? { filter } : {}) },
@@ -140,7 +140,7 @@ async function slackEvents() {
   return { slack, web, integrations, scheduler, store, post, tick, served, rule, at: () => now };
 }
 
-describe("Slack's events (INF-8274 part slack-events)", () => {
+describe("Slack's events (HGM-8274 part slack-events)", () => {
   it("a Slack row tells a thread reply and a channel message every 2 minutes and a mention every 5", async () => {
     const { integrations } = await slackEvents();
     const listed = ["thread_replied", "message_posted", "mentioned"].map((event) => {

@@ -6,20 +6,20 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { Card } from "../../shared/cards";
-import { type AppPaths, crewmateHandoverDir, crewmateTempDir } from "../paths";
+import { type AppPaths, helperHandoverDir, helperTempDir } from "../paths";
 import { InboxStore } from "../storage/inboxStore";
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import type { CrewCore } from "./crewCore";
-import { CrewSessions } from "./crewSessions";
 import type { SettleServiceHost } from "./settleHost";
 import { createSettleOwners } from "./settleOwners";
+import type { StudioCore } from "./studioCore";
+import { StudioSessions } from "./studioSessions";
 
 // Integration: real screenshot copies and a real close transaction; measured below one second.
 vi.setConfig({ testTimeout: 15_000 });
 
-// INF-1426 / INF-1389 finding 4: handed-on results are done, not discarded.
+// Handed-on results are done, not discarded.
 function fixture(deliverable: "answer" | "change" = "answer", reported = true) {
   const db = freshDatabase();
   const tasks = new TaskService({ db, strict: true });
@@ -44,9 +44,9 @@ function fixture(deliverable: "answer" | "change" = "answer", reported = true) {
     cards: {
       snapshot: () => cards,
       retireTaskCards: (...args: unknown[]) => cardCloses.push(["retire", ...args]),
-      // A close shows a note still waiting on its crewmate (INF-2533).
+      // A close shows a note still waiting on its helper.
       releaseNotes: (taskId: string) => cardCloses.push(["release", taskId]),
-      // Every close takes down a merge note an earlier version put up (INF-2913).
+      // Every close takes down a merge note an earlier version put up.
       hostCards: { withdrawHostCard: () => {} },
       scheduleBroadcast: () => {},
       releaseMerged: () => {},
@@ -55,7 +55,7 @@ function fixture(deliverable: "answer" | "change" = "answer", reported = true) {
     endLiveTask: () => {},
     stopRuntime: () => undefined,
     sweepGates: async () => {},
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     workspace: { taskWorkStatus: workStatus },
   } as unknown as SettleServiceHost;
   const owners = createSettleOwners(host);
@@ -71,8 +71,8 @@ function fixture(deliverable: "answer" | "change" = "answer", reported = true) {
 }
 
 // A handed-on result closes done as answered: its notes stay, and a note
-// still waiting on its crewmate shows after the close wrote its outcome
-// on it (INF-2533).
+// still waiting on its helper shows after the close wrote its outcome
+// on it.
 const ANSWERED_CLOSE = [
   ["retire", "finder", "answered", { keepNotes: true }],
   ["release", "finder"],
@@ -81,15 +81,15 @@ const ANSWERED_CLOSE = [
 describe("handed-on result completion", () => {
   it("delivers a real screenshot before closing the source as done, and keeps the successor's copy", async () => {
     const { tasks, done, cardCloses } = fixture("change");
-    const paths = { crewmatesDir: scratchDir("heygm-handed-result-") } as AppPaths;
+    const paths = { helpersDir: scratchDir("heygm-handed-result-") } as AppPaths;
     const original = fileURLToPath(
       new URL("../../../tests/fixtures/pictures/action-reply-line-dark.webp", import.meta.url),
     );
-    const [kept] = await keepHandoverFiles([original], crewmateHandoverDir(paths, "finder"));
-    const sessions = new CrewSessions({ options: { tasks, paths } } as unknown as CrewCore);
+    const [kept] = await keepHandoverFiles([original], helperHandoverDir(paths, "finder"));
+    const sessions = new StudioSessions({ options: { tasks, paths } } as unknown as StudioCore);
     const guidance = await sessions.handFiles("finder", "builder");
     if (!kept) throw new Error("the screenshot was not retained");
-    const delivered = join(crewmateTempDir(paths, "builder"), "handover", kept.file);
+    const delivered = join(helperTempDir(paths, "builder"), "handover", kept.file);
     expect(guidance).toContain(delivered);
     expect(await readFile(delivered)).toEqual(await readFile(original));
     expect(await done.close("finder", { why: "answered" })).toMatchObject({ ok: true });
@@ -100,8 +100,8 @@ describe("handed-on result completion", () => {
 
   it("does not record a handoff when no files arrived", async () => {
     const { tasks } = fixture("change");
-    const paths = { crewmatesDir: scratchDir("heygm-missing-result-") } as AppPaths;
-    const sessions = new CrewSessions({ options: { tasks, paths } } as unknown as CrewCore);
+    const paths = { helpersDir: scratchDir("heygm-missing-result-") } as AppPaths;
+    const sessions = new StudioSessions({ options: { tasks, paths } } as unknown as StudioCore);
     await expect(sessions.handFiles("finder", "builder")).rejects.toThrow("no reported files");
     expect(tasks.capture.resultHandoffOf("finder")).toBe(false);
   });
@@ -122,7 +122,7 @@ describe("handed-on result completion", () => {
     },
   );
 
-  it("records a captain result choice on a change without closing it mid-turn, then finishes it as answered", async () => {
+  it("records a person result choice on a change without closing it mid-turn, then finishes it as answered", async () => {
     const { tasks, done, service, cardCloses } = fixture("change");
     const card = {
       id: "card-finder-result",
@@ -130,7 +130,7 @@ describe("handed-on result completion", () => {
       title: "Screenshot found",
       actions: [{ id: "use", label: "Use it" }],
     } as Card;
-    expect(service.closeAnsweredTask(card, { how: "chose", action: "use" }, "captain")).toBe(false);
+    expect(service.closeAnsweredTask(card, { how: "chose", action: "use" }, "person")).toBe(false);
     expect(tasks.capture.resultHandoffOf("finder")).toBe(true);
     expect(cardCloses).toEqual([]);
     expect(await done.close("finder", { why: "answered" })).toMatchObject({ ok: true });
@@ -148,7 +148,7 @@ describe("handed-on result completion", () => {
     service.closeAnsweredTask(
       { id: "card-finder-result", taskId: "finder", actions: [{ id: "use" }] } as Card,
       resolved,
-      "captain",
+      "person",
     );
     expect(tasks.capture.resultHandoffOf("finder")).toBe(false);
   });
@@ -163,7 +163,7 @@ describe("handed-on result completion", () => {
         actions: [{ id: "allow" }],
       } as Card,
       { how: "chose", action: "allow" },
-      "captain",
+      "person",
     );
     expect(tasks.capture.resultHandoffOf("finder")).toBe(false);
   });
@@ -174,7 +174,7 @@ describe("handed-on result completion", () => {
     expect(await done.close("finder", { why: "answered" })).toMatchObject({ ok: false });
   });
 
-  // INF-3169 piece 2, captain: "Leave it open where the project lives, and say so on the record".
+  // Person: "Leave it open where the project lives, and say so on the record".
   it("holds while its own pull request reads open, and closes over one it cannot read", async () => {
     const open = fixture("change");
     open.tasks.capture.recordResultHandoff("finder", { taskId: "builder" });
@@ -207,7 +207,7 @@ describe("handed-on result completion", () => {
     expect(await done.close("finder", { why: "answered" })).toMatchObject({ ok: false });
   });
 
-  it("does not turn a report alone into permission to finish a captain-requested answer", async () => {
+  it("does not turn a report alone into permission to finish a person-requested answer", async () => {
     const { tasks, done } = fixture();
     expect(await done.close("finder", { why: "answered" })).toMatchObject({ ok: false });
     expect(tasks.get("finder")?.status).toBe("active");
@@ -221,12 +221,12 @@ describe("handed-on result completion", () => {
     tasks.capture.recordResultHandoff("finder", { taskId: "builder" });
     tasks.starts.dispatch("finder", {
       workspace: { repoDir: "/project", worktreeDir: "/working-copy", branch: "finder" },
-      assignee: "crewmate",
+      assignee: "helper",
       accountId: null,
     });
     tasks.turns.setActivity("finder", "idle");
     workStatus.mockResolvedValue(work);
-    // The proof hold names what the close could name instead (INF-3169 piece 2).
+    // The proof hold names what the close could name instead.
     expect(await done.close("finder", { why: "answered" })).toMatchObject({
       ok: false,
       text: expect.stringContaining("the close names nowhere else it went"),

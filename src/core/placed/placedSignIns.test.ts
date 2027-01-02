@@ -134,7 +134,7 @@ function routingReasons(home: PlacedHome, taskId: string): string[] {
 
 it("carries only the opt-in to the running computer, which reads its own local files", async () => {
   const at = await world();
-  const computerHome = scratchDir("fm-personal-computer-home-");
+  const computerHome = scratchDir("gm-personal-computer-home-");
   writeFileSync(join(computerHome, "AGENTS.md"), "Computer user's local style.");
   const skill = join(computerHome, ".agents", "skills", "computer-rivets");
   mkdirSync(skill, { recursive: true });
@@ -157,9 +157,9 @@ it("carries only the opt-in to the running computer, which reads its own local f
   const system = JSON.stringify(api.requests[first]?.body.system);
   expect(system).toContain("Computer user's local style.");
   expect(system).toContain("Computer rivet rules.");
-  const open = sent.mock.calls.find((call) => call[1] === "inf:session:open");
+  const open = sent.mock.calls.find((call) => call[1] === "gm:session:open");
   expect(open).toBeDefined();
-  const [order] = workOrders["inf:session:open"].request.parse(open?.[2]);
+  const [order] = workOrders["gm:session:open"].request.parse(open?.[2]);
   expect(order?.spec.personalResources).toBe(true);
   expect(order?.spec.instructions).not.toContain("Computer user's local style.");
   expect(order?.spec.instructions).not.toContain(computerHome);
@@ -171,9 +171,9 @@ it("carries only the opt-in to the running computer, which reads its own local f
     .toContain("personal-resources");
   console.info("Placed resources:", system.slice(system.indexOf("Personal instructions from")));
 });
-// INF-6693's plan: the person's summary point reaches the work sent to a
+// A plan: the person's summary point reaches the work sent to a
 // computer that runs work, which opens the conversation with it; the
-// captain's answer on its review: a changed point reaches that conversation
+// person's answer on its review: a changed point reaches that conversation
 // at its next message, as on the home's own computer.
 it("sends the home's summary point to the running computer with the open and each message", async () => {
   const at = await world();
@@ -188,16 +188,16 @@ it("sends the home's summary point to the running computer with the open and eac
   await at.start("t-summary-point");
   await expect.poll(() => at.home().tasks.get("t-summary-point")?.activity).toBe("idle");
   settings.setSummaryPoint(500_000);
-  await at.home().supervisor.steer.steerCrewmate("t-summary-point", "Fix the header too.");
+  await at.home().supervisor.steer.steerHelper("t-summary-point", "Fix the header too.");
   await expect
     .poll(() => at.home().tasks.get("t-summary-point")?.outcome)
     .toBe("Summary point served.");
-  const open = sent.mock.calls.find((call) => call[1] === "inf:session:open");
-  const [order] = workOrders["inf:session:open"].request.parse(open?.[2]);
+  const open = sent.mock.calls.find((call) => call[1] === "gm:session:open");
+  const [order] = workOrders["gm:session:open"].request.parse(open?.[2]);
   expect(order?.spec.compaction).toEqual({ maxContextTokens: 150_000 });
   const prompts = sent.mock.calls
-    .filter((call) => call[1] === "inf:session:prompt")
-    .map((call) => workOrders["inf:session:prompt"].request.parse(call[2])[0].compaction);
+    .filter((call) => call[1] === "gm:session:prompt")
+    .map((call) => workOrders["gm:session:prompt"].request.parse(call[2])[0].compaction);
   expect(prompts).toEqual([{ maxContextTokens: 150_000 }, { maxContextTokens: 500_000 }]);
   sent.mockRestore();
 });
@@ -237,7 +237,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(said(api.requests[requests])).toContain("Fix the footer.");
   });
 
-  it("takes only a model that computer's own sign-in serves there, never one only this Mac's catalog lists (INF-146)", async () => {
+  it("takes only a model that computer's own sign-in serves there, never one only this Mac's catalog lists", async () => {
     // This Mac's catalog lists the starter map's medium Codex model; the
     // computer's Codex account serves GPT-6 Sol alone, as Automatic reads it.
     const sol = await piStubRuntime(api.url, { provider: "openai-codex", id: "gpt-6-sol" });
@@ -279,7 +279,7 @@ describe("a task that runs on a computer that runs work", () => {
     ]);
   });
 
-  it("binds the account there that serves its model, not the provider's pinned one that does not (INF-146)", async () => {
+  it("binds the account there that serves its model, not the provider's pinned one that does not", async () => {
     const starter = await piStubRuntime(api.url, {
       provider: "openai-codex",
       id: CODEX_MEDIUM_STARTER,
@@ -301,9 +301,9 @@ describe("a task that runs on a computer that runs work", () => {
     ]);
   });
 
-  it("starts on a model or basis the captain named while it waited for that computer's subscriptions (INF-83)", async () => {
+  it("starts on a model or basis the person named while it waited for that computer's subscriptions", async () => {
     // That computer serves its medium starter, which routing takes unless the
-    // captain names GPT-6 Sol, and its conversations can run either.
+    // person names GPT-6 Sol, and its conversations can run either.
     const runtime = await piStubRuntime(
       api.url,
       { provider: "openai-codex", id: CODEX_MEDIUM_STARTER },
@@ -338,7 +338,7 @@ describe("a task that runs on a computer that runs work", () => {
     model([{ tools: [{ name: "report", args: { text: "The footer is fixed." } }] }]);
     const starting = home.supervisor.starts.dispatchQueuedTask("t-model");
     await named.reached;
-    home.tasks.updateFields("t-model", { model: "gpt-6-sol" }, "firstmate");
+    home.tasks.updateFields("t-model", { model: "gpt-6-sol" }, "gm");
     named.release();
     await starting;
     await expect.poll(() => home.tasks.get("t-model")?.outcome).toBe("The footer is fixed.");
@@ -358,7 +358,7 @@ describe("a task that runs on a computer that runs work", () => {
     model([{ tools: [{ name: "report", args: { text: "The footer is grounded." } }] }]);
     const basisStart = home.supervisor.starts.dispatchQueuedTask("t-basis");
     await grounded.reached;
-    home.tasks.updateFields("t-basis", { basis: spec.key }, "firstmate");
+    home.tasks.updateFields("t-basis", { basis: spec.key }, "gm");
     grounded.release();
     await basisStart;
     await expect.poll(() => home.tasks.get("t-basis")?.outcome).toBe("The footer is grounded.");
@@ -366,7 +366,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(asked.at(-1)?.[2]).toMatchObject({ basis: spec.key, basis_verified: true });
   });
 
-  it("binds the same account there again when it resumes after both computers restart, not the provider's pinned one (INF-146)", async () => {
+  it("binds the same account there again when it resumes after both computers restart, not the provider's pinned one", async () => {
     const starter = await piStubRuntime(api.url, {
       provider: "openai-codex",
       id: CODEX_MEDIUM_STARTER,
@@ -393,7 +393,7 @@ describe("a task that runs on a computer that runs work", () => {
     await at.restartHome();
     await at.restartComputer();
     await at.inReach("t-resumed");
-    await at.home().supervisor.steer.steerCrewmate("t-resumed", "Fix the header too.");
+    await at.home().supervisor.steer.steerHelper("t-resumed", "Fix the header too.");
     await expect
       .poll(() => at.home().tasks.get("t-resumed")?.outcome)
       .toBe("The header is fixed too.");
@@ -404,7 +404,7 @@ describe("a task that runs on a computer that runs work", () => {
     ]);
   });
 
-  it("takes this Mac's Claude catalog for a Claude account there that lists no models, as a computer on protocol 2.6.0 through 8.1.0 says (INF-146)", async () => {
+  it("takes this Mac's Claude catalog for a Claude account there that lists no models, as a computer on protocol 2.6.0 through 8.1.0 says", async () => {
     const at = await world(undefined, {
       routing: {
         ...THIS_MAC_ON_CODEX,
@@ -421,7 +421,7 @@ describe("a task that runs on a computer that runs work", () => {
     ).toEqual(CLAUDE_CATALOG.map(() => "acct_claude_there"));
   });
 
-  // INF-5438 finding 10: a model binds the account there whose own list names
+  // A model binds the account there whose own list names
   // it, ahead of a pinned one that lists nothing and only stands in with this
   // Mac's catalog.
   it("binds a model to the account there that lists it before a pinned one that lists none", async () => {
@@ -447,7 +447,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(pool.modelAccounts?.get(`${second.provider}/${second.id}`)).toBe("acct_claude_unlisted");
   });
 
-  it("starts a task on a computer signed in only to OpenRouter, on one of that account's OpenRouter models there (FI3-1355)", async () => {
+  it("starts a task on a computer signed in only to OpenRouter, on one of that account's OpenRouter models there", async () => {
     // OpenRouter is the one subscription this Mac's catalog does not list:
     // the computer's own list is what its tasks route among.
     const alias = "~anthropic/claude-sonnet-latest";
@@ -509,8 +509,8 @@ describe("a task that runs on a computer that runs work", () => {
     expect(at.holds()).toEqual({ tasks: [], workingCopies: [] });
   });
 
-  it("waits for a computer with no sign-ins yet, says so once, and starts by itself once it has one (FI3-1350)", async () => {
-    // The computer lists no account at all; one appears once the captain signs it in there.
+  it("waits for a computer with no sign-ins yet, says so once, and starts by itself once it has one", async () => {
+    // The computer lists no account at all; one appears once the person signs it in there.
     const accounts: AccountView[] = [];
     const at = await world(undefined, {
       routing: THIS_MAC_ON_CODEX,
@@ -538,9 +538,9 @@ describe("a task that runs on a computer that runs work", () => {
     await home.supervisor.watch.sweepGates(now());
     expect(home.tasks.get("t-none")?.status).toBe("open");
     expect(waits()).toHaveLength(1);
-    expect(
-      await home.supervisor.starts.startQueuedNow("t-none", { audience: "captain" }),
-    ).toContain("has no sign-ins yet");
+    expect(await home.supervisor.starts.startQueuedNow("t-none", { audience: "person" })).toContain(
+      "has no sign-ins yet",
+    );
 
     model([{ text: "Done." }]);
     accounts.push(computerAccount("acct_grok_there", "xai"));
@@ -561,7 +561,7 @@ describe("a task that runs on a computer that runs work", () => {
       .toContain(`website's next task started ${home.placed.placeOf(at.deviceId).where}.`);
   });
 
-  it("holds a task for a GitHub project until its computer has its own GitHub sign-in, with the card and one feed line, and starts it once it does (FI3-1350)", async () => {
+  it("holds a task for a GitHub project until its computer has its own GitHub sign-in, with the card and one feed line, and starts it once it does", async () => {
     const forges: ComputerForges = { hosts: [{ host: "github.com", name: "GitHub" }], signIns: [] };
     const at = await world(undefined, {
       routing: THIS_MAC_ON_CODEX,
@@ -589,7 +589,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(home.tasks.get("t-github")).toMatchObject({
       status: "open",
       deviceId: at.deviceId,
-      gate: { kind: "captain", ref },
+      gate: { kind: "person", ref },
     });
     expect(at.bound).toEqual([]);
     expect(at.holds()).toEqual({ tasks: [], workingCopies: [] });
@@ -629,7 +629,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect.poll(() => at.holds().workingCopies).toEqual(["t-github"]);
   });
 
-  // INF-4280's audit item 7: a computer that signs in to GitLab and GitHub
+  // An earlier task's audit item 7: a computer that signs in to GitLab and GitHub
   // Enterprise from here holds a project there for its own sign-in too.
   it("holds a task for a GitLab project until its computer has its own GitLab sign-in, and starts it once it does", async () => {
     const forges: ComputerForges = {
@@ -662,7 +662,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(home.tasks.get("t-gitlab")).toMatchObject({
       status: "open",
       deviceId: at.deviceId,
-      gate: { kind: "captain", ref: deviceForgeGateRef("gitlab.com", at.deviceId) },
+      gate: { kind: "person", ref: deviceForgeGateRef("gitlab.com", at.deviceId) },
     });
     expect(at.bound).toEqual([]);
     expect(feed(home)).toContain(
@@ -696,7 +696,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect.poll(() => home.cards().some((card) => card.id === cardId)).toBe(false);
   });
 
-  it("holds a task whose clone GitHub refused on its computer, typed, for that computer's own sign-in (FI3-1350)", async () => {
+  it("holds a task whose clone GitHub refused on its computer, typed, for that computer's own sign-in", async () => {
     let refuse = true;
     const at = await world(undefined, {
       routing: THIS_MAC_ON_CODEX,
@@ -721,7 +721,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(home.tasks.get("t-refused")).toMatchObject({
       status: "open",
       deviceId: at.deviceId,
-      gate: { kind: "captain", ref: deviceForgeGateRef("github.com", at.deviceId) },
+      gate: { kind: "person", ref: deviceForgeGateRef("github.com", at.deviceId) },
     });
     // Nothing was cloned there; the task's own folder there is a failed start's, cleaned later.
     expect(at.holds().workingCopies).toEqual([]);
@@ -772,7 +772,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(home.tasks.get("t-gitlab-refused")).toMatchObject({
       status: "open",
       deviceId: at.deviceId,
-      gate: { kind: "captain", ref: deviceForgeGateRef("gitlab.com", at.deviceId) },
+      gate: { kind: "person", ref: deviceForgeGateRef("gitlab.com", at.deviceId) },
     });
     expect(feed(home)).toContain(
       deviceForgeWaitLine(`${repo.name}'s next task`, place.who, "GitLab"),

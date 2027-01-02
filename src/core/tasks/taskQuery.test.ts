@@ -16,7 +16,7 @@ import { TaskService } from "./taskService";
 import { taskTimeFrom } from "./taskTimeRead";
 
 /**
- * The `tasks` query's by-key fetch (crew-posture rationalization Task B):
+ * The `tasks` query's by-key fetch (studio-posture rationalization Task B):
  * an answer task's deliverable is its CARD, so a builder that names it as
  * basis - or any agent that wants to read it again - fetches that one row
  * and gets the report and the card with it. A list stays the compact index
@@ -39,7 +39,7 @@ function setup() {
 }
 
 describe("the tasks query's text", () => {
-  it("finds a title or goal with a curly apostrophe or quote from the plain one typed (FI3-930)", () => {
+  it("finds a title or goal with a curly apostrophe or quote from the plain one typed", () => {
     const { tasks, query } = setup();
     tasks.create({
       id: "note",
@@ -63,7 +63,7 @@ describe("the tasks query's text", () => {
 });
 
 describe("the tasks query's backlog read", () => {
-  // INF-1712: the context lists only started work, so a follow-up waiting
+  // The context lists only started work, so a follow-up waiting
   // on request is placed by where it was found through this read.
   it("names an unstarted follow-up's origin and that it starts on request", () => {
     const { tasks, query } = setup();
@@ -91,34 +91,34 @@ describe("the tasks query's backlog read", () => {
 });
 
 describe("the tasks query's named choices", () => {
-  it("reads back the reasoning effort the captain named for a task, and nothing once it is cleared (FI3-1812)", () => {
+  it("reads back the reasoning effort the person named for a task, and nothing once it is cleared", () => {
     const { tasks, query } = setup();
     tasks.create({ id: "effort", title: "Trim the log", prompt: "p", repoId: null });
-    tasks.updateFields("effort", { reasoning: "xhigh" }, "firstmate");
+    tasks.updateFields("effort", { reasoning: "xhigh" }, "gm");
     expect(query({ key: "effort" }).rows[0]).toMatchObject({ reasoning: "xhigh" });
-    tasks.updateFields("effort", { reasoning: null }, "firstmate");
+    tasks.updateFields("effort", { reasoning: null }, "gm");
     expect(query({ key: "effort" }).rows[0]).not.toHaveProperty("reasoning");
   });
 
-  // INF-16713's approved plan, part persistent-level, item 7: the record names Persistent.
+  // An approved plan, part persistent-level, item 7: the record names Persistent.
   it("reads back Persistent, which the shape keeps as Max with its mark", () => {
     const { tasks, query } = setup();
     tasks.create({ id: "effort", title: "Trim the log", prompt: "p", repoId: null });
-    tasks.updateFields("effort", { reasoning: "persistent" }, "firstmate");
+    tasks.updateFields("effort", { reasoning: "persistent" }, "gm");
     expect(query({ key: "effort" }).rows[0]).toMatchObject({ reasoning: "persistent" });
   });
 
-  // Review INF-10247, F4: the first mate reads the branch a task goes into before an update_task.
+  // Review an earlier task, F4: the GM reads the branch a task goes into before an update_task.
   it("reads back the branch a task's work goes into, and nothing once it is cleared", () => {
     const { tasks, query } = setup();
     tasks.create({ id: "hotfix", title: "Patch the export", prompt: "p", repoId: null });
-    tasks.updateFields("hotfix", { into: "release-2" }, "firstmate");
+    tasks.updateFields("hotfix", { into: "release-2" }, "gm");
     expect(query({ key: "hotfix" }).rows[0]).toMatchObject({ into: "release-2" });
-    tasks.updateFields("hotfix", { into: "" }, "firstmate");
+    tasks.updateFields("hotfix", { into: "" }, "gm");
     expect(query({ key: "hotfix" }).rows[0]).not.toHaveProperty("into");
   });
 
-  // INF-10622 part combine-parts: the parts a program part combines, in the order listed.
+  // An earlier task part combine-parts: the parts a program part combines, in the order listed.
   it("reads back the parts a program part combines, in the order its script listed them", () => {
     const { tasks, query } = setup();
     tasks.create({ id: "gauge", title: "Cap the gauge", prompt: "p", repoId: null });
@@ -157,7 +157,7 @@ describe("the tasks query by key (Task B)", () => {
     });
   });
 
-  it("lists the captain's pictures that came with the task, by name and the app's copy", () => {
+  it("lists the person's pictures that came with the task, by name and the app's copy", () => {
     const { tasks, query } = setup();
     const record = tasks.create({ id: "pic", title: "Fix the dialog", prompt: "p", repoId: null });
     const [kept] = keepImages(randomUUID(), [{ ...pngImage, name: "dialog.png" }]);
@@ -194,8 +194,8 @@ describe("the tasks query by key (Task B)", () => {
     expect(query({}).rows[0]?.reports).toBeUndefined();
   });
 
-  // INF-15093 piece 2: labels showed cut titles for tasks with no short
-  // title, and no read let the first mate find which tasks those were.
+  // Labels showed cut titles for tasks with no short
+  // title, and no read let the GM find which tasks those were.
   it("names a task's short title, or null when it has none, and a list leaves it off", () => {
     const { tasks, query } = setup();
     const named = tasks.create({
@@ -236,7 +236,7 @@ describe("the tasks query by key (Task B)", () => {
       shortTitle: "Merge PR 50",
       status: "queued",
     });
-    tasks.graph.link(found.id, "reader", "discovered-from", "crewmate");
+    tasks.graph.link(found.id, "reader", "discovered-from", "helper");
 
     const shortTitle = query({ key: found.key }).rows[0]?.short_title ?? "";
     expect(
@@ -276,7 +276,7 @@ describe("the tasks query by key (Task B)", () => {
     cards.upsert({
       id: "card-welcome",
       taskId: plan.id,
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "Immediate welcome",
       meta: "",
@@ -309,7 +309,7 @@ describe("the tasks query by key (Task B)", () => {
     const card = {
       id: "card-plan",
       taskId: plan.id,
-      author: "crewmate" as const,
+      author: "helper" as const,
       priority: 1,
       title: "Task cards",
       meta: "",
@@ -330,13 +330,13 @@ describe("the tasks query by key (Task B)", () => {
   });
 });
 
-// INF-439: the by-key view must not repeat the offer body with the submitted answers.
-// Retained INF-91/INF-64 contents exercise matching, later and absent newest-card readings.
+// The by-key view must not repeat the offer body with the submitted answers.
+// Retained earlier tasks contents exercise matching, later and absent newest-card readings.
 it.each(["matching", "later", "absent"] as const)(
   "shows closing bodies only where distinct, without changing the stored resolution (%s)",
   (state) => {
-    const saved = JSON.parse(readFileSync("tests/fixtures/accepted-plan/inf91.json", "utf8"))[0];
-    const later = JSON.parse(readFileSync("tests/fixtures/accepted-plan/inf64.json", "utf8")).body;
+    const saved = JSON.parse(readFileSync("tests/fixtures/accepted-plan/hgm91.json", "utf8"))[0];
+    const later = JSON.parse(readFileSync("tests/fixtures/accepted-plan/hgm64.json", "utf8")).body;
     const db = openInMemoryDatabase();
     try {
       const tasks = new TaskService({ db });
@@ -370,10 +370,10 @@ it.each(["matching", "later", "absent"] as const)(
   },
 );
 
-describe("the tasks query's work built on a task (INF-976)", () => {
-  // INF-976's incident: INF-926 built INF-797's answer and merged PR #364,
-  // and INF-971 was filed again on the same basis because no read of
-  // INF-797 named the closed work standing on it.
+describe("the tasks query's work built on a task", () => {
+  // An earlier task's incident: An earlier task built an answer and merged PR #364,
+  // and an earlier task was filed again on the same basis because no read of
+  // an earlier task named the closed work standing on it.
   it("names every task built on an answer by key or id, merged and dropped work included, and leaves reviews and lists out", () => {
     const { tasks, query } = setup();
     tasks.create({
@@ -398,7 +398,7 @@ describe("the tasks query's work built on a task (INF-976)", () => {
       { prNumber: 364, changeLabel: "#364", prUrl: "https://github.com/o/r/pull/364" },
       { kind: "pr_opened", text: "PR #364" },
     );
-    tasks.close("builder", { status: "done", reason: "merged", actor: "captain", text: "merged" });
+    tasks.close("builder", { status: "done", reason: "merged", actor: "person", text: "merged" });
     // A second filing names the basis by id, lower-cased key aside: the same task.
     tasks.create({
       id: "again",
@@ -407,7 +407,7 @@ describe("the tasks query's work built on a task (INF-976)", () => {
       repoId: null,
       shape: { kind: "implement", basis: "answer" },
     });
-    tasks.close("again", { status: "dropped", reason: "cancelled", actor: "firstmate" });
+    tasks.close("again", { status: "dropped", reason: "cancelled", actor: "gm" });
     tasks.create({
       id: "review",
       title: "Review: Build the plan",
@@ -443,7 +443,7 @@ describe("the tasks query's work built on a task (INF-976)", () => {
 });
 
 describe("the tasks query's page", () => {
-  // INF-3412 (measured by INF-3411): an agent's tasks listing builds its
+  // An earlier task (measured by an earlier task): an agent's tasks listing builds its
   // rows on the window's thread, and each row read its parent, blockers and
   // follow-ups whole, saved delivery facts and all - a closed blocker too,
   // though it can never hold the row - so rows sharing them read the same
@@ -482,7 +482,7 @@ describe("the tasks query's page", () => {
   });
 });
 
-// INF-14038, the captain's pick: a crew read's main-thread time lands in the
+// The person's pick: a studio read's main-thread time lands in the
 // freeze recorder's pass record, and a list read builds its rows on the main
 // thread only after the record's thread answers its page.
 describe("the tasks query's steps", () => {
@@ -512,9 +512,9 @@ describe("the tasks query's steps", () => {
     expect(answered[1]).toEqual(found);
   });
 
-  // INF-17246: a by-key read parsed the crewmate's sessions and decoded the
+  // A by-key read parsed the helper's sessions and decoded the
   // task's whole history several times inside one step, up to 797 ms of the
-  // main thread at once in the captain's own record.
+  // main thread at once in the person's own record.
   it("builds a key read's row inside the step once its task is read ahead, over one read of its history", async () => {
     const at = Date.parse("2026-11-02T17:00:00.000Z");
     const db = openInMemoryDatabase();
@@ -562,7 +562,7 @@ describe("the tasks query's steps", () => {
   });
 });
 
-// INF-16593's approved plan, part task-markers: a list by marker gives "each row
+// An approved plan, part task-markers: a list by marker gives "each row
 // with its matching markers", and a carried marker names the key it came from.
 // A review window builds its rows apart from other lists, its first page and its later ones.
 describe("a review window listed by marker", () => {
@@ -574,10 +574,10 @@ describe("a review window listed by marker", () => {
       ["label", "Fix the meter's label"],
     ] as const)
       seedTask(tasks, { id, title, status: "running" });
-    tasks.replaceMarkers("presses", ["item:2065"], "crewmate");
-    tasks.replaceMarkers("label", ["item:2065", "sweep:2026-12"], "crewmate");
-    tasks.graph.link("presses", "wider", "replaced-by", "firstmate");
-    tasks.close("presses", { status: "done", reason: "superseded", actor: "firstmate" });
+    tasks.replaceMarkers("presses", ["item:2065"], "helper");
+    tasks.replaceMarkers("label", ["item:2065", "sweep:2026-12"], "helper");
+    tasks.graph.link("presses", "wider", "replaced-by", "gm");
+    tasks.close("presses", { status: "done", reason: "superseded", actor: "gm" });
     const from = tasks.get("presses")?.key;
     expect(from).toBeTruthy();
     const window = { since: 0, marker: "item:2065", status: "live" as const };
@@ -594,9 +594,9 @@ describe("a review window listed by marker", () => {
   });
 });
 
-// INF-1607: a reader that collects done tasks page by page sees each one once,
+// A reader that collects done tasks page by page sees each one once,
 // past the first page (moved here when the release check that relied on it retired).
-describe("task query pages (INF-1607)", () => {
+describe("task query pages", () => {
   it("lets a release verifier collect every merged task beyond one query page before recording", () => {
     const db = freshDatabase();
     const tasks = new TaskService({ db });
@@ -605,7 +605,7 @@ describe("task query pages (INF-1607)", () => {
       for (let index = 0; index < 105; index += 1) {
         const id = `fix-${index}`;
         seedTask(tasks, { id, title: id, repoId: "project", status: "idle" });
-        tasks.close(id, { status: "done", reason: "merged", actor: "captain" });
+        tasks.close(id, { status: "done", reason: "merged", actor: "person" });
       }
       const first = queryTasks(tasks, { status: "done", limit: 100 });
       const next = queryTasks(tasks, { status: "done", limit: 100, skip: first.rows.length });
@@ -620,9 +620,9 @@ describe("task query pages (INF-1607)", () => {
 });
 
 // Outside request #690, its approved plan's part backlog-filing-reason: the
-// first mate's tasks reader reads a crew filing's wait as the Tasks hover does.
-describe("a crew filing's wait in the tasks reader (#690)", () => {
-  it("reads unread until the first mate's verdict, then waits for the captain's Start", () => {
+// GM's tasks reader reads a studio filing's wait as the Tasks hover does.
+describe("a studio filing's wait in the tasks reader (#690)", () => {
+  it("reads unread until the GM's verdict, then waits for the person's Start", () => {
     const { tasks, query } = setup();
     tasks.create({ id: "origin", title: "Tidy the search page", prompt: "p", repoId: null });
     tasks.create({
@@ -632,16 +632,16 @@ describe("a crew filing's wait in the tasks reader (#690)", () => {
       repoId: null,
       startPolicy: "on-request",
     });
-    tasks.graph.link("filed", "origin", "discovered-from", "crewmate");
+    tasks.graph.link("filed", "origin", "discovered-from", "helper");
     const waiting = () => query({ text: "Keep the search" }).rows[0]?.waiting?.split(" · ")[0];
     expect(waiting()).toBe("Your GM has not looked at it yet");
-    tasks.updateFields("filed", { verdict: "Leave planned: it waits for your call." }, "firstmate");
+    tasks.updateFields("filed", { verdict: "Leave planned: it waits for your call." }, "gm");
     expect(waiting()).toBe("Waits for your Start");
   });
 });
 
-// INF-17075: a step whose card still waits on other work read to the first
-// mate as waiting on the captain, so it could tell them so.
+// A step whose card still waits on other work read to the
+// GM as waiting on the person, so it could tell them so.
 describe("a step's wait in the tasks reader", () => {
   it("names what brings a held step's card up, and waiting on you once its card is up", () => {
     const { tasks, query } = setup();
@@ -667,19 +667,19 @@ describe("a step's wait in the tasks reader", () => {
       },
       true,
     );
-    const step = tasks.listOpen().find((row) => row.delivery?.captainAction);
+    const step = tasks.listOpen().find((row) => row.delivery?.personAction);
     if (!step) throw new Error("The step filed no row");
     const waiting = () => query({ text: "Set System resource scheduler" }).rows[0]?.waiting;
     expect(waiting()).toBe(`Its card comes up once this work is done: ${tasks.get("build")?.key}`);
     seedDelivery(tasks, "build", { mergedSha: "a".repeat(40) });
     tasks.close("build", { status: "done", reason: "merged", actor: "host" });
-    expect(tasks.delivery.presentCaptainAction(step.id)?.state).toBe("ready");
+    expect(tasks.delivery.presentPersonAction(step.id)?.state).toBe("ready");
     expect(waiting()).toBe("waiting on you");
   });
 });
 
 describe("the tasks query's time field", () => {
-  // The plan for outside request #457, part time-on-record: the crew's tasks
+  // The plan for outside request #457, part time-on-record: the studio's tasks
   // key read carries where a task's time went as a time field, read as the
   // record's Timeline tab reads it.
   it("carries a by-key read's time and leaves it off a list", () => {

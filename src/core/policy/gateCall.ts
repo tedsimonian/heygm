@@ -1,16 +1,16 @@
 import type { GateAction, GateVerdict } from "@shared/actionGate";
 import { gateVerdictSchema } from "@shared/actionGate";
-import type { CrewApproval } from "@shared/approvalMode";
+import type { StudioApproval } from "@shared/approvalMode";
 import { actionKey, runsUnder, verdictOf } from "./actionOrder";
 
 /**
  * Asks the home's action gate about one call: this Mac's own, or the home's
- * over `inf:work:action-gate`, with the approval the call is held under here.
+ * over `gm:work:action-gate`, with the approval the call is held under here.
  */
 export type ActionGateAsk = (
   action: GateAction,
   signal?: AbortSignal,
-  approval?: CrewApproval,
+  approval?: StudioApproval,
 ) => Promise<GateVerdict>;
 
 /**
@@ -20,12 +20,12 @@ export type ActionGateAsk = (
  * those steps read no fact the home holds alone. A call a hook stopped or
  * held (`action.hook`, run on this computer before this) never takes those
  * shortcuts: it asks the home, which records the stop and holds the
- * captain's yeses. Every other call asks the home, and a call nobody
+ * person's yeses. Every other call asks the home, and a call nobody
  * answers - no home gate, a failed or cut-off ask, an answer that does not
  * parse - does not run.
  */
 export async function gateCall(
-  approval: CrewApproval | undefined,
+  approval: StudioApproval | undefined,
   ask: ActionGateAsk | undefined,
   action: GateAction,
   signal?: AbortSignal,
@@ -55,7 +55,7 @@ export async function gateCall(
     if (!parsed.success || parsed.data.key !== key) return unanswered();
     // This computer holds its hook's answer whatever the home said, so a home
     // that does not read hooks never lets such a call run: a stop runs never,
-    // and an ask runs only on the captain's yes the home spent for it.
+    // and an ask runs only on the person's yes the home spent for it.
     if (hook?.answer === "deny" && parsed.data.run) return unanswered();
     if (hook?.answer === "ask" && parsed.data.run && parsed.data.step !== "consent")
       return unanswered();

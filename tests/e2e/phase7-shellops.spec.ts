@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { purgedTasksText } from "../../src/renderer/src/settings/generalWords";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -11,6 +10,7 @@ import { reportLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import { seedRetiredTranscripts } from "./savedDataFixtures";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 
 /**
  * Phase 7 (docs/architecture.md §17): the retention purge control (D-13).
@@ -38,7 +38,7 @@ test("the purge control removes every task and its data", async () => {
   await expect(reportLine(page, await taskKey(page, "write a purge probe note"))).toBeVisible({
     timeout: 30_000,
   });
-  await waitForFirstmateIdle(page, 20_000);
+  await waitForGmIdle(page, 20_000);
   await expect.poll(() => readdirSync(join(userDataDir, "worktrees")).length).toBeGreaterThan(0);
 
   // The mock seat writes Pi files. Plant the Claude copies and a retired
@@ -68,12 +68,12 @@ test("the purge control removes every task and its data", async () => {
     }),
   ).toBeVisible({ timeout: 15_000 });
   await expect.poll(() => readdirSync(join(userDataDir, "worktrees")).length).toBe(0);
-  await expect.poll(() => readdirSync(join(userDataDir, "crewmates")).length).toBe(0);
-  // Q4: the purge clears the Firstmate rolling session too, including the
+  await expect.poll(() => readdirSync(join(userDataDir, "helpers")).length).toBe(0);
+  // Q4: the purge clears the GM rolling session too, including the
   // Claude seat's copies and a retired supervision transcripts dir.
-  const firstmateSessions = join(userDataDir, "firstmate", "sessions");
+  const gmSessions = join(userDataDir, "gm", "sessions");
   const dirCount = (dir: string) => (existsSync(dir) ? readdirSync(dir).length : 0);
-  await expect.poll(() => dirCount(firstmateSessions)).toBe(0);
+  await expect.poll(() => dirCount(gmSessions)).toBe(0);
   await expect.poll(() => dirCount(claudeDir)).toBe(0);
   await expect.poll(() => dirCount(supervisionDir)).toBe(0);
   expect(existsSync(join(supervisionHome, "keep.txt"))).toBe(true);
@@ -82,7 +82,7 @@ test("the purge control removes every task and its data", async () => {
       {
         before,
         after: {
-          sessions: listing(firstmateSessions),
+          sessions: listing(gmSessions),
           claude: listing(claudeDir),
           supervision: listing(supervisionDir),
           supervisionHome: listing(supervisionHome),

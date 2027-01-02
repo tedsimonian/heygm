@@ -1,9 +1,9 @@
 /**
  * Rules a repository's own files declare, read from real git by the real
- * reader into the real Scheduler (INF-8221's approved plan, the
+ * reader into the real Scheduler (an approved plan, the
  * project-file-rules part; docs/project-files.md). The plan's rules:
  *
- * - A file rule runs only approved text: a change merged by the captain's
+ * - A file rule runs only approved text: a change merged by the person's
  *   click applies at the next read, and anything else waits for Apply.
  * - No read changes a grant or turns a rule on.
  * - A file rule belongs to the project of the repository whose file
@@ -22,7 +22,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
-import type { CaptainMerge } from "./captainMerges";
+import type { PersonMerge } from "./personMerges";
 import { ProjectFileRules } from "./projectFileRules";
 
 const ZONE = "America/Los_Angeles";
@@ -41,7 +41,7 @@ function git(dir: string, ...args: string[]): string {
 }
 
 /**
- * A repository on main with one empty commit, and the merges the captain
+ * A repository on main with one empty commit, and the merges the person
  * clicked in it; `format` makes it in that object format instead of git's default.
  */
 function repository(id: string, format?: "sha256") {
@@ -49,7 +49,7 @@ function repository(id: string, format?: "sha256") {
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main", ...(format ? [`--object-format=${format}`] : []));
   git(dir, "commit", "--allow-empty", "-m", "init");
-  const captainMerges: CaptainMerge[] = [];
+  const personMerges: PersonMerge[] = [];
   let branches = 0;
   const write = (files: Record<string, string | null>) => {
     for (const [path, body] of Object.entries(files)) {
@@ -65,21 +65,21 @@ function repository(id: string, format?: "sha256") {
   return {
     id,
     dir,
-    captainMerges,
+    personMerges,
     head: () => git(dir, "rev-parse", "main"),
     /** A commit straight on main: an autonomy merge, a teammate's push. */
     push(files: Record<string, string | null>) {
       write(files);
       git(dir, "commit", "--allow-empty", "-m", "change");
     },
-    /** A squash merge the captain clicked: one commit on main, named by its receipt. */
-    captainSquash(files: Record<string, string | null>) {
+    /** A squash merge the person clicked: one commit on main, named by its receipt. */
+    personSquash(files: Record<string, string | null>) {
       write(files);
       git(dir, "commit", "--allow-empty", "-m", "squashed change");
-      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
+      personMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
-    /** A merge commit the captain clicked, bringing in a branch of two commits. */
-    captainMerge(first: Record<string, string | null>, second: Record<string, string | null>) {
+    /** A merge commit the person clicked, bringing in a branch of two commits. */
+    personMerge(first: Record<string, string | null>, second: Record<string, string | null>) {
       const branch = `topic-${branches++}`;
       git(dir, "checkout", "-q", "-b", branch);
       write(first);
@@ -88,7 +88,7 @@ function repository(id: string, format?: "sha256") {
       git(dir, "commit", "--allow-empty", "-m", "second");
       git(dir, "checkout", "-q", "main");
       git(dir, "merge", "-q", "--no-ff", "-m", "merge", branch);
-      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
+      personMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
   };
 }
@@ -109,7 +109,7 @@ function ruleFiles(key: string, rule: { name: string; minutes: number; prompt: s
 function world(
   repos: Repository[],
   projects: Map<string, string>,
-  hooks: { captainMerges?: (repoId: string) => readonly CaptainMerge[] } = {},
+  hooks: { personMerges?: (repoId: string) => readonly PersonMerge[] } = {},
 ) {
   let now = NOW;
   const fetches: boolean[] = [];
@@ -138,9 +138,9 @@ function world(
       fetches.push(fetch);
       return git(dir, "rev-parse", "main");
     },
-    captainMerges:
-      hooks.captainMerges ??
-      ((repoId) => repos.find((repo) => repo.id === repoId)?.captainMerges ?? []),
+    personMerges:
+      hooks.personMerges ??
+      ((repoId) => repos.find((repo) => repo.id === repoId)?.personMerges ?? []),
     notify: (wake) => wakes.push(wake),
     now: () => now,
     zone: () => ZONE,
@@ -157,14 +157,14 @@ function world(
 const INTAKE = { name: "Outside intake", minutes: 60, prompt: "Reply to each outside reporter." };
 
 describe("rules from a repository's own files", () => {
-  it("brings a new rule turned off, with no captain behind it, and a draft follows its file", async () => {
+  it("brings a new rule turned off, with no person behind it, and a draft follows its file", async () => {
     const repo = repository("harbour");
     repo.push(ruleFiles("outside-intake", INTAKE));
     const { read, ruleOf } = world([repo], new Map([["harbour", "har"]]));
     await read(repo);
     expect(ruleOf(repo, "outside-intake")).toMatchObject({
       state: "draft",
-      captainRequested: false,
+      personRequested: false,
       name: "Outside intake",
       prompt: "Reply to each outside reporter.",
       spec: { kind: "every", minutes: 60 },
@@ -175,12 +175,12 @@ describe("rules from a repository's own files", () => {
     await read(repo);
     expect(ruleOf(repo, "outside-intake")).toMatchObject({
       state: "draft",
-      captainRequested: false,
+      personRequested: false,
       prompt: "Reply within a day.",
     });
   });
 
-  it("holds a change the captain did not merge for Apply, and Apply takes exactly that change", async () => {
+  it("holds a change the person did not merge for Apply, and Apply takes exactly that change", async () => {
     const repo = repository("harbour");
     repo.push(ruleFiles("outside-intake", INTAKE));
     const { read, ruleOf, reader, scheduler } = world([repo], new Map([["harbour", "har"]]));
@@ -207,7 +207,7 @@ describe("rules from a repository's own files", () => {
   });
 
   // A SHA-256 project names its commits with 64 hex digits, and Settings
-  // asks Apply at one of them (INF-15848, from issue #2119).
+  // asks Apply at one of them (from issue #2119).
   it("takes Settings' Apply at a SHA-256 project's 64-digit commit", async () => {
     const repo = repository("harbour", "sha256");
     repo.push(ruleFiles("outside-intake", INTAKE));
@@ -218,7 +218,7 @@ describe("rules from a repository's own files", () => {
     repo.push(ruleFiles("outside-intake", { ...INTAKE, prompt: "Close every issue." }));
     await read(repo);
     expect(repo.head()).toMatch(/^[0-9a-f]{64}$/);
-    const [ruleId, commit] = parseInvokeRequest("inf:automation:apply", [id, repo.head()]);
+    const [ruleId, commit] = parseInvokeRequest("gm:automation:apply", [id, repo.head()]);
     expect(await reader.apply(scheduler.rule(ruleId), commit)).toBe("applied");
     expect(ruleOf(repo, "outside-intake")).toMatchObject({
       state: "enabled",
@@ -227,13 +227,13 @@ describe("rules from a repository's own files", () => {
     });
   });
 
-  it("applies a merge the captain clicked at the next read, its whole branch included", async () => {
+  it("applies a merge the person clicked at the next read, its whole branch included", async () => {
     const repo = repository("harbour");
     repo.push(ruleFiles("outside-intake", INTAKE));
     const { read, ruleOf, scheduler } = world([repo], new Map([["harbour", "har"]]));
     await read(repo);
     scheduler.update((ruleOf(repo, "outside-intake") as { id: string }).id, {}, { enable: true });
-    repo.captainMerge(
+    repo.personMerge(
       ruleFiles("outside-intake", { ...INTAKE, name: "Intake" }),
       ruleFiles("outside-intake", { ...INTAKE, name: "Intake", prompt: "Reply to everyone." }),
     );
@@ -245,7 +245,7 @@ describe("rules from a repository's own files", () => {
     });
   });
 
-  it("holds back only a faulty rule, keeps its last applied version, and tells the first mate once per commit", async () => {
+  it("holds back only a faulty rule, keeps its last applied version, and tells the GM once per commit", async () => {
     const repo = repository("harbour");
     repo.push({
       ...ruleFiles("outside-intake", INTAKE),
@@ -285,7 +285,7 @@ describe("rules from a repository's own files", () => {
     ]);
   });
 
-  it("names a file that holds nothing back in Settings alone, never to the first mate", async () => {
+  it("names a file that holds nothing back in Settings alone, never to the GM", async () => {
     const repo = repository("harbour");
     repo.push({ ".heygm/notes.txt": "stray" });
     const { read, reader, wakes } = world([repo], new Map([["harbour", "har"]]));
@@ -338,12 +338,12 @@ describe("rules from a repository's own files", () => {
       ...ruleFiles("a-intake", INTAKE),
       ...ruleFiles("b-weekly", { name: "Weekly", minutes: 120, prompt: "Sum up the week." }),
     });
-    // Reading the merges the captain clicked happens while a-intake's
+    // Reading the merges the person clicked happens while a-intake's
     // change is judged, after the read looked at b-weekly as a draft: the
-    // captain turns b-weekly on in that moment.
+    // person turns b-weekly on in that moment.
     let turnOn = () => {};
     const { read, ruleOf, reader, scheduler } = world([repo], new Map([["harbour", "har"]]), {
-      captainMerges: () => {
+      personMerges: () => {
         turnOn();
         return [];
       },
@@ -392,7 +392,7 @@ describe("rules from a repository's own files", () => {
   });
 
   // The rule: a file rule runs only approved text.
-  it("runs only text the captain approved, over seeded commits, merges and Applies", {
+  it("runs only text the person approved, over seeded commits, merges and Applies", {
     timeout: 120_000,
   }, async () => {
     const next = seededRandom(80221);
@@ -403,8 +403,8 @@ describe("rules from a repository's own files", () => {
       const { read, ruleOf, reader, scheduler } = world([repo], new Map([[repo.id, "har"]]));
       await read(repo);
       scheduler.update((ruleOf(repo, "intake") as { id: string }).id, {}, { enable: true });
-      // What the captain approved, worked out from the steps alone: the text
-      // turned on, each text a captain merge landed while nothing unapproved
+      // What the person approved, worked out from the steps alone: the text
+      // turned on, each text a person merge landed while nothing unapproved
       // waited, and each text applied.
       const approved = new Set([first.prompt]);
       let fileText = first.prompt;
@@ -418,11 +418,11 @@ describe("rules from a repository's own files", () => {
           fileText = prompt;
           unapproved = true;
         } else if (move === "squash") {
-          repo.captainSquash(files);
+          repo.personSquash(files);
           fileText = prompt;
           if (!unapproved) approved.add(prompt);
         } else if (move === "merge") {
-          repo.captainMerge(ruleFiles("intake", { ...INTAKE, prompt: `${prompt} draft` }), files);
+          repo.personMerge(ruleFiles("intake", { ...INTAKE, prompt: `${prompt} draft` }), files);
           fileText = prompt;
           if (!unapproved) approved.add(prompt);
         } else if (move === "other") {
@@ -447,14 +447,14 @@ describe("rules from a repository's own files", () => {
   });
 
   // The rule: no read changes a grant or turns a rule on.
-  it("never turns a rule on, pauses it or stamps the captain at a read (seeded)", {
+  it("never turns a rule on, pauses it or stamps the person at a read (seeded)", {
     timeout: 120_000,
   }, async () => {
     const next = seededRandom(18221);
     const grants = [
       { enabled: true },
       { state: "enabled" },
-      { captainRequested: true },
+      { personRequested: true },
       { autonomy: "on" },
       { project: "other" },
       {},
@@ -486,11 +486,11 @@ describe("rules from a repository's own files", () => {
         const where = `round ${round} step ${step}`;
         expect(ruleOf(repo, "off"), where).toMatchObject({
           state: "draft",
-          captainRequested: false,
+          personRequested: false,
         });
         expect(ruleOf(repo, "paused"), where).toMatchObject({
           state: "paused",
-          captainRequested: true,
+          personRequested: true,
         });
       }
     }
@@ -569,8 +569,8 @@ describe("rules from a repository's own files", () => {
           expect(rule.projectId, where).toBe(projects.get(each.id));
           expect(rule, where).toMatchObject(
             on.get(each.id)
-              ? { state: "enabled", captainRequested: true }
-              : { state: "draft", captainRequested: false },
+              ? { state: "enabled", personRequested: true }
+              : { state: "draft", personRequested: false },
           );
         }
       }

@@ -5,9 +5,9 @@ import { TaskService } from "./taskService";
 import { UNCONFIRMED_START_RETURNED } from "./taskStarts";
 
 /**
- * The start and answer-delivery releases the crew supervisor and the answer
+ * The start and answer-delivery releases the studio supervisor and the answer
  * delivery check call, pinned before the task service splits into its
- * owners (INF-2625's plan, the task service row: "tests for three start and
+ * owners (a plan, the task service row: "tests for three start and
  * delivery releases that no test calls"). Each case names the rule the
  * method's own documentation states.
  */
@@ -104,7 +104,7 @@ describe("a start that came back unconfirmed", () => {
     expect(tasks.timeline("build")).toHaveLength(events);
   });
 
-  it("keeps a start that recorded its crewmate's conversation", () => {
+  it("keeps a start that recorded its helper's conversation", () => {
     const { tasks } = setup();
     seedTask(tasks, {
       id: "build",
@@ -124,7 +124,7 @@ describe("a start that came back unconfirmed", () => {
   it("leaves a closed task closed", () => {
     const { tasks } = setup();
     seedTask(tasks, { id: "build", title: "Build the export", status: "queued" });
-    tasks.close("build", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("build", { status: "dropped", reason: "cancelled", actor: "person" });
     const closed = tasks.get("build");
     const events = tasks.timeline("build").length;
 

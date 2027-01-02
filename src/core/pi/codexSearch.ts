@@ -16,12 +16,12 @@ import {
 } from "./hostedToolSession";
 
 /**
- * A Codex crewmate's web search (INF-10079's approved plan, part 2, after the
+ * A Codex helper's web search (an approved plan, part 2, after the
  * pi-web-access package's Codex sign-in search, MIT): each call opens one
- * search-only one-shot Pi session on the crewmate's own Codex account and
+ * search-only one-shot Pi session on the helper's own Codex account and
  * model, and only the query goes into it. The search session's requests gain
  * the Codex backend's hosted `web_search` tool through Pi's `onPayload`, as
- * the speed tier rides it (`crewSpeed.ts`); the crewmate's own requests
+ * the speed tier rides it (`studioSpeed.ts`); the helper's own requests
  * stay as they were. Pi 1.8.0 drops `web_search_call` items from the
  * assistant message (`createSlot`, pi-ai's openai-responses-shared.js), so
  * the sources are read from the provider's own stream events, never from
@@ -33,7 +33,7 @@ export const WEB_SEARCH_TOOL_NAME = "web_search";
 /** The most pages one search answers with. */
 export const WEB_SEARCH_MAX_SOURCES = 10;
 
-/** One call's wall clock: a search that hangs never holds the crewmate's turn past it. */
+/** One call's wall clock: a search that hangs never holds the helper's turn past it. */
 export const WEB_SEARCH_TIMEOUT_MS = 90_000;
 
 /** What the search session is told; the query is its one prompt. */
@@ -239,19 +239,19 @@ export async function runCodexSearch(
   };
 }
 
-/** Why a search ended without its answer, in the crewmate's words, or nothing when it did not. */
+/** Why a search ended without its answer, in the helper's words, or nothing when it did not. */
 function searchFailure(end: HostedRunEnd): string | undefined {
   if ("error" in end) return end.error;
   if (!("stopped" in end)) return undefined;
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   if (end.stopped === "before") return "the search was stopped before it began";
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   if (end.stopped === "during") return "the search was stopped";
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   return `the search took longer than ${WEB_SEARCH_TIMEOUT_MS / 1000} seconds`;
 }
 
-/** The tool's answer to the crewmate: the pages between reader-data marks, or why there are none. */
+/** The tool's answer to the helper: the pages between reader-data marks, or why there are none. */
 export function webSearchAnswer(
   query: string,
   outcome: WebSearchOutcome,
@@ -259,7 +259,7 @@ export function webSearchAnswer(
   /** The Web search list's row that answered, named in the answer (docs/web-search.md). */
   source?: string,
 ) {
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   const asked = `${JSON.stringify(oneLine(query))}${source ? ` with ${source}` : ""}`;
   if (outcome.sources.length > 0) {
     const list = outcome.sources
@@ -272,25 +272,25 @@ export function webSearchAnswer(
       )
       .join("\n");
     return {
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       text: `web_search ${asked}: ${outcome.sources.length} ${outcome.sources.length === 1 ? "page" : "pages"}. Read one from your shell to use it.\n${readerDataAnswer(list, at)}`,
       isError: false,
     };
   }
   if (outcome.failure)
     return {
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       text: `web_search ${asked} failed and found nothing: ${oneLine(outcome.failure)}. Try again later, or use addresses you know.`,
       isError: true,
     };
   if (!outcome.searched)
     return {
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       text: `web_search ${asked} found nothing: Codex answered without searching. Try other words, or use addresses you know.`,
       isError: true,
     };
   return {
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     text: `web_search ${asked} found no pages. Try other words.`,
     isError: false,
   };
@@ -298,20 +298,20 @@ export function webSearchAnswer(
 
 const WEB_SEARCH_PARAMETERS = Type.Object({
   query: Type.String({
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     description:
       "What to search for, in a few words, as you would type it into a search engine. Only these words leave your conversation.",
   }),
 });
 
-/** The crewmate's tool: one search per call, its usage on the crewmate's account (`usage`, read by `piEvents`). */
+/** The helper's tool: one search per call, its usage on the helper's account (`usage`, read by `piEvents`). */
 export function createWebSearchTool(
   search: (query: string, signal?: AbortSignal) => Promise<WebSearchOutcome>,
 ): ToolDefinition {
   return defineTool({
     name: WEB_SEARCH_TOOL_NAME,
     label: "Web search", // i18n-exempt: Pi's own name for the tool, which the app never shows
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     description: `Search the web with your Codex plan's own search, with no browser: one query in, up to ${WEB_SEARCH_MAX_SOURCES} pages out, marked as data from outside: the pages its answer cited, each with its title, address and the answer's words citing it, then other pages it found, by address.`,
     parameters: WEB_SEARCH_PARAMETERS,
     execute: async (_toolCallId, params, signal) => {

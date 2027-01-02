@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { type LimitEntry, limitProblems, namedLimitsIn, readsFile } from "../scripts/limits";
 
 /**
- * The limits ledger (INF-484 move 8, the captain's approved plan: "a ledger
+ * The limits ledger (an earlier task move 8, the person's approved plan: "a ledger
  * of named limits classifies each as fact, consent or physical limit with its
  * way out, and its baseline only shrinks"; docs/agents-reach.md). `pnpm check`
  * runs it over the tree; here, what it refuses. The declarations are the

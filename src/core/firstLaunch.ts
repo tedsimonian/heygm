@@ -4,16 +4,16 @@ import { isCustomApiProvider } from "@shared/customApi";
 import { GITHUB_COM } from "@shared/forge";
 import type { DeviceSetup } from "./devices/deviceSetup";
 import type { CoreEventSink } from "./events";
-import { crewFacts, FirstRunService, hasPriorActivity, presentFirstCrewmateNote } from "./firstRun";
+import { FirstRunService, hasPriorActivity, presentFirstHelperNote, studioFacts } from "./firstRun";
 import { ForgeSignInStore } from "./forge";
 import type { HostCapabilities } from "./host";
 import type { CardDrafts } from "./orchestrator/cardDrafts";
-import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
-import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
-import { firstmateCanServe } from "./orchestrator/firstmateAvailability";
 import type { Flagship } from "./orchestrator/flagship";
+import type { GmAgent } from "./orchestrator/gmAgent";
+import { gmCanServe } from "./orchestrator/gmAvailability";
 import type { LocalOrchestratorService } from "./orchestrator/localOrchestrator";
-import { type AppPaths, crewmateCardPicturesDir } from "./paths";
+import type { StudioSupervisor } from "./orchestrator/studioSupervisor";
+import { type AppPaths, helperCardPicturesDir } from "./paths";
 import type { AccountVault } from "./pi/accountVault";
 import { keepPictureFile } from "./pi/cardImages";
 import type { PiAuthService } from "./pi/piAuth";
@@ -41,11 +41,11 @@ export type FirstLaunch = {
   reconcile: () => void;
   /** The stack changed: a note waiting on the welcome looks again. */
   cardsChanged: () => void;
-  /** The captain's turn was accepted: the first launch has its first exchange. */
-  captainTurnAccepted: () => void;
-  /** A crewmate started: a new person's first start shows the first crewmate's note. */
-  crewmateStarted: (taskId?: string) => void;
-  /** A card reached the stage: the first crewmate's note steps aside for its crewmate's first card. */
+  /** The person's turn was accepted: the first launch has its first exchange. */
+  personTurnAccepted: () => void;
+  /** A helper started: a new person's first start shows the first helper's note. */
+  helperStarted: (taskId?: string) => void;
+  /** A card reached the stage: the first helper's note steps aside for its helper's first card. */
   cardPlaced: (card: Pick<Card, "id" | "taskId" | "awaiting">) => void;
 };
 
@@ -54,70 +54,65 @@ export function startFirstLaunch(options: {
   paths: AppPaths;
   standIns: Pick<StandIns, "releaseNotesDir">;
   settings: SettingsStore;
-  routing: Pick<HomeRouting, "firstmateRoutableModels" | "availableModels">;
-  flagship: Pick<Flagship, "servesFirstmate" | "standsOnCutOff" | "resolveAccountId" | "pause">;
+  routing: Pick<HomeRouting, "gmRoutableModels" | "availableModels">;
+  flagship: Pick<Flagship, "servesGm" | "standsOnCutOff" | "resolveAccountId" | "pause">;
   localOrchestrator: Pick<LocalOrchestratorService, "seat">;
   vault: Pick<
     AccountVault,
     "list" | "customUnchecked" | "availableModelsByAccount" | "mayHoldAccounts"
   >;
   auth: Pick<PiAuthService, "customProviderModels">;
-  firstmate: Pick<FirstmateAgent, "preflightModel" | "readsGate">;
-  tasks: Pick<
-    TaskService,
-    "list" | "capture" | "hasKind" | "hasFinishedTask" | "finishedCrewmates"
-  >;
+  gm: Pick<GmAgent, "preflightModel" | "readsGate">;
+  tasks: Pick<TaskService, "list" | "capture" | "hasKind" | "hasFinishedTask" | "finishedHelpers">;
   cards: Pick<CardStore, "hasHistory">;
   repos: Pick<RepoRegistry, "hasProject">;
   /** A project host's sign-in, another integration or a paired device is saved here, read without any value. */
   hasConnections: () => boolean;
   supervisor: {
     cards: Pick<
-      CrewSupervisor["cards"],
-      "addRecordedFirstmateNote" | "has" | "get" | "takeDown" | "values"
+      StudioSupervisor["cards"],
+      "addRecordedGmNote" | "has" | "get" | "takeDown" | "values"
     >;
   };
   cardDrafts: Pick<CardDrafts, "hasReplyDraft">;
   sharing: Pick<SharingService, "record">;
-  deviceSetup: Pick<DeviceSetup, "readsGate" | "firstmateAnswers">;
+  deviceSetup: Pick<DeviceSetup, "readsGate" | "gmAnswers">;
   now: () => number;
   emit: CoreEventSink;
 }): FirstLaunch {
   const { host, paths, settings, routing, flagship, localOrchestrator, vault, supervisor } =
     options;
   const { now } = options;
-  // The first launch (docs/first-launch.md): the gate is the Firstmate's
+  // The first launch (docs/first-launch.md): the gate is the GM's
   // own pre-flight - no model that can answer it, on the routing ladder over
-  // the providers that serve it (`ModelSlots.firstmateRoutable`): its provider's role and
-  // an account the seat can stand on (`Flagship.servesFirstmate`), exactly
-  // what `resolveModel` (firstmateModelPick.ts) derives from - unless an account the
+  // the providers that serve it (`ModelSlots.gmRoutable`): its provider's role and
+  // an account the seat can stand on (`Flagship.servesGm`), exactly
+  // what `resolveModel` (gmModelPick.ts) derives from - unless an account the
   // seat could stand on is only paused by a typed cut-off, when the pause
   // card speaks instead (`Flagship.standsOnCutOff`). Stage-greeting eligibility
   // is separate: the selected serving model must not be paused, and the host
   // records the stage greeting before publishing a normal ready state.
-  const firstmateServedModels = () =>
+  const gmServedModels = () =>
     [
-      ...routing.firstmateRoutableModels(),
+      ...routing.gmRoutableModels(),
       ...routing
         .availableModels()
         .filter(
           (model) =>
             isCustomApiProvider(model.provider) &&
-            settings.getFirstmateModel()?.provider === model.provider &&
-            settings.getFirstmateModel()?.id === model.id,
+            settings.getGmModel()?.provider === model.provider &&
+            settings.getGmModel()?.id === model.id,
         ),
-    ].filter((model) => model.provider !== "anthropic" && flagship.servesFirstmate(model.provider));
+    ].filter((model) => model.provider !== "anthropic" && flagship.servesGm(model.provider));
   const firstRun = new FirstRunService({
     settings,
     gateOpen: () =>
-      firstmateServedModels().length === 0 &&
-      !flagship.standsOnCutOff() &&
-      !localOrchestrator.seat(),
+      gmServedModels().length === 0 && !flagship.standsOnCutOff() && !localOrchestrator.seat(),
     // A custom-only profile whose saved checks an earlier version made
     // (docs/saved-data-compatibility.md): the gate names the connection the
-    // Firstmate was chosen on and asks for its one fresh check in place.
+    // GM was chosen on and asks for its one fresh check in place.
     freshCheck: () => {
-      const chosen = settings.getFirstmateModel();
+      const chosen = settings.getGmModel();
       if (!chosen || !isCustomApiProvider(chosen.provider)) return undefined;
       const account = vault.list(chosen.provider).find((entry) => entry.enabled);
       if (!account) return undefined;
@@ -127,9 +122,9 @@ export function startFirstLaunch(options: {
         : undefined;
     },
     usable: () =>
-      firstmateCanServe({
+      gmCanServe({
         local: Boolean(localOrchestrator.seat()),
-        model: options.firstmate.preflightModel(),
+        model: options.gm.preflightModel(),
         available: routing.availableModels(),
         custom: options.auth.customProviderModels(),
         accounts: vault.availableModelsByAccount(),
@@ -138,18 +133,18 @@ export function startFirstLaunch(options: {
     hasActivity: () =>
       hasPriorActivity({ tasks: options.tasks, cards: options.cards, repos: options.repos }),
     hasConnections: () => vault.mayHoldAccounts() || options.hasConnections(),
-    ...crewFacts(options.tasks),
-    createFirstCrewmateNote: presentFirstCrewmateNote(supervisor.cards),
+    ...studioFacts(options.tasks),
+    createFirstHelperNote: presentFirstHelperNote(supervisor.cards),
     getCard: (cardId) => supervisor.cards.get(cardId),
     isTypingInCard: (cardId) => options.cardDrafts.hasReplyDraft(cardId),
     takeDownCard: (cardId, resolution) => supervisor.cards.takeDown(cardId, resolution),
     now,
     onStep: (step) => options.sharing.record({ name: `ftue_${step}`, data: {} }),
     // A computer that joined while no subscription answered gets its setup card now, after the stage greeting is recorded.
-    onGateClosed: () => options.deviceSetup.firstmateAnswers(),
+    onGateClosed: () => options.deviceSetup.gmAnswers(),
   });
   options.deviceSetup.readsGate(() => firstRun.gateUpAsRead());
-  options.firstmate.readsGate(() => firstRun.gateUpAsRead());
+  options.gm.readsGate(() => firstRun.gateUpAsRead());
   // Release notes (docs/release-notes.md "The startup note"): a packaged
   // build reads the catalog it carries; a dev or e2e run reads one only from
   // HEYGM_RELEASE_NOTES_DIR, like the update overrides, and otherwise
@@ -169,10 +164,10 @@ export function startFirstLaunch(options: {
           isOpen: (cardId) => supervisor.cards.has(cardId),
           catalog: () => loadCatalog(notesDir, host.app.version),
           createNote: (note, record) => {
-            supervisor.cards.addRecordedFirstmateNote(note, record, { onTop: true });
+            supervisor.cards.addRecordedGmNote(note, record, { onTop: true });
             // What's new can open it now: the window and the Help menu look again.
             options.emit(
-              "inf:release-notes",
+              "gm:release-notes",
               releaseNotesView(settings.getReleaseTracking(), host.app.version),
             );
           },
@@ -181,7 +176,7 @@ export function startFirstLaunch(options: {
           // build's files.
           keepPicture: (file) =>
             keepPictureFile(file, {
-              dir: crewmateCardPicturesDir(paths, RELEASE_NOTES_PICTURE_OWNER),
+              dir: helperCardPicturesDir(paths, RELEASE_NOTES_PICTURE_OWNER),
               taskId: RELEASE_NOTES_PICTURE_OWNER,
             }),
           // Read from the sign-in's file: the note is built before the
@@ -211,7 +206,7 @@ export function startFirstLaunch(options: {
     firstRun,
     begin: () => {
       firstRun.reconcile();
-      firstRun.reconcileFirstCrewmateArrival([...supervisor.cards.values()]);
+      firstRun.reconcileFirstHelperArrival([...supervisor.cards.values()]);
       reconcileReleaseNotes();
     },
     reconcile: () => {
@@ -221,12 +216,12 @@ export function startFirstLaunch(options: {
     cardsChanged: () => {
       if (releaseNotes?.awaitingWelcome) releaseNotes.reconcile();
     },
-    captainTurnAccepted: () => {
-      firstRun.noteCaptainTurn();
+    personTurnAccepted: () => {
+      firstRun.notePersonTurn();
       if (releaseNotes?.awaitingWelcome) releaseNotes.reconcile();
     },
-    crewmateStarted: (taskId) => {
-      firstRun.noteCrewmateStarted(taskId);
+    helperStarted: (taskId) => {
+      firstRun.noteHelperStarted(taskId);
     },
     cardPlaced: (card) => {
       firstRun.noteCardArrived(card);

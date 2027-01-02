@@ -6,10 +6,10 @@ import { APP_GIT_IDENTITY, git, isGitRepo } from "../workspace/git";
 import { WORKSPACE_SKILLS_DIR } from "./workspaceSkills";
 
 /**
- * The captain's panel instructions are ordinary standing directions scoped
- * to the personal workspace (docs/primitives/standing-directions.md; INF-1054,
+ * The person's panel instructions are ordinary standing directions scoped
+ * to the personal workspace (docs/primitives/standing-directions.md; an earlier task,
  * option A). Before that, `personalize instruction` appended each one as a
- * `- ` line to a `captain` skill in the workspace. This module only carries
+ * `- ` line to a `person` skill in the workspace. This module only carries
  * what an older build left there, once, at startup: each listed line
  * becomes one direction word for word, any other words in the file become
  * one more, and the file leaves the workspace in one commit.
@@ -20,23 +20,23 @@ import { WORKSPACE_SKILLS_DIR } from "./workspaceSkills";
  * between the two, or a second start, adds nothing. Knowledge that cannot
  * be read leaves the file untouched for a later start.
  */
-export const OLD_PANEL_INSTRUCTIONS_PATH = join(WORKSPACE_SKILLS_DIR, "captain", "SKILL.md");
+export const OLD_PANEL_INSTRUCTIONS_PATH = join(WORKSPACE_SKILLS_DIR, "person", "SKILL.md");
 
 /** The frontmatter and heading the older build wrote above the lines; never an instruction. */
 const OLD_HEADER = `---
-name: captain
-description: Standing instructions from the captain for every panel built in this workspace. Follow them before any other preference.
+name: person
+description: Standing instructions from the person for every panel built in this workspace. Follow them before any other preference.
 ---
 
-# Captain's standing instructions
+# Person's standing instructions
 
-Each line below is something the captain asked for once and wants every time.
+Each line below is something the person asked for once and wants every time.
 Apply them to every panel you build or revise here; when one conflicts with a
-skill's default, the captain's line wins.
+skill's default, the person's line wins.
 `;
 
 const REASON =
-  "Carried from the captain's panel instructions in the personal workspace's captain skill.";
+  "Carried from the person's panel instructions in the personal workspace's person skill.";
 
 export type PanelInstructionsCarry =
   | { state: "absent" }
@@ -99,7 +99,7 @@ export async function carryPanelInstructions(options: {
   const committed = await removeOldFile(
     options.workspaceDir,
     path,
-    "carry the captain's panel instructions to standing directions",
+    "carry the person's panel instructions to standing directions",
   );
   return { state: "carried", added, kept, committed };
 }

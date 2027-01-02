@@ -1,8 +1,8 @@
-/* Joining Firstmate on another Mac at first launch (design skill
+/* Joining GM on another Mac at first launch (design skill
    components/devices/JoinAnotherMac): a second group a hairline under the
    provider chips, and the stage's sign-in aside for the link. */
 
-.fm-join-group {
+.gm-join-group {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -12,7 +12,7 @@
   border-top: 1px solid var(--line-1);
 }
 
-.fm-join-row {
+.gm-join-row {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20,38 +20,38 @@
   gap: var(--space-3);
 }
 
-.fm-join-aside {
+.gm-join-aside {
   margin-top: 0;
   padding: var(--space-3) var(--space-4);
 }
 
 /* The field and its buttons share one row, as the sign-in prompt's do. */
-.fm-join-field {
+.gm-join-field {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
 }
 
-.fm-join-field > :first-child {
+.gm-join-field > :first-child {
   flex: 1;
   min-width: 220px;
 }
 
-.fm-join-head {
+.gm-join-head {
   margin: 0 0 var(--space-1);
   font-size: var(--text-base);
   font-weight: 500;
   color: var(--fg-1);
 }
 
-.fm-join-sub {
+.gm-join-sub {
   margin: 0 0 var(--space-3);
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
 
-.fm-join-warn {
+.gm-join-warn {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -60,58 +60,58 @@
   color: var(--fg-1);
 }
 
-.fm-join-buttons {
+.gm-join-buttons {
   display: flex;
   gap: var(--space-2);
   margin-top: var(--space-3);
 }
 
-.fm-join-aside code {
+.gm-join-aside code {
   font-family: var(--font-mono);
 }
 
 /* After this Mac left, or was removed from, the Mac it controlled. */
-.fm-join-left {
+.gm-join-left {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--fg-3);
 }
 
-.fm-join-account {
+.gm-join-account {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   margin-top: var(--space-3);
 }
 
-.fm-join-account .fm-join-sub {
+.gm-join-account .gm-join-sub {
   margin: 0;
 }
 
 /* Three chips sit on their own line under the label. */
-.fm-join-row[data-join-chips-alone] {
+.gm-join-row[data-join-chips-alone] {
   flex-direction: column;
   gap: var(--space-2);
 }
 
-/* Set up from your first mate's computer: each address with its own Copy. */
-.fm-join-copy {
+/* Set up from your GM's computer: each address with its own Copy. */
+.gm-join-copy {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   margin-bottom: var(--space-1);
 }
 
-.fm-join-copy .fm-devices-link {
+.gm-join-copy .gm-devices-link {
   flex: 1;
   min-width: 0;
 }
 
-.fm-join-under {
+.gm-join-under {
   margin-bottom: var(--space-2);
 }
 
-.fm-join-state {
+.gm-join-state {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -121,6 +121,6 @@
   color: var(--fg-1);
 }
 
-.fm-join-waiting {
+.gm-join-waiting {
   margin: var(--space-3) 0 0;
 }

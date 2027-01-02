@@ -19,10 +19,10 @@ import java.util.regex.Pattern
 
 /**
  * The `cards-merge` part (scripts/android-test-plan.ts), what the iPhone's `testMergeCard` checks: a press on a task
- * whose card waits shows that card on Home; a crewmate's revised merge card opens with its summary since the version
- * the captain saw, above the story, shows its task key, its thread on its back and its Merge, keeps typed words through Put aside,
+ * whose card waits shows that card on Home; a helper's revised merge card opens with its summary since the version
+ * the person saw, above the story, shows its task key, its thread on its back and its Merge, keeps typed words through Put aside,
  * which minimizes it on the computer, and sends the words with a choice; it shows the steps only the person can take
- * before the crew's, why only the person can, its risk sheet, its revised line and the writer of another task's line;
+ * before the studio's, why only the person can, its risk sheet, its revised line and the writer of another task's line;
  * putting an answer aside never answers it, while the record's Done and the note's own Done, shown at the tap, do; hiding a question's record never ends it and
  * Decline ends it as answered, shown at the tap; an asked line folds and opens, and names the card a reply or a choice
  * came from, opening it live or past; a held card is never a page until it is released, and a reply under it
@@ -30,9 +30,9 @@ import java.util.regex.Pattern
  * computer; the chevrons go round past either end; an ended card's Close takes it off the stack; a closed card gives way
  * to the card after it; and a thread read a dropped connection failed leaves no out-of-reach words once back in reach.
  *
- * Data: the disposable test home's merge card with its revision and thread, two answer notes, a first mate question,
+ * Data: the disposable test home's merge card with its revision and thread, two answer notes, a GM question,
  * the asked card and the cards a reply and a choice came from,
- * a held card with its ready witness, the shared-seen pair, three and four first mate cards, and an ended card.
+ * a held card with its ready witness, the shared-seen pair, three and four GM cards, and an ended card.
  * Completion: the computer records each choice, ending and seen mark the phone made, and the phone is back in reach
  * with changes on.
  */
@@ -57,7 +57,7 @@ class CardsMergeJourney : Journey() {
     }
 
     /**
-     * INF-16705's approved plan, part 1, what the iPhone's `verifyTheirPullRequest` checks: the head of a merge card about
+     * An approved plan, part 1, what the iPhone's `verifyTheirPullRequest` checks: the head of a merge card about
      * a contributor's pull request names its author, GitHub's longest handle at 39 characters, on its first line under
      * the bar, whose minus can still be pressed, and Review carefully asks first since the author's own Careful record covers the version; Cancel
      * brings the choices back and sends nothing.
@@ -94,8 +94,8 @@ class CardsMergeJourney : Journey() {
     }
 
     /**
-     * INF-16705's approved plan, part 1, Review carefully "should display a confirmation", which opens with its buttons
-     * in view wherever the captain stopped reading. Data: the home's `their-long-card`, longer than a phone's room.
+     * An approved plan, part 1, Review carefully "should display a confirmation", which opens with its buttons
+     * in view wherever the person stopped reading. Data: the home's `their-long-card`, longer than a phone's room.
      * Reading it steps the top bar and the bottom row aside (docs/android/reading-nearly-full-screen.md); stopped just
      * short of its end, with the row part way back in and the card's edge risen with it, the question's buttons must
      * stand whole above the row.
@@ -155,9 +155,9 @@ class CardsMergeJourney : Journey() {
         val seenLabel = By.text(Pattern.compile(Pattern.quote(fixture.getString("sinceSeenLabel")), Pattern.CASE_INSENSITIVE or Pattern.UNICODE_CASE))
         val summary = By.text(fixture.getString("sinceSeenSummary"))
         val story = By.text(fixture.getString("why"))
-        reveal(summary, "the crewmate's summary since the version the captain saw", BODY_MS)
+        reveal(summary, "the helper's summary since the version the person saw", BODY_MS)
         reveal(story, "the story's Why")
-        val labelTop = requireVisible(seenLabel, "the label naming the version the captain saw", 1_000).visibleBounds.top
+        val labelTop = requireVisible(seenLabel, "the label naming the version the person saw", 1_000).visibleBounds.top
         val summaryTop = requireVisible(summary, "the summary beside the story's Why", 1_000).visibleBounds.top
         val whyTop = requireVisible(story, "the story's Why beside the summary", 1_000).visibleBounds.top
         assertTrue("The label sits over the summary\n${dump()}", labelTop < summaryTop)
@@ -166,18 +166,18 @@ class CardsMergeJourney : Journey() {
         control(page, "card-action-merge", "Merge")
         picture("merge-card")
 
-        // INF-3149, the person's steps before the crew's; INF-8391, both after the story, near the card's foot.
-        // The reason ends the person's box and the crew's box follows it, so with the reason in view both boxes show, if
+        // The person's steps before the studio's; an earlier task, both after the story, near the card's foot.
+        // The reason ends the person's box and the studio's box follows it, so with the reason in view both boxes show, if
         // only in part on a small screen; each lead is then read on its own.
-        reveal(By.text("Why only you: The crew cannot reach the noticeboard inside the harbour office.").hasAncestor(By.res(page)),
+        reveal(By.text("Why only you: The studio cannot reach the noticeboard inside the harbour office.").hasAncestor(By.res(page)),
             "why only the person can take the step")
         val required = requireVisible(inCard(page, "card-required-actions"), "the steps only the person can take")
-        val crew = requireVisible(inCard(page, "card-after-merge"), "the crew's steps")
-        assertTrue("The person's steps come first\n${dump()}", required.visibleBounds.top < crew.visibleBounds.top)
+        val studio = requireVisible(inCard(page, "card-after-merge"), "the studio's steps")
+        assertTrue("The person's steps come first\n${dump()}", required.visibleBounds.top < studio.visibleBounds.top)
         picture("merge-required-action-reason")
         reveal(By.text(fixture.getString("requiredLead")).hasAncestor(By.res(page)), "the lead of the steps only the person can take")
-        reveal(By.text(fixture.getString("crewLead")).hasAncestor(By.res(page)), "the lead of the crew's steps")
-        // The risk: seven dots at the card's head that open each dimension's words and the crewmate's why.
+        reveal(By.text(fixture.getString("studioLead")).hasAncestor(By.res(page)), "the lead of the studio's steps")
+        // The risk: seven dots at the card's head that open each dimension's words and the helper's why.
         CardNodes.toTop(device)
         control(page, "card-risk", "the card's risk dots").tapWhenStill()
         requireVisible(By.res("risk-blast").hasDescendant(By.textStartsWith(fixture.getString("blast"))), "the blast radius's words in the risk sheet")
@@ -190,10 +190,10 @@ class CardsMergeJourney : Journey() {
         // back to the face, which leaves the back undrawn.
         control(page, "thread-cue", "the thread's latest line on the card's face").tapWhenStill()
         requireVisible(By.res("card-back"), "the card's back")
-        onTheBack(CREW_ANSWER, "the crewmate's answer on the thread")
-        onTheBack(SURVEY_LINE, "the line another task's crewmate wrote on the thread")
-        // INF-2225: a line another task's crewmate wrote names its true writer in the Mac's words.
-        onTheBack(fixture.getString("threadContributor"), "the writer under the survey crewmate's line")
+        onTheBack(STUDIO_ANSWER, "the helper's answer on the thread")
+        onTheBack(SURVEY_LINE, "the line another task's helper wrote on the thread")
+        // A line another task's helper wrote names its true writer in the Mac's words.
+        onTheBack(fixture.getString("threadContributor"), "the writer under the survey helper's line")
         picture("merge-thread")
         tap(By.res("thread-return"))
         assertTrue("Card left the card's back drawn\n${dump()}", waitForGone(By.res("card-back")))
@@ -266,7 +266,7 @@ class CardsMergeJourney : Journey() {
         assertEquals("The answer note's one button\n${dump()}", DONE, label(reveal(inCard(nextPage, "note-done"), "the note's Done")))
         val dones = device.findObjects(By.clickable(true).hasAncestor(By.res(nextPage))).count { label(it) == DONE }
         assertEquals("The note draws one Done\n${dump()}", 1, dones)
-        home("hold-card-action", body = """{"channel":"inf:cards:note-done"}""")
+        home("hold-card-action", body = """{"channel":"gm:cards:note-done"}""")
         control(nextPage, "note-done", "the note's Done").tapWhenStill()
         home("card-action-held")
         assertTrue("Done puts the answer away at the tap\n${dump()}", leftHome(nextPage))
@@ -286,7 +286,7 @@ class CardsMergeJourney : Journey() {
         val cardId = fixture.getString("cardId")
         tab("tasks")
         tap(By.res("task-$taskId"))
-        requireVisible(By.res("dismiss-question"), "the record's Decline, opened from the first mate question's row")
+        requireVisible(By.res("dismiss-question"), "the record's Decline, opened from the GM question's row")
         closeRecord()
         val hidden = questionState(taskId, cardId)
         assertEquals("Hiding the record never ends its question: $hidden", "open", hidden.getString("status"))
@@ -296,7 +296,7 @@ class CardsMergeJourney : Journey() {
 
         tap(By.res("task-$taskId"))
         requireVisible(By.res("dismiss-question").enabled(true), "the record's Decline")
-        home("hold-card-action", body = """{"channel":"inf:task:run"}""")
+        home("hold-card-action", body = """{"channel":"gm:task:run"}""")
         tap(By.res("dismiss-question"))
         home("card-action-held")
         assertTrue("Decline shows at the tap, before the computer answers\n${dump()}", waitForGone(By.res("dismiss-question")))
@@ -311,13 +311,13 @@ class CardsMergeJourney : Journey() {
         val runs = ended.getJSONArray("runs")
         assertEquals("One move ended the question: $ended", 1, runs.length())
         assertEquals("dismiss-question", runs.getJSONObject(0).getString("move"))
-        assertEquals("captain", runs.getJSONObject(0).getJSONObject("actor").getString("kind"))
+        assertEquals("person", runs.getJSONObject(0).getJSONObject("actor").getString("kind"))
         closeRecord()
         tab("home")
     }
 
     /**
-     * INF-1610: a card about the person's message names it under its title, and INF-1963: the bubble opens and folds on
+     * A card about the person's message names it under its title, and an earlier task: the bubble opens and folds on
      * its own press. Issue #618: a card made from a reply or a choice names the card it came from, and a press on that
      * line opens it, as a live card on the row or, once closed, as a past card.
      */
@@ -379,7 +379,7 @@ class CardsMergeJourney : Journey() {
         requireAbsent(By.res("card-pager"), "A held card is not a page")
         requireAbsent(By.res("card-title").text(held), "A held card is not on the stage")
         putAside(pageOf(ready), ready)
-        requireVisible(By.res("crew-scene"), "the crew on the empty stage")
+        requireVisible(By.res("studio-scene"), "the studio on the empty stage")
         requireAbsent(By.res("card-pager"), "Only the held card remains, so the stage and pager are empty")
         requireAbsent(By.res("card-title"), "Only the held card remains, so the stage and pager are empty")
         picture("card-readiness-waiting")
@@ -652,7 +652,7 @@ class CardsMergeJourney : Journey() {
 
     /**
      * Hides the record with its back chevron. A card that reached the stage while Home showed another raises the new-card
-     * notice, which floats over Tasks in the chevron's band until it is read, opened or swiped away (INF-13587); one over
+     * notice, which floats over Tasks in the chevron's band until it is read, opened or swiped away; one over
      * the chevron is swiped away first, since a tap there opens that card on Home.
      */
     private fun closeRecord() {
@@ -712,7 +712,7 @@ class CardsMergeJourney : Journey() {
 
     private companion object {
         /** The merge card's thread lines (tests/helpers/phoneHome.ts, "merge-card"). */
-        const val CREW_ANSWER = "Yes: the chart keeps it clear at every tide."
+        const val STUDIO_ANSWER = "Yes: the chart keeps it clear at every tide."
         const val SURVEY_LINE = "The survey boat checked the evening tide marks; they match the chart."
         /** The join note's body (tests/helpers/phoneHome.ts). */
         const val READING_NOTE_WORDS = "This card belongs to the disposable test home."
@@ -722,7 +722,7 @@ class CardsMergeJourney : Journey() {
         /** English words from strings.xml: `phoneRowMoveOpenRecord` and an answer note's `noteDone` label. */
         const val OPEN_RECORD = "Open record"
         const val DONE = "Done"
-        const val THREAD_HOLD = """{"channel":"inf:cards:thread"}"""
+        const val THREAD_HOLD = """{"channel":"gm:cards:thread"}"""
         /** A card's body loads its WebView page first, as the iPhone's 20-second wait allows. */
         const val BODY_MS = 20_000L
         const val OUT_OF_REACH_WAIT_MS = 40_000L

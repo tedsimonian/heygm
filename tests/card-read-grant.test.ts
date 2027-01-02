@@ -8,11 +8,11 @@ import { openCardGrant } from "../src/shared/cardReads";
 import { frameReads, type ReadGrant } from "../src/shared/reads";
 
 /**
- * Formal verification, bounded check (INF-16652's approved plan, part 1).
+ * Formal verification, bounded check (an approved plan, part 1).
  * The rule: a card's script reads only what its own card declared, and
- * only while the card is open - for a crewmate's card and, since the
- * captain's "your cards should be able to, like, pretty much do everything
- * the crewmate's cards can do", for the first mate's alike (INF-5531's
+ * only while the card is open - for a helper's card and, since the
+ * person's "your cards should be able to, like, pretty much do everything
+ * the helper's cards can do", for the GM's alike (an earlier task's
  * answer: "Only while the card is open").
  *
  * Every case runs the real path a declaration takes: the emit_card tool's
@@ -39,7 +39,7 @@ function subsets<T>(items: readonly T[]): T[][] {
 
 /** The card the home keeps after the author's emit, as the window receives it. */
 async function keptCard(
-  author: "crewmate" | "firstmate",
+  author: "helper" | "gm",
   reads: string[],
   sql: string[],
 ): Promise<EmittedCard> {
@@ -51,7 +51,7 @@ async function keptCard(
         return "card-1";
       },
       undefined,
-      author === "firstmate" ? { role: "firstmate" } : {},
+      author === "gm" ? { role: "gm" } : {},
     ),
   ) as unknown as AnyTool;
   await tool.execute("c", {
@@ -88,7 +88,7 @@ function ask(declaration: { reads: string[]; grant: ReadGrant }, read: string) {
 describe("a card's frame reads only what its open card declared", () => {
   it("holds for every declaration, author, open or ended state and ask", async () => {
     let cases = 0;
-    for (const author of ["crewmate", "firstmate"] as const)
+    for (const author of ["helper", "gm"] as const)
       for (const reads of subsets(READS))
         for (const sql of subsets(VIEWS)) {
           const kept = buildEmittedCard(

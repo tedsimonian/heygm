@@ -8,7 +8,6 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { MOVE_NOT_ASKED } from "../../src/renderer/src/plugins/panelTasks";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { nextFrame } from "./crew";
 import { frameIn, panelBody, panelElement } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -24,21 +23,22 @@ import { promptInput } from "./prompt";
 import { recordCard } from "./rails";
 import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel";
 import { clickInBody, SHOWN_ENTRY, shownCardFrame } from "./stack";
+import { nextFrame } from "./studio";
 import { pressWindowKey } from "./windowKeys";
 
 /**
- * What a panel can do with the captain's tasks on the shared way
- * (docs/ui-plugins.md, "A panel's cards"; FI3-1014 pieces 2 to 6), driven
+ * What a panel can do with the person's tasks on the shared way
+ * (docs/ui-plugins.md, "A panel's cards"), driven
  * through the task-desk fixture under tests/fixtures/panel-cards/: its own
  * code says whether it shows and what it holds while collapsed, it points
- * at tasks and marks the ones open, it queues one on the captain's click,
+ * at tasks and marks the ones open, it queues one on the person's click,
  * its card keeps its place while it pages and aims his next message, and
  * it draws with the app's own task marks and a stylesheet of its own. Once
  * as a panel of his own, once added from elsewhere, walled off, after he
  * agrees to its moves - where a move its code makes while his focus is
- * elsewhere writes nothing. Both draw in frames of their own (INF-2205
+ * elsewhere writes nothing. Both draw in frames of their own (an earlier task
  * piece C), where a move counts only while the panel's frame holds the
- * captain's focus; plugins/panelTasks.test.ts holds the refusal.
+ * person's focus; plugins/panelTasks.test.ts holds the refusal.
  */
 
 const PANEL = "task-desk";
@@ -60,11 +60,11 @@ function seedDesk(userDataDir: string): void {
   const now = Date.now();
   let clock = now - 60 * 60_000;
   seedProject(db, {
-    id: "repo-fm",
-    path: repo(join(userDataDir, "fm")),
-    name: "firstmate",
+    id: "repo-gm",
+    path: repo(join(userDataDir, "gm")),
+    name: "gm",
     setupKind: "clone",
-    origin: "https://github.com/o/fm.git",
+    origin: "https://github.com/o/gm.git",
     runsOn: null,
     delivery: "direct-pr",
     addedAt: now,
@@ -74,7 +74,7 @@ function seedDesk(userDataDir: string): void {
   const tasks = new TaskService({ db, strict: true, now: () => clock });
   const seed = (seedValue: Parameters<typeof seedTask>[1]) => {
     clock += 60_000;
-    seedTask(tasks, { repoId: "repo-fm", ...seedValue });
+    seedTask(tasks, { repoId: "repo-gm", ...seedValue });
   };
   // FM3K-1: in the backlog, held until next month, so a queue starts nothing.
   seed({
@@ -86,7 +86,7 @@ function seedDesk(userDataDir: string): void {
   });
   // FM3K-2: in the backlog.
   seed({ id: "beta", title: "Search task history", status: "queued", startPolicy: "on-request" });
-  // FM3K-3: working, its crewmate idle with its work kept.
+  // FM3K-3: working, its helper idle with its work kept.
   const worktree = join(userDataDir, "worktrees", "setup");
   mkdirSync(worktree, { recursive: true });
   seed({
@@ -111,7 +111,7 @@ const namesThePanel = async (page: Page, id: string) =>
  * native press into the panel's frame. A collapsed panel's page draws
  * nothing, and until it has drawn again Chromium in the hidden window still
  * aims a press by the earlier drawing: the window's own page hears it, on
- * the panel frame's element, and the panel's page never does (INF-2439,
+ * the panel frame's element, and the panel's page never does (an earlier task,
  * main run 41614527601; batch run 43977575565). The window's own frames do
  * not wait for the panel's page, which first draws some 40 to 70 ms after
  * the expand on a quiet Mac and later under load, so the wait follows that
@@ -136,7 +136,7 @@ async function panelDrawnOpen(page: Page, panelId: string): Promise<void> {
   await nextFrame(page);
 }
 
-test.describe("a panel of the captain's own works with his tasks", () => {
+test.describe("a panel of the person's own works with his tasks", () => {
   let launched: LaunchedApp;
 
   test.beforeEach(async () => {
@@ -155,7 +155,7 @@ test.describe("a panel of the captain's own works with his tasks", () => {
     test.setTimeout(120_000);
     const { app, page } = launched;
     const panel = page.locator(`[data-side-panel="${PANEL}"]`);
-    // Its body and its card draw in frames of their own (INF-2205 piece C).
+    // Its body and its card draw in frames of their own.
     const desk = panelBody(page, PANEL).locator("[data-fixture-desk]");
 
     await test.step("its own code puts it on its rail and, collapsed, says what it holds while its page runs on", async () => {
@@ -171,7 +171,7 @@ test.describe("a panel of the captain's own works with his tasks", () => {
       await expect(desk).toBeVisible();
     });
 
-    await test.step("a move from the captain's click runs the record's own path and names the panel", async () => {
+    await test.step("a move from the person's click runs the record's own path and names the panel", async () => {
       const queue = desk.locator('[data-desk-queue="FM3K-1"]');
       await expect(queue).toBeEnabled();
       // A row says why a move is closed to it, from the record's own rule.
@@ -204,7 +204,7 @@ test.describe("a panel of the captain's own works with his tasks", () => {
       await expect(row).toHaveAttribute("data-open", "");
     });
 
-    await test.step("its card keeps its place while the captain pages away, and lets it go on Hide", async () => {
+    await test.step("its card keeps its place while the person pages away, and lets it go on Hide", async () => {
       await panelHeaderButton(page, PANEL, "open").click();
       const card = shownPanelCardBody(page, PANEL, "desk");
       const find = card.locator("[data-desk-find]");
@@ -248,7 +248,7 @@ test.describe("a panel of the captain's own works with his tasks", () => {
   });
 });
 
-test.describe("a panel from elsewhere moves tasks only after the captain agrees", () => {
+test.describe("a panel from elsewhere moves tasks only after the person agrees", () => {
   let launched: LaunchedApp;
   let source: string;
 

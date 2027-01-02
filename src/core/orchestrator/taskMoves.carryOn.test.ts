@@ -1,5 +1,5 @@
 /**
- * The carry-on move (INF-17071's approved plan for #657, part carry-on-move):
+ * The carry-on move (an approved plan for #657, part carry-on-move):
  * started work whose allowance ran out carries on at its own level where it
  * runs - on another account serving its model with room first, else on the
  * model its own shape routes to now - and waits, saying when its allowance
@@ -9,16 +9,16 @@
 import { offeringKey } from "@shared/modelSlots";
 import { resetWhen } from "@shared/modelWhy";
 import { describe, expect, it, vi } from "vitest";
-import {
-  endTurn,
-  type FakeCrewmate,
-  fakeCrewTimersEachTest,
-} from "../../../tests/helpers/crewHarness";
 import { grok, mini, sol, sonnet } from "../../../tests/helpers/levelPool";
 import { newestRouting, startedOnGrok } from "../../../tests/helpers/startedOnGrok";
+import {
+  endTurn,
+  type FakeHelper,
+  fakeStudioTimersEachTest,
+} from "../../../tests/helpers/studioHarness";
 import { formatServedLocalTime } from "../prompts/timeZone";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -35,12 +35,12 @@ describe("a carry-on move", () => {
   // Plan: "otherwise route the task's own shape where it runs, shape unchanged".
   it("moves a task whose provider ran out to another provider's model at its level, keeping its work and shape", async () => {
     const h = await startedOnGrok();
-    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+    await endTurn(h.opened[0] as FakeHelper, h.taskId, "Started on the meter.");
     const before = h.tasks.get(h.taskId);
     h.left.set(offeringKey(grok), 0);
 
     const answer = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "firstmate",
+      by: "gm",
       carryOn: true,
     });
 
@@ -68,13 +68,13 @@ describe("a carry-on move", () => {
     const h = await startedOnGrok({
       serveability: spentGrok(resetsAt),
     });
-    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+    await endTurn(h.opened[0] as FakeHelper, h.taskId, "Started on the meter.");
     for (const model of [grok, sol, sonnet]) h.left.set(offeringKey(model), 0);
     const before = h.tasks.get(h.taskId);
     const rows = newestRouting(h, h.taskId);
 
     const answer = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "firstmate",
+      by: "gm",
       carryOn: true,
     });
 
@@ -87,7 +87,7 @@ describe("a carry-on move", () => {
     expect(h.opens).toHaveLength(1);
   });
 
-  // Review INF-17099 (carry-on-refusal-shown): a waiting carry-on refused at the turn's end
+  // Review an earlier task (carry-on-refusal-shown): a waiting carry-on refused at the turn's end
   // writes its Activity line as a fact, worded in the reader's language.
   it("refused at the turn's end, names the level and the reset in a line worded where it is shown", async () => {
     const resetsAt = Date.now() + 7 * DAY;
@@ -96,7 +96,7 @@ describe("a carry-on move", () => {
     });
     h.left.set(offeringKey(grok), 0);
     const answer = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "firstmate",
+      by: "gm",
       carryOn: true,
     });
     expect(answer.ok).toBe(true);
@@ -107,11 +107,11 @@ describe("a carry-on move", () => {
 
     await vi.waitFor(() =>
       expect(h.events).toContainEqual({
-        type: "firstmate_note",
+        type: "gm_note",
         taskId: h.taskId,
         text: `No model for high work can take ${key} "Build the meter" now, so it stays where it runs and its allowance resets at ${formatServedLocalTime(resetsAt)}.`,
         said: {
-          m: "crewmateCarryOnWaitsReset",
+          m: "helperCarryOnWaitsReset",
           a: {
             level: { m: "uiSlotHigh" },
             task: `${key} "Build the meter"`,
@@ -120,9 +120,9 @@ describe("a carry-on move", () => {
         },
       }),
     );
-    // Review INF-17099 (carry-on-reset-day): a reset days away names its day, not only its time.
-    const note = h.events.find((event) => event.type === "firstmate_note" && event.said);
-    const fill = note?.type === "firstmate_note" ? note.said?.a?.time : undefined;
+    // Review an earlier task (carry-on-reset-day): a reset days away names its day, not only its time.
+    const note = h.events.find((event) => event.type === "gm_note" && event.said);
+    const fill = note?.type === "gm_note" ? note.said?.a?.time : undefined;
     expect(fill).toMatch(/, \d\d:\d\d$/);
     expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(grok));
   });
@@ -136,14 +136,14 @@ describe("a carry-on move", () => {
         return "acct-grok-2";
       },
     });
-    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+    await endTurn(h.opened[0] as FakeHelper, h.taskId, "Started on the meter.");
     h.left.set(offeringKey(grok), 0);
     const rows = newestRouting(h, h.taskId);
     const conversation = h.tasks.get(h.taskId)?.sessionFile;
     expect(conversation).toBeTruthy();
 
     const answer = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "firstmate",
+      by: "gm",
       carryOn: true,
     });
 
@@ -155,10 +155,10 @@ describe("a carry-on move", () => {
     expect(h.opens[1]).toMatchObject({ model: grok, binding: { accountId: "acct-grok-2" } });
     expect(h.specs.at(-1)).toMatchObject({ model: grok, resumeToken: conversation });
     expect(newestRouting(h, h.taskId)).toEqual(rows);
-    // The switch is the asker's, named without a provider (review INF-17099).
+    // The switch is the asker's, named without a provider (review an earlier task).
     const key = h.tasks.get(h.taskId)?.key;
     expect(h.tasks.timeline(h.taskId).map((event) => [event.actor, event.text])).toContainEqual([
-      "firstmate",
+      "gm",
       `${key} "Build the meter" moved to acct-grok-2; it keeps its conversation.`,
     ]);
   });
@@ -166,7 +166,7 @@ describe("a carry-on move", () => {
   // docs/inbox.md: a move asked for this task answers a crash hold; an account switch the host made keeps it.
   it("answers a crash hold when its account way switches, as any move asked for the task does", async () => {
     const h = await startedOnGrok({ runOutTarget: () => "acct-grok-2" });
-    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+    await endTurn(h.opened[0] as FakeHelper, h.taskId, "Started on the meter.");
     const held = h.inbox.enqueue(h.taskId, "Run the release checklist.");
     for (let end = 0; end < 2; end += 1) {
       h.inbox.markDelivered([held]);
@@ -175,7 +175,7 @@ describe("a carry-on move", () => {
     expect(h.inbox.stuck(h.taskId)).toMatchObject({ crashes: 2 });
 
     const answer = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "firstmate",
+      by: "gm",
       carryOn: true,
     });
 
@@ -191,13 +191,13 @@ describe("a carry-on move", () => {
     const rows = newestRouting(h, h.taskId);
 
     const answer = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "firstmate",
+      by: "gm",
       carryOn: true,
     });
 
     expect(answer.ok).toBe(true);
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toMatchObject({
-      by: "firstmate",
+      by: "gm",
       carryOn: true,
     });
     expect(h.tasks.get(h.taskId)?.accountId).toBe("acct-grok");
@@ -209,7 +209,7 @@ describe("a carry-on move", () => {
     expect(newestRouting(h, h.taskId)).toEqual(rows);
   });
 
-  // Review INF-17099: a switch refused at the turn's end routes the task's own shape instead of waiting.
+  // Review an earlier task: a switch refused at the turn's end routes the task's own shape instead of waiting.
   it("routes at its level once the turn ends when the account switch there is refused", async () => {
     const h = await startedOnGrok({
       runOutTarget: () => "acct-grok-2",
@@ -218,7 +218,7 @@ describe("a carry-on move", () => {
     h.left.set(offeringKey(grok), 0);
 
     const answer = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "firstmate",
+      by: "gm",
       carryOn: true,
     });
 
@@ -238,13 +238,13 @@ describe("a carry-on move", () => {
     h.left.set(offeringKey(mini), 95);
 
     const answer = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "firstmate",
+      by: "gm",
       carryOn: true,
     });
 
     expect(answer.ok).toBe(true);
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toMatchObject({
-      by: "firstmate",
+      by: "gm",
       carryOn: true,
     });
     h.left.set(offeringKey(sol), 0);
@@ -261,7 +261,7 @@ describe("a carry-on move", () => {
   it("names the allowance it moved off and its reset, as a saved fact", async () => {
     const resetsAt = Date.now() + 7 * DAY;
     const h = await startedOnGrok({ serveability: spentGrok(resetsAt) });
-    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+    await endTurn(h.opened[0] as FakeHelper, h.taskId, "Started on the meter.");
     h.left.set(offeringKey(grok), 0);
 
     const answer = await h.supervisor.turns.unstick(h.taskId, "move");
@@ -270,15 +270,15 @@ describe("a carry-on move", () => {
     await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(sol)));
     const moved = h.tasks.timeline(h.taskId).find((event) => event.data?.moved !== undefined);
     expect(moved).toMatchObject({
-      actor: "firstmate",
+      actor: "gm",
       text: expect.stringMatching(/: xAI's allowance is used up until .+$/),
       data: {
         said: {
-          m: "crewmateSpentMove",
+          m: "helperSpentMove",
           a: {
-            move: { m: "crewmateModelSwitchedProviderFirstmate" },
+            move: { m: "helperModelSwitchedProviderGm" },
             spent: {
-              m: "crewmateSpentUntil",
+              m: "helperSpentUntil",
               a: { provider: "xAI", time: resetWhen(resetsAt, Date.now()) },
             },
           },
@@ -320,7 +320,7 @@ describe("a carry-on move", () => {
       serveability: spentGrok(Date.now() + 7 * DAY),
       runOutTarget: () => "acct-grok-2",
     });
-    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+    await endTurn(h.opened[0] as FakeHelper, h.taskId, "Started on the meter.");
 
     await h.supervisor.turns.unstick(h.taskId, "move");
 
@@ -338,7 +338,7 @@ describe("a carry-on move", () => {
   // Goal (1): "refusals name what passes".
   it("refuses a restart on a spent allowance, naming the move that passes, and opens nothing", async () => {
     const h = await startedOnGrok({ serveability: spentGrok(Date.now() + 7 * DAY) });
-    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+    await endTurn(h.opened[0] as FakeHelper, h.taskId, "Started on the meter.");
 
     const answer = await h.supervisor.turns.unstick(h.taskId, "restart");
 

@@ -11,7 +11,7 @@ import { turnsAfterRecord, turnsEnded, turnsFromWords, turnsPaced, turnTaken } f
 import { broughtBack, runVoiceMove, shownCardArriving } from "./voiceMove";
 
 /**
- * The window's side of a call with the first mate (docs/live-voice.md): it
+ * The window's side of a call with the GM (docs/live-voice.md): it
  * starts and ends the call, sends the microphone, plays the voice, names
  * the card in front whenever it changes, and runs the voice's moves on its
  * cards. It draws nothing; the call's
@@ -19,7 +19,7 @@ import { broughtBack, runVoiceMove, shownCardArriving } from "./voiceMove";
  */
 
 /**
- * Why a call is over without the captain ending it, as the line under the
+ * Why a call is over without the person ending it, as the line under the
  * message box says it: a call that was on dropped, or one could not start.
  * Two lines are the card overlay's alone, which opens no Settings and no
  * question of macOS: no live voice model is picked (`no-model`), and macOS
@@ -44,14 +44,14 @@ export type CallView = {
   problem: CallProblem | null;
   /** The call's newest turns, oldest first (./callTurns). */
   turns: readonly DrawnTurn[];
-  /** Requests the voice sent to the first mate that have no answer yet. */
+  /** Requests the voice sent to the GM that have no answer yet. */
   working: number;
   muted: boolean;
   /** The dictation key is held while muted: the microphone is open until it comes up. */
   heldOpen: boolean;
   /**
    * The button the voice got ready on a card, lit while it waits for the
-   * captain's yes to its read-back (docs/live-voice.md, "Buttons held for the
+   * person's yes to its read-back (docs/live-voice.md, "Buttons held for the
    * click").
    */
   armed: { cardId: string; actionId: string } | null;
@@ -143,7 +143,7 @@ export function useArmedAction(cardId: string): string | null {
   return armed?.cardId === cardId ? armed.actionId : null;
 }
 
-/** Whether what the captain says now goes to the first mate, once the call is on. */
+/** Whether what the person says now goes to the GM, once the call is on. */
 export const microphoneOpen = (call: Pick<CallView, "muted" | "heldOpen">): boolean =>
   !call.muted || call.heldOpen;
 
@@ -156,16 +156,16 @@ type Attempt = {
   id: string | null;
   /** Stops telling the other pages how this call stands. */
   unshare: () => void;
-  /** Why it ended, once it has; `hung-up` only when the captain ended it here. */
+  /** Why it ended, once it has; `hung-up` only when the person ended it here. */
   over: CallEnd | null;
-  /** The first mate's computer sends turns; one that sends none is read from its words alone. */
+  /** The GM's computer sends turns; one that sends none is read from its words alone. */
   sendsTurns: boolean;
   /**
    * On a computer that sends no turns, whose words come next: a recorded
-   * spoken round's own (`captain`), its answer's (`first-mate`), or a new
+   * spoken round's own (`person`), its answer's (`gm`), or a new
    * exchange's.
    */
-  roundsOwn: "captain" | "first-mate" | null;
+  roundsOwn: "person" | "gm" | null;
   /** Follows the voice's sound while its words are still being heard. */
   pacing: ReturnType<typeof setInterval> | undefined;
   capture: CallCapture | null;
@@ -197,7 +197,7 @@ let lookAgain: (() => void) | null = null;
 let hushed = false;
 
 /**
- * Whether the microphone of the call this page holds carries the captain's words now:
+ * Whether the microphone of the call this page holds carries the person's words now:
  * never before the call's speakers play, nor while hushed, whatever Mute says.
  */
 const microphoneLive = (): boolean => {
@@ -345,9 +345,9 @@ function pace(call: Attempt): void {
 /** The words of a call whose computer sends no turns. */
 function words(call: Attempt, live: Extract<CallLive, { kind: "words" }>): void {
   if (call.sendsTurns) return;
-  if (call.roundsOwn === "captain" && live.who === "captain") return;
-  if (call.roundsOwn && live.who === "first-mate") {
-    call.roundsOwn = "first-mate";
+  if (call.roundsOwn === "person" && live.who === "person") return;
+  if (call.roundsOwn && live.who === "gm") {
+    call.roundsOwn = "gm";
     return;
   }
   call.roundsOwn = null;
@@ -380,7 +380,7 @@ function heard(call: Attempt, live: CallLive): void {
     pace(call);
   } else if (live.kind === "working") {
     useCallStore.setState({ working: live.open });
-    if (live.open === 0 && call.roundsOwn === "captain") call.roundsOwn = "first-mate";
+    if (live.open === 0 && call.roundsOwn === "person") call.roundsOwn = "gm";
   } else if (live.kind === "words") words(call, live);
   else if (live.kind === "move") {
     if (!passOn(live)) move(() => call.over !== null, live);
@@ -496,9 +496,9 @@ const ARRIVAL_WAIT_MS = 1_500;
 
 /**
  * What the line under the message box says of this end; nothing for the
- * captain's own, nor while no model is picked, since Settings opens instead.
- * `listener-gone` reaches a window only when its connection to the first
- * mate's computer dropped, so it reads as the dropped call it is.
+ * person's own, nor while no model is picked, since Settings opens instead.
+ * `listener-gone` reaches a window only when its connection to the
+ * GM's computer dropped, so it reads as the dropped call it is.
  */
 function problemOf(reason: CallEnd, wasLive: boolean): CallProblem | null {
   if (reason === "hung-up" || reason === "no-model") return null;
@@ -550,7 +550,7 @@ function follow(call: Attempt, cardAtStart: string | undefined): void {
       return;
     }
     // The recorded round holds the exchange so far, and the words heard late are its own.
-    call.roundsOwn = lastTurn?.spoken ? "captain" : "first-mate";
+    call.roundsOwn = lastTurn?.spoken ? "person" : "gm";
     useCallStore.setState({ turns: NO_TURNS });
   };
   const unsubscribe = useShellStore.subscribe(look);
@@ -632,8 +632,8 @@ async function openMicrophone(call: Attempt, callId: string): Promise<void> {
   }, false);
   call.capture = capture;
   setCallLevels(() => ({
-    captain: capture.level,
-    firstMate: call.playback.level,
+    person: capture.level,
+    gm: call.playback.level,
     speaking: call.playback.speaking,
   }));
   try {

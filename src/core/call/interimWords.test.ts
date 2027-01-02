@@ -12,7 +12,7 @@ import {
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
- * Part call-interim-words of INF-15922's approved plan: "Grok: set
+ * Part call-interim-words of an approved plan: "Grok: set
  * audio.input.transcription.model to grok-transcribe ... and read
  * conversation.item.input_audio_transcription.updated, a cumulative snapshot
  * that may correct earlier words"; "GPT-Realtime: read
@@ -226,7 +226,7 @@ describe("GPT-Realtime", () => {
   });
 
   it("ends a turn the provider took and wrote nothing for", async () => {
-    // INF-17918's review: left waiting, its bubble stood empty for the rest of the call.
+    // A review: left waiting, its bubble stood empty for the rest of the call.
     await open(OPENAI_REALTIME);
     standIn.replays([
       { type: "input_audio_buffer.committed", item_id: "item-1" },
@@ -241,7 +241,7 @@ describe("GPT-Realtime", () => {
   });
 
   it("settles a turn whose transcription failed on the words written out before it", async () => {
-    // INF-16755's review: a failed transcription sends no completed words.
+    // A review: a failed transcription sends no completed words.
     await open(OPENAI_REALTIME);
     standIn.replays([
       {

@@ -16,13 +16,13 @@ import { askEndingOf } from "./askEnding";
 import type { CardService } from "./cardService";
 import { createChangeDelivery } from "./changeDelivery";
 import { armWatch, CHECK_REFRESH_MS, CheckWatcher } from "./checkWatch";
-import { CrewSupervisor } from "./crewSupervisor";
 import type { SettleServiceHost } from "./settleHost";
 import { createSettleOwners } from "./settleOwners";
+import { StudioSupervisor } from "./studioSupervisor";
 
 /**
- * INF-458 and the captain’s safety correction: only an explicitly finished
- * task closes on merge. Since INF-2744 the finishing declaration is the
+ * An earlier task and the person’s safety correction: only an explicitly finished
+ * task closes on merge. Since an earlier task the finishing declaration is the
  * open merge card's own `after: "close"`, never a report field.
  */
 function fixture() {
@@ -45,7 +45,7 @@ function fixture() {
     repoId: "project",
     repoDir: "/not-mounted/project",
     worktreeDir: "/not-mounted/worktree",
-    branch: "fm/task-meter",
+    branch: "heygm/task-meter",
   });
   seedDelivery(tasks, "meter", {
     prNumber: 71,
@@ -58,7 +58,7 @@ function fixture() {
   let openCard:
     | { cardId: string; cardTitle: string; actionId: string; label: string; after: "close" }
     | undefined;
-  // The crewmate's merge card for the current change, declaring that its
+  // The helper's merge card for the current change, declaring that its
   // merge closes the task, with the offer the host kept for it.
   const declare = (prNumber = 71, headSha = "a".repeat(40)) => {
     openCard = {
@@ -90,7 +90,7 @@ function fixture() {
     state: "open",
     merged: false,
     headSha: "a".repeat(40),
-    branch: "fm/task-meter",
+    branch: "heygm/task-meter",
     base: "main",
     readiness: "clean",
   };
@@ -133,7 +133,7 @@ function fixture() {
     notifyOp: () => {},
     pokeInbox: () => {},
     sweepGates: async () => {},
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
   };
   const { settle, locks } = createSettleOwners(host);
@@ -166,7 +166,7 @@ function fixture() {
     locks,
     watcher,
     sweep: async () => {
-      const supervisor = new CrewSupervisor({
+      const supervisor = new StudioSupervisor({
         now: () => now,
         paths: appPathsFor(scratchDir("heygm-merge-inbox-")),
         tasks,
@@ -210,7 +210,7 @@ function fixture() {
 }
 
 describe("external merge reconciliation", () => {
-  it("closes once on the shared watch without a merge request or captain consent, even with a missing project folder", async () => {
+  it("closes once on the shared watch without a merge request or person consent, even with a missing project folder", async () => {
     const h = fixture();
     const watcher = h.watcher();
     await watcher.poll(h.now());
@@ -251,7 +251,7 @@ describe("external merge reconciliation", () => {
 
   it("records a prerequisite merge without closing, then closes after the remaining work explicitly finishes", async () => {
     const h = fixture();
-    // Its crewmate took the merge card down: deployment verification still
+    // Its helper took the merge card down: deployment verification still
     // remains after this merge.
     h.withdraw();
     h.merged();
@@ -277,11 +277,11 @@ describe("external merge reconciliation", () => {
     expect(h.retire).toHaveBeenCalledOnce();
   });
 
-  // INF-2525, the captain's words: "if they both got raised, then we should
+  // The person's words: "if they both got raised, then we should
   // make sure the merge card doesn't close the task directly". Another of
   // the task's pull requests still open keeps it open past an outside merge
-  // of a declared completion, and its crewmate hears which one.
-  it("keeps the task open on an outside merge while another of its pull requests is open (INF-2525)", async () => {
+  // of a declared completion, and its helper hears which one.
+  it("keeps the task open on an outside merge while another of its pull requests is open", async () => {
     const h = fixture();
     seedDelivery(h.tasks, "meter", {
       mergeReviews: [
@@ -294,7 +294,7 @@ describe("external merge reconciliation", () => {
           number: 72,
           headSha: "c".repeat(40),
           base: "main",
-          branch: "fm/task-label",
+          branch: "heygm/task-label",
           method: "squash",
           title: "fix: label the meter",
           at: 1,
@@ -319,8 +319,8 @@ describe("external merge reconciliation", () => {
     ]);
   });
 
-  // The review of INF-3799: the watcher read a merge while its crewmate
-  // worked, under the captain's kept approval that already closes the task,
+  // The review of an earlier task: the watcher read a merge while its helper
+  // worked, under the person's kept approval that already closes the task,
   // and its wake still asked for a merge card, which check_change says not
   // to put up. The wake names what declared the close, and the task closes
   // as merged once the turn ends, with nothing sent.
@@ -335,7 +335,7 @@ describe("external merge reconciliation", () => {
             version: 1,
             id: "auth-1",
             generation: 1,
-            issuer: "captain",
+            issuer: "person",
             at: 1,
             card: { id: "card-meter-merge", offerId: "offer-1", actionId: "merge" },
             target: {
@@ -344,7 +344,7 @@ describe("external merge reconciliation", () => {
               owner: "o",
               name: "meter",
               prNumber: 71,
-              branch: "fm/task-meter",
+              branch: "heygm/task-meter",
               delivery: "direct-pr",
               method: "squash",
             },
@@ -375,7 +375,7 @@ describe("external merge reconciliation", () => {
     },
   );
 
-  // INF-1391: the external-merge journey found a tick deleting escalated
+  // The external-merge journey found a tick deleting escalated
   // guidance when the new merge wake reached a task without a saved session.
   it.each(["before", "after"] as const)(
     "keeps unfinished guidance when the inbox sweeps %s a prerequisite merge",
@@ -442,7 +442,7 @@ describe("external merge reconciliation", () => {
           yield {
             id: "card-meter-question",
             taskId: "meter",
-            author: "crewmate",
+            author: "helper",
             title: "Choose the deployment target",
             body: "<p>Which deployment target should I verify?</p>",
             meta: "",
@@ -468,7 +468,7 @@ describe("external merge reconciliation", () => {
       }
       if (remaining === "dependency") {
         seedTask(h.tasks, { id: "verify", title: "Verify deployment", status: "queued" });
-        h.tasks.graph.link("verify", "meter", "blocks", "crewmate", true);
+        h.tasks.graph.link("verify", "meter", "blocks", "helper", true);
       }
       h.merged();
       await h.watcher().poll(h.now());
@@ -489,7 +489,7 @@ describe("external merge reconciliation", () => {
     },
   );
 
-  it("binds the declaration to the merge card's exact PR/version, and declares nothing once that card is gone (INF-2744)", async () => {
+  it("binds the declaration to the merge card's exact PR/version, and declares nothing once that card is gone", async () => {
     const h = fixture();
     // The card left the stack: nothing declares the merge closes the task.
     h.withdraw();
@@ -545,12 +545,12 @@ describe("external merge reconciliation", () => {
     expect(h.merge).not.toHaveBeenCalled();
   });
 
-  // INF-2546 R11, under the captain's "close the task when its finishing
+  // Under the person's "close the task when its finishing
   // change merges": the finishing change may be another branch's pull
   // request the task made current. Merged outside the app with the
-  // crewmate's declaration, it closes the task as merged, and the merge is
+  // helper's declaration, it closes the task as merged, and the merge is
   // that pull request's own, never the task's own pull request's.
-  it("closes on the outside merge of the current change on another branch, and records the merge on that change alone (INF-2546)", async () => {
+  it("closes on the outside merge of the current change on another branch, and records the merge on that change alone", async () => {
     const h = fixture();
     const theirs = "9".repeat(40);
     const release = {
@@ -587,7 +587,7 @@ describe("external merge reconciliation", () => {
       readiness: "clean",
     });
     // The task's own pull request reads by its own number, closed when the
-    // release became the finishing change (INF-2525: an open one would keep
+    // release became the finishing change (an open one would keep
     // the task open).
     const released = h.pull();
     h.readPull.mockImplementation(async (...args: unknown[]) =>
@@ -596,7 +596,7 @@ describe("external merge reconciliation", () => {
             ...released,
             number: 71,
             merged: false,
-            branch: "fm/task-meter",
+            branch: "heygm/task-meter",
             headSha: "a".repeat(40),
           }
         : released,
@@ -672,13 +672,13 @@ describe("external merge reconciliation", () => {
         }),
     );
     const reading = h.watcher().poll(h.now());
-    // The first mate's merge, asked while the read is out, hears its own
-    // answer: on this project the merge is the captain's click.
-    const asked = await h.settle.settleTaskGuarded("meter", "merge-pr", undefined, "firstmate");
+    // The GM's merge, asked while the read is out, hears its own
+    // answer: on this project the merge is the person's click.
+    const asked = await h.settle.settleTaskGuarded("meter", "merge-pr", undefined, "gm");
     expect(asked.contention).toBeUndefined();
     expect(asked).toMatchObject({
       ok: false,
-      text: expect.stringContaining(softHoldWords("asks-first", "firstmate")),
+      text: expect.stringContaining(softHoldWords("asks-first", "gm")),
     });
     // A settle holding the task when the read answers merged keeps it.
     const settling = h.locks.claim("meter", "merge-pr");

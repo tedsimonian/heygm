@@ -6,7 +6,7 @@ import {
   RecordingPieces,
 } from "./recordingPieces";
 
-// INF-12338's answer: a recording keeps listening past two minutes in
+// An answer: a recording keeps listening past two minutes in
 // pieces, each ending in a pause where it can, and only a much longer guard
 // ends it (docs/composer.md, "Talking for a long time").
 

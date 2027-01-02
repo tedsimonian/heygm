@@ -16,8 +16,8 @@ import { panelHeaderButton, shownPanelCardBody } from "./panelCards";
 import { heroShot, regionShot } from "./pictures";
 
 /**
- * The captain's ask "earlier there were 30+ changes already fit in the batch, but now it says 52
- * not checked yet. what's the truth?" (INF-17282's answer): the app had restarted, which dropped
+ * The person's ask "earlier there were 30+ changes already fit in the batch, but now it says 52
+ * not checked yet. what's the truth?" (an answer): the app had restarted, which dropped
  * the counts. They now come back with the app, with their age, until a check of this run replaces
  * them, and a change pushed again since its approval says so instead of not checked yet.
  *

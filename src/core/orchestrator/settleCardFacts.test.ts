@@ -40,7 +40,6 @@ import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
 import { CardService } from "./cardService";
 import { CHECK_VERDICT_WORDS } from "./checkVerdicts";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { RUN_WATCH_TICK_MS, type RunReading, RunWatcher } from "./runWatch";
 import {
   emittedSettleFacts,
@@ -51,11 +50,12 @@ import {
   settleFactsTargetOf,
 } from "./settleCardFacts";
 import { filledSections } from "./storySections";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 /**
- * INF-3220: a merge card's Checks state read passed while the crewmate held
+ * A merge card's Checks state read passed while the helper held
  * the card for a requested phone check, which waited 87 minutes for a free
- * phone Mac; nothing on the card showed that wait. The captain picked the
+ * phone Mac; nothing on the card showed that wait. The person picked the
  * fix "Show watched requested checks on the card's checks line": each
  * requested run the app watches for the version on offer gets its own state
  * beside the pull request's checks, saying whether it is queued or running
@@ -86,7 +86,7 @@ function phoneRun(head: string, iPhone: string): RunReading {
       id: RUN,
       name: "phone",
       headSha: head,
-      branch: "fm/task-3572be25",
+      branch: "heygm/task-3572be25",
       attempt: 1,
       status: "in_progress",
       conclusion: null,
@@ -106,7 +106,7 @@ function phoneRun(head: string, iPhone: string): RunReading {
   };
 }
 
-describe("a merge card's requested runs (INF-3220)", () => {
+describe("a merge card's requested runs", () => {
   it("shows a watched run at the version on offer as queued, then running, each with how long", async () => {
     const queuedAt = Date.parse("2026-11-09T03:25:45Z");
     const iPhoneStarted = Date.parse("2026-11-09T04:52:30Z");
@@ -150,13 +150,13 @@ describe("a merge card's requested runs (INF-3220)", () => {
       {
         tasks,
         repos: { get: () => undefined },
-      } as unknown as CrewSupervisorOptions,
+      } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "direct-pr", reviewOpen: () => false },
     );
     const cells = () =>
       [
         ...(facts.strip("t1") ?? "").matchAll(
-          /<span class="inf-foot-state" data-fact="run"[^>]*>.*?<span class="inf-foot-k">(.*?)<\/span> <span class="[^"]*">(.*?)<\/span><\/span>/g,
+          /<span class="gm-foot-state" data-fact="run"[^>]*>.*?<span class="gm-foot-k">(.*?)<\/span> <span class="[^"]*">(.*?)<\/span><\/span>/g,
         ),
       ].map(([, label, value]) => ({ label, words: value?.replace(/<[^>]*>/g, "") }));
 
@@ -191,12 +191,12 @@ describe("a merge card's requested runs (INF-3220)", () => {
 });
 
 /**
- * INF-3709: the captain said of the merge card's foot, eleven equal cells
+ * The person said of the merge card's foot, eleven equal cells
  * beside the buttons, that it threw too much information at the reader with
  * no arrangement, and approved the plan's status line with the answers
  * "check counts: on rest" and "layout: status line". These tests hold what
  * that plan promises of the strip's own markup: one state per fact, sorted
- * by how much it needs the captain; the counts, duration and read times on
+ * by how much it needs the person; the counts, duration and read times on
  * rest; and every state with words on rest reached with Tab.
  *
  * The record is the phone run's own pull request once its checks passed: the
@@ -204,7 +204,7 @@ describe("a merge card's requested runs (INF-3220)", () => {
  * still waiting for a phone Mac, and an independent review that came back
  * with findings.
  */
-describe("a merge card's status line (INF-3709)", () => {
+describe("a merge card's status line", () => {
   const startedAt = Date.parse("2026-11-09T03:11:20Z");
   const finishedAt = Date.parse("2026-11-09T03:18:52Z");
   const readAt = Date.parse("2026-11-09T03:25:45Z");
@@ -249,7 +249,7 @@ describe("a merge card's status line (INF-3709)", () => {
       ...review,
     });
     const facts = new SettleFacts(
-      { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+      { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "direct-pr", reviewOpen: () => false },
     );
     return facts.strip("t1") ?? "";
@@ -258,7 +258,7 @@ describe("a merge card's status line (INF-3709)", () => {
   const states = (html: string) =>
     [
       ...html.matchAll(
-        /(<span class="inf-foot-state[^"]*" data-fact="(\w+)" data-level="(\w+)"[^>]*>)<svg.*?<\/svg>(.*?)<\/span><\/span>/g,
+        /(<span class="gm-foot-state[^"]*" data-fact="(\w+)" data-level="(\w+)"[^>]*>)<svg.*?<\/svg>(.*?)<\/span><\/span>/g,
       ),
     ].map(([, tag, fact, level, words]) => ({
       fact,
@@ -267,7 +267,7 @@ describe("a merge card's status line (INF-3709)", () => {
       words: (words ?? "").replace(/<[^>]*>/g, ""),
     }));
 
-  it("draws one state per fact, the one that needs the captain first and the passed one last", () => {
+  it("draws one state per fact, the one that needs the person first and the passed one last", () => {
     const line = states(strip());
     // The record holds them checks, run, review: the line sorts them.
     expect(line.map(({ fact, level }) => `${fact} ${level}`)).toEqual([
@@ -282,10 +282,10 @@ describe("a merge card's status line (INF-3709)", () => {
     ]);
     // The reference follows the states, on the same line.
     const html = strip();
-    expect(html.indexOf('class="inf-foot-ref"')).toBeGreaterThan(
-      html.lastIndexOf('class="inf-foot-state'),
+    expect(html.indexOf('class="gm-foot-ref"')).toBeGreaterThan(
+      html.lastIndexOf('class="gm-foot-state'),
     );
-    expect(html.match(/<p class="inf-foot-line">/g)).toHaveLength(1);
+    expect(html.match(/<p class="gm-foot-line">/g)).toHaveLength(1);
   });
 
   it("keeps the counts, how long the checks took and when they were read for rest", () => {
@@ -311,12 +311,12 @@ describe("a merge card's status line (INF-3709)", () => {
     // The same words stand on the line a keyboard's focus shows under the states.
     expect(html).toMatch(
       new RegExp(
-        `<span class="inf-foot-rest" data-rest="checks" aria-hidden="true" data-inf-said-sentence="[^"]+">${rest}</span>`,
+        `<span class="gm-foot-rest" data-rest="checks" aria-hidden="true" data-gm-said-sentence="[^"]+">${rest}</span>`,
       ),
     );
   });
 
-  // INF-6536 finding 3: a pass a takeover carries from the task that earned
+  // A pass a takeover carries from the task that earned
   // it names that task on the merge card.
   it("names the task that earned a carried pass", () => {
     const line = states(
@@ -324,7 +324,7 @@ describe("a merge card's status line (INF-3709)", () => {
         reviewVerdict: "pass",
         reviewFrom: {
           taskId: "t0",
-          key: "INF-6468",
+          key: "HGM-6468",
           title: "Show the card's pictures",
           proof: false,
         },
@@ -332,7 +332,7 @@ describe("a merge card's status line (INF-3709)", () => {
     );
     expect(line.find(({ fact }) => fact === "review")).toMatchObject({
       level: "ok",
-      words: "Review passed in INF-6468",
+      words: "Review passed in HGM-6468",
     });
   });
 
@@ -344,11 +344,11 @@ describe("a merge card's status line (INF-3709)", () => {
     // The run's words are a link to its page, which is the Tab stop.
     expect(tag("run")).not.toContain("tabindex");
     expect(strip()).toMatch(
-      new RegExp(`<a href="${PAGE}"><span data-inf-said="[^"]+">${RUN_WATCH_WORDS.queued} for`),
+      new RegExp(`<a href="${PAGE}"><span data-gm-said="[^"]+">${RUN_WATCH_WORDS.queued} for`),
     );
   });
 
-  // INF-17000: the times, the words on rest and the Review state show in the
+  // The times, the words on rest and the Review state show in the
   // reader's language too; the English saved beside them is unchanged.
   it("words its times, its words on rest and the Review state in German and Japanese", () => {
     const html = strip();
@@ -379,7 +379,7 @@ describe("a merge card's status line (INF-3709)", () => {
     expect(ja).toContain("指摘あり 5b69b7e · リスク 中。 one production line moves.");
   });
 
-  it("keeps every word's English as saved, the words the crew and an English window read", () => {
+  it("keeps every word's English as saved, the words the studio and an English window read", () => {
     const html = inLanguage("de", () => strip());
     expect(inLanguage("en", () => wordSaidBody(html).body)).toBe(html);
     expect(drawn("en", html)).toContain("phone queued for 4m");
@@ -387,9 +387,9 @@ describe("a merge card's status line (INF-3709)", () => {
   });
 });
 
-// INF-17000: the strip's other states and the line under a check main fails
+// The strip's other states and the line under a check main fails
 // too show in the reader's language. The reading is a queued change the
-// captain's words let past its checks for this version, its batch check
+// person's words let past its checks for this version, its batch check
 // failed with the batch's own words, a review open, and its checks failing
 // on main as well.
 describe("a merge card's other states in the reader's language", () => {
@@ -435,7 +435,7 @@ describe("a merge card's other states in the reader's language", () => {
       ...fields,
     });
     const facts = new SettleFacts(
-      { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+      { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "queue-pr", reviewOpen: () => true },
     );
     return facts.strip("t1") ?? "";
@@ -531,11 +531,11 @@ describe("a merge card's other states in the reader's language", () => {
   });
 });
 
-// Intent: INF-8759's approved plan, piece 1: "The strip adds one Review
+// Intent: An approved plan, piece 1: "The strip adds one Review
 // line. It names who the review waits on, or who asked for changes, or says
-// no one is asked yet." It is drawn as Approval, beside the crew's own
+// no one is asked yet." It is drawn as Approval, beside the studio's own
 // Review state, so the two never share a label.
-describe("a merge card's Approval state (INF-8759)", () => {
+describe("a merge card's Approval state", () => {
   const now = Date.parse("2026-11-30T18:00:00Z");
   const strip = (pullReview: Parameters<typeof seedDelivery>[2]["pullReview"]) => {
     const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true, now: () => now });
@@ -549,13 +549,13 @@ describe("a merge card's Approval state (INF-8759)", () => {
       ...(pullReview ? { pullReview } : {}),
     });
     const facts = new SettleFacts(
-      { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+      { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "direct-pr", reviewOpen: () => false },
     );
     const html = facts.strip("t1") ?? "";
     // The state's own markup runs to the next state, its rest line or the line's end.
     const state = html
-      .split(/(?=<span class="inf-foot-(?:state|rest)|<\/p>)/)
+      .split(/(?=<span class="gm-foot-(?:state|rest)|<\/p>)/)
       .find((part) => part.includes('data-fact="approval"'));
     if (!state) return undefined;
     return {
@@ -578,7 +578,7 @@ describe("a merge card's Approval state (INF-8759)", () => {
     ).toEqual({ level: "waiting", words: "Approval waits on @octo/web-owners (code owners)" });
   });
 
-  // INF-8780 review, f4: a code owner is marked whoever else the review waits on.
+  // An earlier task review, f4: a code owner is marked whoever else the review waits on.
   it("marks the code owners among other reviewers", () => {
     expect(
       strip({
@@ -606,7 +606,7 @@ describe("a merge card's Approval state (INF-8759)", () => {
     });
   });
 
-  // INF-8780 f1, the captain's answer: a sign-in GitHub lets skip the review
+  // An earlier task f1, the person's answer: a sign-in GitHub lets skip the review
   // reads that it may merge without it, since its button merges at once.
   it("says when the sign-in may merge without the review", () => {
     expect(
@@ -626,11 +626,11 @@ describe("a merge card's Approval state (INF-8759)", () => {
   });
 });
 
-// INF-8759 piece 2: before the click, the strip's Pull request line reads
-// "#42 · draft · your click marks it ready" (the captain's answer on the
-// review of INF-8763: no claim that it is unseen), and the Approval line
+// Before the click, the strip's Pull request line reads
+// "#42 · draft · your click marks it ready" (the person's answer on the
+// review of an earlier task: no claim that it is unseen), and the Approval line
 // "names who the click asks, or says no one would be asked automatically".
-describe("a merge card's review draft (INF-8759 piece 2)", () => {
+describe("a merge card's review draft", () => {
   const now = Date.parse("2026-11-30T18:00:00Z");
   const at = { number: 412, head: HEAD, at: now - 60_000 };
   const line = (delivery: {
@@ -648,13 +648,13 @@ describe("a merge card's review draft (INF-8759 piece 2)", () => {
       ...delivery,
     });
     const facts = new SettleFacts(
-      { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+      { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "direct-pr", reviewOpen: () => false },
     );
     const html = facts.strip("t1") ?? "";
     const words = (fact: string) =>
       html
-        .split(/(?=<span class="inf-foot-(?:state|rest)|<span data-fact=|<\/p>)/)
+        .split(/(?=<span class="gm-foot-(?:state|rest)|<span data-fact=|<\/p>)/)
         .find((part) => part.includes(`data-fact="${fact}"`))
         ?.replace(/<svg.*?<\/svg>/, "")
         .replace(/<[^>]*>/g, "")
@@ -710,7 +710,7 @@ describe("a merge card's review draft (INF-8759 piece 2)", () => {
     );
   });
 
-  // INF-8780, the captain's answer: such a sign-in "still merges at once".
+  // The person's answer: such a sign-in "still merges at once".
   it("says a sign-in that may skip the review merges at once", () => {
     expect(
       line({
@@ -731,10 +731,10 @@ describe("a merge card's review draft (INF-8759 piece 2)", () => {
   });
 });
 
-// Intent: INF-5097 piece 1: the merge card's Batch check says how many times the
+// Intent: The merge card's Batch check says how many times the
 // change was sent back from its batches, with each reason and the checks that never
 // ran there in its details.
-describe("a merge card's batch check for a change sent back before (INF-5097)", () => {
+describe("a merge card's batch check for a change sent back before", () => {
   const now = Date.parse("2026-11-19T09:00:00Z");
   const strip = () => {
     const db = openInMemoryDatabase();
@@ -779,7 +779,7 @@ describe("a merge card's batch check for a change sent back before (INF-5097)", 
       },
     });
     const facts = new SettleFacts(
-      { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+      { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "queue-pr", reviewOpen: () => false },
     );
     return facts.strip("t1") ?? "";
@@ -791,8 +791,8 @@ describe("a merge card's batch check for a change sent back before (INF-5097)", 
       new RegExp(`data-fact="batch" data-level="warn"[^>]*>.*?${BATCH_CHECK_WORDS.sentBack(3)}`),
     );
     // Each of the app's own words carries its fact, so a window words it in its own language.
-    expect(html.replace(/ data-inf-said="[^"]*"/g, "")).toContain(
-      `<details class="inf-foot-why" data-history="batch"><summary>${BATCH_CHECK_WORDS.sentBackSummary(3)}</summary><ul>` +
+    expect(html.replace(/ data-gm-said="[^"]*"/g, "")).toContain(
+      `<details class="gm-foot-why" data-history="batch"><summary>${BATCH_CHECK_WORDS.sentBackSummary(3)}</summary><ul>` +
         `<li><a href="https://github.com/acme/meter/pull/31">#31</a>: Its date test fails on the batch's version. <span>${BATCH_CHECK_WORDS.neverRan(["journeys", "browser-tests"])}</span></li>` +
         "<li>#33: Its repair still fails the leap-year &lt;date&gt; test.</li>" +
         `<li>#35: Its repair breaks the export of dates. <span>${BATCH_CHECK_WORDS.neverRanUnknown}</span></li></ul></details>`,
@@ -803,9 +803,9 @@ describe("a merge card's batch check for a change sent back before (INF-5097)", 
   });
 });
 
-// Intent: the batch check's kept words are served to the crew in English (INF-16706,
+// Intent: the batch check's kept words are served to the studio in English (an earlier task,
 // docs/i18n.md, "What stays English"), while a person keeps reading the next batch's time
-// on the merge card in their own form, and since INF-17000 the whole line in their own
+// on the merge card in their own form, and since an earlier task the whole line in their own
 // language.
 describe("a merge card's batch check for a change waiting in line under the batch gap", () => {
   const now = new Date(2026, 11, 22, 12, 40).getTime();
@@ -835,7 +835,7 @@ describe("a merge card's batch check for a change waiting in line under the batc
       },
     });
     const facts = new SettleFacts(
-      { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+      { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "queue-pr", reviewOpen: () => false },
     );
     return facts.strip("t1") ?? "";
@@ -845,7 +845,7 @@ describe("a merge card's batch check for a change waiting in line under the batc
     const html = strip();
     const drawn = inLanguage("de", () => wordSaidBody(html).body);
     expect(drawn).toMatch(
-      /<span class="inf-foot-rest" data-rest="batch" aria-hidden="true" data-inf-said-sentence="[^"]+">Wartet auf die Sammelprüfung; das nächste Bündel startet um 14:05<\/span>/,
+      /<span class="gm-foot-rest" data-rest="batch" aria-hidden="true" data-gm-said-sentence="[^"]+">Wartet auf die Sammelprüfung; das nächste Bündel startet um 14:05<\/span>/,
     );
     expect(drawn).toContain(
       'title="Wartet auf die Sammelprüfung; das nächste Bündel startet um 14:05"',
@@ -856,8 +856,8 @@ describe("a merge card's batch check for a change waiting in line under the batc
 
 // Intent: on a merge card in any catalog language, the host's Not now, Review
 // carefully and Merge anyway buttons and its strip's words (Checks failed, Not
-// diagnosed yet, Quick rigor) show in the reader's language (INF-16965), while
-// the strip as saved and served keeps the English the crew reads (docs/i18n.md,
+// diagnosed yet, Quick rigor) show in the reader's language, while
+// the strip as saved and served keeps the English the studio reads (docs/i18n.md,
 // "Saved facts"). The reading is a real merge card's: the Linux branch check
 // failed at the offered version, not yet diagnosed, on a Quick task.
 describe("a merge card's strip in the reader's language", () => {
@@ -871,7 +871,7 @@ describe("a merge card's strip in the reader's language", () => {
       title: "Translate the merge card's other host buttons",
       status: "completed",
     });
-    tasks.updateFields("t1", { policies: { rigor: "quick" } }, "firstmate");
+    tasks.updateFields("t1", { policies: { rigor: "quick" } }, "gm");
     seedDelivery(tasks, "t1", {
       mode: "queue-pr",
       headSha: HEAD,
@@ -885,7 +885,7 @@ describe("a merge card's strip in the reader's language", () => {
       ciRepair: { failures: [{ headSha: HEAD, checks: [check] }], diagnoses: [], repairs: [] },
     });
     const facts = new SettleFacts(
-      { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+      { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "queue-pr", reviewOpen: () => false },
     );
     return facts.strip("t1") ?? "";
@@ -900,7 +900,7 @@ describe("a merge card's strip in the reader's language", () => {
     expect(drawn("ja", html)).toContain("慎重さ：クイック");
   });
 
-  it("keeps the English as saved, the words the crew reads", () => {
+  it("keeps the English as saved, the words the studio reads", () => {
     const html = inLanguage("de", strip);
     expect(drawn("en", html)).toContain("Checks failed");
     expect(drawn("en", html)).toContain(`Not diagnosed yet ${check}`);
@@ -927,7 +927,7 @@ describe("a merge card's strip in the reader's language", () => {
   });
 });
 
-// Intent: a Review finding card asks the captain about the work itself, so its
+// Intent: a Review finding card asks the person about the work itself, so its
 // strip shows none of the checks, their causes or the review's own state, which
 // stay on the builder's merge card. The readings are a real review's: four
 // checks failed at the reviewed version, three diagnosed as caused by the
@@ -978,7 +978,7 @@ describe("a Review finding card's strip", () => {
       reviewRisk: "medium",
     });
     const facts = new SettleFacts(
-      { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+      { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "queue-pr", reviewOpen: () => false },
     );
     return {
@@ -1004,7 +1004,7 @@ describe("a Review finding card's strip", () => {
     const read = reading();
     const card = emittedSettleFacts(finding, read).body;
     expect(factsOf(card)).toEqual(["project", "change", "lines"]);
-    expect(card).not.toContain("inf-foot-needs");
+    expect(card).not.toContain("gm-foot-needs");
     for (const verdict of Object.values(CHECK_VERDICT_WORDS)) expect(card).not.toContain(verdict);
 
     const merge = emittedSettleFacts(
@@ -1027,8 +1027,8 @@ describe("a Review finding card's strip", () => {
       ...finding,
       id: "card-review-1",
       taskId: "review",
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 40,
       status: "ready",
       createdAt: now - 60_000,
@@ -1041,7 +1041,7 @@ describe("a Review finding card's strip", () => {
   });
 });
 
-// Intent: the captain's pick on INF-8206's review, "Keep the held card's line current; test
+// Intent: the person's pick on a review, "Keep the held card's line current; test
 // what you see": a merge card held for unpushed commits kept saying they must be pushed after
 // the push landed, while it waited to be shown again at the pushed version.
 describe("a held merge card's line", () => {
@@ -1075,7 +1075,7 @@ describe("a held merge card's line", () => {
 });
 
 /**
- * INF-8259's approved plan, the captain's answer: a section may add a state
+ * An approved plan, the person's answer: a section may add a state
  * to the merge card's foot, its runbook giving the words in each language.
  * The state counts the list its runbook names in the offered change's
  * story, and shows nothing for a section without a foot or a story written
@@ -1114,21 +1114,21 @@ describe("a merge card's section state", () => {
       pictures: [],
       assets: [],
     }) as ChangePresentation;
-  const strip = (saved: ChangePresentation, runbooks?: CrewSupervisorOptions["runbooks"]) => {
+  const strip = (saved: ChangePresentation, runbooks?: StudioSupervisorOptions["runbooks"]) => {
     const db = openInMemoryDatabase();
     const tasks = new TaskService({ db, strict: true, now: () => 0 });
     seedTask(tasks, { id: "t1", title: "Name the sign in button", status: "completed" });
     seedDelivery(tasks, "t1", { mode: "local-only", headSha: HEAD });
     tasks.delivery.updateChangePresentation("t1", () => ({ revisions: [saved], receipts: [] }));
     const facts = new SettleFacts(
-      { tasks, repos: { get: () => undefined }, runbooks } as unknown as CrewSupervisorOptions,
+      { tasks, repos: { get: () => undefined }, runbooks } as unknown as StudioSupervisorOptions,
       { now: () => 0, taskDelivery: () => "local-only", reviewOpen: () => false },
     );
     return facts.strip("t1") ?? "";
   };
   const section = (body: string) =>
     body.match(
-      /<span class="inf-foot-state[^"]*" data-fact="section".*?class="inf-foot-v">.*?<\/span><\/span>/,
+      /<span class="gm-foot-state[^"]*" data-fact="section".*?class="gm-foot-v">.*?<\/span><\/span>/,
     )?.[0];
 
   it("counts the list its runbook names, worded in the window's language", () => {
@@ -1142,7 +1142,7 @@ describe("a merge card's section state", () => {
     expect(inLanguage("fr", () => wordSaidBody(state).body)).toContain(">2 pages<");
   });
 
-  it("counts the record for a runbook that redraws Live validation with a foot (the captain's choice on the review)", () => {
+  it("counts the record for a runbook that redraws Live validation with a foot (the person's choice on the review)", () => {
     const counted = {
       ...SHORT_VALIDATION_MANIFEST,
       cardSections: [
@@ -1162,7 +1162,7 @@ describe("a merge card's section state", () => {
     const [redrawn] = readCardSections(root, counted);
     const runbooks = {
       cardSection: (id: string) => (id === "live-validation" ? redrawn : undefined),
-    } as unknown as CrewSupervisorOptions["runbooks"];
+    } as unknown as StudioSupervisorOptions["runbooks"];
     const validated = {
       ...story(HEAD, []),
       liveValidation: {
@@ -1195,7 +1195,7 @@ describe("a merge card's section state", () => {
     expect(section(strip(validated))).toBeUndefined();
   });
 
-  it("shows nothing for the crewmate's own section, or a story written for another version", () => {
+  it("shows nothing for the helper's own section, or a story written for another version", () => {
     const own = {
       title: "Load test",
       place: "checked" as const,
@@ -1209,7 +1209,7 @@ describe("a merge card's section state", () => {
   });
 });
 
-// INF-8221's approved plan, the project-file-rules part: the merge card's
+// An approved plan, the project-file-rules part: the merge card's
 // host strip says what merging does to the repository's own rules, one
 // sentence each, from the paths the change touches under `.heygm/`.
 describe("a merge card's project files line", () => {
@@ -1259,17 +1259,17 @@ describe("a merge card's project files line", () => {
                     id,
                     name: "Release",
                     description: "How a release goes out.",
-                    firstmate: "firstmate.md",
-                    crew: { file: "crew.md" },
+                    gm: "gm.md",
+                    studio: { file: "studio.md" },
                   },
                 }
               : undefined,
         },
-      } as unknown as CrewSupervisorOptions,
+      } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "queue-pr", reviewOpen: () => false },
     );
     const html = facts.strip("t1") ?? "";
-    const line = html.match(/<div class="inf-foot-files" data-project-files>(.*?)<\/div>/)?.[1];
+    const line = html.match(/<div class="gm-foot-files" data-project-files>(.*?)<\/div>/)?.[1];
     return line === undefined
       ? undefined
       : [...line.matchAll(/<p [^>]*>([^<]*)<\/p>/g)].map((each) => each[1]);
@@ -1292,16 +1292,16 @@ describe("a merge card's project files line", () => {
     ]);
   });
 
-  // INF-14675's approved plan, part 1, the merge card: each runbook a change reaches is named, an added
+  // An approved plan, part 1, the merge card: each runbook a change reaches is named, an added
   // one as arriving off in its project, and a changed one by the parts the change reaches.
   it("says a runbook the change adds arrives off, and names the parts of one it changes", () => {
     expect(
       strip([
-        { path: ".heygm/runbooks/deploys/crew.md", change: "add" },
+        { path: ".heygm/runbooks/deploys/studio.md", change: "add" },
         { path: ".heygm/runbooks/deploys/runbook.json", change: "add" },
         { path: ".heygm/runbooks/old/runbook.json", change: "remove" },
-        { path: ".heygm/runbooks/release/crew.md", change: "edit" },
-        { path: ".heygm/runbooks/release/firstmate.md", change: "edit" },
+        { path: ".heygm/runbooks/release/studio.md", change: "edit" },
+        { path: ".heygm/runbooks/release/gm.md", change: "edit" },
       ]),
     ).toEqual([
       "Merging adds the deploys runbook to Harbour; it arrives off.",
@@ -1310,8 +1310,8 @@ describe("a merge card's project files line", () => {
     ]);
   });
 
-  // INF-14675's approved plan, part 2, the merge card: a panel a change adds arrives off in its project,
-  // and a changed one says a version asking for more waits for the captain's Allow.
+  // An approved plan, part 2, the merge card: a panel a change adds arrives off in its project,
+  // and a changed one says a version asking for more waits for the person's Allow.
   it("says a panel the change adds arrives off, and that one asking for more waits for Allow", () => {
     expect(
       strip([
@@ -1377,7 +1377,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
       {
         tasks,
         repos: { get: (id: string) => (id === "repo-pr" ? repo : undefined) },
-      } as unknown as CrewSupervisorOptions,
+      } as unknown as StudioSupervisorOptions,
       { now: () => NOW, taskDelivery: () => "direct-pr", reviewOpen: () => false },
     );
     return { db, tasks, facts };
@@ -1505,11 +1505,11 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
       now: () => NOW,
       tasks,
       cardStore,
-      syncCaptainGate: () => {},
+      syncPersonGate: () => {},
       closeAnsweredTask: () => false,
       settleFacts: (taskId, part, target) => facts.strip(taskId, part, target),
       followupNotice: () => undefined,
-      broadcastCrewCounts: () => {},
+      broadcastStudioCounts: () => {},
       broadcastEvent: () => {},
       broadcastCards: () => {},
       broadcastThread: () => {},
@@ -1593,7 +1593,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                 }
 
                 const emit7 = () =>
-                  cards.emitCrewmateCard(
+                  cards.emitHelperCard(
                     taskId,
                     {
                       id: `pr7-${cases}`,
@@ -1612,7 +1612,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                     "model",
                   );
                 const emit8 = () =>
-                  cards.emitCrewmateCard(
+                  cards.emitHelperCard(
                     taskId,
                     {
                       id: `pr8-${cases}`,
@@ -1632,7 +1632,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                   );
                 const [id7, id8] =
                   order === "7-then-8" ? [emit7(), emit8()] : [emit8(), emit7()].reverse();
-                cards.closeOut({ kind: "crewmate", taskId }, "report");
+                cards.closeOut({ kind: "helper", taskId }, "report");
                 const offer7 = cards.get(id7 as string)?.offerId ?? "";
                 const offer8 = cards.get(id8 as string)?.offerId ?? "";
                 seedDelivery(tasks, taskId, {
@@ -1695,8 +1695,8 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
                 }
 
                 // Close cards so the stack stays O(1) across the 576 bounded cases.
-                cards.close(id7 as string, { kind: "crewmate", taskId }, "superseded");
-                cards.close(id8 as string, { kind: "crewmate", taskId }, "superseded");
+                cards.close(id7 as string, { kind: "helper", taskId }, "superseded");
+                cards.close(id8 as string, { kind: "helper", taskId }, "superseded");
               }
             }
           }
@@ -1708,7 +1708,7 @@ describe("SettleFacts.strip per-target facts (issue #619)", () => {
   });
 });
 
-// INF-10718 finding 5: a change that regenerated tables read as +602,375
+// A change that regenerated tables read as +602,375
 // lines; the Lines cell counts generated files apart and still names them.
 describe("a merge card's Lines cell", () => {
   const now = Date.parse("2026-12-08T20:00:00Z");
@@ -1729,13 +1729,13 @@ describe("a merge card's Lines cell", () => {
       },
     });
     const facts = new SettleFacts(
-      { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+      { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "queue-pr", reviewOpen: () => false },
     );
     return inLanguage("en", () => facts.strip("t1") ?? "");
   };
   const linesCell = (generated?: { added: number; deleted: number }) => {
-    const strip = stripOf(generated).replace(/ data-inf-said-title="[^"]*"/, "");
+    const strip = stripOf(generated).replace(/ data-gm-said-title="[^"]*"/, "");
     const cell = strip.match(/<span data-fact="lines"(?: title="([^"]*)")?>(.*?<\/span>)<\/span>/);
     return { open: cell?.[2]?.replace(/<[^>]*>/g, ""), rest: cell?.[1] };
   };

@@ -60,7 +60,7 @@ class ProjectFocus internal constructor(
     private val pick: (String?) -> Unit,
     private val point: (String) -> Unit,
 ) {
-    // The board changes at every push while the crew works, and the workspace holds this: each part here draws its
+    // The board changes at every push while the studio works, and the workspace holds this: each part here draws its
     // readers again only when that part changes, so only a reader of `board` itself draws at every push.
     val board: PhoneBoard? by held
     private val read by derivedStateOf { board?.let(PhoneProjectFocus::pills) }

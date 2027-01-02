@@ -2,11 +2,11 @@ import XCTest
 
 /// The address part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// The address part, join by its address (INF-1183, the captain's plan "join a home from the iOS app by SSH
+    /// The address part, join by its address (the person's plan "join a home from the iOS app by SSH
     /// address"): the Mac's own sshd beside the test home signs the phone in, asks its fingerprint once,
     /// refuses its key and a wrong password in plain words, lets in the key the phone shows, and the
     /// phone joins with the link the home's door answers, never shown.
-    /// INF-1312 (the captain's answers on its plan): the sheet lists the computers on this network with Remote Login on,
+    /// An earlier task (the person's answers on its plan): the sheet lists the computers on this network with Remote Login on,
     /// under a Your account field so a tap fills the whole address, and sweeps the other addresses only after a yes.
     /// The isolated phone never looks on a real network: the home's own sshd stands in for one announced computer,
     /// and the sweep tries only that sshd under the name localhost, which reads its real sign-in banner.
@@ -24,7 +24,7 @@ extension PhoneJourney {
             tapOnPhone(app.buttons["join-by-address"])
             let field = app.textFields["ssh-address"]
             XCTAssertTrue(field.waitForPresence(timeout: 10), app.debugDescription)
-            // INF-1377 / INF-1265: the iPad number-pad popover intercepts the next field's tap.
+            // The iPad number-pad popover intercepts the next field's tap.
             let portField = app.textFields["ssh-port"]
             focusForPhoneTyping(portField, in: app)
             portField.typeText(String(port))

@@ -3,16 +3,16 @@ import { placedTaskIdSchema } from "./workIdentity";
 
 /**
  * How long an update has to come back connected (docs/devices.md, "Updating
- * over the connection"; docs/helper.md, "A copy that does not start"): the
+ * over the connection"; docs/work-mode.md, "A copy that does not start"): the
  * home waits this long for the computer on its version, and the computer
  * goes back to the copy it kept when the new one has not connected by then.
  */
 export const UPDATE_RETURN_MS = 3 * 60_000;
 
-/** Saves the crew's work on a computer before its home updates it (`work-update-saving.md`). */
-export const WORK_SAVE_ORDER = "inf:session:save-for-update";
+/** Saves the studio's work on a computer before its home updates it (`work-update-saving.md`). */
+export const WORK_SAVE_ORDER = "gm:session:save-for-update";
 /** Lets that save go, after an update that did not replace the copy or Update later. */
-export const WORK_RELEASE_ORDER = "inf:session:release-update";
+export const WORK_RELEASE_ORDER = "gm:session:release-update";
 
 /** What either order answers: each task whose turn the save stopped there. */
 const savedTurnsSchema = z.object({ stopped: z.array(placedTaskIdSchema) });
@@ -22,7 +22,7 @@ const releasedTurnsSchema = savedTurnsSchema.extend({ withdrawn: z.array(placedT
 /** The two orders a home asks a computer that runs work around its update, in `workOrders`. */
 export const updateSaveOrders = {
   /**
-   * Its home is about to update it (docs/helper.md, "Saving its work before
+   * Its home is about to update it (docs/work-mode.md, "Saving its work before
    * an update"; `work-update-saving.md`): no turn starts here, each one
    * running stops where nothing is lost, and the answer comes once every
    * stopped turn's end is written here and the home has it. `stopped` names
@@ -41,8 +41,8 @@ export const updateSaveOrders = {
 
 /**
  * The update order a home asks a computer that runs work whatever version it
- * runs (docs/helper.md, "Updated by its home"): bring Firstmate there to the
- * home's own version. A computer that keeps a copy of Firstmate gets the
+ * runs (docs/work-mode.md, "Updated by its home"): bring GM there to the
+ * home's own version. A computer that keeps a copy of GM gets the
  * home's at `FETCH_APP_PATH` with its own key and keeps it in place of its
  * own; one that runs its Mac's own app has nothing to get. Either answers,
  * then lets its run end, and its background starts it again from what is
@@ -53,24 +53,24 @@ export const updateSaveOrders = {
  * in its place.
  */
 export const updateOrders = {
-  "fm:firstmate:update": {
+  "gm:gm:update": {
     effect: "change",
     request: z.tuple([]),
     response: z.object({ restarts: z.boolean(), needsPackage: z.literal(true).optional() }),
   },
 } as const satisfies Record<
-  `fm:firstmate:${string}`,
+  `gm:gm:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
 export type UpdateOrderChannel = keyof typeof updateOrders;
 export const UPDATE_ORDER_CHANNELS = Object.keys(updateOrders) as UpdateOrderChannel[];
-export const WORK_UPDATE_ORDER: UpdateOrderChannel = "fm:firstmate:update";
+export const WORK_UPDATE_ORDER: UpdateOrderChannel = "gm:gm:update";
 export type WorkUpdateAnswer = z.infer<(typeof updateOrders)[typeof WORK_UPDATE_ORDER]["response"]>;
 
 /**
  * The restart order a home asks a computer that runs work (docs/devices.md,
- * "Restarting"; docs/helper.md, "Restarted by its home"), of one that lists
+ * "Restarting"; docs/work-mode.md, "Restarted by its home"), of one that lists
  * `work-restart`: the run answers whether a background is set up there to
  * start it again (`restarts`), and only when one is does it end as an update
  * ends it, so its service manager starts it again; with none it goes on.
@@ -79,19 +79,19 @@ export type WorkUpdateAnswer = z.infer<(typeof updateOrders)[typeof WORK_UPDATE_
  * name and shape never change across majors, as the update order's do not.
  */
 export const restartOrders = {
-  "fm:firstmate:restart": {
+  "gm:gm:restart": {
     effect: "change",
     request: z.tuple([]),
     response: z.union([z.object({ restarts: z.boolean() }), z.object({ busy: z.literal(true) })]),
   },
 } as const satisfies Record<
-  `fm:firstmate:${string}`,
+  `gm:gm:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
 export type RestartOrderChannel = keyof typeof restartOrders;
 export const RESTART_ORDER_CHANNELS = Object.keys(restartOrders) as RestartOrderChannel[];
-export const WORK_RESTART_ORDER = "fm:firstmate:restart" satisfies RestartOrderChannel;
+export const WORK_RESTART_ORDER = "gm:gm:restart" satisfies RestartOrderChannel;
 export type WorkRestartAnswer = z.infer<
   (typeof restartOrders)[typeof WORK_RESTART_ORDER]["response"]
 >;
@@ -106,17 +106,17 @@ export const WORK_RESTART_CHANGE = "work-restart";
 export const WINDOWS_WORK_COPY_CHANGE = "windows-work-copy";
 
 /**
- * How long a restart waits for the crew's work there to be saved before it
+ * How long a restart waits for the studio's work there to be saved before it
  * goes on: a restart is usually for something stuck, so a stuck save never
  * holds it, where an update's save waits up to `UPDATE_SAVE_LIMIT_MS`.
  */
 export const RESTART_SAVE_MS = 60_000;
 
 /**
- * How long an update waits for the crew's running work to be saved, counted
+ * How long an update waits for the studio's running work to be saved, counted
  * by the computer the update is asked from, from the save's start
  * (docs/alpha.md, "Saving work before an update"; docs/devices.md, "Saving
- * work before an update"): the captain's pick for every update, an
+ * work before an update"): the person's pick for every update, an
  * automatic one included. Past it the update cuts what still runs, as Update
  * now cuts it, and goes on; each cut turn carries on after the update.
  */
@@ -177,18 +177,18 @@ export type UpdateProgress = Omit<z.infer<typeof updateProgressSchema>, "state">
  * The orders a home asks a Mac that runs work to download its update itself
  * (docs/devices.md, "Downloading over the connection"), of a computer on
  * any major from `WORK_DOWNLOAD_SINCE` on, so their names and shapes never
- * change either. `fm:firstmate:update-download` gets the home's published
+ * change either. `gm:gm:update-download` gets the home's published
  * version over HTTPS, checks its SHA-256 and its publisher, keeps it in
  * place of the copy there and answers as the update order does; or answers
  * `fallback` with nothing there changed - the download failed, stopped with
  * nothing moving, or did not match (`mismatch`) - and the home sends its own
  * copy with the update order. Either answer carries the download's last
  * count. One asked while a download or an update already runs there answers
- * `updating`, and the home follows that one. `fm:firstmate:update-progress`
+ * `updating`, and the home follows that one. `gm:gm:update-progress`
  * answers how far that download has got, which the home asks while it runs.
  */
 export const downloadOrders = {
-  "fm:firstmate:update-download": {
+  "gm:gm:update-download": {
     effect: "change",
     request: z.tuple([updateDownloadSchema]),
     response: z.union([
@@ -197,21 +197,21 @@ export const downloadOrders = {
       z.object({ updating: z.literal(true) }),
     ]),
   },
-  "fm:firstmate:update-progress": {
+  "gm:gm:update-progress": {
     effect: "read",
     request: z.tuple([]),
     response: updateProgressSchema,
   },
 } as const satisfies Record<
-  `fm:firstmate:${string}`,
+  `gm:gm:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
 export type DownloadOrderChannel = keyof typeof downloadOrders;
 export const DOWNLOAD_ORDER_CHANNELS = Object.keys(downloadOrders) as DownloadOrderChannel[];
-export const WORK_DOWNLOAD_ORDER = "fm:firstmate:update-download" satisfies DownloadOrderChannel;
+export const WORK_DOWNLOAD_ORDER = "gm:gm:update-download" satisfies DownloadOrderChannel;
 /** The order that reads how far the download has got. */
-export const WORK_PROGRESS_ORDER = "fm:firstmate:update-progress" satisfies DownloadOrderChannel;
+export const WORK_PROGRESS_ORDER = "gm:gm:update-progress" satisfies DownloadOrderChannel;
 export type WorkDownloadAnswer = z.infer<
   (typeof downloadOrders)[typeof WORK_DOWNLOAD_ORDER]["response"]
 >;
@@ -232,7 +232,7 @@ export const SOURCE_BUILDS_CHANGE = "source-builds";
 /**
  * The order a home run from source asks a Mac that runs work for it, once
  * that computer lists `source-builds` (docs/devices.md, "Matching the home's build";
- * docs/helper.md, "Building the home's source"): get the home's committed
+ * docs/work-mode.md, "Building the home's source"): get the home's committed
  * source at `commit` from `FETCH_SOURCE_PATH` with its own key, install its
  * packages, build it, and have its background run Electron from that folder
  * on trial, as an update keeps a copy. It answers `restarts` as the update
@@ -242,7 +242,7 @@ export const SOURCE_BUILDS_CHANGE = "source-builds";
  * runs, the progress order says `fetching`, `installing` or `building`.
  */
 export const sourceOrders = {
-  "inf:source:build": {
+  "gm:source:build": {
     effect: "change",
     request: z.tuple([z.object({ commit: z.string().regex(/^[a-f0-9]{40,64}$/) })]),
     response: z.union([
@@ -255,14 +255,14 @@ export const sourceOrders = {
     ]),
   },
 } as const satisfies Record<
-  `inf:${string}`,
+  `gm:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
 export type SourceOrderChannel = keyof typeof sourceOrders;
 export const SOURCE_ORDER_CHANNELS = Object.keys(sourceOrders) as SourceOrderChannel[];
 /** The source build order's channel. */
-export const WORK_SOURCE_ORDER = "inf:source:build" satisfies SourceOrderChannel;
+export const WORK_SOURCE_ORDER = "gm:source:build" satisfies SourceOrderChannel;
 export type WorkSourceAnswer = z.infer<(typeof sourceOrders)[typeof WORK_SOURCE_ORDER]["response"]>;
 
 /** The contract change that brings `packageKind` in the hello and the package install order. */
@@ -283,7 +283,7 @@ export const PACKAGE_INSTALL_STEPS = ["fetch", "mismatch", "install"] as const;
 /**
  * The order a home asks a Linux computer that runs work from its system
  * package, once that computer lists `package-install-order`
- * (docs/devices.md, "Updating a package over the connection"; docs/helper.md,
+ * (docs/devices.md, "Updating a package over the connection"; docs/work-mode.md,
  * "Installing its package"): get the deb from `FETCH_APP_PATH` with its own
  * key, receive it as root in a folder only root may change, check its size
  * and SHA-256, and install it, under `sudo -S` with `password` on sudo's
@@ -293,13 +293,13 @@ export const PACKAGE_INSTALL_STEPS = ["fetch", "mismatch", "install"] as const;
  * not install software; `failed`: the step that stopped it; `updating`: an
  * update, a download or a build already runs there. Nothing is installed in
  * any of those. The home never replays it: a connection that drops before it
- * answers asks the captain again.
+ * answers asks the person again.
  */
 /** The longest account password the package install order carries, in characters. */
 export const PACKAGE_ORDER_PASSWORD_MAX = 1024;
 
 export const packageOrders = {
-  "inf:package:install": {
+  "gm:package:install": {
     effect: "change",
     request: z.tuple([
       z.strictObject({
@@ -317,20 +317,20 @@ export const packageOrders = {
     ]),
   },
 } as const satisfies Record<
-  `inf:${string}`,
+  `gm:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
 export type PackageOrderChannel = keyof typeof packageOrders;
 export const PACKAGE_ORDER_CHANNELS = Object.keys(packageOrders) as PackageOrderChannel[];
 /** The package install order's channel. */
-export const WORK_PACKAGE_ORDER = "inf:package:install" satisfies PackageOrderChannel;
+export const WORK_PACKAGE_ORDER = "gm:package:install" satisfies PackageOrderChannel;
 export type WorkPackageAnswer = z.infer<
   (typeof packageOrders)[typeof WORK_PACKAGE_ORDER]["response"]
 >;
 
 export const PACKAGE_KEPT_COPY_CHANGE = "package-kept-copy";
-export const WORK_PACKAGE_COPY_CHECK = "inf:package:copy-check";
+export const WORK_PACKAGE_COPY_CHECK = "gm:package:copy-check";
 export const packageCopyCheck = {
   effect: "read",
   request: z.tuple([]),

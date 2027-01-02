@@ -20,11 +20,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // Each case chains real git: 1.7 s at the fastest, and the bounded check 5.6 s (docs/test-cohorts.md).
 vi.setConfig({ testTimeout: 10_000 });
 
-// INF-8988's approved part 1 (the captain's ask: are re-reviews after a
+// An earlier task (the person's ask: are re-reviews after a
 // rebuild helpful or wasteful, and make them efficient): a passed review
 // carries across a rebuild whose own lines, with one line of context and
 // generated files left out, equal the reviewed version's, measured from the
-// batch or practice version it was rebuilt on. INF-8739 was rebuilt on
+// batch or practice version it was rebuilt on. An earlier task was rebuilt on
 // three batch versions with the same lines (851b0f979c134e50 each) and then
 // on one whose neighbors moved (566945c46704a751), which still owes a review.
 
@@ -104,7 +104,7 @@ function batchWith(name: string, edits: readonly Edit[]): string {
   return commit(apply(edits), `feat: ${name}`);
 }
 
-/** The task's change rebuilt on `on`, as its crewmate does when told to: the same edits on that version. */
+/** The task's change rebuilt on `on`, as its helper does when told to: the same edits on that version. */
 function rebuildOn(on: string, name: string, edits: readonly Edit[] = OWN): string {
   git(repo, "checkout", "-q", "-b", name, on);
   return commit(apply(edits), "feat(queue): name the waiting change");
@@ -147,7 +147,7 @@ async function carries(tasks: TaskService, head: string, bases: readonly string[
   return covered;
 }
 
-describe("a passed review across a batch rebuild (INF-8988)", () => {
+describe("a passed review across a batch rebuild", () => {
   const otherTask: Edit = ["queue.ts", "number {", "number /* every waiting change */ {"];
   const farCatalogLine: Edit = [
     "messages.json",
@@ -157,7 +157,7 @@ describe("a passed review across a batch rebuild (INF-8988)", () => {
   const nextCatalogLine: Edit = ["messages.json", '"Nothing waits."', '"Nothing waits yet."'];
 
   it("carries to rebuilds with the same lines and not to one whose neighbor moved", async () => {
-    // INF-8739's shape: reviewed on one batch, rebuilt on two more, then on one that edits next to it.
+    // An earlier task's shape: reviewed on one batch, rebuilt on two more, then on one that edits next to it.
     const first = batchWith("batch-1", [otherTask]);
     const reviewed = rebuildOn(first, "v1");
     const second = batchWith("batch-2", [farCatalogLine]);
@@ -232,8 +232,8 @@ describe("a passed review across a batch rebuild (INF-8988)", () => {
 });
 
 // Formal verification, bounded check: every way below a later version can
-// differ from the reviewed one, from either kind of reviewed base. The rule
-// (INF-8988): a pass carries only when the version's own changed lines, with
+// differ from the reviewed one, from either kind of reviewed base. The rule:
+// a pass carries only when the version's own changed lines, with
 // one line of context and generated files left out, equal the passed
 // version's. Each case's answer is worked out from what it changes.
 describe("the carry rule over every rebuild case", () => {
@@ -370,7 +370,7 @@ describe("the carry rule over every rebuild case", () => {
     }, 30_000);
 });
 
-describe("a placed task's pass across a rebuild (INF-8988)", () => {
+describe("a placed task's pass across a rebuild", () => {
   it("reads both versions on the computer holding them and carries only the same lines", async () => {
     const first = batchWith("batch-1", [["queue.ts", "number {", "number /* all */ {"]]);
     const reviewed = rebuildOn(first, "v1");

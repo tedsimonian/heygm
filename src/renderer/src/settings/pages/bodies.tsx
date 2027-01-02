@@ -4,8 +4,6 @@ import { useShellStore } from "../../app/store";
 import { isView } from "../../devices/viewWords";
 import {
   CardSizeRow,
-  CrewGroupingRow,
-  CrewLabelsRow,
   DarkLightRow,
   KeepMaximizedRow,
   LanguageRow,
@@ -14,6 +12,8 @@ import {
   OwnLookNote,
   SideBySideRow,
   SizeRow,
+  StudioGroupingRow,
+  StudioLabelsRow,
   StudioOpenRow,
   ThemesPage,
   useSavedLook,
@@ -21,7 +21,6 @@ import {
 import { CardLinksSection } from "../CardLinksSection";
 import { ClaudePolicySection } from "../ClaudePolicySection";
 import { CostLimitRow } from "../CostLimitRow";
-import { CrewActionsRow } from "../CrewActionsRow";
 import { DevicesTab } from "../DevicesTab";
 import { FontRows } from "../FontRows";
 import { GameJudgeRow } from "../GameJudgeRow";
@@ -50,6 +49,7 @@ import { PrivateSitesSection } from "../PrivateSitesSection";
 import { ResetRow } from "../ResetRow";
 import { SentPage, SharingSection } from "../SharingSection";
 import { StoryWriterRow } from "../StoryWriterRow";
+import { StudioActionsRow } from "../StudioActionsRow";
 import { PersonalResourcesRow, SubscriptionsTab } from "../SubscriptionsTab";
 import { SummaryPointRow } from "../SummaryPointRow";
 import { UsageConnectionRow } from "../UsageConnectionRow";
@@ -71,7 +71,7 @@ function Basics() {
       </From>
       <From section="general">
         <NotificationsRow />
-        <CrewActionsRow />
+        <StudioActionsRow />
         <StartAtLoginRow />
       </From>
     </PageRows>
@@ -93,8 +93,8 @@ function Look() {
         <From section="appearance">
           <OpenRow inner="music" />
           <FontRows />
-          <CrewLabelsRow />
-          <CrewGroupingRow />
+          <StudioLabelsRow />
+          <StudioGroupingRow />
           <KeepMaximizedRow />
           <SideBySideRow />
           <StudioOpenRow />
@@ -122,7 +122,7 @@ function AiAndSpending() {
     <PageRows sections={["subscriptions"]}>
       <OpenRow inner="accounts" />
       <From section="subscriptions">
-        <SubscriptionsTab part="firstmate" />
+        <SubscriptionsTab part="gm" />
         <CostLimitRow />
       </From>
       <OpenRow inner="used" />

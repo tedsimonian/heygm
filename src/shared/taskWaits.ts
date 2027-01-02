@@ -51,7 +51,7 @@ export function taskWaitText(
     reset: "reset",
     start: "start time",
   };
-  // A wait with no next event says nothing of time (INF-6805's plan, item 3), and no
+  // A wait with no next event says nothing of time (a plan, item 3), and no
   // line estimates an end. The one exception is below: background work says when it
   // began, a fact that already happened.
   const event = wait.next
@@ -60,7 +60,7 @@ export function taskWaitText(
   const recorded =
     detail && wait.since !== undefined ? ` · wait recorded ${clock(wait.since)}` : "";
   // A lone task wait whose line goes further, or ends in a hold, says where
-  // it stops in place of its label, as the tile does (INF-5578).
+  // it stops in place of its label, as the tile does.
   if (line) return `${waitChainWords(line, now)}${recorded}`;
   if (!detail) return event ?? "";
   // A task wait's label is the key it waits on, with its mark (`waitedTaskWords`).
@@ -118,7 +118,7 @@ export const checksWait = (wait: TaskWait): boolean =>
 /**
  * Where a lone task wait's line stops (`TaskView.waitChain`), only when that
  * says more than the task waited on: a further task, a time or an app
- * update (INF-5578). The board tile and the task card both name it.
+ * update. The board tile and the task card both name it.
  */
 export function waitStopsOf(task: {
   waits?: readonly TaskWait[];
@@ -178,8 +178,8 @@ export function recordAttentionWaits(task: {
 
 /**
  * Only the task card calls this; the shared list status, and the hover
- * preview's, keep their short reason (INF-2528), except that a lone wait
- * names where its line stops and that task's hold (INF-5578, `taskStatusOf`).
+ * preview's, keep their short reason, except that a lone wait
+ * names where its line stops and that task's hold (`taskStatusOf`).
  */
 export function taskWaitStatus(
   task: TaskStatusInput & { waits?: readonly TaskWait[]; hold?: unknown },
@@ -209,7 +209,7 @@ export function taskWaitStatus(
     task.workPosture?.reason === "checks" ||
     task.workPosture?.reason === "job" ||
     task.workPosture?.reason === "dependency" ||
-    (task.workPosture?.reason === "captain" &&
+    (task.workPosture?.reason === "person" &&
       task.waits.some((wait) => owned.has(wait.id) && wait.kind === "decision")) ||
     task.workPosture?.reason === "timed-wait" ||
     (task.workPosture?.reason === "access" && task.workPosture.hold?.class === "no_headroom") ||

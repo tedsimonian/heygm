@@ -173,7 +173,7 @@ describe("a batch of one whose story alone passes the host's description limit",
     expect(home.host.rewrites).toEqual([]);
     expect(home.heard.notes).toHaveLength(2);
 
-    // Its crewmate shortens the story and confirms it again at the same version.
+    // Its helper shortens the story and confirms it again at the same version.
     home.storyLengths.set(change.taskId, STORY_LENGTHS[0] as number);
     await home.batches.revise(REPO, change);
     await home.pass();
@@ -184,7 +184,7 @@ describe("a batch of one whose story alone passes the host's description limit",
   });
 });
 
-// Intent: INF-10669's approved plan, from the captain's pick "a clash only in files a project
+// Intent: An approved plan, from the person's pick "a clash only in files a project
 // marks generated no longer leaves a change out": the batch pull request names, in one line,
 // the generated files whose clash a change's merge settled by keeping the batch's copy.
 describe("a batch that kept its own copy of generated files a change clashed in", () => {

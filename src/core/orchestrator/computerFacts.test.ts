@@ -1,8 +1,8 @@
 import type { DeviceView } from "@shared/devices";
 import { describe, expect, it } from "vitest";
-import { reachedByCaptainKey, runningComputerVersions } from "./computerFacts";
+import { reachedByPersonKey, runningComputerVersions } from "./computerFacts";
 
-// Intent: INF-7554, piece 1 of the approved plan. The first mate said it could
+// Intent: Piece 1 of the approved plan. The GM said it could
 // not restart HeyGM on a computer its own computer reached over SSH,
 // because its per-turn facts said nothing of SSH. A computer added by its
 // address now carries that address and this computer's connection to it; one
@@ -82,9 +82,9 @@ describe("runningComputerVersions", () => {
     expect(before[1]?.ssh).toEqual({ address: "kun@mini.local" });
   });
 
-  // The captain's pick on the review (mark-own-key): where the captain's key
+  // The person's pick on the review (mark-own-key): where the person's key
   // was refused at setup and HeyGM let only its own key in, the fact says
-  // so, since a task's SSH with the captain's key cannot reach it.
+  // so, since a task's SSH with the person's key cannot reach it.
   it("marks a computer only HeyGM's own key reaches", () => {
     const facts = runningComputerVersions({
       home,
@@ -99,12 +99,12 @@ describe("runningComputerVersions", () => {
     });
   });
 
-  // The same pick keeps a crewmate from being told its own SSH reaches such a
+  // The same pick keeps a helper from being told its own SSH reaches such a
   // computer: PlacedSessions reads this to set the computers note's flag.
-  it("says the captain's key reaches only a computer added by its address where HeyGM let no key of its own in", () => {
+  it("says the person's key reaches only a computer added by its address where HeyGM let no key of its own in", () => {
     const ownKeyAtMini = (address: string) => address === "kun@mini.local";
-    expect(reachedByCaptainKey(mini, () => false)).toBe(true);
-    expect(reachedByCaptainKey(mini, ownKeyAtMini)).toBe(false);
-    expect(reachedByCaptainKey(studio, () => false)).toBe(false);
+    expect(reachedByPersonKey(mini, () => false)).toBe(true);
+    expect(reachedByPersonKey(mini, ownKeyAtMini)).toBe(false);
+    expect(reachedByPersonKey(studio, () => false)).toBe(false);
   });
 });

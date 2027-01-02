@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { passed, REPO, setup } from "../../../tests/helpers/batchesHarness";
 import { BATCH_WORDS } from "./batches";
 
-// Intent: INF-5186 piece 5, batches on Bitbucket (the captain's "adding
+// Intent: Batches on Bitbucket (the person's "adding
 // bitbucket as another forge integration just like github and gitlab,
 // reaching parity as much as possible"). Bitbucket's merge names no version,
 // so a batch merge whose outcome Bitbucket did not confirm - a 202, or an
@@ -169,7 +169,7 @@ describe("a batch merge whose outcome the host did not confirm", () => {
     expect(home.host.merges).toHaveLength(1);
   });
 
-  // Intent: INF-5566, the captain's answer on INF-5195's review: "Show the
+  // Intent: The person's answer on a review: "Show the
   // wait in Settings and the feed, with Try again", so a merge the host keeps
   // reading as running (Bitbucket reads an expired reference as pending too)
   // never holds the project's batch line silently. No time limit decides it.
@@ -197,7 +197,7 @@ describe("a batch merge whose outcome the host did not confirm", () => {
     expect(home.place(PARSER)).toMatchObject({ state: "merged", receipt: { number: 31 } });
   });
 
-  // The captain's pick on the review of this change: "Try again closes the old
+  // The person's pick on the review of this change: "Try again closes the old
   // pull request and opens a fresh one", so a merge the host may still finish
   // can never take a version whose checks never ran.
   it("answers Try again on a merge still read as running by closing its pull request and combining on a new one, and never sends the first merge again", async () => {
@@ -293,7 +293,7 @@ async function waitingBatch() {
   return home;
 }
 
-// Intent: INF-5595, found on the review of INF-5566, whose captain's pick for Try
+// Intent: Found on the review of an earlier task, whose person's pick for Try
 // again was "closes the old pull request and opens a fresh one". A host whose
 // merge names no version merges whatever the branch holds when its merge runs,
 // so while that merge may still finish, no automatic pass puts a new version on

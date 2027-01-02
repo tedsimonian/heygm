@@ -1,25 +1,25 @@
 # A held batch's repair carries only its own changes
 
-INF-7621's plan, from the captain's pick on INF-7598's card: "Only the held changes and its fix; waiting changes go next".
+A plan, from the person's pick on an earlier task's card: "Only the held changes and its fix; waiting changes go next".
 Every answer to a held batch used to combine the held changes with every change waiting in line, so each repair checked changes no run had seen beside the fix and could hold again on them.
 Now a fix joining, the awaited fix after a send-back, checks failing again with a fix, Try again and a send-back each combine only the held changes, less any sent back, and the approved fixes; changes approved meanwhile form the next batch.
 An approval at the early run's version and words while that run still runs waits for the run instead of combining again.
 
-What the crew and the first mate are now told:
+What the studio and the GM are now told:
 
 - `app_change`'s `project-batch-answer` line says Try again takes the batch's approved fix and nothing else from the line.
 - `check_change`'s answers to a fix declaration, a fix already approved, a send-back beside a fix and a send-back say the line waits for the next batch, and that a send-back leaving no change ends the batch.
 - The `batch-repair` skill says the same where it describes a fix's approval, a send-back and both at once.
 - The `batch-rebuild` wake says a rebuilt version joins its batch's next combine only before that batch ever holds.
 
-Homes: the first mate's rule is the action's line; the crewmate's are `check_change`'s answers, the `batch-repair` skill and the `batch-rebuild` wake; none is said twice.
+Homes: the GM's rule is the action's line; the helper's are `check_change`'s answers, the `batch-repair` skill and the `batch-rebuild` wake; none is said twice.
 No sentence of the measured prompt or tool surface changed: `node scripts/served-sentences.ts` lists none for either instruction set, so the fixed context costs nothing more.
 
 The altered sentences outside the measured text, marked:
 
 1. `project-batch-answer` line
-   - Before: Try a project's held batch of the captain's approved changes again on your own judgment, with every change waiting in line;
-   - After: Try a project's held batch of the captain's approved changes again on your own judgment, with its approved fix and nothing else from the line;
+   - Before: Try a project's held batch of the person's approved changes again on your own judgment, with every change waiting in line;
+   - After: Try a project's held batch of the person's approved changes again on your own judgment, with its approved fix and nothing else from the line;
    - Mark: kept (says what Try again now carries).
 2. `check_change` fix answer
    - Before: Otherwise, once approved, it joins the held batch behind the changes already there, with every change approved meanwhile behind it, the batch is combined again and its checks run again.

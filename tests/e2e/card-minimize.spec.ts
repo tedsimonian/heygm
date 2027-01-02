@@ -14,7 +14,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { startDemo } from "./demo";
 import { hintOf } from "./desktop";
 import { cardBody } from "./frames";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
@@ -36,7 +36,7 @@ import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 const TITLE = "Choose the launch window";
 const evidence = process.env.MINIMIZE_EVIDENCE;
 
-/** INF-476: minimizing preserves the open decision and its drafts; its task row brings it back. */
+/** Minimizing preserves the open decision and its drafts; its task row brings it back. */
 test("minimize preserves the decision and restores it from its own task row", async () => {
   test.setTimeout(150_000);
   const userDataDir = scratchDir("heygm-minimize-");
@@ -51,13 +51,13 @@ test("minimize preserves the decision and restores it from its own task row", as
     new CardStore(db).upsert({
       id: "minimize-choice",
       taskId: "minimize-launch",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: TITLE,
       priority: 20,
       status: "ready",
       createdAt: Date.now(),
-      body: '<p>Keep the launch and its review together.</p><fieldset><legend>When should we launch?</legend><label><input type="radio" name="launch" value="tuesday"> Tuesday</label><label><input type="radio" name="launch" value="friday"> Friday</label><label><input type="radio" name="launch" value="other" data-inf-write-in> Something else</label></fieldset>',
+      body: '<p>Keep the launch and its review together.</p><fieldset><legend>When should we launch?</legend><label><input type="radio" name="launch" value="tuesday"> Tuesday</label><label><input type="radio" name="launch" value="friday"> Friday</label><label><input type="radio" name="launch" value="other" data-gm-write-in> Something else</label></fieldset>',
       actions: [{ id: "go", label: "Use this window", default: true }],
     });
   } finally {
@@ -142,7 +142,7 @@ test("minimize preserves the decision and restores it from its own task row", as
   }
 });
 
-/** INF-476: notes on finished tasks and taskless cards have a way back; first mate restores only when asked. */
+/** Notes on finished tasks and taskless cards have a way back; GM restores only when asked. */
 test("legacy note-minimize requests keep the task or title row and retain visibility after restart", async () => {
   const userDataDir = scratchDir("heygm-minimized-notes-");
   const db = openDatabase(userDataDir);
@@ -157,7 +157,7 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
     tasks.close("finished-review", {
       status: "done",
       reason: "answered",
-      actor: "captain",
+      actor: "person",
       text: "Reviewed the launch.",
     });
     const store = new CardStore(db);
@@ -171,8 +171,8 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
         id,
         title,
         ...(taskId ? { taskId } : {}),
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         body: "<p>The review stays beside the launch.</p>",
         actions: [],
         status: "ready",
@@ -221,15 +221,15 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
       (await page.evaluate(() => window.heygm.cards.list())).find((card) => card.id === "week-note")
         ?.minimized,
     ).toBe(true);
-    // The ask ends on the first mate's answer, never on the character looking idle,
-    // which a relaunched first mate does before its turn starts.
-    await askFirstmate(
+    // The ask ends on the GM's answer, never on the character looking idle,
+    // which a relaunched GM does before its turn starts.
+    await askGm(
       page,
       APP_CATALOG_PROMPT_MARKER +
         JSON.stringify({ action: "show-card", value: { cardId: "week-note" } }),
     );
     await expect(shownCard(page, "Your weekly overview")).toBeVisible();
-    // The note's Got it reads it; no legacy minimized row remains (INF-2794).
+    // The note's Got it reads it; no legacy minimized row remains.
     await noteDone(page).click();
     await expect(nowFrame(page).getByRole("button", { name: /Your weekly overview/ })).toHaveCount(
       0,
@@ -239,15 +239,15 @@ test("legacy note-minimize requests keep the task or title row and retain visibi
   }
 });
 
-/** INF-476 answer where=A: minimizing in a viewing Mac is shared, and restoring at home updates that view. */
-test("legacy minimized-note visibility is shared by Macs that show the same first mate", async () => {
+/** An earlier task answer where=A: minimizing in a viewing Mac is shared, and restoring at home updates that view. */
+test("legacy minimized-note visibility is shared by Macs that show the same GM", async () => {
   const userDataDir = scratchDir("heygm-minimize-home-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "shared-note",
     title: "The shared launch review",
-    author: "firstmate",
-    meta: "firstmate",
+    author: "gm",
+    meta: "gm",
     body: "<p>Keep the review beside the launch.</p>",
     actions: [],
     status: "ready",
@@ -299,7 +299,7 @@ test("legacy minimized-note visibility is shared by Macs that show the same firs
   }
 });
 
-/** INF-476 assumption 5: the reading place survives a minimized card's in-session remount. */
+/** An earlier task assumption 5: the reading place survives a minimized card's in-session remount. */
 test("a legacy minimized-note request retains the review's reading place", async () => {
   const userDataDir = scratchDir("heygm-minimize-reading-");
   const db = openDatabase(userDataDir);
@@ -320,8 +320,8 @@ test("a legacy minimized-note request retains the review's reading place", async
   new CardStore(db).upsert({
     id: "reading-review",
     title: "Read the launch review",
-    author: "firstmate",
-    meta: "firstmate",
+    author: "gm",
+    meta: "gm",
     // One list, which a card keeps whole however long it is, where loose paragraphs would wait
     // in Advanced information (docs/advanced-information.md).
     body: `<h2>Before and after publishing</h2><ol>${[...checks, ...checks].map((check) => `<li>${check}</li>`).join("")}</ol>`,
@@ -354,7 +354,7 @@ test("a legacy minimized-note request retains the review's reading place", async
   }
 });
 
-test("INF-1879: one minus keeps an unanswered reply open without a warning", async () => {
+test("one minus keeps an unanswered reply open without a warning", async () => {
   const userDataDir = scratchDir("heygm-card-exits-");
   const db = openDatabase(userDataDir);
   let key = "";
@@ -368,8 +368,8 @@ test("INF-1879: one minus keeps an unanswered reply open without a warning", asy
     store.upsert({
       id: "exits-choice",
       taskId: "exits-launch",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: TITLE,
       priority: 20,
       status: "ready",
@@ -377,7 +377,7 @@ test("INF-1879: one minus keeps an unanswered reply open without a warning", asy
       body: "<p>Keep the launch and its review together.</p>",
       actions: [{ id: "go", label: "Use this window", default: true }],
     });
-    store.appendMessage({ cardId: "exits-choice", who: "captain", text: "Why Friday?" });
+    store.appendMessage({ cardId: "exits-choice", who: "person", text: "Why Friday?" });
   } finally {
     db.close();
   }
@@ -387,7 +387,7 @@ test("INF-1879: one minus keeps an unanswered reply open without a warning", asy
     await showCard(page, TITLE);
     const label = page.locator("[data-icon-label]");
     const putAside = shownEntry(page).getByRole("button", { name: PUT_ASIDE_LABEL, exact: true });
-    await test.step("INF-1879: the one minus says what it does and sends no unanswered-reply question", async () => {
+    await test.step("the one minus says what it does and sends no unanswered-reply question", async () => {
       await expect(shownEntry(page).locator("[data-card-leave]")).toHaveCount(1);
       await focusOn(putAside);
       await expect(label.filter({ hasText: PUT_ASIDE_REST })).toBeVisible();
@@ -416,23 +416,23 @@ test("INF-1879: one minus keeps an unanswered reply open without a warning", asy
 
 const PLAN = "Plan: split the large files";
 
-/** A plan card shaped like the one INF-2710 was found on: required questions, each with a recommendation and a Something else row. */
+/** A plan card shaped like the one earlier task was found on: required questions, each with a recommendation and a Something else row. */
 const PLAN_BODY = `<p>Thirty files are over 2,000 lines. I would split each one along the jobs it already does.</p>
 <fieldset><legend>Which direction?</legend>
-<label><input type="radio" name="direction" value="owners" required data-inf-recommended> Split along owners and delete as it goes</label>
+<label><input type="radio" name="direction" value="owners" required data-gm-recommended> Split along owners and delete as it goes</label>
 <label><input type="radio" name="direction" value="mechanical" required> Split mechanically by size</label>
-<label><input type="radio" name="direction" value="other" required data-inf-write-in> Something else</label></fieldset>
+<label><input type="radio" name="direction" value="other" required data-gm-write-in> Something else</label></fieldset>
 <fieldset><legend>Do the tests split too?</legend>
-<label><input type="radio" name="scope" value="all" required data-inf-recommended> Yes: tests, journeys and stand-ins split too</label>
+<label><input type="radio" name="scope" value="all" required data-gm-recommended> Yes: tests, journeys and stand-ins split too</label>
 <label><input type="radio" name="scope" value="source" required> Only the product code</label>
-<label><input type="radio" name="scope" value="other" required data-inf-write-in> Something else</label></fieldset>
+<label><input type="radio" name="scope" value="other" required data-gm-write-in> Something else</label></fieldset>
 <fieldset><legend>Should a size check hold the line?</legend>
-<label><input type="radio" name="size_check" value="yes" required data-inf-recommended> Yes: it refuses a file over 2,000 lines</label>
+<label><input type="radio" name="size_check" value="yes" required data-gm-recommended> Yes: it refuses a file over 2,000 lines</label>
 <label><input type="radio" name="size_check" value="no" required> No check</label>
-<label><input type="radio" name="size_check" value="other" required data-inf-write-in> Something else</label></fieldset>`;
+<label><input type="radio" name="size_check" value="other" required data-gm-write-in> Something else</label></fieldset>`;
 
-/** INF-2710 (the captain: "Keep picks across restarts"): a card put aside keeps its picks when the app starts again. */
-test("INF-2710: a put-aside decision keeps its picks across a restart", async () => {
+/** An earlier task (the person: "Keep picks across restarts"): a card put aside keeps its picks when the app starts again. */
+test("a put-aside decision keeps its picks across a restart", async () => {
   test.setTimeout(150_000);
   const userDataDir = scratchDir("heygm-minimize-restart-");
   const db = openDatabase(userDataDir);
@@ -446,7 +446,7 @@ test("INF-2710: a put-aside decision keeps its picks across a restart", async ()
     new CardStore(db).upsert({
       id: "restart-plan-card",
       taskId: "restart-plan",
-      author: "crewmate",
+      author: "helper",
       meta: "helper 1",
       title: PLAN,
       priority: 20,

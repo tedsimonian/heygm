@@ -32,7 +32,7 @@ import { openSize, openWindow } from "./window";
  * once when the key is not let in, and the row follows each step the home
  * says until it joins. A refusal keeps the address and says why; a Cancel
  * during a try ignores that try. Guardrail for restructuring the tab
- * (INF-2625's plan, the devices piece): the container's add flow, its
+ * (a plan, the devices piece): the container's add flow, its
  * asides and the setup store are reached by no unit test.
  */
 
@@ -59,28 +59,28 @@ const JOINED: DeviceView = {
   ssh: { state: "connected" },
 };
 
-type AddAnswer = InvokeResponse<"inf:devices:add">;
+type AddAnswer = InvokeResponse<"gm:devices:add">;
 
 test("adding a computer by its address follows each step, keeps a refused address, and ignores a cancelled try", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:list", []);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
+  bridge.answer("gm:devices:list", []);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
   const looks: ReturnType<typeof held<NearbyMacsView>>[] = [];
-  bridge.answer("inf:devices:nearby", (watching) => {
+  bridge.answer("gm:devices:nearby", (watching) => {
     if (!watching) return { state: "off", user: null, macs: [] };
     const look = held<NearbyMacsView>();
     looks.push(look);
     return look.promise;
   });
   const adds: ReturnType<typeof held<AddAnswer>>[] = [];
-  bridge.answer("inf:devices:add", () => {
+  bridge.answer("gm:devices:add", () => {
     const add = held<AddAnswer>();
     adds.push(add);
     return add.promise;
   });
-  const addRequests = () => bridge.requests("inf:devices:add");
+  const addRequests = () => bridge.requests("gm:devices:add");
   await openSize();
   await openWindow(bridge);
   const devices = await openDevices();
@@ -92,7 +92,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
   const field = () => document.querySelector<HTMLInputElement>("#device-remote-login");
 
   // Section: + A computer opens the address form at once, with the caret in its field and the
-  // link and the command under it, each reached with Tab (INF-4926's plan, lead =
+  // link and the command under it, each reached with Tab (a plan, lead =
   // address-form-first).
   {
     const aside = await openAddress();
@@ -119,8 +119,8 @@ test("adding a computer by its address follows each step, keeps a refused addres
   // look never covers a newer push.
   {
     const aside = document.querySelector("[data-device-address-question]") as HTMLElement;
-    await expect.poll(() => bridge.requests("inf:devices:nearby")).toEqual([[true]]);
-    bridge.push("inf:devices:nearby", { state: "looking", user: USER, macs: [NEARBY_MAC] });
+    await expect.poll(() => bridge.requests("gm:devices:nearby")).toEqual([[true]]);
+    bridge.push("gm:devices:nearby", { state: "looking", user: USER, macs: [NEARBY_MAC] });
     looks[0]?.resolve({ state: "looking", user: USER, macs: [] });
     const row = await shown(`[data-device-nearby-mac="${NEARBY_MAC.at}"]`);
     expect(row.textContent).toContain(NEARBY_MAC.name);
@@ -155,7 +155,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
     expect(confirm.textContent).toContain(remoteLoginWords.confirmQuestion(address)[0]);
     expect(confirm.querySelector("[data-device-check-line]")?.textContent).toBe(CHECK_LINE);
     expect(document.querySelector("[data-device-adding]")).toBeNull();
-    await expect.poll(() => bridge.requests("inf:devices:nearby").at(-1)).toEqual([false]);
+    await expect.poll(() => bridge.requests("gm:devices:nearby").at(-1)).toEqual([false]);
   }
 
   // Section: Cancel on the check line goes back to the address, kept as typed.
@@ -213,7 +213,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
     await gone("[data-device-password-question]");
     const adding = await shown(`[data-device-adding="${address}"]`);
     expect(adding.textContent).toContain(remoteLoginWords.lettingInRow(address));
-    bridge.push("inf:event", {
+    bridge.push("gm:event", {
       type: "device_setup",
       address,
       doing: "add",
@@ -228,7 +228,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
     expect(document.querySelector(`[data-device-adding="${address}"]`)?.textContent).toContain(
       NEARBY_MAC.name,
     );
-    bridge.push("inf:event", {
+    bridge.push("gm:event", {
       type: "device_setup",
       address,
       doing: "add",
@@ -242,7 +242,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
       .poll(() => document.querySelector(`[data-device-adding="${address}"]`)?.textContent)
       .toContain(remoteLoginWords.sendingRow(NEARBY_MAC.name, 48 * 1024 * 1024));
     const joined = { ...JOINED, remoteLogin: address };
-    bridge.push("inf:devices", [joined]);
+    bridge.push("gm:devices", [joined]);
     adds[4]?.resolve(joined);
     await gone("[data-device-adding]");
     await selectDevice(joined.id);
@@ -257,7 +257,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
     expect(field()?.value).toBe("");
     await userEvent.fill(field() as HTMLInputElement, far);
     await userEvent.click(button(aside, "Add it"));
-    adds[5]?.reject(refusedAs("inf:devices:add", refusal.join("\n")));
+    adds[5]?.reject(refusedAs("gm:devices:add", refusal.join("\n")));
     await expect
       .poll(() =>
         [...document.querySelectorAll("[data-device-address-refusal]")].map(
@@ -276,13 +276,13 @@ test("adding a computer by its address follows each step, keeps a refused addres
     expect(addRequests().at(-1)).toEqual([far, {}]);
     await userEvent.click(button(aside, "Cancel"));
     await gone("[data-device-address-question]");
-    adds[6]?.reject(refusedAs("inf:devices:add", refusal.join("\n")));
+    adds[6]?.reject(refusedAs("gm:devices:add", refusal.join("\n")));
     await afterNextFrame();
     expect(document.querySelector("[data-device-address-question]")).toBeNull();
     expect(document.querySelector("[data-device-address-refusal]")).toBeNull();
   }
 
-  // Section: a Mac whose user runs another first mate's work asks once, and
+  // Section: a Mac whose user runs another GM's work asks once, and
   // the yes adds it, leaving that one.
   {
     const aside = await openAddress();

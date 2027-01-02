@@ -16,7 +16,7 @@ import {
   type CardWidth,
   cardMetaWords,
   cardTakesReplies,
-  firstmateOwnCard,
+  gmOwnCard,
   MERGE_CLOSES_MARK,
   mergeEffectOf,
   splitMergeClosesLine,
@@ -124,7 +124,7 @@ import { factStripOf, stripAsksFirst } from "./entryView";
  */
 function pickedCount(answers: FrameAnswers | undefined): number {
   return (
-    // A skip's Default is the card's proposal, never a pick (INF-4425).
+    // A skip's Default is the card's proposal, never a pick.
     answers?.answers.filter(
       (answer) => !answer.skipped && (answer.values.length > 0 || answer.written !== undefined),
     ).length ?? 0
@@ -148,7 +148,7 @@ function footerAnswers(answers: FrameAnswers): string {
     of: answers.of,
     changed: answers.changed,
     // The required questions still without an answer, and the questions
-    // left to their Default (INF-4425).
+    // left to their Default.
     unanswered: answers.of - answers.answered,
     defaults: answers.defaults ?? 0,
   });
@@ -171,14 +171,14 @@ export type StackedCardProps = {
   /** Prepared before it is shown: only its body, drawn at its final width. */
   bare?: boolean;
   /**
-   * The captain can act on it: shown and on screen. A prepared or leaving
+   * The person can act on it: shown and on screen. A prepared or leaving
    * card raises nothing, and the readings its body posts wait until it is
    * shown before they become its saved draft.
    */
   active?: boolean;
   /**
    * The card's one field, drawn above its choices with Chat at the right
-   * edge of their row (INF-924); none while its thread is open beside it.
+   * edge of their row; none while its thread is open beside it.
    */
   reply?: React.ReactNode;
   /**
@@ -190,7 +190,7 @@ export type StackedCardProps = {
   inPlaceThread?: boolean;
   /**
    * Whether its head draws Point at: wherever the card's field is drawn, under
-   * it or at its thread's foot (the captain's ask, INF-9039).
+   * it or at its thread's foot (the person's ask).
    */
   pointAt?: boolean;
   /** Whether its head draws the size and leave buttons (ResponseCard's `corner`). */
@@ -198,11 +198,11 @@ export type StackedCardProps = {
   threadWorking?: boolean;
   /**
    * While its thread is open beside it, the place under the thread's field
-   * where its choices go instead of the card's own foot (the captain's
-   * INF-1919 note); its fact strip stays at the card's foot.
+   * where its choices go instead of the card's own foot (the person's
+   * an earlier task note); its fact strip stays at the card's foot.
    */
   choicesIn?: HTMLElement | null;
-  /** Settles with the request's outcome: a body's own `inf.action` rejects with its refusal. */
+  /** Settles with the request's outcome: a body's own `gm.action` rejects with its refusal. */
   onAction: (
     actionId: string,
     source?: CardActionSource,
@@ -265,10 +265,10 @@ export function StackedCard({
     changesOff(s.thisMac) && isView(s.thisMac) ? changesOffWords(s.thisMac) : null,
   );
   // The button a call's voice got ready here, lit while it waits for the
-  // captain's yes to its read-back (docs/live-voice.md, "Buttons held for the click").
+  // person's yes to its read-back (docs/live-voice.md, "Buttons held for the click").
   const armed = useArmedAction(card.id);
   // A button done only on that Mac - one that opens one of its Settings
-  // sections, or hands the captain a task's browser - says so on rest,
+  // sections, or hands the person a task's browser - says so on rest,
   // before the click; the click sends nothing (`actOnCard`).
   const thisMac = useShellStore((s) => s.thisMac);
   const thereWords = (action: CardAction) =>
@@ -314,7 +314,7 @@ export function StackedCard({
     heldAnswers.current = null;
     setCardAnswers(card.id, reading);
   }, [active, card.id, setCardAnswers]);
-  // A clip the captain pressed plays in this card's strip until the card leaves the front.
+  // A clip the person pressed plays in this card's strip until the card leaves the front.
   const sound = useCardSound((s) => (s.sound?.cardId === card.id ? s.sound : null));
   useEffect(() => {
     if (!active) stopCardSound(card.id);
@@ -333,10 +333,10 @@ export function StackedCard({
   useLayoutEffect(() => {
     if (bodyPending || showThread) forgetStepReading();
   }, [bodyPending, showThread, forgetStepReading]);
-  // A line that arrives after the thread's first read - the captain's own
+  // A line that arrives after the thread's first read - the person's own
   // reply, or its author's answer - turns an in-place thread into view, as
   // it opens a collapsed one beside the card (`applyThread`): left on the
-  // body, the overlay's reply showed nowhere (the captain, INF-7222).
+  // body, the overlay's reply showed nowhere (the person).
   const readCount = useRef<number | null>(null);
   useEffect(() => {
     if (!threadLoaded) return;
@@ -381,7 +381,7 @@ export function StackedCard({
     : card.changes?.marks;
   const asking = answers !== undefined && answers.of > 0;
   // A closing choice waits until every question the body requires has an
-  // answer (the captain's Q2 A); a non-closing one sends what there is.
+  // answer (the person's Q2 A); a non-closing one sends what there is.
   const unanswered = asking && answers.answered < answers.of;
   // A suggestion counts as an answer, so questions behind a tab are read once before a yes sends them.
   const parts = answers?.parts;
@@ -456,16 +456,16 @@ export function StackedCard({
     return () => body.removeEventListener(QUESTION_EVENT, heard);
   });
   // The task the card is about leads its head as the card's door to the
-  // task's record (INF-358); a card about no task draws no key. A first mate
-  // card is its own (INF-2714): its head says GM, after the projects
+  // task's record; a card about no task draws no key. A GM
+  // card is its own: its head says GM, after the projects
   // of the tasks it acts on or names (#311). Every task key in the card's
   // words is a link on every card, its own task's included.
-  const firstmate = firstmateOwnCard(card);
+  const gm = gmOwnCard(card);
   // A question of the GM's opens with "Your GM asks", so its name is not said twice.
   const found = useCardTask(card);
-  const task = firstmate ? null : found;
+  const task = gm ? null : found;
   // The task's name leads the head already and says whose card this is.
-  const repeats = firstmate ? chrome === "decision" : task !== null;
+  const repeats = gm ? chrome === "decision" : task !== null;
   const meta = repeats ? "" : cardMetaWords(card.meta);
   const groups = footerGroups(card.actions);
   const [discardOffer, askDiscard] = useState<string | null>(null);
@@ -478,7 +478,7 @@ export function StackedCard({
   const admin = active && !bare && isView(thisMac) && thisMac.adminSteps;
   const terminal = admin && terminalSource(card);
   // Review first on someone else's pull request whose author's own
-  // HeyGM record already covers this version asks first (INF-16705),
+  // HeyGM record already covers this version asks first,
   // the same way Discard does: its press shows the question in the footer.
   const [carefulOffer, askCareful] = useState<string | null>(null);
   const confirmsCareful = (action: CardAction) =>
@@ -515,8 +515,8 @@ export function StackedCard({
     writing || pictureCount > 0 || fileCount > 0,
   );
   const lift = footPlace === "lifted";
-  // Every live note's one button sits where a decision's default does, on ⌘1
-  // (INF-2794); a core from before it still sends only an answer's Done.
+  // Every live note's one button sits where a decision's default does, on ⌘1;
+  // a core from before it still sends only an answer's Done.
   const noteDone = !bare && card.actions.length === 0 ? card.noteDone : undefined;
   const noteWords = noteDone && wordedNoteDone(noteDone);
   const pressNote = useShellStore((s) => s.pressNote);
@@ -528,7 +528,7 @@ export function StackedCard({
   // The line at the left, before the choices: the hold's or what goes with them.
   const footLine = filesFirst || carriedLine !== null;
   // Chat ends the choices wherever the card's field is drawn: under the card's
-  // own field, or in the thread's slot under its field (INF-924, INF-9039).
+  // own field, or in the thread's slot under its field.
   const chat =
     chatOpens !== undefined ? (
       <ChatButton key="chat" cardId={card.id} onOpen={chatOpens} />
@@ -618,7 +618,7 @@ export function StackedCard({
             action.effect?.kind === "host" &&
             action.effect.op === "confirm-required-action" &&
             card.awaiting === "answer";
-          const actionOff = answering ? m.shellCardMateAnswering() : offWords;
+          const actionOff = answering ? m.shellCardGmAnswering() : offWords;
           const lit = armed === action.id;
           const words = action.confirmDiscard
             ? m.cardMergeDiscard()
@@ -632,7 +632,7 @@ export function StackedCard({
               data-voice-armed={lit ? "" : undefined}
               // Where Go to the card's buttons lands (docs/keyboard.md).
               data-card-action-default={action.default ? "" : undefined}
-              // `cards.decline` presses the decision's way to say no (INF-3108).
+              // `cards.decline` presses the decision's way to say no.
               data-card-declines={action.declines ? "" : undefined}
               data-card-choice={at !== undefined && at < choiceKeys.length ? at : undefined}
               aria-keyshortcuts={choiceKey?.keys ? choiceKey["aria-keyshortcuts"] : undefined}
@@ -683,7 +683,7 @@ export function StackedCard({
                   void collect(true);
                   return;
                 }
-                // A press that closed an open note's editor only queued it (INF-3786).
+                // A press that closed an open note's editor only queued it.
                 if (pressQueuedNote()) return;
                 if (action.confirmDiscard) {
                   askDiscard(offer);
@@ -715,7 +715,7 @@ export function StackedCard({
             </Button>
           );
           // Critique and Review first carry their model menu where the
-          // first mate's computer offers it (docs/delivery-rigor.md,
+          // GM's computer offers it (docs/delivery-rigor.md,
           // "Choosing the model that reviews").
           if (hasModelMenu(action) && homeTakesReviewModels(thisMac))
             return (
@@ -767,8 +767,8 @@ export function StackedCard({
                 data-key-command={choiceKeys[0]?.["data-key-command"]}
                 pending={pending?.actionId === NOTE_DONE_ACTION_ID}
                 disabled={Boolean(pending)}
-                // The button stays pressable so a press that queues an open note lands
-                // (INF-3786); against an older home a file, picture or queued note goes as a
+                // The button stays pressable so a press that queues an open note lands;
+                // against an older home a file, picture or queued note goes as a
                 // reply first, and the press is held.
                 off={offWords !== null}
                 note={
@@ -945,7 +945,7 @@ export function StackedCard({
           </span>
         )}
         {notesFirst && (
-          <span className="inf-annotation-count" data-card-note-count="" aria-live="polite">
+          <span className="gm-annotation-count" data-card-note-count="" aria-live="polite">
             {queuedNotesWords(noteCount)}
           </span>
         )}
@@ -1015,11 +1015,11 @@ export function StackedCard({
         taskKey={
           bare ? undefined : task ? (
             <CardTaskKey task={task} cardId={card.id} />
-          ) : firstmate && card.projects ? (
+          ) : gm && card.projects ? (
             <CardProjectParts projects={card.projects} cardId={card.id} />
           ) : undefined
         }
-        meta={firstmate && card.model ? { author: meta } : meta}
+        meta={gm && card.model ? { author: meta } : meta}
         reviewFinding={Boolean(card.reviewTaskId)}
         quick={card.quick}
         theirs={card.theirs}
@@ -1200,7 +1200,7 @@ export function StackedCard({
               onSound={(clip) => playCardSound(card.id, clip)}
               // A starter's words go to the main message box without sending;
               // the welcome's folder starter opens
-              // the system's folder picker instead on the first mate's own computer.
+              // the system's folder picker instead on the GM's own computer.
               onDraft={(text, starter) => {
                 const route = welcomeStarter(card.body, starter);
                 const shell = useShellStore.getState();

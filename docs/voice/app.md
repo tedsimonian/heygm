@@ -154,7 +154,7 @@ People read these notes after an update, and they come from the change files in 
 | --- | --- | --- |
 | "Oops! Something went wrong while saving." | "I could not save this answer. Please try again." | Says what, and what to do |
 | "Let's find your perfect engine!" | "Which engine should run your game?" | A real question, no cheering |
-| "Your crew's on it! Grab a coffee." | "Your helpers are working. You can leave. I call you when it is your turn." | Literal, and says when to come back |
+| "Your studio's on it! Grab a coffee." | "Your helpers are working. You can leave. I call you when it is your turn." | Literal, and says when to come back |
 | "Invalid input: idea is required" | "Type your idea here, or press the microphone." | Tells the person what to do before anything fails |
 | "Submit" | "Make this change" | The press says what it does |
 

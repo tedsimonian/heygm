@@ -10,7 +10,7 @@ const BOARD_ORDER: readonly Slot[] = ["premium", "high", "medium", "low"];
  * The one wording of a level (docs/routing.md, "A level's words"). A level
  * names how hard a task is - Hard, Normal, Simple - so it is never read as
  * the reasoning, whose words are Low, Medium and High; On demand names the
- * level the captain asks for, since no work is sorted into it on its own. The
+ * level the person asks for, since no work is sorted into it on its own. The
  * saved values (premium, high, medium, low) never change and never reach a
  * person.
  */
@@ -61,7 +61,7 @@ export function levelModel(slot: Slot): string {
 /**
  * The levels in board order as one phrase about the work they take:
  * "hard tasks", "hard and normal tasks", "on demand, hard and simple tasks" -
- * an on demand task is one the captain asked an on demand model for.
+ * an on demand task is one the person asked an on demand model for.
  */
 export function levelList(slots: readonly Slot[]): string {
   const names = BOARD_ORDER.filter((slot) => slots.includes(slot)).map(levelName);
@@ -74,10 +74,10 @@ function joined(words: readonly string[]): string {
 }
 
 /**
- * A level as the first mate reads it: the value its tools take, then the
- * word the captain reads, "high (Hard)" or "premium (On demand)", so what it
+ * A level as the GM reads it: the value its tools take, then the
+ * word the person reads, "high (Hard)" or "premium (On demand)", so what it
  * says matches the screen.
  */
-export function levelForFirstmate(slot: Slot): string {
+export function levelForGm(slot: Slot): string {
   return `${slot} (${inLanguage(SOURCE_LANGUAGE, () => levelWord(slot))})`;
 }

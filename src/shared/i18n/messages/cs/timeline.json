@@ -1,9 +1,9 @@
 {
   "timelineActorApp": "Zaznamenáno aplikací",
-  "timelineActorCaptain": "Zaznamenáno vámi",
   "timelineActorCardScript": "Zaznamenáno skriptem karty",
-  "timelineActorCrewmate": "Zaznamenáno pomocníkem",
-  "timelineActorFirstmate": "Zaznamenáno GM",
+  "timelineActorGm": "Zaznamenáno GM",
+  "timelineActorHelper": "Zaznamenáno pomocníkem",
+  "timelineActorPerson": "Zaznamenáno vámi",
   "timelineActorUnknown": "Neznámý autor",
   "timelineBriefRevised": "Zadání bylo upraveno.",
   "timelineCardChoiceRecommended": "{label} (doporučeno)",

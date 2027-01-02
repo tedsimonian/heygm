@@ -12,8 +12,8 @@ import {
 import type { Scheduler } from "../orchestrator/scheduler";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { ScheduleRecord } from "../storage/scheduleStore";
-import type { CaptainMerge } from "./captainMerges";
 import { isWorthTelling, projectFaultWords } from "./faultWords";
+import type { PersonMerge } from "./personMerges";
 import type { ProjectPanels } from "./projectPanels";
 import type { ProjectRunbooks } from "./projectRunbooks";
 import { commitsLanded, commitsTouching, readProjectFolder } from "./readFolder";
@@ -25,13 +25,13 @@ import { commitsLanded, commitsTouching, readProjectFolder } from "./readFolder"
  * of one of its rules. Every write goes through the Scheduler, the rules'
  * one writer.
  *
- * What a rule runs is text the captain approved: a new rule arrives turned
+ * What a rule runs is text the person approved: a new rule arrives turned
  * off, a rule that is off follows its file, and a rule that is on takes new
  * text only when every commit that changed its two files landed through a
- * merge that counts as the captain's. Anything else waits for the captain's
+ * merge that counts as the person's. Anything else waits for the person's
  * Apply, and the rule runs its last applied text meanwhile. A faulty file holds
  * back only what it declares, keeps its last applied version, and the
- * first mate hears once per commit.
+ * GM hears once per commit.
  */
 
 export type FileRulesScheduler = Pick<
@@ -50,9 +50,9 @@ export type ProjectFileRulesOptions = {
    * brings it up to date with where the project lives, as before a run.
    */
   head: (repoDir: string, fetch: boolean) => Promise<string>;
-  /** The merges that count as the captain's on the repository's default branch, as receipts name them. */
-  captainMerges: (repoId: string) => readonly CaptainMerge[];
-  /** Wakes the first mate (the faults wake, once per commit). */
+  /** The merges that count as the person's on the repository's default branch, as receipts name them. */
+  personMerges: (repoId: string) => readonly PersonMerge[];
+  /** Wakes the GM (the faults wake, once per commit). */
   notify: (wake: TypedWake) => void;
   /** Told after a read changed what Automation or Projects shows. */
   changed?: () => void;
@@ -85,7 +85,7 @@ export type ProjectFileRulesOptions = {
   zone: () => string;
 };
 
-/** A rule's file change waiting for the captain's Apply: its new text, or its removal. */
+/** A rule's file change waiting for the person's Apply: its new text, or its removal. */
 export type PendingFileRule =
   | { commit: string; rule: ProjectRule }
   | { commit: string; removed: true };
@@ -94,11 +94,11 @@ export type PendingFileRule =
 export type FileSettingsStore = {
   applied: (repoId: string) => AppliedFileSettings | undefined;
   apply: (repoId: string, commit: string, settings: ProjectFileSettings) => void;
-  /** Record, or clear with undefined, a change waiting for the captain's Apply. */
+  /** Record, or clear with undefined, a change waiting for the person's Apply. */
   wait: (repoId: string, pending: PendingFileSettings | undefined) => void;
 };
 
-/** A change to a repository's `settings.json` waiting for the captain's Apply. */
+/** A change to a repository's `settings.json` waiting for the person's Apply. */
 export type PendingFileSettings = { commit: string; settings: ProjectFileSettings };
 
 export type RepositoryFaults = {
@@ -122,7 +122,7 @@ type Reading = {
 
 export class ProjectFileRules {
   private readonly readings = new Map<string, Reading>();
-  /** Each captain merge's landed commits, by its range, read once: a commit's history never changes. */
+  /** Each person merge's landed commits, by its range, read once: a commit's history never changes. */
   private readonly landed = new Map<string, readonly string[]>();
   private unregister: (() => void) | undefined;
 
@@ -191,10 +191,10 @@ export class ProjectFileRules {
   }
 
   /**
-   * The captain's Apply (docs/project-files.md, "Apply"): the rule takes the
-   * change Settings showed, at `commit`, stamped as the captain's, or goes
+   * The person's Apply (docs/project-files.md, "Apply"): the rule takes the
+   * change Settings showed, at `commit`, stamped as the person's, or goes
    * when the change removed its files. A change that moved since is refused,
-   * so a click never applies text the captain did not see.
+   * so a click never applies text the person did not see.
    */
   async apply(record: ScheduleRecord, commit: string): Promise<"applied" | "retired"> {
     const source = record.source;
@@ -211,7 +211,7 @@ export class ProjectFileRules {
       return "retired";
     }
     this.options.scheduler.applyFileRule(record.id, waiting.rule, waiting.commit, {
-      captain: true,
+      person: true,
     });
     this.options.changed?.();
     return "applied";
@@ -282,7 +282,7 @@ export class ProjectFileRules {
     // the tick that saw it go retired them.
     if (!this.options.repositories().some((each) => each.id === repoId)) return;
     const project = this.options.projectOf(repoId);
-    // Each rule is looked up again just before its decision: the captain
+    // Each rule is looked up again just before its decision: the person
     // may turn a draft on while an earlier rule's history is read.
     const current = (key: string) =>
       this.options.scheduler.fileRules(repoId).find((record) => record.source?.key === key);
@@ -320,7 +320,7 @@ export class ProjectFileRules {
         } else if (
           await this.approvedChange(repo.path, record.source?.commit, head, rule.paths, approved)
         ) {
-          this.options.scheduler.applyFileRule(record.id, rule, head, { captain: true });
+          this.options.scheduler.applyFileRule(record.id, rule, head, { person: true });
         } else {
           pending.set(key, { commit: head, rule });
         }
@@ -379,7 +379,7 @@ export class ProjectFileRules {
   }
 
   /**
-   * The captain's Apply of a repository's waiting settings change, at the
+   * The person's Apply of a repository's waiting settings change, at the
    * commit Settings showed; refused when the change moved since.
    */
   async applySettings(repoId: string, commit: string): Promise<void> {
@@ -399,9 +399,9 @@ export class ProjectFileRules {
    * Which settings a read at `head` applies (docs/project-files.md, "Which
    * settings apply"), by the rules' own rule: a change every commit of which
    * since the applied one landed through a merge that counts as the
-   * captain's applies now, and any other waits for Apply, returned here. A first read applies
+   * person's applies now, and any other waits for Apply, returned here. A first read applies
    * a file that sets nothing and holds one that sets something, since no
-   * merge of the captain's brought it. Settings a fault holds back keep what
+   * merge of the person's brought it. Settings a fault holds back keep what
    * they last applied, and nothing waits.
    */
   private async settingsAt(
@@ -442,7 +442,7 @@ export class ProjectFileRules {
   }
 
   /**
-   * The captain's Apply of a project runbook's waiting change, at the
+   * The person's Apply of a project runbook's waiting change, at the
    * commit Settings showed; refused when the change moved since.
    */
   async applyRunbook(repoId: string, id: string, commit: string): Promise<void> {
@@ -454,7 +454,7 @@ export class ProjectFileRules {
   }
 
   /**
-   * The captain's Apply of a project panel's waiting change, at the commit
+   * The person's Apply of a project panel's waiting change, at the commit
    * Settings showed; a change asking for more puts its add card up instead.
    */
   async applyPanel(repoId: string, id: string, commit: string): Promise<void> {
@@ -468,7 +468,7 @@ export class ProjectFileRules {
   /**
    * Whether every commit that changed a rule's or the settings' files since
    * the version applied, `from`, landed through a merge that counts as the
-   * captain's. A default branch that no longer holds the applied commit
+   * person's. A default branch that no longer holds the applied commit
    * approves nothing.
    */
   private async approvedChange(
@@ -488,7 +488,7 @@ export class ProjectFileRules {
 
   private async approvedCommits(repoDir: string, repoId: string): Promise<Set<string>> {
     const set = new Set<string>();
-    for (const merge of this.options.captainMerges(repoId)) {
+    for (const merge of this.options.personMerges(repoId)) {
       const range = merge.from ? `${merge.from}..${merge.sha}:${merge.source ?? ""}` : merge.sha;
       let landed = this.landed.get(range);
       if (!landed) {

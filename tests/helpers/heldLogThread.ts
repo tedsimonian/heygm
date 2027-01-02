@@ -6,7 +6,7 @@ import { type FoldedLog, type LogFolding, sqliteThread } from "../../src/core/st
 import { scratchDir } from "./scratchDirs";
 
 /**
- * A write-ahead log a test folds at the moment it says (INF-17195): the
+ * A write-ahead log a test folds at the moment it says: the
  * database, its log and the thread that folds are real, and only when a fold
  * runs and when its answer lands is the test's.
  */

@@ -5,8 +5,8 @@ import type { ModelChoice, ModelChoiceCandidate } from "./modelChoice";
 import type { ModelReason } from "./modelReason";
 
 /**
- * The words of the task record's Why this model drawing (INF-11730, the
- * captain's drawing A): the kind of work, then the level it asked for, then
+ * The words of the task record's Why this model drawing (the
+ * person's drawing A): the kind of work, then the level it asked for, then
  * the model, each step's value and one line on why. Every word comes from
  * the decision's saved facts; a fact the record does not hold says nothing.
  * Kind and level are named in words, never as the rule id or the
@@ -188,7 +188,7 @@ export function otherModelNote(
       break;
   }
   // A decision saved before outcomes still names the model its reviewer
-  // placement passed over (INF-9161).
+  // placement passed over.
   if (candidate.passedOver)
     return choice.reviewer === "kept"
       ? m.modelWhyOutcomeAllowance({ floor: formatNumber(choice.floorPercent) })

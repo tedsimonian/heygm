@@ -16,13 +16,13 @@ import org.junit.runner.RunWith
  * card per automation run" (docs/automation.md, "A run's card"), whose rows are the questions a rule's run tasks ask.
  *
  * Data: the home's `run-card`, one rule's run card on the home's real core with three rows, each asking whether to close
- * an issue as a duplicate, keep it open or ask its reporter, the crew's pick Close it; then `run-card-leave` closes the
+ * an issue as a duplicate, keep it open or ask its reporter, the studio's pick Close it; then `run-card-leave` closes the
  * first row's task and `run-card-revise` revises the last row's own card. Completion: the phone draws every row's
  * question; after each step every row shows, and the computer's draft holds, exactly that row's own pick; the second
  * row's pick stays on it once the first row has left; the last row's pick clears once its own card changed; and Send my
- * picks answers each remaining row's own card with its pick, which its task keeps as the captain's words and its
- * crewmate is told. The journey presses only the body's choices, so no field takes focus and no keyboard opens, the
- * first row's leave included, which draws the body again while it holds the focus the presses gave it (INF-13233).
+ * picks answers each remaining row's own card with its pick, which its task keeps as the person's words and its
+ * helper is told. The journey presses only the body's choices, so no field takes focus and no keyboard opens, the
+ * first row's leave included, which draws the body again while it holds the focus the presses gave it.
  */
 @RunWith(AndroidJUnit4::class)
 class CardsRunJourney : Journey() {
@@ -43,13 +43,13 @@ class CardsRunJourney : Journey() {
         for (question in questions) {
             if (!CardNodes.waitUntil(WAIT_MS) { drawn(question) }) fail("The run card on the phone does not draw the row asking \"$question\"\n${tree()}")
         }
-        picks(listOf(null, null, null), "501.crew_502.crew_503.crew")
+        picks(listOf(null, null, null), "501.studio_502.studio_503.studio")
         picture("run-card-rows")
 
-        // Keep the second issue open and ask the third's reporter; the first row keeps the crew's pick.
+        // Keep the second issue open and ask the third's reporter; the first row keeps the studio's pick.
         choose(keep, row = 1)
         choose(ask, row = 2)
-        picks(listOf(null, keep, ask), "501.crew_502.keep_503.ask")
+        picks(listOf(null, keep, ask), "501.studio_502.keep_503.ask")
         picture("run-card-picked")
         keyboardDown("after the presses on two rows")
 
@@ -62,7 +62,7 @@ class CardsRunJourney : Journey() {
 
         home("run-card-revise")
         if (!CardNodes.waitUntil(15_000) { drawn(revised) }) fail("The last row never drew its card's new words\n${tree()}")
-        picks(listOf(keep, null), "502.keep_503.crew")
+        picks(listOf(keep, null), "502.keep_503.studio")
         picture("run-card-after-a-row-changed")
 
         reveal { CardNodes.bounds(instrumentation, "card-action-send") }
@@ -76,20 +76,20 @@ class CardsRunJourney : Journey() {
         fun input(issue: Int) = byIssue[issue]?.optJSONArray("input")?.strings().orEmpty()
         assertNull("The row whose task closed was answered", chosen(501))
         assertEquals("The task that closed heard a choice", emptyList<String>(), heard(501))
-        assertEquals("The crewmate whose task closed was told a choice", emptyList<String>(), input(501))
+        assertEquals("The helper whose task closed was told a choice", emptyList<String>(), input(501))
         assertEquals("The second row's pick did not stay on its row after the first row left", "keep", chosen(502))
         assertTrue("The second row's task did not hear Keep it open: ${heard(502)}", heard(502).size == 1 && heard(502)[0].contains("\"$keep\""))
-        assertEquals("The second row's crewmate was not told Keep it open alone", listOf("keep"), input(502))
-        assertEquals("The last row sent a pick made before its own card changed, not the crew's pick", "close", chosen(503))
-        assertTrue("The last row's task did not hear the crew's pick: ${heard(503)}", heard(503).size == 1 && heard(503)[0].contains("\"Close it\""))
-        assertEquals("The last row's crewmate was not told the crew's pick alone", listOf("close"), input(503))
+        assertEquals("The second row's helper was not told Keep it open alone", listOf("keep"), input(502))
+        assertEquals("The last row sent a pick made before its own card changed, not the studio's pick", "close", chosen(503))
+        assertTrue("The last row's task did not hear the studio's pick: ${heard(503)}", heard(503).size == 1 && heard(503)[0].contains("\"Close it\""))
+        assertEquals("The last row's helper was not told the studio's pick alone", listOf("close"), input(503))
     }
 
     /**
      * The run card's choices as the phone shows them: the body's page offers each choice as a radio button named by its
-     * label, and the crew's pick as the one tagged Default, which stays unpicked until the captain picks it. Every drawn
+     * label, and the studio's pick as the one tagged Default, which stays unpicked until the person picks it. Every drawn
      * row shows its card's three choices in its card's order and nothing else, and its picked choices are exactly the one
-     * named for it, none for the crew's. Then the computer's draft of the card holds `drafted`
+     * named for it, none for the studio's. Then the computer's draft of the card holds `drafted`
      * (`run-card-picks-<drafted>` in tests/helpers/phoneRunCard.ts), which the phone saved from that form.
      */
     private fun picks(shown: List<String?>, drafted: String) {
@@ -116,7 +116,7 @@ class CardsRunJourney : Journey() {
 
     /**
      * A choice's words as its line shows them: the radio's name, then any words drawn after it on its line that the name
-     * lacks. The Default tag is drawn after the label's own words (`label[data-inf-default-label]::after`), and Chromium
+     * lacks. The Default tag is drawn after the label's own words (`label[data-gm-default-label]::after`), and Chromium
      * folds it into the radio's name only when it first names the radio after the page tagged it; a body drawn again,
      * as a revised row's card draws it, can keep the tag as a text of its own beside the radio, while the screen shows
      * the same line either way.

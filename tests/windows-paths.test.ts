@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { windowsRuns } from "../scripts/windows-paths.ts";
 
-// The captain's pick on INF-4243: the Windows installer check runs "On each
+// The person's pick on an earlier task: the Windows installer check runs "On each
 // combined batch that touches Windows-relevant files, and on every alpha".
 // Each list is a real change on main, read with git diff --name-only
 // --no-renames.

@@ -26,11 +26,7 @@ import {
 } from "../../../tests/helpers/remoteLoginHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE } from "../../../tests/helpers/sshServer";
-import {
-  addStandInPayload,
-  STAND_IN_APP,
-  standInFirstmate,
-} from "../../../tests/helpers/standInFirstmate";
+import { addStandInPayload, STAND_IN_APP, standInGm } from "../../../tests/helpers/standInGm";
 import { packApp } from "./appArchive";
 import { sendCopy } from "./farBuilds";
 import { UPDATE_STARTING } from "./remoteDownload";
@@ -68,7 +64,7 @@ afterEach(async () => {
 afterEach(closeEach);
 
 describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Login", () => {
-  it("updates Firstmate on a Mac added by its address, and removes what it set up there", async () => {
+  it("updates GM on a Mac added by its address, and removes what it set up there", async () => {
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
@@ -77,8 +73,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     const device = await addChecked(at.remote, sshd.address);
     at.said.splice(0);
 
-    // Update: this Mac's Firstmate goes there again and starts as `work update`,
-    // its crew paused first, before anything there stops (INF-721 friction 9).
+    // Update: this Mac's GM goes there again and starts as `work update`,
+    // its studio paused first, before anything there stops.
     const startedWhenPaused: string[] = [];
     const pause = async () => {
       startedWhenPaused.push(existsSync(record) ? readFileSync(record, "utf8") : "");
@@ -103,7 +99,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     );
     at.said.splice(0);
 
-    // Remove: the copy kept there removes what Firstmate set up.
+    // Remove: the copy kept there removes what GM set up.
     const kept = join(them.work, "app", STAND_IN_APP);
     cpSync(bundle, kept, { recursive: true });
     expect(await at.remote.removeThere(device)).toBe(true);
@@ -116,7 +112,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     );
   });
 
-  // INF-11233: a count said after Starting put the row back to "Sending…"
+  // A count said after Starting put the row back to "Sending…"
   // for as long as the update ran there. Here that Mac says it starts a
   // second before it reads the copy, which is bigger than SSH holds in
   // flight, so this Mac is still sending when it hears it. Only a Mac's copy
@@ -129,7 +125,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       const record = join(scratchDir("heygm-remote-record-"), "started");
       const bundle = standInBundle(record);
       addStandInPayload(bundle, randomBytes(4_000_000));
-      const kept = 'F="$T/.firstmate.tgz"';
+      const kept = 'F="$T/.gm.tgz"';
       const ssh = sshd.ssh({
         remote: them.env,
         programs: { [kept]: `printf "${UPDATE_STARTING}\\n"; sleep 1; ${kept}` },
@@ -151,7 +147,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
 
   // A save that lost the computer refuses its update as out of reach (docs/devices.md,
   // "Saving work before an update"), as the connection's own route does.
-  it("refuses the update as out of reach when its crew's work could not be saved, and starts nothing there", async () => {
+  it("refuses the update as out of reach when its studio's work could not be saved, and starts nothing there", async () => {
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
@@ -170,9 +166,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(at.lines()).toEqual([remoteLoginWords.updating(device), ...refused]);
   });
 
-  // INF-325: "Could not reach kunchen@mac-home." after the 30-minute limit
+  // "Could not reach kunchen@mac-home." after the 30-minute limit
   // stopped an update; SSH exits 255 once stopped, which is not why.
-  // INF-2578: other unit rounds churning the disk beside it once kept the
+  // Other unit rounds churning the disk beside it once kept the
   // step that computer reached from being seen, and it ran out its budget.
   it("says the time limit stopped an update before it started there, never that it could not reach that computer", async () => {
     const sshd = await server();
@@ -216,7 +212,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     }
   });
 
-  // INF-325: setting up has the same limit, on its own SSH connection.
+  // Setting up has the same limit, on its own SSH connection.
   it("says the time limit stopped setting it up, never that it could not reach that computer", async () => {
     const sshd = await server();
     const them = otherUser();
@@ -227,7 +223,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       ready: join(held, "ready"),
       resume: join(held, "resume"),
     };
-    const bundle = standInFirstmate(record, THEIR_UID, {
+    const bundle = standInGm(record, THEIR_UID, {
       joined: "at-login",
       updated: "none",
       startGate: gate,
@@ -257,10 +253,10 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
     const stuck = join(them.work, "worktrees", "t-clean");
-    const bundle = standInFirstmate(record, THEIR_UID, {
+    const bundle = standInGm(record, THEIR_UID, {
       joined: "at-login",
       updated: "running",
-      removed: { firstmate: "removed", kept: [], unremoved: [stuck] },
+      removed: { gm: "removed", kept: [], unremoved: [stuck] },
     });
     const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle });
     const device = await addChecked(at.remote, sshd.address);
@@ -286,10 +282,10 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
-    const bundle = standInFirstmate(record, THEIR_UID, {
+    const bundle = standInGm(record, THEIR_UID, {
       joined: "at-login",
       updated: "running",
-      updateRefused: { firstmate: "refused", reason: "policy-stable" },
+      updateRefused: { gm: "refused", reason: "policy-stable" },
     });
     const at = await home({
       ssh: sshd.ssh({ remote: them.env }),
@@ -321,10 +317,10 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       const sshd = await server();
       const them = otherUser();
       const record = join(scratchDir("heygm-remote-record-"), "started");
-      const bundle = standInFirstmate(record, THEIR_UID, {
+      const bundle = standInGm(record, THEIR_UID, {
         joined: "at-login",
         updated: "running",
-        updateRefused: { firstmate: "refused", reason },
+        updateRefused: { gm: "refused", reason },
       });
       const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle });
       const device = await addChecked(at.remote, sshd.address);
@@ -347,15 +343,15 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     },
   );
 
-  it("says nothing of this Firstmate's was there to remove when that Mac runs work for another Firstmate now", async () => {
+  it("says nothing of this GM's was there to remove when that Mac runs work for another GM now", async () => {
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
     // The work mode there refuses another home's folder, and touches nothing.
-    const bundle = standInFirstmate(record, THEIR_UID, {
+    const bundle = standInGm(record, THEIR_UID, {
       joined: "at-login",
       updated: "running",
-      removed: { firstmate: "refused", reason: "other-home" },
+      removed: { gm: "refused", reason: "other-home" },
     });
     const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle });
     const device = await addChecked(at.remote, sshd.address);
@@ -375,7 +371,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     const sshd = await server();
     const them = otherUser();
     const record = join(scratchDir("heygm-remote-record-"), "started");
-    const bundle = standInFirstmate(record, THEIR_UID, { joined: "failed", updated: "failed" });
+    const bundle = standInGm(record, THEIR_UID, { joined: "failed", updated: "failed" });
     const at = await home({ ssh: sshd.ssh({ remote: them.env }), bundle });
 
     const device = await addChecked(at.remote, sshd.address);
@@ -409,7 +405,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
  * The rule (docs/devices.md, "How far the copy has gone"): wherever a Mac
  * says it starts the update among the pieces of the copy this Mac sends it,
  * Devices says every count the copy's pace allows, its last with all it
- * sent, then Starting once, and no count after Starting (INF-11233). A
+ * sent, then Starting once, and no count after Starting. A
  * bounded check: every place that line can land - before the first piece,
  * after each piece, or after this Mac heard the copy end - for a copy of one
  * to four pieces of this Mac's real packed copy, said at every piece or only
@@ -486,7 +482,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
               sink.end();
               return {
                 code: 0,
-                stdout: `${UPDATE_STARTING}\n{"firstmate":"updated","background":"running"}\n`,
+                stdout: `${UPDATE_STARTING}\n{"gm":"updated","background":"running"}\n`,
                 stderr: "",
               };
             });

@@ -21,7 +21,7 @@ import type { TaskRecord } from "./taskRecords";
  * can keep migrating underneath while the views stay the contract.
  *
  * Every name carries its version and is queried exactly as written
- * (`v_usage_v1`; captain's B5 b - no plain name, no aliasing). What moves a
+ * (`v_usage_v1`; person's B5 b - no plain name, no aliasing). What moves a
  * view, and how:
  *
  * - ADDITIVE (a new column, a new view, a wider type, a new row kind):
@@ -56,20 +56,20 @@ export type PublishedView = {
   select: string;
 };
 
-/** A task-less usage row is the Firstmate's own conversation (orchestrator/homeFirstmate.ts). */
-const FIRSTMATE_TASK_ID = "firstmate";
+/** A task-less usage row is the GM's own conversation (orchestrator/homeGm.ts). */
+const GM_TASK_ID = "gm";
 
 const SLOT_VALUES = "('premium', 'high', 'medium', 'low')";
 
 const LATEST_SNAPSHOT = "(SELECT MAX(id) FROM quota_snapshots)";
 
-/** What `fm_panel_names` reads: the latest quota reading's `panelSignInNames`. */
+/** What `gm_panel_names` reads: the latest quota reading's `panelSignInNames`. */
 // i18n-exempt: SQL, never shown to a person
 const PANEL_SIGN_IN_NAMES = `(SELECT json_extract(json, '$.panelSignInNames') FROM quota_snapshots WHERE id = ${LATEST_SNAPSHOT})`;
 
 /**
  * `v_tasks_v1.basis`, written in place of this marker when the views are
- * made: the basis's own row (INF-1296 piece 2), or, on a database migrating
+ * made: the basis's own row, or, on a database migrating
  * through the versions before that table, the shape field it was saved in.
  */
 const BASIS_COLUMN = "/* basis */";
@@ -81,7 +81,7 @@ const RIGOR_COLUMN = "/* task rigor */";
 
 /**
  * `v_placements_v1`'s source, written in place of these markers when the
- * views are made: the task's execution row (INF-1296 piece 3), or, on a
+ * views are made: the task's execution row, or, on a
  * database migrating through the versions before that table, the task row
  * that held the placement.
  */
@@ -89,7 +89,7 @@ const PLACEMENT_TABLE = "/* placement table */";
 
 /**
  * How a task delivers, written in place of this marker when the views are
- * made: its change evidence row (INF-1296 piece 4), or, on a database
+ * made: its change evidence row, or, on a database
  * migrating through the versions before that table, its delivery column.
  */
 const DELIVERY_MODE = "/* delivery mode */";
@@ -153,7 +153,7 @@ const USAGE_TITLE = "/* usage title */";
  */
 const CARD_MODEL = "/* card model */";
 const CARD_ANSWERS = "/* card answers */";
-/** The card a captain message was typed under (migration 89). */
+/** The card a person message was typed under (migration 89). */
 const TYPED_CARD = "/* typed card */";
 /** A card's words an agent's form holds back on a reader's card, as `TASK_TITLE` and its kind. */
 const CARD_TITLE = "/* card title */";
@@ -264,7 +264,7 @@ LEFT JOIN routing_decisions d ON d.id = (
   },
   {
     // A task's timeline as the record pane shows it: the capture machinery
-    // (`decided`, R2) is not the captain's history, and no row's data
+    // (`decided`, R2) is not the person's history, and no row's data
     // payload is published. A Claude sign-in email is written as its
     // account's name, as in `v_feed_v1`.
     name: "v_task_events_v1",
@@ -284,8 +284,8 @@ WHERE e.kind <> 'decided'`,
     // One row per model request on Pi, per turn and served model on Claude
     // (per turn alone before migration 66), as the ledger recorded it. A
     // cost the session could not price is null, where an older row may
-    // hold 0 that proves nothing. The Firstmate's own burn
-    // is its own row, keyed FIRSTMATE. The account is named as a panel's
+    // hold 0 that proves nothing. The GM's own burn
+    // is its own row, keyed GM. The account is named as a panel's
     // quota read names it (`panelAccountLabel`), from the latest quota
     // reading: never by its internal id, and never by `accountLabel`, which
     // for a Claude account is its sign-in email.
@@ -318,7 +318,7 @@ SELECT
   u.id AS id,
   u.at AS at,
   u.task_id AS task_id,
-  CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'FIRSTMATE' ELSE t.key END AS key,
+  CASE WHEN u.task_id = '${GM_TASK_ID}' THEN 'GM' ELSE t.key END AS key,
   ${USAGE_TITLE} AS title,
   t.status AS status,
   t.activity AS activity,
@@ -338,13 +338,13 @@ LEFT JOIN labels l ON l.account_id = u.account_id`,
     // What `feed.recent` renders: the feed-worthy timeline rows, authored
     // by the app's own feed function, and the task-less activity lines,
     // each Claude sign-in email written as the name a panel's quota read
-    // gives its account (`fm_panel_names`).
+    // gives its account (`gm_panel_names`).
     name: "v_feed_v1",
     columns: ["at", "kind", "text", "task_key"],
     select: `SELECT
   e.at AS at,
-  fm_feed_kind(e.kind, e.data_json) AS kind,
-  fm_panel_names(fm_feed_text(e.kind, e.text, e.data_json, t.assignee,
+  gm_feed_kind(e.kind, e.data_json) AS kind,
+  gm_panel_names(gm_feed_text(e.kind, e.text, e.data_json, t.assignee,
     CASE WHEN t.delivery_json IS NOT NULL THEN json_object('mode', ${DELIVERY_MODE}) END),
     ${PANEL_SIGN_IN_NAMES}) AS text,
   t.key AS task_key
@@ -352,7 +352,7 @@ FROM task_events e
 JOIN tasks t ON t.id = e.task_id
 WHERE e.feed = 1
 UNION ALL
-SELECT a.at AS at, a.kind AS kind, fm_panel_names(a.text, ${PANEL_SIGN_IN_NAMES}) AS text,
+SELECT a.at AS at, a.kind AS kind, gm_panel_names(a.text, ${PANEL_SIGN_IN_NAMES}) AS text,
   NULL AS task_key
 FROM activity_events a`,
   },
@@ -478,7 +478,7 @@ LEFT JOIN tasks o ON o.id = l.to_id`,
     select: TAG_ROWS,
   },
   {
-    // The captain's cards (docs/cards.md): one row per card, its words but
+    // The person's cards (docs/cards.md): one row per card, its words but
     // no body, which is markup; `chosen_action` is what closed it as stored:
     // an action's id, `close` a dismissal, `host:<id>` the app's own choice
     // of action <id>, `script:<id>` a script's close, or the words some app
@@ -518,10 +518,10 @@ FROM cards c
 LEFT JOIN tasks t ON t.id = c.task_id`,
   },
   {
-    // The answers the captain's closing press carried (`cards.answers_json`):
+    // The answers the person's closing press carried (`cards.answers_json`):
     // one row per answered value, a question answered only in words one row
     // with a null value. `label` is the value's label as the card showed
-    // it, `changed` 1 when the captain moved it from the card's default,
+    // it, `changed` 1 when the person moved it from the card's default,
     // and `written` the words written in its Something else or the card's
     // own field.
     name: "v_card_answers_v1",
@@ -544,7 +544,7 @@ WHERE v.key IS NOT NULL OR json_extract(a.value, '$.written') IS NOT NULL`,
   },
   {
     // Each card's thread (docs/cards.md): one row per line, `who` the
-    // captain, a crewmate, the first mate or the app (`host`).
+    // person, a helper, the GM or the app (`host`).
     name: "v_card_threads_v1",
     columns: ["card_id", "key", "at", "who", "text"],
     // i18n-exempt: SQL, never shown
@@ -559,11 +559,11 @@ JOIN cards c ON c.id = m.card_id
 LEFT JOIN tasks t ON t.id = c.task_id`,
   },
   {
-    // The captain's messages to the first mate that attached to a task
+    // The person's messages to the GM that attached to a task
     // (docs/task-capture.md): one row per message and task, a message about
-    // two tasks on both. The first mate's own side of the conversation is
+    // two tasks on both. The GM's own side of the conversation is
     // not here.
-    name: "v_captain_messages_v1",
+    name: "v_person_messages_v1",
     columns: ["message_id", "at", "task_id", "key", "text"],
     // A message is attached by its `ask` event or, for one attached before
     // those events, its own row's task (docs/task-capture.md). The card it
@@ -576,8 +576,8 @@ LEFT JOIN tasks t ON t.id = c.task_id`,
   t.key AS key,
   ${MESSAGE_TEXT} AS text
 FROM (SELECT ref AS ask_id, task_id FROM task_events WHERE kind = 'ask' AND ref IS NOT NULL
-  UNION SELECT id, task_id FROM captain_asks WHERE task_id IS NOT NULL) x
-JOIN captain_asks a ON a.id = x.ask_id
+  UNION SELECT id, task_id FROM person_asks WHERE task_id IS NOT NULL) x
+JOIN person_asks a ON a.id = x.ask_id
 JOIN tasks t ON t.id = x.task_id
 LEFT JOIN cards k ON k.id = ${TYPED_CARD}`,
   },
@@ -654,9 +654,9 @@ function signInNames(json: unknown): PanelSignInName[] {
 }
 
 /**
- * `fm_feed_text` and `fm_feed_kind`: the feed line and its tone for one
+ * `gm_feed_text` and `gm_feed_kind`: the feed line and its tone for one
  * feed-worthy timeline row, authored by `taskFeedLine` exactly as the feed
- * read authors it. `fm_panel_names`: a published line with each Claude
+ * read authors it. `gm_panel_names`: a published line with each Claude
  * sign-in email written as its account's name, from the list it is handed
  * (`panelNamer`). Registered on the core's connection and on the query
  * process's, because a view is only as readable as its functions.
@@ -664,14 +664,14 @@ function signInNames(json: unknown): PanelSignInName[] {
 export function registerViewFunctions(db: ViewConnection): void {
   // A query hands every row the same list; it is read once per list.
   let named: { json: unknown; namer: (text: string) => string } | undefined;
-  db.function("fm_panel_names", { deterministic: true }, (text: unknown, json: unknown) => {
+  db.function("gm_panel_names", { deterministic: true }, (text: unknown, json: unknown) => {
     if (typeof text !== "string") return null;
     if (named === undefined || named.json !== json)
       named = { json, namer: panelNamer(signInNames(json)) };
     return named.namer(text);
   });
   db.function(
-    "fm_feed_text",
+    "gm_feed_text",
     { deterministic: true },
     (kind: unknown, text: unknown, data: unknown, assignee: unknown, delivery: unknown) => {
       const event = {
@@ -689,7 +689,7 @@ export function registerViewFunctions(db: ViewConnection): void {
       return taskFeedLine(record, event)?.text ?? null;
     },
   );
-  db.function("fm_feed_kind", { deterministic: true }, (kind: unknown, data: unknown) => {
+  db.function("gm_feed_kind", { deterministic: true }, (kind: unknown, data: unknown) => {
     const status = parseData(data)?.status;
     return taskFeedKind(
       asText(kind),
@@ -758,7 +758,7 @@ function hasColumn(db: SchemaReader, table: string, column: string): boolean {
   );
 }
 
-/** Whether a table a view reads exists yet (INF-1296 pieces 2 to 4). */
+/** Whether a table a view reads exists yet. */
 function hasTable(db: SchemaReader, name: string): boolean {
   return (
     db.prepare(`SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = '${name}'`).all()
@@ -792,10 +792,10 @@ const STORED: Held = {
   [TASK_TITLE]: "t.title",
   [TASK_GOAL]: "t.goal",
   [TASK_BRANCH]: "NULLIF(t.branch, '')",
-  [EVENT_TEXT]: `fm_panel_names(e.text, ${PANEL_SIGN_IN_NAMES})`,
+  [EVENT_TEXT]: `gm_panel_names(e.text, ${PANEL_SIGN_IN_NAMES})`,
   // i18n-exempt: SQL, never words a person reads
-  [USAGE_TITLE]: `CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'GM' ELSE t.title END`,
-  [CARD_TITLE]: `fm_panel_names(c.title, ${PANEL_SIGN_IN_NAMES})`,
+  [USAGE_TITLE]: `CASE WHEN u.task_id = '${GM_TASK_ID}' THEN 'GM' ELSE t.title END`,
+  [CARD_TITLE]: `gm_panel_names(c.title, ${PANEL_SIGN_IN_NAMES})`,
   [CARD_ACTION]: "c.chosen_action",
   // i18n-exempt: SQL, never words a person reads
   [CARD_ACTION_LABEL]: `CASE WHEN json_valid(c.actions_json) THEN (SELECT json_extract(x.value, '$.label') FROM json_each(c.actions_json) x WHERE json_extract(x.value, '$.id') = CASE WHEN substr(c.chosen_action, 1, 5) = 'host:' THEN substr(c.chosen_action, 6) WHEN substr(c.chosen_action, 1, 7) = 'script:' THEN substr(c.chosen_action, 8) ELSE c.chosen_action END LIMIT 1) END`,
@@ -803,8 +803,8 @@ const STORED: Held = {
   [ANSWER_VALUE]: "v.value",
   // i18n-exempt: SQL, never words a person reads
   [ANSWER_LABEL]: "json_extract(a.value, '$.labels[' || v.key || ']')",
-  [THREAD_TEXT]: `fm_panel_names(m.text, ${PANEL_SIGN_IN_NAMES})`,
-  [MESSAGE_TEXT]: `fm_panel_names(a.text, ${PANEL_SIGN_IN_NAMES})`,
+  [THREAD_TEXT]: `gm_panel_names(m.text, ${PANEL_SIGN_IN_NAMES})`,
+  [MESSAGE_TEXT]: `gm_panel_names(a.text, ${PANEL_SIGN_IN_NAMES})`,
 };
 
 /**
@@ -825,9 +825,9 @@ function readerCardWords(id: string): string {
   return `'(reader words: read card ' || ${id} || ' by id)'`;
 }
 
-const TITLE_HELD = (id: string) => `(fm_reader_hold(${id}) & ${READER_HOLD.title}) <> 0`;
-const WORDS_HELD = (id: string) => `(fm_reader_hold(${id}) & ${READER_HOLD.words}) <> 0`;
-const ANY_HELD = (id: string) => `fm_reader_hold(${id}) <> 0`;
+const TITLE_HELD = (id: string) => `(gm_reader_hold(${id}) & ${READER_HOLD.title}) <> 0`;
+const WORDS_HELD = (id: string) => `(gm_reader_hold(${id}) & ${READER_HOLD.words}) <> 0`;
+const ANY_HELD = (id: string) => `gm_reader_hold(${id}) <> 0`;
 // i18n-exempt: SQL, never words a person reads
 const LINKED_FROM =
   "CASE WHEN json_valid(e.data_json) THEN json_extract(e.data_json, '$.fromId') END";
@@ -840,12 +840,12 @@ const FILED_FROM =
 // it keep that row's words.
 const RUN_CARD = (card: string) =>
   `substr(${card}.id, 1, ${RUN_CARD_PREFIX.length}) = '${RUN_CARD_PREFIX}'`;
-// A card the captain's reply typed under it carries a reader's words from:
+// A card the person's reply typed under it carries a reader's words from:
 // a held task's card or a run card. The timeline's ask line and the
 // messages view both read this one rule.
 const READER_CARD = (card: string) => `(${ANY_HELD(`${card}.task_id`)} OR ${RUN_CARD(card)})`;
 // i18n-exempt: SQL, never words a person reads
-const TYPED_UNDER_READER_CARD = `(e.kind = 'ask' AND EXISTS (SELECT 1 FROM captain_asks a JOIN cards c ON c.id = a.typed_card_id
+const TYPED_UNDER_READER_CARD = `(e.kind = 'ask' AND EXISTS (SELECT 1 FROM person_asks a JOIN cards c ON c.id = a.typed_card_id
       WHERE a.id = e.ref AND ${READER_CARD("c")}))`;
 
 /**
@@ -870,10 +870,10 @@ const heldOnCard = (value: string) =>
  * title, goal and branch go, and so does a timeline line that names the
  * title; a link line naming a task whose title a reader wrote goes
  * wherever it shows, as the by-key read marks it (`servedLinkEvent`); and
- * the captain's message typed under a reader's card - a held task's card,
+ * the person's message typed under a reader's card - a held task's card,
  * or a run card, which may draw a reader's card in a row - goes
  * on whichever task it reached, since its saved text carries the excerpts of
- * that card the captain pointed at and its settings' labels (`CardReplies`).
+ * that card the person pointed at and its settings' labels (`CardReplies`).
  */
 const FOR_AGENTS: Held = {
   // i18n-exempt: SQL, never words a person reads
@@ -889,10 +889,10 @@ const FOR_AGENTS: Held = {
     WHEN ${TITLE_HELD("e.task_id")} AND length(t.title) > 0 AND instr(e.text, t.title) > 0 THEN ${readerWords("t.key")}
     ELSE ${STORED[EVENT_TEXT]} END`,
   // i18n-exempt: SQL, never words a person reads
-  [USAGE_TITLE]: `CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'GM' WHEN ${TITLE_HELD("u.task_id")} THEN ${readerWords("t.key")} ELSE t.title END`,
+  [USAGE_TITLE]: `CASE WHEN u.task_id = '${GM_TASK_ID}' THEN 'GM' WHEN ${TITLE_HELD("u.task_id")} THEN ${readerWords("t.key")} ELSE t.title END`,
   // On a held card every value is its author's words or carries them: a
   // closing action's id is the author's, `host:<id>` the app's choice of it,
-  // and a captain's thread line carries the card's settings, its question
+  // and a person's thread line carries the card's settings, its question
   // names and labels (`replyWithSettings`). Only a dismissal (`close`) stays.
   [CARD_TITLE]: heldOnCard(STORED[CARD_TITLE]),
   // i18n-exempt: SQL, never words a person reads
@@ -923,7 +923,7 @@ function heldAs(select: string, held: Held): string {
  * one of its name for an unqualified name, and the engine's name proof
  * admits no other, so an agent's query reads only these. Each is the
  * published view's own SELECT with the reader's words held back
- * (`FOR_AGENTS`), reading `fm_reader_hold` (`registerAgentViewFunctions`).
+ * (`FOR_AGENTS`), reading `gm_reader_hold` (`registerAgentViewFunctions`).
  */
 export function agentViewSql(db: SchemaReader): { name: SqlAgentViewName; sql: string }[] {
   const stored = new Map(storedViews(db).map((view) => [view.name, view.select]));
@@ -960,12 +960,12 @@ export function agentHeldMark(db: { prepare(sql: string): { get(): unknown } }):
 }
 
 /**
- * `fm_reader_hold(task_id)`: the `READER_HOLD` bits of a task, from the held
+ * `gm_reader_hold(task_id)`: the `READER_HOLD` bits of a task, from the held
  * ids the core worked out for this query (`held`), or 0. Not deterministic:
  * its answer moves with the record.
  */
 export function registerAgentViewFunctions(db: ViewConnection, held: () => AgentHeld): void {
-  db.function("fm_reader_hold", { deterministic: false }, (id: unknown) =>
+  db.function("gm_reader_hold", { deterministic: false }, (id: unknown) =>
     typeof id === "string" ? (held().get(id) ?? 0) : 0,
   );
 }
@@ -982,7 +982,7 @@ function storedViews(db: SchemaReader): PublishedView[] {
       .replace(TAG_ROWS, tagged ? TAG_ROWS_FROM_TABLES : NO_TAG_ROWS)
       .replace(
         TYPED_CARD,
-        hasColumn(db, "captain_asks", "typed_card_id") ? "a.typed_card_id" : "NULL",
+        hasColumn(db, "person_asks", "typed_card_id") ? "a.typed_card_id" : "NULL",
       )
       .replace(CARD_MODEL, hasColumn(db, "cards", "model") ? "c.model" : "NULL")
       .replaceAll(CARD_ANSWERS, hasColumn(db, "cards", "answers_json") ? "c.answers_json" : "NULL")

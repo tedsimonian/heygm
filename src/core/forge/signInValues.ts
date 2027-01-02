@@ -64,7 +64,7 @@ type Waiting = {
 
 /**
  * The home's custody: each sign-in's lasting value is a hidden Secrets entry,
- * which the crew's catalog never lists, spent only through the
+ * which the studio's catalog never lists, spent only through the
  * `forge-sign-in` broker. Signing in to the host in the app is the consent,
  * so the broker declares `signIn` and no use asks. The broker binds only a
  * use this service began, by its one-use id, and gives the value to the work
@@ -72,7 +72,7 @@ type Waiting = {
  * app's memory for its own requests and git endpoint.
  *
  * `sealed` opens a value a computer that runs work sealed here before a
- * first mate arrived on the same computer, so the move can take it into
+ * GM arrived on the same computer, so the move can take it into
  * Secrets.
  */
 export function secretsSignInValues(
@@ -167,7 +167,7 @@ function forgeSignInBroker(waiting: Map<string, Waiting>): SecretBroker {
 }
 
 /**
- * The home's custody while its first mate leaves (`ForgeSignIns.sealForLeaving`):
+ * The home's custody while its GM leaves (`ForgeSignIns.sealForLeaving`):
  * a new value is sealed for this computer's work half, while a sign-in
  * Secrets still keep is read, renewed in place and forgotten there, so a
  * renewal during the pass never makes a second entry. It answers as a
@@ -222,7 +222,7 @@ const NONCE_BYTES = 12;
 const TAG_BYTES = 16;
 
 /**
- * A computer that runs work's custody (docs/helper.md, "Its own sign-ins"):
+ * A computer that runs work's custody (docs/work-mode.md, "Its own sign-ins"):
  * each value sealed with AES-256-GCM under one random key that this
  * computer's own native store keeps - the Keychain, the Secret Service or
  * Credential Manager, under the standby lock's name - and the seal written

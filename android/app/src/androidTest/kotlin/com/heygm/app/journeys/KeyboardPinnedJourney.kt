@@ -6,10 +6,10 @@ import org.junit.runner.RunWith
 
 /**
  * The `keyboard-pinned` part (scripts/android-test-plan.ts), what the iPhone's `testKeyboardOverPinnedCard` checks for
- * INF-2568, the captain: "both the main chat input and a card's reply input don't always stay in viewport when ios
+ * an earlier task, the person: "both the main chat input and a card's reply input don't always stay in viewport when ios
  * keyboard is up. that makes typing very difficult".
  *
- * Data: the hero card, with the first mate's reading note beside it. Completion: with the keyboard up on the message
+ * Data: the hero card, with the GM's reading note beside it. Completion: with the keyboard up on the message
  * box or the card's reply, upright, on its side and turned with the keyboard up, at one line and five, the field and the
  * message box stay between the bar and the keyboard, the reply clear of the card's lower edge with its choices or a
  * margin under it, and the message box and the pager step aside while the reply types.

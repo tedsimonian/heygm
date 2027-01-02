@@ -1,4 +1,4 @@
-// Intent: INF-9029's plan, part 2: a line whose listed levels were kept without
+// Intent: A plan, part 2: a line whose listed levels were kept without
 // a reply showing them says "Level sent · reasoning not shown", not that it
 // follows the reasoning level.
 import { renderToStaticMarkup } from "react-dom/server";

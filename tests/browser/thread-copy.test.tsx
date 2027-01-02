@@ -6,8 +6,8 @@ import { answerStack, SHOWN_ENTRY } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * Words copied from a card's thread carry no time (#494): the captain
- * triple-clicked the first mate's answer to copy the folder it named, and
+ * Words copied from a card's thread carry no time (#494): the person
+ * triple-clicked the GM's answer to copy the folder it named, and
  * the paste ended with the line's time glued to the folder.
  */
 
@@ -55,7 +55,7 @@ test("a thread line copied by a triple-click holds its words without the line's 
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
   const answer = () =>
-    document.querySelector<HTMLElement>(`${SHOWN_ENTRY} [data-thread-message="firstmate"]`);
+    document.querySelector<HTMLElement>(`${SHOWN_ENTRY} [data-thread-message="gm"]`);
   await expect.poll(() => answer()?.textContent ?? "").toContain(ANSWER);
 
   // The line still shows its time beside the words.

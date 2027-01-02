@@ -2,9 +2,9 @@ import XCTest
 
 /// The keyboard-scrolling part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-2568, the same report and the captain's added ask: "scrolling a card should dismiss the keyboard if keyboard is
+    /// The same report and the person's added ask: "scrolling a card should dismiss the keyboard if keyboard is
     /// up". Data: the merge card, whose facts and required actions make the whole card scroll with its reply inside on
-    /// the iPhone; on the iPad it fits whole above the keyboard, so there the flicks check a card that fits (INF-2737).
+    /// the iPhone; on the iPad it fits whole above the keyboard, so there the flicks check a card that fits.
     /// Completion: a reply growing to three lines stays above the card's lower edge, upright and on its side; a flick of
     /// the card with the keyboard up, from the reply or the message box, closes the keyboard. Platform and resources as testKeyboardOverPinnedCard; the merge fixture runs once per home.
     func testKeyboardOverScrollingCard() async throws {
@@ -34,7 +34,7 @@ extension PhoneJourney {
         finishKeyboardChecks(failures)
     }
 
-    /// The captain's added ask: "scrolling a card should dismiss the keyboard if keyboard is up". Records the scroll that
+    /// The person's added ask: "scrolling a card should dismiss the keyboard if keyboard is up". Records the scroll that
     /// leaves the keyboard up.
     private func keyboardAfterScroll(_ situation: String, into failures: inout [String], scroll: () -> Void) {
         let keyboard = app.keyboards.firstMatch

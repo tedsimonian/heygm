@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
-import { THREAD_APP_CARD_PREAMBLE } from "../../src/core/orchestrator/captainWakes";
+import { THREAD_APP_CARD_PREAMBLE } from "../../src/core/orchestrator/personWakes";
 import { CARRIED_OUT_ASKER_WORDS } from "../../src/core/prompts/choiceCarried";
 import { SECRETS_COMMAND } from "../../src/core/secrets/requests";
 import { SECRET_ASK_CARD_WORDS } from "../../src/shared/secrets";
@@ -23,7 +23,7 @@ const DRAFT = "Open it as a draft, please.";
 const ANSWER = "The shared test account; its key is the one named Test.";
 const SIZE = { width: 1280, height: 860 };
 
-/** What the app told the asking crewmate, each steer whole, as its task's record keeps it. */
+/** What the app told the asking helper, each steer whole, as its task's record keeps it. */
 async function steersHeard(page: Page): Promise<string[]> {
   const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), TASK.id);
   return detail.events.filter((event) => event.kind === "steered").map((event) => event.text);
@@ -45,7 +45,7 @@ async function picture(region: Locator, name: string) {
     await regionShot(region, join(evidence, `${name}.png`));
 }
 
-/** The asking crewmate's task, and its ask through the real task command. */
+/** The asking helper's task, and its ask through the real task command. */
 async function askForASecret(app: Awaited<ReturnType<typeof launchSecrets>>["app"]) {
   const shell = await app.evaluate(
     (_electron, task) =>
@@ -70,17 +70,17 @@ async function askForASecret(app: Awaited<ReturnType<typeof launchSecrets>>["app
   );
 }
 
-// Intent: INF-6265 piece 1, the approved plan: the app's own card for a
-// crewmate's ask takes a reply that reaches the crewmate that asked, its header
-// names that crewmate's task, and on a card with a masked field Chat opens the
-// thread beside the card (the captain's choice: chat-opens-thread), so a reply
+// Intent: The approved plan: the app's own card for a
+// helper's ask takes a reply that reaches the helper that asked, its header
+// names that helper's task, and on a card with a masked field Chat opens the
+// thread beside the card (the person's choice: chat-opens-thread), so a reply
 // is never typed beside a secret's field. Words left in the field at Don't
 // save ride the outcome to the asker.
 // Data: an invented ask through the real task command, app, renderer, IPC and
 // task record, over the disposable custody and mock model of `launchSecrets`.
 // Completion: the reply and the Don't save words each reach the asking
-// crewmate as a steer with the app card's own words, the crewmate's line
-// naming the captain's message answers it in the thread, and the card's own
+// helper as a steer with the app card's own words, the helper's line
+// naming the person's message answers it in the thread, and the card's own
 // face holds no reply field.
 // Prerequisites: Electron and the built renderer; no account, native store or
 // network. Shared resources: none beyond its own scratch folders.
@@ -115,16 +115,16 @@ test("the asker hears a reply on its secret card, and Chat opens the thread ther
       .poll(async () => (await steersHeard(page)).find((text) => text.includes(QUESTION)))
       .toContain(THREAD_APP_CARD_PREAMBLE);
 
-    // The asking crewmate answers through its reply tool's handler, naming the
-    // captain's message, and the line answers it in the card's thread.
+    // The asking helper answers through its reply tool's handler, naming the
+    // person's message, and the line answers it in the card's thread.
     const cardId = (await listedCard(page, { title })).id;
     const answered = await app.evaluate(
       (_electron, { taskId, cardId, answer }) =>
         (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) => {
           const cards = services.supervisor.cards;
-          const question = cards.messages(cardId).findLast((line) => line.who === "captain");
+          const question = cards.messages(cardId).findLast((line) => line.who === "person");
           if (!question) throw new Error("The user's message is not in the thread.");
-          const said = cards.replyFromCrewmate(taskId, {
+          const said = cards.replyFromHelper(taskId, {
             cardId,
             text: answer,
             answersMessage: question.id,
@@ -160,7 +160,7 @@ test("the asker hears a reply on its secret card, and Chat opens the thread ther
   }
 });
 
-// Intent: INF-6265 piece 1 and "every feature works from the keyboard": on a
+// Intent: An earlier task and "every feature works from the keyboard": on a
 // card whose own field is masked, the Reply key does what Chat does.
 // Data, prerequisites and shared resources: as the journey above.
 // Completion: the thread is open beside the card with the caret in its field.
@@ -184,12 +184,12 @@ test("the Reply key opens the thread on a secret card, from its masked field", a
   }
 });
 
-// Intent: INF-6265 piece 1: the integration approval card for a crewmate's
-// call names that crewmate's task and takes a reply in its own field, which
-// reaches the crewmate that asked.
+// Intent: The integration approval card for a helper's
+// call names that helper's task and takes a reply in its own field, which
+// reaches the helper that asked.
 // Data: an invented GitHub call kept for an invented task through the real
 // supervisor, app, renderer, IPC and task record; nothing runs the call.
-// Completion: the reply reaches the asking crewmate as a steer with the app
+// Completion: the reply reaches the asking helper as a steer with the app
 // card's own lead.
 // Prerequisites: Electron and the built renderer; no account or network.
 // Shared resources: none beyond its own scratch folders.

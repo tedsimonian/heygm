@@ -3,7 +3,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-14070: on an iPhone at its default text size, a card's browser line shows the whole site and who is driving,
+/// On an iPhone at its default text size, a card's browser line shows the whole site and who is driving,
 /// beside or above its button, as Android's does (`CardPartsPicturesTest`). It reads the text SwiftUI laid out in the
 /// strip's shipped layout, at the room a card gives it on each upright iPhone.
 @MainActor final class PhoneBrowserRowTests: XCTestCase {

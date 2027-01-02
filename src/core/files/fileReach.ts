@@ -58,7 +58,7 @@ export { FileRefusal } from "./setAside";
  * A set-aside copy nobody read for this long is let go: the home that asked
  * for it reads it piece by piece without pause, so one this quiet was left
  * by a home that stopped. Housekeeping of the app's own folder, never a
- * bound on what a crewmate may copy.
+ * bound on what a helper may copy.
  */
 const QUIET_COPY_MS = 10 * 60 * 1000;
 
@@ -78,7 +78,7 @@ const APP_FOLDER_NAMES = Object.values(USER_DATA_FOLDERS).flatMap((flavors) =>
  * A user's private folders, which another macOS user on the same computer
  * never reads through the files command, whatever their permissions: the
  * words for adding that user say it reads the home folder outside them
- * (the captain's pick on INF-2468).
+ * (the person's pick on an earlier task).
  */
 const PRIVATE_FOLDER_NAMES = ["Desktop", "Documents", "Library", ".ssh"];
 
@@ -161,33 +161,33 @@ export class FileReach {
     args: unknown,
   ): Promise<FileOrderResponse<C>> {
     switch (channel) {
-      case "inf:files:list": {
-        const [{ path }] = fileOrders["inf:files:list"].request.parse(args);
+      case "gm:files:list": {
+        const [{ path }] = fileOrders["gm:files:list"].request.parse(args);
         return (await this.list(path)) as FileOrderResponse<C>;
       }
-      case "inf:files:snapshot": {
-        const [{ path }] = fileOrders["inf:files:snapshot"].request.parse(args);
+      case "gm:files:snapshot": {
+        const [{ path }] = fileOrders["gm:files:snapshot"].request.parse(args);
         return (await this.snapshot(path)) as FileOrderResponse<C>;
       }
-      case "inf:files:read": {
-        const [{ id, offset }] = fileOrders["inf:files:read"].request.parse(args);
+      case "gm:files:read": {
+        const [{ id, offset }] = fileOrders["gm:files:read"].request.parse(args);
         return (await this.read(id, offset)) as FileOrderResponse<C>;
       }
-      case "inf:files:release": {
-        const [{ id }] = fileOrders["inf:files:release"].request.parse(args);
+      case "gm:files:release": {
+        const [{ id }] = fileOrders["gm:files:release"].request.parse(args);
         await this.release(id);
         return { ok: true } as FileOrderResponse<C>;
       }
-      case "inf:files:folder": {
-        const [{ path }] = fileOrders["inf:files:folder"].request.parse(args);
+      case "gm:files:folder": {
+        const [{ path }] = fileOrders["gm:files:folder"].request.parse(args);
         return (await this.folder(path)) as FileOrderResponse<C>;
       }
-      case "inf:files:bundle": {
-        const [{ path }] = fileOrders["inf:files:bundle"].request.parse(args);
+      case "gm:files:bundle": {
+        const [{ path }] = fileOrders["gm:files:bundle"].request.parse(args);
         return (await this.bundle(path)) as FileOrderResponse<C>;
       }
-      case "inf:files:find": {
-        const [{ name }] = fileOrders["inf:files:find"].request.parse(args);
+      case "gm:files:find": {
+        const [{ name }] = fileOrders["gm:files:find"].request.parse(args);
         return { folders: await this.find(name) } as FileOrderResponse<C>;
       }
       default:
@@ -363,7 +363,7 @@ export class FileReach {
     return copy.file;
   }
 
-  async read(id: string, offset: number): Promise<FileOrderResponse<"inf:files:read">> {
+  async read(id: string, offset: number): Promise<FileOrderResponse<"gm:files:read">> {
     const file = this.stagedPath(id);
     const handle = await open(file, "r");
     try {
@@ -391,7 +391,7 @@ export class FileReach {
     await rm(this.options.stagingDir, { recursive: true, force: true });
   }
 
-  /** A crewmate's path as this computer names it: `~` is its home folder, anything else must be absolute. */
+  /** A helper's path as this computer names it: `~` is its home folder, anything else must be absolute. */
   named(path: string): string {
     const named =
       path === "~"
@@ -411,7 +411,7 @@ export class FileReach {
    * places, and anything in this computer's user's private
    * folders (`privatePlaces`), whatever their permissions. Asked of the path
    * as named and as this computer resolves it now, and again as that user
-   * resolved it, links followed (`as` is the path the crewmate named).
+   * resolved it, links followed (`as` is the path the helper named).
    */
   async closedToAnotherUser(path: string, as = path): Promise<FileRefusal | undefined> {
     const named = normalize(this.named(path));
@@ -427,7 +427,7 @@ export class FileReach {
   }
 
   /**
-   * A crewmate's path checked: links followed, and protected places
+   * A helper's path checked: links followed, and protected places
    * refused before anything is read. Answers the real
    * path and what it named when checked, which every read after must still
    * find there (`stillChecked`).
@@ -586,7 +586,7 @@ function protectedRefusal(path: string): FileRefusal {
 }
 
 export function protectedFileMessage(path: string): string {
-  return `${path} is protected. The files command never copies the app's own sign-ins or keys. In app data, name firstmate.db, logs/update-failures.jsonl, or a file in fleet/, crewmates/, worktrees/, default-workspace/ or kept-files/. In the work folder, use tasks/, worktrees/, default-workspace/ or kept-files/.`;
+  return `${path} is protected. The files command never copies the app's own sign-ins or keys. In app data, name gm.db, logs/update-failures.jsonl, or a file in fleet/, helpers/, worktrees/, default-workspace/ or kept-files/. In the work folder, use tasks/, worktrees/, default-workspace/ or kept-files/.`;
 }
 
 function holdsProtectedRefusal(path: string): FileRefusal {

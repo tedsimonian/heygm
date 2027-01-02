@@ -3,13 +3,13 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// The crew summary's footer is one row that never wraps (INF-2528). A branch name longer than the row made the whole
+/// The studio summary's footer is one row that never wraps. A branch name longer than the row made the whole
 /// summary wider than its sheet or its long press's preview, which then cut off both of its sides. The model's name now
 /// gives way first, no narrower than its label, then the branch ends in an ellipsis, as the Mac's preview does. A pull
-/// request's number is never what gives way (INF-17238).
+/// request's number is never what gives way.
 /// Hosts the shipped summary for a joined computer that has not answered, so it draws the board row it was given.
 @MainActor final class PhoneSummaryFooterTests: XCTestCase {
-    /// A branch name of the crew's own shape, longer than the row.
+    /// A branch name of the studio's own shape, longer than the row.
     static let branch = "heygm/continue-key-reminder-for-controls-inside-a-030e"
 
     /// The task as the board row carries it: its branch, its model and its checks running for 3h 02m, or what the test
@@ -17,7 +17,7 @@ import XCTest
     private func task(_ facts: [String: Any] = [:], delivery: [String: Any] = [:]) throws -> PhoneTask {
         let now = Date().timeIntervalSince1970 * 1000
         let row: [String: Any] = [
-            "id": "t-4608", "key": "INF-4608", "projectId": "p-inf", "parentId": NSNull(), "kind": "work",
+            "id": "t-4608", "key": "HGM-4608", "projectId": "p-gm", "parentId": NSNull(), "kind": "work",
             "title": "Continue: Key reminder for controls inside a panel's page", "status": "active", "activity": "running",
             "workPosture": ["state": "active", "reason": "turn"], "createdAt": now - 4 * 3_600_000, "blockedBy": [],
             "model": "anthropic/claude-opus-5-5", "modelLabel": "Claude Opus 5.5", "tier": "high",
@@ -31,7 +31,7 @@ import XCTest
     private func preview(_ task: PhoneTask) throws -> UIHostingController<some View> {
         let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: "footer", deviceID: "footer", name: "Mac"),
                                       phone: try PhoneIdentity.loadOrCreate())
-        return UIHostingController(rootView: PhoneCrewSummary(session: session, task: task, tasks: [task], preview: true)
+        return UIHostingController(rootView: PhoneStudioSummary(session: session, task: task, tasks: [task], preview: true)
             .font(PhoneFont.body))
     }
 
@@ -39,7 +39,7 @@ import XCTest
         let shown = try task()
         let footer = try XCTUnwrap(PhoneTaskFacts(shown, modelName: { _ in shown.modelLabel ?? "" }).delivery?.change)
         XCTAssertEqual(footer.label, Self.branch, "The task reaches the footer with its branch")
-        let width = PhoneCrewSummary.hoverWidth
+        let width = PhoneStudioSummary.hoverWidth
         let host = try preview(shown)
         let drawn = host.sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
         let pixel = 1 / max(1, host.traitCollection.displayScale)
@@ -64,7 +64,7 @@ import XCTest
     /// picture: a test in the app gets no accessibility elements from SwiftUI, which would give each part's frame.
     private func drawnChange(_ task: PhoneTask, _ name: String) throws -> CGFloat {
         let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
-        window.frame = CGRect(x: 0, y: 0, width: PhoneCrewSummary.hoverWidth, height: 600)
+        window.frame = CGRect(x: 0, y: 0, width: PhoneStudioSummary.hoverWidth, height: 600)
         window.rootViewController = try preview(task)
         window.makeKeyAndVisible()
         defer { window.isHidden = true; window.rootViewController = nil }

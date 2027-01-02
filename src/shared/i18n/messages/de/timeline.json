@@ -1,9 +1,9 @@
 {
   "timelineActorApp": "Von der App aufgezeichnet",
-  "timelineActorCaptain": "Von dir aufgezeichnet",
   "timelineActorCardScript": "Vom Skript der Karte aufgezeichnet",
-  "timelineActorCrewmate": "Vom Helfer aufgezeichnet",
-  "timelineActorFirstmate": "Vom GM aufgezeichnet",
+  "timelineActorGm": "Vom GM aufgezeichnet",
+  "timelineActorHelper": "Vom Helfer aufgezeichnet",
+  "timelineActorPerson": "Von dir aufgezeichnet",
   "timelineActorUnknown": "Verfasser unbekannt",
   "timelineBriefRevised": "Der Auftrag wurde überarbeitet.",
   "timelineCardChoiceRecommended": "{label} (empfohlen)",

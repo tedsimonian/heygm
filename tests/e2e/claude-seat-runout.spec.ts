@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { seatSiblingLine } from "../../src/core/orchestrator/firstmateSeat";
-import { firstmatePauseTitle } from "../../src/core/orchestrator/hostCards";
+import { seatSiblingLine } from "../../src/core/orchestrator/gmSeat";
+import { gmPauseTitle } from "../../src/core/orchestrator/hostCards";
 import { claudeSeatRequests, launchClaudeSeat, type OtherClaudeSeat, say } from "./claudeSeat";
 import type { LaunchedApp } from "./launch";
 import {
@@ -12,11 +12,11 @@ import {
 import { failureLines, feedLine } from "./rails";
 
 /**
- * The Firstmate's Claude account runs out while a second Claude account has
- * room (INF-8296's approved plan: "First mate and crew" move by themselves
+ * The GM's Claude account runs out while a second Claude account has
+ * room (an approved plan: "GM and studio" move by themselves
  * when an account actually runs out). The real client meets a spent plan on
  * the first account; the seat moves to the other one with no card, says so
- * in the feed, and the captain's waiting words are answered there now,
+ * in the feed, and the person's waiting words are answered there now,
  * hours before the spent account's reset.
  */
 
@@ -24,7 +24,7 @@ import { failureLines, feedLine } from "./rails";
 // this is the one it moves to.
 const OTHER: OtherClaudeSeat = {
   id: "acct_claude_seat_two",
-  email: "mate@example.com",
+  email: "gm@example.com",
   percentRemaining: 40,
 };
 
@@ -38,7 +38,7 @@ test.afterEach(async () => {
   mockProvider = undefined;
 });
 
-/** Every Firstmate request the Claude client made whose latest user message carries `words`. */
+/** Every GM request the Claude client made whose latest user message carries `words`. */
 function tried(mock: MockProviderServer, words: string): number {
   return claudeSeatRequests(mock).filter((body) => {
     const tail = body.slice(body.lastIndexOf('"role":"user"'));
@@ -51,7 +51,7 @@ function startingWith(words: string): RegExp {
   return new RegExp(`^${words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`);
 }
 
-test("a spent Claude account moves the first mate to the other Claude account, which answers the waiting words at once", async () => {
+test("a spent Claude account moves the GM to the other Claude account, which answers the waiting words at once", async () => {
   const mock = await startMockProvider();
   mockProvider = mock;
   launched = await launchClaudeSeat({ mockProvider: mock, otherClaude: OTHER });
@@ -70,9 +70,9 @@ test("a spent Claude account moves the first mate to the other Claude account, w
     timeout: 20_000,
   });
   // A move on its own side, not a pause: no card asks, nothing failed.
-  expect(await titles()).not.toContain(firstmatePauseTitle("no_headroom", "Claude"));
+  expect(await titles()).not.toContain(gmPauseTitle("no_headroom", "Claude"));
   await expect(failureLines(page)).toHaveCount(0);
-  expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toMatchObject({
+  expect(await page.evaluate(() => window.heygm.settings.getGmModel())).toMatchObject({
     provider: "anthropic-claude",
   });
   await page.screenshot({ path: test.info().outputPath("claude-seat-runout-moved.png") });

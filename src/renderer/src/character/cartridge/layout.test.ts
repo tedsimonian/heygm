@@ -83,7 +83,7 @@ describe("the table's layout", () => {
     expect(names[0]).toBeCloseTo(-(names[2] ?? 0));
   });
 
-  test("any number of areas has a place, for any crew, and nothing stands on anything else", () => {
+  test("any number of areas has a place, for any studio, and nothing stands on anything else", () => {
     for (const count of [1, 2, 3, 5, 6, 7, 8, 10, 13, 18]) {
       const areas = Array.from({ length: count }, (_, n) => ({ id: `area${n}` }));
       expectRoom(plan(areas));

@@ -1,17 +1,17 @@
 import type { Card, CardObservation } from "@shared/cards";
 import type { TaskCostView } from "@shared/costLimit";
-import type {
-  CrewPicture,
-  CrewResultText,
-  CrewTranscript,
-  CrewTranscriptTail,
-} from "@shared/crewTranscript";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { ValidationEvidence } from "@shared/liveValidation";
 import type { ModelChoice } from "@shared/modelChoice";
 import type { ModelReason } from "@shared/modelReason";
 import type { Slot } from "@shared/modelSlots";
 import type { RepoDelivery } from "@shared/repos";
+import type {
+  StudioPicture,
+  StudioResultText,
+  StudioTranscript,
+  StudioTranscriptTail,
+} from "@shared/studioTranscript";
 import type { TaskBrowserFact } from "@shared/taskBrowser";
 import type { PolicyRepo, TaskRunsOn } from "@shared/taskPolicies";
 import type { TaskActionLine, TaskCardRow, TaskPlace, TaskView } from "@shared/tasks";
@@ -66,19 +66,19 @@ export type TaskProtocolOptions = {
   workPosture?: (record: TaskRecord) => WorkPosture;
   /** Shared posture-owner facts, not another per-row owner lookup. */
   waitFacts?: (record: TaskRecord) => TaskWaitFacts;
-  /** The task's own browser on this Mac, as the captain reads it (docs/task-browser.md). */
+  /** The task's own browser on this Mac, as the person reads it (docs/task-browser.md). */
   browserDisabled?: (taskId: string) => boolean;
   browser?: (taskId: string) => TaskBrowserFact | undefined;
   /**
-   * What the task's crewmate did, oldest first, read from its kept session
-   * at each read (`CrewActions`; docs/task-record.md, "A crewmate's actions").
+   * What the task's helper did, oldest first, read from its kept session
+   * at each read (`StudioActions`; docs/task-record.md, "A helper's actions").
    */
   actions?: (record: TaskRecord) => readonly TaskActionLine[];
-  /** The last sentence the task's crewmate wrote, read the same way (`CrewActions.said`). */
+  /** The last sentence the task's helper wrote, read the same way (`StudioActions.said`). */
   said?: (record: TaskRecord) => TaskActionLine | null;
   /**
-   * The crewmate's sessions as its Crewmate tab reads them, at each read
-   * (`CrewTranscripts`; docs/task-card-tabs.md, "The Crewmate tab").
+   * The helper's sessions as its Helper tab reads them, at each read
+   * (`StudioTranscripts`; docs/task-card-tabs.md, "The Helper tab").
    */
   transcript?: {
     of(
@@ -86,11 +86,11 @@ export type TaskProtocolOptions = {
       events: readonly TaskEvent[],
       closed: boolean,
       servedBrief: (receipt: TaskEvent) => string,
-    ): CrewTranscript;
+    ): StudioTranscript;
     /** `transcript`, which `of` just answered, as a tail to a reader holding `base`; null when it cannot be. */
-    tail(transcript: CrewTranscript, base: string): CrewTranscriptTail | null;
-    result(record: TaskRecord, ref: string): CrewResultText | null;
-    picture(record: TaskRecord, ref: string): CrewPicture | null;
+    tail(transcript: StudioTranscript, base: string): StudioTranscriptTail | null;
+    result(record: TaskRecord, ref: string): StudioResultText | null;
+    picture(record: TaskRecord, ref: string): StudioPicture | null;
   };
   /** Deliver the focusable stack before any board shortcuts to it. */
   beforePush?: () => void;
@@ -99,7 +99,7 @@ export type TaskProtocolOptions = {
   /** The step synchronously running right now, to name what set off a board push (`PassSteps.current`). */
   currentStep?: () => string | null;
   /**
-   * The slot each work task's crewmate is served on (`TaskView.tier`),
+   * The slot each work task's helper is served on (`TaskView.tier`),
    * read for the rows a view shows; absent means every tier reads null.
    */
   tiers?: (taskIds: readonly string[]) => ReadonlyMap<string, Slot>;
@@ -110,12 +110,12 @@ export type TaskProtocolOptions = {
    */
   searchClosed?: (input: ClosedTaskSearchInput) => Promise<ClosedTaskSearch>;
   /**
-   * A model (`provider/id`) by the name the captain knows it ("GPT-6 Sol"),
+   * A model (`provider/id`) by the name the person knows it ("GPT-6 Sol"),
    * through the one model-name lookup (`ModelSlots.nameOf`); the record
    * falls back to the bare id.
    */
   modelLabel?: (model: string) => string | undefined;
-  /** Why a task's crewmate runs on its model (`TaskDetail.modelReason`); absent when unknown. */
+  /** Why a task's helper runs on its model (`TaskDetail.modelReason`); absent when unknown. */
   modelReason?: (record: TaskRecord) => ModelReason | undefined;
   /** How it got that model (`TaskDetail.modelChoice`); absent when the decision saved no comparison. */
   modelChoice?: (record: TaskRecord) => ModelChoice | undefined;
@@ -139,7 +139,7 @@ export type TaskProtocolOptions = {
   place?: (record: TaskRecord) => TaskPlace | undefined;
   /**
    * Whether started work may move to another computer, and the move that
-   * stands (`TaskView.movable`, `TaskView.computerMove`; docs/helper.md,
+   * stands (`TaskView.movable`, `TaskView.computerMove`; docs/work-mode.md,
    * "Moving a started task"), and a switch to another model that waits or
    * runs (`TaskView.modelSwitch`), whether the record's model menu may
    * switch it (`TaskView.modelSwitchable`), and a change of its effort that
@@ -153,8 +153,8 @@ export type TaskProtocolOptions = {
   >;
   /** An accepted start the board should show before the row is claimed. */
   startAttempt?: (taskId: string) => { phase: "preparing" | "checking"; since: number } | undefined;
-  /** The event seam every FmEvent crosses (feed persistence, Observe, clients). */
-  broadcastEvent: (event: FmEvent) => void;
+  /** The event seam every GmEvent crosses (feed persistence, Observe, clients). */
+  broadcastEvent: (event: GmEvent) => void;
   /** The push seam for the board snapshot. */
   emit: CoreEventSink;
   now?: () => number;

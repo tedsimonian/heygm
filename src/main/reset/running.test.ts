@@ -7,13 +7,13 @@ import { type RunningResetSeams, runReset } from "./running";
 
 /**
  * Reset HeyGM once confirmed (docs/reset.md, "Before it quits"): the
- * captain's ask that it goes back to how it was just installed "no matter
+ * person's ask that it goes back to how it was just installed "no matter
  * what", so no step that fails or hangs stops the mark that asks the next
  * start to wipe the folder.
  */
 
 function seams(overrides: Partial<RunningResetSeams> = {}) {
-  const dataDir = join(scratchDir("inf-reset-running-"), "HeyGM");
+  const dataDir = join(scratchDir("gm-reset-running-"), "HeyGM");
   mkdirSync(dataDir);
   const steps: string[] = [];
   const base: RunningResetSeams = {
@@ -21,7 +21,7 @@ function seams(overrides: Partial<RunningResetSeams> = {}) {
     atStart: [],
     confirm: async () => true,
     prepare: async () => steps.push("prepare"),
-    stopFirstMate: async () => {
+    stopGm: async () => {
       steps.push(existsSync(`${dataDir}.reset`) ? "stop after mark" : "stop before mark");
     },
     endLeftovers: async () => steps.push("end leftovers"),
@@ -34,7 +34,7 @@ function seams(overrides: Partial<RunningResetSeams> = {}) {
 }
 
 describe("running a reset", () => {
-  it("undoes the first mate's side, writes the mark, stops, ends leftovers, then restarts", async () => {
+  it("undoes the GM's side, writes the mark, stops, ends leftovers, then restarts", async () => {
     const { steps, dataDir, seams: s } = seams();
     expect(await runReset(s)).toEqual({ outcome: "restarting" });
     expect(steps).toEqual(["prepare", "stop after mark", "end leftovers", "restart"]);
@@ -66,7 +66,7 @@ describe("running a reset", () => {
     }
   });
 
-  it("changes nothing on this computer when the first mate it controls did not answer", async () => {
+  it("changes nothing on this computer when the GM it controls did not answer", async () => {
     const { steps, dataDir, seams: s } = seams({ askHome: async () => false });
     expect(await runReset(s)).toEqual({ outcome: "unreached" });
     expect(steps).toEqual([]);
@@ -106,7 +106,7 @@ describe("running a reset", () => {
     expect(readResetMark(dataDir)?.outside).toEqual(["app-files"]);
   });
 
-  it("goes on when the first mate's side fails, hangs or a clearer throws", async () => {
+  it("goes on when the GM's side fails, hangs or a clearer throws", async () => {
     const {
       steps,
       dataDir,

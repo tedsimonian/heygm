@@ -18,14 +18,14 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { OutsideDue } from "../integrations";
 import { openDatabase } from "../storage/db";
-import { encodeWake, FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { encodeWake, GM_RECIPIENT } from "../storage/inboxStore";
 import { SettingsStore } from "../storage/settingsStore";
 import { setAsideWordsOnWork } from "./outsideWordsSetAside";
 import { homeSetAsideWords } from "./outsideWordsSetAsideHome";
 
 /**
- * INF-17483: "Google or X content past its days, or deleted by the person,
- * also goes from the first mate's own conversation, rule runs and waiting
+ * "Google or X content past its days, or deleted by the person,
+ * also goes from the GM's own conversation, rule runs and waiting
  * messages that a move set aside under moved-away, and from the Claude
  * client's saved transcripts on the computer it left." Every record here is
  * made up, over real files and databases as the app lays them out.
@@ -40,7 +40,7 @@ const OWN = "I answered Lena.";
 const NOTE = outsideDataDeletedNote(GOOGLE_DATA_KEPT.what);
 const TASK = "t-lena";
 const SESSION = "b0cd136b-1ae0-4fc3-b4e1-3c8a17807411";
-/** The session the first mate was in as it left, whose first copy the app had not made. */
+/** The session the GM was in as it left, whose first copy the app had not made. */
 const UNCOPIED = "0f3b1a52-7c1d-4a86-9f55-0d5b0c1e7a44";
 const TASK_SESSION = "5f0c1f0e-93d2-4c1b-8a4e-6a1c2b7d9e10";
 
@@ -69,11 +69,11 @@ const LINES = `${[fenced(WORDS, READ_AT), OWN, fenced(LATER_WORDS, LATER_AT)]
   )
   .join("\n")}\n`;
 
-/** The database a first mate left: a rule's run, a message no turn was handed and one its last turn was. */
+/** The database a GM left: a rule's run, a message no turn was handed and one its last turn was. */
 function leaveDatabase(dir: string): void {
   mkdirSync(dir, { recursive: true });
   const db = openDatabase(dir);
-  new SettingsStore(db).setFirstmateClaudeSession(UNCOPIED);
+  new SettingsStore(db).setGmClaudeSession(UNCOPIED);
   db.prepare(
     "INSERT INTO schedule_runs (schedule_id, revision, planned_at, fired_at, prompt, events, found) VALUES ('mail', 1, ?, ?, ?, ?, ?)",
   ).run(
@@ -86,13 +86,13 @@ function leaveDatabase(dir: string): void {
   const message = db.prepare(
     "INSERT INTO inbox (recipient, payload, created_at, delivered_at) VALUES (?, ?, ?, ?)",
   );
-  message.run(FIRSTMATE_RECIPIENT, encodeWake(`Waiting. ${TEXT}`), READ_AT, null);
-  message.run(FIRSTMATE_RECIPIENT, encodeWake(`Handed. ${TEXT}`), READ_AT, READ_AT);
+  message.run(GM_RECIPIENT, encodeWake(`Waiting. ${TEXT}`), READ_AT, null);
+  message.run(GM_RECIPIENT, encodeWake(`Handed. ${TEXT}`), READ_AT, READ_AT);
   db.close();
 }
 
 function databaseTexts(dir: string): Record<string, string> {
-  const db = new Database(join(dir, "firstmate.db"), { readonly: true });
+  const db = new Database(join(dir, "gm.db"), { readonly: true });
   try {
     const run = db.prepare("SELECT prompt, events, found FROM schedule_runs").get() as {
       prompt: string;
@@ -114,7 +114,7 @@ function databaseTexts(dir: string): Record<string, string> {
   }
 }
 
-/** One computer with a first mate's record and a task's folder set aside at `place`, and the Claude client's files for both. */
+/** One computer with a GM's record and a task's folder set aside at `place`, and the Claude client's files for both. */
 function computer(place: string) {
   const root = scratchDir("heygm-set-aside-record-");
   const homeData = join(root, "userData");
@@ -123,16 +123,13 @@ function computer(place: string) {
   leaveDatabase(aside);
   const client = (folder: string, session: string) => join(folder, "projects/-made-up", session);
   const files = {
-    "a Pi conversation": put(join(aside, "firstmate/sessions/s1.jsonl"), LINES),
-    "the copy of a Claude conversation": put(
-      join(aside, `firstmate/claude/${SESSION}.jsonl`),
-      LINES,
-    ),
+    "a Pi conversation": put(join(aside, "gm/sessions/s1.jsonl"), LINES),
+    "the copy of a Claude conversation": put(join(aside, `gm/claude/${SESSION}.jsonl`), LINES),
     "a retired supervision's": put(join(aside, "supervision/sessions/s1.jsonl"), LINES),
     "a long output": put(join(aside, "overflow/use_integration-0a1b2c3d.txt"), TEXT),
-    "a task's copy": put(join(aside, `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`), LINES),
+    "a task's copy": put(join(aside, `helpers/${TASK}/sessions/${TASK_SESSION}.jsonl`), LINES),
   };
-  const firstmateClient = {
+  const gmClient = {
     "the client's transcript": put(`${client(terminal, SESSION)}.jsonl`, LINES),
     "the client's transcript in an account's folder": put(
       `${client(join(root, ".claude-heygm-ada"), SESSION)}.jsonl`,
@@ -150,22 +147,22 @@ function computer(place: string) {
     put(`${client(terminal, "9d8c7b6a-0000-4000-8000-000000000001")}.jsonl`, LINES),
     put(join(aside, "overflow/pasted-text-0a1b2c3d.txt"), TEXT),
   ];
-  return { homeData, terminal, aside, files, firstmateClient, uncopied, taskClient, others };
+  return { homeData, terminal, aside, files, gmClient, uncopied, taskClient, others };
 }
 
 type Computer = ReturnType<typeof computer>;
 
-/** What the first mate's computer holds of its own, and what happens there as the client's files are listed. */
+/** What the GM's computer holds of its own, and what happens there as the client's files are listed. */
 type Lives = {
   currentSession?: string;
   /** The task's record: the computer it runs on, null for this one; no record when absent. */
   runsOn?: string | null;
   whileRead?: () => void;
 };
-/** The computer that runs work on the first mate's list. */
+/** The computer that runs work on the GM's list. */
 const STUDIO = "studio";
 
-/** The pass as each kind of computer runs it: the first mate's own, and one that runs work. */
+/** The pass as each kind of computer runs it: the GM's own, and one that runs work. */
 const RUNS = {
   "the GM's computer": async (at: Computer, until: number, lives: Lives = {}) =>
     [
@@ -212,21 +209,21 @@ const CASES = Object.keys(RUNS).flatMap((on) =>
   ),
 ) as { on: keyof typeof RUNS; place: string; when: keyof typeof PASSES }[];
 
-describe("words from outside in a first mate's record set aside", () => {
+describe("words from outside in a GM's record set aside", () => {
   it.each(CASES)("on $on, in $place, go exactly when due: $when", async ({ on, place, when }) => {
     const at = computer(place);
     const written = new Date(LATER_AT);
     utimesSync(at.aside, written, written);
     const pass = PASSES[when];
     const changed = await RUNS[on](at, pass.until);
-    expect(changed).toEqual(pass.older ? [] : ["firstmate", TASK]);
+    expect(changed).toEqual(pass.older ? [] : ["gm", TASK]);
 
     // The move's folder keeps the time it is told apart by (`leftRecordFor`).
     expect(statSync(at.aside).mtimeMs).toBe(written.getTime());
     const texts = {
       ...read({
         ...at.files,
-        ...at.firstmateClient,
+        ...at.gmClient,
         "a session not copied yet": at.uncopied,
         "the client's transcript of a task": at.taskClient,
       }),
@@ -239,7 +236,7 @@ describe("words from outside in a first mate's record set aside", () => {
     for (const other of at.others) expect(readFileSync(other, "utf8")).toContain(WORDS);
     // Neither the file's freed space nor its log keeps what was replaced.
     const bytes = readdirSync(at.aside)
-      .filter((name) => name.startsWith("firstmate.db"))
+      .filter((name) => name.startsWith("gm.db"))
       .map((name) => readFileSync(join(at.aside, name), "latin1"));
     expect(bytes.some((text) => text.includes(WORDS))).toBe(pass.older);
     expect(bytes.some((text) => text.includes(LATER_WORDS))).toBe(pass.later);
@@ -247,31 +244,31 @@ describe("words from outside in a first mate's record set aside", () => {
 
   const LIVE = {
     "the GM's, by its copy": {
-      record: `firstmate/claude/${SESSION}.jsonl`,
-      kept: (at: Computer) => Object.values(at.firstmateClient),
+      record: `gm/claude/${SESSION}.jsonl`,
+      kept: (at: Computer) => Object.values(at.gmClient),
       gone: (at: Computer) => [at.uncopied, at.taskClient],
     },
     "the GM's, before its first copy": {
       currentSession: UNCOPIED,
       kept: (at: Computer) => [at.uncopied],
-      gone: (at: Computer) => [...Object.values(at.firstmateClient), at.taskClient],
+      gone: (at: Computer) => [...Object.values(at.gmClient), at.taskClient],
     },
     "a task's on the GM's computer": {
       runsOn: null,
-      record: `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`,
+      record: `helpers/${TASK}/sessions/${TASK_SESSION}.jsonl`,
       kept: (at: Computer) => [at.taskClient],
-      gone: (at: Computer) => [...Object.values(at.firstmateClient), at.uncopied],
+      gone: (at: Computer) => [...Object.values(at.gmClient), at.uncopied],
     },
     "a task's whose computer left the GM's list": {
       runsOn: "a computer no longer listed",
-      record: `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`,
+      record: `helpers/${TASK}/sessions/${TASK_SESSION}.jsonl`,
       kept: (at: Computer) => [at.taskClient],
-      gone: (at: Computer) => [...Object.values(at.firstmateClient), at.uncopied],
+      gone: (at: Computer) => [...Object.values(at.gmClient), at.uncopied],
     },
     "a task's in the work folder": {
       record: `work/tasks/${TASK}/sessions/${TASK_SESSION}.jsonl`,
       kept: (at: Computer) => [at.taskClient],
-      gone: (at: Computer) => [...Object.values(at.firstmateClient), at.uncopied],
+      gone: (at: Computer) => [...Object.values(at.gmClient), at.uncopied],
     },
   };
   it.each(Object.keys(LIVE) as (keyof typeof LIVE)[])(
@@ -300,10 +297,7 @@ describe("words from outside in a first mate's record set aside", () => {
     "go from the client's files of a task whose folder here is only a copy: it runs on %s",
     async (runsOn) => {
       const at = computer("move-1");
-      const copy = put(
-        join(at.homeData, `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`),
-        LINES,
-      );
+      const copy = put(join(at.homeData, `helpers/${TASK}/sessions/${TASK_SESSION}.jsonl`), LINES);
       await RUNS["the GM's computer"](at, LATER_AT + DAY, { runsOn });
       expect(readFileSync(at.taskClient, "utf8")).not.toContain(WORDS);
       expect(readFileSync(copy, "utf8")).toContain(WORDS);
@@ -312,7 +306,7 @@ describe("words from outside in a first mate's record set aside", () => {
 
   it("go from a conversation's client files once it is no longer live here", async () => {
     const at = computer("move-1");
-    put(join(at.homeData, `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`), LINES);
+    put(join(at.homeData, `helpers/${TASK}/sessions/${TASK_SESSION}.jsonl`), LINES);
     await RUNS["the GM's computer"](at, LATER_AT + DAY, { runsOn: null });
     expect(readFileSync(at.taskClient, "utf8")).toContain(WORDS);
     await RUNS["the GM's computer"](at, LATER_AT + DAY, { runsOn: STUDIO });
@@ -331,21 +325,21 @@ describe("words from outside in a first mate's record set aside", () => {
     {
       name: "a GM that lives there",
       on: "a computer that runs work",
-      file: "firstmate.db",
-      kept: (at) => [...Object.values(at.firstmateClient), at.uncopied, at.taskClient],
+      file: "gm.db",
+      kept: (at) => [...Object.values(at.gmClient), at.uncopied, at.taskClient],
     },
     {
       name: "a GM still arriving",
       on: "a computer that runs work",
       file: "work/home-arriving/move-2/arriving.json",
-      kept: (at) => [...Object.values(at.firstmateClient), at.uncopied, at.taskClient],
+      kept: (at) => [...Object.values(at.gmClient), at.uncopied, at.taskClient],
     },
     {
       name: "a task that runs here again",
       on: "the GM's computer",
       runsOn: null,
-      without: ["firstmate", "firstmate.db"],
-      file: `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`,
+      without: ["gm", "gm.db"],
+      file: `helpers/${TASK}/sessions/${TASK_SESSION}.jsonl`,
       kept: (at) => [at.taskClient],
     },
   ];
@@ -372,7 +366,7 @@ describe("words from outside in a first mate's record set aside", () => {
 
   it("go from a database an earlier version left, before a run kept its events and what it found", async () => {
     const at = computer("move-1");
-    const file = join(at.aside, "firstmate.db");
+    const file = join(at.aside, "gm.db");
     const db = new Database(file);
     for (const column of ["events", "found"])
       db.exec(`ALTER TABLE schedule_runs DROP COLUMN ${column}`);
@@ -393,7 +387,7 @@ describe("words from outside in a first mate's record set aside", () => {
 
   it("go from the files while the database cannot be read, and from it once it can", async () => {
     const at = computer("move-1");
-    const database = join(at.aside, "firstmate.db");
+    const database = join(at.aside, "gm.db");
     const whole = readFileSync(database);
     // The same size and time either way: only the pass's own note of the fault brings it back to this file.
     const written = new Date(LATER_AT);
@@ -406,7 +400,7 @@ describe("words from outside in a first mate's record set aside", () => {
     expect(readFileSync(at.files["a Pi conversation"], "utf8")).not.toContain(WORDS);
 
     stand(whole);
-    expect(await RUNS["a computer that runs work"](at, LATER_AT + DAY)).toEqual(["firstmate"]);
+    expect(await RUNS["a computer that runs work"](at, LATER_AT + DAY)).toEqual(["gm"]);
     expect(Object.values(databaseTexts(at.aside)).join()).not.toContain(WORDS);
   });
 
@@ -428,9 +422,9 @@ describe("words from outside in a first mate's record set aside", () => {
 
   it("never bring back a record that was removed", async () => {
     const at = computer("move-1");
-    rmSync(join(at.aside, "firstmate.db"));
+    rmSync(join(at.aside, "gm.db"));
     await RUNS["the GM's computer"](at, READ_AT);
-    expect(existsSync(join(at.aside, "firstmate.db"))).toBe(false);
+    expect(existsSync(join(at.aside, "gm.db"))).toBe(false);
     rmSync(at.aside, { recursive: true });
     await RUNS["the GM's computer"](at, LATER_AT + DAY);
     expect(existsSync(at.aside)).toBe(false);

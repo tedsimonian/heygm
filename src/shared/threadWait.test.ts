@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { PUT_ASIDE_WAY_ON, type ThreadWait, threadWait, threadWaitWords } from "./threadWait";
 import type { WorkPosture } from "./workPosture";
 
-const replied = { author: "crewmate", awaiting: "answer", taskId: "t1" } as const;
+const replied = { author: "helper", awaiting: "answer", taskId: "t1" } as const;
 const NOW = new Date(2026, 9, 3, 12, 0).getTime();
 const AT_1_10 = new Date(2026, 9, 3, 13, 10).getTime();
 
-describe("what a captain reply under a crewmate's card waits on", () => {
+describe("what a person reply under a helper's card waits on", () => {
   it.each([
     [{ state: "paused", reason: "access" }, { on: "account" }],
     [{ state: "active", reason: "checks" }, { on: "checks" }],
@@ -33,15 +33,15 @@ describe("what a captain reply under a crewmate's card waits on", () => {
     // The author has written since: the card waits for its close-out, not him.
     expect(threadWait({ ...replied, awaiting: "close-out" }, checks)).toBeUndefined();
     expect(threadWait({ ...replied, awaiting: undefined }, checks)).toBeUndefined();
-    // The Firstmate answers its own cards; the paused seat says so itself.
-    expect(threadWait({ ...replied, author: "firstmate" }, checks)).toBeUndefined();
+    // The GM answers its own cards; the paused seat says so itself.
+    expect(threadWait({ ...replied, author: "gm" }, checks)).toBeUndefined();
   });
 });
 
 describe("the waiting line's words", () => {
   const words = (wait: ThreadWait) => threadWaitWords(wait, "helper 7", NOW);
 
-  // INF-770: the line ends with the way on, since a reply never moves the card.
+  // The line ends with the way on, since a reply never moves the card.
   it("says the reply is saved, names who goes next and ends with the way on", () => {
     expect(words({ on: "checks" })).toBe(
       `Saved. Helper 7 is waiting for the checks to finish, then answers. ${PUT_ASIDE_WAY_ON}`,

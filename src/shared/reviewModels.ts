@@ -24,7 +24,7 @@ export function hasModelMenu(action: Pick<CardAction, "critique" | "care">): boo
   return action.critique === true || action.care === "reviewed";
 }
 
-/** What a review button's menu lists (`inf:cards:review-models`): the record menu's levels (`switchLevelSchema`), strongest first; a card that offers none answers why, which the window words. */
+/** What a review button's menu lists (`gm:cards:review-models`): the record menu's levels (`switchLevelSchema`), strongest first; a card that offers none answers why, which the window words. */
 export const reviewModelsSchema = z.discriminatedUnion("ok", [
   z.object({ ok: z.literal(true), levels: z.array(switchLevelSchema) }),
   z.object({ ok: z.literal(false), reason: z.enum(["no-menu", "no-routing"]) }),

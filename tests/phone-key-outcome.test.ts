@@ -9,7 +9,7 @@ import {
 } from "./helpers/phoneKeyboard";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-5183: where the simulator sent the one key the fold part pressed on the open Duo, read from backboardd's own
+// Where the simulator sent the one key the fold part pressed on the open Duo, read from backboardd's own
 // line for that press (tests/helpers/phoneKeyboard.ts). The observer's subscription and kept-log read replace
 // child_process.spawn with owned streams, as tests/phone-keyboard.test.ts does.
 const { spawn } = vi.hoisted(() => ({ spawn: vi.fn() }));
@@ -40,7 +40,7 @@ describe("open Duo key delivery witness", () => {
     expect(phoneKeyOutcome([delivered, delivered], 8556, since, since).outcome).toBe("unknown");
   });
   it("reads the helper's key on the open Duo as delivered to the app in front", () => {
-    // INF-5183: an open Duo simulator, Tab pressed once through `phone-hinge key tab`.
+    // An open Duo simulator, Tab pressed once through `phone-hinge key tab`.
     const pressed = {
       processImagePath: delivered.processImagePath,
       timestamp: "2026-11-19 11:14:03.663978-0800",
@@ -55,7 +55,7 @@ describe("open Duo key delivery witness", () => {
     });
   });
   it("counts typed text as no key press, since a Unicode event answers no key command", () => {
-    // INF-5151: open Duo simulator run 44573190658, at the first typed character.
+    // Open Duo simulator run 44573190658, at the first typed character.
     const unicode = {
       processImagePath: delivered.processImagePath,
       timestamp: "2026-11-19 17:53:53.122+0000",
@@ -76,7 +76,7 @@ describe("open Duo key delivery witness", () => {
   });
 });
 
-describe("a key's outcome read from the owned simulator's log (INF-5183)", () => {
+describe("a key's outcome read from the owned simulator's log", () => {
   const simulator = "53B86A21-6C98-4ADA-B450-3067365D6B8F";
   const pressed = {
     processImagePath: "/usr/libexec/backboardd",

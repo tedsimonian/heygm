@@ -5,15 +5,15 @@ import type { TaskDelivery } from "../storage/taskRecords";
 
 /**
  * The CI reading the app last recorded on a task's delivery facts, as the
- * Firstmate reads it: in `crew_status` and beside a crewmate's report.
- * The Firstmate has no tool that takes a reading of its own; the crewmate's
+ * GM reads it: in `studio_status` and beside a helper's report.
+ * The GM has no tool that takes a reading of its own; the helper's
  * `check_change`, the host's check watch and the completion card's gate
  * record them, and a merge rechecks the checks fresh whoever asks.
  */
 export type CiReadingFact = {
   overall: "green" | "red" | "pending" | "no-pr" | "merged" | "none";
   /**
-   * The reading's words in English whatever the captain's language, since
+   * The reading's words in English whatever the person's language, since
    * only models read this fact (docs/i18n.md, "What stays English"); a
    * person's views word the same reading in theirs.
    */

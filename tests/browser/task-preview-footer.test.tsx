@@ -8,24 +8,24 @@ import type { CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
-import { CREW_HOVER } from "../../src/renderer/src/character/crew/hoverMeasures";
+import { STUDIO_HOVER } from "../../src/renderer/src/character/studio/hoverMeasures";
 import { TaskFactRows } from "../../src/renderer/src/design/core/TaskFacts";
 import "../../src/renderer/src/design/styles.css";
-import "../../src/renderer/src/character/crew/summary.css";
+import "../../src/renderer/src/character/studio/summary.css";
 import { speak } from "./languageSweep";
 import { intersects, within } from "./layout";
 
 /**
- * The hover preview's footer is one row that never wraps (INF-2528, the
- * captain's direction B): the model's name gives way first, down to its
- * label's width. The captain's report: a task's branch, longer than the
+ * The hover preview's footer is one row that never wraps (the
+ * person's direction B): the model's name gives way first, down to its
+ * label's width. The person's report: a task's branch, longer than the
  * preview has room for, ran past the preview's right edge, and the Model
- * label drew over Difficulty; the branch now ends in an ellipsis. INF-17251:
+ * label drew over Difficulty; the branch now ends in an ellipsis. An earlier task:
  * in every language a pull request's number shows whole beside its checks'
  * state and time, and nothing in the row runs past the preview.
  */
 
-/** The branch in the captain's picture. */
+/** The branch in the person's picture. */
 const BRANCH = "heygm/continue-key-reminder-for-controls-inside-a-030e";
 
 /** Two catalog rows as OpenRouter serves them: a short name and the bundled catalog's longest. */
@@ -46,10 +46,10 @@ const PULL = {
   mode: "direct-pr",
   prNumber: 612,
   changeLabel: "#612",
-  prUrl: "https://github.com/example/crew/pull/612",
+  prUrl: "https://github.com/example/studio/pull/612",
 };
 
-/** The captain's task as the preview read it: its checks running for 3h 02m and a passed review. */
+/** The person's task as the preview read it: its checks running for 3h 02m and a passed review. */
 function taskWith(
   model: typeof SHORT,
   delivery: Record<string, unknown>,
@@ -58,7 +58,7 @@ function taskWith(
   const now = Date.now();
   return {
     id: "t1",
-    key: "INF-4608",
+    key: "HGM-4608",
     title: "Continue: Key reminder for controls inside a panel's page",
     status: "active",
     activity: "idle",
@@ -98,8 +98,8 @@ async function footerOf(task: TaskDetail): Promise<HTMLElement> {
   flushSync(() =>
     root.render(
       <div
-        className="fm-crew-summary"
-        style={{ "--crew-summary-max": `${CREW_HOVER.maxWidthPx}px` } as CSSProperties}
+        className="gm-studio-summary"
+        style={{ "--studio-summary-max": `${STUDIO_HOVER.maxWidthPx}px` } as CSSProperties}
       >
         <TaskFactRows facts={taskFactsOf(task, modelName)} withTask strip="summary" />
       </div>,
@@ -204,7 +204,7 @@ test("in every language, at every level, #612 and its checks' time read whole in
         if (number.textContent !== "#612" || !readsWhole(number)) fault("#612 is cut");
         const span = row.querySelector("[data-task-fact-checks] > .time");
         if (span?.textContent?.trim() !== time || !readsWhole(span)) fault("the time is cut");
-        const badge = row.querySelector(".fm-slot-word")?.getBoundingClientRect().width;
+        const badge = row.querySelector(".gm-slot-word")?.getBoundingClientRect().width;
         if (stateIsCut(row) && badge !== 0) fault("the state is cut before Difficulty's word");
         for (const part of row.querySelectorAll("*")) {
           const past = within(part.getBoundingClientRect(), row.getBoundingClientRect());

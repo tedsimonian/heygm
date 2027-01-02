@@ -14,7 +14,7 @@ type CoreChannel = Parameters<CoreDispatch>[0];
 /** The project fields that say where its code lives or goes, never a panel's to change. */
 const PLACE_FIELDS = ["origin", "path", "contributionDestination"] as const;
 
-/** The value fields of an allowed line that delete something of the captain's, never a panel's to send. */
+/** The value fields of an allowed line that delete something of the person's, never a panel's to send. */
 const DELETING_FIELDS: Partial<Record<string, readonly string[]>> = {
   "ambient-own-style": ["remove"],
 };
@@ -27,12 +27,12 @@ const DELETING_FIELDS: Partial<Record<string, readonly string[]>> = {
  */
 export type PanelChangeGrant = string | { panel: string; panelSaid?: SaidPart };
 
-/** What a panel's settings change answers (`inf:plugins:settings:change`). */
+/** What a panel's settings change answers (`gm:plugins:settings:change`). */
 export type PanelChangeAnswer = { ok: true } | { ok: false; text: string };
 
 /**
- * The paired view that asked the change, in a captain actor's fields, or
- * undefined for the window of the first mate's own computer.
+ * The paired view that asked the change, in a person actor's fields, or
+ * undefined for the window of the GM's own computer.
  */
 export type PanelChangeAsker =
   | { view?: string; viewVersion?: string; viewChanges?: readonly string[] }
@@ -48,7 +48,7 @@ export type WindowOfView = (view: string) => Promise<{ deviceId: string; name: s
 /** `WindowOfView` from this computer's list of devices, by id alone. */
 export function windowOfDevice(dispatch: CoreDispatch): WindowOfView {
   return async (view) => {
-    const device = (await dispatch("inf:devices:list", [])).find(
+    const device = (await dispatch("gm:devices:list", [])).find(
       (listed) => listed.id === view && isControllingComputer(listed),
     );
     return device ? { deviceId: device.id, name: device.name } : null;
@@ -57,9 +57,9 @@ export function windowOfDevice(dispatch: CoreDispatch): WindowOfView {
 
 /**
  * A panel's change of one setting (docs/ui-plugins.md, "Changing settings"):
- * the window already held it to the captain's focus in the panel, so here
- * the core reads the panel's grant again, builds the request the first mate's
- * own would be built from, and runs it as the captain, the panel named on the
+ * the window already held it to the person's focus in the panel, so here
+ * the core reads the panel's grant again, builds the request the GM's
+ * own would be built from, and runs it as the person, the panel named on the
  * feed. A refusal is an answer, never a thrown error, so the panel shows it.
  */
 export async function panelChange(
@@ -96,8 +96,8 @@ export async function panelChange(
   )
     return refused(englishOf(said("panelChangeNotGranted", { setting: action })));
   // From another device (docs/ui-plugins.md, "Changing settings"): a shared
-  // setting runs as the captain there, a window's own goes to the window of
-  // the computer pressed in, and one that stays with the first mate's
+  // setting runs as the person there, a window's own goes to the window of
+  // the computer pressed in, and one that stays with the GM's
   // computer, or a window's own pressed on a phone, changes nothing.
   const place = panelChangePlace(action);
   const setting = englishOf(said(panelChangeLabel(action)));
@@ -110,7 +110,7 @@ export async function panelChange(
     if (asker && place === "window" && !window)
       return refused(englishOf(said("panelChangeOwnWindow", { setting })));
     const named = typeof grant === "string" ? { panel: grant } : grant;
-    const actor = { kind: "captain", ...named, ...asker } as const;
+    const actor = { kind: "person", ...named, ...asker } as const;
     const asked: CoreDispatch = (channel, rawArgs) => dispatch(channel, rawArgs, actor);
     // A window's request is built from one reading of its value there, asked
     // of that window, which the change carries so the window sets only what

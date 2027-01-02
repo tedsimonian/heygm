@@ -57,11 +57,11 @@ export function StoreUpdates({ game }: { game: GameView }) {
   const guided = picked.filter(hasGuide);
   if (picked.length === 0 && own.stores === undefined) return null;
   return (
-    <section className="fm-store-guides" data-game-updates="">
-      <h2 className="fm-game-subtitle">{m.gameUpdateTitle()}</h2>
-      {guided.length > 0 && <p className="fm-game-small">{m.gameUpdateFirst()}</p>}
+    <section className="gm-store-guides" data-game-updates="">
+      <h2 className="gm-game-subtitle">{m.gameUpdateTitle()}</h2>
+      {guided.length > 0 && <p className="gm-game-small">{m.gameUpdateFirst()}</p>}
       {guided.map((store) => (
-        <details key={store} className="fm-store-guide" data-game-update={store}>
+        <details key={store} className="gm-store-guide" data-game-update={store}>
           <summary>
             <b>{storeWord(store)}</b>
           </summary>
@@ -82,10 +82,10 @@ export function StoreUpdates({ game }: { game: GameView }) {
           </ol>
         </details>
       ))}
-      {picked.includes("console") && <p className="fm-game-small">{m.gameUpdateConsole()}</p>}
-      {own.stores !== undefined && <p className="fm-game-small">{m.gameGuideOwn()}</p>}
+      {picked.includes("console") && <p className="gm-game-small">{m.gameUpdateConsole()}</p>}
+      {own.stores !== undefined && <p className="gm-game-small">{m.gameGuideOwn()}</p>}
       {guided.some((store) => store !== "website") && (
-        <p className="fm-game-small">
+        <p className="gm-game-small">
           {m.gameUpdateChecked({ date: formatDate(new Date(`${STORE_UPDATES_AS_OF}T12:00:00`)) })}
         </p>
       )}

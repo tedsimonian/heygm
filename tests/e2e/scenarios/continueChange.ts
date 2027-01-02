@@ -6,8 +6,8 @@ import { MOCK_GITHUB_STORY, preparedRevision, prepareMockStory } from "./changeS
 /**
  * A change whose rest must wait for it to merge (forge-signin e2e): a brief
  * carrying this marker opens its pull request, files the rest as a
- * `Continue:` follow-up on green and reports; the first mate links the
- * follow-up behind it and steers the crewmate to its completion card. The
+ * `Continue:` follow-up on green and reports; the GM links the
+ * follow-up behind it and steers the helper to its completion card. The
  * follow-up, once started, reports that it read its origin.
  */
 export const CONTINUE_CHANGE_PROMPT_MARKER = "open the staged meter fix then carry on";
@@ -25,9 +25,9 @@ export const MOCK_CONTINUE_STORY = {
 
 export const continueChange: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
+  ({ body, isGm, wantsStream, latestUserTail }) => {
     if (!wantsStream) return undefined;
-    if (isFirstmate) return firstmateMove(latestUserTail);
+    if (isGm) return gmMove(latestUserTail);
     if (body.includes("Goal: Check the meter after the first fix is in.")) {
       return calledTool(latestUserTail, "report")
         ? { text: "The continuation read its origin." }
@@ -75,7 +75,7 @@ export const continueChange: Scenario =
           },
         ],
       };
-    // INF-1099: a push past the shell's limit becomes a background job.
+    // A push past the shell's limit becomes a background job.
     // Its receipt is not the push being done: end the turn, and carry on
     // from that job's exit wake, never pushing again.
     const shell = browserShellMessages(providerMessages(body));
@@ -128,7 +128,7 @@ export const continueChange: Scenario =
  * A report with a continuation: the model makes the two existing
  * task-graph calls in this turn, rather than inventing a runner.
  */
-function firstmateMove(latestUserTail: string): ScenarioAnswer | undefined {
+function gmMove(latestUserTail: string): ScenarioAnswer | undefined {
   if (
     !latestUserTail.includes("Filed this turn:") ||
     !latestUserTail.includes(CONTINUE_CHANGE_TITLE)
@@ -147,11 +147,11 @@ function firstmateMove(latestUserTail: string): ScenarioAnswer | undefined {
         },
       ],
     };
-  if (!calledTool(latestUserTail, "steer_crewmate"))
+  if (!calledTool(latestUserTail, "steer_helper"))
     return {
       calls: [
         {
-          name: "steer_crewmate",
+          name: "steer_helper",
           args: {
             task_id: origin,
             message: "Now emit the completion decision, naming the continuation in its body.",

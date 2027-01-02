@@ -3,7 +3,7 @@ import { browserShellMessages } from "../browserScript";
 import { providerMessages, requestToolNames } from "../providerRequest";
 
 /**
- * INF-1342: a git job's receipt is not its output, and its exit is not a
+ * A git job's receipt is not its output, and its exit is not a
  * new assignment. Keep the merge script on the same command across that
  * turn boundary, using the existing shell-message reader.
  */

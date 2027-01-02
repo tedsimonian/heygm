@@ -42,9 +42,9 @@ import { pressKey } from "./windowKeys";
  * 5.5 and the section 7 Step 5 row). Two acceptance criteria, one each:
  *
  * 1. The host-owned switch unmounts everything personal in one tick, and
- *    the Firstmate's context says so. Off is not a rail trick - the core
+ *    the GM's context says so. Off is not a rail trick - the core
  *    stops the server modules too - so the spec reads the snapshot, the
- *    rails, and the context block the Firstmate is actually served.
+ *    rails, and the context block the GM is actually served.
  * 2. A crash-looping app boots into safe mode. The fixture is the real
  *    thing rather than a stubbed counter: the app is SIGKILLed twice
  *    before it has settled, which is exactly what a force quit of a window
@@ -71,7 +71,7 @@ function panelsSwitch(page: Page) {
 }
 
 test.describe
-  .serial("the host-owned switch over the captain's own panels (Step 5)", () => {
+  .serial("the host-owned switch over the person's own panels (Step 5)", () => {
     let launched: LaunchedApp;
     let userDataDir: string;
 
@@ -106,14 +106,14 @@ test.describe
 
       await expect
         .poll(() => panelsPreference(launched))
-        .toEqual({ enabled: false, offReason: "captain" });
+        .toEqual({ enabled: false, offReason: "person" });
       await expect.poll(() => mountedIds(launched)).toEqual([]);
 
       await page.keyboard.press("Escape");
       await expect(page.locator('[data-side-panel="shaky"]')).toHaveCount(0);
       await expect(page.locator('[data-side-panel="open-items"]')).toHaveCount(0);
       // The app's own panels are untouched: this switch is about the
-      // captain's panels, not about the rails.
+      // person's panels, not about the rails.
       await expect(page.locator('[data-rail="left"] [data-side-panel="activity"]')).toHaveCount(1);
       // And the server module is gone with them, not merely hidden.
       expect(
@@ -182,7 +182,7 @@ test.describe
       await test.step("two launches that never settle, then the third comes up with the panels off and says why", async () => {
         await crashOnce();
         // One is not enough: a single bad shutdown must never cost the
-        // captain their panels.
+        // person their panels.
         const second = await launchApp({ userDataDir, env: EARLY_WINDOW });
         expect(await panelsPreference(second)).toEqual({ enabled: true, offReason: null });
         await expect.poll(() => mountedIds(second), { timeout: 30_000 }).not.toEqual([]);
@@ -208,9 +208,9 @@ test.describe
             .toEqual({ enabled: false, offReason: "safe-mode" });
           expect(await mountedIds(safe)).toEqual([]);
           await expect(safe.page.locator('[data-side-panel="shaky"]')).toHaveCount(0);
-          // The captain is told, in the feed, what happened and where to undo it.
+          // The person is told, in the feed, what happened and where to undo it.
           await expect(
-            feedLineOf(safe.page, { type: "firstmate_note", text: PANELS_SAFE_MODE_NOTE }),
+            feedLineOf(safe.page, { type: "gm_note", text: PANELS_SAFE_MODE_NOTE }),
           ).toBeVisible({ timeout: 30_000 });
           // And Settings says why rather than reading as a switch they forgot.
           await safe.page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -283,8 +283,8 @@ test.describe
   });
 
 /**
- * A panel whose background work holds its loop (INF-2205 piece B, the
- * captain's "Stop only the identified panel; keep the broad fallback").
+ * A panel whose background work holds its loop (the
+ * person's "Stop only the identified panel; keep the broad fallback").
  * Promised result: the host stops that one panel's background process, the
  * stop shows as a mark by the panel's name whose details hold Retry, another
  * panel's background work keeps answering, and Retry - pressed from the
@@ -295,7 +295,7 @@ test.describe
  * beyond its own launch.
  */
 test.describe
-  .serial("a panel whose background work stops responding (INF-2205)", () => {
+  .serial("a panel whose background work stops responding (HGM-2205)", () => {
     let launched: LaunchedApp;
 
     test.beforeAll(async () => {
@@ -373,18 +373,18 @@ test.describe
   });
 
 /**
- * INF-2470, the captain's "Approve and build" on direction A with "Start the
+ * The person's "Approve and build" on direction A with "Start the
  * update at once" and "No, the line on the panel is enough": a panel whose
  * `server.ts` is written for the earlier panel API says its background work
- * is paused, Update panel - pressed from the keyboard - tells the first mate
+ * is paused, Update panel - pressed from the keyboard - tells the GM
  * once, and the updated files clear the mark and run the work with no Retry.
  * Data: `counter`, written as panels were before the store answered
  * asynchronously, with a saved count. Completion signal: the snapshot's
- * `paused` field, set and then cleared, and the first mate's request carrying
+ * `paused` field, set and then cleared, and the GM's request carrying
  * the press. Platform: any. Shared resources: none beyond its own launch.
  */
 test.describe
-  .serial("a panel written for an earlier panel API (INF-2470)", () => {
+  .serial("a panel written for an earlier panel API (HGM-2470)", () => {
     let launched: LaunchedApp;
     let workspace: string;
 
@@ -401,7 +401,7 @@ test.describe
       await launched.close();
     });
 
-    test("says its background work is paused, asks the first mate once, and runs it once updated", async () => {
+    test("says its background work is paused, asks the GM once, and runs it once updated", async () => {
       const { page } = launched;
       const pausedOf = () =>
         page.evaluate(() =>

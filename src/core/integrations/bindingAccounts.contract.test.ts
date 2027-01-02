@@ -19,7 +19,7 @@ import {
 } from "./index";
 
 /**
- * The repo rule of INF-14501's approved plan, part 1: a new integration
+ * The repo rule of an approved plan, part 1: a new integration
  * takes several accounts, and a kind holds one connection only for a reason
  * its binding declares (docs/integrations.md, "Several accounts").
  *

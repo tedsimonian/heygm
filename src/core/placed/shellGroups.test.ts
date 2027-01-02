@@ -1,23 +1,23 @@
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
-import { inCrewShell } from "./loopbackCaller";
+import { inStudioShell } from "./loopbackCaller";
 import { type ProcessReading, processesFromPs } from "./processResources";
 import { claimShellGroup, ShellGroups } from "./shellGroups";
 import { setGroupsFromJobs } from "./windowsProcesses";
 
-// The captain's choice on the command door's review (INF-3901): a program in a
-// crewmate shell's process group is the crew's until its task closes, so a
+// The person's choice on the command door's review: a program in a
+// helper shell's process group is the studio's until its task closes, so a
 // command the shell left running with & or nohup is refused. Rows are in the
 // process table's own format (number, parent, group, processor time, resident
-// KiB, start, state), shaped like the live proof: crewmate shell 59297 led its
+// KiB, start, state), shaped like the live proof: helper shell 59297 led its
 // own group and left two programs, which the system adopted when it ended.
 const SHELL = 59297;
 const LEFT_RUNNING = `    1     0     1 460:48.22  25040 Tue Oct 27 20:05:43 2026     Ss
 59302     1 59297   0:00.01   1216 Thu Nov 12 09:25:58 2026     S
 59304     1 59297   0:00.01   1232 Thu Nov 12 09:25:58 2026     S`;
 // Later, once every program of that group ended, the system gave the number to
-// a new program outside the crew, which leads a group of its own and started one.
+// a new program outside the studio, which leads a group of its own and started one.
 const REUSED = `    1     0     1 460:49.02  25040 Tue Oct 27 20:05:43 2026     Ss
 59297     1 59297   0:00.02   2304 Thu Nov 12 10:41:07 2026     Ss
 59310 59297 59297   0:00.00   1180 Thu Nov 12 10:41:08 2026     S`;
@@ -34,18 +34,18 @@ function row(byPid: Map<number, ProcessReading>, pid: number): ProcessReading {
   return found;
 }
 
-describe("a crewmate shell's process group", () => {
-  it("keeps what the shell left running the crew's after the shell ended, while its task is open", () => {
+describe("a helper shell's process group", () => {
+  it("keeps what the shell left running the studio's after the shell ended, while its task is open", () => {
     const open = new Set(["task-a"]);
     const groups = new ShellGroups((owner) => open.has(owner));
     groups.add(SHELL, "task-a")();
     const byPid = table(LEFT_RUNNING);
     const shells = (group: number) => groups.of(group);
-    expect(inCrewShell(row(byPid, 59302), byPid, shells)).toBe(true);
-    expect(inCrewShell(row(byPid, 59304), byPid, shells)).toBe(true);
+    expect(inStudioShell(row(byPid, 59302), byPid, shells)).toBe(true);
+    expect(inStudioShell(row(byPid, 59304), byPid, shells)).toBe(true);
 
     open.delete("task-a");
-    expect(inCrewShell(row(byPid, 59302), byPid, shells)).toBe(false);
+    expect(inStudioShell(row(byPid, 59302), byPid, shells)).toBe(false);
   });
 
   it("reads a living leader with the shell's number, after the shell ended, as another group", () => {
@@ -53,7 +53,7 @@ describe("a crewmate shell's process group", () => {
     groups.add(SHELL, "task-a")();
     const byPid = table(REUSED);
     // A regression here would refuse a person's own terminal that took the number.
-    expect(inCrewShell(row(byPid, 59310), byPid, (group) => groups.of(group))).toBe(false);
+    expect(inStudioShell(row(byPid, 59310), byPid, (group) => groups.of(group))).toBe(false);
   });
 
   it("gives a reused group number to its new shell alone", () => {
@@ -77,7 +77,7 @@ describe("a crewmate shell's process group", () => {
     groups.add(SHELL, "task-a")();
     groups.add(60001, "task-b");
 
-    // A task changes without closing: its groups stay the crew's.
+    // A task changes without closing: its groups stay the studio's.
     groups.forgetClosed(["task-a", "task-b"]);
     expect(groups.of(SHELL)).toEqual({ owner: "task-a", shellEnded: true });
 
@@ -90,11 +90,11 @@ describe("a crewmate shell's process group", () => {
   });
 });
 
-// The captain's choice to cover Claude crewmates too: their client starts each
-// command's shell in a group of its own, and the crew shell program it runs
+// The person's choice to cover Claude helpers too: their client starts each
+// command's shell in a group of its own, and the studio shell program it runs
 // first names its process to the app. Shaped like a live run: the app 40001
 // started Claude client 40010, whose shell 61200 leads its own group and ran
-// the crew shell program as itself; the command then left 61207 running. The
+// the studio shell program as itself; the command then left 61207 running. The
 // client also ran a server, 40020, through the program inside its own group.
 const APP = 40001;
 const CLAUDE_SHELL = 61200;
@@ -110,7 +110,7 @@ const CLAUDE_LEFT = `    1     0     1 460:48.40  25040 Tue Oct 27 20:05:43 2026
 40001     1 40001   1:12.52 412000 Thu Nov 12 08:02:11 2026     S
 40010 40001 40001   0:42.01 301000 Thu Nov 12 09:40:02 2026     S
 61207     1 61200   0:00.00   1216 Thu Nov 12 09:51:30 2026     S`;
-// Later the number went to a program outside the crew, born at another time.
+// Later the number went to a program outside the studio, born at another time.
 const CLAUDE_REUSED = `    1     0     1 460:49.02  25040 Tue Oct 27 20:05:43 2026     Ss
 61200     1 61200   0:00.02   2304 Thu Nov 12 11:03:41 2026     Ss
 61215 61200 61200   0:00.00   1180 Thu Nov 12 11:03:42 2026     S`;
@@ -127,7 +127,7 @@ function heapMiB(): number {
 
 /**
  * The reading a command's shell `shell` is found in, as large as those of the
- * Mac whose app crashed (INF-17279, about 170 KB): the live run's rows, then
+ * Mac whose app crashed (about 170 KB): the live run's rows, then
  * the programs of a busy Mac. Each is a text of its own, as each run of ps answers.
  */
 function busyMacReading(shell: number): string {
@@ -140,8 +140,8 @@ function busyMacReading(shell: number): string {
   return Buffer.from([live, ...programs].join("\n")).toString();
 }
 
-describe("a Claude crewmate's shell that names itself", () => {
-  it("keeps the group of a program the app started, and what it leaves running is the crew's", async () => {
+describe("a Claude helper's shell that names itself", () => {
+  it("keeps the group of a program the app started, and what it leaves running is the studio's", async () => {
     const groups = new ShellGroups();
     expect(
       await claimShellGroup(groups, "task-c", CLAUDE_SHELL, {
@@ -152,16 +152,16 @@ describe("a Claude crewmate's shell that names itself", () => {
     const shells = (group: number) => groups.of(group);
     // The shell itself, still running, leads the group with the stamp the app read.
     const running = table(CLAUDE_RUNNING);
-    expect(inCrewShell(row(running, 61207), running, shells)).toBe(true);
-    // The app never hears the shell end; its leftover is still the crew's.
+    expect(inStudioShell(row(running, 61207), running, shells)).toBe(true);
+    // The app never hears the shell end; its leftover is still the studio's.
     const left = table(CLAUDE_LEFT);
-    expect(inCrewShell(row(left, 61207), left, shells)).toBe(true);
+    expect(inStudioShell(row(left, 61207), left, shells)).toBe(true);
     // A program born later under the same number leads another group.
     const reused = table(CLAUDE_REUSED);
-    expect(inCrewShell(row(reused, 61215), reused, shells)).toBe(false);
+    expect(inStudioShell(row(reused, 61215), reused, shells)).toBe(false);
   });
 
-  // INF-17279: each kept group held the whole reading its birth stamp was cut
+  // Each kept group held the whole reading its birth stamp was cut
   // from, until the commands of open tasks filled the app's memory and it crashed.
   it("keeps its birth stamp alone, never the reading it came from, while its task is open", async () => {
     const COMMANDS = 200;
@@ -217,7 +217,7 @@ describe("a Claude crewmate's shell that names itself", () => {
     ).toBe(false);
     expect(groups.of(CLAUDE_SHELL)).toBeUndefined();
     // The client's server is in the app's own group: keeping it would make the
-    // app's group the crew's, and a person's script sharing it would be refused.
+    // app's group the studio's, and a person's script sharing it would be refused.
     expect(
       await claimShellGroup(groups, "task-c", CLAUDE_SERVER, {
         appPid: APP,
@@ -228,11 +228,11 @@ describe("a Claude crewmate's shell that names itself", () => {
   });
 });
 
-// Windows has no process groups: a Claude crewmate's command runs through the
-// crew shell program, which Git Bash starts as a Windows program the app's
-// client started, and the app makes it lead a job (INF-4253). Rows are shaped
+// Windows has no process groups: a Claude helper's command runs through the
+// studio shell program, which Git Bash starts as a Windows program the app's
+// client started, and the app makes it lead a job. Rows are shaped
 // like the Windows live proof's table: the app 9412 started the client 11208,
-// which started the crew shell program 15884; births are Windows' own stamps.
+// which started the studio shell program 15884; births are Windows' own stamps.
 const WIN_APP = 9412;
 const WIN_SHELL = 15884;
 const WIN_SHELL_BIRTH = "win:134077411306182311";
@@ -243,8 +243,8 @@ const winRows = (shellParent: number): ProcessReading[] => [
   { pid: WIN_SHELL, parent: shellParent, group: 0, started: WIN_SHELL_BIRTH, residentBytes: 6e6 },
 ];
 
-describe("a Claude crewmate's shell on Windows", () => {
-  it("makes a program the app started lead a job, and keeps that job as the crew's", async () => {
+describe("a Claude helper's shell on Windows", () => {
+  it("makes a program the app started lead a job, and keeps that job as the studio's", async () => {
     const asked: Array<[number, string]> = [];
     const groups = new ShellGroups();
     const claimed = await claimShellGroup(groups, "task-w", WIN_SHELL, {
@@ -267,7 +267,7 @@ describe("a Claude crewmate's shell on Windows", () => {
     });
   });
 
-  it("keeps a job's programs the crew's by the job's own birth, whichever program later holds its leader's number", async () => {
+  it("keeps a job's programs the studio's by the job's own birth, whichever program later holds its leader's number", async () => {
     const groups = new ShellGroups();
     await claimShellGroup(groups, "task-w", WIN_SHELL, {
       appPid: WIN_APP,
@@ -276,7 +276,7 @@ describe("a Claude crewmate's shell on Windows", () => {
       jobs: { lead: (_pid, started) => started },
     });
     const shells = (group: number) => groups.of(group);
-    // The crew shell ended; Windows gave its number to a program its command
+    // The studio shell ended; Windows gave its number to a program its command
     // started, inside the same job, which also holds 17220.
     const inJob = (pid: number, started: string, groupStarted: string): ProcessReading => ({
       pid,
@@ -291,13 +291,13 @@ describe("a Claude crewmate's shell on Windows", () => {
       inJob(17220, "win:134077411306990402", WIN_SHELL_BIRTH),
     ];
     const byPid = new Map(reused.map((row) => [row.pid, row]));
-    for (const program of reused) expect(inCrewShell(program, byPid, shells)).toBe(true);
-    // A later job the app made under that number, for a program outside the crew.
+    for (const program of reused) expect(inStudioShell(program, byPid, shells)).toBe(true);
+    // A later job the app made under that number, for a program outside the studio.
     const later = inJob(WIN_SHELL, "win:134077412480001123", "win:134077412480001123");
-    expect(inCrewShell(later, new Map([[WIN_SHELL, later]]), shells)).toBe(false);
+    expect(inStudioShell(later, new Map([[WIN_SHELL, later]]), shells)).toBe(false);
   });
 
-  it("keeps a heavy run's programs the crew's in the run's own job, made inside the shell's, while its task is open", async () => {
+  it("keeps a heavy run's programs the studio's in the run's own job, made inside the shell's, while its task is open", async () => {
     const open = new Set(["task-w"]);
     const groups = new ShellGroups((owner) => open.has(owner));
     await claimShellGroup(groups, "task-w", WIN_SHELL, {
@@ -339,14 +339,15 @@ describe("a Claude crewmate's shell on Windows", () => {
     // Its group is the run's, which no shell claimed, and nothing the app started is above it.
     expect(row(byPid, 16100).group).toBe(RUN);
     expect(shells(RUN)).toBeUndefined();
-    for (const pid of [RUN, 16100]) expect(inCrewShell(row(byPid, pid), byPid, shells)).toBe(true);
+    for (const pid of [RUN, 16100])
+      expect(inStudioShell(row(byPid, pid), byPid, shells)).toBe(true);
 
-    // A later job under the shell's number, for a program outside the crew.
+    // A later job under the shell's number, for a program outside the studio.
     const later = read("win:134077412480001123");
-    expect(inCrewShell(row(later, 16100), later, shells)).toBe(false);
+    expect(inStudioShell(row(later, 16100), later, shells)).toBe(false);
 
     open.delete("task-w");
-    expect(inCrewShell(row(byPid, 16100), byPid, shells)).toBe(false);
+    expect(inStudioShell(row(byPid, 16100), byPid, shells)).toBe(false);
   });
 
   it("keeps nothing when the app did not start the program, or the job under its number still holds an earlier program", async () => {

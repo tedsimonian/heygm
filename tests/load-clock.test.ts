@@ -7,7 +7,7 @@ import { waitCap } from "./helpers/budgets";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * The load clock (INF-1083, the captain's choice "a deadline counts only the
+ * The load clock (the person's choice "a deadline counts only the
  * time the test gets to run, capped at 20 times its budget"), through the real
  * Playwright runner and its patched deadlines: tests/fixtures/load-clock. Each
  * run is its own process group, which this test freezes the way the load
@@ -155,7 +155,7 @@ it("counts only the time a journey gets to run, and ends every wait by its wall 
 
   expect(frozenWriter.status).toBe("passed");
   expect(frozenWriter.waitedMs).toBeGreaterThan(7_000);
-  // INF-1258: reports and PR Mac placement need wall time, including the freeze,
+  // Reports and PR Mac placement need wall time, including the freeze,
   // even though the timeout budget correctly excludes it.
   expect(frozenWriter.duration).toBeGreaterThanOrEqual(7_000);
   expect(frozenWriter.bodyDuration).toBeGreaterThanOrEqual(7_000);

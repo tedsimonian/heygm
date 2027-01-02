@@ -3,20 +3,20 @@ import { describe, expect, it } from "vitest";
 import { splitSentences } from "../scripts/served-sentences.ts";
 import { collectFieldDescriptions, type JsonSchema } from "../src/core/axi/appToolCommands";
 import { APP_TOOL_COMMANDS } from "../src/core/axi/appToolRegistry";
-import { CREWMATE_TOOLS } from "../src/core/pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../src/core/pi/helperTaskTools";
 import { renderCommandHelp } from "./helpers/appToolCommandHelp";
 
 /**
- * Intent: INF-9584 part 4 (`replay-and-checks`).
+ * Intent: An earlier task (`replay-and-checks`).
  * One test per bridged task command proving that each `<verb> --help --full`
  * carries every sentence of each underlying tool's description and field
  * descriptions verbatim, including the protected and ledger rules homed on
- * those tools (INF-13056's approved plan moved every word there from
+ * those tools (an approved plan moved every word there from
  * `<command> --help`).
  */
 
-const TOOL_BY_NAME = new Map<string, (typeof CREWMATE_TOOLS)[number]>(
-  CREWMATE_TOOLS.map((tool) => [tool.name, tool]),
+const TOOL_BY_NAME = new Map<string, (typeof HELPER_TOOLS)[number]>(
+  HELPER_TOOLS.map((tool) => [tool.name, tool]),
 );
 
 /** Key protected and ledger rules homed on bridged tools, keyed by command. */
@@ -51,7 +51,7 @@ const COMMAND_KEY_RULES: Record<string, { verb: string; says: string }[]> = {
   ],
 };
 
-describe("each bridged task command's help carries the rules its tools' descriptions carried (INF-9584 part 4)", () => {
+describe("each bridged task command's help carries the rules its tools' descriptions carried", () => {
   for (const def of APP_TOOL_COMMANDS) {
     it(`${def.command} help carries every rule from its tools' descriptions`, async () => {
       const rendered = await renderCommandHelp(def.command);

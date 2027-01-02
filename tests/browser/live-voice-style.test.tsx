@@ -11,7 +11,7 @@ import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 
 /**
- * INF-16688's approved plan, from the captain's ask that people set "how fast
+ * An approved plan, from the person's ask that people set "how fast
  * it talks and which voice it uses": How it sounds sits under the picked
  * voice with that model's own voices, a pace and a wait, and says where the
  * model takes a setting only in words, not at all, or refused it
@@ -62,7 +62,7 @@ let root: Root;
 
 const render = (view: LiveVoiceView) => {
   bridge = fakeBridge(freshHome());
-  bridge.answer("inf:settings:live-voice", view);
+  bridge.answer("gm:settings:live-voice", view);
   Object.defineProperty(window, "heygm", { value: bridge.api, configurable: true });
   useShellStore.setState({ callsShown: true, accountArrival: null });
   flushSync(() => root.render(<LiveVoiceGroup />));
@@ -114,11 +114,11 @@ test("keeps when a change takes effect on the info mark, and lists voices withou
 
 test("sends each choice as it is made: a voice, a pace and a wait", async () => {
   render(PICKED);
-  bridge.answer("inf:settings:live-voice:style", styled({ pace: "slower" }));
+  bridge.answer("gm:settings:live-voice:style", styled({ pace: "slower" }));
   const group = await shown("[data-live-voice-style]");
   group.querySelector<HTMLInputElement>('input[name="live-voice-pace"][value="slower"]')?.click();
   await expect
-    .poll(() => bridge.requests("inf:settings:live-voice:style"))
+    .poll(() => bridge.requests("gm:settings:live-voice:style"))
     .toEqual([[{ pace: "slower" }]]);
   group.querySelector<HTMLInputElement>('input[name="live-voice-wait"][value="longer"]')?.click();
   const select = group.querySelector<HTMLSelectElement>("[data-live-voice-speaker]");
@@ -126,13 +126,13 @@ test("sends each choice as it is made: a voice, a pace and a wait", async () => 
   select.value = "ara";
   select.dispatchEvent(new Event("change", { bubbles: true }));
   await expect
-    .poll(() => bridge.requests("inf:settings:live-voice:style"))
+    .poll(() => bridge.requests("gm:settings:live-voice:style"))
     .toEqual([
       [{ pace: "slower" }],
       [{ wait: "longer" }],
       [{ speaker: { source: "xai", model: "grok-voice-latest", speaker: "ara" } }],
     ]);
-  expect(bridge.requests("inf:settings:live-voice:set")).toEqual([]);
+  expect(bridge.requests("gm:settings:live-voice:set")).toEqual([]);
 });
 
 test("names the setting a provider refused, and says a pace without a field is only asked for", async () => {
@@ -177,7 +177,7 @@ test("names the setting a provider refused, and says a pace without a field is o
   ]);
 });
 
-test("shows no How it sounds for a first mate from before it, whose view carries none", async () => {
+test("shows no How it sounds for a GM from before it, whose view carries none", async () => {
   const { style: _style, ...older } = PICKED;
   render(older);
   await shown(`[data-live-voice-voice="xai/${GROK.model}"]`);

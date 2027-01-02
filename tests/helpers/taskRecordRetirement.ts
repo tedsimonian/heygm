@@ -1,7 +1,7 @@
 import {
   CARD_CONTRIBUTIONS_VERSION,
-  CREW_RESPONSE_VERSION,
   openInMemoryDatabase,
+  STUDIO_RESPONSE_VERSION,
   TASK_PIN_VERSION,
   TASK_RECORD_RETIREMENT_VERSION,
   TOOL_REPETITION_VERSION,
@@ -58,9 +58,9 @@ export function taskRecordRetirementReverseSql(): string {
       ALTER TABLE card_messages DROP COLUMN clarification;
       ALTER TABLE card_messages DROP COLUMN response_id;
       DELETE FROM schema_migrations WHERE version = ${CARD_CONTRIBUTIONS_VERSION};
-      DROP TABLE IF EXISTS crew_responses;
+      DROP TABLE IF EXISTS studio_responses;
       DROP TABLE IF EXISTS response_requests;
-      DELETE FROM schema_migrations WHERE version = ${CREW_RESPONSE_VERSION};
+      DELETE FROM schema_migrations WHERE version = ${STUDIO_RESPONSE_VERSION};
       DROP TABLE IF EXISTS task_repetition_cursors;
       DROP TABLE IF EXISTS task_repetitions;
       DELETE FROM schema_migrations WHERE version = ${TOOL_REPETITION_VERSION};

@@ -36,7 +36,7 @@ import {
 } from "./devicesWords";
 
 /**
- * Settings -> Devices as the captain reads it (design skill
+ * Settings -> Devices as the person reads it (design skill
  * components/devices/DevicesTab): this Mac first, then each Mac added with
  * Remove, the link panel's three states, and where devices find this Mac.
  */
@@ -199,7 +199,7 @@ describe("Settings -> Devices", () => {
     expect(withPhone).toContain("A phone");
   });
 
-  // INF-1456, the captain's answer: each computer's row names its chip, "one
+  // The person's answer: each computer's row names its chip, "one
   // word on the computer's row, from what it already said at pairing".
   it("names each device by what it said it is: a Mac or a Linux computer is a computer with its chip, a phone a phone", () => {
     const joined = `joined today ${time(AIR.pairedAt)}`;
@@ -220,13 +220,13 @@ describe("Settings -> Devices", () => {
   });
 
   it("says beside the way to add one that running as another user can read your home folder's files", () => {
-    // macOS opens every home folder to every user on the Mac (FI3-862).
+    // macOS opens every home folder to every user on the Mac.
     expect(render({ place: "add" })).toContain(
       "Running as another user on this computer runs work, and your GM can move there. Like every user here, it can read files in your home folder.",
     );
   });
 
-  it("says a Mac that controls this Firstmate is seen and controlling it now, and since when it is out of reach", () => {
+  it("says a Mac that controls this GM is seen and controlling it now, and since when it is out of reach", () => {
     const html = render();
     expect(lines(AIR)).toEqual({
       identity: `a computer · joined today ${time(AIR.pairedAt)}`,
@@ -236,10 +236,10 @@ describe("Settings -> Devices", () => {
     expect(html).toContain(">seen just now<");
     expect(html).toContain("Controlling your GM now");
     expect(html).toMatch(
-      /data-device-row="air" data-controlling=""[^>]*><div class="fm-devices-head"><span class="fm-devices-dot" data-device-dot="" data-tone="ok">/,
+      /data-device-row="air" data-controlling=""[^>]*><div class="gm-devices-head"><span class="gm-devices-dot" data-device-dot="" data-tone="ok">/,
     );
 
-    // Firstmate quit there at 15:02: out of reach since then, and no longer controlling.
+    // GM quit there at 15:02: out of reach since then, and no longer controlling.
     const gone = {
       ...AIR,
       inReach: false,
@@ -254,7 +254,7 @@ describe("Settings -> Devices", () => {
     expect(away).toContain(`>out of reach since ${time(gone.seenAt)}<`);
     expect(away).not.toContain("Controlling your GM now");
     expect(away).toMatch(
-      /data-device-row="air"[^>]*><div class="fm-devices-head"><span class="fm-devices-dot" data-device-dot="" data-tone="warn">/,
+      /data-device-row="air"[^>]*><div class="gm-devices-head"><span class="gm-devices-dot" data-device-dot="" data-tone="warn">/,
     );
     expect(acts(away)).toContain("remove");
 
@@ -264,7 +264,7 @@ describe("Settings -> Devices", () => {
     expect(deviceSummary(gone, undefined)).toBe("");
   });
 
-  // INF-4260 piece 10: a Windows PC that joined from its window runs work as a Mac does.
+  // A Windows PC that joined from its window runs work as a Mac does.
   it("reads a Windows PC that joined from its window as it reads a Mac that runs work", () => {
     const pc: DeviceView = {
       ...MINI,
@@ -349,7 +349,7 @@ describe("Settings -> Devices", () => {
     expect(expired).toContain("Make a new one");
   });
 
-  // INF-4926's plan, the captain's lead = address-form-first: "+ A computer opens the address
+  // A plan, the person's lead = address-form-first: "+ A computer opens the address
   // form", with the link and the command under "Can't turn on Remote Login there?".
   it("opens the address form with the link and the command under it, and when to use each", () => {
     const html = render({ askingAddress: true });
@@ -373,7 +373,7 @@ describe("Settings -> Devices", () => {
     ).not.toContain("data-device-other-ways");
   });
 
-  // INF-9920's spec, part 2: "a What it can do group with Can control your GM and
+  // An earlier task's spec, part 2: "a What it can do group with Can control your GM and
   // Can take work above the link, command and address field".
   it("asks what the computer can do above the address field, the link and the command", () => {
     const html = render({
@@ -431,7 +431,7 @@ describe("Settings -> Devices", () => {
     expect(panel(LINK.replace("as=view", "as=mac"), "link")).toContain("can run work for it");
   });
 
-  it("asks for the other Mac's address, the one the captain uses with SSH", () => {
+  it("asks for the other Mac's address, the one the person uses with SSH", () => {
     const html = render({ askingAddress: true });
     expect(html).toContain("data-device-address-question");
     expect(html).not.toContain("data-device-chooser");
@@ -528,7 +528,7 @@ describe("Settings -> Devices", () => {
     expect(html).not.toContain("data-settings-error");
   });
 
-  it("asks once before adding a Mac whose user runs another Firstmate's work, with Cancel focused", () => {
+  it("asks once before adding a Mac whose user runs another GM's work, with Cancel focused", () => {
     const html = render({
       leaving: { asks: "leave", address: "sam@mini.local", name: "Mac mini" },
     });
@@ -660,7 +660,7 @@ describe("Settings -> Devices", () => {
     expect(finding).not.toContain("by its address<");
   });
 
-  // The captain's ask (INF-4835): "Set it up again by itself, and say why when it still cannot".
+  // The person's ask: "Set it up again by itself, and say why when it still cannot".
   it("says why a Mac's work cannot start while its window is connected, with Fix it before Add it by its address", () => {
     const { seenAt: _never, ...joined } = MINI;
     const imac: DeviceView = {
@@ -699,7 +699,7 @@ describe("Settings -> Devices", () => {
     expect(render({ devices: [{ ...imac, inReach: true }] })).not.toContain(">Fix it<");
   });
 
-  it("says where this Mac's own SSH connection to a computer added by its address stands, with Try again only when it needs the captain", () => {
+  it("says where this Mac's own SSH connection to a computer added by its address stands, with Try again only when it needs the person", () => {
     const at = { ...MINI, remoteLogin: "sam@mini.local" };
     const row = (ssh: DeviceView["ssh"], extra: Partial<DeviceView> = {}) =>
       lines({ ...at, ...extra, ...(ssh ? { ssh } : {}) });
@@ -857,7 +857,7 @@ describe("Settings -> Devices", () => {
     expect(wrong).toContain(markup(what));
     expect(wrong).toContain(markup(todo));
     expect(wrong).toContain('value=""');
-    // While it lets Firstmate's own key in, the row says so.
+    // While it lets GM's own key in, the row says so.
     const letting = render({
       selection: null,
       adding: [{ address: "sam@mini.local", stage: "letting-in" }],
@@ -866,7 +866,7 @@ describe("Settings -> Devices", () => {
   });
 
   it("shows a command in its panel, for another Mac or another user on this Mac", () => {
-    const command = "'/bin/sh' '-c' 'L=...' 'firstmate'";
+    const command = "'/bin/sh' '-c' 'L=...' 'gm'";
     const work = { id: "c1", link: LINK, kind: "work" as const, expiresAt: NOW + 581_000 };
     const mac = render({
       panel: {
@@ -964,7 +964,7 @@ describe("Settings -> Devices", () => {
       render({ devices: [MINI, BUILDER], selection: BUILDER.id }),
     );
     const row = html.slice(html.indexOf('data-device-row="builder"'));
-    expect(row).toContain('<span class="fm-devices-name">Läuft als Builder</span>');
+    expect(row).toContain('<span class="gm-devices-name">Läuft als Builder</span>');
     expect(html).not.toContain("Running as");
   });
 
@@ -1037,7 +1037,7 @@ describe("Settings -> Devices", () => {
     expect(render({ devices: [{ ...remote, ssh: { state: "stopped" } }] })).toContain(
       'data-device-dot="" data-tone="warn"',
     );
-    // The captain's ask: one the home is updating reads updating, calm, never
+    // The person's ask: one the home is updating reads updating, calm, never
     // out of reach - even when Devices opened mid-update - and its row follows
     // the update's step as one clicked here does.
     const updating = { ...MINI, updating: true } as const;
@@ -1048,15 +1048,15 @@ describe("Settings -> Devices", () => {
     expect(followed).not.toContain("out of reach");
   });
 
-  // INF-13043: a work service whose join into the first mate beside it was taken back keeps running,
+  // A work service whose join into the GM beside it was taken back keeps running,
   // and its row says so; a row of a service that joined, or never tried, says nothing.
-  it("says on a computer's row when its work could not join the first mate beside it, offering no switch to run it there", () => {
+  it("says on a computer's row when its work could not join the GM beside it, offering no switch to run it there", () => {
     const abilities = { control: { on: false }, work: { on: true } };
     const html = render({ devices: [{ ...BUILDER, abilities, joinFailed: true }] });
     expect(html).toMatch(
       /data-notice="join-failed"[^>]*><span[^>]*>Its work could not join your GM on the same computer, so it keeps running as before\. Your GM tries again after its next update\.<\/span>/,
     );
-    // The first mate already runs on that computer: Can run and Runs your GM are not its row's.
+    // The GM already runs on that computer: Can run and Runs your GM are not its row's.
     const row = (markup: string) => markup.slice(markup.indexOf('data-device-row="builder"'));
     expect(row(html)).toMatch(/data-ability="work"/);
     expect(row(html)).not.toMatch(/data-ability="runs?"/);
@@ -1066,7 +1066,7 @@ describe("Settings -> Devices", () => {
     expect(row(other)).toMatch(/data-ability="runs"/);
   });
 
-  it("says when a computer in reach has another version of Firstmate, and offers Update", () => {
+  it("says when a computer in reach has another version of GM, and offers Update", () => {
     const older: DeviceView = {
       ...BUILDER,
       otherVersion: { app: "0.1.20", than: "older", takesWork: true, updateBy: "connection" },
@@ -1133,7 +1133,7 @@ describe("Settings -> Devices", () => {
     expect(render({ devices: [BUILDER] })).not.toContain(`>${m.settingsDevicesMatch()}<`);
   });
 
-  // INF-7554's plan, piece 2: Restart HeyGM on each computer that runs work, run from its row.
+  // A plan, piece 2: Restart HeyGM on each computer that runs work, run from its row.
   it("offers Restart HeyGM on a computer that runs work and can be reached, and reads restarting while it runs", () => {
     const label = deviceLabel(BUILDER);
     const html = render({ devices: [BUILDER], onRestart: noop });
@@ -1254,7 +1254,7 @@ describe("Settings -> Devices", () => {
     );
   });
 
-  // INF-5635's plan, piece 3: one Match brings any computer to this computer's build, older or newer.
+  // A plan, piece 3: one Match brings any computer to this computer's build, older or newer.
   it("offers one Match button on a computer with another version, older or newer", () => {
     for (const than of ["older", "newer"] as const) {
       const other: DeviceView = {
@@ -1269,7 +1269,7 @@ describe("Settings -> Devices", () => {
     }
   });
 
-  // INF-5372's plan, piece 1: each copy's version, and any copy behind this computer's marked.
+  // A plan, piece 1: each copy's version, and any copy behind this computer's marked.
   it("lists the version of each copy on a device, marking an app behind this computer's", () => {
     const behind = (html: string) => html.includes("data-behind");
     const said = (html: string) => words(html).replaceAll("&#x27;", "'");
@@ -1311,8 +1311,8 @@ describe("Settings -> Devices", () => {
     expect(render({ devices: [AIR] })).not.toContain("data-device-copy-versions");
   });
 
-  // INF-5372's plan, piece 2: the app updates by itself while nobody uses it, the row says each
-  // step, and the captain's "i think we should still provide a manual update flow in the devices view".
+  // A plan, piece 2: the app updates by itself while nobody uses it, the row says each
+  // step, and the person's "i think we should still provide a manual update flow in the devices view".
   it("says each step of an app catching up, and offers Update app until it restarts or cannot", () => {
     const said = (html: string) => words(html).replaceAll("&#x27;", "'");
     const following = (follow: NonNullable<DeviceView["appVersion"]>["follow"]) =>
@@ -1371,10 +1371,10 @@ describe("Settings -> Devices", () => {
     expect(before).not.toContain("data-device-update-app");
   });
 
-  // INF-4260's plan, piece 10, and review INF-4743 (the captain's pick: say
+  // A plan, piece 10, and review an earlier task (the person's pick: say
   // to install the newer HeyGM on that PC): a Windows PC from before
-  // `windows-work-copy` updates itself only from its own Version row
-  // (INF-4258), and the home sends it no build over the connection, so its
+  // `windows-work-copy` updates itself only from its own Version row,
+  // and the home sends it no build over the connection, so its
   // row says to install the newer HeyGM there, with no Update button.
   it("says to install the newer HeyGM on a Windows PC on another version, with no Update", () => {
     const pc: DeviceView = {
@@ -1391,7 +1391,7 @@ describe("Settings -> Devices", () => {
     expect(acts(html)).toContain("remove");
   });
 
-  // INF-12171's plan, part 2 ("Give the Windows work its own copy, as on a
+  // A plan, part 2 ("Give the Windows work its own copy, as on a
   // Mac"): a PC whose work keeps its own copy is updated over the connection
   // as a Mac is, so its row offers Match rather than an install there.
   it("offers Match for a Windows PC whose work keeps its own copy", () => {
@@ -1412,7 +1412,7 @@ describe("Settings -> Devices", () => {
     expect(html).not.toContain("Install the newer HeyGM on that computer.");
   });
 
-  it("says a Mac added by its address runs work for another Firstmate now, and asks only to remove it here now", () => {
+  it("says a Mac added by its address runs work for another GM now, and asks only to remove it here now", () => {
     const left: DeviceView = {
       ...MINI,
       remoteLogin: "sam@mini.local",
@@ -1612,7 +1612,7 @@ describe("Settings -> Devices", () => {
         again: true,
       })?.text,
     ).toBe("Running as Builder found this computer again. It runs work as before.");
-    // A phone, a view, never runs work (INF-64 piece 1).
+    // A phone, a view, never runs work.
     expect(
       feedLineFrom({
         type: "device_joined",
@@ -1627,10 +1627,10 @@ describe("Settings -> Devices", () => {
 });
 
 /**
- * INF-318, the captain's "my wifi went down for a bit, but now this screen
+ * The person's "my wifi went down for a bit, but now this screen
  * shows a conflicting state": a refusal that says a computer did not answer
  * goes once a later connection began, and no other refusal does.
- * Piece D of INF-416: the line clears on `connectedAt` newer than the
+ * Piece D of an earlier task: the line clears on `connectedAt` newer than the
  * refusal, not on a flag the screen kept of what it had seen.
  */
 describe("a refusal after a network drop", () => {
@@ -1700,7 +1700,7 @@ describe("a refusal after a network drop", () => {
   });
 });
 
-// INF-1617, approved INF-1575: unsupported startup never becomes a login promise,
+// Approved in an earlier task: unsupported startup never becomes a login promise,
 // and explicit work reachability remains a separate fact.
 describe("unsupported Linux automatic startup", () => {
   it("keeps the device and its reachability while correcting both join-route rows", () => {

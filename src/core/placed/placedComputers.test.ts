@@ -16,11 +16,11 @@ import {
 } from "../../../tests/helpers/placedWorld";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { Computers } from "../devices/computers";
-import { removeFromHome } from "../helper/fromHome";
 import { SettingsStore } from "../storage/settingsStore";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { KeptFilesElsewhere } from "../tasks/keptFilesElsewhere";
 import { seedTask } from "../tasks/seedTask";
+import { removeFromHome } from "../workMode/fromHome";
 import { git } from "../workspace/git";
 import { keptRefFor } from "../workspace/workspaceService";
 
@@ -63,7 +63,7 @@ placedWorldHooks({
 
 /**
  * What a computer that runs work holds for a task this Mac no longer
- * records there (docs/helper.md, "Leftovers"): it goes by the rule this
+ * records there (docs/work-mode.md, "Leftovers"): it goes by the rule this
  * Mac's own leftover working copies follow - its unmerged work here first,
  * on the task's kept ref in the project it was cloned from, then its
  * working copy and folder there - and stays there only while its work has
@@ -79,7 +79,7 @@ describe("leftovers on a computer that runs work", () => {
     at.refuseOpens(true);
 
     // That computer made the working copy, then refused the conversation:
-    // the start failed behind the spawn's answer (INF-3060), the first mate
+    // the start failed behind the spawn's answer, the GM
     // heard why, and the task waits here with no working copy of its own.
     const handle = await home.supervisor.intake.commission({
       title: "footer",
@@ -103,9 +103,9 @@ describe("leftovers on a computer that runs work", () => {
     expect(at.holds()).toEqual({ tasks: [handle.taskId], workingCopies: [handle.taskId] });
     at.refuseOpens(false);
     model([{ text: "Started on the footer." }]);
-    expect(
-      await home.supervisor.starts.startQueuedNow(handle.taskId, { audience: "captain" }),
-    ).toBe(`Started ${home.tasks.get(handle.taskId)?.key} "footer".`);
+    expect(await home.supervisor.starts.startQueuedNow(handle.taskId, { audience: "person" })).toBe(
+      `Started ${home.tasks.get(handle.taskId)?.key} "footer".`,
+    );
     expect(home.tasks.get(handle.taskId)?.status).toBe("active");
     expect(at.holds()).toEqual({ tasks: [handle.taskId], workingCopies: [handle.taskId] });
   });
@@ -228,7 +228,7 @@ describe("leftovers on a computer that runs work", () => {
     at.refuseOpens(true);
 
     // A queued start there fails after the copy was made: the record waits
-    // for the captain, still placed there, and its copy stays for its next start.
+    // for the person, still placed there, and its copy stays for its next start.
     seedTask(home.tasks, { id: "t-moved", title: "footer", status: "queued", repoId: repo.id });
     await home.supervisor.starts.dispatchQueuedTask("t-moved");
     expect(home.tasks.get("t-moved")).toMatchObject({ status: "open", deviceId: at.deviceId });
@@ -407,7 +407,7 @@ describe("removing a computer that runs work", () => {
     expect(await git(work, ["log", "-1", "--format=%s"])).toBe("feat: a footer");
   });
 
-  it("out of reach, a Mac added by its address has what Firstmate set up there removed over Remote Login now, keeps its unmerged work there, and stops listening for it", async () => {
+  it("out of reach, a Mac added by its address has what GM set up there removed over Remote Login now, keeps its unmerged work there, and stops listening for it", async () => {
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.alloc(0)), {
       remoteLogin: "sam@mini.local",
@@ -436,7 +436,7 @@ describe("removing a computer that runs work", () => {
         backgroundEnv: {},
         expected: { homeKey: at.pairing().identity().pin, deviceId: device.id },
       });
-      return outcome.firstmate === "removed";
+      return outcome.gm === "removed";
     };
     const { computers } = devicesOf(at, removeThere);
     await computers.remove(at.deviceId, "now");
@@ -458,7 +458,7 @@ describe("removing a computer that runs work", () => {
  * it is done once.
  */
 describe("a closed task's files on a computer that runs work", () => {
-  // Intent: guardrail before the placedSessions.ts split (INF-2625's plan):
+  // Intent: guardrail before the placedSessions.ts split (a plan):
   // the clean-up orders keep their order and names, and refuse a task that is
   // not closed or a computer out of reach.
   it("closes the conversation there before removing its temporary folder and its files", async () => {
@@ -467,7 +467,7 @@ describe("a closed task's files on a computer that runs work", () => {
     model([{ text: "Started on the footer." }]);
     await at.start("t-clean");
     await expect.poll(() => home.tasks.get("t-clean")?.activity).toBe("idle");
-    // Its turn's end brings its branch home (docs/helper.md, "Moving a task off a computer that is out of reach").
+    // Its turn's end brings its branch home (docs/work-mode.md, "Moving a task off a computer that is out of reach").
     await expect.poll(() => home.tasks.get("t-clean")?.shape?.home_copy).toBeDefined();
     const folders = at.folders("t-clean");
     writeFileSync(join(folders.temp, "bulk.txt"), "bulk working material\n");
@@ -489,7 +489,7 @@ describe("a closed task's files on a computer that runs work", () => {
     const channels = () => asked.mock.calls.map(([, channel]) => channel).sort();
     await expect
       .poll(channels)
-      .toEqual(["inf:session:close", "inf:working-copy:keep", "inf:working-copy:retire"]);
+      .toEqual(["gm:session:close", "gm:working-copy:keep", "gm:working-copy:retire"]);
     asked.mockClear();
     await expect(home.placed.removeClosedTaskTemp(closed)).resolves.toMatchObject({
       status: "removed",
@@ -506,14 +506,14 @@ describe("a closed task's files on a computer that runs work", () => {
     expect(
       asked.mock.calls.map(([, channel, request]) => [channel, (request as unknown[])[0]]),
     ).toEqual([
-      ["inf:session:close", closeOrder],
+      ["gm:session:close", closeOrder],
       [
-        "inf:session:clean-temp",
+        "gm:session:clean-temp",
         { orderId: `clean-temp:t-clean:${closed.closedAt}`, task: "t-clean" },
       ],
-      ["inf:session:close", closeOrder],
+      ["gm:session:close", closeOrder],
       [
-        "inf:session:clean-files",
+        "gm:session:clean-files",
         { orderId: `clean-files:t-clean:${closed.closedAt}`, task: "t-clean" },
       ],
     ]);
@@ -531,7 +531,7 @@ describe("a closed task's files on a computer that runs work", () => {
     expect(asked).not.toHaveBeenCalled();
   });
 
-  // INF-9323's plan, part open-tasks-in-memory: the computer's resource sample
+  // A plan, part open-tasks-in-memory: the computer's resource sample
   // reads its open tasks from memory, so a close the conversations save there
   // must reach that list at once, and a restart finds it again from the folders.
   it("takes a closed task off the open tasks its resource sample reads, and finds the same after a restart", async () => {
@@ -554,7 +554,7 @@ describe("a closed task's files on a computer that runs work", () => {
     expect(at.holds().tasks).toEqual(["t-first", "t-open"]);
   });
 
-  // INF-8658's plan, part 2: while the person keeps working files longer, the same orders carry a
+  // A plan, part 2: while the person keeps working files longer, the same orders carry a
   // keep, the computer moves the files into its own kept folder, and they leave only on the
   // home's order once the chosen time after the close ends.
   it("keeps a closed task's files apart there on a keep, and deletes them only on the home's order", async () => {
@@ -627,13 +627,13 @@ describe("a closed task's files on a computer that runs work", () => {
       { task: "t-kept", key: closed.key, closedAt, bytes: expect.any(Number) },
     ]);
     expect(existsSync(kept)).toBe(true);
-    // The captain's answer on INF-8667's review (unheard-count: remember): after a restart,
+    // The person's answer on a review (unheard-count: remember): after a restart,
     // before that computer answers again, its last answer still counts its kept files.
     elsewhere = elsewhereAt();
     expect(elsewhere.heldBy().get(at.deviceId)).toEqual([
       { task: "t-kept", key: closed.key, closedAt, bytes: expect.any(Number) },
     ]);
-    // INF-8667's review: a start while the home's list of devices is unreadable (it holds no
+    // A review: a start while the home's list of devices is unreadable (it holds no
     // device yet loses none) keeps every saved answer for when the list reads again.
     await elsewhereAt(() => null).sweep();
     expect(settings.getKeptFilesThere()[at.deviceId]).toEqual([
@@ -650,7 +650,7 @@ describe("a closed task's files on a computer that runs work", () => {
     ).toHaveLength(1);
   });
 
-  // The re-review of INF-3447's piece 1: the close before a moved task's
+  // The re-review of an earlier task: the close before a moved task's
   // working copy there is retired is the same close order as any other -
   // it carries when the task started and its report goes on the timeline
   // once - so a program running there before the task started is left
@@ -675,7 +675,7 @@ describe("a closed task's files on a computer that runs work", () => {
       .spyOn(home.devices, "ask")
       .mockImplementation(async (device, channel, args) => {
         const answer = await ask(device, channel, args);
-        return channel === "inf:session:close"
+        return channel === "gm:session:close"
           ? { ...(answer as object), leftovers: report }
           : answer;
       });
@@ -684,9 +684,9 @@ describe("a closed task's files on a computer that runs work", () => {
     const moveAt = 1_797_600_000_000;
     await home.placed.retireMoved(at.deviceId, "t-moved", moveAt);
     const closes = asked.mock.calls
-      .filter(([, channel]) => channel === "inf:session:close")
+      .filter(([, channel]) => channel === "gm:session:close")
       .map(([, , request]) => (request as unknown[])[0]);
-    // The task is still open, so the close keeps its kept jobs running there (INF-15290).
+    // The task is still open, so the close keeps its kept jobs running there.
     expect(closes).toEqual([
       {
         orderId: `move-close:t-moved:${moveAt}`,
@@ -701,7 +701,7 @@ describe("a closed task's files on a computer that runs work", () => {
         .filter((event) => event.text.startsWith("Leftovers at close:"))
         .map((event) => event.text),
     ).toEqual(['Leftovers at close: stop "scratch machine" ran.']);
-    // INF-3497 finding 5: memory notices use the report's computer, not
+    // Memory notices use the report's computer, not
     // whichever computer the task happens to be placed on when read later.
     expect(
       home.tasks.timeline("t-moved").find((event) => event.data?.leftoverPrograms)?.data,

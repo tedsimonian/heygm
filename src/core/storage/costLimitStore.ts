@@ -9,7 +9,7 @@ export type CostLimitScope = "task" | "project";
 /**
  * A task held at its cost limit (docs/usage.md, "The cost limit"): the
  * limit it passed and what it and everything under it had spent then. It
- * stands until the captain answers its card or their words pass it.
+ * stands until the person answers its card or their words pass it.
  */
 export type CostHold = { taskId: string; limitUsd: number; spentUsd: number; at: number };
 
@@ -27,7 +27,7 @@ export type RecentFamilies = { asked: number; tasks: number };
 /**
  * The recorded basis a task counts under besides its parent, as SQL over
  * `r` (the reference) and `a` (the task it names, by id or key): an answer
- * the captain accepted, such as a plan. The first mate files an accepted
+ * the person accepted, such as a plan. The GM files an accepted
  * plan's pieces beside the plan, on its basis, not under it. Merged work a
  * task builds on is not part of its cost.
  */
@@ -176,7 +176,7 @@ export class CostLimitStore {
 
   /**
    * What a task and its family spent, read from the usage ledger: the
-   * captain's choice on INF-3112's plan, so a program's parts, an accepted
+   * person's choice on a plan, so a program's parts, an accepted
    * plan's pieces and a review count against the task they come from.
    */
   familySpend(taskId: string): FamilySpend {
@@ -217,7 +217,7 @@ export class CostLimitStore {
     }
     const families = new Map<string, number>();
     for (const [taskId, usd] of spent) {
-      // Only recorded tasks: the first mate's own conversation is not one.
+      // Only recorded tasks: the GM's own conversation is not one.
       if (!above.has(taskId)) continue;
       const line = new Set([taskId]);
       let tops = 0;

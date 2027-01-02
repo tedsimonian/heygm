@@ -68,7 +68,7 @@ The field starts empty every time and never shows a kept value; one `--text-xs -
 Your GM and your helpers use it but never see it."
 
 **The chips.**
-Connections' foot is a row of `.fm-connect-chip` pills: the kinds not yet connected, such as Google and MCP server, then Notion, Linear and Atlassian (`MCP_SIGN_IN_PICKS`), Slack, X and Discord.
+Connections' foot is a row of `.gm-connect-chip` pills: the kinds not yet connected, such as Google and MCP server, then Notion, Linear and Atlassian (`MCP_SIGN_IN_PICKS`), Slack, X and Discord.
 Under them a second row, led by the `--text-xs --fg-3` words "Game tools", holds the engines and Blender; the art and sound tools' chips stand on their own page with no lead.
 A chip stays after its first account, because another press adds another one, which asks for its own name first.
 A pick that only needs a sign-in opens its form filled in and connects at once; a tool that needs a folder or a key opens the form for the person to finish, with one line on what to have ready.

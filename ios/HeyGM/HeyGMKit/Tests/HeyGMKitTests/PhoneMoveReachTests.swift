@@ -7,7 +7,7 @@ import XCTest
 @testable import PhoneTestIdentity
 
 /// Outside request #386: a Mac's window was left empty after a move its home could reach but that Mac could not. The
-/// phone checks the computer the first mate moves to as every other device does, and while its computer is out of
+/// phone checks the computer the GM moves to as every other device does, and while its computer is out of
 /// reach it takes another address, kept only once that computer's own key answered there.
 @MainActor final class PhoneMoveReachTests: XCTestCase {
     private var stops: [@Sendable () -> Void] = []
@@ -24,12 +24,12 @@ import XCTest
         return { address, pin in await PinnedHandshake.dial(address, pin: pin, phone: phone, seconds: limit) }
     }
 
-    /// The ask as the home sends it over `inf:view:ask` (`windowAskSchema`, `homeDialAskSchema`), read back from JSON.
-    private func askFrame(id: String = "ask-1", device: String = "phone", channel: String = "inf:devices:reach",
+    /// The ask as the home sends it over `gm:view:ask` (`windowAskSchema`, `homeDialAskSchema`), read back from JSON.
+    private func askFrame(id: String = "ask-1", device: String = "phone", channel: String = "gm:devices:reach",
                           addresses: [String], pin: String) throws -> Any? {
         let payload: [String: Any] = ["id": id, "deviceId": device, "channel": channel,
                                       "args": [["addresses": addresses, "pin": pin]]]
-        let sent = try JSONSerialization.data(withJSONObject: ["t": "live", "channel": "inf:view:ask", "payload": payload])
+        let sent = try JSONSerialization.data(withJSONObject: ["t": "live", "channel": "gm:view:ask", "payload": payload])
         return (try JSONSerialization.jsonObject(with: sent) as? [String: Any])?["payload"]
     }
 
@@ -65,7 +65,7 @@ import XCTest
         let pin = String(repeating: "a", count: 43)
         XCTAssertNotNil(PhoneMoveReach.ask(try askFrame(addresses: ["192.168.1.30:47623"], pin: pin), deviceID: "phone"))
         XCTAssertNil(PhoneMoveReach.ask(try askFrame(device: "air", addresses: ["192.168.1.30:47623"], pin: pin), deviceID: "phone"))
-        XCTAssertNil(PhoneMoveReach.ask(try askFrame(channel: "inf:settings:get", addresses: ["192.168.1.30:47623"], pin: pin), deviceID: "phone"))
+        XCTAssertNil(PhoneMoveReach.ask(try askFrame(channel: "gm:settings:get", addresses: ["192.168.1.30:47623"], pin: pin), deviceID: "phone"))
         XCTAssertNil(PhoneMoveReach.ask(try askFrame(addresses: [], pin: pin), deviceID: "phone"))
         XCTAssertNil(PhoneMoveReach.ask(try askFrame(addresses: ["192.168.1.30"], pin: pin), deviceID: "phone"))
         XCTAssertNil(PhoneMoveReach.ask(try askFrame(addresses: ["192.168.1.30:47623"], pin: ""), deviceID: "phone"))

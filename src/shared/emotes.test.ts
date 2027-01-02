@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { AUTOMATIC_EMOTE_WORDS, EMOTE_WORDS_MAX, emoteWords } from "./emotes";
 
 /**
- * The words of the reply emotes the host fires itself (FI3-1077's plan, the
- * captain's Approve and build): each keeps the exact words the captain
+ * The words of the reply emotes the host fires itself (a plan, the
+ * person's Approve and build): each keeps the exact words the person
  * approved, and each passes the one rule every emote's words pass, so the
  * reply line shows them as they are.
  */

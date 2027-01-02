@@ -26,7 +26,7 @@ class PhoneSecretCardsTest {
     }
 
     private fun card(id: String, author: String, op: String, arg: Any) = PhoneCard.read(json(mapOf(
-        "id" to id, "author" to author, "title" to "Add Stripe test key to Secrets?", "body" to "<p>Asked</p>", "awaiting" to "captain",
+        "id" to id, "author" to author, "title" to "Add Stripe test key to Secrets?", "body" to "<p>Asked</p>", "awaiting" to "person",
         "actions" to listOf(
             mapOf("id" to "pass-1", "label" to "Save secret", "effect" to mapOf("kind" to "host", "op" to op, "arg" to PhoneJson.write(json(arg)))),
             mapOf("id" to "dont", "label" to "Don’t save", "effect" to mapOf("kind" to "host", "op" to "secrets-decision", "arg" to "{}")),
@@ -43,7 +43,7 @@ class PhoneSecretCardsTest {
         assertEquals("pass-1", ask.pass)
         assertEquals(2, ask.fields[1].replaces)
         // An agent's card asks for nothing, whatever its buttons say.
-        assertNull(PhoneSecretAsk.of(card("card-1", "firstmate", "secrets-keep", mapOf("fields" to listOf(mapOf("id" to "s1", "name" to "x"))))))
+        assertNull(PhoneSecretAsk.of(card("card-1", "gm", "secrets-keep", mapOf("fields" to listOf(mapOf("id" to "s1", "name" to "x"))))))
         val home = Home(json(mapOf("kept" to true)))
         assertEquals(PhoneSecretAsk.Outcome.Kept, ask.keep(mapOf("s1" to "sk_test_1", "s2" to "cal_2"), home))
         assertEquals(PhoneRequest.`secretKeep`, home.asked.single().first)

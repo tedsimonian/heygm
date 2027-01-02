@@ -42,21 +42,21 @@ function task(overrides: Partial<TaskView> = {}): TaskView {
 const needsYou = { blocked: false, held: false, needsYou: true, ready: false };
 
 describe("nowGroupOf", () => {
-  // INF-2062: started work back in the backlog sits in Backlog until a card waits on the captain.
+  // Started work back in the backlog sits in Backlog until a card waits on the person.
   it("puts started work that went back to the backlog in Backlog, unless its card waits", () => {
     const parked = task({ status: "active", activity: "idle", startedAt: 5, backlogSince: 9 });
     expect(nowGroupOf(parked)).toBe("backlog");
     expect(nowGroupOf({ ...parked, waitingCardId: "card-1" })).toBe("waiting");
     expect(nowGroupOf({ ...parked, backlogSince: undefined })).toBe("working");
   });
-  it("INF-476 puts minimized notes on their own task row, including done work, without changing its operational waiting", () => {
+  it("HGM-476 puts minimized notes on their own task row, including done work, without changing its operational waiting", () => {
     const note: Card = {
       id: "launch-note",
       taskId: "t1",
-      author: "firstmate",
+      author: "gm",
       priority: 20,
       title: "The launch review is ready",
-      meta: "firstmate",
+      meta: "gm",
       body: "<p>The review stays beside Friday’s launch.</p>",
       actions: [],
       status: "ready",
@@ -85,7 +85,7 @@ describe("nowGroupOf", () => {
     expect(alone.tasks[0]).toMatchObject({ key: "", title: note.title, minimizedCardId: note.id });
     expect(nowGroupOf(alone.tasks[0]!)).toBe("waiting");
   });
-  // INF-1293 approved rule: work and author-owed replies outrank putting a
+  // An earlier task approved rule: work and author-owed replies outrank putting a
   // card aside, without hiding a separate ready choice or changing the mark.
   it.each([
     { activity: "running", workPosture: undefined },
@@ -97,10 +97,10 @@ describe("nowGroupOf", () => {
     const note: Card = {
       id: "launch-update",
       taskId: original.id,
-      author: "firstmate",
+      author: "gm",
       priority: 20,
       title: "The launch review continues",
-      meta: "firstmate",
+      meta: "gm",
       body: "<p>Checking the launch.</p>",
       actions: [],
       status: "ready",
@@ -126,7 +126,7 @@ describe("nowGroupOf", () => {
           {
             ...original,
             requiredAction: {
-              cardId: "captain-action",
+              cardId: "person-action",
               state: "ready",
               result: "Approve the launch",
             } as const,
@@ -148,10 +148,10 @@ describe("nowGroupOf", () => {
     const choice: Card = {
       id: "launch-choice",
       taskId: original.id,
-      author: "firstmate",
+      author: "gm",
       priority: 20,
       title: "Choose the launch day",
-      meta: "firstmate",
+      meta: "gm",
       body: "<p>Choose a day.</p>",
       actions: [{ id: "go", label: "Friday" }],
       status: "ready",
@@ -171,7 +171,7 @@ describe("nowGroupOf", () => {
     expect(choice.minimized).toBe(true);
   });
 
-  it("puts anything that needs the captain first, whatever its status", () => {
+  it("puts anything that needs the person first, whatever its status", () => {
     expect(nowGroupOf(task({ status: "open", waitingCardId: "ready", flags: needsYou }))).toBe(
       "waiting",
     );
@@ -197,9 +197,9 @@ describe("nowGroupOf", () => {
         task({ kind: "decision", status: "open", waitingCardId: "ready", flags: needsYou }),
       ),
     ).toBe("waiting");
-    // A declaration alone is not a reachable decision (FI3-702).
+    // A declaration alone is not a reachable decision.
     expect(
-      nowGroupOf(task({ status: "active", activity: "idle", captainWait: true, flags: needsYou })),
+      nowGroupOf(task({ status: "active", activity: "idle", personWait: true, flags: needsYou })),
     ).toBe("working");
   });
 
@@ -207,7 +207,7 @@ describe("nowGroupOf", () => {
     expect(nowGroupOf(task({ status: "active", activity: "running" }))).toBe("working");
     expect(nowGroupOf(task({ status: "active", activity: "interrupted" }))).toBe("working");
     expect(nowGroupOf(task({ status: "active", activity: "idle" }))).toBe("working");
-    // An idle crewmate with unmerged work - an open PR that has not merged ...
+    // An idle helper with unmerged work - an open PR that has not merged ...
     expect(
       nowGroupOf(
         task({
@@ -239,7 +239,7 @@ describe("nowGroupOf", () => {
       ),
     ).toBe("working");
     // Open work by its start policy: queued starts by itself, the backlog
-    // waits for the captain's word. A blocker or a hold changes neither.
+    // waits for the person's word. A blocker or a hold changes neither.
     expect(nowGroupOf(task({ status: "open" }))).toBe("queued");
     expect(
       nowGroupOf(
@@ -261,17 +261,17 @@ describe("nowGroupOf", () => {
     ).toBe("backlog");
   });
 
-  // The captain's choice on INF-8452's review (card-b7110f58-review-8452-r1):
-  // a task handed to the first mate shows "under Working, marked first mate,
-  // Start off", since starting it means asking the first mate to work on it
-  // (the captain's message 7874).
-  it("puts a task handed to the first mate under Working, and one not yet handed in Backlog", () => {
-    expect(nowGroupOf(task({ startPolicy: "on-request", firstmate: "handed" }))).toBe("working");
-    expect(nowGroupOf(task({ startPolicy: "on-request", firstmate: "assigned" }))).toBe("backlog");
-    // A card that waits on the captain still comes first.
-    expect(
-      nowGroupOf(task({ startPolicy: "on-request", firstmate: "handed", waitingCardId: "c" })),
-    ).toBe("waiting");
+  // The person's choice on a review (card-b7110f58-review-8452-r1):
+  // a task handed to the GM shows "under Working, marked GM,
+  // Start off", since starting it means asking the GM to work on it
+  // (the person's message 7874).
+  it("puts a task handed to the GM under Working, and one not yet handed in Backlog", () => {
+    expect(nowGroupOf(task({ startPolicy: "on-request", gm: "handed" }))).toBe("working");
+    expect(nowGroupOf(task({ startPolicy: "on-request", gm: "assigned" }))).toBe("backlog");
+    // A card that waits on the person still comes first.
+    expect(nowGroupOf(task({ startPolicy: "on-request", gm: "handed", waitingCardId: "c" }))).toBe(
+      "waiting",
+    );
   });
 
   it("lists landed work and nothing else that closed", () => {
@@ -291,11 +291,11 @@ describe("nowGroupOf", () => {
   });
 });
 
-// The captain asked that a task show Waiting on you only when they have
+// The person asked that a task show Waiting on you only when they have
 // something to act on now: a step held on its waits (on other work, a tag
-// or an event) and a merge card whose Merge waits on its crewmate's next
+// or an event) and a merge card whose Merge waits on its helper's next
 // card are queued or under the state that fits, never Waiting on you.
-describe("waiting on you holds only what the captain can act on now", () => {
+describe("waiting on you holds only what the person can act on now", () => {
   const merge = {
     id: "merge",
     label: "Merge",
@@ -310,11 +310,11 @@ describe("waiting on you holds only what the captain can act on now", () => {
   const heldMerge: Card = {
     id: "card-merge-kept-jobs",
     taskId: "t1",
-    author: "crewmate",
-    meta: "crewmate",
+    author: "helper",
+    meta: "helper",
     priority: 30,
     title: "fix(home-move): keep kept jobs and task stops on the computer that runs them",
-    body: `<p class="inf-panel" ${MERGE_HELD_MARK}="${kept}"><strong>A newer version was pushed after this card went up. Merge returns when this card shows the newer version.</strong></p><h3>Why</h3><p>Kept jobs stay listed where they run after a move.</p>`,
+    body: `<p class="gm-panel" ${MERGE_HELD_MARK}="${kept}"><strong>A newer version was pushed after this card went up. Merge returns when this card shows the newer version.</strong></p><h3>Why</h3><p>Kept jobs stay listed where they run after a move.</p>`,
     actions: [
       {
         id: "discard",
@@ -335,8 +335,8 @@ describe("waiting on you holds only what the captain can act on now", () => {
   const repliedTo: Card = { ...readyMerge, awaiting: "answer" };
   const note: Card = {
     ...heldMerge,
-    author: "firstmate",
-    meta: "firstmate",
+    author: "gm",
+    meta: "gm",
     title: "The launch review is ready",
     body: "<p>The review stays beside Friday's launch.</p>",
     actions: [],
@@ -357,7 +357,7 @@ describe("waiting on you holds only what the captain can act on now", () => {
 
   // A bounded check: every case of the inputs the grouping and the row
   // reading take, with each kind of card of the task, put aside or not.
-  it("lists a task under Waiting on you, and its row says so, exactly when it asks the captain now", () => {
+  it("lists a task under Waiting on you, and its row says so, exactly when it asks the person now", () => {
     let cases = 0;
     for (const status of ["open", "active", "done", "dropped"] as const)
       for (const kind of ["work", "operation"] as const)
@@ -383,7 +383,7 @@ describe("waiting on you holds only what the captain can act on now", () => {
                           ...(answer ? { answerNoteId: "note-answer" } : {}),
                           ...(preparing ? { startAttempt: { phase: "preparing" } } : {}),
                           startPolicy: onRequest ? "on-request" : "when-ready",
-                          ...(handed ? { firstmate: "handed" as const } : {}),
+                          ...(handed ? { gm: "handed" as const } : {}),
                           ...(backlog ? { backlogSince: 1 } : {}),
                         } as Partial<TaskView>);
                         const board = { seq: 1, at: 1, projects: [], tasks: [row], links: [] };
@@ -417,7 +417,7 @@ describe("waiting on you holds only what the captain can act on now", () => {
       kind: "operation",
       title: "Set System resource scheduler on your two computers",
       requiredAction: stepOf("blocked"),
-      blockedBy: ["INF-16396"],
+      blockedBy: ["HGM-16396"],
     });
     expect(nowGroupOf(held)).toBe("queued");
     expect(taskStatusOf(held)).toMatchObject({
@@ -452,7 +452,7 @@ describe("waiting on you holds only what the captain can act on now", () => {
       expect(taskStatusOf(presented.tasks[0]!).mark).not.toBe("waiting");
       expect(presented.projects[0]?.counts.waitingOnYou).toBe(0);
     }
-    // Once its crewmate shows the newer version, the Merge is back and the task waits on the captain.
+    // Once its helper shows the newer version, the Merge is back and the task waits on the person.
     const current = presentBoard(board, [readyMerge]);
     expect(nowGroupOf(current.tasks[0]!)).toBe("waiting");
     expect(taskStatusOf(current.tasks[0]!)).toMatchObject({
@@ -474,7 +474,7 @@ describe("nowGroupsOf", () => {
     expect(board.tasks.map(nowGroupOf)).toEqual(["queued", "working", "queued", "waiting"]);
   });
 
-  // The captain: "remove already-done tasks from the 'working' section in
+  // The person: "remove already-done tasks from the 'working' section in
   // tasks panel" - his Tasks panel listed finished reviews and a finished
   // plan with check marks under working parents.
   it("leaves finished work out of a working tree, under done", () => {

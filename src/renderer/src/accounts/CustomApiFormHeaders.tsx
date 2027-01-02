@@ -80,15 +80,15 @@ export function CustomApiFormHeaders({
   };
   return (
     <details
-      className="fm-custom-headers"
+      className="gm-custom-headers"
       open={headersOpen}
       onToggle={(event) => setHeadersOpen(event.currentTarget.open)}
     >
       <summary ref={headersSummary}>{m.accountsCustomApiHeadersTitle()}</summary>
-      <p className="fm-custom-hint">{m.accountsCustomApiHeadersHint()}</p>
+      <p className="gm-custom-hint">{m.accountsCustomApiHeadersHint()}</p>
       {headers.map((header, index) => (
-        <div className="fm-custom-header" key={header.uiId} data-custom-header={index}>
-          <div className="fm-custom-field">
+        <div className="gm-custom-header" key={header.uiId} data-custom-header={index}>
+          <div className="gm-custom-field">
             <label htmlFor={`${id}-header-name-${index}`}>{m.accountsCustomApiHeaderName()}</label>
             <FormInput
               id={`${id}-header-name-${index}`}
@@ -104,7 +104,7 @@ export function CustomApiFormHeaders({
               }
             />
           </div>
-          <div className="fm-custom-field">
+          <div className="gm-custom-field">
             <label htmlFor={`${id}-header-value-${index}`}>
               {m.accountsCustomApiHeaderValue()}
             </label>
@@ -126,8 +126,8 @@ export function CustomApiFormHeaders({
               }
             />
           </div>
-          <div className="fm-custom-header-actions">
-            <label className="fm-custom-choice">
+          <div className="gm-custom-header-actions">
+            <label className="gm-custom-choice">
               <input
                 type="checkbox"
                 checked={header.secret}

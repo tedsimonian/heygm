@@ -18,7 +18,7 @@ export class BrowserPicks {
   constructor(private readonly choose: HostTaskBrowser["chooseFiles"]) {}
 
   async answer(args: readonly unknown[]): Promise<BrowserFileAnswer> {
-    const [request] = parseInvokeRequest("inf:devices:browser-files", args);
+    const [request] = parseInvokeRequest("gm:devices:browser-files", args);
     if (this.disposed || !this.choose) return null;
     if (request.kind === "release") {
       this.drop(request.id);

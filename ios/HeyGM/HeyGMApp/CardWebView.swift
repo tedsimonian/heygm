@@ -14,7 +14,7 @@ import SwiftUI
     var failure: String?
     var reading: PhoneJSON = .object(["answers": .array([])])
     var presentation: PhoneJSON?
-    /// INF-3881: a part of the body, such as the map, asked to open live in a cover of its own: its index and where it stood.
+    /// A part of the body, such as the map, asked to open live in a cover of its own: its index and where it stood.
     var expansion: PhoneJSON?
     /// In a cover, where its part last said it stands, which Done hands back to the card.
     private(set) var place: PhoneJSON?
@@ -38,19 +38,19 @@ import SwiftUI
     var cardReady: Bool {
         PhoneCardDraw.ready(revealed: revealed, stopped: failure != nil, hasChoices: !card.actions.isEmpty)
     }
-    /// INF-3110: the card sits beside the shown one in the row, so its body is one closed element with no name, which
+    /// The card sits beside the shown one in the row, so its body is one closed element with no name, which
     /// no search reaches; WebKit ignores the hidden-children flag, so this is the only way to keep its page out.
     var aside = false { didSet { if aside != oldValue { applyReach() } } }
     /// The height the page last reported its body drew at; `height` is the frame native code asks the view for.
     private var bodyHeight: CGFloat = 48
     /// The answers the body starts with, which another screen's draft adds to until the body is born.
     @ObservationIgnored private var fill: PhoneJSON
-    /// The page was handed the body, and the body was born and can take answers (INF-5445 piece 2).
+    /// The page was handed the body, and the body was born and can take answers.
     @ObservationIgnored private var mounted = false
     @ObservationIgnored private var bodyReady = false
     private let heightLag: TimeInterval
-    /// INF-1524: a settle card draws its fact strip in a second, read-only host pinned above its choices, as the Mac does.
-    /// INF-3881: a cover draws one part of the same body live and read-only, filling the screen (`covering`).
+    /// A settle card draws its fact strip in a second, read-only host pinned above its choices, as the Mac does.
+    /// A cover draws one part of the same body live and read-only, filling the screen (`covering`).
     enum Part { case body, facts, cover }
     private let part: Part
     private let covering: PhoneJSON?
@@ -64,7 +64,7 @@ import SwiftUI
     var onTask: ((String) -> Void)?
     /// A press on one of the body's sound clips' Listen buttons: the clip's served name, caption and length.
     var onSound: ((PhoneJSON) -> Void)?
-    /// INF-3296's phone piece: a part or selected words to note, in the body view's points, which the card's popover
+    /// An earlier task's phone piece: a part or selected words to note, in the body view's points, which the card's popover
     /// opens on; the frame went back to how the card's notes stand; Point at ended in the body.
     var onAnnotate: ((PhoneJSON, CGRect) -> Void)?
     var onAnnotationIdle: (() -> Void)?
@@ -73,12 +73,12 @@ import SwiftUI
     var onQuestioned: ((QuestionStep) -> Void)?
     /// The card takes notes, so the selection's menu offers Annotate.
     var annotates = false { didSet { (view as? CardBodyView)?.annotates = annotates } }
-    /// INF-3460: the row keeps this body loaded while its card sits beside the shown one, and moves its one view between the
+    /// The row keeps this body loaded while its card sits beside the shown one, and moves its one view between the
     /// edge it loads behind and the card that shows it, so a view leaving the screen never closes it; the row closes it.
     var kept = false
     /// The slots this body's one view can sit in, oldest first; the newest one made holds the view. A slot that leaves while
     /// it holds the view hands it to the newest slot still standing: the Swipe to decide deck builds a passing slot for the
-    /// card that comes up as a throw lands, and the card's own pane would keep an empty slot once it went (INF-11145).
+    /// card that comes up as a throw lands, and the card's own pane would keep an empty slot once it went.
     @ObservationIgnored private var slots: [WeakSlot] = []
     func placed(_ slot: CardWebSlot) {
         slots.removeAll { $0.slot == nil || $0.slot === slot }
@@ -98,8 +98,8 @@ import SwiftUI
         granted = Self.liveReads(card, part: part)
     }
 
-    /// INF-5531 piece 2: the live reads and views the body's own script may subscribe to now, as the Mac grants them
-    /// (docs/ui-plugins.md, "A card's reads"): the ones the card's author, the crewmate or the first mate, declared, only
+    /// The live reads and views the body's own script may subscribe to now, as the Mac grants them
+    /// (docs/ui-plugins.md, "A card's reads"): the ones the card's author, the helper or the GM, declared, only
     /// while the card is open, and none to a past card, a fact strip or a cover, as on the Mac. An empty object grants
     /// nothing.
     static func liveReads(_ card: PhoneCard, part: Part) -> PhoneJSON {
@@ -140,7 +140,7 @@ import SwiftUI
         }
     }
 
-    /// INF-1574: the isolated phone gate's stand-in for a loaded computer, where a retried body's drawn height reaches
+    /// The isolated phone gate's stand-in for a loaded computer, where a retried body's drawn height reaches
     /// its native frame this many seconds after the page reports it.
     static var retriedHeightLag: TimeInterval {
         #if targetEnvironment(simulator)
@@ -165,10 +165,10 @@ import SwiftUI
         self.assets = assets
         configuration.setURLSchemeHandler(assets, forURLScheme: "app-frame")
         configuration.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "cardHost")
-        // INF-3110: the body's own sideways controls, read in a world of their own, which the row's swipe leaves alone.
+        // The body's own sideways controls, read in a world of their own, which the row's swipe leaves alone.
         configuration.userContentController.addUserScript(CardClaims.script)
         configuration.userContentController.add(CardClaimsReader(), contentWorld: CardClaims.world, name: CardClaims.handler)
-        // INF-3468: where the body's focused text box sits, so the card keeps a margin under the whole box as it types.
+        // Where the body's focused text box sits, so the card keeps a margin under the whole box as it types.
         configuration.userContentController.addUserScript(CardFocus.script)
         configuration.userContentController.add(CardFocusReader(), contentWorld: CardFocus.world, name: CardFocus.handler)
         let view = CardBodyView(frame: .zero, configuration: configuration)
@@ -181,7 +181,7 @@ import SwiftUI
         view.allowsLinkPreview = false
         view.navigationDelegate = self; view.uiDelegate = self
         view.isOpaque = false; view.backgroundColor = .clear; view.scrollView.backgroundColor = .clear
-        // INF-944 items 1 and 2: the card's native scroller is the only one. The web view is always as tall as its
+        // The card's native scroller is the only one. The web view is always as tall as its
         // body, takes no safe-area insets of its own and cannot be zoomed, so it never scrolls inside the card.
         view.scrollView.isScrollEnabled = false
         view.scrollView.bounces = false
@@ -189,16 +189,16 @@ import SwiftUI
         view.scrollView.minimumZoomScale = 1; view.scrollView.maximumZoomScale = 1
         view.scrollView.pinchGestureRecognizer?.isEnabled = false
         view.accessibilityIdentifier = identifier
-        // INF-1263 / INF-1651: until the reveal, the body is one closed accessibility element that takes no taps.
+        // Until the reveal, the body is one closed accessibility element that takes no taps.
         // WebKit ignores the hidden-children flag, and hiding the frame inside the page sticks on iOS 27.0.
         view.isAccessibilityElement = true; view.isUserInteractionEnabled = false
-        // INF-1337: the card's own scroller or swipe moves this whole view with the finger, which the page cannot tell.
+        // The card's own scroller or swipe moves this whole view with the finger, which the page cannot tell.
         view.addGestureRecognizer(PressMoveWatch { [weak self] in self?.pressMoved() })
         self.view = view
         applyReach()
         // Agent HTML is assigned to an opaque iframe's srcdoc, never interpolated into this parent.
         // Its own hash policy narrows this parent's inline permission. Neither realm can use the network.
-        // INF-3460: a kept body that drew while it moved between places is revealed once it reaches the window again.
+        // A kept body that drew while it moved between places is revealed once it reaches the window again.
         view.onWindow = { [weak self] in self?.loadOnWindow(); self?.revealIfShown() }
         page = Self.pageHTML
         loadOnWindow()
@@ -207,7 +207,7 @@ import SwiftUI
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(2))
                 guard !Task.isCancelled, let self else { return }
-                // INF-804: only a shown card can stall. WebKit pauses a card behind another tab or in the background,
+                // Only a shown card can stall. WebKit pauses a card behind another tab or in the background,
                 // and a page still loading is WebKit starting the card's own process, which a busy device can take a while to do.
                 let page = self.view
                 let shown = UIApplication.shared.applicationState == .active && page?.window != nil && page?.isLoading == false
@@ -275,7 +275,7 @@ import SwiftUI
         if let hearing { session.stopHearingReads(hearing); self.hearing = nil }
     }
 
-    /// INF-5445 piece 2: lets go of the card's draft when the body closes.
+    /// Lets go of the card's draft when the body closes.
     @ObservationIgnored var detachDraft: (@MainActor () -> Void)?
     /// Another screen changed the card's draft: a born body takes the answers by name and reads them back, and true says
     /// so. A body not yet born starts with them, and false asks the draft to keep them for the next body too.
@@ -310,7 +310,7 @@ import SwiftUI
         view?.callAsyncJavaScript("window.phoneCard?.textScale(value)", arguments: ["value": scale], in: nil, in: .page, completionHandler: nil)
     }
 
-    /// INF-1263 / INF-1574: the body takes taps and reaches accessibility, and the footer enables, only once
+    /// The body takes taps and reaches accessibility, and the footer enables, only once
     /// the view's own layout holds the drawn height, so nothing is offered where the 48-point placeholder clipped it.
     /// A SwiftUI update that reads `drawn` runs before that layout, so it cannot be the signal. The reveal waits one
     /// main-queue turn, so no view update or layout pass changes what the footer reads.
@@ -373,9 +373,9 @@ import SwiftUI
         pending.continuation.resume(with: result)
     }
 
-    /// INF-3296: how the card's notes stand, for the frame to light: Point at, the queued notes and the one being
+    /// How the card's notes stand, for the frame to light: Point at, the queued notes and the one being
     /// written. The notes go whole to the card's own page, which hands the frame their targets and never a comment.
-    /// `clearsSelection` drops the words selected in the body, as a text note just queued leaves (INF-3746).
+    /// `clearsSelection` drops the words selected in the body, as a text note just queued leaves.
     func annotate(mode: Bool, queued: [PhoneJSON], current: PhoneJSON?, clearsSelection: Bool = false) {
         guard drawn, failure == nil, let view else { return }
         var state: [String: PhoneJSON] = ["mode": .bool(mode), "queued": .array(queued)]
@@ -384,7 +384,7 @@ import SwiftUI
         guard let argument = try? PhoneJSON.object(state).foundation else { return }
         view.callAsyncJavaScript("window.phoneCard.annotate(state)", arguments: ["state": argument], in: nil, in: .page, completionHandler: nil)
     }
-    /// INF-3881: where the part stood when its cover closed, so the card's own part goes there too.
+    /// Where the part stood when its cover closed, so the card's own part goes there too.
     func handBack(_ place: PhoneJSON) {
         guard drawn, failure == nil, part == .body, let index = place["index"].numeric, let state = place["state"].text else { return }
         view?.callAsyncJavaScript("window.phoneCard.expanded(index, state)", arguments: ["index": index, "state": state],
@@ -534,7 +534,7 @@ import SwiftUI
             if part == .body { onQuestioned?(Self.questionStep(payload["where"])) }
             replyHandler(true, nil)
         case "expand":
-            // INF-3881: the part's place is its own small JSON; a card opens its cover, a cover keeps it for Done.
+            // The part's place is its own small JSON; a card opens its cover, a cover keeps it for Done.
             guard part != .facts, let index = payload["index"].numeric, index >= 0, index == index.rounded(),
                   let state = payload["state"].text, state.utf8.count <= 4_096 else { replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return }
             if part == .cover { place = payload } else { expansion = payload }
@@ -563,7 +563,7 @@ import SwiftUI
             Task {
                 defer { busy = false }
                 do {
-                    // INF-2553: a body choice leaves the stage at the tap, as a footer choice does.
+                    // A body choice leaves the stage at the tap, as a footer choice does.
                     let result = try await session.change(.choose(card: card.id, lifecycle: card.lifecycleID, offer: card.offerID), .act,
                         [.string(card.id), .string(id), .string("frame"), payload["value"], card.submission()])
                     chosen = true
@@ -574,7 +574,7 @@ import SwiftUI
                 }
             }
         case "ask":
-            // INF-5531 piece 2: one of the live reads the open card declared, asked as a panel's page asks it, on a read's
+            // One of the live reads the open card declared, asked as a panel's page asks it, on a read's
             // channel alone: never a change, a panel's store, files or background work. The page holds the grant.
             guard grantsReads, let name = payload["channel"].text, let channel = PhonePanelRequest(rawValue: name),
                   PhonePanelRequest.cardReads.contains(channel) else {
@@ -657,7 +657,7 @@ final class CardBodyView: PhoneTypingWebView {
         }
         super.pressesBegan(presses, with: event)
     }
-    /// INF-3296's phone piece: selected words in a card that takes notes offer Annotate beside Copy in their menu.
+    /// An earlier task's phone piece: selected words in a card that takes notes offer Annotate beside Copy in their menu.
     var annotates = false
     var onAnnotateSelection: (() -> Void)?
     override func buildMenu(with builder: UIMenuBuilder) {
@@ -692,12 +692,12 @@ final class CardBodyView: PhoneTypingWebView {
         guard abs(y - scroller.contentOffset.y) > 0.5 else { return }
         scroller.setContentOffset(CGPoint(x: scroller.contentOffset.x, y: y), animated: animated)
     }
-    /// INF-3110: where the body's own sideways controls sit, in the view's points, as its frame last reported them.
+    /// Where the body's own sideways controls sit, in the view's points, as its frame last reported them.
     var claimed: [CGRect] = []
     func claims(_ point: CGPoint) -> Bool { claimed.contains { $0.contains(point) } }
 }
 
-/// INF-3460: the place a body's view shows. A kept body moves its one view from the edge it loaded behind into the card
+/// The place a body's view shows. A kept body moves its one view from the edge it loaded behind into the card
 /// that shows it, so the view sits in a slot of its own, which a slot going away lets go only while it still holds it.
 final class CardWebSlot: UIView {
     let host: CardWebHost
@@ -743,7 +743,7 @@ struct CardWebView: UIViewRepresentable {
     }
 }
 
-/// INF-804 / INF-1338: whether a shown card's body stopped answering. The host looks every two seconds and pings;
+/// Whether a shown card's body stopped answering. The host looks every two seconds and pings;
 /// three looks in a row that heard nothing since the one before are a stall.
 struct CardWatchdog {
     enum Look: Equatable { case wait, ping(Int), stalled }
@@ -756,7 +756,7 @@ struct CardWatchdog {
 
     mutating func look(shown: Bool) -> Look {
         guard shown else { missed = 0; return .wait }
-        // INF-2076: a loaded page that has run nothing yet is WebKit still starting it, as a page still loading is. On a
+        // A loaded page that has run nothing yet is WebKit still starting it, as a page still loading is. On a
         // busy iPad the page waited 7.9 seconds for WebKit's own GPU process before it ran the card's mount or a ping.
         if running {
             // A stall is a card that answered nothing since the last look; a slow answer is still an answer.
@@ -829,7 +829,7 @@ struct CardWatchdog {
             case "typefaces": kind = .typeface; extensions = "woff2|woff|ttf|otf"
             // A demo recording, or a card's sound clip (docs/card-authoring.md "Sound clips").
             case "media": kind = .media; extensions = "mp4|gif|m4a|mp3|wav"
-            // INF-3887: a proof log is named by its own SHA-256, so its name carries 64 hex digits.
+            // A proof log is named by its own SHA-256, so its name carries 64 hex digits.
             case "logs": kind = .log; extensions = "txt|log|json"
             default: throw PhoneError.invalidReply
             }

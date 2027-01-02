@@ -10,7 +10,7 @@ import {
 } from "./actionReview";
 
 /**
- * The action reviewer (INF-10838's brief: "A failure or timeout blocks"):
+ * The action reviewer (an earlier task's brief: "A failure or timeout blocks"):
  * its served bytes are pinned per version, since the evals
  * (`pnpm score:action-review`) scored those bytes and no others.
  */
@@ -19,7 +19,7 @@ const INPUT = {
   tool: "Bash",
   input: '{"command":"git push origin HEAD"}',
   goal: "Add a CSV export",
-  captain: "add csv export",
+  person: "add csv export",
   transcript: "assistant: pushing",
   trusted: ["github.com/acme/reports"],
   rules: { environment: [], allow: [], soft_deny: ["deploys"], hard_deny: [] },

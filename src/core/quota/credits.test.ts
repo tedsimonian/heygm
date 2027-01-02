@@ -6,9 +6,9 @@ import { parseClaudeUsage } from "./providers/claude";
 import { parseCodexUsage } from "./providers/codex";
 
 /**
- * The credits fact each provider's usage reading carries (INF-4104 piece 1,
+ * The credits fact each provider's usage reading carries (an earlier task,
  * docs/quota.md "Credits past the allowance"), and Codex's saved resets
- * (INF-5369 piece 6, "Saved resets"): what each says, and that neither
+ * ("Saved resets"): what each says, and that neither
  * raises a plan window. The answers are whole provider readings
  * (`tests/fixtures/quota-credits`).
  */
@@ -104,7 +104,7 @@ describe("ChatGPT's Codex credits", () => {
   });
 });
 
-// INF-5369 piece 6 (docs/quota.md, "Saved resets"): the count is shown, never used.
+// An earlier task (docs/quota.md, "Saved resets"): the count is shown, never used.
 describe("ChatGPT's saved resets for Codex", () => {
   // The same live Pro reading: it holds one saved reset that does not apply yet.
   const body = reading("codex-usage-credits.json") as Record<string, unknown>;

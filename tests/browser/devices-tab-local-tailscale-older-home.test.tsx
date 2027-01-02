@@ -9,11 +9,11 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
- * Settings -> Devices on a computer that controls a first mate on an older
+ * Settings -> Devices on a computer that controls a GM on an older
  * HeyGM (docs/view.md, "Settings on a view"). This computer's built-in
  * Tailscale lives on its own row in Your devices, not under Controlling (the
  * ask: Tailscale on this computer "doesn't feel belong under the
- * 'controlling' one"). While the first mate's computer cannot list its
+ * 'controlling' one"). While the GM's computer cannot list its
  * devices to a view, the update line stands in Your devices' place, and no
  * Tailscale switch shows anywhere in the tab, though this computer's own
  * helper answers.
@@ -32,10 +32,10 @@ const OLDER_HOME: ThisMac = {
   devicesNeedUpdateThere: true,
 };
 
-test("while the first mate's computer runs an older HeyGM, its update line replaces this computer's Tailscale", async () => {
+test("while the GM's computer runs an older HeyGM, its update line replaces this computer's Tailscale", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:this-mac", OLDER_HOME);
-  bridge.answer("inf:devices:local-tailscale:get", DEFAULT_TAILSCALE_STATUS);
+  bridge.answer("gm:devices:this-mac", OLDER_HOME);
+  bridge.answer("gm:devices:local-tailscale:get", DEFAULT_TAILSCALE_STATUS);
   await openSize();
   await openWindow(bridge);
   // Its Devices holds no list to wait on, only Controlling and the update line.

@@ -46,7 +46,7 @@ export type PersonalExtensionsOptions = {
   debounceMs?: number;
   /** The host's screenshot of a docked panel (Step 4, `capture_panel`); absent = captures refused. */
   capture?: HostPanelCapture;
-  /** Where a task's captures are written: `crewmates/<taskId>/captures`. */
+  /** Where a task's captures are written: `helpers/<taskId>/captures`. */
   captureDirFor?: (taskId: string) => string;
   /**
    * What the window did with each panel, as it last said; `place_panel`
@@ -58,22 +58,22 @@ export type PersonalExtensionsOptions = {
   placeWaitMs?: number;
   /** The `sql` read's engine, for `ServerContext.sql`; absent, a server's query fails. */
   sql?: (request: SqlRequest) => Promise<SqlAnswer>;
-  /** The second root: the plugins the captain added (Phase A item 2); absent, none. */
+  /** The second root: the plugins the person added (Phase A item 2); absent, none. */
   installed?: InstalledRoot;
   /**
-   * The one owner of every panel's background work (INF-2205 piece B): a
+   * The one owner of every panel's background work: a
    * `server.ts` runs there, in a process of its own, and nowhere else.
    * Absent, no background module runs and a panel with one says so.
    */
   runtimes?: PanelRuntimes;
   /**
-   * The captain pressed Update panel on a panel whose background work the
-   * app refused (INF-2470): tell the first mate, which starts the update.
+   * The person pressed Update panel on a panel whose background work the
+   * app refused: tell the GM, which starts the update.
    * Absent, the press is refused.
    */
   askUpdate?: (ask: PanelUpdateAsk) => void;
   /**
-   * One panel's reach into the captain's integrations (docs/integrations.md,
+   * One panel's reach into the person's integrations (docs/integrations.md,
    * "Panels"): the service's `forPanel`, over what its manifest names.
    * Absent, a panel's calls are refused and its list is empty.
    */
@@ -85,8 +85,8 @@ export type PersonalExtensionsOptions = {
    */
   savedPanels?: (panels: PanelCaller[]) => void;
   /**
-   * Each panel's integration asks waiting on the captain or turned down,
-   * by panel key (`source:id`), and the captain's Ask again on one.
+   * Each panel's integration asks waiting on the person or turned down,
+   * by panel key (`source:id`), and the person's Ask again on one.
    */
   panelAsks?: {
     of: (panel: string) => PanelAskLine[];
@@ -94,20 +94,20 @@ export type PersonalExtensionsOptions = {
     subscribe: (listener: () => void) => () => void;
   };
   /**
-   * The files the captain's own panels keep for their pages to show
+   * The files the person's own panels keep for their pages to show
    * (docs/personal-panels.md, "Files a panel shows"); absent, a keep is refused.
    */
   keptFiles?: PanelKeptFiles;
-  /** The reads of the captain's own panels that keep failing; absent, nothing is counted. */
+  /** The reads of the person's own panels that keep failing; absent, nothing is counted. */
   failingReads?: PanelFailingReadsOptions;
   /**
-   * The panels the captain has pressed in, whose pages may start sound with
+   * The panels the person has pressed in, whose pages may start sound with
    * no press of their own (`PanelPresses`); absent, every page waits for one.
    */
   presses?: Pick<PanelPresses, "has" | "note" | "forget">;
 };
 
-/** A panel whose `server.ts` the app refused, as the first mate hears the captain asked to update it. */
+/** A panel whose `server.ts` the app refused, as the GM hears the person asked to update it. */
 export type PanelUpdateAsk = {
   id: string;
   title: string;

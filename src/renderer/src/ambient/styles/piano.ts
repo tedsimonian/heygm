@@ -1,8 +1,8 @@
 // The piano style (docs/ambient-music.md): HeyGM, mostly piano and
 // futuristic in the way recent science-fiction film scores are - a cold
 // felt piano in a very large room, over a low synth drone, with glass and a
-// slow pulse around it. The captain kept it from four prototypes (INF-4749)
-// and set its tone darker, and soft wind moves through its room (INF-5569).
+// slow pulse around it. The person kept it from four prototypes
+// and set its tone darker, and soft wind moves through its room.
 // No melody, chord walk or sound is taken from any film: it is written
 // here from the shipped kit.
 
@@ -52,7 +52,7 @@ function lowHand(k: BarContext, voice: string, lo: number, vel: number, octave =
 
 /**
  * HeyGM (id cold-sleep): a felt piano alone in a very large, cold
- * room, over a low drone. With the crew working a slow heartbeat and a
+ * room, over a low drone. With the studio working a slow heartbeat and a
  * broken chord come in; with three or more, a high answer and a little
  * glass.
  */
@@ -99,7 +99,7 @@ export const COLD_SLEEP: Style = {
   },
   gains: { pad: -4.5, keys: 5, arp: 2, lead: 7, bass: -2.5, kick: -3.5, star: 6 },
   trim: 0.3,
-  // The captain's tone, 60% of the prototype's: 6 dB darker above 1.4 kHz.
+  // The person's tone, 60% of the prototype's: 6 dB darker above 1.4 kHz.
   tilt: -6,
   levels: {
     0: { heat: 0, layers: layers(1, 1, 0.7, 0, 0, 0, 0, 0.35, 0) },

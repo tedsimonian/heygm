@@ -16,14 +16,14 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * The captain's ask (INF-4754's approved plan): "by default the batch pull
+ * The person's ask (an approved plan): "by default the batch pull
  * request runbook is off, and when it's off we don't show the option in
  * project settings. only when the user turns it on, then we allow the
  * option."
  *
  * A project on GitHub on pull requests, served by a disposable GitHub with
  * the app's real sign-in, on a fresh install. Its page lists only a local
- * merge and pull requests and never names a batch; the captain turns
+ * merge and pull requests and never names a batch; the person turns
  * Batched pull requests on in Settings → Runbooks by keys, then picks
  * batched pull requests on the project page by keys. The runbook's Batches
  * panel arrives when it is turned on and leaves when it is turned off before

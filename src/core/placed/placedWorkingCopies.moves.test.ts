@@ -25,7 +25,7 @@ import {
 } from "../../../tests/helpers/placedWorld";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { GitEndpoint } from "../forge/gitEndpoint/gitEndpoint";
-import { crewmateSessionsDir } from "../paths";
+import { helperSessionsDir } from "../paths";
 import { git } from "../workspace/git";
 import { awayCopyRefFor } from "../workspace/workspaceService";
 import { NO_PLACED_TASK } from "./placedWork";
@@ -60,7 +60,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 placedWorldHooks({ now: () => Date.now(), reset: () => {} });
 
 describe("a task that moves between computers that run work", () => {
-  // INF-1713, and review INF-1772 R11: a move's copies are retired through
+  // And review an earlier task: a move's copies are retired through
   // the real working copies on both sides, a computer the task ran on takes
   // it again, and what the copy it left asks after is refused here.
   it("moves a started task home and there again with its work, removing each copy it left, and refuses what a copy it left asks after", async () => {
@@ -87,7 +87,7 @@ describe("a task that moves between computers that run work", () => {
     };
 
     expect(
-      await home.supervisor.moves.requestComputerMove("t-move", RUNS_ON_THIS_MAC, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-move", RUNS_ON_THIS_MAC, "person"),
     ).toMatchObject({ ok: true });
     await settled();
     const here = home.tasks.get("t-move")?.worktreeDir ?? "";
@@ -98,7 +98,7 @@ describe("a task that moves between computers that run work", () => {
     expect(at.holds().workingCopies).not.toContain("t-move");
     // The conversation it left there is closed: what it asks after is not this Mac's to answer.
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:report", {
+      home.placed.answer(at.deviceId, "gm:work:report", {
         task: "t-move",
         callId: "call-stale",
         text: "Done there.",
@@ -109,20 +109,20 @@ describe("a task that moves between computers that run work", () => {
     // project's origin is a folder of this Mac; the copy here goes.
     writeFileSync(join(here, "notes.txt"), "thought it through\n");
     expect(
-      await home.supervisor.moves.requestComputerMove("t-move", at.deviceId, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-move", at.deviceId, "person"),
     ).toMatchObject({ ok: true });
     await settled();
     expect(home.tasks.get("t-move")?.deviceId).toBe(at.deviceId);
     const again = at.folders("t-move").work;
     expect(await git(again, ["rev-parse", "HEAD"])).toBe(tip);
     expect(readFileSync(join(again, "notes.txt"), "utf8")).toBe("thought it through\n");
-    // Review INF-1772 round 2 R12: it never clones this Mac's folder there.
+    // Review an earlier task round 2 R12: it never clones this Mac's folder there.
     expect(listed(join(at.dataDir, "repos"))).toContain(`local-${repo.id}`);
     await expect.poll(() => existsSync(here)).toBe(false);
 
     // Home once more: the copy there, in a repository that began empty, goes too.
     expect(
-      await home.supervisor.moves.requestComputerMove("t-move", RUNS_ON_THIS_MAC, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-move", RUNS_ON_THIS_MAC, "person"),
     ).toMatchObject({ ok: true });
     await settled();
     expect(home.tasks.get("t-move")?.deviceId ?? null).toBeNull();
@@ -153,7 +153,7 @@ describe("a task that moves between computers that run work", () => {
         runsHere: true,
         signedInTo: [computerAccount("acct_placed_there", PROVIDER)],
         served: [{ accountId: "acct_placed_there", models: [{ provider: PROVIDER, id: MODEL }] }],
-        homeCrew: { gitCreated: atHome },
+        homeStudio: { gitCreated: atHome },
         computerGitCreated: thereEndpoint,
       });
       const home = at.home();
@@ -170,7 +170,7 @@ describe("a task that moves between computers that run work", () => {
       thereEndpoint.carryCreated("t-move", { "github.com/o/r": ["tmp/check-there"] });
 
       expect(
-        await home.supervisor.moves.requestComputerMove("t-move", RUNS_ON_THIS_MAC, "captain"),
+        await home.supervisor.moves.requestComputerMove("t-move", RUNS_ON_THIS_MAC, "person"),
       ).toMatchObject({ ok: true });
       await settled();
       expect(atHome.createdBy("t-move")).toEqual({ "github.com/o/r": ["tmp/check-there"] });
@@ -179,7 +179,7 @@ describe("a task that moves between computers that run work", () => {
       // One more made here, then there again: both go with it.
       atHome.carryCreated("t-move", { "github.com/o/r": ["tmp/check-here"] });
       expect(
-        await home.supervisor.moves.requestComputerMove("t-move", at.deviceId, "captain"),
+        await home.supervisor.moves.requestComputerMove("t-move", at.deviceId, "person"),
       ).toMatchObject({ ok: true });
       await settled();
       expect(home.tasks.get("t-move")?.deviceId).toBe(at.deviceId);
@@ -193,7 +193,7 @@ describe("a task that moves between computers that run work", () => {
   });
 
   it("moves a started task home off a computer out of reach from what this Mac holds, and keeps the copy it left there once it is back", async () => {
-    // INF-4835, the captain: "Continue the same task there from what your
+    // The person: "Continue the same task there from what your
     // main Mac holds, after saying what stays behind".
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.from("")), {
@@ -229,13 +229,13 @@ describe("a task that moves between computers that run work", () => {
       `It continues from commit ${tip.slice(0, 7)}`,
     );
     expect(
-      await home.supervisor.moves.requestComputerMove("t-gone", RUNS_ON_THIS_MAC, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-gone", RUNS_ON_THIS_MAC, "person"),
     ).toMatchObject({ ok: false });
     expect(
       await home.supervisor.moves.requestComputerMove(
         "t-gone",
         RUNS_ON_THIS_MAC,
-        "captain",
+        "person",
         [],
         true,
       ),
@@ -292,7 +292,7 @@ describe("a task that moves between computers that run work", () => {
     );
     // The conversation it left there is closed: what it asks after is not this Mac's to answer.
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:report", {
+      home.placed.answer(at.deviceId, "gm:work:report", {
         task: "t-gone",
         callId: "call-stale",
         text: "Done there.",
@@ -300,7 +300,7 @@ describe("a task that moves between computers that run work", () => {
     ).rejects.toThrow(NO_PLACED_TASK);
 
     expect(
-      await home.supervisor.moves.requestComputerMove("t-gone", at.deviceId, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-gone", at.deviceId, "person"),
     ).toMatchObject({ ok: true });
     await expect
       .poll(() => home.tasks.get("t-gone")?.shape?.computer_move, { timeout: 15_000 })
@@ -317,7 +317,7 @@ describe("a task that moves between computers that run work", () => {
   });
 
   it("moves a task back to the computer it left out of reach when only the branch of the copy it left is there", async () => {
-    // Review of INF-15977 (F24): the move removes the copy it left there
+    // Review of an earlier task (F24): the move removes the copy it left there
     // before it lands, branch included, so its rehearsal there refuses
     // nothing of that copy even once a removal cut short took its folder.
     const project = await gitProject();
@@ -340,9 +340,9 @@ describe("a task that moves between computers that run work", () => {
     // a move there lands in the repository that began empty there
     // (`local-<repo>`), the one the move back reads, not the clone it started in.
     for (const to of [RUNS_ON_THIS_MAC, at.deviceId]) {
-      expect(
-        await home.supervisor.moves.requestComputerMove("t-gone", to, "captain"),
-      ).toMatchObject({ ok: true });
+      expect(await home.supervisor.moves.requestComputerMove("t-gone", to, "person")).toMatchObject(
+        { ok: true },
+      );
       await settled();
     }
     const there = at.folders("t-gone").work;
@@ -361,7 +361,7 @@ describe("a task that moves between computers that run work", () => {
       await home.supervisor.moves.requestComputerMove(
         "t-gone",
         RUNS_ON_THIS_MAC,
-        "captain",
+        "person",
         [],
         true,
       ),
@@ -380,7 +380,7 @@ describe("a task that moves between computers that run work", () => {
     expect(await git(clone, ["rev-parse", "--verify", `refs/heads/${branch}`])).toBe(onlyThere);
 
     expect(
-      await home.supervisor.moves.requestComputerMove("t-gone", at.deviceId, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-gone", at.deviceId, "person"),
     ).toMatchObject({ ok: true });
     await settled();
     expect(home.tasks.get("t-gone")?.deviceId).toBe(at.deviceId);
@@ -441,7 +441,7 @@ describe("a task that moves between computers that run work", () => {
     expect(await home.placed.homeCopy("t-landing")).toBeUndefined();
   });
 
-  // INF-15848, after outside issue #2119: a project whose repository uses
+  // After outside issue #2119: a project whose repository uses
   // SHA-256 names its commits with 64 hex digits. When a task's branch comes
   // home, the commit its working copy there started from is among the
   // commits this Mac says it has, as a SHA-1 project's is, so the bundle
@@ -468,7 +468,7 @@ describe("a task that moves between computers that run work", () => {
     await expect.poll(() => home.tasks.get("t-sha256")?.shape?.home_copy?.sha).toBe(tip);
     const branchBundles = asks.mock.calls.flatMap(([, channel, args]) => {
       const [asked] = args as [{ ref?: string; have?: string[] }];
-      return channel === "inf:working-copy:bundle" && asked.ref === "branch" ? [asked.have] : [];
+      return channel === "gm:working-copy:bundle" && asked.ref === "branch" ? [asked.have] : [];
     });
     expect(branchBundles[0]).toEqual([moved, project.main]);
     const branch = home.tasks.get("t-sha256")?.branch ?? "";
@@ -476,7 +476,7 @@ describe("a task that moves between computers that run work", () => {
   });
 
   it("removes the copy a task left on a computer out of reach once the task closes, its work saved here first", async () => {
-    // INF-4851's review, the captain: "Remove kept copies when the task
+    // A review, the person: "Remove kept copies when the task
     // closes, after saving their work".
     const project = await gitProject();
     const at = await world(() => project.forge(Buffer.from("")), {
@@ -507,7 +507,7 @@ describe("a task that moves between computers that run work", () => {
       await home.supervisor.moves.requestComputerMove(
         "t-closed",
         RUNS_ON_THIS_MAC,
-        "captain",
+        "person",
         [],
         true,
       ),
@@ -515,7 +515,7 @@ describe("a task that moves between computers that run work", () => {
     await expect
       .poll(() => home.tasks.get("t-closed")?.shape?.computer_move, { timeout: 15_000 })
       .toBeUndefined();
-    await home.supervisor.sessions.interruptCrewmate("t-closed", "cancel");
+    await home.supervisor.sessions.interruptHelper("t-closed", "cancel");
     expect(home.tasks.get("t-closed")?.status).toBe("dropped");
     expect(existsSync(there)).toBe(true);
 
@@ -531,7 +531,7 @@ describe("a task that moves between computers that run work", () => {
     expect(at.holds().workingCopies).not.toContain("t-closed");
     expect(existsSync(at.folders("t-closed").sessions)).toBe(false);
     const copied = readFileSync(
-      join(crewmateSessionsDir(home.paths, "t-closed"), transcript ?? ""),
+      join(helperSessionsDir(home.paths, "t-closed"), transcript ?? ""),
       "utf8",
     );
     expect(copied.slice(-tail.length)).toBe(tail);

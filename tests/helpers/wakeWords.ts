@@ -1,28 +1,28 @@
 /**
- * Every wake kind's words, byte for byte (INF-2625's plan, the wakes row:
+ * Every wake kind's words, byte for byte (a plan, the wakes row:
  * "a byte-exact test of every wake kind's words, with none falling back to
- * the unknown wake"). The served words are what a first mate or crewmate
+ * the unknown wake"). The served words are what a GM or helper
  * reads, and what the replay ledger matches against, so a restructure of
  * `wakes.ts` must leave each one the same bytes.
  *
- * The cases live in files by who hears them and, for the first mate, by the
- * wake family that words them: each `wakes.words.firstmate.<family>.test.ts`
- * holds the first mate's kinds its family's `*Wakes.ts` module words,
- * `wakes.words.firstmate.test.ts` the rest of `FirstmateWakeKind`, and
- * `wakes.words.crewmate.test.ts` every other kind `WakeFacts` declares but
+ * The cases live in files by who hears them and, for the GM, by the
+ * wake family that words them: each `wakes.words.gm.<family>.test.ts`
+ * holds the GM's kinds its family's `*Wakes.ts` module words,
+ * `wakes.words.gm.test.ts` the rest of `GmWakeKind`, and
+ * `wakes.words.helper.test.ts` every other kind `WakeFacts` declares but
  * `SavedOnlyWakeKind` and the kinds below that have files of their own;
- * `wakes.words.crewmate.forge.test.ts`, `wakes.words.crewmate.checks.test.ts`,
- * `wakes.words.crewmate.jobs.test.ts` and `wakes.words.crewmate.captain.test.ts`
- * hold the crewmate kinds named below. Each
+ * `wakes.words.helper.forge.test.ts`, `wakes.words.helper.checks.test.ts`,
+ * `wakes.words.helper.jobs.test.ts` and `wakes.words.helper.person.test.ts`
+ * hold the helper kinds named below. Each
  * file's table is keyed by its kinds, so a kind with no case does not compile.
  */
 import { describe, expect, it } from "vitest";
-import type { CaptainFacts } from "../../src/core/orchestrator/captainWakes";
 import type { HoldWay } from "../../src/core/orchestrator/holds";
 import type { IdleFacts } from "../../src/core/orchestrator/idleWakes";
 import type { JobFacts } from "../../src/core/orchestrator/jobWakes";
 import type { NoticeFacts } from "../../src/core/orchestrator/noticeWakes";
 import type { OutageFacts } from "../../src/core/orchestrator/outageWakes";
+import type { PersonFacts } from "../../src/core/orchestrator/personWakes";
 import type { ReportFacts } from "../../src/core/orchestrator/reportWakes";
 import type { StartFacts } from "../../src/core/orchestrator/startWakes";
 import type { TurnFacts } from "../../src/core/orchestrator/turnWakes";
@@ -30,8 +30,8 @@ import { renderWake, type WakeFacts } from "../../src/core/orchestrator/wakes";
 
 export type WakeKind = WakeFacts["kind"];
 
-/** The kinds only the first mate hears: the crew's facts, the captain's turns and the app's own notices. */
-export type FirstmateWakeKind =
+/** The kinds only the GM hears: the studio's facts, the person's turns and the app's own notices. */
+export type GmWakeKind =
   | "requested-response"
   | "response-missing"
   | "possible-repetition"
@@ -94,14 +94,14 @@ export type FirstmateWakeKind =
   | "queued-start-failed"
   | "asked-start-waits"
   | "spent-start"
-  | "captain-start"
+  | "person-start"
   | "ready-start"
-  | "firstmate-task-handed"
+  | "gm-task-handed"
   | "event-watch-gone"
   | "steps-moment-unsaid"
   | "moments-unsaid"
   | "dead-gate"
-  | "captain-hold-ended"
+  | "person-hold-ended"
   | "nothing-merged"
   | "tag-projects"
   | "plan-unfiled"
@@ -118,7 +118,7 @@ export type FirstmateWakeKind =
   | "setting-change"
   | "scheduled"
   | "welcome"
-  | "captain-turn"
+  | "person-turn"
   | "answer-missing"
   | "model-unasked"
   | "seat-moved"
@@ -128,31 +128,31 @@ export type FirstmateWakeKind =
   | "command-answered";
 
 /**
- * The first mate's kinds each wake family words, read from the family's own
- * facts, one file of cases each (`wakes.words.firstmate.<family>.test.ts`).
+ * The GM's kinds each wake family words, read from the family's own
+ * facts, one file of cases each (`wakes.words.gm.<family>.test.ts`).
  */
-export type FirstmateNoticeWakeKind = Extract<FirstmateWakeKind, NoticeFacts["kind"]>;
-export type FirstmateStartWakeKind = Extract<FirstmateWakeKind, StartFacts["kind"]>;
-export type FirstmateReportWakeKind = Extract<FirstmateWakeKind, ReportFacts["kind"]>;
-export type FirstmateIdleWakeKind = Extract<FirstmateWakeKind, IdleFacts["kind"]>;
-export type FirstmateTurnWakeKind = Extract<FirstmateWakeKind, TurnFacts["kind"]>;
-export type FirstmateCaptainWakeKind = Extract<FirstmateWakeKind, CaptainFacts["kind"]>;
-export type FirstmateOutageWakeKind = Extract<FirstmateWakeKind, OutageFacts["kind"]>;
+export type GmNoticeWakeKind = Extract<GmWakeKind, NoticeFacts["kind"]>;
+export type GmStartWakeKind = Extract<GmWakeKind, StartFacts["kind"]>;
+export type GmReportWakeKind = Extract<GmWakeKind, ReportFacts["kind"]>;
+export type GmIdleWakeKind = Extract<GmWakeKind, IdleFacts["kind"]>;
+export type GmTurnWakeKind = Extract<GmWakeKind, TurnFacts["kind"]>;
+export type GmPersonWakeKind = Extract<GmWakeKind, PersonFacts["kind"]>;
+export type GmOutageWakeKind = Extract<GmWakeKind, OutageFacts["kind"]>;
 
 /**
- * The first mate's kinds no family file above holds, which
- * `wakes.words.firstmate.test.ts` keeps: a kind a new family adds lands here
+ * The GM's kinds no family file above holds, which
+ * `wakes.words.gm.test.ts` keeps: a kind a new family adds lands here
  * until it has a file of its own.
  */
-export type FirstmateOtherWakeKind = Exclude<
-  FirstmateWakeKind,
-  | FirstmateNoticeWakeKind
-  | FirstmateStartWakeKind
-  | FirstmateReportWakeKind
-  | FirstmateIdleWakeKind
-  | FirstmateTurnWakeKind
-  | FirstmateCaptainWakeKind
-  | FirstmateOutageWakeKind
+export type GmOtherWakeKind = Exclude<
+  GmWakeKind,
+  | GmNoticeWakeKind
+  | GmStartWakeKind
+  | GmReportWakeKind
+  | GmIdleWakeKind
+  | GmTurnWakeKind
+  | GmPersonWakeKind
+  | GmOutageWakeKind
 >;
 
 /**
@@ -170,8 +170,8 @@ export type CorrectionWakeKind =
 
 /**
  * Batches of your own have their own byte-exact cases: the hold, the stuck batch, the batch no
- * check started on and the batch whose checks passed that has not merged that the first mate
- * hears, a crewmate's send-back, the steer that its
+ * check started on and the batch whose checks passed that has not merged that the GM
+ * hears, a helper's send-back, the steer that its
  * approved change waits in a line (the batch line or the host's merge queue), and the notices
  * that an ended approval took a change out of that line.
  */
@@ -189,16 +189,16 @@ export type OwnBatchWakeKind =
   | "batch-clash-merged"
   | "merge-line";
 
-/** A card button the app could not carry out has its own byte-exact cases (INF-4072). */
+/** A card button the app could not carry out has its own byte-exact cases. */
 export type CardActionWakeKind = "card-action-undone";
 
-/** Finished work still open an hour on has its own byte-exact cases (INF-4072, finding 4). */
+/** Finished work still open an hour on has its own byte-exact cases. */
 export type FinishedOpenWakeKind = "finished-open";
 
-/** Every other kind: a crewmate's steers, and the wrappers and choices either lane hears. */
-export type CrewmateWakeKind = Exclude<
+/** Every other kind: a helper's steers, and the wrappers and choices either lane hears. */
+export type HelperWakeKind = Exclude<
   WakeKind,
-  | FirstmateWakeKind
+  | GmWakeKind
   | SavedOnlyWakeKind
   | CorrectionWakeKind
   | OwnBatchWakeKind
@@ -206,9 +206,9 @@ export type CrewmateWakeKind = Exclude<
   | FinishedOpenWakeKind
 >;
 
-/** The crewmate kinds about the offered change and the work waited on: `wakes.words.crewmate.forge.test.ts`. */
-export type CrewmateForgeWakeKind = Extract<
-  CrewmateWakeKind,
+/** The helper kinds about the offered change and the work waited on: `wakes.words.helper.forge.test.ts`. */
+export type HelperForgeWakeKind = Extract<
+  HelperWakeKind,
   | "base-approval-ended"
   | "base-moved"
   | "base-closed-unmerged"
@@ -222,25 +222,25 @@ export type CrewmateForgeWakeKind = Extract<
   | "write-answered"
 >;
 
-/** The crewmate kinds about checks and runs: `wakes.words.crewmate.checks.test.ts`. */
-export type CrewmateChecksWakeKind = Extract<
-  CrewmateWakeKind,
+/** The helper kinds about checks and runs: `wakes.words.helper.checks.test.ts`. */
+export type HelperChecksWakeKind = Extract<
+  HelperWakeKind,
   "repair-assessed" | "main-check-observed" | "checks-settled" | "run-watch" | "job-exit"
 >;
 
-/** The crewmate kinds `jobWakes.ts` words but a job's exit: `wakes.words.crewmate.jobs.test.ts`. */
-export type CrewmateJobWakeKind = Exclude<
-  Extract<CrewmateWakeKind, JobFacts["kind"]>,
-  CrewmateChecksWakeKind
+/** The helper kinds `jobWakes.ts` words but a job's exit: `wakes.words.helper.jobs.test.ts`. */
+export type HelperJobWakeKind = Exclude<
+  Extract<HelperWakeKind, JobFacts["kind"]>,
+  HelperChecksWakeKind
 >;
 
-/** The crewmate kinds `captainWakes.ts` words: `wakes.words.crewmate.captain.test.ts`. */
-export type CrewmateCaptainWakeKind = Extract<CrewmateWakeKind, CaptainFacts["kind"]>;
+/** The helper kinds `personWakes.ts` words: `wakes.words.helper.person.test.ts`. */
+export type HelperPersonWakeKind = Extract<HelperWakeKind, PersonFacts["kind"]>;
 
-/** The crewmate kinds `wakes.words.crewmate.test.ts` keeps. */
-export type CrewmateOtherWakeKind = Exclude<
-  CrewmateWakeKind,
-  CrewmateForgeWakeKind | CrewmateChecksWakeKind | CrewmateJobWakeKind | CrewmateCaptainWakeKind
+/** The helper kinds `wakes.words.helper.test.ts` keeps. */
+export type HelperOtherWakeKind = Exclude<
+  HelperWakeKind,
+  HelperForgeWakeKind | HelperChecksWakeKind | HelperJobWakeKind | HelperPersonWakeKind
 >;
 
 /** One wake as a lane holds it, and the words it is served as. */
@@ -282,7 +282,7 @@ export const WAKE_REVIEW = { id: "b9299a73", title: "Review: Restructure the wak
 /** A moment the cases' times count from (2026-11-05T18:32:08Z). */
 export const WAKE_AT = 1_793_903_528_000;
 
-/** A picture the captain sent with a message. */
+/** A picture the person sent with a message. */
 export const WAKE_PICTURE = {
   id: "a1",
   kind: "image" as const,

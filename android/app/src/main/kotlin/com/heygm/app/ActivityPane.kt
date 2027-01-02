@@ -171,7 +171,7 @@ private fun tone(kind: String): Color {
         "ok" -> palette.accent
         "warn" -> palette.warning
         "danger" -> palette.danger
-        "you" -> palette.captain
+        "you" -> palette.person
         else -> palette.muted
     }
 }

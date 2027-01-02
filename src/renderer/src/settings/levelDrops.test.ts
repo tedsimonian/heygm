@@ -13,7 +13,7 @@ import {
 
 afterEach(() => setCurrentLanguage("en"));
 
-// The captain asked that the task-difficulty wording follow the selected language.
+// The person asked that the task-difficulty wording follow the selected language.
 describe("what a drop on the Models board does", () => {
   const sol = { slots: ["high", "medium"] as const };
 
@@ -95,7 +95,7 @@ describe("the words the Models board uses for a model", () => {
     expect(usedLine({ slots: [] })).toBe("Not in use. It is never picked on its own.");
   });
 
-  // INF-94: a new model's note is true wherever its pill sits. The starter
+  // A new model's note is true wherever its pill sits. The starter
   // levels already use an arrival they place, so only one with no level
   // waits for one; its panel reads the same note as its pill.
   it("says where a new model is used, or that it waits for a level", () => {
@@ -113,7 +113,7 @@ describe("the words the Models board uses for a model", () => {
   });
 });
 
-// Accepted INF-910 direction A: provider styling must not lose or duplicate model words.
+// Accepted in an earlier task: provider styling must not lose or duplicate model words.
 describe("chip display parts", () => {
   it.each([
     ["Claude", "Claude Fable 5.1", "Fable 5.1"],

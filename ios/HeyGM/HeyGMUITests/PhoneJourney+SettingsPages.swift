@@ -2,7 +2,7 @@ import XCTest
 
 /// The settings-pages part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-3563, the approved plan and the captain's choices on it: the phone's Settings shows the computer's
+    /// The approved plan and the person's choices on it: the phone's Settings shows the computer's
     /// Intelligence (the allowance only), Automation (Pause, Resume, Pause all, and a draft turned on after the
     /// computer's review), Usage (read only), Projects and Runbooks, in the computer's own words, and signing in stays
     /// on the computer.
@@ -22,8 +22,8 @@ extension PhoneJourney {
         let draft = try XCTUnwrap(rules["draft"]?["id"] as? String), once = try XCTUnwrap(rules["once"]?["id"] as? String)
         let books = try XCTUnwrap(start["runbooks"] as? [String: Bool])
 
-        // The list: the computer's sections in the computer's order under First mate, after the computer's own row
-        // (INF-14041), each row saying its state in the computer's words.
+        // The list: the computer's sections in the computer's order under GM, after the computer's own row,
+        // each row saying its state in the computer's words.
         tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
         let rows = ["computer", "projects", "intelligence", "runbooks", "usage", "automation", "integrations"]
             .map { app.buttons["phone-settings-\($0)"] }
@@ -85,12 +85,12 @@ extension PhoneJourney {
         XCTAssertEqual(settingsPart("intelligence-sign-in-acct_phone_work").label, "Sign in on Test Mac mini.")
         // A stale reading keeps its last figure.
         XCTAssertTrue(settingsPart("intelligence-meter-credits").label.hasPrefix("credits, 57%"))
-        // The captain's choice: the page shows the allowance only. The computer's own card asking for that sign-in
+        // The person's choice: the page shows the allowance only. The computer's own card asking for that sign-in
         // waits on the home screen behind this sheet, so the rows are read, not the whole app.
         XCTAssertEqual(app.switches.count, 0, "Nothing on Intelligence changes an account")
         for account in accounts { XCTAssertEqual(account.buttons.count, 0, "An account's row has nothing to press") }
         settingsShows(settingsPart("intelligence-foot"), "Sign-ins stay on Test Mac mini.")
-        // INF-10022: a pay-per-use account with no allowance reader says what it spent this month, its replies with no
+        // A pay-per-use account with no allowance reader says what it spent this month, its replies with no
         // price counted.
         let month = settingsPart("intelligence-state-acct_phone_metered")
         settingsShows(month, "About $0.0036 this month, estimated · 1 reply had no price")
@@ -105,15 +105,15 @@ extension PhoneJourney {
         try await settingsIntelligenceComputers(first: accounts[0])
     }
 
-    /// INF-16373's approved plan, from the captain's "can we create tabs to organize different machines here?": with a
-    /// second computer that runs work, Intelligence picks one computer at a time, the first mate's first, and a
+    /// An approved plan, from the person's "can we create tabs to organize different machines here?": with a
+    /// second computer that runs work, Intelligence picks one computer at a time, the GM's first, and a
     /// computer waiting for a sign-in or out of reach reads why to VoiceOver, as its tab does on the computer.
     private func settingsIntelligenceComputers(first: XCUIElement) async throws {
         let home = app.buttons["intelligence-computer-home"], other = app.buttons["intelligence-computer-dev_phone_builder"]
         for _ in 0..<4 where !(home.exists && home.isHittable) { app.swipeDown(velocity: .slow) }
         XCTAssertTrue(other.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertLessThan(home.frame.minX, other.frame.minX, "The first mate's computer comes first")
-        XCTAssertTrue(home.isSelected, "Intelligence opens on the first mate's computer")
+        XCTAssertLessThan(home.frame.minX, other.frame.minX, "The GM's computer comes first")
+        XCTAssertTrue(home.isSelected, "Intelligence opens on the GM's computer")
         XCTAssertEqual(home.label, "Test Mac mini: 4 accounts · 1 needs a sign-in")
         // Never reached since its computer started, Builder Mac reads connecting or out of reach.
         XCTAssertTrue(other.label.hasPrefix("Builder Mac: "), other.label)
@@ -129,7 +129,7 @@ extension PhoneJourney {
         waitForSteadyTarget(group)
         picture("settings-intelligence-computers")
 
-        // From a keyboard the pick is the page's first stop, and the left arrow steps it back to the first mate's computer.
+        // From a keyboard the pick is the page's first stop, and the left arrow steps it back to the GM's computer.
         app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
         app.typeKey(XCUIKeyboardKey.leftArrow.rawValue, modifierFlags: [])
         XCTAssertTrue(first.waitForPresence(timeout: 10), app.debugDescription)
@@ -187,7 +187,7 @@ extension PhoneJourney {
         let prompt = settingsPart("rule-prompt")
         XCTAssertTrue(prompt.waitForPresence(timeout: 20), app.debugDescription)
         settingsShows(prompt, "Summarize what changed in the project since yesterday. It is ")
-        XCTAssertFalse(settingsEveryWord(prompt).contains("{{"), "The prompt names its time, as the first mate gets it")
+        XCTAssertFalse(settingsEveryWord(prompt).contains("{{"), "The prompt names its time, as the GM gets it")
         XCTAssertTrue(app.buttons["rule-resume"].exists)
         XCTAssertTrue(settingsPart("rule-history-empty").waitForPresence(timeout: 20), app.debugDescription)
         picture("settings-rule")
@@ -241,7 +241,7 @@ extension PhoneJourney {
         let total = settingsPart("usage-total")
         XCTAssertTrue(total.waitForPresence(timeout: 10), app.debugDescription)
         settingsShows(total, "19.00M")
-        settingsShows(settingsPart("usage-where-firstmate"), "First mate")
+        settingsShows(settingsPart("usage-where-gm"), "GM")
         settingsShows(settingsPart("usage-milestone"), "8 tasks finished")
         XCTAssertEqual(app.switches.count, 0, "Usage only shows")
         waitForSteadyTarget(total)
@@ -356,7 +356,7 @@ extension PhoneJourney {
         try await settingsBackToList()
     }
 
-    /// INF-14675's approved plan, part 1, done-when 7: From your projects lists the runbooks the website's own files
+    /// An approved plan, part 1, done-when 7: From your projects lists the runbooks the website's own files
     /// bring, one only offered, off, and one whose change waits for Apply.
     private func settingsProjectRunbooks() async throws {
         let release = "release@phone-website", review = "review@phone-website"

@@ -1,10 +1,10 @@
 import type { PanelFeedLine } from "@shared/personal/contracts";
 import { useSyncExternalStore } from "react";
-import type { Box } from "../../character/crew/hover";
+import type { Box } from "../../character/studio/hover";
 import { litTask } from "./litTask";
 
 /**
- * A task key the pointer rests on in a card body (FI3-594): the key's box
+ * A task key the pointer rests on in a card body: the key's box
  * and its card's, in window coordinates, and the frame the key is in. On
  * the key's project part (#311) it names the project the window read for
  * that key's task, and no task.
@@ -50,7 +50,7 @@ export function panelPeekBox(peek: PanelPeek): Box {
 }
 
 /**
- * A task key the window itself draws (FI3-1271): a thread line, a card's
+ * A task key the window itself draws: a thread line, a card's
  * title, the record's Now line, a Settings row. The key's box and the box of
  * the surface it is drawn on - its card, or the Settings section - in window
  * coordinates, and the key's own element, which lets it go.

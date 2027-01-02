@@ -6,12 +6,12 @@ import { inShown, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-7521's approved plan, part 2: each picture the captain sent shows small
+ * An approved plan, part 2: each picture the person sent shows small
  * under their words in a card's thread, a button that opens it in the picture
  * viewer, and one whose kept copy is gone draws a tile that says so. A long
- * pasted text shows as a row with its name and size: the captain's words on
+ * pasted text shows as a row with its name and size: the person's words on
  * the cut-file hint, "we should not actually render the full thing in the
- * chat thread UI... there's no need to show the user what we told first mate
+ * chat thread UI... there's no need to show the user what we told GM
  * behind the scenes".
  */
 
@@ -22,7 +22,7 @@ const LOG = Array.from(
 ).join("\n");
 
 const HOME = {
-  card: { id: "fm-sent-rows", title: "Which layout should the settings page use" },
+  card: { id: "gm-sent-rows", title: "Which layout should the settings page use" },
   pictureWords: "This one, it is what I see on my phone",
   pasteWords: "Here is the backup log",
   pictures: ["IMG_2041.png", "IMG_2042.png"] as const,
@@ -31,7 +31,7 @@ const HOME = {
 
 async function shownThread() {
   const bridge = fakeBridge(await seededHome(HOME));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect
@@ -41,7 +41,7 @@ async function shownThread() {
   await expect.poll(() => inShown("[data-sent-files]").textContent).toBeTruthy();
 }
 
-test("shows what the captain sent under their words, never a preview or the first mate's hint", async () => {
+test("shows what the person sent under their words, never a preview or the GM's hint", async () => {
   await shownThread();
 
   // A pasted text: a row with its name and size.
@@ -55,7 +55,7 @@ test("shows what the captain sent under their words, never a preview or the firs
   expect(pasteLine, "the line that sent the paste shows their words").toBeDefined();
   expect(pasteLine).not.toContain("nightly backup failed");
   expect(pasteLine).not.toContain("full text:");
-  expect(pasteLine).not.toContain("crewmate");
+  expect(pasteLine).not.toContain("helper");
   const pictureLine = lines.find((line) => line.includes(HOME.pictureWords));
   expect(pictureLine, "the line that sent the pictures shows their words").toBeDefined();
   expect(pictureLine).not.toContain("[attached 2 pictures]");

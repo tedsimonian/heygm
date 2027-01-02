@@ -9,7 +9,7 @@ import { openInMemoryDatabase } from "./db";
 const card: Card = {
   id: "card-1",
   taskId: "task-1",
-  author: "crewmate",
+  author: "helper",
   priority: 30,
   title: "Pick one",
   meta: "helper 1",
@@ -43,14 +43,14 @@ describe("CardStore", () => {
     expect(restored[0]).toMatchObject({ id: "card-1", body: "Two options, updated." });
   });
 
-  // Intent: INF-6274's review: a saved answerer this build does not know, as a
+  // Intent: A review: a saved answerer this build does not know, as a
   // later alpha sharing the saved-data folder could write, leaves the card
   // showing with no answerer instead of hiding it.
   it("keeps a card's saved answerer, and shows a card whose answerer it cannot read", () => {
     const db = openInMemoryDatabase();
     const store = new CardStore(db);
-    store.upsert({ ...card, author: "host", answeredBy: "crewmate" });
-    expect(new CardStore(db).get(card.id)?.answeredBy).toBe("crewmate");
+    store.upsert({ ...card, author: "host", answeredBy: "helper" });
+    expect(new CardStore(db).get(card.id)?.answeredBy).toBe("helper");
     db.prepare("UPDATE cards SET answered_by = ? WHERE id = ?").run("reviewer", card.id);
     const restored = new CardStore(db).get(card.id);
     expect(restored).toMatchObject({ id: card.id, title: card.title });
@@ -106,7 +106,7 @@ describe("CardStore", () => {
     expect(store.chosenAction("card-1")).toBe("go");
   });
 
-  // Intent: INF-15160: the record's Cards row says how each closed card
+  // Intent: The record's Cards row says how each closed card
   // ended in the reader's language, so the home sends the fact beside the
   // English an older window or phone shows.
   it("lists a task's closed card with how it ended in English beside its fact", () => {
@@ -195,10 +195,10 @@ describe("CardStore", () => {
       "card-legacy",
       null,
       "status",
-      "firstmate",
+      "gm",
       15,
       "Legacy note",
-      "firstmate",
+      "gm",
       "Still worth showing.",
       "[]",
       "ready",
@@ -208,10 +208,10 @@ describe("CardStore", () => {
       "card-t1",
       "t1",
       "task-result",
-      "crewmate",
+      "helper",
       10,
       "Fix the meter",
-      "helper 1 · fm/task-t1",
+      "helper 1 · heygm/task-t1",
       "Fixed; PR open.",
       "[]",
       "ready",
@@ -221,7 +221,7 @@ describe("CardStore", () => {
       "card-t2",
       "t2",
       "live-prototype",
-      "crewmate",
+      "helper",
       30,
       "Two treatments",
       "helper 2",
@@ -240,7 +240,7 @@ describe("CardStore", () => {
       "card-now",
     ]);
     for (const row of restored) expect(row).not.toHaveProperty("kind");
-    expect(restored[0]).toMatchObject({ author: "firstmate", title: "Legacy note", actions: [] });
+    expect(restored[0]).toMatchObject({ author: "gm", title: "Legacy note", actions: [] });
     expect(restored[2]?.actions).toEqual([{ id: "a", label: "A", default: true }]);
     // The column is kept for the schema's sake and says `card` for every new row.
     expect(db.prepare("SELECT kind FROM cards WHERE id = 'card-now'").get()).toEqual({
@@ -300,7 +300,7 @@ describe("CardStore", () => {
     expect(store.duplicateLabel("card-1")).toBeUndefined();
   });
 
-  // INF-3641: one task's resolution read seeks that task's own cards instead
+  // One task's resolution read seeks that task's own cards instead
   // of walking every answered card, and must answer exactly as the walk did.
   it("answers one task's resolutions as the walk of every answered card filtered to it", () => {
     const db = openInMemoryDatabase();
@@ -312,7 +312,7 @@ describe("CardStore", () => {
     Date.now = clock;
     try {
       // Interleaved resolutions across tasks, some in the same millisecond,
-      // by the captain's actions, a dismissal and the app's own closes.
+      // by the person's actions, a dismissal and the app's own closes.
       const chosen = ["go", "later", "close", "task-retired", "go", "duplicate"];
       for (let n = 0; n < 60; n += 1) {
         const taskId = tasks[(n * 7) % tasks.length] as string;
@@ -363,12 +363,12 @@ describe("CardStore", () => {
       const db = openInMemoryDatabase();
       const store = new CardStore(db);
       store.upsert(card);
-      store.appendMessage({ cardId: "card-1", who: "captain", text: "the checks failed", at: 10 });
-      store.appendMessage({ cardId: "card-1", who: "crewmate", text: "fixed at 4f1c2e0", at: 20 });
+      store.appendMessage({ cardId: "card-1", who: "person", text: "the checks failed", at: 10 });
+      store.appendMessage({ cardId: "card-1", who: "helper", text: "fixed at 4f1c2e0", at: 20 });
       store.appendMessage({ cardId: "card-1", who: "host", text: "revised: Pick one", at: 30 });
       expect(new CardStore(db).messages("card-1")).toMatchObject([
-        { who: "captain", text: "the checks failed", at: 10 },
-        { who: "crewmate", text: "fixed at 4f1c2e0", at: 20 },
+        { who: "person", text: "the checks failed", at: 10 },
+        { who: "helper", text: "fixed at 4f1c2e0", at: 20 },
         { who: "host", text: "revised: Pick one", at: 30 },
       ]);
       expect(store.messages("card-2")).toEqual([]);
@@ -380,14 +380,14 @@ describe("CardStore", () => {
       store.upsert(card);
       // No thread at all is nobody's turn, not the author's.
       expect(store.awaitingAuthor("card-1")).toBe(false);
-      store.appendMessage({ cardId: "card-1", who: "captain", text: "what about X?", at: 10 });
+      store.appendMessage({ cardId: "card-1", who: "person", text: "what about X?", at: 10 });
       store.upsert({ ...card, awaiting: "answer" });
       expect(store.awaitingAuthor("card-1")).toBe(true);
-      store.appendMessage({ cardId: "card-1", who: "crewmate", text: "kept it", at: 20 });
+      store.appendMessage({ cardId: "card-1", who: "helper", text: "kept it", at: 20 });
       store.upsert({ ...card, awaiting: "close-out" });
       expect(store.awaitingAuthor("card-1")).toBe(false);
-      // A host line is not an answer the captain asked for, but it is also
-      // not the captain speaking: the author no longer owes a reply.
+      // A host line is not an answer the person asked for, but it is also
+      // not the person speaking: the author no longer owes a reply.
       store.appendMessage({ cardId: "card-1", who: "host", text: "revised: Pick one", at: 30 });
       expect(store.awaitingAuthor("card-1")).toBe(false);
     });
@@ -397,17 +397,17 @@ describe("CardStore", () => {
       const store = new CardStore(db);
       store.upsert(card);
       store.upsert({ ...card, id: "card-2", title: "Pick again" });
-      store.appendMessage({ cardId: "card-1", who: "captain", text: "old news", at: 10 });
-      store.appendMessage({ cardId: "card-2", who: "captain", text: "and this?", at: 100 });
-      store.appendMessage({ cardId: "card-2", who: "crewmate", text: "kept it", at: 110 });
+      store.appendMessage({ cardId: "card-1", who: "person", text: "old news", at: 10 });
+      store.appendMessage({ cardId: "card-2", who: "person", text: "and this?", at: 100 });
+      store.appendMessage({ cardId: "card-2", who: "helper", text: "kept it", at: 110 });
       expect(store.threadSummaries(50)).toMatchObject([
-        { cardId: "card-2", count: 2, last: { who: "crewmate", text: "kept it", at: 110 } },
+        { cardId: "card-2", count: 2, last: { who: "helper", text: "kept it", at: 110 } },
       ]);
       expect(store.threadSummaries(0).map((row) => row.cardId)).toEqual(["card-2", "card-1"]);
       expect(store.threadSummaries(0, 1).map((row) => row.cardId)).toEqual(["card-2"]);
-      // The per-card stat answers the crew line without loading the thread.
-      expect(store.threadStat("card-2")).toMatchObject({ count: 2, last: { who: "crewmate" } });
-      expect(store.threadStat("card-1")).toMatchObject({ count: 1, last: { who: "captain" } });
+      // The per-card stat answers the studio line without loading the thread.
+      expect(store.threadStat("card-2")).toMatchObject({ count: 2, last: { who: "helper" } });
+      expect(store.threadStat("card-1")).toMatchObject({ count: 1, last: { who: "person" } });
       expect(store.threadStat("card-none")).toBeUndefined();
     });
 
@@ -423,19 +423,19 @@ describe("CardStore", () => {
       // author read, and the message_ref with the answers in one go.
       const reply = (text: string, recorded?: CardAnswer[]) =>
         store.transaction(() => {
-          const message = store.appendMessage({ cardId: "card-1", who: "captain", text, at: 10 });
+          const message = store.appendMessage({ cardId: "card-1", who: "person", text, at: 10 });
           store.observe({
             id: `ref-${message.id}`,
             kind: "message_ref",
             cardId: "card-1",
             lifecycleId: "life-1",
             at: 10,
-            actor: "captain",
+            actor: "person",
             source: "thread",
             messageId: message.id,
             payload: {
               messageId: message.id,
-              who: "captain",
+              who: "person",
               ...(recorded ? { answers: recorded } : {}),
             },
           });
@@ -449,7 +449,7 @@ describe("CardStore", () => {
       reply("plain words");
       store.appendMessage({
         cardId: "card-1",
-        who: "crewmate",
+        who: "helper",
         text: replyWithSettings("an echo", answers),
         at: 20,
       });
@@ -458,12 +458,12 @@ describe("CardStore", () => {
           .messages("card-1")
           .map(({ who, text, answers }) => ({ who, text, answers })),
       ).toEqual([
-        { who: "captain", text: "tilt it more", answers },
-        { who: "captain", text: "see this\n[attached shot.png]", answers },
-        { who: "captain", text: "[attached shot.png]", answers },
-        { who: "captain", text: typed, answers: undefined },
-        { who: "captain", text: "plain words", answers: undefined },
-        { who: "crewmate", text: replyWithSettings("an echo", answers), answers: undefined },
+        { who: "person", text: "tilt it more", answers },
+        { who: "person", text: "see this\n[attached shot.png]", answers },
+        { who: "person", text: "[attached shot.png]", answers },
+        { who: "person", text: typed, answers: undefined },
+        { who: "person", text: "plain words", answers: undefined },
+        { who: "helper", text: replyWithSettings("an echo", answers), answers: undefined },
       ]);
       // The newest line the context section quotes reads the same way.
       reply(replyWithSettings("last one", answers), answers);
@@ -475,15 +475,15 @@ describe("CardStore", () => {
       const store = new CardStore(db);
       store.upsert(card);
       store.upsert({ ...card, id: "card-other", taskId: "task-2" });
-      store.appendMessage({ cardId: "card-1", who: "captain", text: "gone with it", at: 10 });
-      store.appendMessage({ cardId: "card-other", who: "captain", text: "kept", at: 10 });
+      store.appendMessage({ cardId: "card-1", who: "person", text: "gone with it", at: 10 });
+      store.appendMessage({ cardId: "card-other", who: "person", text: "kept", at: 10 });
       store.deleteForTask("task-1");
       expect(store.messages("card-1")).toEqual([]);
       expect(store.messages("card-other")).toHaveLength(1);
     });
   });
 
-  it("hands a basis the card the captain answered, not the merge card its build ended on", () => {
+  it("hands a basis the card the person answered, not the merge card its build ended on", () => {
     const store = new CardStore(openInMemoryDatabase());
     store.upsert({ ...card, id: "prototype", createdAt: 1000 });
     store.upsert({
@@ -510,15 +510,15 @@ describe("CardStore", () => {
     expect(store.newestAnswerForTask("task-2")?.id).toBe("only-merge");
   });
 
-  it("hands a basis its crewmate's card the captain chose on, past later notes and other authors' cards", () => {
+  it("hands a basis its helper's card the person chose on, past later notes and other authors' cards", () => {
     const store = new CardStore(openInMemoryDatabase());
     store.upsert({ ...card, id: "prototype", createdAt: 1000 });
     store.resolve("prototype", "go");
-    // Cards filed under the task after the choice: a Firstmate decision the
-    // captain answered, the host's stall card, a crewmate note the captain
+    // Cards filed under the task after the choice: a GM decision the
+    // person answered, the host's stall card, a helper note the person
     // closed and one the task retired.
-    store.upsert({ ...card, id: "firstmate", author: "firstmate", createdAt: 2000 });
-    store.resolve("firstmate", "go");
+    store.upsert({ ...card, id: "gm", author: "gm", createdAt: 2000 });
+    store.resolve("gm", "go");
     store.upsert({ ...card, id: "stall", author: "host", createdAt: 3000 });
     store.resolve("stall", "go");
     store.upsert({ ...card, id: "closed-note", actions: [], createdAt: 4000 });
@@ -527,17 +527,17 @@ describe("CardStore", () => {
     store.resolve("retired-note", "task-retired");
     expect(store.newestAnswerForTask("task-1")?.id).toBe("prototype");
 
-    // With no choice on any of its crewmate's cards, the newest of them is
+    // With no choice on any of its helper's cards, the newest of them is
     // the answer - a replaced proposal or a closed note - and a task with
-    // only Firstmate's cards has none.
+    // only GM's cards has none.
     store.upsert({ ...card, id: "replaced", taskId: "task-2", createdAt: 1000 });
-    store.appendMessage({ cardId: "replaced", who: "captain", text: "redo it", at: 1500 });
+    store.appendMessage({ cardId: "replaced", who: "person", text: "redo it", at: 1500 });
     store.resolve("replaced", "Superseded by the revised answer.");
     store.upsert({ ...card, id: "final", taskId: "task-2", actions: [], createdAt: 2000 });
     store.resolve("final", "close");
-    store.upsert({ ...card, id: "firstmate-2", taskId: "task-2", author: "firstmate" });
+    store.upsert({ ...card, id: "gm-2", taskId: "task-2", author: "gm" });
     expect(store.newestAnswerForTask("task-2")?.id).toBe("final");
-    store.upsert({ ...card, id: "firstmate-only", taskId: "task-3", author: "firstmate" });
+    store.upsert({ ...card, id: "gm-only", taskId: "task-3", author: "gm" });
     expect(store.newestAnswerForTask("task-3")).toBeUndefined();
   });
 });

@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import { runbookIndexEntry } from "../../src/core/runbooks/runbooks";
 import { ACTIONS } from "../../src/shared/actions";
 import { runbookManifestSchema } from "../../src/shared/runbooks";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
@@ -15,11 +15,11 @@ import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
-// Intent: INF-1177 piece 4. Real bundled guidance, the asked catalog action, isolated
+// Intent: Real bundled guidance, the asked catalog action, isolated
 // personal files, keyboard switches and saved state. No accounts or shared resources.
-// Completion: the enabled copy is the guide the first mate's instructions name (its edited
+// Completion: the enabled copy is the guide the GM's instructions name (its edited
 // text is what the guide read answers, runbooks.test.ts), enabling leaves one replacement line,
-// restart preserves it, and the captain can restore the untouched built-in.
+// restart preserves it, and the person can restore the untouched built-in.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture argument before testInfo.
 test("copy a built-in, edit it in place, replace it and restore it", async ({}, testInfo) => {
   const builtin = runbookManifestSchema.parse(
@@ -30,11 +30,11 @@ test("copy a built-in, edit it in place, replace it and restore it", async ({}, 
   const copy = { id: "my-workflows", name: "My workflows" };
   let at = await launchApp({ withMockProvider: true });
   const { userDataDir, homeDir } = at;
-  // Each ask ends on the first mate's answer, never on the character looking idle:
+  // Each ask ends on the GM's answer, never on the character looking idle:
   // after a relaunch the character settles back to idle while the turn still waits
   // for its session, before any served request this spec reads exists.
   const ask = (action: string, value: Record<string, unknown>) =>
-    askFirstmate(at.page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
+    askGm(at.page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
   try {
     await ask("runbook-copy", { id: builtin.id, copyId: copy.id, name: copy.name });
     await expect(
@@ -49,7 +49,7 @@ test("copy a built-in, edit it in place, replace it and restore it", async ({}, 
       JSON.parse(readFileSync(join(personal.path, "runbook.json"), "utf8")),
     );
     expect(manifest.replaces).toBe(builtin.id);
-    const guidePath = join(personal.path, manifest.firstmate ?? "");
+    const guidePath = join(personal.path, manifest.gm ?? "");
     const original = readFileSync(guidePath, "utf8");
     writeFileSync(guidePath, original.replace("# Common workflows", "# My workflows"));
     await at.page.getByRole("button", { name: "Settings", exact: true }).click();

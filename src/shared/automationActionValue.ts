@@ -18,7 +18,7 @@ function whole(rule: AutomationRule) {
     ...(rule.standingStarts ? { standingStarts: rule.standingStarts } : {}),
     nextFire: rule.nextFire,
     lastFired: rule.lastFired,
-    captainRequested: rule.captainRequested,
+    personRequested: rule.personRequested,
     ...(rule.stopped ? { stopped: rule.stopped } : {}),
     ...(rule.failing ? { failing: rule.failing } : {}),
     ...(rule.source
@@ -41,7 +41,7 @@ function unreadable(list: AutomationList) {
 
 /**
  * The automation lines' current value in `app_state`: every rule briefly,
- * never its prompt, since the list grows with the rules and the first mate's
+ * never its prompt, since the list grows with the rules and the GM's
  * conversation keeps each answer. With `runs`, each rule also carries when it
  * runs and what stops it. The read `automation.rule` answers one rule whole.
  */

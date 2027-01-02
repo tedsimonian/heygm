@@ -1,35 +1,35 @@
 /**
- * INF-5608's approved plan, piece 1 (`choice-attachments.md`): the captain
+ * An approved plan, piece 1 (`choice-attachments.md`): the person
  * asked that "attachments and queued annotations" in a card's field go "along
  * with an action button click", not only as a pure reply. Each case drives a
- * real CrewSupervisor through the crew harness and reads where one press's
+ * real StudioSupervisor through the studio harness and reads where one press's
  * notes, files and pictures arrive, per kind of button.
  */
 import type { CardNote } from "@shared/cardNotes";
 import { cardNavigationParts } from "@shared/cardParts";
 import { type Card, choiceCarriedRecordSchema, withAnythingElse } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   completionBody,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   SETTLE_DISCARD,
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { initAttachmentsDir } from "../attachments";
 import { initOverflowDir } from "../overflow";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { CARRIED_OUT_WORDS } from "../prompts/choiceCarried";
 import { bindTool } from "../session/tools";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
-import type { CrewmateSpec } from "./crewSession";
+import { GM_RECIPIENT } from "../storage/inboxStore";
+import type { HelperSpec } from "./studioSession";
 import { renderWake } from "./wakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // The smallest real PNG: one transparent pixel.
 const PIXEL =
@@ -62,16 +62,16 @@ function prepared() {
   initOverflowDir(scratchDir("choice-overflow-"));
 }
 
-async function crewmateCard(body = LAYOUT_BODY) {
+async function helperCard(body = LAYOUT_BODY) {
   prepared();
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   const { taskId } = await h.supervisor.intake.commission({
     title: "Redesign the settings page",
     intent: intentOf("redesign the settings page"),
   });
   await tick();
-  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
   await emitCard.run({
     title: "Which layout should the settings page use",
     body,
@@ -80,21 +80,21 @@ async function crewmateCard(body = LAYOUT_BODY) {
       { id: "keep", label: "Keep it" },
     ],
   });
-  crewmate.emit({ type: "turn_end", taskId });
-  crewmate.finishPrompt();
+  helper.emit({ type: "turn_end", taskId });
+  helper.finishPrompt();
   await tick();
   const card = h.cardStore.listOpen().find((entry) => entry.taskId === taskId) as Card;
-  return { ...h, crewmate, taskId, card };
+  return { ...h, helper, taskId, card };
 }
 
-/** The turn a crewmate was handed last, whether a steer or a new prompt: its words and pictures. */
-function lastHeard(crewmate: ReturnType<typeof fakeCrewmate>) {
-  const steered = crewmate.steer.mock.calls.at(-1);
+/** The turn a helper was handed last, whether a steer or a new prompt: its words and pictures. */
+function lastHeard(helper: ReturnType<typeof fakeHelper>) {
+  const steered = helper.steer.mock.calls.at(-1);
   if (steered) return { text: steered[0], images: steered[1] };
-  return { text: crewmate.promptCalls.at(-1) ?? "", images: crewmate.promptImageCalls.at(-1) };
+  return { text: helper.promptCalls.at(-1) ?? "", images: helper.promptImageCalls.at(-1) };
 }
 
-/** The `carried` record the captain's last action on a card kept. */
+/** The `carried` record the person's last action on a card kept. */
 function keptOnAction(h: { cardStore: { observations: (id: string) => unknown[] } }, id: string) {
   const action = (h.cardStore.observations(id) as { kind: string; payload: unknown }[])
     .filter((event) => event.kind === "action")
@@ -105,9 +105,9 @@ function keptOnAction(h: { cardStore: { observations: (id: string) => unknown[] 
 }
 
 describe("a card button carries what waits in the card's field", () => {
-  it("keeps a choice's note with its place in words, read from the card the captain answered", async () => {
-    // INF-11399's approved plan part "note-place-words": a note's reader learns its place in words.
-    const h = await crewmateCard(`<h3>Settings page layout</h3>${LAYOUT_BODY}`);
+  it("keeps a choice's note with its place in words, read from the card the person answered", async () => {
+    // An approved plan part "note-place-words": a note's reader learns its place in words.
+    const h = await helperCard(`<h3>Settings page layout</h3>${LAYOUT_BODY}`);
     const paragraph = cardNavigationParts(h.card.body).find((part) => !part.heading);
     const words = "Keep the current layout, or move to two columns.";
     const picked: CardNote = {
@@ -128,13 +128,13 @@ describe("a card button carries what waits in the card's field", () => {
     });
   });
 
-  it("brings a crewmate's choice message its words, note, file and picture in one steer", async () => {
-    const h = await crewmateCard();
-    const prompts = h.crewmate.promptCalls.length;
+  it("brings a helper's choice message its words, note, file and picture in one steer", async () => {
+    const h = await helperCard();
+    const prompts = h.helper.promptCalls.length;
     h.supervisor.cardActions.act(h.card.id, "two", "chrome", fieldValue());
     await tick();
-    expect(h.crewmate.steer.mock.calls.length + h.crewmate.promptCalls.length - prompts).toBe(1);
-    const { text, images } = lastHeard(h.crewmate);
+    expect(h.helper.steer.mock.calls.length + h.helper.promptCalls.length - prompts).toBe(1);
+    const { text, images } = lastHeard(h.helper);
     expect(text).toContain('chose "Two columns"');
     expect(text).toContain("Ship it this week");
     expect(text).toContain("Use the wider column here");
@@ -148,7 +148,7 @@ describe("a card button carries what waits in the card's field", () => {
     expect(kept.pictures).toHaveLength(1);
     // The past card names what went: the note as sent, the picture by name
     // and by the choice that sent it, never where its copy lives, and the file
-    // by name and size, never its words (INF-7521's plan, part 2).
+    // by name and size, never its words (a plan, part 2).
     const choice = (h.cardStore.observations(h.card.id) as { kind: string; seq: number }[])
       .filter((event) => event.kind === "action")
       .at(-1);
@@ -170,11 +170,11 @@ describe("a card button carries what waits in the card's field", () => {
     });
   });
 
-  it("brings a first mate card's choice turn the same, its picture by reference on the row", () => {
+  it("brings a GM card's choice turn the same, its picture by reference on the row", () => {
     prepared();
-    const h = setup(fakeCrewmate());
-    const id = h.supervisor.cards.addFirstmateCard({
-      id: "fm-layout",
+    const h = setup(fakeHelper());
+    const id = h.supervisor.cards.addGmCard({
+      id: "gm-layout",
       title: "Pick the settings layout",
       body: LAYOUT_BODY,
       actions: [
@@ -182,7 +182,7 @@ describe("a card button carries what waits in the card's field", () => {
         { id: "keep", label: "Keep it" },
       ],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const before = h.ops.length;
     h.supervisor.cardActions.act(id, "two", "chrome", fieldValue());
     const told = h.ops.slice(before);
@@ -194,11 +194,11 @@ describe("a card button carries what waits in the card's field", () => {
     expect(told[0]).not.toContain("The app already carried out this choice");
   });
 
-  it("tells the first mate once when the app carries the choice out itself", () => {
+  it("tells the GM once when the app carries the choice out itself", () => {
     prepared();
-    const h = setup(fakeCrewmate());
-    const id = h.supervisor.cards.addFirstmateCard({
-      id: "fm-settings",
+    const h = setup(fakeHelper());
+    const id = h.supervisor.cards.addGmCard({
+      id: "gm-settings",
       title: "Open Settings to sign in again",
       body: "<p>Your sign-in ended.</p>",
       actions: [
@@ -211,7 +211,7 @@ describe("a card button carries what waits in the card's field", () => {
         { id: "later", label: "Later" },
       ],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const before = h.ops.length;
     const result = h.supervisor.cardActions.act(
       id,
@@ -227,10 +227,10 @@ describe("a card button carries what waits in the card's field", () => {
     expect(told[0]).toContain("[attached: 1 picture: screen.png]");
   });
 
-  it("tells the first mate the words left in an app offer's field when its button is pressed", () => {
-    // INF-6265's plan, piece 2: an app offer's field is the first mate's, so
+  it("tells the GM the words left in an app offer's field when its button is pressed", () => {
+    // A plan, piece 2: an app offer's field is the GM's, so
     // words beside a press reach it rather than drop with the click.
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     const plugins = { add: vi.fn(), decline: vi.fn() };
     h.supervisor.hostOps.setPluginConsent(plugins as never);
     h.supervisor.cards.hostCards.raiseHostCard({
@@ -257,12 +257,12 @@ describe("a card button carries what waits in the card's field", () => {
     expect(told[0]).toContain("Why does it need my tasks?");
   });
 
-  it("keeps what went with an answer's closing choice for the first mate's notice and the builder", async () => {
+  it("keeps what went with an answer's closing choice for the GM's notice and the builder", async () => {
     prepared();
-    const crewmate = fakeCrewmate();
-    const builder = fakeCrewmate();
-    const h = setup(crewmate, {
-      crewmates: [builder],
+    const helper = fakeHelper();
+    const builder = fakeHelper();
+    const h = setup(helper, {
+      helpers: [builder],
       classifier: {
         classify: async (input) =>
           input.title.startsWith("Plan")
@@ -278,7 +278,7 @@ describe("a card button carries what waits in the card's field", () => {
       },
     });
     await tick();
-    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
     await emitCard.run({
       title: "Two columns for the settings page",
       body: LAYOUT_BODY,
@@ -288,24 +288,24 @@ describe("a card button carries what waits in the card's field", () => {
       ],
     });
     h.specs.at(-1)?.onReport?.("The plan is on its card.");
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await tick();
     const card = h.cardStore.listOpen().find((entry) => entry.taskId === taskId) as Card;
     h.supervisor.cardActions.act(card.id, "build", "chrome", fieldValue());
     await tick();
     expect(h.tasks.get(taskId)?.status).toBe("done");
-    // The first mate's closing notice, as its lane serves it.
+    // The GM's closing notice, as its lane serves it.
     const notice =
       h.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .filter((row) => (row.facts as { kind?: string } | undefined)?.kind === "answer-closed")
         .map((row) => renderWake(row))
         .at(-1) ?? "";
     expect(notice).toContain("Use the wider column here");
     expect(notice).toContain("panic: the window closed before it drew");
     expect(notice).toContain("[attached: 1 picture: screen.png]");
-    // The approved plan-approval fix: captain wording precedes the builder’s goal.
+    // The approved plan-approval fix: person wording precedes the builder’s goal.
     await h.supervisor.intake.commission({
       title: "Build the two-column settings page",
       intent: { ...intentOf("build it"), goal: "Keep the current settings layout" },
@@ -329,38 +329,38 @@ describe("a card button carries what waits in the card's field", () => {
 
   it("sends a note's Got it with the field as the reply under the note", async () => {
     prepared();
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+    const helper = fakeHelper();
+    const h = setup(helper);
     const { taskId } = await h.supervisor.intake.commission({
       title: "Redesign the settings page",
       intent: intentOf("redesign the settings page"),
     });
     await tick();
-    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
     await emitCard.run({
       title: "The settings page now uses two columns",
       body: "<p>Keep the current layout was replaced by two columns.</p>",
     });
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await tick();
     const card = h.cardStore.listOpen().find((entry) => entry.taskId === taskId) as Card;
     h.supervisor.pressNote(card.id, undefined, fieldValue("Looks right"));
     await tick();
     const thread = h.supervisor.cards.thread(card.id).messages;
-    expect(thread.at(-1)).toMatchObject({ who: "captain", notes: [note] });
+    expect(thread.at(-1)).toMatchObject({ who: "person", notes: [note] });
     expect(thread.at(-1)?.text).toContain("Looks right");
     expect(thread.at(-1)?.text).toContain("[attached 1 picture: screen.png]");
-    const heard = lastHeard(crewmate);
+    const heard = lastHeard(helper);
     expect(heard.text).toContain("Looks right");
     expect(heard.text).toContain("panic: the window closed before it drew");
     expect(heard.text).toContain("Use the wider column here");
     expect(heard.images).toEqual([expect.objectContaining({ data: PIXEL })]);
   });
-  it("tells the first mate once what went with a crewmate merge card's Merge", async () => {
+  it("tells the GM once what went with a helper merge card's Merge", async () => {
     prepared();
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+    const helper = fakeHelper();
+    const h = setup(helper);
     (h.workspace.taskWorkStatus as ReturnType<typeof vi.fn>).mockResolvedValue({
       dirty: false,
       unlandedCommits: 1,
@@ -381,7 +381,7 @@ describe("a card button carries what waits in the card's field", () => {
         { id: "discard", label: "Discard", danger: true, effect: SETTLE_DISCARD },
       ],
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     const settle = h.cards().find((card) => card.title.includes("ready to merge")) as Card;
     const before = h.ops.length;
@@ -398,19 +398,19 @@ describe("a card button carries what waits in the card's field", () => {
     expect(told[0]).toContain("Merge after the release");
     expect(told[0]).toContain("Use the wider column here");
     expect(told[0]).toContain("[attached: 1 picture: screen.png]");
-    expect(crewmate.steer).not.toHaveBeenCalled();
+    expect(helper.steer).not.toHaveBeenCalled();
   });
 
-  it("tells the first mate once the words typed alone beside a crewmate merge card's Merge", async () => {
-    // INF-9547's approved plan (question 1: wake): on Dec 5 the captain typed
-    // these words beside Merge on a crewmate's merge card with nothing else,
-    // they woke nobody, and the first mate could not name the card as the
+  it("tells the GM once the words typed alone beside a helper merge card's Merge", async () => {
+    // An approved plan (question 1: wake): on Dec 5 the person typed
+    // these words beside Merge on a helper's merge card with nothing else,
+    // they woke nobody, and the GM could not name the card as the
     // source of the planning task they asked for.
     const words =
       "start another task to plan a more prominent entry point to wrapped than what's implemented here";
     prepared();
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+    const helper = fakeHelper();
+    const h = setup(helper);
     (h.workspace.taskWorkStatus as ReturnType<typeof vi.fn>).mockResolvedValue({
       dirty: false,
       unlandedCommits: 1,
@@ -428,7 +428,7 @@ describe("a card button carries what waits in the card's field", () => {
       body: completionBody("<p>Usage draws a Wrapped picture.</p>"),
       actions: [{ id: "merge", label: "Merge", default: true, effect: SETTLE_MERGE }],
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     const settle = h.cards().find((card) => card.title.includes("Wrapped picture")) as Card;
     const before = h.ops.length;
@@ -441,6 +441,6 @@ describe("a card button carries what waits in the card's field", () => {
     expect(told).toHaveLength(1);
     expect(told[0]).toContain(CARRIED_OUT_WORDS);
     expect(told[0]).toContain(settle.id);
-    expect(crewmate.steer).not.toHaveBeenCalled();
+    expect(helper.steer).not.toHaveBeenCalled();
   });
 });

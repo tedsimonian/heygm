@@ -21,7 +21,7 @@ export type CommentRelation = "you" | "can-write" | "cannot-write" | "bot";
 
 /**
  * One new comment, as the wake names it: never its words, which the
- * crewmate reads itself as outside data. `kind` is a conversation comment,
+ * helper reads itself as outside data. `kind` is a conversation comment,
  * a comment on a line of the change, or a review's own words.
  */
 export type PullCommentFact = {

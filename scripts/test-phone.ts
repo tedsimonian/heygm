@@ -1,4 +1,4 @@
-/** INF-64 piece 2's native gate: disposable real home, simulators sized to the Mac, no signing. */
+/** An earlier task's native gate: disposable real home, simulators sized to the Mac, no signing. */
 import { type ChildProcess, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -32,7 +32,7 @@ import { startPhoneGuestObserver } from "./phone-guest-observer.ts";
 import { buildPhoneFaceId, PHONE_BOOT_BUDGET_MS, PHONE_FACE_ID_BUDGET_MS, PHONE_PREWARM_BUDGET_MS, phoneFaceIdStarted, phonePrewarmFinished, phoneSharedCacheFolder, phoneSimulator, phoneSimulatorBooted, phoneSimulatorInEnglish, phoneXcode, removeEmptyPhoneSharedCache } from "./phone-simulator.ts";
 import { devicePartNames, PHONE_APP, PHONE_STORE_TEST, devicePhotos, endPhoneGate, firstPhoneLanes, macTestFilter, packageTestFilter, packageTestsStarted, partHinge, PHONE_DEVICES, PHONE_PARTS, partOnMac, partPlanEdits, partPlanPath, type PhoneWork, phoneWork, phoneWorkPast, runSideBySide, type PhoneDevice, type PhoneJob, type PhonePassEnd, phonePassName, phoneCasesEnded, phoneSelectedCases, phoneSelectionRunsJourney, phoneTestSelection, phoneTestsStarted, phoneAnimationWaits, phoneExecutionArguments, phoneLanePlan, phoneLanes, phonePasses, phoneStopsEarly, PHONE_PART_TIMES, partTimes, runDeviceLanes } from "./phone-test-plan.ts";
 
-// INF-800: with CI mode on, the phone check runs only through CI (docs/testing.md).
+// With CI mode on, the phone check runs only through CI (docs/testing.md).
 const refusal = ciModeRefusal("phone");
 if (refusal) {
   console.error(refusal);
@@ -45,26 +45,26 @@ const { values } = parseArgs({ options: {
   // CI needs no encoder: keep simctl's H.264 capture for conversion on the evidence reader's Mac.
   "raw-demo": { type: "boolean", default: process.env.PHONE_RECORDING === "1" },
   waits: { type: "boolean", default: process.env.HEYGM_PHONE_WAITS_ONLY === "1" },
-  // INF-4241: every test of the phone check's own tools, which the rest part skips (PHONE_TOOL_TESTS).
+  // Every test of the phone check's own tools, which the rest part skips (PHONE_TOOL_TESTS).
   tools: { type: "boolean", default: process.env.HEYGM_PHONE_TOOLS_ONLY === "1" },
   starve: { type: "boolean", default: process.env.HEYGM_STARVE_CHECK === "1" },
   "guest-observer": { type: "boolean", default: process.env.HEYGM_PHONE_GUEST_OBSERVER === "1" },
-  // INF-662 piece 1: check and build once, then the iPhone and the iPad side by side.
+  // Check and build once, then the iPhone and the iPad side by side.
   both: { type: "boolean", default: false },
-  // INF-4241 piece 8: the devices to check from the one build, any of PHONE_DEVICES; --ipad and --both name the iPad
+  // The devices to check from the one build, any of PHONE_DEVICES; --ipad and --both name the iPad
   // alone and the iPhone with the iPad.
   device: { type: "string", multiple: true },
-  // INF-4241 piece 8: every device PHONE_PARTS names, from one build, as the phone release's full check runs.
+  // Every device PHONE_PARTS names, from one build, as the phone release's full check runs.
   "every-device": { type: "boolean", default: false },
   // The App Store's pictures: the store test (`PHONE_STORE_TEST`), in the sample part's pass, on the iPhone and the iPad
   // at the store's picture sizes (`PHONE_STORE_SIZES`), with Apple's status bar, for scripts/app-store-pictures.ts.
   "store-sizes": { type: "boolean", default: false },
-  // INF-4241 piece 8: a Duo part's hinge helper, built once by the gate (scripts/phone-hinge.ts).
+  // A Duo part's hinge helper, built once by the gate (scripts/phone-hinge.ts).
   "hinge-helper": { type: "string" },
   "key-helper": { type: "string" },
-  // INF-662 piece 2: the journey's parts to run (all of them unless named), and how many devices at once.
+  // The journey's parts to run (all of them unless named), and how many devices at once.
   part: { type: "string", multiple: true },
-  // INF-2582 direction A: parts a change only reaches, run on the iPhone alone, and parts whose test code
+  // Parts a change only reaches, run on the iPhone alone, and parts whose test code
   // changed, run twice more on every device after the ordinary pass, on the same build and simulators.
   "iphone-part": { type: "string", multiple: true },
   "repeat-part": { type: "string", multiple: true },
@@ -74,26 +74,26 @@ const { values } = parseArgs({ options: {
   "tool-test": { type: "string", multiple: true },
   // Local repeats stop at their first failed part; CI chooses fail-fast or full discovery explicitly.
   "stop-early": { type: "boolean", default: phoneStopsEarly(process.env) },
-  // INF-4241 piece 3: how many simulated devices run at once, as many as this Mac's processors and memory hold
+  // How many simulated devices run at once, as many as this Mac's processors and memory hold
   // (`phoneLanes`); the devices share them, and a device with several shares its parts among them.
   simulators: { type: "string", default: String(phoneLanes({ processors: availableParallelism(), memoryBytes: totalmem() })) },
   // One part on one device: its test plan from the gate's build, and the simulator the gate started for it.
   xctestrun: { type: "string" },
   simulator: { type: "string" },
-  // INF-4496's fix 2: the record of the passes this run's earlier attempts passed; the gate skips them and keeps
+  // The record of the passes this run's earlier attempts passed; the gate skips them and keeps
   // this attempt's passes in it too (`phonePassesLeft`, `keepPhonePasses`).
   passes: { type: "string" },
-  // INF-5387's plan, piece 2: one job a manual request dealt to this phone Mac, its passes as JSON (`dealPhonePasses`),
+  // A plan, piece 2: one job a manual request dealt to this phone Mac, its passes as JSON (`dealPhonePasses`),
   // run exactly as listed; and whether this job leaves the package tests to the request's first job.
   plan: { type: "string" },
   "skip-package-tests": { type: "boolean", default: false },
-  // INF-6039's plan, part 1: the folder a dealt job's check shares its first job's build in (scripts/phone-build.ts);
+  // A plan, part 1: the folder a dealt job's check shares its first job's build in (scripts/phone-build.ts);
   // the gate uses that build only when it was made from this version with this Xcode, SDK and chip, and builds otherwise.
   "shared-build": { type: "string" },
-  // INF-4326: one part on the Mac itself (PHONE_PARTS' `mac`), with the package build the gate's package tests made.
+  // One part on the Mac itself (PHONE_PARTS' `mac`), with the package build the gate's package tests made.
   mac: { type: "boolean", default: false },
   "swift-build": { type: "string" },
-  // INF-16773's fix 2: the package suites (target/suite) the chooser's package test job runs alone, with no app build,
+  // The package suites (target/suite) the chooser's package test job runs alone, with no app build,
   // simulator or part (affected-phone's `packageTestJob`).
   "package-test": { type: "string", multiple: true },
 } });
@@ -162,11 +162,11 @@ const named = !!(values.part || values["iphone-part"]);
 const jobs: PhoneJob[] = storeSizes ? devices.map((device) => ({ device, part: "sample", round: 1, tests: [PHONE_STORE_TEST] })) : planned ?? phonePasses(devices, only ? { parts: ["rest"] } : {
   parts: named ? values.part ?? [] : PHONE_PARTS.map((part) => part.name),
   iphoneOnly: values["iphone-part"], repeats: values["repeat-part"], repeatTests });
-// INF-4241 piece 6: a part runs only on the devices its row of PHONE_PARTS names, so a gate whose parts none of its
+// A part runs only on the devices its row of PHONE_PARTS names, so a gate whose parts none of its
 // devices run would pass having checked nothing.
 if (!jobs.length) throw new Error(devices.map((device) => `None of the named parts runs on the ${device}; the parts that do: ${devicePartNames(device).join(" ")}`).join(". "));
 const simulators = Number(values.simulators);
-// INF-4496's fix 2: a rerun of a failed job runs only what its run's earlier attempts did not pass, at the same version.
+// A rerun of a failed job runs only what its run's earlier attempts did not pass, at the same version.
 const earlierPasses = values.passes ? readPhonePasses(values.passes) : [];
 const left = phonePassesLeft(jobs, earlierPasses);
 if (earlierPasses.length) console.log(`Passed in an earlier attempt of this run, not run again: ${jobs.filter((job) => !left.includes(job)).map(phonePassName).join(", ") || "none"}`);
@@ -174,12 +174,12 @@ if (!left.length) {
   console.log("Every pass of this gate passed in an earlier attempt of this run, at this version");
   process.exit(0);
 }
-// INF-4326: a part on the Mac takes no lane; the plan's queues index the device jobs alone, as `runDeviceLanes` gets them.
+// A part on the Mac takes no lane; the plan's queues index the device jobs alone, as `runDeviceLanes` gets them.
 const recordedTimes = partTimes(readFileSync(join(REPO_ROOT, PHONE_PART_TIMES), "utf8"));
 const lanePlan = phoneLanePlan(left.filter((job) => !partOnMac(job.part)), simulators, recordedTimes);
 mkdirSync(evidence, { recursive: true });
-// INF-1541 piece 4 and INF-1664: a local gate waits in its computer's load line, never for a quieter
-// Mac; its parts ride the gate's place. CI's job, and a shell with no line, start at once (INF-2137).
+// A local gate waits in its computer's load line, never for a quieter
+// Mac; its parts ride the gate's place. CI's job, and a shell with no line, start at once.
 const runPlace = onePartOnly ? { close() {} } : await takeHeavyRunPlace("phone", { simulators: packageTests ? 1 : Math.min(simulators, lanePlan.lanes.length) });
 // Capture the account home before the disposable app/test HOME replaces it.
 const invokingHome = userInfo().homedir;
@@ -201,7 +201,7 @@ startPhoneLoadClock();
 const runner = await openModuleRunner();
 const core = await runner.import<typeof import("../src/core/hostEnv")>(join(REPO_ROOT, "src/core/hostEnv.ts"));
 const { env, packageFetch } = phoneGateEnvs(core, home);
-// INF-16766: from here only the package resolution holds the shell's key, so nothing in this process hands it on either.
+// From here only the package resolution holds the shell's key, so nothing in this process hands it on either.
 delete process.env[core.GIT_KEY_ENV];
 let activity: ReturnType<typeof startPhoneActivity>;
 try { activity = startPhoneActivity(env, invokingHome); }
@@ -215,9 +215,9 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => 
   for (const child of children) child.kill("SIGTERM");
 });
 // A cleanup command, such as deleting a simulator the gate started, still runs after an interruption; `stop` ends one
-// the gate no longer waits for. INF-5387 piece 1: every command has a deadline (`phoneCommandBudget` unless `budget`
+// the gate no longer waits for. Every command has a deadline (`phoneCommandBudget` unless `budget`
 // names one); past it, what it waited on is kept, it is ended, and it fails naming itself, with no retry. A part's
-// xcodebuild also has `wrapUp` once its tests ended (INF-12060, `withinPhoneDeadline`).
+// xcodebuild also has `wrapUp` once its tests ended (`withinPhoneDeadline`).
 const run = async (command: string, args: string[], cleanup = false, onLine?: (line: string) => void, stop?: AbortSignal,
   extraEnv: Record<string, string> = {}, budget = phoneCommandBudget(command, args),
   wrapUp?: { after: Promise<unknown>; budget: number }) => {
@@ -264,9 +264,9 @@ const runnerBundle = `${phoneBundle}.uitests.xctrunner`;
 const SIMULATOR_LOG = 'process == "HeyGM" OR process BEGINSWITH "com.apple.WebKit" OR process CONTAINS[c] "photo"'
   + ' OR process == "assetsd" OR process == "mediaanalysisd"'
   + ' OR (process == "runningboardd" AND (eventMessage CONTAINS "WebKit" OR eventMessage CONTAINS "HeyGM"))';
-// INF-819: the simulator's own system, keyboard and accessibility processes, which answer XCUITest's
+// The simulator's own system, keyboard and accessibility processes, which answer XCUITest's
 // "Check for interrupting elements"; on a few iPhone talk parts they stopped answering after a keyboard switch.
-// INF-1645: iOS 27.0's backboardd repeats one IOSurface line about 1.2 thousand times a second (346 MB in
+// iOS 27.0's backboardd repeats one IOSurface line about 1.2 thousand times a second (346 MB in
 // 20 minutes, against 758 lines on iOS 26.4), so the phone check's log leaves that line out.
 const SYSTEM_LOG = '(process IN {"SpringBoard", "backboardd", "AccessibilityUIServer", "testmanagerd", "kbd"}'
   + ' OR process ENDSWITH "-Runner" OR subsystem BEGINSWITH[c] "com.apple.accessibility")'
@@ -281,12 +281,12 @@ let recorder: ChildProcess | undefined;
 let recorded: Promise<void> | undefined;
 let recordingLog = "";
 const recordings: { name: string; raw: string }[] = [];
-// INF-1785: the appearance this part last asked for; its gate set light before the part began.
+// The appearance this part last asked for; its gate set light before the part began.
 let askedAppearance: "light" | "dark" = "light";
-// INF-2052: the text size this part last asked for; its gate set large before the part began.
+// The text size this part last asked for; its gate set large before the part began.
 let askedTextSize: PhoneTextSize = "large";
 // An appearance SpringBoard misses leaves no line to prove it, so it is confirmed and never set again. Its witness
-// runs while the text size changes, and every witness of one display control answers by `until` (INF-1799), so its
+// runs while the text size changes, and every witness of one display control answers by `until`, so its
 // unknown reaches the journey before the journey's own request ends.
 const changeAppearance = async (style: "light" | "dark", until: number) => {
   if (!simulator || !keyboard) throw new Error("No owned simulator display observer exists");
@@ -305,24 +305,24 @@ const changeAppearance = async (style: "light" | "dark", until: number) => {
 };
 // The hinge the Duo shows now: the one its part started with until the part moves it.
 let hinge: PhoneHinge | undefined;
-// INF-4794: how many pushes the stand-in relay handed the simulator, which names each one's file.
+// How many pushes the stand-in relay handed the simulator, which names each one's file.
 let pushesSent = 0;
 const recording = {
   keyboardBeforeLaunch: async () => {
     if (!keyboard) throw new Error("No owned simulator keyboard observer exists");
     return keyboard.beforeLaunch();
   },
-  // INF-1477: what backboardd did with the tap the runner began at `since`, from the same renewed subscription.
+  // What backboardd did with the tap the runner began at `since`, from the same renewed subscription.
   touchOutcome: async (since: number) => {
     if (!keyboard) throw new Error("No owned simulator keyboard observer exists");
     return keyboard.touch(since);
   },
-  // INF-1477: whether the photo picker read the photo tap the runner began at `since` as a press-and-hold.
+  // Whether the photo picker read the photo tap the runner began at `since` as a press-and-hold.
   pickerPreview: async (since: number) => {
     if (!keyboard) throw new Error("No owned simulator keyboard observer exists");
     return keyboard.preview(since);
   },
-  // INF-6074: whether the system's keyboard took back the caret a text field of the app took after the key the runner
+  // Whether the system's keyboard took back the caret a text field of the app took after the key the runner
   // pressed at `since`, read from the same renewed subscription and, when it holds no proof, the kept log.
   caretOutcome: async (since: number) => {
     if (!simulator || !keyboard) throw new Error("No owned simulator keyboard observer exists");
@@ -355,7 +355,7 @@ const recording = {
     for (const outcome of textSize) if (outcome.outcome !== "applied" && outcome.outcome !== "unchanged") console.log(`Text size ${size}: ${JSON.stringify(outcome)}`);
     return { appearance: await confirmed, textSize };
   },
-  // INF-4241 piece 8: the fold part moves a Duo's hinge through its test home, once each time; a device with no hinge
+  // The fold part moves a Duo's hinge through its test home, once each time; a device with no hinge
   // answers none.
   ...(values["hinge-helper"] ? {
     hinge: async (to?: PhoneHinge): Promise<{ hinge: PhoneHinge | null }> => {
@@ -364,14 +364,14 @@ const recording = {
       await setPhoneHinge({ run, simulator, helper: values["hinge-helper"]!, hinge: to, reading: join(root, "displays.json") });
       return { hinge: hinge = to };
     },
-    // INF-4539: the fold part turns the open Duo between its book pose and its side, once each time.
+    // The fold part turns the open Duo between its book pose and its side, once each time.
     turn: async (to: PhoneTurn): Promise<{ turn: PhoneTurn }> => {
       if (!simulator) throw new Error("No owned simulator exists");
       await turnPhone({ run, simulator, helper: values["hinge-helper"]!, to });
       return { turn: to };
     },
   } : {}),
-  // INF-5183: a part presses a key once, as an attached keyboard does, and the answer names where the simulator sent
+  // A part presses a key once, as an attached keyboard does, and the answer names where the simulator sent
   // it: the app's own process, or nowhere. The keyboard is attached for the press alone, as XCTest's own is for its
   // key, so the simulator ends detached and still shows its own keyboard for the next field. The fold part needs it on
   // the open Duo; a part marked `keys` needs it for a key XCTest's typist sends no event for, such as Escape.
@@ -386,14 +386,14 @@ const recording = {
       return { key, ...pressed };
     },
   } : {}),
-  // INF-4794: the stand-in relay's pushes, delivered to this part's simulator as Apple would deliver them.
+  // The stand-in relay's pushes, delivered to this part's simulator as Apple would deliver them.
   push: async (payload: Record<string, unknown>) => {
     if (!simulator) throw new Error("No owned simulator exists");
     const file = join(root, `push-${++pushesSent}.json`);
     writeFileSync(file, JSON.stringify(payload));
     await run("xcrun", ["simctl", "push", simulator, phoneBundle, file]);
   },
-  // INF-5265's homes part: the phone's own network going and coming back, which the app's stand-in path monitor reads
+  // An earlier task's homes part: the phone's own network going and coming back, which the app's stand-in path monitor reads
   // as the system's (PhoneModel's `standInNetwork`); a test cannot change the simulator's own network.
   phonePath: async (usable: boolean) => {
     if (!simulator) throw new Error("No owned simulator exists");
@@ -405,13 +405,13 @@ const recording = {
     if (!simulator) throw new Error("No owned simulator exists");
     const container = resolve((await run("xcrun", ["simctl", "get_app_container", simulator, phoneBundle, "data"])).trim());
     if (!container.split("/").includes(simulator)) throw new Error("The app container is not on this run's simulator");
-    // INF-5265: the phone keeps its computers in one record (docs/ios.md, "Saved records").
+    // The phone keeps its computers in one record (docs/ios.md, "Saved records").
     const saved = join(container, "Library", "Application Support", "KeptMacs.json");
     const bytes = readFileSync(saved);
     // Reproduce a truncated version of the actual saved record, never another simulator's data.
     writeFileSync(saved, bytes.subarray(0, bytes.length - 8));
   },
-  // INF-7850 part 2: what opened card files left in the app's temporary folder, each folder and `<folder>/<name>`
+  // What opened card files left in the app's temporary folder, each folder and `<folder>/<name>`
   // (`PhoneCardFileStore`, docs/ios.md, "Files on a card"), read from this run's own simulator, with each file's sha256
   // so a journey can tell the whole file from a partial or wrong one.
   cardFileCopies: async () => {
@@ -454,7 +454,7 @@ const recording = {
     recorder.kill("SIGINT"); await recorded; recorder = undefined;
     writeFileSync(join(evidence, `${recordings.at(-1)!.name}-recording.log`), recordingLog);
   },
-  // INF-1109's phone approvals: the owned simulator's Face ID, through its own enrollment and match signals.
+  // An earlier task's phone approvals: the owned simulator's Face ID, through its own enrollment and match signals.
   // A face stays in view while the system's prompt looks for it, so the match signal repeats until the
   // journey looks away; one signal sent before the prompt opens would be a face the prompt never saw.
   biometry: async (step: "enroll" | "face-in-view" | "face-away") => {
@@ -483,30 +483,30 @@ const recording = {
 };
 let faceInView: { stop(): Promise<void> } | undefined;
 let fixture: Awaited<ReturnType<typeof import("../tests/helpers/phoneHome").startPhoneHome>> | undefined;
-// INF-2125 piece 3: the Swift packages' fetched repositories, which the package tests and Xcode share. CI keeps
+// The Swift packages' fetched repositories, which the package tests and Xcode share. CI keeps
 // them outside the gate's scratch folder, restored from the nightly check of main; otherwise they stay in it.
 // A part on the Mac reads the cache beside the gate's package build.
 const packageCache = process.env.HEYGM_PHONE_PACKAGE_CACHE || join(values.mac ? dirname(values["swift-build"]!) : root, "swift-packages");
-// INF-1438 (the captain's "Start each simulated device once per phone check, not once per part"): the gate
+// An earlier task (the person's "Start each simulated device once per phone check, not once per part"): the gate
 // owns one simulator per lane, from create to delete, and runs the lane's parts on it one after the other, each as
-// its own gate with its own test home and a clean app; INF-4241 piece 3 gives a device several lanes on a Mac
+// its own gate with its own test home and a clean app; an earlier task gives a device several lanes on a Mac
 // with room for them. Do not borrow or erase a developer's simulator.
 const ownedSimulators = new Set<string>();
 type Lane = { device: PhoneDevice; owned: string; booted: Date; photos?: ReturnType<typeof devicePhotos> };
-// INF-2445: once per gate, before its first simulator starts, an empty cache folder of the pinned runtime goes, so the
+// Once per gate, before its first simulator starts, an empty cache folder of the pinned runtime goes, so the
 // kept log every recovery reads spells out the shared cache's words (`removeEmptyPhoneSharedCache`).
-// One look a gate for each runtime its devices use (INF-4241 piece 8: the Duo's iOS differs from the others').
+// One look a gate for each runtime its devices use (the Duo's iOS differs from the others').
 const sharedCaches = new Map<string, Promise<void>>();
 // `simctl bootstatus -b` boots the simulator and prints each step of its boot; the gate waits for it within its budget.
 const bootSimulator = (device: PhoneDevice, owned: string) => phoneSimulatorBooted({ device, simulator: owned,
   boot: (stop, heard) => run("xcrun", ["simctl", "bootstatus", owned, "-b"], false, heard, stop, {},
     PHONE_BOOT_BUDGET_MS + PHONE_COMMAND_BUDGET_MS) });
-// INF-6058: no part starts on a simulator until the wallpaper prewarm its scheduler runs minutes after each boot has
+// No part starts on a simulator until the wallpaper prewarm its scheduler runs minutes after each boot has
 // finished; the log stream of it lasts as long as the wait may.
 const prewarmFinished = (device: PhoneDevice, owned: string, booting: Date) => phonePrewarmFinished({ device, simulator: owned,
   booting, run: (args, heard, stop) => run("xcrun", args, false, heard, stop, {},
     heard ? PHONE_PREWARM_BUDGET_MS + PHONE_COMMAND_BUDGET_MS : PHONE_COMMAND_BUDGET_MS) });
-// INF-7013: no part starts on a simulator until its Face ID interface runs, so a Face ID prompt in the part never waits
+// No part starts on a simulator until its Face ID interface runs, so a Face ID prompt in the part never waits
 // for that process to start; the helper whose request starts it builds once, for the first part that needs it.
 let faceIdHelper: Promise<string> | undefined;
 const faceIdStarted = async (device: PhoneDevice, owned: string) => phoneFaceIdStarted({ device, simulator: owned,
@@ -529,7 +529,7 @@ const startSimulator = async (device: PhoneDevice): Promise<Lane> => {
   await phoneSimulatorInEnglish(owned, (command, args) => run(command, args));
   // CoreSimulator is a host service, not a signing operation. This new device owns its own Keychain.
   const booted = new Date();
-  // INF-3689: a boot that never finishes fails its lane in minutes, named in the log as it happens.
+  // A boot that never finishes fails its lane in minutes, named in the log as it happens.
   await bootSimulator(device, owned).catch((error: Error) => {
     console.log(`::error::${error.message}`);
     throw error;
@@ -542,7 +542,7 @@ const startSimulator = async (device: PhoneDevice): Promise<Lane> => {
   });
   return { device, owned, booted };
 };
-// INF-5387 piece 1: a simulator whose delete failed or passed its deadline is not tried again at the gate's end; the next
+// A simulator whose delete failed or passed its deadline is not tried again at the gate's end; the next
 // phone check on this Mac removes it before it starts (`removePhoneLeftovers`).
 const deleteSimulator = async (owned: string) => {
   try {
@@ -568,7 +568,7 @@ const readyForPart = async (lane: Lane, name: string) => {
   const { owned, device } = lane;
   const state = await simulatorState(owned);
   if (state !== "Booted") {
-    // INF-1265's run 40260276185: Xcode shut a device down after a failed part, and the parts after it failed to start.
+    // An earlier task's run 40260276185: Xcode shut a device down after a failed part, and the parts after it failed to start.
     console.log(`${name}: the simulator was ${state} after the previous part; booting it again`);
     lane.booted = new Date();
     // Photos opens its library again after the boot; a part that chooses a photo waits for it, and its photo, again.
@@ -594,11 +594,11 @@ const readyForPart = async (lane: Lane, name: string) => {
 // The library photo a part that chooses a photo picks.
 const LIBRARY_PHOTO = "tests/fixtures/pictures/activity-settles-setting-runs-light.png";
 // A device's Photos is made ready once: from the device's start beside its first part, the wait for Photos to open
-// its library since boot; then, before the device's first part that chooses a photo, the library photo (INF-2052,
-// `devicePhotos`). INF-1170: the photo goes in once Photos is ready, so a restart of Photos never cuts its import
-// short; INF-1438: and again after the restart that frees a photo Photos' background migration held. A part that
+// its library since boot; then, before the device's first part that chooses a photo, the library photo (an earlier task,
+// `devicePhotos`). The photo goes in once Photos is ready, so a restart of Photos never cuts its import
+// short; an earlier task: and again after the restart that frees a photo Photos' background migration held. A part that
 // chooses a photo waits for both.
-// INF-4241 piece 3: a device with several lanes keeps each lane's Photos wait in a folder of its own.
+// A device with several lanes keeps each lane's Photos wait in a folder of its own.
 const lanePhotos = (lane: Lane, stopping: AbortSignal, number: number) => devicePhotos(
   () => photosOpened({ device: lane.owned, booting: lane.booted, stopping, env, children, run, failureLog: SIMULATOR_LOG,
     evidence: ((folder) => lanePlan.lanes.filter((each) => each.device === lane.device).length > 1
@@ -608,11 +608,11 @@ let hingeHelper: Promise<string> | undefined;
 const pressesKeys = (part: string) => !!PHONE_PARTS.find((each) => each.name === part && "keys" in each && each.keys);
 // Builds once for any simulator, then runs each device's parts on the lanes `lanePlan` gives it, each lane one
 // simulator it starts once and each part as its own gate from that build with its own test home, as many lanes at
-// once as --simulators places hold, an iPhone Duo's lane taking two (INF-4241 piece 3, INF-6407).
+// once as --simulators places hold, an iPhone Duo's lane taking two.
 const everyPart = async () => {
   const xcode = await run("xcodebuild", ["-version"]);
   phoneXcode(xcode);
-  // INF-2125 piece 3: the simulators the first lanes use start, and wait for their wallpaper prewarm, while Xcode
+  // The simulators the first lanes use start, and wait for their wallpaper prewarm, while Xcode
   // builds, so their first parts begin as the build ends, or as a lane's prewarm finishes when that comes later; a
   // lane past --simulators' places starts its own when its places free.
   const starting = new Map(firstPhoneLanes(lanePlan, simulators)
@@ -623,14 +623,14 @@ const everyPart = async () => {
   finally { await Promise.allSettled(starting.values()); }
 };
 const everyPartOn = async (starting: Map<string, Promise<Lane>>, xcode: string) => {
-  // INF-4241 piece 8: the hinge helper builds beside the app when a Duo part, or a part that presses keys, runs; its
+  // The hinge helper builds beside the app when a Duo part, or a part that presses keys, runs; its
   // failure fails those parts.
   if (jobs.some((job) => job.device === "duo" || pressesKeys(job.part))) {
     hingeHelper = buildPhoneHinge(run, root);
     hingeHelper.catch(() => {});
   }
   const products = join(root, "DerivedData", "Build", "Products");
-  // INF-6039's plan, part 1: the build this check's first job shared stands in for this job's own only when it was made
+  // A plan, part 1: the build this check's first job shared stands in for this job's own only when it was made
   // from this very version with this Xcode, SDK and chip; anything else, and the gate builds as it always has.
   const shared = values["shared-build"]
     ? await useSharedPhoneBuild(values["shared-build"], products, await readPhoneBuildIdentity(run, xcode), run) : undefined;
@@ -647,13 +647,13 @@ const everyPartOn = async (starting: Map<string, Promise<Lane>>, xcode: string) 
   if (!plan || plans.length !== 1) throw new Error(`The build made ${plans.length} test plans, not one`);
   await checkPhoneBundleLoads(join(products, "Debug-iphonesimulator", "HeyGM.app"));
   // A run of several devices keeps a folder per device, as piece 1 did; each part writes its own folder in it, and a
-  // later pass of it a folder beside it named for its round (INF-2582).
+  // later pass of it a folder beside it named for its round.
   const folder = ({ device, part, round }: PhoneJob) => {
     const name = round === 1 ? part : `${part}-round-${round}`;
     return perDevice ? join(evidence, device, name) : join(evidence, name);
   };
   if (perDevice) for (const device of devices) mkdirSync(join(evidence, device), { recursive: true });
-  // INF-5387 piece 1: a part's own run ends within its deadline, its test's (`phonePartBudget`), and room for its
+  // A part's own run ends within its deadline, its test's (`phonePartBudget`), and room for its
   // xcodebuild to end and for its own clean-up. Its own commands' deadlines end it first; this one ends a part whose
   // clean-up still hangs, with every process under it, and fails it naming the part and its minutes.
   const partEnded = (name: string, job: PhoneJob, child: ChildProcess, owned: string | undefined, ended: () => void) =>
@@ -677,7 +677,7 @@ const everyPartOn = async (starting: Map<string, Promise<Lane>>, xcode: string) 
     console.log(`${name}: began at ${new Date(began).toISOString()}`);
     try {
       await readyForPart(lane, name);
-      // INF-4241 piece 8: the Duo starts each part with the hinge its row names, moved once; a Duo that does not show
+      // The Duo starts each part with the hinge its row names, moved once; a Duo that does not show
       // it fails the part here, by name, and nothing moves it again.
       if (device === "duo") await setPhoneHinge({ run, simulator: lane.owned, helper: await hingeHelper!, hinge: partHinge(part),
         reading: join(root, `${lane.owned}-displays.json`) });
@@ -709,7 +709,7 @@ const everyPartOn = async (starting: Map<string, Promise<Lane>>, xcode: string) 
     return { ...ended(status === 0 ? "passed" : stopped ? "stopped" : "failed"),
       ...(existsSync(work) ? { work: JSON.parse(readFileSync(work, "utf8")) as PhoneWork } : {}) };
   };
-  // INF-4326 (INF-4241's speed-ups): a part on the Mac runs beside the device lanes, one at a time, with no simulator:
+  // An earlier task (an earlier task's speed-ups): a part on the Mac runs beside the device lanes, one at a time, with no simulator:
   // its child starts its own disposable home and runs its tests from the package build the gate's package tests made.
   const onMac = left.filter((job) => partOnMac(job.part));
   const onDevices = left.filter((job) => !partOnMac(job.part));
@@ -757,11 +757,11 @@ const everyPartOn = async (starting: Map<string, Promise<Lane>>, xcode: string) 
   }, stopEarly, lanePlan);
   const macEnds = await macOutcomes;
   const outcomes = left.map((job) => partOnMac(job.part) ? macEnds[onMac.indexOf(job)] : deviceOutcomes[onDevices.indexOf(job)]);
-  // INF-4326 (INF-4241's guard): every run names each part whose tests grew past their recorded work.
+  // An earlier task (an earlier task's guard): every run names each part whose tests grew past their recorded work.
   const past = phoneWorkPast(left, outcomes, JSON.parse(readFileSync(join(REPO_ROOT, "scripts", "phone-work.json"), "utf8")));
   for (const line of past) console.log(`::warning title=Phone part work::${line}`);
   if (!past.length) console.log("Every part's work stayed within its recorded amount");
-  // A rerun of this job skips what passed here (INF-4496's fix 2).
+  // A rerun of this job skips what passed here.
   if (values.passes) keepPhonePasses(values.passes, earlierPasses, left, outcomes);
   // A full gate keeps its part times and work; any failed part fails it.
   endPhoneGate(left, outcomes, evidence);
@@ -779,13 +779,13 @@ const planFor = async (built: string, url: string, owned: string) => {
 // device clean before it and waited for Photos where the part chooses a photo.
 const onePart = async () => {
   const owned = simulator!;
-  // INF-5387 piece 1: XCTest ends a test that hangs while it runs at the part's deadline; the part's xcodebuild has that
+  // XCTest ends a test that hangs while it runs at the part's deadline; the part's xcodebuild has that
   // and room to end after it, so a test program that never starts again ends too.
   const partBudget = testBudget(values.part![0]!, values.test);
   keyboard = await observePhoneKeyboard({ simulator: owned, env, evidence, children });
   const { startPhoneHome } = await runner.import<typeof import("../tests/helpers/phoneHome")>(join(REPO_ROOT, "tests/helpers/phoneHome.ts"));
   await demo.prepare();
-  // INF-3563: only the part that reads the phone's Settings pages starts its computer with accounts, projects,
+  // Only the part that reads the phone's Settings pages starts its computer with accounts, projects,
   // recorded usage and automations; every other part's computer stays as it was.
   fixture = await startPhoneHome(root, recording, { settings: values.part![0] === "settings-pages", call: values.part![0] === "call",
     launch: values.test?.includes(PHONE_STORE_TEST) });
@@ -793,7 +793,7 @@ const onePart = async () => {
   const destination = ["-parallel-testing-enabled", "NO", "-destination", `platform=iOS Simulator,id=${owned}`,
     "-resultBundlePath", join(evidence, "phone.xcresult")];
   const plan = await planFor(values.xctestrun!, fixture.url, owned);
-  // INF-1066: keep the talk journey's exact Photos/tap order and waits. Capture once
+  // Keep the talk journey's exact Photos/tap order and waits. Capture once
   // at the actual UIKit fault, while the blocked stack still exists, not on retry.
   if (values.part![0]?.startsWith("talk-")) {
     timeoutStack = capturePhoneKeyboardTimeout({ evidence,
@@ -802,14 +802,14 @@ const onePart = async () => {
     });
   }
   const webContent = phoneWebContentStartup();
-  // INF-1936 / INF-1941: discover ownership before the journey. A simulator
+  // Discover ownership before the journey. A simulator
   // command issued during the stall can queue behind that same blocked launch.
   const processes = async (pids: number[]) => phoneProcessTable(await run("/bin/ps", ["-p", pids.join(","), "-o", "pid=,ppid=,lstart=,comm="]));
   try {
     const services = await run("xcrun", ["simctl", "spawn", owned, "launchctl", "list"]);
     const owner = await phoneLaunchOwner(owned, services, processes);
     writeFileSync(join(evidence, "web-stack-owner.log"), JSON.stringify({ discoveredAt: new Date().toISOString(), owner }, null, 2));
-    // INF-2767: when XCTest reports the app never went idle, or (INF-6750) its main thread busy, sample it and what its
+    // When XCTest reports the app never went idle, or its main thread busy, sample it and what its
     // turn waits on while still stuck.
     idleStack = capturePhoneIdleTimeout({ evidence, owner, processes,
       children: async () => processes((await run("/usr/bin/pgrep", ["-P", String(owner.launcher.pid)]))
@@ -900,20 +900,20 @@ const onePart = async () => {
     })
     .finally(() => {
       console.log(`XCTest animation waits that ran out: ${phoneAnimationWaits(output).missed}`);
-      // INF-4326: the part's work, which its gate checks against the recorded amount (scripts/phone-work.json).
+      // The part's work, which its gate checks against the recorded amount (scripts/phone-work.json).
       const work = phoneWork(output);
       console.log(`Screen reads: ${work.reads}, app launches: ${work.launches}`);
       writeFileSync(join(evidence, "work.json"), `${JSON.stringify(work)}\n`);
     });
-  // INF-1541 piece 1: the native wait-clock tests launch no app, so only a journey part must say it skipped the wait;
-  // a part that runs an app-hosted class alone (INF-2989's weak-link) drives no UI and has no such wait.
+  // The native wait-clock tests launch no app, so only a journey part must say it skipped the wait;
+  // a part that runs an app-hosted class alone (an earlier task's weak-link) drives no UI and has no such wait.
   if (!only && phoneSelectionRunsJourney(values.part![0]!, values.test, values["tool-test"]) && !phoneAnimationWaits(output).skipped)
     throw new Error(`The ${values.part![0]} part ran with XCTest's animation wait: its journey never printed "Phone animation wait skipped", so the hook in PhoneAnimationWait.swift is missing`);
-  // INF-2625: a test XCTest no longer finds passes silently; the part's own journey test must have started.
+  // A test XCTest no longer finds passes silently; the part's own journey test must have started.
   if (!only && !phoneTestsStarted(values.part![0]!, output, values.test, values["tool-test"]))
     throw new Error(`The ${values.part![0]} part never started its journey test${values["tool-test"] ? " or an edited tool test it runs" : ""}: XCTest did not find it in the built tests`);
 };
-// INF-4326 (INF-4241's speed-ups): a part on the Mac itself, beside the simulated devices: its own disposable home, and
+// An earlier task (an earlier task's speed-ups): a part on the Mac itself, beside the simulated devices: its own disposable home, and
 // its tests from the phone's package, built by the gate's package tests, on the real timers. Its phone identity is kept
 // in memory, never in this Mac's keychain (Tests/PhoneTestIdentity/ScratchPhone.swift).
 const macPart = async () => {
@@ -924,7 +924,7 @@ const macPart = async () => {
     "--cache-path", packageCache, ...macTestFilter(part, values.test)], false, (line) => {
     if (/^Test Case .* (started|passed|failed|skipped)|error: /.test(line)) console.log(line);
   }, undefined, { PHONE_TEST_HOME: fixture.url }, phonePartBudget(part, recordedTimes) + PHONE_COMMAND_BUDGET_MS);
-  // INF-2625: a test XCTest no longer finds passes silently; a skipped one ran nothing.
+  // A test XCTest no longer finds passes silently; a skipped one ran nothing.
   if (!phoneTestsStarted(part, output, values.test)) throw new Error(`The ${part} part never started its tests: swift test did not find them`);
   if (/^Test Case .* skipped/m.test(output)) throw new Error(`The ${part} part skipped its tests: they found no disposable home`);
 };
@@ -932,14 +932,14 @@ let failures: string[] = [];
 try {
   // A part skips these: its gate checked them once for every part.
   if (!onePartOnly) {
-    // INF-1596: a killed run never deleted its simulator or scratch folder; neither stops this gate.
+    // A killed run never deleted its simulator or scratch folder; neither stops this gate.
     await removePhoneLeftovers(run, env).catch((error: Error) =>
       console.log(`Leftovers of earlier phone checks were not removed: ${error.message}`));
   }
-  // INF-16766: the package tests and the Mac's parts build from the gate's package build, resolved first (`phoneGateEnvs`).
+  // The package tests and the Mac's parts build from the gate's package build, resolved first (`phoneGateEnvs`).
   const resolveSwiftPackages = () => run("swift", swiftPackageResolveArguments(join(root, "swift-build"), packageCache), false,
     undefined, undefined, packageFetch);
-  // INF-16773's fix 2: the named package suites alone, failing when swift test started none of them.
+  // The named package suites alone, failing when swift test started none of them.
   if (packageTests) {
     const testing = Date.now();
     await resolveSwiftPackages();
@@ -948,9 +948,9 @@ try {
     console.log(`Ran ${packageTests.join(", ")} in ${((Date.now() - testing) / 60_000).toFixed(1)} minutes`);
     if (!packageTestsStarted(packageTests, output)) throw new Error(`swift test started none of ${packageTests.join(", ")}: its filter found no such suite`);
   }
-  // INF-5387's plan, piece 2: a request's dealt jobs run the package tests once, in its first job.
+  // A plan, piece 2: a request's dealt jobs run the package tests once, in its first job.
   else if (!onePartOnly && !values["skip-package-tests"]) {
-    // A failed check here is reported, and the simulator tests still run (INF-663). INF-2125 piece 3: the
+    // A failed check here is reported, and the simulator tests still run. The
     // generated files' checks are `pnpm check`'s, which every pull request runs on Linux.
     const testing = Date.now();
     failures = await runEveryCheck([
@@ -999,7 +999,7 @@ try {
       } finally {
         try { await runner.close(); }
         finally {
-          // INF-5387 piece 1: a diagnostic whose close passed its deadline left its process; none outlives the gate.
+          // A diagnostic whose close passed its deadline left its process; none outlives the gate.
           for (const child of children) child.kill("SIGKILL");
           // Keep activity visible through the scratch owner's filesystem teardown too.
           try { removeScratchDirs(); }

@@ -3,10 +3,10 @@ import type { ShellPreferences } from "@shared/preferences";
 import type { PreferenceSource } from "./windowSize";
 
 /**
- * One look for every first mate (docs/view.md, "Several first mates"): while
- * the window shows another first mate, its size, theme, own styles and themes
- * and keys stay this computer's own first mate's, and only whether the
- * captain's panels run is the shown one's, as that is its own switch.
+ * One look for every GM (docs/view.md, "Several GMs"): while
+ * the window shows another GM, its size, theme, own styles and themes
+ * and keys stay this computer's own GM's, and only whether the
+ * person's panels run is the shown one's, as that is its own switch.
  */
 export class OwnLookOver implements PreferenceSource {
   constructor(

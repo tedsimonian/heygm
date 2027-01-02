@@ -20,7 +20,7 @@ import { seededHome } from "./freshHome";
 import { bodyDrawn, inCardBody, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
-/** Captain's Keep copy working choice and review f3/f4: real frame gestures and host state, no OS clipboard. */
+/** Person's Keep copy working choice and review f3/f4: real frame gestures and host state, no OS clipboard. */
 test("selection keeps usual Copy, unrelated typing does not repaint, and an absent body is not called stale", async () => {
   const bridge = fakeBridge(await seededHome());
   await openSize();
@@ -74,7 +74,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
     // made before that lands would lose the frame's focus and never be offered.
     const focusHandedBack = () =>
       expect.poll(() => document.activeElement === pointAt.element()).toBe(true);
-    // INF-3786: with Point at off a selection only offers Annotate; frame-focused
+    // With Point at off a selection only offers Annotate; frame-focused
     // Escape consumes the offer, never the card (review r2).
     await selectWords();
     await expect.element(annotate).toBeVisible();
@@ -99,7 +99,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
     // The pick turned Point at off, so the next selection only offers Annotate again.
     expect(useShellStore.getState().pointAtCard).toBeNull();
 
-    // The captain's as-is selection route uses Tab, then Enter, without sending.
+    // The person's as-is selection route uses Tab, then Enter, without sending.
     await selectWords();
     await expect.element(annotate).toBeVisible();
     await userEvent.keyboard("{Tab}");
@@ -127,7 +127,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
     await expect.element(comment).toHaveValue(ANNOTATION_RANGE);
     expect(
       await inCardBody(ANNOTATION_TITLE, () =>
-        Array.from(CSS.highlights.get("inf-point") ?? []).map((range) => range.toString()),
+        Array.from(CSS.highlights.get("gm-point") ?? []).map((range) => range.toString()),
       ),
     ).toEqual([ANNOTATION_RANGE]);
 
@@ -157,7 +157,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
     });
 
     // An in-place or past thread can retain this note without mounting its body.
-    bridge.push("inf:cards", []);
+    bridge.push("gm:cards", []);
     await stageAtRest();
     useShellStore.setState((state) => ({ replyNotes: { ...state.replyNotes, [card.id]: notes } }));
     document.body.append(host);
@@ -170,7 +170,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
         </>,
       ),
     );
-    const anchors = host.querySelectorAll<HTMLButtonElement>(".inf-note-anchor button");
+    const anchors = host.querySelectorAll<HTMLButtonElement>(".gm-note-anchor button");
     if (!anchors[0]) throw new Error("missing retained note anchor");
     expect(anchors[0].textContent).toContain(POINTED_AT);
     await userEvent.click(anchors[0]);

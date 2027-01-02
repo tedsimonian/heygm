@@ -4,18 +4,18 @@ import { failed, REPO, setup } from "../../../tests/helpers/batchesHarness";
 import { firedTimers } from "../../../tests/helpers/firedTimers";
 import type { ForgePull } from "../forge";
 import { currentRequest, RequestLimit, requestAbort } from "../session/requestLimit";
-import { CREW_WRITE_TURN_MS } from "./turns";
+import { STUDIO_WRITE_TURN_MS } from "./turns";
 
-// Intent: the captain's ask after INF-17002, "once we understood it, we should figure out a
+// Intent: the person's ask after an earlier task, "once we understood it, we should figure out a
 // durable fix so this doesn't happen again". On Dec 23 a repair's batch declaration and two
 // stories' confirmations waited behind queued batch passes for over five minutes, answered
 // "starting" at the home's limit, and one declaration landed 23.7 minutes after it was sent.
-// The fix, part 1 of INF-17002's proposal: a write runs as soon as the turn running now ends,
-// ahead of every waiting pass; passes asked for while one waits join it; a crewmate's waiting
+// The fix, part 1 of an earlier task's proposal: a write runs as soon as the turn running now ends,
+// ahead of every waiting pass; passes asked for while one waits join it; a helper's waiting
 // write names what it waits behind; one that has not started 2 minutes after it was asked, or
 // whose request the home gave up on, leaves unrun and says nothing was recorded; a write no
-// crewmate asked for, such as the captain's approval, is never dropped; and a pass of 60 s or
-// more logs its phases' times. "a confirmed story while a pass runs" is INF-17141's proposal A: a
+// helper asked for, such as the person's approval, is never dropped; and a pass of 60 s or
+// more logs its phases' times. "a confirmed story while a pass runs" is an earlier task's proposal A: a
 // story confirmed for a change the batch record names nowhere waits for no turn. The project and its host are `batchesHarness.ts`; the request
 // limit is the home's own.
 
@@ -43,7 +43,7 @@ const LEGEND: BatchChange = {
   body: "- The legend no longer overlaps the bars.",
   at: 3_000,
 };
-/** The repair whose crewmate declares its change the held batch's fix. */
+/** The repair whose helper declares its change the held batch's fix. */
 const REPAIR = "t-repair";
 
 const MINUTE = 60_000;
@@ -54,7 +54,7 @@ const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
 /**
  * Batch #31 of PARSER and EXPORT held for a failed check, with the host's pull request read
  * waiting each time until the test lets it go, as GitHub answering slowly does, and the
- * request limit a crewmate's tool asks through.
+ * request limit a helper's tool asks through.
  */
 async function heldWithSlowHost(
   arrange: {
@@ -106,14 +106,14 @@ async function heldWithSlowHost(
     onLimit: (at) => limited.push(at.step),
     schedule: limitTimers.schedule,
   });
-  /** The repair's crewmate declares its change the held batch's fix, as `check_change` does. */
+  /** The repair's helper declares its change the held batch's fix, as `check_change` does. */
   const declare = () =>
-    requests.run(REPAIR, "check_change", "inf:work:check-change", () =>
+    requests.run(REPAIR, "check_change", "gm:work:check-change", () =>
       home.batches.declareFix(REPO, REPAIR, undefined, held),
     );
   /** A change's story confirmed on its pushed branch, as `open_change` sends it. */
   const offer = (change: BatchChange, words: Partial<BatchChange> = {}) =>
-    requests.run(change.taskId, "open_change", "inf:work:open-change", () => {
+    requests.run(change.taskId, "open_change", "gm:work:open-change", () => {
       const { taskId, branch, head, title, body } = { ...change, ...words };
       return home.batches.revise(REPO, { taskId, branch, head, title, body });
     });
@@ -162,7 +162,7 @@ function heard<T>(promise: Promise<T>) {
 afterEach(() => vi.restoreAllMocks());
 
 describe("a write to a project's batches while passes run and wait", () => {
-  it("runs a crewmate's declaration as soon as the running pass ends, ahead of the passes asked for meanwhile, which run once", async () => {
+  it("runs a helper's declaration as soon as the running pass ends, ahead of the passes asked for meanwhile, which run once", async () => {
     const at = await heldWithSlowHost();
     const running = at.home.pass();
     await settle();
@@ -192,7 +192,7 @@ describe("a write to a project's batches while passes run and wait", () => {
     expect(repairFixesOf(at.home.record())).toEqual([REPAIR]);
   });
 
-  it("names the writes still ahead of a crewmate's waiting write", async () => {
+  it("names the writes still ahead of a helper's waiting write", async () => {
     const at = await heldWithSlowHost();
     const running = at.home.pass();
     await settle();
@@ -213,7 +213,7 @@ describe("a write to a project's batches while passes run and wait", () => {
     expect(declared).toEqual({ value: undefined, done: true });
   });
 
-  it("drops a crewmate's write that has not started 2 minutes after it was asked, saying nothing was recorded", async () => {
+  it("drops a helper's write that has not started 2 minutes after it was asked, saying nothing was recorded", async () => {
     const at = await heldWithSlowHost();
     const running = at.home.pass();
     await settle();
@@ -221,7 +221,7 @@ describe("a write to a project's batches while passes run and wait", () => {
     const declared = heard(at.declare());
     await settle();
 
-    at.turnTimers.advance(CREW_WRITE_TURN_MS - 1);
+    at.turnTimers.advance(STUDIO_WRITE_TURN_MS - 1);
     await settle();
     expect(declared.done).toBe(false);
     at.turnTimers.advance(1);
@@ -239,7 +239,7 @@ describe("a write to a project's batches while passes run and wait", () => {
     expect(at.home.open().repair).toBeUndefined();
   });
 
-  it("never runs a crewmate's waiting write once the home gave up on its request", async () => {
+  it("never runs a helper's waiting write once the home gave up on its request", async () => {
     const at = await heldWithSlowHost();
     const running = at.home.pass();
     await settle();
@@ -258,13 +258,13 @@ describe("a write to a project's batches while passes run and wait", () => {
     expect(repairFixesOf(at.home.record())).toEqual([]);
   });
 
-  it("keeps the captain's approval waiting however long the pass runs, and puts it in line ahead of the waiting pass", async () => {
+  it("keeps the person's approval waiting however long the pass runs, and puts it in line ahead of the waiting pass", async () => {
     const at = await heldWithSlowHost();
     const running = at.home.pass();
     await settle();
     const asked = at.home.pass();
     const approved = heard(at.home.approve(LEGEND));
-    at.turnTimers.advance(10 * CREW_WRITE_TURN_MS);
+    at.turnTimers.advance(10 * STUDIO_WRITE_TURN_MS);
     await settle();
     expect(approved.done).toBe(false);
 
@@ -389,11 +389,11 @@ describe("a confirmed story while a pass runs", () => {
 });
 
 describe("a turn's own request", () => {
-  it("reads the host outside every request for a pass asked outside one, though it waited behind a pass a crewmate's request asked and that request hit its limit", async () => {
+  it("reads the host outside every request for a pass asked outside one, though it waited behind a pass a helper's request asked and that request hit its limit", async () => {
     const at = await heldWithSlowHost();
     // The repair's request asks a pass as its declaration lands, and then never answers.
     void at.requests
-      .run(REPAIR, "check_change", "inf:work:check-change", async () => {
+      .run(REPAIR, "check_change", "gm:work:check-change", async () => {
         await at.home.batches.declareFix(REPO, REPAIR, undefined, at.held);
         await new Promise<never>(() => undefined);
       })
@@ -417,7 +417,7 @@ describe("a turn's own request", () => {
     expect(repairFixesOf(at.home.record())).toEqual([REPAIR]);
 
     const answered = heard(
-      at.requests.run(REPAIR, "check_change", "inf:work:check-change", () =>
+      at.requests.run(REPAIR, "check_change", "gm:work:check-change", () =>
         at.home.batches.declarePassed(REPO, at.held, { withdraw: REPAIR }, REPAIR),
       ),
     );

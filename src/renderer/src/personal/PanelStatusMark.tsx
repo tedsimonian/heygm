@@ -19,7 +19,7 @@ export type PanelStatus = {
   failing?: readonly PanelFailingRead[];
   /** Its background work refused for an earlier panel API; `asked` once Update panel was pressed. */
   paused?: { asked: boolean };
-  /** Its integration calls waiting on the captain or turned down. */
+  /** Its integration calls waiting on the person or turned down. */
   integrationAsks?: readonly Ask[];
   /** A newer version of a project's panel asks for more; Allow puts up its add card. */
   asksMore?: { project: string };
@@ -36,9 +36,9 @@ type Section =
 const TONE: Record<Section["kind"], StatusDotTone> = {
   stopped: "warn",
   failing: "warn",
-  asking: "captain",
+  asking: "person",
   paused: "idle",
-  more: "captain",
+  more: "person",
   declined: "idle",
 };
 
@@ -50,8 +50,8 @@ const WIDTH = 340;
 
 /**
  * Each thing to say, most urgent first: work the app stopped, reads that
- * keep failing, a call waiting on the captain, work paused for an earlier
- * panel API, a newer version asking for more, a call the captain turned down.
+ * keep failing, a call waiting on the person, work paused for an earlier
+ * panel API, a newer version asking for more, a call the person turned down.
  */
 export function panelStatusSections(status: PanelStatus): Section[] {
   const sections: Section[] = [];
@@ -98,7 +98,7 @@ function restWords(section: Section): string {
  * One small dot by a panel's name for what the host knows about it and its
  * code cannot say (design skill Panel.prompt.md, "The status mark"): its
  * background work stopped or paused, reads that keep failing, or an
- * integration call waiting on the captain or turned down. On rest it says
+ * integration call waiting on the person or turned down. On rest it says
  * its most urgent line (docs/keyboard.md, "Facts shown on rest"); a press,
  * Enter or Space opens the details, each section with today's sentence and
  * its button, and Esc or a press outside closes them, focus back on the
@@ -439,7 +439,7 @@ function FailingSection({
           <PressButton
             label={asked ? m.panelFailingAsked() : m.panelFailingAsk()}
             disabled={asked}
-            press={() => window.heygm.plugins.personal.askFirstmate(id)}
+            press={() => window.heygm.plugins.personal.askGm(id)}
           />
           {asked && (
             <span data-panel-failing-asked="" style={{ ...lineStyle, color: "var(--fg-3)" }}>

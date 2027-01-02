@@ -1,7 +1,7 @@
 import { answerWaitWords } from "./cardLeave.ts";
 import { formatDate, formatTime } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
-import { type RequiredActionStatus, stepAsksCaptain, stepWayBackWords } from "./requiredActions.ts";
+import { type RequiredActionStatus, stepAsksPerson, stepWayBackWords } from "./requiredActions.ts";
 import type { TaskView } from "./tasks";
 import { workPostureLabel } from "./workPosture";
 
@@ -21,27 +21,27 @@ export type TaskStatusReading = {
   reason: string;
   /**
    * Its computer is out of reach: the mark keeps its shape in `--warn`
-   * (docs/helper.md, "Runs on"). A computer connecting, or connected and
+   * (docs/work-mode.md, "Runs on"). A computer connecting, or connected and
    * catching up, leaves the mark as it was.
    */
   outOfReach?: true;
   /**
    * Working that is a background wait (posture active, reason checks or
-   * job): the same word and reason, drawn as the stage draws it (INF-676,
-   * INF-1777) - a dot in a dashed accent ring, never Waiting on you's full
+   * job): the same word and reason, drawn as the stage draws it (an earlier task,
+   * an earlier task) - a dot in a dashed accent ring, never Waiting on you's full
    * one; the dot is the accent for checks and ember for local work.
    * A pending batch replaces the dashes with two still accent arcs.
    */
   wait?: "checks" | "job" | "batch";
   /**
-   * When the one wait it stands idle on was recorded (INF-38), when known:
+   * When the one wait it stands idle on was recorded, when known:
    * the tile's second line and the summary's Blocked by name it. Absent for
    * several waits, an unknown time, and every other reading.
    */
   since?: number;
   /**
-   * The tasks a started crewmate stands idle on (posture dependency), so the
-   * Tasks row names them without reading the reason's words (INF-38).
+   * The tasks a started helper stands idle on (posture dependency), so the
+   * Tasks row names them without reading the reason's words.
    */
   waitsOn?: readonly string[];
 };
@@ -57,7 +57,7 @@ export type TaskStatusInput = Pick<
   | "startPolicy"
   | "flags"
   | "waitingCardId"
-  | "captainWait"
+  | "personWait"
   | "requiredAction"
   | "children"
   | "startAttempt"
@@ -77,7 +77,7 @@ export type TaskStatusInput = Pick<
       | "answerNoteId"
       | "answerSince"
       | "partsStatus"
-      | "firstmate"
+      | "gm"
       | "modelSwitch"
     >
   > & {
@@ -87,7 +87,7 @@ export type TaskStatusInput = Pick<
 /**
  * Open work's status words, most pressing first: the order a parent's
  * sentence counts its open parts in, and the word it reads from them
- * (INF-6805's plan, items 2 and piece 2).
+ * (a plan, items 2 and piece 2).
  */
 export const PRESSING_STATUS = [
   "waiting",
@@ -99,7 +99,7 @@ export const PRESSING_STATUS = [
   "backlog",
 ] as const satisfies readonly TaskStatus[];
 
-/** The reason beside Backlog on started work that went back there (INF-2062). */
+/** The reason beside Backlog on started work that went back there. */
 export const STARTED_BACKLOG_REASON = "Started · its work waits for your Start";
 
 const words: Record<TaskStatus, string> = {
@@ -118,14 +118,14 @@ const words: Record<TaskStatus, string> = {
  * Presentation only. Lifecycle and ready decisions take precedence over stale
  * activity. Open work reads by its start policy, the Tasks panel's Backlog
  * and Queued groups (src/shared/nowPanel.ts): Backlog waits for the
- * captain's word, Queued starts by itself; a blocker or a hold is the reason
+ * person's word, Queued starts by itself; a blocker or a hold is the reason
  * beside the word, never a different word. A backlog parent whose parts do
- * its work reads its open parts' most pressing word (`partsStatus`, INF-6805
+ * its work reads its open parts' most pressing word (`partsStatus`, an earlier task
  * piece 2), with its own reason beside it; the Tasks groups and the board's
  * columns still place it by its own state (`nowGroupOf`). Open,
  * working or idle work whose computer is out of reach says so: its mark in
  * `--warn`, and its reason ("Mac mini is out of reach", or "Mac mini takes no new work" while it
- * is connected on an older Firstmate; "Mac mini is updating", with the mark as it was, while the
+ * is connected on an older GM; "Mac mini is updating", with the mark as it was, while the
  * home follows its update; "Mac mini is connecting", with the mark as it was, while its
  * connection is being made; "Catching up with Mac mini since 12:57 PM", with the mark as it was,
  * while it is connected and this Mac has not yet caught up with the task) unless a blocker, a
@@ -141,7 +141,7 @@ export function taskStatusOf(task: TaskStatusInput, now = Date.now()): TaskStatu
   const connecting = task.place?.reach === "connecting";
   // Its computer being updated reads updating whatever its reach (`computer-updating.md`).
   const updating = task.place?.reach !== undefined && task.place.updating === true;
-  // Connected and catching up is in reach, not away from it (INF-1810 finding 7).
+  // Connected and catching up is in reach, not away from it.
   const catchingUpSince =
     task.place?.reach === "in-reach" && !updating ? task.place.catchingUpSince : undefined;
   const away =
@@ -182,7 +182,7 @@ export function taskStatusOf(task: TaskStatusInput, now = Date.now()): TaskStatu
       task.requiredAction?.result ?? (task.closedReason === "failed" ? "Failed" : ""),
     );
   }
-  if (task.requiredAction && stepAsksCaptain(task.requiredAction))
+  if (task.requiredAction && stepAsksPerson(task.requiredAction))
     return reading("waiting", stepStatusWords(task.requiredAction));
   if (task.answerNoteId)
     return {
@@ -213,26 +213,26 @@ export function taskStatusOf(task: TaskStatusInput, now = Date.now()): TaskStatu
   // "Switching a started task to another model"): working, on the switch.
   if (task.status === "active" && task.modelSwitch?.state === "switching")
     return reading("working", m.taskStatusSwitchingModel());
-  // Started work back in the backlog (INF-2062): Backlog, marked started, since it went.
+  // Started work back in the backlog: Backlog, marked started, since it went.
   if (task.status === "active" && task.backlogSince !== undefined) {
-    // A stop its crew declared names who stopped it and why (#357).
+    // A stop its studio declared names who stopped it and why (#357).
     const stop = task.backlogStop;
     const reason = !stop
       ? STARTED_BACKLOG_REASON
       : stop.by === "review"
         ? m.taskStatusStoppedByReview({ review: stop.review ?? "", why: stop.why })
-        : m.taskStatusStoppedByCrewmate({ why: stop.why });
+        : m.taskStatusStoppedByHelper({ why: stop.why });
     return { ...reading("backlog", reason), since: task.backlogSince };
   }
   if (task.startNotice && (task.status === "open" || task.status === "active")) {
     const mark = task.startPolicy === "on-request" ? "backlog" : "queued";
     return reading(mark, "Could not start");
   }
-  // The first mate has it (docs/task-graph.md, "A task assigned to the
-  // first mate"): it works on it with its own tools, so the task reads as
-  // Working although no crewmate holds it and it never went active.
-  if (task.status === "open" && task.firstmate === "handed")
-    return reading("working", m.taskStatusWithFirstmate());
+  // The GM has it (docs/task-graph.md, "A task assigned to the
+  // GM"): it works on it with its own tools, so the task reads as
+  // Working although no helper holds it and it never went active.
+  if (task.status === "open" && task.gm === "handed")
+    return reading("working", m.taskStatusWithGm());
   if (task.status === "open") {
     const mark = task.partsStatus ?? (task.startPolicy === "on-request" ? "backlog" : "queued");
     if (task.queueWait) return reading(mark, task.queueWait.line);
@@ -249,15 +249,15 @@ export function taskStatusOf(task: TaskStatusInput, now = Date.now()): TaskStatu
       mark,
       holds ??
         (mark === "backlog"
-          ? task.firstmate === "assigned"
-            ? m.taskStatusFirstmateOnStart()
+          ? task.gm === "assigned"
+            ? m.taskStatusGmOnStart()
             : "Starts when you press Start"
           : "Starts by itself when ready"),
     );
   }
   const waits = task.blockedBy ?? [];
   const dependency = task.workPosture?.reason === "dependency" && waits.length > 0;
-  // Where its wait stops, on a row that waits on work or reads as doing nothing (INF-5578 finding 4).
+  // Where its wait stops, on a row that waits on work or reads as doing nothing.
   const chain =
     task.status === "active" &&
     task.waitChain &&
@@ -299,8 +299,8 @@ export function taskStatusOf(task: TaskStatusInput, now = Date.now()): TaskStatu
 }
 
 /**
- * What a started task waits on, in one place for the tile, the crew summary
- * and the record (INF-38): the one task by its key, or how many. No one key
+ * What a started task waits on, in one place for the tile, the studio summary
+ * and the record: the one task by its key, or how many. No one key
  * stands for several; the summary lists each.
  */
 export function dependencyWaitWords(blockedBy: readonly string[]): string {
@@ -310,7 +310,7 @@ export function dependencyWaitWords(blockedBy: readonly string[]): string {
 }
 
 /**
- * Where a started task's wait stops (INF-5578 finding 4): the task it waits
+ * Where a started task's wait stops: the task it waits
  * on, the last task in that line when it is another, and that task's hold -
  * the app update it waits for, or when it ends.
  */

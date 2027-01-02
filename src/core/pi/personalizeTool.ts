@@ -3,7 +3,7 @@ import {
   CREATE_PANEL_SLOT_PLACEMENT,
   CREATE_PANEL_SLOT_TITLE,
 } from "@shared/createPanelSlot";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { arrangePanels, knownPanels, panelSlot, RAIL_SLOTS } from "@shared/panelArrangement";
 import type {
   PanelFailingRead,
@@ -31,35 +31,35 @@ import type { ShellPreferencesService } from "../preferences/shellPreferences";
 import { boundTool, stringEnum } from "../session/tools";
 
 /**
- * The Firstmate's `personalize` tool (talk-to-personalize Step 1, plan
+ * The GM's `personalize` tool (talk-to-personalize Step 1, plan
  * sections 5.2 and 5.3; Tier A). Removing a panel stays here after catalog
  * piece 4. Theme and arrangement use app_change, and a standing instruction
- * for the captain's panels is an ordinary direction scoped to the personal
+ * for the person's panels is an ordinary direction scoped to the personal
  * workspace (app_change direction; docs/primitives/standing-directions.md).
  * Applied changes leave one feed line, never a card. Anything that needs a
- * new panel or a change to how one draws is crewmate work, not this tool.
+ * new panel or a change to how one draws is helper work, not this tool.
  *
  * What it writes:
  * - Theme and panel arrangement now use the action catalog (piece 4).
  * - `remove` hides an app panel and forgets its records, takes a
  *   personal extension out of the workspace in one commit, or takes a
- *   panel the captain added away - its files, its record and its data
+ *   panel the person added away - its files, its record and its data
  *   (one plugin vehicle, Phase A, A2a).
  *
  * A surface is named by the id the context block's "your surfaces" section
  * lists; an unknown id is refused with the list, never guessed. Refusals
- * are tool text, never throws. Removing a surface is the captain's word
- * alone (captain-turn gated like a note's creation); the theme and a panel's place may follow a schedule the
- * captain set ("dark in the evening").
+ * are tool text, never throws. Removing a surface is the person's word
+ * alone (person-turn gated like a note's creation); the theme and a panel's place may follow a schedule the
+ * person set ("dark in the evening").
  */
 
 export type SurfaceView = {
   id: string;
   title: string;
-  /** The app's own panel, the captain's own, or one he added (`by` names who it is by). */
+  /** The app's own panel, the person's own, or one he added (`by` names who it is by). */
   kind: "app" | "personal" | "installed";
   by: string | null;
-  /** Where it sits once the captain's layout record is applied. */
+  /** Where it sits once the person's layout record is applied. */
   placement: SidePanelPlacement;
   /**
    * Its place in that slot among the panels listed there, from 1 at the
@@ -86,15 +86,15 @@ export type PersonalizeDelegate = {
   personal: () => PersonalSnapshot;
   /** Takes a personal extension out of the workspace; `removed: false` when the id is not one. */
   removePersonal: (id: string) => Promise<PersonalRemoval>;
-  /** Takes a panel the captain added away; `removed: false` when the id is not one. */
+  /** Takes a panel the person added away; `removed: false` when the id is not one. */
   uninstallPlugin: (id: string) => Promise<{ removed: boolean; keptSharedState?: boolean }>;
-  /** Forgets the captain's press in a removed panel (`PersonalExtensions.forgetPressed`). */
+  /** Forgets the person's press in a removed panel (`PersonalExtensions.forgetPressed`). */
   forgetPress?: (source: RemovablePanelSource, id: string) => void;
   /** `userData/fleet/personal`, the personal workspace. */
   personalWorkspaceDir: string;
   runbookOwnsLayout?: (id: string) => boolean;
-  isCaptainTurn: () => boolean;
-  broadcastEvent: (event: FmEvent) => void;
+  isPersonTurn: () => boolean;
+  broadcastEvent: (event: GmEvent) => void;
   /** The gates open now: a gated app panel is a surface only while its gate is. */
   gates: () => AppPanelGates;
   /**
@@ -105,11 +105,11 @@ export type PersonalizeDelegate = {
 };
 
 /**
- * Every surface the captain can name, in one shape: the app's own panels
+ * Every surface the person can name, in one shape: the app's own panels
  * (src/shared/surfaces.ts), the create-your-own-panel slot
  * (src/shared/createPanelSlot.ts), and the personal extensions the core
  * serves, each with its slot, its place in it and its visibility under the
- * layout. They come in the layout's own order (INF-2344): the left rail's
+ * layout. They come in the layout's own order: the left rail's
  * top group first, top to bottom, then its bottom group, then the right
  * rail's; the slot is always first on the left rail.
  */
@@ -212,8 +212,8 @@ export function surfaceState(surface: SurfaceView, mounts: PanelMounts | null): 
 }
 
 /**
- * What the app says about the captain's own panels being off (Step 5), in
- * the Firstmate's context and in a refusal alike. The switch is host-owned:
+ * What the app says about the person's own panels being off (Step 5), in
+ * the GM's context and in a refusal alike. The switch is host-owned:
  * there is no tool action for it, so the honest answer is to say where it
  * is rather than to reach for one.
  */
@@ -226,7 +226,7 @@ export function panelsOffLine(panels: PersonalPanels): string | null {
   return `the user's panels are off right now (${because}). Nothing built for them and nothing they added is mounted, and a new one will not show until they are back on. They can remove a panel from the list below Your panels in Settings → Look and sound → Keep a list open without turning panels back on. Only the switch in Settings turns them on - you have no tool for it.`;
 }
 
-/** A panel whose `server.ts` the app refused for an older panel API, on its surfaces row (INF-2470). */
+/** A panel whose `server.ts` the app refused for an older panel API, on its surfaces row. */
 function pausedWords(paused: NonNullable<PersonalExtensionView["paused"]>): string {
   return `; background work paused: its server.ts is written for panel API ${paused.api} and this app serves ${paused.serves.join(" or ")}${paused.asked ? "; the user pressed Update panel" : ""}`;
 }
@@ -236,18 +236,18 @@ function pausedWords(paused: NonNullable<PersonalExtensionView["paused"]>): stri
  * (docs/personal-panels.md, "Reads that keep failing").
  */
 function failingWords(failing: readonly PanelFailingRead[]): string {
-  // i18n-exempt: served to the first mate, never shown to a person
+  // i18n-exempt: served to the GM, never shown to a person
   return `; reads failing: ${failing
     .map(
       (row) =>
-        // i18n-exempt: served to the first mate, never shown to a person
+        // i18n-exempt: served to the GM, never shown to a person
         `${panelReadWords(row.read)} since ${row.since}, ${row.tries} tries${row.asked ? ", the user asked you to look" : ""}`,
     )
     .join("; ")}`;
 }
 
 /**
- * A personal panel's failing reads as the first mate's served surfaces carry
+ * A personal panel's failing reads as the GM's served surfaces carry
  * them (docs/personal-panels.md, "Reads that keep failing"). The newest answer
  * rides under a key that names it outside words, already cut to
  * PANEL_FAILING_ANSWER_MAX by PanelReadFailures when it was kept.
@@ -279,9 +279,9 @@ export function servedFailingReads(
 export function surfaceOwner(
   surface: SurfaceView,
   personal: PersonalSnapshot,
-): { owner: "app" | "captain" | "added" | "runbook"; by?: string } {
+): { owner: "app" | "person" | "added" | "runbook"; by?: string } {
   if (surface.kind === "app") return { owner: "app" };
-  if (surface.kind === "personal") return { owner: "captain" };
+  if (surface.kind === "personal") return { owner: "person" };
   const fromRunbook = personal.extensions.some(
     (extension) => extension.id === surface.id && extension.runbook,
   );
@@ -307,11 +307,11 @@ export function refusedRunbookPanels(personal: PersonalSnapshot): {
 }
 
 /**
- * The bounded "your surfaces" section of the Firstmate's context block:
+ * The bounded "your surfaces" section of the GM's context block:
  * the theme, every app panel, the personal panels up to a cap, in the
  * layout's order with each one's place in its slot, each with
  * the window's word on it (`surfaceState`), and whether the
- * captain's own panels are on at all. Each row carries the id `personalize` takes.
+ * person's own panels are on at all. Each row carries the id `personalize` takes.
  */
 export function renderSurfacesSection(
   preferences: ShellPreferences,
@@ -336,7 +336,7 @@ export function renderSurfacesSection(
       const state = surfaceState(surface, mounts);
       const { owner, by } = surfaceOwner(surface, personal);
       const mark =
-        owner === "captain"
+        owner === "person"
           ? " (yours)"
           : owner === "runbook"
             ? // i18n-exempt: served to the agent in its surfaces section, not shown to a person
@@ -394,7 +394,7 @@ async function run(delegate: PersonalizeDelegate, params: Params): Promise<strin
 }
 
 async function runRemove(delegate: PersonalizeDelegate, params: Params): Promise<string> {
-  if (!delegate.isCaptainTurn()) {
+  if (!delegate.isPersonTurn()) {
     return "Only the user's own turn removes a surface. Surface it to the user instead.";
   }
   const found = resolveSurface(delegate, params.surface);
@@ -459,7 +459,7 @@ function resolveSurface(
   const preferences = delegate.preferences.get();
   const surfaces = listSurfaces(preferences.layout, delegate.personal(), delegate.gates());
   const ids = surfaces.map((surface) => surface.id).join(", ");
-  // Off (Step 5), the captain's own panels are not in the list at all, so
+  // Off (Step 5), the person's own panels are not in the list at all, so
   // an id that names one must be refused with the reason rather than as a
   // typo.
   const off = preferences.panels.enabled

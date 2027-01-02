@@ -14,7 +14,7 @@ import { MAC_ONLY_TAG } from "./tags";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-10968's approved plan, part 3, for the outside request #901 (approving
+ * An approved plan, part 3, for the outside request #901 (approving
  * a series of secret uses asked for the Windows password seven times in a
  * row): an approving Mac's window offers Allow for this task beside Only
  * this time, and one press there, under one confirmation there, lets one
@@ -112,7 +112,7 @@ test("an approving Mac's window allows a task's series of seven runs with one pr
         .toEqual([own.device]);
     });
 
-    /** One run of the script from `task`, as a crewmate's tool asks it; answers its receipt's state. */
+    /** One run of the script from `task`, as a helper's tool asks it; answers its receipt's state. */
     const run = (task: { id: string; title: string }, n: number) =>
       pro.app.evaluate(
         (_electron, { ref, task, n, cwd }) =>

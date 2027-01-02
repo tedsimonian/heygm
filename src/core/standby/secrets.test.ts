@@ -27,11 +27,11 @@ import {
 import { StandbySecrets } from "./secrets";
 import { STANDBY_WORDS } from "./words";
 
-// Intent: piece 10 of INF-4207's approved plan (decision 10, "Secret values on
+// Intent: piece 10 of an approved plan (decision 10, "Secret values on
 // a standby: yes, sealed, opened with that standby's own lock after the
-// captain confirms on it"): each computer that keeps a copy receives the
+// person confirms on it"): each computer that keeps a copy receives the
 // values sealed, opens them only with its own lock once the person confirmed
-// there, a changed secret reaches it like any other change, and a first mate
+// there, a changed secret reaches it like any other change, and a GM
 // that starts there from the copy runs an approved use with no restore by
 // hand. Native custody and the person's confirmation are stand-ins; the real
 // owner, archive, sealing and record files run.
@@ -40,14 +40,14 @@ const CHANGED = ["ya29", "invented-standby-token-changed"].join(".");
 
 type Computer = {
   id: string;
-  /** Its own Secrets' custody, as the first mate there would use. */
+  /** Its own Secrets' custody, as the GM there would use. */
   secretsCustody: DisposableCustody;
-  /** Its own lock's custody, the work mode's and the first mate's alike. */
+  /** Its own lock's custody, the work mode's and the GM's alike. */
   lockCustody: DisposableCustody;
   confirms: number;
   confirmation: boolean;
   keeper: StandbyLockKeeper;
-  /** Each `inf:standby:lock` the home asked of it. */
+  /** Each `gm:standby:lock` the home asked of it. */
   asked: { request: string; ask: boolean; hybrid?: boolean; upgrade?: string }[];
 };
 
@@ -77,7 +77,7 @@ function computer(id: string): Computer {
   return one;
 }
 
-/** A first mate's Secrets on one computer, as Settings drives them, with a calendar broker that records what it sends. */
+/** A GM's Secrets on one computer, as Settings drives them, with a calendar broker that records what it sends. */
 function home(custody: DisposableCustody) {
   const dir = scratchDir("standby-secrets-home-");
   const sent: string[] = [];
@@ -304,7 +304,7 @@ describe("Secrets on a computer that keeps a copy", () => {
     return { mini, laptop, newHome, record, sealed, taken };
   }
 
-  it("a first mate that starts from a copy with Secrets of its own keeps both and asks on one card which to use", async () => {
+  it("a GM that starts from a copy with Secrets of its own keeps both and asks on one card which to use", async () => {
     const { newHome, record, sealed, taken } = await startedWithOwn();
     expect(newHome.cards.at(-1)?.actions.map((action) => action.label)).toEqual([
       STANDBY_WORDS.whichCopy,
@@ -514,7 +514,7 @@ describe("Secrets on a computer that keeps a copy", () => {
     await first.adopt();
     first.dispose();
 
-    // The first mate moves back to the mini, whose own Secrets stayed there, and it
+    // The GM moves back to the mini, whose own Secrets stayed there, and it
     // seals newer values to the laptop, which the laptop's copy takes as it stands.
     await miniHome.put(CHANGED);
     await sealing.seal();
@@ -573,7 +573,7 @@ async function halvesOf(one: Computer) {
   return { held, half: half && half !== "unavailable" ? half : undefined };
 }
 
-// Intent: INF-8542's approved plan, "Plan the hybrid seal for existing and new
+// Intent: An approved plan, "Plan the hybrid seal for existing and new
 // users": a new Keep Secrets asks the same one confirmation and seals hybrid
 // from the first seal; an existing copy switches with no prompt, its
 // confirmed lock never rewritten; a copy that does not list the change, or no

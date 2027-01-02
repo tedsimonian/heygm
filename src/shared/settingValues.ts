@@ -4,16 +4,16 @@ import type { OwnList } from "./ownList";
 import {
   type Appearance,
   ambientStyleIn,
-  crewLabelsOf,
   DEFAULT_AMBIENT_VOLUME,
   DEFAULT_APPEARANCE,
   type ShellPreferences,
+  studioLabelsOf,
   type UiSize,
 } from "./preferences";
 
 /**
  * The narrow value of a setting line, read from its `current` answer: the
- * first mate's `readValue` (src/shared/actions.ts) and a panel's
+ * GM's `readValue` (src/shared/actions.ts) and a panel's
  * `settings.current` value (src/shared/panelSettings.ts) share each one, so
  * the two never read a setting differently.
  */
@@ -25,7 +25,7 @@ const DEFAULT_SIZE = DEFAULT_APPEARANCE.size as UiSize;
 /** Dark or Light, the base a color theme sits on: what a panel reads, as a frame is told. */
 export const themeValue = (c: unknown) => ({ theme: look(c).theme });
 /**
- * The window's theme as the first mate names it: a color theme's id, else Dark or Light, with
+ * The window's theme as the GM names it: a color theme's id, else Dark or Light, with
  * the name a person gave their own theme, which Activity shows as they said it.
  */
 export const themeChoiceValue = (c: unknown) => {
@@ -47,13 +47,13 @@ export const ownColorThemesValue = (c: unknown) => ({
 export const fontsValue = (c: unknown) => ({ fonts: look(c).fonts ?? {} });
 export const washValue = (c: unknown) => ({ strength: look(c).washStrength ?? DEFAULT_WASH });
 export const sizeValue = (c: unknown) => ({ size: look(c).size ?? DEFAULT_SIZE });
-/** Whether crew labels show at all, whatever they show: the older switch's value, kept for panels. */
-export const crewModelNamesValue = (c: unknown) => ({
-  visible: crewLabelsOf(look(c)) !== "off",
+/** Whether studio labels show at all, whatever they show: the older switch's value, kept for panels. */
+export const studioModelNamesValue = (c: unknown) => ({
+  visible: studioLabelsOf(look(c)) !== "off",
 });
-export const crewLabelsValue = (c: unknown) => ({ label: crewLabelsOf(look(c)) });
-export const crewGroupingValue = (c: unknown) => ({
-  grouping: look(c).crewGrouping ?? ("computer" as const),
+export const studioLabelsValue = (c: unknown) => ({ label: studioLabelsOf(look(c)) });
+export const studioGroupingValue = (c: unknown) => ({
+  grouping: look(c).studioGrouping ?? ("computer" as const),
 });
 export const cardViewValue = (c: unknown) => ({ view: look(c).cardView ?? "stack" });
 export const sideBySideValue = (c: unknown) => ({ on: look(c).sideBySideViews ?? true });
@@ -65,8 +65,8 @@ export const ambientMusicValue = (c: unknown) => ({
 /**
  * A person's own ambient styles by id and name, from the one list every
  * window shows: each style is read whole only on demand (the
- * `ambient.own-style` read), so however many are saved they cost the first
- * mate's context only their names.
+ * `ambient.own-style` read), so however many are saved they cost the
+ * GM's context only their names.
  */
 export const ambientOwnStylesValue = (c: unknown) => ({
   saved: (c as OwnList).styles.map(({ id, name }) => ({ id, name })),

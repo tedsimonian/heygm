@@ -8,7 +8,7 @@ function escapeRegExp(text: string): string {
 }
 
 /**
- * INF-9094 part p2-schema-translator: one translator words every schema
+ * An earlier task part p2-schema-translator: one translator words every schema
  * refusal an agent meets, naming parameter paths, what came, and what passes,
  * reporting every fault, folding repeated sibling faults, and never printing JSON.
  */
@@ -45,7 +45,7 @@ describe("zodRefusal", () => {
   });
 
   it("says exactly for an exact length", () => {
-    // INF-16073: `.length(64)` reported a short value as "at least 64 characters pass".
+    // `.length(64)` reported a short value as "at least 64 characters pass".
     const schema = z.object({ sha256: z.string().length(64) });
     const input = { sha256: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678" };
     const parsed = schema.safeParse(input);
@@ -56,7 +56,7 @@ describe("zodRefusal", () => {
   });
 
   it("reads a story's Before sent as text as needing a list of exactly 1 item", () => {
-    // INF-16073: zod 4 measured the text against `before`'s `.length(1)` and the
+    // Zod 4 measured the text against `before`'s `.length(1)` and the
     // refusal added "at most 1 character passes".
     const story = {
       title: "fix(cards): keep the footer clear of the send button",
@@ -95,7 +95,7 @@ describe("zodRefusal", () => {
   });
 
   it("names a size bound zod measured on a value of the wrong type in the expected type's unit, for every case up to bound 3 and length 5", () => {
-    // INF-16073, bounded check: zod 4 runs a list's length checks on text sent
+    // Bounded check: zod 4 runs a list's length checks on text sent
     // in its place, and a text's on a list. Every expected type, check, bound
     // 1 to 3 and sent length 0 to 5, alone and as two sibling list items; each
     // expected sentence is typed from the case.

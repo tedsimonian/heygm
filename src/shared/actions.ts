@@ -12,8 +12,6 @@ import { budgetLines } from "./budgetActions";
 import { shortCommit } from "./buildIdentity";
 import { cardMoveLines } from "./cardMoveActions";
 import { type AppCostLimitView, costLimitSchema, formatUsd } from "./costLimit";
-import { crewActionsLines } from "./crewActionsActions";
-import { crewSpeedSchema, SPEED_NAMES } from "./crewSpeed";
 import { type DecisionsView, decisionAnswererSchema, decisionModelDone } from "./decisions";
 import { deviceAbilitySchema } from "./deviceAbilities";
 import { abilityFormOffer, addressFormOffer, addressOffer, deviceInviteLine } from "./deviceInvite";
@@ -76,7 +74,7 @@ import {
   runsHereOnly,
   runsOnSaid,
 } from "./repos";
-import { type RunbookView, runbooksForFirstmate } from "./runbooks";
+import { type RunbookView, runbooksForGm } from "./runbooks";
 import { savedResetLines } from "./savedResetActions";
 import { settingsActs } from "./settingsActs";
 import { costLimitValue, enabledValue, fontsValue, panelsSwitchValue } from "./settingValues";
@@ -84,6 +82,8 @@ import type { SharingView } from "./sharing";
 import { showLines } from "./showActions";
 import { type DeviceSignIns, signInPlace } from "./signIns";
 import { spentStartLines } from "./spentStartAnswer";
+import { studioActionsLines } from "./studioActionsActions";
+import { SPEED_NAMES, studioSpeedSchema } from "./studioSpeed";
 import { summaryPointLines } from "./summaryPointActions";
 import { tagLines } from "./tagActions";
 import type { ProjectView } from "./tasks";
@@ -96,24 +96,24 @@ export type { ActionLine, ActionTier, HandoverOffer };
 
 /** An integration as the catalog reads it back: its settings, without its actions' words. */
 /**
- * What the captain's own sign-in click started, read from the channel it
+ * What the person's own sign-in click started, read from the channel it
  * called (SCR-523: a click carries no catalog value, so the line once read
  * "undefined sign-in started"). A forge's own sign-in names its server kind
- * (`github` for GitHub Enterprise) and the address the captain typed.
+ * (`github` for GitHub Enterprise) and the address the person typed.
  */
 export function integrationSignInValue(
   channel: CoreInvokeChannel,
   args: readonly unknown[],
 ): { kind?: IntegrationKind; host?: string } {
-  if (channel === "inf:integrations:sign-in" || channel === "inf:integrations:other-account")
+  if (channel === "gm:integrations:sign-in" || channel === "gm:integrations:other-account")
     return { kind: args[0] as IntegrationKind };
-  if (channel === "inf:forges:sign-in") {
+  if (channel === "gm:forges:sign-in") {
     const host = String(args[0]);
     if (host === INTEGRATIONS_SIGN_IN_HOST) return { kind: "github" };
     const kind = signInHost(kindByName(host))?.serverIntegration;
     return kind ? { kind, host } : { host };
   }
-  if (channel === "inf:forges:sign-in-cli") {
+  if (channel === "gm:forges:sign-in-cli") {
     // GitHub CLI's sign-in serves GitHub hosts alone: github.com, or GitHub Enterprise.
     const host = hostOfAddress(String(args[0])) ?? undefined;
     if (host === INTEGRATIONS_SIGN_IN_HOST) return { kind: "github" };
@@ -139,8 +139,8 @@ function presence(field: "startAtLogin" | "showInDock", label: string): ActionLi
     area: "general",
     tier: "asked",
     fields: [field],
-    change: "inf:presence:set",
-    current: "inf:presence:get",
+    change: "gm:presence:set",
+    current: "gm:presence:get",
     value: z.strictObject({ enabled: z.boolean() }),
     line: `${label} when asked.`,
     toRequest: (v, c) => [{ ...(c as object), [field]: v.enabled }],
@@ -163,8 +163,8 @@ function owned(
     line,
     alwaysTrail: true,
     toRequest: (v) => v.args as unknown[],
-    // What it reads stays the captain's: an owned line hands the first mate
-    // nothing of it unless it names a field (INF-5350).
+    // What it reads stays the person's: an owned line hands the GM
+    // nothing of it unless it names a field.
     readValue: () => ({}),
     done: () => done,
   };
@@ -194,8 +194,8 @@ function guidance(
 }
 /**
  * A direction change as app_change takes it: its evidence is the reason
- * kept, and `from` cites where the captain's own words for it were heard
- * (`task` names the task for `crewmate-tab` or `standing`). The host checks
+ * kept, and `from` cites where the person's own words for it were heard
+ * (`task` names the task for `helper-tab` or `standing`). The host checks
  * the citation and records the heard mark; the request carries neither.
  */
 const [addDirection, reviseDirection, retireDirection] = knowledgeDirectionChangeSchema.options;
@@ -208,7 +208,7 @@ const directionValueSchema = z.discriminatedUnion("op", [
   reviseDirection.omit({ reason: true, heard: true }).extend(directionCitation),
   retireDirection.omit({ reason: true, heard: true }).extend(directionCitation),
 ]);
-/** Where a direction change cites the captain's words, as its value names them. */
+/** Where a direction change cites the person's words, as its value names them. */
 export type DirectionCitation = { from?: string; task?: string };
 const DIRECTION_DONE = { add: "saved", revise: "revised", retire: "retired" } as const;
 /**
@@ -229,10 +229,10 @@ const actionLines = {
     area: "projects",
     tier: "hands",
     proposes: true,
-    change: "inf:repos:setup",
-    current: "inf:repos:list",
+    change: "gm:repos:setup",
+    current: "gm:repos:list",
     value: projectSetupProposalSchema,
-    line: "Propose a project at any time - on the user's message, a helper's report, or your own judgment: app_change checks it, changes nothing, and puts up the user's setup card, where only their Start or Add project click adds it. clone needs origin (remote URL), init needs name (new local project), adopt needs path (an existing folder, read from the home folder unless absolute; a plain one gets git). For a folder on a computer that runs work, also pass computer (its name or id), with path as that computer reads it: the home copies the folder into the projects folder with every branch, tag and uncommitted change, never its ignored files, and the folder there stays as it is. clone and init go in the projects folder; adopt on the home links in place, and the card also offers a fresh clone when the folder has a remote. Pass key (2-4 letters or digits, INF for INF-1) only when the user chose the task key; otherwise the app derives one from the name, and it refuses a key another project has. To add a repository to an existing project instead, pass project (that project's task key) and no key; its tasks then take that key, and Scratch and the personal workspace take none. Suggest delivery, autonomy, rigor and runsOn (work computer name/id, or null) only when you know them; the card otherwise shows today's defaults. Pass work whenever the user's ask names work: a few words for what you start once they add it, which the setup card leads with. To propose 2 to 24 projects on one card, pass kind batch with projects (each a single proposal plus an optional one-line note shown beside its row) and one shared work: every row arrives ticked and opens to its five settings, and Add projects sets up each ticked row independently. You hear once how they answered. A project already on the list gets no card and is named instead; project-move puts it in another project. Settings adds its own projects at once.",
+    line: "Propose a project at any time - on the user's message, a helper's report, or your own judgment: app_change checks it, changes nothing, and puts up the user's setup card, where only their Start or Add project click adds it. clone needs origin (remote URL), init needs name (new local project), adopt needs path (an existing folder, read from the home folder unless absolute; a plain one gets git). For a folder on a computer that runs work, also pass computer (its name or id), with path as that computer reads it: the home copies the folder into the projects folder with every branch, tag and uncommitted change, never its ignored files, and the folder there stays as it is. clone and init go in the projects folder; adopt on the home links in place, and the card also offers a fresh clone when the folder has a remote. Pass key (2-4 letters or digits, HGM for HGM-1) only when the user chose the task key; otherwise the app derives one from the name, and it refuses a key another project has. To add a repository to an existing project instead, pass project (that project's task key) and no key; its tasks then take that key, and Scratch and the personal workspace take none. Suggest delivery, autonomy, rigor and runsOn (work computer name/id, or null) only when you know them; the card otherwise shows today's defaults. Pass work whenever the user's ask names work: a few words for what you start once they add it, which the setup card leads with. To propose 2 to 24 projects on one card, pass kind batch with projects (each a single proposal plus an optional one-line note shown beside its row) and one shared work: every row arrives ticked and opens to its five settings, and Add projects sets up each ticked row independently. You hear once how they answered. A project already on the list gets no card and is named instead; project-move puts it in another project. Settings adds its own projects at once.",
     toRequest: (v, _c, expandHome) => {
       if (v.kind === "batch") {
         throw new Error("Batch project-setup runs only through the user's setup card.");
@@ -254,8 +254,8 @@ const actionLines = {
   "project-remove": {
     area: "projects",
     tier: "own-words",
-    change: "inf:repos:remove",
-    current: "inf:repos:list",
+    change: "gm:repos:remove",
+    current: "gm:repos:list",
     value: z.strictObject({ repoId: z.string().min(1) }),
     line: "Remove a project from the list when the user asks you to in their own words. Its folder, files and history are never touched, and finished tasks stay readable. Refused while tasks are still planned or working on it; the refusal names them. To combine projects, move repositories with project-move, never remove and add them back.",
     toRequest: (v) => [v.repoId],
@@ -265,8 +265,8 @@ const actionLines = {
   "project-settings": {
     area: "projects",
     tier: "asked",
-    change: "inf:repos:configure",
-    current: "inf:repos:list",
+    change: "gm:repos:configure",
+    current: "gm:repos:list",
     value: z.strictObject({
       repoId: z.string().min(1),
       changes: repoPolicyPatchSchema,
@@ -277,17 +277,17 @@ const actionLines = {
     done: (v) => (v.description as string | undefined) ?? repoPolicyOutcome(v.repo as RepoView),
   },
   // A repository's own settings file (docs/project-files.md, "Settings"):
-  // a change to it the captain did not merge applies only on their Apply.
+  // a change to it the person did not merge applies only on their Apply.
   "project-file-apply": {
     area: "projects",
     tier: "yours",
-    change: "inf:repos:apply-file-settings",
-    current: "inf:repos:list",
+    change: "gm:repos:apply-file-settings",
+    current: "gm:repos:list",
     value: z.strictObject({
       repoId: z.string().min(1),
       commit: commitSchema,
     }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "A change to a repository's .heygm/settings.json that the user did not merge applies only after their Apply in Settings.",
     toRequest: (v) => [v.repoId, v.commit],
     readValue: (c) => ({
@@ -295,18 +295,18 @@ const actionLines = {
         fileSettings ? [{ id, name, fileSettings }] : [],
       ),
     }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     done: (v) =>
       `Applied the change to ${(v.repo as RepoView).name}'s .heygm/settings.json. ${repoPolicyOutcome(v.repo as RepoView)}`,
   },
-  // Repositories join another project with their tasks, keys kept (INF-5005,
+  // Repositories join another project with their tasks, keys kept (an earlier task,
   // docs/fleet.md "Moving a repository to another project"): asked, through
-  // the app's move card unless the captain's exact words named the move.
+  // the app's move card unless the person's exact words named the move.
   "project-move": {
     area: "projects",
     tier: "asked",
-    change: "inf:repos:move",
-    current: "inf:projects:list",
+    change: "gm:repos:move",
+    current: "gm:projects:list",
     value: z.strictObject({
       repoIds: z.array(z.string().min(1)).min(1),
       project: repoMoveTargetSchema,
@@ -329,14 +329,14 @@ const actionLines = {
       return `Moved ${names} into ${(v.project as { name: string }).name}`;
     },
   },
-  // A project of several repositories has a name of its own (INF-4220,
+  // A project of several repositories has a name of its own (an earlier task,
   // docs/fleet.md "Adding a repository to a project"); a project of one is
   // named with its repository through project-settings.
   "project-name": {
     area: "projects",
     tier: "asked",
-    change: "inf:projects:rename",
-    current: "inf:projects:list",
+    change: "gm:projects:rename",
+    current: "gm:projects:list",
     value: z.strictObject({
       projectId: z.string().min(1),
       name: z.string().trim().min(1),
@@ -356,14 +356,14 @@ const actionLines = {
     done: (v) => `Renamed project ${v.was as string} to ${v.name as string}`,
   },
   ...tagLines,
-  // Where a project's next task starts (docs/helper.md, "Runs on"): asked,
+  // Where a project's next task starts (docs/work-mode.md, "Runs on"): asked,
   // like the project's other settings. A task already started finishes
   // where it started.
   "project-runs-on": {
     area: "projects",
     tier: "asked",
-    change: "inf:devices:runs-on",
-    current: "inf:repos:list",
+    change: "gm:devices:runs-on",
+    current: "gm:repos:list",
     value: z.strictObject({
       repoId: z.string().min(1),
       deviceId: z.string().min(1).max(64).nullable(),
@@ -380,18 +380,18 @@ const actionLines = {
     }),
     done: (v) => englishOf(runsOnDoneSaid(v)),
   },
-  // Pairing (docs/devices.md). Both stay the captain's own, on this Mac's
-  // window: the Firstmate only offers a card whose button acts in Settings
+  // Pairing (docs/devices.md). Both stay the person's own, on this Mac's
+  // window: the GM only offers a card whose button acts in Settings
   // -> Devices, app_change never reads a link back, so one cannot reach a
   // conversation, and words typed on a paired view - which reach the
-  // Firstmate as the captain's - can neither add a device nor remove one.
+  // GM as the person's - can neither add a device nor remove one.
   "device-invite": {
     fields: ["kind", "command", "abilities"],
     area: "general",
     tier: "hands",
     handover: "devices",
-    change: "inf:devices:invite",
-    current: "inf:devices:list",
+    change: "gm:devices:invite",
+    current: "gm:devices:list",
     value: z.strictObject({
       name: deviceNameSchema.optional(),
       how: z.enum(["link", "command", "another-user", "address", "phone"]).optional(),
@@ -399,7 +399,7 @@ const actionLines = {
       can: deviceAbilitySchema.optional(),
     }),
     line: deviceInviteLine(false),
-    // A Windows PC adds no computer by its address, so its first mate recommends the link.
+    // A Windows PC adds no computer by its address, so its GM recommends the link.
     lineOn: (platform) => deviceInviteLine(platform === "win32"),
     alwaysTrail: true,
     toRequest: (v) =>
@@ -463,15 +463,15 @@ const actionLines = {
       };
     },
   },
-  // The captain's private sites list for task browsers (docs/task-browser.md,
-  // "Private sites"): the first mate only offers the app's Allow card, and
-  // only the captain's click on it, or their own entry in Settings, adds one.
+  // The person's private sites list for task browsers (docs/task-browser.md,
+  // "Private sites"): the GM only offers the app's Allow card, and
+  // only the person's click on it, or their own entry in Settings, adds one.
   "private-site-allow": {
     area: "integrations",
     tier: "hands",
     handover: "settings",
-    change: "inf:browser:private-sites:add",
-    current: "inf:browser:private-sites",
+    change: "gm:browser:private-sites:add",
+    current: "gm:browser:private-sites",
     value: z.strictObject({ site: z.string().min(1).max(2_048) }),
     line: "Offer to let task browsers on every computer reach a private site - one on an office, home or VPN network - when a helper's report or the user names one: app_change puts up the app's own card, and only the user's Allow click adds it to Settings → Games and tools → Private sites. Pass site: the name the helper gave (wiki.corp.example), or a suffix of two or more parts (.corp.example.com) for every name under it, never an address. A listed site opens over https or http from any page; it never reaches loopback, link-local or cloud metadata addresses, so a program that listens only inside this computer stays out of reach.",
     toRequest: (v) => [v.site],
@@ -505,8 +505,8 @@ const actionLines = {
     area: "general",
     tier: "hands",
     handover: "devices",
-    change: "inf:devices:remove",
-    current: "inf:devices:list",
+    change: "gm:devices:remove",
+    current: "gm:devices:list",
     value: z.strictObject({ deviceId: z.string().min(1) }),
     line: `Remove a device when the user asks: app_change offers the user one card whose button removes it in Settings → Devices. Only the user's click removes it; it is cut off at once and needs a new link or command to join again. A computer that runs work has its tasks stopped and its unmerged work brought here first, then removes what was set up there, and its projects run on ${HERE.this}. Name it by its id from app_state.`,
     toRequest: (v) => [v.deviceId],
@@ -547,14 +547,14 @@ const actionLines = {
     },
   },
   // A computer that runs work signs in to its own subscriptions
-  // (docs/helper.md, "Its own sign-ins"). The Firstmate only offers the
-  // captain's card; the sign-in starts on his click in Settings ->
+  // (docs/work-mode.md, "Its own sign-ins"). The GM only offers the
+  // person's card; the sign-in starts on his click in Settings ->
   // Intelligence, and what he types there never reaches a conversation.
-  // Updating Firstmate on a computer that runs work (docs/devices.md,
-  // "Updating"): over the captain's own SSH for a Mac added by its address,
+  // Updating GM on a computer that runs work (docs/devices.md,
+  // "Updating"): over the person's own SSH for a Mac added by its address,
   // otherwise over the connection; one too old to update from here gets the
   // command to run there instead. The app updates an older one by itself as
-  // it connects ("Updating by itself"); this offer is the captain's own
+  // it connects ("Updating by itself"); this offer is the person's own
   // click for what that could not do. Like adding one, it
   // runs through no catalog channel, so its minutes never hold another
   // Settings change in line, and the feed says each step itself.
@@ -563,7 +563,7 @@ const actionLines = {
     tier: "hands",
     handover: "devices",
     change: null,
-    current: "inf:devices:list",
+    current: "gm:devices:list",
     value: z.strictObject({ deviceId: z.string().min(1) }),
     line: `Update HeyGM on a computer that runs work when the user asks: app_change offers them one card whose button brings it to ${HERE.this}'s version - over Remote Login for a ${COMPUTER.one} added by its address, where an Ubuntu install may ask the password of its account there; over the network for any other, except a joined Linux ${COMPUTER.one} that keeps no copy of its own or is too old to say whether it does: one that keeps a copy is still updated over the network, one running HeyGM's Ubuntu package on Ubuntu 24.04 or 26.04 has that package updated over Remote Login, which may ask the password of its account there, and any other is updated there - or, for one too old to update from here, makes the command to run there once. Its running work stops for a moment and goes on after. When this computer runs HeyGM from its code, otherVersion names a source commit instead: that card has a Mac get this computer's committed code, build it and start from it, asks once for each computer and then matches it by itself, keeps that computer's running work paused through the whole download, install and build, which takes minutes, and refuses a computer that is not a Mac. A computer in reach on another version says so as otherVersion in app_state; the app updates an older one by itself as it connects, except a joined Linux ${COMPUTER.one} that keeps no copy of its own or is too old to say, and raises the same card itself when it does not, so offering it then finds that card standing. Name it by its id from app_state.`,
     toRequest: () => [],
@@ -573,8 +573,8 @@ const actionLines = {
           id,
           kind,
           name,
-          // Whether it was added by its address; the address itself reaches the first mate only
-          // in its per-turn computer_versions facts, for a brief that acts there over SSH (INF-7554).
+          // Whether it was added by its address; the address itself reaches the GM only
+          // in its per-turn computer_versions facts, for a brief that acts there over SSH.
           ...(remoteLogin ? { byAddress: true } : {}),
           ...(deviceRunsWork(kind) ? { inReach: Boolean(inReach || otherVersion) } : {}),
           ...(otherVersion ? { otherVersion } : {}),
@@ -597,7 +597,7 @@ const actionLines = {
       const cardId = `app-device-update-${cardSlug(device.id)}`;
       const title = `Update HeyGM on ${label}`;
       const stops = "Its running work stops for a moment and goes on after.";
-      // This computer's code, which the captain's yes lets that computer build and run from
+      // This computer's code, which the person's yes lets that computer build and run from
       // now on: said as the card the app raises for it says it (docs/devices.md, "Matching the home's build").
       const source = device.otherVersion?.source;
       if (source)
@@ -683,7 +683,7 @@ const actionLines = {
     handover: "subscriptions",
     multiMachine: true,
     change: null,
-    current: "inf:devices:sign-ins",
+    current: "gm:devices:sign-ins",
     value: z.strictObject({
       deviceId: z.string().min(1).max(64),
       provider: z.string().min(1).max(256),
@@ -764,16 +764,16 @@ const actionLines = {
     "general",
     "hands",
     `A link carries every address ${HERE.this} has. There is nothing to choose in Settings → Devices.`,
-    ["inf:devices:address:set"],
+    ["gm:devices:address:set"],
     "devices",
     `changed where devices find ${HERE.this}`,
   ),
   "device-added-address": guidance(
     "general",
     "hands",
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     `Settings → Devices lists each address a window gave ${HERE.this}, under ${HERE.this}'s own row, each with Remove.`,
-    ["inf:devices:added-address:remove"],
+    ["gm:devices:added-address:remove"],
     "devices",
     // i18n-exempt: activity trail line matching sibling device-* actions
     `removed an address a window gave ${HERE.this}`,
@@ -782,10 +782,10 @@ const actionLines = {
     area: "general",
     tier: "hands",
     handover: "devices",
-    change: "inf:devices:tailscale:set",
-    current: "inf:devices:tailscale:get",
+    change: "gm:devices:tailscale:set",
+    current: "gm:devices:tailscale:get",
     value: z.strictObject({ enabled: z.boolean() }),
-    // i18n-exempt: served to the first mate model (English)
+    // i18n-exempt: served to the GM model (English)
     line: `Turn ${HERE.this}'s built-in Tailscale device on or off when asked. Off by default. Only the user's click in Settings → Devices changes it; app_change puts up the consent card.`,
     toRequest: (v) => [{ enabled: v.enabled }],
     readValue: (c) => c as Record<string, unknown>,
@@ -818,8 +818,8 @@ const actionLines = {
     fields: ["fonts"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "gm:settings:appearance:set",
+    current: "gm:settings:appearance:get",
     value: z.strictObject({ slot: z.enum(FONT_SLOTS), font: fontFamilySchema.nullable() }),
     line: "Set the font of one place when asked: app (the window's words), reading (what the helper writes on cards) or code. font is a family installed on the user's computer by its exact name, system-ui (ui-monospace for code) for the computer's own font, or null for HeyGM's own. Reading follows the app font while it is null. Settings → Look and sound lists the installed fonts.",
     toRequest: (v, c) => {
@@ -852,8 +852,8 @@ const actionLines = {
   ...panelLines,
   "voice-model": {
     area: "general",
-    change: "inf:voice:ensure-model",
-    current: "inf:voice:status",
+    change: "gm:voice:ensure-model",
+    current: "gm:voice:status",
     line: "Download the speech model on the named computer when asked. A window acknowledges the request; read app_state to check readiness. Audio stays on the speaking computer.",
     tier: "asked",
     alwaysTrail: false,
@@ -873,7 +873,7 @@ const actionLines = {
       "intelligence",
       "hands",
       "Add or sign in again to an account in Settings → AI and spending.",
-      ["inf:accounts:add", "inf:accounts:sign-in"],
+      ["gm:accounts:add", "gm:accounts:sign-in"],
       "subscriptions",
       "account sign-in requested",
     ),
@@ -883,7 +883,7 @@ const actionLines = {
     "intelligence",
     "hands",
     "Enter a custom connection in Settings → AI and spending.",
-    ["inf:accounts:custom:save"],
+    ["gm:accounts:custom:save"],
     "subscriptions",
     "custom connection saved",
   ),
@@ -891,7 +891,7 @@ const actionLines = {
     "intelligence",
     "hands",
     "Enter or remove a decision key in Settings → AI and spending.",
-    ["inf:decisions:key:set", "inf:decisions:key:remove"],
+    ["gm:decisions:key:set", "gm:decisions:key:remove"],
     "subscriptions",
     "decision key changed",
   ),
@@ -903,14 +903,14 @@ const actionLines = {
   "task-actions": guidance(
     "general",
     "asked",
-    "Use update_task, interrupt_crewmate or steer_crewmate for task start, stop, continue and drop, and move_task to move started work to another computer.",
-    ["inf:task:abort", "inf:task:delete", "inf:task:run", "inf:task:move"],
+    "Use update_task, interrupt_helper or steer_helper for task start, stop, continue and drop, and move_task to move started work to another computer.",
+    ["gm:task:abort", "gm:task:delete", "gm:task:run", "gm:task:move"],
   ),
   settle: guidance(
     "general",
     "asked",
     "Use settle_task for merge or discard; an ask-first merge still needs the user's click.",
-    ["inf:task:close-done", "inf:task:leave-out"],
+    ["gm:task:close-done", "gm:task:leave-out"],
   ),
   "card-close": guidance(
     "general",
@@ -927,8 +927,8 @@ const actionLines = {
   "show-whats-new": {
     area: "general",
     tier: "asked",
-    change: "inf:release-notes:show",
-    current: "inf:release-notes:list",
+    change: "gm:release-notes:show",
+    current: "gm:release-notes:list",
     value: z.strictObject({ version: z.string().trim().min(1).max(64).optional() }),
     line: "Bring a release note forward on the user's stage when asked what is new or to read the notes again: the newest that listed changes, or the one for a version in current. An open note comes to the front, a closed one comes back read-only. It makes no new card.",
     alwaysTrail: true,
@@ -942,10 +942,10 @@ const actionLines = {
     area: "general",
     tier: "judgment",
     alwaysTrail: true,
-    change: "inf:knowledge:direction:set",
-    current: "inf:knowledge:directions",
+    change: "gm:knowledge:direction:set",
+    current: "gm:knowledge:directions",
     value: directionValueSchema,
-    line: "Add, revise or retire one of the user's standing directions on your own judgment of what they want, whatever began the turn: their words, their choice on any card, a click. evidence is the reason its history keeps. add takes text and scope: everywhere (Everywhere: you and every helper read it, in every project or none, for how work is done), user (GM only: no helper reads it, for how you run the work, such as routing, merges and starts) or a project id (you and that project's helpers). A heard direction is a yes wherever a helper reads it. revise takes id and text, and scope to move it, keeping its id and history; widening to everywhere needs from, the user's own words or click; retire takes id; expectedRevision is optional. from cites where the user's own words for this change were heard: turn for words they typed this turn, a card's id for their reply or click there, or crewmate-tab or standing with task naming the task; the host checks them and marks the revision heard there, and refuses a citation it cannot find, saving nothing. Leave from out to save on your judgment alone: the revision is not heard, even when an earlier one was, guides work as an instruction, and is no yes. until {task: a key} on add or revise keeps a rule the user wants now only until that open task is done: a change task when its change ships, a side-effect task or one assigned to you by closing done after its own waits (a tag holding a build, an outside event). The app retires it then and tells you if the task closes any other way; a revise without until keeps the current one, and until null clears it. While their decision uses are on, the app itself follows directions for which computer a task on automatic starts on (never at which hours, which are device-hours; waiting while someone uses a computer only when a chat model answers), which model reviews a change, whether it merges, and whether a computer stays awake while it works; you apply the rest with your tools, and when neither can do what one asks, tell the user that nothing follows it.",
+    line: "Add, revise or retire one of the user's standing directions on your own judgment of what they want, whatever began the turn: their words, their choice on any card, a click. evidence is the reason its history keeps. add takes text and scope: everywhere (Everywhere: you and every helper read it, in every project or none, for how work is done), user (GM only: no helper reads it, for how you run the work, such as routing, merges and starts) or a project id (you and that project's helpers). A heard direction is a yes wherever a helper reads it. revise takes id and text, and scope to move it, keeping its id and history; widening to everywhere needs from, the user's own words or click; retire takes id; expectedRevision is optional. from cites where the user's own words for this change were heard: turn for words they typed this turn, a card's id for their reply or click there, or helper-tab or standing with task naming the task; the host checks them and marks the revision heard there, and refuses a citation it cannot find, saving nothing. Leave from out to save on your judgment alone: the revision is not heard, even when an earlier one was, guides work as an instruction, and is no yes. until {task: a key} on add or revise keeps a rule the user wants now only until that open task is done: a change task when its change ships, a side-effect task or one assigned to you by closing done after its own waits (a tag holding a build, an outside event). The app retires it then and tells you if the task closes any other way; a revise without until keeps the current one, and until null clears it. While their decision uses are on, the app itself follows directions for which computer a task on automatic starts on (never at which hours, which are device-hours; waiting while someone uses a computer only when a chat model answers), which model reviews a change, whether it merges, and whether a computer stays awake while it works; you apply the rest with your tools, and when neither can do what one asks, tell the user that nothing follows it.",
     toRequest: (v, _current, _expandHome, evidence) => {
       const { from: _from, task: _task, ...change } = v as Record<string, unknown>;
       return [{ ...change, reason: evidence }];
@@ -976,12 +976,12 @@ const actionLines = {
         return { id, revision: direction.revision, heard: direction.heard, ...until };
       const note =
         op === "add"
-          ? // i18n-exempt: tool answer served to the first mate, never shown to a person
+          ? // i18n-exempt: tool answer served to the GM, never shown to a person
             `Saved ${id} (revision ${direction.revision}) without a citation: it is not heard from the user, so it guides work as an instruction, is no yes, and passes no hold. To mark it heard, revise it citing from.`
           : wasHeard
-            ? // i18n-exempt: tool answer served to the first mate, never shown to a person
+            ? // i18n-exempt: tool answer served to the GM, never shown to a person
               `Revised ${id} to revision ${direction.revision} without a citation: it dropped heard from the earlier revision, so this revision is not heard from the user, is no yes, and passes no hold. To mark it heard, revise it citing from.`
-            : // i18n-exempt: tool answer served to the first mate, never shown to a person
+            : // i18n-exempt: tool answer served to the GM, never shown to a person
               `Revised ${id} to revision ${direction.revision} without a citation: it is not heard from the user, so it is no yes and passes no hold. To mark it heard, revise it citing from.`;
       return { id, revision: direction.revision, heard: false, ...until, note };
     },
@@ -1004,13 +1004,13 @@ const actionLines = {
   },
   "start-at-login": {
     ...presence("startAtLogin", "start at login"),
-    channels: ["inf:home-login:set"],
+    channels: ["gm:home-login:set"],
   },
   "show-in-dock": presence("showInDock", "show in dock"),
   "release-page": {
     ...owned(
-      "inf:update:open-release",
-      "inf:update:status",
+      "gm:update:open-release",
+      "gm:update:status",
       "Open the release page when asked.",
       "release page opened",
     ),
@@ -1023,15 +1023,15 @@ const actionLines = {
     "integrations",
     "hands",
     "The user enters or removes an integration's key in Settings → Games and tools, never in a message, a card or a task; integrations shows only whether each is kept.",
-    ["inf:integrations:secret", "inf:integrations:client", "inf:integrations:discord"],
+    ["gm:integrations:secret", "gm:integrations:client", "gm:integrations:discord"],
     "settings",
     "integration key changed",
   ),
   "integration-check": {
     area: "integrations",
     tier: "asked",
-    change: "inf:integrations:check",
-    current: "inf:integrations:list",
+    change: "gm:integrations:check",
+    current: "gm:integrations:list",
     value: z.strictObject({ id: integrationIdSchema }),
     line: "Check an integration's connection now when asked; its row and integrations read the same answer.",
     toRequest: (v) => [v.id],
@@ -1050,8 +1050,8 @@ const actionLines = {
   "forge-sign-out": {
     area: "projects",
     tier: "own-words",
-    change: "inf:forges:sign-out",
-    current: "inf:forges:list",
+    change: "gm:forges:sign-out",
+    current: "gm:forges:list",
     value: z.strictObject({
       host: z.string().trim().toLowerCase().min(1).max(253),
       deviceId: z.string().min(1).max(64).optional(),
@@ -1066,7 +1066,7 @@ const actionLines = {
         );
       return [v.host];
     },
-    // The hosts it is signed in to, never a sign-in's code or who it is there (INF-5350).
+    // The hosts it is signed in to, never a sign-in's code or who it is there.
     readValue: (c) => ({
       signedIn: ((c as Pick<ForgesView, "signIns"> | null)?.signIns ?? []).map(
         ({ host, state }) => ({ host, state }),
@@ -1078,8 +1078,8 @@ const actionLines = {
   diagnostics: {
     fields: ["diagnostics"],
     ...owned(
-      "inf:settings:sharing:set",
-      "inf:settings:sharing:get",
+      "gm:settings:sharing:set",
+      "gm:settings:sharing:get",
       "Diagnostics stays yours: Settings → Privacy and data, beside the preview.",
       "diagnostics changed",
     ),
@@ -1092,8 +1092,8 @@ const actionLines = {
   contribution: {
     fields: ["contribution"],
     ...owned(
-      "inf:settings:sharing:set",
-      "inf:settings:sharing:get",
+      "gm:settings:sharing:set",
+      "gm:settings:sharing:get",
       "Contribution stays yours; unavailable until its terms are published.",
       "contribution changed",
     ),
@@ -1105,8 +1105,8 @@ const actionLines = {
   },
   "sharing-ask": {
     ...owned(
-      "inf:settings:sharing:ask",
-      "inf:settings:sharing:get",
+      "gm:settings:sharing:ask",
+      "gm:settings:sharing:get",
       "Answering the sharing ask stays yours in Settings → Privacy and data.",
       "sharing ask answered",
     ),
@@ -1114,15 +1114,15 @@ const actionLines = {
     readValue: (c) => ({ askPending: (c as SharingView).askPending }),
   },
   purge: owned(
-    "inf:retention:purge",
-    "inf:app:healthcheck",
+    "gm:retention:purge",
+    "gm:app:healthcheck",
     "Purge stays yours in Settings → Privacy and data; it erases this conversation.",
     "task data purged",
   ),
   "panels-switch": {
     ...owned(
-      "inf:settings:panels:set",
-      "inf:shell:preferences",
+      "gm:settings:panels:set",
+      "gm:shell:preferences",
       "The panels switch stays yours in Settings → Look and sound → Keep a list open.",
       "panels switch changed",
     ),
@@ -1135,8 +1135,8 @@ const actionLines = {
     sets: (value) => Object.keys(value),
     area: "general",
     tier: "own-words",
-    change: "inf:settings:dictation:set",
-    current: "inf:settings:dictation:get",
+    change: "gm:settings:dictation:set",
+    current: "gm:settings:dictation:get",
     value: z
       .strictObject({ enabled: z.boolean().optional(), key: dictationKeySchema.optional() })
       .refine((v) => v.enabled !== undefined || v.key !== undefined, {
@@ -1155,11 +1155,11 @@ const actionLines = {
     }),
     done: (v) => `dictation ${v.enabled ? "on" : "off"}, ${v.key}`,
   },
-  "firstmate-model": {
+  "gm-model": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:firstmate-model:set",
-    current: "inf:settings:firstmate-model:get",
+    change: "gm:settings:gm-model:set",
+    current: "gm:settings:gm-model:get",
     value: z.strictObject({
       model: z.strictObject({ provider: z.string().min(1), id: z.string().min(1) }).nullable(),
     }),
@@ -1169,48 +1169,48 @@ const actionLines = {
     done: (v) =>
       `GM model ${v.model ? `${(v.model as { provider: string; id: string }).provider}/${(v.model as { id: string }).id}` : "Auto"}`,
   },
-  "firstmate-account": {
+  "gm-account": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:firstmate-account:set",
-    current: "inf:settings:firstmate-account:get",
+    change: "gm:settings:gm-account:set",
+    current: "gm:settings:gm-account:get",
     value: z.strictObject({ accountId: z.string().min(1).nullable() }),
     line: "Choose which account of its model's provider the GM answers on, by id; null lets the app pick by allowance when it next binds. Applies after this answer, never mid-turn. Helper work's preferred account is account-prefer.",
     toRequest: (v) => [v.accountId],
     readValue: (c) => ({ accountId: c }),
     done: (v) => `GM account ${(v.label as string | null | undefined) ?? "Auto"}`,
   },
-  "crew-slots": {
+  "studio-slots": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:models:slots:set",
-    current: "inf:models:slots",
+    change: "gm:models:slots:set",
+    current: "gm:models:slots",
     value: z.strictObject({
       key: z.string().regex(/^[^/]+\/.+$/),
       slot: slotSchema,
       on: z.boolean(),
     }),
-    line: "Add or remove one provider/model offering from a crew slot.",
+    line: "Add or remove one provider/model offering from a studio slot.",
     toRequest: (v) => [v.key, v.slot, v.on],
     readValue: (c) => ({ slots: c }),
     done: (v) => `${v.key} ${v.on ? "added to" : "removed from"} ${v.slot}`,
   },
-  "crew-speed": {
+  "studio-speed": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:models:speed:set",
-    current: "inf:models:slots",
-    value: z.strictObject({ key: z.string().regex(/^[^/]+\/.+$/), speed: crewSpeedSchema }),
+    change: "gm:models:speed:set",
+    current: "gm:models:slots",
+    value: z.strictObject({ key: z.string().regex(/^[^/]+\/.+$/), speed: studioSpeedSchema }),
     line: `Set one model’s helper speed across supporting accounts, for a provider that offers one. ${speedOffersLine()} Standard is the default. The GM and Decisions stay Standard.`,
     toRequest: (v) => [v.key, v.speed],
     readValue: (c) => ({ slots: c }),
-    done: (v) => `${v.key}: ${SPEED_NAMES[crewSpeedSchema.parse(v.speed)]}`,
+    done: (v) => `${v.key}: ${SPEED_NAMES[studioSpeedSchema.parse(v.speed)]}`,
   },
-  "crew-reasoning": {
+  "studio-reasoning": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:models:reasoning:set",
-    current: "inf:models:slots",
+    change: "gm:models:reasoning:set",
+    current: "gm:models:slots",
     value: z.strictObject({
       key: z.string().regex(/^[^/]+\/.+$/),
       slot: slotSchema,
@@ -1222,23 +1222,23 @@ const actionLines = {
     done: (v) =>
       `${v.key} at ${v.slot}: ${v.level === null ? "Use level default" : reasoningWordInEnglish({ level: reasoningChoiceSchema.parse(v.level) })}`,
   },
-  "crew-slots-reset": {
+  "studio-slots-reset": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:models:slots:reset",
-    current: "inf:models:slots",
+    change: "gm:models:slots:reset",
+    current: "gm:models:slots",
     value: z.strictObject({ provider: z.string().min(1).optional() }),
-    line: "Reset crew slots to starters for one provider, or all providers when omitted.",
+    line: "Reset studio slots to starters for one provider, or all providers when omitted.",
     toRequest: (v) => (v.provider ? [v.provider] : []),
     readValue: (c) => ({ slots: c }),
-    done: (v) => `crew slots reset for ${v.provider ?? "all providers"}`,
+    done: (v) => `studio slots reset for ${v.provider ?? "all providers"}`,
   },
   "model-pins": {
     fields: ["pins", "dormantPins"],
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:routing:set",
-    current: "inf:settings:routing:get",
+    change: "gm:settings:routing:set",
+    current: "gm:settings:routing:get",
     value: z
       .strictObject({
         pins: z
@@ -1267,8 +1267,8 @@ const actionLines = {
     fields: ["answerer"],
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:decisions:set",
-    current: "inf:settings:decisions",
+    change: "gm:settings:decisions:set",
+    current: "gm:settings:decisions",
     value: z.strictObject({ answerer: decisionAnswererSchema }),
     line: "Choose the decision model. Existing outbound consent is preserved; keys and consent stay in Settings.",
     toRequest: (v, c) => [{ ...(c as DecisionsView).settings, answerer: v.answerer }],
@@ -1278,8 +1278,8 @@ const actionLines = {
   "refresh-usage": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:quota:refresh",
-    current: "inf:quota:snapshot",
+    change: "gm:quota:refresh",
+    current: "gm:quota:snapshot",
     value: z.strictObject({}),
     line: "Refresh subscription usage when asked; unknown remains unknown.",
     toRequest: () => [],
@@ -1289,8 +1289,8 @@ const actionLines = {
   "account-rename": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:accounts:rename",
-    current: "inf:accounts:list",
+    change: "gm:accounts:rename",
+    current: "gm:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       label: z.string().trim().min(1).max(64),
@@ -1306,8 +1306,8 @@ const actionLines = {
   "account-pause": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:accounts:set-enabled",
-    current: "inf:accounts:list",
+    change: "gm:accounts:set-enabled",
+    current: "gm:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       paused: z.boolean(),
@@ -1323,14 +1323,14 @@ const actionLines = {
   "account-prefer": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:accounts:pin",
-    current: "inf:accounts:list",
+    change: "gm:accounts:pin",
+    current: "gm:accounts:list",
     value: z.strictObject({
       provider: z.string().min(1),
       accountId: z.string().min(1).nullable(),
       deviceId: z.string().min(1).max(64).optional(),
     }),
-    line: "Prefer an account of a provider for helper work; null clears the preference. The GM's own account is firstmate-account. For a computer that runs work, also pass its deviceId: its preference covers only helper work there, from device-sign-in's state.",
+    line: "Prefer an account of a provider for helper work; null clears the preference. The GM's own account is gm-account. For a computer that runs work, also pass its deviceId: its preference covers only helper work there, from device-sign-in's state.",
     toRequest: (v) => withOptional([v.provider, v.accountId], v.deviceId),
     readValue: (c) => ({
       accounts: (c as AccountView[]).map((a) => ({
@@ -1344,29 +1344,29 @@ const actionLines = {
   "account-use-on": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:accounts:use-on",
-    current: "inf:accounts:list",
+    change: "gm:accounts:use-on",
+    current: "gm:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       projects: useOnSchema.nullable(),
       deviceId: z.string().min(1).max(64).optional(),
     }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Set the projects an account may serve, by project id; null is All projects, the default. Work tied to no project, the GM's own seat when it moves by itself included, uses only an account on All projects. For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id.",
     // An absent deviceId is this Mac's account, as the request's optional third element reads it.
     toRequest: (v) => [v.accountId, v.projects, v.deviceId],
     readValue: (c) => ({
       accounts: (c as AccountView[]).map((a) => ({ id: a.id, useOn: a.useOn ?? null })),
     }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     done: (v) =>
       `account ${v.accountId} used on ${v.projects === null ? "all projects" : (v.projects as string[]).join(", ")}`,
   },
   "account-keep-going": {
     area: "intelligence",
     tier: "own-words",
-    change: "inf:accounts:keep-going",
-    current: "inf:accounts:list",
+    change: "gm:accounts:keep-going",
+    current: "gm:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       on: z.boolean(),
@@ -1390,8 +1390,8 @@ const actionLines = {
   "account-disconnect": {
     area: "intelligence",
     tier: "own-words",
-    change: "inf:accounts:remove",
-    current: "inf:accounts:list",
+    change: "gm:accounts:remove",
+    current: "gm:accounts:list",
     value: z.strictObject({
       accountId: z.string().min(1),
       deviceId: z.string().min(1).max(64).optional(),
@@ -1404,10 +1404,10 @@ const actionLines = {
   "custom-connection-file": {
     area: "intelligence",
     tier: "own-words",
-    change: "inf:accounts:custom:file:set",
-    current: "inf:accounts:custom:file",
+    change: "gm:accounts:custom:file:set",
+    current: "gm:accounts:custom:file",
     value: z.strictObject({ path: z.string().trim().min(1).max(4096).nullable() }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "The connection file this computer reads custom connections from, in Pi's models.json format; null reads none. Only on the user's own words. The app never writes it, and each connection in it still waits for the user's approval in Settings → AI and spending.",
     toRequest: (v, _current, expandHome) => [v.path === null ? null : expandHome(v.path as string)],
     readValue: (current) => ({ path: (current as { path: string | null }).path }),
@@ -1421,8 +1421,8 @@ const actionLines = {
   "projects-folder": {
     area: "projects",
     tier: "own-words",
-    change: "inf:repos:folder:set",
-    current: "inf:repos:folder",
+    change: "gm:repos:folder:set",
+    current: "gm:repos:folder",
     value: z.strictObject({ path: z.string().trim().min(1).nullable() }),
     line: "Where new projects go; null restores the default. Only on the user's own words. Existing projects stay put; a missing folder is refused.",
     toRequest: (v, _current, expandHome) => [v.path === null ? null : expandHome(v.path as string)],
@@ -1433,8 +1433,8 @@ const actionLines = {
   "cost-limit": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:cost-limit:set",
-    current: "inf:settings:cost-limit:get",
+    change: "gm:settings:cost-limit:set",
+    current: "gm:settings:cost-limit:get",
     value: z.strictObject({ limit: costLimitSchema }),
     line: "Set the app's per-task cost limit when asked: {usd} in estimated US dollars, or {none:true} for no limit. It counts each task and everything under it, parts included. Project and task choices take precedence. The default lives in Settings → AI and spending.",
     toRequest: (v) => [v.limit],
@@ -1447,8 +1447,8 @@ const actionLines = {
   notifications: {
     area: "general",
     tier: "asked",
-    change: "inf:settings:notifications:set",
-    current: "inf:settings:notifications:get",
+    change: "gm:settings:notifications:set",
+    current: "gm:settings:notifications:get",
     value: z.strictObject({ enabled: z.boolean() }),
     line: "Turn notifications on or off when asked.",
     toRequest: (v) => [v.enabled],
@@ -1458,32 +1458,32 @@ const actionLines = {
   runbook: {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:runbooks:set",
-    current: "inf:settings:runbooks:get",
+    change: "gm:settings:runbooks:set",
+    current: "gm:settings:runbooks:get",
     value: z.strictObject({ id: z.string(), enabled: z.boolean() }),
     line: "Turn a named runbook on or off when asked. Read the available names and ids first.",
     toRequest: (v) => [v.id, v.enabled],
-    readValue: (current) => ({ runbooks: runbooksForFirstmate(current as RunbookView[]) }),
+    readValue: (current) => ({ runbooks: runbooksForGm(current as RunbookView[]) }),
     done: (v) =>
       `${v.name} ${v.enabled ? "on" : "off"}${v.replacement ? `; ${v.replacement} off` : ""}`,
   },
   "runbook-copy": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:runbooks:copy",
-    current: "inf:settings:runbooks:get",
+    change: "gm:settings:runbooks:copy",
+    current: "gm:settings:runbooks:get",
     value: z.strictObject({ id: z.string(), copyId: z.string(), name: z.string().min(1) }),
     line: "Copy a built-in runbook into the personal workspace when asked. Choose an unused copyId and a name. The copy starts off and its path is returned in the runbooks list. Edit its files there; turning it on with runbook turns the named built-in off. To restore ours, turn the copy off and ours on.",
     toRequest: (v) => [v.id, v.copyId, v.name],
-    readValue: (current) => ({ runbooks: runbooksForFirstmate(current as RunbookView[]) }),
+    readValue: (current) => ({ runbooks: runbooksForGm(current as RunbookView[]) }),
     done: (v) =>
       `copied ${v.source} as ${v.name} in your personal workspace; off until you turn it on`,
   },
   "personal-resources": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:personal-resources:set",
-    current: "inf:settings:personal-resources:get",
+    change: "gm:settings:personal-resources:set",
+    current: "gm:settings:personal-resources:get",
     value: z.strictObject({ enabled: z.boolean() }),
     line: `Use each ${COMPUTER.one}'s own global instructions and skills for helpers when asked. Helper rules govern delivery; personal instructions guide style and judgment. MCP and hooks stay off.`,
     toRequest: (v) => [v.enabled],
@@ -1496,8 +1496,8 @@ const actionLines = {
     fields: ["collapsedPanels"],
     area: "panels",
     tier: "asked",
-    change: "inf:settings:layout:set",
-    current: "inf:settings:layout:get",
+    change: "gm:settings:layout:set",
+    current: "gm:settings:layout:get",
     value: z.strictObject({ surface: z.string().min(1).max(64), collapsed: z.boolean() }),
     line: "Collapse or expand a panel by its surface id when asked.",
     toRequest: (v, current) => [
@@ -1514,13 +1514,13 @@ const actionLines = {
   },
   ...automationLines,
   // Kept running's Remove (docs/leftover-programs.md, "Kept running"): a job
-  // the captain asked to keep past its task's close, removed on the
-  // computer it runs on by the command its crewmate recorded.
+  // the person asked to keep past its task's close, removed on the
+  // computer it runs on by the command its helper recorded.
   "kept-job-remove": {
     area: "automation",
     tier: "asked",
-    change: "inf:automation:kept-remove",
-    current: "inf:automation:kept",
+    change: "gm:automation:kept-remove",
+    current: "gm:automation:kept",
     value: z.strictObject({ id: z.string().trim().min(1).max(256) }),
     line: "Remove one job kept running past its task's close, by id, when asked: its recorded remove runs on the computer it runs on. A remove that does not finish keeps it listed.",
     toRequest: (v, current) => {
@@ -1544,7 +1544,7 @@ const actionLines = {
   ...showLines,
   ...cardMoveLines,
   ...summaryPointLines,
-  ...crewActionsLines,
+  ...studioActionsLines,
   ...liveVoiceStyleLines,
   ...keptFilesLines,
   ...settingsActs,
@@ -1557,10 +1557,10 @@ export const ACTIONS: Record<ActionName, ActionLine> = actionLines;
 export const ACTION_NAMES = Object.keys(ACTIONS) as ActionName[];
 export type ActionActor =
   | {
-      kind: "captain";
+      kind: "person";
       projectBefore?: unknown;
       /**
-       * The panel the captain pressed in, by its title, when a panel asked
+       * The panel the person pressed in, by its title, when a panel asked
        * the change on that press (docs/ui-plugins.md, "Changing settings").
        */
       panel?: string;
@@ -1573,13 +1573,13 @@ export type ActionActor =
       /** The contract changes that paired view's hello listed, as its connection heard them. */
       viewChanges?: readonly string[];
       /**
-       * Throws when the facts the captain's card said no longer hold. The
+       * Throws when the facts the person's card said no longer hold. The
        * dispatcher calls it in the same step as the handler, after any wait in
        * line (`SettingPressCards`); no request from outside the home carries it.
        */
       stillStands?: () => void;
       /**
-       * A window's own setting a panel changed on the captain's press in
+       * A window's own setting a panel changed on the person's press in
        * another computer's window (docs/ui-plugins.md, "Changing settings"):
        * that computer's window, the line, and its value as read there. Set
        * only by `personal/panelChange.ts`.
@@ -1594,48 +1594,48 @@ export type ActionActor =
       };
     }
   | {
-      kind: "firstmate";
-      wake: "captain" | "captain-choice" | "scheduled" | "other";
+      kind: "gm";
+      wake: "person" | "person-choice" | "scheduled" | "other";
       action?: ActionName;
       evidence?: string;
       projectWords?: boolean;
       /**
-       * The panel a `panel` action names, as the first mate wrote it, so a
-       * move that reads two ways is told the way it was asked (INF-2344).
+       * The panel a `panel` action names, as the GM wrote it, so a
+       * move that reads two ways is told the way it was asked.
        */
       target?: string;
       /**
-       * The computer whose own window the first mate asks, for a window's own
-       * request (docs/view.md, "What the first mate asks of a window"): a Mac
+       * The computer whose own window the GM asks, for a window's own
+       * request (docs/view.md, "What the GM asks of a window"): a Mac
        * that controls this one, or this computer's own window for a key reminder.
        */
-      /** A window's own setting: that computer's window, and its value as the first mate read it. */
+      /** A window's own setting: that computer's window, and its value as the GM read it. */
       window?: { deviceId: string; name: string; read?: unknown; sets?: string[] };
       /**
-       * Where the captain's words a `direction` change cites were heard, as
-       * the host checked them (`heardDirection`); absent on the first mate's
+       * Where the person's words a `direction` change cites were heard, as
+       * the host checked them (`heardDirection`); absent on the GM's
        * own judgment.
        */
       heard?: KnowledgeDirectionHeard;
     };
-/** Settings and Firstmate share this project-change path. */
+/** Settings and GM share this project-change path. */
 export function isProjectChange(action: ActionName): boolean {
   return action === "project-settings" || action === "project-runs-on" || action === "project-move";
 }
 export function actionRefusal(line: ActionLine, actor: ActionActor): string | null {
-  if (actor.kind === "captain") return null;
+  if (actor.kind === "person") return null;
   if (actor.action && isProjectChange(actor.action) && actor.projectWords !== true)
     return "Propose the project change through app_change, or declare the exact user words with on_words true.";
-  if (actor.action && isProjectChange(actor.action) && actor.wake === "captain-choice")
+  if (actor.action && isProjectChange(actor.action) && actor.wake === "person-choice")
     return "Only the app’s exact-change card applies a project change from a click.";
-  // A judgment line is the first mate's to run at any wake; its evidence is
+  // A judgment line is the GM's to run at any wake; its evidence is
   // the reason the record keeps.
   if (line.tier === "judgment")
     return actor.evidence?.trim() ? null : "Give the reason for this change.";
   if (line.tier === "hands" || line.tier === "yours")
     return "This action stays with the user in Settings.";
-  // Whatever began the turn: his choice relayed in a crewmate's report, or a
-  // message he sent while the turn ran, reaches the first mate there too.
+  // Whatever began the turn: his choice relayed in a helper's report, or a
+  // message he sent while the turn ran, reaches the GM there too.
   if (!actor.evidence?.trim())
     return "Give the user's words, choice or schedule that asked for this change.";
   return null;
@@ -1643,15 +1643,15 @@ export function actionRefusal(line: ActionLine, actor: ActionActor): string | nu
 
 /**
  * Static capability flags; a wake's permission is separately exposed as
- * allowedNow. A line that proposes is the Firstmate's to propose.
+ * allowedNow. A line that proposes is the GM's to propose.
  */
 export function actionActors(line: ActionLine): {
-  captainAllowed: true;
-  firstmateAllowed: boolean;
+  personAllowed: true;
+  gmAllowed: boolean;
 } {
   return {
-    captainAllowed: true,
-    firstmateAllowed:
+    personAllowed: true,
+    gmAllowed:
       line.tier === "asked" ||
       line.tier === "own-words" ||
       line.tier === "judgment" ||

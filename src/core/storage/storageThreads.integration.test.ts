@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { runAlone } from "../../../tests/helpers/runAlone";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 
-// INF-15295: the phone check's parts that ran a crewmate passed their tests
+// The phone check's parts that ran a helper passed their tests
 // and then never ended, until their deadline ended them, because the
 // database thread and the transcript copy thread each kept their plain Node
 // process alive. A process that used either thread ends on its own once its

@@ -3,7 +3,6 @@ import { type ForgeCheckState, isRedCheckState } from "@shared/checkSnapshot";
 import { type Said, type SaidPart, said, saidLine, saidPart } from "@shared/i18n/said";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
-import type { CrewCore } from "./crewCore";
 import {
   coveringApproval,
   keptMergeRestsNow,
@@ -12,16 +11,17 @@ import {
 } from "./mergeAuthorization";
 import { approvalOwner, type MergeIssuer } from "./mergeIssuerWords";
 import { levelOf, noteRest } from "./repairConversations";
+import type { StudioCore } from "./studioCore";
 import type { TypedWake, WakeEnvelope, WakeFacts } from "./wakes";
 
 /**
- * An approved change's builder rests (INF-10951; docs/forge.md, "A requested
+ * An approved change's builder rests (docs/forge.md, "A requested
  * merge"): while every standing approval on the task waits at its current
  * version on something that moves without it (`keptMergeRestsNow`), its
  * conversation ends at the idle boundary, and while no conversation is open
  * the host's notices that ask nothing of it go to the task's timeline instead
  * of opening one. Every other row - work, a kind not listed here, and the
- * words of the captain or the first mate - opens a conversation: which one,
+ * words of the person or the GM - opens a conversation: which one,
  * and at what level, is `repairLane.ts`'s choice.
  */
 
@@ -142,14 +142,14 @@ export function restingNotedLine(row: Pick<WakeEnvelope, "facts">): { text: stri
 }
 
 /**
- * The first mate's one wake when a resting change's checks run past the
- * check watch's bound (the captain's choice on INF-10957's review): the kept
+ * The GM's one wake when a resting change's checks run past the
+ * check watch's bound (the person's choice on a review): the kept
  * merge reads them again on its own timer and merges once they pass, so the
- * builder is not woken, and the first mate hears once per version in case
+ * builder is not woken, and the GM hears once per version in case
  * they look stuck. Null for any other kept row.
  *
  * The batch check is the app's own mark of the change's place in the batch
- * line, never one of its checks running (INF-12070): when it is the only one
+ * line, never one of its checks running: when it is the only one
  * still pending, the change's own checks are done and it waits for a batch,
  * and a batch that forms without it is what to look for.
  */
@@ -163,7 +163,7 @@ export function longChecksWake(
   const running = pending.filter((check) => !isBatchCheckName(check.name)).map((c) => c.name);
   const owner = approvalOwner(issuer, true);
   const forBatch = pending.length > running.length;
-  // i18n-exempt: served to the first mate's model, never shown to a person
+  // i18n-exempt: served to the GM's model, never shown to a person
   const outcome =
     forBatch && running.length === 0
       ? `${owner} kept merge approval waits at ${facts.head}, whose own checks have finished: only its place in the batch line (${BATCH_CHECK}, the app's own mark, not a check that runs) is still open, so the change waits for a batch to take it, and its helper's conversation has ended while it waits. Batches form on their own, so nothing is needed unless a batch forms without it; if one does, steer the helper to read its batch check, or tell the user.`
@@ -173,7 +173,7 @@ export function longChecksWake(
       kind: "settled",
       issuer,
       task: { id: record.id, title: record.title },
-      // i18n-exempt: the kept merge's settle name, as its other wakes give it to the first mate
+      // i18n-exempt: the kept merge's settle name, as its other wakes give it to the GM
       chose: "merge-pr (kept)",
       outcome,
     },
@@ -182,22 +182,22 @@ export function longChecksWake(
 }
 
 /**
- * Ends the builder's conversation (`CrewSessions.releaseConversation`) at an
+ * Ends the builder's conversation (`StudioSessions.releaseConversation`) at an
  * idle boundary where every standing approval waits at the task's current
  * version on something that moves without it (`keptMergeRestsNow`), and says
  * so once on the task's timeline. The task stays open and idle with its
  * branch, working copy, saved conversation, approval, story and reviews; a
  * work wake or anyone's words open a conversation again
- * (`CrewFacts.keepRestingQuiet`): a host row that asks for work opens a
+ * (`StudioFacts.keepRestingQuiet`): a host row that asks for work opens a
  * fresh repair, a row answering the rested conversation's own work or a
- * priority notice reopens it, and the captain's words the builder's own
- * (INF-10951 part 2, `repairLane.ts`), so the lane keeps the level and version
+ * priority notice reopens it, and the person's words the builder's own
+ * (`repairLane.ts`), so the lane keeps the level and version
  * of the conversation that rested. A repair conversation rests here the same
  * way once its version waits again. Nothing ends while a turn runs, a
  * background job of the task's own still runs (in this computer's runner, or as
  * the background work the conversation reports, as a computer that runs work
  * reports its jobs), a row is due or in flight, a settle or hand-over holds the
- * task, the lane is held, the captain stopped it or it waits in the backlog:
+ * task, the lane is held, the person stopped it or it waits in the backlog:
  * each of those has its own way on. A running job may still move the version
  * the approval waits at, as a send-back's repair committed in the background
  * does, and its end is the next turn of the conversation the record names
@@ -205,7 +205,7 @@ export function longChecksWake(
  * rather than end a conversation that end would open again. Answers whether the
  * conversation ended.
  */
-export async function restBuilder(core: CrewCore, taskId: string): Promise<boolean> {
+export async function restBuilder(core: StudioCore, taskId: string): Promise<boolean> {
   const runtime = core.tasks.get(taskId);
   if (!runtime?.session || runtime.turn.busy || runtime.turn.closing) return false;
   if (runtime.turn.stage === "stopped") return false;

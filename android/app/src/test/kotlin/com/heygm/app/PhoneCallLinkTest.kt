@@ -37,7 +37,7 @@ import java.time.Duration
 import java.util.concurrent.TimeUnit
 
 /**
- * A call and a Bluetooth headset on Android 10 and 11, from the ask (INF-17484): the call "plays in a connected Bluetooth
+ * A call and a Bluetooth headset on Android 10 and 11, from the ask: the call "plays in a connected Bluetooth
  * headset and hears its microphone, or the app says truthfully where the call plays".
  */
 @RunWith(RobolectricTestRunner::class)

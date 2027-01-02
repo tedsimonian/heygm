@@ -1,5 +1,5 @@
 /**
- * A plan part's merged need says why (INF-8804's plan, which the captain
+ * A plan part's merged need says why (a plan, which the person
  * approved): planners marked needs merged when the part needed only the
  * other part's code, which its approved version already holds, so parts
  * waited for merges nothing outside their working copy needed. A new card's
@@ -8,13 +8,13 @@
  * plan's chain"; docs/saved-data-compatibility.md).
  */
 import { describe, expect, it } from "vitest";
-import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
 import {
   GOOGLE_REQUEST,
   GUARD,
   plannerWithPlanCard,
   SIGN_IN,
 } from "../../../tests/helpers/planCards";
+import { fakeStudioTimersEachTest, tick } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 
 const SIGN_IN_ON_GUARD_MERGE = {
@@ -26,7 +26,7 @@ const SIGN_IN_ON_GUARD_MERGE = {
 };
 
 describe("a plan part's merged need", () => {
-  fakeCrewTimersEachTest();
+  fakeStudioTimersEachTest();
 
   it("refuses a new plan card whose merged need gives no why, naming what approved gives, and keeps nothing", async () => {
     const h = await plannerWithPlanCard();

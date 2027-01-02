@@ -4,15 +4,15 @@ import { contextRepos, sinceLastUser } from "../providerRequest";
 
 /**
  * Hermetic replay of a project's work while its folder moves (#1808), not a
- * claim that a live model obeys. One prompt has the first mate start a
- * crewmate in a working copy of its own, start one in the project's folder
+ * claim that a live model obeys. One prompt has the GM start a
+ * helper in a working copy of its own, start one in the project's folder
  * itself, and file a task that waits. The first leaves a commit, a staged
  * edit, an unstaged one and a new file, then its turn is kept open until the
  * journey lets it go (`releaseThreadAnswer`), so the folder moves in the
  * middle of it; it then keeps git's own answer in the git folder it finds,
  * and the app commits the edits it left once its turn ends (plainWork.ts).
  * The second keeps where it works in the git folder there. `GO_ON` with a
- * task's key has the first mate send that crewmate on for one more turn.
+ * task's key has the GM send that helper on for one more turn.
  */
 export const START_WORK = "set three tasks going in ";
 export const COPY_TASK = "Read the meter in its own copy";
@@ -22,7 +22,7 @@ export const GO_ON = "have them go on with ";
 const ONE_MORE = "Do the next part of it.";
 const FOLDER_ANSWER = "That is where I work.";
 
-/** Where each crewmate keeps what its shell found, in the git folder of the place it works in. */
+/** Where each helper keeps what its shell found, in the git folder of the place it works in. */
 export const MID_TURN_FILE = "mid-turn.txt";
 export const WHERE_FILE = "where.txt";
 export const NEXT_COMMIT = "feat: read the meter twice";
@@ -41,14 +41,14 @@ const bash = (command: string): ScriptedCall => ({ name: "bash", args: { command
 
 export const movedFolder: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
+  ({ body, isGm, wantsStream }) => {
     if (!wantsStream) return undefined;
     const { user, results } = sinceLastUser(body);
-    if (isFirstmate) {
+    if (isGm) {
       const key = user.split(GO_ON)[1]?.match(/^\S+/)?.[0];
       if (key)
         return results.length === 0
-          ? { calls: [{ name: "steer_crewmate", args: { task_id: key, message: ONE_MORE } }] }
+          ? { calls: [{ name: "steer_helper", args: { task_id: key, message: ONE_MORE } }] }
           : { text: "Sent on." };
       if (!user.includes(START_WORK)) return undefined;
       const project = contextRepos(body).find(([name]) => user.includes(`${START_WORK}${name}`));
@@ -63,9 +63,9 @@ export const movedFolder: Scenario =
         skipped_plan_because: "A folder move's fixture",
       } as const;
       const calls: ScriptedCall[] = [
-        { name: "spawn_crewmate", args: { ...work(COPY_TASK), shape: skipped } },
+        { name: "spawn_helper", args: { ...work(COPY_TASK), shape: skipped } },
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: { ...work(FOLDER_TASK), shape: { ...skipped, in_folder: true } },
         },
         { name: "create_task", args: { ...work(WAITING_TASK), start_policy: "on-request" } },

@@ -18,7 +18,7 @@ import { type UpdateSaving, withUpdateWork } from "./updateWork";
  * where the project lives that it follows, main for a daily copy. When that
  * branch has newer commits and the copy can move forward to them - no
  * tracked file edited, no commit of its own - it offers Update and restart;
- * otherwise it says why. Update and restart saves the crew's work as an
+ * otherwise it says why. Update and restart saves the studio's work as an
  * installed update does, leaves the starter its request and ends the app;
  * the starter moves the copy, installs packages when they changed and
  * starts it again, or goes back to this commit when the new one fails.
@@ -36,7 +36,7 @@ export type SourceUpdateOptions = {
   session: StarterSession;
   /** Required by the status's shape; a copy run from source follows no release channel. */
   channel: () => UpdateChannel;
-  /** Saves the crew's work before the copy changes (`createUpdateSaving`). */
+  /** Saves the studio's work before the copy changes (`createUpdateSaving`). */
   saving: UpdateSaving;
   /** Ends the app for the starter; absent, nothing is offered to install. */
   end?: () => void;

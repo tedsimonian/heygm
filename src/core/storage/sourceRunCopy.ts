@@ -23,8 +23,8 @@ export const SOURCE_RUN_COPY_DIR = "before-source-run";
  * database and its log are copied as one state.
  */
 export const SOURCE_RUN_COPY_FILES = [
-  "firstmate.db",
-  "firstmate.db-wal",
+  "gm.db",
+  "gm.db-wal",
   "saved-data-format.json",
   join("knowledge", KNOWLEDGE_DB_FILE),
   join("knowledge", `${KNOWLEDGE_DB_FILE}-wal`),
@@ -65,7 +65,7 @@ export function formatChangeDue(dataDir: string): boolean {
     }
   };
   return (
-    missing(join(dataDir, "firstmate.db"), DATABASE_VERSION) ||
+    missing(join(dataDir, "gm.db"), DATABASE_VERSION) ||
     missing(join(dataDir, "knowledge", KNOWLEDGE_DB_FILE), KNOWLEDGE_SCHEMA_VERSION)
   );
 }

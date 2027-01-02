@@ -7,13 +7,13 @@ import type { Scenario, ScenarioAnswer } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * A /feedback report from the message box to the captain's click
+ * A /feedback report from the message box to the person's click
  * (docs/feedback.md). Hermetic replay of the host's part, not a claim that
- * a live model follows the Feedback runbook: the stand-in first mate starts
- * a crewmate for the feedback request it was served, and the stand-in
- * crewmate drafts the report with the feedback command and puts the kept
- * write on its card beside its own Not now. The crewmate of the task the app
- * starts itself while the first mate cannot answer (`FEEDBACK_TASK_GOAL`)
+ * a live model follows the Feedback runbook: the stand-in GM starts
+ * a helper for the feedback request it was served, and the stand-in
+ * helper drafts the report with the feedback command and puts the kept
+ * write on its card beside its own Not now. The helper of the task the app
+ * starts itself while the GM cannot answer (`FEEDBACK_TASK_GOAL`)
  * drafts the same way.
  */
 export const FEEDBACK_PROBLEM = "the merge card kept showing checks that had already finished";
@@ -21,7 +21,7 @@ export const FEEDBACK_TYPED = `${FEEDBACK_WORD} ${FEEDBACK_PROBLEM}`;
 export const FEEDBACK_TASK_TITLE = "Report the merge card's stale checks";
 export const FEEDBACK_CARD_TITLE = "Publish this problem report?";
 export const FEEDBACK_ISSUE_TITLE = "Merge card keeps showing checks that already finished";
-/** The words the crewmate writes; the host adds the diagnostics and the mark beneath them. */
+/** The words the helper writes; the host adds the diagnostics and the mark beneath them. */
 export const FEEDBACK_WORDS = [
   "## What happened",
   "",
@@ -38,15 +38,15 @@ const call = (scripted: ScriptedCall): ScenarioAnswer => ({ calls: [scripted] })
 
 export const feedbackReport: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
+  ({ body, isGm, wantsStream, latestUserTail }) => {
     if (!wantsStream) return undefined;
     const { user, results } = sinceLastUser(body);
-    if (isFirstmate) {
+    if (isGm) {
       if (!user.includes(FEEDBACK_REQUEST_NOTE) || !user.includes(FEEDBACK_PROBLEM))
         return undefined;
       if (results.length === 0)
         return call({
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: FEEDBACK_TASK_TITLE,
             goal: GOAL,

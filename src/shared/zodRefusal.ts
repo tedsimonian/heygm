@@ -3,7 +3,7 @@ import { z } from "zod";
 
 /**
  * One translator for every zod schema refusal an agent can meet
- * (INF-9094, "A refusal carries what passes"). Turns zod issues into plain
+ * ("A refusal carries what passes"). Turns zod issues into plain
  * sentences naming each parameter path (`parts[0].goal`), what came (length,
  * count, size or type), and what passes (the bound, the enum's values, the
  * required field, or a pattern in words with one example). Never prints JSON,
@@ -59,7 +59,7 @@ const KNOWN_PATTERNS: readonly { test: (source: string) => boolean; words: strin
   },
   {
     test: (s) => s === "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$",
-    words: 'letters, digits and hyphens, such as "INF-123"',
+    words: 'letters, digits and hyphens, such as "HGM-123"',
   },
   {
     test: (s) =>

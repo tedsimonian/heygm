@@ -19,9 +19,9 @@ import {
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
- * The captain's ask, for every voice: a quiet call's session closes and a
+ * The person's ask, for every voice: a quiet call's session closes and a
  * new one opens on speech, carrying the conversation "by what each provider
- * supports, checked in its docs" (INF-14717's plan, widened to all voices):
+ * supports, checked in its docs" (a plan, widened to all voices):
  * xAI's conversation id, Gemini's resumption handle, GPT-Live's earlier text,
  * and the conversation told again where the provider keeps nothing. Each
  * adapter runs against a stand-in, so this shows what the app sends, never
@@ -93,7 +93,7 @@ describe("Grok Voice at xAI", () => {
   });
 
   // A move before the provider takes a turn sends the turn again (quietSession.ts).
-  it("says when xAI took the captain's turn into the conversation", async () => {
+  it("says when xAI took the person's turn into the conversation", async () => {
     session = await openRealtimeVoice({
       socket: openSocket(url, {}),
       dialect: XAI_REALTIME,
@@ -126,12 +126,12 @@ describe("Grok Voice at xAI", () => {
       carry: CARRY,
     });
     const instructions = String(updates()[0]?.instructions);
-    expect(instructions).toContain("Captain: What is waiting on me?\nYou: Two cards wait on you.");
+    expect(instructions).toContain("Person: What is waiting on me?\nYou: Two cards wait on you.");
     expect(instructions).toContain("Merge the fix");
     // A later card keeps the conversation beside it.
     session.setCard('Title: "Release notes".');
     await vi.waitFor(() => expect(updates()).toHaveLength(2));
-    expect(String(updates()[1]?.instructions)).toContain("Captain: What is waiting on me?");
+    expect(String(updates()[1]?.instructions)).toContain("Person: What is waiting on me?");
   });
 });
 
@@ -260,7 +260,7 @@ describe("GPT-Live", () => {
       const start = asked.length;
       standIn.askForWork("Start a fix for this one.");
       await vi.waitFor(() => expect(asked).toHaveLength(start + 1), { timeout: 4_000 });
-      standIn.captainSays(request);
+      standIn.personSays(request);
       await vi.waitFor(() => expect(heard).toContain(request.slice(0, 8)), { timeout: 4_000 });
       opened.sendResult(asked[start]?.id ?? "", "The fix is under way.", true);
       await vi.waitFor(() => expect(asked).toHaveLength(start + 2), { timeout: 6_000 });
@@ -337,7 +337,7 @@ describe("Gemini Live", () => {
   it("tells the conversation in the instructions without a handle", async () => {
     session = await open(CARRY);
     expect(JSON.stringify(setups[0]?.systemInstruction)).toContain(
-      "Captain: What is waiting on me?\\nYou: Two cards wait on you.",
+      "Person: What is waiting on me?\\nYou: Two cards wait on you.",
     );
   });
 });

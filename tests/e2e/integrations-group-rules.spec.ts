@@ -126,7 +126,7 @@ test("a group's one press sets its actions, a later action press reads Mixed, an
     await relist(id, {});
     await expect(ruleOf("update_issue")).toHaveText(INTEGRATION_RULE_WORDS.ask);
     await expect(groupRule("changes")).toHaveText(mixed);
-    // The captain's answer on the review: the line names the rule a tool the server adds takes.
+    // The person's answer on the review: the line names the rule a tool the server adds takes.
     const addedLater = m.settingsIntegrationsGroupAddedLater({
       rule: INTEGRATION_RULE_WORDS.allow,
     });

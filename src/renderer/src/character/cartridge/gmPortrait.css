@@ -1,12 +1,12 @@
 /* The GM in one still picture (./GmPortrait.tsx). */
-.fm-gm-portrait {
+.gm-gm-portrait {
   position: relative;
 }
 
-.fm-gm-portrait img {
+.gm-gm-portrait img {
   display: block;
 }
 
-.fm-gm-portrait svg {
+.gm-gm-portrait svg {
   position: absolute;
 }

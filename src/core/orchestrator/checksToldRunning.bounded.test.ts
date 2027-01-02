@@ -6,9 +6,9 @@ import { seedProject } from "../workspace/seedProject";
 import { CHECK_REFRESH_MS, CHECK_WATCH_BOUND_MS, CheckWatcher } from "./checkWatch";
 
 /**
- * The rule (outside request #1748, the approved plan of INF-18611, part 2;
+ * The rule (outside request #1748, the approved plan of an earlier task;
  * docs/forge.md, "The check watch"): while a version's own checks run, its
- * crewmate hears of them once at the first failure and once when they end.
+ * helper hears of them once at the first failure and once when they end.
  * Told at the two-hour bound that they still run, it hears no more of their
  * running alone and no watch stands on it again; a new check, a changed
  * result and their end are still heard.
@@ -16,7 +16,7 @@ import { CHECK_REFRESH_MS, CHECK_WATCH_BOUND_MS, CheckWatcher } from "./checkWat
  * Bounded checks over the real reader, `check_change`, watcher, task record
  * and inbox, for a pull request and for a pushed branch. Only the host's
  * check list and the clock are the test's own. After every notice the
- * crewmate answers, and the end of its turn is what brings the next read.
+ * helper answers, and the end of its turn is what brings the next read.
  */
 
 const TASK = "ab12cd34";
@@ -79,19 +79,19 @@ async function harness(kind: Kind) {
     restart: () => {
       watcher = start();
     },
-    reads: () => service.checkTool.checkForCrew(TASK),
+    reads: () => service.checkTool.checkForStudio(TASK),
     /** A version whose first workflow finished and was read, before its other checks start. */
     push: async (title: ForgeCheckState = "success") => {
       version += 1;
       const change = {
         url: "https://github.com/x/y/pull/23",
-        branch: "fm/task-ab12cd34",
+        branch: "heygm/task-ab12cd34",
         headSha: `feed${String(version).padStart(4, "0")}`,
         ...(kind === "pull request" ? { number: 23 } : {}),
       } satisfies ForgeChange;
       forge.change = change;
       forge.items = [check("title", title)];
-      await service.checkTool.checkForCrew(TASK);
+      await service.checkTool.checkForStudio(TASK);
       answer();
       heard.length = 0;
     },

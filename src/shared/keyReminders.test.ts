@@ -4,7 +4,7 @@ import { keymapSnapshot, presetKeymap, withPreset } from "./keymap";
 import { DEFAULT_KEY_REMINDERS, remindsOf, withPressed } from "./keyReminders";
 
 /**
- * When the key reminder shows (INF-4555's accepted plan, direction A: "it
+ * When the key reminder shows (an accepted plan, direction A: "it
  * stops once the person has pressed that action's key"; docs/keyboard.md,
  * "The key reminder"), read against the keys a new profile's Vim preset and
  * Legacy install.

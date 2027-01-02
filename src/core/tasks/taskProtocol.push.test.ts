@@ -17,7 +17,7 @@ import { onTurnAfterTimers } from "./taskProtocol";
  */
 
 describe("the task protocol (task-system P3)", () => {
-  // INF-1348: separating the minute pass into turns must still publish one
+  // Separating the minute pass into turns must still publish one
   // final board, not let the board timer fire between registrations.
   it("holds an already queued board across sweep turns and sends the final saved state once", async () => {
     const f = taskProtocolFixture();
@@ -80,7 +80,7 @@ describe("the task protocol (task-system P3)", () => {
     });
     tick();
     tasks.starts.dispatch("a", {
-      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
+      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "heygm/a" },
       accountId: null,
       assignee: "helper 1",
       model: { provider: "openai", id: "gpt-5" },
@@ -90,7 +90,7 @@ describe("the task protocol (task-system P3)", () => {
     tick();
     tasks.noteProgress("a", "halfway");
     tick();
-    tasks.graph.link("c", "a", "related", "firstmate");
+    tasks.graph.link("c", "a", "related", "gm");
     tick();
     seedDelivery(
       tasks,
@@ -102,14 +102,14 @@ describe("the task protocol (task-system P3)", () => {
     tasks.close("a", {
       status: "done",
       reason: "landed",
-      actor: "captain",
+      actor: "person",
       delivery: { landedMode: "fast-forward" },
     });
     tick();
     tasks.capture.fileDecision({ id: "d", title: "Which way?", cardId: "card-d" });
     cards.push({
       id: "card-d",
-      author: "firstmate",
+      author: "gm",
       priority: 1,
       title: "Which way?",
       meta: "",
@@ -119,7 +119,7 @@ describe("the task protocol (task-system P3)", () => {
       createdAt: 1,
     });
     tick();
-    tasks.updateFields("b", { priority: 0 }, "firstmate");
+    tasks.updateFields("b", { priority: 0 }, "gm");
     await settle();
 
     const pushed = boards();
@@ -135,7 +135,7 @@ describe("the task protocol (task-system P3)", () => {
       );
     }
     tick();
-    tasks.updateFields("b", { title: "B2" }, "firstmate");
+    tasks.updateFields("b", { title: "B2" }, "gm");
     expect(protocol.board().seq).toBe(12);
     expect(protocol.board().tasks.find((task) => task.id === "b")?.title).toBe("B2");
   });
@@ -148,8 +148,8 @@ describe("the task protocol (task-system P3)", () => {
     await settle();
     expect(boards()).toHaveLength(1);
     expect(boards()[0]?.seq).toBe(3);
-    tasks.setParent("a", null, "firstmate");
-    tasks.updateFields("a", { title: "A" }, "firstmate");
+    tasks.setParent("a", null, "gm");
+    tasks.updateFields("a", { title: "A" }, "gm");
     await settle();
     expect(tasks.boardSeq()).toBe(3);
     expect(boards()).toHaveLength(1);
@@ -178,7 +178,7 @@ describe("the task protocol (task-system P3)", () => {
       "note",
       "linked",
     ]);
-    expect(() => tasks.graph.link("origin", "f", "blocks", "firstmate")).toThrow(/cycle/);
+    expect(() => tasks.graph.link("origin", "f", "blocks", "gm")).toThrow(/cycle/);
     expect(changes).toHaveLength(1);
     expect(tasks.boardSeq()).toBe(2);
   });
@@ -187,7 +187,7 @@ describe("the task protocol (task-system P3)", () => {
     const { tasks, events, tick, settle } = taskProtocolFixture();
     tasks.create({ id: "a", title: "Fix it", prompt: "p", repoId: "r1" });
     tasks.starts.dispatch("a", {
-      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
+      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "heygm/a" },
       accountId: null,
       assignee: "helper 1",
     });
@@ -201,7 +201,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.close("a", {
       status: "done",
       reason: "landed",
-      actor: "captain",
+      actor: "person",
       delivery: { landedMode: "merge" },
     });
     await settle();
@@ -222,7 +222,7 @@ describe("the task protocol (task-system P3)", () => {
       { kind: "progress", text: "halfway", feed: false, key: "NIA-1" },
       {
         kind: "failed",
-        // INF-14931: a failure the honest retry did not take tells the first mate.
+        // A failure the honest retry did not take tells the GM.
         text: "Problem: could not reach the provider - your GM is told",
         feed: true,
         key: "NIA-1",
@@ -242,8 +242,8 @@ describe("the task protocol (task-system P3)", () => {
       tier: null,
       reviewOf: null,
       executionDeviceId: null,
-      // Created under repository r1, so the crew stage grouped by project
-      // seats its crewmate before the board names its project (INF-7762).
+      // Created under repository r1, so the studio stage grouped by project
+      // seats its helper before the board names its project.
       projectId: "proj-r1",
       closedReason: null,
       seq: 1,
@@ -269,10 +269,10 @@ describe("the task protocol (task-system P3)", () => {
       actor: "host",
       delivery: { landedMode: "merge" },
     });
-    tasks.close("b", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("b", { status: "dropped", reason: "cancelled", actor: "person" });
     tasks.close("c", { status: "dropped", reason: "failed", actor: "host", error: "boom" });
     tasks.create({ id: "d", title: "T-d", prompt: "p", repoId: null });
-    tasks.dropWithChildren("d", { reason: "not needed", actor: "firstmate" });
+    tasks.dropWithChildren("d", { reason: "not needed", actor: "gm" });
     await settle();
     const lines = events.flatMap((event) =>
       event.type === "task_event" && event.feed ? [event.text] : [],
@@ -282,7 +282,7 @@ describe("the task protocol (task-system P3)", () => {
     // The feed says what a failure means; the raw error stays on the record.
     expect(lines).toContain("Failed: something went wrong - your GM is told");
     expect(tasks.timeline("c").find((event) => event.kind === "failed")?.text).toBe("failed: boom");
-    // The first mate's drop reads as its own sentence (INF-547: "Dropped: …",
+    // The GM's drop reads as its own sentence ("Dropped: …",
     // the same sentence as its note).
     expect(lines).toContain("Dropped: not needed");
   });
@@ -334,7 +334,7 @@ describe("the delta carrier (task-system P5)", () => {
     let snapshots = 0;
     let deltas = 0;
     for (const push of carried) {
-      if (push.channel === "inf:tasks") {
+      if (push.channel === "gm:tasks") {
         board = push.payload as TaskBoard;
         snapshots += 1;
         continue;
@@ -353,7 +353,7 @@ describe("the delta carrier (task-system P5)", () => {
     const { tasks, protocol, carried, deltas, settle, tick, cards } = taskProtocolFixture();
     tasks.create({ id: "a", title: "A", prompt: "p", repoId: "r1" });
     await settle();
-    expect(carried().map((push) => push.channel)).toEqual(["inf:tasks"]);
+    expect(carried().map((push) => push.channel)).toEqual(["gm:tasks"]);
 
     // Every shape of mutation, each settling into its own push.
     const steps: (() => void)[] = [
@@ -369,14 +369,14 @@ describe("the delta carrier (task-system P5)", () => {
         }),
       () =>
         tasks.starts.dispatch("a", {
-          workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
+          workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "heygm/a" },
           accountId: null,
           assignee: "helper 1",
           model: { provider: "openai", id: "gpt-5" },
         }),
       () => tasks.turns.recordReport("a", { text: "Done the thing. Details follow." }),
-      () => tasks.graph.link("c", "a", "related", "firstmate"),
-      () => tasks.graph.unlink("c", "a", "related", "firstmate"),
+      () => tasks.graph.link("c", "a", "related", "gm"),
+      () => tasks.graph.unlink("c", "a", "related", "gm"),
       () =>
         seedDelivery(
           tasks,
@@ -389,14 +389,14 @@ describe("the delta carrier (task-system P5)", () => {
         tasks.close("a", {
           status: "done",
           reason: "landed",
-          actor: "captain",
+          actor: "person",
           delivery: { landedMode: "fast-forward" },
         }),
       () => {
         tasks.capture.fileDecision({ id: "d", title: "Which way?", cardId: "card-d" });
         cards.push({
           id: "card-d",
-          author: "firstmate",
+          author: "gm",
           priority: 1,
           title: "Which way?",
           meta: "",
@@ -406,8 +406,8 @@ describe("the delta carrier (task-system P5)", () => {
           createdAt: 1,
         });
       },
-      () => tasks.updateFields("b", { priority: 0 }, "firstmate"),
-      () => tasks.setParent("c", null, "firstmate"),
+      () => tasks.updateFields("b", { priority: 0 }, "gm"),
+      () => tasks.setParent("c", null, "gm"),
       () => tasks.archive.discardFailedSpawn("c"),
     ];
     for (const step of steps) {
@@ -422,7 +422,7 @@ describe("the delta carrier (task-system P5)", () => {
     expect(client.deltas).toBeGreaterThanOrEqual(steps.length - 2);
     // Rows vanished (the discard): that push was a snapshot again.
     expect(client.snapshots).toBe(2);
-    expect(carried().at(-1)?.channel).toBe("inf:tasks");
+    expect(carried().at(-1)?.channel).toBe("gm:tasks");
     for (const delta of deltas()) {
       expect(taskBoardDeltaSchema.parse(delta)).toEqual(delta);
       expect(delta.seq).toBeGreaterThan(delta.baseSeq);
@@ -430,7 +430,7 @@ describe("the delta carrier (task-system P5)", () => {
     const seqs = carried().map((push) => (push.payload as { seq: number }).seq);
     for (let index = 1; index < seqs.length; index += 1) {
       const push = carried()[index] as { channel: string; payload: unknown };
-      if (push.channel === "inf:tasks:delta") {
+      if (push.channel === "gm:tasks:delta") {
         expect((push.payload as TaskBoardDelta).baseSeq).toBe(seqs[index - 1]);
       }
     }
@@ -445,7 +445,7 @@ describe("the delta carrier (task-system P5)", () => {
     await f.settle();
     f.tasks.create({ id: "b", title: "B", prompt: "p", repoId: null });
     await f.settle();
-    expect(f.carried().map((push) => push.channel)).toEqual(["inf:tasks", "inf:tasks:delta"]);
+    expect(f.carried().map((push) => push.channel)).toEqual(["gm:tasks", "gm:tasks:delta"]);
     expect(
       f
         .deltas()
@@ -456,12 +456,12 @@ describe("the delta carrier (task-system P5)", () => {
     f.tasks.archive.purge();
     await f.settle();
     expect(f.carried().at(-1)).toMatchObject({
-      channel: "inf:tasks",
+      channel: "gm:tasks",
       payload: { tasks: [], links: [] },
     });
     f.tasks.create({ id: "c", title: "C", prompt: "p", repoId: null });
     await f.settle();
-    expect(f.carried().at(-1)?.channel).toBe("inf:tasks:delta");
+    expect(f.carried().at(-1)?.channel).toBe("gm:tasks:delta");
     expect(followed(f.carried()).board).toEqual(f.protocol.board());
   });
 
@@ -476,7 +476,7 @@ describe("the delta carrier (task-system P5)", () => {
     expect(changed().at(-1)).toMatchObject({ kind: "work", status: "open", from: null });
     tick();
     tasks.starts.dispatch("a", {
-      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
+      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "heygm/a" },
       accountId: null,
       assignee: "helper 1",
     });
@@ -488,7 +488,7 @@ describe("the delta carrier (task-system P5)", () => {
     tasks.close("a", {
       status: "done",
       reason: "landed",
-      actor: "captain",
+      actor: "person",
       delivery: { landedMode: "merge" },
     });
     expect(changed().at(-1)).toMatchObject({
@@ -513,7 +513,7 @@ describe("the delta carrier (task-system P5)", () => {
     });
   });
 
-  // INF-16804: on a record the captain's size, the start's first push built
+  // On a record the person's size, the start's first push built
   // its board and wrote it whole for the connection on one turn of the main
   // thread, about 180 ms of processor time on hosted Linux.
   describe("a push sent on a turn after its build", () => {
@@ -558,10 +558,10 @@ describe("the delta carrier (task-system P5)", () => {
         repoId: "r1",
       });
       await f.settle();
-      expect(f.carried().map((push) => push.channel)).toEqual(["inf:tasks"]);
+      expect(f.carried().map((push) => push.channel)).toEqual(["gm:tasks"]);
       expect(f.sends).toHaveLength(1);
       f.sendAll();
-      expect(f.carried().map((push) => push.channel)).toEqual(["inf:tasks", "inf:tasks:delta"]);
+      expect(f.carried().map((push) => push.channel)).toEqual(["gm:tasks", "gm:tasks:delta"]);
       const client = followed(f.carried());
       expect(client.gaps).toBe(0);
       expect(client.board).toEqual(f.fresh());
@@ -586,9 +586,9 @@ describe("the delta carrier (task-system P5)", () => {
       await f.settle();
       f.sendAll();
       expect(f.carried().map((push) => push.channel)).toEqual([
-        "inf:tasks",
-        "inf:tasks:delta",
-        "inf:tasks",
+        "gm:tasks",
+        "gm:tasks:delta",
+        "gm:tasks",
       ]);
       expect(f.boards().at(-1)?.tasks).toEqual([]);
       expect(followed(f.carried()).board).toEqual(f.fresh());
@@ -636,7 +636,7 @@ describe("the delta carrier (task-system P5)", () => {
   });
 });
 
-// INF-3453: the first board push read and viewed every row the board shows
+// The first board push read and viewed every row the board shows
 // in one stretch of the main thread, and on a long record's week that one
 // stretch was past the freeze line. It is built a part per turn instead.
 describe("a board pushed from nothing", () => {
@@ -701,7 +701,7 @@ describe("a board pushed from nothing", () => {
     f.db.close();
   });
 
-  // INF-15928: a window's first read as the app started finished the parts
+  // A window's first read as the app started finished the parts
   // at once, and on a long record that one read held the main thread 340 ms
   // on hosted Linux.
   it("answers a window's read once every part ran on a turn of its own", async () => {
@@ -734,9 +734,9 @@ describe("a board pushed from nothing", () => {
     f.db.close();
   });
 
-  // INF-16804: at the app's start the window's answer and the sending of the
+  // At the app's start the window's answer and the sending of the
   // first push each waited for a turn of their own, got the same one, and on
-  // a record the captain's size held the main thread about 190 ms on hosted
+  // a record the person's size held the main thread about 190 ms on hosted
   // Linux.
   it("answers a window's read on a turn after the push its last part built is sent", async () => {
     const sends: (() => void)[] = [];
@@ -777,8 +777,8 @@ describe("a board pushed from nothing", () => {
     f.db.close();
   });
 
-  // INF-17207: a view's read heard behind a presentation pass was answered on
-  // the pass's own turn, and with nine crewmates starting the two were one
+  // A view's read heard behind a presentation pass was answered on
+  // the pass's own turn, and with nine helpers starting the two were one
   // stall of 267 ms on hosted Linux. The beat is the freeze recorder's, a 10 ms
   // interval, so one between the two is what keeps them apart.
   it("answers a read of a built board behind the beat the work before it kept waiting", async () => {
@@ -864,7 +864,7 @@ describe("a board pushed from nothing", () => {
     f.db.close();
   });
 
-  // INF-9305: on a slow Mac the part that read the week's rows, and the one
+  // On a slow Mac the part that read the week's rows, and the one
   // that viewed them, were each still past the freeze line on a long
   // record, so a turn takes at most a page of rows.
   it("reads and views at most a page of the rows it shows on each turn", async () => {
@@ -873,7 +873,7 @@ describe("a board pushed from nothing", () => {
       boardPage: 2,
       workPosture: (record) => {
         viewed.push(record.id);
-        return { state: "idle", reason: "captain" };
+        return { state: "idle", reason: "person" };
       },
     });
     for (const id of ["notes", "changes", "summary", "review", "send"])
@@ -903,23 +903,23 @@ describe("a board pushed from nothing", () => {
     f.db.close();
   });
 
-  /** Two live tasks crewmates filed from work closed long before the week, which each row names (`foundOn`). */
+  /** Two live tasks helpers filed from work closed long before the week, which each row names (`foundOn`). */
   const filedFromOldWork = (f: ReturnType<typeof turnByTurn>, ends: number) => {
     const day = 24 * 60 * 60 * 1000;
     const origins = Array.from({ length: ends }, (_, at) => `origin-${at}`);
     for (const id of origins) {
       f.tasks.create({ id, title: `Survey ${id}`, prompt: "Survey it", repoId: "r1" });
-      f.tasks.close(id, { status: "done", reason: "answered", actor: "captain" });
+      f.tasks.close(id, { status: "done", reason: "answered", actor: "person" });
     }
     f.tick(30 * day);
     for (const id of ["notes", "changes"])
       f.tasks.create({ id, title: `Draft the ${id}`, prompt: "Draft it", repoId: "r1" });
     for (const [at, id] of origins.entries())
-      f.tasks.graph.link(at % 2 ? "changes" : "notes", id, "discovered-from", "crewmate");
+      f.tasks.graph.link(at % 2 ? "changes" : "notes", id, "discovered-from", "helper");
     return origins;
   };
 
-  // INF-17647: every task at the other end of the shown rows' links was read in one turn.
+  // Every task at the other end of the shown rows' links was read in one turn.
   it("reads at most a page of the tasks at the other end of its links on each turn", async () => {
     const f = turnByTurn({ boardPage: 2 });
     const origins = filedFromOldWork(f, 5);
@@ -972,7 +972,7 @@ describe("a board pushed from nothing", () => {
     f.db.close();
   });
 
-  // INF-17647's follow-up: a phone push and the stalled batches look, read before the first
+  // An earlier task's follow-up: a phone push and the stalled batches look, read before the first
   // board, finished every part at once.
   it("answers a reader that cannot wait with nothing until every part ran on a turn of its own", async () => {
     const f = turnByTurn({ boardPage: 2 });
@@ -1051,20 +1051,20 @@ describe("a board pushed from nothing", () => {
         "its link removed",
         (f, end) => {
           for (const link of f.tasks.graph.linksTo(end))
-            f.tasks.graph.unlink(link.fromId, link.toId, link.type, "firstmate");
+            f.tasks.graph.unlink(link.fromId, link.toId, link.type, "gm");
         },
       ],
       [
         "a second link to it added",
         (f, end) => {
-          f.tasks.graph.link("changes", end, "related", "firstmate");
+          f.tasks.graph.link("changes", end, "related", "gm");
         },
       ],
       [
         "the task filed from it closed",
         (f, end) => {
           const filed = f.tasks.graph.linksTo(end)[0]?.fromId as string;
-          f.tasks.close(filed, { status: "dropped", reason: "cancelled", actor: "captain" });
+          f.tasks.close(filed, { status: "dropped", reason: "cancelled", actor: "person" });
         },
       ],
     ];
@@ -1097,7 +1097,7 @@ describe("a board pushed from nothing", () => {
     });
   });
 
-  // INF-9305's rule, checked on every case up to its bound: a board built
+  // An earlier task's rule, checked on every case up to its bound: a board built
   // from nothing a page per turn, pushed once its last page is in, equals a
   // fresh read of the record, whatever one write lands between two of its
   // turns. The bound: one to five rows, a page of two, each write below on
@@ -1132,12 +1132,11 @@ describe("a board pushed from nothing", () => {
       ],
       [
         "a task closed",
-        (f, target) =>
-          f.tasks.close(target, { status: "done", reason: "merged", actor: "captain" }),
+        (f, target) => f.tasks.close(target, { status: "done", reason: "merged", actor: "person" }),
       ],
       [
         "a task renamed",
-        (f, target) => f.tasks.updateFields(target, { title: "Draft it again" }, "firstmate"),
+        (f, target) => f.tasks.updateFields(target, { title: "Draft it again" }, "gm"),
       ],
       ["a task removed", (f, target) => f.tasks.archive.discardFailedSpawn(target)],
       // The start's first pass republishes every live row, the target's facts
@@ -1165,7 +1164,7 @@ describe("a board pushed from nothing", () => {
                 workPosture: (record) =>
                   moved.has(record.id)
                     ? { state: "active", reason: "turn" }
-                    : { state: "idle", reason: "captain" },
+                    : { state: "idle", reason: "person" },
               });
               try {
                 for (const id of ids) {
@@ -1197,7 +1196,7 @@ describe("a board pushed from nothing", () => {
       });
   });
 
-  // INF-15928: the start's first presentation pass, with no board built to
+  // The start's first presentation pass, with no board built to
   // compare with, republishes every live row while the board is built; the
   // push after the build viewed every row again, which on a long record held
   // the main thread past the freeze line on hosted Linux.
@@ -1253,18 +1252,18 @@ describe("provenance events on the wire (R2)", () => {
     tick();
     tasks.turns.recordDecision({
       schema: 1,
-      decision: "fm-1",
+      decision: "gm-1",
       startedAt: clock(),
       endedAt: clock(),
       producer: {
-        actor: "firstmate",
-        role: "firstmate",
+        actor: "gm",
+        role: "gm",
         model: null,
         accountId: null,
         thinkingLevel: null,
       },
       contract: { version: "2.7", promptSha: null, toolsSha: null },
-      trigger: "captain",
+      trigger: "person",
       served: null,
       disposition: {
         outcome: "clean",
@@ -1282,10 +1281,10 @@ describe("provenance events on the wire (R2)", () => {
     tick();
     tasks.turns.recordSteer("a", {
       text: "use the users endpoint",
-      actor: "firstmate",
+      actor: "gm",
       outcome: "mid-turn",
       via: "tool",
-      decision: "fm-1",
+      decision: "gm-1",
       cardId: null,
       inboxId: 7,
     });

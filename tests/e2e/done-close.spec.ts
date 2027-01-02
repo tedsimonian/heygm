@@ -18,25 +18,25 @@ import { readSavedData } from "./savedData";
 import { CLOSE_ALONE_MARKER, CLOSE_ON_WORDS_MARKER, doneClose } from "./scenarios/doneClose";
 import { pressKey } from "./windowKeys";
 
-/** The seeded task's title, named once where it goes in and where the first mate is asked. */
+/** The seeded task's title, named once where it goes in and where the GM is asked. */
 const TITLE = "Correct the meter";
 /** The task's own pull request, open on the stand-in GitHub. */
 const PULL = 55;
 
 /**
- * INF-3169's plan, piece 2, the captain's picks: the delivery proof holds the
- * first mate's own close while the task's own pull request is still open
+ * A plan, piece 2, the person's picks: the delivery proof holds the
+ * GM's own close while the task's own pull request is still open
  * ("One hold your words pass: ... its own pull request is still open ..."),
- * and the captain's words close it as done, leaving the pull request "open
- * where the project lives, and say so on the record". The first mate's
+ * and the person's words close it as done, leaving the pull request "open
+ * where the project lives, and say so on the record". The GM's
  * judgment is scripted; its tool, the close, the saved record and the
  * stand-in GitHub it reads are real. No accounts or shared data are used.
  */
-test("the first mate's own close holds for an open pull request, and the captain's words close it leaving the pull request open", async () => {
+test("the GM's own close holds for an open pull request, and the person's words close it leaving the pull request open", async () => {
   const userDataDir = scratchDir("heygm-done-close-");
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = "fm/task-meter";
+  const branch = "heygm/task-meter";
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
@@ -98,7 +98,7 @@ test("the first mate's own close holds for an open pull request, and the captain
 
     await promptInput(page).fill(`${CLOSE_ALONE_MARKER}${TITLE}`);
     await pressKey(promptInput(page), "Enter");
-    const proofHold = softHoldWords("proof", "firstmate");
+    const proofHold = softHoldWords("proof", "gm");
     await expect.poll(() => toolResults().some((text) => text.includes(proofHold))).toBe(true);
     expect(toolResults().find((text) => text.includes(proofHold))).toContain(`#${PULL}`);
     await expect.poll(detail).toMatchObject({ status: "active" });

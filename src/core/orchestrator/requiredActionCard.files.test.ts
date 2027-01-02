@@ -10,33 +10,33 @@ import {
 import type { RequiredAction } from "@shared/requiredActions";
 import { taskFilesOf } from "@shared/taskFiles";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   METER_RISK,
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { homeCardFileReads } from "../files/cardFileReads";
 import { presentationCardBody, presentationMarkdown } from "../forge";
-import { crewmateCardPicturesDir } from "../paths";
+import { helperCardPicturesDir } from "../paths";
 import { keepCardFiles } from "../pi/cardFiles";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
 import { taskCardRowsWithHolds } from "../storage/cardHolds";
-import type { CrewmateSpec } from "./crewSession";
+import type { HelperSpec } from "./studioSession";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /**
  * Outside issue #1076: after a merge, a required step went up on its own card
  * with none of the files its words named, while they stayed on the merged
  * task's closed merge card. The step's card now carries the files of the
- * merge card version the captain merged (docs/required-actions.md, "The
+ * merge card version the person merged (docs/required-actions.md, "The
  * step's own card"), and a Save from it reads their kept copies.
  */
 
@@ -63,7 +63,7 @@ const STEP: RequiredAction = {
 
 describe("a merged change's required step", () => {
   it("carries the merge card's files on its own card, and a Save from it reads them", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     let story: ChangePresentation | undefined;
     // As ChangePresentations.completion answers it: the story's files ride the merge card.
     const completionPresentation = vi.fn(async (_taskId: string, revision: number) => {
@@ -79,7 +79,7 @@ describe("a merged change's required step", () => {
         revision,
       };
     });
-    const at = setup(crewmate, {
+    const at = setup(helper, {
       checkCi: async () => "green",
       mergePullRequest: vi.fn(async () => ({ ok: true, text: "Merged #1 on GitHub." })),
       completionPresentation,
@@ -101,7 +101,7 @@ describe("a merged change's required step", () => {
     const projectPaths = ["printer/printer-profile.conf", "printer/setup-guide.md"];
     const kept = await keepCardFiles(projectPaths, {
       worktree: work,
-      dir: crewmateCardPicturesDir(at.paths, taskId),
+      dir: helperCardPicturesDir(at.paths, taskId),
       taskId,
       protectedPlaces: [],
     });
@@ -155,7 +155,7 @@ describe("a merged change's required step", () => {
     }));
     seedDelivery(tasks, taskId, { headSha: HEAD, prNumber: 1, ci: "green" });
 
-    const emitCard = bindTool(EMIT_CARD_TOOL, specs[0] as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, specs[0] as HelperSpec);
     await emitCard.run({
       id: "printer-story",
       title: "The printer prints with the new margins",
@@ -163,7 +163,7 @@ describe("a merged change's required step", () => {
       actions: [{ id: "merge", effect: SETTLE_MERGE }],
       required_actions: [STEP],
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     const mergeCard = supervisor.cards
       .snapshot()
@@ -181,11 +181,11 @@ describe("a merged change's required step", () => {
       expect(tasks.get(taskId)).toMatchObject({ status: "done", closedReason: "merged" }),
     );
     await tick();
-    const stepId = tasks.listOpen().find((row) => row.delivery?.captainAction)?.id as string;
+    const stepId = tasks.listOpen().find((row) => row.delivery?.personAction)?.id as string;
     expect(supervisor.cards.presentRequiredAction(stepId)).toBe(true);
     const stepCard = supervisor.cards.snapshot().find((card) => card.taskId === stepId) as Card;
 
-    // The merge card's own references, each once, as the captain saw them there.
+    // The merge card's own references, each once, as the person saw them there.
     expect(stepCard.files).toEqual(mergeCard.files);
     expect(cardStore.get(stepCard.id)?.files).toEqual(mergeCard.files);
     expect(

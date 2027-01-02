@@ -65,7 +65,7 @@ const story = (what: string) => ({
 
 export const gameRounds: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
+  ({ body, isGm, wantsStream }) => {
     if (body.includes("You are the second reader of a game"))
       return {
         text: JSON.stringify({
@@ -75,7 +75,7 @@ export const gameRounds: Scenario =
         }),
       };
     if (!wantsStream) return undefined;
-    if (isFirstmate) return startJob(body);
+    if (isGm) return startJob(body);
     if (body.includes(ROUND_DATA_FENCE))
       return helperMove(body, ROUND_DATA_FENCE, {
         title: ROUND_CHECK_TITLE,
@@ -99,7 +99,7 @@ function startJob(body: string): ScenarioAnswer | undefined {
   return {
     calls: [
       {
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title: job.name,
           goal: "The player feels it.",

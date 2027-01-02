@@ -3,7 +3,7 @@ import Network
 import os
 import XCTest
 
-/// INF-9620 part 2: embedded Tailscale in this app on the phone, using the stand-in Tailscale backend and a real
+/// Embedded Tailscale in this app on the phone, using the stand-in Tailscale backend and a real
 /// local SOCKS5 proxy forwarding a 100.64.x.x address to the test home when the direct route cannot answer.
 extension PhoneJourney {
     /// Verifies:
@@ -49,7 +49,7 @@ extension PhoneJourney {
         XCTAssertGreaterThan(proxy.forwardedCount, 0, "Connection must have traversed the authenticated SOCKS5 proxy")
         try await waitForPhoneOnTailscaleInApp()
 
-        // Leg 2: Settings -> the computer's row -> Tailscale in this app (on -> off -> on), where INF-14041 put it.
+        // Leg 2: Settings -> the computer's row -> Tailscale in this app (on -> off -> on), where an earlier task put it.
         let settings = app.buttons["phone-settings"]
         XCTAssertTrue(settings.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(settings)

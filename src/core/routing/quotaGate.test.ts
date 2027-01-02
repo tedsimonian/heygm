@@ -12,7 +12,7 @@ const grok: AccountModels = {
 };
 
 describe("a premium ask's wait", () => {
-  it("holds while no model sits at premium and clears once one is placed there (FI3-848)", () => {
+  it("holds while no model sits at premium and clears once one is placed there", () => {
     // A Grok-only person: the starter map places Grok 4.7 at medium and
     // leaves premium empty, and Grok has allowance the whole time.
     const slots = new ModelSlots({
@@ -42,7 +42,7 @@ describe("a premium ask's wait", () => {
   });
 });
 
-// INF-4104 piece 2: a wait for a spent allowance ends when its account keeps going on credits.
+// A wait for a spent allowance ends when its account keeps going on credits.
 describe("a wait for a spent allowance", () => {
   const astra = { provider: "openai-codex", id: "gpt-6-astra" };
   const reads = (onCredits: boolean) => ({

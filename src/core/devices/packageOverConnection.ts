@@ -59,10 +59,10 @@ export type PackageRouteHost = {
   view: () => DeviceView;
   /** Marks it updating, or rejects when it already is. */
   begin: () => void;
-  /** Its crew's work saved first; `later` once Update later let it go. */
+  /** Its studio's work saved first; `later` once Update later let it go. */
   saveWork: (lost: () => never) => Promise<WorkSave>;
   sayLetGo: () => void;
-  /** Ends what `begin` started, and carries its crew on once it was paused. */
+  /** Ends what `begin` started, and carries its studio on once it was paused. */
   end: (paused: boolean) => void;
   /** Its return on this Mac's version, or false once it came back unchanged or the wait ran out. */
   back: (unchanged: (version: WorkDeviceVersion) => boolean) => {

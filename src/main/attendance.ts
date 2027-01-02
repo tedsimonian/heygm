@@ -1,13 +1,13 @@
 import type { Idle, Presence } from "@shared/channels/shell";
 
 /**
- * The captain's answer to INF-7038's question 2: with the screen lit and
+ * The person's answer to an earlier task's question 2: with the screen lit and
  * unlocked, this long without the keyboard or mouse counts as nobody here.
  */
 export const UNTOUCHED_AWAY_MS = 5 * 60_000;
 
 /**
- * The captain's answer to INF-7038's question 3: acting on a phone counts
+ * The person's answer to an earlier task's question 3: acting on a phone counts
  * as having left a computer, unless it was touched this long before.
  */
 export const TOUCHED_BEFORE_PHONE_MS = 10_000;
@@ -40,7 +40,7 @@ export type AttendanceOptions = {
  */
 export class Attendance {
   private inFront = false;
-  /** When the captain acted on a phone with this computer untouched, until its next touch. */
+  /** When the person acted on a phone with this computer untouched, until its next touch. */
   private phoneAt: number | undefined;
   private said: boolean;
   private readonly listeners = new Set<(here: boolean) => void>();
@@ -86,7 +86,7 @@ export class Attendance {
     this.check();
   }
 
-  /** The first mate said the captain's input came from a paired phone or iPad. */
+  /** The GM said the person's input came from a paired phone or iPad. */
   phoneActed(): void {
     if (!this.options.presence.presence().watched) return;
     const now = this.options.now();

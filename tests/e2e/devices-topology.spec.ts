@@ -32,8 +32,8 @@ test("Devices selects by keyboard and does not reopen an invalidated address que
   try {
     await app.app.evaluate(
       ({ ipcMain }, peers) => {
-        ipcMain.removeHandler("inf:devices:list");
-        ipcMain.handle("inf:devices:list", () => peers);
+        ipcMain.removeHandler("gm:devices:list");
+        ipcMain.handle("gm:devices:list", () => peers);
       },
       [local, viewer],
     );
@@ -41,7 +41,7 @@ test("Devices selects by keyboard and does not reopen an invalidated address que
       app.app.evaluate(
         ({ BrowserWindow }, peers) => {
           for (const window of BrowserWindow.getAllWindows()) {
-            window.webContents.send("inf:devices", peers);
+            window.webContents.send("gm:devices", peers);
           }
         },
         [peer, viewer],
@@ -120,8 +120,8 @@ test("Devices keeps localized retry and progress clear of the map controls", asy
   try {
     const { page } = app;
     await app.app.evaluate(({ ipcMain }, devices) => {
-      ipcMain.removeHandler("inf:devices:list");
-      ipcMain.handle("inf:devices:list", () => devices);
+      ipcMain.removeHandler("gm:devices:list");
+      ipcMain.handle("gm:devices:list", () => devices);
     }, peers);
     await resizeWindow(app.app, page, { width: 1320, height: 1010 });
     await openDevices(page);

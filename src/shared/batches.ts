@@ -11,10 +11,10 @@ export {
   batchHoldFactsOf,
   batchHoldState,
   batchRepairOf,
-  crewHolds,
   type LeftOutFacts,
   type LeftOutNext,
   leftOutNext,
+  studioHolds,
   waitsByItself,
 } from "./batchNextStep.ts";
 
@@ -51,7 +51,7 @@ export const batchChangeSchema = z.object({
    */
   admitted: z.number().optional(),
   /**
-   * This version came back after the task's crewmate was told to rebuild an earlier one, so it
+   * This version came back after the task's helper was told to rebuild an earlier one, so it
    * goes behind the changes already waiting (docs/forge.md, "A change rebuilt while it waits").
    * An older app ignores it and orders it by `at`.
    */
@@ -115,7 +115,7 @@ export const batchChangeSchema = z.object({
    * the other changes among them, carried as its own difference from `head`,
    * never whole; once any of those is neither ahead of it at that version nor
    * merged at it, that difference still goes while it combines, and the
-   * change is left out for its crewmate to rebuild when it clashes. This
+   * change is left out for its helper to rebuild when it clashes. This
    * change's own earlier version may be among them: it never waits for that
    * one, whose files in `head` go with it (`ownWork`,
    * `src/core/batches/ownEarlier.ts`).
@@ -233,7 +233,7 @@ export const batchTrialSchema = z.object({
 });
 export type BatchTrial = z.infer<typeof batchTrialSchema>;
 
-/** Why a held batch's repair set could not carry a fix or member at `head` (INF-5323). */
+/** Why a held batch's repair set could not carry a fix or member at `head`. */
 export const batchRepairRefusalSchema = z.object({
   head: z.string(),
   reason: z.string(),
@@ -352,7 +352,7 @@ export const openBatchSchema = z.object({
   holds: z.number().int().positive().optional(),
   /**
    * The task repairing its hold, by id (docs/forge.md, "A held batch"): the
-   * one task the first mate started with the `repairs_batch` mark, or the
+   * one task the GM started with the `repairs_batch` mark, or the
    * last task whose `check_change` batch declaration answered the hold. Kept
    * while that task is open and the batch is, through a combine on the same
    * pull request, so a later hold names it; the app judges nothing from it.
@@ -368,9 +368,9 @@ export const openBatchSchema = z.object({
   /** Legacy read-only field mapped into `BatchRecord.repairSet.fixes[].trial` on read. */
   trial: batchTrialSchema.optional(),
   /**
-   * Its members whose crewmates had not yet answered the captain's newer words when the batch
+   * Its members whose helpers had not yet answered the person's newer words when the batch
    * was ready to merge at this version, each since the first pass that found it so (docs/forge.md,
-   * "Words to a change's crewmate"): nothing is sent while one stands, and one still standing
+   * "Words to a change's helper"): nothing is sent while one stands, and one still standing
    * `WORDS_WAIT_MS` later leaves the batch. A combine starts without it.
    */
   waits: z.array(z.object({ taskId: z.string(), since: z.number() })).optional(),
@@ -411,8 +411,8 @@ export const openBatchSchema = z.object({
 export type OpenBatch = z.infer<typeof openBatchSchema>;
 
 /**
- * How long a batch ready to merge waits for a member's crewmate to answer the captain's newer
- * words before that member leaves it: the captain's answer on the plan that kept such a change
+ * How long a batch ready to merge waits for a member's helper to answer the person's newer
+ * words before that member leaves it: the person's answer on the plan that kept such a change
  * in its batch, "Wait up to 30 minutes for the answer, then leave that change out".
  */
 export const WORDS_WAIT_MS = 30 * 60 * 1000;
@@ -462,11 +462,11 @@ export const batchReceiptSchema = z.object({
 export type BatchReceipt = z.infer<typeof batchReceiptSchema>;
 
 /**
- * One send-back of a change from its batch (INF-5097 piece 1): the version
- * sent back, the reason its crewmate read, the batch's pull request, and
+ * One send-back of a change from its batch: the version
+ * sent back, the reason its helper read, the batch's pull request, and
  * the batch's checks that failed and that never ran to an end there. The
  * app keeps every one while the change's task is open, so the change's
- * repair, its crewmate and its merge card read how often it went back and
+ * repair, its helper and its merge card read how often it went back and
  * why; it judges nothing from them.
  */
 export const batchSendBackSchema = z.object({
@@ -504,7 +504,7 @@ export const batchLeftOutSchema = z.object({
    */
   ahead: z.string().optional(),
   /**
-   * The open batch's version its crewmate was told to rebuild it on, and
+   * The open batch's version its helper was told to rebuild it on, and
    * that batch's branch: while that batch is open nothing else is asked,
    * since the rebuilt version goes in line behind it.
    */
@@ -560,7 +560,7 @@ export const finishedBatchSchema = z.object({
   ended: z.number(),
   outcome: z.enum(["merged", "closed"]),
   /**
-   * Closed by the captain's Stop (docs/forge.md, "Batch controls"). Optional, so an
+   * Closed by the person's Stop (docs/forge.md, "Batch controls"). Optional, so an
    * older app reads the batch as closed.
    */
   stopped: z.literal(true).optional(),
@@ -571,7 +571,7 @@ export const finishedBatchSchema = z.object({
 export type FinishedBatch = z.infer<typeof finishedBatchSchema>;
 
 /**
- * One crewmate told to rebuild its change (`BatchRecord.rebuilds`): on an
+ * One helper told to rebuild its change (`BatchRecord.rebuilds`): on an
  * open batch's version, or, while it waited in line, on a practice version
  * of the next batch or the default branch (`practice`).
  */
@@ -609,8 +609,8 @@ export const batchRebuildSchema = z.object({
   /** Only this kept approval, not a later click at the same version, declined its old rebuild. */
   restoredApproval: z.string().optional(),
   /**
-   * Each version the crewmate was told before `on` for this task, with the
-   * changes it carried, oldest first: a version the crewmate rebuilt on one
+   * Each version the helper was told before `on` for this task, with the
+   * changes it carried, oldest first: a version the helper rebuilt on one
    * of them before the newer tell reached it still goes behind those changes.
    * Kept until the task closes.
    */
@@ -747,7 +747,7 @@ const batchRecordShape = z.object({
    */
   formed: z.number().optional(),
   /**
-   * New batches are paused by the captain since `at` (epoch ms; docs/forge.md, "Batch
+   * New batches are paused by the person since `at` (epoch ms; docs/forge.md, "Batch
    * controls"): no batch forms from the line, whatever the gap, until Resume or Start now.
    * A held batch's repair never reads it. An older app ignores it and forms as before.
    */
@@ -768,10 +768,10 @@ const batchRecordShape = z.object({
     .array(z.object({ head: z.string(), at: z.number(), tasks: z.array(z.string()) }))
     .optional(),
   /**
-   * The last open batch version each task's crewmate was told to rebuild
+   * The last open batch version each task's helper was told to rebuild
    * its change on (docs/forge.md, "A change rebuilt on an open batch"), at
    * the version that clashed, with the changes that batch version carries:
-   * the crewmate hears once per clashing version and set of changes, and a
+   * the helper hears once per clashing version and set of changes, and a
    * repair declared on that version goes in line as built on them. Kept
    * until the task closes.
    */
@@ -793,7 +793,7 @@ const batchRecordShape = z.object({
     .optional(),
   /**
    * The refs, outside the project's branches, where the app published a
-   * practice version for a crewmate to rebuild on, until it deletes each
+   * practice version for a helper to rebuild on, until it deletes each
    * once no told rebuild names it.
    */
   practiced: z.array(z.string()).optional(),
@@ -992,7 +992,7 @@ export function repairRefusalsOf(repairSet: BatchRepairSet | undefined): RepairR
 }
 
 /**
- * A by-hand answer to a held batch, from Settings, the first mate or a
+ * A by-hand answer to a held batch, from Settings, the GM or a
  * repair: try the batch again, or send changes back, each with its reason.
  * Try again also answers a batch waiting on a merge its host still reads as
  * running (`mergeWait`), which has nothing to send back. `head` names the
@@ -1017,8 +1017,8 @@ export const batchAnswerSchema = z.discriminatedUnion("action", [
 export type BatchAnswer = z.infer<typeof batchAnswerSchema>;
 
 /**
- * The captain's control of a project's batches (docs/forge.md, "Batch controls"), from the
- * Batches panel or the first mate: form the next batch now, pause or resume new batches, or
+ * The person's control of a project's batches (docs/forge.md, "Batch controls"), from the
+ * Batches panel or the GM: form the next batch now, pause or resume new batches, or
  * stop the open batch. `head` names the version Stop answers, so a Stop of a batch that
  * ended or was combined again since is refused.
  */
@@ -1036,7 +1036,7 @@ export const batchAskSchema = z.object({
   control: z.enum(["start-now", "pause", "resume"]),
   /** When it was asked (epoch ms): a pause counts from it. */
   at: z.number(),
-  /** The first mate asked, so it hears of a start that fails. */
+  /** The GM asked, so it hears of a start that fails. */
   wake: z.literal(true).optional(),
 });
 export type BatchAsk = z.infer<typeof batchAskSchema>;
@@ -1055,7 +1055,7 @@ export const batchAsksSchema = z.object({
       at: z.number(),
       /** Why, in English, or as the host or git said it. */
       reason: z.string(),
-      /** The app's own words for why, which a view says in the captain's language. */
+      /** The app's own words for why, which a view says in the person's language. */
       said: saidSchema.optional(),
     })
     .optional(),
@@ -1085,7 +1085,7 @@ export function nextBatchAt(record: Pick<BatchRecord, "formed">, gap?: number): 
 /**
  * A repair's answer to a held batch (`check_change` `batch`): its own change
  * declared the batch's fix, the changes at fault sent back, each by its
- * task key with the reason its crewmate reads, or both in one declaration. `evidence` says how every
+ * task key with the reason its helper reads, or both in one declaration. `evidence` says how every
  * failed test was accounted for against every change in the batch.
  */
 export const batchDeclarationSchema = z.object({
@@ -1108,7 +1108,7 @@ export type BatchDeclaration = z.infer<typeof batchDeclarationSchema>;
  */
 export type BatchStatus = {
   kind: "waiting" | "in-batch" | "paused" | "passed" | "failed";
-  /** Served to the crew, so in English with the next batch's time in the served locale. */
+  /** Served to the studio, so in English with the next batch's time in the served locale. */
   words: string;
   /** The batch's pull request. */
   link?: string;
@@ -1173,7 +1173,7 @@ export function batchKindOf(state: string): BatchStatus["kind"] {
 }
 
 export const BATCH_STATUS_WORDS = {
-  /** A change in line while the captain paused new batches. */
+  /** A change in line while the person paused new batches. */
   // i18n-exempt: a batch check's status words are served to models, which read English.
   paused: `${BATCH_WAITING_WORDS}; new batches are paused`,
   /** A change in line while the project's batch gap runs: the time its next batch starts. */
@@ -1195,7 +1195,7 @@ export const BATCH_STATUS_WORDS = {
   refused: (reason: string) => `Could not be carried in the held batch: ${reason}`,
   sentBack: (reason: string) => `Sent back from its batch: ${reason}`,
   merged: "Merged with its batch",
-  /** Its batch passed and waits for a member whose crewmate owes an answer to the captain's words. */
+  /** Its batch passed and waits for a member whose helper owes an answer to the person's words. */
   // i18n-exempt: a batch check's status words are served to models, which read English.
   waitsFor: (task: string) =>
     `In a batch whose checks passed; it waits for ${task}, whose helper has not yet answered the user's newer words`,
@@ -1205,8 +1205,8 @@ const TIME_OF_DAY: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-di
 
 /**
  * A change's batch check while it waits in line until the next batch starts
- * at `startsAt`. The crew reads the time in the served locale whatever the
- * captain's language (docs/i18n.md, "What stays English"); a person's card
+ * at `startsAt`. The studio reads the time in the served locale whatever the
+ * person's language (docs/i18n.md, "What stays English"); a person's card
  * reads it in their own form, as the computer or their language writes it.
  */
 export function waitingUntilWords(startsAt: number, reader: "served" | "shown"): string {
@@ -1226,7 +1226,7 @@ export function waitingUntilSaid(startsAt: number): Said {
 /**
  * Whether a project's allowed merges can keep one commit per change. A
  * project that allows only squash merges is not offered batched pull
- * requests (the captain's answer, `squash_only`).
+ * requests (the person's answer, `squash_only`).
  */
 export function keepsCommits(ways: MergeWays): boolean {
   return ways.rebase || ways.merge;
@@ -1264,7 +1264,7 @@ export function mergeWayFor(
  * app's own (`heygm@localhost`), with a dot after the `@`, not under a
  * name reserved for examples, tests or a local network (RFC 2606, RFC 6761,
  * RFC 6762), such as the stand-in names a test or an unset git writes, and
- * not a known AI model's or bot's (`MODEL_ADDRESSES`), since the captain
+ * not a known AI model's or bot's (`MODEL_ADDRESSES`), since the person
  * chose that a batch's commit credits people, never a model.
  */
 export function creditable(email: string): boolean {
@@ -1326,7 +1326,7 @@ export function withCredit(words: string, trailer: string): string {
 /**
  * The gaps Settings → Projects offers under When a batch starts (docs/forge.md,
  * "The batch gap"), in minutes, after As soon as a change is approved. The
- * first mate may set any whole number of minutes; Settings then offers it too.
+ * GM may set any whole number of minutes; Settings then offers it too.
  */
 export const BATCH_GAP_CHOICES: readonly number[] = [60, 120, 180, 240, 360];
 
@@ -1338,7 +1338,7 @@ export const BATCH_GAP_WORDS = {
   get description() {
     return m.settingsProjectsBatchGapDescription();
   },
-  /** The sentence the row adds while the captain paused new batches (docs/forge.md, "Batch controls"). */
+  /** The sentence the row adds while the person paused new batches (docs/forge.md, "Batch controls"). */
   paused: (at: number): string =>
     m.settingsProjectsBatchGapPaused({
       time: formatTime(at, { hour: "numeric", minute: "2-digit" }),
@@ -1406,7 +1406,7 @@ export const batchesViewSchema = z.object({
       /** When the next batch may form under the gap (epoch ms), or null for at once. */
       nextBatchAt: z.number().nullable(),
       /**
-       * When the captain paused new batches (epoch ms), or null while they form. Optional,
+       * When the person paused new batches (epoch ms), or null while they form. Optional,
        * as `head` and `stopped` below: a home from before batch controls sends none.
        */
       paused: z.number().nullable().optional(),
@@ -1480,8 +1480,8 @@ export const batchesViewSchema = z.object({
           /** The declared fixes for its hold, by key. */
           fixKeys: z.array(z.string()),
           /**
-           * The members it waits for, ready to merge, whose crewmates have not yet answered the
-           * captain's newer words (`OpenBatch.waits`); absent with none, and from an older home.
+           * The members it waits for, ready to merge, whose helpers have not yet answered the
+           * person's newer words (`OpenBatch.waits`); absent with none, and from an older home.
            */
           waits: z.array(batchTaskSchema.extend({ since: z.number() })).optional(),
           /**
@@ -1500,8 +1500,8 @@ export const batchesViewSchema = z.object({
           checks: batchChecksReadingSchema.nullable(),
           /**
            * The task repairing its hold (`OpenBatch.repair`), or a held batch of
-           * one's own change, whose crewmate repairs it; null with neither.
-           * `own` marks that change's own crewmate, `fixing` a repair that
+           * one's own change, whose helper repairs it; null with neither.
+           * `own` marks that change's own helper, `fixing` a repair that
            * declared its change the hold's fix.
            */
           repair: batchTaskSchema
@@ -1551,7 +1551,7 @@ export const batchesViewSchema = z.object({
           /** The open review, or repair assessment, of its task; null with none. */
           review: batchTaskSchema.nullable(),
           /**
-           * The captain's approval of its task stands at a version newer than
+           * The person's approval of its task stands at a version newer than
            * the one left out, and its newest run waits on that version's
            * checks: it goes in line again once they pass.
            */
@@ -1563,7 +1563,7 @@ export const batchesViewSchema = z.object({
       finished: z.array(
         finishedBatchSchema.omit({ members: true, url: true, stopped: true }).extend({
           url: z.string().nullable(),
-          /** Closed by the captain's Stop. */
+          /** Closed by the person's Stop. */
           stopped: z.boolean().optional(),
           members: z.array(batchTaskSchema),
         }),

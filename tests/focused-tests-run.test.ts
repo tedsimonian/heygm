@@ -7,7 +7,7 @@ import { computerLines, declared, repoRoot, start } from "./helpers/heavyRunLine
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-16555: a held batch and the changes behind it wait for a rebuild or a
+ * A held batch and the changes behind it wait for a rebuild or a
  * fix, whose six one-file test runs waited 30, 75 and 50 minutes behind other
  * tasks' runs. Its focused tests start at once beside the line
  * (docs/testing.md, "A conflict repair's gate"), and nothing else does.

@@ -40,7 +40,7 @@ export function emptyParsedSession(): ParsedSession {
 }
 
 /**
- * Pi session JSONL → Observe turns. Splits Firstmate's concatenated
+ * Pi session JSONL → Observe turns. Splits GM's concatenated
  * context+[user] messages so the loop is readable, redacts secrets, and
  * skips unknown / malformed lines (including a trailing partial write).
  */
@@ -260,7 +260,7 @@ export function userTurns(id: string, at: number, served: string): ObserveTurn[]
     });
   }
   const text = rawText.replace(/\r\n/g, "\n");
-  if (text.startsWith("[fm-op] context")) {
+  if (text.startsWith("[gm-op] context")) {
     const userMarker = "\n[user]\n";
     const userAt = text.indexOf(userMarker);
     if (userAt >= 0) {
@@ -271,12 +271,12 @@ export function userTurns(id: string, at: number, served: string): ObserveTurn[]
       return turns;
     }
 
-    // Operational inbox turns receive the same injected context as captain
-    // turns, followed by the actual [fm-op] payload instead of a [user]
+    // Operational inbox turns receive the same injected context as person
+    // turns, followed by the actual [gm-op] payload instead of a [user]
     // marker. Keep that wrapper out of the op row: Observe should label only
     // content that was sent as the operational message.
     const separator = "\n\n";
-    const opAt = text.indexOf(`${separator}[fm-op]`);
+    const opAt = text.indexOf(`${separator}[gm-op]`);
     if (opAt >= 0) {
       const context = redactObserveText(text.slice(0, opAt).trim());
       const op = redactObserveText(text.slice(opAt + separator.length).trim());
@@ -287,7 +287,7 @@ export function userTurns(id: string, at: number, served: string): ObserveTurn[]
 
     return [{ id: `${id}:context`, at, kind: "context", text: redactObserveText(text) }];
   }
-  if (text.startsWith("[fm-op]")) {
+  if (text.startsWith("[gm-op]")) {
     return [{ id, at, kind: "op", text: redactObserveText(text) }];
   }
   return [{ id, at, kind: "user", text: redactObserveText(text) }];

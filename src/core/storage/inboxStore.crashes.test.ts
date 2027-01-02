@@ -1,12 +1,12 @@
 /**
- * INF-9988 part 6, the crash breaker (docs/inbox.md, "A turn the app stops
+ * The crash breaker (docs/inbox.md, "A turn the app stops
  * under twice"): a lane whose turn was running at two unexpected ends of the
  * app in a row, with no turn answering between, is held with its rows kept
  * and never attempted; a quit keeps today's rule, and other lanes carry on.
  */
 import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
-import { FIRSTMATE_RECIPIENT, INBOX_GRACE_MS, InboxStore } from "./inboxStore";
+import { GM_RECIPIENT, INBOX_GRACE_MS, InboxStore } from "./inboxStore";
 
 /** A store on a clock the test moves; a new store over the same database is the next launch. */
 function setup() {
@@ -86,17 +86,17 @@ describe("InboxStore's crash breaker", () => {
     expect(inbox.stuck("task-2")).toBeUndefined();
   });
 
-  it("holds only the lane whose turn ran, never the first mate's, and leaves a lane on another computer in flight", () => {
+  it("holds only the lane whose turn ran, never the GM's, and leaves a lane on another computer in flight", () => {
     const { launch } = setup();
     let inbox = launch();
     const running = inbox.enqueue("task-1", "Run the release checklist");
     const waiting = inbox.enqueue("task-2", "Update the changelog");
     const there = inbox.enqueue("task-3", "Build on the other computer");
-    const firstmate = inbox.enqueue(FIRSTMATE_RECIPIENT, "The user asked");
+    const gm = inbox.enqueue(GM_RECIPIENT, "The user asked");
     // task-3's turn runs on a computer that runs work, which goes on without this app.
     inbox.markDelivered([there]);
     for (let end = 0; end < 2; end += 1) {
-      inbox.markDelivered([running, firstmate]);
+      inbox.markDelivered([running, gm]);
       inbox = launch();
       inbox.resetInFlight(["task-3"], { unexpected: true });
     }
@@ -104,7 +104,7 @@ describe("InboxStore's crash breaker", () => {
     expect(inbox.stuck("task-2")).toBeUndefined();
     expect(inbox.stuck("task-3")).toBeUndefined();
     expect(inbox.inFlight("task-3").map((row) => row.id)).toEqual([there]);
-    expect(inbox.stuck(FIRSTMATE_RECIPIENT)).toBeUndefined();
+    expect(inbox.stuck(GM_RECIPIENT)).toBeUndefined();
     expect(inbox.allFor("task-2").map((row) => row.id)).toEqual([waiting]);
   });
 
@@ -127,7 +127,7 @@ describe("InboxStore's crash breaker", () => {
     expect(inbox.stuck("task-2")).toBeUndefined();
   });
 
-  it("lets a held lane go when the first mate answers, its count started again", () => {
+  it("lets a held lane go when the GM answers, its count started again", () => {
     const { clock, launch } = setup();
     const inbox = launch();
     const id = inbox.enqueue("task-1", "Run the release checklist");
@@ -145,8 +145,8 @@ describe("InboxStore's crash breaker", () => {
     expect(inbox.releaseCut([id], { unexpected: true })).toEqual({ held: true });
   });
 
-  // INF-9997's review: a move the host made by itself answers nothing about the
-  // crash; a move the first mate or the captain asked for does.
+  // A review: a move the host made by itself answers nothing about the
+  // crash; a move the GM or the person asked for does.
   it("keeps the hold through a move the host made by itself, and lets it go on a move asked for", () => {
     const { launch } = setup();
     const inbox = launch();

@@ -2,7 +2,7 @@ import { COMMAND_NOTICE_WORDS } from "@shared/commandNotice";
 import { describe, expect, it } from "vitest";
 import { macStartReasonFromLog } from "./macStartReason";
 
-// INF-7226 recorded these launchd lines on a disposable macOS 26.6.2 Mac.
+// An earlier task recorded these launchd lines on a disposable macOS 26.6.2 Mac.
 const denied = [
   "2026-11-28 07:42:50.459 E  launchd[1:2712] [gui/501/com.heygm.heygm.run [1182]:] Service could not initialize: posix_spawn(/Applications/HeyGM.app/Contents/MacOS/HeyGM), error 0xd - Permission denied",
   "2026-11-28 07:43:00.469 E  launchd[1:2765] [gui/501/com.heygm.heygm.run [1187]:] Service could not initialize: posix_spawn(/Applications/HeyGM.app/Contents/MacOS/HeyGM), error 0xd - Permission denied",

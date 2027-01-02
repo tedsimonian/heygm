@@ -306,7 +306,7 @@ export class BitbucketClient {
         }
         if (!response.ok) {
           const said = await this.words(response);
-          // i18n-exempt: names the request in an error served to the crewmate
+          // i18n-exempt: names the request in an error served to the helper
           const answered = `${this.place} answered ${response.status} to GET ${path}${said ? `: ${said}` : ""}`;
           if (response.status === 401) this.options.onSignInRejected?.();
           throw new BitbucketRefusal(response.status, answered);

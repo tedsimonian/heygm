@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-3454's phone part, the captain's choice how=catch: "Catch it in the app, with pasting the address as the
+/// An earlier task's phone part, the person's choice how=catch: "Catch it in the app, with pasting the address as the
 /// fallback, like the computers". The listener is the real one on this computer's loopback address; the browser is
 /// URLSession; the computer it hands the return to is a stand-in that records what it was given.
 @Suite struct PhoneSignInReturnTests {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SECRETS_CUSTODY_NAMES } from "./nativeSecrets";
 import { createWindowsSecretCustody, type WindowsCustodyApi } from "./windowsSecretCustody";
 
-// Intent: the captain's answer on INF-4260, "Add Secrets on Windows first, as
+// Intent: the person's answer on an earlier task, "Add Secrets on Windows first, as
 // a new piece before piece 11": Windows custody in Credential Manager with no
 // plaintext or unprotected fallback, one credential per slot under the
 // flavor's name, and what Windows answers is what the owner hears

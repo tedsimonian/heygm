@@ -166,8 +166,8 @@
     "plural": "count",
     "other": "{count} không khởi chạy được"
   },
-  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "phát hiện trên {key}",
+  "nowPanelRowGm": "GM",
   "nowPanelRowHeld": "đang tạm giữ",
   "nowPanelRowMaintainers": "người bảo trì",
   "nowPanelRowNewCount": {

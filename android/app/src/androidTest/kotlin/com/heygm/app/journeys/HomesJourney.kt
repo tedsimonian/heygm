@@ -145,7 +145,7 @@ class HomesJourney : Journey() {
     }
 
     /**
-     * Settings' First mate side names the computer shown and that it is in reach, Live, as the iPhone's `reach("Live")`
+     * Settings' GM side names the computer shown and that it is in reach, Live, as the iPhone's `reach("Live")`
      * waits for, and its This phone side the theme worn when `theme` names one.
      */
     private fun shows(name: String, theme: String? = null) {

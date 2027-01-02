@@ -9,7 +9,7 @@ export const BOOTSTRAP_RESAMPLES = 10_000;
 export type Side = "heygm" | "plain";
 
 export type ComparisonCall = {
-  seat: "builder" | "firstmate";
+  seat: "builder" | "gm";
   model: string;
   startedAt: number;
   endedAt: number | null;
@@ -36,7 +36,7 @@ export type ComparisonTrial = {
   toolMs: number | null;
   /** Part of `wallMs` no turn ran in while the builder's background work did; absent where none was recorded. */
   waitMs?: number;
-  firstmateMs: number;
+  gmMs: number;
   countedInput?: number;
   notStarted?: boolean;
   commands?: ComparisonCall["commands"];
@@ -86,11 +86,11 @@ export function trialMetrics(trial: ComparisonTrial, builderOnly = false) {
     summaries: calls.reduce((total, call) => total + call.summaries, 0),
     appCommands: commands.length,
     appRefusals: commands.filter(({ refused }) => refused).length,
-    wallMs: builderOnly ? trial.wallMs - trial.firstmateMs : trial.wallMs,
+    wallMs: builderOnly ? trial.wallMs - trial.gmMs : trial.wallMs,
     modelMs: trial.modelMs,
     toolMs: trial.toolMs,
     waitMs: trial.waitMs ?? 0,
-    firstmateMs: builderOnly ? 0 : trial.firstmateMs,
+    gmMs: builderOnly ? 0 : trial.gmMs,
   };
 }
 
@@ -204,7 +204,7 @@ export function scoreComparison(trials: ComparisonTrial[], threshold = 1.25) {
     verdict, reasons, threshold, seed: BOOTSTRAP_SEED, resamples: BOOTSTRAP_RESAMPLES,
     bothSolvedTasks: comparable.length, comparison, heygm, plain, perTask,
     trials: rows.map((row) => ({ ...row, unassignedMs: row.modelMs === null || row.toolMs === null ? null :
-      Math.max(0, row.wallMs - row.firstmateMs - row.modelMs - row.toolMs - row.effort.waitMs) })),
+      Math.max(0, row.wallMs - row.gmMs - row.modelMs - row.toolMs - row.effort.waitMs) })),
   };
 }
 

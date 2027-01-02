@@ -3,7 +3,7 @@ import { lstat, open, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { CARD_FILE_PIECE_BYTES } from "@shared/cardFiles";
 
-/** Names travel with forward slashes even when the first mate runs on Windows. */
+/** Names travel with forward slashes even when the GM runs on Windows. */
 export async function runbookFiles(root: string): Promise<string[]> {
   const files: string[] = [];
   async function list(folder: string, prefix: string) {

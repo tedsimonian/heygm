@@ -11,7 +11,7 @@ import { FrameController } from "./frameController";
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-// INF-17658's plan, section 3: a card's script "reads the bytes through the bridge, as inf.data reads
+// A plan, section 3: a card's script "reads the bytes through the bridge, as gm.data reads
 // JSON", and "only names in the card's own body are answered".
 describe("the bytes verb (a card's binary file)", () => {
   const engine = keptLibraryName("t1", ADDING_ENGINE, "bin");
@@ -48,9 +48,9 @@ describe("the bytes verb (a card's binary file)", () => {
       },
       { post: (message) => posted.push(message) },
     );
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     const ask = (id: number, src: string) =>
-      controller.receive({ fm: 2, type: "request", id, verb: "bytes", src });
+      controller.receive({ gm: 2, type: "request", id, verb: "bytes", src });
     return { ask, asked, responses: () => posted.filter((one) => one.type === "response") };
   }
 

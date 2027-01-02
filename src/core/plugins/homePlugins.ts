@@ -1,8 +1,8 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { BUILTIN_SURFACES } from "@shared/surfaces";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { Ticker } from "../orchestrator/ticker";
 import type { AppPaths } from "../paths";
 import { bindPanelRemoval, type PanelRemovalParts } from "../personal/panelRemoval";
@@ -47,8 +47,8 @@ export async function startHomePlugins({
   projectPanels?: Pick<ProjectPanels, "bindCards" | "add" | "decline">;
   paths: AppPaths;
   personalStore: PersonalStore;
-  supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
-  broadcastEvent: (event: FmEvent) => void;
+  supervisor: Pick<StudioSupervisor, "cards" | "hostOps">;
+  broadcastEvent: (event: GmEvent) => void;
   personal: Pick<
     PersonalExtensions,
     | "refresh"
@@ -71,7 +71,7 @@ export async function startHomePlugins({
     now: ticker.now,
   });
   // Install by talking (Phase A, A2a): the installer stages a plugin and
-  // asks on the host's consent card; the supervisor routes the captain's
+  // asks on the host's consent card; the supervisor routes the person's
   // click on it (a host effect only his click on the card's controls runs).
   const pluginInstaller = new PluginInstaller({
     records: pluginRecords,
@@ -93,7 +93,7 @@ export async function startHomePlugins({
     hasOwnPanel: (id) => personal.hasOwnFolder(id),
     forgetPresses: (which) => personal.forgetSlicePresses(which),
     // An added plugin may not take the id of an app panel or of one of the
-    // captain's own, whether or not the switch has them mounted right now.
+    // person's own, whether or not the switch has them mounted right now.
     reservedIds: async () => [
       ...BUILTIN_SURFACES.map((surface) => surface.id),
       ...runbooks
@@ -128,7 +128,7 @@ export async function startHomePlugins({
       }
       void pluginInstaller.add(id).catch((error: unknown) => {
         broadcastEvent({
-          type: "firstmate_note",
+          type: "gm_note",
           text: `Could not add the panel "${id}": ${error instanceof Error ? error.message : String(error)}`,
         });
       });

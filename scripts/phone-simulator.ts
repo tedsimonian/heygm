@@ -18,7 +18,7 @@ export type SimulatorCatalog = { devicetypes: DeviceType[]; runtimes: Runtime[] 
 export type PhoneDevicePin = { name: string; ios: string; iosBuild: string };
 export type PhonePin = { xcode: string; devices: Record<PhoneDevice, PhoneDevicePin> };
 
-/** INF-1645: every Mac's phone check uses one Xcode, named only in phone-pin.json. INF-4241 piece 8 (the captain's "the
+/** Every Mac's phone check uses one Xcode, named only in phone-pin.json. An earlier task (the person's "the
  * iPhone 16 and iPad stay on iOS 27.0"): each device names its own iOS simulator, because Apple's iOS 27.1 simulator
  * runs only the iPhone Duo and iOS 27.0 runs every device but the Duo. */
 export const PHONE_PIN: PhonePin = JSON.parse(readFileSync(new URL("./phone-pin.json", import.meta.url), "utf8"));
@@ -42,7 +42,7 @@ export function phoneXcode(reading: string) {
  * iPad's 2064 x 2752, on the device's own pinned iOS simulator, so store pictures come from the runtime the check uses. */
 export const PHONE_STORE_SIZES: Readonly<Record<"iphone" | "ipad", string>> = { iphone: "iPhone 17 Pro Max", ipad: "iPad Pro 13-inch (M4)" };
 
-/** The device's own pinned runtime and its type; never a newer or older runtime in its place (INF-1552, INF-1645).
+/** The device's own pinned runtime and its type; never a newer or older runtime in its place.
  * `store` swaps the device type for its App Store picture size (`PHONE_STORE_SIZES`) and keeps the runtime. */
 export function phoneSimulator(catalog: SimulatorCatalog, device: PhoneDevice, { store = false } = {}) {
   if (store && device === "duo") throw new Error("The App Store takes pictures of the iPhone and the iPad, not the iPhone Duo");
@@ -98,7 +98,7 @@ const holdsNoCache = (folder: string) => {
 };
 
 /**
- * INF-2445: on the phone check's virtual Mac, an obsolete cache build left the pinned runtime's folder holding only its
+ * On the phone check's virtual Mac, an obsolete cache build left the pinned runtime's folder holding only its
  * warning that the runtime ships its own cache. CoreSimulator still names any such folder as the simulator's cache
  * folder; its processes fall back to the runtime's own cache, but the simulator's log never stores that cache's words,
  * so the kept log writes `<compose failure [shared UUID]>` for every message whose words live there, SpringBoard's
@@ -116,7 +116,7 @@ export async function removeEmptyPhoneSharedCache(folder: string, remove: () => 
 }
 
 /**
- * How long the gate waits for a simulator to finish booting (INF-3689). Sixteen passing phone checks on the phone Macs
+ * How long the gate waits for a simulator to finish booting. Sixteen passing phone checks on the phone Macs
  * started their new simulator in 0.4 to 0.8 minutes, half of them in 0.5, while the app built beside it, and a first
  * boot of the pinned iPhone on a Mac mini took 15 seconds. A release check's iPhone boot never finished, and the check
  * sat silent until its job's 90-minute limit. The wait runs on the load clock, so a busy Mac stretches it, up to the
@@ -129,7 +129,7 @@ const BOOT_STEP = /^\[[^\]]+\] Status=/;
 
 /**
  * Waits for `boot` - `simctl bootstatus <simulator> -b`, which boots the simulator and prints each step of its boot
- * through `heard` - to end, within `budget` (INF-3689). A boot still running then is stopped through `stop`, and the
+ * through `heard` - to end, within `budget`. A boot still running then is stopped through `stop`, and the
  * wait fails naming the device, the simulator, the minutes it waited and the last step the boot printed, so a boot
  * that never finishes fails its check in minutes instead of at the job's own time limit.
  */
@@ -174,7 +174,7 @@ export async function phoneSimulatorBooted({
 }
 
 /**
- * How long the gate waits, after a simulator finished booting, for its wallpaper prewarm to finish (INF-6058). The
+ * How long the gate waits, after a simulator finished booting, for its wallpaper prewarm to finish. The
  * simulator's background-task scheduler (dasd) gives that task a five-minute window from SpringBoard's submission;
  * with two simulators booting at once on a Mac mini, SpringBoard submitted it up to 1.6 minutes after the boot
  * finished, and the prewarm then ran for 9 to 37 seconds there and 45 seconds on a phone Mac. The wait runs on the
@@ -199,8 +199,8 @@ export const PREWARM_FAILURE_LOG =
   ' OR (process == "dasd" AND eventMessage CONTAINS "posterboardupdate")';
 
 /**
- * Waits until the simulator's wallpaper prewarm since `booting`, the start of its latest boot, has finished
- * (INF-6058). Minutes after every boot the simulator's scheduler runs SpringBoard's one-time task
+ * Waits until the simulator's wallpaper prewarm since `booting`, the start of its latest boot, has finished.
+ * Minutes after every boot the simulator's scheduler runs SpringBoard's one-time task
  * `com.apple.springboard.posterboardupdate.prewarm`, which starts some thirty wallpaper extensions at once; on a phone
  * Mac it ran 45 seconds inside the take-over part, and the Face ID prompt the part waits for missed its five-second
  * start. The iPhone, the iPad and the Duo all run it, and run it again after each boot. `run` runs `xcrun` with the
@@ -291,7 +291,7 @@ export async function phonePrewarmFinished({
 }
 
 /**
- * How long the gate waits for a simulator's Face ID interface to start (INF-7013). On the phone Macs its start took 1
+ * How long the gate waits for a simulator's Face ID interface to start. On the phone Macs its start took 1
  * to 10 seconds. The wait runs on the load clock, so a busy Mac stretches it, up to the clock's wall cap.
  */
 export const PHONE_FACE_ID_BUDGET_MS = 2 * 60_000;
@@ -318,8 +318,8 @@ export async function buildPhoneFaceId(run: (command: string, args: string[]) =>
 }
 
 /**
- * Starts the simulator's Face ID interface, unless it already runs, and waits until its process has started
- * (INF-7013). iOS gives a Face ID request five seconds to show its prompt, and a request that finds no interface
+ * Starts the simulator's Face ID interface, unless it already runs, and waits until its process has started.
+ * iOS gives a Face ID request five seconds to show its prompt, and a request that finds no interface
  * running starts its process inside those five seconds; on a busy phone Mac that start took up to 10 seconds, and the
  * request failed with LocalAuthentication's error -1000. Once started, the interface stays running, suspended between
  * prompts, and every later request on that simulator uses it. `run` runs `xcrun` with the given arguments, giving each

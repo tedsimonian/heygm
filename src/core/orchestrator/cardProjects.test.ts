@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { fakeClockEachTest, setup, toolsOf } from "../../../tests/helpers/firstmateHarness";
+import { fakeClockEachTest, setup, toolsOf } from "../../../tests/helpers/gmHarness";
 import { seedProject } from "../workspace/seedProject";
-import { firstmateCardProjects } from "./cardProjects";
+import { gmCardProjects } from "./cardProjects";
 
 // The harness chains real git and is not about the utility-QoS clamp (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -11,9 +11,9 @@ vi.mock("../utilityQos", async (importOriginal) =>
 fakeClockEachTest();
 
 /**
- * #311, part first-mate-card-project of the approved plan: a first mate card
+ * #311, part gm-card-project of the approved plan: a GM card
  * shows the projects of the tasks its buttons act on (task_id) and names in
- * related, read when the card is served - the captain's answer "Only from
+ * related, read when the card is served - the person's answer "Only from
  * the tasks its buttons act on or it names". Driven through the real
  * emit_card over a scripted session.
  */
@@ -42,7 +42,7 @@ async function fleet() {
     const shown = await toolsOf(specs)
       .get("emit_card")
       ?.execute("emit", { body: "<p>It is ready.</p>", ...card });
-    return shown?.content[0]?.text?.match(/\((card-fm-[^)]+)\)/)?.[1] ?? "";
+    return shown?.content[0]?.text?.match(/\((card-gm-[^)]+)\)/)?.[1] ?? "";
   };
   const keys = (id: string) =>
     supervisor.cards
@@ -59,15 +59,15 @@ const choices = [
   { id: "hold", label: "Hold it" },
 ];
 
-describe("a first mate card's projects", () => {
+describe("a GM card's projects", () => {
   it("names the project of the task its buttons act on, and no task", async () => {
     const { emit, shown, task } = await fleet();
     const id = await emit({ title: "Ship the release?", task_id: "release", actions: choices });
     expect(shown(id)?.projects).toEqual([
       { projectId: task("release").projectId, key: "APP", taskId: "release" },
     ]);
-    // Its head still names no task (INF-2714).
-    expect(shown(id)?.meta).toBe("firstmate");
+    // Its head still names no task.
+    expect(shown(id)?.meta).toBe("gm");
   });
 
   it("leads with the acted-on task's project, then each named task's project once", async () => {
@@ -105,7 +105,7 @@ describe("a first mate card's projects", () => {
     expect(keys(id)).toEqual(["APP"]);
   });
 
-  // INF-10151's review: the related links on a task's record pile up from
+  // A review: the related links on a task's record pile up from
   // every card about it and never go, so they are not the card's own list.
   it("shows only the tasks this card names, never an earlier card's on the same task", async () => {
     const { emit, keys } = await fleet();
@@ -147,13 +147,13 @@ describe("a first mate card's projects", () => {
 
   it("leaves a card that heads with its task's key alone", async () => {
     const { tasks } = await fleet();
-    // A first mate card closing out a task heads with that task (`aboutTask`).
+    // A GM card closing out a task heads with that task (`aboutTask`).
     const closing = {
-      id: "card-fm-release",
-      author: "firstmate" as const,
+      id: "card-gm-release",
+      author: "gm" as const,
       meta: "Prepare the desktop release",
       taskId: "release",
     };
-    expect(firstmateCardProjects(tasks, closing)).toBeUndefined();
+    expect(gmCardProjects(tasks, closing)).toBeUndefined();
   });
 });

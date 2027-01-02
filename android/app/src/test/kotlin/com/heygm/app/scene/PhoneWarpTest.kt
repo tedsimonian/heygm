@@ -10,17 +10,17 @@ import kotlin.math.hypot
 import kotlin.math.min
 
 /**
- * Port the crew scene's painters and replay the desktop traces from generate-phone-scene.ts. The iPhone's own intent
- * (PhoneWarpTests): the warp fidgets play on the phone as on the Mac (the captain's ask: add all three), only the crew
- * circling the first mate ride along (the captain's answer: only the crew circling the first mate), and every rider
+ * Port the studio scene's painters and replay the desktop traces from generate-phone-scene.ts. The iPhone's own intent
+ * (PhoneWarpTests): the warp fidgets play on the phone as on the Mac (the person's ask: add all three), only the studio
+ * circling the GM ride along (the person's answer: only the studio circling the GM), and every rider
  * comes home to its own seat on its own orbit.
  */
 class PhoneWarpTest {
     init { SceneFixtures.install() }
 
     @Test
-    fun everyWarpTakesOnlyTheHomeCrewAndBringsEachHomeToItsSeat() {
-        val roster = SceneBoards.crew(home = 8, remote = 3)
+    fun everyWarpTakesOnlyTheHomeStudioAndBringsEachHomeToItsSeat() {
+        val roster = SceneBoards.studio(home = 8, remote = 3)
         val home = roster.computers.first { it.id == "home" }
         for (variant in listOf(Fidget.TUNNEL, Fidget.SPHERE, Fidget.CORKSCREW)) {
             val riding = PhoneSceneMotion(); val still = PhoneSceneMotion()
@@ -42,10 +42,10 @@ class PhoneWarpTest {
                 }
                 last = a
             }
-            assertTrue("$variant: the home crew ride the warp", moved > 20)
+            assertTrue("$variant: the home studio ride the warp", moved > 20)
             assertNull("$variant: the warp has ended", riding.warp)
             for (glyph in last!!.glyphs.filter { it.taskId.startsWith("home") }) {
-                val seat = home.book.crew.getValue(glyph.taskId); val orbit = glyph.orbit!!
+                val seat = home.book.studio.getValue(glyph.taskId); val orbit = glyph.orbit!!
                 assertEquals("$variant ${glyph.taskId}'s orbit", seat.plane, SeatBook.swiftRound(orbit.plane).toInt())
                 val drawn = PhoneSceneRoster.projected(orbit)
                 assertEquals("$variant ${glyph.taskId}", glyph.center.x + drawn.point.x, glyph.point.x, 0.5)

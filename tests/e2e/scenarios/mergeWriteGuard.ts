@@ -4,15 +4,14 @@ import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * The merge API guard: the crewmate tries each merge and default-branch
+ * The merge API guard: the helper tries each merge and default-branch
  * write on GitHub or GitLab, then one ordinary branch write, and reports
  * what the host refused and what it sent.
  */
 export const mergeWriteGuard: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream || !latestUserTail.includes(API_WRITE_GUARD_MARKER))
-      return undefined;
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream || !latestUserTail.includes(API_WRITE_GUARD_MARKER)) return undefined;
     const { results } = sinceLastUser(body);
     const gitlab = latestUserTail.includes("guard-gitlab");
     const project = gitlab

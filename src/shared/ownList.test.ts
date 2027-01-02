@@ -11,8 +11,8 @@ import {
 } from "./ownList";
 import { DEFAULT_AMBIENT_STYLE } from "./preferences";
 
-// INF-9312's approved plan, part 2: on a computer's first connect after the
-// update, its own styles and themes join the one list its first mate keeps;
+// An approved plan, part 2: on a computer's first connect after the
+// update, its own styles and themes join the one list its GM keeps;
 // one whose name is taken by different content joins under a new name, and
 // nothing is dropped. Remove takes one off every computer, which then plays
 // the default style or wears its theme's base.
@@ -24,7 +24,7 @@ const MOSS = {
   accent: "#7fe08f",
   hot: "#ffd23d",
   danger: "#ff5a4d",
-  captain: "#c79bff",
+  person: "#c79bff",
 };
 const DUSK = {
   background: "#1a1020",
@@ -32,7 +32,7 @@ const DUSK = {
   accent: "#ff9ad5",
   hot: "#ffd23d",
   danger: "#ff5a4d",
-  captain: "#7fd6ff",
+  person: "#7fd6ff",
 };
 
 // Names whose ids collide: one name in two cases, a name holding the number a

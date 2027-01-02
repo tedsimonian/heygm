@@ -13,7 +13,7 @@ import * as compiled from "../src/shared/i18n/messages.generated.ts";
 
 /**
  * The rule the compiled modules keep (docs/i18n.md, "The catalog"), however
- * they are written for the build (INF-17491): in every language, every message
+ * they are written for the build: in every language, every message
  * the catalog has answers the catalog's own words with the caller's blanks
  * filled, and a count picks its plural form and is written as that language
  * writes numbers. Every message of every language is checked, a plural one at

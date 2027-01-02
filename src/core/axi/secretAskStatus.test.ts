@@ -9,7 +9,6 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { SecretUsesThere } from "../helper/secretUses";
 import { hostEnv } from "../hostEnv";
 import {
   SECRET_ASK_WORDS,
@@ -21,10 +20,11 @@ import { ProtectedSecrets } from "../secrets/protected";
 import { SECRETS_COMMAND, type SecretsCommand } from "../secrets/requests";
 import { SecretsSettings } from "../secrets/settings";
 import { forkChildProcess } from "../sql/forkChildProcess";
+import { SecretUsesThere } from "../workMode/secretUses";
 import { AxiChannel } from "./channel";
 
-// Intent: issue #424, reproduced by INF-11116: `status <ask id>` answered a
-// bare `unavailable: true` even on a working store, which a crewmate reads as
+// Intent: issue #424, reproduced by an earlier task: `status <ask id>` answered a
+// bare `unavailable: true` even on a working store, which a helper reads as
 // Secrets being down. It answers the ask's state - waiting, kept with its
 // references, not kept or withdrawn - and an id the task never used answers
 // words saying so. Custody is the disposable stand-in; everything else, the
@@ -200,10 +200,10 @@ describe("reading an ask's state with status", () => {
   });
 });
 
-// Intent: INF-17632, "naming a kept secret, a local program connection (or one
+// Intent: "naming a kept secret, a local program connection (or one
 // being added), a variable, a reason and an id ... each refusal says what
-// passes": the command carries those five and nothing else, on the first
-// mate's computer and on one that runs work. Which connections there are is a
+// passes": the command carries those five and nothing else, on the
+// GM's computer and on one that runs work. Which connections there are is a
 // stand-in; the command process, its channel, the asks and Secrets are real.
 describe("giving a kept secret to a connection by command", () => {
   const TO = { connection: "Notes", variable: "NOTES_KEY" };

@@ -45,7 +45,7 @@ type Evidence = Row["evidence"][number];
  * A kept file as the section draws it. Files stay private to the app: a
  * picture or recording opens in the picture viewer from a fold, and a kept
  * text transcript is one line, its name and size, that opens it in the log
- * reader over the card; its text never reaches the data (INF-3887: 37
+ * reader over the card; its text never reaches the data (37
  * pasted logs made a merge card 1,383,135 characters long, past what the
  * window opens).
  */
@@ -109,7 +109,7 @@ export function liveValidationData(summary: LiveValidationSummary): RecordData {
 }
 
 /** The log reader's own buttons, which a record section may draw (`evidence.card.html`). */
-const LOG_BUTTON = /<button type="button" data-inf-log="[^"<>]*"(?: data-inf-log-bytes="\d+")?>/g;
+const LOG_BUTTON = /<button type="button" data-gm-log="[^"<>]*"(?: data-gm-log-bytes="\d+")?>/g;
 
 /**
  * What a runbook's replacement draws that a merge card cannot hold, by the
@@ -160,9 +160,9 @@ type Drawing = {
 /** What a fallback says the replacement could not draw. */
 const DRAWN_FROM: Record<CardSectionRecord, string> = {
   "live-validation": "record",
-  // i18n-exempt: part of the fallback served to the crewmate as a tool answer
+  // i18n-exempt: part of the fallback served to the helper as a tool answer
   checked: "checked facts",
-  // i18n-exempt: part of the fallback served to the crewmate as a tool answer
+  // i18n-exempt: part of the fallback served to the helper as a tool answer
   verification: "verification lines",
 };
 
@@ -258,7 +258,7 @@ export function recordSections(
 /**
  * What prepare_change's answer adds when a runbook's section for what the
  * host holds cannot draw this story's data, so its card and pull request
- * draw the app's own: the reason, for the crewmate to report, since the
+ * draw the app's own: the reason, for the helper to report, since the
  * story itself is fine; undefined when nothing falls back.
  */
 export function recordFallbackWords(
@@ -267,7 +267,7 @@ export function recordFallbackWords(
 ): string | undefined {
   const words = drawings(story, lookup).flatMap(({ fallback }) =>
     fallback
-      ? // i18n-exempt: served to the crewmate as a tool answer
+      ? // i18n-exempt: served to the helper as a tool answer
         [
           `The runbook's ${fallback.title} section cannot draw this change's ${fallback.what}, so its merge card and pull request show the app's own: ${fallback.problem} Report this to the GM; the runbook's files need the fix.`,
         ]

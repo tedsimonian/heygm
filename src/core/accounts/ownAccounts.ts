@@ -65,7 +65,7 @@ import {
 import { CredentialHealthService } from "./credentialHealthService";
 
 /**
- * A computer's own sign-ins, built once for every computer (docs/helper.md,
+ * A computer's own sign-ins, built once for every computer (docs/work-mode.md,
  * "A new feature"): the account store with its model lists, the renewal
  * that runs before a sign-in expires, and the allowance read from each
  * account's own store, with what a reading, a cut-off and Keep going on
@@ -200,7 +200,7 @@ export type OwnAllowance = {
   ) => Promise<void>;
   /**
    * Each account `limitRefused` heard of, with when its newest refusal came,
-   * for the first mate's allowance line on every computer (docs/quota.md,
+   * for the GM's allowance line on every computer (docs/quota.md,
    * "Offering a reader"): a fact of this run only, kept whether or not the
    * account has a reader.
    */
@@ -510,7 +510,7 @@ export function ownAllowance(
                   {
                     accountId: account.id,
                     accountLabel: account.label,
-                    quotaId: account.providerId as `fm-custom-${string}`,
+                    quotaId: account.providerId as `gm-custom-${string}`,
                     piId: account.providerId,
                     providerLabel: account.label,
                   },

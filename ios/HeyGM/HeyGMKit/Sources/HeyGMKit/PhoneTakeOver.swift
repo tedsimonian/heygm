@@ -1,6 +1,6 @@
 import Foundation
 
-/// INF-4207 piece 9, the phone's side of taking over (docs/devices.md, "Taking over from a phone";
+/// The phone's side of taking over (docs/devices.md, "Taking over from a phone";
 /// `src/shared/standbyPhone.ts`): each welcome names the computers that keep a copy of the record, with the pin of
 /// each one's own key and where it listens, and the phone keeps them with its paired record. While the home is out
 /// of reach the phone reaches each one there, shows what Take over rests on, and asks one to take over once the
@@ -17,7 +17,7 @@ public struct PhoneStandby: Codable, Equatable, Sendable, Identifiable {
         self.deviceID = deviceID; self.name = name; self.pin = pin; self.listens = listens
     }
 
-    /// The list a welcome or `inf:home:routes` carries; nil when it carries none, as a home from before. An entry
+    /// The list a welcome or `gm:home:routes` carries; nil when it carries none, as a home from before. An entry
     /// that is not whole is left out, never guessed.
     public static func list(_ value: Any?) -> [PhoneStandby]? {
         guard let entries = value as? [[String: Any]] else { return nil }
@@ -33,7 +33,7 @@ public struct PhoneStandby: Codable, Equatable, Sendable, Identifiable {
     }
 }
 
-/// What one computer that keeps a copy says Take over rests on there (`inf:standby:offer`), as its own window shows it.
+/// What one computer that keeps a copy says Take over rests on there (`gm:standby:offer`), as its own window shows it.
 public struct PhoneTakeOverOffer: Equatable, Sendable {
     public enum Contact: String, Sendable { case reaching, inReach = "in-reach", lost, closed }
     public struct Copy: Equatable, Sendable {
@@ -117,7 +117,7 @@ public enum PhoneTakeOver {
         return next == mac ? nil : next
     }
 
-    /// The paired record after `inf:home:routes`: the computers that keep a copy as the home now lists them. Its
+    /// The paired record after `gm:home:routes`: the computers that keep a copy as the home now lists them. Its
     /// addresses are the welcome's own, refreshed the same way.
     public static func routed(_ mac: JoinedMac, payload: Any?) -> JoinedMac? {
         guard let routes = payload as? [String: Any] else { return nil }
@@ -219,7 +219,7 @@ public enum StandbyLink {
     }
 
     /// The person's Take over, confirmed on this phone. `id` names the ask, so one asked again after a dropped link is
-    /// the same takeover. Answers once the work there started the first mate or refused.
+    /// the same takeover. Answers once the work there started the GM or refused.
     public static func takeOver(_ standby: PhoneStandby, phone: PhoneIdentity, id: UUID)
         async throws -> PhoneTakeOverOffer.Answer {
         let value = try await ask(standby, phone: phone, channel: PhoneStandbyContract.takeOver,

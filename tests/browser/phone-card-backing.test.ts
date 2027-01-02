@@ -2,7 +2,7 @@ import { beforeAll, beforeEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 
 /**
- * The captain's Start on INF-17201 ("the bg color is buggy?"): in a dark theme an Android card's body draws over the
+ * The person's Start on an earlier task ("the bg color is buggy?"): in a dark theme an Android card's body draws over the
  * card, not over a gray block. Chromium, which draws Android's web view, backs a frame whose color scheme differs from
  * its page's with an opaque #121212. The phones' own card page (`cardHost.ts`) draws here over a surface of one color,
  * as the web view lies over the card, and that color must show beside the body's words.

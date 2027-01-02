@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { screenSharingHost, type ThisMac } from "./thisMac";
 
 // docs/macos-privacy.md: the window must not offer or open Screen Sharing to its own Mac.
-it("only another Mac can reach the first mate through Screen Sharing", () => {
+it("only another Mac can reach the GM through Screen Sharing", () => {
   const home: ThisMac = { role: "home", left: null };
   const paired: ThisMac = {
     role: "view",

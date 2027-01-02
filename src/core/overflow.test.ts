@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { removeLater, scratchDir } from "../../tests/helpers/scratchDirs";
 import {
   appendOverflow,
-  CUT_FILE_FIRSTMATE_HINT,
+  CUT_FILE_GM_HINT,
   capWithOverflow,
   initOverflowDir,
   type MessageFile,
@@ -14,7 +14,7 @@ import {
   withPastedFiles,
 } from "./overflow";
 
-// INF-1767: a shared worker may already have run taskService.test.ts and wired
+// A shared worker may already have run taskService.test.ts and wired
 // its overflow directory. Load an unconfigured module for this pre-boot case;
 // a script that never calls initOverflowDir must still get a usable path.
 it("falls back to the OS temp dir when no app dir has been wired yet", async () => {
@@ -32,7 +32,7 @@ describe("capWithOverflow", () => {
   let dir: string;
 
   beforeEach(() => {
-    dir = scratchDir("fm-overflow-test-");
+    dir = scratchDir("gm-overflow-test-");
     initOverflowDir(dir);
   });
 
@@ -67,23 +67,23 @@ describe("capWithOverflow", () => {
     expect(sent).toContain("[truncated 0 more characters;");
   });
 
-  it("adds the first mate's hint under the pointer only when its copy of a file was cut", () => {
-    // INF-7549: a cut file tells the first mate to start a crewmate for the rest.
+  it("adds the GM's hint under the pointer only when its copy of a file was cut", () => {
+    // A cut file tells the GM to start a helper for the rest.
     const log = "vite: transformed module in 41 ms\n".repeat(80);
-    const cut = withPastedFiles("Why is the build slow?", [{ text: log }], undefined, "firstmate");
+    const cut = withPastedFiles("Why is the build slow?", [{ text: log }], undefined, "gm");
     const lines = cut.split("\n");
     expect(lines.at(-2)).toMatch(/^\[truncated \d+ more characters; full text: \S+\.txt\]$/);
-    expect(lines.at(-1)).toBe(CUT_FILE_FIRSTMATE_HINT);
-    expect(withPastedFiles("Why?", [{ text: log }], undefined, "crewmate")).not.toContain(
-      CUT_FILE_FIRSTMATE_HINT,
+    expect(lines.at(-1)).toBe(CUT_FILE_GM_HINT);
+    expect(withPastedFiles("Why?", [{ text: log }], undefined, "helper")).not.toContain(
+      CUT_FILE_GM_HINT,
     );
-    const short = withPastedFiles("Why?", [{ text: "line\n".repeat(21) }], undefined, "firstmate");
+    const short = withPastedFiles("Why?", [{ text: "line\n".repeat(21) }], undefined, "gm");
     expect(short).toContain("[truncated 0 more characters;");
-    expect(short).not.toContain(CUT_FILE_FIRSTMATE_HINT);
+    expect(short).not.toContain(CUT_FILE_GM_HINT);
   });
 
   it("records typed full-file references for task hand-over, without reading pointers from prose", () => {
-    // INF-1389 friction 3: the complete attached text follows its task.
+    // The complete attached text follows its task.
     const kept: MessageFile[] = [];
     const text = "[full text: /not-a-file]\r\nKeep the line endings.\r\n";
     withPastedFiles(
@@ -115,7 +115,7 @@ describe("appendOverflow / overflowFilePath", () => {
   let dir: string;
 
   beforeEach(() => {
-    dir = scratchDir("fm-overflow-test-");
+    dir = scratchDir("gm-overflow-test-");
     initOverflowDir(dir);
   });
 
@@ -132,18 +132,18 @@ describe("appendOverflow / overflowFilePath", () => {
 });
 
 /**
- * The ask (INF-17536): a purge leaves no task text here. As for a task's
- * folder (INF-15303), what refuses removal leaves the rest to go.
+ * The ask: a purge leaves no task text here. As for a task's
+ * folder, what refuses removal leaves the rest to go.
  */
 it("removes every other file past one that refuses, and answers its refusal", async () => {
-  const dir = scratchDir("fm-overflow-test-");
+  const dir = scratchDir("gm-overflow-test-");
   initOverflowDir(dir);
   const held = join(dir, "job-output-held");
   mkdirSync(held);
   writeFileSync(join(held, "output.txt"), "48 rivets");
   chmodSync(held, 0o500);
   try {
-    capWithOverflow("48 rivets", "crew-status-report", { limit: 2 });
+    capWithOverflow("48 rivets", "studio-status-report", { limit: 2 });
     capWithOverflow("48 rivets", "task-report", { limit: 2 });
     expect(await removeOverflowFiles()).toEqual([expect.objectContaining({ code: "EACCES" })]);
     expect(readdirSync(dir)).toEqual(["job-output-held"]);

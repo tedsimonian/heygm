@@ -6,7 +6,7 @@ import { TaskService } from "../tasks/taskService";
 
 /**
  * A read task's delivery facts are composed from the rows the read took the
- * first time something reads them (INF-4314): a list of the board's
+ * first time something reads them: a list of the board's
  * rows decodes none of their change evidence until a row's facts are asked
  * for, and what it answers then is what was saved when the list was read.
  */

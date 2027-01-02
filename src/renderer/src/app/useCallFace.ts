@@ -9,7 +9,7 @@ import type { CallFace } from "../design/voice/CallControls";
 import type { VoiceInputProps } from "../design/voice/VoiceInput";
 import { callRefusal } from "./composer";
 import { useCommandKeys } from "./keyHints";
-import { callFirstMate } from "./shellCommands";
+import { callGm } from "./shellCommands";
 import { useShellStore } from "./store";
 
 /**
@@ -68,5 +68,5 @@ export function useMessageBoxCall(): NonNullable<VoiceInputProps["call"]> {
     [dictation],
   );
   const refused = useShellStore((s) => callRefusal(s) !== null);
-  return { onCall: refused ? null : callFirstMate, keys, face, mutedWords };
+  return { onCall: refused ? null : callGm, keys, face, mutedWords };
 }

@@ -57,7 +57,7 @@ export function oneLine(script: string): string {
 
 /** Same work-update entry point as a sent zip; failure leaves its private folder behind nowhere. */
 export const MAC_DOWNLOAD_UPDATE = [
-  'T="$(mktemp -d -t firstmate)" || exit 3',
+  'T="$(mktemp -d -t gm)" || exit 3',
   "trap 'rm -rf \"$T\"' EXIT",
   "trap 'exit 6' HUP INT TERM PIPE",
   `/bin/sh -c ${shellWord(MAC_DOWNLOAD)} heygm "$T" "$4" "$5" || exit $?`,

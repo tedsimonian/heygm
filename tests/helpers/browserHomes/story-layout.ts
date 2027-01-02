@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import type { ChangePresentation } from "@shared/changePresentation";
 import { presentationCardBody } from "../../../src/core/forge/presentation";
-import { appPathsFor, crewmateCardPicturesDir } from "../../../src/core/paths";
+import { appPathsFor, helperCardPicturesDir } from "../../../src/core/paths";
 import { stageChangePresentation } from "../../../src/core/pi/changePresentation";
 import { CardStore } from "../../../src/core/storage/cardStore";
 import { openDatabase } from "../../../src/core/storage/db";
@@ -22,17 +22,17 @@ const FIGURE_ID = "story-layout-figure";
 
 /** The cards' threads, which the window reads as each card shows. */
 export const asked: HomeRead[] = [...CARDS.map(({ id }) => id), FIGURE_ID].map((id) => [
-  "inf:cards:thread",
+  "gm:cards:thread",
   [id],
 ]);
 
 /**
  * A saved story with two views of real release-note pictures, two per state
- * (one per theme): the core stages it as a crewmate's `prepare_change` does,
+ * (one per theme): the core stages it as a helper's `prepare_change` does,
  * keeping a copy of each picture under the task, and each card shows it in
- * one version of the drawing - the legacy one, and the table INF-706 approved.
+ * one version of the drawing - the legacy one, and the table an earlier task approved.
  * A note marks the first view's Before and After as one pair in a
- * figure of its own (INF-16998).
+ * figure of its own.
  */
 export default async function seed(userDataDir: string, words: Words): Promise<void> {
   const { views } = words;
@@ -43,7 +43,7 @@ export default async function seed(userDataDir: string, words: Words): Promise<v
     inspected: true as const,
     captureHead: head,
   });
-  const dir = crewmateCardPicturesDir(appPathsFor(userDataDir), TASK_ID);
+  const dir = helperCardPicturesDir(appPathsFor(userDataDir), TASK_ID);
   mkdirSync(dir, { recursive: true });
   const staged = await stageChangePresentation(
     {
@@ -100,8 +100,8 @@ export default async function seed(userDataDir: string, words: Words): Promise<v
       new CardStore(db).upsert({
         id: card.id,
         title,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 20 - index,
         status: "ready",
         createdAt: Date.now() - index,
@@ -126,12 +126,12 @@ export default async function seed(userDataDir: string, words: Words): Promise<v
     new CardStore(db).upsert({
       id: FIGURE_ID,
       title: words.figure,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 10,
       status: "ready",
       createdAt: Date.now() - CARDS.length,
-      body: `<p>The reply line, as it stood and as it is.</p><figure data-inf-compare>${pair.slice(0, 2).join("")}<figcaption>${views[0]?.caption ?? ""}</figcaption></figure>`,
+      body: `<p>The reply line, as it stood and as it is.</p><figure data-gm-compare>${pair.slice(0, 2).join("")}<figcaption>${views[0]?.caption ?? ""}</figcaption></figure>`,
       pictures: staged.pictures,
       actions: [],
     });

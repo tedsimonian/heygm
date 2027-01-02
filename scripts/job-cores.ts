@@ -32,7 +32,7 @@ export function jobMemory(): number {
  * (`vmMemoryLimit`): one whose resident memory passed it after a file is
  * replaced before the next. Unheld, the unit groups' workers on GitHub's
  * hosted 4-core, 16 GB Ubuntu runner grew to 3.4 to 6.7 GB each, and two of
- * the three groups filled it and swapped (INF-15027); held, the groups peaked
+ * the three groups filled it and swapped; held, the groups peaked
  * at 10 to 11.5 GB. A worker still ends a file past its share by what that
  * file holds, up to 2.9 GB there. Vitest's own process peaked at 1.4 GiB. An
  * integration worker's share holds the programs its file starts as well
@@ -44,7 +44,7 @@ export const TEST_PROCESS_MEMORY_BYTES = 2 * 1024 ** 3;
  * How many workers the in-memory cohorts (`pure`, `unit`, `unit-isolated`)
  * start: one per core but one, and at least two, as long as the computer's
  * memory holds each and Vitest's own process at `TEST_PROCESS_MEMORY_BYTES`;
- * always one. INF-5103: by cores alone a branch check started ten on a compute
+ * always one. By cores alone a branch check started ten on a compute
  * Mac's Linux guest, which has 11 cores and 9 GB with no swap, and a worker
  * died in the middle of a file, leaving its scratch folders behind. The same
  * files with ten workers peaked at 11.2 GiB on a Mac.
@@ -59,7 +59,7 @@ export function inMemoryWorkers({ cores, memoryBytes }: { cores: number; memoryB
  * memory holds each and Vitest's own process at `TEST_PROCESS_MEMORY_BYTES`;
  * always one. An integration worker's share holds the programs its file
  * starts as well as the worker: the file that runs the quick check held 2.3 GB
- * with its programs. INF-5632: four on a Linux place with 2 cores and 8 GB
+ * with its programs. Four on a Linux place with 2 cores and 8 GB
  * with no swap left as little as 278 MiB free beside Vitest's own 1.4 GiB, and
  * a SIGKILL ended Vitest's process alone in a branch check's reach run there,
  * most likely the kernel's out-of-memory killer.

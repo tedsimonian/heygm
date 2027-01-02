@@ -15,12 +15,12 @@ import { formatDurationShort } from "./quotaSignals.ts";
 
 /**
  * The ids that were the close control while every card had a ×. The 0.6.4
- * upgrade dropped them; `restoreCloseControls` puts them back as replies
- * (INF-3108), and the recorded corpora read an old click on one as a close.
+ * upgrade dropped them; `restoreCloseControls` puts them back as replies,
+ * and the recorded corpora read an old click on one as a close.
  */
 export const LEGACY_CLOSE_CONTROL_IDS: ReadonlySet<string> = new Set(["later", "keep", "dismiss"]);
 
-/** INF-1879: the corner is presentation only; ending work always has a named button. */
+/** The corner is presentation only; ending work always has a named button. */
 export type CardLeaveKind = CardPresentation | "record" | "window-panel";
 export const cardCornerSchema = z.object({
   icon: z.literal("minus"),
@@ -65,7 +65,7 @@ const hide = {
 } as const;
 export const CARD_LEAVE = {
   decision: decisionAside,
-  // INF-2794: the minus only ever puts a card aside; a note ends on its own button.
+  // The minus only ever puts a card aside; a note ends on its own button.
   note: aside,
   attention: aside,
   record: hide,
@@ -95,7 +95,7 @@ export function answerDoneRest(key: string): string {
 }
 
 /**
- * Every live note's one button (INF-2794): "Done" when the click closes its
+ * Every live note's one button: "Done" when the click closes its
  * task (the marked answer note of an active answer task), "Got it" otherwise.
  * The core decides and sends it, so the Mac and the phone draw the same thing.
  * It sends the words in its own language and the facts they were worded from
@@ -116,7 +116,7 @@ export function buttonLabel(labelSaid: SaidPart): { label: string; labelSaid: Sa
 
 export const GOT_IT = saidPart("cardGotIt");
 export const ANSWER_DONE = saidPart("cardAnswerDone");
-/** Got it's English, which the past card saves and the crewmate's read wake names. */
+/** Got it's English, which the past card saves and the helper's read wake names. */
 export const NOTE_GOT_IT_LABEL = englishOf(GOT_IT);
 /**
  * Done's English, which an answer's past card saves and each reader words in
@@ -132,9 +132,9 @@ export const NOTE_DONE_ACTION_ID = "note-done";
  */
 export const ANSWER_DONE_ACTION_ID = "answer-done";
 /**
- * The action a signed-off card is recorded under (INF-2845, the captain's
- * direction A; the first mate's own cards since INF-6317): its author marked
- * the captain's line under it as saying they are done, and the card ended as
+ * The action a signed-off card is recorded under (the person's
+ * direction A; the GM's own cards since an earlier task): its author marked
+ * the person's line under it as saying they are done, and the card ended as
  * Done ends a saved answer, its past card saving Done's English as the label.
  */
 export const SIGNED_OFF_ACTION_ID = "signed-off";
@@ -164,8 +164,8 @@ export function wordedNoteDone(done: NoteDone): Pick<NoteDone, "label" | "restWo
 }
 
 /**
- * The app's own way to say no on a decision (INF-3108, revised INF-9684): the
- * captain's answer "none of these choices", pressed like any choice and
+ * The app's own way to say no on a decision (revised an earlier task): the
+ * person's answer "none of these choices", pressed like any choice and
  * recorded under this id, with their typed words saying why. The core adds it
  * (`withAppDecline`); no author declares it.
  */
@@ -177,7 +177,7 @@ export const NEW_CHOICES_LABEL = englishOf(NEW_CHOICES);
 export const DECLINE_LABEL = englishOf(DECLINE);
 
 /**
- * How a card ended, carried beside the action it records (INF-1898). An
+ * How a card ended, carried beside the action it records. An
  * author may declare any id, including one spelled like an ending the app
  * records (`closed`, `answer-done`, `signed-off`, `settled-by-reply`), so
  * every reader tells an ending apart by `how`, never by the action's

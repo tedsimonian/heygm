@@ -1,25 +1,25 @@
 /**
  * A kept merge the task's own close rules hold (outside issue #2082, pieces
- * 1 and 2). The captain clicked Merge on a task that waited on another task
+ * 1 and 2). The person clicked Merge on a task that waited on another task
  * while its checks failed: the merge waited, its line read "GitHub refused
- * it" and named no checks, and the first mate was told to steer a fix. The
+ * it" and named no checks, and the GM was told to steer a fix. The
  * wait now has its own kind, its line names the task it waits on or its open
  * parts, and the checks at that version are read with it, so the line and
- * the first mate's wake name every hold at once.
- * Each case drives a real CrewSupervisor and its change delivery through the
- * crew harness (tests/helpers/crewHarness.ts); the kept merge fixture
- * (tests/helpers/crewHarnessGit.ts) is a real project folder.
+ * the GM's wake name every hold at once.
+ * Each case drives a real StudioSupervisor and its change delivery through the
+ * studio harness (tests/helpers/studioHarness.ts); the kept merge fixture
+ * (tests/helpers/studioHarnessGit.ts) is a real project folder.
  */
 
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewTimersEachTest,
+  fakeStudioTimersEachTest,
   settleLines,
   settleWakes,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { approved } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { approved } from "../../../tests/helpers/studioHarnessGit";
 import { seedTask } from "../tasks/seedTask";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -28,14 +28,14 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 type Harness = Awaited<ReturnType<typeof approved>>;
 
-/** Another task the approved one waits on, linked by its crewmate after its card went up; its key. */
+/** Another task the approved one waits on, linked by its helper after its card went up; its key. */
 function waitOnAnother(h: Harness): string {
   seedTask(h.tasks, { id: "settings-copy", title: "Tidy the settings copy", status: "idle" });
-  h.tasks.graph.linkWaits(h.taskId, ["settings-copy"], "crewmate");
+  h.tasks.graph.linkWaits(h.taskId, ["settings-copy"], "helper");
   return h.tasks.get("settings-copy")?.key ?? "";
 }
 
@@ -48,7 +48,7 @@ async function click(h: Harness): Promise<void> {
 }
 
 describe("a kept merge the task's close rules hold (#2082)", () => {
-  it("names the task it waits on and the checks that failed since its crewmate read them, never the host refusing it", async () => {
+  it("names the task it waits on and the checks that failed since its helper read them, never the host refusing it", async () => {
     const h = await approved();
     h.forge.states = ["pending"];
     await h.declare({});

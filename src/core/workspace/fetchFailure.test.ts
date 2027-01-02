@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { fetchFailure } from "./fetchFailure";
 
-// Intent: INF-14571 asks that the cause kept from a failed fetch, which the folder notice and its
+// Intent: An earlier task asks that the cause kept from a failed fetch, which the folder notice and its
 // repair task read, hold no token and no sign-in from a remote address. The rule, for every line
 // git writes about a failed fetch:
 //   The cause the app keeps never holds the user name or password of an address git names,

@@ -23,7 +23,7 @@ import { taskPeek } from "./point/taskPeek";
 import { boardOnScreen, feedOnScreen, searchedTask, searchedTaskByKey } from "./reads/appExecutor";
 
 /**
- * Pointing at the app's own tasks and cards, the host's side (FI3-1014
+ * Pointing at the app's own tasks and cards, the host's side (an earlier task
  * piece 3; docs/ui-plugins.md "A panel's cards"): what any panel that
  * reads `tasks.board` gets as `PanelProps.point`, in either realm, and the
  * view the app pushes into it (`PanelProps.view`). A panel names a task or
@@ -34,14 +34,14 @@ import { boardOnScreen, feedOnScreen, searchedTask, searchedTaskByKey } from "./
  *
  * Opening, bringing a card forward, aiming and focusing on a project
  * (`focusProject`, the top bar's project pill, docs/project-focus.md) move
- * the captain's focus or the words he sends, so they count only from his own click or key in that
+ * the person's focus or the words he sends, so they count only from his own click or key in that
  * page (`gate`: the window's user activation for a panel of his own, the
  * frame holding the window's focus for one from elsewhere); one made
  * otherwise does nothing and answers false. Resting is the pointer's or
  * the keyboard's, and needs no click.
  *
  * Drafting names nothing of the app's, so every panel has it, whatever it
- * reads: the words start the captain's next message for him to finish
+ * reads: the words start the person's next message for him to finish
  * (`beginDraft`, as the Create panel slot starts one), from his own click
  * or key, and nothing is sent. Opening Settings is the same kind of move:
  * any panel may open a section this window offers, handing it an item to
@@ -60,7 +60,7 @@ export type PointPage = {
   reads: readonly string[];
   /** Set in a card view: the card whose aim `aim` sets. */
   card?: string;
-  /** Whether the captain's own click or key holds this page now, or within its few frames. */
+  /** Whether the person's own click or key holds this page now, or within its few frames. */
   gate: () => Promise<boolean>;
   /**
    * The page's frame, for a panel from elsewhere: where it sits is added to
@@ -122,7 +122,7 @@ export function panelPoint(panel: string, page: PointPage): PanelPoint {
     if (!reads) throw new Error(pointNeedsBoardMessage(call));
   };
   return {
-    // Each pointing counts the captain's presses before it waits on the
+    // Each pointing counts the person's presses before it waits on the
     // gate: a press he begins meanwhile keeps focus (app/presses.ts), and
     // one begun in the page's frame counts once the frame has answered.
     openTask: async (taskId) => {
@@ -339,10 +339,10 @@ export const NO_VIEW: PanelView = Object.freeze({
 });
 
 /**
- * What the captain has open, as `PanelProps.view` hands it, written as one
+ * What the person has open, as `PanelProps.view` hands it, written as one
  * key so a reader re-renders only when it moves: the tasks whose records
  * are on the stack, and the task of the entry on screen - a record, a
- * task's browser or Crewmate tab, or a panel card's aim (the task board's
+ * task's browser or Helper tab, or a panel card's aim (the task board's
  * selected tile), the task lit by a rest anywhere in the window
  * (`litTaskId`, ./point/litTask.ts), and the project the window is focused
  * on (`focusedProjectId`, ../app/projectFocus.ts).
@@ -357,7 +357,7 @@ export function panelViewKey(
   const shownTaskId =
     shown?.recordTaskId ??
     shown?.browserTaskId ??
-    shown?.crewmateTaskId ??
+    shown?.helperTaskId ??
     shown?.panelCard?.aim ??
     null;
   return JSON.stringify([openTaskIds, shownTaskId, litTaskId, focusedProjectId]);

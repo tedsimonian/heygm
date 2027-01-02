@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import Ajv2020 from "ajv/dist/2020";
 import { describe, expect, it } from "vitest";
 import { fakeBinding } from "../../../tests/helpers/fakeSession";
-import { runbookGuidesRead } from "../../../tests/helpers/firstmateGuides";
+import { runbookGuidesRead } from "../../../tests/helpers/gmGuides";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ACTIONS } from "../../shared/actions";
 import { NO_POLICY, PolicyLocked, type PolicyLocks, policyOf } from "../../shared/managedPolicy";
@@ -21,22 +21,22 @@ import { repoDeliverySchema } from "../../shared/repos";
 import { rigorSchema } from "../../shared/rigor";
 import { CLEANUP_LOOK_OFFER, type RunbookFacts, runbookMatches } from "../../shared/runbooks";
 import { renderAppToolMentions } from "../axi/appToolWords";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { compilePersonalModule } from "../personal/compiler";
-import { createCrewmateResourceLoader } from "../pi/piResourceLoader";
-import { CREWMATE_LOAD_LINE } from "../pi/piResources";
+import { createHelperResourceLoader } from "../pi/piResourceLoader";
+import { HELPER_LOAD_LINE } from "../pi/piResources";
 import { ASK_SECRET_TOOL_DESCRIPTION } from "../pi/secretTools";
 import { PluginRecords } from "../plugins/pluginRecords";
 import { validSecretBring } from "../secrets/bring";
-import { CREWMATE_SECRETS_CATALOG_LINE, CREWMATE_SECRETS_LINE } from "../secrets/commandWords";
+import { HELPER_SECRETS_CATALOG_LINE, HELPER_SECRETS_LINE } from "../secrets/commandWords";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { plainSettingsChannels } from "../settingsChannels";
 import { computerCleanupStaysOn } from "../storage/computerCleanupMigration";
 import { openDatabase, openInMemoryDatabase } from "../storage/db";
 import { MIGRATIONS } from "../storage/migrations";
 import { SettingsStore } from "../storage/settingsStore";
-import { BUILTIN_RUNBOOK_ORDER, crewServing, Runbooks, stageRunbookSkills } from "./runbooks";
+import { BUILTIN_RUNBOOK_ORDER, Runbooks, stageRunbookSkills, studioServing } from "./runbooks";
 
 const root = join(__dirname, "../../../resources/runbooks");
 const code: RunbookFacts = {
@@ -68,10 +68,10 @@ function seeded(seed: number): () => number {
     return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
   };
 }
-// Intent: the captain's accepted INF-1177 settings; the fixtures are the actual bundled procedures.
+// Intent: the person's accepted in an earlier task settings; the fixtures are the actual bundled procedures.
 describe("runbooks over existing prompt and skill doors", () => {
-  // Intent: INF-1981/INF-1988, one common-to-niche order and safe built-in inspection.
-  it("orders the real bundle once, including the first mate's joined sections", () => {
+  // Intent: One common-to-niche order and safe built-in inspection.
+  it("orders the real bundle once, including the GM's joined sections", () => {
     const { books } = fixture();
     expect(new Set(books.builtins().map((book) => book.id))).toEqual(
       new Set(BUILTIN_RUNBOOK_ORDER),
@@ -81,13 +81,13 @@ describe("runbooks over existing prompt and skill doors", () => {
     const on = new Set(books.list().flatMap((book) => (book.enabled ? [book.id] : [])));
     const sections = books
       .builtins()
-      .filter((book) => book.firstmate && on.has(book.id))
+      .filter((book) => book.gm && on.has(book.id))
       .map((book) => {
-        const file = join(root, book.id, book.firstmate ?? "");
+        const file = join(root, book.id, book.gm ?? "");
         return readFileSync(file, "utf8").trim();
       });
     expect(runbookGuidesRead(books)).toBe(sections.join("\n\n"));
-    const extra = scratchDir("inf-unplaced-runbook-");
+    const extra = scratchDir("gm-unplaced-runbook-");
     cpSync(root, extra, { recursive: true });
     const path = join(extra, "lessons/runbook.json");
     const manifest = JSON.parse(readFileSync(path, "utf8"));
@@ -111,8 +111,8 @@ describe("runbooks over existing prompt and skill doors", () => {
   it("views a fresh read-only temporary copy without changing the real bundle or switches", () => {
     const { books, settings } = fixture();
     const states = settings.getRunbookStates();
-    const temp = scratchDir("inf-view-runbook-");
-    const before = books.firstmate();
+    const temp = scratchDir("gm-view-runbook-");
+    const before = books.gm();
     const view = books.view("sequences", temp);
     const copied: string[] = [];
     const compare = (relative = "") => {
@@ -129,7 +129,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     try {
       compare();
       expect(() => writeFileSync(join(view, "guide.md"), "changed")).toThrow();
-      expect(books.firstmate()).toEqual(before);
+      expect(books.gm()).toEqual(before);
       expect(settings.getRunbookStates()).toEqual(states);
       expect(() => books.view("../sequences", temp)).toThrow("built-in");
       expect(() => books.view("unknown", temp)).toThrow("built-in");
@@ -139,7 +139,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   });
   it("lists an unreadable personal folder with a reason, then serves its repaired real guidance", () => {
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-new-runbook-"), "runbooks");
+    const personal = join(scratchDir("gm-new-runbook-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     expect(books.personalFolder()).toBe(personal);
     const dir = join(personal, "my-workflows");
@@ -164,12 +164,12 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(repaired).toMatchObject({ source: "personal", enabled: true, path: dir });
     expect(repaired?.error).toBeUndefined();
     expect(
-      runbookGuidesRead(books).endsWith(readFileSync(join(dir, manifest.firstmate), "utf8").trim()),
+      runbookGuidesRead(books).endsWith(readFileSync(join(dir, manifest.gm), "utf8").trim()),
     ).toBe(true);
     // The legacy JSON-string section format remains valid for runbooks people share.
     writeFileSync(
       join(dir, "guide.json"),
-      JSON.stringify(readFileSync(join(dir, manifest.firstmate), "utf8")),
+      JSON.stringify(readFileSync(join(dir, manifest.gm), "utf8")),
     );
     writeFileSync(
       path,
@@ -178,12 +178,12 @@ describe("runbooks over existing prompt and skill doors", () => {
         id: "my-workflows",
         author: "You",
         version: "1.0.0",
-        firstmate: "guide.json",
+        gm: "guide.json",
       }),
     );
     expect(books.list().find((book) => book.id === "my-workflows")?.enabled).toBe(true);
     expect(
-      runbookGuidesRead(books).endsWith(readFileSync(join(dir, manifest.firstmate), "utf8").trim()),
+      runbookGuidesRead(books).endsWith(readFileSync(join(dir, manifest.gm), "utf8").trim()),
     ).toBe(true);
   });
   it("starts every bundled runbook but an experiment on and persists an individual switch without taking programs away", () => {
@@ -193,21 +193,21 @@ describe("runbooks over existing prompt and skill doors", () => {
       books.builtins().flatMap((book) => (book.startsOff ? [book.id] : [])),
     );
     for (const book of books.list()) expect(book.enabled).toBe(!startsOff.has(book.id));
-    const before = books.firstmate();
+    const before = books.gm();
     books.set("sequences", false);
     const reopened = new Runbooks(root, new SettingsStore(db));
     expect(reopened.list().find((book) => book.id === "sequences")?.enabled).toBe(false);
-    const after = reopened.firstmate();
+    const after = reopened.gm();
     expect(after.sha).not.toBe(before.sha);
     expect(runbookGuidesRead(reopened)).not.toContain("# Common workflows");
     expect(runbookGuidesRead(reopened)).toContain("# Programs");
     reopened.set("sequences", true);
-    expect(reopened.firstmate()).toEqual(before);
+    expect(reopened.gm()).toEqual(before);
     expect(() => reopened.set("missing", false)).toThrow("not available");
   });
   // Intent: the approved Advanced architecture plan ships that runbook as an experiment, off on a
   // fresh install and after an update until its own switch turns it on, leaving every other runbook as it was.
-  // Self-improvement ships off too: the captain asked to leave it off and let people turn it on themselves.
+  // Self-improvement ships off too: the person asked to leave it off and let people turn it on themselves.
   it("keeps a start-off runbook and all it serves off, fresh and after an update, until its switch turns it on", async () => {
     const { db, settings, books } = fixture();
     expect(
@@ -236,10 +236,10 @@ describe("runbooks over existing prompt and skill doors", () => {
       architecture: false,
       "formal-verification": false,
     });
-    const off = { text: runbookGuidesRead(books), crew: books.crew(code) };
+    const off = { text: runbookGuidesRead(books), studio: books.studio(code) };
     expect(off.text).not.toContain("# Advanced architecture");
-    expect(off.crew.text).not.toContain("# Advanced architecture");
-    expect(off.crew.skills.map((skill) => skill.name)).not.toContain("advanced-architecture");
+    expect(off.studio.text).not.toContain("# Advanced architecture");
+    expect(off.studio.skills.map((skill) => skill.name)).not.toContain("advanced-architecture");
     // An update reads the switches an earlier version saved, which never named this runbook.
     books.set("sequences", false);
     expect(settings.getRunbookStates()).toEqual({ sequences: false });
@@ -262,15 +262,15 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(reopened.list().find((book) => book.id === "sequences")?.enabled).toBe(false);
     const guide = readFileSync(join(root, "architecture/guide.md"), "utf8").trim();
     expect(runbookGuidesRead(reopened).endsWith(guide)).toBe(true);
-    expect(reopened.crew(code).text).toContain(
-      readFileSync(join(root, "architecture/crew.md"), "utf8").trim(),
+    expect(reopened.studio(code).text).toContain(
+      readFileSync(join(root, "architecture/studio.md"), "utf8").trim(),
     );
-    expect(reopened.crew({ ...code, kind: "retrieval" }).text).not.toContain(
+    expect(reopened.studio({ ...code, kind: "retrieval" }).text).not.toContain(
       "# Advanced architecture",
     );
     const staged = await stageRunbookSkills(
-      reopened.crew(code).skills,
-      join(scratchDir("inf-architecture-"), "skills"),
+      reopened.studio(code).skills,
+      join(scratchDir("gm-architecture-"), "skills"),
     );
     const skill = staged.find((each) => each.name === "advanced-architecture");
     for (const file of ["SKILL.md", "parts/map.html", "parts/map.schema.json"])
@@ -279,21 +279,21 @@ describe("runbooks over existing prompt and skill doors", () => {
       );
     reopened.set("architecture", false);
     expect(runbookGuidesRead(reopened)).toBe(beforeOn);
-    expect(reopened.crew(code).skills.map((each) => each.name)).not.toContain(
+    expect(reopened.studio(code).skills.map((each) => each.name)).not.toContain(
       "advanced-architecture",
     );
   });
-  // Intent: INF-7751's approved plan with the captain's answers - Formal verification starts off, and
-  // once on it reaches every code change on a project, every review on a project and the first mate,
+  // Intent: An approved plan with the person's answers - Formal verification starts off, and
+  // once on it reaches every code change on a project, every review on a project and the GM,
   // never an answer task or a personal workspace, and stages its skill with one file per method.
-  it("serves Formal verification to code changes, reviews and the first mate only while it is on", async () => {
+  it("serves Formal verification to code changes, reviews and the GM only while it is on", async () => {
     const { db, books } = fixture();
     const read = (file: string) =>
       readFileSync(join(root, "formal-verification", file), "utf8").trim();
-    const crew = read("crew.md");
+    const studio = read("studio.md");
     const review = read("review.md");
     const guide = read("guide.md");
-    const served = (on: Runbooks, facts: RunbookFacts) => on.crew(facts).text;
+    const served = (on: Runbooks, facts: RunbookFacts) => on.studio(facts).text;
     const asks: RunbookFacts[] = ["plan", "implement", "fix", "chore"].map((kind) => ({
       ...code,
       kind,
@@ -304,9 +304,9 @@ describe("runbooks over existing prompt and skill doors", () => {
       { ...code, place: "personal" },
     ];
     for (const facts of [...asks, ...elsewhere, { ...code, kind: "review" }]) {
-      expect(served(books, facts)).not.toContain(crew);
+      expect(served(books, facts)).not.toContain(studio);
       expect(served(books, facts)).not.toContain(review);
-      expect(books.crew(facts).skills.map((skill) => skill.name)).not.toContain(
+      expect(books.studio(facts).skills.map((skill) => skill.name)).not.toContain(
         "formal-verification",
       );
     }
@@ -314,19 +314,19 @@ describe("runbooks over existing prompt and skill doors", () => {
     books.set("formal-verification", true);
     const on = new Runbooks(root, new SettingsStore(db));
     for (const facts of asks) {
-      expect(served(on, facts)).toContain(crew);
+      expect(served(on, facts)).toContain(studio);
       expect(served(on, facts)).not.toContain(review);
     }
     expect(served(on, { ...code, kind: "review" })).toContain(review);
-    expect(served(on, { ...code, kind: "review" })).not.toContain(crew);
+    expect(served(on, { ...code, kind: "review" })).not.toContain(studio);
     for (const facts of elsewhere) {
-      expect(served(on, facts)).not.toContain(crew);
+      expect(served(on, facts)).not.toContain(studio);
       expect(served(on, facts)).not.toContain(review);
     }
     expect(runbookGuidesRead(on).endsWith(guide)).toBe(true);
-    const cwd = scratchDir("inf-formal-verification-");
-    const runbookSkills = await stageRunbookSkills(on.crew(code).skills, join(cwd, "skills"));
-    const loader = createCrewmateResourceLoader("base", undefined, { cwd, runbookSkills });
+    const cwd = scratchDir("gm-formal-verification-");
+    const runbookSkills = await stageRunbookSkills(on.studio(code).skills, join(cwd, "skills"));
+    const loader = createHelperResourceLoader("base", undefined, { cwd, runbookSkills });
     await loader.reload();
     const opened = loader.getSkills().skills.find((each) => each.name === "formal-verification");
     expect(readFileSync(opened?.filePath ?? "", "utf8")).toBe(
@@ -339,30 +339,30 @@ describe("runbooks over existing prompt and skill doors", () => {
       "property-tests.md",
     ]);
   });
-  // Intent: INF-4445's approved plan with the captain's answers - Pull request comments starts
-  // off, one switch for every project; while on it serves its guidance to pull request crew and
-  // the first mate and asks the host for the comment wake, which a personal copy keeps.
+  // Intent: An approved plan with the person's answers - Pull request comments starts
+  // off, one switch for every project; while on it serves its guidance to pull request studio and
+  // the GM and asks the host for the comment wake, which a personal copy keeps.
   it("asks for the comment wake and serves its guidance only while Pull request comments is on", () => {
     const { db, books } = fixture();
-    const crew = (delivery: string) => books.crew({ ...code, delivery }).text;
+    const studio = (delivery: string) => books.studio({ ...code, delivery }).text;
     const section = renderAppToolMentions(
-      readFileSync(join(root, "pull-comments/crew.md"), "utf8"),
+      readFileSync(join(root, "pull-comments/studio.md"), "utf8"),
     ).trim();
     expect(books.list().find((book) => book.id === "pull-comments")?.enabled).toBe(false);
     expect(books.wakes()).toEqual(new Set());
-    expect(crew("queue-pr")).not.toContain(section);
-    expect(books.crew({ ...code, delivery: "queue-pr" }).wakes).toEqual([]);
+    expect(studio("queue-pr")).not.toContain(section);
+    expect(books.studio({ ...code, delivery: "queue-pr" }).wakes).toEqual([]);
     books.set("pull-comments", true);
     const reopened = new Runbooks(root, new SettingsStore(db));
     expect(reopened.wakes()).toEqual(new Set(["pull-request-comments"]));
-    expect(reopened.crew({ ...code, delivery: "queue-pr" }).text).toContain(section);
-    expect(reopened.crew({ ...code, delivery: "direct-pr" }).text).toContain(section);
-    expect(reopened.crew({ ...code, delivery: "local-merge" }).text).not.toContain(section);
+    expect(reopened.studio({ ...code, delivery: "queue-pr" }).text).toContain(section);
+    expect(reopened.studio({ ...code, delivery: "direct-pr" }).text).toContain(section);
+    expect(reopened.studio({ ...code, delivery: "local-merge" }).text).not.toContain(section);
     // The conversation told of the section is the one the host may wake about it.
-    expect(reopened.crew({ ...code, delivery: "queue-pr" }).wakes).toEqual([
+    expect(reopened.studio({ ...code, delivery: "queue-pr" }).wakes).toEqual([
       "pull-request-comments",
     ]);
-    expect(reopened.crew({ ...code, delivery: "local-merge" }).wakes).toEqual([]);
+    expect(reopened.studio({ ...code, delivery: "local-merge" }).wakes).toEqual([]);
     expect(runbookGuidesRead(reopened)).toContain(
       readFileSync(join(root, "pull-comments/guide.md"), "utf8").trim(),
     );
@@ -370,7 +370,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(reopened.wakes()).toEqual(new Set());
   });
   it("serves the operation line, and Casual projects names where its skip rule lives rather than a place", () => {
-    // Intent: INF-1865. The move into runbooks dropped the operation line docs/sequences.md
+    // Intent: The move into runbooks dropped the operation line docs/sequences.md
     // ("Operations") describes, and Casual projects, served first, pointed to a skip rule "above".
     const { books } = fixture();
     const served = runbookGuidesRead(books);
@@ -385,34 +385,34 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(casual).not.toMatch(/\b(above|below)\b/);
   });
   it("copies editable guidance off, replaces the built-in on request and keeps both across restart", () => {
-    // Intent: INF-1177 piece 4, using the actual bundled Common workflows.
+    // Intent: Using the actual bundled Common workflows.
     const { db, settings } = fixture();
-    const personal = join(scratchDir("inf-personal-runbooks-"), "runbooks");
+    const personal = join(scratchDir("gm-personal-runbooks-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
-    const original = books.firstmate();
+    const original = books.gm();
     books.copy("sequences", "my-workflows", "My workflows");
     const path = books.list().find((book) => book.id === "my-workflows")?.path;
     expect(path).toBe(join(personal, "my-workflows"));
     if (!path) throw new Error("The copy did not return its editable path.");
     const manifest = JSON.parse(readFileSync(join(path, "runbook.json"), "utf8"));
     expect(manifest.replaces).toBe("sequences");
-    const guide = join(path, manifest.firstmate);
+    const guide = join(path, manifest.gm);
     const copied = readFileSync(guide, "utf8");
-    expect(copied).toBe(readFileSync(join(root, "sequences", manifest.firstmate), "utf8"));
+    expect(copied).toBe(readFileSync(join(root, "sequences", manifest.gm), "utf8"));
     expect(books.list().find((book) => book.id === "my-workflows")?.enabled).toBe(false);
-    expect(books.firstmate()).toEqual(original);
+    expect(books.gm()).toEqual(original);
     writeFileSync(guide, copied.replace("# Common workflows", "# My workflows"));
     books.set("my-workflows", true);
     expect(runbookGuidesRead(books)).toContain("# My workflows");
     expect(runbookGuidesRead(books)).not.toContain("# Common workflows");
     expect(books.list().find((book) => book.id === "sequences")?.enabled).toBe(false);
     const reopened = new Runbooks(root, new SettingsStore(db), () => [], personal);
-    expect(reopened.firstmate()).toEqual(books.firstmate());
+    expect(reopened.gm()).toEqual(books.gm());
     writeFileSync(guide, copied.replace("# Common workflows", "# Edited workflows"));
     expect(runbookGuidesRead(reopened)).toContain("# Edited workflows");
     reopened.set("my-workflows", false);
     reopened.set("sequences", true);
-    expect(reopened.firstmate()).toEqual(original);
+    expect(reopened.gm()).toEqual(original);
     expect(readFileSync(guide, "utf8")).toContain("# Edited workflows");
   });
   // The approved plan for organizations adopting the app (docs/managed-policy.md):
@@ -421,7 +421,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   // built-in the copy replaced serves in its place.
   it("serves no personal runbook under the policy, says why, and serves the built-in a copy replaced", () => {
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-policy-runbooks-"), "runbooks");
+    const personal = join(scratchDir("gm-policy-runbooks-"), "runbooks");
     let allowed = true;
     const books = new Runbooks(
       root,
@@ -431,12 +431,12 @@ describe("runbooks over existing prompt and skill doors", () => {
       () => [],
       () => allowed,
     );
-    const original = books.firstmate();
+    const original = books.gm();
     books.copy("sequences", "my-workflows", "My workflows");
     const path = books.list().find((book) => book.id === "my-workflows")?.path;
     if (!path) throw new Error("The copy did not return its editable path.");
     const manifest = JSON.parse(readFileSync(join(path, "runbook.json"), "utf8"));
-    const guide = join(path, manifest.firstmate);
+    const guide = join(path, manifest.gm);
     writeFileSync(
       guide,
       readFileSync(guide, "utf8").replace("# Common workflows", "# My workflows"),
@@ -451,7 +451,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     allowed = false;
     books.policyChanged();
     expect(heard).toBe(1);
-    expect(books.firstmate()).toEqual(original);
+    expect(books.gm()).toEqual(original);
     const row = books.list().find((book) => book.id === "my-workflows");
     // A quiet fact on its row, never a fault (the design skill keeps danger for real faults).
     expect(row).toMatchObject({ enabled: false, policyOff: true });
@@ -467,13 +467,13 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(books.list().find((book) => book.id === "my-workflows")?.policyOff).toBeUndefined();
   });
 
-  // The approved plan INF-10462, part "policy-install-sources"
+  // The approved plan an earlier task, part "policy-install-sources"
   // (docs/managed-policy.md, "Install sources"): an added runbook whose saved
   // source the policy no longer allows stops serving, its row says why with
   // only Remove, and the built-in it replaced serves again.
   it("serves no added runbook the policy blocks, says why, and serves the built-in it replaced", () => {
     const { settings } = fixture();
-    const added = join(scratchDir("inf-policy-installed-"), "studio-workflows");
+    const added = join(scratchDir("gm-policy-installed-"), "studio-workflows");
     cpSync(join(root, "sequences"), added, { recursive: true });
     writeFileSync(
       join(added, "runbook.json"),
@@ -505,14 +505,14 @@ describe("runbooks over existing prompt and skill doors", () => {
       () => blocked,
     );
     // What serves with no runbook added: the built-ins alone.
-    const builtIns = new Runbooks(root, fixture().settings, () => []).firstmate();
+    const builtIns = new Runbooks(root, fixture().settings, () => []).gm();
     books.set("studio-workflows", true);
     expect(runbookGuidesRead(books)).toContain("# Studio workflows");
     expect(runbookGuidesRead(books)).not.toContain("# Common workflows");
 
     blocked = new Set(["studio-workflows"]);
     books.policyChanged();
-    expect(books.firstmate()).toEqual(builtIns);
+    expect(books.gm()).toEqual(builtIns);
     const row = books.list().find((book) => book.id === "studio-workflows");
     expect(row).toMatchObject({ source: "installed", enabled: false, policyBlocked: true });
     expect(row?.error).toBeUndefined();
@@ -530,7 +530,7 @@ describe("runbooks over existing prompt and skill doors", () => {
   // The runbooks key (docs/managed-policy.md, "The runbooks key"; the approved
   // enterprise plan's locked values): off wins, a runbook locked on or off
   // serves as locked whatever its switch says, and its switch - from
-  // Settings or the first mate's runbook action - is refused with the
+  // Settings or the GM's runbook action - is refused with the
   // organization's reason naming that runbook.
   it("serves a locked runbook as the policy locks it and refuses its switch with the organization's reason", () => {
     const { settings } = fixture();
@@ -570,14 +570,14 @@ describe("runbooks over existing prompt and skill doors", () => {
       message:
         "Set by your organization on this computer: the Lessons runbook. It cannot be changed here.",
     });
-    // The first mate's runbook action sends the same channel Settings does.
+    // The GM's runbook action sends the same channel Settings does.
     const channels = plainSettingsChannels({
       runbooks: books,
     } as unknown as Parameters<typeof plainSettingsChannels>[0]);
     const action = ACTIONS.runbook;
-    expect(action.change).toBe("inf:settings:runbooks:set");
+    expect(action.change).toBe("gm:settings:runbooks:set");
     expect(() =>
-      channels["inf:settings:runbooks:set"](
+      channels["gm:settings:runbooks:set"](
         ...(action.toRequest(
           { id: "formal-verification", enabled: false },
           null,
@@ -627,7 +627,7 @@ describe("runbooks over existing prompt and skill doors", () => {
 
   it("turns off the built-in a copy locked on replaces, unless the policy names that built-in too", () => {
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-locked-copy-"), "runbooks");
+    const personal = join(scratchDir("gm-locked-copy-"), "runbooks");
     let locks: PolicyLocks = {};
     let allowed = true;
     let installed: string[] = [];
@@ -645,7 +645,7 @@ describe("runbooks over existing prompt and skill doors", () => {
 
     locks = { "my-workflows": true };
     expect(switches(books)).toMatchObject({ sequences: false, "my-workflows": true });
-    // The captain's answer on this change's review: the built-in kept off says
+    // The person's answer on this change's review: the built-in kept off says
     // which runbook replaces it, and its switch refuses with that reason.
     expect(books.list().find((book) => book.id === "sequences")).toMatchObject({
       enabled: false,
@@ -681,7 +681,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     // An installed runbook the policy locks on keeps the built-in off even
     // while personal runbooks are off and the person's own copy of it is on:
     // the row, the refusal and what serves agree.
-    const team = join(scratchDir("inf-locked-installed-"), "team-workflows");
+    const team = join(scratchDir("gm-locked-installed-"), "team-workflows");
     cpSync(join(personal, "my-workflows"), team, { recursive: true });
     const manifest = JSON.parse(readFileSync(join(team, "runbook.json"), "utf8"));
     writeFileSync(
@@ -703,11 +703,11 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(() => books.set("sequences", true)).toThrow(PolicyLocked);
   });
 
-  // INF-11366's approved plan, part 5 (docs/managed-policy.md, "The runbooks
-  // key"): a task's crew is served under the strictest of the home's locks
+  // An approved plan, part 5 (docs/managed-policy.md, "The runbooks
+  // key"): a task's studio is served under the strictest of the home's locks
   // and those its computer said, and names each runbook it serves, so the
   // computer can hold them to its own policy.
-  it("serves a task's crew under its computer's runbook locks beside the home's, and names what it serves", () => {
+  it("serves a task's studio under its computer's runbook locks beside the home's, and names what it serves", () => {
     const { settings } = fixture();
     let home: PolicyLocks = {};
     const books = new Runbooks(
@@ -725,33 +725,33 @@ describe("runbooks over existing prompt and skill doors", () => {
     const skills = (served: { skills: { name: string }[] }) =>
       served.skills.map(({ name }) => name);
 
-    const alone = books.crew(code);
+    const alone = books.studio(code);
     expect(ids(alone)).toContain("formal-verification");
     expect(ids(alone)).not.toContain("lessons");
     expect(alone.served.find(({ id }) => id === "formal-verification")?.source).toBe("builtin");
 
-    const there = books.crew(code, { locks: { "formal-verification": false, lessons: true } });
+    const there = books.studio(code, { locks: { "formal-verification": false, lessons: true } });
     expect(ids(there)).not.toContain("formal-verification");
     expect(skills(there)).not.toContain("formal-verification");
     expect(ids(there)).toContain("lessons");
     expect(skills(there)).toContain("lessons");
-    // Formal verification's crew text leaves with it; it serves while on alone.
+    // Formal verification's studio text leaves with it; it serves while on alone.
     const FORMAL = "is checked by machine across cases";
     expect(alone.text).toContain(FORMAL);
     expect(there.text).not.toContain(FORMAL);
 
     // A computer's lock on never loosens the home's lock off.
     home = { "formal-verification": false };
-    expect(ids(books.crew(code, { locks: { "formal-verification": true } }))).not.toContain(
+    expect(ids(books.studio(code, { locks: { "formal-verification": true } }))).not.toContain(
       "formal-verification",
     );
   });
 
   // The same rule for one task whose computer's own policy turns them off:
-  // its crew is served the built-ins alone while the home's policy allows them.
-  it("serves a task's crew no personal runbook when its computer's policy turns them off", () => {
+  // its studio is served the built-ins alone while the home's policy allows them.
+  it("serves a task's studio no personal runbook when its computer's policy turns them off", () => {
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-policy-crew-runbooks-"), "runbooks");
+    const personal = join(scratchDir("gm-policy-studio-runbooks-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     books.copy("delivery", "my-delivery", "My delivery");
     const path = books.list().find((book) => book.id === "my-delivery")?.path;
@@ -763,20 +763,20 @@ describe("runbooks over existing prompt and skill doors", () => {
       );
     books.set("my-delivery", true);
     const facts = { ...code, delivery: "direct-pr" as const };
-    expect(books.crew(facts).text).toContain("MY-DELIVERY-MARK");
-    const fenced = books.crew(facts, { personal: false }).text;
+    expect(books.studio(facts).text).toContain("MY-DELIVERY-MARK");
+    const fenced = books.studio(facts, { personal: false }).text;
     expect(fenced).not.toContain("MY-DELIVERY-MARK");
-    expect(fenced).toBe(new Runbooks(root, fixture().settings).crew(facts).text);
+    expect(fenced).toBe(new Runbooks(root, fixture().settings).studio(facts).text);
   });
 
-  // The approved plan INF-10462 ("A task reads the strictest of its home's and
+  // The approved plan an earlier task ("A task reads the strictest of its home's and
   // its computer's policy, lists included") with its part
   // "policy-install-sources" (docs/managed-policy.md, "Install sources"): a
   // task on a computer whose own policy leaves out where a runbook was added
   // from is not served it, while the home and its other tasks still are.
-  it("serves a task's crew no added runbook its computer's own install sources leave out", () => {
+  it("serves a task's studio no added runbook its computer's own install sources leave out", () => {
     const { db, settings } = fixture();
-    const approved = scratchDir("inf-policy-computer-sources-");
+    const approved = scratchDir("gm-policy-computer-sources-");
     const added = join(approved, "studio-testing");
     cpSync(join(root, "testing"), added, { recursive: true });
     writeFileSync(
@@ -824,14 +824,14 @@ describe("runbooks over existing prompt and skill doors", () => {
         },
       ]);
     const served = (computerPolicy: ReturnType<typeof computer> | null) =>
-      books.crew(code, crewServing(NO_POLICY, computerPolicy)).served.map(({ id }) => id);
+      books.studio(code, studioServing(NO_POLICY, computerPolicy)).served.map(({ id }) => id);
 
     expect(served(null)).toContain("studio-testing");
     expect(served(computer([`folder:${approved}`]))).toContain("studio-testing");
-    const elsewhere = served(computer([`folder:${scratchDir("inf-policy-elsewhere-")}`]));
+    const elsewhere = served(computer([`folder:${scratchDir("gm-policy-elsewhere-")}`]));
     expect(elsewhere).not.toContain("studio-testing");
     expect(elsewhere).toEqual(
-      new Runbooks(root, fixture().settings).crew(code).served.map(({ id }) => id),
+      new Runbooks(root, fixture().settings).studio(code).served.map(({ id }) => id),
     );
     // The home's own policy allows it, so its Settings row is not blocked.
     expect(
@@ -839,10 +839,10 @@ describe("runbooks over existing prompt and skill doors", () => {
     ).toBeUndefined();
   });
   it("lists a runbook's panels by title, offers them only while it is on, and tells listeners of each switch", () => {
-    // Intent: the captain's ask that runbooks can include panels; a copy of
+    // Intent: the person's ask that runbooks can include panels; a copy of
     // the real Common workflows shows them under the built-in's id.
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-personal-runbooks-"), "runbooks");
+    const personal = join(scratchDir("gm-personal-runbooks-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     const heard: string[] = [];
     const stop = books.subscribe(() => heard.push("changed"));
@@ -877,10 +877,10 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(books.panels().map((panel) => panel.runbook.id)).toEqual(["my-workflows"]);
   });
   it("copies the Batches panel with its compiled words, so the copy's panel compiles in place of the built-in's", async () => {
-    // Intent: the captain's approved plan for the Batches panel: Copy writes the panel's
+    // Intent: the person's approved plan for the Batches panel: Copy writes the panel's
     // compiled messages into the copy, and the copy shows the panel under the built-in's id.
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-batches-copy-"), "runbooks");
+    const personal = join(scratchDir("gm-batches-copy-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     expect(books.list().find((book) => book.id === "batches")?.panels).toEqual([
       { id: "batches-panel", title: "Batches" },
@@ -894,29 +894,29 @@ describe("runbooks over existing prompt and skill doors", () => {
       extensionId: "batches-panel",
       extensionDir: panel?.dir ?? "",
       kind: "panel",
-      cacheRoot: scratchDir("inf-batches-copy-compiled-"),
+      cacheRoot: scratchDir("gm-batches-copy-compiled-"),
     });
     expect(compiled.views).toEqual(["details"]);
   });
   it("copies the bundled lesson skills and tested parts into an editable runbook", () => {
-    // Intent: INF-1177 piece 4 and the captain's repair request: the real Lessons copy passes unchanged admission.
+    // Intent: An earlier task and the person's repair request: the real Lessons copy passes unchanged admission.
     const { settings } = fixture();
-    const personal = join(scratchDir("inf-personal-lesson-runbook-"), "runbooks");
+    const personal = join(scratchDir("gm-personal-lesson-runbook-"), "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     books.copy("lessons", "my-lessons", "My lessons");
     expect(readFileSync(join(personal, "my-lessons/skills/lessons/parts/quiz.html"), "utf8")).toBe(
       readFileSync(join(root, "lessons/skills/lessons/parts/quiz.html"), "utf8"),
     );
     books.set("my-lessons", true);
-    const skill = books.crew(code).skills.find((skill) => skill.name === "lessons");
+    const skill = books.studio(code).skills.find((skill) => skill.name === "lessons");
     expect(skill).toBeDefined();
     expect(skill?.files["parts/quiz.html"]).toBeDefined();
     expect(Object.keys(skill?.files ?? {}).some((path) => /\.tsx?$/.test(path))).toBe(false);
   });
   it("never overwrites personal folders, accepts an escaping id or follows a linked copy root", () => {
-    // Intent: copy and edit keeps the captain's work intact; the actual bundle is the copy source.
+    // Intent: copy and edit keeps the person's work intact; the actual bundle is the copy source.
     const { settings } = fixture();
-    const workspace = scratchDir("inf-runbook-copy-collision-");
+    const workspace = scratchDir("gm-runbook-copy-collision-");
     const personal = join(workspace, "runbooks");
     const books = new Runbooks(root, settings, () => [], personal);
     expect(() => books.copy("missing", "mine", "Mine")).toThrow("built-in");
@@ -938,37 +938,37 @@ describe("runbooks over existing prompt and skill doors", () => {
   });
   it("serves testing only to the accepted project kinds on either backend", () => {
     const { books } = fixture();
-    const passage = readFileSync(join(root, "testing/crew.md"), "utf8").trim();
+    const passage = readFileSync(join(root, "testing/studio.md"), "utf8").trim();
     for (const backend of ["pi", "claude"]) {
       for (const kind of ["plan", "reproduce", "implement", "fix", "chore"])
-        expect(books.crew({ ...code, kind, backend }).text).toContain(passage);
+        expect(books.studio({ ...code, kind, backend }).text).toContain(passage);
       for (const kind of ["research", "retrieval", "review", "teach", "unclear"])
-        expect(books.crew({ ...code, kind, backend }).text).not.toContain(passage);
-      expect(books.crew({ ...code, place: "personal", backend }).text).not.toContain(passage);
+        expect(books.studio({ ...code, kind, backend }).text).not.toContain(passage);
+      expect(books.studio({ ...code, place: "personal", backend }).text).not.toContain(passage);
     }
     books.set("testing", false);
-    expect(books.crew(code).text).not.toContain(passage);
+    expect(books.studio(code).text).not.toContain(passage);
   });
-  // Intent: INF-6346, the captain's ask to kill tests that cannot fail: rules
+  // Intent: The person's ask to kill tests that cannot fail: rules
   // naming them reach every independent review through Testing rules, though a
-  // review is never served the crew passage, and never a builder; Testing
+  // review is never served the studio passage, and never a builder; Testing
   // rules' switch removes them.
   it("serves Testing rules' tautology review section to reviews only", () => {
     const { books, db } = fixture();
     const passage = readFileSync(join(root, "testing/review.md"), "utf8").trim();
     for (const backend of ["pi", "claude"]) {
-      expect(books.crewSections({ ...code, backend, kind: "review", care: "none" })).toContain(
+      expect(books.studioSections({ ...code, backend, kind: "review", care: "none" })).toContain(
         passage,
       );
       for (const care of ["none", "quick", "standard", "reviewed"] as const)
         for (const kind of ["implement", "fix", "chore", "reproduce", "plan"])
-          expect(books.crewSections({ ...code, backend, kind, care })).not.toContain(passage);
+          expect(books.studioSections({ ...code, backend, kind, care })).not.toContain(passage);
     }
     books.set("testing", false);
     const off = new Runbooks(root, new SettingsStore(db));
-    expect(off.crewSections({ ...code, kind: "review", care: "none" })).not.toContain(passage);
+    expect(off.studioSections({ ...code, kind: "review", care: "none" })).not.toContain(passage);
   });
-  it("serves each care its own sections from one manifest with several selectors (INF-1876)", () => {
+  it("serves each care its own sections from one manifest with several selectors", () => {
     // Intent: the host knows the three care names as typed facts; what each
     // asks is the care runbook's. Default and Careful share the Default
     // section, Careful adds its own, Quick has its own sentence, and a task
@@ -977,97 +977,101 @@ describe("runbooks over existing prompt and skill doors", () => {
     const section = (file: string) =>
       (JSON.parse(readFileSync(join(root, `care/${file}`), "utf8")) as string).trim();
     for (const backend of ["pi", "claude"]) {
-      const quick = books.crewSections({ ...code, backend, care: "quick" });
+      const quick = books.studioSections({ ...code, backend, care: "quick" });
       expect(quick).toContain(section("quick.json"));
       expect(quick).not.toContain(section("default.json"));
       expect(quick).not.toContain(section("careful.json"));
-      const standard = books.crewSections({ ...code, backend, care: "standard" });
+      const standard = books.studioSections({ ...code, backend, care: "standard" });
       expect(standard).toContain(section("default.json"));
       expect(standard).not.toContain(section("quick.json"));
       expect(standard).not.toContain(section("careful.json"));
-      const careful = books.crewSections({ ...code, backend, care: "reviewed" });
+      const careful = books.studioSections({ ...code, backend, care: "reviewed" });
       expect(careful).toContain(section("default.json"));
       expect(careful).toContain(section("careful.json"));
       expect(careful.indexOf(section("default.json"))).toBeLessThan(
         careful.indexOf(section("careful.json")),
       );
-      const none = books.crewSections({ ...code, backend, care: "none" });
+      const none = books.studioSections({ ...code, backend, care: "none" });
       for (const file of ["quick.json", "default.json", "careful.json"])
         expect(none).not.toContain(section(file));
     }
-    expect(books.crew(code).skills.map((skill) => skill.name)).toContain("careful-change");
+    expect(books.studio(code).skills.map((skill) => skill.name)).toContain("careful-change");
     expect(runbookGuidesRead(books)).toContain("# Rigor levels");
     books.set("care", false);
     const off = new Runbooks(root, new SettingsStore(db));
-    expect(off.crew({ ...code, care: "reviewed" }).text).not.toContain(section("careful.json"));
-    expect(off.crew(code).skills.map((skill) => skill.name)).not.toContain("careful-change");
+    expect(off.studio({ ...code, care: "reviewed" }).text).not.toContain(section("careful.json"));
+    expect(off.studio(code).skills.map((skill) => skill.name)).not.toContain("careful-change");
   });
-  // Intent: INF-5614, rules against useless comments reach every independent
+  // Intent: Rules against useless comments reach every independent
   // review through Rigor levels, though a review task carries no care, and
   // never a builder; Rigor levels' switch removes them.
   it("serves Rigor levels' comment review section to reviews only", () => {
     const { books, db } = fixture();
     const passage = readFileSync(join(root, "care/review.md"), "utf8").trim();
     for (const backend of ["pi", "claude"]) {
-      expect(books.crewSections({ ...code, backend, kind: "review", care: "none" })).toContain(
+      expect(books.studioSections({ ...code, backend, kind: "review", care: "none" })).toContain(
         passage,
       );
       for (const care of ["none", "quick", "standard", "reviewed"] as const)
         for (const kind of ["implement", "fix", "chore", "reproduce", "plan"])
-          expect(books.crewSections({ ...code, backend, kind, care })).not.toContain(passage);
+          expect(books.studioSections({ ...code, backend, kind, care })).not.toContain(passage);
     }
     books.set("care", false);
     const off = new Runbooks(root, new SettingsStore(db));
-    expect(off.crewSections({ ...code, kind: "review", care: "none" })).not.toContain(passage);
+    expect(off.studioSections({ ...code, kind: "review", care: "none" })).not.toContain(passage);
   });
-  // Intent: INF-6845's piece 1, the captain's "focus on how to handle externally stored work
-  // items": a built-in runbook on by default whose crew section reaches only a side-effect task.
-  it("serves Outside work items on by default, its crew section only to a side-effect task", () => {
+  // Intent: The person's "focus on how to handle externally stored work
+  // items": a built-in runbook on by default whose studio section reaches only a side-effect task.
+  it("serves Outside work items on by default, its studio section only to a side-effect task", () => {
     const { books, db } = fixture();
     const guide = readFileSync(join(root, "outside-work-items/guide.md"), "utf8").trim();
-    const section = readFileSync(join(root, "outside-work-items/crew.md"), "utf8").trim();
+    const section = readFileSync(join(root, "outside-work-items/studio.md"), "utf8").trim();
     expect(books.list().find((book) => book.id === "outside-work-items")?.enabled).toBe(true);
     expect(runbookGuidesRead(books)).toContain(guide);
-    expect(books.crew({ ...code, kind: "unclear", sideEffect: true }).text).toContain(section);
-    expect(books.crew({ ...code, kind: "unclear", sideEffect: false }).text).not.toContain(section);
-    expect(books.crew({ ...code, kind: "unclear" }).text).not.toContain(section);
-    expect(books.crew({ ...code, sideEffect: false }).text).not.toContain(section);
+    expect(books.studio({ ...code, kind: "unclear", sideEffect: true }).text).toContain(section);
+    expect(books.studio({ ...code, kind: "unclear", sideEffect: false }).text).not.toContain(
+      section,
+    );
+    expect(books.studio({ ...code, kind: "unclear" }).text).not.toContain(section);
+    expect(books.studio({ ...code, sideEffect: false }).text).not.toContain(section);
     books.set("outside-work-items", false);
     const off = new Runbooks(root, new SettingsStore(db));
     expect(runbookGuidesRead(off)).not.toContain(guide);
-    expect(off.crew({ ...code, kind: "unclear", sideEffect: true }).text).not.toContain(section);
+    expect(off.studio({ ...code, kind: "unclear", sideEffect: true }).text).not.toContain(section);
   });
-  // Intent: INF-2435 and review INF-2557, a queue-pr crewmate drives its pull request green like direct-pr.
-  it("serves delivery judgment only to pull request crew, and its switch removes it", () => {
+  // Intent: An earlier task and review an earlier task, a queue-pr helper drives its pull request green like direct-pr.
+  it("serves delivery judgment only to pull request studio, and its switch removes it", () => {
     const { books, db } = fixture();
     const passage = renderAppToolMentions(
-      readFileSync(join(root, "delivery/crew.md"), "utf8"),
+      readFileSync(join(root, "delivery/studio.md"), "utf8"),
     ).trim();
     for (const backend of ["pi", "claude"]) {
-      expect(books.crew({ ...code, backend }).text).toContain(passage);
-      expect(books.crew({ ...code, backend, delivery: "queue-pr" }).text).toContain(passage);
-      expect(books.crew({ ...code, backend, delivery: "local-only" }).text).not.toContain(passage);
+      expect(books.studio({ ...code, backend }).text).toContain(passage);
+      expect(books.studio({ ...code, backend, delivery: "queue-pr" }).text).toContain(passage);
+      expect(books.studio({ ...code, backend, delivery: "local-only" }).text).not.toContain(
+        passage,
+      );
     }
     expect(runbookGuidesRead(books)).not.toContain(passage);
     books.set("delivery", false);
-    expect(new Runbooks(root, new SettingsStore(db)).crew(code).text).not.toContain(passage);
+    expect(new Runbooks(root, new SettingsStore(db)).studio(code).text).not.toContain(passage);
   });
-  it("removes delivery judgments from actual crew prompts on both backends without removing consent", () => {
+  it("removes delivery judgments from actual studio prompts on both backends without removing consent", () => {
     const { books } = fixture();
     const passage = renderAppToolMentions(
-      readFileSync(join(root, "delivery/crew.md"), "utf8"),
+      readFileSync(join(root, "delivery/studio.md"), "utf8"),
     ).trim();
-    const cwd = scratchDir("inf-delivery-prompt-");
+    const cwd = scratchDir("gm-delivery-prompt-");
     for (const backend of ["pi", "claude"] as const) {
       const binding = backend === "pi" ? fakeBinding("test") : { backend, accountId: "test" };
       const prompt = () =>
-        crewmateSessionSpec(
+        helperSessionSpec(
           appPathsFor(cwd),
           {
             taskId: "delivery",
             machineId: "local",
             cwd,
-            runbookText: books.crew({ ...code, backend }).text,
+            runbookText: books.studio({ ...code, backend }).text,
             procedure: { delivery: "direct-pr", rigor: "standard" },
           },
           binding,
@@ -1101,16 +1105,16 @@ describe("runbooks over existing prompt and skill doors", () => {
   });
   it("serves the active naming guide to both agents and removes it when switched off", () => {
     const { books } = fixture();
-    expect(books.crew(code).text).toContain("Name every commit subject");
+    expect(books.studio(code).text).toContain("Name every commit subject");
     expect(runbookGuidesRead(books)).toContain("Name every commit subject");
     books.set("naming", false);
-    expect(books.crew(code).text).not.toContain("Name every commit subject");
+    expect(books.studio(code).text).not.toContain("Name every commit subject");
     expect(runbookGuidesRead(books)).not.toContain("Name every commit subject");
   });
   it("materializes actual lesson skills and HTML parts on the running computer, and off removes their reach", async () => {
     const { books } = fixture();
-    const skills = books.crew(code).skills;
-    const staged = await stageRunbookSkills(skills, join(scratchDir("inf-runbooks-"), "skills"));
+    const skills = books.studio(code).skills;
+    const staged = await stageRunbookSkills(skills, join(scratchDir("gm-runbooks-"), "skills"));
     const lesson = staged.find((skill) => skill.name === "lessons");
     expect(lesson).toBeDefined();
     expect(readFileSync(join(lesson?.dir ?? "", "SKILL.md"), "utf8")).toBe(
@@ -1121,7 +1125,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     );
     books.set("lessons", false);
     // A skill rides its runbook, not a care: the care runbook's, the programs', the secrets move's and the feedback report's stay.
-    expect(books.crew(code).skills.map((skill) => skill.name)).toEqual([
+    expect(books.studio(code).skills.map((skill) => skill.name)).toEqual([
       "careful-change",
       "programs",
       "game-balance",
@@ -1137,7 +1141,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       "feedback-report",
     ]);
   });
-  // Intent: the captain's "for new installs, let's turn off the computer cleanup runbook. some new users
+  // Intent: the person's "for new installs, let's turn off the computer cleanup runbook. some new users
   // got confused by it during initial setup", leaving existing installs as they are. Rule: a new profile
   // starts Computer cleanup off, and the update keeps every switch an earlier profile read, Computer
   // cleanup's included. Fixtures: the real bundle, the bundle as it stood before (Computer cleanup with no
@@ -1150,17 +1154,17 @@ describe("runbooks over existing prompt and skill doors", () => {
     fresh.books.set("computer-cleanup", true);
     expect(cleanupOn(new Runbooks(root, new SettingsStore(fresh.db)))).toBe(true);
 
-    const earlierRoot = scratchDir("inf-earlier-runbooks-");
+    const earlierRoot = scratchDir("gm-earlier-runbooks-");
     cpSync(root, earlierRoot, { recursive: true });
     const manifest = join(earlierRoot, "computer-cleanup/runbook.json");
     const { startsOff, ...startedOn } = JSON.parse(readFileSync(manifest, "utf8"));
     expect(startsOff).toBe(true);
     writeFileSync(manifest, JSON.stringify(startedOn));
     const beforeUpdate = MIGRATIONS.indexOf(computerCleanupStaysOn);
-    const earlierProfile = scratchDir("inf-earlier-profile-");
+    const earlierProfile = scratchDir("gm-earlier-profile-");
     openDatabase(earlierProfile, beforeUpdate).close();
     const update = (saved: Record<string, boolean> | undefined) => {
-      const dir = scratchDir("inf-updated-profile-");
+      const dir = scratchDir("gm-updated-profile-");
       cpSync(earlierProfile, dir, { recursive: true });
       const earlier = openDatabase(dir, beforeUpdate);
       if (saved) new SettingsStore(earlier).setRunbookStates(saved);
@@ -1205,8 +1209,8 @@ describe("runbooks over existing prompt and skill doors", () => {
     }
   });
   // Intent: the accepted ask-first cleanup plan bundles its guide on the computer running the look.
-  // Real manifest and guides through the first-mate and work-computer owners; off withdraws both.
-  // The switch regression left the ask-first instruction active after removing the crew's guide.
+  // Real manifest and guides through the gm and work-computer owners; off withdraws both.
+  // The switch regression left the ask-first instruction active after removing the studio's guide.
   it("serves both cleanup guides only while enabled and stages the no-project look's skill", async () => {
     const { books } = fixture();
     const look: RunbookFacts = {
@@ -1216,13 +1220,13 @@ describe("runbooks over existing prompt and skill doors", () => {
       delivery: "answer",
       care: "standard",
     };
-    const firstmateGuide = readFileSync(join(root, "computer-cleanup/guide.md"), "utf8").trim();
+    const gmGuide = readFileSync(join(root, "computer-cleanup/guide.md"), "utf8").trim();
     books.set("computer-cleanup", true);
-    const enabled = books.firstmate();
-    expect(runbookGuidesRead(books)).toContain(firstmateGuide);
+    const enabled = books.gm();
+    expect(runbookGuidesRead(books)).toContain(gmGuide);
     const staged = await stageRunbookSkills(
-      books.crew(look).skills,
-      join(scratchDir("inf-cleanup-look-"), "skills"),
+      books.studio(look).skills,
+      join(scratchDir("gm-cleanup-look-"), "skills"),
     );
     const cleanup = staged.find((skill) => skill.name === "computer-cleanup");
     expect(cleanup).toBeDefined();
@@ -1231,7 +1235,7 @@ describe("runbooks over existing prompt and skill doors", () => {
         readFileSync(join(root, "computer-cleanup/skills/computer-cleanup/SKILL.md"), "utf8"),
       ),
     );
-    // INF-7293's plan, change 2: the disk look's skill rides the same runbook, and the
+    // A plan, change 2: the disk look's skill rides the same runbook, and the
     // move's space line offers the look only while it is on.
     const disk = staged.find((skill) => skill.name === "disk-cleanup");
     expect(readFileSync(join(disk?.dir ?? "", "SKILL.md"), "utf8")).toBe(
@@ -1241,19 +1245,19 @@ describe("runbooks over existing prompt and skill doors", () => {
     );
     expect(books.offers()).toContain(CLEANUP_LOOK_OFFER);
     books.set("computer-cleanup", false);
-    expect(runbookGuidesRead(books)).not.toContain(firstmateGuide);
-    expect(books.firstmate().sha).not.toBe(enabled.sha);
-    const off = books.crew(look).skills.map((skill) => skill.name);
+    expect(runbookGuidesRead(books)).not.toContain(gmGuide);
+    expect(books.gm().sha).not.toBe(enabled.sha);
+    const off = books.studio(look).skills.map((skill) => skill.name);
     expect(off).not.toContain("computer-cleanup");
     expect(off).not.toContain("disk-cleanup");
     expect(books.offers()).not.toContain(CLEANUP_LOOK_OFFER);
     books.set("computer-cleanup", true);
-    expect(books.firstmate()).toEqual(enabled);
-    expect(books.crew(look).skills.map((skill) => skill.name)).toEqual(
+    expect(books.gm()).toEqual(enabled);
+    expect(books.studio(look).skills.map((skill) => skill.name)).toEqual(
       expect.arrayContaining(["computer-cleanup", "disk-cleanup"]),
     );
   });
-  // Intent: INF-4718's approved plan, piece 2, and the captain's words "make sure the guidance
+  // Intent: An approved plan, piece 2, and the person's words "make sure the guidance
   // is not read on every session. it should be loaded only when the user actually wants to move
   // secrets". The fixtures are the real bundle and the real served prompts: a served section that
   // carried the move guidance, or a recipe whose example the bring refuses, fails here.
@@ -1276,13 +1280,13 @@ describe("runbooks over existing prompt and skill doors", () => {
       const binding = backend === "pi" ? fakeBinding("test") : { backend, accountId: "test" };
       for (const facts of [code, look])
         served.push(
-          crewmateSessionSpec(
+          helperSessionSpec(
             appPathsFor(root),
             {
               taskId: "task-1",
               machineId: "local",
               cwd: root,
-              runbookText: books.crew({ ...facts, backend }).text,
+              runbookText: books.studio({ ...facts, backend }).text,
               procedure: { delivery: "direct-pr", rigor: "standard" },
             },
             binding,
@@ -1290,11 +1294,11 @@ describe("runbooks over existing prompt and skill doors", () => {
         );
     }
     for (const text of served) for (const line of guidance) expect(text).not.toContain(line);
-    // The first mate's one pointer, in its Secrets tool.
+    // The GM's one pointer, in its Secrets tool.
     expect(ASK_SECRET_TOOL_DESCRIPTION).toContain("bring-secrets");
     const staged = await stageRunbookSkills(
-      books.crew(look).skills,
-      join(scratchDir("inf-bring-secrets-"), "skills"),
+      books.studio(look).skills,
+      join(scratchDir("gm-bring-secrets-"), "skills"),
     );
     const skill = staged.find((entry) => entry.name === "bring-secrets");
     expect(skill).toBeDefined();
@@ -1318,7 +1322,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(examples).toHaveLength(7);
     for (const example of examples) expect(validSecretBring(example)).toBe(true);
     books.set("bring-secrets", false);
-    expect(books.crew(look).skills.map((entry) => entry.name)).not.toContain("bring-secrets");
+    expect(books.studio(look).skills.map((entry) => entry.name)).not.toContain("bring-secrets");
   });
   // Intent: the approved plan for batches of your own puts the accounting of every failed test
   // against every change in the batch into the repair's guidance, with its three exits.
@@ -1328,8 +1332,8 @@ describe("runbooks over existing prompt and skill doors", () => {
     books.set("batches", true);
     const repairing = { ...code, kind: "fix" as const, delivery: "queue-pr" as const };
     const staged = await stageRunbookSkills(
-      books.crew(repairing).skills,
-      join(scratchDir("inf-batch-repair-"), "skills"),
+      books.studio(repairing).skills,
+      join(scratchDir("gm-batch-repair-"), "skills"),
     );
     const repair = staged.find((skill) => skill.name === "batch-repair");
     expect(repair).toBeDefined();
@@ -1340,13 +1344,13 @@ describe("runbooks over existing prompt and skill doors", () => {
       ),
     );
     books.set("batches", false);
-    expect(books.crew(repairing).skills.map((skill) => skill.name)).not.toContain("batch-repair");
+    expect(books.studio(repairing).skills.map((skill) => skill.name)).not.toContain("batch-repair");
   });
-  // Intent: INF-8414's approved plan with the captain's words, "the fix should only apply to
+  // Intent: An approved plan with the person's words, "the fix should only apply to
   // users who also do careful review on their batch repairs": the batch's run as a fix's
   // delivery check reaches only a Careful task on batched pull requests, after the Careful
   // section it overrides, and its review words reach only reviews, while the runbook is on.
-  it("serves the held batch's Careful fix section only to Careful batched crew, and its review section only to reviews", () => {
+  it("serves the held batch's Careful fix section only to Careful batched studio, and its review section only to reviews", () => {
     const { books, db } = fixture();
     const careful = renderAppToolMentions(
       readFileSync(join(root, "batches/careful.md"), "utf8"),
@@ -1354,11 +1358,11 @@ describe("runbooks over existing prompt and skill doors", () => {
     const review = readFileSync(join(root, "batches/review.md"), "utf8").trim();
     const repairing = { ...code, kind: "fix" as const, delivery: "queue-pr" as const };
     const reviewing = { ...code, kind: "review" as const, care: "none" as const };
-    expect(books.crew({ ...repairing, care: "reviewed" }).text).not.toContain(careful);
-    expect(books.crew(reviewing).text).not.toContain(review);
+    expect(books.studio({ ...repairing, care: "reviewed" }).text).not.toContain(careful);
+    expect(books.studio(reviewing).text).not.toContain(review);
     books.set("batches", true);
     for (const backend of ["pi", "claude"]) {
-      const sections = books.crewSections({ ...repairing, backend, care: "reviewed" });
+      const sections = books.studioSections({ ...repairing, backend, care: "reviewed" });
       expect(sections).toContain(careful);
       const carefulCare = (
         JSON.parse(readFileSync(join(root, "care/careful.json"), "utf8")) as string
@@ -1366,27 +1370,27 @@ describe("runbooks over existing prompt and skill doors", () => {
       expect(sections.indexOf(carefulCare)).toBeLessThan(sections.indexOf(careful));
       expect(sections).not.toContain(review);
       for (const care of ["quick", "standard"] as const)
-        expect(books.crewSections({ ...repairing, backend, care })).not.toContain(careful);
+        expect(books.studioSections({ ...repairing, backend, care })).not.toContain(careful);
       expect(
-        books.crewSections({ ...repairing, backend, care: "reviewed", delivery: "direct-pr" }),
+        books.studioSections({ ...repairing, backend, care: "reviewed", delivery: "direct-pr" }),
       ).not.toContain(careful);
-      expect(books.crewSections({ ...reviewing, backend })).toContain(review);
-      expect(books.crewSections({ ...reviewing, backend })).not.toContain(careful);
+      expect(books.studioSections({ ...reviewing, backend })).toContain(review);
+      expect(books.studioSections({ ...reviewing, backend })).not.toContain(careful);
     }
     books.set("batches", false);
     const off = new Runbooks(root, new SettingsStore(db));
-    expect(off.crew({ ...repairing, care: "reviewed" }).text).not.toContain(careful);
-    expect(off.crew(reviewing).text).not.toContain(review);
+    expect(off.studio({ ...repairing, care: "reviewed" }).text).not.toContain(careful);
+    expect(off.studio(reviewing).text).not.toContain(review);
   });
   // Intent: the team queue's removal renamed this runbook from `queue` to `batches`; a person
   // who turned Batched pull requests off keeps it off. The fixture is the setting an earlier
-  // version saved; a lost carry would hand the repair skill back to a crew that had it withdrawn.
+  // version saved; a lost carry would hand the repair skill back to a studio that had it withdrawn.
   it("keeps Batched pull requests off for a person who turned it off under its earlier id", () => {
     const { db, settings } = fixture();
     settings.setRunbookStates({ queue: false, sequences: false });
     const repairing = { ...code, kind: "fix" as const, delivery: "queue-pr" as const };
     const skills = () =>
-      new Runbooks(root, new SettingsStore(db)).crew(repairing).skills.map((skill) => skill.name);
+      new Runbooks(root, new SettingsStore(db)).studio(repairing).skills.map((skill) => skill.name);
     expect(new SettingsStore(db).getRunbookStates()).toEqual({ batches: false, sequences: false });
     expect(skills()).not.toContain("batch-repair");
     // A choice made since, under the runbook's own id, is the one that holds.
@@ -1394,7 +1398,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(new SettingsStore(db).getRunbookStates()).toEqual({ batches: true, sequences: false });
     expect(skills()).toContain("batch-repair");
   });
-  // Intent: INF-4754's approved plan with the captain's answers - Batched pull requests starts
+  // Intent: An approved plan with the person's answers - Batched pull requests starts
   // off and offers the choice only while on; a person already batching keeps it on after the
   // update, and turning it off is refused while a project still uses it, naming the project.
   it("offers batched pull requests only while on, keeps them for a batching project and refuses turning them off under it", () => {
@@ -1428,7 +1432,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     );
     expect(updated.list().find((book) => book.id === "batches")?.enabled).toBe(true);
     // A personal copy keeps the offer, so turning it on in place of ours is allowed.
-    const personal = join(scratchDir("inf-batch-copy-"), "runbooks");
+    const personal = join(scratchDir("gm-batch-copy-"), "runbooks");
     const withCopy = open(personal);
     withCopy.copy("batches", "my-batches", "My batches");
     withCopy.set("my-batches", true);
@@ -1438,19 +1442,19 @@ describe("runbooks over existing prompt and skill doors", () => {
     withCopy.set("my-batches", false);
     expect(withCopy.offers()).toEqual(new Set());
   });
-  it("puts only the matched section in the actual crew preset on both backends", () => {
+  it("puts only the matched section in the actual studio preset on both backends", () => {
     const { books } = fixture();
-    const root = scratchDir("inf-runbook-prompt-");
+    const root = scratchDir("gm-runbook-prompt-");
     for (const backend of ["pi", "claude"] as const) {
       const binding = backend === "pi" ? fakeBinding("test") : { backend, accountId: "test" };
       const prompt = (kind: string) =>
-        crewmateSessionSpec(
+        helperSessionSpec(
           appPathsFor(root),
           {
             taskId: "task-1",
             machineId: "local",
             cwd: root,
-            runbookText: books.crew({ ...code, kind, backend }).text,
+            runbookText: books.studio({ ...code, kind, backend }).text,
             procedure: { delivery: "local-only", rigor: "quick" },
           },
           binding,
@@ -1466,15 +1470,15 @@ describe("runbooks over existing prompt and skill doors", () => {
     }
   });
   it("keeps bundled guidance, load admission and Secrets mode independent on both backends", () => {
-    // INF-1109's required update composes main's runbooks with approved local
+    // An earlier task's required update composes main's runbooks with approved local
     // use and remote catalog-only discovery at the positional prompt seam.
     const { books } = fixture();
-    const cwd = scratchDir("inf-runbook-secrets-");
+    const cwd = scratchDir("gm-runbook-secrets-");
     for (const backend of ["pi", "claude"] as const) {
       const binding = backend === "pi" ? fakeBinding("test") : { backend, accountId: "test" };
       for (const mode of ["use", "list", "none"] as const) {
-        const selected = books.crew({ ...code, backend });
-        const session = crewmateSessionSpec(
+        const selected = books.studio({ ...code, backend });
+        const session = helperSessionSpec(
           appPathsFor(cwd),
           {
             taskId: "runbook-secrets",
@@ -1488,9 +1492,9 @@ describe("runbooks over existing prompt and skill doors", () => {
           binding,
         );
         expect(session.instructions.base).toContain(selected.text);
-        expect(session.instructions.base).toContain(CREWMATE_LOAD_LINE);
-        expect(session.instructions.base.includes(CREWMATE_SECRETS_LINE)).toBe(mode === "use");
-        expect(session.instructions.base.includes(CREWMATE_SECRETS_CATALOG_LINE)).toBe(
+        expect(session.instructions.base).toContain(HELPER_LOAD_LINE);
+        expect(session.instructions.base.includes(HELPER_SECRETS_LINE)).toBe(mode === "use");
+        expect(session.instructions.base.includes(HELPER_SECRETS_CATALOG_LINE)).toBe(
           mode === "list",
         );
         expect(session.load).toBe(true);
@@ -1499,8 +1503,8 @@ describe("runbooks over existing prompt and skill doors", () => {
   });
   it("keeps project then personal skills ahead of runbook skills in the Pi resource door", async () => {
     const { books } = fixture();
-    const cwd = scratchDir("inf-runbook-roots-");
-    const files = books.crew(code).skills;
+    const cwd = scratchDir("gm-runbook-roots-");
+    const files = books.studio(code).skills;
     const runbookSkills = await stageRunbookSkills(files, join(cwd, "runbooks"));
     const personalSkills = await stageRunbookSkills(files, join(cwd, "personal"));
     const personal = {
@@ -1508,7 +1512,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       plugins: [],
       digests: { instructions: null, skills: "" },
     };
-    const loader = createCrewmateResourceLoader("base", undefined, {
+    const loader = createHelperResourceLoader("base", undefined, {
       cwd,
       personal,
       runbookSkills,
@@ -1525,12 +1529,12 @@ describe("runbooks over existing prompt and skill doors", () => {
   });
 });
 
-// Intent: INF-4583, building INF-4573's direction A. the audited quick answer
-// handed its thread on only when the captain named a stronger crewmate, and
+// Intent: Building an earlier task the audited quick answer
+// handed its thread on only when the person named a stronger helper, and
 // its brief carried a limit narrower than its kind's; the served sequences
-// now tell the first mate to start a handed-back reply's work at once.
-describe("the first mate's explainer rules for a quick answer's replies", () => {
-  it("serves the hand-off start and the no-narrower-limit rule to the first mate", () => {
+// now tell the GM to start a handed-back reply's work at once.
+describe("the GM's explainer rules for a quick answer's replies", () => {
+  it("serves the hand-off start and the no-narrower-limit rule to the GM", () => {
     const served = runbookGuidesRead(fixture().books).replace(/\s+/g, " ");
     expect(served).toContain(
       "A reply a retrieval hands back starts the work my words need, built on its answer, at once, as if I had asked.",
@@ -1538,8 +1542,8 @@ describe("the first mate's explainer rules for a quick answer's replies", () => 
     expect(served).toContain("Add no limit narrower than the kind's own unless I asked.");
   });
 
-  it("refuses a personal runbook with an unknown {{tool:...}} placeholder at scan instead of throwing at crewmate start", () => {
-    const personal = scratchDir("inf-bad-tool-placeholder-");
+  it("refuses a personal runbook with an unknown {{tool:...}} placeholder at scan instead of throwing at helper start", () => {
+    const personal = scratchDir("gm-bad-tool-placeholder-");
     const dir = join(personal, "bad-placeholder");
     mkdirSync(join(dir, "skills", "demo"), { recursive: true });
     writeFileSync(
@@ -1550,11 +1554,11 @@ describe("the first mate's explainer rules for a quick answer's replies", () => 
         description: "Has an unknown tool placeholder",
         author: "You",
         version: "1.0.0",
-        crew: { file: "crew.md" },
+        studio: { file: "studio.md" },
         skills: "skills",
       }),
     );
-    writeFileSync(join(dir, "crew.md"), "Use {{tool:not_a_real_tool}} here.\n");
+    writeFileSync(join(dir, "studio.md"), "Use {{tool:not_a_real_tool}} here.\n");
     writeFileSync(
       join(dir, "skills", "demo", "SKILL.md"),
       "---\nname: demo\ndescription: x\n---\n",
@@ -1563,6 +1567,6 @@ describe("the first mate's explainer rules for a quick answer's replies", () => 
     const books = new Runbooks(root, new SettingsStore(db), () => [], personal);
     const listed = books.list().find((entry) => entry.name === "bad-placeholder");
     expect(listed?.error).toContain("{{tool:not_a_real_tool}}");
-    expect(() => books.crew(code)).not.toThrow();
+    expect(() => books.studio(code)).not.toThrow();
   });
 });

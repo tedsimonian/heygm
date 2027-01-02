@@ -4,7 +4,7 @@ import { encodeClaudeProjectDir } from "@core/claude/claudeTranscript";
 import { hostEnv } from "@core/hostEnv";
 import {
   ClaudeFiles,
-  FIRSTMATE_READER,
+  GM_READER,
   IntegrationSettingsStore,
   IntegrationsService,
   mcpIntegration,
@@ -21,7 +21,7 @@ import type { scaleMeter } from "./scaleWork";
 
 type Meter = ReturnType<typeof scaleMeter>;
 
-// INF-14977: the server's saved tool descriptions alone are enough to build
+// The server's saved tool descriptions alone are enough to build
 // its catalog. No program, network call or account belongs in a list read.
 export async function measureTracker(
   { measure, payload, catalogs }: Meter,
@@ -97,7 +97,7 @@ export async function measureTracker(
       return actions.length;
     });
     builds.mockClear();
-    await measure("crew integration list", async () => {
+    await measure("studio integration list", async () => {
       const list = await service.forTask("running-0").list();
       const tracker = list.find((row) => row.name === "Tracker");
       expect(tracker?.actions).toHaveLength(tools.length);
@@ -110,7 +110,7 @@ export async function measureTracker(
   }
 }
 
-// INF-14728: one pass, two due conversations and many sessions, including
+// One pass, two due conversations and many sessions, including
 // a copy outside the first login. The sweep must really find and edit it.
 export async function measureLogins(
   { measure, catalogs }: Meter,
@@ -125,7 +125,7 @@ export async function measureLogins(
   const sessions = Array.from({ length: large ? 61 : 2 }, (_, i) => uuid(i));
   const at = Date.now() - 31 * 86400000;
   const reads = new OutsideReads(join(paths.userData, "integrations"));
-  reads.note(FIRSTMATE_READER, at);
+  reads.note(GM_READER, at);
   reads.note("running-0", at);
   const text = "Invoice 2214 for the October shoot, from Lena";
   const content = fencedAnswer(text, { label: "google-data", value: "6b1f0c9e2a4d7385", at });
@@ -158,7 +158,7 @@ export async function measureLogins(
     kept: () => [{ label: "google-data", what: "Google content", days: 30 }],
     legacy: () => [],
     claudeConfigDirs: () => logins,
-    firstmateClaudeSessions: () => sessions,
+    gmClaudeSessions: () => sessions,
     conversations: { busy: () => false, release: async () => true, held: () => false },
     placed: async () => "gone",
     runs: { rewrite: () => 0 },
@@ -175,10 +175,10 @@ export async function measureLogins(
     });
     expect(builds).toHaveBeenCalledExactlyOnceWith(logins);
     for (const file of files) expect(readFileSync(file, "utf8")).not.toContain(text);
-    // Every copy is the live first mate conversation's own transcript, so the
+    // Every copy is the live GM conversation's own transcript, so the
     // sweep lets go of it once and says so; any other line is a failure.
     expect(logged).toEqual([
-      `[outside-data] ${FIRSTMATE_READER}: let go of its conversation to rewrite ${files.length} of its files (${files.length} due)`,
+      `[outside-data] ${GM_READER}: let go of its conversation to rewrite ${files.length} of its files (${files.length} due)`,
     ]);
   } finally {
     builds.mockRestore();

@@ -82,7 +82,7 @@
   "remoteLoginNothingChangedThere": "那里没有任何改动。",
   "remoteLoginNothingChangedThereAskAgain": "那里没有任何改动。请再请求一次。",
   "remoteLoginNothingThere": "{device} 上没有你的 GM 需要移除的内容。",
-  "remoteLoginOtherFirstMateNext": "请从那位 GM 那里移除它，然后再请求一次。",
+  "remoteLoginOtherGmNext": "请从那位 GM 那里移除它，然后再请求一次。",
   "remoteLoginOtherSystem": "HeyGM 无法在 {address} 的系统上运行。",
   "remoteLoginOtherSystemNext": "它可以在 Mac 上运行工作，也可以在使用 x64 或 ARM64 芯片的 Linux 电脑上运行工作。那里没有任何改动。",
   "remoteLoginOutOfReach": "{name} 无法联系，所以{computer}现在无法更新它。",

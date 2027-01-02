@@ -17,7 +17,7 @@ import {
 
 /**
  * Whether the installed Antigravity is already signed in, asked of the
- * program itself over its own protocol (INF-8539's approved plan,
+ * program itself over its own protocol (an approved plan,
  * docs/antigravity-client.md "Signing in"): `initialize`, then
  * `session/new` with no tool servers, then `session/close`, and the program
  * is stopped. Before the close it switches the session through each offered

@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// The meteor fidgets of character/meteors.ts and crew/meteors.ts on the Mac: a sky of stars comes out round the first
-/// mate and meteors cross it. The shower runs from one point of the sky and its brightest meteor ends in a wish; the
+/// The meteor fidgets of character/meteors.ts and studio/meteors.ts on the Mac: a sky of stars comes out round the 
+/// GM and meteors cross it. The shower runs from one point of the sky and its brightest meteor ends in a wish; the
 /// storm's streaks fall in three depths while the frame fades where it stands and its points rain home; the fireball
-/// crosses slowly, flaring and throwing pieces, and the first mate turns to follow it. A meteor passing a crewmate
-/// circling the first mate lights it. No outline, ring or filled edge anywhere. The settings, the schedule and every
+/// crosses slowly, flaring and throwing pieces, and the GM turns to follow it. A meteor passing a helper
+/// circling the GM lights it. No outline, ring or filled edge anywhere. The settings, the schedule and every
 /// meteor, piece, star and grain of dust come generated from the desktop owner; the shapes are ported here.
 enum CharacterMeteors {
     struct Data: Decodable, Sendable {
@@ -13,7 +13,7 @@ enum CharacterMeteors {
         struct Fireball: Decodable, Sendable { let durationMs, fragments, trail: Double }
         struct Path: Decodable, Sendable { let x0, y0, len, ux, uy: Double }
         let shower: Shower, storm: Storm, fireball: Fireball
-        let stars, crewLight, reachPx, releaseMs: Double
+        let stars, studioLight, reachPx, releaseMs: Double
         let schedule: [String: Double]
         /// Where along the fireball's crossing it flares, and how hard.
         let flares: [[Double]]
@@ -37,7 +37,7 @@ enum CharacterMeteors {
     private static var reach: Double { data.reachPx }
     /// The storm's points start this far up the stream, beyond the sky's edge.
     private static var landFar: Double { data.reachPx * 1.2 }
-    /// The first mate's radius at its own 280-point size: the storm points' home is kept at that size.
+    /// The GM's radius at its own 280-point size: the storm points' home is kept at that size.
     static let homeR = 280 * 0.27
 
     static func isMeteor(_ v: Variant?) -> Bool { v == .shower || v == .storm || v == .fireball }
@@ -115,7 +115,7 @@ enum CharacterMeteors {
 
     /// A light a meteor casts this frame: where, how strong, and how far it reaches, px.
     struct Light { var x = 0.0, y = 0.0, v = 0.0, r = 0.0 }
-    /// What the meteors light this frame, and the brightest for the eyes to follow; the first mate and the crew read
+    /// What the meteors light this frame, and the brightest for the eyes to follow; the GM and the studio read
     /// the same lights.
     static func lights(_ variant: Variant, _ et: Double, flights: [Flight] = []) -> (lights: [Light], watch: Light) {
         var lights: [Light] = [], watch = Light()
@@ -144,7 +144,7 @@ enum CharacterMeteors {
         lights.reduce(0) { max($0, $1.v * pow(clamp01(1 - hypot(x - $1.x, y - $1.y) / $1.r), 2)) }
     }
 
-    // MARK: the first mate
+    // MARK: the GM
 
     /// The carriage: the hush slows its turn; the fireball turns the frame to follow the crossing (back to 0 by the
     /// end); the shower's wish is one small bow.
@@ -355,16 +355,16 @@ enum CharacterMeteors {
         glint(ink, here, (13 + 26 * fl) * k, a * 0.6, angle: .pi / 4, in: &pen)
     }
 
-    /// The storm's landing glints on the first mate's own drawing, over its wires; `k` is its size over 280.
+    /// The storm's landing glints on the GM's own drawing, over its wires; `k` is its size over 280.
     static func drawGlints(_ glints: [(point: CGPoint, q: Double)], wire: RGB, background: RGB, boost: Double, k: Double, in pen: inout ScenePen) {
         let ink = Ink(wire: wire, bg: background, boost: boost)
         for g in glints { glint(ink, g.point, (9 + 9 * (1 - g.q)) * k, pow(1 - g.q, 1.5) * boost, in: &pen) }
     }
 
-    // MARK: the sky and the crew
+    // MARK: the sky and the studio
 
-    /// One meteor fidget on the crew's stage this frame, as the Mac's MeteorFrame. `home` holds the storm's 16 points
-    /// where the first mate last drew them, x, y pairs from its center at 280 points.
+    /// One meteor fidget on the studio's stage this frame, as the Mac's MeteorFrame. `home` holds the storm's 16 points
+    /// where the GM last drew them, x, y pairs from its center at 280 points.
     struct Frame {
         var variant: Variant
         var et, t, release, coreR, heat: Double
@@ -375,7 +375,7 @@ enum CharacterMeteors {
         return Frame(variant: v, et: pose.progress, t: pose.milliseconds / 1000, release: 1, coreR: coreR, heat: pose.heat, home: home)
     }
 
-    /// The crew's side (the Mac's CrewMeteors): a fidget cut short holds where it stopped while its sky fades.
+    /// The studio's side (the Mac's StudioMeteors): a fidget cut short holds where it stopped while its sky fades.
     struct Ride {
         private var last: Frame?
         private var cutAt: Double?
@@ -391,20 +391,20 @@ enum CharacterMeteors {
         }
     }
 
-    /// The lights a frame casts on the crew, desktop px from the first mate's center, its points drawn at `scale`.
-    static func crewLights(_ f: Frame, scale: Double) -> [Light] {
+    /// The lights a frame casts on the studio, desktop px from the GM's center, its points drawn at `scale`.
+    static func studioLights(_ f: Frame, scale: Double) -> [Light] {
         let home = f.home.map { $0 / scale }
         return lights(f.variant, f.et, flights: f.variant == .storm ? flights(f.et, rank: CharacterSky.windingRank, home: home) : []).lights
     }
-    /// Light one home crewmate by the meteors passing it; nothing moves it. The desktop's pixels are drawn at `scale`.
+    /// Light one home helper by the meteors passing it; nothing moves it. The desktop's pixels are drawn at `scale`.
     static func light(_ g: inout PhoneSceneMotion.Glyph, around center: CGPoint, f: Frame, lights: [Light], scale: Double) {
-        guard data.crewLight > 0 else { return }
+        guard data.studioLight > 0 else { return }
         let x = (g.point.x - center.x) / scale, y = (g.point.y - center.y) / scale
-        g.flash = max(g.flash, min(1, lit(lights, x, y) * data.crewLight * 1.5) * f.release)
+        g.flash = max(g.flash, min(1, lit(lights, x, y) * data.studioLight * 1.5) * f.release)
     }
 
-    /// The sky round the first mate. Behind the crew (`near` false): the stars, every meteor, the fireball and the
-    /// storm's points falling home; in front of the crew and the first mate: only the storm's nearest streaks.
+    /// The sky round the GM. Behind the studio (`near` false): the stars, every meteor, the fireball and the
+    /// storm's points falling home; in front of the studio and the GM: only the storm's nearest streaks.
     /// `scale` is the phone's share of the desktop's orbits.
     static func drawSky(_ f: Frame, at center: CGPoint, scale k: Double, palette: CharacterPainter.Palette, near: Bool, in pen: inout ScenePen) {
         let ink = Ink(wire: palette.acc.mix(palette.hot, f.heat), bg: palette.bg, boost: palette.boost * f.release)
@@ -418,7 +418,7 @@ enum CharacterMeteors {
         case .storm:
             for m in stormMeteors where m.near == near { draw(m, ink, et: et, secs: secs, trail: data.storm.trail, center: center, k: k, in: &pen) }
             guard !near else { return }
-            // The first mate's own points, raining home down the stream. They land where it drew them, unscaled.
+            // The GM's own points, raining home down the stream. They land where it drew them, unscaled.
             let dir = data.stormDir
             for p in flights(et, rank: CharacterSky.windingRank, home: f.home.map { $0 / k }) {
                 let e = edge(p.x, p.y), here = CGPoint(x: center.x + p.x * k, y: center.y + p.y * k)

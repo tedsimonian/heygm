@@ -27,7 +27,7 @@ type StackRankReader = {
  *
  * - A reviewer's Review finding card asks about its builder (`reviewedTaskOf`).
  * - A run card asks about its most urgent row's task.
- * - A first mate decision with no task asks about the most urgent task its
+ * - A GM decision with no task asks about the most urgent task its
  *   newest emit named in `related` (`cardRelated`).
  * - A host card several tasks share, such as a Secrets use card, asks about
  *   the most urgent task it lists (`TaskService.listedTasks`).
@@ -39,7 +39,7 @@ function stackRanks(
   read: StackRankReader,
   cards: readonly Card[],
 ): (card: Pick<Card, "id">) => number {
-  // The lean row reads keep the task flags' snapshot free of composed records (INF-2186).
+  // The lean row reads keep the task flags' snapshot free of composed records.
   const rows = { get: (id: string) => read.tasks.rankRow(id) };
   const priorityOf = (taskId: string | undefined) =>
     (taskId ? rows.get(taskId)?.priority : undefined) ?? NORMAL_TASK_RANK;
@@ -50,7 +50,7 @@ function stackRanks(
       return mostUrgent(read.listedIn(card.id).map((id) => read.card(id)?.taskId));
     const reviewed = reviewedTaskOf(card, rows);
     if (reviewed) return priorityOf(reviewed);
-    if (card.author === "firstmate" && !card.taskId && card.actions.length > 0)
+    if (card.author === "gm" && !card.taskId && card.actions.length > 0)
       return mostUrgent(read.tasks.capture.cardRelated(card.id));
     const listed = card.taskId ? [] : read.tasks.listedTasks.of(card.id);
     return listed.length > 0 ? mostUrgent(listed) : priorityOf(card.taskId);
@@ -61,7 +61,7 @@ function stackRanks(
 
 /**
  * The stack's order, and its push when a task change moved it, such as a
- * priority change, and only then: task writes are frequent (INF-6958), so a
+ * priority change, and only then: task writes are frequent, so a
  * change that leaves the order as last pushed pushes nothing. It checks once
  * after the current turn's changes are in, not once per change.
  */

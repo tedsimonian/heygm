@@ -3,7 +3,7 @@ import { PairedClipboard } from "./pairedClipboard";
 
 afterEach(() => vi.useRealTimers());
 
-// INF-7970 part 3: keep the requesting Mac's copy for 90 seconds, restarting the clock on the next copy.
+// Keep the requesting Mac's copy for 90 seconds, restarting the clock on the next copy.
 it("clears the latest copy after its own 90 seconds", async () => {
   vi.useFakeTimers();
   const board = { held: null as string | null };

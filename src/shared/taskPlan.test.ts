@@ -15,12 +15,12 @@ const item = (label: string, state: PlanItem["state"]): PlanItem => ({
   state,
 });
 
-describe("a crewmate's plan (FI3-734)", () => {
+describe("a helper's plan", () => {
   it("reads the list as declared, tidying the words and refusing only what no surface could draw", () => {
     expect(
       readPlanItems([{ label: "  Reproduce  the failure ", short: "Repro ", state: "done" }]),
     ).toEqual({ items: [{ label: "Reproduce the failure", short: "Repro", state: "done" }] });
-    // INF-484 move 5, from E16's 64 refused notes: a long plan with long words
+    // An earlier task move 5, from E16's 64 refused notes: a long plan with long words
     // is kept whole, every word and every item, for the surfaces to cut.
     const long = Array.from({ length: 15 }, (_, i) => ({
       label: `Confirm every merged change since the last alpha has a release note, part ${i}`,

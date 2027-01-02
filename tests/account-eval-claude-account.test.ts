@@ -15,8 +15,8 @@ import {
   type AccountModel,
   approvalEvaluation,
   CLIENT_ENDED,
-  claudeCrewFolder,
   claudeRoleFolders,
+  claudeStudioFolder,
   runEvaluation,
 } from "../scripts/evals/runner.ts";
 import { CLAUDE_FOLDER_FILE } from "../src/core/claude/claudeAuth.ts";
@@ -38,7 +38,7 @@ afterEach(async () => {
 /**
  * Every Claude account case the lease rule turns on, on disposable account records in `root`: the
  * named account (`acct_named`) signed in to its own folder or the Terminal's `~/.claude`, in each
- * standing, beside another Claude account with its own folder, with the crewmate's client running in
+ * standing, beside another Claude account with its own folder, with the helper's client running in
  * the named account's folder, the other account's or the Terminal's. Bound: 2 kinds x 5 standings x 3
  * client folders = 30 cases.
  */
@@ -101,8 +101,8 @@ function claudeAccountCases(root: string) {
           standing,
           accountFolder,
           clientFolder,
-          // The folder the environment the app gives a crewmate's client running there names.
-          crewFolder: claudeCrewFolder(
+          // The folder the environment the app gives a helper's client running there names.
+          studioFolder: claudeStudioFolder(
             claudeEnvFor({ HOME: home, PATH: process.env.PATH }, clientFolder),
           ),
         };
@@ -111,8 +111,8 @@ function claudeAccountCases(root: string) {
   );
 }
 
-// INF-9135: a live run spends the allowance of the account the captain approved on its sheet. The
-// running app leases only the folder its crewmate's client runs in, so a Claude role runs nowhere else.
+// A live run spends the allowance of the account the person approved on its sheet. The
+// running app leases only the folder its helper's client runs in, so a Claude role runs nowhere else.
 describe("a live Claude role spends the account its sheet names", () => {
   it("binds each Claude role to its account's folder, and only where the client runs, in every case", () => {
     const named: AccountModel = {
@@ -132,11 +132,11 @@ describe("a live Claude role spends the account its sheet names", () => {
     // Bound: the 30 account cases x 2 role layouts = 60 cases.
     let cases = 0;
     for (const account of claudeAccountCases(scratchDir("eval-claude-folders-")))
-      for (const layout of ["firstmate-only", "both-roles"] as const) {
+      for (const layout of ["gm-only", "both-roles"] as const) {
         cases++;
         const label = `${account.label} ${layout}`;
-        const roles = { firstmate: named, builder: layout === "both-roles" ? named : piRole };
-        const folders = () => claudeRoleFolders(account.profile, roles, account.crewFolder);
+        const roles = { gm: named, builder: layout === "both-roles" ? named : piRole };
+        const folders = () => claudeRoleFolders(account.profile, roles, account.studioFolder);
         if (account.standing !== "ready")
           expect(folders, label).toThrow("no longer matches the approved run sheet");
         else if (account.clientFolder !== account.accountFolder)
@@ -144,14 +144,14 @@ describe("a live Claude role spends the account its sheet names", () => {
         else
           expect(folders(), label).toEqual(
             layout === "both-roles"
-              ? { firstmate: account.accountFolder, builder: account.accountFolder }
-              : { firstmate: account.accountFolder },
+              ? { gm: account.accountFolder, builder: account.accountFolder }
+              : { gm: account.accountFolder },
           );
       }
     expect(cases).toBe(60);
   });
   it("refuses a Claude role naming another account than the client's before it uses the approved sheet", async () => {
-    const root = scratchDir("eval-crew-account-refusal-");
+    const root = scratchDir("eval-studio-account-refusal-");
     const opts = options(root, "claude");
     let connects = 0;
     const deps = {
@@ -161,14 +161,14 @@ describe("a live Claude role spends the account its sheet names", () => {
         throw new Error("Must not connect");
       },
       scratch: () => scratchDir("eval-case-"),
-      crewClient: () => true,
-      // The crewmate's client runs on the Terminal's login, not the named account's own folder.
-      crewFolder: join(root, "home", ".claude"),
+      studioClient: () => true,
+      // The helper's client runs on the Terminal's login, not the named account's own folder.
+      studioFolder: join(root, "home", ".claude"),
     };
     const dry = await runEvaluation(opts, deps);
     await expect(
       runEvaluation(
-        { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+        { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
         deps,
       ),
     ).rejects.toThrow("the account the Claude helper's client runs on");
@@ -180,18 +180,18 @@ describe("a live Claude role spends the account its sheet names", () => {
     const api = await startMockProvider();
     closeProvider = api.close;
     const opts = options(root, "claude");
-    const test = approvalCases.find((row) => row.role === "firstmate");
+    const test = approvalCases.find((row) => row.role === "gm");
     if (!test) throw new Error("Approval handoff has a GM case");
     const deps = {
       module: { ...approvalEvaluation, cases: [test] },
       scratch: () => scratchDir("eval-case-"),
       factory: boxedClaudeFactory(root, api.port),
-      crewClient: () => true,
-      crewFolder: disposableClaudeFolder(root),
+      studioClient: () => true,
+      studioFolder: disposableClaudeFolder(root),
     };
     const dry = await runEvaluation(opts, deps);
     await runEvaluation(
-      { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+      { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
       deps,
     );
     const record = JSON.parse(readFileSync(join(opts.out, `${test.id}.json`), "utf8"));
@@ -206,7 +206,7 @@ describe("a live Claude role spends the account its sheet names", () => {
   });
 });
 
-// INF-13664: a builder's served words name fixed stand-in folders, so the sheet's hash holds between
+// A builder's served words name fixed stand-in folders, so the sheet's hash holds between
 // the dry run and the live one. The stand-in temporary folder exists nowhere, and once it became the
 // client's own scratch every live Claude builder case ended before its first request, the client
 // unable to make it. The client keeps its scratch in the case's own folder instead.
@@ -240,12 +240,12 @@ describe("a live Claude builder's own scratch", () => {
         return caseFolder;
       },
       factory,
-      crewClient: () => true,
-      crewFolder: disposableClaudeFolder(root),
+      studioClient: () => true,
+      studioFolder: disposableClaudeFolder(root),
     };
     const dry = await runEvaluation(opts, deps);
     await runEvaluation(
-      { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+      { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
       deps,
     );
     const record = JSON.parse(readFileSync(join(opts.out, `${test.id}.json`), "utf8"));
@@ -255,9 +255,9 @@ describe("a live Claude builder's own scratch", () => {
   });
 });
 
-// INF-9181: the refusal replay drives the Claude client directly, outside the runner, so it holds to
-// the same lease: the folder the crewmate's client runs in, for that client's life.
-describe("a live refusal replay runs only in the crewmate client's folder", () => {
+// The refusal replay drives the Claude client directly, outside the runner, so it holds to
+// the same lease: the folder the helper's client runs in, for that client's life.
+describe("a live refusal replay runs only in the helper client's folder", () => {
   // The stand-in replay below never reads the fork; `replayLive` only hands it on.
   const fork: Fork = {
     entries: [],
@@ -280,7 +280,11 @@ describe("a live refusal replay runs only in the crewmate client's folder", () =
     profile: string,
     scratchRoot: string,
     ids: string[],
-    deps: { underClient: () => boolean; crewFolder: string; afterCase?: (opened: number) => void },
+    deps: {
+      underClient: () => boolean;
+      studioFolder: string;
+      afterCase?: (opened: number) => void;
+    },
   ) {
     const forksRead: string[] = [];
     const opened: { folder: string; scratch: string }[] = [];
@@ -296,7 +300,7 @@ describe("a live refusal replay runs only in the crewmate client's folder", () =
       () => {},
       {
         underClient: deps.underClient,
-        crewFolder: deps.crewFolder,
+        studioFolder: deps.studioFolder,
         replay: async (_fork, input) => {
           opened.push({ folder: input.configDir, scratch: input.scratch });
           deps.afterCase?.(opened.length);
@@ -318,7 +322,7 @@ describe("a live refusal replay runs only in the crewmate client's folder", () =
         const scratchRoot = join(root, "scratch", String(cases));
         const run = round(account.profile, scratchRoot, ["fix1-case-1"], {
           underClient: () => under,
-          crewFolder: account.crewFolder,
+          studioFolder: account.studioFolder,
         });
         const runs =
           under && account.standing === "ready" && account.clientFolder === account.accountFolder;
@@ -347,7 +351,7 @@ describe("a live refusal replay runs only in the crewmate client's folder", () =
     expect(cases).toBe(60);
   });
 
-  it("opens no later case once the crewmate's client ends", async () => {
+  it("opens no later case once the helper's client ends", async () => {
     const root = scratchDir("refusal-replay-client-ends-");
     const ready = claudeAccountCases(root).find(
       (account) => account.label === "own-folder ready its-folder",
@@ -359,7 +363,7 @@ describe("a live refusal replay runs only in the crewmate client's folder", () =
       let alive = true;
       const run = round(ready.profile, join(root, "scratch", String(endsAfter)), ids, {
         underClient: () => alive,
-        crewFolder: ready.crewFolder,
+        studioFolder: ready.studioFolder,
         afterCase: (opened) => {
           if (opened === endsAfter) alive = false;
         },

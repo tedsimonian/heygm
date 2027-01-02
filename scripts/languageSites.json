@@ -14,8 +14,8 @@
     "settings": [
       "src/renderer/src/settings/IntegrationGroups.tsx: style={{ transform: open ? \"none\" : \"rotate(-90deg)\" }} rotate(-90deg)",
       "src/renderer/src/settings/IntegrationRow.tsx: style={{ transform: open ? \"rotate(180deg)\" : \"none\" }} rotate(180deg)",
-      "src/renderer/src/settings/subscriptions.css: .fm-subs-disclose-head[aria-expanded=\"true\"] .fm-subs-chevron rotate(180deg)",
-      "src/renderer/src/settings/usage.css: .fm-usage-cost-filter[open] .fm-usage-cost-filter-chevron rotate(180deg)"
+      "src/renderer/src/settings/subscriptions.css: .gm-subs-disclose-head[aria-expanded=\"true\"] .gm-subs-chevron rotate(180deg)",
+      "src/renderer/src/settings/usage.css: .gm-usage-cost-filter[open] .gm-usage-cost-filter-chevron rotate(180deg)"
     ]
   },
   "fills": {
@@ -178,7 +178,7 @@
           "ar-XB home/card-stack-peeks",
           "ar-XB home/card-width",
           "ar-XB home/card-working-before-thread",
-          "ar-XB home/crewmate-tab-clear-of-pager",
+          "ar-XB home/helper-tab-clear-of-pager",
           "ar-XB home/focus-recovery-stack",
           "ar-XB home/keep-cards-maximized",
           "ar-XB home/last-card-fidget",
@@ -208,7 +208,7 @@
           "pl home/card-stack-peeks",
           "pl home/card-width",
           "pl home/card-working-before-thread",
-          "pl home/crewmate-tab-clear-of-pager",
+          "pl home/helper-tab-clear-of-pager",
           "pl home/focus-recovery-stack",
           "pl home/keep-cards-maximized",
           "pl home/last-card-fidget",
@@ -222,7 +222,7 @@
           "en-XA home/card-overlay-pager",
           "ar-XB home/card-asks-no-working-row",
           "pl home/card-asks-no-working-row",
-          "en-XA home/crewmate-tab-clear-of-pager",
+          "en-XA home/helper-tab-clear-of-pager",
           "en-XA home/card-overlay-call-shared",
           "en-XA home/card-overlay-call-turn-kept",
           "en-XA home/card-overlay-thread",
@@ -280,44 +280,44 @@
           "pl home/record-card-kinds",
           "pl home/record-move-words",
           "pl home/record-read-again",
-          "ar-XB home/crew-under-rail",
-          "en-XA home/crew-under-rail",
-          "pl home/crew-under-rail",
-          "en-XA home/crew-remote-away",
+          "ar-XB home/studio-under-rail",
+          "en-XA home/studio-under-rail",
+          "pl home/studio-under-rail",
+          "en-XA home/studio-remote-away",
           "en-XA home/task-browser-hide-page",
           "en-XA home/conversation-long",
-          "ar-XB home/crewmate-tab-files",
-          "pl home/crewmate-tab-streaming",
-          "ar-XB home/crewmate-tab-pending-send",
-          "en-XA home/crewmate-tab-scroll-up",
-          "en-XA home/crewmate-tab-long",
+          "ar-XB home/helper-tab-files",
+          "pl home/helper-tab-streaming",
+          "ar-XB home/helper-tab-pending-send",
+          "en-XA home/helper-tab-scroll-up",
+          "en-XA home/helper-tab-long",
           "pl home/conversation-long",
-          "pl home/crewmate-tab-pending-send",
-          "ar-XB home/crewmate-tab-long",
-          "pl home/crewmate-tab-scroll-up",
-          "en-XA home/crewmate-tab-files",
+          "pl home/helper-tab-pending-send",
+          "ar-XB home/helper-tab-long",
+          "pl home/helper-tab-scroll-up",
+          "en-XA home/helper-tab-files",
           "ar-XB home/task-browser-hide-page",
-          "ar-XB home/crewmate-tab-scroll-up",
-          "ar-XB home/crew-link-back",
-          "en-XA home/crew-link-back",
-          "pl home/crew-packed-hover",
-          "ar-XB home/crew-packed-hover",
-          "pl home/crew-summary-tags",
-          "en-XA home/crew-packed-hover",
-          "ar-XB home/crew-summary-tags",
+          "ar-XB home/helper-tab-scroll-up",
+          "ar-XB home/studio-link-back",
+          "en-XA home/studio-link-back",
+          "pl home/studio-packed-hover",
+          "ar-XB home/studio-packed-hover",
+          "pl home/studio-summary-tags",
+          "en-XA home/studio-packed-hover",
+          "ar-XB home/studio-summary-tags",
           "ar-XB home/conversation-long",
-          "pl home/crew-planes",
-          "pl home/crewmate-tab-long",
-          "en-XA home/crewmate-tab-streaming",
-          "pl home/crew-link-back",
-          "ar-XB home/crew-planes",
-          "en-XA home/crew-summary-tags",
+          "pl home/studio-planes",
+          "pl home/helper-tab-long",
+          "en-XA home/helper-tab-streaming",
+          "pl home/studio-link-back",
+          "ar-XB home/studio-planes",
+          "en-XA home/studio-summary-tags",
           "pl home/task-browser-hide-page",
-          "pl home/crewmate-tab-files",
-          "ar-XB home/crewmate-tab-streaming",
-          "en-XA home/crewmate-tab-pending-send",
-          "pl home/crew-remote-away",
-          "en-XA home/crew-planes",
+          "pl home/helper-tab-files",
+          "ar-XB home/helper-tab-streaming",
+          "en-XA home/helper-tab-pending-send",
+          "pl home/studio-remote-away",
+          "en-XA home/studio-planes",
           "ar-XB home/usage-cost-filters",
           "pl home/usage-cost-filters",
           "en-XA home/usage-cost-filters",
@@ -330,7 +330,7 @@
           "pl home/project-focus-still-click",
           "ar-XB home/project-focus-tail-language",
           "en-XA home/project-focus-tail-language",
-          "ar-XB home/crew-remote-away",
+          "ar-XB home/studio-remote-away",
           "ar-XB home/top-bar-pill-whole",
           "en-XA home/top-bar-pill-whole",
           "pl home/top-bar-pill-whole"
@@ -943,7 +943,7 @@
           "data-last-turn-words horizontal overflow",
           "data-round horizontal overflow",
           "data-round vertical overflow",
-          "fm-sent-file-size text: 11 KB",
+          "gm-sent-file-size text: 11 KB",
           "textarea vertical overflow"
         ]
       },
@@ -1134,8 +1134,8 @@
           "pl rail/knowledge"
         ],
         "issues": [
-          "fm-knowledge-panel-name horizontal overflow",
-          "fm-knowledge-panel-name horizontal overflow"
+          "gm-knowledge-panel-name horizontal overflow",
+          "gm-knowledge-panel-name horizontal overflow"
         ]
       }
     ],
@@ -1330,7 +1330,7 @@
           "pl settings/accounts"
         ],
         "issues": [
-          "fm-tab-strip vertical overflow"
+          "gm-tab-strip vertical overflow"
         ]
       },
       {
@@ -1338,10 +1338,10 @@
           "en-XA settings/accounts"
         ],
         "issues": [
-          "fm-custom-mono text: https://llm.example.test/v1",
-          "fm-custom-mono text: qwen3-coder-480b",
-          "fm-tab-strip vertical overflow",
-          "fm-tab-strip-words text: This computer"
+          "gm-custom-mono text: https://llm.example.test/v1",
+          "gm-custom-mono text: qwen3-coder-480b",
+          "gm-tab-strip vertical overflow",
+          "gm-tab-strip-words text: This computer"
         ]
       }
     ]

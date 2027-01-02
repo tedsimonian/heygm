@@ -13,16 +13,16 @@ import {
   DraftSync,
 } from "../src/renderer/src/app/draftSync";
 
-// Intent (INF-5446): the captain's ask, "it would be cool if the answers you
+// Intent: the person's ask, "it would be cool if the answers you
 // selected on cards showed up on other devices too (like if you don't finish
 // the card completely)", and their added words, "make sure the words are not
 // literally resending on every keystroke". Two windows run against the
-// first mate's real draft store; only the clock and the link are stand-ins.
+// GM's real draft store; only the clock and the link are stand-ins.
 
 const card: Card = {
   id: "card-1",
   taskId: "task-1",
-  author: "crewmate",
+  author: "helper",
   priority: 30,
   title: "Choose how the export runs",
   meta: "helper 1",
@@ -95,7 +95,7 @@ class Window {
   /** Live frames reach this window after the answer to its own request, as two routes over the link may. */
   liveAfterAnswer = false;
   requests: CardDraftChange[] = [];
-  /** The captain is typing here: another window's changes wait, the newest last, as the window holds them. */
+  /** The person is typing here: another window's changes wait, the newest last, as the window holds them. */
   typing = false;
   readonly waiting: DraftParts[] = [];
   /** Every change this window handed its body. */
@@ -154,7 +154,7 @@ class Window {
     this.sync.welcome(this.at.drafts.read(), [card.id]);
   }
 
-  /** The captain changes something in this window. */
+  /** The person changes something in this window. */
   edit(next: Partial<DraftLocal>) {
     const before = this.local;
     this.local = { ...before, ...next };
@@ -184,7 +184,7 @@ function twoWindows() {
 const stored = (at: Home): CardDraft | undefined => at.drafts.read()[0];
 
 describe("DraftSync", () => {
-  it("sends words typed key by key as one request once the captain pauses", async () => {
+  it("sends words typed key by key as one request once the person pauses", async () => {
     const { at, time, desk, laptop } = twoWindows();
     const words = "Keep the header row";
     for (let i = 1; i <= words.length; i++) {
@@ -299,7 +299,7 @@ describe("DraftSync", () => {
     desk.hold = true;
     desk.edit({ words: "Keep the header row" });
     await time.advance(DRAFT_QUIET_MS);
-    // The captain clears the field while those words are still on their way.
+    // The person clears the field while those words are still on their way.
     desk.edit({ words: "" });
     desk.release();
     await time.advance(DRAFT_QUIET_MS);
@@ -460,7 +460,7 @@ describe("DraftSync", () => {
     const { time, desk, laptop } = twoWindows();
     desk.edit({ words: "Keep the header row" });
     await time.advance(DRAFT_QUIET_MS);
-    // The desk's captain types on, so another window's changes wait there.
+    // The desk's person types on, so another window's changes wait there.
     desk.typing = true;
     laptop.edit({ words: "Drop the header row" });
     await time.advance(DRAFT_QUIET_MS);
@@ -525,7 +525,7 @@ describe("DraftSync", () => {
 });
 
 describe("DraftSync.settle", () => {
-  // Intent (INF-7063's plan, "Give control back"): "Drafts are kept on hide" -
+  // Intent (a plan, "Give control back"): "Drafts are kept on hide" -
   // the card overlay's page settles its words before it goes.
   it("sends words still waiting out the pause, and answers once they arrived", async () => {
     const { at, desk, laptop } = twoWindows();

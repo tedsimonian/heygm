@@ -11,14 +11,14 @@ import { TaskService } from "./taskService";
 import type { StartGo } from "./taskStarts";
 
 /**
- * INF-15677 asks the idle ladder's minute step to stay cheap on a long
+ * An earlier task asks the idle ladder's minute step to stay cheap on a long
  * record; the pass reads ahead (`TaskService.readAhead`) for that, and must
  * still decide what it decided. The rule, checked over seeded random
  * records of real writes:
  *
  * Inside one pass, every fact the pass reads about a task - its links both
  * ways, the work waiting on it and the waits holding it, its live parts,
- * its latest stop line and the stops it implies, its first start go, and the task a crewmate
+ * its latest stop line and the stops it implies, its first start go, and the task a helper
  * filed it from - is the same after any set of tasks was read ahead as a
  * read of that task alone, before and after a write made during the pass.
  *
@@ -43,8 +43,8 @@ const TITLES = [
 ];
 const SEEDS = ["queued", "queued", "queued", "running", "idle", "completed", "cancelled"] as const;
 const LINKS: TaskLinkType[] = ["blocks", "blocks", "discovered-from", "related", "replaced-by"];
-const ACTORS: TaskEventActor[] = ["crewmate", "firstmate", "captain", "host"];
-const GOES: StartGo[] = ["captain", "firstmate", "as-is"];
+const ACTORS: TaskEventActor[] = ["helper", "gm", "person", "host"];
+const GOES: StartGo[] = ["person", "gm", "as-is"];
 
 function record(seed: number) {
   const next = seededRandom(seed);
@@ -88,16 +88,16 @@ function record(seed: number) {
       if (next() < 0.7) tasks.close(id, { status: "done", reason: "merged", actor: "host" });
       else tasks.close(id, { status: "dropped", reason: "cancelled", actor: "host" });
     },
-    () => tasks.starts.declareCaptainStop(pickFrom(next, ids), pickFrom(next, ACTORS)),
+    () => tasks.starts.declarePersonStop(pickFrom(next, ids), pickFrom(next, ACTORS)),
     () =>
       tasks.starts.setQueued(pickFrom(next, ids), "unqueue-task", {
         actor: pickFrom(next, ACTORS),
       }),
     () =>
       tasks.starts.setQueued(pickFrom(next, ids), "unqueue-task", {
-        actor: "crewmate",
+        actor: "helper",
         stop: {
-          by: "crewmate",
+          by: "helper",
           why: "It waits for the export fix.",
           until: "the export fix merges",
         },
@@ -133,9 +133,9 @@ function facts(service: TaskService, id: string) {
     openChildren: ids(service.graph.openChildren(id)),
     latestStopAt: service.starts.latestStopAt(id),
     goAt: service.starts.goAt(id),
-    stoppedByCaptain: task ? service.starts.stoppedByCaptain(task) : undefined,
-    crewStop: task ? service.starts.crewStopOf(task) : undefined,
-    filedFrom: service.crewFilingOrigin(id)?.id,
+    stoppedByPerson: task ? service.starts.stoppedByPerson(task) : undefined,
+    studioStop: task ? service.starts.studioStopOf(task) : undefined,
+    filedFrom: service.studioFilingOrigin(id)?.id,
   };
 }
 
@@ -183,7 +183,7 @@ describe("the minute pass's read-ahead", () => {
       expect(reached.get(fact) ?? 0, fact).toBeGreaterThan(0);
     console.info(
       JSON.stringify({
-        intent: "INF-15677 read-ahead answers as a read alone",
+        intent: "HGM-15677 read-ahead answers as a read alone",
         seed: SEED,
         cases: CASES,
         compared,

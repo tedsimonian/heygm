@@ -20,8 +20,8 @@ Those of someone else's pull request, on its Review state and its Careful rigor,
 The tooltip and the focus line say the same sentence.
 
 A sentence is facts and words shown as they are, such as a reviewer's note.
-`saidSentence` writes it as an element: its English, with the sentence on `data-inf-said-sentence`.
-`saidTitle` writes it as a `title`, with the sentence on `data-inf-said-title` right after it.
+`saidSentence` writes it as an element: its English, with the sentence on `data-gm-said-sentence`.
+`saidTitle` writes it as a `title`, with the sentence on `data-gm-said-title` right after it.
 The reader words each part, joins them with a space and capitalizes the first letter.
 When it cannot word one part, it keeps the saved English whole.
 

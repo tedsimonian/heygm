@@ -1,18 +1,18 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { COMPUTER_FONTS, cssFamily } from "../../src/shared/fonts";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { served } from "./providerRequest";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 import { focusOn, pickByArrows, pressWindowKey } from "./windowKeys";
 
-// The approved font plan (INF-3982), direction B as the captain chose it:
+// The approved font plan, direction B as the person chose it:
 // any installed font for the app, for reading and for code, chosen in
 // Settings → Appearance by the keyboard, followed at once by the window and by
 // a card already open, and kept across a restart.
@@ -20,13 +20,13 @@ import { focusOn, pickByArrows, pressWindowKey } from "./windowKeys";
 const CARD_TITLE = "Fonts on a card";
 const CARD_WORDS = "What the helper writes reads in the reading font.";
 
-/** A note on the first mate's own card, through the real emitted-card interface. */
+/** A note on the GM's own card, through the real emitted-card interface. */
 async function emitCard(app: LaunchedApp): Promise<void> {
-  await waitForFirstmateIdle(app.page);
+  await waitForGmIdle(app.page);
   if (!app.mockProvider) throw new Error("The font journey needs the mock provider");
   const words = "Show me a card with some code";
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     [
       {
         name: "emit_card",
@@ -39,7 +39,7 @@ async function emitCard(app: LaunchedApp): Promise<void> {
       },
     ],
   );
-  await askFirstmate(app.page, words);
+  await askGm(app.page, words);
   await expect.poll(answer.outcome).toMatchObject({ state: "closed" });
 }
 

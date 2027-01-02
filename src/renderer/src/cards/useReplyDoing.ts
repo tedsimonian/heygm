@@ -1,31 +1,31 @@
 import { type Card, type CardMessage, cardAnswerer } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { readCatalog } from "@shared/reads";
 import { nowOf } from "@shared/taskFacts";
 import type { TaskDetail } from "@shared/tasks";
 import { useEffect, useState } from "react";
-import { firstmateReadApi } from "../plugins/reads/appExecutor";
+import { gmReadApi } from "../plugins/reads/appExecutor";
 import { type ReadApi, ReadExecutor } from "../plugins/reads/executor";
 
 /**
- * What the crewmate is doing on the captain's reply, from its task record:
+ * What the helper is doing on the person's reply, from its task record:
  * its Now line (`nowOf`, docs/task-record.md "The Now line") when that
- * doing came at or after the captain's newest line on the thread, else
- * nothing - a doing from before the reply is not work on it (INF-990
+ * doing came at or after the person's newest line on the thread, else
+ * nothing - a doing from before the reply is not work on it (an earlier task
  * friction 3).
  */
 export function replyDoing(
   detail: Pick<TaskDetail, "activityLog" | "said"> | undefined,
   messages: readonly CardMessage[],
 ): string | undefined {
-  const asked = messages.findLast((message) => message.who === "captain");
+  const asked = messages.findLast((message) => message.who === "person");
   if (!detail || !asked) return undefined;
   const now = nowOf(detail.activityLog, detail.said ?? null);
   return now && now.at >= asked.at ? now.text : undefined;
 }
 
-/** The crewmate's own events that can move its Now line: a call, a model response, a record line. */
-const OWN_DOINGS: ReadonlySet<FmEvent["type"]> = new Set([
+/** The helper's own events that can move its Now line: a call, a model response, a record line. */
+const OWN_DOINGS: ReadonlySet<GmEvent["type"]> = new Set([
   "tool_start",
   "tool_end",
   "turn_end",
@@ -35,19 +35,19 @@ const OWN_DOINGS: ReadonlySet<FmEvent["type"]> = new Set([
 
 /**
  * `tasks.detail` as the working row reads it: re-read on its own
- * crewmate's events alone. The catalog's entry also re-reads on board
+ * helper's events alone. The catalog's entry also re-reads on board
  * moves that touch its rows, on every card push and on a model response
  * of a task under it, which the record needs for its Cards row and its
- * family's spend. A long-running crewmate's whole record can be 4 MB and
+ * family's spend. A long-running helper's whole record can be 4 MB and
  * take 50 to 100 ms of the home's main thread to build and answer, and a
  * busy computer pushes about once a second, so each such re-read would be a
- * stall there for as long as the crewmate works.
+ * stall there for as long as the helper works.
  */
 export const replyDoingReads = {
   "tasks.detail": {
     ...readCatalog["tasks.detail"],
     invalidate: {
-      events: (event: FmEvent, args: { id: string }) =>
+      events: (event: GmEvent, args: { id: string }) =>
         OWN_DOINGS.has(event.type) && "taskId" in event && event.taskId === args.id,
     },
   },
@@ -93,15 +93,15 @@ let executor: ReadExecutor | undefined;
 
 function replyDoingExecutor(): ReadExecutor {
   executor ??= new ReadExecutor(
-    replyDoingApi(firstmateReadApi()),
+    replyDoingApi(gmReadApi()),
     replyDoingReads as unknown as ConstructorParameters<typeof ReadExecutor>[1],
   );
   return executor;
 }
 
 /**
- * The task whose record the working row reads: a crewmate's card the
- * captain replied under, while its crewmate works. Anywhere else
+ * The task whose record the working row reads: a helper's card the
+ * person replied under, while its helper works. Anywhere else
  * `replyDoing` names nothing, so nothing is read.
  */
 export function replyDoingTask(
@@ -109,8 +109,8 @@ export function replyDoingTask(
   messages: readonly CardMessage[],
   working: boolean,
 ): string | undefined {
-  if (!working || cardAnswerer(card) !== "crewmate") return undefined;
-  return messages.some((message) => message.who === "captain") ? card.taskId : undefined;
+  if (!working || cardAnswerer(card) !== "helper") return undefined;
+  return messages.some((message) => message.who === "person") ? card.taskId : undefined;
 }
 
 /** A task's record, read live through `replyDoingExecutor` while `taskId` names one. */
@@ -131,9 +131,9 @@ function useDoingDetail(taskId: string | undefined): TaskDetail | undefined {
 }
 
 /**
- * The working row's doing for a crewmate's card while its turn runs, read
+ * The working row's doing for a helper's card while its turn runs, read
  * live off the task record (`replyDoingReads` through `replyDoingApi`,
- * which re-read on each of the crewmate's calls).
+ * which re-read on each of the helper's calls).
  */
 export function useReplyDoing(
   card: Pick<Card, "author" | "taskId" | "replies" | "answeredBy">,
@@ -145,8 +145,8 @@ export function useReplyDoing(
 }
 
 /**
- * When the crewmate's running turn began: the start of the record's newest
- * working span (`crew-turn`) while that span still reaches the read's end,
+ * When the helper's running turn began: the start of the record's newest
+ * working span (`studio-turn`) while that span still reaches the read's end,
  * else nothing.
  */
 export function runningTurnStart(time: TaskDetail["time"]): number | undefined {
@@ -155,7 +155,7 @@ export function runningTurnStart(time: TaskDetail["time"]): number | undefined {
 }
 
 /**
- * What the crewmate is doing in its running turn, for the working row on a
+ * What the helper is doing in its running turn, for the working row on a
  * card with no thread yet (docs/card-threads.md, "Working before a
  * thread"): its Now line once it is no older than the turn's start, else
  * nothing - a doing from an earlier turn is not this one's.
@@ -169,7 +169,7 @@ export function turnDoing(
   return now && now.at >= start ? now.text : undefined;
 }
 
-/** `turnDoing` for `taskId`'s crewmate, read live while it works. */
+/** `turnDoing` for `taskId`'s helper, read live while it works. */
 export function useTurnDoing(taskId: string | undefined): string | undefined {
   return turnDoing(useDoingDetail(taskId));
 }

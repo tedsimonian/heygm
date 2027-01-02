@@ -71,7 +71,7 @@ export function startHomeCredits(options: {
       );
     },
     cards,
-    note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+    note: (text) => broadcastEvent({ type: "gm_note", text }),
     offerAnswers,
     now: Date.now,
   });
@@ -88,7 +88,7 @@ export function startHomeCredits(options: {
       setUseSavedResets: (deviceId, accountId, on, signIn) =>
         deviceSignIns.setUseSavedResets(deviceId, accountId, on, signIn),
     },
-    note: (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
+    note: (fact) => broadcastEvent({ type: "gm_note", ...saidLine(fact) }),
     recheck: () => void quota.refresh("demand"),
     used: (accountId, deviceId) =>
       cards.withdrawHostCard(creditsOfferCardId(accountId, deviceId), "saved-reset-used"),
@@ -108,17 +108,17 @@ export function startHomeCredits(options: {
       deviceSignIns.canUseSavedReset(deviceId) && deviceSignIns.takesAutoSavedResets(deviceId),
     use: (accountId, deviceId) =>
       savedResets.use(accountId, { ...(deviceId ? { deviceId } : {}), auto: true }),
-    note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+    note: (text) => broadcastEvent({ type: "gm_note", text }),
     now: Date.now,
   });
   const onSpentAt = (piProviders: string[], deviceId?: string) => {
     creditsCards.spentAt(piProviders, deviceId);
     // i18n-exempt: a fact served to the decision model, not shown to a person
-    void autoSavedResets.spentAt(piProviders, "crew task", deviceId);
+    void autoSavedResets.spentAt(piProviders, "studio task", deviceId);
   };
   const onCreditsAt = (piProviders: string[], deviceId?: string) =>
     // i18n-exempt: a fact served to the decision model, not shown to a person
-    void autoSavedResets.spentAt(piProviders, "crew task", deviceId);
+    void autoSavedResets.spentAt(piProviders, "studio task", deviceId);
   const savedResetsSpent = (accountId: string) => void autoSavedResets.spentHere(accountId);
   const onDeviceCredits = (deviceId: string) => {
     creditsCards.readThere(deviceId);

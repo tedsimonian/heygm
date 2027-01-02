@@ -19,12 +19,12 @@ import {
 } from "./signInValues";
 
 /**
- * Formal verification, bounded check. The rule, from INF-15617's goal and
+ * Formal verification, bounded check. The rule, from an earlier task's goal and
  * docs/forge.md ("Where a sign-in is kept"): the seal a home makes of a
- * sign-in Secrets keep before its first mate moves away never loses the
+ * sign-in Secrets keep before its GM moves away never loses the
  * sign-in or leaves it in two entries - a pass that finishes leaves a seal
  * this computer's work half opens and no Secrets entry, and a pass cut off
- * at any step, which stops the move and starts the first mate here again,
+ * at any step, which stops the move and starts the GM here again,
  * leaves a sign-in that works with exactly one entry, which its file names.
  * Every case: a renewing and a key sign-in, cut at every step the pass
  * takes (each custody call before it starts or after it lands, each write
@@ -194,7 +194,7 @@ async function sealCutAt({ renewing, tokenFirst }: Case, cut: number | undefined
     if (tokenFirst) await work.checkHealth();
     return { steps, keptRef, carried, ...left, token: await work.token(HOST), host };
   }
-  // Cut off: the move stops and the first mate starts here again.
+  // Cut off: the move stops and the GM starts here again.
   const again = service(
     secretsSignInValues(secrets.restart(), sealedSignInValues(lock)),
     new ForgeSignInStore(root),

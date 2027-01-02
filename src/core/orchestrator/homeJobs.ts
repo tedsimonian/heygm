@@ -1,13 +1,13 @@
-import type { FmEvent } from "@shared/events";
-import { tellFirstmateJobEnd } from "../bootRecovery";
+import type { GmEvent } from "@shared/events";
+import { tellGmJobEnd } from "../bootRecovery";
 import { type JobExit, JobManager } from "../jobs/jobManager";
 import { shellGroupsOf } from "../placed/shellGroups";
 import { JobEnds, type Told } from "../session/conversationRules";
 import type { AppDatabase } from "../storage/db";
 import { JobStore } from "../storage/jobStore";
 import type { TaskService } from "../tasks/taskService";
-import type { CrewSupervisor } from "./crewSupervisor";
-import type { FirstmateAgent } from "./firstmateAgent";
+import type { GmAgent } from "./gmAgent";
+import type { StudioSupervisor } from "./studioSupervisor";
 
 /**
  * The home's background jobs (R2): each end is told once (`JobEnds`), and
@@ -44,21 +44,21 @@ export function startHomeJobs({
     jobs,
     jobEnds,
     shellGroups,
-    /** R2 wakes: the agent through its inbox (origin the `agent` stamp), a crewmate's next turn. */
+    /** R2 wakes: the agent through its inbox (origin the `agent` stamp), a helper's next turn. */
     attachOwners({
-      firstmate,
+      gm,
       supervisor,
       broadcastEvent,
     }: {
-      firstmate: Pick<FirstmateAgent, "notifyOp">;
-      supervisor: Pick<CrewSupervisor, "watch">;
-      broadcastEvent: (event: FmEvent) => void;
+      gm: Pick<GmAgent, "notifyOp">;
+      supervisor: Pick<StudioSupervisor, "watch">;
+      broadcastEvent: (event: GmEvent) => void;
     }): void {
       tellJobEnd = (end) =>
-        end.ownerId === "firstmate"
-          ? tellFirstmateJobEnd(end, {
+        end.ownerId === "gm"
+          ? tellGmJobEnd(end, {
               note: broadcastEvent,
-              wake: (wake) => firstmate.notifyOp(wake, "agent"),
+              wake: (wake) => gm.notifyOp(wake, "agent"),
               taskTitle: (id) => tasks.get(id)?.title,
             })
           : supervisor.watch.deliverJobEnd(end);

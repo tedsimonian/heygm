@@ -5,13 +5,13 @@ import * as m from "@shared/i18n/messages.generated";
 import { MOCK_MODEL_LABEL } from "../e2e/mockModels";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE } from "../e2e/mockProvider";
 
-/** The captain's requests the talk parts read back from the test home as its writes. */
+/** The person's requests the talk parts read back from the test home as its writes. */
 export const TALK_WRITES: readonly string[] = [
-  "inf:converse",
-  "inf:conversation:take-back",
-  "inf:task:run",
-  "inf:task:steer",
-  "inf:task:interrupt",
+  "gm:converse",
+  "gm:conversation:take-back",
+  "gm:task:run",
+  "gm:task:steer",
+  "gm:task:interrupt",
 ];
 
 /**
@@ -26,7 +26,7 @@ export function phoneTalkControls(
   observe: (observation: unknown) => void,
 ) {
   const asks = () => core.services.tasks.capture.listAsks();
-  const lastTurn = () => core.dispatch("inf:conversation:last-turn", []);
+  const lastTurn = () => core.dispatch("gm:conversation:last-turn", []);
   return {
     async contextSent() {
       await until(
@@ -50,13 +50,13 @@ export function phoneTalkControls(
         asks().some((ask) => ask.text.includes(ANSWER_PROMPT_MARKER) && ask.turnState !== "open"),
       );
       const result = { writes, lastTurn: await lastTurn(), asks: asks() };
-      observe({ check: "captain-turn-from-phone", result });
+      observe({ check: "person-turn-from-phone", result });
       return result;
     },
     /**
-     * INF-6763's plan, part 3: the message with these words is saved, and taken back or not. With `answered`, its
+     * A plan, part 3: the message with these words is saved, and taken back or not. With `answered`, its
      * answer is also judged (docs/task-capture.md, "Answer delivery") and the notice it got, if any, is up as a card,
-     * whose title the answer names: INF-7085's take-back step presses the message only once its own answer has landed.
+     * whose title the answer names: An earlier task's take-back step presses the message only once its own answer has landed.
      */
     async ask(body: string) {
       const want = JSON.parse(body) as { text: string; takenBack: boolean; answered?: boolean };

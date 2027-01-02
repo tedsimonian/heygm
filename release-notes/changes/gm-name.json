@@ -3,7 +3,7 @@
     {
       "id": "gm-name",
       "kind": "improvement",
-      "area": "firstmate",
+      "area": "gm",
       "title": "Meet your GM",
       "body": "The agent you talk to is now called the GM, everywhere in HeyGM and in every language. Your saved work and settings stay as they are.",
       "noPicture": "Only the name in existing sentences changes.",

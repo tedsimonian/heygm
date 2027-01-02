@@ -69,7 +69,7 @@ function hostSendReferences(): number {
   return (out[0] ?? 0) - 1;
 }
 
-// INF-16346: the kernel's own answers are what vm_stat and sysctl print on
+// The kernel's own answers are what vm_stat and sysctl print on
 // this Mac, read near-simultaneously, so the app may stop starting them.
 describe.runIf(process.platform === "darwin")("the Mac's native memory reading", () => {
   it("reads the inactive and speculative pages, pressure and swap the commands print", {

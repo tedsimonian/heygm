@@ -1,12 +1,12 @@
 {
-  "about": "INF-2553: the intent table's fixture (src/shared/intents.ts). The phone's fold (PhoneIntentsTests.swift) and the shared one (src/shared/intents.test.ts) replay it. A snapshot lists cards of `home` by id, each with fields `with` replaces.",
+  "about": "HGM-2553: the intent table's fixture (src/shared/intents.ts). The phone's fold (PhoneIntentsTests.swift) and the shared one (src/shared/intents.test.ts) replay it. A snapshot lists cards of `home` by id, each with fields `with` replaces.",
   "home": [
     {
       "id": "c-chart",
       "title": "Chart the northern entrance",
       "model": "GPT-6.2 Astra",
       "modelEffort": "medium",
-      "author": "firstmate",
+      "author": "gm",
       "body": "<p>The chart of the northern entrance is ready to publish.</p>",
       "actions": [
         { "id": "publish", "label": "Publish the chart", "default": true },
@@ -19,7 +19,7 @@
     {
       "id": "c-buoys",
       "title": "The buoy count is in",
-      "author": "crewmate",
+      "author": "helper",
       "taskId": "t-buoys",
       "body": "<p>Forty-two buoys are on station; three need new lights.</p>",
       "actions": [],
@@ -30,7 +30,7 @@
     {
       "id": "c-tide",
       "title": "Tide tables for next week",
-      "author": "crewmate",
+      "author": "helper",
       "taskId": "t-tide",
       "body": "<p>The tide tables for next week are drafted.</p>",
       "actions": [{ "id": "keep", "label": "Keep them", "default": true }],

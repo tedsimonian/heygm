@@ -196,7 +196,7 @@ async function boundedBytes(
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      // Bytes moving are a crewmate request's progress at the home's limit.
+      // Bytes moving are a helper request's progress at the home's limit.
       noteProgress();
       size += value.byteLength;
       if (size > maxBytes) {

@@ -2,9 +2,9 @@ import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import type { TaskDetail } from "@shared/tasks";
 import { RESTART_REPLAY_NOTE } from "../../src/core/orchestrator/wakes";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { RESTART_RESUMED_WORDS } from "../../src/core/tasks/recordActivity";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
@@ -20,9 +20,9 @@ import {
 } from "./scenarios/restartReplay";
 
 /**
- * The captain closes the app while a crewmate is in the middle of one long
+ * The person closes the app while a helper is in the middle of one long
  * turn, opens it again, and does that three times (docs/inbox.md, "A turn a
- * quit or crash cut"). Each launch delivers the crewmate's message again,
+ * quit or crash cut"). Each launch delivers the helper's message again,
  * saying it is a replay after a restart, and none of those replays spends
  * one of the message's three tries: the fourth launch picks the work up
  * again, in the task it began in, instead of setting the message aside.
@@ -30,7 +30,7 @@ import {
 
 const TITLE = `${RESTART_REPLAY_PROMPT_MARKER} on the release checklist`;
 
-test("a crewmate's turn the app closes under three times picks up again at the next launch, told it is a replay", async () => {
+test("a helper's turn the app closes under three times picks up again at the next launch, told it is a replay", async () => {
   // Its own app, since it quits and starts it again; one mock provider across every launch.
   test.setTimeout(360_000);
   const mockProvider = await startMockProvider({ scenarios: [restartReplay] });
@@ -40,7 +40,7 @@ test("a crewmate's turn the app closes under three times picks up again at the n
   const env = { ...SHORT_TICK, HEYGM_INBOX_GRACE_MS: "2000" };
   let app: LaunchedApp = await launchApp({ reuseMockProvider: mockProvider, env });
   /**
-   * Each time the crewmate was handed its message, oldest first: its model
+   * Each time the helper was handed its message, oldest first: its model
    * calls that open on words for it, not on the answer to a tool it called.
    */
   const deliveries = () =>
@@ -49,7 +49,7 @@ test("a crewmate's turn the app closes under three times picks up again at the n
       .filter(
         (body) =>
           body.includes(RESTART_REPLAY_PROMPT_MARKER) &&
-          !body.includes(FIRSTMATE_PERSONA) &&
+          !body.includes(GM_PERSONA) &&
           requestToolNames(body).includes("report") &&
           providerMessages(body).at(-1)?.role === "user",
       );
@@ -63,7 +63,7 @@ test("a crewmate's turn the app closes under three times picks up again at the n
     await resizeWindow(app.app, app.page, { width: 1280, height: 900 });
 
     const taskId =
-      await test.step("the captain asks for the work and its crewmate's turn runs", async () => {
+      await test.step("the person asks for the work and its helper's turn runs", async () => {
         const input = promptInput(app.page);
         await expect(input).toBeEnabled({ timeout: 30_000 });
         await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
@@ -80,9 +80,9 @@ test("a crewmate's turn the app closes under three times picks up again at the n
 
     for (let quit = 1; quit <= RESTART_REPLAY_QUITS; quit += 1) {
       await test.step(`the app closes mid-turn (${quit} of ${RESTART_REPLAY_QUITS}) and the next launch delivers the message again, saying so`, async () => {
-        const firstmateRequests = () =>
-          mockProvider.requestBodies().filter((body) => body.includes(FIRSTMATE_PERSONA)).length;
-        const before = firstmateRequests();
+        const gmRequests = () =>
+          mockProvider.requestBodies().filter((body) => body.includes(GM_PERSONA)).length;
+        const before = gmRequests();
         const { userDataDir, homeDir } = app;
         await app.close();
         app = await launchApp({ reuseMockProvider: mockProvider, userDataDir, homeDir, env });
@@ -92,7 +92,7 @@ test("a crewmate's turn the app closes under three times picks up again at the n
         expect(latestWords()).toContain(RESTART_REPLAY_NOTE);
         expect(latestWords()).toContain(TITLE);
         expect(await boardTitles()).toEqual([TITLE]);
-        // INF-1582 finding 5: the host records observed recovery, without asking either agent.
+        // The host records observed recovery, without asking either agent.
         const observations = () =>
           readSavedData(
             app.userDataDir,
@@ -105,11 +105,11 @@ test("a crewmate's turn the app closes under three times picks up again at the n
           );
         await expect.poll(() => observations().length).toBe(quit);
         expect(observations().at(-1)?.text).toBe(RESTART_RESUMED_WORDS);
-        if (quit < RESTART_REPLAY_QUITS) expect(firstmateRequests()).toBe(before);
+        if (quit < RESTART_REPLAY_QUITS) expect(gmRequests()).toBe(before);
       });
     }
 
-    await test.step("after the third restart the crewmate finishes the work", async () => {
+    await test.step("after the third restart the helper finishes the work", async () => {
       const outcome = async () =>
         (
           (await app.page.evaluate(
@@ -120,14 +120,14 @@ test("a crewmate's turn the app closes under three times picks up again at the n
       await expect.poll(outcome, { timeout: 60_000 }).toContain(MOCK_RESTART_REPLAY_REPORT);
       expect(await boardTitles()).toEqual([TITLE]);
     });
-    await askFirstmate(app.page, "hello after reopening");
+    await askGm(app.page, "hello after reopening");
     const context = latestContext(
       mockProvider
         .requestBodies()
-        .filter((body) => body.includes(FIRSTMATE_PERSONA))
+        .filter((body) => body.includes(GM_PERSONA))
         .at(-1) ?? "",
     );
-    expect(context?.crew).toEqual(
+    expect(context?.studio).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
           task_id: taskId,
@@ -138,7 +138,7 @@ test("a crewmate's turn the app closes under three times picks up again at the n
       ]),
     );
   } finally {
-    // What the crewmate was handed at each launch, for the run's record.
+    // What the helper was handed at each launch, for the run's record.
     writeFileSync(
       test.info().outputPath("deliveries.txt"),
       deliveries()

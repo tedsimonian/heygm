@@ -12,7 +12,7 @@ import {
 } from "./sealing";
 import { readShareLink, voteDigests } from "./sharedCard";
 
-// The captain's answer "sealed=all" on INF-14427: the share service can read nothing, so everything is sealed with
+// The person's answer "sealed=all" on an earlier task: the share service can read nothing, so everything is sealed with
 // keys from the link's own key, which travels only after #.
 
 describe("sealing a shared card", () => {

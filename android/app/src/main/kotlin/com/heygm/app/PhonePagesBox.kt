@@ -37,7 +37,7 @@ fun PhonePagesBox(
     keyboard: Float,
     modifier: Modifier = Modifier,
     /**
-     * The captain's full-screen cards: the stage runs on over the message box's row and this many dp past the box, to the
+     * The person's full-screen cards: the stage runs on over the message box's row and this many dp past the box, to the
      * screen's edge, and draws the room under the card itself (`PagerPlace`), the pager's pill beside the box. Null keeps
      * the stage above the box.
      */

@@ -7,7 +7,7 @@ import {
   runCustomChecks,
 } from "./customCheckPool";
 
-// INF-8364's plan, part 2: Save's checks, the first-launch gate's fresh check
+// A plan, part 2: Save's checks, the first-launch gate's fresh check
 // and the background checks run up to four models at once, one at a time at
 // an address on this computer; a rate-limit refusal drops the run to one at a
 // time and waits Retry-After (at most 60 seconds) before its model is tried

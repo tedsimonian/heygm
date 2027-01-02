@@ -19,7 +19,7 @@ const THEME_CHOICES: readonly string[] = ["dark", "light", ...BUILT_IN_THEME_IDS
 // An own theme's id is checked against the look in toRequest, which alone reads the saved ones.
 const themeChoiceSchema = z.strictObject({
   theme: z.string().refine((id) => THEME_CHOICES.includes(id) || id.startsWith("own-"), {
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     message: `Choose one of ${THEME_CHOICES.join(", ")}, or an own- id the own-theme line names.`,
   }),
 });
@@ -30,16 +30,16 @@ function wearing(look: Appearance, id: string, base: Appearance["theme"]): Appea
   return { ...look, theme: base, colorTheme: id };
 }
 
-/** Settings → Appearance's Theme row as the first mate's line (docs/primitives/app-actions.md). */
+/** Settings → Appearance's Theme row as the GM's line (docs/primitives/app-actions.md). */
 export const themeLines = {
   theme: {
     fields: ["theme", "colorTheme"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "gm:settings:appearance:set",
+    current: "gm:settings:appearance:get",
     value: themeChoiceSchema,
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: `The window's color theme when asked, preserving size, window wash and helper model names: dark, light, a built-in theme by its id (${BUILT_IN_THEME_IDS.map((id) => `${id} for ${BUILT_IN_THEMES[id].name}`).join(", ")}), or one of the person's own by its id (own-theme). A theme changes colors only. Each computer's window keeps its own; the phone keeps its own Theme setting.`,
     // A color theme saves its base as the theme, so whatever knows only Dark and Light follows it.
     toRequest: (v, c) => {
@@ -50,7 +50,7 @@ export const themeLines = {
       const worked = themeOf(theme, look.ownColorThemes);
       if (!worked)
         throw new Error(
-          // i18n-exempt: served to the first mate, a model, never shown
+          // i18n-exempt: served to the GM, a model, never shown
           `No theme ${theme}. Themes: ${[...THEME_CHOICES, ...(look.ownColorThemes ?? []).map((own) => own.id)].join(", ")}.`,
         );
       return [wearing(look, theme, worked.base)];
@@ -69,15 +69,15 @@ export const themeLines = {
     fields: ["themes"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:own-list:set",
-    current: "inf:settings:own-list:get",
+    change: "gm:settings:own-list:set",
+    current: "gm:settings:own-list:get",
     value: z.strictObject({
       save: ownThemeAskSchema
         .optional()
         .describe("A theme to save under its name, replacing one of that name"),
       remove: z.string().min(1).max(40).optional().describe("A saved theme's name or id to remove"),
     }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: `Make a color theme a person describes as their own, or remove one, when asked. Saving keeps it under its name in the one list of own themes every computer's window shows, and saving under a saved theme's name changes that theme; removing takes it off every computer, and a window wearing it goes back to Dark or Light. Saving does not wear it: to wear it, use the theme line with its id, at the window the person asked from. A theme is six colors, each #rrggbb: ${Object.entries(
       THEME_COLOR_JOBS,
     )
@@ -90,7 +90,7 @@ export const themeLines = {
       const saved = list.themes;
       const save = v.save as OwnThemeAsk | undefined;
       const remove = v.remove as string | undefined;
-      // i18n-exempt: served to the first mate, a model, never shown
+      // i18n-exempt: served to the GM, a model, never shown
       const oneOf = () => new Error("Give save or remove, one of them.");
       if (save && remove !== undefined) throw oneOf();
       if (save) {

@@ -5,7 +5,7 @@ import { liveGates } from "./taskHolds";
 export type WaitChain = NonNullable<TaskView["waitChain"]>;
 
 /**
- * Where a started task's wait on other work stops (INF-5578 finding 4), so
+ * Where a started task's wait on other work stops, so
  * its row names that task and until when instead of the first link alone.
  *
  * The first task is the one it waits on: its lone holding wait, or, with
@@ -15,7 +15,7 @@ export type WaitChain = NonNullable<TaskView["waitChain"]>;
  * so. From there
  * each task's own lone holding wait is followed, through typed links only,
  * until a task holds no lone wait, is held (its `at-time` gate, the hold
- * the first mate gives), or the line comes back on itself. Several waits at
+ * the GM gives), or the line comes back on itself. Several waits at
  * any step stop the line there: no one of them stands for the rest.
  */
 export function waitChainOf(input: {

@@ -1,18 +1,18 @@
 /**
- * A task the first mate set at its start to merge by itself under a heard
+ * A task the GM set at its start to merge by itself under a heard
  * direction's item shows its merge card, the app reads the merge question, and
  * merges at green only when the answer is that this direction covers the
  * change, naming the direction and item on the card. An unsure answer, an ask
  * naming any direction, or an unclear kept reading of
- * it, keeps the card for the captain's click with the reason on it. Drives a
- * real CrewSupervisor and change delivery through the kept merge fixture
- * (tests/helpers/crewHarnessGit.ts), a real project folder.
+ * it, keeps the card for the person's click with the reason on it. Drives a
+ * real StudioSupervisor and change delivery through the kept merge fixture
+ * (tests/helpers/studioHarnessGit.ts), a real project folder.
  */
 
 import type { DecisionAnswer } from "@shared/decisions";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
-import { APPROVED, approved } from "../../../tests/helpers/crewHarnessGit";
+import { fakeStudioTimersEachTest, tick } from "../../../tests/helpers/studioHarness";
+import { APPROVED, approved } from "../../../tests/helpers/studioHarnessGit";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
 import type { EventScreenModels } from "../decisions/eventScreen";
@@ -22,13 +22,13 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const FIXES = {
   id: "d-meter-fixes",
   text: "In meter, a pull request that is only one of these merges on its own once all its checks pass: 1. A fix for a held batch. 2. Tests added or repaired, never weakened. Everything else asks first.",
   revision: 1,
-  origin: "captain-turn" as const,
+  origin: "person-turn" as const,
   heard: { from: "turn" as const },
   scope: "meter",
 };
@@ -83,16 +83,16 @@ async function offered(
           autonomyDirection: { id: FIXES.id, revision: FIXES.revision, item: "1" },
         },
       },
-      "firstmate",
+      "gm",
     );
   on = true;
   // The fixture's first card went up before the task was set to merge by
   // itself; an open merge card for the same pull request would supersede the
   // app's approval of the new one.
-  h.supervisor.closeCard(h.card.id, { kind: "crewmate", taskId: h.taskId }, "replaced");
-  await h.supervisor.steer.steerCrewmate(h.taskId, "show the merge card again");
+  h.supervisor.closeCard(h.card.id, { kind: "helper", taskId: h.taskId }, "replaced");
+  await h.supervisor.steer.steerHelper(h.taskId, "show the merge card again");
   await h.emit("Ready to merge the batch fix");
-  h.crewmate.finishPrompt();
+  h.helper.finishPrompt();
   await tick();
   const card = () => h.cards().find((entry) => entry.title === "Ready to merge the batch fix");
   return { h, card };
@@ -128,7 +128,7 @@ describe("a task set at its start to merge by itself under a direction", () => {
     expect(h.forge.merges).toEqual([]);
   });
 
-  it("keeps the card for the captain when the merge question answers ask naming that direction", async () => {
+  it("keeps the card for the person when the merge question answers ask naming that direction", async () => {
     const { h, card } = await offered("none", {
       value: `ask:d:${FIXES.id}`,
       outcome: "answered",
@@ -140,7 +140,7 @@ describe("a task set at its start to merge by itself under a direction", () => {
     expect(h.forge.merges).toEqual([]);
   });
 
-  it("keeps the card for the captain when the direction's kept reading is unsure", async () => {
+  it("keeps the card for the person when the direction's kept reading is unsure", async () => {
     const { h, card } = await offered("unsure", { value: "unsure", outcome: "abstained" });
     await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
     expect(card()?.body).toContain(

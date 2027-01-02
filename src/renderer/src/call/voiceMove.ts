@@ -122,7 +122,7 @@ async function placesNow(): Promise<CardPlaces | undefined> {
  * sends no id; the call already took a row to the automation card that
  * draws it. On the stack it is shown, put aside it comes back through the
  * minus's own request, and held back by the project focus it is let
- * through. A crewmate's card held for its close-out comes forward through
+ * through. A helper's card held for its close-out comes forward through
  * the bring forward request; one waiting for its author's answer or its
  * change's merge moves nothing, and the voice hears where it is.
  */
@@ -141,9 +141,9 @@ async function goToCard(named: { id?: string; title?: string }): Promise<VoiceMo
   if (!onStage(card)) {
     const place = (await placesNow())?.places.find((entry) => entry.id === card.id)?.place;
     const wait = place?.place === "waiting" ? place.wait : undefined;
-    // Bring forward releases only a crewmate's own card early (`CardRelease.shown`);
+    // Bring forward releases only a helper's own card early (`CardRelease.shown`);
     // any other close-out waits for its writer's turn to end.
-    if (wait?.for === "close-out" && card.author === "crewmate") return showHeld(card, shell);
+    if (wait?.for === "close-out" && card.author === "helper") return showHeld(card, shell);
     return refused(
       wait?.for === "merge"
         ? VOICE_MOVE_REFUSALS.waitsForItsMerge(card.title)
@@ -161,7 +161,7 @@ async function goToCard(named: { id?: string; title?: string }): Promise<VoiceMo
   return { ran: true, target: card.id, ...(from ? { from } : {}) };
 }
 
-/** A crewmate's card held for its close-out, brought forward as command search brings it. */
+/** A helper's card held for its close-out, brought forward as command search brings it. */
 async function showHeld(card: Card, shell: ShellState): Promise<VoiceMoveRun> {
   const mac = shell.thisMac;
   if (isView(mac) && changesOff(mac)) return refused(english(() => changesOffWords(mac)));

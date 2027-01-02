@@ -41,7 +41,7 @@ function recoverCommands(
 /**
  * Which connection each id stands for (docs/integrations.md, "Which
  * connection"), so a kept request or rule never follows a reused id to
- * another connection (INF-947). A connection first seen gets a new
+ * another connection. A connection first seen gets a new
  * reference; a rename or a renewal keeps it, and a removal through this
  * service forgets it. A connection that answers for an account other
  * than the one it was first signed in as is another connection.
@@ -127,7 +127,7 @@ export function sameAction(
 /** A call whose action `sameAction` no longer finds: nothing ran and nothing was kept. */
 export function actionChanged(name: string, action: string): IntegrationAnswer {
   return {
-    // i18n-exempt: served to the crewmate's model, never shown
+    // i18n-exempt: served to the helper's model, never shown
     text: `Not run: ${name} or its action ${action} changed while this call was being checked. Nothing ran and nothing was kept for the user. Read ${name}'s actions again, then make the call anew if it still fits.`,
     refused: "refused",
   };

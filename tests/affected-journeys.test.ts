@@ -48,7 +48,7 @@ const FILES = new Map<string, string>([
 const read = (file: string) => FILES.get(file);
 const specs = [...FILES.keys()].filter((file) => file.endsWith(".spec.ts"));
 // Historical readings retain their recorded source, but the chooser uses today's
-// journey catalog, including INF-1879's mandatory card-leave fallback.
+// journey catalog, including an earlier task's mandatory card-leave fallback.
 const currentSpecs = readdirSync(new URL("./e2e/", import.meta.url))
   .filter((file) => file.endsWith(".spec.ts"))
   .map((file) => `tests/e2e/${file}`);
@@ -73,7 +73,7 @@ const picked = (change: { changed?: string[]; sourceDiff?: string }) =>
 
 describe("which journeys a change affects", () => {
   it("keeps the Mac update journey on controller and state-store changes without a changed hook", () => {
-    // INF-640: the project gate must retain the consent, channel and recovery journey it owns.
+    // The project gate must retain the consent, channel and recovery journey it owns.
     const specs = [
       "tests/e2e/mac-updates.spec.ts",
       "tests/e2e/installed-update-work.spec.ts",
@@ -89,7 +89,7 @@ describe("which journeys a change affects", () => {
         ...select({ changed: [path], sourceDiff: "", specs, read: readRepository }).keys(),
       ]).toEqual(["tests/e2e/mac-updates.spec.ts"]);
     }
-    // INF-643: the native proof's active-work fixture has its own real-app journey.
+    // The native proof's active-work fixture has its own real-app journey.
     expect([
       ...select({
         changed: ["tests/fixtures/installed-updates/runningWork.ts"],
@@ -101,7 +101,7 @@ describe("which journeys a change affects", () => {
   });
 
   it("runs every journey built on the device fixtures for a change to the devices core, with no hook or word changed", () => {
-    // INF-2625's plan, the devices piece: devices.spec.ts splits into several
+    // A plan, the devices piece: devices.spec.ts splits into several
     // journeys over tests/e2e/deviceFixtures.ts, and the fallback for
     // src/core/devices/ has to name each of them, since a core edit there
     // changes no hook or word a journey reads.
@@ -135,7 +135,7 @@ describe("which journeys a change affects", () => {
   });
 
   it("runs every spec that reaches a changed helper outside tests/e2e, through any helper", () => {
-    // INF-520: tests/helpers/completionCard.ts, which every journey reaches
+    // Tests/helpers/completionCard.ts, which every journey reaches
     // through the stand-in, picked no journey when a change edited it.
     const files = new Map<string, string>([
       [
@@ -219,7 +219,7 @@ describe("which journeys a change affects", () => {
     expect(picked({ changed: ["src/core/forge.ts"], sourceDiff: standIn })).toEqual([]);
   });
 
-  it("keeps direct shared-module readers selected even when they do not name the changed export (INF-2394)", () => {
+  it("keeps direct shared-module readers selected even when they do not name the changed export", () => {
     const renamed = [
       "diff --git a/src/shared/version.ts b/src/shared/version.ts",
       "--- a/src/shared/version.ts",
@@ -296,9 +296,9 @@ describe("what a diff changes in the product", () => {
   });
 });
 
-// INF-625's accepted precision fixes. The fixtures keep the original helper
+// An earlier task's accepted precision fixes. The fixtures keep the original helper
 // versions and real journey import clauses; no git process runs inside a unit test.
-describe("INF-625 motivating runs", () => {
+describe("HGM-625 motivating runs", () => {
   for (const run of ["39319028198", "39329016218", "39366415817"]) {
     it(`selects only changed-export importers in run ${run}`, () => {
       const fixture = JSON.parse(
@@ -328,7 +328,7 @@ describe("INF-625 motivating runs", () => {
     ["39381269010", "passed", "TaskView"],
     ["39381269010", "cancelled", "TaskView"],
   ])(
-    "selects only for the direct import, not an ordinary word or built-in in run %s (INF-2394)",
+    "selects only for the direct import, not an ordinary word or built-in in run %s (HGM-2394)",
     (run, word, imported) => {
       const fixture = JSON.parse(
         readFileSync(new URL(`./fixtures/affected-journeys/${run}.json`, import.meta.url), "utf8"),
@@ -410,7 +410,7 @@ describe("INF-625 motivating runs", () => {
   });
 });
 
-describe("changed helper names (INF-625)", () => {
+describe("changed helper names", () => {
   it("follows renamed imports and re-exports without selecting unrelated names", () => {
     const fixture = JSON.parse(
       readFileSync(
@@ -442,7 +442,7 @@ describe("changed helper names (INF-625)", () => {
   });
 });
 
-describe("removed helper exports (INF-625)", () => {
+describe("removed helper exports", () => {
   it("still selects importers when the changed helper is deleted", () => {
     const fixture = JSON.parse(
       readFileSync(
@@ -452,7 +452,7 @@ describe("removed helper exports (INF-625)", () => {
     ) as {
       helpers: Record<string, { before: string; after: string }>;
     };
-    const spec = "tests/e2e/task-crewmate.spec.ts";
+    const spec = "tests/e2e/task-helper.spec.ts";
     const chosen = select({
       changed: ["tests/e2e/windowKeys.ts"],
       sourceDiff: "",
@@ -464,12 +464,12 @@ describe("removed helper exports (INF-625)", () => {
   });
 });
 
-// INF-625's owned-hooks fix. PR #153 (run 39296951860) changed how the task
+// An earlier task's owned-hooks fix. PR #153 (run 39296951860) changed how the task
 // record draws without adding or removing a hook, chose three files, and
 // skipped the three journeys that then failed on main. The fixture keeps the
 // real changed paths, the lines of each changed screen file that name a hook,
 // and the import and hook lines of each journey and its own helpers.
-describe("hooks a changed screen file draws (INF-625)", () => {
+describe("hooks a changed screen file draws", () => {
   const fixture = JSON.parse(
     readFileSync(new URL("./fixtures/affected-journeys/39296951860.json", import.meta.url), "utf8"),
   ) as {
@@ -519,8 +519,8 @@ describe("hooks a changed screen file draws (INF-625)", () => {
   });
 });
 
-// INF-658's accepted screen-rule choice, on PR #153's actual source and diff.
-describe("edited screen regions (INF-658)", () => {
+// An earlier task's accepted screen-rule choice, on PR #153's actual source and diff.
+describe("edited screen regions", () => {
   const fixture = JSON.parse(
     readFileSync(
       new URL("./fixtures/affected-journeys/screen-regions.json", import.meta.url),
@@ -570,7 +570,7 @@ describe("edited screen regions (INF-658)", () => {
   });
 });
 
-it("INF-658: a JSX hook-value edit does not select a sibling screen region", () => {
+it("a JSX hook-value edit does not select a sibling screen region", () => {
   const fixture = JSON.parse(
     readFileSync(
       new URL("./fixtures/affected-journeys/screen-regions.json", import.meta.url),
@@ -594,12 +594,12 @@ it("INF-658: a JSX hook-value edit does not select a sibling screen region", () 
   expect(hooks?.has("data-stage-entry")).toBe(false);
 });
 
-// INF-16956: the board tile wait-dot fix edited only src/panels/now/cards/board.tsx,
+// The board tile wait-dot fix edited only src/panels/now/cards/board.tsx,
 // and its request listed no journey, though four read the data-board-wait it
 // draws. The fixture keeps board.tsx on both sides, the change's real diff, the
 // hook lines of those four journeys and of now-panel, which reads none of the
 // board's hooks, and the hook lines of the panel's own unit test.
-describe("hooks an app panel's edited region draws (INF-16956)", () => {
+describe("hooks an app panel's edited region draws", () => {
   const fixture = JSON.parse(
     readFileSync(
       new URL("./fixtures/affected-journeys/panel-board-wait.json", import.meta.url),
@@ -629,7 +629,7 @@ describe("hooks an app panel's edited region draws (INF-16956)", () => {
       "tests/e2e/task-board-moves.spec.ts",
       "tests/e2e/task-queue-wait.spec.ts",
       "tests/e2e/task-wait-reason.spec.ts",
-      "tests/e2e/waiting-crewmate.spec.ts",
+      "tests/e2e/waiting-helper.spec.ts",
     ]);
     for (const journey of fixture.missed)
       expect(request.get(journey), journey).toEqual([
@@ -653,13 +653,13 @@ describe("hooks an app panel's edited region draws (INF-16956)", () => {
   });
 });
 
-// INF-16958: the window mounts a built-in runbook's panel, such as Batches, in
+// The window mounts a built-in runbook's panel, such as Batches, in
 // frames as it mounts src/panels/, yet a fix to resources/runbooks/batches/panel/
 // panel.tsx (173e10015ab) requested no journey, though three read the hooks its
 // edited component draws. The fixture keeps panel.tsx on both sides of that fix
 // and of the counts line edit (35499f2a2be), their real diffs, and the hook lines
 // of those three journeys and of now-panel, which reads no Batches hook.
-describe("hooks a built-in runbook's panel draws (INF-16958)", () => {
+describe("hooks a built-in runbook's panel draws", () => {
   const fixture = JSON.parse(
     readFileSync(
       new URL("./fixtures/affected-journeys/runbook-panel-batches.json", import.meta.url),
@@ -711,9 +711,9 @@ describe("hooks a built-in runbook's panel draws (INF-16958)", () => {
   });
 });
 
-describe("journeys a change declares (INF-631)", () => {
+describe("journeys a change declares", () => {
   // PR #167 (run 39337683472) broke now-panel through taskFacts.ts, which no
-  // rule that reads files sees: the crewmate's Journeys: trailer names it.
+  // rule that reads files sees: the helper's Journeys: trailer names it.
   const root = new URL("..", import.meta.url);
   const realSpecs = readdirSync(new URL("tests/e2e/", root))
     .filter((file) => file.endsWith(".spec.ts"))
@@ -746,10 +746,10 @@ describe("journeys a change declares (INF-631)", () => {
     // `git log --format=%(trailers:key=Journeys,valueonly)` over three commits:
     // one trailer each, the third with none.
     const log =
-      "now-panel.spec.ts, tests/e2e/task-crewmate.spec.ts\n\nrecord-controls panel-tasks\n\n\n";
+      "now-panel.spec.ts, tests/e2e/task-helper.spec.ts\n\nrecord-controls panel-tasks\n\n\n";
     expect(declaredJourneys(log)).toEqual([
       "tests/e2e/now-panel.spec.ts",
-      "tests/e2e/task-crewmate.spec.ts",
+      "tests/e2e/task-helper.spec.ts",
       "tests/e2e/record-controls.spec.ts",
       "tests/e2e/panel-tasks.spec.ts",
     ]);
@@ -758,13 +758,13 @@ describe("journeys a change declares (INF-631)", () => {
 });
 
 /**
- * INF-1136's fix 4, the captain's pick: "Teach the journey picker to catch a
+ * The person's pick: "Teach the journey picker to catch a
  * changed message between the app's window and its core". Main was red from
- * 5:29 to 9:26 PM because the change in the fixture gave inf:retention:scope
+ * 5:29 to 9:26 PM because the change in the fixture gave gm:retention:scope
  * a new field, and knowledge-gate, which compares that answer whole, was not
  * chosen. The fixture is that change's own contract, preload and journeys.
  */
-describe("a changed message between the window and its core (INF-1136)", () => {
+describe("a changed message between the window and its core", () => {
   type Edit = { file: string; from: string; to: string };
   const fixture = JSON.parse(
     readFileSync(
@@ -810,15 +810,15 @@ describe("a changed message between the window and its core (INF-1136)", () => {
     const after = apply(fixture.before, fixture.edits);
     const reasons = select(change(fixture.before, after));
     expect(reasons.get(knowledgeGate)).toEqual([
-      "calls window.heygm.retention.scope, whose message inf:retention:scope the change edits",
+      "calls window.heygm.retention.scope, whose message gm:retention:scope the change edits",
     ]);
     // Of the contract's channels, the change edits the two it means to, and
     // the journey that edits itself gains no reason of this kind.
     const { read, readBefore } = change(fixture.before, after);
     const messages = changedMessages(fixture.changed, read, readBefore);
     expect(Object.fromEntries(messages.methods)).toEqual({
-      "retention.scope": "inf:retention:scope",
-      "retention.deleteOutside": "inf:retention:delete-outside",
+      "retention.scope": "gm:retention:scope",
+      "retention.deleteOutside": "gm:retention:delete-outside",
     });
     expect(messages.reads.size).toBe(0);
     expect(reasons.get("tests/e2e/integrations-google.spec.ts")).toEqual([
@@ -827,7 +827,7 @@ describe("a changed message between the window and its core (INF-1136)", () => {
   });
 
   it("does not count a comment on a message as a change to it", () => {
-    // The same change's new words on inf:retention:scope, without its code.
+    // The same change's new words on gm:retention:scope, without its code.
     const comment = (text: string) =>
       text.match(
         / {2}\/\*\*(?:(?!\*\/)[\s\S])*What a purge clears(?:(?!\*\/)[\s\S])*\*\/\n/,
@@ -845,7 +845,7 @@ describe("a changed message between the window and its core (INF-1136)", () => {
   });
 
   it("chooses a journey that reads a changed message by the read's name", () => {
-    // fca460b9 made inf:knowledge:directions' argument optional, and
+    // fca460b9 made gm:knowledge:directions' argument optional, and
     // knowledge-directions reads it by name with this line.
     const after = { ...fixture.before };
     const before = apply(after, [
@@ -857,29 +857,29 @@ describe("a changed message between the window and its core (INF-1136)", () => {
     ]);
     const journey = {
       "tests/e2e/knowledge-directions.spec.ts":
-        'window.heygm.plugins.read("knowledge.directions", { scope: "captain" }),',
+        'window.heygm.plugins.read("knowledge.directions", { scope: "person" }),',
     };
     const reasons = select(change(before, after, journey, ["src/shared/ipc.ts"]));
     expect(Object.fromEntries(reasons)).toEqual({
       "tests/e2e/knowledge-directions.spec.ts": [
-        "reads knowledge.directions, whose message inf:knowledge:directions the change edits",
+        "reads knowledge.directions, whose message gm:knowledge:directions the change edits",
       ],
     });
   });
 });
 
 /**
- * INF-800: journeys on request run the files a branch names, through the
+ * Journeys on request run the files a branch names, through the
  * same placement as a pull request's, so a computer in CI mode can send a
  * journey it is working on through CI (docs/testing.md, "Journeys on request").
  */
 describe("journeys a request names", () => {
   it("runs each named journey, however it is named, and nothing else", () => {
-    const reasons = named("now-panel, tests/e2e/task-crewmate.spec.ts devices.spec.ts");
+    const reasons = named("now-panel, tests/e2e/task-helper.spec.ts devices.spec.ts");
     expect([...reasons.keys()].sort()).toEqual([
       "tests/e2e/devices.spec.ts",
       "tests/e2e/now-panel.spec.ts",
-      "tests/e2e/task-crewmate.spec.ts",
+      "tests/e2e/task-helper.spec.ts",
     ]);
     expect(reasons.get("tests/e2e/devices.spec.ts")).toEqual(["requested by name"]);
   });
@@ -891,11 +891,11 @@ describe("journeys a request names", () => {
 });
 
 /**
- * INF-1255: a core change reaches a journey through the words it serves the
+ * A core change reaches a journey through the words it serves the
  * model, which the journey's stand-in reads by pattern or answers by a
  * tool's name. The chooser chose neither journey these two merges broke.
  */
-describe("words the core serves that a stand-in reads (INF-1255)", () => {
+describe("words the core serves that a stand-in reads", () => {
   type Merge = {
     pull: string;
     changed: string[];
@@ -919,7 +919,7 @@ describe("words the core serves that a stand-in reads (INF-1255)", () => {
     expect(chosen(merge("#462"))).toEqual({
       ...chosen({ ...merge("#462"), sourceDiff: "" }),
       "tests/e2e/check-repair.spec.ts": [
-        "scripts check_change, which words src/core/orchestrator/crewSupervisor.ts serves add or remove",
+        "scripts check_change, which words src/core/orchestrator/studioSupervisor.ts serves add or remove",
       ],
     });
   });
@@ -927,7 +927,7 @@ describe("words the core serves that a stand-in reads (INF-1255)", () => {
   it("chooses program-run for project scopes, whose note its pattern reads (PR #470)", () => {
     expect(chosen(merge("#470"))).toEqual({
       "tests/e2e/program-run.spec.ts": [
-        'reads "project or" with /project (\\S+)/, words src/core/orchestrator/firstmateAgent.ts serves that the change adds or removes',
+        'reads "project or" with /project (\\S+)/, words src/core/orchestrator/gmAgent.ts serves that the change adds or removes',
       ],
     });
   });
@@ -950,10 +950,10 @@ describe("words the core serves that a stand-in reads (INF-1255)", () => {
     expect(chosen({ ...repair, sourceDiff: value })).toEqual(chosen({ ...repair, sourceDiff: "" }));
   });
 
-  // INF-4652: the browser stand-in's own patterns follow `return`. Misread,
+  // The browser stand-in's own patterns follow `return`. Misread,
   // the code between them matched empty text in any served string, so
-  // INF-4645's footer change chose every journey that reads the stand-in.
-  it("reads a pattern after return whole, not the code between two patterns (INF-4652)", () => {
+  // an earlier task's footer change chose every journey that reads the stand-in.
+  it("reads a pattern after return whole, not the code between two patterns", () => {
     const stillRunning = [
       "function stillRunning(text: string): boolean {",
       "  const printed = shellOutput(text);",
@@ -988,10 +988,10 @@ describe("words the core serves that a stand-in reads (INF-1255)", () => {
   });
 });
 
-// INF-2486 cut E, approved by the captain: the freeze journey runs by its own
+// An earlier task cut E, approved by the person: the freeze journey runs by its own
 // rule only for "freeze or main-loop changes"; main's full run covers the rest.
-// The changed files are the real ones of PR #931 and of INF-2060's fix.
-describe("the freeze journey (INF-2061, INF-2486)", () => {
+// The changed files are the real ones of PR #931 and of a fix.
+describe("the freeze journey", () => {
   it("runs on a change to the freeze recorder or the main process's start or clock, naming what it edits", () => {
     expect(existsSync(FREEZE_JOURNEY.spec)).toBe(true);
     for (const path of FREEZE_JOURNEY.paths) expect(existsSync(path)).toBe(true);
@@ -1025,7 +1025,7 @@ describe("the freeze journey (INF-2061, INF-2486)", () => {
   });
 });
 
-// INF-2394 measure 2: meaning changes must select the real stand-in callers and direct readers.
+// An earlier task measure 2: meaning changes must select the real stand-in callers and direct readers.
 describe("complete journey selection", () => {
   const actualSpecs = readdirSync("tests/e2e")
     .filter((file) => file.endsWith(".spec.ts"))
@@ -1037,7 +1037,7 @@ describe("complete journey selection", () => {
     );
     expect(callers.length).toBeGreaterThan(0);
     const product = "src/core/claude/claudeAuth.ts";
-    // INF-2394 measure 4 adds more owners; the exact selection follows their declarations,
+    // An earlier task measure 4 adds more owners; the exact selection follows their declarations,
     // not a pin to the one fixture that happened to exist when measure 2 landed.
     const declaredCallers = actualSpecs.filter((spec) =>
       importsOf(spec, readRepository(spec) ?? "").some(
@@ -1101,9 +1101,9 @@ describe("complete journey selection", () => {
   });
 
   it("selects the journeys reading a runbook's text through the product module importing it", () => {
-    // INF-2426: b4c11e3fd edited the testing runbook's JSON, which
+    // B4c11e3fd edited the testing runbook's JSON, which
     // src/core/pi/piResources.ts imports, and this chooser listed no journey.
-    // INF-1988 converts Testing to Markdown; Care preserves this real data-import fixture.
+    // An earlier task converts Testing to Markdown; Care preserves this real data-import fixture.
     const runbook = "resources/runbooks/care/default.json";
     const builder = "src/core/pi/piResources.ts";
     const readers = actualSpecs.filter((spec) =>
@@ -1122,7 +1122,7 @@ describe("complete journey selection", () => {
     ]);
   });
 
-  // INF-2486 cut C, approved by the captain: "Hub modules and hooks stop
+  // An earlier task cut C, approved by the person: "Hub modules and hooks stop
   // selecting by import alone". db.ts is the module most journeys import,
   // and FrameMount.tsx draws data-stage-entry, which most journeys read.
   it("does not select a hub module's importers, or a hub hook's readers, by import alone", () => {
@@ -1167,7 +1167,7 @@ describe("complete journey selection", () => {
     ).toBeGreaterThan(0);
   });
 
-  // INF-2486 cut B, approved by the captain: "Unit tests stop selecting
+  // An earlier task cut B, approved by the person: "Unit tests stop selecting
   // journeys through the stand-in rule". PR #931's claudeSession.test.ts
   // alone listed every caller of the Claude stand-in.
   it("does not select a stand-in's callers for a unit test in its declared area", () => {
@@ -1194,11 +1194,11 @@ describe("complete journey selection", () => {
     expect(selectionCoverage(long, actualSpecs, actualSpecs).missing).toEqual([]);
   });
 
-  // INF-4500's weekly audit, addition 2 (the captain's choice: "Journeys that
+  // An earlier task's weekly audit, addition 2 (the person's choice: "Journeys that
   // import a changed file"): a task branch requests each journey it edits and
   // each that directly imports a changed product module or scenario. Two of
-  // the week's late failures, on the real journeys and files: INF-4199 changed
-  // src/shared/vocabulary.ts, which request-merge imports, and INF-4343 changed
+  // the week's late failures, on the real journeys and files: An earlier task changed
+  // src/shared/vocabulary.ts, which request-merge imports, and an earlier task changed
   // the agents-reach scenario.
   it("requests the edited journeys and those that import a changed module or scenario", () => {
     const pick = (changed: string[]) => [
@@ -1212,11 +1212,11 @@ describe("complete journey selection", () => {
     );
     expect(pick(["tests/e2e/secrets.spec.ts"])).toEqual(["tests/e2e/secrets.spec.ts"]);
     // A journey selected only by a word or an unmarked fallback row waits for the swept batch.
-    // INF-9437: rule 4 (changed data-* hook) is now kept in requests for every journey.
+    // Rule 4 (changed data-* hook) is now kept in requests for every journey.
     const reasons = new Map([
       [
         "tests/e2e/request-merge.spec.ts",
-        ["reads data-inf-merge, which the change adds or removes"],
+        ["reads data-gm-merge, which the change adds or removes"],
       ],
       [
         "tests/e2e/card-threads.spec.ts",
@@ -1227,11 +1227,11 @@ describe("complete journey selection", () => {
     expect([...requested(reasons).keys()]).toEqual(["tests/e2e/request-merge.spec.ts"]);
   });
 
-  // INF-6259's weekly audit (the captain's choice "Wider journey selection"):
+  // An earlier task's weekly audit (the person's choice "Wider journey selection"):
   // a request also runs the journeys one import further, those importing an
   // edited helper, and the first-run row's two journeys. Real late failures:
-  // INF-6218 edited tests/e2e/usage.ts and broke custom-usage, which imports
-  // it; INF-6224 changed the first-run screen and stopped bedrock-provider and
+  // An earlier task edited tests/e2e/usage.ts and broke custom-usage, which imports
+  // it; an earlier task changed the first-run screen and stopped bedrock-provider and
   // follow-along-owner, which no rule reached.
   it("requests the journeys one import further, an edited helper's importers and the first-run row's", () => {
     const pick = (changed: string[]) =>
@@ -1249,7 +1249,7 @@ describe("complete journey selection", () => {
       expect(firstRun.get(spec)).toContain(
         "targeted fallback a request runs for src/renderer/src/app/FirstRunGate.tsx",
       );
-    // INF-6123 edited the repetition store, which the migrations module
+    // An earlier task edited the repetition store, which the migrations module
     // imports; automatic-placement imports the migrations module.
     expect(
       pick(["src/core/storage/taskRepetitionStore.ts"]).get(
@@ -1260,10 +1260,10 @@ describe("complete journey selection", () => {
     ]);
   });
 
-  // INF-7820's weekly audit (the captain's choice "keep the ones chosen
+  // An earlier task's weekly audit (the person's choice "keep the ones chosen
   // through a keyboard hook or a stand-in"). Real late failures: the Tags
   // change edited ProjectPage.tsx and moved project-page-keys' Tab order with
-  // no hook changed (INF-6657); a devices change reached view.spec.ts only
+  // no hook changed; a devices change reached view.spec.ts only
   // through tests/e2e/deviceFixtures.ts, which declares src/core/devices/.
   it("requests keyboard journeys reading a hook an edited region draws, and a changed area's stand-in journeys", () => {
     const pick = (changed: string[]) =>
@@ -1272,7 +1272,7 @@ describe("complete journey selection", () => {
     expect(pick([page]).get("tests/e2e/project-page-keys.spec.ts")).toEqual([
       `reads data-project-back, which ${page} draws`,
     ]);
-    // INF-9437: hook rule 6 (drawn data-* hook) is kept in requests for every journey, not only *-keys.spec.ts.
+    // Hook rule 6 (drawn data-* hook) is kept in requests for every journey, not only *-keys.spec.ts.
     expect(
       select({ changed: [page], sourceDiff: "", specs: actualSpecs, read: readRepository }).get(
         "tests/e2e/remove-project.spec.ts",
@@ -1286,7 +1286,7 @@ describe("complete journey selection", () => {
     ]);
   });
 
-  // INF-7820's weekly audit (the captain's choice "Three request rows for
+  // An earlier task's weekly audit (the person's choice "Three request rows for
   // journeys that reach a changed file only through the running app"): three
   // late failures in the swept batch were these journeys, which no request ran.
   it("requests the journeys that reach host cards, the thread view or a continued merge only through the app", () => {
@@ -1322,7 +1322,7 @@ describe("complete journey selection", () => {
 
   // The supervisor split keeps its host-card journey coverage, including the batch-only case.
   it("keeps the supervisor's host-card journeys for edits to the placed session owner alone", () => {
-    const changed = ["src/core/orchestrator/crewSessionPlacement.ts"];
+    const changed = ["src/core/orchestrator/studioSessionPlacement.ts"];
     const reached = select({ changed, sourceDiff: "", specs: actualSpecs, read: readRepository });
     const branch = requested(reached);
     expect([...branch.keys()]).toEqual(
@@ -1336,32 +1336,32 @@ describe("complete journey selection", () => {
     expect(branch.has("tests/e2e/card-leave.spec.ts")).toBe(false);
   });
 
-  // The weekly audit of Nov 30 to Dec 7 (INF-10224, the captain's choice "Five
+  // The weekly audit of Nov 30 to Dec 7 (the person's choice "Five
   // journey request rows for flows no import reaches"): each journey broke in
   // the swept batch on the file named here, and no request had run it.
   it("requests the journeys the week's late failures broke through flows no import reaches", () => {
     const pick = (changed: string[]) =>
       requested(select({ changed, sourceDiff: "", specs: actualSpecs, read: readRepository }));
     const cases: [string, string[]][] = [
-      // INF-7731 added this revision, batch #194.
+      // An earlier task added this revision, batch #194.
       [
-        "src/core/prompts/contract-revisions/automation-work-is-the-crews.md",
+        "src/core/prompts/contract-revisions/automation-work-is-the-studios.md",
         ["agents-reach.spec.ts"],
       ],
-      // INF-8202 added "Claude Code sign-in" to these words, batch #282.
+      // An earlier task added "Claude Code sign-in" to these words, batch #282.
       ["src/shared/i18n/messages/en/accounts.json", ["phase5-quota.spec.ts"]],
       ["src/shared/i18n/messages/en/settings.json", ["phase5-quota.spec.ts"]],
-      // INF-9174, batch #573.
+      // Batch #573.
       ...["src/core/pi/taskTools.ts", "src/core/tasks/taskQuery.ts"].map(
         (file): [string, string[]] => [
           file,
           ["sequences.spec.ts", "filed-task-model.spec.ts", "sequences-claude.spec.ts"],
         ],
       ),
-      // INF-9996, sent back from batch #752.
+      // Sent back from batch #752.
       ["src/core/orchestrator/heldWords.ts", ["claude-account-switch.spec.ts"]],
-      ["src/core/orchestrator/crewSteer.ts", ["claude-account-switch.spec.ts"]],
-      // INF-8911's Pi upgrade renamed this patch, batch #348.
+      ["src/core/orchestrator/studioSteer.ts", ["claude-account-switch.spec.ts"]],
+      // An earlier task's Pi upgrade renamed this patch, batch #348.
       [
         "patches/@earendil-works__pi-ai@1.10.0.patch",
         ["decision-models.spec.ts", "bedrock-provider.spec.ts"],
@@ -1385,21 +1385,17 @@ describe("complete journey selection", () => {
   });
 
   it.each([
-    ["INF-10101", "src/core/orchestrator/sourceFactsRead.ts", "bedrock-provider.spec.ts"],
-    ["INF-10422", "src/core/integrations/service.ts", "reader-integrations.spec.ts"],
-    ["INF-10422", "src/core/integrations/readerIntegrations.ts", "reader-integrations.spec.ts"],
-    ["INF-18626", "src/core/integrations/browserSignInWait.ts", "integrations-google.spec.ts"],
-    ["INF-10419", "src/core/orchestrator/firstmateTools.ts", "custom-context-compaction.spec.ts"],
-    [
-      "INF-10419",
-      "src/core/orchestrator/firstmateTaskTools.ts",
-      "custom-context-compaction.spec.ts",
-    ],
-    ["INF-10609", "src/core/orchestrator/promptContext.ts", "dependency-wait.spec.ts"],
-    ["INF-11732", "src/core/tasks/taskDetail.ts", "card-action-feedback.spec.ts"],
-    ["INF-10092", "src/renderer/src/app/language.ts", "knowledge-directions.spec.ts"],
-    ["INF-10092", "src/shared/i18n/start.ts", "knowledge-directions.spec.ts"],
-    ["INF-10092", "src/shared/i18n/load.ts", "knowledge-directions.spec.ts"],
+    ["HGM-10101", "src/core/orchestrator/sourceFactsRead.ts", "bedrock-provider.spec.ts"],
+    ["HGM-10422", "src/core/integrations/service.ts", "reader-integrations.spec.ts"],
+    ["HGM-10422", "src/core/integrations/readerIntegrations.ts", "reader-integrations.spec.ts"],
+    ["HGM-18626", "src/core/integrations/browserSignInWait.ts", "integrations-google.spec.ts"],
+    ["HGM-10419", "src/core/orchestrator/gmTools.ts", "custom-context-compaction.spec.ts"],
+    ["HGM-10419", "src/core/orchestrator/gmTaskTools.ts", "custom-context-compaction.spec.ts"],
+    ["HGM-10609", "src/core/orchestrator/promptContext.ts", "dependency-wait.spec.ts"],
+    ["HGM-11732", "src/core/tasks/taskDetail.ts", "card-action-feedback.spec.ts"],
+    ["HGM-10092", "src/renderer/src/app/language.ts", "knowledge-directions.spec.ts"],
+    ["HGM-10092", "src/shared/i18n/start.ts", "knowledge-directions.spec.ts"],
+    ["HGM-10092", "src/shared/i18n/load.ts", "knowledge-directions.spec.ts"],
   ])("requests the Dec 14 audit's late journey for %s when %s changes", (_fault, file, spec) => {
     const chosen = requested(
       select({ changed: [file], sourceDiff: "", specs: actualSpecs, read: readRepository }),
@@ -1409,13 +1405,13 @@ describe("complete journey selection", () => {
     );
   });
 
-  // The Dec 21 audit (INF-16338, "1. Repo rule: six rows for faults the selectors miss").
+  // The Dec 21 audit ("1. Repo rule: six rows for faults the selectors miss").
   it.each([
-    ["INF-14355", "src/core/orchestrator/intake.ts", "outside-work-items.spec.ts"],
-    ["INF-14939", "src/shared/preferences.ts", "crew-camera-keys.spec.ts"],
-    ["INF-14939", "src/shared/preferences.ts", "crew-camera-cursor.spec.ts"],
-    ["INF-15543", "src/shared/plugins/frameCopyScript.ts", "terminal-step.spec.ts"],
-    ["INF-15543", "src/shared/plugins/framePressScript.ts", "terminal-step.spec.ts"],
+    ["HGM-14355", "src/core/orchestrator/intake.ts", "outside-work-items.spec.ts"],
+    ["HGM-14939", "src/shared/preferences.ts", "studio-camera-keys.spec.ts"],
+    ["HGM-14939", "src/shared/preferences.ts", "studio-camera-cursor.spec.ts"],
+    ["HGM-15543", "src/shared/plugins/frameCopyScript.ts", "terminal-step.spec.ts"],
+    ["HGM-15543", "src/shared/plugins/framePressScript.ts", "terminal-step.spec.ts"],
   ])("requests the Dec 21 audit's late journey for %s when %s changes", (_fault, file, spec) => {
     const chosen = requested(
       select({ changed: [file], sourceDiff: "", specs: actualSpecs, read: readRepository }),

@@ -11,7 +11,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { launchClaudeCrew } from "./claudeCrew";
+import { launchClaudeStudio } from "./claudeStudio";
 import {
   type GitHubStub,
   seedGitHubSignIn,
@@ -60,7 +60,7 @@ import {
  * a local landing otherwise. The Sep 4-5 dogfood card ("Merge PR 55", a
  * per-PR action id the host never dispatched on) merged nothing; the same
  * card re-emitted with the effect merges on either posture. Closing the
- * card is the keep: nothing lands, nothing goes, the crewmate stays idle.
+ * card is the keep: nothing lands, nothing goes, the helper stays idle.
  *
  * Real restored cards, a real git repository with a task worktree, the real
  * click through the card footer, the real IPC, and the persisted feed. The
@@ -75,7 +75,7 @@ const SETTLE_DISCARD = { kind: "settle", mode: "discard" } as const;
 function seedRepo(userDataDir: string, taskId: string) {
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = `fm/task-${taskId}`;
+  const branch = `heygm/task-${taskId}`;
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
@@ -90,7 +90,7 @@ function seedRepo(userDataDir: string, taskId: string) {
   const mainLog = () => git("-C", repoDir, "log", "--oneline", "main");
   /** The task branch's commit now: the head of its change on GitHub. */
   const branchHead = () => git("-C", repoDir, "rev-parse", `refs/heads/${branch}`).trim();
-  /** The crewmate pushes one more save point to the task's branch. */
+  /** The helper pushes one more save point to the task's branch. */
   const push = (subject: string) =>
     git("-C", worktreeDir, "commit", "--allow-empty", "-m", subject);
   return { repoDir, worktreeDir, branch, headSha, mainLog, branchHead, push };
@@ -106,7 +106,7 @@ function commitNotHere(repoDir: string): string {
     .trim();
 }
 
-/** The change GitHub holds for the task's branch, as its crewmate opened it. */
+/** The change GitHub holds for the task's branch, as its helper opened it. */
 const CHANGE = {
   number: 55,
   title: "The helper's work",
@@ -128,7 +128,7 @@ function seedCompletionCard(
     // The offer the host published for this card, where a journey seeds one.
     ...(offerId ? { lifecycleId: `lifecycle-${taskId}`, offerId } : {}),
     taskId,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: READY_CARD_TITLE,
     meta: "helper 1",
@@ -148,7 +148,7 @@ function seedCompletionCard(
   });
 }
 
-/** Historical ready/red entries remain readable but grant no current authority (captain INF-1555 F12). */
+/** Historical ready/red entries remain readable but grant no current authority (person an earlier task F12). */
 function seedHistoricalCheckDeclaration(
   db: ReturnType<typeof openDatabase>,
   taskId: string,
@@ -165,7 +165,7 @@ function seedHistoricalCheckDeclaration(
           headSha,
           verdict,
           at: Date.now(),
-          evidence: "The scripted crew judged the arranged check runs for this candidate.",
+          evidence: "The scripted studio judged the arranged check runs for this candidate.",
         },
       ],
     },
@@ -173,7 +173,7 @@ function seedHistoricalCheckDeclaration(
 }
 
 /**
- * Captain F26: checks that pass, including a later run replacing a cancelled duplicate. The second is PR #632's version (FI3-585):
+ * Person F26: checks that pass, including a later run replacing a cancelled duplicate. The second is PR #632's version:
  * one push started two runs of the same workflow, the later run cancelled
  * the earlier before it began, and the later run's check passed.
  */
@@ -229,8 +229,8 @@ for (const passing of PASSING) {
       await expandDock(page, "activity");
       await page.getByRole("button", { name: "Merge the pull request", exact: true }).click();
       // The click is acknowledged at once, in a line on the task, and the
-      // outcome takes that line's place: the task's own put-in line
-      // (INF-1845). The words are cardActions.settle.test.ts's and changeMerge.test.ts's.
+      // outcome takes that line's place: the task's own put-in line.
+      // The words are cardActions.settle.test.ts's and changeMerge.test.ts's.
       await expectNoCard(page, READY_CARD_TITLE);
       const key = await taskKey(page, "Ship the PR");
       await expect(putInLine(page, key)).toBeVisible({ timeout: 20_000 });
@@ -263,7 +263,7 @@ for (const passing of PASSING) {
 
 /**
  * A branch with GitHub's own merge queue (docs/forge.md, "The host's merge
- * queue"): the journey above, one fact apart. GitHub takes the captain's
+ * queue"): the journey above, one fact apart. GitHub takes the person's
  * merge into its queue and merges it later, on its own, so the promise is
  * that one click hands the pull request over, nothing is sent again, no
  * card comes up, and the task closes as merged once GitHub merged it. Its
@@ -302,8 +302,8 @@ test("a merge click on a branch with GitHub's merge queue hands the pull request
     branch: repo.branch,
   });
   // The offer the host published once the pull request's checks passed at
-  // this version, as a crewmate's merge card carries it: the click on it is
-  // the captain's kept approval, which is what waits on GitHub's queue.
+  // this version, as a helper's merge card carries it: the click on it is
+  // the person's kept approval, which is what waits on GitHub's queue.
   const headSha = repo.branchHead();
   const offerId = "offer-host-queue";
   seedDelivery(tasks, taskId, {
@@ -405,8 +405,8 @@ const REFUSALS: {
   change: string;
   arrange: (github: GitHubStub, repo: Repo) => string;
   asksGitHub: boolean;
-  crewVerdict: "ready" | "red";
-  crewHead?: (repo: Repo, fact: string) => string;
+  studioVerdict: "ready" | "red";
+  studioHead?: (repo: Repo, fact: string) => string;
   stoppedBy: (stop: ReturnType<typeof stopOf>, fact: string) => boolean;
 }[] = [
   {
@@ -417,7 +417,7 @@ const REFUSALS: {
       return "red";
     },
     asksGitHub: false,
-    crewVerdict: "ready",
+    studioVerdict: "ready",
     stoppedBy: (stop, reading) => stop.ci === reading,
   },
   {
@@ -427,7 +427,7 @@ const REFUSALS: {
       return JSON.stringify("");
     },
     asksGitHub: false,
-    crewVerdict: "ready",
+    studioVerdict: "ready",
     stoppedBy: (stop, title) => stop.problem.includes(title),
   },
   {
@@ -438,9 +438,9 @@ const REFUSALS: {
       github.headOf(() => elsewhere);
       return elsewhere;
     },
-    crewHead: (_repo, fact) => fact,
+    studioHead: (_repo, fact) => fact,
     asksGitHub: false,
-    crewVerdict: "ready",
+    studioVerdict: "ready",
     stoppedBy: (stop, head) => stop.problem.includes(head),
   },
   {
@@ -451,7 +451,7 @@ const REFUSALS: {
       return "Head branch was modified";
     },
     asksGitHub: true,
-    crewVerdict: "ready",
+    studioVerdict: "ready",
     stoppedBy: (stop, answer) => stop.problem.includes(answer),
   },
   {
@@ -462,7 +462,7 @@ const REFUSALS: {
       return "red";
     },
     asksGitHub: false,
-    crewVerdict: "red",
+    studioVerdict: "red",
     stoppedBy: (stop, reading) => stop.ci === reading,
   },
   {
@@ -476,7 +476,7 @@ const REFUSALS: {
       return "red";
     },
     asksGitHub: false,
-    crewVerdict: "red",
+    studioVerdict: "red",
     stoppedBy: (stop, reading) => stop.ci === reading,
   },
 ];
@@ -523,8 +523,8 @@ for (const refusal of REFUSALS) {
     seedHistoricalCheckDeclaration(
       db,
       taskId,
-      refusal.crewHead?.(repo, fact) ?? repo.branchHead(),
-      refusal.crewVerdict,
+      refusal.studioHead?.(repo, fact) ?? repo.branchHead(),
+      refusal.studioVerdict,
     );
     seedCompletionCard(db, taskId, "Merge the pull request");
     db.close();
@@ -600,7 +600,7 @@ test("the same settle merge effect on a local-only task lands the branch into th
   }
 });
 
-test("closing a settle card is the keep: nothing lands, nothing goes, the crewmate stays idle", async () => {
+test("closing a settle card is the keep: nothing lands, nothing goes, the helper stays idle", async () => {
   const userDataDir = scratchDir("heygm-settle-keep-");
   const taskId = "keeptask";
   const repo = seedRepo(userDataDir, taskId);
@@ -647,7 +647,7 @@ test("closing a settle card is the keep: nothing lands, nothing goes, the crewma
 /** The stand-in's scripted moves for both merge journeys below. */
 const MERGE_SCENARIOS = [keptMerge, guidedMerge];
 
-/** Keep the unfinished repair's facts too, not just the final polling timeout (INF-1342). */
+/** Keep the unfinished repair's facts too, not just the final polling timeout. */
 function keepMergeFailure(app: LaunchedApp, tasks: TaskService, github: GitHubStub): void {
   writeFileSync(
     test.info().outputPath("merge-failure.json"),
@@ -665,40 +665,40 @@ function keepMergeFailure(app: LaunchedApp, tasks: TaskService, github: GitHubSt
 }
 
 /**
- * FI3-304's journey: the captain clicks merge once, GitHub refuses it for a
+ * An earlier task's journey: the person clicks merge once, GitHub refuses it for a
  * conflict with newer work (a 405), and the change still merges exactly
- * once - after its crewmate brought it up to date and declared the repair -
+ * once - after its helper brought it up to date and declared the repair -
  * with no second card and no second click. The app, its forge, its tools,
  * its card and its settle are real; the model's moves are scripted
  * (`scenarios/keptMerge.ts`) and GitHub is the local stand-in. It runs on both
- * backends a crewmate works on (FI3-664): Pi, and Claude's own client
- * against the mock provider (`./claudeCrew.ts`), whose tools - check_change's
+ * backends a helper works on: Pi, and Claude's own client
+ * against the mock provider (`./claudeStudio.ts`), whose tools - check_change's
  * conflictRepair among them - cross that client's tool protocol.
  */
-const CREW_BACKENDS: {
-  crew: string;
+const STUDIO_BACKENDS: {
+  studio: string;
   words: string;
   claude: boolean;
   launch: (userDataDir: string, env: Record<string, string>) => Promise<LaunchedApp>;
 }[] = [
   {
-    crew: "a Pi helper",
+    studio: "a Pi helper",
     words: KEPT_MERGE_MARKER,
     claude: false,
     launch: (userDataDir, env) =>
       launchApp({ withMockProvider: true, scenarios: MERGE_SCENARIOS, userDataDir, env }),
   },
   {
-    crew: "a Claude helper",
+    studio: "a Claude helper",
     words: `${KEPT_MERGE_MARKER} ${KEPT_MERGE_ON_CLAUDE}`,
     claude: true,
     launch: (userDataDir, env) =>
-      launchClaudeCrew({ scenarios: MERGE_SCENARIOS, userDataDir, env }),
+      launchClaudeStudio({ scenarios: MERGE_SCENARIOS, userDataDir, env }),
   },
 ];
 
-for (const backend of CREW_BACKENDS) {
-  test(`one merge click survives GitHub's conflict refusal and merges the brought-up-to-date change once, on ${backend.crew}`, async () => {
+for (const backend of STUDIO_BACKENDS) {
+  test(`one merge click survives GitHub's conflict refusal and merges the brought-up-to-date change once, on ${backend.studio}`, async () => {
     const userDataDir = scratchDir("heygm-kept-merge-");
     const { repoDir } = seedHostedRepo(userDataDir);
     const git = (...args: string[]) =>
@@ -731,7 +731,7 @@ for (const backend of CREW_BACKENDS) {
       const input = promptInput(page);
       await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await input.press("Enter");
-      // The crewmate commits, opens its pull request and puts its card up.
+      // The helper commits, opens its pull request and puts its card up.
       await expect
         .poll(
           async () =>
@@ -780,9 +780,9 @@ for (const backend of CREW_BACKENDS) {
       });
       await page.screenshot({ path: test.info().outputPath("kept-merge-refused.png") });
 
-      // The Firstmate steered the repair; the host merged once it was declared.
+      // The GM steered the repair; the host merged once it was declared.
       await expect.poll(() => record()?.closedReason ?? null, { timeout: 45_000 }).toBe("merged");
-      // The repaired head is the crewmate's rebase: it carries main's newer work.
+      // The repaired head is the helper's rebase: it carries main's newer work.
       // (The closed task's branch is retired, so it is read off the record.)
       const repaired = record()?.delivery?.mergeAuthorization?.lineage[0]?.toHead ?? "";
       expect(repaired).not.toBe(approved);
@@ -802,7 +802,7 @@ for (const backend of CREW_BACKENDS) {
       expect(cards.forTask(taskId).map((card) => card.title)).toEqual([KEPT_MERGE_CARD]);
       expect(await page.evaluate(() => window.heygm.cards.list())).toEqual([]);
       await expect(putInLine(page, await taskKey(page, title))).toBeVisible({ timeout: 20_000 });
-      // The crewmate ran on the backend this case names: its turns went
+      // The helper ran on the backend this case names: its turns went
       // through Claude's own client exactly when it is the Claude case.
       const claudeTurns = (app.mockProvider?.requestHeaders() ?? []).filter((headers) =>
         headers["user-agent"]?.startsWith("claude-cli/"),
@@ -836,8 +836,8 @@ for (const backend of CREW_BACKENDS) {
   });
 }
 
-for (const backend of CREW_BACKENDS) {
-  test(`the captain's guidance holds his kept merge until its crewmate declares its impact, on ${backend.crew}`, async () => {
+for (const backend of STUDIO_BACKENDS) {
+  test(`the person's guidance holds his kept merge until its helper declares its impact, on ${backend.studio}`, async () => {
     const userDataDir = scratchDir("heygm-guided-merge-");
     const { repoDir } = seedHostedRepo(userDataDir);
     const git = (...args: string[]) =>
@@ -867,7 +867,7 @@ for (const backend of CREW_BACKENDS) {
     const mergeRequests = () => github.mergeRequests();
     let stopTrace: (() => Promise<void>) | undefined;
     try {
-      // INF-1555 F16: retain real frame/network facts if Activity stops, not just test-call tracing.
+      // An earlier task F16: retain real frame/network facts if Activity stops, not just test-call tracing.
       stopTrace = await recordAppTrace(
         app.app.context(),
         test.info().outputPath("guided-merge-app-trace.zip"),
@@ -920,8 +920,8 @@ for (const backend of CREW_BACKENDS) {
         timeout: 20_000,
       });
 
-      // While his approval stands, the captain asks through the Firstmate.
-      // The crewmate brings the change up to date, declares that repair and
+      // While his approval stands, the person asks through the GM.
+      // The helper brings the change up to date, declares that repair and
       // asks him back on a card: it has not said what his words change.
       await input.fill(GUIDED_MERGE_ASK);
       await input.press("Enter");
@@ -948,14 +948,14 @@ for (const backend of CREW_BACKENDS) {
         test.info().outputPath("guided-merge-held.png"),
       );
 
-      // His reply under the crewmate's card is guidance too. The crewmate
+      // His reply under the helper's card is guidance too. The helper
       // declares the newest guidance it read leaves the approved change as
       // it was, and the host merges the repaired head once.
       await showCard(page, GUIDED_MERGE_QUESTION);
-      // The crewmate closes the card as soon as it reads the reply, and the
+      // The helper closes the card as soon as it reads the reply, and the
       // card stays up ended only if the window reported it seen first, which
       // waits for its body to draw: on a busy Mac the body had not drawn by
-      // the close (INF-11608).
+      // the close.
       await expectCardSeen(page, GUIDED_MERGE_QUESTION);
       await cardReply(page).field.click();
       await cardReply(page).field.fill(GUIDED_MERGE_ANSWER);
@@ -972,8 +972,8 @@ for (const backend of CREW_BACKENDS) {
         guidance: { latest: 2, declared: 2 },
         receipt: { head: repaired },
       });
-      // The captain had seen the question card, so it stays up, ended, until
-      // he closes it (INF-3071); its open thread folds the side panels meanwhile.
+      // The person had seen the question card, so it stays up, ended, until
+      // he closes it; its open thread folds the side panels meanwhile.
       await closeEndedCard(page, GUIDED_MERGE_QUESTION);
       await expect(putInLine(page, await taskKey(page, title))).toBeVisible({ timeout: 20_000 });
       await regionShot(

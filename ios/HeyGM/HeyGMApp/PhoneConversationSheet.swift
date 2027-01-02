@@ -2,7 +2,7 @@ import HeyGMKit
 import SwiftUI
 
 /// The Conversation's reading, kept while the sheet is away so a card opened from it returns to the same view and
-/// place (INF-6337's plan; docs/ios.md, "Talk and tasks"). The rounds are the computer's pages, merged as read.
+/// place (a plan; docs/ios.md, "Talk and tasks"). The rounds are the computer's pages, merged as read.
 @MainActor @Observable final class PhoneConversationModel {
     enum Show: Hashable { case everything, cards }
 
@@ -81,8 +81,8 @@ import SwiftUI
     }
 }
 
-/// The phone's Conversation (INF-6337's plan, part 3): the whole conversation, opened from the strip. Everything
-/// draws each round oldest first, with day and time marks; Cards lists the cards waiting on the captain, then the ones
+/// The phone's Conversation (a plan, part 3): the whole conversation, opened from the strip. Everything
+/// draws each round oldest first, with day and time marks; Cards lists the cards waiting on the person, then the ones
 /// they answered. A card's tile opens it on Home, and the Conversation returns when the card leaves.
 struct PhoneConversationSheet: View {
     let session: ReadOnlySession
@@ -164,7 +164,7 @@ struct PhoneConversationSheet: View {
                 ForEach(Array(oldestFirst.enumerated()), id: \.element.id) { index, round in
                     let before = index > 0 ? oldestFirst[index - 1] : nil
                     PhoneConversationRoundView(round: round, before: before,
-                                               working: session.firstmateBusy && round.id == newestMessage,
+                                               working: session.gmBusy && round.id == newestMessage,
                                                openCard: openCard)
                         .id(round.id)
                 }
@@ -249,7 +249,7 @@ enum PhoneConversationTime {
 }
 
 /// One round in Everything, as the desktop draws it: a day mark where the day changes, the time where the minute
-/// changes, a card's tile before an act on it, the captain's words in the bubble and what came back under them.
+/// changes, a card's tile before an act on it, the person's words in the bubble and what came back under them.
 private struct PhoneConversationRoundView: View {
     let round: PhoneConversationRound
     let before: PhoneConversationRound?
@@ -277,11 +277,11 @@ private struct PhoneConversationRoundView: View {
             }
             you
             if let answer = round.answer {
-                mate(answer.text, problem: false, crewmate: answer.who == "crewmate")
+                gm(answer.text, problem: false, helper: answer.who == "helper")
             } else if let reply = round.reply {
-                mate(reply.whole, problem: reply.problem == true, crewmate: false)
+                gm(reply.whole, problem: reply.problem == true, helper: false)
             } else if working {
-                mate(nil, problem: false, crewmate: false)
+                gm(nil, problem: false, helper: false)
             }
         }
         .accessibilityElement(children: .contain)
@@ -336,12 +336,12 @@ private struct PhoneConversationRoundView: View {
         }
     }
 
-    private func mate(_ words: String?, problem: Bool, crewmate: Bool) -> some View {
+    private func gm(_ words: String?, problem: Bool, helper: Bool) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: PhoneTheme.space2) {
-            if crewmate {
-                Text(PhoneMessages.shellConversationCrewmate()).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
+            if helper {
+                Text(PhoneMessages.shellConversationHelper()).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
             } else {
-                MateMark(working: working, still: false).frame(width: 16, height: 16).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
+                GmMark(working: working, still: false).frame(width: 16, height: 16).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
             }
             Text(words ?? PhoneMessages.phoneComposerWorking()).font(PhoneFont.callout)
                 .foregroundStyle(words == nil ? PhoneTheme.muted : problem ? PhoneTheme.danger : PhoneTheme.text)
@@ -351,14 +351,14 @@ private struct PhoneConversationRoundView: View {
     }
 }
 
-/// The captain's bubble, its corner nearest the box tucked in, as on the strip.
+/// The person's bubble, its corner nearest the box tucked in, as on the strip.
 struct PhoneConversationBubble: Shape {
     func path(in rect: CGRect) -> Path {
         UnevenRoundedRectangle(topLeadingRadius: 14, bottomLeadingRadius: 14, bottomTrailingRadius: 5, topTrailingRadius: 14).path(in: rect)
     }
 }
 
-/// A card the captain acted on, drawn small: its kind's chip, its title and its task's key; the tap opens it on Home.
+/// A card the person acted on, drawn small: its kind's chip, its title and its task's key; the tap opens it on Home.
 struct PhoneConversationTile: View {
     let id: String
     let title: String

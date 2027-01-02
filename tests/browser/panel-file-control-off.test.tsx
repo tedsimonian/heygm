@@ -5,9 +5,9 @@ import { openSize, openWindow } from "./window";
 
 /**
  * A window whose Can control your GM goes off shows none of the
- * first mate's board, only the note saying why (docs/view.md, "A computer
+ * GM's board, only the note saying why (docs/view.md, "A computer
  * that cannot control"). A file a panel showed in the app's viewer is the
- * first mate's too: it closes at the cut and does not come back when control
+ * GM's too: it closes at the cut and does not come back when control
  * is turned on again.
  */
 
@@ -26,7 +26,7 @@ const VIEW = {
 
 test("a panel's shown file closes when this window's control goes off and stays closed when it comes back", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:plugins:view-kept-file", () => ({
+  bridge.answer("gm:plugins:view-kept-file", () => ({
     id: "0123456789abcdef0123456789abcdef",
     url: "app-frame://view-0123456789abcdef0123456789abcdef/",
     kind: "picture",
@@ -34,19 +34,19 @@ test("a panel's shown file closes when this window's control goes off and stays 
     name: "Boiler service.png",
     bytes: 2048,
   }));
-  bridge.answer("inf:cards:view-close", () => ({ ok: true }));
+  bridge.answer("gm:cards:view-close", () => ({ ok: true }));
   await openSize();
   await openWindow(bridge);
-  bridge.push("inf:devices:this-mac", VIEW);
+  bridge.push("gm:devices:this-mac", VIEW);
 
   const { showPanelFile } = await import("../../src/renderer/src/personal/PanelFileViewer");
   expect(await showPanelFile("reports", "fedcba9876543210fedcba9876543210", null)).toBe(true);
   await expect.poll(viewer).toBe(1);
 
-  bridge.push("inf:devices:this-mac", { ...VIEW, contact: "lost", controlOff: true });
+  bridge.push("gm:devices:this-mac", { ...VIEW, contact: "lost", controlOff: true });
   await expect.poll(viewer).toBe(0);
 
-  bridge.push("inf:devices:this-mac", VIEW);
+  bridge.push("gm:devices:this-mac", VIEW);
   await expect
     .poll(() => document.querySelector("[data-prompt-dock], [data-screen-label]") !== null)
     .toBe(true);

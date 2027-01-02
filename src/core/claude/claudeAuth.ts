@@ -88,8 +88,8 @@ import { askClaudeUsage, renewalStepEnd } from "./claudeUsageRead";
  * Removing an account with a folder of its own signs that folder's login
  * out with the vendor's `claude auth logout` and deletes the folder. Removing
  * one that runs in the terminal's login does not - that would sign the user
- * out of Claude Code - but for the one login Firstmate made on a computer
- * that runs work from a code the captain pasted before accounts had folders
+ * out of Claude Code - but for the one login GM made on a computer
+ * that runs work from a code the person pasted before accounts had folders
  * there, which it recorded when it made it (`MADE_LOGIN_FILE`) and signs out
  * again (`signOutMadeLogin`), even once the account has moved into a folder.
  */
@@ -135,7 +135,7 @@ export function readOwnFolder(accountDir: string): string | undefined {
 /**
  * The record a sign-in with a pasted code kept in the account's vault
  * directory before accounts had folders on a computer that runs work:
- * Firstmate made the terminal's login there, and which login it was (the
+ * GM made the terminal's login there, and which login it was (the
  * stamp's digest of its account and organisation, never a token). A login
  * that was already there when the account connected has none, so nothing
  * ever signs it out. No sign-in writes one now.
@@ -184,7 +184,7 @@ export function claudeLoginUnreadableText(platform: string = hostPlatform()): st
 /**
  * The same refusal on a computer that runs work (`pasteCode`), read at its
  * home under that computer's sign-in: the login is there, not on the Mac
- * the captain reads it on.
+ * the person reads it on.
  */
 export const CLAUDE_LOGIN_UNREADABLE_THERE_TEXT =
   "HeyGM couldn't read the Claude login there, so it didn't start a new sign-in over it. Try again.";
@@ -236,7 +236,7 @@ export type ClaudeAuthBackendOptions = {
   /**
    * Sign in with a code pasted back, and open no browser here: a computer
    * that runs work for another Mac, where a browser would open on a screen
-   * nobody watches (docs/helper.md, "Its own sign-ins"). The vendor's own
+   * nobody watches (docs/work-mode.md, "Its own sign-ins"). The vendor's own
    * login runs with its browser opener stubbed, its link goes to the
    * bridge, and the code its page shows comes back as the answer to a
    * prompt, onto the client's stdin. Each account signs in into its own
@@ -360,7 +360,7 @@ export class ClaudeAuthBackend implements AccountBackend {
    * Sign in on an account that exists (`again`) never uses the login the
    * store holds once more: that is the login Anthropic refused, so the
    * vendor's own login runs over it, whether or not HeyGM can read it
-   * now (INF-2319). The sign-in counts only when the store then holds a
+   * now. The sign-in counts only when the store then holds a
    * different login (`newLogin`).
    */
   async login(request: AccountLoginRequest): Promise<void> {
@@ -806,7 +806,7 @@ export class ClaudeAuthBackend implements AccountBackend {
 
   /**
    * An account with a folder of its own signs that folder out and deletes
-   * it. The terminal's login is signed out only when Firstmate made it for
+   * it. The terminal's login is signed out only when GM made it for
    * this account from a pasted code, before accounts had folders on a
    * computer that runs work (`signOutMadeLogin`), whether or not the account
    * has moved into a folder since. Any other login there is the user's own
@@ -825,7 +825,7 @@ export class ClaudeAuthBackend implements AccountBackend {
   }
 
   /**
-   * Signs out the login Firstmate made here, as `file` records it, with the
+   * Signs out the login GM made here, as `file` records it, with the
    * vendor's own `claude auth logout`: `kept` with no record (a login it
    * adopted) or once another login took its place, and only while the login
    * here is still the one it made. Whose login it is comes from the stamp's
@@ -833,7 +833,7 @@ export class ClaudeAuthBackend implements AccountBackend {
    * read it signs nothing out. The client's own word afterwards says whether
    * the login went. It runs where the work runs, in this user's login
    * session, since the client keeps the login in that session's Keychain
-   * (docs/helper.md, "Removed").
+   * (docs/work-mode.md, "Removed").
    */
   async signOutMadeLogin(file: string): Promise<MachineLoginOutcome> {
     const made = readMadeLogin(file);

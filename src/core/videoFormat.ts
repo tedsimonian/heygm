@@ -3,7 +3,7 @@
  * docs/card-authoring.md "Demo recordings"). Pure and
  * dependency-free like `./pictureFormat`: a structurally valid H.264 MP4,
  * silent or with one AAC sound track, within the demo limits and what it states about itself, or the
- * one reason it is not, worded for the crewmate who recorded it.
+ * one reason it is not, worded for the helper who recorded it.
  *
  * Reading the boxes is a check of the file, not of its pictures: the host
  * still decodes frames from the start, middle and end before it keeps one
@@ -45,7 +45,7 @@ export type DemoVideo = {
   durationMs: number;
   frames: number;
   profile: string;
-  /** Whether it holds a sound track beside its pictures, played on the captain's press. */
+  /** Whether it holds a sound track beside its pictures, played on the person's press. */
   sound: boolean;
 };
 
@@ -360,7 +360,7 @@ export function aacTrack(bytes: Buffer, mdiaChildren: Box[], media: Box[]): { se
  * first, every box in bounds and the boxes tiling the file), not
  * fragmented, with one H.264 video track inside the demo limits and at most
  * one AAC sound track beside it, whose every sample lies in its media data.
- * Whether a demo needs its sound is the crewmate's call, served as a rule
+ * Whether a demo needs its sound is the helper's call, served as a rule
  * (docs/card-authoring.md "Demo recordings"); the file only states it.
  */
 export function readDemoVideo(bytes: Buffer): DemoVideoRead {

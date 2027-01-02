@@ -141,7 +141,7 @@ export type NewRepoRow = {
   /** The task key chosen for it, checked free; derived from the name when absent. */
   projectKey?: string | undefined;
   /**
-   * An existing project it joins instead of getting its own (INF-4220), by
+   * An existing project it joins instead of getting its own, by
    * id; never together with `projectKey`. Scratch, the personal
    * workspace's project and a removed project are refused.
    */

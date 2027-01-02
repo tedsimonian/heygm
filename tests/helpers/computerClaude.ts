@@ -74,7 +74,7 @@ export function claudeOnComputer(dataDir: string, how: "made" | "made-earlier" |
   return {
     signIn,
     seen,
-    /** Whether a login Firstmate made, or the one there before, is still signed in. */
+    /** Whether a login GM made, or the one there before, is still signed in. */
     signedIn: () => signedInAt(how === "made" ? ownFolder : terminal),
     ownFolder,
     /** What the work's own run passes to sign an account's logins out. */

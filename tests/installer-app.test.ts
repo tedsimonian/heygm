@@ -21,7 +21,7 @@ import {
 } from "../scripts/installer-app";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-2949: the published-alpha update check stopped the app ShipIt restarted 1.7 s into
+// The published-alpha update check stopped the app ShipIt restarted 1.7 s into
 // its start, waited only for its main process to end, and its next launch showed no page,
 // with nothing kept to say why. These readings decide when the check stops the restarted
 // copy, what must end before it launches again, and what a launch with no page names.
@@ -135,7 +135,7 @@ it("keeps the app's stall and memory records and leaves its database behind", ()
   const evidence = join(scratchDir("installer-app-evidence-"), "kept");
   mkdirSync(data, { recursive: true });
   writeFileSync(join(data, "freezes.jsonl"), '{"status":"started"}\n');
-  writeFileSync(join(data, "firstmate.db"), "saved work");
+  writeFileSync(join(data, "gm.db"), "saved work");
   expect(APP_RECORDS).toContain("memory.jsonl");
   expect(keepAppRecords(data, evidence, "launch-2")).toEqual(["launch-2-freezes.jsonl"]);
   expect(readFileSync(join(evidence, "launch-2-freezes.jsonl"), "utf8")).toBe(
@@ -152,7 +152,7 @@ function checkHome() {
   const home = join(scratchDir("installer-app-home-"), "home");
   const data = join(home, "Library/Application Support/heygm");
   mkdirSync(data, { recursive: true });
-  writeFileSync(join(data, "firstmate.db"), "saved work");
+  writeFileSync(join(data, "gm.db"), "saved work");
   mkdirSync(join(home, "Library/Preferences"), { recursive: true });
   writeFileSync(join(home, "Library/Preferences/com.apple.security.plist"), "search list");
   return { home, data };
@@ -196,7 +196,7 @@ it("fails when the app's saved data comes back while the scratch home is removed
     removeScratchHome(
       home,
       [data],
-      removeWhile(home, () => writeFile(join(data, "firstmate.db-wal"), "saved work")),
+      removeWhile(home, () => writeFile(join(data, "gm.db-wal"), "saved work")),
     ),
   ).toThrow(`The app's saved data came back while the scratch home was removed: ${data}`);
 });

@@ -4,10 +4,10 @@ import { join } from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { belowTaskScore } from "../../tests/helpers/belowTaskScore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
-import { crewCeiling, resetCrewGroups } from "./crewGroups";
+import { resetStudioGroups, studioCeiling } from "./studioGroups";
 import { asTaskProgram, TASK_OOM_SCORE_ADJ } from "./taskPrograms";
 
-// #480 (INF-11789's plan, part 1): on Linux every program the app starts for a task starts
+// #480 (a plan, part 1): on Linux every program the app starts for a task starts
 // with a higher out-of-memory score than the app, so the kernel's killer stops it first.
 const linux = process.platform === "linux";
 const ownScore = () => Number(readFileSync("/proc/self/oom_score_adj", "utf8"));
@@ -78,12 +78,12 @@ describe("asTaskProgram", () => {
     },
   );
 
-  // #480 (INF-11789's plan, part 2): where the groups are on, the program starts
+  // #480 (a plan, part 2): where the groups are on, the program starts
   // through systemd-run in its task's group. A stand-in systemd-run here drops
   // its own words and execs the rest, as the real one does once the scope is
   // made; the VM lab proves the real scope.
   describe("in a task's group", () => {
-    afterEach(() => resetCrewGroups());
+    afterEach(() => resetStudioGroups());
     const groupsOn = () => {
       const systemdRun = join(scratchDir("systemd-run-"), "systemd-run");
       writeFileSync(
@@ -91,14 +91,14 @@ describe("asTaskProgram", () => {
         '#!/bin/sh\nwhile [ "$1" != "--" ]; do shift; done\nshift\nexec "$@"\n',
       );
       chmodSync(systemdRun, 0o755);
-      resetCrewGroups({
+      resetStudioGroups({
         kind: "on",
-        crewFolder:
-          "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/heygm.slice/heygm-crew.slice",
+        studioFolder:
+          "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/heygm.slice/heygm-studio.slice",
         systemdRun,
         runtimeDir: "/run/user/1000",
         oomPolicy: true,
-        ...crewCeiling(16 * 1024 ** 3),
+        ...studioCeiling(16 * 1024 ** 3),
       });
       return systemdRun;
     };

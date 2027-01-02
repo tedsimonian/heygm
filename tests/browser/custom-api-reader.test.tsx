@@ -52,14 +52,14 @@ const approval = () => document.querySelector<HTMLElement>("[data-custom-reader-
 
 test("a reader-only edit is typed under the token command, shown whole beside it, and saves with no model check", async () => {
   const bridge = fakeBridge({
-    "inf:accounts:custom:profiles": [],
-    "inf:accounts:custom:address": { destination: SAVED.baseUrl, network: "public" },
-    "inf:accounts:custom:connect": (input: CustomApiConnectInput) => ({
+    "gm:accounts:custom:profiles": [],
+    "gm:accounts:custom:address": { destination: SAVED.baseUrl, network: "public" },
+    "gm:accounts:custom:connect": (input: CustomApiConnectInput) => ({
       view: { ...DRAFT, allowanceReader: input.allowanceReader },
       listed: [{ id: "hub-model", context: 200_000, output: 4096 }],
     }),
-    "inf:accounts:custom:save": () => ({ ...SAVED, allowanceReader: TEAM_READER }),
-    "inf:accounts:custom:cancel": { ok: true },
+    "gm:accounts:custom:save": () => ({ ...SAVED, allowanceReader: TEAM_READER }),
+    "gm:accounts:custom:cancel": { ok: true },
   });
   Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
@@ -76,7 +76,7 @@ test("a reader-only edit is typed under the token command, shown whole beside it
     />,
   );
   try {
-    await shown(".fm-custom-body");
+    await shown(".gm-custom-body");
     expect(reader()?.value).toBe(READER);
     expect(approval()?.textContent).toBe(READER);
 
@@ -95,11 +95,11 @@ test("a reader-only edit is typed under the token command, shown whole beside it
     // Section: Save sends the reader with the token command and checks no model.
     await userEvent.click(button(mount, "Save"));
     await expect.poll(() => closed).toBe(true);
-    const [sent] = bridge.requests("inf:accounts:custom:connect")[0] as [CustomApiConnectInput];
+    const [sent] = bridge.requests("gm:accounts:custom:connect")[0] as [CustomApiConnectInput];
     expect(sent.tokenCommand).toEqual(TOKEN_COMMAND);
     expect(sent.allowanceReader).toBe(TEAM_READER);
-    expect(bridge.requests("inf:accounts:custom:check")).toEqual([]);
-    expect(bridge.requests("inf:accounts:custom:save")).toEqual([[DRAFT.draftId, false]]);
+    expect(bridge.requests("gm:accounts:custom:check")).toEqual([]);
+    expect(bridge.requests("gm:accounts:custom:save")).toEqual([[DRAFT.draftId, false]]);
   } finally {
     root.unmount();
     mount.remove();
@@ -108,7 +108,7 @@ test("a reader-only edit is typed under the token command, shown whole beside it
 
 const ACCOUNT: AccountView = {
   id: "team-hub",
-  providerId: "fm-custom-0123456789abcdef",
+  providerId: "gm-custom-0123456789abcdef",
   kind: "api_key",
   label: "Team hub",
   enabled: true,
@@ -153,8 +153,8 @@ test("a work computer's reader connection shows that computer's reading with a R
     },
   };
   const bridge = fakeBridge({
-    "inf:devices:shown": { shown: true },
-    "inf:devices:sign-ins": [work],
+    "gm:devices:shown": { shown: true },
+    "gm:devices:sign-ins": [work],
   });
   Object.defineProperty(window, "heygm", { configurable: true, value: bridge.api });
   const mount = document.createElement("div");
@@ -176,10 +176,10 @@ test("a work computer's reader connection shows that computer's reading with a R
 test("Settings shows a reader connection's reading with a Reader tag, and none without a reader", async () => {
   let saved: CustomApiView = SAVED;
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:accounts:custom:list", () => [saved]);
-  bridge.answer("inf:accounts:list", [ACCOUNT]);
-  bridge.answer("inf:quota:snapshot", READ);
-  bridge.answer("inf:quota:opened", null);
+  bridge.answer("gm:accounts:custom:list", () => [saved]);
+  bridge.answer("gm:accounts:list", [ACCOUNT]);
+  bridge.answer("gm:quota:snapshot", READ);
+  bridge.answer("gm:quota:opened", null);
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));

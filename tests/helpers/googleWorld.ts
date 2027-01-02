@@ -53,8 +53,8 @@ export type GoogleWorld = {
   keys: ReturnType<typeof integrationKeys>;
   binding: ReturnType<typeof googleIntegration>;
   setup: ReturnType<typeof googleSetup>;
-  /** The first mate's held asks, as the host keeps them for its own card. */
-  firstmateAsks: IntegrationAsk[];
+  /** The GM's held asks, as the host keeps them for its own card. */
+  gmAsks: IntegrationAsk[];
   /** Tasks the host runs as unsafe data readers (docs/agents-reach.md, "An unsafe data reader"). */
   readers: Set<string>;
   /** A panel's held asks, as the host keeps them for its approval card. */
@@ -91,7 +91,7 @@ export async function googleWorld(
 ): Promise<GoogleWorld> {
   const google: GoogleStandIn = await startGoogleStandIn();
   cleanup.push(() => google.close());
-  const dir = join(scratchDir("fm-google-"), "integrations");
+  const dir = join(scratchDir("gm-google-"), "integrations");
   const keys = integrationKeys(keyOptions);
   await older?.(dir, google, keys);
   // Each case owns a new database, but Google never needs to replay the task database's migrations.
@@ -118,13 +118,13 @@ export async function googleWorld(
   });
   if (!setup) throw new Error("a run that names a client has a Google setup");
   const reads = new OutsideReads(dir);
-  // The task's hand-over folder, named as the crew names it; a task here may refuse a file.
-  const handover = scratchDir("fm-google-handover-");
+  // The task's hand-over folder, named as the studio names it; a task here may refuse a file.
+  const handover = scratchDir("gm-google-handover-");
   const refusals = new Map<string, string>();
   let integrations: IntegrationsService | undefined;
-  // Whether the first mate's conversation is kept where deletion cannot reach it, as on Antigravity.
-  // The first mate's asks the host would put on its own row and card.
-  const firstmateAsks: IntegrationAsk[] = [];
+  // Whether the GM's conversation is kept where deletion cannot reach it, as on Antigravity.
+  // The GM's asks the host would put on its own row and card.
+  const gmAsks: IntegrationAsk[] = [];
   const readers = new Set<string>();
   const panelAsks: IntegrationAsk[] = [];
   const policy: { mcp: McpPolicy } = { mcp: NO_MCP_POLICY };
@@ -177,8 +177,8 @@ export async function googleWorld(
     readers: { is: (taskId) => readers.has(taskId), holds: () => undefined },
     asks: {
       keep: (taskId, ask) => tasks.delivery.keepWriteAsk(taskId, ask),
-      keepForFirstmate: (ask) => {
-        firstmateAsks.push(ask);
+      keepForGm: (ask) => {
+        gmAsks.push(ask);
         return `integration-ask-${ask.id}`;
       },
       keepForPanel: (ask) => {
@@ -222,7 +222,7 @@ export async function googleWorld(
     keys,
     binding,
     setup,
-    firstmateAsks,
+    gmAsks,
     readers,
     panelAsks,
     policy,

@@ -16,7 +16,7 @@ import { pressKey, pressWindowKey, runFromSearch, typeInto, untilFocused } from 
 /**
  * The administrator's restrictLoopbackMcp (docs/managed-policy.md, the
  * approved enterprise controls plan's part "mcp-loopback-ports", and the
- * captain's answer "loopback": only computers whose policy sets it): an MCP
+ * person's answer "loopback": only computers whose policy sets it): an MCP
  * address on this computer is reached only at localhost or 127.0.0.1 with a
  * port from 1024 to 65535; a saved server that breaks it "stays listed,
  * unstarted, saying why, with Remove"; a computer without the key is as
@@ -192,7 +192,7 @@ test("restrictLoopbackMcp refuses a sign-in on this computer at ::1 before the b
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
@@ -205,7 +205,7 @@ test("restrictLoopbackMcp refuses a sign-in on this computer at ::1 before the b
       { timeout: 30_000 },
     );
     expect(
-      await app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []),
+      await app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []),
     ).toEqual([]);
     expect(elsewhere.reached()).toBe(0);
     await expect(tab.locator("[data-integration-row]")).toHaveCount(0);

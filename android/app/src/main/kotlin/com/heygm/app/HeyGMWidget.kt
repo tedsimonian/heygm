@@ -70,7 +70,7 @@ import kotlin.math.sin
 
 /**
  * The home screen widget (docs/android.md, "The home screen widget"), drawn as the iPhone's Home Screen widget draws it:
- * while cards wait each size lists them; with none waiting it shows the first mate with its working crew; a phone that
+ * while cards wait each size lists them; with none waiting it shows the GM with its working studio; a phone that
  * shows no computer says to open HeyGM. Every size names the time its facts were true. It reads the record the app
  * and sealed pushes write (`PhoneGlanceStore.shown`) and holds nothing of its own.
  */
@@ -171,7 +171,7 @@ private class GlanceFacts(val glance: PhoneGlance, val computer: PhoneGlance.Com
     val time: String = PhoneFormats.since(glance.at, now)
     /** The large widget's corner: the computer's name and the time. */
     val place: String = if (computer.name.isEmpty()) time else "${computer.name} · $time"
-    /** Cards are listed while any task waits or any card is open, such as a first mate's note that waits with no task. */
+    /** Cards are listed while any task waits or any card is open, such as a GM's note that waits with no task. */
     val waiting: Boolean = glance.waiting > 0 || glance.cards.isNotEmpty()
     /** The headline is the Filter's total of tasks waiting on you, never the cards listed: one task can wait with several cards. */
     val count: String = NumberFormat.getIntegerInstance(PhoneFormats.locale).format(glance.waiting)
@@ -231,7 +231,7 @@ private fun GlanceSmall(facts: GlanceFacts, colors: GlanceColors) {
                 Text(it.title, style = TextStyle(color = colors.text, fontSize = GlanceType.body), maxLines = 2)
             }
         } else {
-            GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(if (facts.roomy) 64.dp else 44.dp))
+            GlanceGm(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(if (facts.roomy) 64.dp else 44.dp))
             Text(
                 PhoneMessages.`cardOverlayNothing`(), GlanceModifier.fillMaxWidth().padding(top = 4.dp),
                 style = TextStyle(color = colors.secondary, fontSize = GlanceType.caption, textAlign = TextAlign.Center),
@@ -247,7 +247,7 @@ private fun GlanceSmall(facts: GlanceFacts, colors: GlanceColors) {
 }
 
 /**
- * Medium: the count on the start side, up to two waiting cards beside it; with none waiting, the first mate beside the
+ * Medium: the count on the start side, up to two waiting cards beside it; with none waiting, the GM beside the
  * working tasks. At the largest text sizes one card of one line, and the count without the working line.
  */
 @Composable
@@ -255,7 +255,7 @@ private fun GlanceMedium(facts: GlanceFacts, colors: GlanceColors) {
     Row(GlanceModifier.fillMaxSize().clickable(opens(PhoneGlanceLink.Home))) {
         Column(GlanceModifier.width(104.dp).fillMaxHeight()) {
             if (facts.waiting) GlanceCount(facts.count, colors, labelLines = if (facts.roomy) 2 else 1)
-            else GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().defaultWeight())
+            else GlanceGm(facts.glance.working, colors, GlanceModifier.fillMaxWidth().defaultWeight())
             if (facts.waiting) Spacer(GlanceModifier.defaultWeight())
             if (facts.waiting && facts.roomy) GlanceWorking(facts.glance.working, colors, GlanceModifier.padding(bottom = 4.dp))
             Text(facts.time, style = micro(colors.muted), maxLines = 1)
@@ -316,7 +316,7 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
                 shown.forEach { card -> GlanceCardRow(card, lines = 1, colors, GlanceModifier.clickable(opens(facts.link(card)))) }
                 if (more > 0) Text(PhoneMessages.`phoneWidgetMore`(more), style = micro(colors.muted), maxLines = 1)
             } else {
-                GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(if (facts.roomy) 88.dp else 64.dp))
+                GlanceGm(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(if (facts.roomy) 88.dp else 64.dp))
             }
         }
         Box(GlanceModifier.fillMaxWidth().height(1.dp).background(colors.line)) {}
@@ -330,8 +330,8 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
 }
 
 /**
- * No computer shown: the first mate and a line saying to open HeyGM. At the largest text sizes the line may take
- * four lines, and the small size draws it without the first mate.
+ * No computer shown: the GM and a line saying to open HeyGM. At the largest text sizes the line may take
+ * four lines, and the small size draws it without the GM.
  */
 @Composable
 private fun GlanceJoin(colors: GlanceColors, large: Boolean, small: Boolean, roomy: Boolean) {
@@ -339,8 +339,8 @@ private fun GlanceJoin(colors: GlanceColors, large: Boolean, small: Boolean, roo
         GlanceModifier.fillMaxSize().clickable(opens(PhoneGlanceLink.Home)),
         verticalAlignment = Alignment.CenterVertically, horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // At the largest text sizes the small size's join line runs to four lines, which leave no room for the first mate.
-        if (roomy || !small) GlanceFirstMate(0, colors, GlanceModifier.fillMaxWidth().height(if (large) 140.dp else 64.dp))
+        // At the largest text sizes the small size's join line runs to four lines, which leave no room for the GM.
+        if (roomy || !small) GlanceGm(0, colors, GlanceModifier.fillMaxWidth().height(if (large) 140.dp else 64.dp))
         Text(
             PhoneMessages.`phoneWidgetJoin`(), GlanceModifier.fillMaxWidth().padding(top = 6.dp),
             style = TextStyle(color = colors.secondary, fontSize = GlanceType.caption, textAlign = TextAlign.Center), maxLines = if (roomy) 3 else 4,
@@ -356,7 +356,7 @@ private fun GlanceCount(count: String, colors: GlanceColors, labelLines: Int) {
     }
 }
 
-/** The working count beside the crew's ember dot, as Home's crew summary marks working. */
+/** The working count beside the studio's ember dot, as Home's studio summary marks working. */
 @Composable
 private fun GlanceWorking(count: Int, colors: GlanceColors, modifier: GlanceModifier = GlanceModifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
@@ -423,25 +423,25 @@ private fun GlanceMessageBox(colors: GlanceColors, modifier: GlanceModifier) {
 }
 
 /**
- * The first mate as Home draws it at rest, a tesseract in its settled pose, still: a widget plays no motion. Each working
+ * The GM as Home draws it at rest, a tesseract in its settled pose, still: a widget plays no motion. Each working
  * task stands beside it as one ember dot, at most six. Glance draws no canvas, so each color is a white picture the
  * widget tints, which keeps the launcher's own day and night switch.
  */
 @Composable
-private fun GlanceFirstMate(working: Int, colors: GlanceColors, modifier: GlanceModifier) {
+private fun GlanceGm(working: Int, colors: GlanceColors, modifier: GlanceModifier) {
     val density = LocalContext.current.resources.displayMetrics.density
     val side = (88 * density).toInt().coerceAtLeast(1)
     val layers = GlanceTesseract.layers(side, minOf(working, 6))
-    Box(modifier.semantics { contentDescription = PhoneMessages.`phoneCharacterFirstMate`() }, contentAlignment = Alignment.Center) {
+    Box(modifier.semantics { contentDescription = PhoneMessages.`phoneCharacterGm`() }, contentAlignment = Alignment.Center) {
         Image(ImageProvider(layers.far), null, GlanceModifier.fillMaxSize(), colorFilter = ColorFilter.tint(colors.wireDim))
         Image(ImageProvider(layers.near), null, GlanceModifier.fillMaxSize(), colorFilter = ColorFilter.tint(colors.wire))
-        if (working > 0) Image(ImageProvider(layers.crew), null, GlanceModifier.fillMaxSize(), colorFilter = ColorFilter.tint(colors.hot))
+        if (working > 0) Image(ImageProvider(layers.studio), null, GlanceModifier.fillMaxSize(), colorFilter = ColorFilter.tint(colors.hot))
     }
 }
 
-/** The tesseract's pictures, as the iPhone's `GlanceFirstMate` projects it. */
+/** The tesseract's pictures, as the iPhone's `GlanceGm` projects it. */
 internal object GlanceTesseract {
-    class Layers(val far: Bitmap, val near: Bitmap, val crew: Bitmap)
+    class Layers(val far: Bitmap, val near: Bitmap, val studio: Bitmap)
 
     private const val FIT = 0.8
 
@@ -457,10 +457,10 @@ internal object GlanceTesseract {
         return (cx + x1 * k4 * k3 * radius) to (cy + y1 * k4 * k3 * radius)
     }
 
-    fun layers(side: Int, crew: Int): Layers {
+    fun layers(side: Int, studio: Int): Layers {
         val center = side / 2.0
         // Home draws the tesseract at 0.27 of its side in a frame that does not clip; a picture does, so the figure and
-        // its crew are drawn four fifths as large to stay whole inside it.
+        // its studio are drawn four fifths as large to stay whole inside it.
         val points = vertices.map { project(it, center, center, side * 0.27 * FIT) }
         val unit = side / 88f
         fun edges(fourth: Boolean, width: Float): Bitmap {
@@ -478,11 +478,11 @@ internal object GlanceTesseract {
         val dots = Bitmap.createBitmap(side, side, Bitmap.Config.ALPHA_8)
         val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE }
         val canvas = Canvas(dots)
-        for (n in 0 until min(crew, 6)) {
+        for (n in 0 until min(studio, 6)) {
             val angle = -Math.PI / 2 + n * 2 * Math.PI / 6 + Math.PI / 6
             canvas.drawCircle((center + cos(angle) * side * 0.46 * FIT).toFloat(), (center + sin(angle) * side * 0.42 * FIT).toFloat(), 2.5f * unit, fill)
         }
-        return Layers(far = edges(fourth = true, width = 0.8f), near = edges(fourth = false, width = 1f), crew = dots)
+        return Layers(far = edges(fourth = true, width = 0.8f), near = edges(fourth = false, width = 1f), studio = dots)
     }
 }
 

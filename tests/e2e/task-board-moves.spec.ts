@@ -34,8 +34,8 @@ import {
 import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
- * The task board's moves (docs/task-board.md, "Moves"; FI3-979 piece 3,
- * FI3-1065's focused board), the way a person makes them: dragging a tile
+ * The task board's moves (docs/task-board.md, "Moves"; an earlier task,
+ * an earlier task's focused board), the way a person makes them: dragging a tile
  * on the Board onto a column or the Drop task tray, and the same moves
  * from a tile's or a Backlog row's ⋯ menu by keys - a list's rows move by
  * their menus alone. A move that asks once asks on the tile where it
@@ -43,7 +43,7 @@ import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
  * says why on the live line and writes nothing; Show the card brings the
  * task's completion card forward and merges nothing; a live change under
  * a confirmation cancels it. Every write is read back from the task's own
- * record, where it lands as the captain's, from the task card.
+ * record, where it lands as the person's, from the task card.
  */
 
 const COMPLETION_CARD = "card-moves-merge";
@@ -63,11 +63,11 @@ function seedMoves(userDataDir: string): void {
   const now = Date.now();
   let clock = now - 60 * 60_000;
   seedProject(db, {
-    id: "repo-fm",
-    path: repo(join(userDataDir, "fm")),
-    name: "firstmate",
+    id: "repo-gm",
+    path: repo(join(userDataDir, "gm")),
+    name: "gm",
     setupKind: "clone",
-    origin: "https://github.com/o/fm.git",
+    origin: "https://github.com/o/gm.git",
     runsOn: null,
     delivery: "direct-pr",
     addedAt: now,
@@ -82,9 +82,9 @@ function seedMoves(userDataDir: string): void {
   };
   const seed = (seedValue: Parameters<typeof seedTask>[1]) => {
     clock += 60_000;
-    seedTask(tasks, { repoId: "repo-fm", startPolicy: "on-request", ...seedValue });
+    seedTask(tasks, { repoId: "repo-gm", startPolicy: "on-request", ...seedValue });
   };
-  // FM3K-1: its crewmate is idle and its completion card is up.
+  // FM3K-1: its helper is idle and its completion card is up.
   seed({ id: "ready", title: "Ready to merge", status: "idle", worktreeDir: worktree("ready") });
   // FM3K-2 .. FM3K-4: backlog that could start at once; a blocker and the work it holds.
   seed({ id: "queue-me", title: "Queue me", status: "queued" });
@@ -102,7 +102,7 @@ function seedMoves(userDataDir: string): void {
   // FM3K-6 and its part FM3K-7.
   seed({ id: "parent", title: "Parent", status: "queued" });
   seed({ id: "part", title: "Part", status: "queued", parentId: "parent" });
-  // FM3K-8: started; its crewmate is idle with its work kept.
+  // FM3K-8: started; its helper is idle with its work kept.
   seed({ id: "started", title: "Started", status: "idle", worktreeDir: worktree("started") });
   // FM3K-9 .. FM3K-13: started from the Backlog by menu twice, dropped by
   // the tray (queued, so it is on the Board) and by menu, and changed while
@@ -124,7 +124,7 @@ function seedMoves(userDataDir: string): void {
   new CardStore(db).upsert({
     id: COMPLETION_CARD,
     taskId: "ready",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: "Ready to merge is ready",
     meta: "",
@@ -165,16 +165,16 @@ const detail = (page: Page, id: string): Promise<TaskDetail> =>
   page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
 
 /**
- * The captain's moves on the task's history, from the task card as the
+ * The person's moves on the task's history, from the task card as the
  * record's own buttons write them: the app's own Tasks panel names no
  * panel. None before a confirm.
  */
-async function captainMoves(page: Page, id: string): Promise<string[]> {
+async function personMoves(page: Page, id: string): Promise<string[]> {
   const { events } = await detail(page, id);
   return events
     .filter(
       (event) =>
-        event.actor === "captain" &&
+        event.actor === "person" &&
         event.data?.via === "task-card" &&
         event.data?.panel === undefined,
     )
@@ -197,7 +197,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
     await expect(boardEntry(page)).toBeVisible();
     await expect.poll(() => laneKeys(page, "waiting")).toEqual(["FM3K-1"]);
     await test.step("the prepared card is told where focus is before the board's first key", async () => {
-      // INF-1125: the waiting card is prepared in a new process behind the
+      // The waiting card is prepared in a new process behind the
       // board. Born after the board took focus, its page would hand focus to
       // the shell at the next injected key, and Space could reach the board's
       // body before the shell gave the tile focus back; born before, it is
@@ -235,7 +235,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       await pressInBoard(confirm.cancel);
       await expect(confirm.card).toHaveCount(0);
       await expect.poll(() => focusedTileKey(page)).toBe("FM3K-2");
-      expect(await captainMoves(page, "queue-me")).toEqual([]);
+      expect(await personMoves(page, "queue-me")).toEqual([]);
       // No cross-view drag: a list's rows move by their menus alone.
       await expect(boardTile(page, "FM3K-2")).not.toHaveAttribute("data-board-movable", "");
       await expect(boardDrop(page, "queued")).toHaveCount(0);
@@ -261,7 +261,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       await pressInBoard(boardMenu(page, "FM3K-4").entry("unqueue"));
       await expect.poll(async () => (await detail(page, "blocked")).startPolicy).toBe("on-request");
       await expect(boardTile(page, "FM3K-4")).toHaveAttribute("data-board-lane", "backlog");
-      expect(await captainMoves(page, "blocked")).toEqual(["note", "note", "note", "note"]);
+      expect(await personMoves(page, "blocked")).toEqual(["note", "note", "note", "note"]);
       // Every write landed on a board whose page was alive before it, so
       // each paint is measured from the app's write.
       const { lag, render } = await boardMeasures(page);
@@ -303,7 +303,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       await toBoard();
     });
 
-    // INF-2062: the captain approved letting a started task go back to the backlog with its work kept.
+    // The person approved letting a started task go back to the backlog with its work kept.
     await test.step("a started tile goes back to the Backlog by its menu at once, keeps its work, and Start brings it back after asking once", async () => {
       const before = await detail(page, "started");
       await pressKey(boardTile(page, "FM3K-8"), "Space");
@@ -372,7 +372,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       await expect
         .poll(async () => (await detail(page, "start-menu")).status, { timeout: 30_000 })
         .toBe("active");
-      expect(await captainMoves(page, "start-menu")).toContain("status");
+      expect(await personMoves(page, "start-menu")).toContain("status");
       // The board draws it gone from the list, and focus lands on the row now
       // nearest where it was, before the next move.
       await expect.poll(() => laneKeys(page, "backlog")).not.toContain("FM3K-10");
@@ -404,8 +404,8 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       await expect.poll(() => laneKeys(page, "backlog")).not.toContain("FM3K-12");
       await expect.poll(() => focusedTileKey(page)).toBe("FM3K-13");
 
-      // A parent with an open part: the one drop (INF-3169's piece 4, the
-      // captain's "fold the three into one drop") drops it and keeps the
+      // A parent with an open part: the one drop (the
+      // person's "fold the three into one drop") drops it and keeps the
       // part planned, and the ask says so before anything is written.
       await backlogMenu("FM3K-6", "open");
       await expect(page.locator(SHOWN_ENTRY)).toHaveAttribute(
@@ -427,7 +427,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
         `${dropConfirmLead("FM3K-6")} ${dropPartsLine([{ key: "FM3K-7", title: "Part" }])}`,
       );
       expect((await detail(page, "parent")).status).toBe("open");
-      expect(await captainMoves(page, "parent")).toEqual([]);
+      expect(await personMoves(page, "parent")).toEqual([]);
       await pressInBoard(byParent.go);
       await expect
         .poll(async () => {
@@ -435,7 +435,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
           return { status: parent.status, closedReason: parent.closedReason };
         })
         .toEqual({ status: "dropped", closedReason: "cancelled" });
-      expect(await captainMoves(page, "parent")).toContain("status");
+      expect(await personMoves(page, "parent")).toContain("status");
       // Its part stays planned on the Backlog, and focus lands on it, the
       // row now nearest where the parent was.
       expect((await detail(page, "part")).status).toBe("open");
@@ -448,7 +448,7 @@ test("the task board moves tasks by drag and by menu, asking on the tile and wri
       await backlogMenu("FM3K-13", "start");
       const asking = boardConfirm(page, "FM3K-13");
       await expect(asking.card).toBeVisible();
-      // Firstmate, or another surface, changes the task underneath.
+      // GM, or another surface, changes the task underneath.
       await page.evaluate(() => window.heygm.task.run("changes", "queue-task"));
       await expect(asking.card).toHaveCount(0);
       await expect(boardLive(page)).toHaveAttribute("data-board-live", "refused");

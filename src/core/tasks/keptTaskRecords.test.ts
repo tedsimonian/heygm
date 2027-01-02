@@ -13,7 +13,7 @@ import { TaskService } from "./taskService";
 import type { TaskWriter } from "./taskWriter";
 
 /**
- * The kept copy's rule (docs/task-record.md, "The kept copy"; INF-8306's
+ * The kept copy's rule (docs/task-record.md, "The kept copy"; an earlier task's
  * approved plan, part 2): a task record read at any moment equals a fresh
  * build of that task's saved rows at that moment, delivery facts included.
  * Checked across seeded sequences of real TaskService writes, a write
@@ -60,13 +60,13 @@ function record() {
   if (!migrated) {
     const template = scratchDir("kept-task-records-template-");
     openDatabase(template).close();
-    migrated = join(template, "firstmate.db");
+    migrated = join(template, "gm.db");
   }
   const dir = scratchDir("kept-task-records-");
-  copyFileSync(migrated, join(dir, "firstmate.db"));
+  copyFileSync(migrated, join(dir, "gm.db"));
   const db = openDatabase(dir);
   // Another connection to the same saved record, as a journey ages a fact in a running app's database.
-  const other = new Database(join(dir, "firstmate.db"));
+  const other = new Database(join(dir, "gm.db"));
   opened.push(other, db);
   seedProject(db, {
     id: "r1",
@@ -198,7 +198,7 @@ function write(fixture: Fixture, random: ReturnType<typeof generator>, step: num
         tasks.updateFields(
           any.id,
           { title: `Read the gauge ${step}`, priority: random.int(4) },
-          "firstmate",
+          "gm",
         );
         return "patch";
       case 2:
@@ -220,8 +220,8 @@ function write(fixture: Fixture, random: ReturnType<typeof generator>, step: num
         const to = random.pick(all);
         if (!to || to.id === any.id) return "nothing";
         if (random.next() < 0.6)
-          tasks.graph.link(any.id, to.id, "blocks", "firstmate", random.next() < 0.5);
-        else tasks.graph.unlink(any.id, to.id, "blocks", "firstmate");
+          tasks.graph.link(any.id, to.id, "blocks", "gm", random.next() < 0.5);
+        else tasks.graph.unlink(any.id, to.id, "blocks", "gm");
         return "relationship";
       }
       case 5:
@@ -243,11 +243,7 @@ function write(fixture: Fixture, random: ReturnType<typeof generator>, step: num
         return "other connection";
       case 9:
         // A refused write: its patch rolls back with it, so nothing it read may be kept.
-        tasks.updateFields(
-          any.id,
-          { title: `Never saved ${step}`, basis: "NOPE-404" },
-          "firstmate",
-        );
+        tasks.updateFields(any.id, { title: `Never saved ${step}`, basis: "NOPE-404" }, "gm");
         return "refused";
       case 10:
         if (random.next() < 0.5) tasks.refreshPresentation(live.map((task) => task.id));
@@ -256,21 +252,21 @@ function write(fixture: Fixture, random: ReturnType<typeof generator>, step: num
       case 11: {
         const parent = random.pick(all);
         if (!parent || parent.id === any.id) return "nothing";
-        tasks.updateFields(any.id, { parent: parent.key }, "firstmate");
+        tasks.updateFields(any.id, { parent: parent.key }, "gm");
         return "parent";
       }
       case 12: {
         // A basis lives in the task's references, written past `TaskStore.update`.
         const basis = random.pick(all);
         if (!basis || basis.id === any.id) return "nothing";
-        tasks.updateFields(any.id, { basis: random.next() < 0.8 ? basis.key : "" }, "firstmate");
+        tasks.updateFields(any.id, { basis: random.next() < 0.8 ? basis.key : "" }, "gm");
         return "basis";
       }
       case 13:
         // A caller's transaction around a task write rolls back after reading what it wrote.
         try {
           fixture.db.transaction(() => {
-            tasks.updateFields(any.id, { title: `Rolled back ${step}` }, "firstmate");
+            tasks.updateFields(any.id, { title: `Rolled back ${step}` }, "gm");
             tasks.get(any.id);
             tasks.listLive();
             tasks.graph.children(any.parentId ?? any.id);
@@ -342,7 +338,7 @@ describe("the kept task records", () => {
     expect(kinds.get("refusal") ?? 0).toBeGreaterThan(0);
     console.info(
       JSON.stringify({
-        intent: "INF-8306 kept equals fresh",
+        intent: "HGM-8306 kept equals fresh",
         seed: SEED,
         sequences: SEQUENCES,
         steps: STEPS,
@@ -387,7 +383,7 @@ describe("the kept task records", () => {
     expect(kept.get(`closed-${KEPT_CLOSED}`)?.id).toBe(`closed-${KEPT_CLOSED}`);
   });
 
-  // INF-12444's approved plan, part kept-closed: the idle pass reads each
+  // An approved plan, part kept-closed: the idle pass reads each
   // open waiting task's merged blocker every minute, and with more of them
   // than the closed bound each pass rebuilt every one from SQLite.
   it(`keeps every merged blocker the idle pass reads, past ${KEPT_CLOSED} of them`, () => {

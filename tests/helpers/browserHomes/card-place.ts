@@ -7,7 +7,7 @@ import type { HomeRead } from "../browserFreshHome";
 const CARD_ID = "card-place-readme-1";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 type Words = { title: string; place: string; card: string };
 
@@ -25,7 +25,7 @@ export default function seed(userDataDir: string, { title, place, card }: Words)
     new CardStore(db).upsert({
       id: CARD_ID,
       taskId: task.id,
-      author: "crewmate",
+      author: "helper",
       priority: 15,
       title: card,
       meta: title,

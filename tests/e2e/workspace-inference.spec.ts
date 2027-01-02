@@ -12,9 +12,8 @@ import {
   RIGOR_WORDS,
 } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
-import { LAND_PROMPT_MARKER, MOCK_FM_CHAT_TEXT, SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { LAND_PROMPT_MARKER, MOCK_GM_CHAT_TEXT, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import {
   addedProjects,
   addFromSetupCard,
@@ -38,13 +37,14 @@ import {
 } from "./scenarios/workspaceInference";
 import { openSettingsPlace } from "./settingsPlaces";
 import { cardMeta, expectNoCard, shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * Workspace inference (phase C acceptance): with two managed repos, a
  * request naming repo B lands in repo B - no picker anywhere; a genuinely
  * ambiguous request yields exactly one clarifying decision card, and the
- * answer routes back into the Firstmate agent's conversation. The fleet
+ * answer routes back into the GM agent's conversation. The fleet
  * itself is agent-operated end to end: both repos are adopted by asking
  * the agent, and agent-made posture changes and removals show up live in
  * the settings list.
@@ -74,7 +74,7 @@ test.beforeAll(async () => {
     scenarios: [workspaceInference, projectSetup],
   });
   // Adopt both repos by asking the agent: its app_change project-setup puts
-  // up the setup card, and the captain's Add project links each into the
+  // up the setup card, and the person's Add project links each into the
   // fleet in place. Each turn, and the one that hears the answer, is
   // awaited so the next converse starts a fresh turn instead of steering.
   const input = promptInput(launched.page);
@@ -86,7 +86,7 @@ test.beforeAll(async () => {
     await expect
       .poll(() => addedProjects(launched.page), { timeout: 30_000 })
       .toHaveLength(index + 1);
-    await waitForFirstmateIdle(launched.page);
+    await waitForGmIdle(launched.page);
   }
 });
 
@@ -94,15 +94,15 @@ test.afterAll(async () => {
   await launched.close();
 });
 
-test("an ambiguous request yields one clarifying card whose answer reaches Firstmate", async () => {
+test("an ambiguous request yields one clarifying card whose answer reaches GM", async () => {
   const { page } = launched;
   const input = promptInput(page);
   await input.click();
   await input.fill(`${AMBIGUOUS_PROMPT_MARKER}: bump the deps`);
   await input.press("Enter");
 
-  // Exactly one concise decision card, from Firstmate itself: its head names
-  // the first mate, never the question it filed (INF-2714).
+  // Exactly one concise decision card, from GM itself: its head names
+  // the GM, never the question it filed.
   await expect(shownCard(page, MOCK_WHICH_PROJECT_TITLE)).toBeVisible({ timeout: 30_000 });
   await expect(shownCard(page, MOCK_WHICH_PROJECT_TITLE).locator("[data-card-asks]")).toHaveText(
     m.cardAsksYou(),
@@ -116,13 +116,13 @@ test("an ambiguous request yields one clarifying card whose answer reaches First
   await expect(page.getByRole("button", { name: alphaName, exact: true })).toHaveCount(1);
   await expect(page.getByRole("button", { name: betaName, exact: true })).toHaveCount(1);
   await page.getByRole("button", { name: alphaName, exact: true }).click();
-  // The choice routes back as an [fm-op] message; nothing card-worthy
+  // The choice routes back as an [gm-op] message; nothing card-worthy
   // means no card and no scraped feed line.
   await expect(shownCard(page, MOCK_WHICH_PROJECT_TITLE)).toHaveCount(0, {
     timeout: 10_000,
   });
-  await waitForFirstmateIdle(page);
-  await expect(page.getByText(MOCK_FM_CHAT_TEXT)).toHaveCount(0);
+  await waitForGmIdle(page);
+  await expect(page.getByText(MOCK_GM_CHAT_TEXT)).toHaveCount(0);
 });
 
 /**
@@ -167,7 +167,7 @@ test("a request naming repo B lands in repo B with no picker anywhere, and landi
     const key = await taskKey(page, `bump the deps in ${betaName}`);
     await expect(startedLine(page, key)).toBeVisible({ timeout: 30_000 });
     await expect(reportLine(page, key)).toBeVisible({ timeout: 30_000 });
-    await waitForFirstmateIdle(page, 20_000);
+    await waitForGmIdle(page, 20_000);
     await expectNoProjectPicker(page, [alphaName, betaName]);
 
     const board = await page.evaluate(() => window.heygm.tasks.board());
@@ -180,7 +180,7 @@ test("a request naming repo B lands in repo B with no picker anywhere, and landi
   });
 
   await test.step("landing a finished task merges locally and cleans everything up (Q5)", async () => {
-    // A Firstmate land is held where autonomy is off (contract v3.8), and both
+    // A GM land is held where autonomy is off (contract v3.8), and both
     // adopted repos start ask-first. This step is about the landing MECHANICS -
     // the fast-forward, the worktree, the branch - so the repository grants the
     // autonomy that lets the fleet land, and gives it back below so the two
@@ -236,7 +236,7 @@ test("an agent-made posture change shows up live in the settings badges", async 
   await page.getByRole("button", { name: "Settings" }).click();
   await openSettingsPlace(page, "games");
   // Both adopted projects ask first, the default, so each line says only
-  // that it is linked and merges locally (INF-1495). Other settings can
+  // that it is linked and merges locally. Other settings can
   // offer autonomy as an option, so read each project's own line and its
   // stored flag.
   const askingFirst = [PROJECT_ROW_WORDS.linked, PROJECT_ROW_WORDS.localMerge];
@@ -277,7 +277,7 @@ test("an agent-made posture change shows up live in the settings badges", async 
   const operation = newOperations[0];
   if (!operation) throw new Error("The catalog change must file its operation");
   const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), operation.id);
-  expect(detail?.events.some((e) => e.kind === "status" && e.actor === "firstmate")).toBe(true);
+  expect(detail?.events.some((e) => e.kind === "status" && e.actor === "gm")).toBe(true);
   await page.screenshot({ path: testInfo.outputPath("projects-after-autonomy.png") });
   const statePath = testInfo.outputPath("project-autonomy-state.json");
   writeFileSync(
@@ -295,7 +295,7 @@ test("an agent-made posture change shows up live in the settings badges", async 
   await page.keyboard.press("Escape");
 });
 
-test("the captain can set project policy from a project's page in settings", async () => {
+test("the person can set project policy from a project's page in settings", async () => {
   const { page } = launched;
   const alphaName = repoAlpha.split("/").at(-1) as string;
   // Pull requests require an approved address. Keep the accordion journey’s
@@ -400,10 +400,10 @@ test("the captain can set project policy from a project's page in settings", asy
   await page.keyboard.press("Escape");
 });
 
-// INF-1117 approved direction A: keyboard edits persist and reach the next
+// Keyboard edits persist and reach the next
 // model context without repetition. Uses only the launcher's private HOME,
 // two local projects and mock model; completion is saved data and request content.
-test("Scope is saved by keys and shown once in the first mate's next context", async () => {
+test("Scope is saved by keys and shown once in the GM's next context", async () => {
   const { page, mockProvider, userDataDir } = launched;
   const alpha = (await addedProjects(page)).find((repo) => repo.path === repoAlpha);
   if (!alpha || !mockProvider) throw new Error("The isolated scope fixture must be ready");
@@ -436,7 +436,7 @@ test("Scope is saved by keys and shown once in the first mate's next context", a
   await pressKey(field, "Escape");
   await page.keyboard.press("Escape");
   // The project the repository belongs to, by its key, as the record keeps it:
-  // the context names it beside the scope (INF-4220).
+  // the context names it beside the scope.
   const record = readSavedData(
     userDataDir,
     (db) =>
@@ -472,7 +472,7 @@ test("Scope is saved by keys and shown once in the first mate's next context", a
       }),
     ]),
   );
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   before = mockProvider.requestBodies().length;
   await input.fill("Thank you. What is next?");
   await pressKey(input, "Enter");
@@ -484,7 +484,7 @@ test("Scope is saved by keys and shown once in the first mate's next context", a
     .map((body) => servedContext(body))
     .filter(Boolean);
   expect(served.every((context) => context?.project_scopes === undefined)).toBe(true);
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
 });
 
 test("an agent-made removal shows up live in the settings list", async () => {

@@ -9,7 +9,7 @@ import { DEFAULT_PAID_JOB_LIMIT } from "../../shared/paidJobs";
 
 /**
  * Intent: docs/game-assets.md, "Who does what" - from a task's own shell,
- * through the shipped launcher and the bundled command process, a crewmate
+ * through the shipped launcher and the bundled command process, a helper
  * adds a picture and lands it in a Godot project; a shell never given the
  * command reaches no folder.
  */

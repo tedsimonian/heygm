@@ -2,18 +2,18 @@ import HeyGMKit
 import SwiftUI
 import UIKit
 
-/// INF-2566: the crew answer touch and accessibility from the frame the render thread last drew, read only when a
-/// touch or an accessibility query arrives, so the main thread no longer lays out a button per crewmate every frame.
-/// Each crewmate and program keeps its 44-point square, nearer centers winning where squares overlap (`PhoneTouchCell`).
+/// The studio answer touch and accessibility from the frame the render thread last drew, read only when a
+/// touch or an accessibility query arrives, so the main thread no longer lays out a button per helper every frame.
+/// Each helper and program keeps its 44-point square, nearer centers winning where squares overlap (`PhoneTouchCell`).
 struct PhoneSceneTouches: UIViewRepresentable {
-    let crew: PhoneSceneMotion
+    let studio: PhoneSceneMotion
     let roster: PhoneSceneRoster
     let offset: CGSize
     var scale: CGFloat = 1
     let selection: String?
     let open: (PhoneTask, String) -> Void
 
-    func makeUIView(context: Context) -> PhoneSceneTouchView { PhoneSceneTouchView(crew: crew) }
+    func makeUIView(context: Context) -> PhoneSceneTouchView { PhoneSceneTouchView(studio: studio) }
     func updateUIView(_ view: PhoneSceneTouchView, context: Context) {
         view.roster = roster; view.offset = offset; view.scale = scale; view.selection = selection; view.open = open; view.latestRead = nil
     }
@@ -23,7 +23,7 @@ final class PhoneSceneTouchView: UIView, UIGestureRecognizerDelegate {
     struct Target {
         let id: String, task: PhoneTask, computer: String, point: CGPoint, label: String, words: String
     }
-    let crew: PhoneSceneMotion
+    let studio: PhoneSceneMotion
     var roster: PhoneSceneRoster?
     var offset = CGSize.zero
     var scale: CGFloat = 1
@@ -32,8 +32,8 @@ final class PhoneSceneTouchView: UIView, UIGestureRecognizerDelegate {
     private var elements: [String: Element] = [:]
     var latestRead: (at: Double, targets: [Target])?
 
-    init(crew: PhoneSceneMotion) {
-        self.crew = crew
+    init(studio: PhoneSceneMotion) {
+        self.studio = studio
         super.init(frame: .zero)
         backgroundColor = .clear
         let tap = UITapGestureRecognizer(target: self, action: #selector(tapped(_:)))
@@ -42,14 +42,14 @@ final class PhoneSceneTouchView: UIView, UIGestureRecognizerDelegate {
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
 
-    /// Every crewmate and program `frame` drew (the last frame by default), in content coordinates, in the roster's order.
+    /// Every helper and program `frame` drew (the last frame by default), in content coordinates, in the roster's order.
     func targets(in drawn: PhoneSceneMotion.Frame? = nil) -> [Target] {
         guard let drawn else {
-            // One accessibility query asks every crewmate for each of its attributes; they share one reading of the
+            // One accessibility query asks every helper for each of its attributes; they share one reading of the
             // latest frame within a display frame, rather than building every target again for each attribute.
             let now = ProcessInfo.processInfo.systemUptime
             if let read = latestRead, now - read.at < 1.0 / 120 { return read.targets }
-            let targets = targets(in: crew.current)
+            let targets = targets(in: studio.current)
             latestRead = (now, targets)
             return targets
         }
@@ -78,12 +78,12 @@ final class PhoneSceneTouchView: UIView, UIGestureRecognizerDelegate {
     }
     static func square(_ point: CGPoint) -> CGRect { CGRect(x: point.x - 22, y: point.y - 22, width: 44, height: 44) }
 
-    /// Where and when the finger landed. The tap is recognized only as the finger lifts, while the crew keep moving on
-    /// the render thread; the crewmate under the finger is the one the frame on screen at touch-down drew there, as a
+    /// Where and when the finger landed. The tap is recognized only as the finger lifts, while the studio keep moving on
+    /// the render thread; the helper under the finger is the one the frame on screen at touch-down drew there, as a
     /// button under the finger is chosen at touch-down. The tap recognizer receives each touch as it lands, so it reads
     /// the landing. The view's own touchesBegan cannot: the scroller holds a touch back from the view, so a quick tap is
     /// recognized before the view hears it land, while a drag the scroller takes over is heard landing and never taps.
-    /// The next tap then opened the crewmate where that drag had started, not the one under the finger.
+    /// The next tap then opened the helper where that drag had started, not the one under the finger.
     private var landed: (point: CGPoint, at: Double)?
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
         landed = (touch.location(in: self), touch.timestamp)
@@ -92,7 +92,7 @@ final class PhoneSceneTouchView: UIView, UIGestureRecognizerDelegate {
 
     @objc private func tapped(_ recognizer: UITapGestureRecognizer) {
         let point = recognizer.location(in: self)
-        let found = landed.flatMap { target(at: $0.point, in: crew.frame(at: $0.at)) } ?? target(at: point)
+        let found = landed.flatMap { target(at: $0.point, in: studio.frame(at: $0.at)) } ?? target(at: point)
         landed = nil
         guard let target = found else { return }
         open(target.task, target.computer)
@@ -117,12 +117,12 @@ final class PhoneSceneTouchView: UIView, UIGestureRecognizerDelegate {
         set {}
     }
 
-    /// One crewmate or program, reading its place and words from the latest frame each time it is asked.
+    /// One helper or program, reading its place and words from the latest frame each time it is asked.
     final class Element: UIAccessibilityElement {
         var id = ""
         private var view: PhoneSceneTouchView? { accessibilityContainer as? PhoneSceneTouchView }
         private var target: Target? { view?.targets().first { $0.id == id } }
-        override var accessibilityIdentifier: String? { get { "crew-task-" + id } set {} }
+        override var accessibilityIdentifier: String? { get { "studio-task-" + id } set {} }
         override var accessibilityLabel: String? { get { target?.label } set {} }
         override var accessibilityValue: String? {
             get { target.map { view?.selection == id ? PhoneMessages.phoneSceneSelected(words: $0.words) : $0.words } }

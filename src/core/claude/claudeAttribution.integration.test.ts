@@ -5,9 +5,9 @@ import { type Options, query } from "@anthropic-ai/claude-agent-sdk";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { writeMockClaudeClient } from "../../../tests/e2e/mockClaudeClient";
 import { type StubApi, startStubApi } from "../../../tests/helpers/anthropicDialect";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
@@ -22,9 +22,9 @@ import { createClaudeSessionFactory } from "./session";
 vi.setConfig({ testTimeout: 15_000 });
 
 /**
- * A Claude crewmate's commits and pull requests carry no attribution (the
- * captain, 2026-10-15: "disable commit and PR author attribution for all
- * claude crewmates in heygm (it's a claude setting)"), on the client the
+ * A Claude helper's commits and pull requests carry no attribution (the
+ * person, 2026-10-15: "disable commit and PR author attribution for all
+ * claude helpers in heygm (it's a claude setting)"), on the client the
  * product would run - the override, else the installed one, else the SDK's
  * own copy - boxed by the e2e stub (`tests/e2e/mockClaudeClient.ts` turn
  * mode) and opened through Claude's factory the way the supervisor opens it.
@@ -36,7 +36,7 @@ vi.setConfig({ testTimeout: 15_000 });
  * installed 2.1.299. Every coding session is handed the client's attribution
  * setting with empty text (`CLAUDE_CODING_SETTINGS`).
  *
- * The case runs one turn of a crewmate whose working copy is a git
+ * The case runs one turn of a helper whose working copy is a git
  * repository with a skill to stage, as a project's usually has, and reads
  * every request the client sent: neither line reaches the model. A control
  * proves the case would see them: with the setting taken out, both do.
@@ -67,11 +67,11 @@ afterEach(async () => {
 });
 
 /**
- * A crewmate in a box of its own: a throwaway HOME holding the boxed client,
+ * A helper in a box of its own: a throwaway HOME holding the boxed client,
  * and a git working copy under it with one skill, opened through a factory
  * that runs the SDK's query (or the one handed in).
  */
-function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
+function boxedHelper(sdkQuery?: ClaudeQueryFactory) {
   const home = scratchDir("heygm-claude-attribution-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
@@ -98,10 +98,10 @@ function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
     },
     ...(sdkQuery ? { query: sdkQuery } : {}),
   });
-  const spec = crewmateSessionSpec(
+  const spec = helperSessionSpec(
     appPathsFor(scratchDir("heygm-claude-attribution-app-")),
     {
-      ...crewmateToolDelegate(),
+      ...helperToolDelegate(),
       machineId: LOCAL_MACHINE_ID,
       cwd,
       model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
@@ -111,10 +111,10 @@ function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
   return { factory, spec };
 }
 
-/** Everything the client sent while the crewmate ran one turn. */
-async function served(crewmate: ReturnType<typeof boxedCrewmate>): Promise<string> {
+/** Everything the client sent while the helper ran one turn. */
+async function served(helper: ReturnType<typeof boxedHelper>): Promise<string> {
   const from = api.requests.length;
-  const session = await crewmate.factory.open(crewmate.spec);
+  const session = await helper.factory.open(helper.spec);
   await session.prompt("Commit this work and open a pull request.");
   session.dispose();
   await session.closed();
@@ -133,9 +133,9 @@ const withClientDefault: ClaudeQueryFactory = ({ prompt, options }) => {
   return query({ prompt, options: { ...options, settings } });
 };
 
-describe("the attribution a Claude crewmate is told to add", () => {
-  it("serves the crewmate no commit trailer and no pull request line", async () => {
-    const sent = await served(boxedCrewmate());
+describe("the attribution a Claude helper is told to add", () => {
+  it("serves the helper no commit trailer and no pull request line", async () => {
+    const sent = await served(boxedHelper());
     expect(sent, "the client sent the turn").toContain("Commit this work and open a pull request.");
     expect(sent, "the skill was staged").toContain("project:release");
     expect(sent, "the commit trailer reached the model").not.toContain(COMMIT_TRAILER);
@@ -143,7 +143,7 @@ describe("the attribution a Claude crewmate is told to add", () => {
   });
 
   it("would serve both were the client left to its default", async () => {
-    const sent = await served(boxedCrewmate(withClientDefault));
+    const sent = await served(boxedHelper(withClientDefault));
     expect(sent, "the commit trailer is the client's default").toContain(COMMIT_TRAILER);
     expect(sent, "the pull request line is the client's default").toContain(PR_LINE);
   });

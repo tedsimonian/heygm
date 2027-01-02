@@ -2,8 +2,8 @@ import { posix, win32 } from "node:path";
 import { describe, expect, it } from "vitest";
 import { elsewhereOperations, operationKeys, type RecipientFacts } from "./recipient";
 
-// INF-10598's approved plan, part 2, formal verification rule, with the
-// captain's answer to its question 1, "Every computer where the run is
+// An approved plan, part 2, formal verification rule, with the
+// person's answer to its question 1, "Every computer where the run is
 // identical":
 // "The project key matches only identical placed facts of the same project,
 // on any computer; a run whose facts name nothing inside the copy the home
@@ -161,7 +161,7 @@ describe("the key a saved Secrets decision names for a run on a computer that ru
     expect(keyOf.size).toBe(2 ** 9 + 2 ** 9);
   });
 
-  it("keys a placed run as the same run inside a task's copy on the first mate's computer does, Mac, Linux or Windows", () => {
+  it("keys a placed run as the same run inside a task's copy on the GM's computer does, Mac, Linux or Windows", () => {
     const homes = {
       posix: "/Users/kun/Library/Application Support/heygm/worktrees/f0e8a058",
       windows: "C:\\Users\\Kun\\AppData\\Roaming\\HeyGM\\worktrees\\f0e8a058",

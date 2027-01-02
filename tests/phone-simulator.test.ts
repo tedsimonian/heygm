@@ -24,10 +24,10 @@ import {
 import { logTime } from "./helpers/phonePhotos";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1645 (the captain's "Approve and build the pin"): every Mac's phone check uses the one Xcode phone-pin.json names
-// and, for each device, the iOS simulator it names, and refuses any other. A crewmate's MacBook with Xcode 27.1's real
+// An earlier task (the person's "Approve and build the pin"): every Mac's phone check uses the one Xcode phone-pin.json names
+// and, for each device, the iOS simulator it names, and refuses any other. A helper's MacBook with Xcode 27.1's real
 // simctl list, trimmed to the fields read here and the three gate devices: iOS 26.4, 27.0 and a 27.1 build, which hosts
-// only iPhone Duo (INF-1552), as Xcode 27.1's own 27.1 does (INF-1653). INF-4241 piece 8 (the captain's "the iPhone 16
+// only iPhone Duo, as Xcode 27.1's own 27.1 does. An earlier task (the person's "the iPhone 16
 // and iPad stay on iOS 27.0"): the Duo takes iOS 27.1 and the others keep iOS 27.0.
 const catalog: SimulatorCatalog = JSON.parse(
   readFileSync("tests/fixtures/phone-simulator/xcode-27.1.json", "utf8"),
@@ -106,12 +106,12 @@ describe("the phone check's pinned simulator", () => {
       `needs Xcode ${PHONE_PIN.xcode}, not 26.4`,
     );
     expect(() => phoneXcode("")).toThrow("not an unreadable Xcode");
-    // A crewmate's MacBook.
+    // A helper's MacBook.
     expect(() => phoneXcode(`Xcode ${PHONE_PIN.xcode}\nBuild version 27A9275\n`)).not.toThrow();
   });
 });
 
-// INF-2445: the phone check's virtual Mac (macOS 26.6.2, build 25G83) holds a folder for the pinned runtime that an
+// The phone check's virtual Mac (macOS 26.6.2, build 25G83) holds a folder for the pinned runtime that an
 // obsolete cache build left with only its two output files. CoreSimulator named it as the simulator's cache folder, and
 // the simulator's kept log wrote 14,586 of 21,017 SpringBoard records as `<compose failure [shared UUID]>`; after
 // `simctl runtime dyld_shared_cache remove` took it away, the next simulator used the runtime's own cache and its kept
@@ -207,7 +207,7 @@ describe("the pinned runtime's shared-cache folder on the Mac", () => {
   });
 });
 
-// INF-3689: a release check's iPhone simulator never finished booting, and the gate's `simctl bootstatus -b` sat silent
+// A release check's iPhone simulator never finished booting, and the gate's `simctl bootstatus -b` sat silent
 // until the job's 90-minute limit. The pinned iPhone's real `simctl bootstatus -b` output on a Mac mini, from create to
 // finished, in 15 seconds.
 const BOOT_TEXT = readFileSync("tests/fixtures/phone-simulator/bootstatus-iphone-16.txt", "utf8");
@@ -279,7 +279,7 @@ describe("the gate's wait for a simulator to boot", () => {
   });
 });
 
-// INF-6058: on a phone Mac the simulator's scheduler ran SpringBoard's wallpaper prewarm inside the take-over part, and
+// On a phone Mac the simulator's scheduler ran SpringBoard's wallpaper prewarm inside the take-over part, and
 // the Face ID prompt the part waited for never came. SpringBoard's real prewarm lines from that run's kept log: the
 // scheduler's run request, the launch and, 45 seconds later, the end. Its lane's simulator had begun its boot about
 // four minutes before the run request, and finished it about half a minute later.
@@ -431,7 +431,7 @@ describe("the gate's wait for a simulator's wallpaper prewarm", () => {
     expect(calls.at(-1)).toEqual(since(PREWARM_FAILURE_LOG, "--info"));
   });
 
-  // INF-16913: on a busy phone Mac an iPad's SpringBoard did not acknowledge the scheduler's launch of the prewarm in
+  // On a busy phone Mac an iPad's SpringBoard did not acknowledge the scheduler's launch of the prewarm in
   // time, the scheduler cancelled it, and SpringBoard's resubmission was refused, so the prewarm never ran; the gate
   // waited its whole budget and failed the lane. SpringBoard's real lines from that lane's kept log, 3.5 minutes after
   // its boot finished.
@@ -476,7 +476,7 @@ describe("the gate's wait for a simulator's wallpaper prewarm", () => {
   });
 });
 
-// INF-7013: a part's first Face ID request on a simulator started iOS's Face ID interface inside the five seconds the
+// A part's first Face ID request on a simulator started iOS's Face ID interface inside the five seconds the
 // prompt has, and on a busy phone Mac that start alone took up to 10 seconds, so the request failed with
 // LocalAuthentication's -1000. Real readings from a new iPad simulator of the pinned iOS on a Mac mini: `launchctl
 // list` around the interface's row before it ever ran and once it ran, and the `log stream` of its lines while the
@@ -622,7 +622,7 @@ describe("the gate's start of a simulator's Face ID interface", () => {
     });
     await vi.advanceTimersByTimeAsync(5_000);
     answer(FACE_ID_REFUSED);
-    // INF-2092's slowest start of the interface on a phone Mac, 9.7 seconds after the request.
+    // An earlier task's slowest start of the interface on a phone Mac, 9.7 seconds after the request.
     await vi.advanceTimersByTimeAsync(4_700);
     expect(ended).toBe(false);
     for (const line of FACE_ID_STREAM.slice(2, FACE_ID_STARTED_AT + 1)) say(line);

@@ -7,14 +7,14 @@ import { answerStack } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * The card list on a laptop's window (the captain's screenshot of
+ * The card list on a laptop's window (the person's screenshot of
  * "on my new macbook this UI is bugged out"): its surface, the put-aside
  * line included, keeps within the stage's room, so the pager under it is
- * never drawn over the list, folded or open; and a first mate card put
+ * never drawn over the list, folded or open; and a GM card put
  * aside and folded draws no row, so it widens no key column. Once drawn,
- * its row's projects and First mate stay whole and every row's key and
+ * its row's projects and GM stay whole and every row's key and
  * title line up (#311). The list is headed Open cards, and a row says its
- * card's title alone, never the task's after it (INF-17677): these tasks are
+ * card's title alone, never the task's after it: these tasks are
  * named otherwise than their cards, and a row's words hold no task's name.
  */
 
@@ -35,7 +35,7 @@ const WAITING = [
 const ASIDE = ["Rename the settings rows?", "Drop the beta flag?"];
 /** What every seeded task's name starts with (tests/helpers/browserHomes/card-list-room.ts). */
 const TASK_WORDS = "Work behind";
-const FIRSTMATE = "Which project should the font fix land in";
+const GM = "Which project should the font fix land in";
 
 /**
  * A 14-inch laptop's window, short of the 864 px page that keeps the stage's
@@ -52,9 +52,9 @@ const asideLine = () =>
 const keyCells = () => [
   ...document.querySelectorAll<HTMLElement>("[data-card-list-resting] [data-list-row-key]"),
 ];
-const firstmateKey = () =>
+const gmKey = () =>
   document
-    .querySelector('[data-card-list-resting] [data-list-aside-row="room-firstmate"]')
+    .querySelector('[data-card-list-resting] [data-list-aside-row="room-gm"]')
     ?.querySelector<HTMLElement>("[data-list-row-key]");
 
 /** How far the list's surface reaches over the pager's lane under it, in px; 0 when it ends above it. */
@@ -69,13 +69,11 @@ function overPager(): number {
 const keyWidths = () => keyCells().map((cell) => Math.round(cell.getBoundingClientRect().width));
 
 test("the card list keeps within the stage's room and sizes its key column to the rows it draws", async () => {
-  const seeded = subscribed(
-    await seededHome({ waiting: WAITING, aside: ASIDE, firstmate: FIRSTMATE }),
-  );
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const seeded = subscribed(await seededHome({ waiting: WAITING, aside: ASIDE, gm: GM }));
+  const prefs = seeded["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const home = {
     ...seeded,
-    "inf:shell:preferences": {
+    "gm:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, cardView: "list" as const },
     },
@@ -103,22 +101,22 @@ test("the card list keeps within the stage's room and sizes its key column to th
   );
   await expect.poll(overPager).toBe(0);
 
-  // Section: the folded first mate card widens nothing: every drawn key cell
+  // Section: the folded GM card widens nothing: every drawn key cell
   // is as wide as the others.
   const folded = keyWidths();
   expect(new Set(folded).size, "every waiting row's key column is one width").toBe(1);
 
-  // Section: open, the fold still ends above the pager, the first mate row's
+  // Section: open, the fold still ends above the pager, the GM row's
   // key is whole, and every row, waiting or put aside, keeps one key column.
   await userEvent.click(asideLine() as HTMLButtonElement);
-  await expect.poll(() => firstmateKey()?.textContent).toMatch(/ · GM$/);
+  await expect.poll(() => gmKey()?.textContent).toMatch(/ · GM$/);
   const asideWords = [
     ...document.querySelectorAll<HTMLElement>("[data-card-list-resting] [data-list-aside-row]"),
   ].map((row) => row.textContent ?? "");
   for (const title of ASIDE)
     expect(asideWords.filter((words) => words.includes(title))).toHaveLength(1);
   expect(asideWords.filter((words) => words.includes(TASK_WORDS))).toEqual([]);
-  const key = firstmateKey();
+  const key = gmKey();
   if (!key) throw new Error("The open fold drew no GM row");
   expect(key.scrollWidth, "the GM row's key is drawn whole").toBeLessThanOrEqual(key.clientWidth);
   const open = keyWidths();
@@ -131,6 +129,6 @@ test("the card list keeps within the stage's room and sizes its key column to th
 
   // Section: folding it again gives the room back.
   await userEvent.click(asideLine() as HTMLButtonElement);
-  await expect.poll(firstmateKey).toBeUndefined();
+  await expect.poll(gmKey).toBeUndefined();
   expect(keyWidths()).toEqual(folded);
 });

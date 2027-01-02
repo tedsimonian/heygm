@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Live validation: what the host's validation record holds for this version of the change",
-  "description": "The host gives this data from its validation record when it draws the card or the pull request; a crewmate never gives it. On the card each row carries its kept evidence; in the pull request evidence is empty and approvals are never published.",
+  "description": "The host gives this data from its validation record when it draws the card or the pull request; a helper never gives it. On the card each row carries its kept evidence; in the pull request evidence is empty and approvals are never published.",
   "type": "object",
   "required": ["line", "label", "reason", "revision", "rows", "approvals"],
   "properties": {
@@ -70,7 +70,7 @@
       }
     },
     "approvals": {
-      "description": "The captain's validation approvals and how many runs each covered; on the card only.",
+      "description": "The person's validation approvals and how many runs each covered; on the card only.",
       "type": "array",
       "items": {
         "type": "object",

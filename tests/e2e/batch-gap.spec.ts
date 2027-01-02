@@ -14,13 +14,13 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * The captain's approved plan to run a batched project's batch check less
+ * The person's approved plan to run a batched project's batch check less
  * often, piece 1: "In Settings → Projects under Batched pull requests, for
  * any batched project, with “As soon as a change is approved” as
  * everyone's default", reached from the keyboard like every control.
  *
  * A project on GitHub with batched pull requests, served by a disposable
- * GitHub with the app's real sign-in. The captain opens its page by keys,
+ * GitHub with the app's real sign-in. The person opens its page by keys,
  * reaches When a batch starts with Tab right after Where changes go, picks
  * at most every 3 hours, then puts it back. The completion signal is the
  * saved project record (`batch_gap_minutes`). The line's rule itself is

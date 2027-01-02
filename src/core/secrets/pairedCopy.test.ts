@@ -92,7 +92,7 @@ async function setup() {
   };
 }
 
-// INF-7970 part 3: only the current key for the requesting pair releases the exact version once.
+// Only the current key for the requesting pair releases the exact version once.
 it("releases one copy and records the enrolled computer without exposing it to other pairs", async () => {
   const f = await setup();
   const challenge = await f.start();
@@ -152,7 +152,7 @@ it("withholds the value after expiry, replacement or removal of the signing devi
   expect(f.owner.history()).toEqual([]);
 });
 
-// INF-7970 requires a durable journal before the protected value crosses the connection.
+// An earlier task requires a durable journal before the protected value crosses the connection.
 it("withholds the value when the journal cannot be written", async () => {
   const f = await setup();
   const challenge = await f.start();

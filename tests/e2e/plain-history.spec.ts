@@ -13,7 +13,7 @@ import { expandDock, nowFrame, pressRow, recordFrame, recordTab } from "./rails"
 import { starterFor } from "./starters";
 import { pressKey } from "./windowKeys";
 
-/** Captain's W4 choice on INF-1484: plain history first, exact raw text one click deeper.
+/** Person's W4 choice on an earlier task: plain history first, exact raw text one click deeper.
  * Actual typed source owners create revised brief, resumed conversation and script choice.
  * Keyboard opens every raw disclosure; exact retained text is the completion signal.
  * The hermetic app has private data and no shared resources or external effects.
@@ -34,7 +34,7 @@ test("plain history and deeper exact sources", async ({}, testInfo) => {
     prompt: "Goal: The practice release passes.",
     shape: { kind: "implement" },
   });
-  tasks.updateFields(task.id, { goal: "The Mac and Linux checks pass." }, "captain");
+  tasks.updateFields(task.id, { goal: "The Mac and Linux checks pass." }, "person");
   tasks.turns.setSessionFile(task.id, "practice-resume", {
     file: "/work/practice.jsonl",
     computer: "Work computer",
@@ -49,16 +49,16 @@ test("plain history and deeper exact sources", async ({}, testInfo) => {
     tasks,
     cardStore,
     now,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
   });
-  const id = cards.emitCrewmateCard(
+  const id = cards.emitHelperCard(
     task.id,
     {
       id: "queue-mode",
@@ -70,7 +70,7 @@ test("plain history and deeper exact sources", async ({}, testInfo) => {
   );
   const card = cards.get(id);
   if (!card) throw new Error("The fixture's script card is missing");
-  cards.resolve(card, "script:flush", "flush", undefined, "crewmate", {
+  cards.resolve(card, "script:flush", "flush", undefined, "helper", {
     source: "frame",
     frameValue: '{"mode":"flush","checks":["Mac","Linux"]}',
   });

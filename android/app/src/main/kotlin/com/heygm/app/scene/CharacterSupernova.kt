@@ -19,15 +19,15 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * The supernova fidget of character/supernova.ts and crew/supernova.ts on the desktop: the first mate collapses, goes
+ * The supernova fidget of character/supernova.ts and studio/supernova.ts on the desktop: the GM collapses, goes
  * dark for a beat, bursts into a flash of straight rays, a shell of sparks and the broken pieces of its frame, and falls
- * back together, while the blast's front kicks each home crewmate out and lets it swing back to its seat. The blast has
+ * back together, while the blast's front kicks each home helper out and lets it swing back to its seat. The blast has
  * no outline, ring or filled edge anywhere. The settings, the schedule and every spark, ray, shard and flight come
  * generated from the desktop owner; the shapes are ported here.
  */
 object CharacterSupernova {
     class Data(json: JsonElement) {
-        val durationMs = json.d("durationMs"); val flash = json.d("flash"); val crewKickPx = json.d("crewKickPx")
+        val durationMs = json.d("durationMs"); val flash = json.d("flash"); val studioKickPx = json.d("studioKickPx")
         val reachPx = json.d("reachPx"); val streakMs = json.d("streakMs"); val kickMs = json.d("kickMs"); val releaseMs = json.d("releaseMs")
         val pulsar = json["pulsar"].bool!!
         val schedule = json["schedule"].doubleMap()
@@ -188,7 +188,7 @@ object CharacterSupernova {
         }
     }
 
-    /** One supernova on the crew's stage this frame, as the desktop's SupernovaFrame. */
+    /** One supernova on the studio's stage this frame, as the desktop's SupernovaFrame. */
     data class Frame(val et: Double, val t: Double, val release: Double, val coreR: Double, val heat: Double)
 
     fun frame(pose: CharacterPose, coreR: Double): Frame? {
@@ -196,7 +196,7 @@ object CharacterSupernova {
         return Frame(pose.progress, pose.milliseconds / 1000, 1.0, coreR, pose.heat)
     }
 
-    /** The crew's side (the desktop's CrewSupernova): a supernova cut short lets the crew go home over the release. */
+    /** The studio's side (the desktop's StudioSupernova): a supernova cut short lets the studio go home over the release. */
     class Ride {
         private var last: Frame? = null
         private var cutAt: Double? = null
@@ -217,19 +217,19 @@ object CharacterSupernova {
     private const val SWING_PEAK = 0.394
 
     /**
-     * How far the front's kick has a crewmate `d` desktop pixels from the center out: zero before the front reaches it
-     * and once its swing has settled, so every crewmate ends on its own seat.
+     * How far the front's kick has a helper `d` desktop pixels from the center out: zero before the front reaches it
+     * and once its swing has settled, so every helper ends on its own seat.
      */
     fun kick(d: Double, f: Frame): Double {
         val reach = data.reachPx
-        if (d >= reach || data.crewKickPx <= 0) return 0.0
+        if (d >= reach || data.studioKickPx <= 0) return 0.0
         val x = (f.et - frontAt(d / reach)) * data.durationMs / data.kickMs
         if (x <= 0 || x >= 2) return 0.0
-        return data.crewKickPx * sin(PI * x) * exp(-2.4 * x) / SWING_PEAK * (1 - 0.5 * d / reach) * f.release
+        return data.studioKickPx * sin(PI * x) * exp(-2.4 * x) / SWING_PEAK * (1 - 0.5 * d / reach) * f.release
     }
 
     /**
-     * Light and kick one home crewmate after the orbit placed it: the flash brightens it at once, and the passing front
+     * Light and kick one home helper after the orbit placed it: the flash brightens it at once, and the passing front
      * pushes it straight out from the center and lets it swing back. The desktop's pixels are drawn at `scale`.
      */
     fun kick(g: SceneGlyph, center: Pt, f: Frame, scale: Double) {
@@ -238,13 +238,13 @@ object CharacterSupernova {
         val push = kick(distance / scale, f)
         if (push != 0.0 && distance > 0) {
             g.point = Pt(g.point.x + dx / distance * push * scale, g.point.y + dy / distance * push * scale)
-            lit = max(lit, push / data.crewKickPx)
+            lit = max(lit, push / data.studioKickPx)
         }
         g.flash = max(g.flash, min(1.0, lit))
     }
 
     /**
-     * The blast, under every crewmate and the first mate: the flash's bloom, rays and spikes; the afterglow, a soft light
+     * The blast, under every helper and the GM: the flash's bloom, rays and spikes; the afterglow, a soft light
      * with no edge; the pulsar's beams; the frame's shards; and the shell of sparks, each streaking while it is fast and,
      * for the brightest, glinting once it slows. `scale` is the phone's share of the desktop's orbits.
      */

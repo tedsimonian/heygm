@@ -6,8 +6,8 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { RootKeys, sha256 } from "./custody";
 import { type JournalEntry, UseJournal } from "./journal";
 
-// Intent: INF-1105 - atomic durable pre-effect journaling and unknown-outcome
-// reconciliation; INF-1085's saved history choice: kept until the captain
+// Intent: Atomic durable pre-effect journaling and unknown-outcome
+// reconciliation; an earlier task's saved history choice: kept until the person
 // deletes it, with export and a clear storage-use display.
 async function keys() {
   const opened = await RootKeys.open(disposableCustody(), { initialize: true, hasRecords: false });
@@ -81,7 +81,7 @@ describe("use journal", () => {
     expect(again.history().map((item) => item.request)).toEqual(["genuine", "next"]);
   });
 
-  it("exports metadata, counts its storage, and deletes on the captain's word once no launch is unsettled", async () => {
+  it("exports metadata, counts its storage, and deletes on the person's word once no launch is unsettled", async () => {
     const dir = scratchDir("secrets-journal-");
     const journal = await UseJournal.open(dir, await keys(), () => 42);
     await journal.append(requested("deploy"));

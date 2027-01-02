@@ -13,7 +13,7 @@ import { heroShot, regionShot } from "./pictures";
 import { showCard, shownCard, shownEntry } from "./stack";
 
 /**
- * INF-3887's plan, approved by the captain: a card the window cannot mount
+ * A plan, approved by the person: a card the window cannot mount
  * whole still opens. A scripted body over the mount's size limit shows its
  * words, tables and still drawings under one line saying its drawings are
  * off, with nothing to retry; a scripted card whose title is longer than a
@@ -27,8 +27,8 @@ const LONG_TITLE =
 
 const card = (id: string, title: string, body: string): Card => ({
   id,
-  author: "firstmate",
-  meta: "firstmate",
+  author: "gm",
+  meta: "gm",
   priority: 30,
   title,
   body,

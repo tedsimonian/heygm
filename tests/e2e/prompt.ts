@@ -49,16 +49,16 @@ export async function pastePictures(
  */
 export async function dropFiles(page: Page, target: Locator, paths: string[]): Promise<void> {
   await page.evaluate(() => {
-    document.getElementById("__fm_files")?.remove();
+    document.getElementById("__gm_files")?.remove();
     const input = document.createElement("input");
     input.type = "file";
     input.multiple = true;
-    input.id = "__fm_files";
+    input.id = "__gm_files";
     document.body.append(input);
   });
-  await page.locator("#__fm_files").setInputFiles(paths);
+  await page.locator("#__gm_files").setInputFiles(paths);
   await target.evaluate((element) => {
-    const input = document.getElementById("__fm_files") as HTMLInputElement;
+    const input = document.getElementById("__gm_files") as HTMLInputElement;
     const transfer = new DataTransfer();
     for (const file of Array.from(input.files ?? [])) transfer.items.add(file);
     for (const type of ["dragenter", "dragover", "drop"]) {

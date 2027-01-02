@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-2553, the captain's direction B ("it is the only one with a single place to reason about rollback, conflicts and
+/// The person's direction B ("it is the only one with a single place to reason about rollback, conflicts and
 /// reconnects") with their answers: a closed card leaves at the tap; a refusal brings it back to its place; a lost
 /// result keeps the change shown until the next snapshot after reconnecting says otherwise; a sent message clears the
 /// box and shows as the last turn; and the task record is included.
@@ -105,7 +105,7 @@ struct PhoneIntentsTests {
         #expect(contradicted.map(\.kind) == [close] && ledger.isEmpty)
     }
 
-    /// INF-2584's review: a push the reconnect replays can predate the change, so only a snapshot after the welcome
+    /// A review: a push the reconnect replays can predate the change, so only a snapshot after the welcome
     /// (the session passes a replayed push as `Int.min`) takes a lost change back.
     @Test func aReplayedPushNeverTakesALostChangeBack() throws {
         var ledger = ledger([close])
@@ -132,44 +132,44 @@ struct PhoneIntentsTests {
 
     @Test func aReplyJoinsItsThreadMarkedSendingUntilTheThreadCarriesIt() {
         let words = "Keep the northern entrance clear."
-        let held = json(["cardId": "c-chart", "messages": [["who": "captain", "text": words, "at": 1_793_000_000_000]]])
-        let before = PhoneIntentLedger.captainMessages(held)
+        let held = json(["cardId": "c-chart", "messages": [["who": "person", "text": words, "at": 1_793_000_000_000]]])
+        let before = PhoneIntentLedger.personMessages(held)
         var ledger = ledger([.reply(card: "c-chart", text: words, before: before)])
         let shown = PhoneIntentFold.threads(["c-chart": held], ledger.intents)["c-chart"]!["messages"].list
         #expect(shown.count == 2 && shown.last?["sending"] == .bool(true) && shown.last?["text"].text == words)
         // The same words sent before are not this reply.
         #expect(ledger.saw(.thread(card: "c-chart", held), welcome: 1).isEmpty && !ledger.isEmpty)
-        let carried = json(["cardId": "c-chart", "messages": [["who": "captain", "text": words, "at": 1_793_000_000_000],
-                                                             ["who": "captain", "text": words, "at": 1_793_000_100_000]]])
+        let carried = json(["cardId": "c-chart", "messages": [["who": "person", "text": words, "at": 1_793_000_000_000],
+                                                             ["who": "person", "text": words, "at": 1_793_000_100_000]]])
         _ = ledger.saw(.thread(card: "c-chart", carried), welcome: 1)
         #expect(ledger.isEmpty)
     }
 
-    /// INF-2584's review: the home keeps a reply trimmed with a line for its picture, so a reply typed with a trailing
+    /// A review: the home keeps a reply trimmed with a line for its picture, so a reply typed with a trailing
     /// space and a photo settles on that message; a second reply sent before the first shows waits for its own.
     @Test func aReplySettlesOnTheMessageTheHomeWroteWhateverItsWords() {
         let empty = json(["cardId": "c-chart", "messages": []])
-        var ledger = ledger([.reply(card: "c-chart", text: "Keep it clear. ", before: PhoneIntentLedger.captainMessages(empty))])
+        var ledger = ledger([.reply(card: "c-chart", text: "Keep it clear. ", before: PhoneIntentLedger.personMessages(empty))])
         let shown = PhoneIntentFold.threads(["c-chart": empty], ledger.intents)["c-chart"]
-        ledger.add(.reply(card: "c-chart", text: "And the south one.", before: PhoneIntentLedger.captainMessages(shown)))
-        let first = json(["cardId": "c-chart", "messages": [["who": "captain", "text": "Keep it clear.\n[attached a photo]", "at": 1]]])
+        ledger.add(.reply(card: "c-chart", text: "And the south one.", before: PhoneIntentLedger.personMessages(shown)))
+        let first = json(["cardId": "c-chart", "messages": [["who": "person", "text": "Keep it clear.\n[attached a photo]", "at": 1]]])
         _ = ledger.saw(.thread(card: "c-chart", first), welcome: 1)
         #expect(ledger.intents.map(\.id) == [2], "The first reply settles; the second still shows, sending")
-        let both = json(["cardId": "c-chart", "messages": [["who": "captain", "text": "Keep it clear.\n[attached a photo]", "at": 1],
-                                                          ["who": "captain", "text": "And the south one.", "at": 2]]])
+        let both = json(["cardId": "c-chart", "messages": [["who": "person", "text": "Keep it clear.\n[attached a photo]", "at": 1],
+                                                          ["who": "person", "text": "And the south one.", "at": 2]]])
         _ = ledger.saw(.thread(card: "c-chart", both), welcome: 1)
         #expect(ledger.isEmpty)
     }
 
-    // INF-2584 review: a later reply counted the earlier one still sending, so it settles on its own message once
+    // An earlier task review: a later reply counted the earlier one still sending, so it settles on its own message once
     // the computer refuses the earlier one.
     @Test func aRefusedReplyNoLongerCountsBeforeTheNextOne() {
         let empty = json(["cardId": "c-chart", "messages": []])
         var ledger = ledger([.reply(card: "c-chart", text: "Keep it clear.", before: 0)])
         let shown = PhoneIntentFold.threads(["c-chart": empty], ledger.intents)["c-chart"]
-        ledger.add(.reply(card: "c-chart", text: "And the south one.", before: PhoneIntentLedger.captainMessages(shown)))
+        ledger.add(.reply(card: "c-chart", text: "And the south one.", before: PhoneIntentLedger.personMessages(shown)))
         ledger.drop(ledger.intents[0].id)
-        let second = json(["cardId": "c-chart", "messages": [["who": "captain", "text": "And the south one.", "at": 2]]])
+        let second = json(["cardId": "c-chart", "messages": [["who": "person", "text": "And the south one.", "at": 2]]])
         _ = ledger.saw(.thread(card: "c-chart", second), welcome: 1)
         #expect(ledger.isEmpty, "The second reply settles on the one message the computer holds")
     }
@@ -191,7 +191,7 @@ struct PhoneIntentsTests {
         #expect(ledger.isEmpty)
     }
 
-    /// INF-2584's review: the same words sent again are told apart from the turn already there, so the prediction
+    /// A review: the same words sent again are told apart from the turn already there, so the prediction
     /// stays until the home's turn for this message, and a lost one whose home never took it comes back.
     @Test func aRepeatedMessageWaitsForItsOwnTurn() throws {
         let earlier = try turn("Count the buoys", reply: "Forty-two.", previous: "Chart the entrance")
@@ -204,7 +204,7 @@ struct PhoneIntentsTests {
         #expect(lost.saw(.turn(earlier), welcome: 2).count == 1, "After reconnecting, an unchanged last turn takes it back")
     }
 
-    // INF-2584 review: a later message followed the earlier one still sending, so it follows the turn before that
+    // An earlier task review: a later message followed the earlier one still sending, so it follows the turn before that
     // once the earlier one is refused, or taken back after reconnecting.
     @Test func aMessageTakenBackHandsTheNextOneItsPlace() throws {
         let earlier = try turn("Count the buoys", reply: "Forty-two.")
@@ -225,7 +225,7 @@ struct PhoneIntentsTests {
 
     private func task(status: String, activity: String?, moves: [String: Bool]? = nil, phase: String? = nil) throws -> PhoneTask {
         var row: [String: Any] = [
-            "id": "t-buoys", "key": "INF-13", "projectId": "proj-harbour", "parentId": NSNull(), "kind": "work",
+            "id": "t-buoys", "key": "HGM-13", "projectId": "proj-harbour", "parentId": NSNull(), "kind": "work",
             "title": "Count the buoys", "status": status, "createdAt": 1_793_000_000_000, "startPolicy": "when-ready",
             "blockedBy": [], "waitingCardId": NSNull(),
         ]
@@ -253,17 +253,17 @@ struct PhoneIntentsTests {
         #expect(ledger.isEmpty)
     }
 
-    /// INF-2935: the host leaves a task's start wait out while a start stands, so the record says Starting with no wait
+    /// The host leaves a task's start wait out while a start stands, so the record says Starting with no wait
     /// line under it; the phone's own Start draws the same.
     @Test func aStartLeavesTheWaitLineOutAsTheHostDoes() throws {
         let row: [String: Any] = [
-            "id": "t-buoys", "key": "INF-13", "projectId": "proj-harbour", "parentId": NSNull(), "kind": "work",
+            "id": "t-buoys", "key": "HGM-13", "projectId": "proj-harbour", "parentId": NSNull(), "kind": "work",
             "title": "Count the buoys", "status": "open", "createdAt": 1_793_000_000_000, "startPolicy": "when-ready",
             "blockedBy": [], "waitingCardId": NSNull(), "moves": ["start-task": ["ok": true]],
-            "queueWait": ["line": "Waiting for a free crewmate", "since": 1_793_000_060_000],
+            "queueWait": ["line": "Waiting for a free helper", "since": 1_793_000_060_000],
         ]
         let queued = try JSONDecoder().decode(PhoneTask.self, from: JSONSerialization.data(withJSONObject: row))
-        #expect(queued.queueWait?.line == "Waiting for a free crewmate")
+        #expect(queued.queueWait?.line == "Waiting for a free helper")
         let shown = PhoneIntentFold.task(queued, ledger([.start(task: "t-buoys", move: "start-task")]).intents)
         #expect(shown.startAttempt?.phase == "preparing" && shown.queueWait == nil)
         #expect(PhoneRecord.status(shown, now: 1_793_000_120_000).reason == "")
@@ -284,28 +284,28 @@ struct PhoneIntentsTests {
         #expect(ledger.isEmpty)
     }
 
-    private func crew(_ sent: [String]) throws -> PhoneCrew {
-        let lines = sent.enumerated().map { ["id": "line-\($0.offset)", "kind": "sent", "from": "captain", "text": $0.element] }
+    private func studio(_ sent: [String]) throws -> PhoneStudio {
+        let lines = sent.enumerated().map { ["id": "line-\($0.offset)", "kind": "sent", "from": "person", "text": $0.element] }
         let json: [String: Any] = ["taskId": "t-buoys", "earlier": 0, "lines": [["id": "brief", "kind": "brief", "text": "Count the buoys."]] + lines]
-        return try JSONDecoder().decode(PhoneCrew.self, from: JSONSerialization.data(withJSONObject: json))
+        return try JSONDecoder().decode(PhoneStudio.self, from: JSONSerialization.data(withJSONObject: json))
     }
 
     @Test func aSteerShowsAsSentUntilTheTranscriptCarriesIt() throws {
         let words = "Count the ones by the breakwater first."
-        let held = try crew([words])
-        var ledger = ledger([.steer(task: "t-buoys", text: words, before: PhoneIntentLedger.captainSteers(held))])
-        let shown = PhoneIntentFold.crew(held, ledger.intents)
+        let held = try studio([words])
+        var ledger = ledger([.steer(task: "t-buoys", text: words, before: PhoneIntentLedger.personSteers(held))])
+        let shown = PhoneIntentFold.studio(held, ledger.intents)
         #expect(shown.lines.count == 3 && shown.lines.last?.sending == true && shown.lines.last?.words == words)
-        #expect(ledger.saw(.crew(held), welcome: 1).isEmpty && !ledger.isEmpty)
-        _ = ledger.saw(.crew(try crew([words, words])), welcome: 1)
+        #expect(ledger.saw(.studio(held), welcome: 1).isEmpty && !ledger.isEmpty)
+        _ = ledger.saw(.studio(try studio([words, words])), welcome: 1)
         #expect(ledger.isEmpty)
     }
 
-    /// INF-2584's review: the home keeps a steer trimmed, so one typed with a trailing space settles on it.
+    /// A review: the home keeps a steer trimmed, so one typed with a trailing space settles on it.
     @Test func aSteerSettlesOnTheLineTheHomeWroteWhateverItsWords() throws {
-        let held = try crew([])
-        var ledger = ledger([.steer(task: "t-buoys", text: "Count the hatch too ", before: PhoneIntentLedger.captainSteers(held))])
-        _ = ledger.saw(.crew(try crew(["Count the hatch too"])), welcome: 1)
+        let held = try studio([])
+        var ledger = ledger([.steer(task: "t-buoys", text: "Count the hatch too ", before: PhoneIntentLedger.personSteers(held))])
+        _ = ledger.saw(.studio(try studio(["Count the hatch too"])), welcome: 1)
         #expect(ledger.isEmpty)
     }
 }

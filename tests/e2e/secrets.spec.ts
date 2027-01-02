@@ -51,12 +51,12 @@ import { settingsSection } from "./settings";
 import { cardMeta, shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
-// Intent: INF-1109's Settings secure entry and trusted exact-use approval, and
-// the captain's keyboard ruling. Real renderer, IPC, AXI, sealed files and
+// Intent: An earlier task's Settings secure entry and trusted exact-use approval, and
+// the person's keyboard ruling. Real renderer, IPC, AXI, sealed files and
 // recipient process; only platform custody and human confirmation stand in.
 // Completion: the recipient runs once, its output never reaches AXI, and the
 // saved card contains metadata rather than the value, and the secret's row names
-// the task that used it (INF-1690 piece 1). The crew's check names a failed
+// the task that used it. The studio's check names a failed
 // check before any card, and the card lists what was checked (piece 3).
 // Prerequisites: Electron,
 // the built renderer and /bin/sh. No shared account, native store or network.
@@ -84,7 +84,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
     await expect(value).toBeFocused();
     await expect(value).toHaveAttribute("type", "password");
     await value.fill(TOKEN);
-    // The captain's simpler entry flow: name then value; saving makes the reference.
+    // The person's simpler entry flow: name then value; saving makes the reference.
     const save = section.getByRole("button", { name: SECRETS_WORDS.save, exact: true });
     await pressKey(save, "Enter");
     await expect(section.getByRole("status")).toHaveText(SECRETS_WORDS.saved);
@@ -114,7 +114,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
       return decode(result.stdout) as { receipt: UseReceipt; check: UseCheck; help?: string };
     };
     const run = async (args: string[]) => (await axi(args)).receipt;
-    // INF-1690's plan, piece 3: the crew checks the exact run before asking.
+    // A plan, piece 3: the studio checks the exact run before asking.
     // A run that fails a check is named, and asking for it raises no card.
     const mapping = JSON.stringify({ SERVICE_TOKEN: ENTERED });
     expect(await axi(["check", "--env", mapping, "--", "./missing.sh"])).toEqual({
@@ -149,7 +149,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
         copies: ["files"],
         firstInPlace: true,
       },
-      // INF-7917's plan, part 1: the check says what the copy and the short environment leave out.
+      // A plan, part 1: the check says what the copy and the short environment leave out.
       help: [
         SECRETS_CHECK_WORDS.decision.ask,
         SECRETS_COPY_WORDS.slot.files,
@@ -179,7 +179,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
     const title = programTitle([{ ref: ENTERED, label: LABEL }], SH);
     const card = shownCard(page, title);
     await expect(card).toBeVisible();
-    // Since INF-7339's plan, piece 4, the task that asked sits in the line above the title.
+    // Since a plan, piece 4, the task that asked sits in the line above the title.
     await expect(cardMeta(page, title)).toContainText(USING_TASK.title);
     const body = cardBody(page, title);
     await expect(body.locator("body")).toContainText(REASON);
@@ -201,9 +201,9 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
       `SERVICE_TOKEN ${SECRET_CHECKED_WORDS.gets} ${LABEL}`,
     );
     await expect(body.locator("input, textarea, select")).toHaveCount(0);
-    // INF-4087's rows: one labelled row per fact in the open, the secret with the
+    // An earlier task's rows: one labelled row per fact in the open, the secret with the
     // variable it goes in as, and the command as a shell reads it.
-    // e2e-typed-words: the open rows' region is named for the request the captain reads.
+    // e2e-typed-words: the open rows' region is named for the request the person reads.
     const open = (name: string) =>
       body
         .locator('dl[aria-label="The request"] > div')
@@ -213,7 +213,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
       `${LABEL} ${SECRET_APPROVAL_CARD_WORDS.goesIn} SERVICE_TOKEN`,
     );
     await expect(open(SECRET_APPROVAL_CARD_WORDS.runs)).toHaveText(`${shPath} check.sh`);
-    // INF-7339's plan, piece 4: the folder left the open rows, and the reason is the crewmate's.
+    // A plan, piece 4: the folder left the open rows, and the reason is the helper's.
     await expect(body.locator('dl[aria-label="The request"] > div > dt')).toHaveText([
       SECRET_APPROVAL_CARD_WORDS.secret,
       SECRET_APPROVAL_CARD_WORDS.runs,
@@ -250,7 +250,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
     expect(
       await app.evaluate(() => (globalThis as SecretsJourneyGlobal).secretsJourney.confirmations),
     ).toBe(2);
-    // INF-3042: the boundary is every saved file, not only the sealed values folder.
+    // The boundary is every saved file, not only the sealed values folder.
     const saved = savedText(userDataDir);
     expect(
       saved.filter(({ file }) => file.startsWith(join(userDataDir, "secrets", "values"))),
@@ -272,7 +272,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
   }
 });
 
-// INF-1109's bounded reads and End access, through the real Settings controls.
+// An earlier task's bounded reads and End access, through the real Settings controls.
 // Fixture: an invented calendar credential and a broker whose transport records
 // delivery instead of reaching Google. Native custody and confirmation stand in.
 // Completion: the keyboard-approved permission serves the next exact read, then
@@ -391,13 +391,13 @@ test("ending bounded access makes the next exact read ask again", async () => {
   }
 });
 
-// Intent: INF-15946's plan, part 1, from the captain's ask for "a setting that
+// Intent: A plan, part 1, from the person's ask for "a setting that
 // makes a secret never ask the user for approval (always allow for any usage
 // from within heygm)": Always allow on the approval card runs the shown
 // use and sets the key to Always allowed, so any later run of it needs no card;
 // decisions saved earlier keep matching, stay listed and stay removable.
-// Kept from INF-1690's accepted plan: "The page lists saved decisions with
-// Remove and has no editor."; and INF-4088's, where the captain found the Stop
+// Kept from an accepted plan: "The page lists saved decisions with
+// Remove and has no editor."; and an earlier task's, where the person found the Stop
 // asking card after Don't allow "totally unnecessary".
 // Data: disposable credentials and a real shell recipient in a scratch folder.
 // Completion: Always allow sets the key and other arguments then need no card;
@@ -405,7 +405,7 @@ test("ending bounded access makes the next exact read ask again", async () => {
 // raises no other card and saves nothing, so the next run asks again; the
 // window cannot add a decision; a decision an earlier build saved matches its
 // run, Keep it leaves it and Remove makes the run ask again, both asked on the
-// decision's own row in Settings (INF-4090); Always allow on a run that holds
+// decision's own row in Settings; Always allow on a run that holds
 // sets the key while it runs.
 // Every card and question is answered by keys. Native custody and confirmation stand in; no
 // account, native store or network.
@@ -648,7 +648,7 @@ test("Always allow on the approval card sets the key, and decisions saved earlie
     // The confirmation comes before the save, so wait for the decision itself to go.
     await expect.poll(async () => (await kept()).rules).toBe(0);
     await expect(section).toContainText(SAVED_DECISION_WORDS.saved);
-    // A request's card shows beside the first mate, not over Settings, so go back.
+    // A request's card shows beside the GM, not over Settings, so go back.
     const leave = page.getByRole("button", { name: "Back", exact: true });
     await focusOn(leave);
     await pressKey(leave, "Enter");
@@ -710,11 +710,11 @@ test("Always allow on the approval card sets the key, and decisions saved earlie
   }
 });
 
-// INF-1109 recovery and the keyboard ruling: one disposable saved entry and a
+// An earlier task recovery and the keyboard ruling: one disposable saved entry and a
 // pending real command become a private backup, then a new protected home.
 // Completion: keys activate both controls, refused confirmation keeps the home,
 // accepted restore changes it, and imported history is labeled, never replayed.
-// INF-14407: a restore on this computer lists the backup's use once, as this
+// A restore on this computer lists the backup's use once, as this
 // home's own; once Delete history removes it, a restore imports it, labeled.
 // Prerequisites: built Electron renderer and /bin/sh. Native custody, file choices
 // and confirmation stand in; no personal files, accounts, native store or network.
@@ -816,7 +816,7 @@ test("recovery controls keep files private and restore without replaying history
   }
 });
 
-// Intent: INF-3865, filed from INF-1659's live Linux check. A data folder
+// Intent: Filed from an earlier task's live Linux check. A data folder
 // removed while the computer's Keychain or Secret Service still held that
 // flavor's items opened Secrets as needing recovery, offering only a restore
 // from recovery files. Promised result: the notice offers Recovery options and
@@ -866,7 +866,7 @@ test("items a removed data folder left in custody start Secrets over by keys aft
     await expect(options).toBeFocused();
     await pressKey(options, "Tab");
     await expect(startOver).toBeFocused();
-    // The captain's answer on the review: one sentence beside Start over says
+    // The person's answer on the review: one sentence beside Start over says
     // what it clears and that it cannot be undone.
     await expect(startOver).toHaveAccessibleDescription(SECRETS_RECOVERY_WORDS.startOverNote);
 

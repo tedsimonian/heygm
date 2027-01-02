@@ -17,7 +17,7 @@ import { shownCard } from "./stack";
 import { pressKey, untilFocused } from "./windowKeys";
 
 /**
- * A step only the captain can do that runs in their own terminal (the #399
+ * A step only the person can do that runs in their own terminal (the #399
  * plan; docs/required-actions.md, "A step that runs in your terminal"). The
  * card shows the command whole with Copy, Run in Terminal opens it through
  * the system's opener - here a stand-in that plays the person's terminal,
@@ -25,7 +25,7 @@ import { pressKey, untilFocused } from "./windowKeys";
  * ended comes back to the step's thread. Exit 0 completes the step; exit 3
  * offers it again. A window in front of none of its computers gets no button,
  * and the card names where to press it. Every window offers I ran it myself,
- * which finishes the step on the captain's word (INF-14990).
+ * which finishes the step on the person's word.
  */
 
 const TITLE = "Rebuild this Mac's system";
@@ -68,10 +68,10 @@ function seed(userDataDir: string, command: string, on: string[]): { key: string
       { cardId: "card-nix-1", offerId: "offer-1", actions: [action] },
       true,
     );
-    const row = tasks.listOpen().find((record) => record.delivery?.captainAction);
+    const row = tasks.listOpen().find((record) => record.delivery?.personAction);
     if (!row) throw new Error("The step filed no row");
-    tasks.delivery.presentCaptainAction(row.id);
-    tasks.delivery.deferCaptainAction(row.id);
+    tasks.delivery.presentPersonAction(row.id);
+    tasks.delivery.deferPersonAction(row.id);
     return { key: row.key, id: row.id };
   } finally {
     db.close();
@@ -104,7 +104,7 @@ async function open(command: string, on: string[]) {
 }
 
 /** The step's own card, which the host draws for the task the step filed. */
-const stepCard = (taskId: string) => `card-fm-required-action-${taskId}`;
+const stepCard = (taskId: string) => `card-gm-required-action-${taskId}`;
 
 const thread = (page: import("@playwright/test").Page, taskId: string) =>
   page.evaluate(
@@ -215,7 +215,7 @@ test("I ran it myself finishes the step from a window in front of none of its co
   try {
     await expect(card.getByRole("button", { name: /^Run in Terminal/ })).toHaveCount(0);
     await card.getByRole("button", { name: /^I ran it myself/ }).click();
-    // Finished on the captain's word, which the step's record says, not on a run.
+    // Finished on the person's word, which the step's record says, not on a run.
     await expect
       .poll(async () => {
         const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(

@@ -7,7 +7,7 @@ import { CustomApiForm } from "../../src/renderer/src/accounts/CustomApiForm";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, shown } from "./devicesTab";
 
-// INF-6937, from merge batch #112's failed journey (custom-api.spec.ts, a
+// From merge batch #112's failed journey (custom-api.spec.ts, a
 // connection file's approval): a press on the HTTP approval was lost. The
 // line under the address, saying where Save sends, is answered by the app a
 // moment after the address is there; drawn only then, it pushed the
@@ -43,8 +43,8 @@ async function approvalTop(within: Element): Promise<number> {
 test("the HTTP approval stays where it is when the line saying where Save sends arrives", async () => {
   const answers: ((answer: CustomApiAddress) => void)[] = [];
   const bridge = fakeBridge({
-    "inf:accounts:custom:profiles": [],
-    "inf:accounts:custom:address": () =>
+    "gm:accounts:custom:profiles": [],
+    "gm:accounts:custom:address": () =>
       new Promise<CustomApiAddress>((resolve) => {
         answers.push(resolve);
       }),
@@ -62,9 +62,9 @@ test("the HTTP approval stays where it is when the line saying where Save sends 
         onClose={() => root.render(null)}
       />,
     );
-    await shown(".fm-custom-body");
+    await shown(".gm-custom-body");
     await expect
-      .poll(() => bridge.requests("inf:accounts:custom:address"))
+      .poll(() => bridge.requests("gm:accounts:custom:address"))
       .toEqual([[DEFINITION.baseUrl]]);
     const asked = await approvalTop(mount);
     // While the answer is on its way the line says nothing yet.
@@ -79,7 +79,7 @@ test("the HTTP approval stays where it is when the line saying where Save sends 
     root.render(<CustomApiForm key="add" onClose={() => root.render(null)} />);
     const address = await shown("[data-custom-api-form] input[id$='-address']");
     await userEvent.fill(address, TYPED);
-    await expect.poll(() => bridge.requests("inf:accounts:custom:address").at(-1)).toEqual([TYPED]);
+    await expect.poll(() => bridge.requests("gm:accounts:custom:address").at(-1)).toEqual([TYPED]);
     const typed = await approvalTop(mount);
     expect(mount.querySelector("[data-custom-sends-to]")).toBeNull();
     answers.at(-1)?.({ destination: TYPED, network: "local" });

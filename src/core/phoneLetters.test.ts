@@ -15,8 +15,8 @@ import {
 } from "./phoneLetters";
 
 /**
- * Letters on the computer (docs/phone-push.md, "Letters"; INF-5275's plan,
- * piece 2, the captain's Approve and build): each phone's box is read once a
+ * Letters on the computer (docs/phone-push.md, "Letters"; a plan,
+ * piece 2, the person's Approve and build): each phone's box is read once a
  * day and right after the relay refuses its grant, and only a newer letter
  * changes where its cards go. The records are the real `PairingPushRecords`
  * over a scratch folder; the relay is a stand-in that keeps letters by box,

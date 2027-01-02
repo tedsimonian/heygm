@@ -26,7 +26,7 @@ const REFUSAL_TITLE = "Review the next choice";
 const ANSWER_TITLE = "The setting is available";
 /** The task whose working copy holds edits that were never merged. */
 const UNLANDED_TASK_TITLE = "Keep the unlanded work";
-/** A decision, which holds no crew work for a discard to drop. */
+/** A decision, which holds no studio work for a discard to drop. */
 const DECISION_TASK_TITLE = "Pick the harbour";
 
 type HeldRequest = {
@@ -76,7 +76,7 @@ async function reply(app: ElectronApplication, fail = false) {
   }, fail);
 }
 
-/** A Discard settle card on a task, as the first mate declares it. */
+/** A Discard settle card on a task, as the GM declares it. */
 function discardCard(
   db: ReturnType<typeof openDatabase>,
   id: string,
@@ -87,9 +87,9 @@ function discardCard(
     id,
     taskId,
     title,
-    author: "firstmate",
+    author: "gm",
     priority: 50,
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>The work is ready for your decision.</p>",
     status: "ready",
     createdAt: Date.now(),
@@ -131,13 +131,13 @@ async function clickDiscard(page: Page) {
 }
 
 /**
- * The captain's Discard is the one drop (INF-3169's piece 4, the captain's
+ * The person's Discard is the one drop (the person's
  * "Also fold the three into one drop"): it passes the unmerged-work hold the
- * first mate meets, drops the task, and saves the edits it never merged on
+ * GM meets, drops the task, and saves the edits it never merged on
  * the task's kept ref before the working copy goes. Real restored card, real
  * dirty git worktree, real IPC, and the persisted record.
  */
-test("the captain's Discard drops unmerged work and keeps its edits saved", async () => {
+test("the person's Discard drops unmerged work and keeps its edits saved", async () => {
   const userDataDir = scratchDir("heygm-action-");
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
@@ -146,7 +146,7 @@ test("the captain's Discard drops unmerged work and keeps its edits saved", asyn
   git("-C", repoDir, "config", "user.name", "Test");
   git("-C", repoDir, "config", "user.email", "test@localhost");
   git("-C", repoDir, "commit", "--allow-empty", "-m", "init");
-  git("-C", repoDir, "worktree", "add", "-b", "fm/task-feedback", worktreeDir);
+  git("-C", repoDir, "worktree", "add", "-b", "heygm/task-feedback", worktreeDir);
   const work = "Keep this work.\n";
   // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
   writeFileSync(join(worktreeDir, "unlanded.txt"), work);
@@ -158,7 +158,7 @@ test("the captain's Discard drops unmerged work and keeps its edits saved", asyn
     status: "idle",
     repoDir,
     worktreeDir,
-    branch: "fm/task-feedback",
+    branch: "heygm/task-feedback",
   });
   discardCard(db, "card-feedback", "feedback", SETTLE_TITLE);
   db.close();
@@ -192,8 +192,8 @@ test("the captain's Discard drops unmerged work and keeps its edits saved", asyn
 });
 
 /**
- * A drop the one drop still refuses: a decision holds no crew work, so the
- * captain's Discard on its card is refused, and the refusal is said on the
+ * A drop the one drop still refuses: a decision holds no studio work, so the
+ * person's Discard on its card is refused, and the refusal is said on the
  * feed after the card is gone. Real restored card, real IPC, and the
  * persisted feed.
  */
@@ -212,7 +212,7 @@ test("a refused discard acknowledges the click and explains why after the card i
     await clickDiscard(page);
     await expectNoCard(page, SETTLE_TITLE);
     const refusal = {
-      type: "firstmate_note",
+      type: "gm_note",
       text: decisionDropRefusal(await taskKey(page, DECISION_TASK_TITLE)),
     } as const;
     await expect(feedLineOf(page, refusal)).toBeVisible();
@@ -239,7 +239,7 @@ test("a refused choice on a closed task leaves its open card on screen and runs 
   new CardStore(db).upsert({
     id: "closed-choice",
     taskId: "closed",
-    author: "firstmate",
+    author: "gm",
     priority: 30,
     title: CLOSED_CHOICE_TITLE,
     meta: "closed work",
@@ -282,13 +282,13 @@ test("transported reply and embedded-action refusals keep readable reasons and u
   new CardStore(db).upsert({
     id: "readable-refusal",
     title: REFUSAL_TITLE,
-    author: "firstmate",
+    author: "gm",
     priority: 50,
-    meta: "firstmate",
+    meta: "gm",
     body: `<p>Your choice stays here if it cannot be sent.</p>
       <button id="choose">Choose in the card</button><p data-frame-refusal></p>
       <script>document.getElementById('choose').onclick = function () {
-        fm.action('choose').catch(function (error) {
+        gm.action('choose').catch(function (error) {
           document.querySelector('[data-frame-refusal]').textContent = error.message;
         });
       };</script>`,
@@ -321,7 +321,7 @@ test("transported reply and embedded-action refusals keep readable reasons and u
       expect(reasons).toHaveLength(2);
       expect(reasons[0]).toMatch(/answers.*could not be read/);
       expect(reasons[1]).toMatch(/Unknown card/);
-      for (const reason of reasons) expect(reason).not.toMatch(/inf:cards:|remote method|^Error:/);
+      for (const reason of reasons) expect(reason).not.toMatch(/gm:cards:|remote method|^Error:/);
       expect(
         (await page.evaluate(() => window.heygm.cards.thread("readable-refusal"))).messages,
       ).toEqual([]);
@@ -333,7 +333,7 @@ test("transported reply and embedded-action refusals keep readable reasons and u
     });
 
     await test.step("a rejected embedded choice gets the same clean transport reason", async () => {
-      await holdRequest(app, "inf:cards:act", {});
+      await holdRequest(app, "gm:cards:act", {});
       const frame = cardBody(page, REFUSAL_TITLE);
       await frame
         .getByRole("button", { name: "Choose in the card", exact: true })
@@ -347,7 +347,7 @@ test("transported reply and embedded-action refusals keep readable reasons and u
     });
 
     await test.step("a rejected reply keeps its lone card with words and pictures intact", async () => {
-      await holdRequest(app, "inf:cards:reply", { cardId: "readable-refusal", messages: [] });
+      await holdRequest(app, "gm:cards:reply", { cardId: "readable-refusal", messages: [] });
       const draft = "Can you explain the other choice?";
       const composer = cardReply(page);
       await composer.field.fill(draft);
@@ -387,7 +387,7 @@ test("an undeclared choice leaves its card and answer task open, then a declared
   const userDataDir = scratchDir("heygm-undeclared-choice-");
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = "fm/task-undeclared-answer";
+  const branch = "heygm/task-undeclared-answer";
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" });
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
@@ -402,14 +402,14 @@ test("an undeclared choice leaves its card and answer task open, then a declared
     repoDir,
     worktreeDir,
     branch,
-    gate: { kind: "captain", ref: "card-undeclared-answer-setting" },
+    gate: { kind: "person", ref: "card-undeclared-answer-setting" },
     outcome: "The answer is ready for your choice.",
     shape: { kind: "research", kind_source: "classifier:test", deliverable: "answer" },
   });
   new CardStore(db).upsert({
     id: "card-undeclared-answer-setting",
     taskId: "undeclared-answer",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: ANSWER_TITLE,
     meta: "helper 1",
@@ -447,7 +447,7 @@ test("an undeclared choice leaves its card and answer task open, then a declared
     // Corrupt this one request, not the host response: the real action
     // interface receives a choice the shown card did not declare.
     await app.evaluate(({ ipcMain }) => {
-      const channel = "inf:cards:act";
+      const channel = "gm:cards:act";
       const handlers = (
         ipcMain as typeof ipcMain & {
           _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;

@@ -5,7 +5,7 @@ import { HOME_FOLLOWERS_MAX, type HomeFollower } from "./homeUpdate";
 
 /**
  * Every computer that follows the home's version, as its update status names
- * them for a view (docs/view.md, "Updating the first mate's computer";
+ * them for a view (docs/view.md, "Updating the GM's computer";
  * `home-update-check.md`), read from the same Devices list Settings → Devices
  * draws: the app open on a computer that controls it, by what that app said
  * of catching up, and a computer that runs work, by the version it runs and

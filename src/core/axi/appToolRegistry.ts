@@ -1,8 +1,8 @@
 import { ownTaskCommand } from "./names.ts";
 
 /**
- * The task commands that carry the crew's app tools: six bridge 22 crewmate
- * app tools onto the task channel (INF-9584 part 1, `command-bridge`), and
+ * The task commands that carry the studio's app tools: six bridge 22 helper
+ * app tools onto the task channel (`command-bridge`), and
  * `heygm-app-axi` holds an unsafe data reader's own three (`integrations`,
  * `use_integration`, `web_read`), which only its command tool runs, in the
  * app's own process: a reader has no shell and no channel grant
@@ -19,7 +19,7 @@ export const CHANGE_AXI_COMMAND = "heygm-change-axi";
 export const FORGE_AXI_COMMAND = "heygm-forge-axi";
 export const KNOWLEDGE_AXI_COMMAND = "heygm-knowledge-axi";
 export const PANEL_AXI_COMMAND = "heygm-panel-axi";
-/** The first mate's command for the same tools under the same names (`seatRegistry.ts`). */
+/** The GM's command for the same tools under the same names (`seatRegistry.ts`). */
 export const APP_AXI_COMMAND = "heygm-app-axi";
 
 export type AppToolVerbDef = {
@@ -60,17 +60,17 @@ export type AppToolCommandDef = {
 export const APP_TOOL_COMMANDS = [
   {
     command: TASK_AXI_COMMAND,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     description:
       "Report finished work, note timeline progress, file follow-ups, start programs, and query the task record.",
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     verbs: [
       {
         verb: "report",
         tool: "report",
         does: "report finished work",
         shows: ["summary"],
-        showsWhenNeeded: ["needs_firstmate", "check_back"],
+        showsWhenNeeded: ["needs_gm", "check_back"],
       },
       {
         verb: "progress",
@@ -103,10 +103,10 @@ export const APP_TOOL_COMMANDS = [
   },
   {
     command: CARD_AXI_COMMAND,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     description:
       "Show cards to the user, close your own cards, reply in card threads, and revise required actions.",
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     verbs: [
       {
         verb: "emit",
@@ -126,10 +126,10 @@ export const APP_TOOL_COMMANDS = [
   },
   {
     command: CHANGE_AXI_COMMAND,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     description:
       "Prepare change stories, open pull or merge requests, check CI status, and show merge cards.",
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     verbs: [
       { verb: "prepare", tool: "prepare_change", does: "prepare change stories" },
       {
@@ -153,10 +153,10 @@ export const APP_TOOL_COMMANDS = [
   },
   {
     command: FORGE_AXI_COMMAND,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     description:
       "Read and write where your project lives, inspect CI workflow runs and logs, and download CI artifacts.",
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     verbs: [
       {
         verb: "read",
@@ -186,9 +186,9 @@ export const APP_TOOL_COMMANDS = [
   },
   {
     command: KNOWLEDGE_AXI_COMMAND,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     description: "Search and record user-owned knowledge concepts, findings, and saved sources.",
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     verbs: [
       {
         verb: "search",
@@ -204,9 +204,9 @@ export const APP_TOOL_COMMANDS = [
   },
   {
     command: PANEL_AXI_COMMAND,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     description: "Lint, place, and capture live side panels in the personal workspace (home only).",
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     verbs: [
       {
         verb: "lint",
@@ -227,11 +227,11 @@ export const APP_TOOL_COMMANDS = [
   },
   {
     command: APP_AXI_COMMAND,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     description:
       "List the user's integrations and run their actions, and read public web pages (an unsafe data reader's own).",
     // Each tool's description sits whole: it says when to call and what not to do after.
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     verbs: [
       {
         verb: "integrations",
@@ -253,8 +253,8 @@ export const APP_TOOL_COMMANDS = [
 export type BridgedAppToolName = (typeof APP_TOOL_COMMANDS)[number]["verbs"][number]["tool"];
 
 /**
- * One kind of seat's commands, read both ways. The bridge takes the crew's
- * unless it is given the first mate's (`SEAT_COMMAND_TABLE`, seatRegistry.ts).
+ * One kind of seat's commands, read both ways. The bridge takes the studio's
+ * unless it is given the GM's (`SEAT_COMMAND_TABLE`, seatRegistry.ts).
  */
 export type AppToolTable = {
   readonly commands: readonly AppToolCommandDef[];
@@ -277,9 +277,9 @@ export function appToolTable(commands: readonly AppToolCommandDef[], files: bool
   };
 }
 
-export const CREW_COMMAND_TABLE: AppToolTable = appToolTable(APP_TOOL_COMMANDS, true);
+export const STUDIO_COMMAND_TABLE: AppToolTable = appToolTable(APP_TOOL_COMMANDS, true);
 
-const { byCommand: BY_COMMAND, byTool: BY_TOOL } = CREW_COMMAND_TABLE;
+const { byCommand: BY_COMMAND, byTool: BY_TOOL } = STUDIO_COMMAND_TABLE;
 const BY_COMMAND_VERB = new Map<string, string>(
   [...BY_TOOL].map(([tool, { command, verb }]) => [`${command}:${verb}`, tool]),
 );
@@ -293,7 +293,7 @@ export function appCommandDescription(def: AppToolCommandDef, verbs: readonly st
   const held = def.verbs.filter((entry) => verbs.includes(entry.verb));
   if (held.length === def.verbs.length) return def.description;
   const clauses = held.map((entry) => entry.does);
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   const list =
     clauses.length <= 2
       ? clauses.join(" and ")
@@ -307,14 +307,14 @@ export function isAppToolCommand(name: string): boolean {
 
 export function appToolCommandSpec(
   command: string,
-  table: AppToolTable = CREW_COMMAND_TABLE,
+  table: AppToolTable = STUDIO_COMMAND_TABLE,
 ): AppToolCommandDef | undefined {
   return table.byCommand.get(ownTaskCommand(command));
 }
 
 export function appCommandForTool(
   toolName: string,
-  table: AppToolTable = CREW_COMMAND_TABLE,
+  table: AppToolTable = STUDIO_COMMAND_TABLE,
 ): { command: string; verb: string } | undefined {
   return table.byTool.get(toolName);
 }

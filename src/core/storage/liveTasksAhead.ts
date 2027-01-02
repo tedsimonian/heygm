@@ -23,7 +23,7 @@ export const RECORDS_AHEAD = [
  * start's first lists of them, so those lists find the pages in the system's
  * file cache. On a record of 1,600 live tasks whose pages were in no cache,
  * as after the computer restarts, the lists held the main thread for 0.4 to
- * 0.6 s each (INF-17504). Reading them there in short turns does not bound
+ * 0.6 s each. Reading them there in short turns does not bound
  * that: one task's pages took up to 0.3 s on a busy disk.
  */
 export async function readLiveTasksAhead(db: AppDatabase): Promise<void> {

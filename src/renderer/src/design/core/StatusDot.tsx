@@ -1,14 +1,14 @@
 import type React from "react";
 import { useRestLabel } from "./restLabel";
 
-export type StatusDotTone = "ok" | "ring" | "warn" | "danger" | "idle" | "busy" | "captain";
+export type StatusDotTone = "ok" | "ring" | "warn" | "danger" | "idle" | "busy" | "person";
 
 export type StatusDotProps = {
   /**
    * ok = signed in with a reading · ring = signed in, nothing read yet ·
    * warn = a stale last-known-good · danger = sign in again · idle = paused ·
-   * busy = work in flight on this row (ember, the working crewmate's heat) ·
-   * captain = the captain's own hold on this row (violet: a task's browser
+   * busy = work in flight on this row (ember, the working helper's heat) ·
+   * person = the person's own hold on this row (violet: a task's browser
    * while he has control of it).
    */
   tone?: StatusDotTone;
@@ -32,7 +32,7 @@ const fills: Record<Exclude<StatusDotTone, "ring">, string> = {
   danger: "var(--danger)",
   idle: "var(--idle)",
   busy: "var(--hot)",
-  captain: "var(--captain)",
+  person: "var(--person)",
 };
 
 /**

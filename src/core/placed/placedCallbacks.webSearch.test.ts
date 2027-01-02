@@ -1,13 +1,13 @@
 import type { SearchService, WebSearchChoice } from "@shared/webSearch";
 import { describe, expect, it } from "vitest";
-import { crewWebSearch } from "../orchestrator/crewWebSearch";
+import { studioWebSearch } from "../orchestrator/studioWebSearch";
 import { HomeWebSearch } from "../search/webSearchService";
 import type { SessionBinding } from "../session/session";
 import { answerCall, type CallbackReach, type CallingTask } from "./placedCallbacks";
 import type { PlacedSession } from "./placedSession";
 
 /**
- * The captain's answer on INF-10175's review (search-beside): a crewmate on
+ * The person's answer on a review (search-beside): a helper on
  * a computer that runs work searches there, and the home answers only which
  * rows are on, as they stand when asked, and books what a search there spent
  * under the task (docs/web-search.md, "Where it runs").
@@ -35,8 +35,8 @@ function home(choice: WebSearchChoice, lists: (change: string) => boolean = () =
     rows: { brave: service("brave"), "exa-key": service("exa-key") },
     recordUsage: (input) => booked.push(input),
   });
-  // The callbacks a Codex crewmate placed on another computer is opened with.
-  const callbacks = crewWebSearch(
+  // The callbacks a Codex helper placed on another computer is opened with.
+  const callbacks = studioWebSearch(
     {
       webSearch: search,
       machines: { listsChange: (_machine: string, change: string) => lists(change) } as never,
@@ -54,9 +54,9 @@ function home(choice: WebSearchChoice, lists: (change: string) => boolean = () =
   const reach = { host: () => undefined } as unknown as CallbackReach;
   const ask = (
     channel:
-      | "inf:work:web-search-choice"
-      | "inf:work:web-search-usage"
-      | "inf:work:web-search-service",
+      | "gm:work:web-search-choice"
+      | "gm:work:web-search-usage"
+      | "gm:work:web-search-service",
     request: object,
   ) => answerCall(reach, placed, channel, { callId: "call-1", ...request });
   return { ask, booked, sent };
@@ -66,12 +66,12 @@ describe("the home's answers to a search run on a computer that runs work", () =
   it("answers the list as it stands when asked, and the model a plan row searches with", async () => {
     const choice: WebSearchChoice = {};
     const { ask } = home(choice);
-    expect(await ask("inf:work:web-search-choice", {})).toEqual({
+    expect(await ask("gm:work:web-search-choice", {})).toEqual({
       choice: {},
       models: { codex: MINI },
     });
     choice.exa = false;
-    expect(await ask("inf:work:web-search-choice", {})).toEqual({
+    expect(await ask("gm:work:web-search-choice", {})).toEqual({
       choice: { exa: false },
       models: { codex: MINI },
     });
@@ -81,7 +81,7 @@ describe("the home's answers to a search run on a computer that runs work", () =
     const { ask, booked } = home({});
     const usage = { input: 1200, output: 80, cacheRead: 0, cacheWrite: 0, totalTokens: 1280 };
     expect(
-      await ask("inf:work:web-search-usage", {
+      await ask("gm:work:web-search-usage", {
         accountId: "acct-there",
         model: CODEX_MODEL,
         usage,
@@ -101,33 +101,33 @@ describe("the home's answers to a search run on a computer that runs work", () =
     };
     const reach = { host: () => undefined } as unknown as CallbackReach;
     expect(
-      await answerCall(reach, placed, "inf:work:web-search-choice", { callId: "call-2" }),
+      await answerCall(reach, placed, "gm:work:web-search-choice", { callId: "call-2" }),
     ).toEqual({ choice: { codex: false, claude: false, exa: false }, models: {} });
   });
 
-  // INF-10079's approved plan, part 4: only the home keeps an added service's key, so it sends that search.
+  // An approved plan, part 4: only the home keeps an added service's key, so it sends that search.
   it("sends a search with an added service only while it is added and on, as the list stands when asked", async () => {
     const choice: WebSearchChoice = { added: ["brave"] };
     const { ask, sent } = home(choice);
     const brave = { service: "brave", query: "electron showInactive" };
-    expect(await ask("inf:work:web-search-service", brave)).toMatchObject({
+    expect(await ask("gm:work:web-search-service", brave)).toMatchObject({
       searched: true,
       sources: [{ url: "https://www.electronjs.org/docs" }],
     });
-    expect(await ask("inf:work:web-search-service", { ...brave, service: "exa-key" })).toEqual({
+    expect(await ask("gm:work:web-search-service", { ...brave, service: "exa-key" })).toEqual({
       searched: false,
       sources: [],
       failure: "it is off in Settings",
     });
     choice.brave = false;
-    expect(await ask("inf:work:web-search-service", brave)).toMatchObject({ searched: false });
+    expect(await ask("gm:work:web-search-service", brave)).toMatchObject({ searched: false });
     expect(sent).toEqual([brave]);
   });
 
   it("sends none for a computer that does not list the added services", async () => {
     const { ask, sent } = home({ added: ["brave"] }, (change) => change !== "web-search-services");
     expect(
-      await ask("inf:work:web-search-service", { service: "brave", query: "electron" }),
+      await ask("gm:work:web-search-service", { service: "brave", query: "electron" }),
     ).toMatchObject({ searched: false });
     expect(sent).toEqual([]);
   });

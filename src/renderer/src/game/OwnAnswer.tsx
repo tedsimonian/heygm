@@ -36,10 +36,10 @@ export function OwnAnswer({
     onChange(words);
   };
   return (
-    <div className="fm-own-answer" data-own-answer="">
+    <div className="gm-own-answer" data-own-answer="">
       {open && (
         <>
-          <label htmlFor={id} className="fm-game-label">
+          <label htmlFor={id} className="gm-game-label">
             {m.gameOwnLabel()}
           </label>
           <TextBox
@@ -55,7 +55,7 @@ export function OwnAnswer({
           />
         </>
       )}
-      <div className="fm-game-row">
+      <div className="gm-game-row">
         {!open && (
           <Button
             type="button"

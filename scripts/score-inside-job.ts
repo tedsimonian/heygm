@@ -1,6 +1,6 @@
 /**
  * Scores the inside-a-job question (`src/core/integrations/insideJob.ts`,
- * INF-7339 piece 6) offline against labelled cases: a job the captain
+ * an earlier task) offline against labelled cases: a job the person
  * allowed a task (its lines and the reason on its card) and a later request
  * of that task, or of another, in a project the job's lines do not cover,
  * with whether the request belongs to the job (docs/integrations.md,

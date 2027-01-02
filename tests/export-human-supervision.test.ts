@@ -62,10 +62,10 @@ function buildUserData(dir: string): { first: Card; revisedTitle: string } {
   const legacy = new CardStore(db);
   legacy.upsert({
     id: "card-legacy",
-    author: "firstmate",
+    author: "gm",
     priority: 30,
     title: "An old question",
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>From before.</p>",
     actions: [{ id: "yes", label: "Yes", default: true }],
     status: "ready",
@@ -84,11 +84,11 @@ function buildUserData(dir: string): { first: Card; revisedTitle: string } {
     },
     tasks,
     cardStore,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     build: "0.1.24",
@@ -123,29 +123,29 @@ function buildUserData(dir: string): { first: Card; revisedTitle: string } {
       { id: LOST_PICTURE_ID, alt: "gone", width: 10, height: 10, group: 1 },
     ],
   };
-  const id = cards.emitCrewmateCard("t1", decision, "Build it");
-  cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+  const id = cards.emitHelperCard("t1", decision, "Build it");
+  cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
   const first = cards.shown(id) as Card;
-  const asked = cards.addMessage(id, "captain", "Does wide include archived projects?", {
+  const asked = cards.addMessage(id, "person", "Does wide include archived projects?", {
     id: "gesture-reply",
     offerId: first.offerId,
   });
-  cards.replyFromCrewmate("t1", {
+  cards.replyFromHelper("t1", {
     cardId: id,
     text: "No, archived ones stay out.",
     answersMessage: asked.id,
   });
-  cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+  cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
   // The author revises while the answered version is on the stage.
   const revisedTitle = "Pick the reach, archived excluded";
-  cards.emitCrewmateCard("t1", { ...decision, id, title: revisedTitle }, "Build it");
+  cards.emitHelperCard("t1", { ...decision, id, title: revisedTitle }, "Build it");
   const shown = cards.shown(id) as Card;
   cards.resolve(
     shown,
     "wide",
     "wide",
     [{ name: "scope", values: ["all"], labels: ["Every project"], changed: true }],
-    "captain",
+    "person",
     {
       source: "chrome",
       submission: {
@@ -158,8 +158,8 @@ function buildUserData(dir: string): { first: Card; revisedTitle: string } {
       context: tasks.capture.decisionContext("t1"),
     },
   );
-  // A Firstmate note the captain closed on its Got it (INF-2794).
-  const dismissed = cards.addFirstmateCard({
+  // A GM note the person closed on its Got it.
+  const dismissed = cards.addGmCard({
     title: "A side note",
     body: "<p>FYI.</p>",
     actions: [],
@@ -168,7 +168,7 @@ function buildUserData(dir: string): { first: Card; revisedTitle: string } {
   db.close();
 
   // The first picture's verified copy, where the app keeps it; the second is gone.
-  const pictures = join(dir, "crewmates", "t1", "cards");
+  const pictures = join(dir, "helpers", "t1", "cards");
   mkdirSync(pictures, { recursive: true });
   writeFileSync(join(pictures, cardPictureFileName(PICTURE_ID, "png")), "png-bytes");
   writeFileSync(join(pictures, cardMediaFileName(RECORDING_ID, "mp4")), "mp4-bytes");
@@ -183,8 +183,8 @@ function exported(result: CorpusExportResult): Extract<CorpusExportResult, { sta
 function exportInto(dir: string, out: string, humanSupervision = true): CorpusExportResult {
   return exportCorpus({
     gate: { isPackaged: false },
-    dbPath: join(dir, "firstmate.db"),
-    sessionsDir: join(dir, "firstmate", "sessions"),
+    dbPath: join(dir, "gm.db"),
+    sessionsDir: join(dir, "gm", "sessions"),
     outDir: out,
     humanSupervision,
     userDataDir: dir,
@@ -200,7 +200,7 @@ function episodesIn(out: string): Episode[] {
 }
 
 describe("corpus export - the human-supervision view", () => {
-  it("writes one episode per lifecycle, naming the offer the captain chose from", () => {
+  it("writes one episode per lifecycle, naming the offer the person chose from", () => {
     const dir = scratchDir("heygm-hs-");
     const { first, revisedTitle } = buildUserData(dir);
     const out = join(dir, "pack");
@@ -208,20 +208,20 @@ describe("corpus export - the human-supervision view", () => {
     const episodes = episodesIn(out);
     expect(episodes.map((episode) => [episode.basis, episode.card_id])).toEqual([
       ["captured", "card-t1-1"],
-      ["captured", expect.stringMatching(/^card-fm-/)],
+      ["captured", expect.stringMatching(/^card-gm-/)],
       ["legacy-reconstructed", "card-legacy"],
     ]);
 
     const [choice] = episodes as [Episode];
     expect(choice.episode_id).toBe(first.lifecycleId);
-    // Two offers; the stage still showed the first when the captain chose.
+    // Two offers; the stage still showed the first when the person chose.
     expect(choice.offers.map((offer) => offer.title)).toEqual(["Pick the reach", revisedTitle]);
     expect(choice.offers[0]?.offer_id).toBe(first.offerId);
     const [interaction] = choice.interactions;
     expect(interaction).toMatchObject({
       interaction_id: "gesture-choice",
       offer_id: first.offerId,
-      actor: "captain",
+      actor: "person",
       source: "chrome",
       actionId: "wide",
       label: "Go wide",
@@ -245,8 +245,8 @@ describe("corpus export - the human-supervision view", () => {
     // the host's line names the revision it announces.
     const revised = choice.offers[1]?.offer_id;
     expect(choice.thread.map((line) => [line.who, line.text, line.offer_id])).toEqual([
-      ["captain", "Does wide include archived projects?", first.offerId],
-      ["crewmate", "No, archived ones stay out.", first.offerId],
+      ["person", "Does wide include archived projects?", first.offerId],
+      ["helper", "No, archived ones stay out.", first.offerId],
       ["host", "Changed the title", revised],
     ]);
     // Later evidence stays apart from what the choice was made on.
@@ -260,7 +260,7 @@ describe("corpus export - the human-supervision view", () => {
 
     const gotIt = episodes[1] as Episode;
     expect(gotIt.interactions).toMatchObject([
-      { interaction_id: "gesture-close", actor: "captain", label: NOTE_GOT_IT_LABEL, closes: true },
+      { interaction_id: "gesture-close", actor: "person", label: NOTE_GOT_IT_LABEL, closes: true },
     ]);
     expect(gotIt.end).toMatchObject({ kind: "action", interaction_id: "gesture-close" });
   });
@@ -330,7 +330,7 @@ describe("corpus export - the human-supervision view", () => {
     expect(readFileSync(join(out, "human-supervision-labels.jsonl"), "utf8")).toBe("");
     // The choice card's first offer and the side note's; the revision never
     // reached the stage. The choice and the side note's Got it are both the
-    // captain's clicks on host controls.
+    // person's clicks on host controls.
     expect(section?.funnel).toEqual({
       offers_available: 2,
       host_control_interactions: 2,

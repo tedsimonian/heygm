@@ -32,8 +32,8 @@ const result = comparison(
     if (
       !row ||
       trial.requests > row.calls ||
-      trial.servedModel.id !== sheet.roles.firstmate.model ||
-      trial.servedModel.provider !== sheet.roles.firstmate.provider
+      trial.servedModel.id !== sheet.roles.gm.model ||
+      trial.servedModel.provider !== sheet.roles.gm.provider
     )
       throw Error(`Case, model or budget does not match the sheet: ${id}`);
     if (!reviewFile) {

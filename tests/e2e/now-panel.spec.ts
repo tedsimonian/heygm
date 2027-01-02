@@ -3,7 +3,6 @@ import { reportSummary } from "../../src/shared/feed";
 import { DROP_TASK_LABEL } from "../../src/shared/recordDrop";
 import type { TaskBoard } from "../../src/shared/tasks";
 import { RIGOR_WORDS } from "../../src/shared/vocabulary";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { minimumWindowSize, overflows, resizeWindow, settled, within } from "./layout";
 import { MOCK_COMPLETION_TEXT, MOCK_FOLLOWUP_TITLE, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -43,6 +42,7 @@ import {
   MOCK_FOLLOWUP_WHY,
 } from "./scenarios/fileFollowup";
 import { closeOpenCards, pager, showCard, shownCard, shownEntry } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { setThemeViaSettings } from "./theme";
 import { pressKey } from "./windowKeys";
 
@@ -51,21 +51,21 @@ import { pressKey } from "./windowKeys";
  * (task-system design section 10, P4). The right rail carries what IS: a
  * Tier-2 frame that paints the board the core pushes, minimal by default,
  * absent while the board holds nothing - and a plain turn, which files a
- * question task, docks it collapsed with no row (FI3-1164: Tasks shows from
+ * question task, docks it collapsed with no row (Tasks shows from
  * the first ask's record on). A row painting within one coalescing window of the
  * core's write is the measurement this phase was accepted on; the numbers
  * come from two User Timing measures the frame script records (`now:lag`:
  * the newest row's own write time to its paint; `now:render`: one paint of
  * the groups), read back from inside the frame and printed. The dock starts
  * collapsed, with no frame, so the row that docks it is never measurable
- * from inside; the lag is read on the next crewmate's rows, written while
+ * from inside; the lag is read on the next helper's rows, written while
  * the expanded frame is alive.
  *
  * A click is a pointing gesture: a row opens the record as the PANE docked
- * beside this rail (the captain's detail-pane call), anchored to the row it
+ * beside this rail (the person's detail-pane call), anchored to the row it
  * came from, which the panel paints as selected. Its only controls are
  * close and the action bar - Drop task with an empty next slot, for the idle
- * crewmate here; the bar's other states are record-controls.spec.ts. While the
+ * helper here; the bar's other states are record-controls.spec.ts. While the
  * pane is open the turn carries the task as its hint; a row waiting on you
  * brings its decision card to the front instead. Both themes and the
  * narrowest window are checked.
@@ -116,9 +116,9 @@ function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** The task the captain commissions. */
+/** The task the person commissions. */
 const STATUS_NOTE = "write a short status note";
-/** The captain's plain turn while its record is open. */
+/** The person's plain turn while its record is open. */
 const ASK = "how is this going?";
 /** The plain turn that files a closed question and docks the panel. */
 const GREETING = "hello there";
@@ -137,7 +137,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
   tag: PERF_TAG,
 }, async () => {
   test.setTimeout(180_000);
-  // The status-note crewmate's key, as the board allocated it when its row came up.
+  // The status-note helper's key, as the board allocated it when its row came up.
   let statusKey = "";
   await test.step("an empty board docks nothing, and a plain turn's record docks the panel collapsed with no row", async () => {
     const { page } = launched;
@@ -164,8 +164,8 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     const { page } = launched;
     await send(page, `${SPAWN_PROMPT_MARKER} ${STATUS_NOTE}`);
     const panel = page.locator('[data-side-panel="now"]');
-    // The crewmate counts as working while its turn runs and idle once it
-    // ends (INF-9261), so the step reads the one row it adds either way.
+    // The helper counts as working while its turn runs and idle once it
+    // ends, so the step reads the one row it adds either way.
     await expect
       .poll(
         async () => {
@@ -208,7 +208,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     const row = nowRow(page, statusKey);
     await pressRow(page, statusKey);
     await expectRecordTaskStatus(page);
-    // The title line; the goal and your words under it quote it too (INF-2261).
+    // The title line; the goal and your words under it quote it too.
     await expect(recordCard(page).getByText(STATUS_NOTE, { exact: true })).toBeVisible();
     await expect(
       (await openRecordDetails(page)).getByText(statusKey, { exact: true }),
@@ -229,9 +229,9 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), task?.id ?? "");
     expect(detail).toMatchObject({ delivery: null, policies: { rigor: { value: "quick" } } });
     await expect(careFact).toContainText(RIGOR_WORDS.quick);
-    // Now, the crewmate's own newest doing, leads the record: the report's headline.
+    // Now, the helper's own newest doing, leads the record: the report's headline.
     await expect(taskFact(pane, "now")).toHaveText(reportSummary(MOCK_COMPLETION_TEXT));
-    // The goal shows whole and the captain's words fold under it (INF-2261);
+    // The goal shows whole and the person's words fold under it;
     // the fold is a native disclosure, keyboard accessible.
     const asked = await openAdvancedTab(page, "asked");
     const words = asked.locator('[data-record-section="words"] > summary');
@@ -241,7 +241,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     await expect(asked.locator("[data-record-words]")).toHaveText(
       `${SPAWN_PROMPT_MARKER} ${STATUS_NOTE}`,
     );
-    // The report's Activity line, on the Activity tab, opens to the whole report (FI3-901).
+    // The report's Activity line, on the Activity tab, opens to the whole report.
     await showRecordTab(page, "activity");
     const reportLine = body.locator('[data-record-event="report"] > summary');
     await clickInFrame(reportLine);
@@ -249,16 +249,16 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     await expect(body.locator('[data-record-event="report"] > [data-record-whole]')).toHaveText(
       MOCK_COMPLETION_TEXT,
     );
-    // Care and the crewmate are in the More row that ends Info.
+    // Care and the helper are in the More row that ends Info.
     await showRecordTab(page, "info");
     await clickInFrame(body.locator('[data-record-section="details"] > summary'));
     await expect(careFact).toBeVisible();
     await careFact.evaluate((node) => node.scrollIntoView());
     await page.screenshot({ path: test.info().outputPath("dark-task-record-care.png") });
-    await expect(recordFact(page, "crewmate")).toBeVisible();
+    await expect(recordFact(page, "helper")).toBeVisible();
 
-    // The action bar (the captain's 4A, 2026-09-28; FI3-565 piece 4): an idle
-    // crewmate's record offers Drop task and nothing needs the captain next.
+    // The action bar (the person's 4A, 2026-09-28): an idle
+    // helper's record offers Drop task and nothing needs the person next.
     expect(await expectRecordBar(page)).toMatchObject({ end: "stop-task", next: null });
     await expect(recordBarButton(page, "end")).toHaveAccessibleName(DROP_TASK_LABEL);
 
@@ -298,8 +298,8 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
         { timeout: 20_000 },
       )
       .toContain(ASK);
-    // The captain's words grew by the ask, live, while the card stayed open
-    // with the fold the captain had opened.
+    // The person's words grew by the ask, live, while the card stayed open
+    // with the fold the person had opened.
     await expect(page.locator("[data-advanced-panel] [data-record-ask]")).toHaveText(
       new RegExp(escapeRegExp(ASK)),
       {
@@ -308,8 +308,8 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     );
     await expect(fold).toHaveAttribute("open", "");
     await expect(record.locator("[data-record-content]")).toBeAttached();
-    // Now is the crewmate's own newest doing (INF-557; docs/task-record.md,
-    // "The Now line"): the captain's ask, the newest row now on the record,
+    // Now is the helper's own newest doing (docs/task-record.md,
+    // "The Now line"): the person's ask, the newest row now on the record,
     // stays Activity's, and Now still reads the report's headline.
     await expect(taskFact(recordCard(page), "now")).toHaveText(reportSummary(MOCK_COMPLETION_TEXT));
 
@@ -320,11 +320,11 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     await expect(nowRow(page, statusKey)).toBeVisible();
   });
 
-  await test.step("with the panel open, the next crewmate's row reaches the frame, its lag from the core's write measured", async () => {
+  await test.step("with the panel open, the next helper's row reaches the frame, its lag from the core's write measured", async () => {
     const { page } = launched;
     // The dock has been open since the first row, so every write from here
     // on lands in a living frame: the lag from the core writing the new
-    // crewmate's row to the frame painting it is the number this phase was
+    // helper's row to the frame painting it is the number this phase was
     // accepted on, and the frame counts only measures newer than what it had.
     const seen = (await measures(page)).lag.length;
     await send(page, `${SPAWN_PROMPT_MARKER} ${EMIT_CARDS_PROMPT_MARKER}`);
@@ -349,7 +349,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
       const otherTitle = "keep the record open";
       await send(page, `${SPAWN_PROMPT_MARKER} ${otherTitle}`);
       const otherKey = await taskKey(page, otherTitle);
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       await expect
         .poll(async () => (await board(page)).tasks.find((task) => task.key === otherKey)?.activity)
         .toBe("idle");
@@ -379,9 +379,9 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
       await expect(shownCard(page, card.title)).toBeVisible();
       // The card appears once its body has drawn, and only then takes the
       // window's focus (`focusCard`); until then the card it replaces stays
-      // in sight. The captain presses the next row once it has appeared: a
+      // in sight. The person presses the next row once it has appeared: a
       // press before then loses its click when the card takes focus between
-      // the press's focus and its click, so no record opens (INF-532).
+      // the press's focus and its click, so no record opens.
       await expect(shownEntry(page)).toHaveCSS("opacity", "1");
       await expect(recordCard(page)).toHaveCount(0);
 
@@ -498,7 +498,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
         .toBe(openCount + i + 1);
     }
 
-    // Every crewmate commissioned above reports and goes idle; wait for that,
+    // Every helper commissioned above reports and goes idle; wait for that,
     // so the record opened below holds still while its frames are sampled. A
     // report landing mid-sample grows the record, and the pane then rightly
     // moves up to stay clamped - a content change, not the placement below.
@@ -535,7 +535,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     const record = recordCard(page);
     const body = record.locator("[data-card-body]");
     await expect(record).toBeVisible();
-    // INF-1629: facts can put the undrawn body below the record's viewport.
+    // Facts can put the undrawn body below the record's viewport.
     await expectRecordBody(page);
     await recordFrame(page)
       .locator("body")
@@ -564,9 +564,9 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     const frame = nowFrame(page);
     const dockHeight = async () => (await panel.boundingBox())?.height ?? 0;
 
-    // A crewmate files a follow-up: an on-request row, so the panel gains its
+    // A helper files a follow-up: an on-request row, so the panel gains its
     // first collapsed group - the backlog, a header carrying only its count. The
-    // crew's late reports keep repainting the groups meanwhile; a real group
+    // studio's late reports keep repainting the groups meanwhile; a real group
     // keeps its state through every repaint, which is why the test uses one.
     await send(page, `${SPAWN_PROMPT_MARKER} ${FILE_FOLLOWUP_PROMPT_MARKER}`);
     await expect
@@ -583,7 +583,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     await expect(header.locator("[data-now-new]")).toHaveCount(1);
     const backlogRows = frame.locator('[data-now-group="backlog"] [data-now-row]');
     await expect(backlogRows).toHaveCount(0);
-    // The filing crewmate's own row is working too; let it report so the
+    // The filing helper's own row is working too; let it report so the
     // dock's height below is a settled one.
     await expect(reportLine(page, await taskKey(page, FILE_FOLLOWUP_PROMPT_MARKER))).toBeVisible({
       timeout: 30_000,

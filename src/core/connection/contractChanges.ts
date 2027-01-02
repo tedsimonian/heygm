@@ -90,13 +90,13 @@ export function protocolVersionOf(changes: ContractChanges): string {
 }
 
 /** The change files the packaged app's build listed; undefined everywhere else. */
-declare const __INF_CONTRACT_CHANGES__: readonly string[] | undefined;
+declare const __HEYGM_CONTRACT_CHANGES__: readonly string[] | undefined;
 
 /** This build's contract changes, which its hello and its welcome list. */
 export const CONTRACT_CHANGES: ContractChanges = readContractChanges(
-  typeof __INF_CONTRACT_CHANGES__ === "undefined"
+  typeof __HEYGM_CONTRACT_CHANGES__ === "undefined"
     ? contractChangeFiles()
-    : __INF_CONTRACT_CHANGES__,
+    : __HEYGM_CONTRACT_CHANGES__,
 );
 
 const LISTED_FIRST = new Set(CHANGES_LISTED_FIRST);
@@ -160,7 +160,7 @@ export function listsChange(
  * hello did not list `change`. Any order it refuses this way - a turn, a
  * start's working copy or conversation, a reopen, a move - waits for that
  * computer's update with its task open, and carries on once the computer
- * lists the change (docs/helper.md, "Waiting for its update").
+ * lists the change (docs/work-mode.md, "Waiting for its update").
  */
 export class ComputerBehindError extends Error {
   constructor(

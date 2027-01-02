@@ -3,7 +3,7 @@ import { START_STEPS, type StartStep } from "@shared/startStep";
 
 /**
  * Records how long each named core start step took and writes one `[start]`
- * line per step (plus total) to stdout / `run.log` (INF-9443, INF-9464).
+ * line per step (plus total) to stdout / `run.log`.
  */
 export class StartTimings {
   private readonly startedAt: number;
@@ -43,7 +43,7 @@ export class StartTimings {
 /**
  * The moments of a window's launch, in the order a cold launch reaches them,
  * each with the words its `[launch]` line names it by: a window that opens
- * beside a run already going may join its first mate before its first frame.
+ * beside a run already going may join its GM before its first frame.
  * The process's start is the zero every moment is counted from.
  */
 // i18n-exempt: log line words, read in the window's output by whoever measures a launch, never shown
@@ -51,7 +51,7 @@ export const LAUNCH_MARKS = {
   appReady: "app ready",
   windowCreated: "window created",
   firstFrame: "first frame",
-  firstMateConnected: "GM connected",
+  gmConnected: "GM connected",
 } as const;
 export type LaunchMark = keyof typeof LAUNCH_MARKS;
 
@@ -59,7 +59,7 @@ export type LaunchMark = keyof typeof LAUNCH_MARKS;
  * Records when the window's process reached each moment of its launch, in
  * milliseconds from the process's start, and writes one `[launch]` line per
  * moment, as `StartTimings` does for the core's steps. Each moment counts
- * once: a window opened again later, or a first mate that welcomes the
+ * once: a window opened again later, or a GM that welcomes the
  * window again, is not the launch.
  */
 export class LaunchMarks {

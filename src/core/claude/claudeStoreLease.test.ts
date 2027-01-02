@@ -37,11 +37,11 @@ function storeDir(): string {
 }
 
 /**
- * A crewmate session on a store, opened the way its owner opens one, over a
+ * A helper session on a store, opened the way its owner opens one, over a
  * client that answers each prompt in one turn and then stays attached, idle.
  * `spawned` hears each client start.
  */
-function crewmateOn(dir: string, owner: string, spawned: () => void = () => {}) {
+function helperOn(dir: string, owner: string, spawned: () => void = () => {}) {
   const { factory } = scriptedClaudeQuery({
     onInput: (message, emit) => {
       emit({ type: "system", subtype: "session_state_changed", state: "running" });
@@ -68,7 +68,7 @@ function crewmateOn(dir: string, owner: string, spawned: () => void = () => {}) 
       binding: { backend: "claude", accountId: "acct_claude" },
       cwd: "/tmp/worktree",
       owner,
-      instructions: "crew",
+      instructions: "studio",
     }),
   );
 }
@@ -80,7 +80,7 @@ describe("the Claude store lease", () => {
 
   afterEach(scriptedRecordsFlushed);
 
-  it("a live crewmate session makes a delegated renewal stand down", async () => {
+  it("a live helper session makes a delegated renewal stand down", async () => {
     const dir = storeDir();
     const run = vi.fn(async () => {});
     const backend = new ClaudeAuthBackend({
@@ -89,7 +89,7 @@ describe("the Claude store lease", () => {
       configDir: () => dir,
     });
     const ref = { providerId: "anthropic-claude", accountId: "acct_claude", dir };
-    const session = await crewmateOn(dir, "task-1");
+    const session = await helperOn(dir, "task-1");
     try {
       // Its client stays attached after the turn, for the work it does on its own.
       await session.prompt("go");
@@ -122,7 +122,7 @@ describe("the Claude store lease", () => {
     });
     // Give the task a tick to claim the store, then race a client against it.
     await Promise.resolve();
-    const session = await crewmateOn(dir, "task-2", () => order.push("client:start"));
+    const session = await helperOn(dir, "task-2", () => order.push("client:start"));
     const turn = session.prompt("go");
     await vi.waitFor(() => expect(order).toEqual(["task:start"]));
     releaseTask?.();
@@ -156,7 +156,7 @@ describe("the Claude store lease", () => {
     expect(await first).toEqual({ ran: true, value: "ran" });
   });
 
-  // INF-2320 removes the renewal queue and its timeout. Immediate deferral
+  // An earlier task removes the renewal queue and its timeout. Immediate deferral
   // while a login owns the slot is exercised through the quota sensor in
   // renewalScheduling.test.ts; the same-tick claim and live-client lifetime
   // remain this owner's facts.
@@ -173,8 +173,8 @@ describe("the Claude store lease", () => {
 });
 
 /**
- * INF-16348's approved plan, part 1: a model list read is one more client
- * beside the first mate's and crewmates' clients. It never waits; it is
+ * An approved plan, part 1: a model list read is one more client
+ * beside the GM's and helpers' clients. It never waits; it is
  * refused only while a sign-in, sign-out or renewal rewrites the store, and
  * a sign-in or sign-out that starts during it ends it first.
  */

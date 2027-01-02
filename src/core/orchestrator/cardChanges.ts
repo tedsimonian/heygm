@@ -7,8 +7,8 @@ import { appTool } from "../axi/appToolWords";
 export { cardParts } from "@shared/cardParts";
 
 /**
- * What changed in a card since the captain last saw it (the accepted
- * FI3-472 plan; docs/card-authoring.md "What changed since you looked").
+ * What changed in a card since the person last saw it (the accepted
+ * an earlier task plan; docs/card-authoring.md "What changed since you looked").
  *
  * A body is compared PART by part - a paragraph, a list item, a table row,
  * a figure, a question - read through htmlparser2, the parser the shape
@@ -22,8 +22,8 @@ export { cardParts } from "@shared/cardParts";
  * rewrites on every call are not the author's change: the name of a
  * picture's or a demo recording's copy (a fresh random name each emit),
  * which is read as the copy's verified bytes (`mediaOf`), so the same file
- * is the same part and another file under the same words is a change
- * (INF-3188), and the host's fact strip and follow-up rows on a settle card,
+ * is the same part and another file under the same words is a change,
+ * and the host's fact strip and follow-up rows on a settle card,
  * which are ignored. Older pictures saved with no bytes recorded still read
  * every picture as the same. A
  * project font's copy needs no such rule: the host names it by its own
@@ -35,7 +35,7 @@ export { cardParts } from "@shared/cardParts";
  * is new; a part of that version left unmatched is removed.
  */
 
-/** What a version of a card shows the captain, for comparing two of them. */
+/** What a version of a card shows the person, for comparing two of them. */
 export type CardVersion = Pick<Card, "title" | "body" | "actions" | "pictures">;
 
 /**
@@ -57,8 +57,8 @@ export function mediaOf(version: Pick<Card, "pictures">, identities: boolean): M
 }
 
 /**
- * The changes from the version the captain last saw to the version on the
- * stage, written at `at`; undefined when nothing the captain sees changed. More
+ * The changes from the version the person last saw to the version on the
+ * stage, written at `at`; undefined when nothing the person sees changed. More
  * than half the parts new is a rewrite: the line says so and nothing is
  * marked. A playable preview is never marked - its own code draws it.
  */
@@ -87,10 +87,10 @@ export function cardChanges(
 }
 
 /**
- * What a crewmate is told about a revision of a card the captain has seen:
+ * What a helper is told about a revision of a card the person has seen:
  * the app's own count of new and removed parts, and "Rewritten" when the
  * stage will draw no bars. Informational - a rewrite is never refused - and
- * empty when the captain saw no earlier version or no part changed.
+ * empty when the person saw no earlier version or no part changed.
  */
 export function revisionNotice(changes: (CardChanges & { preview: boolean }) | undefined): string {
   if (!changes || (changes.added === 0 && changes.removed === 0)) return "";

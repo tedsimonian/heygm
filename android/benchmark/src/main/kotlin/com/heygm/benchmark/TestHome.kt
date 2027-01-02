@@ -84,7 +84,7 @@ object TestHome {
     private fun MacrobenchmarkScope.press(tag: String) =
         checkNotNull(device.wait(Until.findObject(By.res(tag)), 5_000)) { "$tag never showed" }.click()
 
-    /** Answers the card on the stage with its Got it, leaving the stage to the crew scene. */
+    /** Answers the card on the stage with its Got it, leaving the stage to the studio scene. */
     fun MacrobenchmarkScope.clearStage() {
         repeat(4) {
             val gotIt = device.wait(Until.findObject(By.text("Got it")), 3_000) ?: return

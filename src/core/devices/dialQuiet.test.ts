@@ -12,9 +12,9 @@ import { deviceGrantSchema } from "@shared/devices";
 import { afterEach, describe, expect, it } from "vitest";
 import { claimedPort } from "../../../tests/helpers/claimedPort";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { writeInstalled } from "../helper/background";
-import { updateHere } from "../helper/update";
-import { claimLink, fetchFirstmate } from "./dial";
+import { writeInstalled } from "../workMode/background";
+import { updateHere } from "../workMode/update";
+import { claimLink, fetchGm } from "./dial";
 import { createKeyIdentity } from "./identity";
 import { DevicePairing } from "./pairing";
 
@@ -83,7 +83,7 @@ describe("a request to a home that goes quiet ends after its quiet stretch", () 
     expect(heard[0]).toMatch(new RegExp(`^POST ${PAIR_PATH} HTTP/1\\.1\\r\\n`));
   });
 
-  it("ends a Firstmate fetch whose home stops sending, leaving what came unfinished", async () => {
+  it("ends a GM fetch whose home stops sending, leaving what came unfinished", async () => {
     const part = Buffer.alloc(16, 7);
     const { pin, heard, at } = await quietHome((socket) => {
       socket.write(
@@ -91,7 +91,7 @@ describe("a request to a home that goes quiet ends after its quiet stretch", () 
       );
       socket.write(part);
     });
-    const device = createKeyIdentity("Firstmate device");
+    const device = createKeyIdentity("GM device");
     const grant = deviceGrantSchema.parse({
       at,
       homeKey: pin,
@@ -108,7 +108,7 @@ describe("a request to a home that goes quiet ends after its quiet stretch", () 
       },
     });
 
-    await expect(fetchFirstmate(grant, sink, { timeoutMs: QUIET })).rejects.toThrow(
+    await expect(fetchGm(grant, sink, { timeoutMs: QUIET })).rejects.toThrow(
       `${HOME.The} stopped sending HeyGM.`,
     );
     expect(heard).toHaveLength(1);
@@ -119,11 +119,11 @@ describe("a request to a home that goes quiet ends after its quiet stretch", () 
   });
 });
 
-// INF-3307 audit: a stop during a work computer's update can leave its
+// An earlier task audit: a stop during a work computer's update can leave its
 // temporary folder behind - the run that stops lets its fetch go at once,
 // rather than waiting out the quiet stretch, so its folder can be taken away.
-describe("a Firstmate fetch the computer stops", () => {
-  it("ends at once with its own words, long before its quiet stretch, leaving what came unfinished (INF-3307 audit)", async () => {
+describe("a GM fetch the computer stops", () => {
+  it("ends at once with its own words, long before its quiet stretch, leaving what came unfinished (HGM-3307 audit)", async () => {
     const part = Buffer.alloc(16, 7);
     const { pin, at } = await quietHome((socket) => {
       socket.write(
@@ -131,7 +131,7 @@ describe("a Firstmate fetch the computer stops", () => {
       );
       socket.write(part);
     });
-    const device = createKeyIdentity("Firstmate device");
+    const device = createKeyIdentity("GM device");
     const grant = deviceGrantSchema.parse({
       at,
       homeKey: pin,
@@ -150,7 +150,7 @@ describe("a Firstmate fetch the computer stops", () => {
     const stopping = new AbortController();
 
     // A quiet stretch far past this test's own limit: only the stop can end it.
-    const fetched = fetchFirstmate(grant, sink, { timeoutMs: 600_000, signal: stopping.signal });
+    const fetched = fetchGm(grant, sink, { timeoutMs: 600_000, signal: stopping.signal });
     fetched.catch(() => undefined);
     await expect.poll(() => Buffer.concat(came)).toEqual(part);
     stopping.abort();
@@ -160,10 +160,10 @@ describe("a Firstmate fetch the computer stops", () => {
   });
 });
 
-// INF-3307 review: a stop during a Linux work computer's update must end the
+// An earlier task review: a stop during a Linux work computer's update must end the
 // update, not leave it waiting on the AppImage file the cut-short fetch left open.
 describe("a Linux work computer's update the computer stops", () => {
-  it("ends and takes its temporary folder away when stopped part way through the AppImage (INF-3307 review)", async () => {
+  it("ends and takes its temporary folder away when stopped part way through the AppImage (HGM-3307 review)", async () => {
     let sent = false;
     const { pin, at } = await quietHome((socket) => {
       socket.write(
@@ -173,7 +173,7 @@ describe("a Linux work computer's update the computer stops", () => {
         sent = true;
       });
     });
-    const device = createKeyIdentity("Firstmate device");
+    const device = createKeyIdentity("GM device");
     const grant = deviceGrantSchema.parse({
       at,
       homeKey: pin,

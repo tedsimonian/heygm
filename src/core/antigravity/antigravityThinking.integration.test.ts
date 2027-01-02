@@ -115,7 +115,7 @@ describe("an Antigravity conversation switched off the program's model", () => {
 });
 
 /**
- * Intent: outside issue #997 and #982's thinking-level ask (INF-11388 part 2):
+ * Intent: outside issue #997 and #982's thinking-level ask:
  * a session hands each model's thinking menu it read to the Models board, at
  * open for the program's model and after the switch for the chosen one.
  */

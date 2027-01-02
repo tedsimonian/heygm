@@ -24,7 +24,7 @@ import {
   replacePresentationRegion,
 } from "./presentation";
 
-// INF-155's live reading disproved video widths in GitHub's two-column tables.
+// An earlier task's live reading disproved video widths in GitHub's two-column tables.
 // Exercise the renderer with the existing real recording/poster fixture, not source-text pins.
 const head = "c40687d8d4f738056e62db6ab98b90f7f7d17497";
 const posterBytes = (() => {
@@ -120,7 +120,7 @@ function figures(body: string) {
 function tables(body: string) {
   return DomUtils.findAll((node) => node.name === "table", parseDocument(body).children).map(
     (table) => ({
-      compare: "data-inf-compare" in table.attribs,
+      compare: "data-gm-compare" in table.attribs,
       headers: DomUtils.findAll((node) => node.name === "th", table.children).map((th) =>
         DomUtils.getText(th),
       ),
@@ -136,10 +136,7 @@ function tables(body: string) {
   );
 }
 function inGrid(body: string) {
-  return DomUtils.findAll(
-    (node) => node.attribs.class === "inf-grid",
-    parseDocument(body).children,
-  );
+  return DomUtils.findAll((node) => node.attribs.class === "gm-grid", parseDocument(body).children);
 }
 
 describe("the layout GitHub can actually display", () => {
@@ -163,7 +160,7 @@ describe("the layout GitHub can actually display", () => {
     }
   });
 
-  it("keeps the squash summary plain and its breaking footer outside the evidence rendering (INF-228 F2)", () => {
+  it("keeps the squash summary plain and its breaking footer outside the evidence rendering (HGM-228 F2)", () => {
     const selected = story(["picture", "recording"], "private");
     selected.whatChanged = [
       "Keep upload_receipts on restart, with paths like work/tasks.",
@@ -176,7 +173,7 @@ describe("the layout GitHub can actually display", () => {
       body: `${selected.whatChanged.join("\n\n")}\n\nBREAKING CHANGE: update the work computer.\nOlder computers cannot prepare this story.`,
     };
     const body = presentationMarkdown(selected, urls, "passed");
-    // INF-7476: the story carries no hidden lines naming the app.
+    // The story carries no hidden lines naming the app.
     expect(body).not.toContain("<!--");
     expect(body).toContain("### Risk");
     const message = presentationCommitMessage(selected);
@@ -249,11 +246,11 @@ describe("the layout GitHub can actually display", () => {
   });
 });
 
-// INF-169 F7: the card viewer reads duration and intrinsic poster size from these attributes.
+// An earlier task F7: the card viewer reads duration and intrinsic poster size from these attributes.
 it("supplies the recording's measured duration and poster dimensions to the card viewer", () => {
   const selected = story(["recording", "recording"], "private");
   const body = presentationCardBody(selected);
-  expect(figures(body).map((figure) => Number(figure.attribs["data-inf-demo-duration"]))).toEqual(
+  expect(figures(body).map((figure) => Number(figure.attribs["data-gm-demo-duration"]))).toEqual(
     Array(4).fill(DEMO_RECORDING.durationMs),
   );
   const images = DomUtils.findAll((node) => node.name === "img", parseDocument(body).children);
@@ -262,7 +259,7 @@ it("supplies the recording's measured duration and poster dimensions to the card
   ).toEqual(Array(4).fill([DEMO_POSTER.width, DEMO_POSTER.height]));
 });
 
-// INF-14580: the app says its note on a moved story once, and an older story's reader still sees it.
+// The app says its note on a moved story once, and an older story's reader still sees it.
 it("draws the app's one note on a moved version-one story once, after its After pictures", () => {
   const note = `The accepted repair from ${head} to 5ca2d466ee21f9733827383f23df81f3874e0d10 leaves every view unchanged.`;
   const moved = { ...story(["picture", "picture"], "public"), afterApplicability: note };
@@ -279,7 +276,7 @@ it("draws the app's one note on a moved version-one story once, after its After 
   expect(card).toContain(`<p>Evidence applicability: ${note}</p>`);
 });
 
-// INF-223 / accepted INF-132: gitlab.com plays an image link to an MP4 in its own player,
+// An earlier task / accepted in an earlier task: gitlab.com plays an image link to an MP4 in its own player,
 // and its project-relative upload references resolve inside the merge request's project.
 describe("the layout GitLab can actually display", () => {
   const gitlabUrls = new Map([
@@ -337,7 +334,7 @@ describe("the layout GitLab can actually display", () => {
     ).toEqual(Array(2).fill(Array(2).fill(gitlabUrls.get(image))));
   });
 
-  // INF-290 F2: GitLab runs a description line that starts with a quick action when it saves it.
+  // An earlier task F2: GitLab runs a description line that starts with a quick action when it saves it.
   it("never starts a line with a quick action from the author's words", () => {
     const selected = onGitLab(story(["picture"], "private"));
     selected.why = ["/merge"];
@@ -390,7 +387,7 @@ describe("the layout GitLab can actually display", () => {
   });
 });
 
-// INF-467 direction B and the captain's submitted answers: conventional title,
+// An earlier task and the person's submitted answers: conventional title,
 // no rendered code versions, checked facts with folded commands, paired states.
 describe("version-two stories read in two tiers", () => {
   function tiered(kinds: ("picture" | "recording")[] = ["picture"]): HostedStory {
@@ -416,14 +413,14 @@ describe("version-two stories read in two tiers", () => {
     const card = presentationCardBody(selected);
     const body = presentationMarkdown(selected, urls, "pending");
     const document = parseDocument(card);
-    // INF-706: Before and After head the table's columns, never a label under a picture.
+    // Before and After head the table's columns, never a label under a picture.
     const [table] = tables(card);
     expect(table?.headers).toEqual(["Before", "After"]);
     expect(table?.rows.map((row) => row.map((figure) => Boolean(figure)))).toEqual([[true, true]]);
-    // INF-16998's approved plan: a changed view of still pictures is marked for the card's slider;
+    // An approved plan: a changed view of still pictures is marked for the card's slider;
     // the pull request's description, which GitHub draws, keeps its plain table.
     expect(table?.compare).toBe(true);
-    expect(body).not.toContain("data-inf-compare");
+    expect(body).not.toContain("data-gm-compare");
     expect(DomUtils.findAll((node) => node.name === "figcaption", document.children)).toEqual([]);
     const details = DomUtils.findAll((node) => node.name === "details", document.children);
     expect(details).toHaveLength(1);
@@ -447,7 +444,7 @@ describe("version-two stories read in two tiers", () => {
     }
     expect(body).toBe(presentationMarkdown(selected, urls, "passed"));
   });
-  // INF-706: the captain's answer puts a recording's poster and Play button in the card's table.
+  // The person's answer puts a recording's poster and Play button in the card's table.
   it("tables recordings on the card, stacks them in the pull request, heads new views New, and retains substantive unfinished work in a fold", () => {
     const selected = tiered(["picture", "recording"]);
     selected.unfinished = ["Continue: inspect playback starts once this is merged."];
@@ -455,13 +452,13 @@ describe("version-two stories read in two tiers", () => {
     const body = presentationMarkdown(selected, urls, "passed");
     // Each row pairs the matching entries: the picture beside the picture, the recording beside the recording.
     expect(
-      tables(card)[0]?.rows.map((row) => row.map((figure) => figure?.attribs["data-inf-demo"])),
+      tables(card)[0]?.rows.map((row) => row.map((figure) => figure?.attribs["data-gm-demo"])),
     ).toEqual([
       [undefined, undefined],
       [`app-frame://media/${video}.mp4`, `app-frame://media/${video}.mp4`],
     ]);
     expect(body).not.toContain("<table>");
-    // INF-16998's approved plan: a view holding a recording keeps the side-by-side table.
+    // An approved plan: a view holding a recording keeps the side-by-side table.
     expect(tables(card)[0]?.compare).toBe(false);
     expect(body.split("\n\n").filter((block) => block === urls.get(video))).toHaveLength(2);
     expect(card).toContain("<summary>Not done</summary>");
@@ -495,7 +492,7 @@ describe("version-two stories read in two tiers", () => {
     expect(body).toContain("- [x] \\/merge:");
     expect(body).not.toMatch(/^\/merge/m);
   });
-  // INF-8259's approved plan, part 2: a runbook replaces the app's Live
+  // An approved plan, part 2: a runbook replaces the app's Live
   // validation section by declaring its id, at the place it names.
   it("draws a runbook's Live validation section at its own place in place of the app's", () => {
     const selected: HostedStory = {
@@ -536,8 +533,8 @@ describe("version-two stories read in two tiers", () => {
       "## Scenarios run live\n\n**Scenarios run live** · Demonstrated for this version\n\n- Play both recordings to their end: Passed live",
     );
   });
-  // INF-8259's approved plan, part 3: a runbook replaces the app's checked
-  // facts by declaring their id, and the crewmate still gives `checked`.
+  // An approved plan, part 3: a runbook replaces the app's checked
+  // facts by declaring their id, and the helper still gives `checked`.
   it("draws a runbook's checked facts under Checked in place of the app's list", () => {
     const selected = tiered();
     const [section] = readCardSections(writeChecksTableRunbook(), CHECKS_TABLE_MANIFEST);
@@ -555,7 +552,7 @@ describe("version-two stories read in two tiers", () => {
   });
 });
 
-// INF-497 (the captain on INF-100's PR #138): correct only the words around a
+// An earlier task (the person on an earlier task's PR #138): correct only the words around a
 // published story and leave the story itself unchanged.
 describe("the words around a published story", () => {
   const task = "ab12cd34";
@@ -636,7 +633,7 @@ describe("the words around a published story", () => {
     ).toThrow(/the story was edited or is missing/);
   });
 
-  // INF-290 F2: GitLab runs a line that starts with a quick action; only the captain's click merges.
+  // An earlier task F2: GitLab runs a line that starts with a quick action; only the person's click merges.
   it("never starts a line of the new words with a quick action on GitLab", () => {
     const to = `${corrected}\n/merge\n  /close`;
     const gitlab = replaceAroundPresentation(body, { from: obsolete, to }, task, true, written);
@@ -648,7 +645,7 @@ describe("the words around a published story", () => {
   });
 });
 
-// INF-7476, the user: "My pull requests need to read as plain, clean work".
+// The user: "My pull requests need to read as plain, clean work".
 // The story carries no hidden lines, so the app finds it by the exact text it wrote,
 // and failing that by that text's lines in order.
 describe("finding the story by the text the app wrote", () => {
@@ -674,7 +671,7 @@ describe("finding the story by the text the app wrote", () => {
     );
   });
 
-  // INF-7479 review, the captain's choice: "Find the story line by line, so any edit keeps it found".
+  // An earlier task review, the person's choice: "Find the story line by line, so any edit keeps it found".
   it("refuses when a person edited the story's last line, and a deliberate republish replaces it in place", () => {
     const edited = body.replace("One line.", "One line, reworded by a person.");
     const shown = written.replace("One line.", "One line, reworded by a person.");
@@ -682,7 +679,7 @@ describe("finding the story by the text the app wrote", () => {
       /Someone edited the generated story[\s\S]*current region[\s\S]*reworded by a person/,
     );
     expect(readPresentationRegion(edited, task, [written])).toBe(shown);
-    // The captain's republish passes the region it was shown.
+    // The person's republish passes the region it was shown.
     expect(replacePresentationRegion(edited, shown, next, task, [written])).toBe(
       `Closes #24\n\n${next}\n\nA person's closing note.`,
     );
@@ -736,7 +733,7 @@ describe("finding the story by the text the app wrote", () => {
       /Show the user the saved story and this current region[\s\S]*reworded/,
     );
     expect(readPresentationRegion(edited, task, [long])).toBe(shown);
-    // The captain's republish of the region it was shown replaces it in place.
+    // The person's republish of the region it was shown replaces it in place.
     expect(replacePresentationRegion(edited, shown, next, task, [long])).toBe(
       `Closes #24\n\n${next}\n\nA person's closing note.`,
     );

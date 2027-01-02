@@ -55,8 +55,8 @@ test("records page one per task beside the cards, and the character returns when
   try {
     const { page } = launched;
     await send(page, `${SPAWN_PROMPT_MARKER} Read the tide tables`);
-    const crewKey = await taskKey(page, "Read the tide tables");
-    await expect(reportLine(page, crewKey)).toBeVisible({ timeout: 30_000 });
+    const studioKey = await taskKey(page, "Read the tide tables");
+    await expect(reportLine(page, studioKey)).toBeVisible({ timeout: 30_000 });
     const character = page.locator("[data-character-frame]");
     await expect(character).toBeVisible();
     await expandDock(page, "now");
@@ -69,7 +69,7 @@ test("records page one per task beside the cards, and the character returns when
     await expect(character).toHaveAttribute("inert", "");
     await page.screenshot({ path: test.info().outputPath("dark-record.png") });
 
-    await pressRow(page, crewKey);
+    await pressRow(page, studioKey);
     await expect(pagerAt(page, 1, 2)).toBeVisible();
     await pressRow(page, chart.key);
     await expect(pagerAt(page, 1, 2)).toBeVisible();
@@ -101,7 +101,7 @@ test("records page one per task beside the cards, and the character returns when
     await expect
       .poll(() => scroller.evaluate((el) => el.scrollHeight - el.clientHeight))
       .toBeGreaterThan(0);
-    // The body frame now ends Info (INF-2261), below the quest list: an
+    // The body frame now ends Info, below the quest list: an
     // undrawn frame there paints only once scrolled into view.
     await expectRecordBody(page);
     await expect

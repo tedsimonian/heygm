@@ -30,8 +30,8 @@ import {
 } from "../../src/shared/taskBrowser";
 import { customApiCaFixture } from "../helpers/customApiCaFixture";
 import { scratchDir } from "../helpers/scratchDirs";
-import { crewComposer, crewmateView, RANDOM_HELPER, sentWords } from "./crewmateTab";
 import { cardBody } from "./frames";
+import { helperView, RANDOM_HELPER, sentWords, studioComposer } from "./helperTab";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type Rect, resizeWindow, within } from "./layout";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
@@ -89,14 +89,14 @@ import {
 } from "./windowKeys";
 
 /**
- * A task's own browser as the captain sees it (docs/task-browser.md, "The
- * view", "From a card" and "A second page"). The captain opens a task's
- * browser from its record and watches the crewmate drive it, a crewmate's
+ * A task's own browser as the person sees it (docs/task-browser.md, "The
+ * view", "From a card" and "A second page"). The person opens a task's
+ * browser from its record and watches the helper drive it, a helper's
  * card opens its task's browser and answers nothing, and a page's second
  * page opens inside the task's browser, named by its own site. Each journey
  * serves its own pages on this Mac.
  *
- * The crewmate is the mock provider's script (`taskBrowserJourneys`): it
+ * The helper is the mock provider's script (`taskBrowserJourneys`): it
  * acts only on refs the real outline gave it and reports what the real page
  * said, so the report is the page's own words passed through the product.
  */
@@ -112,10 +112,10 @@ test.afterAll(async () => {
 });
 
 /**
- * The page the captain watches: green, so its own pixels can be told from
+ * The page the person watches: green, so its own pixels can be told from
  * the app's in the view; it keeps a name in its site data, and it says
  * "Ready to send" only once the spec tells its server so, which is what
- * keeps the crewmate's turn - its driving - running until then.
+ * keeps the helper's turn - its driving - running until then.
  */
 const WATCHED_PAGE = `<!doctype html>
 <html>
@@ -143,7 +143,7 @@ const WATCHED_PAGE = `<!doctype html>
   </body>
 </html>`;
 
-test("the captain opens a task's browser from its record and watches the crewmate drive it", async () => {
+test("the person opens a task's browser from its record and watches the helper drive it", async () => {
   const { page, app } = launched;
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const shoot = async (target: Locator, name: string): Promise<void> => {
@@ -171,22 +171,21 @@ test("the captain opens a task's browser from its record and watches the crewmat
         return row ? window.heygm.tasks.detail(row.id) : null;
       }, title);
 
-    const task =
-      await test.step("the crewmate opens its browser and keeps driving it", async () => {
-        await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
-        await promptInput(page).press("Enter");
-        await expect
-          .poll(async () => (await detail())?.browser?.state ?? "", { timeout: 60_000 })
-          .toBe("open");
-        // The name is typed and the crewmate waits on the page: its turn runs.
-        await expect
-          .poll(() => pageSays(launched.app, watchedUrl, "name").catch(() => null))
-          .not.toBeNull();
-        await expect
-          .poll(async () => (await detail())?.browser, { timeout: 30_000 })
-          .toMatchObject({ state: "open", site: new URL(watchedUrl).host });
-        return (await detail()) as TaskDetail;
-      });
+    const task = await test.step("the helper opens its browser and keeps driving it", async () => {
+      await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
+      await promptInput(page).press("Enter");
+      await expect
+        .poll(async () => (await detail())?.browser?.state ?? "", { timeout: 60_000 })
+        .toBe("open");
+      // The name is typed and the helper waits on the page: its turn runs.
+      await expect
+        .poll(() => pageSays(launched.app, watchedUrl, "name").catch(() => null))
+        .not.toBeNull();
+      await expect
+        .poll(async () => (await detail())?.browser, { timeout: 30_000 })
+        .toMatchObject({ state: "open", site: new URL(watchedUrl).host });
+      return (await detail()) as TaskDetail;
+    });
 
     await test.step("its record's Browser line names the site and who drives, and Open shows the view", async () => {
       await expandDock(page, "now");
@@ -194,16 +193,16 @@ test("the captain opens a task's browser from its record and watches the crewmat
       await expect(recordCard(page)).toHaveAttribute("data-task-record", task.id);
       await expectRecordBody(page);
       const line = taskFact(recordCard(page), "browser");
-      await expect(line).toHaveAttribute("data-browser-driver", "crewmate");
+      await expect(line).toHaveAttribute("data-browser-driver", "helper");
       await expect(line).toHaveAttribute("title", new URL(watchedUrl).host);
       await shoot(recordCard(page), "record-after-dark.png");
       await line.locator("[data-browser-open]").click();
       await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "watching");
     });
 
-    await test.step("the card's tabs read Info, Timeline, Activity, Crewmate and Browser with the page's title, and the keys and command search move between them", async () => {
+    await test.step("the card's tabs read Info, Timeline, Activity, Helper and Browser with the page's title, and the keys and command search move between them", async () => {
       const { tabs, selected } = taskTabs(page);
-      // INF-2261: Activity is its own tab between Info and Crewmate; the plan
+      // Activity is its own tab between Info and Helper; the plan
       // for outside request #457 puts Timeline next to Info.
       await expect(tabs).toHaveText([
         INFO_TAB_LABEL,
@@ -226,7 +225,7 @@ test("the captain opens a task's browser from its record and watches the crewmat
       await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "watching");
       await expect(selected).toHaveText(browserTabLabel("Sign up"));
       await runFromSearch(app, page, "cards.previous-tab");
-      await expect(crewmateView(page, task.id)).toBeVisible();
+      await expect(helperView(page, task.id)).toBeVisible();
       await runFromSearch(app, page, "cards.next-tab");
       await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "watching");
     });
@@ -268,24 +267,24 @@ test("the captain opens a task's browser from its record and watches the crewmat
     });
 
     const browser = view(page, task.id);
-    const foldedCrew = browser.locator("[data-browser-crew-folded]");
-    const crewDock = browser.locator("[data-browser-crew]");
-    const field = crewComposer(crewDock);
+    const foldedStudio = browser.locator("[data-browser-studio-folded]");
+    const studioDock = browser.locator("[data-browser-studio]");
+    const field = studioComposer(studioDock);
     const steer = "Keep the confirmation visible after sending the form.";
-    await test.step("the cardless browser starts folded and the reply key sends on the Crewmate tab's lane", async () => {
-      await expect(foldedCrew).toBeVisible();
+    await test.step("the cardless browser starts folded and the reply key sends on the Helper tab's lane", async () => {
+      await expect(foldedStudio).toBeVisible();
       await expect(field).toHaveCount(0);
       await pressWindowKey(app, "l", ["meta", "shift"]);
       await expect(field).toBeFocused();
       await field.fill(steer);
       await pressKey(field, "Enter");
-      await expect(sentWords(crewDock, "captain")).toHaveText(steer);
+      await expect(sentWords(studioDock, "person")).toHaveText(steer);
       await expect(browser).toHaveAttribute("data-browser-state", "watching");
       await pressWindowKey(app, "\\", ["meta"]);
-      await expect(foldedCrew.locator("button")).toBeFocused();
+      await expect(foldedStudio.locator("button")).toBeFocused();
     });
 
-    await test.step("the Firstmate input under the view carries the task", async () => {
+    await test.step("the GM input under the view carries the task", async () => {
       await promptInput(page).fill("how is the check going?");
       await promptInput(page).press("Enter");
       await expect
@@ -294,7 +293,7 @@ test("the captain opens a task's browser from its record and watches the crewmat
       await expect(view(page, task.id)).toBeVisible();
     });
 
-    await test.step("once the crewmate's turn ends, nobody drives and its browser stays", async () => {
+    await test.step("once the helper's turn ends, nobody drives and its browser stays", async () => {
       ready = true;
       await expect
         .poll(async () => (await detail())?.outcome ?? "", { timeout: 60_000 })
@@ -304,13 +303,13 @@ test("the captain opens a task's browser from its record and watches the crewmat
       });
       expect((await detail())?.browser?.state).toBe("open");
       expect(await windowCount(launched.app)).toBe(before + 1);
-      await expect(foldedCrew.locator("[data-thread-cue-said]")).toHaveText(/\S/);
+      await expect(foldedStudio.locator("[data-thread-cue-said]")).toHaveText(/\S/);
       await pressWindowKey(app, "\\", ["meta"]);
-      await expect(crewDock.locator("[data-crew-block=report]")).toContainText(
+      await expect(studioDock.locator("[data-studio-block=report]")).toContainText(
         MOCK_BROWSER_WATCH_REPORT_PREFIX,
       );
       await pressWindowKey(app, "\\", ["meta"]);
-      await expect(foldedCrew).toBeVisible();
+      await expect(foldedStudio).toBeVisible();
       await shoot(view(page, task.id), "view-nobody-dark.png");
     });
 
@@ -331,7 +330,7 @@ test("the captain opens a task's browser from its record and watches the crewmat
       await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "stopped");
       await expect(view(page, task.id).locator("[data-browser-stopped]")).toHaveAttribute(
         "data-browser-stopped",
-        "captain",
+        "person",
       );
       await expect.poll(() => windowCount(launched.app)).toBe(before);
       await shoot(view(page, task.id), "view-stopped-dark.png");
@@ -348,22 +347,22 @@ test("the captain opens a task's browser from its record and watches the crewmat
       expect(await windowCount(launched.app)).toBe(before + 1);
     });
 
-    await test.step("taking the page from the record's browser keeps the Crewmate lane and the privacy notice", async () => {
+    await test.step("taking the page from the record's browser keeps the Helper lane and the privacy notice", async () => {
       await browser.getByRole("button", { name: m.cardPageTake() }).click();
-      await expect(browser).toHaveAttribute("data-browser-state", "captain");
+      await expect(browser).toHaveAttribute("data-browser-state", "person");
       await expect(browser.locator("[data-browser-sharing]")).toContainText(
         m.cardPageGiveNotice({ helper: helperName("random") }),
       );
       await pressWindowKey(app, "l", ["meta", "shift"]);
       await expect(field).toBeFocused();
-      await expect(sentWords(crewDock, "captain")).toHaveText(steer);
+      await expect(sentWords(studioDock, "person")).toHaveText(steer);
       await runFromSearch(app, page, "browser.page");
       await expect(browser.locator("[data-browser-page]")).toBeFocused();
       await pressWindowKey(app, "\\", ["meta"]);
-      await expect(foldedCrew).toBeVisible();
+      await expect(foldedStudio).toBeVisible();
       await expect(browser.locator("[data-browser-page]")).toBeFocused();
       await browser.getByRole("button", { name: m.cardPageGive() }).click();
-      await expect(browser).not.toHaveAttribute("data-browser-state", "captain");
+      await expect(browser).not.toHaveAttribute("data-browser-state", "person");
     });
 
     await test.step("Hide puts the view away and the browser keeps running", async () => {
@@ -389,16 +388,16 @@ const PAGE_NOTE_WORDS = "Two things on the sign-up page.";
 
 /**
  * Intent: the accepted Point at plan's running page - "marks a local page and
- * reads the crewmate's side". Promised result: the crewmate reads the page,
+ * reads the helper's side". Promised result: the helper reads the page,
  * each numbered place and what is under it, with one marked picture per held
  * picture; nothing leaves before the send, and the pointer never reaches the
  * page while it marks. Data: the sign-up page this journey serves, driven by
- * the scripted crewmate, and the outline the product itself reads of it.
+ * the scripted helper, and the outline the product itself reads of it.
  * Completion signal: the provider request that carries the Pointed at lines.
  * Portable: a local page and the window's own pointer and keys. The app is
  * this file's shared one; the task, its page and its browser are this test's.
  */
-test("the captain points at a task's running page by keys and by pointer, and its crewmate reads each place", async () => {
+test("the person points at a task's running page by keys and by pointer, and its helper reads each place", async () => {
   const { page, app } = launched;
   let ready = false;
   const watched = createServer((request, response) => {
@@ -425,7 +424,7 @@ test("the captain points at a task's running page by keys and by pointer, and it
     await expect
       .poll(async () => (await detail())?.browser?.state ?? "", { timeout: 60_000 })
       .toBe("open");
-    // The crewmate typed the name and waits on the page: its turn runs.
+    // The helper typed the name and waits on the page: its turn runs.
     await expect
       .poll(() => pageSays(app, watchedUrl, "name", "value").catch(() => null), {
         timeout: 30_000,
@@ -443,7 +442,7 @@ test("the captain points at a task's running page by keys and by pointer, and it
 
     const pointAt = browser.locator("[data-browser-point-at]");
     const layer = browser.locator("[data-browser-pointing]");
-    const queued = browser.locator("[data-crew-notes]");
+    const queued = browser.locator("[data-studio-notes]");
     const pop = page.getByRole("dialog", { name: new RegExp(`^${ANNOTATE} `) });
     const comment = pop.getByRole("textbox", { name: NOTE_COMMENT_LABEL });
     const picture = { width: TASK_BROWSER_PAGE.width, height: TASK_BROWSER_PAGE.height };
@@ -492,7 +491,7 @@ test("the captain points at a task's running page by keys and by pointer, and it
         await expect(layer).toHaveAttribute("data-browser-stepped", "button Send");
         await page.keyboard.press("Enter");
         await expect(pop).toBeVisible();
-        // The popover shows the picture that will go; watching, it shows the crewmate nothing new.
+        // The popover shows the picture that will go; watching, it shows the helper nothing new.
         await expect(pop.locator("[data-note-page-picture] [data-marked-copy]")).toBeVisible();
         await expect(pop.locator("[data-note-page-shows]")).toHaveCount(0);
         await untilFocused(comment);
@@ -501,7 +500,7 @@ test("the captain points at a task's running page by keys and by pointer, and it
         await pressKey(comment, "Enter");
         await expect(pop).toHaveCount(0);
         await expect(layer).toHaveCount(0);
-        await expect(queued).toHaveAttribute("data-crew-notes", "1");
+        await expect(queued).toHaveAttribute("data-studio-notes", "1");
         await expect.poll(async () => (await canvasReading(page)).frames).toBeGreaterThan(still);
         return { keyed: noteOn({ ...picture, box: button }, KEYS_NOTE), button };
       });
@@ -523,14 +522,14 @@ test("the captain points at a task's running page by keys and by pointer, and it
         await untilFocused(comment);
         await typeInto(comment, POINTER_NOTE);
         await pressKey(comment, "Enter");
-        await expect(queued).toHaveAttribute("data-crew-notes", "2");
+        await expect(queued).toHaveAttribute("data-studio-notes", "2");
         // The window's pointer lands on a whole window pixel: the press is this near its aim.
         return { middle, slack: Math.ceil(picture.width / drawn.width) + 1 };
       });
 
-    await test.step("nothing leaves before the send; sent from the crewmate's box, the crewmate reads each place and gets each held picture", async () => {
+    await test.step("nothing leaves before the send; sent from the helper's box, the helper reads each place and gets each held picture", async () => {
       expect(reads()).toHaveLength(0);
-      const field = crewComposer(browser.locator("[data-browser-crew]"));
+      const field = studioComposer(browser.locator("[data-browser-studio]"));
       await field.fill(PAGE_NOTE_WORDS);
       await pressKey(field, "Enter");
       await expect.poll(() => reads().length, { timeout: 30_000 }).toBeGreaterThan(0);
@@ -553,15 +552,15 @@ test("the captain points at a task's running page by keys and by pointer, and it
       expect(near.filter((line) => served.includes(line))).toHaveLength(1);
       // Two held pictures, one for each time Point at held the page: the page changed between.
       expect(newestPictures(request)).toHaveLength(2);
-      await expect(queued).toHaveAttribute("data-crew-notes", "0");
+      await expect(queued).toHaveAttribute("data-studio-notes", "0");
       // The page never got the press on its button: it says nothing was sent.
       expect(await pageSays(app, watchedUrl, "out")).toBe("");
     });
 
-    await test.step("on a browser the captain holds, a press with Point at on marks the page's button and never presses it, and the note says its picture shows the page to the helper", async () => {
+    await test.step("on a browser the person holds, a press with Point at on marks the page's button and never presses it, and the note says its picture shows the page to the helper", async () => {
       ready = true;
       await expect(browser).toHaveAttribute("data-browser-state", "nobody", { timeout: 60_000 });
-      // The crewmate pressed Send as its turn ended. From here the page counts each press on that button.
+      // The helper pressed Send as its turn ended. From here the page counts each press on that button.
       await onPage(
         app,
         watchedUrl,
@@ -576,12 +575,12 @@ test("the captain points at a task's running page by keys and by pointer, and it
         })()`,
       );
       await browser.getByRole("button", { name: m.cardPageTake() }).click();
-      await expect(browser).toHaveAttribute("data-browser-state", "captain");
+      await expect(browser).toHaveAttribute("data-browser-state", "person");
       await pointAt.click();
       await expect(layer).toBeVisible();
       await atRest(page, layer);
       const drawn = (await layer.boundingBox()) as Rect;
-      // The press that marked the button while watching, now that the captain's presses reach the page.
+      // The press that marked the button while watching, now that the person's presses reach the page.
       await page.mouse.move(
         drawn.x + (aimed.middle.x * drawn.width) / picture.width,
         drawn.y + (aimed.middle.y * drawn.height) / picture.height,
@@ -594,13 +593,13 @@ test("the captain points at a task's running page by keys and by pointer, and it
       await pressKey(comment, "Escape");
       await expect(pop).toHaveCount(0);
       await expect(layer).toHaveCount(0);
-      await expect(queued).toHaveAttribute("data-crew-notes", "0");
-      // With Point at off, the captain's press on the same button is the first the page counts.
+      await expect(queued).toHaveAttribute("data-studio-notes", "0");
+      // With Point at off, the person's press on the same button is the first the page counts.
       // The page takes presses in the order they were made, so the one that made the mark never reached it.
       await clickOnPage(app, page, task.id, watchedUrl, "send");
       await expect.poll(() => pageSays(app, watchedUrl, "out")).toBe("1");
       await browser.getByRole("button", { name: m.cardPageGive() }).click();
-      await expect(browser).not.toHaveAttribute("data-browser-state", "captain");
+      await expect(browser).not.toHaveAttribute("data-browser-state", "person");
     });
   } finally {
     await stopTaskBrowsers(page);
@@ -608,7 +607,7 @@ test("the captain points at a task's running page by keys and by pointer, and it
   }
 });
 
-test("a crewmate's card opens its task's browser and answers nothing", async () => {
+test("a helper's card opens its task's browser and answers nothing", async () => {
   const { page, app } = launched;
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const shoot = async (target: Locator, name: string): Promise<void> => {
@@ -642,14 +641,14 @@ test("a crewmate's card opens its task's browser and answers nothing", async () 
     const cardRegion = shownCard(page, MOCK_BROWSER_CARD_TITLE);
 
     const task =
-      await test.step("the crewmate leaves its browser open and a card whose button reads Try it", async () => {
+      await test.step("the helper leaves its browser open and a card whose button reads Try it", async () => {
         await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
         await promptInput(page).press("Enter");
         await expect
           .poll(async () => (await detail())?.outcome ?? "", { timeout: 60_000 })
           .toContain(MOCK_BROWSER_CARD_REPORT);
         const current = (await detail()) as TaskDetail;
-        // The host named the browser the task holds, and the crewmate only the label.
+        // The host named the browser the task holds, and the helper only the label.
         expect(await savedCard()).toMatchObject({
           taskId: current.id,
           attachment: {
@@ -692,7 +691,7 @@ test("a crewmate's card opens its task's browser and answers nothing", async () 
       expect((await detail())?.status).toBe(task.status);
     });
 
-    // INF-4578's direction A, piece 3: the card whose own button opened the
+    // Piece 3: the card whose own button opened the
     // page docks beside it, its checklist readable, its choices behind Back
     // to the card.
     const column = view(page, task.id).locator("[data-browser-request]");
@@ -761,7 +760,7 @@ test("a crewmate's card opens its task's browser and answers nothing", async () 
       // The follow-up is answered too, so Hide does not put the opener aside.
       await expect.poll(async () => (await savedCard())?.awaiting ?? null).toBeNull();
       await expect(
-        view(page, task.id).locator("[data-browser-crew], [data-browser-crew-folded]"),
+        view(page, task.id).locator("[data-browser-studio], [data-browser-studio-folded]"),
       ).toHaveCount(0);
       await expect(cardBody(column, MOCK_BROWSER_RAISED_TITLE).locator("body")).toContainText(
         MOCK_BROWSER_RAISED_STEP,
@@ -800,9 +799,9 @@ test("a crewmate's card opens its task's browser and answers nothing", async () 
       expect(await savedCard()).toMatchObject({ status: "ready" });
     });
 
-    // INF-5474's plan, piece 1: one press brings a stopped page back, and when
-    // nothing answers at it the crewmate is asked once for that outage.
-    await test.step("once its build stops too, Try it opens the page again and asks the crewmate once", async () => {
+    // A plan, piece 1: one press brings a stopped page back, and when
+    // nothing answers at it the helper is asked once for that outage.
+    await test.step("once its build stops too, Try it opens the page again and asks the helper once", async () => {
       const { port } = watched.address() as AddressInfo;
       const wakes = () =>
         (launched.mockProvider?.requestBodies() ?? [])
@@ -873,7 +872,7 @@ test("a crewmate's card opens its task's browser and answers nothing", async () 
  * each page has a site of its own. The shop's Pay opens the bank's check as
  * a second page and says it was paid once the bank answers it. The check is
  * green, so its pixels show in the view; it says "Ready to approve" only
- * once the spec tells its server so, which keeps the crewmate's turn - and
+ * once the spec tells its server so, which keeps the helper's turn - and
  * both pages - up until then, and closes itself a moment after Approve.
  */
 const shopPage = (bank: string): string => `<!doctype html>
@@ -1005,7 +1004,7 @@ test("a page's second page opens inside the task's browser, named by its own sit
       await expect(tabs.nth(0)).toHaveText(browserTabLabel("Payment"));
       await expect(tabs.nth(1)).toHaveText(browserTabLabel("Verify payment"));
       await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-      // Watching is not control: the crewmate's page stays its own.
+      // Watching is not control: the helper's page stays its own.
       await expect(tabs.nth(0)).toBeDisabled();
       await expect(shown.locator("[data-browser-site]")).toHaveText(bankSite);
       // The view draws the bank's own page: its green.
@@ -1021,7 +1020,7 @@ test("a page's second page opens inside the task's browser, named by its own sit
       }
     });
 
-    await test.step("once approved, the check closes itself and the crewmate is back on the shop", async () => {
+    await test.step("once approved, the check closes itself and the helper is back on the shop", async () => {
       ready = true;
       await expect
         .poll(async () => (await detail())?.outcome ?? "", { timeout: 60_000 })
@@ -1056,7 +1055,7 @@ test("a page's second page opens inside the task's browser, named by its own sit
   }
 });
 
-// INF-5474's plan, piece 1: a task's browser open when the app quits is kept
+// A plan, piece 1: a task's browser open when the app quits is kept
 // with its task, so after the app starts again on the same data its card says
 // it stopped, and Try it opens that page again (docs/task-browser.md, "After a restart").
 test("a task's browser open at the quit opens again from its card after the app starts again on the same data", async () => {
@@ -1085,7 +1084,7 @@ test("a task's browser open at the quit opens again from its card after the app 
   try {
     await resizeWindow(app.app, app.page, { width: 1280, height: 900 });
     const task =
-      await test.step("the crewmate leaves its task's browser open at the page", async () => {
+      await test.step("the helper leaves its task's browser open at the page", async () => {
         await promptInput(app.page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
         await promptInput(app.page).press("Enter");
         await expect
@@ -1109,7 +1108,7 @@ test("a task's browser open at the quit opens again from its card after the app 
         url: pageUrl,
         quit: true,
       });
-      // The task waits on the captain, so its row shows the card it waits on.
+      // The task waits on the person, so its row shows the card it waits on.
       await pressRow(app.page, task.key);
       await expect(shownCard(app.page, MOCK_BROWSER_CARD_TITLE)).toBeVisible();
       await expect(strip().locator("[data-attachment-line]")).toContainText(new URL(pageUrl).host);

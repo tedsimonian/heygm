@@ -8,7 +8,7 @@ import { keepTyped, typedBoxes, typedIn } from "./typedWords";
  * What is written under a card, or to a helper on its running work, and not
  * sent yet (docs/composer.md, "Kept across a close"): its words, pastes, files
  * and pictures wait on this computer, so a close, a quit or an update loses
- * none of them. The first mate's computer keeps an open card's words too, for
+ * none of them. The GM's computer keeps an open card's words too, for
  * every window (./cardDrafts.ts); these are the last ones, which it may not
  * have heard yet, and what it never keeps.
  */
@@ -43,7 +43,7 @@ export function mirrorReplyDrafts(
 ): void {
   for (const owner of changed(now, previous)) {
     const words = now[owner] ?? "";
-    // Another window's words are kept at the first mate's computer, and come back from there.
+    // Another window's words are kept at the GM's computer, and come back from there.
     keepTyped(boxOf(owner), wordsTaken(owner, words) ? "" : words);
   }
 }
@@ -60,9 +60,9 @@ export function keepReplies(
       keepChips(boxOf(owner), NO_CHIPS);
     }
   };
-  /** The cards that closed while the app did, once this window shows the only first mate there is. */
+  /** The cards that closed while the app did, once this window shows the only GM there is. */
   const sweep = (state: ShellState) => {
-    if (!state.cardsSnapshotLoaded || state.firstMates?.rows.length !== 1) return;
+    if (!state.cardsSnapshotLoaded || state.gms?.rows.length !== 1) return;
     const open = new Set(state.ownedCards.map((card) => card.id));
     const closed = (box: string) =>
       box.startsWith(BOXES) && !open.has(ownerOf(box)) && !ofPage(ownerOf(box));
@@ -93,10 +93,7 @@ export function keepReplies(
       const open = new Set(state.ownedCards.map((card) => card.id));
       forget(previous.ownedCards.map((card) => card.id).filter((id) => !open.has(id)));
     }
-    if (
-      state.cardsSnapshotLoaded !== previous.cardsSnapshotLoaded ||
-      state.firstMates !== previous.firstMates
-    )
+    if (state.cardsSnapshotLoaded !== previous.cardsSnapshotLoaded || state.gms !== previous.gms)
       sweep(state);
   });
 }

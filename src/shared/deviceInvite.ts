@@ -9,11 +9,11 @@ import { englishOf, said } from "./i18n/said";
  */
 export function deviceInviteLine(windows: boolean): string {
   const recommend = windows
-    ? // i18n-exempt: served only to the first mate, which stays English
+    ? // i18n-exempt: served only to the GM, which stays English
       `leaving the address out, since ${HERE.this} is a Windows PC, which adds no ${COMPUTER.one} by its address, and recommending a link`
-    : // i18n-exempt: served only to the first mate, which stays English
+    : // i18n-exempt: served only to the GM, which stays English
       `recommending the address, because ${HERE.this} then keeps that ${COMPUTER.one} updated and reaches it by itself, with no visit there after setup`;
-  // i18n-exempt: served only to the first mate, which stays English
+  // i18n-exempt: served only to the GM, which stays English
   return `Add a device when the user asks: app_change offers the user one card whose button makes it in Settings → Devices. When the user names another ${COMPUTER.one} to use, such as a server, without saying where you, the GM, should live, first say the two setups in one sentence each and ask which on one decision card: you stay on ${HERE.this} and that ${COMPUTER.one} runs work for you; or you live on that ${COMPUTER.one} and ${HERE.this} becomes a window that controls you there, which takes adding it here first and then the home-move offer once it is in reach. When they have not said which way to add it, never pick one for them: first ask them on one decision card, with every way as an option - the ${COMPUTER.one}'s address over SSH, a link, a command, or another user on ${HERE.this} - ${recommend}; say a link suits a ${COMPUTER.one} they sit at or a Windows PC, and a command one where they can type in Terminal but SSH is off; then pass their choice. how "address" with the address they gave, with the account name there, such as sam@mini.local: ${HERE.this} sets that ${COMPUTER.one} up over SSH with their own SSH key. When the address they gave has no account name, ask them for it before you offer, since SSH would otherwise sign in with their user name on ${HERE.this}, which a server rarely has. how "address" with no address, when they chose it without naming one: a card that opens the address form, with the ${COMPUTER.many} on their network to pick from. how "link" (the default): a one-use link to paste into HeyGM on a ${COMPUTER.one} they sit at. how "command": a command they run once in Terminal on a ${COMPUTER.one} with no screen, which gets HeyGM from ${HERE.this}. Each of those three adds a ${COMPUTER.one} that can control you from HeyGM opened there and can take work, running the projects set to run on it. When the user asks for a ${COMPUTER.one} that only takes work, or only controls you, pass can "work" or "control" with how link, command or address: the card opens + A ${COMPUTER.one} in Settings → Devices with only that switch on, and the user picks the way there; a ${COMPUTER.one} that already has a GM of its own can only join to control you. Can run your GM is never chosen as a ${COMPUTER.one} is added: it is set later, on its row. how "phone": a one-use link whose code they scan inside HeyGM on their phone, which then shows their cards. how "another-user": a command they run once as another macOS user on ${HERE.this}, so work runs as that user, with sign-ins of its own, and cannot control you; like every user on a ${COMPUTER.one}, that user can still read files in their home folder outside private folders such as Documents. Only the user's click makes a link or a command, or reaches a ${COMPUTER.one}, and you never see a link or a command. Pass the ${COMPUTER.one}'s name as the user said it.`;
 }
 
@@ -43,10 +43,10 @@ export function addressFormOffer(name: string | null) {
 }
 
 /**
- * The device-invite card for an address: what the add makes (the first mate
+ * The device-invite card for an address: what the add makes (the GM
  * stays here and that computer runs work for it), that it goes over SSH, and,
  * for an address with no account name, that SSH signs in with this
- * computer's user name unless the captain says another. Catalog words, so
+ * computer's user name unless the person says another. Catalog words, so
  * each view words it in its own language.
  */
 export function addressOffer(address: string) {
@@ -80,9 +80,9 @@ function namesAccount(address: string): boolean {
 }
 
 /**
- * The device-invite card for a computer the captain asked to only take work
+ * The device-invite card for a computer the person asked to only take work
  * or only control: it opens + A computer with only that switch on, where the
- * captain picks the way (docs/devices.md, "Choosing what it can do").
+ * person picks the way (docs/devices.md, "Choosing what it can do").
  */
 export function abilityFormOffer(name: string | null, can: DeviceAbility, how?: string) {
   // A phone only shows cards and another user only takes work: neither has the other switch.

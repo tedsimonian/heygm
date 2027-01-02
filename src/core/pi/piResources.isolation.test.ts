@@ -9,12 +9,10 @@ vi.mock("@earendil-works/pi-coding-agent", () => {
 
 it("builds and fingerprints the served prompts without loading the Pi runtime", async () => {
   const prompts = await import("./piResources");
-  expect(prompts.buildCrewmateSystemPrompt("claude")).toContain(
-    prompts.crewmateBackendNote("claude"),
-  );
-  expect(prompts.buildCrewmateSystemPrompt("pi")).toContain(prompts.crewmateBackendNote("pi"));
-  expect(prompts.firstmatePromptSha()).toBe(
-    createHash("sha256").update(prompts.buildFirstmateSystemPrompt()).digest("hex"),
+  expect(prompts.buildHelperSystemPrompt("claude")).toContain(prompts.helperBackendNote("claude"));
+  expect(prompts.buildHelperSystemPrompt("pi")).toContain(prompts.helperBackendNote("pi"));
+  expect(prompts.gmPromptSha()).toBe(
+    createHash("sha256").update(prompts.buildGmSystemPrompt()).digest("hex"),
   );
   expect(prompts.kindClassifierInstructionSha()).toBe(
     createHash("sha256").update(prompts.buildKindClassifierInstruction()).digest("hex"),

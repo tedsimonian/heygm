@@ -47,10 +47,10 @@ export function contractVersionOf(revisionFiles: readonly string[]): string {
 }
 
 /** The revision files the packaged app's build listed; undefined everywhere else. */
-declare const __FM_CONTRACT_REVISIONS__: readonly string[] | undefined;
+declare const __GM_CONTRACT_REVISIONS__: readonly string[] | undefined;
 
-export const FIRSTMATE_CONTRACT_VERSION = contractVersionOf(
-  typeof __FM_CONTRACT_REVISIONS__ === "undefined"
+export const GM_CONTRACT_VERSION = contractVersionOf(
+  typeof __GM_CONTRACT_REVISIONS__ === "undefined"
     ? contractRevisionFiles()
-    : __FM_CONTRACT_REVISIONS__,
+    : __GM_CONTRACT_REVISIONS__,
 );

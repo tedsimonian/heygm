@@ -1,13 +1,13 @@
 import { AUTOMATIC_EMOTE_WORDS } from "@shared/emotes";
 
 /**
- * The Firstmate's reply line (INF-772's plan, the captain's Approve and
- * build; docs/composer.md "The last turn"): the one line the captain reads
+ * The GM's reply line (a plan, the person's Approve and
+ * build; docs/composer.md "The last turn"): the one line the person reads
  * beside their last message once the turn that read it ends.
  *
  * Its closing words say it, one short sentence by instruction alone (the
- * host cuts nothing it did not write), whatever else the turn did (INF-4453,
- * the captain's words: "any turn ending reply should count as the line and
+ * host cuts nothing it did not write), whatever else the turn did (an earlier task,
+ * the person's words: "any turn ending reply should count as the line and
  * show up"). When the turn closed with no words, the typed facts it recorded
  * where each call succeeded give the line: the latest card it showed, else
  * the app's own words, else Got it when something took effect. No words and
@@ -17,7 +17,7 @@ export type ReplyFacts = {
   closing?: string;
   /** Latest shown or revised card title. */
   latest?: string;
-  /** Latest app-written reply, used only when the Firstmate gave no words. */
+  /** Latest app-written reply, used only when the GM gave no words. */
   app?: string;
   acted?: boolean;
 };
@@ -30,7 +30,7 @@ export function replyLine(facts: ReplyFacts): string | undefined {
 }
 
 /**
- * The closing words as the Firstmate wrote them, line breaks kept, when they
+ * The closing words as the GM wrote them, line breaks kept, when they
  * are the reply line and differ from it: the conversation shows them
  * (docs/composer.md "The conversation"). Otherwise nothing, and it shows
  * the line.

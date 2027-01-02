@@ -33,7 +33,7 @@ const READ_EVERY_MS = 3_000;
 /** How long a home restarting for its update has to answer before the row says it has not come back. */
 const BACK_WITHIN_MS = 3 * 60_000;
 
-/** What command search's Update the first mate's computer focuses: Update, or the row's first button while there is none. */
+/** What command search's Update the GM's computer focuses: Update, or the row's first button while there is none. */
 export const HOME_UPDATE_ROW =
   "[data-home-update-primary]:not([disabled]), [data-home-update]:not(:has([data-home-update-primary])) button:not([disabled])";
 /** Its Check for updates, which the Check for updates command presses on a window that controls another. */
@@ -57,15 +57,15 @@ const DOT_COLOR = {
 
 /**
  * Settings → General on a computer that controls another (docs/view.md,
- * "Updating the first mate's computer"; INF-14651's plan, the captain's
- * "updating the first mate instance is the happy path ... we should make
+ * "Updating the GM's computer"; a plan, the person's
+ * "updating the GM instance is the happy path ... we should make
  * that the primary front and center"): the first row of the update area is
  * HeyGM on that computer, with its version, where its update stands,
  * and Check for updates beside a filled Update on the title line. Update
  * reads that computer again first, then asks, naming the version, the
  * running work, the computers that follow and that nothing undoes it from
  * here. Under it, every computer that follows that computer's version, with
- * its version and step (the captain's pick "A row for every computer").
+ * its version and step (the person's pick "A row for every computer").
  */
 export function HomeUpdateRow({ mac, checks }: { mac: ViewMac; checks: boolean }) {
   const update = useHomeUpdateState((state) => state.update);
@@ -234,7 +234,7 @@ export function HomeUpdateRow({ mac, checks }: { mac: ViewMac; checks: boolean }
       <SettingRow
         id="home-update"
         title={m.viewHomeUpdateRow({ name })}
-        titleTag={<Badge tone="accent">{m.settingsHomeUpdateFirstMate()}</Badge>}
+        titleTag={<Badge tone="accent">{m.settingsHomeUpdateGm()}</Badge>}
         description={m.settingsVersionRunning({ name: capitalized(versionName(update.version)) })}
         detail={
           <>
@@ -321,10 +321,10 @@ export function HomeUpdateRow({ mac, checks }: { mac: ViewMac; checks: boolean }
 }
 
 /**
- * Every computer that follows the first mate's computer's version, one row
+ * Every computer that follows the GM's computer's version, one row
  * each with its version and step; this window's own computer is tagged This
  * computer, and a computer that needs a person opens Settings → Devices.
- * On the first mate's own window (`name` null) the lines name its computer
+ * On the GM's own window (`name` null) the lines name its computer
  * as this computer.
  */
 export function HomeFollowers({

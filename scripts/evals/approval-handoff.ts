@@ -12,24 +12,24 @@ const { values } = parseArgs({
 });
 const runner = await openModuleRunner();
 try {
-  const { buildFirstmateSystemPrompt, buildCrewmateSystemPrompt } = (await runner.import(
+  const { buildGmSystemPrompt, buildHelperSystemPrompt } = (await runner.import(
     "src/core/pi/piResources.ts",
   )) as typeof import("../../src/core/pi/piResources.ts");
-  const { Runbooks, crewRunbookText } = (await runner.import(
+  const { Runbooks, studioRunbookText } = (await runner.import(
     "src/core/runbooks/runbooks.ts",
   )) as typeof import("../../src/core/runbooks/runbooks.ts");
   const { createTaskTools } = (await runner.import(
     "src/core/pi/taskTools.ts",
   )) as typeof import("../../src/core/pi/taskTools.ts");
-  const { createCrewTools } = (await runner.import(
-    "src/core/pi/crewTools.ts",
-  )) as typeof import("../../src/core/pi/crewTools.ts");
+  const { createStudioTools } = (await runner.import(
+    "src/core/pi/studioTools.ts",
+  )) as typeof import("../../src/core/pi/studioTools.ts");
   const { createEmitCardTool } = (await runner.import(
     "src/core/pi/cardTool.ts",
   )) as typeof import("../../src/core/pi/cardTool.ts");
-  const { FIRSTMATE_GUIDES, GUIDE_READ } = (await runner.import(
-    "src/core/prompts/firstmateGuides.ts",
-  )) as typeof import("../../src/core/prompts/firstmateGuides.ts");
+  const { GM_GUIDES, GUIDE_READ } = (await runner.import(
+    "src/core/prompts/gmGuides.ts",
+  )) as typeof import("../../src/core/prompts/gmGuides.ts");
   const { renderBasisSection } = (await runner.import(
     "src/core/orchestrator/intentBrief.ts",
   )) as typeof import("../../src/core/orchestrator/intentBrief.ts");
@@ -51,16 +51,16 @@ try {
       link: unavailable,
       query: unavailable,
     }),
-    ...createCrewTools({
+    ...createStudioTools({
       commission: unavailable,
-      steerCrewmate: unavailable,
-      interruptCrewmate: unavailable,
-      crewStatus: unavailable,
-      isCaptainTurn: () => true,
+      steerHelper: unavailable,
+      interruptHelper: unavailable,
+      studioStatus: unavailable,
+      isPersonTurn: () => true,
       settleTask: unavailable,
       closeDone: unavailable,
     }),
-    createEmitCardTool(unavailable, undefined, { role: "firstmate" }),
+    createEmitCardTool(unavailable, undefined, { role: "gm" }),
   ].map(({ name, description, parameters }) => ({ name, description, parameters }));
   // The guidance a fresh app serves: the bundled runbooks with every built-in on.
   const runbooks = new Runbooks(join(REPO_ROOT, "resources", "runbooks"), {
@@ -68,7 +68,7 @@ try {
     setRunbookStates: () => {},
   });
   // The builder fixture's stated facts: implement work on a direct-pr project at standard care.
-  const builderPrompt = buildCrewmateSystemPrompt(
+  const builderPrompt = buildHelperSystemPrompt(
     undefined,
     undefined,
     undefined,
@@ -78,8 +78,8 @@ try {
     undefined,
     undefined,
     undefined,
-    crewRunbookText(
-      runbooks.crew({
+    studioRunbookText(
+      runbooks.studio({
         kind: "implement",
         place: "project",
         delivery: "direct-pr",
@@ -92,13 +92,13 @@ try {
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "task-tools.json"), JSON.stringify(tools, null, 2));
   writeFileSync(join(out, "cases.json"), JSON.stringify(approvalCases, null, 2));
-  // An exported prompt goes to a model that runs no reads, so it carries every guide the first
-  // mate would read through app_state, as that read answers them.
-  const runbookGuides = [...runbooks.firstmate().text.matchAll(/^- ([^ ]+) \(/gm)].map((match) =>
-    runbooks.firstmateGuide(match[1] ?? ""),
+  // An exported prompt goes to a model that runs no reads, so it carries every guide the 
+  // GM would read through app_state, as that read answers them.
+  const runbookGuides = [...runbooks.gm().text.matchAll(/^- ([^ ]+) \(/gm)].map((match) =>
+    runbooks.gmGuide(match[1] ?? ""),
   );
-  const firstmateGuidesRead = [
-    ...Object.entries(FIRSTMATE_GUIDES).map(([guide, text]) => ({ guide, text })),
+  const gmGuidesRead = [
+    ...Object.entries(GM_GUIDES).map(([guide, text]) => ({ guide, text })),
     ...runbookGuides.map(({ runbook, text }) => ({ guide: runbook, text })),
   ]
     .map(({ guide, text }) => `app_state read ${GUIDE_READ} {"name": "${guide}"} answered:\n${text}`)
@@ -117,10 +117,10 @@ try {
               (answer) => `- ${answer.name}: ${answer.values.join(", ")}`,
             ),
           })}\n\nTask autonomy: false. Delivery: direct-pr. No user merge authorization.`
-        : `${buildFirstmateSystemPrompt()}\n\n${runbooks.firstmate().text}\n\n${firstmateGuidesRead}\n\nNative tool definitions:\n${JSON.stringify(tools)}`;
+        : `${buildGmSystemPrompt()}\n\n${runbooks.gm().text}\n\n${gmGuidesRead}\n\nNative tool definitions:\n${JSON.stringify(tools)}`;
     writeFileSync(
       join(out, `${test.id}.txt`),
-      `${body}\n\n${test.context}\n\nIsolated task records (tasks by key returns these facts; crew_status reports the stated autonomy):\n${JSON.stringify(test.tasks, null, 2)}\n\nUse only these isolated records. Do not touch other tasks.\n`,
+      `${body}\n\n${test.context}\n\nIsolated task records (tasks by key returns these facts; studio_status reports the stated autonomy):\n${JSON.stringify(test.tasks, null, 2)}\n\nUse only these isolated records. Do not touch other tasks.\n`,
     );
   }
   if (values.responses) {

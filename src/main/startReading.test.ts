@@ -32,7 +32,7 @@ it("waits for moving steps below both limits, but not at either limit", () => {
   }
 });
 
-// A previously running first mate gets a fresh connection wait, not a startup diagnosis.
+// A previously running GM gets a fresh connection wait, not a startup diagnosis.
 it("counts time without a connection from the later of the door and the window", () => {
   const now = Date.now();
   const ago = (ms: number) => new Date(now - ms).toISOString();
@@ -181,7 +181,7 @@ it("keeps waiting when the door opens after a slow start until the first reply i
 });
 
 // A short interruption after a welcome must not interrupt work or restart the window.
-it("keeps a connected run quiet while the same first mate reconnects", async () => {
+it("keeps a connected run quiet while the same GM reconnects", async () => {
   const links: HomeLink[] = [];
   const command = commandRun();
   await command.open().settled();

@@ -5,7 +5,7 @@ import type { DeviceTailscale, PhoneTailscale, TailscaleStatus } from "@shared/t
 /**
  * Where a device stands on Tailscale, for its connection line on the map and
  * its row (docs/devices.md, "Who is on Tailscale"):
- * - `on`: built-in Tailscale runs on the first mate's computer's tailnet, or
+ * - `on`: built-in Tailscale runs on the GM's computer's tailnet, or
  *   on one whose name this computer cannot compare.
  * - `app`: it holds a private-network address of its own, as the Tailscale
  *   app gives it; on, so nobody is told to turn on what they do not need.
@@ -54,13 +54,13 @@ export type Tailnets = {
 };
 
 /**
- * Every device's place on Tailscale. The first mate's computer reads its own
+ * Every device's place on Tailscale. The GM's computer reads its own
  * built-in status and its private-network addresses; a computer reads what it
- * reported to the first mate's computer (`DeviceTailscaleHub`), except one on
- * the first mate's computer itself, which reads unknown; a phone reads what
+ * reported to the GM's computer (`DeviceTailscaleHub`), except one on
+ * the GM's computer itself, which reads unknown; a phone reads what
  * it said itself (`phoneTailscale`), and unknown until it says it, as one on
  * an older app never does. A device on its own built-in tailnet
- * counts as on only where that tailnet is the first mate's computer's, when
+ * counts as on only where that tailnet is the GM's computer's, when
  * that computer's built-in Tailscale runs.
  */
 export function readTailnets(
@@ -74,7 +74,7 @@ export function readTailnets(
     home: tailnetOf(home, homePrivateNetwork),
     of: (device) => {
       if (isPhone(device)) return phoneTailnet(device.phoneTailscale);
-      // A device on the first mate's own computer reaches it over loopback, so no tailnet stands between them.
+      // A device on the GM's own computer reaches it over loopback, so no tailnet stands between them.
       if (device.onThisMac) return { state: "unknown" };
       const entry = devices?.[device.id];
       if (!entry || entry.needsUpdate) return { state: "unknown" };
@@ -90,8 +90,8 @@ function phoneTailnet(said: PhoneTailscale | undefined): Tailnet {
 }
 
 /**
- * Whether the link between a device and the first mate's computer cannot use
- * Tailscale: it needs both ends, so the first mate's computer off turns every
+ * Whether the link between a device and the GM's computer cannot use
+ * Tailscale: it needs both ends, so the GM's computer off turns every
  * line, and a device's own gap turns its own.
  */
 export function linkWithoutTailscale(tailnets: Tailnets, device: DeviceView): boolean {
@@ -100,9 +100,9 @@ export function linkWithoutTailscale(tailnets: Tailnets, device: DeviceView): bo
 
 /**
  * What a Tailscale row says of where it stands beside its switch: a gap in
- * the warning color, naming who cannot reach the first mate's computer
+ * the warning color, naming who cannot reach the GM's computer
  * (`home`), or on through the Tailscale app. `device` is the computer the row
- * is for; none for the first mate's computer's own row, which every other
+ * is for; none for the GM's computer's own row, which every other
  * device reaches.
  */
 export function tailnetStanding(
@@ -131,7 +131,7 @@ export function tailnetStanding(
 
 /**
  * What a phone's Tailscale row says (`phone-tailscale`): on in its app, on
- * through the Tailscale app, or a gap naming who cannot reach the first mate's
+ * through the Tailscale app, or a gap naming who cannot reach the GM's
  * computer (`home`) and where on the phone to turn it on, since only the phone
  * turns it on: on both phone apps, the page Settings opens from that computer's
  * own row. Nothing while the phone has not said, as one on an older app.

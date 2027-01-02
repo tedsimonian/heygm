@@ -3,7 +3,6 @@ import { type IntegrationApprovalChoice, NOT_ALLOWED_WHY } from "@shared/integra
 import { allowanceCovers, type IntegrationAllowance } from "@shared/writeAsk";
 import { type IntegrationAskTaken, NOT_NOW_WHY, withRan } from "../integrations";
 import { TaskService } from "../tasks/taskService";
-import type { CrewCore } from "./crewCore";
 import type { WriteAskSent } from "./githubGateway";
 import {
   askCall,
@@ -12,18 +11,19 @@ import {
   writeAnsweredFacts,
   writeSentSaid,
 } from "./integrationAsks";
+import type { StudioCore } from "./studioCore";
 
 /**
- * The captain's click on a card that answers a crewmate's held write
+ * The person's click on a card that answers a helper's held write
  * (docs/integrations.md): a kept write where a project lives, sent once, or
  * every ask an integration approval card lists. `CardActions` composes it.
  */
 export class CardWriteAsks {
-  constructor(private readonly core: CrewCore) {}
+  constructor(private readonly core: StudioCore) {}
 
   /**
-   * The captain's click on a kept write where a project lives: sent once, its
-   * crewmate told once; `settled` hears the send's outcome, whatever it was.
+   * The person's click on a kept write where a project lives: sent once, its
+   * helper told once; `settled` hears the send's outcome, whatever it was.
    */
   answerWriteAsk(
     cardId: string,
@@ -46,10 +46,10 @@ export class CardWriteAsks {
   }
 
   /**
-   * What the captain's click on a crewmate's integration approval card takes,
+   * What the person's click on a helper's integration approval card takes,
    * in the same write that resolves the card (`CardActions.act`), so a stop
    * after the click never leaves its rows sendable again: every ask the card
-   * listed, oldest first, one the captain unticked refused in the app's
+   * listed, oldest first, one the person unticked refused in the app's
    * words. A reader's offer row on the card is taken like any other row: its
    * pick never holds back or sends a write, so each ticked write goes as
    * ticked (docs/agents-reach.md, "A reader's offer rows").
@@ -73,7 +73,7 @@ export class CardWriteAsks {
       // Not now's turn-down is kept in this same write, not only once an
       // answer runs: a stop before then, or the capped list dropping the
       // taken row first, would lose it, and a decision model could then
-      // screen what the captain declined (docs/integrations.md).
+      // screen what the person declined (docs/integrations.md).
       const why = notAllowed.includes(id)
         ? NOT_ALLOWED_WHY
         : choice === "deny" && "ask" in took && took.ask.kind === "integration"
@@ -95,12 +95,12 @@ export class CardWriteAsks {
   }
 
   /**
-   * Run what a click took (`takeIntegrationCard`) once the card resolved
-   * (INF-2993 piece 2): the next card of its task comes up first, then the
-   * taken asks run once each with the choice, and the crewmate hears every
+   * Run what a click took (`takeIntegrationCard`) once the card resolved:
+   * the next card of its task comes up first, then the
+   * taken asks run once each with the choice, and the helper hears every
    * outcome in one steer. An Allow for the rest of this task also runs the
    * task's other waiting asks inside it. A reader's offer row is never sent:
-   * the click runs the choice the captain picked on its row (`BuildRows.answer`).
+   * the click runs the choice the person picked on its row (`BuildRows.answer`).
    * `pick` is the place's own choice the clicked button carries, for the
    * question `askId` names (Google's confirmation).
    */
@@ -145,9 +145,9 @@ export class CardWriteAsks {
     const clicked = outcomes.find((one) => one.id === askId);
     if (clicked && settled) settled(clicked.sent);
     // The waiting asks of the same task inside a new allowance run on the
-    // same click (INF-2993), their cards revised or taken down. An ask
-    // whose card its crewmate withdrew no longer waits, so it never runs
-    // (INF-3307 audit). An ask kept under Ask first runs only on a click on
+    // same click, their cards revised or taken down. An ask
+    // whose card its helper withdrew no longer waits, so it never runs
+    // (an earlier task audit). An ask kept under Ask first runs only on a click on
     // its own card, so no allowance sweeps it.
     const covered = waitingIntegrationAsks(
       this.core.options.tasks.get(taskId)?.delivery?.writeAsks,
@@ -212,7 +212,7 @@ export class CardWriteAsks {
     const [first, ...rest] = outcomes;
     if (!first) return;
     void this.core.steer
-      .steerCrewmate(
+      .steerHelper(
         taskId,
         {
           facts: {
@@ -228,11 +228,11 @@ export class CardWriteAsks {
           },
           once: `write-answered:${first.id}`,
         },
-        "captain",
+        "person",
         { via: "card", cardId },
       )
       .catch((caught: unknown) => {
-        console.warn("[crew] write outcome not delivered:", caught);
+        console.warn("[studio] write outcome not delivered:", caught);
       });
   }
 }

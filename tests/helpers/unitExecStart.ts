@@ -1,7 +1,7 @@
 /**
  * The words of a systemd unit's `ExecStart=`, unquoted as systemd reads the
  * double-quoted words the app's own units write (`unitWord`,
- * src/core/helper/background.ts): the command line the started process gets.
+ * src/core/workMode/background.ts): the command line the started process gets.
  */
 export function execStart(unit: string): string[] {
   return execWords(unit, "ExecStart");

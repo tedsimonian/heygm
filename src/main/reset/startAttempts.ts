@@ -6,7 +6,7 @@ import { basename, dirname, join } from "node:path";
  * "HeyGM could not start"), counted in a file beside the data folder,
  * never in it: a folder HeyGM refuses to open is never written. A start
  * notes itself once it holds the folder's lock, and the count goes once the
- * first mate or the view started, or a window showed. A start that finds
+ * GM or the view started, or a window showed. A start that finds
  * earlier ones left `START_ATTEMPTS_SHOWN` or more shows the could-not-start
  * screen instead of starting again.
  */

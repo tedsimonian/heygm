@@ -1,6 +1,6 @@
 import { posix, win32 } from "node:path";
 import { describe, expect, it } from "vitest";
-import { crewmateResume, crewmateResumeToken } from "../orchestrator/crewSession";
+import { helperResume, helperResumeToken } from "../orchestrator/studioSession";
 import { conversationOf } from "./tokenFile";
 
 /**
@@ -42,7 +42,7 @@ describe("a session path from another computer", () => {
       const file = `${pick(roots)}${some(FOLDERS, 6)
         .map((folder) => folder + rules.sep)
         .join("")}${name}.jsonl`;
-      expect(crewmateResumeToken(crewmateResume(file, "pi")), file).toBe(file);
+      expect(helperResumeToken(helperResume(file, "pi")), file).toBe(file);
       expect(conversationOf(file), file).toBe(name);
     }
   });

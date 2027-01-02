@@ -14,7 +14,7 @@ import { type Fixture, fixture } from "./settingsTestKit";
 
 /**
  * The hand-over rule, checked on every case up to its bound (method bounded;
- * INF-17632's goal, "a secret reaches only the connection and variable on the
+ * an earlier task's goal, "a secret reaches only the connection and variable on the
  * card whose Allow was pressed", and "No value reaches an agent, event or
  * log"):
  *

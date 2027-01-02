@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { UNPUSHED_LIMIT } from "@shared/workCopies";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { git, unpushedPast } from "../workspace/git";
@@ -8,8 +8,8 @@ import type { WorkspaceService } from "../workspace/workspaceService";
 
 /**
  * The commit a task's working copy has checked out, read where it lives:
- * the version its crewmate committed, as a story reads it (INF-2490). A
- * crewmate that commits on another branch it checked out, and pushes that
+ * the version its helper committed, as a story reads it. A
+ * helper that commits on another branch it checked out, and pushes that
  * to the task's branch where the project lives, leaves the task's own
  * branch behind, so a review or a proof read there judges a version nobody
  * built. Undefined where nothing answers, such as a computer on an older
@@ -17,7 +17,7 @@ import type { WorkspaceService } from "../workspace/workspaceService";
  */
 export async function checkedOutHead(
   options: {
-    machines?: Pick<CrewMachines, "checkedOut">;
+    machines?: Pick<StudioMachines, "checkedOut">;
     workspace: Pick<WorkspaceService, "branchHead">;
   },
   record: TaskRecord,
@@ -32,9 +32,9 @@ export const UNPUSHED_COMMITS_KEPT = UNPUSHED_LIMIT;
 
 /**
  * The commits a task's working copy holds past `pushed`, by default the
- * version where the project lives (INF-7438), read with git where the
+ * version where the project lives, read with git where the
  * working copy lives: on this computer, or asked of the computer it runs
- * on (INF-8206). Undefined when nothing is ahead or the pushed version is
+ * on. Undefined when nothing is ahead or the pushed version is
  * not in the working copy. Null when the computer there cannot say, as one
  * on an older contract, out of reach or failing the read cannot: the caller
  * keeps what it last read, since a home reading before its paired
@@ -49,7 +49,7 @@ export const UNPUSHED_COMMITS_KEPT = UNPUSHED_LIMIT;
 export async function unpushedCommits(
   record: TaskRecord,
   pushed = record.delivery?.headSha,
-  machines?: Pick<CrewMachines, "unpushed">,
+  machines?: Pick<StudioMachines, "unpushed">,
   unread: null | undefined = undefined,
 ): Promise<NonNullable<TaskRecord["delivery"]>["unpushed"] | null> {
   if (record.delivery?.checkTarget || !pushed) return undefined;
@@ -72,12 +72,12 @@ export async function unpushedCommits(
  * Saves a task's unpushed commits as the check watch reads them after each
  * turn (`TaskDelivery.unpushed`). A read the computer there cannot answer
  * saves nothing, so the reading a merge card's `tip` hold stands on outlasts
- * a paired computer out of reach for a moment (INF-8206).
+ * a paired computer out of reach for a moment.
  */
 export async function recordUnpushed(
   tasks: Pick<TaskService, "get" | "delivery">,
   taskId: string,
-  machines?: Pick<CrewMachines, "unpushed">,
+  machines?: Pick<StudioMachines, "unpushed">,
 ): Promise<void> {
   const record = tasks.get(taskId);
   if (!record || TaskService.isClosed(record)) return;
@@ -96,7 +96,7 @@ export async function recordUnpushed(
 export async function recordLocalTip(
   options: {
     tasks: Pick<TaskService, "get" | "delivery">;
-    machines?: Pick<CrewMachines, "checkedOut">;
+    machines?: Pick<StudioMachines, "checkedOut">;
     workspace: Pick<WorkspaceService, "branchHead">;
   },
   taskId: string,
@@ -111,15 +111,15 @@ export async function recordLocalTip(
 
 /**
  * The branch a task's working copy has checked out where it lives, when
- * that is not the task's own: the branch its crewmate committed on, as a
- * story follows it (INF-2490). A successor handed the task's own branch
+ * that is not the task's own: the branch its helper committed on, as a
+ * story follows it. A successor handed the task's own branch
  * then starts from work nobody built. Undefined on the task's own branch,
  * on a detached checkout, or where nothing answers, as a computer on an
  * older contract does: the caller hands on the task's own branch, as a
  * story does then.
  */
 export async function otherCheckedOutBranch(
-  options: { machines?: Pick<CrewMachines, "checkedOut"> },
+  options: { machines?: Pick<StudioMachines, "checkedOut"> },
   record: TaskRecord,
 ): Promise<string | undefined> {
   const dir = record.worktreeDir;

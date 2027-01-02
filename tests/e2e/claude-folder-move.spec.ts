@@ -2,7 +2,7 @@ import { chmodSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { CLAUDE_FOLDER_FILE } from "../../src/core/claude/claudeAuth";
-import { FIRSTMATE_FAILURE_TITLE } from "../../src/core/orchestrator/hostCards";
+import { GM_FAILURE_TITLE } from "../../src/core/orchestrator/hostCards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -13,7 +13,6 @@ import {
   launchClaudeSeat,
   say,
 } from "./claudeSeat";
-import { waitForFirstmateIdle } from "./crew";
 import { leaveSettings } from "./handoverCards";
 import type { LaunchedApp } from "./launch";
 import {
@@ -23,25 +22,26 @@ import {
 } from "./mockClaudeClient";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
 import { showCard, shownCard, stageAtRest } from "./stack";
+import { waitForGmIdle } from "./studio";
 
 /**
- * Intent (INF-8535): the captain's words, "claude as first mate no longer
+ * Intent: the person's words, "claude as GM no longer
  * works ... retry doesn't work either". A person whose Claude account was
  * connected before each account kept its own Claude Code folder runs it on
- * the Terminal's `~/.claude` login, with the first mate on it. The app asks
+ * the Terminal's `~/.claude` login, with the GM on it. The app asks
  * them once to sign in again (docs/claude-client.md, "Accounts connected
  * before the update"), and that sign-in moves the account into a folder of
- * its own while the first mate's conversation stays open. The first mate's
+ * its own while the GM's conversation stays open. The GM's
  * next turn runs in the new folder; it must go on with the same
- * conversation there, carrying what the captain said before the move, not
+ * conversation there, carrying what the person said before the move, not
  * fail on a session the new folder has never seen.
  *
  * Real: the app, its account vault, the own-folder card and its Sign in,
- * the first mate seat and its rolling Claude session, and the SDK's own
+ * the GM seat and its rolling Claude session, and the SDK's own
  * Claude client running each turn over the real stream-json protocol.
  * Stand-ins: the client's `auth` commands (tests/e2e/mockClaudeClient.ts),
  * and the Anthropic API the client talks to (the mock provider), which
- * answers each of the captain's messages with an answer card.
+ * answers each of the person's messages with an answer card.
  */
 
 const REMEMBER = "Remember the word cobalt";
@@ -72,32 +72,30 @@ async function cardTitles(app: LaunchedApp): Promise<string[]> {
 }
 
 /**
- * How many answer cards the first mate has shown the captain, and the words
- * of its failure card when one is up (`FIRSTMATE_FAILURE_TITLE`).
+ * How many answer cards the GM has shown the person, and the words
+ * of its failure card when one is up (`GM_FAILURE_TITLE`).
  */
-async function firstmateAnswers(
-  app: LaunchedApp,
-): Promise<{ answers: number; problem: string | null }> {
+async function gmAnswers(app: LaunchedApp): Promise<{ answers: number; problem: string | null }> {
   const cards = await app.page.evaluate(() => window.heygm.cards.list());
   return {
     answers: cards.filter((card) => card.title === MOCK_ANSWER_TITLE).length,
-    problem: cards.find((card) => card.title === FIRSTMATE_FAILURE_TITLE)?.body ?? null,
+    problem: cards.find((card) => card.title === GM_FAILURE_TITLE)?.body ?? null,
   };
 }
 
-/** The captain says `words`, and the first mate answers them with one more card. */
+/** The person says `words`, and the GM answers them with one more card. */
 async function ask(app: LaunchedApp, words: string): Promise<void> {
-  await waitForFirstmateIdle(app.page);
-  const { answers } = await firstmateAnswers(app);
+  await waitForGmIdle(app.page);
+  const { answers } = await gmAnswers(app);
   await say(app.page, `${words} ${ANSWER_PROMPT_MARKER}`);
   await expect
-    .poll(() => firstmateAnswers(app), { timeout: 60_000 })
+    .poll(() => gmAnswers(app), { timeout: 60_000 })
     .toEqual({ answers: answers + 1, problem: null });
 }
 
 /**
- * The first mate on Claude, on an account still on the Terminal's login,
- * takes in the captain's first words; then the captain signs in from the
+ * The GM on Claude, on an account still on the Terminal's login,
+ * takes in the person's first words; then the person signs in from the
  * card that moves the account into its own folder, with no restart.
  */
 async function moveWithConversation(mockProvider: Awaited<ReturnType<typeof startMockProvider>>) {
@@ -126,7 +124,7 @@ async function moveWithConversation(mockProvider: Awaited<ReturnType<typeof star
   const { page, userDataDir } = seat;
   expect(recordedFolder(userDataDir)).toBeUndefined();
 
-  // The first mate takes in the captain's first words on the Terminal's login.
+  // The GM takes in the person's first words on the Terminal's login.
   await ask(seat, REMEMBER);
 
   const moveTitle = m.cardClaudeOwnFolderTitle({ account: CLAUDE_SEAT_LABEL });
@@ -142,14 +140,14 @@ async function moveWithConversation(mockProvider: Awaited<ReturnType<typeof star
   return { seat, ownFolder };
 }
 
-/** The client's last request for the first mate carries each of the captain's messages once. */
+/** The client's last request for the GM carries each of the person's messages once. */
 function expectEachMessageOnce(mockProvider: Awaited<ReturnType<typeof startMockProvider>>) {
   const last = claudeSeatRequests(mockProvider).at(-1) ?? "";
   expect(occurrences(last, REMEMBER)).toBe(1);
   expect(occurrences(last, RECALL)).toBe(1);
 }
 
-test("the first mate on Claude keeps its conversation through the account's move into its own folder", async () => {
+test("the GM on Claude keeps its conversation through the account's move into its own folder", async () => {
   test.setTimeout(240_000);
   const mockProvider = await startMockProvider();
   let app: LaunchedApp | undefined;
@@ -158,11 +156,11 @@ test("the first mate on Claude keeps its conversation through the account's move
     app = seat;
     const { page } = seat;
 
-    // The captain's next words, on the same seat and model: the first mate
+    // The person's next words, on the same seat and model: the GM
     // answers in the same conversation, now run in the account's own folder.
     const before = claudeSeatRequests(mockProvider).length;
     await ask(seat, RECALL);
-    expect((await firstmateAnswers(seat)).problem).toBeNull();
+    expect((await gmAnswers(seat)).problem).toBeNull();
     expect(claudeSeatRequests(mockProvider).length).toBeGreaterThan(before);
     expectEachMessageOnce(mockProvider);
 
@@ -185,7 +183,7 @@ test("the first mate on Claude keeps its conversation through the account's move
   }
 });
 
-test("Retry on the first mate's problem card continues the conversation when the move's first turn failed", async () => {
+test("Retry on the GM's problem card continues the conversation when the move's first turn failed", async () => {
   test.setTimeout(240_000);
   const mockProvider = await startMockProvider();
   let app: LaunchedApp | undefined;
@@ -196,30 +194,30 @@ test("Retry on the first mate's problem card continues the conversation when the
     const { page } = seat;
 
     // The new folder refuses the conversation's copy, so the next turn
-    // fails the way the captain saw it.
+    // fails the way the person saw it.
     const projects = join(ownFolder, "projects");
     // e2e-claude-store: mutation -- reproduce a new folder that refuses the transcript's carry
     mkdirSync(projects, { recursive: true });
     // e2e-claude-store: mutation -- reproduce a new folder that refuses the transcript's carry
     chmodSync(projects, 0o500);
     locked.push(projects);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await say(page, `${RECALL} ${ANSWER_PROMPT_MARKER}`);
     await expect
-      .poll(async () => (await firstmateAnswers(seat)).problem, { timeout: 60_000 })
+      .poll(async () => (await gmAnswers(seat)).problem, { timeout: 60_000 })
       .toContain("No conversation found");
     // e2e-claude-store: mutation -- let the folder take the carry again before Retry
     chmodSync(projects, 0o700);
     locked.pop();
 
-    // Retry: the first mate's same conversation answers the waiting words once.
-    const { answers } = await firstmateAnswers(seat);
-    await showCard(page, FIRSTMATE_FAILURE_TITLE);
-    await shownCard(page, FIRSTMATE_FAILURE_TITLE)
+    // Retry: the GM's same conversation answers the waiting words once.
+    const { answers } = await gmAnswers(seat);
+    await showCard(page, GM_FAILURE_TITLE);
+    await shownCard(page, GM_FAILURE_TITLE)
       .getByRole("button", { name: "Retry", exact: true })
       .click();
     await expect
-      .poll(() => firstmateAnswers(seat), { timeout: 60_000 })
+      .poll(() => gmAnswers(seat), { timeout: 60_000 })
       .toEqual({ answers: answers + 1, problem: null });
     expectEachMessageOnce(mockProvider);
   } finally {

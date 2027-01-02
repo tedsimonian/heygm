@@ -4,9 +4,9 @@ import kotlinx.serialization.json.JsonElement
 import kotlin.math.min
 
 /**
- * The conversation (INF-6337's plan, INF-6366 on the phone; docs/ios.md, "Talk and tasks"): everything the captain did
- * directly and what came back, as the computer reads it a page at a time (`inf:conversation:thread`,
- * `src/shared/conversation.ts`). A round is one act of the captain's - a message to the first mate, a press of a card's
+ * The conversation (a plan, an earlier task on the phone; docs/ios.md, "Talk and tasks"): everything the person did
+ * directly and what came back, as the computer reads it a page at a time (`gm:conversation:thread`,
+ * `src/shared/conversation.ts`). A round is one act of the person's - a message to the GM, a press of a card's
  * own button, or a line typed under a card - with what answered it.
  */
 data class PhoneConversationRound(
@@ -15,19 +15,19 @@ data class PhoneConversationRound(
     /** Milliseconds; 0 for a round the phone holds before the computer read it. */
     val at: Double,
     val kind: Kind,
-    /** The captain's words, or for a choice the button's words. */
+    /** The person's words, or for a choice the button's words. */
     val you: String,
     val card: Card?,
-    /** The first mate's reply line: a message's, or a line typed under its own card's. */
+    /** The GM's reply line: a message's, or a line typed under its own card's. */
     val reply: Reply?,
     val answer: Answer?,
-    /** The message came from the captain's own command, not a window. */
+    /** The message came from the person's own command, not a window. */
     val through: Boolean,
-    /** A line typed under the first mate's own card, which is also a message. */
+    /** A line typed under the GM's own card, which is also a message. */
     val typedAsMessage: Boolean,
-    /** The captain took the message back (docs/task-capture.md, "Taking back a message"). */
+    /** The person took the message back (docs/task-capture.md, "Taking back a message"). */
     val takenBack: Boolean,
-    /** The words of the message this one replaced, which the captain took back to send it. */
+    /** The words of the message this one replaced, which the person took back to send it. */
     val replaces: String?,
     /**
      * The message's id and when the computer accepted it, from the last turn, which a take back names; null on a round
@@ -36,13 +36,13 @@ data class PhoneConversationRound(
     val askId: String?,
     val sentAt: Double?,
     /**
-     * What the captain sent beside their words (`sent-pictures`, `sent-files`): the pictures, read one by one, and the
+     * What the person sent beside their words (`sent-pictures`, `sent-files`): the pictures, read one by one, and the
      * text files by name and size, with `words` their typed words without their previews.
      */
     val sent: PhoneSentPictures?,
     val files: List<PhoneSentFile>,
     val words: String?,
-    /** Said on a call with the first mate, not typed (docs/live-voice.md). */
+    /** Said on a call with the GM, not typed (docs/live-voice.md). */
     val spoken: Boolean = false,
 ) {
     enum class Kind(val raw: String) {
@@ -69,7 +69,7 @@ data class PhoneConversationRound(
         }
     }
 
-    /** The card author's first line after the captain's, in the card's thread. */
+    /** The card author's first line after the person's, in the card's thread. */
     data class Answer(val who: String, val text: String, val at: Double) {
         companion object {
             fun read(value: JsonElement): Answer {
@@ -84,7 +84,7 @@ data class PhoneConversationRound(
         val problem: Boolean?,
         val eligibility: String?,
         val words: String?,
-        /** The captain took the message back before any turn read it (`PhoneLastTurn.Reply.withdrawn`). */
+        /** The person took the message back before any turn read it (`PhoneLastTurn.Reply.withdrawn`). */
         val withdrawn: Boolean?,
     ) {
         constructor(reply: PhoneLastTurn.Reply) : this(reply.text, reply.problem, reply.eligibility, reply.words, reply.withdrawn)
@@ -99,7 +99,7 @@ data class PhoneConversationRound(
         }
     }
 
-    /** The captain's words as the phone shows them: what they typed, never a file's preview the first mate read. */
+    /** The person's words as the phone shows them: what they typed, never a file's preview the GM read. */
     val shown: String get() = words ?: you
 
     /** One line for the round where it has no room for its rows: the words, or what it sent when it sent nothing else. */
@@ -114,7 +114,7 @@ data class PhoneConversationRound(
         takenBack = takenBack || held.takenBack == true,
     )
 
-    /** Sent as a message, as the strip's rounds are: one typed under the first mate's card included (`sentAsMessage`). */
+    /** Sent as a message, as the strip's rounds are: one typed under the GM's card included (`sentAsMessage`). */
     val sentAsMessage: Boolean get() = kind == Kind.message || typedAsMessage
 
     companion object {
@@ -139,7 +139,7 @@ data class PhoneConversationRound(
                 reply = f.objOr("reply", Reply::read),
                 answer = f.objOr("answer", Answer::read),
                 through = f.has("through"),
-                // A reply round names its first mate's reply line, null while none was given, only when it was also a message.
+                // A reply round names its GM's reply line, null while none was given, only when it was also a message.
                 typedAsMessage = kind == Kind.reply && f.has("reply"),
                 takenBack = f.boolOr("takenBack") ?: false,
                 replaces = f.stringOr("replaces"),
@@ -223,7 +223,7 @@ object PhoneConversation {
         if (before?.askId != null && now.askId != null) before.askId != now.askId else sentSince(before, now) > 0
 
     /**
-     * The strip's rounds, newest first (INF-6337's plan, by the rule of the Mac's `stripRounds`): the page's order, times
+     * The strip's rounds, newest first (a plan, by the rule of the Mac's `stripRounds`): the page's order, times
      * and card rounds, with each message's reply taken from the last turn, which a live reply and a message sent from
      * this phone reach first. Only a message sent after the page was read (`readAt`, `sentSince`) comes before the page's
      * rounds; a message the page does not reach is older than all of them, or about another project than the one the page
@@ -272,10 +272,10 @@ object PhoneConversation {
         return round.id
     }
 
-    /** A card the captain answered, once with their newest act on it. */
+    /** A card the person answered, once with their newest act on it. */
     data class Answered(val card: PhoneConversationRound.Card, val at: Double, val round: PhoneConversationRound)
 
-    /** The cards the captain answered, newest first, each once, leaving out the ones still waiting on them. */
+    /** The cards the person answered, newest first, each once, leaving out the ones still waiting on them. */
     fun answered(rounds: List<PhoneConversationRound>, waiting: Set<String>): List<Answered> {
         val seen = mutableSetOf<String>()
         return rounds.mapNotNull { round ->
@@ -289,7 +289,7 @@ object PhoneConversation {
         if (card.actions.isEmpty()) "note" else if (card.author == "host") "attention" else "decision"
 
     /**
-     * Cards waiting on the captain, newest first: every live card the computer shows, those put aside included; a card
+     * Cards waiting on the person, newest first: every live card the computer shows, those put aside included; a card
      * its author ended, or one still waiting on its author's first close-out, waits on nothing of theirs (`onStage`).
      * The project focus leaves out the cards it holds off Home (`PhoneProjectFocus.holdsBack`).
      */

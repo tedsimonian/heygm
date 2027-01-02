@@ -10,7 +10,7 @@
     "operation": true
   },
   {
-    "source": "INF-937",
+    "source": "HGM-937",
     "title": "Move the approved leftovers to Trash",
     "operation": true
   },
@@ -35,7 +35,7 @@
     "operation": true
   },
   {
-    "source": "INF-1243",
+    "source": "HGM-1243",
     "title": "Upload the approved TestFlight build",
     "operation": true
   },

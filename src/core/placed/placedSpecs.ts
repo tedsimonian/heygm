@@ -1,5 +1,5 @@
 /** What the home asks a computer that runs work to open, how a conversation there opens again, and what it confirmed it opened against what the home asked. */
-import type { CrewApproval } from "@shared/approvalMode";
+import type { StudioApproval } from "@shared/approvalMode";
 import type { HookRun } from "@shared/hooks";
 import { offeringKey } from "@shared/modelSlots";
 import { backendForProvider, type SpeedOffer, speedOfferFor } from "@shared/providers";
@@ -21,7 +21,7 @@ import {
   OPEN_NOT_OPENED,
   type PlacedBrowserSink,
   REATTACH_ONLY_OPEN,
-} from "./crewMachines";
+} from "./studioMachines";
 
 /** A computer that applies the skill switches of a task's policy (`policy-skill-switches.md`). */
 export const POLICY_SKILL_SWITCHES = contractChange("policy-skill-switches");
@@ -48,7 +48,7 @@ export function runbooksThere(
 
 /** A computer that opens a session at the Max reasoning level (`reasoning-max.md`). */
 const REASONING_ABOVE_XHIGH = contractChange("reasoning-max");
-/** A computer that sends a crew conversation's requests at Persistent (`persistent-reasoning.md`). */
+/** A computer that sends a studio conversation's requests at Persistent (`persistent-reasoning.md`). */
 export const PERSISTENT_REASONING = contractChange("persistent-reasoning");
 /** A computer that serves the routed `web_search` and takes `providerSearch` (`web-search-list.md`). */
 const WEB_SEARCH_LIST = contractChange("web-search-list");
@@ -56,12 +56,12 @@ const WEB_SEARCH_LIST = contractChange("web-search-list");
 const BROWSER_POLICY = contractChange("task-browser-policy");
 /** A computer that builds an unsafe data reader's fence (`fenced-reader.md`). */
 export const FENCED_READER = contractChange("fenced-reader");
-/** A computer that opens a crewmate under the crew's approval mode (`crew-approval.md`). */
-export const CREW_APPROVAL = contractChange("crew-approval");
-/** A computer that asks the home's action gate before a crewmate's calls (`action-gate.md`). */
+/** A computer that opens a helper under the studio's approval mode (`studio-approval.md`). */
+export const STUDIO_APPROVAL = contractChange("studio-approval");
+/** A computer that asks the home's action gate before a helper's calls (`action-gate.md`). */
 export const ACTION_GATE = contractChange("action-gate");
 
-/** A computer that runs the person's hooks at its crewmates' calls (`personal-hooks.md`). */
+/** A computer that runs the person's hooks at its helpers' calls (`personal-hooks.md`). */
 export const PERSONAL_HOOKS = contractChange("personal-hooks");
 
 /** A computer that runs an organization's hooks as the home sends them, refusals included (`organization-hooks.md`). */
@@ -76,7 +76,7 @@ export function hooksNow(spec: Pick<SessionSpec, "hooks">): HookRun[] | undefine
 /**
  * The refusal for a computer without `personal-hooks.md` while the task has
  * a hook to run, or without `organization-hooks.md` while one is the
- * organization's: it would run the crewmate's calls with no hook, or run a
+ * organization's: it would run the helper's calls with no hook, or run a
  * hook the policy wrote wrong instead of stopping its calls, so no message
  * is sent there until it updates. It holds only while such a hook is
  * there, read again each time.
@@ -92,7 +92,7 @@ export function hooksRefusal(
   const personal = () => hooksNow(spec) !== undefined && !lists(PERSONAL_HOOKS);
   if (organization())
     return new ComputerBehindError(
-      // i18n-exempt: served to the first mate, which words it for the captain.
+      // i18n-exempt: served to the GM, which words it for the person.
       "This computer must be updated before a helper can work on it while the organization's policy sets hooks.",
       deviceId,
       ORGANIZATION_HOOKS,
@@ -100,7 +100,7 @@ export function hooksRefusal(
     );
   if (personal())
     return new ComputerBehindError(
-      // i18n-exempt: served to the first mate, which words it for the captain.
+      // i18n-exempt: served to the GM, which words it for the person.
       "This computer must be updated before a helper can work on it while Hooks is on in Settings → GM and helpers.",
       deviceId,
       PERSONAL_HOOKS,
@@ -110,19 +110,19 @@ export function hooksRefusal(
 }
 
 /**
- * The crew's approval a computer is sent now: nothing at Full access with no
+ * The studio's approval a computer is sent now: nothing at Full access with no
  * review rules, which is how every computer runs without the field.
  */
-export function approvalNow(spec: Pick<SessionSpec, "approval">): CrewApproval | undefined {
+export function approvalNow(spec: Pick<SessionSpec, "approval">): StudioApproval | undefined {
   const approval = spec.approval?.();
   if (!approval || (approval.mode === "full" && !approval.autoReview)) return undefined;
   return approval;
 }
 
 /**
- * The refusal for a computer without `crew-approval.md` or `action-gate.md`
- * while the crew's approval has to be sent: it would run its crewmate with
- * full access and no gate, looser than the crew's mode, so no message is
+ * The refusal for a computer without `studio-approval.md` or `action-gate.md`
+ * while the studio's approval has to be sent: it would run its helper with
+ * full access and no gate, looser than the studio's mode, so no message is
  * sent there until it updates. The refusal names a change the computer
  * lacks, since its task's wait ends as soon as the computer lists the named
  * one (`waitsForUpdateThere`). It holds only while that is still so, read
@@ -134,12 +134,12 @@ export function approvalRefusal(
   deviceId: string,
   lists: (change: ContractChangeName) => boolean,
 ): ComputerBehindError | undefined {
-  const lacking = () => [ACTION_GATE, CREW_APPROVAL].find((change) => !lists(change));
+  const lacking = () => [ACTION_GATE, STUDIO_APPROVAL].find((change) => !lists(change));
   const required = () => approvalNow(spec) !== undefined && lacking() !== undefined;
   const change = lacking();
   if (!required() || !change) return undefined;
   return new ComputerBehindError(
-    // i18n-exempt: served to the first mate, which words it for the captain.
+    // i18n-exempt: served to the GM, which words it for the person.
     "This computer must be updated before a helper can work on it under your organization's approval rules or a Helper actions setting other than Full access.",
     deviceId,
     change,
@@ -150,7 +150,7 @@ export function approvalRefusal(
 /** A session spec for a rolling session, the only shape a conversation held on another computer serves. */
 export type HeldSpec = SessionSpec & { shape: Extract<SessionShape, { turns: "rolling" }> };
 
-/** Whether a computer on this contract confirmed it takes crew speed settings: 5.2 and later. */
+/** Whether a computer on this contract confirmed it takes studio speed settings: 5.2 and later. */
 export function takesSpeed(version: string | undefined): boolean {
   return Boolean(
     version &&
@@ -159,13 +159,13 @@ export function takesSpeed(version: string | undefined): boolean {
   );
 }
 
-/** The change each provider's crew speed waits for on a computer that runs work (`SpeedOffer.since`). */
+/** The change each provider's studio speed waits for on a computer that runs work (`SpeedOffer.since`). */
 const SPEED_SINCE: Record<NonNullable<SpeedOffer["since"]>, ContractChangeName> = {
-  "grok-crew-speed": contractChange("grok-crew-speed"),
+  "grok-studio-speed": contractChange("grok-studio-speed"),
 };
 
 /**
- * Whether a computer that takes crew speed settings also sends this
+ * Whether a computer that takes studio speed settings also sends this
  * provider's speed: a provider whose speed came later (`SpeedOffer.since`)
  * waits for that change in the computer's list.
  */
@@ -195,7 +195,7 @@ export type OpenThere = {
   readonly deviceId: string;
   /** The conversation's record to resume there, if any. */
   readonly resume: string | undefined;
-  /** It takes crew speed settings (`takesSpeed`). */
+  /** It takes studio speed settings (`takesSpeed`). */
   readonly speed: boolean;
   /** Its roster as last read, which says whether it keeps its tasks' own browsers. */
   readonly roster: { readonly browsers: boolean };
@@ -209,7 +209,7 @@ export type OpenThere = {
 /**
  * A session's own provider search as a computer that runs work takes it: a
  * gate the home holds becomes "ask", so that computer asks the home before
- * each search (`inf:work:web-search-choice`).
+ * each search (`gm:work:web-search-choice`).
  */
 export function placedProviderSearch(
   providerSearch: NonNullable<SessionSpec["providerSearch"]>,
@@ -218,7 +218,7 @@ export function placedProviderSearch(
 }
 
 /**
- * The spec the home asks a computer to open for a crewmate's session: each
+ * The spec the home asks a computer to open for a helper's session: each
  * part only as far as that computer takes it, so an older one is never
  * asked for what it cannot serve.
  */
@@ -226,9 +226,9 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
   const { deviceId, resume, speed: supportsSpeed, roster, takes, project, taskKey } = there;
   const compaction = compactionNow(spec.compaction);
   // An older computer opens with no approval and is refused every message
-  // until it may run one (`placedOpens`' order for inf:session:prompt): a
+  // until it may run one (`placedOpens`' order for gm:session:prompt): a
   // refusal here would fail the task's start, which waits only for a turn.
-  const approval = takes.listsChange(deviceId, CREW_APPROVAL) ? approvalNow(spec) : undefined;
+  const approval = takes.listsChange(deviceId, STUDIO_APPROVAL) ? approvalNow(spec) : undefined;
   // Sent without its fence, a reader would get the whole coding set there.
   if (spec.fenced && !takes.listsChange(deviceId, FENCED_READER))
     throw new ComputerBehindError(
@@ -312,7 +312,7 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     ...(spec.callbacks?.integrations && takes.takesIntegrations(deviceId)
       ? { integrations: true }
       : {}),
-    // Its files on the captain's other computers, asked of this Mac (docs/files.md).
+    // Its files on the person's other computers, asked of this Mac (docs/files.md).
     ...(spec.callbacks?.files && takes.takesFiles(deviceId) ? { files: true } : {}),
     ...(spec.callbacks?.secretsCatalog && takes.takesSecrets(deviceId) ? { secrets: true } : {}),
     // Its uses, decided here and run there (docs/secrets.md, "On a computer that runs work").
@@ -346,7 +346,7 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
 }
 
 /**
- * The tools a session is served beside its crewmate's own (`crewHostedTools`),
+ * The tools a session is served beside its helper's own (`studioHostedTools`),
  * each only where its instructions name it: the routed `web_search`
  * (docs/web-search.md) and `generate_image` (docs/image-generation.md).
  */
@@ -449,7 +449,7 @@ export async function openWithBrowserPolicy(
     const token = browser?.revocationToken?.(device, task);
     let result: OpenOutcome<PlacedState>;
     try {
-      result = openOutcome(workOrders["inf:session:open"].response.parse(await dispatch()), spec);
+      result = openOutcome(workOrders["gm:session:open"].response.parse(await dispatch()), spec);
     } catch (error) {
       await browser?.afterOpen?.(device, task);
       throw error;

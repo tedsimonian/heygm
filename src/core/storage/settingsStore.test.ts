@@ -2,7 +2,7 @@ import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { DEFAULT_DICTATION, dictationKeySchema } from "@shared/dictation";
 import { DEFAULT_LIVE_VOICE_STYLE } from "@shared/liveVoiceStyle";
-import { appearanceSchema, DEFAULT_CREW_LABELS } from "@shared/preferences";
+import { appearanceSchema, DEFAULT_STUDIO_LABELS } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ComputerDictation } from "./computerDictation";
@@ -10,7 +10,7 @@ import { openInMemoryDatabase } from "./db";
 import { SettingsStore } from "./settingsStore";
 
 /**
- * The captain's presentation choices live in the core's `settings` table
+ * The person's presentation choices live in the core's `settings` table
  * (src/shared/preferences.ts), which is what makes them survive a relaunch
  * with a fresh window profile. A row the schema does not recognise is not a
  * reason to fail: the store answers the default, the way every other KV here
@@ -21,7 +21,7 @@ describe("SettingsStore preferences", () => {
     return new SettingsStore(openInMemoryDatabase());
   }
 
-  // INF-6406: the sound button's on/off is the switch's, so music an older
+  // The sound button's on/off is the switch's, so music an older
   // build saved paused reads as off and never starts playing after the update.
   it("reads music an older build saved paused as off, and the next save drops the pause", () => {
     const db = openInMemoryDatabase();
@@ -49,7 +49,7 @@ describe("SettingsStore preferences", () => {
     expect(readRow("ambient-paused")).toBeUndefined();
   });
 
-  // The ambient styles (INF-5056's kept choices): the chosen style lives in
+  // The ambient styles (an earlier task's kept choices): the chosen style lives in
   // its own row, so an older build still reads the switch and volume, and a
   // style a newer build saved survives a save from this one.
   it("keeps the ambient style in its own row beside the older ambient-music row", () => {
@@ -72,7 +72,7 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().ambientStyle).toBe("a-newer-style");
   });
 
-  // INF-5541's approved plan: a person's own styles live in their own row,
+  // An approved plan: a person's own styles live in their own row,
   // so an older build never meets them, a save that leaves them out keeps
   // them, and removing the last one removes the row.
   it("keeps a person's own ambient styles in their own row", () => {
@@ -100,7 +100,7 @@ describe("SettingsStore preferences", () => {
       ambientStyle: warm.id,
       ambientOwnStyles: [warm],
     });
-    // INF-9312's approved plan, part 2: the list is one, and a look carrying
+    // An approved plan, part 2: the list is one, and a look carrying
     // an older copy of it, as a window's save does, changes nothing.
     settings.setAppearance({ theme: "light", ambientOwnStyles: [] });
     expect(new SettingsStore(db).getOwnList().styles).toEqual([warm]);
@@ -109,7 +109,7 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().ambientOwnStyles).toBeUndefined();
   });
 
-  // INF-5528's answer, the captain's choice: the music pauses while nobody
+  // An answer, the person's choice: the music pauses while nobody
   // is at the computer unless Keep playing was chosen, kept in its own row
   // so an older build still reads the switch and volume.
   it("keeps playing while away only in its own row, and only while chosen", () => {
@@ -129,42 +129,42 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().ambientPlaysWhenAway).toBeUndefined();
   });
 
-  // INF-6955's plan: grouping the crew animation by project is off on a
+  // A plan: grouping the studio animation by project is off on a
   // fresh or older install and kept in its own row, which an older build's
   // stricter look never meets; a later write of the look keeps the choice.
-  it("keeps grouping the crew animation by project only in its own row, and only while chosen", () => {
+  it("keeps grouping the studio animation by project only in its own row, and only while chosen", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const readRow = (key: string) =>
       db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
-    expect(settings.getAppearance().crewGrouping).toBeUndefined();
-    settings.setAppearance({ theme: "dark", crewGrouping: "project" });
-    expect(readRow("crew-grouping")).toBeDefined();
+    expect(settings.getAppearance().studioGrouping).toBeUndefined();
+    settings.setAppearance({ theme: "dark", studioGrouping: "project" });
+    expect(readRow("studio-grouping")).toBeDefined();
     expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
-      "crewGrouping",
+      "studioGrouping",
     );
     settings.setAppearance({ theme: "light", washStrength: 30 });
-    expect(new SettingsStore(db).getAppearance().crewGrouping).toBe("project");
-    settings.setAppearance({ theme: "light", crewGrouping: "computer" });
-    expect(readRow("crew-grouping")).toBeUndefined();
-    expect(new SettingsStore(db).getAppearance().crewGrouping).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().studioGrouping).toBe("project");
+    settings.setAppearance({ theme: "light", studioGrouping: "computer" });
+    expect(readRow("studio-grouping")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().studioGrouping).toBeUndefined();
   });
 
-  // INF-14053's plan: No grouping is kept in the same row, never in the look
+  // A plan: No grouping is kept in the same row, never in the look
   // an older build reads strictly, and By computer removes the row again.
-  it("keeps No grouping in the crew grouping row, and drops the row for By computer", () => {
+  it("keeps No grouping in the studio grouping row, and drops the row for By computer", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const readRow = (key: string) =>
       db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
-    settings.setAppearance({ theme: "dark", crewGrouping: "none" });
-    expect(new SettingsStore(db).getAppearance().crewGrouping).toBe("none");
+    settings.setAppearance({ theme: "dark", studioGrouping: "none" });
+    expect(new SettingsStore(db).getAppearance().studioGrouping).toBe("none");
     expect(String((readRow("appearance") as { value: string }).value)).not.toContain("none");
-    settings.setAppearance({ theme: "dark", crewGrouping: "computer" });
-    expect(readRow("crew-grouping")).toBeUndefined();
+    settings.setAppearance({ theme: "dark", studioGrouping: "computer" });
+    expect(readRow("studio-grouping")).toBeUndefined();
   });
 
-  // INF-10197's approved plan: "Show views side by side on wide windows" is
+  // An approved plan: "Show views side by side on wide windows" is
   // on by default and its off is kept in its own row, which an older build's
   // stricter look never meets; a later write of the look keeps the choice.
   it("keeps side-by-side views turned off only in their own row, and reads on without one", () => {
@@ -251,7 +251,7 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().size).toBe(125);
   });
 
-  // INF-8704's plan: "the app reopens in List" once List is chosen; a saved
+  // A plan: "the app reopens in List" once List is chosen; a saved
   // look without the choice reads as the stack, and the choice lives in its
   // own row, which an older build's stricter look never meets.
   it("keeps the card list view in its own row across a relaunch, and only while chosen", () => {
@@ -299,7 +299,7 @@ describe("SettingsStore preferences", () => {
     ({ washStrength, answered }) => {
       const db = openInMemoryDatabase();
       const settings = new SettingsStore(db);
-      const appearance = { theme: "light", washStrength, size: 150, showCrewModelNames: false };
+      const appearance = { theme: "light", washStrength, size: 150, showStudioModelNames: false };
       const write = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)");
       write.run("appearance", JSON.stringify(appearance));
       write.run("wash-opacity-v2", "true");
@@ -360,8 +360,8 @@ describe("SettingsStore preferences", () => {
       theme: "light",
       washStrength: 40,
       size: 100,
-      showCrewModelNames: true,
-      crewLabels: DEFAULT_CREW_LABELS,
+      showStudioModelNames: true,
+      studioLabels: DEFAULT_STUDIO_LABELS,
     });
   });
 
@@ -373,8 +373,8 @@ describe("SettingsStore preferences", () => {
       theme: "light",
       washStrength: 35,
       size: 100,
-      showCrewModelNames: true,
-      crewLabels: DEFAULT_CREW_LABELS,
+      showStudioModelNames: true,
+      studioLabels: DEFAULT_STUDIO_LABELS,
     });
   });
 
@@ -389,16 +389,16 @@ describe("SettingsStore preferences", () => {
       theme: "light",
       washStrength: 40,
       size: 100,
-      showCrewModelNames: true,
-      crewLabels: DEFAULT_CREW_LABELS,
+      showStudioModelNames: true,
+      studioLabels: DEFAULT_STUDIO_LABELS,
     });
     settings.setAppearance({ theme: "light", washStrength: 100 });
     expect(settings.getAppearance()).toEqual({
       theme: "light",
       washStrength: 100,
       size: 100,
-      showCrewModelNames: true,
-      crewLabels: DEFAULT_CREW_LABELS,
+      showStudioModelNames: true,
+      studioLabels: DEFAULT_STUDIO_LABELS,
     });
   });
 
@@ -413,64 +413,64 @@ describe("SettingsStore preferences", () => {
       theme: "dark",
       washStrength: 39,
       size: 100,
-      showCrewModelNames: true,
-      crewLabels: DEFAULT_CREW_LABELS,
+      showStudioModelNames: true,
+      studioLabels: DEFAULT_STUDIO_LABELS,
     });
     expect(settings.getAppearance()).toEqual({
       theme: "dark",
       washStrength: 39,
       size: 100,
-      showCrewModelNames: true,
-      crewLabels: DEFAULT_CREW_LABELS,
+      showStudioModelNames: true,
+      studioLabels: DEFAULT_STUDIO_LABELS,
     });
   });
 
-  it("persists hidden crew names without losing the choice on partial appearance writes", () => {
+  it("persists hidden studio names without losing the choice on partial appearance writes", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
-    settings.setAppearance({ theme: "dark", showCrewModelNames: false });
-    expect(new SettingsStore(db).getAppearance().showCrewModelNames).toBe(false);
+    settings.setAppearance({ theme: "dark", showStudioModelNames: false });
+    expect(new SettingsStore(db).getAppearance().showStudioModelNames).toBe(false);
     settings.setAppearance({ theme: "light", washStrength: 60 });
     expect(settings.getAppearance()).toEqual({
       theme: "light",
       washStrength: 60,
       size: 100,
-      showCrewModelNames: false,
+      showStudioModelNames: false,
     });
-    settings.setAppearance({ theme: "light", showCrewModelNames: true });
-    expect(new SettingsStore(db).getAppearance().showCrewModelNames).toBe(true);
+    settings.setAppearance({ theme: "light", showStudioModelNames: true });
+    expect(new SettingsStore(db).getAppearance().showStudioModelNames).toBe(true);
   });
 
-  // The captain's ask (INF-13224): crew labels show the model, the task key, a
+  // The person's ask: studio labels show the model, the task key, a
   // short title, or nothing. A key or short choice keeps its own row, so an
   // older build reading only the switch still shows labels.
   it("keeps a key or short title label choice through restarts and partial writes", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
-    settings.setAppearance({ theme: "dark", crewLabels: "short", showCrewModelNames: true });
+    settings.setAppearance({ theme: "dark", studioLabels: "short", showStudioModelNames: true });
     expect(new SettingsStore(db).getAppearance()).toMatchObject({
-      crewLabels: "short",
-      showCrewModelNames: true,
+      studioLabels: "short",
+      showStudioModelNames: true,
     });
     settings.setAppearance({ theme: "light", washStrength: 60 });
     expect(new SettingsStore(db).getAppearance()).toMatchObject({
       theme: "light",
-      crewLabels: "short",
-      showCrewModelNames: true,
+      studioLabels: "short",
+      showStudioModelNames: true,
     });
-    settings.setAppearance({ theme: "light", crewLabels: "off", showCrewModelNames: false });
+    settings.setAppearance({ theme: "light", studioLabels: "off", showStudioModelNames: false });
     const off = new SettingsStore(db).getAppearance();
-    expect(off.showCrewModelNames).toBe(false);
-    expect(off.crewLabels).toBeUndefined();
-    settings.setAppearance({ theme: "light", crewLabels: "key", showCrewModelNames: true });
+    expect(off.showStudioModelNames).toBe(false);
+    expect(off.studioLabels).toBeUndefined();
+    settings.setAppearance({ theme: "light", studioLabels: "key", showStudioModelNames: true });
     expect(new SettingsStore(db).getAppearance()).toMatchObject({
-      crewLabels: "key",
-      showCrewModelNames: true,
+      studioLabels: "key",
+      showStudioModelNames: true,
     });
-    settings.setAppearance({ theme: "light", crewLabels: "model", showCrewModelNames: true });
+    settings.setAppearance({ theme: "light", studioLabels: "model", showStudioModelNames: true });
     const model = new SettingsStore(db).getAppearance();
-    expect(model.showCrewModelNames).toBe(true);
-    expect(model.crewLabels).toBeUndefined();
+    expect(model.showStudioModelNames).toBe(true);
+    expect(model.studioLabels).toBeUndefined();
   });
 
   it("persists size and preserves it through partial appearance writes", () => {
@@ -485,7 +485,7 @@ describe("SettingsStore preferences", () => {
     });
   });
 
-  // The captain's ask (INF-3152): once a card is maximized, every card stays
+  // The person's ask: once a card is maximized, every card stays
   // maximized until one is restored, and that lasts through a restart; an
   // older build still reads theme, size and wash from the appearance row.
   it("keeps Keep cards maximized and the maximized state apart from the row an older build reads", () => {
@@ -500,8 +500,8 @@ describe("SettingsStore preferences", () => {
       theme: "dark",
       size: 125,
       washStrength: 35,
-      showCrewModelNames: true,
-      crewLabels: DEFAULT_CREW_LABELS,
+      showStudioModelNames: true,
+      studioLabels: DEFAULT_STUDIO_LABELS,
       keepCardsMaximized: true,
       cardsMaximized: true,
     });
@@ -517,7 +517,7 @@ describe("SettingsStore preferences", () => {
       theme: "dark",
       size: 125,
       washStrength: 35,
-      showCrewModelNames: true,
+      showStudioModelNames: true,
     });
     settings.setAppearance({ theme: "dark", cardsMaximized: false });
     expect(new SettingsStore(db).getAppearance()).toMatchObject({
@@ -526,7 +526,7 @@ describe("SettingsStore preferences", () => {
     });
   });
 
-  // The approved Wrapped plan (INF-8916): "The app remembers" Wrapped's
+  // The approved Wrapped plan: "The app remembers" Wrapped's
   // options, in a row an older build never meets, and an older view's look,
   // which lacks them, keeps them.
   it("keeps Wrapped's options in their own row, through a look written without them", () => {
@@ -554,11 +554,11 @@ describe("SettingsStore preferences", () => {
       theme: "light",
       size: 125,
       washStrength: 40,
-      showCrewModelNames: true,
+      showStudioModelNames: true,
     });
   });
 
-  // INF-9541's plan, part 1: the top bar's December door turns to an icon once
+  // A plan, part 1: the top bar's December door turns to an icon once
   // Wrapped opened that December, so the day it opened is kept in a row an
   // older build never meets, and a look written without it keeps it.
   it("keeps the day Wrapped last opened in its own row, through a look written without it", () => {
@@ -580,7 +580,7 @@ describe("SettingsStore preferences", () => {
     expect(row).not.toHaveProperty("usageWrappedOpened");
   });
 
-  // The approved plan (INF-3674): a Settings choice overrides the computer's
+  // The approved plan: a Settings choice overrides the computer's
   // language, and an older build still reads the rest of the look.
   it("keeps the language choice in its own row, and a look without one follows the computer", () => {
     const db = openInMemoryDatabase();
@@ -608,7 +608,7 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().theme).toBe("dark");
   });
 
-  // The approved plan for color themes (INF-6888, part 1): the theme is its own row beside
+  // The approved plan for color themes: the theme is its own row beside
   // its base, an older build reads the appearance row unchanged, and when that older build
   // switches Dark or Light the base wins and the theme is dropped.
   it("keeps the color theme in its own row, and drops it when an older build switches the base", () => {
@@ -644,7 +644,7 @@ describe("SettingsStore preferences", () => {
     expect(db.prepare("SELECT 1 FROM settings WHERE key = ?").get("color-theme")).toBeUndefined();
   });
 
-  // The approved plan for color themes (INF-6888, part 2): the person's own themes are a row
+  // The approved plan for color themes: the person's own themes are a row
   // of their own, a look without them keeps them, an empty list removes the row, and an
   // older build still reads the appearance row.
   it("keeps the person's own color themes in their own row", () => {
@@ -659,7 +659,7 @@ describe("SettingsStore preferences", () => {
         accent: "#8dff9c",
         hot: "#ffd23d",
         danger: "#ff5a4d",
-        captain: "#b99aff",
+        person: "#b99aff",
       },
     };
     settings.setOwnList({ themes: [terminal] });
@@ -683,7 +683,7 @@ describe("SettingsStore preferences", () => {
       theme: "light",
       ownColorThemes: [terminal],
     });
-    // INF-9312's approved plan, part 2: a look carrying an older copy of the list changes nothing.
+    // An approved plan, part 2: a look carrying an older copy of the list changes nothing.
     settings.setAppearance({ theme: "light", ownColorThemes: [] });
     expect(new SettingsStore(db).getOwnList().themes).toEqual([terminal]);
     settings.setOwnList({ themes: [] });
@@ -693,7 +693,7 @@ describe("SettingsStore preferences", () => {
     ).toBeUndefined();
   });
 
-  // The approved plan (INF-3982, direction B): any installed font for the
+  // The approved plan: any installed font for the
   // app, reading and code, kept across a restart, while an older build,
   // which reads the appearance row strictly, still reads the rest of the look.
   it("keeps the font choice in its own row, and a look without one takes HeyGM's own", () => {
@@ -721,7 +721,7 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().theme).toBe("dark");
   });
 
-  it("keeps the panels the captain moved", () => {
+  it("keeps the panels the person moved", () => {
     const settings = store();
     settings.setLayout({
       collapsedPanels: { activity: false, now: true },
@@ -735,7 +735,7 @@ describe("SettingsStore preferences", () => {
     });
   });
 
-  // INF-2344: the arrangement lives in a row of its own, because a build
+  // The arrangement lives in a row of its own, because a build
   // from before it reads the `layout` row strictly and would drop every
   // collapse choice on a key it does not know (docs/saved-data-compatibility.md).
   it("keeps the arrangement and the More pick out of the layout row an older build reads", () => {
@@ -775,7 +775,7 @@ describe("SettingsStore preferences", () => {
     });
   });
 
-  // INF-12223: each panel's projects live in a row of their own for the same
+  // Each panel's projects live in a row of their own for the same
   // reason, and Reset to defaults and an older build's writes keep them.
   it("keeps each panel's projects out of the layout row an older build reads, and through a write that carries none", () => {
     const db = openInMemoryDatabase();
@@ -828,15 +828,15 @@ describe("SettingsStore preferences", () => {
       theme: "dark",
       washStrength: 40,
       size: 100,
-      showCrewModelNames: true,
-      crewLabels: DEFAULT_CREW_LABELS,
+      showStudioModelNames: true,
+      studioLabels: DEFAULT_STUDIO_LABELS,
     });
     expect(settings.getLayout()).toEqual({ collapsedPanels: {}, hiddenPanels: {}, placements: {} });
   });
 });
 
 describe("dictation", () => {
-  // A move carries the first mate's database, never the microphone choice (docs/view.md).
+  // A move carries the GM's database, never the microphone choice (docs/view.md).
   it("keeps the old switch, key and first hold on the original computer alone", async () => {
     const db = openInMemoryDatabase();
     const dir = scratchDir("dictation-previous-");
@@ -923,7 +923,7 @@ it("keeps personal resources off until explicitly enabled and persists the choic
 });
 
 /**
- * INF-16688's plan keeps how calls sound in a row of its own, `live-voice-style`,
+ * A plan keeps how calls sound in a row of its own, `live-voice-style`,
  * apart from `live-voice`, whose strict schema in older builds would read an
  * extra key as no pick (docs/saved-data/how-calls-sound.md).
  */

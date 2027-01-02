@@ -3,8 +3,8 @@ import type { ScriptedArgs, ScriptedCall } from "../../helpers/scriptedCalls";
 import { MOCK_RISK } from "../mockProvider";
 
 /**
- * INF-132: a scripted github.com or gitlab.com author prepares the same typed
- * story as a real crewmate. The change scenarios share it, and each reads
+ * A scripted github.com or gitlab.com author prepares the same typed
+ * story as a real helper. The change scenarios share it, and each reads
  * back the revision the app saved (`preparedRevision`).
  */
 export const MOCK_GITHUB_STORY: Omit<

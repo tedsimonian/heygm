@@ -1,8 +1,8 @@
 import { type AssistantMessage, isContextOverflow } from "@earendil-works/pi-ai";
 import { classifyBedrockCode, isOutOfCreditsRefusal } from "@shared/authFailure";
 import {
-  type FmEvent,
-  type FmUsage,
+  type GmEvent,
+  type GmUsage,
   PROGRESS_TOOL_NAMES,
   UNSTATED_TURN_ERROR,
   USAGE_MEASURED_COUNTS,
@@ -20,13 +20,13 @@ import { reportedCountsOf } from "./usagePresence";
 const [COMPACTION_TOOL, RETRY_TOOL] = PROGRESS_TOOL_NAMES;
 
 /**
- * Normalizes raw Pi session events into the FmEvent union. Defensive by
+ * Normalizes raw Pi session events into the GmEvent union. Defensive by
  * design: the input is
- * `unknown`, anything unrecognized maps to no events, and only FmEvent ever
+ * `unknown`, anything unrecognized maps to no events, and only GmEvent ever
  * crosses IPC. Compaction and retries surface as pseudo-tools so the shell
  * can show progress without knowing Pi's internals.
  */
-export function fmEventsFromPiEvent(event: unknown, taskId: string, provider?: string): FmEvent[] {
+export function gmEventsFromPiEvent(event: unknown, taskId: string, provider?: string): GmEvent[] {
   if (
     !event ||
     typeof event !== "object" ||
@@ -79,7 +79,7 @@ export function fmEventsFromPiEvent(event: unknown, taskId: string, provider?: s
     }
     case "turn_end": {
       const usage = usageFromMessage(typed.message);
-      const events: FmEvent[] = [];
+      const events: GmEvent[] = [];
       // Pi's agent loop resolves a provider-failed turn instead of throwing
       // (the message carries stopReason "error"); surface it as its own
       // event or the failure never becomes visible anywhere.
@@ -132,7 +132,7 @@ export function fmEventsFromPiEvent(event: unknown, taskId: string, provider?: s
       // the whole run, naming its last attempt. A later attempt starting is
       // the earlier one's failure, so it ends that attempt's call here, or the
       // call would stay open for the rest of the turn.
-      const earlier: FmEvent[] =
+      const earlier: GmEvent[] =
         attempt > 1
           ? [
               {
@@ -168,7 +168,7 @@ export function fmEventsFromPiEvent(event: unknown, taskId: string, provider?: s
 
 /**
  * A session's view of one raw Pi event (the session contract,
- * `src/core/session/`): its FmEvents, a `request_started` as a model
+ * `src/core/session/`): its GmEvents, a `request_started` as a model
  * request begins (the model's reply starting, or a compaction's summary
  * being asked for), and after a turn_end the `turn_closed` that carries the
  * turn's closing assistant text. The owner reads only these; no Pi event
@@ -184,13 +184,13 @@ export function seatEventsFromPiEvent(
   // The holder already normalized it, provider included. Reading the message
   // again would drop a custom request whose counts are unknown.
   if (type === "turn_end" && (event as { usageOnly?: unknown }).usageOnly === true) {
-    const usage = (event as { usage?: FmUsage }).usage;
+    const usage = (event as { usage?: GmUsage }).usage;
     return usage ? [{ type: "turn_end", taskId, usage }] : [];
   }
   if (type === "compaction_start" || isAssistantStart(event)) {
-    return [{ type: "request_started" }, ...fmEventsFromPiEvent(event, taskId)];
+    return [{ type: "request_started" }, ...gmEventsFromPiEvent(event, taskId)];
   }
-  const events: SessionEvent[] = fmEventsFromPiEvent(event, taskId, provider);
+  const events: SessionEvent[] = gmEventsFromPiEvent(event, taskId, provider);
   const compact = event as { aborted?: boolean; errorMessage?: string; willRetry?: boolean };
   if (type === "compaction_end" && !compact.aborted && !compact.errorMessage) {
     events.push({
@@ -249,7 +249,7 @@ function errorFromMessage(message: unknown): string | undefined {
  * so a zero estimate is left out rather than recorded as free. A custom
  * connection's zero is the exception: it comes only from stated free prices.
  */
-export function usageFromMessage(message: unknown): FmUsage | undefined {
+export function usageFromMessage(message: unknown): GmUsage | undefined {
   if (!message || typeof message !== "object") return undefined;
   const usage = (message as { usage?: unknown }).usage;
   if (!usage || typeof usage !== "object") return undefined;
@@ -258,7 +258,7 @@ export function usageFromMessage(message: unknown): FmUsage | undefined {
     typeof value === "number" && Number.isFinite(value) ? value : undefined;
   const cost =
     u.cost && typeof u.cost === "object" ? (u.cost as Record<string, unknown>) : undefined;
-  const result: FmUsage = {};
+  const result: GmUsage = {};
   const input = num(u.input);
   const output = num(u.output);
   const cacheRead = num(u.cacheRead);
@@ -291,7 +291,7 @@ export function usageFromMessage(message: unknown): FmUsage | undefined {
   if (reported(cacheRead)) result.cacheRead = cacheRead;
   if (reported(cacheWrite)) result.cacheWrite = cacheWrite;
   const provider = (message as { provider?: unknown }).provider;
-  const custom = typeof provider === "string" && /^fm-custom-[a-f0-9]{16}$/.test(provider);
+  const custom = typeof provider === "string" && /^gm-custom-[a-f0-9]{16}$/.test(provider);
   // A custom connection's unknown price is NaN, never zero (`restoreUnknownUsage`),
   // so its zero over measured tokens is the free price a person stated. A
   // failed request's empty usage is zero too, and stays unpriced.
@@ -326,11 +326,11 @@ export function measuredCounts(message: unknown): MeasuredCount[] | undefined {
 }
 
 /** The counts a request's verdict may use: those its provider measured, else the ledger's. */
-function measuredUsage(message: unknown, usage: FmUsage): FmUsage {
+function measuredUsage(message: unknown, usage: GmUsage): GmUsage {
   const measured = measuredCounts(message);
   if (!measured) return usage;
   const raw = (message as { usage?: Record<string, unknown> }).usage ?? {};
-  const counts: FmUsage = {};
+  const counts: GmUsage = {};
   for (const key of measured) {
     const value = raw[key];
     if (typeof value === "number" && Number.isFinite(value)) counts[key] = value;
@@ -367,7 +367,7 @@ export type PiRequestClock = {
   requests?(): readonly ObservedRequest[];
   /**
    * What every subscription to the session shares, so a listener subscribed
-   * mid-request (the closing listener a disposed crewmate hands over to)
+   * mid-request (the closing listener a disposed helper hands over to)
    * marks it as the listener it replaced would have.
    */
   shared?(): PiSessionShared;
@@ -393,7 +393,7 @@ export type PiSessionShared = {
  * own: a summary whose history call went through before a later call failed,
  * which Pi saves no compaction for.
  */
-export const REQUEST_END_ENTRY = "fm-request-end";
+export const REQUEST_END_ENTRY = "gm-request-end";
 
 /** One model request the session's runtime sent (`observeRequests`). */
 export type ObservedRequest = {
@@ -477,7 +477,7 @@ function previousRequestEnd(entries: readonly unknown[], start: number): number 
  * prompt total holds its cache reads and writes (`promptTotal`) settles it
  * without a separate write count.
  */
-function readUnderHalf(usage: FmUsage, promptTotal: number | undefined): boolean | undefined {
+function readUnderHalf(usage: GmUsage, promptTotal: number | undefined): boolean | undefined {
   if (usage.cacheRead === undefined) return undefined;
   if (promptTotal !== undefined) return usage.cacheRead * 2 < promptTotal;
   // Under half: the read is smaller than the rest of the prompt, whose known part is a floor.
@@ -492,7 +492,7 @@ function readUnderHalf(usage: FmUsage, promptTotal: number | undefined): boolean
  */
 function turnRequest(
   message: unknown,
-  usage: FmUsage,
+  usage: GmUsage,
   previousEnd: number | undefined,
   lifetimeMs: number | "off" | undefined,
 ): UsageRequest {
@@ -519,7 +519,7 @@ function turnRequest(
  * attempt whose counts stayed unknown. It keeps its record as before, but no
  * request mark, so it takes no wake and is no turn of the conversation.
  */
-function refused(usage: FmUsage, measured: readonly MeasuredCount[] | undefined): boolean {
+function refused(usage: GmUsage, measured: readonly MeasuredCount[] | undefined): boolean {
   return (
     !measured?.length && !usage.input && !usage.output && !usage.cacheRead && !usage.cacheWrite
   );
@@ -634,7 +634,7 @@ export function piSessionEvents(
       if (type !== "compaction_end" || seat.type !== "tool_end") return seat;
       const usage = summaryUsage(seat.usage, summaryCalls);
       if (!usage) return seat;
-      const { measured, ...counts } = usage as FmUsage & { measured?: MeasuredCount[] };
+      const { measured, ...counts } = usage as GmUsage & { measured?: MeasuredCount[] };
       const request = { kind: "summary" as const, ...(measured ? { measured } : {}) };
       // Pi gave no combined result, so no accounting reader had a record.
       if (!seat.usage) return { ...seat, observed: { ...counts, request } };
@@ -675,9 +675,9 @@ export function piSessionEvents(
    * Settings had no record, so the calls that went through are Observe's alone.
    */
   function summaryUsage(
-    combined: FmUsage | undefined,
+    combined: GmUsage | undefined,
     calls: readonly ObservedRequest[] | undefined,
-  ): FmUsage | undefined {
+  ): GmUsage | undefined {
     if (!calls?.length) return combined;
     const each = calls.flatMap((request) => {
       const failed = failedRequest(request.message);
@@ -690,7 +690,7 @@ export function piSessionEvents(
     if (each.length === 0) return combined;
     if (each.length === 1) {
       const measured = (each[0] as { measured?: MeasuredCount[] }).measured;
-      return measured ? ({ ...combined, measured } as FmUsage) : combined;
+      return measured ? ({ ...combined, measured } as GmUsage) : combined;
     }
     return { ...combined, requests: each };
   }

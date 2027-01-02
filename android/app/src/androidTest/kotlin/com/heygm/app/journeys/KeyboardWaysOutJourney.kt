@@ -8,15 +8,15 @@ import org.junit.runner.RunWith
 import kotlin.math.abs
 
 /**
- * The `keyboard-ways-out` part (scripts/android-test-plan.ts), what the iPhone's `testKeyboardWaysOut` checks for INF-3106,
- * the report: "replying to a card/thread, the keyboard could not be closed", and the captain's Approve and build of
+ * The `keyboard-ways-out` part (scripts/android-test-plan.ts), what the iPhone's `testKeyboardWaysOut` checks for an earlier task,
+ * the report: "replying to a card/thread, the keyboard could not be closed", and the person's Approve and build of
  * direction B: a keyboard-down button inside the field beside the send arrow, a pull down anywhere on the card, its head
  * included, and a tap on the card's head, on its face and on its back.
  *
- * Data: the first mate card with two choices and a two-message thread (`flip-card`), with the first mate's reading note
+ * Data: the GM card with two choices and a two-message thread (`flip-card`), with the GM's reading note
  * beside it. Completion: while the keyboard is up for the card's reply, on its face and its thread, or for the message
  * box, the button shows before send on send's center line, at one line and two; each way out closes the keyboard and
- * the typed words stay; the button is gone once the keyboard is down, and the pager and message box are back (INF-3468).
+ * the typed words stay; the button is gone once the keyboard is down, and the pager and message box are back.
  */
 @RunWith(AndroidJUnit4::class)
 class KeyboardWaysOutJourney : KeyboardJourney() {
@@ -51,7 +51,7 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
         waitForLook("the card's back with its thread") { it.part("card-thread")?.shown?.isEmpty == false && it.part("thread-cue") == null }
         focus("card-reply")
         hideButtonBesideSend("thread", "card-send")
-        // INF-3468, the captain: "hide pager and everything below the card"; the back's reply steps them aside as the
+        // The person: "hide pager and everything below the card"; the back's reply steps them aside as the
         // face's does, which leaves its head room to stay at its top.
         if (waitForLookOrNull { it.part("message-box") == null && it.part("card-pager") == null } == null) {
             failed("KEYBOARD ASIDE thread: the pager or the message box stayed in view while the back's reply typed")
@@ -122,7 +122,7 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
         val closed = waitForLookOrNull(5_000) { it.keyTop == null } != null
         val after = look() ?: look
         val kept = after.part(tag)?.text?.contains(keeps) == true
-        // INF-3468, the captain: the pager and the message box "come back when the keyboard gets collapsed".
+        // The person: the pager and the message box "come back when the keyboard gets collapsed".
         val back = waitForLookOrNull(5_000) { it.part("message-box")?.shown?.isEmpty == false && it.part("card-pager")?.shown?.isEmpty == false } != null
         val line = "KEYBOARD WAY OUT $situation: keyboard " + (if (closed) "closed" else "stayed up") + (if (kept) "" else ", words lost") +
             (if (back) "" else ", the pager or message box did not come back")

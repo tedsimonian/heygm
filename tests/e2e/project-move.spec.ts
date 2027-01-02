@@ -17,8 +17,8 @@ import { expectNoCard, shownCard } from "./stack";
 import { runFromSearch, untilFocused } from "./windowKeys";
 
 /**
- * INF-5005's plan, part 1, with the captain's rule that every feature works
- * from the keyboard: the first mate proposes moving two repositories into a
+ * A plan, part 1, with the person's rule that every feature works
+ * from the keyboard: the GM proposes moving two repositories into a
  * third project, and the app's move card answers by keys alone, from where
  * the window's focus is: Go to the card's buttons lands on Apply move with
  * its ring, Shift-Tab reaches Not now with its ring, and Enter there moves

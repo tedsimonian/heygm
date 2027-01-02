@@ -4,7 +4,7 @@ import kotlinx.serialization.json.JsonElement
 import java.text.NumberFormat
 
 /**
- * The computer's own update as this phone reads and starts it (`inf:home-update:*`, the frozen shape in
+ * The computer's own update as this phone reads and starts it (`gm:home-update:*`, the frozen shape in
  * src/shared/homeUpdate.ts), the iPhone's `PhoneHomeUpdate`. The requests are answered on every major, past the
  * read-only gate, so a phone and a computer on opposite sides of a release can still bring the computer up to date
  * (docs/android.md, "Updating the computer").
@@ -113,7 +113,7 @@ data class PhoneHomeUpdate(
         get() = followers.filter { it.step in FOLLOWING_STEPS && !it.byHand }.map { it.name }
 
     /**
-     * What Update confirms against (the captain: "this gigantic text blob is bad UX that needs improvement"): the open
+     * What Update confirms against (the person: "this gigantic text blob is bad UX that needs improvement"): the open
      * lines say only how many tasks finish first and how many background jobs stop, the computers that follow, and that
      * nothing undoes it from afar; the names wait in `tasks` and `jobsBy`, which the confirmation lists closed.
      */

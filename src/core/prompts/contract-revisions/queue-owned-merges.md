@@ -1,6 +1,6 @@
 # The queue merges its passed versions
 
-The captain approved the contributor-queue plan, piece B, using GitHub's run key and GitLab's existing queue key.
+The person approved the contributor-queue plan, piece B, using GitHub's run key and GitLab's existing queue key.
 The `queue-offered` wake owns the changed update offer and adds about 15 tokens only when that wake is served.
 The queue update offer includes the setup skill's after-merge workflow wiring rather than promising a stamped-files-only update.
 GitHub queue-owned merges send one after-merge dispatch; GitLab keeps its normal push pipelines with its existing queue token.

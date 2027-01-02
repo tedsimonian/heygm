@@ -7,7 +7,7 @@ import { RUNS_FOLDER } from "../src/core/playtest/gameFiles";
 /**
  * Every place the app itself keeps in a project's `.heygm` folder is known to
  * the folder's reader (docs/project-files.md, "Faults"); one that is not
- * makes the app tell the first mate that its own file is a stray.
+ * makes the app tell the GM that its own file is a stray.
  */
 describe("the app's own places in a project's folder", () => {
   it("are all known to the reader that names strays", () => {

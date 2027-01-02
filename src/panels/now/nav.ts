@@ -28,7 +28,7 @@ export type NavGroup = {
 export const groupNavKey = (group: ListGroup): string => `group:${group}`;
 /**
  * A row's stop is its task's, whatever group lists it: a task that moves to
- * another group (queued to working as its crewmate begins) keeps its stop.
+ * another group (queued to working as its helper begins) keeps its stop.
  * Grouped by tag, a task with two tags lists in two groups, so a row there
  * is its task's in its tag group.
  */

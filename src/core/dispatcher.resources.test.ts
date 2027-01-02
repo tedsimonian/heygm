@@ -9,7 +9,7 @@ import { catalogRefreshesSettled } from "./pi/modelRuntime";
 vi.setConfig({ testTimeout: 60_000 });
 
 /**
- * Intent: INF-16323's approved plan, part idle-info - the task record's Use
+ * Intent: An approved plan, part idle-info - the task record's Use
  * cell reads as a Use cell, so the home's feed may wait four seconds while it
  * alone asks, and every other read stays a full-rate read. Through the real
  * window API and the core's own dispatcher, so the argument is seen to cross

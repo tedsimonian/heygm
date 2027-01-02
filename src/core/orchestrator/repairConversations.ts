@@ -1,8 +1,5 @@
 import { said, saidLine } from "@shared/i18n/said";
 import { onConversationTurn } from "../session/conversationTurns";
-import type { CrewCore } from "./crewCore";
-import type { MoveTarget, TaskRuntime } from "./crewRuntime";
-import type { CrewmateRestart, CrewmateSpec } from "./crewSession";
 import { candidateHead, standingAuthorization } from "./mergeAuthorization";
 import {
   type ConversationLane,
@@ -15,29 +12,32 @@ import {
   openChoice,
   type Sender,
 } from "./repairLane";
+import type { StudioCore } from "./studioCore";
+import type { MoveTarget, TaskRuntime } from "./studioRuntime";
+import type { HelperRestart, HelperSpec } from "./studioSession";
 
 /**
- * The host side of `repairLane.ts` (INF-10951 part 2): it reads and writes a
+ * The host side of `repairLane.ts`: it reads and writes a
  * task's conversations on its running-work row, and turns the router's
  * choice into the open a delivery asks for.
  */
 
 /** The task's conversations, when its approved builder ever rested. */
-export function laneOf(core: CrewCore, taskId: string): ConversationLane | undefined {
+export function laneOf(core: StudioCore, taskId: string): ConversationLane | undefined {
   return core.options.tasks.turns.conversations(taskId);
 }
 
 /** Keeps the level a conversation opens at on its runtime, for its rest to keep (`levelOf`). */
 export function noteOpenedAt(
   task: TaskRuntime,
-  crewmate: CrewmateSpec,
+  helper: HelperSpec,
   accountId: string | undefined,
 ): void {
-  if (!crewmate.model) return;
+  if (!helper.model) return;
   task.openedAt = {
-    model: { provider: crewmate.model.provider, id: crewmate.model.id },
-    thinkingLevel: crewmate.thinkingLevel ?? "medium",
-    ...(crewmate.quick ? { quick: true as const } : {}),
+    model: { provider: helper.model.provider, id: helper.model.id },
+    thinkingLevel: helper.thinkingLevel ?? "medium",
+    ...(helper.quick ? { quick: true as const } : {}),
     ...(accountId ? { accountId } : {}),
   };
 }
@@ -60,7 +60,7 @@ export function levelOf(runtime: TaskRuntime): ConversationLevel | undefined {
  * (`restBuilder`), or marks a repair's end the same way (`laneOnRest`).
  */
 export function noteRest(
-  core: CrewCore,
+  core: StudioCore,
   taskId: string,
   token: string,
   level: ConversationLevel | undefined,
@@ -73,12 +73,12 @@ export function noteRest(
 }
 
 /**
- * Words or a row reached a task with no conversation open: the captain's
- * bring the builder back, the first mate's the one that worked last
+ * Words or a row reached a task with no conversation open: the person's
+ * bring the builder back, the GM's the one that worked last
  * (`laneOnSend`). A conversation open takes every row as it is; one closing
  * takes none, so the next open is the one the words ask for.
  */
-export function noteSend(core: CrewCore, taskId: string, sender: Sender): void {
+export function noteSend(core: StudioCore, taskId: string, sender: Sender): void {
   const open = core.tasks.get(taskId);
   if (sender === "host" || (open && !open.turn.closing)) return;
   const lane = laneOf(core, taskId);
@@ -96,10 +96,10 @@ export function noteSend(core: CrewCore, taskId: string, sender: Sender): void {
  *
  * A start or a computer coming back asks for many plain opens at once, so
  * each begins on its conversation's turn; a move or a restart registers its
- * crewmate before this returns.
+ * helper before this returns.
  */
 export function openOnLane(
-  core: CrewCore,
+  core: StudioCore,
   taskId: string,
   asked: OpenAsked,
   open: OpenConversation,
@@ -112,11 +112,11 @@ export function openOnLane(
   );
 }
 
-type OpenAsked = { move: MoveTarget | undefined; restart: CrewmateRestart | undefined };
-type OpenConversation = (move?: MoveTarget, restart?: CrewmateRestart) => Promise<TaskRuntime>;
+type OpenAsked = { move: MoveTarget | undefined; restart: HelperRestart | undefined };
+type OpenConversation = (move?: MoveTarget, restart?: HelperRestart) => Promise<TaskRuntime>;
 
 async function openAsked(
-  core: CrewCore,
+  core: StudioCore,
   taskId: string,
   asked: OpenAsked,
   open: OpenConversation,
@@ -140,7 +140,7 @@ async function openAsked(
 export type LaneOpen = {
   choice: OpenChoice;
   move?: MoveTarget;
-  restart?: CrewmateRestart;
+  restart?: HelperRestart;
 };
 
 /**
@@ -151,7 +151,7 @@ export type LaneOpen = {
  * (`reopenedOn`).
  */
 export async function prepareLaneOpen(
-  core: CrewCore,
+  core: StudioCore,
   taskId: string,
 ): Promise<LaneOpen | undefined> {
   const record = core.options.tasks.get(taskId);
@@ -167,7 +167,7 @@ export async function prepareLaneOpen(
       if (!from) return { choice: { to: "current" } };
       const standing = standingAuthorization(record.delivery);
       const head = standing ? candidateHead(standing) : undefined;
-      const restart: CrewmateRestart = {
+      const restart: HelperRestart = {
         from,
         changed: "repair",
         ...(standing ? { issuer: standing.issuer } : {}),
@@ -207,7 +207,7 @@ export async function prepareLaneOpen(
  * `asked` is the conversation the record named as the open began.
  */
 export function noteLaneOpened(
-  core: CrewCore,
+  core: StudioCore,
   runtime: TaskRuntime,
   choice: OpenChoice,
   asked: string | null | undefined,
@@ -230,7 +230,7 @@ export function noteLaneOpened(
  * replaced the one the record named before, it takes that one's place.
  */
 export function noteLaneReplaced(
-  core: CrewCore,
+  core: StudioCore,
   runtime: TaskRuntime,
   before: string | null | undefined,
 ): void {
@@ -251,7 +251,7 @@ export function noteLaneReplaced(
  * model leaving every level and that account by it (`keptOn`).
  */
 function onBuilderLevel(
-  core: CrewCore,
+  core: StudioCore,
   level: ConversationLevel | undefined,
   taskId: string,
 ): void {
@@ -262,8 +262,8 @@ function onBuilderLevel(
   });
 }
 
-/** The wake the builder reads first when the captain's words bring it back after a repair. */
-function tellReturn(core: CrewCore, taskId: string, lane: ConversationLane): void {
+/** The wake the builder reads first when the person's words bring it back after a repair. */
+function tellReturn(core: StudioCore, taskId: string, lane: ConversationLane): void {
   const record = core.options.tasks.get(taskId);
   if (!record) return;
   const transcript = lane.repair?.token
@@ -292,7 +292,7 @@ function tellReturn(core: CrewCore, taskId: string, lane: ConversationLane): voi
  * One quiet timeline line once a repair's open was accepted, or the
  * builder's after a repair worked since it last did.
  */
-function sayOpen(core: CrewCore, taskId: string, choice: OpenChoice): void {
+function sayOpen(core: StudioCore, taskId: string, choice: OpenChoice): void {
   const line =
     choice.to === "repair"
       ? saidLine(

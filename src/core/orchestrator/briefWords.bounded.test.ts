@@ -1,13 +1,13 @@
 import { expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
-} from "../../../tests/helpers/crewHarness";
-import { kept, REPAIRED, repair, repairTurn } from "../../../tests/helpers/crewHarnessGit";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
+import { kept, REPAIRED, repair, repairTurn } from "../../../tests/helpers/studioHarnessGit";
 import { APP_TOOL_COMMANDS } from "../axi/appToolRegistry";
 import {
   type AppToolWordsMode,
@@ -16,7 +16,7 @@ import {
 } from "../axi/appToolWords";
 import { seedProject } from "../workspace/seedProject";
 
-// Intent: the captain's answer on INF-9705's review (fix-here), "write each
+// Intent: the person's answer on a review (fix-here), "write each
 // brief in its reader's words": a brief one task files for another reaches
 // its reader in the reader's words, whoever filed it. A bounded check of
 // every case: brief kind (review, repair assessment, escalation) x the
@@ -30,7 +30,7 @@ import { seedProject } from "../workspace/seedProject";
 // silicon Mac was 2.26 s.
 vi.setConfig({ testTimeout: 15_000 });
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 type Kind = "review" | "assessment" | "escalation";
 const KINDS: Kind[] = ["review", "assessment", "escalation"];
@@ -52,17 +52,17 @@ async function readerBrief(kind: Kind, filer: AppToolWordsMode, on: boolean): Pr
     await vi.waitFor(() => expect(h.reviewer.promptCalls).toHaveLength(1));
     return h.reviewer.promptCalls[0] ?? "";
   }
-  const builder = fakeCrewmate();
-  const reader = fakeCrewmate();
+  const builder = fakeHelper();
+  const reader = fakeHelper();
   const h = setup(builder, {
-    crewmates: [reader],
+    helpers: [reader],
     appToolCommands: () => on,
     taskCommands: grants,
   });
   seedProject(h.db, {
     id: "meterlab",
     name: "Meterlab",
-    path: scratchDir("inf-brief-words-"),
+    path: scratchDir("gm-brief-words-"),
     origin: "https://github.com/octo/meterlab.git",
     delivery: "queue-pr",
   });

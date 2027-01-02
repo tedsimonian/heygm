@@ -1,6 +1,6 @@
 /**
- * The bridge: runs a command against a crewmate's worktree inside the
- * task's own container, so what the crewmate builds and tests is what the
+ * The bridge: runs a command against a helper's worktree inside the
+ * task's own container, so what the helper builds and tests is what the
  * verifier grades.
  *
  * One long-lived container per (task, worktree), started on first use from

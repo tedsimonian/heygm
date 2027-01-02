@@ -15,7 +15,7 @@ import {
 } from "./recoveryHome";
 import { SecretVault } from "./vault";
 
-// Intent: INF-1109 recovery must change native custody, the authority head and
+// Intent: An earlier task recovery must change native custody, the authority head and
 // active files together. Actual sealed records and authority checks are used;
 // only platform custody stands in. No personal keychain, phone or account.
 async function fixture() {
@@ -104,7 +104,7 @@ describe("native recovery activation", () => {
     expect(await RootKeys.open(f.native, { initialize: true, hasRecords: true })).toBe("lost");
   });
 
-  // INF-17050: a saved task allowance's head is its own item, never the rules'
+  // A saved task allowance's head is its own item, never the rules'
   // head inside a recovered home's root item, and a replaced home cannot write it.
   it("keeps the saved task allowances' head in its own item, for the selected home alone", async () => {
     const f = await fixture();
@@ -150,7 +150,7 @@ describe("native recovery activation", () => {
     expect(last.home.dir).toBe(another.dir);
   });
 
-  // INF-3042: a lost native reply is not a refusal; both layouts retain the
+  // A lost native reply is not a refusal; both layouts retain the
   // exact pending record, refuse further saves and reconcile without replay.
   it.each([false, true])(
     "retains uncertain authority writes in a recovered=%s home",

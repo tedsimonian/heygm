@@ -9,7 +9,7 @@ With no lines it says "Nothing here yet."
 
 ## A line
 
-- The kind dot is 5px, at the far left: `--fg-3` neutral, `--fg-2` info, `--ok`, `--warn`, `--danger`, and `--captain` for the person's own.
+- The kind dot is 5px, at the far left: `--fg-3` neutral, `--fg-2` info, `--ok`, `--warn`, `--danger`, and `--person` for the person's own.
   It shows nothing on rest and is no Tab stop: the line's own words say what its color does.
 - The words are `--text-sm` in `--fg-2`, after the task's key in dim mono (`--text-xs`, `--fg-3`) when the line is about a task.
   They run to a second line before they are cut with an ellipsis.

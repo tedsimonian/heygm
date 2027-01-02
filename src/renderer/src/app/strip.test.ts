@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { newestTurn, shownStrip, stripRoundHeight } from "./strip";
 
 /**
- * Intent: INF-6337's plan, the captain's Approve and build: the strip keeps
+ * Intent: A plan, the person's Approve and build: the strip keeps
  * the last two rounds at rest and only the newest while a card is up, a card
  * round included. Fixture: the plan preview's conversation - a reminder sent
  * after a backlog question, then Got it pressed on the backlog card.
@@ -36,7 +36,7 @@ const gotIt: ConversationRound = {
     id: "card-backlog",
     title: "Your backlog chart",
     presentation: "note",
-    taskKey: "INF-12",
+    taskKey: "HGM-12",
   },
   label: "Got it",
 };
@@ -52,7 +52,7 @@ describe("the strip above the message box", () => {
 });
 
 /**
- * Intent: INF-15922's approved plan: "A turn is one round with one key for
+ * Intent: An approved plan: "A turn is one round with one key for
  * its whole life", "one turn's spoken messages are one bubble in the strip
  * ... during the call and later", and "the pressed button's row sits under
  * the bubble that asked for it", under a card too. Fixture: a request said in
@@ -105,7 +105,7 @@ describe("a call's turn on the strip", () => {
     });
   });
 
-  it("leaves a request the captain took back out of its words, its work and its answer", () => {
+  it("leaves a request the person took back out of its words, its work and its answer", () => {
     const undone = { reply: { text: "Nothing to undo." }, takenBack: true as const };
     const back = { ...second, ...undone } as ConversationRound;
     const both = live({

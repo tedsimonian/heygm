@@ -10,12 +10,12 @@ import {
 } from "./browserRules";
 
 /**
- * The organization's rules for the crew's browser, from the approved plan's
+ * The organization's rules for the studio's browser, from the approved plan's
  * part "browser-native rules": blocked beats allowed, an allowed list keeps
  * pages to what it names, and a header two rules give different values on
  * one site refuses that site rather than send either. The headers are the
  * ones Microsoft Entra's tenant restrictions v2 and Google Workspace's
- * consumer-account block document (docs/managed-policy.md, "The crew's
+ * consumer-account block document (docs/managed-policy.md, "The studio's
  * browser").
  */
 const rules = (over: Partial<BrowserRules>): BrowserRules => ({ ...NO_BROWSER_RULES, ...over });

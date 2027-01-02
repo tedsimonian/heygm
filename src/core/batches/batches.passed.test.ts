@@ -2,14 +2,14 @@ import { type BatchChange, repairTrialOf } from "@shared/batches";
 import { describe, expect, it } from "vitest";
 import { failed, passed, REPO, running, setup } from "../../../tests/helpers/batchesHarness";
 
-// Intent: the captain's fix 2 from the daily velocity review: "Merge a held batch once its
+// Intent: the person's fix 2 from the daily velocity review: "Merge a held batch once its
 // version passes, even on a rerun, and send a test-only fix declared meanwhile to the next
 // batch." The project and its host are `batchesHarness.ts`; the held batch is
 // `batches.test.ts`'s, two changes whose checks failed.
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "fm/task-parser",
+  branch: "heygm/task-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -17,7 +17,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "fm/task-export",
+  branch: "heygm/task-export",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",
@@ -27,7 +27,7 @@ const EXPORT: BatchChange = {
 /** A repair's own change, a test-only fix declared the held batch's fix. */
 const FIX: BatchChange = {
   taskId: "t-fix",
-  branch: "fm/task-fix",
+  branch: "heygm/task-fix",
   head: "3c2b1a0918f7e6d5c4b3a2918070f6e5d4c3b2a1",
   title: "test(parser): wait for the date fixture before reading it",
   body: "- The parser's date test waits for its fixture.",
@@ -181,7 +181,7 @@ describe("a held batch whose version passes on a rerun", () => {
     const other: BatchChange = {
       ...FIX,
       taskId: "t-other-fix",
-      branch: "fm/task-other-fix",
+      branch: "heygm/task-other-fix",
       head: "b8e1f04a7c2d9e5b3f6a0c8d1e4b7a2f5c9d0e3b",
       at: 8_000,
     };
@@ -233,7 +233,7 @@ describe("a held batch whose version passes on a rerun", () => {
     expect(await fresh.batches.declarePassed(REPO, fresh.open().head)).toBe("not-held");
   });
 
-  // Intent: INF-9435 approved plan part 3 (absorbs INF-8069): batch.passed accepts the early
+  // Intent: An earlier task (absorbs an earlier task): batch.passed accepts the early
   // run's version as well as the held version, answers only the failed checks named there,
   // leaves the held version held, and lets the fix approved at that version merge that commit.
   it("credits a declared pass at the early run's version, leaves the held version held, and merges that commit when the fix is approved", async () => {
@@ -393,7 +393,7 @@ describe("a held batch whose version passes on a rerun", () => {
   });
 });
 
-// Formal verification (INF-9435 approved plan part 3):
+// Formal verification:
 // Rule: A declared pass answers failed checks only at the version it names and never ends the
 // held version's hold.
 // Method: fixed-seed property test over declarePassed and follow across generated sequences of

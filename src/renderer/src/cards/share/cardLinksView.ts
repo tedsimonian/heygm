@@ -4,7 +4,7 @@ import { create } from "zustand";
 
 /**
  * The open card links and the free allowance (docs/card-links.md), read once a window first needs them and kept
- * current by `inf:card-links`: the card corner, the Share panel and Settings → Sharing read the same copy.
+ * current by `gm:card-links`: the card corner, the Share panel and Settings → Sharing read the same copy.
  */
 const useCardLinksStore = create<{ view: CardLinksView | null }>(() => ({ view: null }));
 

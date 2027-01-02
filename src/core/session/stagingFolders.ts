@@ -29,8 +29,7 @@ export type StagingFolder = { dir: string; release: () => void };
  * session stages for its model - its skills, linked or written. Every
  * session of a task records into the same folder, and two of them can be
  * open at once: staged into one shared folder, each rebuilt it from nothing
- * under the other, and an attach failed on a folder the other had just made
- * (INF-2054).
+ * under the other, and an attach failed on a folder the other had just made.
  * The session holds its folder until it releases it at its end; each claim
  * removes the folders no open session holds - a session that ended, or an
  * app that stopped - and the shared ones earlier versions left. One process

@@ -46,7 +46,7 @@ describe("isAuthFailureMessage", () => {
 
   it("never flags the report's real false positives or other transient faults", () => {
     // xAI's transient error is literally spelled with "token" - the word
-    // lottery that badged the captain's healthy sessions.
+    // lottery that badged the person's healthy sessions.
     expect(isAuthFailureMessage("Error Code null: Internal error during token generation")).toBe(
       false,
     );
@@ -55,7 +55,7 @@ describe("isAuthFailureMessage", () => {
     expect(
       isAuthFailureMessage(
         'Validation failed for tool "edit":\n  - oldText: Expected string\n\nReceived arguments:\n' +
-          '{"oldText":"/** The authoritative crew registry (grok-401-beta) */"}',
+          '{"oldText":"/** The authoritative studio registry (grok-401-beta) */"}',
       ),
     ).toBe(false);
     expect(isAuthFailureMessage("Connection error.")).toBe(false);
@@ -92,7 +92,7 @@ describe("classifyClaudeSignal", () => {
     ],
     [
       // The client types Anthropic's "Credit balance is too low" as
-      // `billing_error` and nothing else (INF-8330): a credits refusal,
+      // `billing_error` and nothing else: a credits refusal,
       // not a refused sign-in.
       "a credits refusal",
       { ...failedResult, assistantError: "billing_error" },
@@ -250,7 +250,7 @@ describe("classifyClaudeSignal", () => {
   });
 
   it("reads a rejected plan window on an account extra usage still serves as an ordinary failed turn", () => {
-    // INF-4104: the plan window said no, but the same reading says extra
+    // The plan window said no, but the same reading says extra
     // usage answers past it, so the allowance is not what stopped the turn.
     for (const overageStatus of ["allowed", "allowed_warning"]) {
       expect(
@@ -373,7 +373,7 @@ describe("classifyClaudeSignal", () => {
   });
 });
 
-// INF-443 piece 1: only xAI's 402 is the typed fact "credits are spent".
+// Only xAI's 402 is the typed fact "credits are spent".
 describe("isOutOfCreditsRefusal", () => {
   it("reads xAI's 402 from where Pi's error puts the status", () => {
     // pi-ai's formatProviderError "<prefix> (<status>): <body>".
@@ -399,7 +399,7 @@ describe("isOutOfCreditsRefusal", () => {
   });
 });
 
-// INF-560: an old Kimi Code account's row says sign in again once its
+// An old Kimi Code account's row says sign in again once its
 // refresh token has lapsed. The messages are Pi 1.1.0's own, as its
 // ModelsError wraps each provider's refresh failure.
 describe("isLapsedRefresh", () => {

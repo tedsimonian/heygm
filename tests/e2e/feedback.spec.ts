@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { FIRSTMATE_FAILURE_TITLE } from "../../src/core/orchestrator/hostCards";
+import { GM_FAILURE_TITLE } from "../../src/core/orchestrator/hostCards";
 import { FEEDBACK_REQUEST_NOTE } from "../../src/core/orchestrator/wakes";
 import { FEEDBACK_DRAFT, FEEDBACK_WORD } from "../../src/shared/feedback";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -10,7 +10,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { HAS_APP_MENU } from "./desktop";
 import { cardBody } from "./frames";
 import { type GitHubStub, STUB_LOGIN, seedGitHubSignIn, startGitHubStub } from "./githubStub";
-import { bubbleWords, mateBubble } from "./lastTurn";
+import { bubbleWords, gmBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot } from "./pictures";
@@ -29,9 +29,9 @@ import { pressKey, runFromSearch } from "./windowKeys";
 /**
  * /feedback, the way a person meets it (docs/feedback.md): Send feedback
  * from command search, or from the Help menu on a Mac, starts the message with /feedback and the message
- * box's hint names it; the first mate starts a crewmate, whose draft comes
+ * box's hint names it; the GM starts a helper, whose draft comes
  * back as the exact issue on a card; nothing reaches GitHub before the
- * captain's click, and the click publishes exactly the text the card showed,
+ * person's click, and the click publishes exactly the text the card showed,
  * once. GitHub is the local stand-in (`./githubStub.ts`) with the app's
  * sign-in already made; the models are the scripted stand-in.
  */
@@ -46,7 +46,7 @@ test.afterEach(async () => {
   github = undefined;
 });
 
-test("a /feedback report shows its exact issue for review and publishes it once on the captain's click", async () => {
+test("a /feedback report shows its exact issue for review and publishes it once on the person's click", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("heygm-feedback-");
   seedGitHubSignIn(userDataDir);
@@ -99,10 +99,10 @@ test("a /feedback report shows its exact issue for review and publishes it once 
     await input.press("Enter");
     const card = shownCard(page, FEEDBACK_CARD_TITLE);
     await expect(card).toBeVisible({ timeout: 60_000 });
-    const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-inf-call-feedback]");
-    await expect(strip.locator("[data-inf-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
-    const shown = (await strip.locator("[data-inf-call-body]").textContent()) ?? "";
-    // The crewmate's words lead; the host added the diagnostics and its mark beneath.
+    const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-gm-call-feedback]");
+    await expect(strip.locator("[data-gm-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
+    const shown = (await strip.locator("[data-gm-call-body]").textContent()) ?? "";
+    // The helper's words lead; the host added the diagnostics and its mark beneath.
     expect(shown.startsWith(FEEDBACK_WORDS)).toBe(true);
     expect(shown).toContain("<!-- heygm-feedback v1 kind=bug");
     await expect(strip).toContainText(m.feedbackStripAccount({ login: STUB_LOGIN }));
@@ -117,7 +117,7 @@ test("a /feedback report shows its exact issue for review and publishes it once 
       });
     }
 
-    await test.step("the captain's click publishes exactly what the card showed, once", async () => {
+    await test.step("the person's click publishes exactly what the card showed, once", async () => {
       await pressKey(
         page.getByRole("button", { name: submitFeedbackWords(), exact: true }),
         "Enter",
@@ -164,13 +164,13 @@ test("Send Feedback in the Help menu starts the message with /feedback", {
   );
 });
 
-// Source: the captain's Approve and build on INF-11615's plan, part
-// feedback-when-stuck - "Done when a journey with a failing first mate sends
-// /feedback and a feedback task starts with those words", and "the crewmate
+// Source: the person's Approve and build on a plan, part
+// feedback-when-stuck - "Done when a journey with a failing GM sends
+// /feedback and a feedback task starts with those words", and "the helper
 // drafts and asks as today, and nothing is published before the person's
-// click"; the first journey above owns the healthy first mate that still
+// click"; the first journey above owns the healthy GM that still
 // receives /feedback, and the click that publishes.
-test("a /feedback while the first mate's turns fail starts the feedback task from the app", async () => {
+test("a /feedback while the GM's turns fail starts the feedback task from the app", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("heygm-feedback-stuck-");
   seedGitHubSignIn(userDataDir);
@@ -187,7 +187,7 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const input = promptInput(page);
   await expect(input).toBeVisible();
-  mockProvider.failFirstmate(true);
+  mockProvider.failGm(true);
 
   await input.fill("are you there");
   await input.press("Enter");
@@ -196,7 +196,7 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
       () => page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title)),
       { timeout: 30_000 },
     )
-    .toContain(FIRSTMATE_FAILURE_TITLE);
+    .toContain(GM_FAILURE_TITLE);
 
   const words = `${FEEDBACK_WORD} every message I send fails, and the answers stop after one line`;
   await input.fill(words);
@@ -219,7 +219,7 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
   }, title);
   expect(started?.intent?.userWords).toBe(words);
   expect(started?.repo ?? null).toBeNull();
-  await expect(bubbleWords(mateBubble(page))).toHaveText(`Started: ${title}`, { timeout: 20_000 });
+  await expect(bubbleWords(gmBubble(page))).toHaveText(`Started: ${title}`, { timeout: 20_000 });
   expect(
     mockProvider
       .requestBodies()
@@ -230,7 +230,7 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
     await page.screenshot({ path: join(evidence, "feedback-stuck-started.png") });
   }
 
-  // The task's crewmate drafts the report and asks on its card, as from the first mate's start.
+  // The task's helper drafts the report and asks on its card, as from the GM's start.
   await expect
     .poll(
       () => page.evaluate(async () => (await window.heygm.cards.list()).map((card) => card.title)),
@@ -238,8 +238,8 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
     )
     .toContain(FEEDBACK_CARD_TITLE);
   await showCard(page, FEEDBACK_CARD_TITLE);
-  const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-inf-call-feedback]");
-  await expect(strip.locator("[data-inf-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
+  const strip = cardBody(page, FEEDBACK_CARD_TITLE).locator("[data-gm-call-feedback]");
+  await expect(strip.locator("[data-gm-call-title]")).toHaveText(FEEDBACK_ISSUE_TITLE);
   expect(stub.openedIssues()).toEqual([]);
   if (evidence) await page.screenshot({ path: join(evidence, "feedback-stuck-review-card.png") });
 });

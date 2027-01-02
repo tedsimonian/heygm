@@ -5,7 +5,7 @@ import type { Card } from "@shared/cards";
 import { isAlphaVersion } from "@shared/semver";
 import type { CoreEventSink } from "../events";
 import { cardConsents } from "../orchestrator/automaticChoice";
-import { type AppPaths, crewmateCardPicturesDir } from "../paths";
+import { type AppPaths, helperCardPicturesDir } from "../paths";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import { type CardRowEnding, declaredChoice } from "../storage/cardRowEnding";
 import type { AppDatabase } from "../storage/db";
@@ -27,7 +27,7 @@ function accountName(): string | undefined {
 
 /**
  * What a shared card's link says answered it: the label of the button the
- * captain or the app chose, none for any other ending, even one whose
+ * person or the app chose, none for any other ending, even one whose
  * reason is spelled like one of its ids; undefined while it is open.
  */
 export function answeredWithOf(
@@ -35,13 +35,13 @@ export function answeredWithOf(
   actions: Card["actions"],
 ): { said?: string } | undefined {
   if (ending === undefined) return undefined;
-  const id = declaredChoice(ending, actions, ["captain", "host"]);
+  const id = declaredChoice(ending, actions, ["person", "host"]);
   const said = actions.find((one) => one.id === id)?.label;
   return said ? { said } : {};
 }
 
 /**
- * Cards shared as links on the first mate's computer, started once at boot (docs/card-links.md), and what came in from
+ * Cards shared as links on the GM's computer, started once at boot (docs/card-links.md), and what came in from
  * them, read only by the author's windows (`CardLinkInput`).
  */
 export function startHomeCardLinks(options: {
@@ -70,7 +70,7 @@ export function startHomeCardLinks(options: {
     client,
     cardKept: (cardId) => options.card(cardId) !== undefined,
     now: Date.now,
-    emit: (counts) => options.emit("inf:card-link-input", counts),
+    emit: (counts) => options.emit("gm:card-link-input", counts),
   });
   const links = new CardLinks({
     store,
@@ -96,14 +96,14 @@ export function startHomeCardLinks(options: {
     },
     readFile: (taskId, fileName) => {
       try {
-        return readFileSync(join(crewmateCardPicturesDir(options.paths, taskId), fileName));
+        return readFileSync(join(helperCardPicturesDir(options.paths, taskId), fileName));
       } catch {
         return undefined;
       }
     },
     now: Date.now,
     emit: (view) => {
-      options.emit("inf:card-links", view);
+      options.emit("gm:card-links", view);
       // A link made, ended or forgotten opens or closes its owner connection.
       input.sync();
     },
@@ -111,7 +111,7 @@ export function startHomeCardLinks(options: {
     shared: (row, copy) => input.shared(row, copy),
     cardsGone: () => input.forgetGoneCards(),
   });
-  options.policy.subscribe(() => options.emit("inf:card-links", links.view()));
+  options.policy.subscribe(() => options.emit("gm:card-links", links.view()));
   input.sync();
   return { cardLinks: links, cardLinkInput: input };
 }

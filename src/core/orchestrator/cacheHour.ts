@@ -1,6 +1,6 @@
 /**
  * The prompt cache's hour, as both timed looks that keep it read it: the
- * first mate's quiet beat (`heartbeat.ts`) and a waiting Claude crewmate's
+ * GM's quiet beat (`heartbeat.ts`) and a waiting Claude helper's
  * quiet look (`quietLook.ts`). The Claude seat writes its cache for an hour,
  * and each read starts that hour again from when the reading request began
  * (Anthropic's prompt caching documentation), so a look that reads it inside

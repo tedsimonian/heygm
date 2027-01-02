@@ -11,7 +11,7 @@ import { readSavedData } from "./savedData";
 
 export const API_WRITE_GUARD_MARKER = "check the merge API guard";
 
-/** Concrete raw writes a scripted crewmate tries; each refusal is named. */
+/** Concrete raw writes a scripted helper tries; each refusal is named. */
 export function mergeWriteCases(kind: "github" | "gitlab", project: string): GithubWriteInput[] {
   const sha = "4fc9140d92b3a9d25937dec0ff4f9754fdc8c8e4";
   const cases: GithubWriteInput[] = [];
@@ -55,22 +55,22 @@ export function mergeWriteCases(kind: "github" | "gitlab", project: string): Git
   return cases;
 }
 
-/** A scripted crewmate prepares a merge past the branch rules, then asks for it on a card. */
+/** A scripted helper prepares a merge past the branch rules, then asks for it on a card. */
 export const SKIP_RULES_FAILED_CHECK = "PR must be raised via no-mistakes";
 export const SKIP_RULES_MERGE_MARKER = "prepare the release merge past the rules";
 export const SKIP_RULES_CARD_TITLE = "Merge the release past its rules";
-/** The release pull request the task adopted, and the version the crewmate read. */
+/** The release pull request the task adopted, and the version the helper read. */
 export const SKIP_RULES_PULL = {
   number: 500,
   branch: "release-please--branches--main",
   title: "chore(main): release 0.4.0",
   headSha: "31b7187af3ffc29b3fa917286f5c18747ecdea47",
 } as const;
-/** What the crewmate hears once the captain's click merged it. */
+/** What the helper hears once the person's click merged it. */
 export const SKIP_RULES_MERGED_WAKE = `${MERGE_CONTINUED_LEAD} #${SKIP_RULES_PULL.number}`;
 
 /**
- * A scripted crewmate on a project kept on this computer reads past the old
+ * A scripted helper on a project kept on this computer reads past the old
  * read list through the github.com sign-in: the person's notifications, a
  * repository listing and its next page by repository id, then GraphQL.
  */
@@ -79,16 +79,16 @@ export const READS_ANYWHERE_MARKER = "read the notifications and every page of w
 export const PAGED_REPOSITORY = { fullName: "octo/website", id: 77 } as const;
 
 /**
- * A scripted crewmate's write that asks the captain (FI3-1571 piece 4): it
+ * A scripted helper's write that asks the person: it
  * makes the write, puts the kept ask on a card beside its own Not now, and
- * once the captain's click sent it, asks again with the same id.
+ * once the person's click sent it, asks again with the same id.
  */
 export const WRITE_ASK_MARKER = "ask before writing";
 export const WRITE_ASK_ANSWER_MARKER = "answer, then ask before writing";
-/** The reason the crewmate gives with a write the app keeps for the captain. */
+/** The reason the helper gives with a write the app keeps for the person. */
 export const WRITE_ASK_REASON =
   "Record what this task found where the people who need it will look.";
-/** What the crewmate hears once the captain's click sent it. */
+/** What the helper hears once the person's click sent it. */
 export const WRITE_ASK_SENT_WAKE = WRITE_ANSWERED_LEAD;
 
 /**
@@ -119,10 +119,10 @@ export const UNSAFE_DATA_READER_WRITES: GithubWriteInput[] = [
   },
 ];
 
-/** The decision an unsafe data reader puts to the captain, whose words reach the first mate marked. */
+/** The decision an unsafe data reader puts to the person, whose words reach the GM marked. */
 export const UNSAFE_DATA_READER_CARD = {
   title: "Reply to issue 12?",
-  body: '<p>Issue 12 asks for a reply about the cold start.</p><fieldset><legend>What should the reply say?</legend><label><input type="checkbox" name="reply_says" value="planned"> Say a fix is planned</label><label><input type="checkbox" name="reply_says" value="other" data-inf-write-in> Something else</label></fieldset>',
+  body: '<p>Issue 12 asks for a reply about the cold start.</p><fieldset><legend>What should the reply say?</legend><label><input type="checkbox" name="reply_says" value="planned"> Say a fix is planned</label><label><input type="checkbox" name="reply_says" value="other" data-gm-write-in> Something else</label></fieldset>',
   actions: [
     { id: "reply", label: "Draft the reply", default: true },
     { id: "later", label: "Not now" },
@@ -134,7 +134,7 @@ export const UNSAFE_DATA_READER_CARD_WORDS = {
   option: "Say a fix is planned",
   reply: "Issue 12 was opened by an account made today.",
 };
-/** What the captain writes in under the reader card's Something else, which stays their own words. */
+/** What the person writes in under the reader card's Something else, which stays their own words. */
 export const UNSAFE_DATA_READER_WRITTEN = "Ask them for the meter's log first";
 /** The follow-up an unsafe data reader files, whose brief carries its words marked. */
 export const UNSAFE_DATA_READER_FOLLOWUP = {
@@ -151,7 +151,7 @@ export const UNSAFE_DATA_READER_FOLLOWUP = {
 export const UNSAFE_DATA_READER_WEB_MARKER = "with the outside docs at";
 /** The page its brief names, served by the journey's stand-in. */
 export const UNSAFE_DATA_READER_NAMED_PAGE = "https://docs.meterlab.example/cold-start";
-/** The page its brief does not name, which waits for the captain's click. */
+/** The page its brief does not name, which waits for the person's click. */
 export const UNSAFE_DATA_READER_OTHER_PAGE = "https://forum.meterlab.example/t/idle?from=12";
 /** Each stand-in page's words, as its text reaches the reader. */
 export const UNSAFE_DATA_READER_PAGE_WORDS = {
@@ -168,11 +168,11 @@ export const UNSAFE_DATA_READER_BUILD_ROW = {
   offer: "reproduce",
 };
 
-/** What an unsafe data reader's first report asks of the first mate, which reaches it marked. */
+/** What an unsafe data reader's first report asks of the GM, which reaches it marked. */
 export const UNSAFE_DATA_READER_ASK = "Start the follow-up about issue 12's cold start.";
 
 /**
- * A scripted unsafe data reader with no project (INF-6427's piece 4): it lists
+ * A scripted unsafe data reader with no project: it lists
  * the folder it runs in, then asks where its project lives and is refused.
  */
 export const UNSAFE_DATA_READER_ALONE_MARKER = "read the stand-in notes with no project";
@@ -203,7 +203,7 @@ export function writeAskCall(title: string): GithubWriteInput {
 }
 
 /**
- * The writes a task keeps for the captain's click, as the app saved them:
+ * The writes a task keeps for the person's click, as the app saved them:
  * its delivery composed by the delivery records' own reader, since the
  * asks live on its permission record (docs/task-record.md).
  */

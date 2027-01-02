@@ -13,21 +13,21 @@ const TASK_ID = "task-triage-skill";
 
 /**
  * The card's thread, which the window reads when the card shows, and the
- * crew step's task key, which the body looks up to link it.
+ * studio step's task key, which the body looks up to link it.
  */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:tasks:keys", [["DOT-41"]]],
+  ["gm:cards:thread", [CARD_ID]],
+  ["gm:tasks:keys", [["DOT-41"]]],
 ];
 
 /** What the after-merge strip test's card reads back. */
 type Words = { title: string; risk: RiskAssessment; paragraph: string };
 
 /**
- * A merge card like the one in the captain's photo (INF-3149): a skill
- * ready to merge, one step only the captain can do after it, and two the
- * crew starts on its own - one an existing task by its key, one the first
- * mate does in the app. The declarations' own refusals are the card tool's
+ * A merge card like the one in the person's photo: a skill
+ * ready to merge, one step only the person can do after it, and two the
+ * studio starts on its own - one an existing task by its key, one the
+ * GM does in the app. The declarations' own refusals are the card tool's
  * and the supervisor's tests.
  */
 export default function seed(userDataDir: string, { title, risk, paragraph }: Words): void {
@@ -40,8 +40,8 @@ export default function seed(userDataDir: string, { title, risk, paragraph }: Wo
     new CardStore(db).upsert({
       id: CARD_ID,
       taskId: TASK_ID,
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 30,
       title,
       body: `${completionCardBody(words, words, words, words)}${SETTLE_FACTS_OPEN}</div>`,
@@ -67,7 +67,7 @@ export default function seed(userDataDir: string, { title, risk, paragraph }: Wo
           goal: "The team index lists the alert triage skill.",
         },
         {
-          doer: "firstmate",
+          doer: "gm",
           title: "Tell the data channel the skill exists",
           goal: "One message in the data channel names the skill.",
         },

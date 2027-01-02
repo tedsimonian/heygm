@@ -24,21 +24,21 @@ import { declareMergeRepair } from "./mergeAuthorization";
  * batch or practice version it was told to rebuild on, a version the open
  * batch's branch carried, the part it was built on, or a version of another
  * task it was moved onto whose work goes in on an approval of its own
- * (INF-17265's goal) - and every approved path is still there, unless the
+ * (an earlier task's goal) - and every approved path is still there, unless the
  * declaration names the path. A pure rebuild onto a newer base is therefore
  * accepted with no path named, whatever the approved version sat on, even once
- * the batch it sat on was combined again (INF-17016: a rebuild of a change
+ * the batch it sat on was combined again (a rebuild of a change
  * approved on a held batch's early run was read from the default branch and
  * counted the batch's 703 paths). Any other work under the approved head goes
  * in with it, so its paths count as the approved version's own. While the batch
  * is open, a version that carried the change itself is not that base even once
  * the change left the batch, since its own files are already in it (the
- * independent review of INF-17016). Both hold once the batch has ended, by a
+ * independent review of an earlier task). Both hold once the batch has ended, by a
  * merge, a close, a stop or a move to another branch, except that a version of
  * the change that merged with the batch hides nothing, its files being on the
- * default branch (INF-17264). The default branch's own commits are never the
+ * default branch. The default branch's own commits are never the
  * approved version's work, also where the new base is older than the one it
- * sat on (INF-18540: a repair onto a merged version counted 1,836 files the
+ * sat on (a repair onto a merged version counted 1,836 files the
  * default branch had changed since).
  *
  * A bounded check: every approved base below, by every new base, by every
@@ -84,7 +84,7 @@ const PATHS = ["own.ts", "own2.ts", "extra.md", "other.ts", "batch.ts", "fix.ts"
  * - main: on the default branch, with no record naming a base.
  * - newer-main: on the default branch once it moved on, which each new base
  *   but the default branch's own was built before.
- * - batch: on a held batch's version the crewmate was told to rebuild on.
+ * - batch: on a held batch's version the helper was told to rebuild on.
  * - stale: on the same batch version, with records that also name a stray
  *   version it never sat on and the open batch carrying the change's own
  *   first commit, which an approved head built on it holds.
@@ -94,15 +94,15 @@ const PATHS = ["own.ts", "own2.ts", "extra.md", "other.ts", "batch.ts", "fix.ts"
  * - earlier: on the open batch's version while it held, which marks nothing in
  *   line, before the batch was combined again on the newer default branch.
  * - run: on a held batch's early run (the held change combined again with its
- *   fix), after the crewmate was told to rebuild on the held version, before
- *   the batch dropped the run and was combined again - INF-16779's 99c6c36.
+ *   fix), after the helper was told to rebuild on the held version, before
+ *   the batch dropped the run and was combined again - an earlier task's 99c6c36.
  * - left: on the open batch's version that carried the change's own first commit,
  *   approved again there, which took the change out of that batch before it was
  *   combined again.
  *
  * On a version of another task that no record of the change names:
  * - moved: approved, on a batch version only that task was told to rebuild
- *   on, as INF-17102's change was.
+ *   on, as an earlier task's change was.
  * - merged: pushed with no approval; a later version was approved and merged.
  * - unapproved: of a task still at work that never had an approval.
  * - dropped: approved, of a task that closed without its work merging.
@@ -126,7 +126,7 @@ const BASES = [
 ] as const;
 /**
  * Where the approved head was built, on a batch that has ended since, no tell
- * having named the version to its crewmate:
+ * having named the version to its helper:
  * - batch-merged: on the version that merged, whose change the merge wrote to the
  *   default branch as a new commit.
  * - batch-closed: on a held batch's early run, before its pull request was closed
@@ -198,7 +198,7 @@ type Repair = keyof typeof REPAIRS;
 function project() {
   const repo = scratchDir("heygm-repair-lineage-");
   run(repo, "init", "--initial-branch=main");
-  run(repo, "config", "user.name", "Ada Crew");
+  run(repo, "config", "user.name", "Ada Studio");
   run(repo, "config", "user.email", "ada@example.com");
   commit(repo, "readme.md", "meter\n");
   const start = commit(repo, "other.ts", "export const other = 1;\n");
@@ -334,7 +334,7 @@ const member = (taskId: string, head: string, commit = head) => ({
 
 /**
  * The held batch as it stood when `own` was approved on it, with the early run
- * its fix's crewmate started. For `run`, `own`'s crewmate had been told to
+ * its fix's helper started. For `run`, `own`'s helper had been told to
  * rebuild on the held version.
  */
 function heldBatch(facts: Project, base: "earlier" | "run" | "batch-closed"): BatchRecord {
@@ -380,9 +380,9 @@ function heldBatch(facts: Project, base: "earlier" | "run" | "batch-closed"): Ba
 
 /**
  * The record once the batch `own` was approved on, while it held, was combined
- * again on the newer default branch with one more change and `own`'s crewmate
+ * again on the newer default branch with one more change and `own`'s helper
  * was told to rebuild on it, saved over the record as it stood at approval,
- * as every write is. For `run`, its crewmate had been told to rebuild on the
+ * as every write is. For `run`, its helper had been told to rebuild on the
  * held version and built on the early run instead, which the combine dropped.
  */
 function combinedAgain(facts: Project, base: "earlier" | "run"): BatchRecord {
@@ -615,7 +615,7 @@ function recordPart(tasks: TaskService, facts: Project, base: Base): void {
   if (base === "unapproved") pushed(facts.part, false);
   if (base === "dropped") {
     pushed(facts.part, true);
-    tasks.close("part", { status: "dropped", reason: "discarded", actor: "captain" });
+    tasks.close("part", { status: "dropped", reason: "discarded", actor: "person" });
   }
   if (base === "carrying") {
     seedDelivery(tasks, "own", { mode: "direct-pr", headSha: facts.own.carrying.first });
@@ -628,7 +628,7 @@ function authorization(approvedHead: string, task = "own"): MergeAuthorization {
     version: 1,
     id: `approval-${task}`,
     generation: 1,
-    issuer: "captain",
+    issuer: "person",
     at: 1,
     card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
     target: {

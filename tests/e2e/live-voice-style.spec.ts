@@ -12,7 +12,7 @@ import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
- * INF-16688's approved plan, from the captain's ask that people set "how fast
+ * An approved plan, from the person's ask that people set "how fast
  * it talks and which voice it uses": How it sounds under the picked voice
  * sets a voice and a pace, the choice is saved apart from the pick, a call
  * opens with them in xAI's own fields, a change reaches a call under way at

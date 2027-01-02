@@ -2,7 +2,7 @@ import { playableDemoKind, viewablePictures } from "@shared/cardPictures";
 import type { LiveValidationSummary } from "@shared/liveValidationSummary";
 import type { FrameDemo, FramePicture } from "@shared/plugins/bridge";
 
-/** INF-125: the record opens only its retained proof, through the existing viewer. */
+/** The record opens only its retained proof, through the existing viewer. */
 export function recordProofPictures(
   proof: LiveValidationSummary | undefined,
   index: number,

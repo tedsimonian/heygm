@@ -15,9 +15,9 @@ import {
   signRows,
 } from "./settingsTestKit";
 
-// Intent: INF-10968's approved plan, part 3, for the outside request #901
+// Intent: An approved plan, part 3, for the outside request #901
 // (approving a series of secret uses asked for the Windows password seven
-// times in a row), filed on the captain's yes to its question 3: an approving
+// times in a row), filed on the person's yes to its question 3: an approving
 // iPhone, iPad, Mac window or Windows PC window offers Allow for this task
 // beside Only this time, for a task's ask no saved rule covers; its signed
 // decision names the task kind on its last line in format 2, and the home
@@ -200,7 +200,7 @@ describe("an approving device's Allow for this task", () => {
   });
 });
 
-// Formal verification, INF-10968's plan, part 3: "a device's task yes grants
+// Formal verification, a plan, part 3: "a device's task yes grants
 // exactly what the computer's own grants, no more". A bounded check on the
 // real controller and protected owner: for every case below, one home
 // answers the use with its own window's button and another with a device's
@@ -213,7 +213,7 @@ describe("an approving device's Allow for this task", () => {
 // #! line) x 3 secret sets ({release}, {deploy}, {release, deploy}) x whether
 // a saved Ask on release-key leaves the use ineligible: 36 cases, each
 // followed by 4 later uses (the same run, another script, another program,
-// another task); since INF-15946 part 2 the allowance covers the first three.
+// another task); since an earlier task the allowance covers the first three.
 describe("a device's task yes grants exactly what the computer's own grants", () => {
   type Shape = "sh" | "bash" | "direct";
   const SHAPES: Shape[] = ["sh", "bash", "direct"];

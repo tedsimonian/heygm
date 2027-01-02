@@ -9,11 +9,11 @@ import { backendIdSchema } from "./providers";
  * (docs/dev-observe.md).
  */
 
-export const FIRSTMATE_SESSION_ID = "firstmate";
+export const GM_SESSION_ID = "gm";
 export const NO_SESSION_YET = "No session yet. It opens on the first turn.";
-/** The main Firstmate and one task's worker on whichever backend served it.
+/** The main GM and one task's worker on whichever backend served it.
  * Retired supervision transcripts are historical evidence, not sessions here. */
-export const observeSessionKindSchema = z.enum(["orchestrator", "crewmate"]);
+export const observeSessionKindSchema = z.enum(["orchestrator", "helper"]);
 export type ObserveSessionKind = z.infer<typeof observeSessionKindSchema>;
 
 export const observeSessionStatusSchema = z.enum([
@@ -68,9 +68,9 @@ export const observeUsageTotalsSchema = z.object({
 export type ObserveUsageTotals = z.infer<typeof observeUsageTotalsSchema>;
 
 /**
- * How a crewmate's work was routed (intelligence-bucket routing S5). The
+ * How a helper's work was routed (intelligence-bucket routing S5). The
  * tier is COMPUTED from the work's shape, so "which model is this running
- * on" is only half the answer - the other half is which row of the captain's
+ * on" is only half the answer - the other half is which row of the person's
  * table asked for that slot, and whether the ladder could serve it. Observe
  * is the one dev-only surface that renders it; no user-facing surface
  * mentions a tier, a rule, or a classifier.
@@ -89,7 +89,7 @@ export const observeRoutingSchema = z.object({
   rigor: z.string().nullable(),
   /**
    * What the host derived the task DELIVERS - `answer` or `change`
-   * (crew-posture rationalization Task B); null on a row shaped before the
+   * (studio-posture rationalization Task B); null on a row shaped before the
    * axis existed.
    */
   deliverable: z.string().nullable(),
@@ -122,9 +122,9 @@ export const observeSessionSummarySchema = z.object({
   authFailure: z.boolean(),
   /**
    * The dialect this session's transcript is written in. The main session's
-   * is the seat that wrote its file (Pi, or Claude since W1); a crewmate's
+   * is the seat that wrote its file (Pi, or Claude since W1); a helper's
    * is its account's backend's, or null when that account is no longer
-   * registered. An Antigravity crewmate's record is written in the Pi
+   * registered. An Antigravity helper's record is written in the Pi
    * dialect (docs/antigravity-client.md, "The record"), so it reads as Pi.
    */
   backend: transcriptDialectSchema.nullable(),
@@ -135,9 +135,9 @@ export const observeSessionSummarySchema = z.object({
    */
   transcriptNote: z.string().nullable(),
   /**
-   * The routing facts (S5), on a crewmate whose row carries a work shape.
+   * The routing facts (S5), on a helper whose row carries a work shape.
    * Null on the main session - it is not routed by the policy -
-   * and on a crewmate commissioned before the shape existed.
+   * and on a helper commissioned before the shape existed.
    */
   routing: observeRoutingSchema.nullable(),
 });

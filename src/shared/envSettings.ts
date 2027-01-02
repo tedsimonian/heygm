@@ -1,6 +1,6 @@
 /**
  * A setting an environment variable names. HeyGM's name for a setting is
- * `HEYGM_<NAME>`; the Firstmate 3000 name `FM3000_<NAME>` keeps reading,
+ * `HEYGM_<NAME>`; the GM 3000 name `FM3000_<NAME>` keeps reading,
  * so a development run, a test or a script written for either still works.
  * When both are set the HeyGM name wins, even when it is empty: it is the
  * newer word, and a deliberately empty value keeps its meaning.

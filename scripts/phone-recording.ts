@@ -4,7 +4,7 @@ import { join } from "node:path";
 type Recording = { name: string; raw: string };
 type Run = (command: string, args: string[]) => Promise<string>;
 
-/** INF-1066: CI keeps the simulator's H.264 capture; encoding needs no tools on the test Mac. */
+/** CI keeps the simulator's H.264 capture; encoding needs no tools on the test Mac. */
 export function phoneRecording(mode: "off" | "raw" | "encoded", run: Run) {
   return {
     enabled: mode !== "off",

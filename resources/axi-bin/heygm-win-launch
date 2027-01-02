@@ -1,12 +1,12 @@
 #!/bin/bash
-# Shared Windows launcher helper invoked by each crew task command's `.cmd`
+# Shared Windows launcher helper invoked by each studio task command's `.cmd`
 # file in `resources/axi-bin/` (docs/axi-commands.md, "The launcher").
 #
-# Validates the tool name against the closed crew command allowlist (never
+# Validates the tool name against the closed studio command allowlist (never
 # `heygm-axi` or `heygm-inbox-axi`), refuses outer `/c` lines that do
 # not start with this tool or leave `& | < >` outside `cmd.exe` quotes,
 # reconstructs argv from `HEYGM_WIN_CMDLINE`, and runs the target script.
-# Each `.cmd` launcher starts Git Bash directly on `heygm-crew-shell --exec`
+# Each `.cmd` launcher starts Git Bash directly on `heygm-studio-shell --exec`
 # pointing at this script, so the shell's Windows job is already claimed before
 # this script runs.
 
@@ -20,7 +20,7 @@ unset HEYGM_WIN_TOOL HEYGM_WIN_DIR HEYGM_WIN_SELF HEYGM_WIN_CMDLINE
 case $tool in
   heygm-assets-axi | heygm-browser-axi | heygm-card-axi | heygm-change-axi | heygm-feedback-axi | heygm-files-axi | heygm-forge-axi | heygm-integrations-axi | heygm-knowledge-axi | heygm-load-axi | heygm-panel-axi | heygm-secrets-axi | heygm-stops-axi | heygm-task-axi) ;;
   *)
-    printf 'error: %s is not a Windows crew task command\ncode: REFUSED\n' "${tool:-unknown}" >&2
+    printf 'error: %s is not a Windows studio task command\ncode: REFUSED\n' "${tool:-unknown}" >&2
     exit 1
     ;;
 esac
@@ -296,8 +296,8 @@ if [ "${1:-}" = --parse-only ]; then
   exit 0
 fi
 
-# The .cmd launcher starts Git Bash directly on heygm-crew-shell --exec
-# heygm-win-launch so heygm-crew-shell keeps an unbroken Windows
+# The .cmd launcher starts Git Bash directly on heygm-studio-shell --exec
+# heygm-win-launch so heygm-studio-shell keeps an unbroken Windows
 # parent chain from cmd.exe and claims its Windows job before this script runs.
 # Run the target script as a child rather than exec so cmd.exe waits on it and
 # it inherits the claimed job.

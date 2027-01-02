@@ -28,7 +28,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 const { spawn } = vi.hoisted(() => ({ spawn: vi.fn() }));
 vi.mock("node:child_process", () => ({ spawn }));
 
-// INF-355: the event router must acknowledge a chord before the native test sends it.
+// The event router must acknowledge a chord before the native test sends it.
 // These are the relevant real readings from its failing 54571 process, not an app-side command list.
 const registration = {
   processImagePath: "/usr/libexec/backboardd",
@@ -58,7 +58,7 @@ const ndjsonRegistration = {
     cmd|ctrl: (" ")
 }`,
 };
-// INF-82: the last iPhone reading before its missing PID, and the sibling iPad paging reading.
+// The last iPhone reading before its missing PID, and the sibling iPad paging reading.
 const beforeRelaunch = {
   processImagePath: "/usr/libexec/backboardd",
   timestamp: "2026-10-18 19:28:54.561884-0700",
@@ -79,7 +79,7 @@ afterEach(() => {
   spawn.mockReset();
 });
 
-describe("the native chord's backboard registration witness (INF-355)", () => {
+describe("the native chord's backboard registration witness", () => {
   it("does not release a chord until the router, rather than the app, acknowledges it", async () => {
     vi.useFakeTimers();
     const reader = new PhoneKeyRegistrations();
@@ -123,7 +123,7 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
     },
   );
 
-  // INF-1066: the scene's registered arrows must use the same event-router witness.
+  // The scene's registered arrows must use the same event-router witness.
   // Reuse the captured BackBoard HID readings; the native journey supplies unmodified browsing proof.
   it("normalizes real arrow registrations without inventing modifier-free readiness", async () => {
     vi.useFakeTimers();
@@ -218,7 +218,7 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
     const next = { key: "]", modifiers: ["cmd", "shft"] };
     streams[0]?.stdout.write(`${JSON.stringify(beforeRelaunch)}\n`);
     await expect(observer.wait(previousPid, dismiss)).resolves.toMatchObject({ pid: previousPid });
-    // Like INF-82's failed run, the old child stays open but supplies no new-process record.
+    // Like an earlier task's failed run, the old child stays open but supplies no new-process record.
     const oldWait = expect(observer.wait(nextPid, next)).rejects.toThrow("observer stopped");
     await expect(observer.beforeLaunch()).resolves.toEqual({ generation: 2 });
     await oldWait;
@@ -248,7 +248,7 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
     ]);
   });
 
-  // INF-230 offline review: either evidence writer must fail readiness without bypassing cleanup.
+  // An earlier task offline review: either evidence writer must fail readiness without bypassing cleanup.
   it.each(["keyboard-registrations.ndjson.gz", "keyboard-registrations.stderr"])(
     "closes its observer and both streams when %s cannot be written",
     async (file) => {
@@ -307,7 +307,7 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
 
 // UIKit publishes key commands only while a hardware keyboard is attached when its deferred update runs.
 // The home attaches one to its own simulator for the wait; XCTest's own keyboard detaches within a millisecond.
-// INF-1477 (the captain's choice "Allow a proven second tap"): phone run 40388726706's iPhone cards part.
+// An earlier task (the person's choice "Allow a proven second tap"): phone run 40388726706's iPhone cards part.
 // Its backboardd readings, at the compact log's millisecond times in that virtual Mac's UTC, around two taps:
 // the card list's, delivered, and the pick of "Read the harbour chart", whose touches backboardd ignored.
 const backboardd = "/usr/libexec/backboardd";
@@ -375,7 +375,7 @@ const linkTapBegan = phoneLogMilliseconds("2026-10-27 21:51:39.894000-0700");
 const lostLift = touchRecords.lostLift;
 const lostLiftBegan = phoneLogMilliseconds(lostLift.duplicateService.timestamp);
 
-// INF-1917: phone run 40994573754, iPhone cards, the pager tap at t=274.27s.
+// Phone run 40994573754, iPhone cards, the pager tap at t=274.27s.
 // Its live simulator log lost these records; 12-xcrun.log kept both at millisecond precision.
 const pagerAttached = {
   processImagePath: backboardd,
@@ -391,8 +391,8 @@ const pagerContact = {
 // testmanagerd began synthesizing the tap at this time in the same kept log.
 const pagerTapBegan = phoneLogMilliseconds("2026-10-30 03:38:56.856000+0000");
 
-describe("a tap's touch screen witness (INF-1477)", () => {
-  it("recovers the pager tap's delivered witness when the live stream dropped it (INF-1917)", async () => {
+describe("a tap's touch screen witness", () => {
+  it("recovers the pager tap's delivered witness when the live stream dropped it", async () => {
     vi.useFakeTimers();
     const recover = vi.fn(async () => [pagerAttached, pagerContact]);
     const touches = new PhoneTouchOutcomes(recover);
@@ -406,7 +406,7 @@ describe("a tap's touch screen witness (INF-1477)", () => {
     });
     expect(recover).toHaveBeenCalledOnce();
   });
-  it("uses live proof without reading the kept log, and cancels recovery when live proof arrives (INF-1917)", async () => {
+  it("uses live proof without reading the kept log, and cancels recovery when live proof arrives", async () => {
     vi.useFakeTimers();
     let release!: (records: object[]) => void;
     const pending = new Promise<object[]>((resolve) => {
@@ -431,7 +431,7 @@ describe("a tap's touch screen witness (INF-1477)", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("keeps the original deadline if the kept-log reader stalls and never invents a discarded tap (INF-1917)", async () => {
+  it("keeps the original deadline if the kept-log reader stalls and never invents a discarded tap", async () => {
     vi.useFakeTimers();
     let release!: (records: object[]) => void;
     const pending = new Promise<object[]>((resolve) => {
@@ -453,7 +453,7 @@ describe("a tap's touch screen witness (INF-1477)", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("requires the same discarded proof from kept records and keeps a failed read unknown (INF-1917)", async () => {
+  it("requires the same discarded proof from kept records and keeps a failed read unknown", async () => {
     vi.useFakeTimers();
     const discarded = new PhoneTouchOutcomes(async () => [pickAttached, pickIgnored]);
     await expect(discarded.outcome(pickBegan)).resolves.toMatchObject({
@@ -583,7 +583,7 @@ describe("a tap's touch screen witness (INF-1477)", () => {
     await expect(stopped.outcome(pickBegan)).resolves.toMatchObject({ outcome: "unknown" });
   });
 
-  it("reads the owned simulator's kept log when its live tap subscription omitted the witness (INF-1917)", async () => {
+  it("reads the owned simulator's kept log when its live tap subscription omitted the witness", async () => {
     const evidence = scratchDir("phone-touch-recovery-");
     const children = new Set<ChildProcess>();
     const simulator = "53B86A21-6C98-4ADA-B450-3067365D6B8F";
@@ -658,7 +658,7 @@ describe("a tap's touch screen witness (INF-1477)", () => {
       for (const record of [listTap, pickAttached, pickIgnored])
         stdout.write(`${JSON.stringify(record)}\n`);
       await expect(read).resolves.toMatchObject({ outcome: "discarded", sender: "109c09400001b" });
-      // INF-1109: the same subscription must carry affirmative unfinished-contact proof too.
+      // The same subscription must carry affirmative unfinished-contact proof too.
       const unfinished = observer.touch(lostLiftBegan);
       for (const record of Object.values(lostLift)) stdout.write(`${JSON.stringify(record)}\n`);
       await expect(unfinished).resolves.toMatchObject({
@@ -678,7 +678,7 @@ describe("a tap's touch screen witness (INF-1477)", () => {
   });
 });
 
-describe("affirmative unfinished-contact proof (INF-1109 / INF-1801)", () => {
+describe("affirmative unfinished-contact proof", () => {
   it("uses the same sender's still-touching cancellation, not its initial screen, as the lost-lift outcome", async () => {
     const touches = new PhoneTouchOutcomes();
     for (const record of Object.values(lostLift)) touches.receive(record);
@@ -770,7 +770,7 @@ describe("affirmative unfinished-contact proof (INF-1109 / INF-1801)", () => {
   });
 });
 
-// INF-1785 (the captain's choice "Confirm each change from the simulator's log, and set it once more only when the log
+// An earlier task (the person's choice "Confirm each change from the simulator's log, and set it once more only when the log
 // proves the phone missed it"). Phone run 40788049243's join parts, at the compact log's millisecond times in that
 // virtual Mac's UTC: the runner asked for the largest text size, the simulator saved it, and the iPhone's app read the
 // old size a millisecond later and never again; the iPad's app read the new size in the save's own millisecond, logged
@@ -833,7 +833,7 @@ const lightAppliedLate = {
 const darkAsked = phoneLogMilliseconds("2026-10-29 00:45:32.972000+0000");
 const lightAsked = phoneLogMilliseconds("2026-10-29 00:45:40.050000+0000");
 
-describe("a display change's witness (INF-1785)", () => {
+describe("a display change's witness", () => {
   it("confirms a text size only by the app's own read of it, even logged before the simulator's save", async () => {
     const displays = new PhoneDisplayChanges();
     displays.receive(ipadReadLargest);
@@ -900,7 +900,7 @@ describe("a display change's witness (INF-1785)", () => {
     });
   });
 
-  // INF-1786, the captain's choice "Wait for SpringBoard's own line, up to the request's 8-minute limit".
+  // The person's choice "Wait for SpringBoard's own line, up to the request's 8-minute limit".
   it("waits for SpringBoard's own line as late as run 40792658138's light, and no longer than the journey's request", async () => {
     vi.useFakeTimers({ now: lightAsked });
     const displays = new PhoneDisplayChanges();
@@ -976,7 +976,7 @@ describe("a display change's witness (INF-1785)", () => {
     expect(saves).toBe(1);
   });
 
-  // INF-2052: PR #757's rerun spent nine minutes of the iPad's join part on the witness of a size it already had.
+  // PR #757's rerun spent nine minutes of the iPad's join part on the witness of a size it already had.
   it("sets a text size the part already asked for once more and answers unchanged without waiting for a witness", async () => {
     let saves = 0;
     const confirm = vi.fn((_since: number) => new Promise<never>(() => {}));
@@ -1108,7 +1108,7 @@ describe("the owned simulator's hardware keyboard during a chord's acknowledgeme
   });
 });
 
-// INF-1799: phone run 40817473942's iPhone join part, in its kept simulator log (the part's failure collection). The
+// Phone run 40817473942's iPhone join part, in its kept simulator log (the part's failure collection). The
 // runner asked for the Large text size at 04:35:46.365 by its own log; SpringBoard changed to dark, the simulator saved
 // Large and the app read Large 587 ms later, but the runner's live log stream delivered no read of it.
 const keptDark = {
@@ -1156,7 +1156,7 @@ function logChild(records: object[] | "hangs" | "stream") {
   return child;
 }
 
-describe("a display witness the live log dropped (INF-1799)", () => {
+describe("a display witness the live log dropped", () => {
   const clockKey = Symbol.for("heygm.loadClock");
   afterEach(() => {
     delete (globalThis as { [clockKey]?: unknown })[clockKey];
@@ -1233,14 +1233,14 @@ describe("a display witness the live log dropped (INF-1799)", () => {
   });
 });
 
-// INF-2076: phone run 41129165054's iPad cards part, the join link field's tap, which the runner began at this time
+// Phone run 41129165054's iPad cards part, the join link field's tap, which the runner began at this time
 // in that virtual Mac's UTC and asked about 6.9 seconds later. Its live log held none of the tap's backboardd lines,
 // its kept log took over a minute to read, and the runner's own outcome request ended at its 10-minute cap before the
-// home's unknown reached it. INF-1927's untouched-main run 41006083356 failed the same way after the card pager's tap.
+// home's unknown reached it. An earlier task's untouched-main run 41006083356 failed the same way after the card pager's tap.
 const joinLinkTapBegan = Date.parse("2026-10-30T23:13:59.839Z");
 const joinLinkAsked = Date.parse("2026-10-30T23:14:06.750Z");
 
-describe("a tap's outcome on a host too starved to read its witness (INF-2076)", () => {
+describe("a tap's outcome on a host too starved to read its witness", () => {
   const clockKey = Symbol.for("heygm.loadClock");
   afterEach(() => {
     delete (globalThis as { [clockKey]?: unknown })[clockKey];
@@ -1283,8 +1283,8 @@ describe("a tap's outcome on a host too starved to read its witness (INF-2076)",
   });
 });
 
-// INF-2625's phone guard: the journey's display requests wait `displayBudget` seconds, the budget this mirrors
-// (INF-1786); a split of PhoneJourney may move it into any of the journey's files, and it stays the one value.
+// An earlier task's phone guard: the journey's display requests wait `displayBudget` seconds, the budget this mirrors;
+// a split of PhoneJourney may move it into any of the journey's files, and it stays the one value.
 describe("the journey's display request budget", () => {
   it("is the budget PhoneJourney gives its display requests", () => {
     const journey = "ios/HeyGM/HeyGMUITests";
@@ -1300,10 +1300,10 @@ describe("the journey's display request budget", () => {
   });
 });
 
-// INF-1109: the original Join run kept a screen its live streams omitted; the later Talk run
+// The original Join run kept a screen its live streams omitted; the later Talk run
 // spent ten minutes waiting for an omitted witness and exhausted the unchanged journey allowance.
 // Replay the real BackBoard readings above through the same observer, with the initializer kept only.
-describe("a touch witness missing from the live subscription (INF-1109)", () => {
+describe("a touch witness missing from the live subscription", () => {
   it("recovers the missing initializer through the owned simulator's existing kept-log reader", async () => {
     vi.useFakeTimers({ now: listTapBegan });
     const stream = logChild("stream");

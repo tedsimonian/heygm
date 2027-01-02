@@ -70,7 +70,7 @@ function model(id: string, value: UsageAmount, extra: Partial<UsageModel> = {}):
     priceSources: value.priced > 0 ? ["listed-prices"] : [],
     amount: value,
     places: [],
-    where: { firstmate: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
+    where: { gm: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
     ...extra,
   };
 }
@@ -87,7 +87,7 @@ function summary(fields: Partial<UsageSummary> = {}): UsageSummary {
     ],
     models: [model("gpt-6-sol", amount(17_260_000, 17.18, 45))],
     places: [],
-    where: { firstmate: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
+    where: { gm: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
     finished: 6,
     finishedEver: 18,
     ...fields,
@@ -166,9 +166,9 @@ describe("Usage's models and places", () => {
     ]);
   });
 
-  it("lists the Firstmate first, each project by subtotal with its kinds by category name, and other work last", () => {
+  it("lists the GM first, each project by subtotal with its kinds by category name, and other work last", () => {
     const where: UsageWhere = {
-      firstmate: amount(50, null),
+      gm: amount(50, null),
       projects: [
         {
           project: { id: "p-web", name: "Website" },
@@ -179,7 +179,7 @@ describe("Usage's models and places", () => {
           ],
         },
         {
-          project: { id: "p-fm", name: "firstmate-3000" },
+          project: { id: "p-gm", name: "gm-3000" },
           amount: amount(700, 2),
           kinds: [
             { kind: null, amount: amount(300, 1) },
@@ -204,31 +204,31 @@ describe("Usage's models and places", () => {
     };
     // Largest first in the unit; a tie goes by name.
     expect(listed("tokens")).toEqual([
-      ["firstmate-3000", "Fixes", "Other task work", "Issue reproduction"],
+      ["gm-3000", "Fixes", "Other task work", "Issue reproduction"],
       ["Website", "Implementation", "Plans"],
       ["Project unavailable", "Maintenance"],
     ]);
     // In dollars, what has no estimate follows what has one.
     expect(listed("usd")).toEqual([
       ["Website", "Plans", "Implementation"],
-      ["firstmate-3000", "Fixes", "Other task work", "Issue reproduction"],
+      ["gm-3000", "Fixes", "Other task work", "Issue reproduction"],
       ["Project unavailable", "Maintenance"],
     ]);
     expect(whereRows(where, "tokens", true).other).toBe(where.other);
   });
 
-  it("keeps the Firstmate in the work that includes it with no activity, and leaves out what has no record", () => {
+  it("keeps the GM in the work that includes it with no activity, and leaves out what has no record", () => {
     const where: UsageWhere = {
-      firstmate: EMPTY_USAGE_AMOUNT,
+      gm: EMPTY_USAGE_AMOUNT,
       projects: [],
       other: EMPTY_USAGE_AMOUNT,
     };
     const rows = whereRows(where, "tokens", true);
-    expect(rows.firstmate).toBe(EMPTY_USAGE_AMOUNT);
+    expect(rows.gm).toBe(EMPTY_USAGE_AMOUNT);
     expect(formatRecorded(EMPTY_USAGE_AMOUNT, "tokens")).toBe("No activity");
     expect(rows.other).toBeNull();
-    // A model's own work names the Firstmate only when the model served it.
-    expect(whereRows(where, "tokens", false).firstmate).toBeNull();
+    // A model's own work names the GM only when the model served it.
+    expect(whereRows(where, "tokens", false).gm).toBeNull();
   });
 
   it("says where a model's estimates came from and how much of them split by category", () => {
@@ -380,7 +380,7 @@ describe("token coverage disclosure", () => {
   });
 });
 
-// INF-1430 piece 1: retrieval takes explanations too, and every saved
+// Retrieval takes explanations too, and every saved
 // retrieval task - past lookups included - reads under the new name.
 it("calls the saved retrieval kind Lookups and explanations without renaming research", () => {
   expect(kindWords("retrieval")).toBe("Lookups and explanations");
@@ -457,7 +457,7 @@ describe("Usage's cost per task", () => {
   });
 
   it("offers each project and kind the period finished, the most tasks first, and keeps a pick the period lost", () => {
-    const fm = { id: "repo-fm", name: "firstmate-3000" };
+    const gm = { id: "repo-gm", name: "gm-3000" };
     const web = { id: "repo-web", name: "Website" };
     const task = (
       daysAgo: number,
@@ -473,13 +473,13 @@ describe("Usage's cost per task", () => {
     const tasks = [
       task(40, null, "plan"),
       task(3, web, "fix"),
-      task(2, fm, "implement"),
-      task(1, fm, null),
+      task(2, gm, "implement"),
+      task(1, gm, null),
     ];
     const since = NOW - 30 * DAY;
     const projects = costProjectOptions(tasks, since, new Set([null]));
     expect(projects.map((option) => [option.name, option.tasks])).toEqual([
-      ["firstmate-3000", 2],
+      ["gm-3000", 2],
       ["Website", 1],
       ["Project unavailable", 0],
     ]);
@@ -489,10 +489,10 @@ describe("Usage's cost per task", () => {
       "Other task work",
     ]);
     expect(costFilterValue(projects, null, "All projects")).toBe("All projects");
-    expect(costFilterValue(projects, new Set(["repo-fm", "repo-web"]), "All projects")).toBe(
-      "firstmate-3000 and Website",
+    expect(costFilterValue(projects, new Set(["repo-gm", "repo-web"]), "All projects")).toBe(
+      "gm-3000 and Website",
     );
-    expect(costFilterValue(projects, new Set(["repo-fm", "repo-web", null]), "All projects")).toBe(
+    expect(costFilterValue(projects, new Set(["repo-gm", "repo-web", null]), "All projects")).toBe(
       "3 picked",
     );
   });

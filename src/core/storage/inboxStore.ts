@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { CrewResponse, ResponseRequest, SavedCrewResponse } from "@shared/crewResponses";
 import { SERVED_ORIGINS, type ServedOrigin, type ServedWakeOrigin } from "@shared/servedFrame";
+import type { ResponseRequest, SavedStudioResponse, StudioResponse } from "@shared/studioResponses";
 import type { TypedWake, WakeBody, WakeEnvelope, WakeFacts } from "../orchestrator/wakes";
 import { capWithOverflow } from "../overflow";
 import type { AppDatabase } from "./db";
@@ -8,10 +8,10 @@ import { presentationRead } from "./presentationReads";
 import { prepared } from "./statements";
 
 /**
- * The durable inbox (migration 12): fm_inbox generalized to every recipient.
- * One lane per recipient - "firstmate" for the orchestrator's [fm-op]
- * traffic, a task id for guidance addressed to that crewmate - with the
- * source mechanism's semantics (firstmate's fm-task-inbox-lib.sh, adapted
+ * The durable inbox (migration 12): gm_inbox generalized to every recipient.
+ * One lane per recipient - "gm" for the orchestrator's [gm-op]
+ * traffic, a task id for guidance addressed to that helper - with the
+ * source mechanism's semantics (gm's gm-task-inbox-lib.sh, adapted
  * to one Electron process):
  *
  * - Enqueue is delivery: the durable row is the message; the in-process
@@ -21,17 +21,17 @@ import { prepared } from "./statements";
  *   retry; a process death leaves it in-flight, and the boot sweep resets
  *   in-flight rows to pending (at-least-once - a rare duplicate is chosen
  *   over a silent loss, exactly the source's trade). A turn a quit or crash
- *   cut is not the crewmate refusing the guidance either: the reset gives
+ *   cut is not the helper refusing the guidance either: the reset gives
  *   its attempt back and counts the cut in `cuts` (migration 74), so the
  *   replay says what it is and repeated quits never spend the ladder.
  * - The retry ladder: one delivery attempt per grace period, counted in
  *   `attempts`. Task-lane rows whose budget is spent escalate loudly and
- *   stop retrying; the firstmate lane never escalates - its rows simply
+ *   stop retrying; the gm lane never escalates - its rows simply
  *   keep waiting at the grace cadence, because operational messages have
  *   nowhere else to go.
  *
- * - The honest retry (migration 45, captain's Q1 of 2026-09-26): a turn the
- *   PROVIDER failed is not the crewmate refusing the guidance, and a task
+ * - The honest retry (migration 45, person's Q1 of 2026-09-26): a turn the
+ *   PROVIDER failed is not the helper refusing the guidance, and a task
  *   lane has nowhere else to go either. Such a release spends no attempt:
  *   it counts in `failures` and backs off (`INBOX_BACKOFF_MS`, then every
  *   15 minutes, forever), so the row is delivered on the first attempt
@@ -54,10 +54,10 @@ import { prepared } from "./statements";
  *   A host steer that goes out once per fact records its name the same way
  *   (`enqueueSteerOnce`); a plain `enqueue` never reads or records one.
  *
- * - Every firstmate- and supervision-lane row carries its `origin` (migration
+ * - Every gm- and supervision-lane row carries its `origin` (migration
  *   32, `ServedOrigin`): the emitter says what the message is, so the reader
- *   classifies it structurally and never by the `[fm-op]`/`[user]` wording
- *   in the payload. Task-lane rows (guidance to a crewmate) carry none.
+ *   classifies it structurally and never by the `[gm-op]`/`[user]` wording
+ *   in the payload. Task-lane rows (guidance to a helper) carry none.
  *
  * - The payload is a typed wake envelope (migration 48, the primitives
  *   review's P3; `orchestrator/wakes.ts`): `{v, facts, ways}` for every
@@ -72,24 +72,24 @@ import { prepared } from "./statements";
  * and the ladder coherent.
  */
 
-/** Delivery-attempt spacing, matching the source's FM_TASK_INBOX_GRACE_SECS. */
+/** Delivery-attempt spacing, matching the source's GM_TASK_INBOX_GRACE_SECS. */
 export const INBOX_GRACE_MS = 90_000;
 /**
  * The wake-diet coalescing window (interaction P3, WI-13): a first pending
  * wake is held this long for its siblings so near-simultaneous wakes drain as
  * one turn instead of one turn each. Anchored to the oldest pending row's
  * `createdAt` and checked against the clock, not a wall-timer, so a replay's
- * frozen clock coalesces exactly as production's real one does. A captain turn
+ * frozen clock coalesces exactly as production's real one does. A person turn
  * never waits it out - it carries the pending rows with it.
  */
 export const WAKE_COALESCE_MS = 3_000;
-/** Attempts before a task-lane row escalates (FM_TASK_INBOX_RING_MAX). */
+/** Attempts before a task-lane row escalates (GM_TASK_INBOX_RING_MAX). */
 export const INBOX_ATTEMPT_MAX = 3;
 /** The most due rows `pending` selects, unless asked for fewer. */
 export const INBOX_PENDING_LIMIT = 50;
 /**
  * The honest retry's backoff after the nth provider failure of a row (the
- * captain's Q1): 90 s, 3 min, 5 min, 10 min, then every 15 min, forever.
+ * person's Q1): 90 s, 3 min, 5 min, 10 min, then every 15 min, forever.
  */
 export const INBOX_BACKOFF_MS: readonly number[] = [
   90_000,
@@ -105,19 +105,19 @@ export function inboxBackoffMs(failures: number): number {
 }
 /**
  * How many provider failures in a row with the same words make a task lane
- * stuck at its provider (INF-3714's direction A, the captain's "after the
+ * stuck at its provider (the person's "after the
  * third identical failure"): the lane stops retrying, keeps its rows, and
- * the first mate is told once (docs/inbox.md, "Stuck at its provider").
+ * the GM is told once (docs/inbox.md, "Stuck at its provider").
  */
 export const STUCK_REFUSAL_LIMIT = 3;
 /**
  * How many unexpected ends of the app in a row, with no turn answering
- * between, hold a task lane whose turn ran through them (INF-9988 part 6,
+ * between, hold a task lane whose turn ran through them (an earlier task,
  * docs/inbox.md "A turn the app stops under twice"): the turn itself may be
  * what takes the app down, so it is not run a third time.
  */
 export const CRASH_HOLD_LIMIT = 2;
-export const FIRSTMATE_RECIPIENT = "firstmate";
+export const GM_RECIPIENT = "gm";
 /** The supervision session's lane (design B); its owner drains it. */
 export const SUPERVISION_RECIPIENT = "supervision";
 /**
@@ -253,12 +253,12 @@ function responseRequestOf(row: ResponseRequestRow): ResponseRequest {
   };
 }
 
-type SavedCrewResponseRow = {
+type SavedStudioResponseRow = {
   response_id: string;
   request_id: string;
   contributor_task: string;
   contributor_session: string | null;
-  status: CrewResponse["status"];
+  status: StudioResponse["status"];
   text: string;
   at: number;
   wake_id: number;
@@ -267,7 +267,7 @@ type SavedCrewResponseRow = {
   card_message_id: number | null;
 };
 
-function savedCrewResponseOf(row: SavedCrewResponseRow): SavedCrewResponse {
+function savedStudioResponseOf(row: SavedStudioResponseRow): SavedStudioResponse {
   return {
     responseId: row.response_id,
     requestId: row.request_id,
@@ -381,7 +381,7 @@ export const WOKEN_NAMES =
   "SELECT once_key FROM inbox_once WHERE ref = ? AND substr(once_key, 1, length(?)) = ? ORDER BY at, once_key";
 
 export class InboxStore {
-  private readonly serviceRecipients = new Set([FIRSTMATE_RECIPIENT, SUPERVISION_RECIPIENT]);
+  private readonly serviceRecipients = new Set([GM_RECIPIENT, SUPERVISION_RECIPIENT]);
 
   /** A composition-root ownership fact: task recovery must not consume another service's lane. */
   reserveServiceRecipient(recipient: string): void {
@@ -452,9 +452,9 @@ export class InboxStore {
 
   /**
    * Durably record one message. The row IS the delivery; returns its id.
-   * Always inserts: steers, briefs and job results are the captain's or the
-   * crewmate's own acts, and their callers hold the returned id. A message
-   * for the firstmate or supervision lane names its `origin`.
+   * Always inserts: steers, briefs and job results are the person's or the
+   * helper's own acts, and their callers hold the returned id. A message
+   * for the gm or supervision lane names its `origin`.
    */
   enqueue(recipient: string, body: WakeBody, ref?: string, origin?: ServedOrigin): number {
     this.changed();
@@ -518,12 +518,12 @@ export class InboxStore {
   }
 
   /**
-   * A captain's own act a lane hears once per fact (the taken-back wake,
+   * A person's own act a lane hears once per fact (the taken-back wake,
    * docs/task-capture.md "Taking back a message"): its once-name and its
-   * row, stamped with the captain's origin, in one transaction. Answers
+   * row, stamped with the person's origin, in one transaction. Answers
    * null when the name was spent already.
    */
-  enqueueCaptainOnce(
+  enqueuePersonOnce(
     recipient: string,
     body: TypedWake & { once: string },
     ref: string,
@@ -536,7 +536,7 @@ export class InboxStore {
             "INSERT INTO inbox_once (ref, once_key, at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING",
           )
           .run(ref, body.once, this.now()).changes > 0;
-      return fresh ? this.enqueue(recipient, body, ref, "captain") : null;
+      return fresh ? this.enqueue(recipient, body, ref, "person") : null;
     });
   }
 
@@ -649,7 +649,7 @@ export class InboxStore {
   /**
    * The wakes about `ref` named `once` or `once` and a repeat (`once:again:N`),
    * with when each went, oldest first: what an owner's repeated wake reads
-   * to count the wakes it sent and time the next (`firstmateRepeat`).
+   * to count the wakes it sent and time the next (`gmRepeat`).
    */
   wokenTimes(ref: string, once: string): { once: string; at: number }[] {
     const rows = this.db
@@ -664,7 +664,7 @@ export class InboxStore {
   /**
    * Move rows to another lane, resetting their ladder: the supervision
    * fallback (design B) - a broken supervision session's pending wakes
-   * become ordinary firstmate ops with one UPDATE, today's behavior, never
+   * become ordinary gm ops with one UPDATE, today's behavior, never
    * a lost event. Returns how many moved.
    */
   reassign(ids: number[], recipient: string): number {
@@ -685,7 +685,7 @@ export class InboxStore {
    * escalated) and past their `next_attempt_at` - a fresh row is due
    * immediately, a released one waits out the grace or its backoff.
    * `maxAttempts` (task lanes) additionally excludes rows whose ladder
-   * budget is spent; the firstmate lane omits it and retries forever at
+   * budget is spent; the gm lane omits it and retries forever at
    * the grace cadence.
    */
   pending(
@@ -752,7 +752,7 @@ export class InboxStore {
       for (const id of ids)
         this.db
           .prepare(
-            "UPDATE crew_responses SET handled_at = COALESCE(handled_at, ?) WHERE wake_id = ?",
+            "UPDATE studio_responses SET handled_at = COALESCE(handled_at, ?) WHERE wake_id = ?",
           )
           .run(now, id);
       this.db
@@ -918,7 +918,7 @@ export class InboxStore {
   /**
    * Every task lane held after the app stopped under its turn, with when it
    * was held and after how many unexpected ends: what the boot tells the
-   * first mate of, once per hold (`CrewRenewals.tellCrashHolds`).
+   * GM of, once per hold (`StudioRenewals.tellCrashHolds`).
    */
   crashHolds(): { recipient: string; since: number; crashes: number }[] {
     return this.db
@@ -972,7 +972,7 @@ export class InboxStore {
    * failures means the lane is not in an outage.
    */
   outage(recipient: string): { failures: number; since: number | null } {
-    // Every posture read asks it, so it is compiled once (INF-683).
+    // Every posture read asks it, so it is compiled once.
     const row = presentationRead(this.db, "inbox", recipient, "outage", () =>
       prepared(
         this.db,
@@ -988,7 +988,7 @@ export class InboxStore {
    * still backing off is due now, with its failures cleared. A crash hold
    * stays: the provider serving again answers nothing about the turn that
    * stopped the app twice, which only a steer, an unstick or a move the
-   * first mate or the captain asked for clears. It answers whether the lane
+   * GM or the person asked for clears. It answers whether the lane
    * goes on: false while a crash hold stays, so the account's back wake
    * leaves that task out, as the crash-held wake speaks for it.
    */
@@ -1026,7 +1026,7 @@ export class InboxStore {
   }
 
   /**
-   * The lane's task moved to another provider (INF-849): what waits on it
+   * The lane's task moved to another provider: what waits on it
    * is due now, with the attempts and failures the provider it left spent
    * given back, so the new provider gets the whole budget, and a lane stuck
    * at the provider it left goes on. The same-words count stays, so the new
@@ -1051,12 +1051,12 @@ export class InboxStore {
   /**
    * The lane's guidance that will still be delivered, oldest first: not in
    * flight, not set aside, not stuck at its provider, budget not spent -
-   * due now or waiting out its grace or backoff. `CrewFacts.servesTurn`
+   * due now or waiting out its grace or backoff. `StudioFacts.servesTurn`
    * reads which of them a turn would serve for the idle ladder's "moving"
    * witness, and only those created, last tried or due after `since`: the
    * presentation refresh asks for every started task's lane, and decoding
    * each leftover's payload only to drop it was a measured share of the
-   * refresh's time on a long-lived record (INF-10903).
+   * refresh's time on a long-lived record.
    */
   deliverable(recipient: string, maxAttempts: number, since?: number): InboxRow[] {
     // An empty window stays empty as its lower bound advances. A clock
@@ -1094,7 +1094,7 @@ export class InboxStore {
   /**
    * Whether a row about `ref` still waits on the recipient's lane - due or
    * backing off, not yet handed to a turn and not set aside: what the idle
-   * ladder reads before it counts a wake to the Firstmate as ignored.
+   * ladder reads before it counts a wake to the GM as ignored.
    */
   holdsUndelivered(recipient: string, ref: string): boolean {
     return (
@@ -1112,7 +1112,7 @@ export class InboxStore {
    * Whether a row about `ref` is still on the recipient's lane - waiting, or
    * handed to a turn that has not ended - and not set aside: the recipient
    * has not yet finished a turn on that news. A container reads it before it
-   * closes on its last part's close (INF-3846, docs/task-graph.md "The close
+   * closes on its last part's close (docs/task-graph.md "The close
    * rules").
    */
   holdsUnhandled(recipient: string, ref: string): boolean {
@@ -1126,15 +1126,15 @@ export class InboxStore {
   }
 
   /**
-   * Whether the captain's choice on a card still waits on the recipient's
+   * Whether the person's choice on a card still waits on the recipient's
    * lane, not yet handed to a turn: its author has not heard the answer
-   * (INF-1389 friction 1, `CardService` refuses a revision written blind).
+   * (`CardService` refuses a revision written blind).
    */
   holdsUndeliveredChoice(recipient: string, cardId: string): boolean {
     return this.allFor(recipient).some((row) => {
       type Facts = { kind?: unknown; card?: { id?: unknown }; guidance?: unknown };
       let facts = row.facts as Facts | undefined;
-      // A crewmate's choice with pictures waits wrapped with their copies (`withAttachmentsKept`).
+      // A helper's choice with pictures waits wrapped with their copies (`withAttachmentsKept`).
       if (facts?.kind === "attachments-kept" && typeof facts.guidance === "object")
         facts = facts.guidance as Facts;
       return facts?.kind === "card-choice" && facts.card?.id === cardId;
@@ -1144,7 +1144,7 @@ export class InboxStore {
   /**
    * Boot sweep: rows a dead process left in-flight go back to pending and
    * re-deliver (at-least-once). A quit or crash cut the turn serving them,
-   * which is not the crewmate refusing them: each is given its attempt back
+   * which is not the helper refusing them: each is given its attempt back
    * and counts one more cut, so the replay says it follows a restart and
    * repeated quits inside one long turn never set it aside. It stays due one
    * grace after its attempt began. Returns how many were reset. The lanes in
@@ -1364,8 +1364,8 @@ export class InboxStore {
   /**
    * Every message no turn was handed yet written again through `scrub`,
    * which answers its payload with the words from outside it found due
-   * replaced (INF-952; docs/task-retention.md, "Words from outside"): a
-   * rule's delivery waiting when the captain deletes them carries the note
+   * replaced (docs/task-retention.md, "Words from outside"): a
+   * rule's delivery waiting when the person deletes them carries the note
    * instead. Each row keeps its id, place, attempts and backoff, as
    * `revise` keeps them. Answers how many it replaced.
    */
@@ -1412,7 +1412,7 @@ export class InboxStore {
    * no row of another kind. The statement still reads every waiting
    * payload, so its rows are kept until the next inbox write: a read
    * repeated after each turn's task writes, such as an update's Resuming work
-   * (`CrewUpdates.resumingByComputer`), then decodes only its few rows.
+   * (`StudioUpdates.resumingByComputer`), then decodes only its few rows.
    */
   allOfKind<K extends WakeFacts["kind"]>(
     kind: K,
@@ -1469,10 +1469,10 @@ export class InboxStore {
 
   /**
    * A task closed (interaction P0, WI-2): its own lane goes, and so does
-   * every wake still queued ABOUT it on the supervision and firstmate lanes
+   * every wake still queued ABOUT it on the supervision and gm lanes
    * (`ref` names the task) - in-flight rows included, whose later ack or
    * release then touches nothing. Nothing from a dead task is triaged or
-   * reaches the Firstmate. Callers run it inside the close's transaction.
+   * reaches the GM. Callers run it inside the close's transaction.
    * Returns how many rows went.
    */
   purgeTask(taskId: string): number {
@@ -1481,13 +1481,13 @@ export class InboxStore {
     this.db.prepare("DELETE FROM inbox_once WHERE ref = ?").run(taskId);
     return this.db
       .prepare("DELETE FROM inbox WHERE recipient = ? OR (ref = ? AND recipient IN (?, ?))")
-      .run(taskId, taskId, SUPERVISION_RECIPIENT, FIRSTMATE_RECIPIENT).changes;
+      .run(taskId, taskId, SUPERVISION_RECIPIENT, GM_RECIPIENT).changes;
   }
 
   /**
-   * Record a first mate message and its response expectation together, before
+   * Record a GM message and its response expectation together, before
    * any transport attempts it. Its inbox identity is also its source message
-   * when the caller has no recorded first mate decision reference.
+   * when the caller has no recorded GM decision reference.
    */
   requestResponse(
     taskId: string,
@@ -1553,7 +1553,7 @@ export class InboxStore {
   /**
    * Whether a request still waits for its answer: `pending` while open, or
    * `unread` once answered with the wake carrying that answer still waiting
-   * on the first mate's lane; `undefined` once it waits no longer.
+   * on the GM's lane; `undefined` once it waits no longer.
    */
   requestOpen(id: string): "pending" | "unread" | undefined {
     const request = this.responseRequest(id);
@@ -1564,7 +1564,7 @@ export class InboxStore {
       this.db
         .prepare(
           // i18n-exempt: SQL, never shown to a person
-          `SELECT 1 FROM crew_responses AS responses JOIN inbox ON inbox.id = responses.wake_id
+          `SELECT 1 FROM studio_responses AS responses JOIN inbox ON inbox.id = responses.wake_id
          WHERE responses.request_id = ? AND inbox.delivered_at IS NULL LIMIT 1`,
         )
         .get(id) !== undefined;
@@ -1572,7 +1572,7 @@ export class InboxStore {
   }
 
   /**
-   * The card line that carries a request's answer, when its crewmate wrote
+   * The card line that carries a request's answer, when its helper wrote
    * the answer in a card's thread (`submitResponse`'s `line`): the newest
    * answered response's line, or undefined when it was answered only in a
    * report or not yet.
@@ -1581,7 +1581,7 @@ export class InboxStore {
     const row = this.db
       .prepare(
         // i18n-exempt: SQL, never shown to a person
-        `SELECT card_message_id FROM crew_responses
+        `SELECT card_message_id FROM studio_responses
          WHERE request_id = ? AND status = 'answered' AND card_message_id IS NOT NULL
          ORDER BY at DESC, rowid DESC LIMIT 1`,
       )
@@ -1597,15 +1597,15 @@ export class InboxStore {
     this.db.prepare("UPDATE response_requests SET state = 'cancelled' WHERE id = ?").run(id);
   }
 
-  savedResponse(id: string): SavedCrewResponse | undefined {
-    const row = this.db.prepare("SELECT * FROM crew_responses WHERE response_id = ?").get(id) as
-      | SavedCrewResponseRow
+  savedResponse(id: string): SavedStudioResponse | undefined {
+    const row = this.db.prepare("SELECT * FROM studio_responses WHERE response_id = ?").get(id) as
+      | SavedStudioResponseRow
       | undefined;
-    return row ? savedCrewResponseOf(row) : undefined;
+    return row ? savedStudioResponseOf(row) : undefined;
   }
 
   /**
-   * One answer writer. Exact text, authenticated contributor and first mate
+   * One answer writer. Exact text, authenticated contributor and GM
    * row commit together. No task ref on the wake: purgeTask must not erase it.
    * The returned row id is a queued fact, never a read/handled claim.
    *
@@ -1615,11 +1615,11 @@ export class InboxStore {
    * one notification, whatever the report's own words.
    */
   submitResponse(
-    input: CrewResponse,
+    input: StudioResponse,
     contributor: { task: string; session: string | null },
     text: string,
     line?: { cardId: string; messageId: number; clarification?: true },
-  ): SavedCrewResponse {
+  ): SavedStudioResponse {
     if (!text.trim()) throw new Error("A response needs its exact answer text.");
     return this.transaction(() => {
       const previous = this.savedResponse(input.responseId);
@@ -1642,7 +1642,7 @@ export class InboxStore {
         throw new Error("That response request was cancelled. Nothing changed.");
       const at = this.now();
       const wakeId = this.enqueue(
-        FIRSTMATE_RECIPIENT,
+        GM_RECIPIENT,
         {
           facts: {
             kind: "requested-response",
@@ -1653,18 +1653,18 @@ export class InboxStore {
             status: input.status,
             question: capWithOverflow(request.body, "response-question"),
             excerpt: capWithOverflow(text, "requested-response"),
-            // A closed card's clarification is not where the captain reads an answer.
+            // A closed card's clarification is not where the person reads an answer.
             ...(line && !line.clarification
               ? { line: { cardId: line.cardId, messageId: line.messageId } }
               : {}),
           },
         },
         undefined,
-        "crewmate-report",
+        "helper-report",
       );
       this.db
         .prepare(
-          "INSERT INTO crew_responses (response_id, request_id, contributor_task, contributor_session, status, text, at, wake_id, card_message_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          "INSERT INTO studio_responses (response_id, request_id, contributor_task, contributor_session, status, text, at, wake_id, card_message_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
         )
         .run(
           input.responseId,
@@ -1691,7 +1691,7 @@ export class InboxStore {
       for (const id of ids)
         this.db
           .prepare(
-            "UPDATE crew_responses SET delivered_at = COALESCE(delivered_at, ?) WHERE wake_id = ?",
+            "UPDATE studio_responses SET delivered_at = COALESCE(delivered_at, ?) WHERE wake_id = ?",
           )
           .run(this.now(), id);
     });
@@ -1713,12 +1713,12 @@ export class InboxStore {
         if (!row) return [];
         const answeredThisTurn = this.db
           .prepare(
-            "SELECT 1 FROM crew_responses WHERE request_id = ? AND contributor_task = ? AND at >= ? LIMIT 1",
+            "SELECT 1 FROM studio_responses WHERE request_id = ? AND contributor_task = ? AND at >= ? LIMIT 1",
           )
           .get(row.id, taskId, turn.since);
         if (answeredThisTurn) return [];
         const id = this.enqueueWake(
-          FIRSTMATE_RECIPIENT,
+          GM_RECIPIENT,
           {
             facts: {
               kind: "response-missing",

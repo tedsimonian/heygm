@@ -28,13 +28,13 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /**
  * A started task's work, packed on one computer and unpacked on another
- * (INF-1713: a moved task "keeps its key, branch, files and record"). The
+ * (a moved task "keeps its key, branch, files and record"). The
  * pack carries what a branch's commits do not: what is staged and what is
  * not, the files git does not track, and the task's own folders.
  */
 
 const author = ["-c", "user.name=T", "-c", "user.email=t@l"];
-const BRANCH = "fm/task-meter";
+const BRANCH = "heygm/task-meter";
 
 /** A project with one commit, and a task's working copy on its branch with work of every kind. */
 async function startedWork() {
@@ -87,7 +87,7 @@ async function checkoutThere(
   return there;
 }
 
-describe("moving a started task's work to another computer (INF-1713)", () => {
+describe("moving a started task's work to another computer", () => {
   it("carries the commits' checkout, staged and unstaged edits, untracked files and task folders", async () => {
     const w = await startedWork();
     const pack = join(w.root, "move.pack");
@@ -143,8 +143,8 @@ describe("moving a started task's work to another computer (INF-1713)", () => {
   it("refuses a working copy off its own branch or in the middle of a rebase", async () => {
     const w = await startedWork();
     const pack = join(w.root, "move.pack");
-    await expect(packWork(w.cwd, "fm/task-other", w.folders, pack)).rejects.toThrow(
-      new UnsupportedWork(`its working copy is on ${BRANCH}, not its own branch fm/task-other`),
+    await expect(packWork(w.cwd, "heygm/task-other", w.folders, pack)).rejects.toThrow(
+      new UnsupportedWork(`its working copy is on ${BRANCH}, not its own branch heygm/task-other`),
     );
     const rebasing = await git(w.cwd, ["rev-parse", "--git-path", "rebase-merge"]);
     mkdirSync(rebasing.startsWith("/") ? rebasing : join(w.cwd, rebasing), { recursive: true });
@@ -185,7 +185,7 @@ describe("moving a started task's work to another computer (INF-1713)", () => {
   });
 
   it("carries the ignored files the move names to keep, and leaves every other ignored file", async () => {
-    // Review INF-1772 R7, the captain's answer: "Build the planned way to name ignored files that must move".
+    // Review an earlier task, the person's answer: "Build the planned way to name ignored files that must move".
     const w = await startedWork();
     mkdirSync(join(w.cwd, "dist", "fonts"));
     writeFileSync(
@@ -226,7 +226,7 @@ describe("moving a started task's work to another computer (INF-1713)", () => {
   });
 
   it("refuses to write through a link that is already on the other computer", async () => {
-    // Review INF-1772 R1: a moved file must never land outside the task's folders.
+    // Review an earlier task: a moved file must never land outside the task's folders.
     const w = await startedWork();
     const pack = join(w.root, "move.pack");
     const { manifest } = await packWork(w.cwd, BRANCH, w.folders, pack);
@@ -252,7 +252,7 @@ describe("moving a started task's work to another computer (INF-1713)", () => {
   });
 
   it("checks a clean submodule out again on the other side, and refuses one it could not fetch there", async () => {
-    // Review INF-1772 R2: git's trees name a submodule by its commit alone, so
+    // Review an earlier task: git's trees name a submodule by its commit alone, so
     // its edits, and a commit only this computer has, cannot cross.
     const w = await startedWork();
     // The submodule lives in a folder, as a project on a disk does; git fetches it from there.
@@ -293,7 +293,7 @@ describe("moving a started task's work to another computer (INF-1713)", () => {
         "A submodule of the moved work could not be checked out here",
       );
 
-      // Review INF-1772 round 3 R2: a submodule git cannot list, its mapping
+      // Review an earlier task round 3 R2: a submodule git cannot list, its mapping
       // gone from .gitmodules, is never read as no submodule at all.
       const mapping = readFileSync(join(w.cwd, ".gitmodules"), "utf8");
       writeFileSync(join(w.cwd, ".gitmodules"), "");
@@ -336,7 +336,7 @@ describe("moving a started task's work to another computer (INF-1713)", () => {
   });
 
   it("carries a file larger than one piece byte for byte", async () => {
-    // Review INF-1772 R10: packing and unpacking read a piece at a time, never a whole file.
+    // Review an earlier task: packing and unpacking read a piece at a time, never a whole file.
     const w = await startedWork();
     const recording = randomBytes(3 * 1024 * 1024 + 123);
     writeFileSync(join(w.folders.evidence, "demo.mp4"), recording);

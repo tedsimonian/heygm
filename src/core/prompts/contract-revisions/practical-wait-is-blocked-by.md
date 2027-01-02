@@ -1,6 +1,6 @@
 # A practical wait is a blocked-by link
 
-The captain asked that a wait need not be a hard blocking relationship: whenever one task is in practice waiting on another, such as on its commit or fix, the first mate records it as blocked-by so Tasks draws the arrow.
+The person asked that a wait need not be a hard blocking relationship: whenever one task is in practice waiting on another, such as on its commit or fix, the GM records it as blocked-by so Tasks draws the arrow.
 The core now says: "A practical wait, such as another's commit or fix, is link_tasks blocks from the work waited on to the waiter that turn, even when not a strict prerequisite, so Tasks draws it."
 `link_tasks` no longer says to use `related` instead of `blocks` merely to keep track: `related` is work neither task is waiting on.
 A blocks link still holds start and, once the waiter is under way, its merge.

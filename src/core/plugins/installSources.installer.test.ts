@@ -24,7 +24,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// The approved plan INF-10462, part "policy-install-sources" (docs/managed-policy.md,
+// The approved plan an earlier task, part "policy-install-sources" (docs/managed-policy.md,
 // "Install sources"). Which sources an entry matches is the bounded check's
 // (installSources.bounded.test.ts); these follow one add through the real installer.
 describe("adding under the organization's install sources", () => {
@@ -45,7 +45,7 @@ describe("adding under the organization's install sources", () => {
       expect(h.records.get("token-watch")).toBeUndefined();
       expect(h.feed()).toEqual([]);
       const notes = h.events.flatMap((event) =>
-        event.type === "firstmate_note" ? [{ text: event.text, said: event.said }] : [],
+        event.type === "gm_note" ? [{ text: event.text, said: event.said }] : [],
       );
       // A note a person reads, worded in their language from its fact.
       expect(notes).toEqual([
@@ -102,7 +102,7 @@ describe("adding under the organization's install sources", () => {
   });
 
   // Review finding F17: serving asks for the blocked set on the core's main
-  // thread at every pull request read, story and crew brief, so judging a
+  // thread at every pull request read, story and studio brief, so judging a
   // folder source on disk (a network share can hold it for its timeout)
   // happens once per policy and per added item, not at each read.
   it("judges an added item's folder once per policy, and again after the policy or the added items change", async () => {

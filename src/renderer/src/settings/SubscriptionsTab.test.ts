@@ -15,7 +15,7 @@ import { KEYCHAIN_VALUE_FAILURE_DETAIL } from "@shared/quota";
 import { describe, expect, it } from "vitest";
 import { accountSettingItems, keepGoingItem } from "./AccountRow";
 import { offersKeepGoing } from "./accountRows";
-import { firstmateAccountChoices, rowView } from "./SubscriptionsTab";
+import { gmAccountChoices, rowView } from "./SubscriptionsTab";
 import { SUBSCRIPTIONS_WORDS } from "./subscriptionsWords";
 
 const account: AccountView = {
@@ -243,7 +243,7 @@ describe("Subscriptions rowView: which login a Claude row uses", () => {
     );
   });
 
-  // INF-16373's approved plan, part email-once: a row says an account's email
+  // An approved plan, part email-once: a row says an account's email
   // once. A Claude account is named by the email that signed in, so its second
   // line leaves the email out; a renamed account still shows it there.
   it("says the email once when the row's name is that email", () => {
@@ -338,7 +338,7 @@ describe("Subscriptions rowView: pending first read vs no reader", () => {
   });
 });
 
-describe("Firstmate account choices", () => {
+describe("GM account choices", () => {
   const codex = (id: string, label: string, extra: Partial<AccountView> = {}): AccountView => ({
     ...account,
     id,
@@ -348,23 +348,23 @@ describe("Firstmate account choices", () => {
   });
   const noRow = () => undefined;
 
-  it("lists only the accounts of the provider Firstmate answers with, in the list's order", () => {
+  it("lists only the accounts of the provider GM answers with, in the list's order", () => {
     const accounts = [
       codex("acct_cx1", "Personal"),
       account,
       codex("acct_cx2", "Work", { pinned: true }),
     ];
-    expect(firstmateAccountChoices(accounts, "openai-codex", noRow, Date.now())).toEqual([
+    expect(gmAccountChoices(accounts, "openai-codex", noRow, Date.now())).toEqual([
       { id: "acct_cx1", label: "Personal" },
       { id: "acct_cx2", label: "Work" },
     ]);
   });
 
-  it("offers no choice for a provider with one account, or before Firstmate has one", () => {
+  it("offers no choice for a provider with one account, or before GM has one", () => {
     const accounts = [codex("acct_cx1", "Personal"), account];
-    expect(firstmateAccountChoices(accounts, "openai-codex", noRow, Date.now())).toEqual([]);
-    expect(firstmateAccountChoices(accounts, "anthropic-claude", noRow, Date.now())).toEqual([]);
-    expect(firstmateAccountChoices(accounts, undefined, noRow, Date.now())).toEqual([]);
+    expect(gmAccountChoices(accounts, "openai-codex", noRow, Date.now())).toEqual([]);
+    expect(gmAccountChoices(accounts, "anthropic-claude", noRow, Date.now())).toEqual([]);
+    expect(gmAccountChoices(accounts, undefined, noRow, Date.now())).toEqual([]);
   });
 
   it("offers no choice unless two accounts can answer, however many are listed", () => {
@@ -373,13 +373,13 @@ describe("Firstmate account choices", () => {
       codex("acct_cx2", "Old team", { enabled: false }),
       codex("acct_cx3", "Lapsed", { needsReauth: true }),
     ];
-    expect(firstmateAccountChoices(accounts, "openai-codex", noRow, Date.now())).toEqual([]);
+    expect(gmAccountChoices(accounts, "openai-codex", noRow, Date.now())).toEqual([]);
     // Old team resumed: two can answer, and the lapsed one stays listed.
     const resumed = accounts.map((entry) =>
       entry.id === "acct_cx2" ? { ...entry, enabled: true } : entry,
     );
     expect(
-      firstmateAccountChoices(resumed, "openai-codex", noRow, Date.now()).map((choice) => [
+      gmAccountChoices(resumed, "openai-codex", noRow, Date.now()).map((choice) => [
         choice.id,
         choice.unavailable,
       ]),
@@ -390,7 +390,7 @@ describe("Firstmate account choices", () => {
     ]);
   });
 
-  it("keeps an account that cannot run Firstmate listed, with its row's word for why", () => {
+  it("keeps an account that cannot run GM listed, with its row's word for why", () => {
     const accounts = [
       codex("acct_cx1", "Personal"),
       codex("acct_cx2", "Old team", { enabled: false }),
@@ -407,7 +407,7 @@ describe("Firstmate account choices", () => {
       stale: false,
       windows: [],
     };
-    const choices = firstmateAccountChoices(accounts, "openai-codex", noRow, Date.now());
+    const choices = gmAccountChoices(accounts, "openai-codex", noRow, Date.now());
     expect(choices.map((choice) => [choice.label, choice.unavailable])).toEqual([
       ["Personal", undefined],
       ["Old team", "paused"],
@@ -418,7 +418,7 @@ describe("Firstmate account choices", () => {
     ]);
     // The vendor's own refusal of a sign-in counts the same as local proof,
     // which leaves one account that can answer: no choice.
-    const read = firstmateAccountChoices(
+    const read = gmAccountChoices(
       accounts,
       "openai-codex",
       (entry) => (entry.id === "acct_cx1" ? rejected : undefined),
@@ -427,7 +427,7 @@ describe("Firstmate account choices", () => {
     expect(read).toEqual([]);
   });
 
-  // INF-9071 part 1: one-active providers (Antigravity) list only the active account
+  // One-active providers (Antigravity) list only the active account
   // in the GM account picker, and offer Make active in non-active rows' menus.
   it("lists only the active account for a one-active provider and offers Make active on non-active rows", () => {
     const ag = (id: string, label: string, extra: Partial<AccountView> = {}): AccountView => ({
@@ -442,9 +442,9 @@ describe("Firstmate account choices", () => {
     const paused = ag("acct_ag3", "Spare", { pinned: false, enabled: false });
     // Even with multiple enabled Antigravity accounts, only the active one is eligible,
     // so the multi-account picker returns [].
-    expect(
-      firstmateAccountChoices([active, other], ANTIGRAVITY_PROVIDER_ID, noRow, Date.now()),
-    ).toEqual([]);
+    expect(gmAccountChoices([active, other], ANTIGRAVITY_PROVIDER_ID, noRow, Date.now())).toEqual(
+      [],
+    );
 
     const noop = { onTogglePin: () => {}, onStartRename: () => {}, onSetEnabled: () => {} };
     expect(accountSettingItems(active, noop).prefer).toBeNull();
@@ -589,7 +589,7 @@ describe("Subscriptions rowView: a withholding cut-off", () => {
     expect(view.meters).toHaveLength(1);
   });
 
-  // INF-8330: Claude's "Credit balance is too low" read as "This sign-in is
+  // Claude's "Credit balance is too low" read as "This sign-in is
   // being refused." beside "Extra usage off", naming neither credits nor
   // extra usage.
   it("names a credits refusal as credits, not as a refused sign-in", () => {
@@ -608,7 +608,7 @@ describe("Subscriptions rowView: a withholding cut-off", () => {
 
 /**
  * A Claude row on access an organization or the person set up for Claude
- * Code (INF-3449, the accepted plan: "The row says the access is set up by
+ * Code (the accepted plan: "The row says the access is set up by
  * the organization, shows no plan, and shows the allowance as not measured,
  * never zero"; a refused token command is renewed where Claude Code's is,
  * never through a browser sign-in).
@@ -739,7 +739,7 @@ describe("Subscriptions rowView: an allowance reader on Claude Code access", () 
   });
 });
 
-describe("Subscriptions rowView: credits past the allowance (INF-4104 piece 1)", () => {
+describe("Subscriptions rowView: credits past the allowance", () => {
   const now = 1_800_000_000_000;
   const reading = (
     provider: string,
@@ -777,7 +777,7 @@ describe("Subscriptions rowView: credits past the allowance (INF-4104 piece 1)",
     );
   });
 
-  // INF-4104 piece 2: the account's Keep going on credits switch.
+  // The account's Keep going on credits switch.
   it("says the account keeps going on credits while its switch is on, in place of where to change it", () => {
     const keepsGoing = { ...account, keepGoingOnCredits: true };
     expect(
@@ -824,7 +824,7 @@ describe("Subscriptions rowView: credits past the allowance (INF-4104 piece 1)",
   });
 });
 
-// INF-5369 piece 6 (docs/quota.md, "Saved resets"): the count and where one is used.
+// An earlier task (docs/quota.md, "Saved resets"): the count and where one is used.
 describe("Subscriptions rowView: saved resets", () => {
   const now = 1_800_000_000_000;
   const codex = { ...account, providerId: "openai-codex" };
@@ -856,7 +856,7 @@ describe("Subscriptions rowView: saved resets", () => {
   });
 });
 
-// INF-8749: a Claude row on the Terminal's login keeps its own Sign in by the
+// A Claude row on the Terminal's login keeps its own Sign in by the
 // same condition that raises the once-more card, so it is still there once the
 // card is gone.
 describe("a Claude row still on the Terminal's login", () => {

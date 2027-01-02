@@ -7,10 +7,10 @@ const CARD_ID = "lone-billing-plan";
 type Input = { title: string };
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /**
- * One long plan of the first mate's, as its turn writes it, and nothing else on the
+ * One long plan of the GM's, as its turn writes it, and nothing else on the
  * stack, so the stage draws no pager: only the view switch stands under it.
  */
 export default function seed(userDataDir: string, { title }: Input): void {
@@ -18,8 +18,8 @@ export default function seed(userDataDir: string, { title }: Input): void {
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title,
       width: "full",

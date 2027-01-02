@@ -8,12 +8,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Swipe to decide on Android (INF-10381's part android-swipe, built from docs/ios.md "Cards on the phone"): the
+ * Swipe to decide on Android (an earlier task's part android-swipe, built from docs/ios.md "Cards on the phone"): the
  * resolver, the hold and the two safety rules the iPhone's `PhoneSwipeToDecideTests` checks, run on the Android kit.
  */
 class PhoneSwipeToDecideTest {
     private fun card(
-        id: String = "card-1", author: String = "crewmate", actions: List<JsonElement> = emptyList(),
+        id: String = "card-1", author: String = "helper", actions: List<JsonElement> = emptyList(),
         noteDone: String? = null, past: Boolean = false,
     ): PhoneCard = PhoneCard.read(json(buildMap {
         put("id", id); put("title", "Harbour notice"); put("author", author); put("body", "<p>The notice is ready.</p>")
@@ -52,7 +52,7 @@ class PhoneSwipeToDecideTest {
         assertFalse(PhoneSwipeToDecide.saved(saved))
     }
 
-    /** INF-9611's swipe-settings: 40% of the card, at most 160, or an 800-a-second flick with 10% travel the same way. */
+    /** An earlier task's swipe-settings: 40% of the card, at most 160, or an 800-a-second flick with 10% travel the same way. */
     @Test fun aThrowDecidesPastTheLineOrOnAFlick() {
         assertEquals(128.0, PhoneSwipeDecideMotion.decideDistance(320.0), 0.0)
         assertEquals(160.0, PhoneSwipeDecideMotion.decideDistance(560.0), 0.0)
@@ -80,7 +80,7 @@ class PhoneSwipeToDecideTest {
         }
     }
 
-    /** The merge card as the computer sends it (crewmateCards.ts): Discard is marked danger and never `declines`. */
+    /** The merge card as the computer sends it (helperCards.ts): Discard is marked danger and never `declines`. */
     @Test fun aMergeCardsDiscardOpensAOneRowRedMenu() {
         val discard = action(
             "discard", "Discard", danger = true, confirmDiscard = true, effect = mapOf("kind" to "settle", "mode" to "discard"),
@@ -107,7 +107,7 @@ class PhoneSwipeToDecideTest {
 
     /**
      * #426: a throw only decides, so the plan's Critique is in no menu; its tap sends the card away until its critique is
-     * in (the captain's choice on the critiqued plan's card), so it flies the card down as any other button does.
+     * in (the person's choice on the critiqued plan's card), so it flies the card down as any other button does.
      */
     @Test fun critiqueIsNeverThrownAndItsTapFliesTheCardDown() {
         val abandon = action("abandon", "Abandon", declines = true)
@@ -131,7 +131,7 @@ class PhoneSwipeToDecideTest {
         assertEquals(PhoneSwipeOutcome.PutAside, PhoneSwipeDecision.resolve(note, other, PhoneSwipeCardState()))
     }
 
-    /** INF-14156: a note's button takes no press until its body draws, so a throw toward it waits too and says why. */
+    /** A note's button takes no press until its body draws, so a throw toward it waits too and says why. */
     @Test fun aNoteThrowWaitsForItsBody() {
         val note = card(noteDone = "Got it")
         val undrawn = PhoneSwipeCardState(revealed = PhoneCardDraw.of(supported = true, drawn = false, stopped = false).ready)
@@ -190,7 +190,7 @@ class PhoneSwipeToDecideTest {
         assertNull(PhoneSwipeWait.of(note, PhoneSwipeCardState(revealed = false, carryHolds = true), inReach = true))
     }
 
-    /** INF-10660's bookmark keeps 14 under the card and stays 10 inside the stage, whichever way the card travels. */
+    /** An earlier task's bookmark keeps 14 under the card and stays 10 inside the stage, whichever way the card travels. */
     @Test fun theBookmarkStaysTuckedAndOnScreen() {
         for (direction in listOf(-1.0, 1.0)) for (travel in 0..200 step 5) for (lean in listOf(0.0, 4.0, 8.0)) {
             val offset = direction * travel
@@ -206,7 +206,7 @@ class PhoneSwipeToDecideTest {
     }
 
     /**
-     * Formal verification, bounded check of INF-9611's first rule as the task gives it: "a throw alone never presses a
+     * Formal verification, bounded check of an earlier task's first rule as the task gives it: "a throw alone never presses a
      * danger choice, one that must happen on the computer, a Secrets approval, save or bring, or a default with a required
      * question unanswered", nor any choice while the card cannot take a press, and a menu row is exactly one of the
      * card's other buttons. Every ordered card of one to three distinct action kinds out of seven, and three notes, under
@@ -292,7 +292,7 @@ class PhoneSwipeToDecideTest {
     }
 
     /**
-     * Formal verification, bounded check of INF-9611's second rule: "a held choice is sent at most once, and never after
+     * Formal verification, bounded check of an earlier task's second rule: "a held choice is sent at most once, and never after
      * Undo, after its card changed or closed, or after the phone lost its computer". Every sequence of five events from
      * eight - a new hold, Undo, the hold's own timer, an older hold's timer, a flush (leaving the app, the next throw or a
      * button), the card changing, the card closing, reach lost: 8^5 = 32,768 sequences.

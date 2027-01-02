@@ -15,7 +15,7 @@
 // something a person always asked for: pnpm installs on its own before a
 // `pnpm run` or `pnpm exec` whose packages are out of date - after a branch is
 // brought up to date with a new version, say - and the app installs every
-// working copy it makes for a crewmate. Signing can unlock, rebuild, or
+// working copy it makes for a helper. Signing can unlock, rebuild, or
 // regenerate the machine's one signing keychain, so it waits for `pnpm dev`.
 //
 // The stock Electron.app is signed top-level only, with `--identifier` set to

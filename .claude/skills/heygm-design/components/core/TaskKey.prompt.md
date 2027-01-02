@@ -13,7 +13,7 @@ A card body's keys are linked by its frame's bridge (`../cards/ResponseCard`, "T
   Both parts are named by the whole key, so a screen reader hears `MOTH-12` on either one, never a fragment.
   On a task's own record the key stands in Details: its number stays text, its project part links, and a click there leaves the record as it is.
   A row that is itself one control, such as a row of the card list, draws its key in the same look as text (`TaskKeyText`).
-  A key an author wrote as their own `data-inf-task` link acts as the number part.
+  A key an author wrote as their own `data-gm-task` link acts as the number part.
 
 - **Which words.**
   Only a key that is exactly a recorded task's key links: a word shaped like a key that names no task, a lowercase key, or part of a longer word (`MOTH-12-plan`) stays text.

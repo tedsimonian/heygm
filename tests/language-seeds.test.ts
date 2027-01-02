@@ -29,13 +29,13 @@ it("counts a seed as drawn only once the default branch holds it", () => {
     return git("rev-parse", "HEAD");
   };
   git("init", "-q", "-b", "main");
-  const left = addSeed("crewmate-tab-files");
+  const left = addSeed("helper-tab-files");
   git("checkout", "-q", "-b", "heygm-batch/one");
-  const batch = addSeed("crewmate-tab-scroll-up");
-  expect([...seedsDrawn(left, dir)]).toEqual(["crewmate-tab-files"]);
-  expect([...seedsDrawn(batch, dir)]).toEqual(["crewmate-tab-files"]);
+  const batch = addSeed("helper-tab-scroll-up");
+  expect([...seedsDrawn(left, dir)]).toEqual(["helper-tab-files"]);
+  expect([...seedsDrawn(batch, dir)]).toEqual(["helper-tab-files"]);
   // Once the batch merges, the default branch holds the seed and its screen keeps the shrink-only rule.
   git("checkout", "-q", "main");
   git("merge", "-q", "--ff-only", batch);
-  expect([...seedsDrawn(batch, dir)]).toEqual(["crewmate-tab-files", "crewmate-tab-scroll-up"]);
+  expect([...seedsDrawn(batch, dir)]).toEqual(["helper-tab-files", "helper-tab-scroll-up"]);
 });

@@ -17,7 +17,7 @@ extension NSItemProvider {
     /// A chosen photo's bytes, read past Photos' own progress watch. Photos' item provider (`PUPhotosFileProviderItemProvider`)
     /// watches a load's file progress in its data, file and in-place file loads, and in `loadObject(ofClass:)` for UIImage
     /// and PHLivePhoto. It adds its observer on one queue and removes it on another when the read ends, so a read that
-    /// ends before the observer is added ends the app with NSRangeException (INF-13217, on iOS 26.4 and 27.0 alike).
+    /// ends before the observer is added ends the app with NSRangeException (on iOS 26.4 and 27.0 alike).
     /// SwiftUI's PhotosPicker items read through the data load. Photos passes `loadObject(ofClass:)` for any other class
     /// to Foundation, which reads the photo's data without those loads.
     @MainActor func pickedPhotoBytes() async throws -> Data? {
@@ -41,7 +41,7 @@ final class PhonePickedPhoto: NSObject, NSItemProviderReading, Sendable {
 
 extension View {
     /// Photos' library picker for a box, open while `isPresented`: `pick` takes the chosen photos' item providers in the
-    /// order chosen, or none when the captain cancels. A box reads them with `addPickedPhotos`, never through SwiftUI's
+    /// order chosen, or none when the person cancels. A box reads them with `addPickedPhotos`, never through SwiftUI's
     /// PhotosPicker, whose items read only through Photos' watched loads (`pickedPhotoBytes`).
     func photoLibrary(isPresented: Binding<Bool>, maxSelectionCount: Int?,
                       pick: @escaping ([NSItemProvider]) -> Void) -> some View {
@@ -156,7 +156,7 @@ private struct PhonePicturePaste: UIViewRepresentable {
                 MainActor.assumeIsolated { if let field { self?.claim(field) } }
             })
             // What was copied can change while the field keeps the keyboard: in this app, or in another one before the
-            // captain comes back. A touch on the field reads it again too (`PhonePasteTouch`).
+            // person comes back. A touch on the field reads it again too (`PhonePasteTouch`).
             for name in [UIPasteboard.changedNotification, UIApplication.didBecomeActiveNotification] {
                 watches.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                     MainActor.assumeIsolated { self?.relay.offer() }
@@ -211,7 +211,7 @@ private struct PhonePicturePaste: UIViewRepresentable {
 
     /// A UITextView offers Paste for a copied picture only while it allows text attributes, which also puts Format in its
     /// menu and keeps the styles of pasted words. So the field allows them only while the box takes photos and what was
-    /// copied holds pictures and no words or link, read by UIPasteboard's checks that ask the captain nothing.
+    /// copied holds pictures and no words or link, read by UIPasteboard's checks that ask the person nothing.
     func offer() {
         guard let field, field.pasteDelegate === self else { return }
         let pasteboard = UIPasteboard.general
@@ -244,8 +244,8 @@ private struct PendingPaste: @unchecked Sendable { let item: UITextPasteItem }
 extension NSItemProvider {
     /// A pasted item with a picture and no words or link. A picture copied as an image object can list only UIKit's own
     /// type for one, `com.apple.uikit.image`, which conforms to no public image type: on an iOS 27 simulator the first
-    /// paste after it started listed nothing else, and the field, handed that item, put the picture inside its words
-    /// (INF-14089). So an item UIKit can read as an image is a picture too.
+    /// paste after it started listed nothing else, and the field, handed that item, put the picture inside its words.
+    /// So an item UIKit can read as an image is a picture too.
     var isOnlyAPicture: Bool {
         let types = registeredTypeIdentifiers.compactMap { UTType($0) }
         guard !types.contains(where: { $0.conforms(to: .text) || $0.conforms(to: .url) }) else { return false }

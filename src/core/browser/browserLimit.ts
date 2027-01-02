@@ -3,7 +3,7 @@ import { settingFrom } from "@shared/envSettings";
 
 /**
  * How many task browsers a computer runs at once, worked out from the
- * computer itself as the app starts (docs/task-browser.md, "What a crewmate
+ * computer itself as the app starts (docs/task-browser.md, "What a helper
  * has").
  */
 
@@ -17,7 +17,7 @@ export type ComputerSize = {
 
 const GIB = 1024 ** 3;
 /**
- * Memory set aside per browser, together with the crewmate driving it: it
+ * Memory set aside per browser, together with the helper driving it: it
  * keeps four browsers on the common 16 GB computer, and a browser on
  * ordinary pages, a second page included, holds under 2 GB of it.
  */

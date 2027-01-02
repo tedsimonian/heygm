@@ -16,16 +16,16 @@ import { GithubGatewayService } from "../../../orchestrator/githubGateway";
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
 import { ScheduleStore } from "../../../storage/scheduleStore";
 import { TaskService } from "../../../tasks/taskService";
 import { RepoRegistry } from "../../../workspace/repoRegistry";
 import { GitHubForge } from "./githubForge";
 
 /**
- * Outside request #422 (INF-16089): a person asked for checks about once a
+ * Outside request #422: a person asked for checks about once a
  * minute where a faster answer is worth it. A watch on GitHub reads one path
- * on the host's tick and wakes the first mate only when its answer changes,
+ * on the host's tick and wakes the GM only when its answer changes,
  * and every watch on the sign-in waits as long as GitHub says. These drive
  * rules through the real Scheduler, integrations service, GitHub binding
  * and gateway against a stand-in GitHub that answers as GitHub did.
@@ -131,7 +131,7 @@ async function setup() {
     server.closeAllConnections();
     return new Promise<void>((resolve) => server.close(() => resolve()));
   });
-  const root = scratchDir("fm-github-watch-");
+  const root = scratchDir("gm-github-watch-");
   const db = openInMemoryDatabase();
   cleanup.push(() => {
     db.close();
@@ -177,12 +177,12 @@ async function setup() {
     store: new IntegrationSettingsStore(join(root, "integrations")),
   });
   const inbox = new InboxStore(db);
-  /** Every message a first mate turn was handed, in order. */
+  /** Every message a GM turn was handed, in order. */
   const handed: string[] = [];
   const store = new ScheduleStore(db);
   const scheduler = new Scheduler({
     store,
-    notify: (wake, origin) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin),
+    notify: (wake, origin) => inbox.enqueueWake(GM_RECIPIENT, wake, origin),
     inbox,
     broadcastEvent: () => {},
     now: () => now,
@@ -194,7 +194,7 @@ async function setup() {
   });
   /**
    * `minutes` of the app's one-minute tick, with each tick's looks answered
-   * and each delivery handed to a first mate turn, so a later change is a
+   * and each delivery handed to a GM turn, so a later change is a
    * run of its own rather than folded into one still waiting.
    */
   const tick = async (minutes = 1) => {
@@ -202,7 +202,7 @@ async function setup() {
       now += MINUTE;
       scheduler.tick(now);
       await scheduler.settled();
-      const rows = inbox.allFor(FIRSTMATE_RECIPIENT);
+      const rows = inbox.allFor(GM_RECIPIENT);
       handed.push(...rows.map((row) => renderWake(row)));
       inbox.markDelivered(rows.map((row) => row.id));
     }
@@ -210,7 +210,7 @@ async function setup() {
   const served = () => [...handed];
   const rule = (
     filter: Record<string, string> = {},
-    by: { by?: "captain"; captainRequested?: boolean } = { by: "captain" },
+    by: { by?: "person"; personRequested?: boolean } = { by: "person" },
   ) =>
     scheduler.create(
       {
@@ -220,7 +220,7 @@ async function setup() {
         filter: { path: `${PATH}${QUERY}`, fields: "number,title", ...filter },
       },
       "Hello-World's open pull requests changed: {{events}}",
-      by.captainRequested ?? true,
+      by.personRequested ?? true,
       "Hello-World pull requests",
       undefined,
       by.by ? { by: by.by } : {},
@@ -305,7 +305,7 @@ describe("a watch on a GitHub path (outside request #422)", () => {
     expect(told[0]).not.toContain("12012");
   });
 
-  // The captain's answer on the review of INF-16089: one rule for every
+  // The person's answer on the review of an earlier task: one rule for every
   // answer, each list item and every other value a line, so a change to a
   // field beside a list wakes the watch.
   it("wakes when one watched pull request closes, though its labels stay the same", async () => {
@@ -523,7 +523,7 @@ describe("every watch on a sign-in waits as long as GitHub says", () => {
 describe("Preview of a watch in Settings", () => {
   const preview = (h: Awaited<ReturnType<typeof setup>>, fields: string) =>
     automationHandlers({ integrations: h.integrations } as unknown as CoreServices, () => {})[
-      "inf:automation:watch-preview"
+      "gm:automation:watch-preview"
     ]({
       kind: "event",
       integration: "GitHub",
@@ -554,10 +554,10 @@ describe("Preview of a watch in Settings", () => {
 });
 
 describe("a watch reads only what the person allows", () => {
-  it("is a draft when the first mate saves a read that asks, and looks once the captain turns it on", async () => {
+  it("is a draft when the GM saves a read that asks, and looks once the person turns it on", async () => {
     const h = await setup();
     h.integrations.setRule("github", "read", false);
-    const saved = h.rule({}, { captainRequested: true });
+    const saved = h.rule({}, { personRequested: true });
     expect(saved.state).toBe("draft");
     await h.tick(3);
     expect(h.reads).toHaveLength(0);
@@ -566,10 +566,10 @@ describe("a watch reads only what the person allows", () => {
     expect(h.reads).toHaveLength(1);
   });
 
-  it("stops looking at a first mate's watch once its read asks, until the captain saves it", async () => {
+  it("stops looking at a GM's watch once its read asks, until the person saves it", async () => {
     const h = await setup();
     h.integrations.setRule("github", "read", true);
-    const saved = h.rule({}, { captainRequested: true });
+    const saved = h.rule({}, { personRequested: true });
     expect(saved.state).toBe("enabled");
     await h.tick();
     expect(h.reads).toHaveLength(1);

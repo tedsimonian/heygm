@@ -1,6 +1,6 @@
 /**
  * `/feedback` (docs/feedback.md): a message whose first word is the
- * command word reaches the first mate as a feedback request for
+ * command word reaches the GM as a feedback request for
  * HeyGM's maker, from any message field. The command word is a typed
  * fact the host reads; what the words mean stays the agents' judgment.
  */
@@ -11,7 +11,7 @@ export const FEEDBACK_WORD = "/feedback";
 /** What Send feedback starts the message box with. */
 export const FEEDBACK_DRAFT = `${FEEDBACK_WORD} `;
 
-/** The crewmate's command for a feedback report (docs/axi-commands.md, "The feedback command"). */
+/** The helper's command for a feedback report (docs/axi-commands.md, "The feedback command"). */
 export const FEEDBACK_COMMAND = "heygm-feedback-axi";
 
 /** The kinds of report an issue can be. */

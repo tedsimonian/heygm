@@ -1,6 +1,6 @@
 /**
- * The data `scripts/second-copies.ts` keeps in step with the code (docs/helper.md,
- * "A new feature"). Taken from INF-8661's survey of what the home and a computer
+ * The data `scripts/second-copies.ts` keeps in step with the code (docs/work-mode.md,
+ * "A new feature"). Taken from an earlier task's survey of what the home and a computer
  * that runs work each wrote for themselves: a slice or pair that `merges` names
  * the part of that plan which removes it, and deletes the entry in the same
  * change; one that `stands` names why and one of the seven reasons for a
@@ -32,9 +32,9 @@ const GAME_PICTURED_HERE =
 const FOLDER_RECORD = "the task record keeps the folder of its working copy, which the home reads to reach it or to tell its task apart";
 const OWN_POLICY = "this computer's own surface applies its own administrator's policy where the surface is built";
 const DEVICES = "Settings, Devices acts on one named computer: its setup, update or move";
-const HAND_OVER = "a first mate arriving on a computer takes over the work its work service ran there, so it names that service and the folders of its working copies";
+const HAND_OVER = "a GM arriving on a computer takes over the work its work service ran there, so it names that service and the folders of its working copies";
 
-const JOIN_HERE = "a first mate started beside its own computer's work service takes that work over before its record opens, so it names that service by the device list's pin of its grant";
+const JOIN_HERE = "a GM started beside its own computer's work service takes that work over before its record opens, so it names that service by the device list's pin of its grant";
 
 export const LEDGER: Ledger = {
   branches: {
@@ -69,73 +69,73 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/changePresentations.ts": [stands("owns", FILES_THERE, 1)],
     "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 5)],
     "src/core/orchestrator/checkedOutHead.ts": [stands("one record", BRANCH_HOME, 2)],
-    "src/core/orchestrator/firstmateTools.ts": [stands("owns", FILES_THERE, 1)],
-    "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 8)],
+    "src/core/orchestrator/gmTools.ts": [stands("owns", FILES_THERE, 1)],
+    "src/core/orchestrator/studioBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 8)],
     "src/core/orchestrator/computerMoveEligibility.ts": [stands("link", MOVES, 10)],
     "src/core/orchestrator/computerMoves.ts": [stands("link", MOVES, 14)],
-    "src/core/orchestrator/crewFacts.ts": [
+    "src/core/orchestrator/studioFacts.ts": [
       stands("link", "a task on another computer is read from the copy the home keeps of its conversation, which that computer reports over the connection", 2),
       stands("older", "a computer on an older contract does not report its conversation's folds", 1),
       stands("link", OUT_OF_REACH, 1),
     ],
-    "src/core/orchestrator/crewmateCards.ts": [stands("owns", FILES_THERE, 3)],
-    "src/core/orchestrator/crewRenewals.ts": [
+    "src/core/orchestrator/helperCards.ts": [stands("owns", FILES_THERE, 3)],
+    "src/core/orchestrator/studioRenewals.ts": [
       stands("owns", "a lane held after a run ended unexpectedly names the computer whose run it was", 1),
     ],
-    "src/core/orchestrator/crewServing.ts": [
+    "src/core/orchestrator/studioServing.ts": [
       stands("owns", "a turn's usage is booked on the account id the computer that served it named", 1),
     ],
-    "src/core/orchestrator/crewAppCommands.ts": [
+    "src/core/orchestrator/studioAppCommands.ts": [
       stands("older", "a computer serves app tools as task commands only when its contract lists app-tool-commands; the home's own task channel always can", 1),
     ],
-    "src/core/orchestrator/crewSession.ts": [
+    "src/core/orchestrator/studioSession.ts": [
       stands("owns", TOOLS_THERE, 10),
       stands("owns", "a conversation's stamp names the build of the computer that serves its tools: this one only for a task that runs here, since a computer that runs work stamps its own", 1),
       stands("owns", "a small job's whole instructions are a file on the computer that runs the task, and the home writes only its own, so work placed elsewhere is served them whole", 1),
     ],
-    "src/core/orchestrator/crewHandover.ts": [
-      stands("owns", "a crewmate's session, its folders, files and tools are made on the computer that runs the task, so the home takes the placed way for another computer", 2),
+    "src/core/orchestrator/studioHandover.ts": [
+      stands("owns", "a helper's session, its folders, files and tools are made on the computer that runs the task, so the home takes the placed way for another computer", 2),
       stands("older", "a computer takes hand-over files and source files only where its contract lists the change that adds them", 2),
     ],
-    "src/core/orchestrator/crewSessions.ts": [
-      stands("owns", "a crewmate's session, its folders, files and tools are made on the computer that runs the task, so the home takes the placed way for another computer", 16),
-      stands("older", "a crewmate is told of the app's own search tool only where its computer's contract has the change that adds it", 1),
+    "src/core/orchestrator/studioSessions.ts": [
+      stands("owns", "a helper's session, its folders, files and tools are made on the computer that runs the task, so the home takes the placed way for another computer", 16),
+      stands("older", "a helper is told of the app's own search tool only where its computer's contract has the change that adds it", 1),
       stands("link", "a moved task's new conversation is told what the crossing map leaves on the computer it left, which reads whether it left this Mac", 1),
       stands("older", "a computer sends Persistent only where its contract lists the change that adds it, so another computer's version is weighed before its conversation opens", 1),
     ],
     "src/core/orchestrator/customConnection.ts": [
       stands("owns", "a custom connection lives on the computer that runs the task, so its removal is read from that computer's own accounts", 1),
     ],
-    "src/core/orchestrator/crewImages.ts": [
-      stands("owns", "a picture is made on the computer that runs the crewmate, on that computer's own Codex accounts, and only the switch is asked of the home", 1),
+    "src/core/orchestrator/studioImages.ts": [
+      stands("owns", "a picture is made on the computer that runs the helper, on that computer's own Codex accounts, and only the switch is asked of the home", 1),
     ],
-    "src/core/orchestrator/crewWebSearch.ts": [
+    "src/core/orchestrator/studioWebSearch.ts": [
       stands("older", "the routed web search and the provider search switch reach a computer only where its contract has the change that adds them, and a function asked before each search cannot cross the link", 1),
     ],
-    "src/core/orchestrator/crewSteer.ts": [stands("older", "a computer takes a response expectation only where its contract lists the change that adds it", 1), stands("owns", "a file kept for a message is copied to the computer that runs the task", 1)],
-    "src/core/orchestrator/crewSupervisor.ts": [
+    "src/core/orchestrator/studioSteer.ts": [stands("older", "a computer takes a response expectation only where its contract lists the change that adds it", 1), stands("owns", "a file kept for a message is copied to the computer that runs the task", 1)],
+    "src/core/orchestrator/studioSupervisor.ts": [
       stands("owns", "a turn the home's own quit stopped is resumed at the home; a computer that runs a task resumes its own", 1),
     ],
-    "src/core/orchestrator/crewSessionPlacement.ts": [
+    "src/core/orchestrator/studioSessionPlacement.ts": [
       stands("one record", "a task on another computer is adopted from the home's record of it, which keeps where it runs", 1),
     ],
-    "src/core/orchestrator/crewToolHooks.ts": [
+    "src/core/orchestrator/studioToolHooks.ts": [
       stands("owns", TOOLS_THERE, 9),
       stands("older", "a computer takes knowledge tools, merge-card calls and record queries only where its contract lists the change that adds them", 3),
-      stands("one record", "the first mate runs only at the home, so a policy met there names the first mate, and one met on another computer names that computer", 1),
+      stands("one record", "the GM runs only at the home, so a policy met there names the GM, and one met on another computer names that computer", 1),
       stands("owns", FILES_THERE, 1),
-      stands("older", "no contract change lets a computer that runs work ask the home for the story yet, so its crewmates hold no story tool", 1),
+      stands("older", "no contract change lets a computer that runs work ask the home for the story yet, so its helpers hold no story tool", 1),
     ],
-    "src/core/orchestrator/crewTurns.ts": [
+    "src/core/orchestrator/studioTurns.ts": [
       stands("owns", "a computer that runs a task installs its dependencies in the working copy it holds", 1),
       stands("link", "a turn on another computer is confirmed by asking that computer, which answers over the connection", 1),
       stands("one record", BRANCH_HOME, 1),
       stands("owns", "a cut-off is recorded on the computer whose own sign-in met it, which keeps that account", 1),
     ],
-    "src/core/orchestrator/crewUpdates.ts": [
-      stands("one record", "each computer saves the turns that run on it; the home's crew picks its own turns from the task record it holds", 3),
+    "src/core/orchestrator/studioUpdates.ts": [
+      stands("one record", "each computer saves the turns that run on it; the home's studio picks its own turns from the task record it holds", 3),
     ],
-    "src/core/orchestrator/crewWatch.ts": [
+    "src/core/orchestrator/studioWatch.ts": [
       stands("link", "a quiet turn on another computer asks that computer first, and its alert goes once that computer answers", 1),
     ],
     "src/core/orchestrator/doneClose.ts": [
@@ -144,13 +144,13 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/forgeSignInWaits.ts": [
       stands("owns", "a sign-in where projects live and its health are kept by the computer that holds it, so only this Mac's card can be the host's refusal of one it reads, and another computer's card is asked for by the projects set to run there too", 1),
     ],
-    "src/core/orchestrator/homeCrew.ts": [
+    "src/core/orchestrator/homeStudio.ts": [
       stands("link", "a computer's load line is confirmed from that computer over the connection, and this Mac's is keyed by null", 1),
       stands("older", "a computer reads its load line only when its contract has the load reading", 1),
       stands("one record", "the home keeps its own System resource scheduler switch under a computer id of null, as it does its own load line", 1),
     ],
-    "src/core/orchestrator/homeFirstmate.ts": [
-      stands("one record", "the first mate runs only at the home, so its account is never another computer's", 2),
+    "src/core/orchestrator/homeGm.ts": [
+      stands("one record", "the GM runs only at the home, so its account is never another computer's", 2),
     ],
     "src/core/orchestrator/homeInbox.ts": [
       stands("one record", "each computer saves the turns that run on it; the home resets only the turns of tasks that run on another computer by their saved record", 1),
@@ -237,7 +237,7 @@ export const LEDGER: Ledger = {
     ],
     "src/shared/settingsActs.ts": [stands("link", DEVICES, 1)],
     "src/shared/taskWaits.ts": [stands("link", OUT_OF_REACH, 1)],
-    "src/shared/workComputer.ts": [stands("captain", "the captain's Runs on choice may name this Mac, which is the home and no other computer", 1)],
+    "src/shared/workComputer.ts": [stands("person", "the person's Runs on choice may name this Mac, which is the home and no other computer", 1)],
   },
 
   pairs: {
@@ -247,7 +247,7 @@ export const LEDGER: Ledger = {
       why: "the secrets a bring reads live on the computer that holds them, which reads them there and delivers them home once",
       sides: [
         { path: "src/core/secrets/bring.ts", name: "SecretBrings" },
-        { path: "src/core/helper/secretBrings.ts", name: "SecretBringsThere" },
+        { path: "src/core/workMode/secretBrings.ts", name: "SecretBringsThere" },
       ],
     },
 
@@ -258,7 +258,7 @@ export const LEDGER: Ledger = {
       sides: [
         { path: "src/core/storage/inboxStore.ts", name: "resetInFlight" },
         { path: "src/core/storage/taskRecords.ts", name: "interruptLeftRunning" },
-        { path: "src/core/helper/sessionHost.ts", name: "interruptNumberedTurn" },
+        { path: "src/core/workMode/sessionHost.ts", name: "interruptNumberedTurn" },
         { path: "src/core/placed/placedSession.ts", name: "ended" },
       ],
     },
@@ -266,9 +266,9 @@ export const LEDGER: Ledger = {
       stands: "link",
       why: "both computers answer busy and the idle let-go by one rule over their own facts; the home's copy of a conversation elsewhere knows only the events that crossed",
       sides: [
-        { path: "src/core/orchestrator/crewSessions.ts", name: "conversationBusy" },
+        { path: "src/core/orchestrator/studioSessions.ts", name: "conversationBusy" },
         { path: "src/core/placed/placedSession.ts", name: "isStreaming" },
-        { path: "src/core/helper/sessionHost.ts", name: "busy" },
+        { path: "src/core/workMode/sessionHost.ts", name: "busy" },
       ],
     },
     "outside-data-pass": {
@@ -276,23 +276,23 @@ export const LEDGER: Ledger = {
       why: "the home keeps when each conversation was last read, so only it narrows the read; a computer that runs work answers one order of a task at a time, so nothing reopens it mid-pass",
       sides: [
         { path: "src/core/integrations/savedOutsideData.ts", name: "visit" },
-        { path: "src/core/helper/sessionHost.ts", name: "deleteOutside" },
+        { path: "src/core/workMode/sessionHost.ts", name: "deleteOutside" },
       ],
     },
     "session-event-follow": {
       merges: "restart-rules",
       sides: [
-        { path: "src/core/orchestrator/crewToolHooks.ts", name: "follow" },
-        { path: "src/core/helper/sessionHostOpen.ts", name: "held.following = await followCompletions(" },
+        { path: "src/core/orchestrator/studioToolHooks.ts", name: "follow" },
+        { path: "src/core/workMode/sessionHostOpen.ts", name: "held.following = await followCompletions(" },
       ],
     },
     "session-spec": {
       stands: "link",
       why: "the spec crosses the connection as a wire shape the work computer rebuilds; no part of the plan merges it yet",
       sides: [
-        { path: "src/core/orchestrator/crewSession.ts", name: "crewmateSessionSpec" },
+        { path: "src/core/orchestrator/studioSession.ts", name: "helperSessionSpec" },
         { path: "src/core/placed/placedSpecs.ts", name: "askedSpec" },
-        { path: "src/core/helper/sessionHostOpen.ts", name: "sessionSpec" },
+        { path: "src/core/workMode/sessionHostOpen.ts", name: "sessionSpec" },
       ],
     },
     "placed-card-shapes": {
@@ -331,7 +331,7 @@ export const LEDGER: Ledger = {
       stands: "owns",
       why: "the rule that saves and removes a leftover copy is written once (retireCopy); each side finds the copies its own computer holds, the home by its folders and records, another computer by its roster and the copies a move left there",
       sides: [
-        { path: "src/core/orchestrator/crewWatch.ts", name: "retireOrphanWorktrees" },
+        { path: "src/core/orchestrator/studioWatch.ts", name: "retireOrphanWorktrees" },
         { path: "src/core/placed/placedCopies.ts", name: "retireLeftover" },
       ],
     },
@@ -340,14 +340,14 @@ export const LEDGER: Ledger = {
       why: "the home matches a contribution's origin to its project; a computer that runs work checks a fork's push address it receives over the connection before its git is told to push there",
       sides: [
         { path: "src/shared/contributions.ts", name: "contributionOriginMatches" },
-        { path: "src/core/helper/workingCopies.ts", name: "checkPushOrigin" },
+        { path: "src/core/workMode/workingCopies.ts", name: "checkPushOrigin" },
       ],
     },
 
     // Start, update, resources and main wiring.
     "checked-download": {
-      stands: "captain",
-      why: "the shell steps serve every Mac download, a Mac added by its address or a pasted join command with no copy of the app yet and a Mac that runs work updating itself; the in-app one serves the home's Linux and Windows updates. The captain chose to keep both rather than build one declared step both render",
+      stands: "person",
+      why: "the shell steps serve every Mac download, a Mac added by its address or a pasted join command with no copy of the app yet and a Mac that runs work updating itself; the in-app one serves the home's Linux and Windows updates. The person chose to keep both rather than build one declared step both render",
       sides: [
         { path: "src/core/update/updateDownload.ts", name: "downloadChecked" },
         { path: "src/core/devices/remoteDownload.ts", name: "MAC_DOWNLOAD" },
@@ -357,15 +357,15 @@ export const LEDGER: Ledger = {
       merges: "start-and-update",
       sides: [
         { path: "src/core/host.ts", name: "HostCapabilities" },
-        { path: "src/core/helper/cli.ts", name: "CliContext" },
+        { path: "src/core/workMode/cli.ts", name: "CliContext" },
       ],
     },
     "save-before-update": {
       stands: "one record",
       why: "both saves stop their turns through the one UpdateStops; what stays on each side is that computer's own record of a stopped turn, the home's lane rows and a work computer's saved state",
       sides: [
-        { path: "src/core/orchestrator/crewUpdates.ts", name: "saveForUpdate" },
-        { path: "src/core/helper/updateSaves.ts", name: "saveForUpdate" },
+        { path: "src/core/orchestrator/studioUpdates.ts", name: "saveForUpdate" },
+        { path: "src/core/workMode/updateSaves.ts", name: "saveForUpdate" },
       ],
     },
 
@@ -393,14 +393,14 @@ export const LEDGER: Ledger = {
   flags: {
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 3)],
     "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 11)],
-    "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 2)],
-    "src/core/orchestrator/crewFacts.ts": [stands("link", OUT_OF_REACH, 1)],
-    "src/core/orchestrator/crewSessions.ts": [stands("owns", OWN_SESSION, 7)],
-    "src/core/orchestrator/crewToolHooks.ts": [stands("owns", TOOLS_THERE, 1)],
-    "src/core/orchestrator/crewImages.ts": [
+    "src/core/orchestrator/studioBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 2)],
+    "src/core/orchestrator/studioFacts.ts": [stands("link", OUT_OF_REACH, 1)],
+    "src/core/orchestrator/studioSessions.ts": [stands("owns", OWN_SESSION, 7)],
+    "src/core/orchestrator/studioToolHooks.ts": [stands("owns", TOOLS_THERE, 1)],
+    "src/core/orchestrator/studioImages.ts": [
       stands("older", "the picture tool, and its Grok row, reach a computer only where its contract has the change that adds each, and there the switches are asked of the home before each picture", 3),
     ],
-    "src/core/orchestrator/crewWebSearch.ts": [stands("older", "the routed web search reaches a computer only where its contract has the change that adds it", 4)],
+    "src/core/orchestrator/studioWebSearch.ts": [stands("older", "the routed web search reaches a computer only where its contract has the change that adds it", 4)],
     "src/core/orchestrator/keptApproval.ts": [stands("one record", BRANCH_HOME, 1)],
     "src/core/orchestrator/modelReroutes.ts": [stands("link", MOVES, 7)],
     "src/core/orchestrator/personalRead.ts": [stands("owns", "the personal workspace's version is read on the computer that holds it", 2)],
@@ -424,9 +424,9 @@ export const LEDGER: Ledger = {
     "src/core/accounts/homeAccountCards.ts": [stands("owns", "a task on a computer that runs work has its account bound by that computer, which its session there reports", 2)],
     "src/core/browser/homeBrowsers.ts": [stands("link", HANDS_IN_ADAPTER, 3)],
     "src/core/orchestrator/hoursEndHost.ts": [stands("one record", NULL_IS_HOME, 1)],
-    "src/core/orchestrator/crewSupervisorOptions.ts": [merges("secrets-there", 1)],
+    "src/core/orchestrator/studioSupervisorOptions.ts": [merges("secrets-there", 1)],
     "src/core/orchestrator/homeChangeDelivery.ts": [stands("one record", BRANCH_HOME, 10), stands("link", HANDS_IN_ADAPTER, 1)],
-    "src/core/orchestrator/homeCrew.ts": [stands("link", HANDS_IN_ADAPTER, 6)],
+    "src/core/orchestrator/homeStudio.ts": [stands("link", HANDS_IN_ADAPTER, 6)],
     "src/core/orchestrator/noticeWakes.ts": [stands("one record", NULL_IS_HOME, 1)],
     "src/core/orchestrator/settingPressWords.ts": [stands("one record", NULL_IS_HOME, 1)],
     "src/core/orchestrator/settleHost.ts": [stands("link", HANDS_IN_ADAPTER, 1)],
@@ -446,8 +446,8 @@ export const LEDGER: Ledger = {
       stands("link", "files a closed task kept on another computer are swept when that computer is back in reach", 9),
     ],
     "src/core/tasks/taskStarts.ts": [stands("owns", "a task on a computer that runs work has its working copy there, none here", 1)],
-    "src/core/workspace/projectSetups.ts": [stands("one record", "the missing-folder refusal names the similar folders it found on other computers apart from the home's, so the first mate can bring one", 5)],
-    "src/renderer/src/character/crew/roster.ts": [stands("one record", "the crew drawing places each task at the computer its record names, and the home for none", 6)],
+    "src/core/workspace/projectSetups.ts": [stands("one record", "the missing-folder refusal names the similar folders it found on other computers apart from the home's, so the GM can bring one", 5)],
+    "src/renderer/src/character/studio/roster.ts": [stands("one record", "the studio drawing places each task at the computer its record names, and the home for none", 6)],
     "src/renderer/src/design/core/TaskResourceUse.tsx": [stands("one record", NULL_IS_HOME, 1)],
     "src/shared/placement.ts": [stands("one record", NULL_IS_HOME, 2)],
   },
@@ -464,19 +464,19 @@ export const LEDGER: Ledger = {
   wordsOnly: {
     "src/core/forge/presentationTiers.ts": "`placed` is the function that places a story's sections, not a place",
     "src/core/orchestrator/changePublication.ts": "`elsewhere` is a change that targets another project's repository, not another computer",
-    "src/core/orchestrator/crewBrief.ts": "`elsewhere` is code that lives in another project, not another computer",
+    "src/core/orchestrator/studioBrief.ts": "`elsewhere` is code that lives in another project, not another computer",
     "src/core/orchestrator/doneClose.ts": "`elsewhere` is whether a change merged or was carried in another task, not a computer",
     "src/core/orchestrator/holdRules.ts": "`placed` is whether a hold rule was put in place",
     "src/core/orchestrator/settleCardFacts.ts": "`elsewhere` is the name of another project's repository, not a computer",
     "src/core/tasks/taskDeliveries.ts": "`elsewhere` lists delivery fields kept in another record, not another computer",
     "src/panels/now/rows.ts": "`placed` is the set of rows already drawn",
-    "src/renderer/src/character/crew/CrewStage.tsx": "`data-placed` marks a drawn layer",
+    "src/renderer/src/character/studio/StudioStage.tsx": "`data-placed` marks a drawn layer",
     "src/renderer/src/settings/DeviceTopology.tsx": "`placed` is where a tile is drawn on the topology canvas",
     "src/shared/dependencyVisual.ts": "`placed` is the set of tasks already laid out",
   },
   /**
    * Computer facts come through the port outside adapters. Task gates come from the hold owner
-   * even inside adapters (docs/helper.md, "A new feature").
+   * even inside adapters (docs/work-mode.md, "A new feature").
    */
   shapes: {
     holds: {
@@ -490,7 +490,7 @@ export const LEDGER: Ledger = {
         ],
         "src/core/orchestrator/reasoningHolds.ts": [stands("hold writer", "save the new allowance gate for the requested model level", 1)],
         "src/core/orchestrator/starts.ts": [stands("hold wording", "describe the gate being cleared at dispatch", 2)],
-        "src/core/orchestrator/idleLadder.ts": [stands("hold writer", "compare the proposed captain gate before replacing the saved one", 1)],
+        "src/core/orchestrator/idleLadder.ts": [stands("hold writer", "compare the proposed person gate before replacing the saved one", 1)],
         "src/core/orchestrator/idleTimedWaits.ts": [stands("hold wording", "name the expired timer in the wake", 2)],
         "src/core/tasks/taskService.ts": [stands("hold writer", "stamp a new row’s proposed start wait", 1)],
         "src/core/tasks/taskTurns.ts": [stands("hold storage", "match the saved timeline gate to its timer", 1)],
@@ -545,7 +545,7 @@ export const LEDGER: Ledger = {
         "src/core/game/gameDiary.ts": [stands("one record", GAME_PICTURED_HERE, 2)],
         "src/core/game/homeGames.ts": [stands("one record", GAME_OPENS_HERE, 2)],
         "src/core/game/gameNotebook.ts": [
-          stands("one record", "a crewmate on another computer holds no game notebook tool yet, so only a copy on this computer is asked which files it changed and whether it is the crewmate's own", 3),
+          stands("one record", "a helper on another computer holds no game notebook tool yet, so only a copy on this computer is asked which files it changed and whether it is the helper's own", 3),
         ],
         "src/core/homeProjects.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/integrations/savedOutsideData.ts": [stands("one record", FOLDER_RECORD, 1)],
@@ -557,13 +557,13 @@ export const LEDGER: Ledger = {
         "src/core/orchestrator/checkedOutHead.ts": [stands("one record", FOLDER_RECORD, 4)],
         "src/core/orchestrator/computerMoveEligibility.ts": [stands("one record", FOLDER_RECORD, 2)],
         "src/core/orchestrator/computerMoves.ts": [merges("copy-shape", 5)],
-        "src/core/orchestrator/crewBrief.ts": [stands("one record", FOLDER_RECORD, 1)],
-        "src/core/orchestrator/crewSessions.ts": [stands("one record", FOLDER_RECORD, 1)],
-        "src/core/orchestrator/crewSupervisor.ts": [stands("one record", FOLDER_RECORD, 2)],
-        "src/core/orchestrator/crewWatch.ts": [merges("copy-shape", 3)],
-        "src/core/orchestrator/crewmateCards.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/orchestrator/studioBrief.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/orchestrator/studioSessions.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/orchestrator/studioSupervisor.ts": [stands("one record", FOLDER_RECORD, 2)],
+        "src/core/orchestrator/studioWatch.ts": [merges("copy-shape", 3)],
+        "src/core/orchestrator/helperCards.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/doneClose.ts": [merges("copy-shape", 1)],
-        "src/core/orchestrator/homeCrew.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/orchestrator/homeStudio.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/githubGateway.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/orchestrator/homeChangeDelivery.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/dispatcher/projectFolder.ts": [stands("one record", FOLDER_RECORD, 1)],
@@ -584,8 +584,8 @@ export const LEDGER: Ledger = {
         "src/core/storage/taskRecordRows.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/storage/taskRecordTypes.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/storage/taskRecords.ts": [stands("one record", FOLDER_RECORD, 3)],
-            "src/core/tasks/crewActions.ts": [stands("one record", FOLDER_RECORD, 3)],
-        "src/core/tasks/crewTranscript.ts": [stands("one record", FOLDER_RECORD, 1)],
+            "src/core/tasks/studioActions.ts": [stands("one record", FOLDER_RECORD, 3)],
+        "src/core/tasks/studioTranscript.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/tasks/homeTaskFiles.ts": [stands("one record", FOLDER_RECORD, 2)],
         "src/core/tasks/leftoverPrograms.ts": [merges("copy-shape", 2)],
         "src/core/tasks/projectMove.ts": [stands("one record", FOLDER_RECORD, 3)],
@@ -618,7 +618,7 @@ export const LEDGER: Ledger = {
         "src/core/runbooks/homeRunbooks.ts": [stands("owns", OWN_POLICY, 4)],
         "src/core/services.ts": [
           stands("owns", OWN_POLICY, 1),
-          stands("owns", "the home's Secrets decide every crew use of a kept secret on any computer, so the home's own policy says whether a key may be used without asking", 1),
+          stands("owns", "the home's Secrets decide every studio use of a kept secret on any computer, so the home's own policy says whether a key may be used without asking", 1),
         ],
         "src/core/settingsChannels.ts": [merges("policy-shape", 2)],
         "src/core/sharing/homeSharing.ts": [stands("owns", OWN_POLICY, 1)],

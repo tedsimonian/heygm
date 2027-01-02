@@ -29,7 +29,7 @@ describe("removing leftover batch branches", () => {
     const kept: string[] = ["main"];
     for (let mix = 0; mix < 16; mix++) {
       const [own, isNamed, isOffered, isOld] = [1, 2, 4, 8].map((bit) => (mix & bit) !== 0);
-      const branch = `${own ? "heygm-batch" : "inf"}/mix${mix}`;
+      const branch = `${own ? "heygm-batch" : "gm"}/mix${mix}`;
       const date = new Date(NOW - LEFTOVER_BRANCH_AGE_MS + (isOld ? 0 : 60_000)).toISOString();
       write(at.work, "src/mix.ts", `export const mix = ${mix};\n`);
       run(at.work, "add", "-A");

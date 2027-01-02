@@ -10,7 +10,7 @@ import {
   workOutcomeLine,
 } from "./remoteLogin";
 
-// INF-1827, the captain's answer on its plan: an optional port beside the address, on the first
+// The person's answer on its plan: an optional port beside the address, on the first
 // launch's Join by its address and in Settings -> Devices' By its address.
 describe("an address with a port typed beside it", () => {
   it("is the address as typed at no port or 22, and SSH's own ssh:// form at any other", () => {
@@ -57,7 +57,7 @@ describe("a refusal's lines", () => {
   });
 });
 
-// INF-6043's change 5: "Could not reach" names the step and port that failed, names the
+// An earlier task's change 5: "Could not reach" names the step and port that failed, names the
 // private network as a thing to check, and offers Run a command there.
 describe("a refusal that could not reach the computer", () => {
   const address = "kun@100.94.48.29";
@@ -108,7 +108,7 @@ describe("a refusal that could not reach the computer", () => {
 describe("work removal outcomes", () => {
   it("carries the folders kept because their history was unreadable", () => {
     const outcome = {
-      firstmate: "removed" as const,
+      gm: "removed" as const,
       kept: ["/work/worktrees/t-dirty", "/work/worktrees/t-unreadable"],
       unreadable: ["/work/worktrees/t-unreadable"],
     };
@@ -116,33 +116,33 @@ describe("work removal outcomes", () => {
   });
 
   it("still reads removal outcomes without unreadable folders", () => {
-    expect(readWorkOutcome('{"firstmate":"removed","kept":[]}\n')).toEqual({
-      firstmate: "removed",
+    expect(readWorkOutcome('{"gm":"removed","kept":[]}\n')).toEqual({
+      gm: "removed",
       kept: [],
     });
   });
 
   it("refuses malformed unreadable folder reports", () => {
-    expect(readWorkOutcome('{"firstmate":"removed","kept":[],"unreadable":false}\n')).toBeNull();
+    expect(readWorkOutcome('{"gm":"removed","kept":[],"unreadable":false}\n')).toBeNull();
   });
 
   it("carries what a removal could not remove yet", () => {
     const outcome = {
-      firstmate: "removed" as const,
+      gm: "removed" as const,
       kept: [],
       unremoved: ["/work/worktrees/t-clean"],
     };
     expect(readWorkOutcome(`${workOutcomeLine(outcome)}\n`)).toEqual(outcome);
   });
 
-  it("carries that a join left another Firstmate first, and what it kept", () => {
+  it("carries that a join left another GM first, and what it kept", () => {
     const outcome = {
-      firstmate: "joined" as const,
+      gm: "joined" as const,
       background: "running" as const,
       left: { kept: 1, unremoved: 0 },
     };
     expect(readWorkOutcome(`${workOutcomeLine(outcome)}\n`)).toEqual(outcome);
-    expect(readWorkOutcome('{"firstmate":"joined","background":"running","left":{}}\n')).toBeNull();
+    expect(readWorkOutcome('{"gm":"joined","background":"running","left":{}}\n')).toBeNull();
   });
 });
 
@@ -168,7 +168,7 @@ describe("what the home says when it adds a Mac that runs work already", () => {
     expect(remoteLoginWords.findingRow(mini)).toBe("Telling Mac mini where this computer is now…");
   });
 
-  it("names another Firstmate's Mac as another's, and leaves one of its own in reach as it is", () => {
+  it("names another GM's Mac as another's, and leaves one of its own in reach as it is", () => {
     expect(remoteLoginWords.refused("already-joined", { address })).toEqual([
       "sam@mini.local already runs work for another GM.",
       "Remove it from that GM, then ask again.",
@@ -179,7 +179,7 @@ describe("what the home says when it adds a Mac that runs work already", () => {
     ]);
   });
 
-  it("asks once about another Firstmate's Mac, and says what leaving it did", () => {
+  it("asks once about another GM's Mac, and says what leaving it did", () => {
     expect(remoteLoginWords.leaveQuestion({ address, name: "Mac mini" })).toEqual([
       "sam@mini.local runs work for another GM.",
       "If that GM is gone for good, adding Mac mini leaves it: HeyGM removes what it set up there for that one, with its sign-ins.",
@@ -199,7 +199,7 @@ describe("what the home says when it adds a Mac that runs work already", () => {
     ]);
   });
 
-  it("never advises removing a Mac of this Firstmate to try its background again", () => {
+  it("never advises removing a Mac of this GM to try its background again", () => {
     expect(remoteLoginWords.notInBackground(mini, "add")).toEqual([
       "Mac mini could not set itself to start in the background, so it runs no work for now.",
       "Ask again to add it.",

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Locator, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
@@ -14,7 +14,6 @@ import {
 import { RIGOR_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedArgs, ScriptedCall } from "../helpers/scriptedCalls";
-import { waitForFirstmateIdle } from "./crew";
 import { seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -35,6 +34,7 @@ import {
 } from "./rails";
 import { AUTONOMY_PROMPT_MARKER, autonomy, MOCK_AUTONOMY_CARD_TITLE } from "./scenarios/autonomy";
 import { shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 function evidence(name: string) {
@@ -45,9 +45,9 @@ function evidence(name: string) {
 
 async function request(app: LaunchedApp, words: string, calls: ScriptedCall[]) {
   if (!app.mockProvider) throw new Error("The policy journey requires the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -96,7 +96,7 @@ async function openRecord(app: LaunchedApp, key: string, backlog: boolean | "lan
 }
 
 test("keyboard requests change queued policies, show their sources and Activity, and survive reset and restart without starting work", async () => {
-  const userDataDir = scratchDir("fm-policy-queued-");
+  const userDataDir = scratchDir("gm-policy-queued-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
   const task = seedTask(tasks, {
@@ -201,7 +201,7 @@ test("keyboard requests change queued policies, show their sources and Activity,
 
 for (const checks of ["success", "failure"] as const)
   test(`explicit self-merging on a ready pull request with ${checks} checks`, async () => {
-    const userDataDir = scratchDir("fm-policy-ready-");
+    const userDataDir = scratchDir("gm-policy-ready-");
     const { repoDir } = seedRepo(userDataDir);
     const github = await startGitHubStub();
     const change = {

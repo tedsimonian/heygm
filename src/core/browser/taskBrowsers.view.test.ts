@@ -13,19 +13,19 @@ import { TASK_BROWSER_IDLE_MS } from "./taskBrowsers";
 /**
  * Each task's own browser, against the stand-in host whose page records every
  * effect it is asked for (tests/helpers/taskBrowserStandIn.ts): what the
- * captain sees: the live view, the maximized room, which browser a card names
+ * person sees: the live view, the maximized room, which browser a card names
  * and a second page. The host's real page is the desktop's
  * (src/main/host/taskBrowser.ts), driven end to end by the task browser
  * journeys (tests/e2e/task-browser*.spec.ts).
  */
 
 /**
- * What the captain reads of a task's browser and does with it
+ * What the person reads of a task's browser and does with it
  * (docs/task-browser.md, "The view"): the fact the record and the view
  * draw, the pictures a view watches, and Stop browser and Open again.
  */
-describe("the captain's view of a task's browser", () => {
-  it("reads the site, the page and what the crewmate did last, never what it typed", async () => {
+describe("the person's view of a task's browser", () => {
+  it("reads the site, the page and what the helper did last, never what it typed", async () => {
     const { browsers, changes } = harness();
     const browser = browsers.forTask("t1");
     expect(browsers.fact("t1")).toBeUndefined();
@@ -72,7 +72,7 @@ describe("the captain's view of a task's browser", () => {
     expect(page.effects).toContain("watch");
     page.paint("first");
     expect(seen).toEqual(["first 1280x800"]);
-    // Half an hour passes while the captain watches: the browser stays.
+    // Half an hour passes while the person watches: the browser stays.
     fire(TASK_BROWSER_IDLE_MS);
     expect(page.closed).toBe(false);
     unwatch();
@@ -85,35 +85,35 @@ describe("the captain's view of a task's browser", () => {
     expect(browsers.fact("t1")).toMatchObject({ state: "stopped", stopped: "idle" });
   });
 
-  it("stops on the captain's word, tells the crewmate once, and remembers why for the captain", async () => {
+  it("stops on the person's word, tells the helper once, and remembers why for the person", async () => {
     const { browsers, pages, notes } = harness();
     const browser = browsers.forTask("t1");
-    expect(browsers.stopByCaptain("t1")).toEqual({
+    expect(browsers.stopByPerson("t1")).toEqual({
       ok: false,
       text: "This task's browser is not running.",
     });
     await browser.navigate({ url: "http://localhost:5173/signup" });
-    expect(browsers.stopByCaptain("t1")).toEqual({ ok: true });
+    expect(browsers.stopByPerson("t1")).toEqual({ ok: true });
     expect(pages[0]?.closed).toBe(true);
     expect(notes).toContain("t1: you stopped its browser");
     expect(browsers.fact("t1")).toMatchObject({
       state: "stopped",
       site: "localhost:5173",
       url: "http://localhost:5173/signup",
-      stopped: "captain",
+      stopped: "person",
     });
     expect((await browser.inspect({})).text).toContain(
       "This task's browser was stopped by the user.",
     );
   });
 
-  it("opens again fresh at the last page, into a view still watching, and tells the crewmate once", async () => {
+  it("opens again fresh at the last page, into a view still watching, and tells the helper once", async () => {
     const { browsers, pages, notes } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/signup" });
     const seen: string[] = [];
     browsers.watch("t1", (frame) => seen.push(frame.data));
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     expect(await browsers.reopen("t1")).toEqual({ ok: true });
     expect(pages).toHaveLength(2);
     const fresh = pages[1] as FakePage;
@@ -139,7 +139,7 @@ describe("the captain's view of a task's browser", () => {
       text: "This task has no browser to open again.",
     });
     await browsers.forTask("t1").navigate({ url: "http://localhost:5173/" });
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     await browsers.forTask("t2").navigate({ url: "http://localhost:5174/" });
     expect(await browsers.reopen("t1")).toEqual({
       ok: false,
@@ -154,12 +154,12 @@ describe("the captain's view of a task's browser", () => {
     });
   });
 
-  it("says the crewmate closed it, and a crash stops it with its own reason", async () => {
+  it("says the helper closed it, and a crash stops it with its own reason", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/" });
     await browser.close();
-    expect(browsers.fact("t1")).toMatchObject({ state: "stopped", stopped: "crewmate" });
+    expect(browsers.fact("t1")).toMatchObject({ state: "stopped", stopped: "helper" });
     await browser.navigate({ url: "http://localhost:5173/" });
     pages[1]?.opened.onGone("crashed");
     expect(browsers.fact("t1")).toMatchObject({ state: "stopped", stopped: "gone" });
@@ -190,14 +190,14 @@ describe('a stopped page kept with its task (docs/task-browser.md, "After a rest
     expect(existsSync(join(folders, "t1", KEPT_PAGE_FILE_NAME))).toBe(false);
   });
 
-  it("keeps a page that may hold the captain's sign-in without its query and fragment", async () => {
+  it("keeps a page that may hold the person's sign-in without its query and fragment", async () => {
     const folders = scratchDir("heygm-kept-pages-");
     const kept = keptPagesIn((taskId) => join(folders, taskId));
     const before = harness({ keptPages: kept, session: "run-1" });
     await before.browsers
       .forTask("t1")
       .navigate({ url: "http://localhost:5173/account?code=abc#token" });
-    // The captain signed in and handed the browser back: it may hold the sign-in now.
+    // The person signed in and handed the browser back: it may hold the sign-in now.
     const handle = { session: before.browsers.session, generation: 1 };
     await before.browsers.takeControl("t1", handle);
     await before.browsers.returnControl("t1", handle);
@@ -230,7 +230,7 @@ describe('a stopped page kept with its task (docs/task-browser.md, "After a rest
 });
 
 describe('a page nothing answers at (docs/task-browser.md, "When nothing answers")', () => {
-  it("wakes the crewmate once for each outage, when the captain opens the page again", async () => {
+  it("wakes the helper once for each outage, when the person opens the page again", async () => {
     let reading: AnswerReading = "answered";
     const probed: string[] = [];
     const { browsers, unanswered } = harness({
@@ -240,9 +240,9 @@ describe('a page nothing answers at (docs/task-browser.md, "When nothing answers
         return reading;
       },
     });
-    const crewmate = browsers.forTask("t1");
-    await crewmate.navigate({ url: "http://localhost:5173/settings?tab=2" });
-    browsers.stopByCaptain("t1");
+    const helper = browsers.forTask("t1");
+    await helper.navigate({ url: "http://localhost:5173/settings?tab=2" });
+    browsers.stopByPerson("t1");
     // The build stopped while the browser was stopped.
     reading = "refused";
     await browsers.reopen("t1");
@@ -258,7 +258,7 @@ describe('a page nothing answers at (docs/task-browser.md, "When nothing answers
       },
     ]);
     expect(browsers.fact("t1")).toMatchObject({ state: "open", unanswered: true });
-    // The captain looks again while it is still down: the same outage, the same name.
+    // The person looks again while it is still down: the same outage, the same name.
     const unwatch = browsers.watch("t1", () => undefined);
     await flush();
     unwatch();
@@ -266,9 +266,9 @@ describe('a page nothing answers at (docs/task-browser.md, "When nothing answers
       "page-unanswered:run-1:t1:1",
       "page-unanswered:run-1:t1:1",
     ]);
-    // The crewmate starts it again and opens the page: the outage ends.
+    // The helper starts it again and opens the page: the outage ends.
     reading = "answered";
-    await crewmate.navigate({ url: "http://localhost:5173/settings" });
+    await helper.navigate({ url: "http://localhost:5173/settings" });
     await flush();
     expect(browsers.fact("t1")).not.toHaveProperty("unanswered");
     // Down again later: a new outage, a new name.
@@ -278,7 +278,7 @@ describe('a page nothing answers at (docs/task-browser.md, "When nothing answers
     expect(unanswered.at(-1)?.unanswered.once).toBe("page-unanswered:run-1:t1:2");
   });
 
-  it("checks only an address the crewmate opened on this computer, and an unknown reading changes nothing", async () => {
+  it("checks only an address the helper opened on this computer, and an unknown reading changes nothing", async () => {
     const probed: string[] = [];
     const { browsers, unanswered } = harness({
       probe: async (host, port) => {
@@ -287,14 +287,14 @@ describe('a page nothing answers at (docs/task-browser.md, "When nothing answers
       },
     });
     await browsers.forTask("t1").navigate({ url: "https://example.com/" });
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     await browsers.reopen("t1");
     expect(probed).toEqual([]);
     // A page off this computer never reads as unanswered, with no outage to match.
     expect(browsers.fact("t1")).toMatchObject({ state: "open" });
     expect(browsers.fact("t1")).not.toHaveProperty("unanswered");
     await browsers.forTask("t2").navigate({ url: "http://127.0.0.1:8080/" });
-    browsers.stopByCaptain("t2");
+    browsers.stopByPerson("t2");
     await browsers.reopen("t2");
     expect(probed).toEqual(["127.0.0.1:8080"]);
     expect(unanswered).toEqual([]);
@@ -302,7 +302,7 @@ describe('a page nothing answers at (docs/task-browser.md, "When nothing answers
   });
 });
 
-describe("the room the captain's maximized view gives the page", () => {
+describe("the room the person's maximized view gives the page", () => {
   const ROOM = { width: 1600, height: 900 };
 
   it("lays the page out at the room, pictures and photographs included, and back at the check's size once restored", async () => {
@@ -315,7 +315,7 @@ describe("the room the captain's maximized view gives the page", () => {
     browsers.watch("t1", sink);
     browsers.sizeView("t1", sink, ROOM);
     await flush();
-    // The crewmate's next command finds the page at its new size.
+    // The helper's next command finds the page at its new size.
     expect((await browser.capture({})).text).toContain("(1600×900)");
     expect(page.effects).toContain("resize 1600x900");
     page.paint();
@@ -349,7 +349,7 @@ describe("the room the captain's maximized view gives the page", () => {
     expect(page.size).toEqual({ width: 1280, height: 800 });
   });
 
-  it("lays the page out at once while the crewmate's command loads or waits, at the newest room", async () => {
+  it("lays the page out at once while the helper's command loads or waits, at the newest room", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/" });
@@ -407,7 +407,7 @@ describe("the room the captain's maximized view gives the page", () => {
     expect(first.opened.viewport).toEqual(ROOM);
     const second = openPopup(first, "http://localhost:5173/check") as FakePage;
     expect(second.size).toEqual(ROOM);
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     expect(await browsers.reopen("t1")).toEqual({ ok: true });
     expect((pages.at(-1) as FakePage).opened.viewport).toEqual(ROOM);
   });
@@ -446,9 +446,9 @@ describe('which browser a card names (docs/task-browser.md, "From a card")', () 
     await browser.navigate({ url: "http://localhost:5173/signup" });
     expect(browsers.fact("t1")).toMatchObject(first);
     // A stopped browser is still the one it was.
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     expect(browsers.fact("t1")).toMatchObject({ state: "stopped", ...first });
-    // Open again, or the crewmate's next open, is a newer one in the same run.
+    // Open again, or the helper's next open, is a newer one in the same run.
     await browsers.reopen("t1");
     expect(browsers.fact("t1")).toMatchObject({
       state: "open",
@@ -466,7 +466,7 @@ describe('which browser a card names (docs/task-browser.md, "From a card")', () 
 });
 
 describe('a page opens a second page (docs/task-browser.md, "A second page")', () => {
-  it("opens it inside the task's browser, moves the crewmate's commands to it, and back when it closes itself", async () => {
+  it("opens it inside the task's browser, moves the helper's commands to it, and back when it closes itself", async () => {
     const { browsers, pages, changes } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/pay" });
@@ -475,7 +475,7 @@ describe('a page opens a second page (docs/task-browser.md, "A second page")', (
     const check = openPopup(first, "http://localhost:5173/bank-check") as FakePage;
     expect(check).toBeDefined();
     expect(changes.length).toBeGreaterThan(changed);
-    // The captain's view names each page by its own site; the current is the new one.
+    // The person's view names each page by its own site; the current is the new one.
     expect(browsers.fact("t1")).toMatchObject({
       state: "open",
       url: "http://localhost:5173/bank-check",
@@ -491,7 +491,7 @@ describe('a page opens a second page (docs/task-browser.md, "A second page")', (
     );
     expect(look).toContain('Page 2 of 2: "Sign up" at http://localhost:5173/bank-check');
     expect(look).toContain('Also open: page 1, "Sign up" at http://localhost:5173/pay.');
-    // The crewmate's input goes to the second page, by its own refs.
+    // The helper's input goes to the second page, by its own refs.
     expect(look).toContain('button "Send" [g2:e3]');
     first.effects = [];
     await browser.act({ action: "click", ref: "g2:e3" });
@@ -548,7 +548,7 @@ describe('a page opens a second page (docs/task-browser.md, "A second page")', (
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/" });
     const first = pages[0] as FakePage;
-    // A popup to another server on this Mac the crewmate never opened is refused.
+    // A popup to another server on this Mac the helper never opened is refused.
     expect(openPopup(first, "http://localhost:6006/")).toBeUndefined();
     const second = openPopup(first, "https://bank.example/check") as FakePage;
     expect(second).toBeDefined();
@@ -558,18 +558,18 @@ describe('a page opens a second page (docs/task-browser.md, "A second page")', (
     expect(look).toContain("other servers on this computer: localhost:6006.");
     expect(look).toContain("The page tried to open another page, refused");
     expect(look).toContain("- https://bank.example/more");
-    // The crewmate closes the second page by its place; page 1 only with the browser.
+    // The helper closes the second page by its place; page 1 only with the browser.
     expect((await browser.close({ page: 1 })).text).toContain("Page 1 is this browser's own page");
     const closed = await browser.close({ page: 2 });
     expect(closed.text).toContain("Closed page 2 (bank.example); your commands act on page 1.");
     expect(second.closed).toBe(true);
     expect(first.closed).toBe(false);
     const again = openPopup(first, "https://bank.example/check") as FakePage;
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     expect([first.closed, again.closed, guards[0]?.closed]).toEqual([true, true, true]);
   });
 
-  it("lets the captain pick the page he works on, and the view watch the page that is current", async () => {
+  it("lets the person pick the page he works on, and the view watch the page that is current", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "https://aurora.example/pay" });
@@ -584,16 +584,16 @@ describe('a page opens a second page (docs/task-browser.md, "A second page")', (
     check.paint("check");
     first.paint("stale");
     expect(frames).toEqual(["pay", "check"]);
-    // Watching is not control: the selector is the captain's only while he holds it.
-    expect(await browsers.captainInput("t1", { kind: "page", page: 1 })).toMatchObject({
+    // Watching is not control: the selector is the person's only while he holds it.
+    expect(await browsers.personInput("t1", { kind: "page", page: 1 })).toMatchObject({
       ok: false,
     });
     expect(await browsers.takeControl("t1")).toEqual({ ok: true });
-    expect(await browsers.captainInput("t1", { kind: "page", page: 1 })).toEqual({ ok: true });
+    expect(await browsers.personInput("t1", { kind: "page", page: 1 })).toEqual({ ok: true });
     expect(browsers.fact("t1")).toMatchObject({ page: 1, site: "aurora.example" });
-    expect(await browsers.captainInput("t1", { kind: "page", page: 2 })).toEqual({ ok: true });
+    expect(await browsers.personInput("t1", { kind: "page", page: 2 })).toEqual({ ok: true });
     // His keys go to the page he picked.
-    await browsers.captainInput("t1", {
+    await browsers.personInput("t1", {
       kind: "key",
       type: "down",
       key: "a",
@@ -603,7 +603,7 @@ describe('a page opens a second page (docs/task-browser.md, "A second page")', (
       modifiers: 0,
     });
     expect(check.effects.at(-1)).toBe("input key down");
-    // A popup opened in his time is his: the crewmate hears nothing of it.
+    // A popup opened in his time is his: the helper hears nothing of it.
     check.opened.onClosed();
     expect(
       await browsers.returnControl("t1", { session: browsers.session, generation: 1 }),

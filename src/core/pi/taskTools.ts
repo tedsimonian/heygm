@@ -11,21 +11,21 @@ import type { RequiredActionRevisionInput } from "@shared/requiredActions";
 import { type ReviewWindow, reviewWindowOf } from "@shared/reviewWindow";
 import { CLASSIFIABLE_KINDS, type WorkShapeAsk } from "@shared/routingPolicy";
 import type { TaskPolicyEdits } from "@shared/taskPolicies";
-import { CAPTAIN_GIVES, type CaptainGives } from "@shared/tasks";
+import { PERSON_GIVES, type PersonGives } from "@shared/tasks";
 import { SHORT_TITLE_MAX, SHORT_TITLE_WORDS } from "@shared/taskTitle";
 import { WORK_AREA_IDS } from "@shared/workAreas";
 import { type Static, type TSchema, Type } from "typebox";
 import { seatTool } from "../axi/appToolWords";
 import { answerKindRefusal, parseSpawnIntent, type SpawnIntent } from "../orchestrator/intentBrief";
-import { CAPTAIN_WAIT_WORDS } from "../prompts/captainWait";
+import { PERSON_WAIT_WORDS } from "../prompts/personWait";
 import { START_DIRECTION_HOLDS } from "../prompts/startDirection";
 import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
 import {
   bindTool,
   boundTool,
-  type CrewmateToolDelegate,
   callWithSignal,
-  crewmateTool,
+  type HelperToolDelegate,
+  helperTool,
   stringEnum,
 } from "../session/tools";
 import type { TaskLinkType } from "../storage/taskLinkStore";
@@ -48,7 +48,7 @@ import {
   type IntoChecker,
   PLACEMENT_REQUIREMENTS_PARAM,
   RESULT_SCHEMA_PARAM,
-} from "./crewTools";
+} from "./studioTools";
 import { closingWords } from "./taskClosingWords";
 import {
   type EntryRead,
@@ -62,7 +62,7 @@ import { MARKER_QUERY_PARAMETERS, MARKERS_PARAM, markerQueryRefusal } from "./ta
 import { packWindowPage, renderWindowTasks, windowRowThatFits } from "./windowPages";
 
 /**
- * The Firstmate agent's graph tools (task-system P2, design section 7):
+ * The GM agent's graph tools (task-system P2, design section 7):
  * create_task records work on request by default, update_task edits, moves,
  * re-parents or drops a record, link_tasks records typed edges, and
  * `tasks` is the query side of the record. Every refusal a graph rule
@@ -83,8 +83,8 @@ export type TaskToolsDelegate = {
     priority?: number;
     /** The basis the step names; the host verifies it when the step dispatches. */
     shape?: WorkShapeAsk;
-    /** The captain asked for it to wait, as when they chose to file it for later (INF-4165 finding 3). */
-    captainStop?: boolean;
+    /** The person asked for it to wait, as when they chose to file it for later. */
+    personStop?: boolean;
     /** The outside event a side-effect task waits for, as a plan part's start does. */
     waitsFor?: PlanEvent;
   }): { taskId: string; key: string; text: string };
@@ -114,23 +114,23 @@ export type TaskToolsDelegate = {
      */
     repository?: string;
     startPolicy?: TaskStartPolicy;
-    /** Why started work goes back to the backlog (start_policy on-request, INF-2062). */
+    /** Why started work goes back to the backlog (start_policy on-request). */
     reason?: string;
-    /** The captain asked for it to wait (INF-3846 piece 2): it counts as stopped by them. */
-    captainStop?: boolean;
-    /** What only the captain gives, asked on an open decision card about it (`declareCaptainPart`). */
-    captainPart?: CaptainGives;
+    /** The person asked for it to wait: it counts as stopped by them. */
+    personStop?: boolean;
+    /** What only the person gives, asked on an open decision card about it (`declarePersonPart`). */
+    personPart?: PersonGives;
     /** Prerequisites to add. Already-linked ones stay; none are removed. */
     declaredBlockers?: string[];
     verdict?: string | null;
     basis?: string;
-    /** The result shape its report must carry (INF-799); null clears it. */
+    /** The result shape its report must carry; null clears it. */
     resultSchema?: Record<string, unknown> | null;
-    /** The task whose last commit it starts at (INF-799); empty clears it. */
+    /** The task whose last commit it starts at; empty clears it. */
     branchFrom?: string;
     /** The tasks whose work it combines, before it starts; empty clears it. */
     mergeFrom?: string[];
-    /** The branch name the first mate wrote, before it starts; empty clears it. */
+    /** The branch name the GM wrote, before it starts; empty clears it. */
     branch?: string;
     /** The branch it starts from and its change goes into, checked, before it starts; empty clears it. */
     into?: string;
@@ -144,31 +144,31 @@ export type TaskToolsDelegate = {
     moment?: "tag" | "merge";
     /** A tag-moment task's tag name expression, before it starts; empty clears it. */
     momentTag?: string;
-    /** Whether the work is the first mate's own, not the captain's ask (INF-1467). */
+    /** Whether the work is the GM's own, not the person's ask. */
     internalStep?: boolean;
-    /** A program's new bound on its task() calls (INF-799), on the captain's words. */
+    /** A program's new bound on its task() calls, on the person's words. */
     programBound?: number;
     /** The model the user named (override_model_id); empty clears it. */
     model?: string;
     /** The answer to a task stuck at its provider: a fresh conversation, or the app's pick of another model. */
     unstick?: "restart" | "move";
-    /** With `unstick` move: the provider's words refusing the account, quoted from the crewmate's report. */
+    /** With `unstick` move: the provider's words refusing the account, quoted from the helper's report. */
     refusal?: string;
-    speed?: import("@shared/crewSpeed").CrewSpeed | null;
+    speed?: import("@shared/studioSpeed").StudioSpeed | null;
     /** The reasoning effort the user named (override_reasoning); null inherits Models. */
     reasoning?: ReasoningPick | null;
-    /** Where the captain said it runs: a device id or `this-mac`; null follows its parent's or project's again. */
+    /** Where the person said it runs: a device id or `this-mac`; null follows its parent's or project's again. */
     runsOn?: string | null;
     placementRequirements?: PlacementRequirements | null;
   }): { text: string; ok: boolean } | Promise<{ text: string; ok: boolean }>;
   drop(input: { task: string; reason: string; confirm?: boolean; replacedBy?: string }): string;
-  /** Withdraw the captain's kept merge approval on his words; the work stays (FI3-304). */
+  /** Withdraw the person's kept merge approval on his words; the work stays. */
   withdrawMerge(input: { task: string }): string;
-  /** Raise the task's put-off cards now, on the captain's words (INF-3846 piece 3). */
+  /** Raise the task's put-off cards now, on the person's words. */
   raisePutOff?(input: { task: string }): string;
   /**
    * Hold a started, idle task until a time, sooner on an event when one is
-   * named, or lift the hold with null (INF-5145).
+   * named, or lift the hold with null.
    */
   hold?(input: {
     task: string;
@@ -179,7 +179,7 @@ export type TaskToolsDelegate = {
       onUpdate?: { version?: string };
     } | null;
   }): Promise<string>;
-  /** Pin a task to the top of Tasks, or unpin it, on the captain's words (INF-3127). */
+  /** Pin a task to the top of Tasks, or unpin it, on the person's words. */
   pin(input: { task: string; pinned: boolean }): string;
   /** A task's tags become exactly these of its project's, by name (docs/task-tags.md). */
   tags?(input: { task: string; names: string[] }): string;
@@ -190,12 +190,12 @@ export type TaskToolsDelegate = {
   /** File an approved plan's parts and steps in one write (docs/task-graph.md, "An approved plan's chain"). */
   startPlan?(input: { task: string; changes: PlanChange[]; careful?: string[] }): string;
   /**
-   * Record the captain's override (docs/delivery-rigor.md, "The holds"):
+   * Record the person's override (docs/delivery-rigor.md, "The holds"):
    * his words from this turn, or from the message `from` cites - his reply
-   * under a card of the task, or his line in its Crewmate tab - which the
+   * under a card of the task, or his line in its Helper tab - which the
    * host keeps; refused without them, and in a scheduled check. `from` may
    * instead cite a heard direction of the task's project or everywhere by its `d:` id,
-   * on any turn, a scheduled check included (INF-7021).
+   * on any turn, a scheduled check included.
    */
   override(input: {
     task: string;
@@ -204,18 +204,18 @@ export type TaskToolsDelegate = {
     from?: string;
   }): string;
   withdrawOverride(input: { task: string }): string;
-  /** The captain takes back a yes the app recorded from their click on a card (INF-3170 piece 2). */
+  /** The person takes back a yes the app recorded from their click on a card. */
   withdrawAllowance(input: { task: string; card: string }): string;
   /**
-   * Set a task's own cost limit on the captain's words (docs/usage.md, "The
+   * Set a task's own cost limit on the person's words (docs/usage.md, "The
    * cost limit"): an amount in estimated dollars, none, or null to follow
    * its project's or the app's again.
    */
   costLimit?(input: { task: string; limit: CostLimit | null }): string;
   /**
    * A queued row starts now, past any reasoning re-ask (P0, WI-3). Refusals are text.
-   * A task the crew stopped starts on the captain's words (`from`, or this
-   * turn's) or the reason its stop's wait cleared (INF-10347's plan, part crew-stop).
+   * A task the studio stopped starts on the person's words (`from`, or this
+   * turn's) or the reason its stop's wait cleared (a plan, part studio-stop).
    */
   startNow(input: { task: string; from?: string; reason?: string }): Promise<string>;
   startAgain(input: { task: string }): Promise<string>;
@@ -242,7 +242,7 @@ const PRIORITY = Type.Optional(
 const START_POLICY_VALUES = ["when-ready", "on-request"] as const;
 
 const START_POLICY = stringEnum(START_POLICY_VALUES, {
-  description: `when-ready starts when blocks/holds clear. on-request (the default): no helper starts on it until update_task start_now. Leave a parent on request: its children do its work. For user-requested waits (e.g. file for later), captain_stop true silences alarms until start; on a task with blocked_by, until those all close, when you hear it. ${CAPTAIN_WAIT_WORDS}`,
+  description: `when-ready starts when blocks/holds clear. on-request (the default): no helper starts on it until update_task start_now. Leave a parent on request: its children do its work. For user-requested waits (e.g. file for later), person_stop true silences alarms until start; on a task with blocked_by, until those all close, when you hear it. ${PERSON_WAIT_WORDS}`,
 });
 
 function undeclaredPrerequisites(verb: "filed" | "changed") {
@@ -267,7 +267,7 @@ const TAGS_PARAM = Type.Array(Type.String(), {
 });
 
 /** A short title's room, which a call template shows where the whole description does not fit. */
-// i18n-exempt: served to the crew in English
+// i18n-exempt: served to the studio in English
 export const SHORT_TITLE_ROOM = `Max ${SHORT_TITLE_WORDS} words, ${SHORT_TITLE_MAX} chars`;
 
 /** A task's short title as every tool that writes a title asks for it (docs/task-record.md). */
@@ -289,11 +289,11 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           'Sentence-case title saying what it does (max 64 chars), such as "Ship the bridge to alpha", not its place in a plan.',
       }),
       short_title: Type.Optional(Type.String({ description: SHORT_TITLE_DESCRIPTION })),
-      goal: Type.String({ description: "As spawn_crewmate's goal." }),
-      user_words: Type.Optional(Type.String({ description: "As spawn_crewmate's user_words." })),
-      constraints: Type.Optional(described(CONSTRAINTS_PARAM, "As spawn_crewmate's constraints.")),
+      goal: Type.String({ description: "As spawn_helper's goal." }),
+      user_words: Type.Optional(Type.String({ description: "As spawn_helper's user_words." })),
+      constraints: Type.Optional(described(CONSTRAINTS_PARAM, "As spawn_helper's constraints.")),
       delivery_note: Type.Optional(
-        Type.String({ description: "As spawn_crewmate's delivery_note." }),
+        Type.String({ description: "As spawn_helper's delivery_note." }),
       ),
       repo_id: Type.Optional(
         Type.String({
@@ -308,13 +308,13 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       start_policy: Type.Optional(START_POLICY),
       // What it records is said on start_policy, so it is served bare.
-      captain_stop: Type.Optional(Type.Boolean()),
+      person_stop: Type.Optional(Type.Boolean()),
       priority: PRIORITY,
-      ongoing: Type.Optional(Type.Boolean({ description: "As spawn_crewmate shape.ongoing." })),
+      ongoing: Type.Optional(Type.Boolean({ description: "As spawn_helper shape.ongoing." })),
       intelligence: Type.Optional(stringEnum(["low", "medium", "high", "premium"])),
       kind: Type.Optional(stringEnum([...CLASSIFIABLE_KINDS, "unclear"])),
-      area: Type.Optional(stringEnum(WORK_AREA_IDS, { description: "As spawn_crewmate's area." })),
-      basis: Type.Optional(Type.String({ description: "As spawn_crewmate's shape.basis." })),
+      area: Type.Optional(stringEnum(WORK_AREA_IDS, { description: "As spawn_helper's area." })),
+      basis: Type.Optional(Type.String({ description: "As spawn_helper's shape.basis." })),
       placement_requirements: Type.Optional(
         described(
           PLACEMENT_REQUIREMENTS_PARAM,
@@ -323,16 +323,16 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       internal_step: Type.Optional(
         Type.Boolean({
-          description: "As spawn_crewmate's shape.internal_step.",
+          description: "As spawn_helper's shape.internal_step.",
         }),
       ),
       doer: Type.Optional(
-        stringEnum(["firstmate"], {
+        stringEnum(["gm"], {
           description:
-            "firstmate assigns it to you, for work only you can do with your own tools, such as a change in the app: its start hands it to you and no helper starts on it. Omit for helper work.",
+            "gm assigns it to you, for work only you can do with your own tools, such as a change in the app: its start hands it to you and no helper starts on it. Omit for helper work.",
         }),
       ),
-      // Their rule is said once, in the served sequences guide (INF-799).
+      // Their rule is said once, in the served sequences guide.
       result_schema: Type.Optional(RESULT_SCHEMA_PARAM),
       branch_from: Type.Optional(Type.String()),
       merge_from: Type.Optional(Type.Array(Type.String())),
@@ -373,15 +373,15 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         }),
       ),
       unsafe_data_reader: Type.Optional(
-        Type.Boolean({ description: "As spawn_crewmate's shape.unsafe_data_reader." }),
+        Type.Boolean({ description: "As spawn_helper's shape.unsafe_data_reader." }),
       ),
-      branch: Type.Optional(Type.String({ description: "As spawn_crewmate's branch." })),
-      into: Type.Optional(Type.String({ description: "As spawn_crewmate's into." })),
+      branch: Type.Optional(Type.String({ description: "As spawn_helper's branch." })),
+      into: Type.Optional(Type.String({ description: "As spawn_helper's into." })),
       tags: Type.Optional(TAGS_PARAM),
       markers: Type.Optional(MARKERS_PARAM),
     }),
     run: async (params) => {
-      // Automatic creation must not turn an undeclared graph into independent work (INF-143).
+      // Automatic creation must not turn an undeclared graph into independent work.
       if (params.start_policy === "when-ready" && params.blocked_by === undefined)
         return undeclaredPrerequisites("filed");
       // Checked before filing, so a refused list files nothing.
@@ -404,7 +404,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.intelligence ? { intelligence: params.intelligence } : {}),
         ...(params.kind ? { kind: params.kind } : {}),
         ...(params.area ? { area: params.area } : {}),
-        // Read by presence, as spawn_crewmate's (INF-7712 part 1).
+        // Read by presence, as spawn_helper's.
         ...(params.internal_step !== undefined ? { internal_step: params.internal_step } : {}),
         ...(params.doer ? { doer: params.doer } : {}),
         ...(params.result_schema
@@ -450,7 +450,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.start_policy ? { startPolicy: params.start_policy } : {}),
         ...(params.priority !== undefined ? { priority: params.priority } : {}),
         ...(Object.keys(shape).length > 0 ? { shape } : {}),
-        ...(params.captain_stop ? { captainStop: true } : {}),
+        ...(params.person_stop ? { personStop: true } : {}),
       });
       // A refused filing answers with no task id, and its words alone.
       const intoNote = planned.taskId && into && "note" in into && into.note ? ` ${into.note}` : "";
@@ -472,7 +472,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
     label: "Update task",
     description: [
       "Edit tasks; only unstarted open work can change project.",
-      "Only captain-requested start_again replaces dropped work, keeping saved work/waits and returning a new key.",
+      "Only person-requested start_again replaces dropped work, keeping saved work/waits and returning a new key.",
       "Drop with drop true and reason; confirm true also supersedes open children. Use replaced_by for replacement, including a required action another task already does; settle_task for started work.",
       "start_now applies edits first, stops on refusals, and starts queued work on an available model despite allowance waits.",
       "Explicit user requests alone authorize delivery/autonomy/rigor/decision_cards edits; don't re-ask. Project resets overrides, omission keeps them. Policy edits never start/restart work.",
@@ -498,14 +498,14 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
             "As create_task's start_policy. on-request parks started work: stops the turn, keeps work; only start_now wakes it. Give a reason for a user-requested pause or a stall blocker no steer can change; never steer it to stay idle.",
         }),
       ),
-      captain_part: Type.Optional(
-        stringEnum(CAPTAIN_GIVES, {
+      person_part: Type.Optional(
+        stringEnum(PERSON_GIVES, {
           description:
             "On standing work you were woken about: what only the user gives, recorded once a decision card asks them, as its wake says.",
         }),
       ),
       // What it records is said on start_policy, so it is served bare.
-      captain_stop: Type.Optional(Type.Boolean()),
+      person_stop: Type.Optional(Type.Boolean()),
       // What [] declares is said once, on create_task's blocked_by.
       blocked_by: Type.Optional(
         Type.Array(Type.String(), {
@@ -531,7 +531,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       internal_step: Type.Optional(
         Type.Boolean({
           description:
-            "As spawn_crewmate's shape.internal_step, on open work before start (e.g. unasked filing).",
+            "As spawn_helper's shape.internal_step, on open work before start (e.g. unasked filing).",
         }),
       ),
       result_schema: Type.Optional(RESULT_SCHEMA_PARAM),
@@ -539,11 +539,11 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       merge_from: Type.Optional(Type.Array(Type.String())),
       branch: Type.Optional(
         Type.String({
-          description: "As spawn_crewmate's branch, pre-start; empty clears.",
+          description: "As spawn_helper's branch, pre-start; empty clears.",
         }),
       ),
       into: Type.Optional(
-        Type.String({ description: "As spawn_crewmate's into, pre-start; empty clears." }),
+        Type.String({ description: "As spawn_helper's into, pre-start; empty clears." }),
       ),
       start_at_approval: Type.Optional(
         Type.String({
@@ -568,14 +568,14 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         Type.String({ description: "As create_task's moment_tag, before start; empty clears it." }),
       ),
       program_bound: Type.Optional(Type.Integer()),
-      crew_speed: Type.Optional(
+      studio_speed: Type.Optional(
         Type.Union([stringEnum(["standard", "fast", "ultrafast"]), Type.Null()], {
           description: "User-only helper/summary speed next request; null inherits Models.",
         }),
       ),
       override_model_id: Type.Optional(
         Type.String({
-          description: "As spawn_crewmate.shape.override_model_id.",
+          description: "As spawn_helper.shape.override_model_id.",
         }),
       ),
       unstick: Type.Optional(
@@ -697,7 +697,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           description: "User's words only.",
         }),
       ),
-      // The captain's pin (INF-3127), served bare: the name says it, and the
+      // The person's pin, served bare: the name says it, and the
       // refusal says it goes alone.
       pinned: Type.Optional(Type.Boolean()),
       tags: Type.Optional(described(TAGS_PARAM, "As create_task's tags.")),
@@ -734,14 +734,14 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         Type.Object(
           {
             // Every kind, so one the override cannot pass is refused in its
-            // own words below rather than by the schema (INF-762).
+            // own words below rather than by the schema.
             holds: Type.Array(stringEnum(HOLD_KINDS)),
             until: stringEnum(["version", "task"]),
             from: Type.Optional(Type.String()),
           },
           {
             description:
-              "User's words (this turn's; or from: a card id, their reply or click there; crewmate-tab; standing, the recorded words, to add holds; or a heard direction of the task's project or everywhere by d: id, on any turn, ending when it is revised or retired) pass soft holds you judge, until as they mean, even unrefused; empty holds takes it back.",
+              "User's words (this turn's; or from: a card id, their reply or click there; helper-tab; standing, the recorded words, to add holds; or a heard direction of the task's project or everywhere by d: id, on any turn, ending when it is revised or retired) pass soft holds you judge, until as they mean, even unrefused; empty holds takes it back.",
           },
         ),
       ),
@@ -769,7 +769,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
     }),
     run: async (params) => {
-      // INF-188: an update must not bypass automatic creation's declaration gate.
+      // An update must not bypass automatic creation's declaration gate.
       if (params.start_policy === "when-ready" && params.blocked_by === undefined)
         return undeclaredPrerequisites("changed");
       if (params.start_again) {
@@ -987,7 +987,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.moment_tag !== undefined ? { momentTag: params.moment_tag } : {}),
         ...(params.internal_step !== undefined ? { internalStep: params.internal_step } : {}),
         ...(params.program_bound !== undefined ? { programBound: params.program_bound } : {}),
-        ...(params.crew_speed !== undefined ? { speed: params.crew_speed } : {}),
+        ...(params.studio_speed !== undefined ? { speed: params.studio_speed } : {}),
         ...(params.override_model_id !== undefined ? { model: params.override_model_id } : {}),
         ...(params.unstick !== undefined ? { unstick: params.unstick } : {}),
         ...(params.refusal !== undefined ? { refusal: params.refusal } : {}),
@@ -1009,8 +1009,8 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...((params.start_policy || Object.keys(policies).length) && params.reason?.trim()
           ? { reason: params.reason.trim() }
           : {}),
-        ...(params.captain_stop ? { captainStop: true } : {}),
-        ...(params.captain_part ? { captainPart: params.captain_part } : {}),
+        ...(params.person_stop ? { personStop: true } : {}),
+        ...(params.person_part ? { personPart: params.person_part } : {}),
         ...(params.blocked_by !== undefined ? { declaredBlockers: params.blocked_by } : {}),
         ...(params.verdict !== undefined ? { verdict: params.verdict } : {}),
       };
@@ -1095,8 +1095,8 @@ type HoldParam = {
 export const TASKS_QUERY_TOOL_NAME = "tasks";
 
 /**
- * The `tasks` query's contract, shared by the Firstmate, the supervision
- * session, and every crewmate (cards/tasks/agents P0, WI-4: the backlog is
+ * The `tasks` query's contract, shared by the GM, the supervision
+ * session, and every helper (cards/tasks/agents P0, WI-4: the backlog is
  * readable by every agent, the way every engineer can read the tracker),
  * over Pi and over Claude's tool server alike.
  */
@@ -1110,24 +1110,24 @@ export const TASKS_QUERY_TOOL_DESCRIPTION = [
 
 /**
  * A page fits the client's unconditional text band (docs/claude-client.md),
- * in characters and in UTF-8 bytes. INF-416 piece K: a longer by-key read
- * pages by field and offset instead of compressing. INF-133's 100,000-token
+ * in characters and in UTF-8 bytes. A longer by-key read
+ * pages by field and offset instead of compressing. An earlier task's 100,000-token
  * cap stays the outer limit and is not this band. It is the longest answer
- * a crewmate's tool hands its model whole, so a full page reaches the model
+ * a helper's tool hands its model whole, so a full page reaches the model
  * itself and never goes to a file (`serveAnswerFiles`).
  */
 export const TASK_QUERY_PAGE_CHARACTERS = ANSWER_WHOLE_MAX_CHARACTERS;
 
 /**
- * INF-8684 fix 3: a by-key read keeps each field up to this many characters
- * and names a longer one. The first mate's whole-record reads were a third
+ * A by-key read keeps each field up to this many characters
+ * and names a longer one. The GM's whole-record reads were a third
  * of what filled its context between folds, and the long parts - brief,
  * reports, outcome, card - were rarely used, so each is one field read away.
  */
 export const TASK_OVERVIEW_FIELD_CHARACTERS = 1_000;
 /**
- * Kept at any length while the read fits: the captain's closing choice and
- * answers (INF-439: a hidden answer was missed) and a plan's declared parts,
+ * Kept at any length while the read fits: the person's closing choice and
+ * answers (a hidden answer was missed) and a plan's declared parts,
  * which a builder's goal is written from.
  */
 const OVERVIEW_KEEPS = new Set(["resolution", "plan_parts"]);
@@ -1257,9 +1257,9 @@ export function renderTaskOverview(result: { rows: TaskQueryRow[]; total: number
 
 /**
  * A closing offer whose body is the newest card carries no body of its own
- * (`taskResolutionBody`). The offer is what the captain chose from, so its
+ * (`taskResolutionBody`). The offer is what the person chose from, so its
  * words stay in the overview like the rest of the closing resolution while
- * the read fits. In INF-8711's live evaluation a first mate given only the
+ * the read fits. In an earlier task's live evaluation a GM given only the
  * offer's actions, with its body named one read away even as the closing
  * offer, started the continuation without reading it in three of three runs.
  */
@@ -1404,7 +1404,7 @@ export function assembleTasksReads(reads: string[]): TaskQueryRow[] {
   });
 }
 
-/** What every `tasks` query takes, the Firstmate's and a crewmate's alike. */
+/** What every `tasks` query takes, the GM's and a helper's alike. */
 const TASKS_QUERY_PARAMETERS = {
   project: Type.Optional(Type.String({ description: "A project key" })),
   status: Type.Optional(
@@ -1464,7 +1464,7 @@ const TASKS_QUERY_PARAMETERS = {
 
 const TASKS_QUERY_OBJECT = Type.Object(TASKS_QUERY_PARAMETERS);
 
-/** The `tasks` query also lists projects and their folders (INF-1217). */
+/** The `tasks` query also lists projects and their folders. */
 const PROJECTS_PARAMETER = Type.Optional(Type.Boolean({ description: "List project folders" }));
 
 export const TIMELINE_PAGING_RESTART =
@@ -1535,8 +1535,8 @@ async function windowListPage(
 }
 
 function tasksQueryRun(
-  onQueryTasks: NonNullable<CrewmateToolDelegate["onQueryTasks"]>,
-  onReadCard?: CrewmateToolDelegate["onReadCard"],
+  onQueryTasks: NonNullable<HelperToolDelegate["onQueryTasks"]>,
+  onReadCard?: HelperToolDelegate["onReadCard"],
 ) {
   // Retain only this tool's most recent incomplete field read, by canonical id.
   // A new read supersedes the previous one; never combine pages from different cuts.
@@ -1748,11 +1748,11 @@ function tasksQueryRun(
 }
 
 /**
- * The `tasks` query, one entry of the crewmate tool spec: every crewmate
- * gets it on either runtime, and the Firstmate's tool set carries the same
+ * The `tasks` query, one entry of the helper tool spec: every helper
+ * gets it on either runtime, and the GM's tool set carries the same
  * entry without the projects parameter (`createTasksQueryTool`).
  */
-export const TASKS_QUERY_TOOL = crewmateTool({
+export const TASKS_QUERY_TOOL = helperTool({
   name: TASKS_QUERY_TOOL_NAME,
   label: "Tasks",
   description: TASKS_QUERY_TOOL_DESCRIPTION,
@@ -1772,12 +1772,12 @@ export const TASKS_QUERY_TOOL = crewmateTool({
 });
 
 /**
- * The `tasks` query tool as the Firstmate's Pi session holds it: the
- * crewmate's entry, paging and projects included, since the context lists
- * only started work and the backlog is read here (INF-1712).
+ * The `tasks` query tool as the GM's Pi session holds it: the
+ * helper's entry, paging and projects included, since the context lists
+ * only started work and the backlog is read here.
  */
 export function createTasksQueryTool(
-  query: NonNullable<CrewmateToolDelegate["onQueryTasks"]>,
+  query: NonNullable<HelperToolDelegate["onQueryTasks"]>,
   readCard?: (cardId: string) => string,
 ) {
   return bindTool(TASKS_QUERY_TOOL, {

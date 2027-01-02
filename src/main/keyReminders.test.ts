@@ -8,7 +8,7 @@ import { KeyReminderStore } from "./keyReminders";
 
 /**
  * The key reminder's switch and the keys pressed are remembered on this
- * computer across restarts (INF-4555's accepted plan, "remembered on this
+ * computer across restarts (an accepted plan, "remembered on this
  * computer across restarts"; docs/keyboard.md, "The key reminder").
  */
 const vim = keymapSnapshot({ saved: presetKeymap("vim"), unreadable: false }, 1).bindings;
@@ -30,7 +30,7 @@ describe("KeyReminderStore", () => {
     expect(remindsOf({ ...again.current(), on: true }, vim, "settings.open")).toBe(true);
   });
 
-  it("INF-7877: the first letter shortcut enables the mark once, and off survives restart", () => {
+  it("the first letter shortcut enables the mark once, and off survives restart", () => {
     const path = join(scratchDir("key-reminders"), "key-reminders.json");
     const store = new KeyReminderStore(path);
     expect(store.current().typingMark).toBeUndefined();

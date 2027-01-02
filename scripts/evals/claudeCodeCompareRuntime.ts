@@ -5,7 +5,7 @@ import type { AccountModel, Options } from "./runner.ts";
 import { COMPARE_LIMITS, COMPARE_MODEL } from "./claudeCodeCompareScore.ts";
 import { type GateRequest, type InputGate, startInputGate } from "./inputGate.ts";
 
-export type CompareSeat = "firstmate" | "heygm" | "plain";
+export type CompareSeat = "gm" | "heygm" | "plain";
 export type CompareCase = { group: string; seat: CompareSeat; digest: string };
 export type MeteredPhase = {
   env: InputGate["env"];
@@ -15,8 +15,8 @@ export type MeteredPhase = {
 };
 
 export function checkCompareRoles(roles: Record<string, AccountModel>) {
-  const { builder, firstmate } = roles;
-  if (!builder || !firstmate || builder.accountId !== firstmate.accountId ||
+  const { builder, gm } = roles;
+  if (!builder || !gm || builder.accountId !== gm.accountId ||
     Object.values(roles).some((role) => role.backend !== "claude" || role.model !== COMPARE_MODEL))
     throw new Error("The comparison needs one Claude account and Opus 5.5 in both roles");
 }
@@ -85,11 +85,11 @@ export function comparisonMeter(ceiling: number, options: Options, upstream?: st
         finish: async (wallMs, keep, ended) => {
           const reason = ending();
           phase.wallMs += wallMs;
-          if (row.seat === "firstmate" && !ended) phase.blocked = reason ?? "GM did not file the task";
+          if (row.seat === "gm" && !ended) phase.blocked = reason ?? "GM did not file the task";
           mkdirSync(keep, { recursive: true });
           const requests: readonly GateRequest[] = gate.requests().slice(offset);
           writeFileSync(join(keep, "meter.json"), JSON.stringify({ requests, totals: gate.totals(), trialMs: phase.wallMs }));
-          if (row.seat !== "firstmate") await close();
+          if (row.seat !== "gm") await close();
         },
       };
     },

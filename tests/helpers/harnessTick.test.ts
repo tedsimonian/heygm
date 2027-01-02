@@ -1,19 +1,19 @@
 /**
- * The crew and first mate harnesses' `tick()` never waits on the real clock
+ * The studio and GM harnesses' `tick()` never waits on the real clock
  * (docs/test-cohorts.md, "The fence"): on fake timers it moves them by its
  * step, and on real timers it refuses rather than sleep.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { tick as crewTick } from "./crewHarness";
-import { tick as firstmateTick } from "./firstmateHarness";
+import { tick as gmTick } from "./gmHarness";
+import { tick as studioTick } from "./studioHarness";
 
 afterEach(() => {
   vi.useRealTimers();
 });
 
 describe.each([
-  { harness: "crew", tick: crewTick, step: 80, fakes: "fakeCrewTimersEachTest()" },
-  { harness: "first mate", tick: firstmateTick, step: 100, fakes: "fakeClockEachTest()" },
+  { harness: "studio", tick: studioTick, step: 80, fakes: "fakeStudioTimersEachTest()" },
+  { harness: "GM", tick: gmTick, step: 100, fakes: "fakeClockEachTest()" },
 ])("the $harness harness's tick", ({ tick, step, fakes }) => {
   it("moves the fake clock by its step and fires only the timers due", async () => {
     vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });

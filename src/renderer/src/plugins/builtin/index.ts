@@ -137,17 +137,17 @@ export const builtinBindings: PluginBindings = {
     // A view shows every section but Observe (docs/view.md, "Settings on a view").
     general: { onPages: true, onAView: true },
     // On a Mac that controls another, its own look (docs/view.md).
-    appearance: { onPages: true, onAView: true, onAnOlderFirstMate: true },
+    appearance: { onPages: true, onAView: true, onAnOlderGm: true },
     // On a Mac that controls another, its own keys (docs/keyboard.md).
     // On a Mac that controls another, its own arrangement (docs/view.md).
     panels: { onPages: true, onAView: true },
-    keyboard: { onPages: true, onAView: true, onAnOlderFirstMate: true },
+    keyboard: { onPages: true, onAView: true, onAnOlderGm: true },
     projects: { Component: ProjectsTab, onAView: true },
     subscriptions: { onPages: true, onAView: true },
     runbooks: { Component: RunbooksTab, onAView: true },
     usage: { Component: UsageTab, onAView: true },
     // On a Mac that controls another, the same rules, which run there (docs/automation.md).
-    automation: { Component: AutomationTab, onAView: true, onAnOlderFirstMate: true },
+    automation: { Component: AutomationTab, onAView: true, onAnOlderGm: true },
     integrations: { onPages: true, onAView: true },
     // On a Mac that controls another, that computer's Secrets (docs/secrets.md).
     secrets: {
@@ -163,7 +163,7 @@ export const builtinBindings: PluginBindings = {
       onPages: true,
       // On a Mac that controls another it holds Leave; otherwise the core's word.
       onAView: true,
-      onAnOlderFirstMate: true,
+      onAnOlderGm: true,
       enabled: async () =>
         (await window.heygm.devices
           .thisMac()
@@ -174,8 +174,8 @@ export const builtinBindings: PluginBindings = {
           .then((result) => result.shown)
           .catch(() => false),
     },
-    // Links alone, so any first mate's computer can show them; one too old to read the star leaves the ask.
-    community: { onPages: true, onAView: true, onAnOlderFirstMate: true },
+    // Links alone, so any GM's computer can show them; one too old to read the star leaves the ask.
+    community: { onPages: true, onAView: true, onAnOlderGm: true },
     observe: {
       frame: observeTemplate,
       // Main already gates the IPC; a failure to ask reads as "off".
@@ -243,7 +243,7 @@ function registerGate(host: PluginHost, gate: AppPanelGate): () => void {
  * `set(true)` first comes, takes them away - their cards and their place on
  * the rail with them - on `set(false)`. They take their places on their
  * rail however many panels it already holds; a real error in registering
- * them, such as a panel of the captain's holding the same id, is kept with
+ * them, such as a panel of the person's holding the same id, is kept with
  * its words (../railRefusals.ts).
  */
 function gateHolder(host: PluginHost, gate: AppPanelGate, title: string) {
@@ -286,8 +286,8 @@ function gateHolder(host: PluginHost, gate: AppPanelGate, title: string) {
  * start, and again after each change to knowledge, each project that comes
  * or goes, each home-window resync, and each time the window's link comes
  * back, a view's included when it stayed in reach; the panel, its card and its command come
- * and go with the answer, a view's from the first mate's computer. A build
- * that keeps no knowledge - a stable one, or a view of a first mate too old
+ * and go with the answer, a view's from the GM's computer. A build
+ * that keeps no knowledge - a stable one, or a view of a GM too old
  * to answer the question - asks once and registers nothing.
  *
  * The Automation panel (docs/automation.md, "The Automation panel") while a
@@ -313,7 +313,7 @@ export function startGatedPanels(host: PluginHost): () => void {
     return reads.run("knowledge", async () => {
       if (stopped) return;
       await round
-        .ask("inf:knowledge:enabled", [], () => window.heygm.knowledge.enabled())
+        .ask("gm:knowledge:enabled", [], () => window.heygm.knowledge.enabled())
         .then(({ enabled, held }) => {
           if (stopped) return;
           if (enabled && !off) {
@@ -384,7 +384,7 @@ export function startGatedPanels(host: PluginHost): () => void {
   );
   const askRunbooks = (round = new ReadRound()) => {
     return round
-      .ask("inf:settings:runbooks:get", [], () => window.heygm.settings.getRunbooks())
+      .ask("gm:settings:runbooks:get", [], () => window.heygm.settings.getRunbooks())
       .then((runbooks) => {
         if (stopped) return;
         const gates = runbookGatesOf(runbooks);

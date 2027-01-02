@@ -21,9 +21,9 @@ import type { CustomApiProtocol, CustomModelLimits } from "./customApiProtocol";
 import { createCatalogRuntime, withHonestReasoning } from "./modelRuntime";
 
 /** No provider URL heuristics, credentials or ambient configuration enter a custom request. */
-export const CUSTOM_PI_BASE = "http://firstmate-custom.invalid/v1";
+export const CUSTOM_PI_BASE = "http://gm-custom.invalid/v1";
 /** Pi's Anthropic adapter appends `/v1/messages` itself. */
-export const CUSTOM_PI_MESSAGES_BASE = "http://firstmate-custom.invalid";
+export const CUSTOM_PI_MESSAGES_BASE = "http://gm-custom.invalid";
 export type CustomCapabilities = {
   profile: string;
   reasoning: boolean;
@@ -393,7 +393,7 @@ export function customPiModel(input: {
     id: input.model,
     name: input.name ?? input.model,
     api: input.protocol,
-    provider: input.provider ?? "firstmate-custom",
+    provider: input.provider ?? "gm-custom",
     baseUrl: input.protocol === "anthropic-messages" ? CUSTOM_PI_MESSAGES_BASE : CUSTOM_PI_BASE,
     reasoning: input.capabilities?.reasoning ?? false,
     ...(input.capabilities?.thinkingLevelMap
@@ -414,7 +414,7 @@ export function customPiModel(input: {
       : {}),
     // A profile's strict-tool flag never reaches a custom address. Pi marks
     // only the tools that prefer strict sampling (read, edit, write) strict and
-    // every other tool non-strict, so each crew request mixes both, which some
+    // every other tool non-strict, so each studio request mixes both, which some
     // routers refuse ("Cannot use strict tool with non-strict tool in the same
     // request"). Forced here, not in the saved snapshot, so connections saved
     // earlier need no new Save.

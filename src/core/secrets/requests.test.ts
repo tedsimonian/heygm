@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { type Injection, type PreparedUse, SecretRequests, type SecretsBackend } from "./requests";
 
-// Intent: INF-1085's disposable first piece, amended by INF-1093's operation boundary.
+// Intent: An earlier task's disposable first piece, amended by an earlier task's operation boundary.
 const input: Injection = {
   id: "check-staging",
   reason: "Check the staging service",
@@ -41,7 +41,7 @@ function fixture() {
 
 describe("Secrets operation authority (disposable adapters only)", () => {
   it("pauses an unfinished preparation before an automatic rule can launch it", async () => {
-    // INF-1109 recovery must drain the coordinator before snapshotting its history.
+    // An earlier task recovery must drain the coordinator before snapshotting its history.
     const f = fixture();
     let finish!: () => void;
     let begin!: () => void;
@@ -204,7 +204,7 @@ describe("Secrets operation authority (disposable adapters only)", () => {
     expect(f.execute).not.toHaveBeenCalled();
   });
   it("publishes the terminal wake only after cleanup can no longer change its outcome", async () => {
-    // INF-1109: the task's completion wake must not claim success before private cleanup settles.
+    // The task's completion wake must not claim success before private cleanup settles.
     const f = fixture();
     let began!: () => void;
     const disposing = new Promise<void>((resolve) => {

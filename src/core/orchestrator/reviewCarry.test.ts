@@ -12,11 +12,11 @@ import { TaskService } from "../tasks/taskService";
 import { readChangeReading } from "../workspace/changeReading";
 import { carryPassedReview, reviewCoversHead, sameFilesOf } from "./reviewCarry";
 
-// INF-7520's approved plan, point 6: a version whose files are the same as
+// An approved plan, point 6: a version whose files are the same as
 // the reviewed one keeps both its code review and its accepted live proof;
 // one changed byte keeps neither; an update from main with the same change
 // reading keeps only the code review while the proof waits for a reviewer.
-// Review INF-7550 finding 1: the reviewed tree squashed onto a moved main
+// Review an earlier task: the reviewed tree squashed onto a moved main
 // (the PR #913 mistake in docs/delivery-rigor.md) keeps neither.
 
 const git = (cwd: string, ...args: string[]) =>

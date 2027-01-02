@@ -1,10 +1,10 @@
-import { type Card, type CardProject, firstmateOwnCard } from "@shared/cards";
+import { type Card, type CardProject, gmOwnCard } from "@shared/cards";
 import { splitTaskKey } from "@shared/taskKeys";
 import type { TaskService } from "../tasks/taskService";
 import { cardShapeMarks } from "./cardShapeMarks";
 
 /**
- * The projects a first mate card is about (#311): the project of the task
+ * The projects a GM card is about (#311): the project of the task
  * its buttons act on (`task_id`), then the projects of the tasks its newest
  * emit named in `related` (`cardRelated`), the card's own list. The related
  * links on the card's record are no reading of it: every card on that task
@@ -12,14 +12,14 @@ import { cardShapeMarks } from "./cardShapeMarks";
  * come first kept, each with the task that brought it in, whose record a
  * click on its part opens. A task that no longer resolves is skipped. Read
  * at every snapshot, never stored, so a moved or purged task changes the
- * head with it. Only the first mate's own card has it: every other card
+ * head with it. Only the GM's own card has it: every other card
  * heads with its task's key, which already names the project.
  */
-export function firstmateCardProjects(
+export function gmCardProjects(
   tasks: Pick<TaskService, "resolve" | "capture">,
   card: Pick<Card, "id" | "author" | "meta" | "taskId">,
 ): CardProject[] | undefined {
-  if (!firstmateOwnCard(card)) return undefined;
+  if (!gmOwnCard(card)) return undefined;
   const named = [card.taskId ?? [], ...tasks.capture.cardRelated(card.id)].flat();
   const projects: CardProject[] = [];
   for (const ref of named) {
@@ -33,12 +33,12 @@ export function firstmateCardProjects(
 
 /**
  * Every mark the host stamps on a served card from its tasks: the shape marks
- * (`cardShapeMarks`) and a first mate card's projects.
+ * (`cardShapeMarks`) and a GM card's projects.
  */
 export function cardHostMarks(
   tasks: TaskService,
   card: Card,
 ): ReturnType<typeof cardShapeMarks> & { projects?: CardProject[] } {
-  const projects = firstmateCardProjects(tasks, card);
+  const projects = gmCardProjects(tasks, card);
   return { ...cardShapeMarks(tasks, card), ...(projects ? { projects } : {}) };
 }

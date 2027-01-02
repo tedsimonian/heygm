@@ -1,25 +1,25 @@
 /**
- * INF-11370 (INF-11366's plan, part 1): one rule decides wait or fail when
+ * An earlier task (a plan, part 1): one rule decides wait or fail when
  * only a cut-off holds a start, on every computer. A task for a computer
- * that runs work already waited for that computer's own sign-in (FI3-1350);
+ * that runs work already waited for that computer's own sign-in;
  * on this Mac, a task routing found nothing for, when only a lost or
  * refused sign-in here would serve it, waits the same way and starts by
- * itself once it serves again. Each case drives a real CrewSupervisor
- * through the crew harness over a real Router that serves nothing here.
+ * itself once it serves again. Each case drives a real StudioSupervisor
+ * through the studio harness over a real Router that serves nothing here.
  */
 import { englishOf, saidPart } from "@shared/i18n/said";
 import { expect, it, vi } from "vitest";
+import { realRouting } from "../../../tests/helpers/leftModelWorld";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { realRouting } from "../../../tests/helpers/leftModelWorld";
-import type { AccountAttachment, SignInHold } from "./crewSupervisorOptions";
+} from "../../../tests/helpers/studioHarness";
+import type { AccountAttachment, SignInHold } from "./studioSupervisorOptions";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 function accountsHolding(hold: () => SignInHold | undefined): AccountAttachment {
   return {
@@ -38,7 +38,7 @@ it("waits for this computer's own sign-in when only a lost sign-in keeps every a
     providerId: "anthropic-claude",
     class: "signed_out",
   }));
-  const h = setup(fakeCrewmate(), { realRouter: routing.make, accounts });
+  const h = setup(fakeHelper(), { realRouter: routing.make, accounts });
   const { taskId } = await h.supervisor.intake.commission({
     title: "Read the project",
     intent: intentOf("read the project and report"),
@@ -55,7 +55,7 @@ it("waits for this computer's own sign-in when only a lost sign-in keeps every a
 
 it("does not wait for a sign-in when nothing holds one, as before", async () => {
   const routing = realRouting([]);
-  const h = setup(fakeCrewmate(), {
+  const h = setup(fakeHelper(), {
     realRouter: routing.make,
     accounts: accountsHolding(() => undefined),
   });

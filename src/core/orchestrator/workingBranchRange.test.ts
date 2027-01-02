@@ -23,7 +23,7 @@ const git = (cwd: string, ...args: string[]) =>
     .toString()
     .trim();
 
-// The captain's working-branch setting: a commit range checked there leaves
+// The person's working-branch setting: a commit range checked there leaves
 // out commits already on that branch.
 describe("a range against a working branch", () => {
   it("leaves a teammate's commit on the working branch out of the opened range", async () => {
@@ -43,9 +43,9 @@ describe("a range against a working branch", () => {
     git(folder, "checkout", "-b", "staging");
     commit("teammate wrote this");
     git(folder, "push", "origin", "HEAD:refs/heads/staging");
-    git(folder, "checkout", "-b", "fm/task-range");
+    git(folder, "checkout", "-b", "heygm/task-range");
     const head = commit("fix: the work");
-    git(folder, "push", "origin", "HEAD:refs/heads/fm/task-range");
+    git(folder, "push", "origin", "HEAD:refs/heads/heygm/task-range");
 
     const own = new FakeForge();
     const there = new FakeForge();
@@ -70,7 +70,7 @@ describe("a range against a working branch", () => {
       title: "fix: the work",
       body: "why",
       repository: "elsewhere",
-      branch: "fm/task-range",
+      branch: "heygm/task-range",
     });
     expect(opened).toContain("Opened");
     expect(opened).not.toContain("teammate wrote this");
@@ -95,9 +95,9 @@ describe("a range against a working branch", () => {
     git(folder, "checkout", "-b", "staging");
     commit("teammate wrote this");
     git(folder, "push", "origin", "HEAD:refs/heads/staging");
-    git(folder, "checkout", "-b", "fm/task-range");
+    git(folder, "checkout", "-b", "heygm/task-range");
     commit("fix: the work");
-    git(folder, "push", "origin", "HEAD:refs/heads/fm/task-range");
+    git(folder, "push", "origin", "HEAD:refs/heads/heygm/task-range");
 
     const own = new FakeForge();
     const there = new FakeForge();
@@ -117,15 +117,15 @@ describe("a range against a working branch", () => {
       title: "fix: the work",
       body: "why",
       repository: "elsewhere",
-      branch: "fm/task-range",
+      branch: "heygm/task-range",
     });
     expect(opened).toContain("#42");
-    expect(there.calls).toContain("openChange fm/task-range fix: the work");
+    expect(there.calls).toContain("openChange heygm/task-range fix: the work");
     expect(there.bases).toEqual(["main"]);
   });
 });
 
-const BRANCH = "fm/task-ab12cd34";
+const BRANCH = "heygm/task-ab12cd34";
 const OLDER = "Update README.md";
 
 /**

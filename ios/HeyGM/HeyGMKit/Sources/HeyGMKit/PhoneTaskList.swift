@@ -1,12 +1,12 @@
 import Foundation
 
-/// INF-2928 piece 1, the captain's direction A: the phone's Tasks list is the Mac's Tasks panel (src/panels/now/rows.ts),
-/// read from one board in one pass. Pinned tasks list first, each with its parts under it (INF-3127, INF-3512). Only groups with rows show, each in the Mac's order: priority, then oldest first, Backlog's tasks that could not start first (INF-8181), and
+/// The person's direction A: the phone's Tasks list is the Mac's Tasks panel (src/panels/now/rows.ts),
+/// read from one board in one pass. Pinned tasks list first, each with its parts under it. Only groups with rows show, each in the Mac's order: priority, then oldest first, Backlog's tasks that could not start first, and
 /// Done newest closed first, with a part under its parent in the same group. A search keeps the groups, narrows them by
 /// title or key as the Mac's does, and adds the computer's older matches as Earlier. A pressed tag chip narrows every
 /// group the same way (the Mac's `tagChipsOf` and `carriesTag`, docs/task-tags.md). The phone's project focus
 /// (`PhoneProjectFocus`) narrows every group, Pinned and Earlier to its project, as the Mac's `NowFilter.projectId` does.
-/// INF-2764: it is built only while the list shows, and sorts positions in the board rather than copies of every task.
+/// It is built only while the list shows, and sorts positions in the board rather than copies of every task.
 public struct PhoneTaskList: Sendable {
     /// Where a section comes from: one of the board's groups, or the search's older closed work.
     public enum Section: Hashable, Sendable {
@@ -42,7 +42,7 @@ public struct PhoneTaskList: Sendable {
     }
 
     /// Where a started task rests at the end of Working (the Mac's `WorkingRest`, src/shared/nowPanel.ts): `others`
-    /// while only someone outside the captain and crew can move it, `you` while a card of it waits for the captain's
+    /// while only someone outside the person and studio can move it, `you` while a card of it waits for the person's
     /// own word. Each lists under its own sub-line, in this order, and leaves the Working count.
     public enum Rest: String, CaseIterable, Sendable {
         case others, you
@@ -68,11 +68,11 @@ public struct PhoneTaskList: Sendable {
         public let aside: [PhoneCard]
         /// Where each row in Pinned would list otherwise (the Mac's `home`): its wait line follows it.
         var homes: [String: PhoneTaskGroup] = [:]
-        /// INF-3764: the Done rows a board read without its closed rows left out, counted until they are read.
+        /// The Done rows a board read without its closed rows left out, counted until they are read.
         var leftOut = 0
         public var id: String { section.id }
         public var count: Int { rows.count + aside.count + leftOut }
-        /// Crew filings here not opened yet, and starts that failed (`newFilingCount`, `failedStartCount`).
+        /// Studio filings here not opened yet, and starts that failed (`newFilingCount`, `failedStartCount`).
         public var new: Int { rows.filter { $0.task.filingNew == true }.count }
         public var failed: Int { rows.filter { $0.task.startNotice != nil }.count }
         /// The group a row lists under by its state: this section's own, or, in Pinned, where it would list otherwise.
@@ -115,7 +115,7 @@ public struct PhoneTaskList: Sendable {
     /// The No tag chip's value, the Mac's `NO_TAG`; a tag's id is never this.
     public static let noTag = "none"
 
-    /// The board as the Mac's Tasks presents it, with each card put aside under Waiting on you (INF-1517).
+    /// The board as the Mac's Tasks presents it, with each card put aside under Waiting on you.
     public let board: PhoneBoard?
     public let parts: [Part]
     /// The tag row: empty while no project's tags apply, as the Mac's row does not show then.
@@ -159,9 +159,9 @@ public struct PhoneTaskList: Sendable {
         self.tag = tag
         func asideMatches(_ title: String) -> Bool { wordsMatch(title) && (tag == nil || tag == Self.noTag) }
         func matches(_ task: PhoneTask) -> Bool { inFocus(task) && wordsMatch(task.title, task.key) && Self.carries(task, tag) }
-        // INF-3127: a pinned task lists in Pinned at the top, whatever its state or age, by priority, then in the order
-        // it was pinned, newest last (INF-11097's question 2, the captain's "By priority, then the order you pinned
-        // them"). INF-3512: its parts, and theirs, move there with it, under it, by priority then age, each still
+        // A pinned task lists in Pinned at the top, whatever its state or age, by priority, then in the order
+        // it was pinned, newest last (an earlier task's question 2, the person's "By priority, then the order you pinned
+        // them"). Its parts, and theirs, move there with it, under it, by priority then age, each still
         // unpinned; only parts some group would list come along, and each task lists once (the Mac's `pinnedRowsOf`).
         // A finished part stays in Done unless pinned itself, and its own parts move up in its place.
         var pinned: [Row] = []
@@ -237,7 +237,7 @@ public struct PhoneTaskList: Sendable {
                         let (p, q) = (x.closedAt ?? 0, y.closedAt ?? 0)
                         return p != q ? p > q : a < b
                     }
-                    // INF-8181: Backlog leads with the tasks that could not start, as the Mac's `backlogOrder` does.
+                    // Backlog leads with the tasks that could not start, as the Mac's `backlogOrder` does.
                     if group == .backlog, (x.startNotice != nil) != (y.startNotice != nil) { return x.startNotice != nil }
                     let (p, q) = (x.priority ?? 0, y.priority ?? 0)
                     if p != q { return p < q }
@@ -381,8 +381,8 @@ public struct PhoneTaskList: Sendable {
         guard task.status == "open" else { return "" }
         if task.flags?.blocked == true { return PhoneTaskRowWords.blocked }
         if task.flags?.held == true { return PhoneTaskRowWords.held }
-        // The Mac's `wordOf`: a task assigned to the first mate, handed or not, says whose it is; a wait says itself first.
-        if task.firstmate != nil { return PhoneTaskRowWords.firstmate }
+        // The Mac's `wordOf`: a task assigned to the GM, handed or not, says whose it is; a wait says itself first.
+        if task.gm != nil { return PhoneTaskRowWords.gm }
         if let origin = task.foundOn { return PhoneTaskRowWords.foundOn(origin) }
         return ""
     }

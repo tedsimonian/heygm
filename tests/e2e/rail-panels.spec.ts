@@ -130,7 +130,7 @@ test("two hundred persisted lines come back at boot with the newest in view, and
   // Seed the retained window to the brim, as a long-running app would have
   // it: the feed the frame gets at boot is the largest it will ever be.
   // The lines go in through the feed's own store, a minute apart on its
-  // clock, as the app writes them (INF-2456).
+  // clock, as the app writes them.
   const db = openDatabase(userDataDir);
   try {
     const feedKinds: FeedLine["kind"][] = ["info", "ok", "warn", "danger", "you"];

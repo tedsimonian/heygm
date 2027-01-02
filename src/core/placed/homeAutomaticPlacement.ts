@@ -3,7 +3,7 @@ import type { ComputerSignIns } from "@shared/signIns";
 import type { HomeDevices } from "../devices/homeDevices";
 import type { ForgeSignIns } from "../forge/signIns";
 import type { startHomeKnowledge } from "../knowledge/homeKnowledge";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { HomeQuota } from "../quota/homeQuota";
 import type { HomeRouting } from "../routing/homeRouting";
 import type { TaskService } from "../tasks/taskService";
@@ -14,7 +14,7 @@ import { computerChooser } from "./computerChoice";
 /**
  * Automatic placement across the home and paired computers that run work
  * (docs/devices.md), choosing a computer from resources, sign-ins, routing and
- * the captain's standing directions.
+ * the person's standing directions.
  */
 export function startHomeAutomaticPlacement({
   homeDevices,
@@ -48,7 +48,7 @@ export function startHomeAutomaticPlacement({
   slots: Pick<HomeRouting["slots"], "protectedIds">;
   laid: (signIns: ComputerSignIns | null) => ComputerSignIns | null;
   homeRouting: Pick<HomeRouting, "selectors">;
-  supervisor: () => Pick<CrewSupervisor, "placement">;
+  supervisor: () => Pick<StudioSupervisor, "placement">;
   forgeSignIns: Pick<ForgeSignIns, "view" | "knownHosts">;
   homeName: () => string;
   decisions: Parameters<typeof computerChooser>[0];

@@ -89,7 +89,7 @@ describe("a custom connection session's usage", () => {
         builtins: "none",
         tools: [
           boundTool({
-            name: "firstmate_echo",
+            name: "gm_echo",
             label: "Synthetic echo",
             description: "Echo a synthetic value in memory",
             parameters: Type.Object({ text: Type.String() }),

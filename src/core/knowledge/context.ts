@@ -3,8 +3,8 @@ import type { KnowledgeService, SavedCounts } from "./knowledgeService";
 
 /**
  * Knowledge as needed (docs/knowledge.md, "Knowledge as needed"): nothing
- * saved is put into an agent's instructions on its own. A first mate
- * conversation and a crewmate's brief are told only how much the captain's
+ * saved is put into an agent's instructions on its own. A GM
+ * conversation and a helper's brief are told only how much the person's
  * collection holds - counts the host keeps, never a saved word or id - and
  * the agent searches with the knowledge tool when its work needs it.
  * Standing directions travel separately and completely.
@@ -15,7 +15,7 @@ export type SavedKnowledge =
   | { state: "empty" }
   | { state: "unavailable"; reason: string };
 
-/** Read the captain's collection's counts; a failed read says so, never "empty". */
+/** Read the person's collection's counts; a failed read says so, never "empty". */
 export function savedKnowledge(service: KnowledgeService): SavedKnowledge {
   let counts: ReturnType<KnowledgeService["savedCounts"]>;
   try {
@@ -50,14 +50,14 @@ function holdings(counts: SavedCounts): string {
 }
 
 /**
- * The first mate's `saved_knowledge` section: sent once per conversation and
+ * The GM's `saved_knowledge` section: sent once per conversation and
  * again when a count changes, absent while nothing is saved.
  */
 export function contextSavedKnowledge(saved: SavedKnowledge): string | undefined {
   if (saved.state === "empty") return undefined;
   if (saved.state === "unavailable")
     return `The user's saved knowledge cannot be read: ${saved.reason}.`;
-  // i18n-exempt: served to the first mate in English
+  // i18n-exempt: served to the GM in English
   return `The user's collection holds ${holdings(saved.counts)}. None of it is in this context: search it with ${seatWords("the knowledge tool")} when a message may depend on the user's situation or a source they saved.`;
 }
 

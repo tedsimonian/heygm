@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { RankedModel } from "./placedWork";
 import { spentAllowanceOf } from "./spentAllowance";
 
-// INF-8950 finding 2: a start a spent allowance stopped names which
+// A start a spent allowance stopped names which
 // allowance is spent, when it resets and which signed-in models there have
 // room, in place of advice to sign in.
 const RESET_OPUS = Date.parse("2026-12-04T22:00:00Z");
@@ -76,11 +76,11 @@ describe("spentAllowanceOf", () => {
   });
 });
 
-// INF-10658: a hard start Claude's spent allowance stopped named GPT-5.6
+// A hard start Claude's spent allowance stopped named GPT-5.6
 // Luna, Sol and Terra. All ten Codex models read one shared allowance, so
 // the catalog's spend order tied and the ids' A to Z order put the oldest
 // generation first, and the list read every signed-in model, listed or not.
-// The captain chose the order: their placements nearest the spent level
+// The person chose the order: their placements nearest the spent level
 // first, the stronger level on a tie.
 describe("spentAllowanceOf - which models with room it names", () => {
   const codexIds = [
@@ -135,7 +135,7 @@ describe("spentAllowanceOf - which models with room it names", () => {
     ...codexIds.map((id) => ({ provider: "openai-codex", id })),
     { provider: "google-antigravity", id: "gemini-4-neon" },
   ];
-  // The captain's levels on that computer.
+  // The person's levels on that computer.
   const levels = [
     { provider: "anthropic-claude", id: "claude-fable-5-2", slot: "premium" as const },
     { provider: "openai-codex", id: "gpt-6.2-astra", slot: "premium" as const },
@@ -208,7 +208,7 @@ describe("spentAllowanceOf - which models with room it names", () => {
     ]);
   });
 
-  it("keeps every model with room, listed or not, for fitting the captain's choice", () => {
+  it("keeps every model with room, listed or not, for fitting the person's choice", () => {
     const spent = spentAllowanceOf(["anthropic-claude"], incidentCatalog, incidentAvailable, [], {
       level: "high",
       levels,

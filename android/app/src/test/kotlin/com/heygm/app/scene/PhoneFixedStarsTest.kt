@@ -21,7 +21,7 @@ import kotlin.math.hypot
 import kotlin.math.sin
 
 /**
- * Replay the desktop traces from generate-phone-scene.ts. The captain approved the fixed stars - every crewmate pinned in
+ * Replay the desktop traces from generate-phone-scene.ts. The person approved the fixed stars - every helper pinned in
  * the Tasks list leaves its orbit for a place in the upper-left sky, lit by a glint - reaching the phone's scene from the
  * same numbers as the desktop (PhoneFixedStarsTests): the constellation's places, the settled stages, a steady settled
  * frame, and a pin that eases out, holds through a warp and eases back.
@@ -31,10 +31,10 @@ class PhoneFixedStarsTest {
 
     private val readings = SceneFixtures.readings("PhoneFixedStars")
 
-    /** The board the phone reads: `crew` crewmates in creation order on one computer, `pinned` pinned in that order. */
-    private fun board(crew: Int, pinned: List<String>, device: String? = null, seq: Int = 1, waits: Map<String, String> = emptyMap()): SceneBoard {
-        val tasks = (1..crew).map { i ->
-            val id = "crew-$i"
+    /** The board the phone reads: `studio` helpers in creation order on one computer, `pinned` pinned in that order. */
+    private fun board(studio: Int, pinned: List<String>, device: String? = null, seq: Int = 1, waits: Map<String, String> = emptyMap()): SceneBoard {
+        val tasks = (1..studio).map { i ->
+            val id = "studio-$i"
             SceneBoards.task(id, createdAt = i.toDouble()).apply {
                 val at = pinned.indexOf(id)
                 if (at >= 0) put("pinnedAt", (100 + at).toDouble())
@@ -58,11 +58,11 @@ class PhoneFixedStarsTest {
         return atan2(v, u) to hypot(u, v)
     }
 
-    /** The crew still seated on each orbit sit evenly round it, at its size, with the stars' seats closed up. */
+    /** The studio still seated on each orbit sit evenly round it, at its size, with the stars' seats closed up. */
     private fun evenlySeated(frame: PhoneSceneMotion.Frame, computer: PhoneSceneRoster.Computer, stars: Set<String>, label: String) {
         val share = computer.share * PhoneSceneRoster.ringScale
         for (plane in CharacterCatalog.shared.planes.indices) {
-            val seated = frame.glyphs.filter { computer.book.crew[it.taskId]?.plane == plane && it.taskId !in stars }
+            val seated = frame.glyphs.filter { computer.book.studio[it.taskId]?.plane == plane && it.taskId !in stars }
             val places = seated.map { polar(Pt((it.point.x - it.center.x) / share, (it.point.y - it.center.y) / share), plane) }
             for (place in places) {
                 assertEquals("$label: orbit $plane's size", PhoneSceneRoster.desktopRadius(plane, computer.book.counts), place.second, 1e-5)
@@ -75,15 +75,15 @@ class PhoneFixedStarsTest {
         }
     }
 
-    /** The constellation's places over every crew size and star count the desktop recorded, and its hairline. */
+    /** The constellation's places over every studio size and star count the desktop recorded, and its hairline. */
     @Test
     fun placesMatchTheDesktop() {
         val places = readings["places"].list
         assertFalse(places.isEmpty())
         for (reading in places) {
-            val count = reading["count"].whole!!; val crew = reading["crew"].whole!!
-            val label = "$count stars over $crew crew"
-            val book = SeatBook((1..crew).map { "crew-$it" }, emptyList())
+            val count = reading["count"].whole!!; val studio = reading["studio"].whole!!
+            val label = "$count stars over $studio studio"
+            val book = SeatBook((1..studio).map { "studio-$it" }, emptyList())
             val orbits = PhoneFixedStars.orbits(book.counts)
             val desktopOrbits = reading["orbits"].list
             assertEquals(label, desktopOrbits.map { it["plane"].whole }, orbits.map { it.plane })
@@ -100,18 +100,18 @@ class PhoneFixedStarsTest {
     }
 
     /**
-     * A settled stage hangs each pinned crewmate where the desktop does, at the phone's scale, joins them as it does, and
+     * A settled stage hangs each pinned helper where the desktop does, at the phone's scale, joins them as it does, and
      * closes the gaps they leave on the orbits; another computer's group hangs its own constellation at its share.
      */
     @Test
-    fun pinnedCrewLeaveTheirSeatsForTheDesktopsPlaces() {
+    fun pinnedStudioLeaveTheirSeatsForTheDesktopsPlaces() {
         val stages = readings["stages"].list
         assertFalse(stages.isEmpty())
         for (stage in stages) {
-            val crew = stage["crew"].whole!!; val pinned = stage["pinned"].list.map { it.text!! }
+            val studio = stage["studio"].whole!!; val pinned = stage["pinned"].list.map { it.text!! }
             for (device in listOf(null, "studio")) {
-                val label = "$crew crew, ${pinned.size} pinned, on ${device ?: "home"}"
-                val roster = read(PhoneSceneRoster.Cache(), board(crew, pinned, device))
+                val label = "$studio studio, ${pinned.size} pinned, on ${device ?: "home"}"
+                val roster = read(PhoneSceneRoster.Cache(), board(studio, pinned, device))
                 val computer = roster.computers.first { it.id == (device ?: "home") }
                 assertEquals(label, pinned, computer.pinned)
                 val frame = PhoneSceneMotion().frame(roster, 0.0, true)
@@ -127,8 +127,8 @@ class PhoneFixedStarsTest {
                 }
                 for (glyph in frame.glyphs.filter { it.taskId !in pinned }) assertEquals(label, 0.0, glyph.star, 0.0)
                 assertEquals(label, stage["joins"].list.map { j -> j.list.map { it.text } }, frame.starJoins.map { listOf(it.first, it.second) })
-                // A star keeps its orbit: the orbits keep their size, and the crew left on them close up.
-                assertEquals(label, crew, computer.book.counts.sum())
+                // A star keeps its orbit: the orbits keep their size, and the studio left on them close up.
+                assertEquals(label, studio, computer.book.counts.sum())
                 evenlySeated(frame, computer, pinned.toSet(), label)
             }
         }
@@ -136,7 +136,7 @@ class PhoneFixedStarsTest {
 
     @Test
     fun aSettledFrameIsSteady() {
-        val roster = read(PhoneSceneRoster.Cache(), board(8, listOf("crew-4", "crew-7")))
+        val roster = read(PhoneSceneRoster.Cache(), board(8, listOf("studio-4", "studio-7")))
         val motion = PhoneSceneMotion()
         val first = motion.frame(roster, 1.0, true); val later = motion.frame(roster, 7.3, true)
         val a = first.glyphs.associateBy { it.taskId }
@@ -149,24 +149,24 @@ class PhoneFixedStarsTest {
     }
 
     /**
-     * A newly pinned crewmate eases out to its place over a second or so, twinkling as it hangs; a wait on it neither
+     * A newly pinned helper eases out to its place over a second or so, twinkling as it hangs; a wait on it neither
      * circles it nor makes it circle; it holds still through a warp while the rest ride; unpinned, it eases back to a
      * seat and the orbit spaces evenly again.
      */
     @Test
     fun aPinEasesOutHoldsThroughAWarpAndAnUnpinReturns() {
         val cache = PhoneSceneRoster.Cache(); val motion = PhoneSceneMotion()
-        val waits = mapOf("crew-2" to "crew-4")
+        val waits = mapOf("studio-2" to "studio-4")
         val plain = read(cache, board(6, emptyList(), seq = 1, waits = waits))
         motion.frame(plain, 0.0, true)
         assertNotNull(motion.frame(plain, 0.016, false).links.firstOrNull())
-        val pinned = read(cache, board(6, listOf("crew-4"), seq = 2, waits = waits))
-        val first = motion.frame(pinned, 0.032, false).glyphs.first { it.taskId == "crew-4" }
+        val pinned = read(cache, board(6, listOf("studio-4"), seq = 2, waits = waits))
+        val first = motion.frame(pinned, 0.032, false).glyphs.first { it.taskId == "studio-4" }
         assertTrue("it eases out, never jumps", first.star < 0.2)
         var frame = motion.frame(pinned, 0.048, false)
         var now = 0.048
         while (now < 3) { now += 1.0 / 60; frame = motion.frame(pinned, now, false) }
-        val held = frame.glyphs.first { it.taskId == "crew-4" }
+        val held = frame.glyphs.first { it.taskId == "studio-4" }
         assertTrue(held.star > 0.99)
         assertNotEquals("a moving frame twinkles", 0.0, held.twinkle, 0.0)
         val home = pinned.computers.first()
@@ -174,10 +174,10 @@ class PhoneFixedStarsTest {
         assertEquals(place.x, (held.point.x - held.center.x) / PhoneSceneRoster.ringScale, 0.5)
         assertEquals(place.y, (held.point.y - held.center.y) / PhoneSceneRoster.ringScale, 0.5)
         // The wait on the star keeps its slot and its arrow: no circle round a star.
-        val waiting = frame.glyphs.first { it.taskId == "crew-2" }
+        val waiting = frame.glyphs.first { it.taskId == "studio-2" }
         assertEquals(0.0, waiting.star, 0.0)
         val drawn = PhoneSceneRoster.projected(waiting.orbit!!)
-        assertEquals("the waiting crewmate stays on its orbit", waiting.center.x + drawn.point.x, waiting.point.x, 0.5)
+        assertEquals("the waiting helper stays on its orbit", waiting.center.x + drawn.point.x, waiting.point.x, 0.5)
         assertEquals(1, frame.links.size)
         val seconds = CharacterCatalog.shared.fidgets[Fidget.TUNNEL.raw]!! / 1000
         var moved = 0.0; var drift = 0.0
@@ -188,7 +188,7 @@ class PhoneFixedStarsTest {
             val riding = motion.frame(pinned, at, false, warp = CharacterWarp.frame(pose, 280 * 0.27))
             for (glyph in riding.glyphs) {
                 val before = rest.getValue(glyph.taskId)
-                if (glyph.taskId == "crew-4") {
+                if (glyph.taskId == "studio-4") {
                     drift = maxOf(drift, hypot(glyph.point.x - before.x, glyph.point.y - before.y))
                     assertTrue(glyph.streak.isEmpty())
                 } else moved = maxOf(moved, hypot(glyph.point.x - before.x, glyph.point.y - before.y))
@@ -199,17 +199,17 @@ class PhoneFixedStarsTest {
         assertTrue("the star holds still through the warp", drift < 0.5)
         assertTrue("the rest ride the warp", moved > 20)
         val unpinned = read(cache, board(6, emptyList(), seq = 3, waits = waits))
-        val leaving = motion.frame(unpinned, now + 1.0 / 60, false).glyphs.first { it.taskId == "crew-4" }
+        val leaving = motion.frame(unpinned, now + 1.0 / 60, false).glyphs.first { it.taskId == "studio-4" }
         assertTrue("it eases back, never jumps", leaving.star > 0.5)
         val back = motion.frame(unpinned, now + 0.1, true)
         assertTrue(back.glyphs.all { it.star == 0.0 })
         assertTrue(back.starJoins.isEmpty())
-        evenlySeated(back, unpinned.computers.first(), setOf("crew-2"), "unpinned")
+        evenlySeated(back, unpinned.computers.first(), setOf("studio-2"), "unpinned")
     }
 
     /**
      * The fixed stars take the Tasks list's Pinned order - priority, then pin time - so a later pin of a more urgent
-     * task stands before an earlier, plainer one in both places (INF-11097's question 2; PhoneSceneRoster on the iPhone).
+     * task stands before an earlier, plainer one in both places (an earlier task's question 2; PhoneSceneRoster on the iPhone).
      */
     @Test
     fun pinnedStarsFollowTheTasksListsPriorityOrder() {

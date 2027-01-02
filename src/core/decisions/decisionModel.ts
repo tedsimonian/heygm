@@ -49,7 +49,7 @@ import {
 import { MERGE_DECISION_DEADLINE_MS } from "./mergeQuestion";
 
 /**
- * The decision-model class (S7a, captain-approved design
+ * The decision-model class (S7a, person-approved design
  * `fm3000-decision-models-s7-design-s1/report.md`, sections 2 and 8.1).
  *
  * Three things live here, and the split is the whole point:
@@ -67,7 +67,7 @@ import { MERGE_DECISION_DEADLINE_MS } from "./mergeQuestion";
  *   question. A consumer that
  *   pins its served bytes (`adapterInstruction`, `adapterText`) gets the
  *   same call it got before this class existed, sha for sha.
- * - `DecisionModels` is the CORE-WIDE service (the captain's annotation,
+ * - `DecisionModels` is the CORE-WIDE service (the person's annotation,
  *   report section 10): registered once in `homeDecisions.ts` and handed to
  *   whichever module needs it, the way `TaskService` is. Adding a consumer
  *   is adding a question - not a model, not a transport, not a setting.
@@ -407,7 +407,7 @@ export function renderAdapterState(state: DecisionState): string {
 export type AdaptedDecisionModelOptions = QuestionTurnsOptions & {
   /**
    * Which offering the user pinned, or `auto` for the walk (report section
-   * 5.1, the captain's Q5 A). A pin that cannot be bound falls back to the
+   * 5.1, the person's Q5 A). A pin that cannot be bound falls back to the
    * walk rather than refusing to answer.
    */
   offering?: () => string;
@@ -625,7 +625,7 @@ export type DecisionModelsOptions = {
 };
 
 /**
- * The core-wide seam (the captain's annotation, report section 10). It owns
+ * The core-wide seam (the person's annotation, report section 10). It owns
  * the `decisions` row, the native model's construction and the row's state;
  * it owns no question, which is what lets any module use it.
  */

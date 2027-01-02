@@ -23,7 +23,7 @@ import {
   type Control,
   controlsOf,
   clock,
-  crewHolds,
+  studioHolds,
   type HoldState,
   holdOf,
   holdSentence,
@@ -57,8 +57,8 @@ import {
  * those holds anything in the project the window is focused on.
  *
  * A held batch says who has its next step (docs/forge.md, "A held batch"):
- * its repair, named by key with its latest report line, a rule, the captain,
- * or no one. Open in Settings shows only while Settings holds the captain's
+ * its repair, named by key with its latest report line, a rule, the person,
+ * or no one. Open in Settings shows only while Settings holds the person's
  * next step: a setting, a rule or no repair.
  *
  * Each left-out row ends with its next step and who has it (`nextOf`), and
@@ -71,20 +71,20 @@ import {
  * checks bar only while a check runs, since a bar that cannot move shows no
  * progress. The repair's key or a left-out row opens its task
  * as a Tasks row does, a left-out row whose task waits on a card of the
- * captain's brings that card forward instead, and resting on a left-out row
+ * person's brings that card forward instead, and resting on a left-out row
  * peeks; the open batch, the waiting row and a Last day row put up the
  * details card; Open in Settings opens the held batch in Settings → Projects.
  *
  * Its batch controls (docs/forge.md, "Batch controls") run the
- * `project-batch-control` catalog line as the captain, through the panel's
+ * `project-batch-control` catalog line as the person, through the panel's
  * `actions` grant: Start now and Pause or Resume under the waiting row, Stop
  * under a checking batch after an inline confirm, and Try again on a held
  * batch only when a setting refuses the merge or no repair is working on it
  * (with its effect line); otherwise by-hand overrides live in Settings under
- * Step in yourself. While a repair waits on a card of the captain's, Review
+ * Step in yourself. While a repair waits on a card of the person's, Review
  * the fix or Open its card brings that card forward. A refusal shows under
- * the control. Without `settings`, as on a window or phone whose first
- * mate does not list `panel-settings-from-a-view`, or one that may only
+ * the control. Without `settings`, as on a window or phone whose 
+ * GM does not list `panel-settings-from-a-view`, or one that may only
  * read, no control shows.
  * Nothing here merges or sends back.
  *
@@ -139,7 +139,7 @@ export default function BatchesPanel({
   const [rows, setRows] = useState<PanelTaskRow[] | null>(null);
 
   useEffect(() => reads.subscribe("batches.list", (value) => setRepos(value.repos)), [reads]);
-  // The board says whether a held batch's repair waits on a card of the captain's.
+  // The board says whether a held batch's repair waits on a card of the person's.
   useEffect(
     () => reads.subscribe("tasks.board", { closed: false }, (value) => setRows(value.tasks)),
     [reads],
@@ -173,14 +173,14 @@ export default function BatchesPanel({
     const paused = shown.find((repo) => repo.paused != null);
     rail.summarize([
       ...(starting ? [{ text: m.batchesPanelStarting(), strong: true }] : []),
-      // A pause is the captain's own, so its words come first and bright.
+      // A pause is the person's own, so its words come first and bright.
       ...(paused ? [{ text: pausedFor(paused, now), strong: true }] : []),
-      // Bright while the next step is not the crew's, as every panel marks what needs you.
+      // Bright while the next step is not the studio's, as every panel marks what needs you.
       ...(lead
         ? [
             {
               text: stateShort(lead, now, leadHold),
-              ...(leadHold && !crewHolds(leadHold) ? { strong: true } : {}),
+              ...(leadHold && !studioHolds(leadHold) ? { strong: true } : {}),
             },
           ]
         : []),
@@ -227,12 +227,12 @@ export default function BatchesPanel({
     point.peekTask({ taskId, box: { top, right, bottom, left } });
   };
 
-  // A control runs the catalog's own line as the captain; its refusal shows under it.
+  // A control runs the catalog's own line as the person; its refusal shows under it.
   const control = async (repo: PanelBatchRepo, which: Control) => {
     const pressed = `${which}:${repo.repoId}`;
     // Only the same control waits for its own answer. The computer's new value can draw before the
     // answer that made it, so Resume shows while Pause's answer is still on its way; a press on it
-    // then is the captain's next ask, and the computer takes a project's controls one at a time.
+    // then is the person's next ask, and the computer takes a project's controls one at a time.
     if (!settings || busy === pressed) return;
     // A press from inside the panel keeps the keyboard there once the control it pressed goes.
     const pressedHere = rootRef.current?.contains(document.activeElement) ?? false;
@@ -427,18 +427,18 @@ export default function BatchesPanel({
   const finished = shown.reduce((sum, repo) => sum + repo.finished.length, 0);
 
   return (
-    <div ref={rootRef} className="fm-batches-panel" data-batches-panel="">
+    <div ref={rootRef} className="gm-batches-panel" data-batches-panel="">
       <style>{styles}</style>
       {shown.map((repo) => {
         const can = settings ? controlsOf(repo) : [];
         return (
         <section
           key={repo.repoId}
-          className="fm-batches-panel-repo"
+          className="gm-batches-panel-repo"
           data-batches-repo={repo.repoId}
           aria-label={repo.name}
         >
-          {several && <h3 className="fm-batches-panel-heading">{repo.name}</h3>}
+          {several && <h3 className="gm-batches-panel-heading">{repo.name}</h3>}
           {repo.open && (() => {
             const open = repo.open;
             const hold = holdOf(open, rows);
@@ -451,7 +451,7 @@ export default function BatchesPanel({
             const short = stateShort(open, now, hold);
             const title = batchTitle(open.number, open.members.length);
             return (
-            <div className="fm-batches-panel-open" data-batches-open={open.number ?? ""}>
+            <div className="gm-batches-panel-open" data-batches-open={open.number ?? ""}>
               <div data-batches-stop={`open:${repo.repoId}`}>
                 <Row
                   title={title}
@@ -475,11 +475,11 @@ export default function BatchesPanel({
               )}
               <OpenDetail open={open} now={now} />
               {(repairCardId || showsTryAgain || answersInSettings(hold)) && (
-                <div className="fm-batches-panel-controls" data-batches-hold-controls="">
+                <div className="gm-batches-panel-controls" data-batches-hold-controls="">
                   {repairCardId && (
                     <button
                       type="button"
-                      className="fm-batches-panel-control fm-batches-panel-control-lead"
+                      className="gm-batches-panel-control gm-batches-panel-control-lead"
                       data-batches-card={repairCardId}
                       {...stopProps(`card:${repo.repoId}`)}
                       onClick={() => showCard(repairCardId)}
@@ -500,7 +500,7 @@ export default function BatchesPanel({
                   {answersInSettings(hold) && (
                     <button
                       type="button"
-                      className="fm-batches-panel-answer"
+                      className="gm-batches-panel-answer"
                       {...stopProps(`answer:${repo.repoId}`)}
                       onClick={() =>
                         void point
@@ -514,25 +514,25 @@ export default function BatchesPanel({
                 </div>
               )}
               {showsTryAgain && (
-                <p className="fm-batches-panel-effect" data-batches-try-again-effect="">
+                <p className="gm-batches-panel-effect" data-batches-try-again-effect="">
                   {m.batchesPanelTryAgainEffect()}
                 </p>
               )}
               {can.includes("stop") &&
                 (confirming === repo.repoId ? (
                   <div
-                    className="fm-batches-panel-confirm"
+                    className="gm-batches-panel-confirm"
                     role="group"
                     aria-label={m.batchesPanelStopAsk({ number: String(open.number ?? "") })}
                     data-batches-confirm=""
                   >
-                    <p className="fm-batches-panel-confirm-ask">
+                    <p className="gm-batches-panel-confirm-ask">
                       {m.batchesPanelStopAsk({ number: String(open.number ?? "") })}
                     </p>
-                    <p className="fm-batches-panel-confirm-says">
+                    <p className="gm-batches-panel-confirm-says">
                       {m.batchesPanelStopSays({ count: open.members.length })}
                     </p>
-                    <div className="fm-batches-panel-controls">
+                    <div className="gm-batches-panel-controls">
                       <ControlButton
                         control="stop"
                         label={m.batchesPanelStopConfirm()}
@@ -555,7 +555,7 @@ export default function BatchesPanel({
                     </div>
                   </div>
                 ) : (
-                  <div className="fm-batches-panel-controls">
+                  <div className="gm-batches-panel-controls">
                     <ControlButton
                       control="stop"
                       label={m.batchesPanelStop()}
@@ -566,14 +566,14 @@ export default function BatchesPanel({
                   </div>
                 ))}
               {refused?.repoId === repo.repoId && refused.at === "open" && (
-                <p className="fm-batches-panel-refused" role="status" data-batches-refused="">
+                <p className="gm-batches-panel-refused" role="status" data-batches-refused="">
                   {refused.text}
                 </p>
               )}
             </div>
             );
           })()}
-          <ul className="fm-batches-panel-list" aria-label={m.batchesPanelListLabel()}>
+          <ul className="gm-batches-panel-list" aria-label={m.batchesPanelListLabel()}>
             {showsLine(repo) && (
               <li data-batches-line="" data-batches-stop={`line:${repo.repoId}`}>
                 <Row
@@ -582,8 +582,8 @@ export default function BatchesPanel({
                       ? m.batchesPanelWaiting({ count: repo.line.length })
                       : m.batchesPanelNoneWaiting()
                   }
-                  // A pause is the captain's own, in their tone.
-                  tone={repo.paused != null ? "captain" : "ring"}
+                  // A pause is the person's own, in their tone.
+                  tone={repo.paused != null ? "person" : "ring"}
                   toneLabel={
                     repo.starting !== undefined
                       ? m.batchesPanelStartingHeading()
@@ -601,7 +601,7 @@ export default function BatchesPanel({
                 />
                 {repo.starting !== undefined && (
                   <p
-                    className="fm-batches-panel-who fm-batches-panel-who-lit"
+                    className="gm-batches-panel-who gm-batches-panel-who-lit"
                     role="status"
                     data-batches-starting=""
                   >
@@ -609,17 +609,17 @@ export default function BatchesPanel({
                   </p>
                 )}
                 {repo.paused != null && (
-                  <p className="fm-batches-panel-who fm-batches-panel-who-lit" data-batches-paused="">
+                  <p className="gm-batches-panel-who gm-batches-panel-who-lit" data-batches-paused="">
                     {m.batchesPanelPausedLine({ time: clock(repo.paused) })}
                   </p>
                 )}
                 {repo.line.length > 0 && (
-                  <div className="fm-batches-panel-detail" data-batches-line-practice="">
+                  <div className="gm-batches-panel-detail" data-batches-line-practice="">
                     <span>{practiceSummary(repo, true, now).join(" · ")}</span>
                   </div>
                 )}
                 {can.some((which) => which === "start-now" || which === "pause" || which === "resume") && (
-                  <div className="fm-batches-panel-controls" data-batches-line-controls="">
+                  <div className="gm-batches-panel-controls" data-batches-line-controls="">
                     {can.includes("start-now") && (
                       <ControlButton
                         control="start-now"
@@ -651,13 +651,13 @@ export default function BatchesPanel({
                   </div>
                 )}
                 {refused?.repoId === repo.repoId && refused.at === "line" && (
-                  <p className="fm-batches-panel-refused" role="status" data-batches-refused="">
+                  <p className="gm-batches-panel-refused" role="status" data-batches-refused="">
                     {refused.text}
                   </p>
                 )}
                 {repo.startFailed && !(refused?.repoId === repo.repoId && refused.at === "line") && (
                   <p
-                    className="fm-batches-panel-refused"
+                    className="gm-batches-panel-refused"
                     role="status"
                     data-batches-start-failed=""
                   >
@@ -694,7 +694,7 @@ export default function BatchesPanel({
                     word={m.batchesPanelLeftOut()}
                     trailing={
                       <span
-                        className={`fm-batches-panel-next${nextLit(next) ? " fm-batches-panel-next-lit" : ""}`}
+                        className={`gm-batches-panel-next${nextLit(next) ? " gm-batches-panel-next-lit" : ""}`}
                         data-batches-next={next}
                         data-batches-next-attention={nextLit(next) ? "true" : "false"}
                       >
@@ -720,7 +720,7 @@ export default function BatchesPanel({
           open={lastDayOpen}
           onToggle={setLastDayOpen}
         >
-          <ul className="fm-batches-panel-list" data-batches-last-day="">
+          <ul className="gm-batches-panel-list" data-batches-last-day="">
             {shown.flatMap((repo) =>
               repo.finished.map((batch) => (
                 <li
@@ -730,7 +730,7 @@ export default function BatchesPanel({
                 >
                   <Row
                     title={batchTitle(batch.number, batch.members.length)}
-                    tone={batch.outcome === "merged" ? "ok" : batch.stopped ? "captain" : "idle"}
+                    tone={batch.outcome === "merged" ? "ok" : batch.stopped ? "person" : "idle"}
                     toneLabel={
                       batch.outcome === "merged"
                         ? m.batchesPanelMerged()
@@ -783,11 +783,11 @@ function HoldLine({
   const repair = open.repair;
   const key = repair ? taskName(repair) : "";
   const at = stop && namesRepair(hold) ? sentence.indexOf(key) : -1;
-  const shows = report && crewHolds(hold) && hold !== "passed";
+  const shows = report && studioHolds(hold) && hold !== "passed";
   return (
     <>
       <p
-        className={`fm-batches-panel-who${crewHolds(hold) ? "" : " fm-batches-panel-who-lit"}`}
+        className={`gm-batches-panel-who${studioHolds(hold) ? "" : " gm-batches-panel-who-lit"}`}
         data-batches-who={hold}
       >
         {at >= 0 && repair && stop ? (
@@ -795,7 +795,7 @@ function HoldLine({
             {sentence.slice(0, at)}
             <button
               type="button"
-              className="fm-batches-panel-chip"
+              className="gm-batches-panel-chip"
               data-batches-repair={repair.taskId}
               title={repair.title}
               aria-label={m.batchesPanelOpenTask({ key })}
@@ -811,7 +811,7 @@ function HoldLine({
         )}
       </p>
       {shows && (
-        <p className="fm-batches-panel-report" data-batches-report="">
+        <p className="gm-batches-panel-report" data-batches-report="">
           {report}
         </p>
       )}
@@ -832,7 +832,7 @@ function OpenDetail({ open, now }: { open: NonNullable<PanelBatchRepo["open"]>; 
   if (!checks || total === 0) {
     if (stateOf(open) !== "checking") return null;
     return (
-      <div className="fm-batches-panel-detail" data-batches-checks="">
+      <div className="gm-batches-panel-detail" data-batches-checks="">
         <span>{m.batchesPanelChecksUnread()}</span>
       </div>
     );
@@ -841,12 +841,12 @@ function OpenDetail({ open, now }: { open: NonNullable<PanelBatchRepo["open"]>; 
   const counts = checksCounts(checks, now);
   const said = counts.map((count) => count.text).join(" · ");
   return (
-    <div className="fm-batches-panel-detail" data-batches-checks="">
-      <span className="fm-batches-panel-bar" role="img" aria-label={said}>
+    <div className="gm-batches-panel-detail" data-batches-checks="">
+      <span className="gm-batches-panel-bar" role="img" aria-label={said}>
         <span style={{ inlineSize: `${(checks.passed / total) * 100}%` }} />
         {checks.failed > 0 && (
           <span
-            className="fm-batches-panel-bar-failed"
+            className="gm-batches-panel-bar-failed"
             style={{ inlineSize: `${(checks.failed / total) * 100}%` }}
           />
         )}
@@ -855,7 +855,7 @@ function OpenDetail({ open, now }: { open: NonNullable<PanelBatchRepo["open"]>; 
         {counts.map((count, at) => (
           <span key={count.kind} data-batches-count={count.kind}>
             {at > 0 && " · "}
-            <span className={count.kind === "failed" ? "fm-batches-panel-count-failed" : undefined}>
+            <span className={count.kind === "failed" ? "gm-batches-panel-count-failed" : undefined}>
               {count.text}
             </span>
           </span>
@@ -944,7 +944,7 @@ function ControlButton({
   return (
     <button
       type="button"
-      className={`fm-batches-panel-control${lead ? " fm-batches-panel-control-lead" : ""}${danger ? " fm-batches-panel-control-danger" : ""}`}
+      className={`gm-batches-panel-control${lead ? " gm-batches-panel-control-lead" : ""}${danger ? " gm-batches-panel-control-danger" : ""}`}
       data-batches-control={control}
       aria-busy={busy || undefined}
       disabled={busy}

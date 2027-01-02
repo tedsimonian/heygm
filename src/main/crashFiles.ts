@@ -57,7 +57,7 @@ export function crashNotes(file: Buffer): Record<string, string> | null {
 /**
  * Keeps the newest `keep` crash files of the app's main process under
  * `folder` and removes every other. On a Mac a program started by the app
- * inherits its crash handler, so a crewmate's own program that crashes, and
+ * inherits its crash handler, so a helper's own program that crashes, and
  * each window's page, leaves a file here too: those hold other people's
  * memory and would push the main process's files out.
  */

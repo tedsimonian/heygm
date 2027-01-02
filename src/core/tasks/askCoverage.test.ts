@@ -5,7 +5,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
-// INF-2278: narrowing dismissal coverage must retain every work-carrying edge,
+// Narrowing dismissal coverage must retain every work-carrying edge,
 // direct attribution, the before cutoff, and fresh facts after writes or rollback.
 it("retains the work graph and current task facts without composing coverage records", () => {
   const db = freshDatabase();
@@ -45,7 +45,7 @@ it("retains the work graph and current task facts without composing coverage rec
       text: "Keep dismissal responsive and preserve acceptance.",
     });
     tasks.capture.attachAsk("ask", root.id, "host:fallback");
-    tasks.capture.attachAsk("ask", second.id, "tool:steer_crewmate");
+    tasks.capture.attachAsk("ask", second.id, "tool:steer_helper");
     tasks.capture.closeAsk("ask", "closed");
     const cutoff = ++clock;
     const replacement = seedTask(tasks, {
@@ -53,7 +53,7 @@ it("retains the work graph and current task facts without composing coverage rec
       title: "Continue the investigation",
       status: "queued",
     });
-    tasks.graph.link(root.id, replacement.id, "replaced-by", "firstmate");
+    tasks.graph.link(root.id, replacement.id, "replaced-by", "gm");
     const basis = seedTask(tasks, {
       id: "build",
       title: "Build the planned fix",
@@ -80,14 +80,14 @@ it("retains the work graph and current task facts without composing coverage rec
     new TaskEventStore(db).insert({
       taskId: root.id,
       at: ++clock,
-      actor: "firstmate",
+      actor: "gm",
       kind: "escalated",
       text: "Continue on a stronger model.",
       data: { escalated_to: escalated.id },
       ref: escalated.id,
     });
     // Reaching the same task through a second edge may not duplicate it.
-    tasks.graph.link(first.id, replacement.id, "replaced-by", "firstmate");
+    tasks.graph.link(first.id, replacement.id, "replaced-by", "gm");
     const expected = [root, second, first, replacement, basis, retry, branch, escalated];
     const assertCoverage = () => {
       const coverage = tasks.capture.askCoverage(["ask"]);
@@ -101,7 +101,7 @@ it("retains the work graph and current task facts without composing coverage rec
       first.id,
     ]);
     // A direct attachment still counts even when its work was filed after the cutoff.
-    tasks.capture.attachAsk("ask", replacement.id, "tool:spawn_crewmate");
+    tasks.capture.attachAsk("ask", replacement.id, "tool:spawn_helper");
     expect(tasks.capture.askCoverage(["ask"], cutoff).work.map((task) => task.id)).toEqual([
       root.id,
       second.id,
@@ -111,7 +111,7 @@ it("retains the work graph and current task facts without composing coverage rec
 
     tasks.readProjection(() => {
       tasks.capture.askCoverage(["ask"]);
-      tasks.updateFields(root.id, { title: "Keep the accepted answer intact" }, "firstmate");
+      tasks.updateFields(root.id, { title: "Keep the accepted answer intact" }, "gm");
       expect(tasks.capture.askCoverage(["ask"]).work[0]?.title).toBe(
         "Keep the accepted answer intact",
       );
@@ -119,7 +119,7 @@ it("retains the work graph and current task facts without composing coverage rec
       expect(() =>
         tasks.atomic(
           () => {
-            tasks.updateFields(root.id, { title: "A rolled-back title" }, "firstmate");
+            tasks.updateFields(root.id, { title: "A rolled-back title" }, "gm");
             expect(tasks.capture.askCoverage(["ask"]).work[0]?.title).toBe("A rolled-back title");
             throw new Error("rollback");
           },
@@ -134,7 +134,7 @@ it("retains the work graph and current task facts without composing coverage rec
         status: "queued",
       });
       expect(tasks.capture.askCoverage(["ask"]).work.map((task) => task.id)).toContain(child.id);
-      tasks.setParent(child.id, null, "firstmate");
+      tasks.setParent(child.id, null, "gm");
       expect(tasks.capture.askCoverage(["ask"]).work.map((task) => task.id)).not.toContain(
         child.id,
       );

@@ -86,7 +86,7 @@ describe("reading the star", () => {
     expect(f.asked).toEqual([]);
   });
 
-  // INF-17153: Settings' Community tab says the star is there after the visit that gave it.
+  // Settings' Community tab says the star is there after the visit that gave it.
   it("still asks once the page was opened, so a star given there shows", async () => {
     const f = setup(async () => ({ status: 204 }));
     recordStarPageOpened(f.settings, NOW);

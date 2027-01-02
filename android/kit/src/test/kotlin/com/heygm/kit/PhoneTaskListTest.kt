@@ -6,11 +6,11 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-2928 piece 1, the captain's direction A: the phone's Tasks list reads as the Mac's Tasks panel. These replay the
+ * The person's direction A: the phone's Tasks list reads as the Mac's Tasks panel. These replay the
  * desktop panel's own reading of one board (`rowsOf`, `earlierRowsOf`, `wordOf`, `trailingOf` and the folding headers'
  * counts), which scripts/generate-phone-scene.ts records, so the phone's groups, order, depth, words and trailing words
- * are the Mac's for the same rows. INF-6620 piece 5: its search's tag row and a pressed tag are the Mac's too
- * (`tagChipsOf`, `carriesTag`). INF-2820 piece 2: a project focus narrows every group and the tag row as the Mac's
+ * are the Mac's for the same rows. Its search's tag row and a pressed tag are the Mac's too
+ * (`tagChipsOf`, `carriesTag`). A project focus narrows every group and the tag row as the Mac's
  * Filter does (`NowFilter.projectId`). The iPhone's `PhoneTaskListTests`, on the same recording.
  */
 class PhoneTaskListTest {
@@ -58,7 +58,7 @@ class PhoneTaskListTest {
                         PhoneTaskList.Trailing(trailing["outOfReach"].bool!!, trailing["connecting"].bool!!, trailing["reach"].text!!),
                         list.trailing(row.task))
                     assertEquals("$key: its wait line", want["wait"].text, part.waitLine(row.task))
-                    // A pinned row keeps what its home gives it, a backlog row's Start among them (INF-3127).
+                    // A pinned row keeps what its home gives it, a backlog row's Start among them.
                     assertEquals("$key: its home", want["home"].text, part.home(row.task)?.raw)
                     val status = PhoneTaskFacts.status(row.task, now = reading.now)
                     assertEquals("$key: its mark", want["mark"].text, status.mark)
@@ -70,7 +70,7 @@ class PhoneTaskListTest {
     }
 
     /**
-     * INF-7344: each rest's sub-line sits above its first row in Working, waiting on others before put off by you, as
+     * Each rest's sub-line sits above its first row in Working, waiting on others before put off by you, as
      * the Mac's `restStartsOf` places it.
      */
     @Test fun eachRestsSublineSitsAboveItsFirstRow() {
@@ -78,7 +78,7 @@ class PhoneTaskListTest {
         val list = PhoneTaskList(reading.board, emptyList())
         val working = list.parts.first { it.section == PhoneTaskList.Section.group(PhoneTaskGroup.working) }
         val starts = working.rows.mapNotNull { row -> working.restStart(row)?.let { row.task.key to it } }
-        assertEquals(listOf("INF-2950", "INF-2951"), starts.map { it.first })
+        assertEquals(listOf("HGM-2950", "HGM-2951"), starts.map { it.first })
         assertEquals(listOf(PhoneTaskList.Rest.others, PhoneTaskList.Rest.you), starts.map { it.second })
     }
 }

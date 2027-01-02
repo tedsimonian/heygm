@@ -29,8 +29,8 @@ import {
   DASHBOARD_EXISTING_KEY,
   DASHBOARD_FEED_KEY,
   DASHBOARD_PROJECT_KEY,
-  FIRSTMATE_AFTER_MERGE_STEP,
-  FIRSTMATE_AFTER_MERGE_STORY_MARKER,
+  GM_AFTER_MERGE_STEP,
+  GM_AFTER_MERGE_STORY_MARKER,
   METER_AFTER_MERGE_STEP,
   NO_AFTER_MERGE_STORY_MARKER,
   WAITING_AFTER_MERGE_STORY_MARKER,
@@ -38,28 +38,28 @@ import {
 import { cardScroller, shownCard, stageAtRest } from "./stack";
 
 /**
- * INF-2796, the captain's Approve and build: a crewmate lists after-merge
+ * The person's Approve and build: a helper lists after-merge
  * steps on its merge card, and the app files each as a Continue task that
- * starts on its own once the merge goes through - and, in the captain's
+ * starts on its own once the merge goes through - and, in the person's
  * written-in words, "we should not mandate these follow up tasks though. a
  * merge can totally end without anything to continue".
  * Each test owns a disposable local-only git project, commissions a real task
- * through the app and merges only through the captain's click on its card.
+ * through the app and merges only through the person's click on its card.
  * The finish line is the task record: the origin closes merged, and the step's
  * task is active with nobody starting it. The hermetic launcher is its only
  * prerequisite; nothing is shared with another journey.
  *
- * The third test is the captain's "Build them in this change": a step like
+ * The third test is the person's "Build them in this change": a step like
  * DOP-299's goes to another project and waits for another task's merge, and a
  * step may name a task already on the board. Its own dashboard project holds
  * the feed task both steps wait for and the existing task the second names;
  * after the merge both are set to start on their own and stay held by the feed.
  *
- * The fourth test is INF-3060's finding 4, the captain's "an after-merge step
- * names its doer, and app changes go to the first mate": a step that removes
- * an Automation rule names the first mate, the card says so, and the merge
- * files it as a task assigned to the first mate, which no crewmate starts;
- * the first mate's next turn is handed the step by that task's key.
+ * The fourth test is an earlier task, the person's "an after-merge step
+ * names its doer, and app changes go to the GM": a step that removes
+ * an Automation rule names the GM, the card says so, and the merge
+ * files it as a task assigned to the GM, which no helper starts;
+ * the GM's next turn is handed the step by that task's key.
  */
 
 const DASHBOARD_FEED_TITLE = "Send the meter feed to the dashboard";
@@ -78,13 +78,13 @@ const VARIANTS = {
     name: "lists steps that wait for other work, in another project and on the board",
     marker: WAITING_AFTER_MERGE_STORY_MARKER,
   },
-  firstmate: {
+  gm: {
     name: "hands an app change to the GM with no task",
-    marker: FIRSTMATE_AFTER_MERGE_STORY_MARKER,
+    marker: GM_AFTER_MERGE_STORY_MARKER,
   },
 } as const;
 
-for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
+for (const variant of ["steps", "none", "waits", "gm"] as const) {
   const steps = variant === "steps" || variant === "waits";
   test(`a merge card ${VARIANTS[variant].name}`, async () => {
     test.setTimeout(3 * 60_000);
@@ -171,17 +171,17 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
       // once there is a drawn body to have none in.
       const body = cardBody(page, AFTER_MERGE_STORY_TITLE);
       await expect(body.locator("body")).toBeVisible({ timeout: 45_000 });
-      // The steps lead the card's body (INF-3149), inside its document.
+      // The steps lead the card's body, inside its document.
       const listed = body.getByRole("region", { name: AFTER_MERGE_LEAD });
       if (steps) {
         await expect(listed).toContainText(continueTitle);
         await expect(listed).toContainText(METER_AFTER_MERGE_STEP.goal);
-        await expect(listed).toContainText(AFTER_MERGE_DOER_WORDS.crewmate);
+        await expect(listed).toContainText(AFTER_MERGE_DOER_WORDS.helper);
       }
-      if (variant === "firstmate") {
-        await expect(listed).toContainText(FIRSTMATE_AFTER_MERGE_STEP.title);
-        await expect(listed).toContainText(FIRSTMATE_AFTER_MERGE_STEP.goal);
-        await expect(listed).toContainText(AFTER_MERGE_DOER_WORDS.firstmate);
+      if (variant === "gm") {
+        await expect(listed).toContainText(GM_AFTER_MERGE_STEP.title);
+        await expect(listed).toContainText(GM_AFTER_MERGE_STEP.goal);
+        await expect(listed).toContainText(AFTER_MERGE_DOER_WORDS.gm);
         await expect(listed).not.toContainText(AFTER_MERGE_TITLE_PREFIX);
       }
       if (variant === "waits") {
@@ -206,7 +206,7 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
         await regionShot(card, join(evidence, `merge-card-${variant}.png`));
         if (variant === "steps")
           await heroShot(launched.app, page, { region: card, name: "after-merge-steps" });
-        if (variant === "firstmate")
+        if (variant === "gm")
           await heroShot(launched.app, page, { region: card, name: "after-merge-doer" });
       }
 
@@ -266,26 +266,21 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
           goal: METER_AFTER_MERGE_STEP.goal,
           startPolicy: "when-ready",
         });
-      } else if (variant === "firstmate") {
-        // INF-8221 part 1: the merge files the step as a task assigned to
-        // the first mate, which no crewmate starts, and the settled wake
+      } else if (variant === "gm") {
+        // The merge files the step as a task assigned to
+        // the GM, which no helper starts, and the settled wake
         // names it by that task's key.
         await expect
           .poll(
             async () =>
               (await board()).tasks
-                .filter((row) => row.title === FIRSTMATE_AFTER_MERGE_STEP.title)
+                .filter((row) => row.title === GM_AFTER_MERGE_STEP.title)
                 .map((row) => row.status),
             { timeout: 45_000 },
           )
           .toEqual(["open"]);
-        const row = (await board()).tasks.find(
-          (task) => task.title === FIRSTMATE_AFTER_MERGE_STEP.title,
-        );
-        const handed = afterMergeWords(
-          [],
-          [{ ...FIRSTMATE_AFTER_MERGE_STEP, key: row?.key ?? "" }],
-        );
+        const row = (await board()).tasks.find((task) => task.title === GM_AFTER_MERGE_STEP.title);
+        const handed = afterMergeWords([], [{ ...GM_AFTER_MERGE_STEP, key: row?.key ?? "" }]);
         await expect
           .poll(
             () =>
@@ -299,8 +294,8 @@ for (const variant of ["steps", "none", "waits", "firstmate"] as const) {
           (await board()).tasks.filter((task) => task.title.startsWith(AFTER_MERGE_TITLE_PREFIX)),
         ).toEqual([]);
         const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), row?.id ?? "");
-        // The step waits for nothing, so the merge handed it to the first
-        // mate: open on request, with no start, since no crewmate holds it.
+        // The step waits for nothing, so the merge handed it to the
+        // GM: open on request, with no start, since no helper holds it.
         expect(detail).toMatchObject({
           status: "open",
           startPolicy: "on-request",

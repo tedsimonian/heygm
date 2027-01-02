@@ -1,5 +1,5 @@
 /**
- * The Android app's Google Play releases (part android-release of INF-10335's approved plan;
+ * The Android app's Google Play releases (part android-release of an approved plan;
  * docs/android.md, "Releases on Google Play"). android-release.yml runs each command:
  *
  *   resolve        the request's version, version code, source commit and mode

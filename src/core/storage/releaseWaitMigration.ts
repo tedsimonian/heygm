@@ -1,7 +1,7 @@
 import type { AppDatabase } from "./db";
 
 /**
- * Tag waits replace the release check and first releases (INF-7716's
+ * Tag waits replace the release check and first releases (an earlier task's
  * approved plan, Part 3; docs/saved-data-compatibility.md, "Release waits
  * moved to tags"). Once, at the first start of a build with this step:
  *
@@ -81,7 +81,7 @@ export function moveReleaseWaitsToTags(db: AppDatabase): void {
   };
   // A release event's id was `released:<task id>:<version>`; a run's events
   // are a JSON list of items with an `id`, and one not in that shape carried
-  // nothing, as did an item the event screen kept from the first mate.
+  // nothing, as did an item the event screen kept from the GM.
   // The run that delivered the named task's release, with its events and that task's id.
   const delivered = (
     id: string,

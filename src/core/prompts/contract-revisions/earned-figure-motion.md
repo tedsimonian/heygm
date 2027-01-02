@@ -1,8 +1,8 @@
 # A press shows what a still drawing cannot hold
 
-FI3-869's saved direction A, now requested for implementation, with previews exempt and the brief's figure-for-each-part sentence unchanged.
+An earlier task's saved direction A, now requested for implementation, with previews exempt and the brief's figure-for-each-part sentence unchanged.
 `CARD_AUTHORING` tests what a press adds rather than naming subjects that must play.
-A figure plays only when a press shows what one still drawing cannot hold: the same thing in two places, as a card moving through a stack or crew arriving on a ring, or more states than panels would fit.
+A figure plays only when a press shows what one still drawing cannot hold: the same thing in two places, as a card moving through a stack or studio arriving on a ring, or more states than panels would fit.
 A figure with one value the reader would vary keeps one control that redraws it.
 Everything else stays still, including timelines, charts, numbered steps and flows; a cursor or highlight sweeping a drawing that already shows every state adds nothing.
 Previews stay exempt because they draw something that does not exist yet.

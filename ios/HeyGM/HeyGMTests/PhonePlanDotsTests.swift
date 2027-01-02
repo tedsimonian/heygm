@@ -3,7 +3,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-17262: the crew summary held each row of its plan's short labels to 15 points, so at large text they ran into the
+/// The studio summary held each row of its plan's short labels to 15 points, so at large text they ran into the
 /// dots over them and the line under them. At every text size the iPhone offers, a row stays inside the plan dots' own
 /// height, which the summary keeps ten points over that line, and past eight dots, where the labels stagger, both rows
 /// stay clear of the dots between them.

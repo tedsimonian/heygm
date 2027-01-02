@@ -15,7 +15,7 @@ import type { PlacedWorkData, PlacedWorkScores } from "./placedWork";
 /**
  * Binds the pure account-selection policy to live inputs (the vault's
  * account pool, the per-account quota snapshot, the provider pin, the
- * Firstmate flagship reservation) and records every decision with its
+ * GM flagship reservation) and records every decision with its
  * reasons in the decision ledger (`account` rows) - the "why this account"
  * surface, beside the `routing` rows.
  *
@@ -26,7 +26,7 @@ import type { PlacedWorkData, PlacedWorkScores } from "./placedWork";
  * it out is never a candidate (`usedOn`), whatever else would rank it.
  */
 
-/** The flagship keeps this much headroom in reserve from crewmate burn. */
+/** The flagship keeps this much headroom in reserve from helper burn. */
 export const FLAGSHIP_RESERVE_FLOOR_PERCENT = 15;
 
 /**
@@ -59,7 +59,7 @@ export type AccountPool = {
   heldSpent?(accountId: string): boolean;
   /**
    * The models of the account a spent allowance holds now (docs/quota.md,
-   * "A hold on one model"), by the hold that also holds a crew lane on one
+   * "A hold on one model"), by the hold that also holds a studio lane on one
    * (`AccountServeability.modelHeld`): no reading shows it, and the
    * account's other models serve on.
    */
@@ -76,7 +76,7 @@ export type AccountSelectorOptions = {
    */
   placedSource?: string;
   quota: { latest(): QuotaSnapshotView | undefined };
-  /** The Firstmate flagship account to protect, when one is pinned. */
+  /** The GM flagship account to protect, when one is pinned. */
   flagshipAccountId: () => string | null;
   /** The decision ledger every selection is recorded in. */
   decisions: Pick<DecisionStore, "recordAccount" | "latestRouting">;
@@ -84,7 +84,7 @@ export type AccountSelectorOptions = {
   now?: () => number;
   /**
    * The models each account lists (`AccountVault.availableModelsByAccount`):
-   * a crewmate's pick leaves out an account whose list names other models
+   * a helper's pick leaves out an account whose list names other models
    * but not this one, so the account bound serves the model routing chose.
    * An account with no list, or an empty one, stands in only when no
    * sibling's list names the model. Undefined, as for a computer too old
@@ -156,16 +156,16 @@ export class AccountSelector {
 
   /**
    * Pick the account of `piProviderId` serving a task spawn, and record why.
-   * A crewmate's spawn names its `crew` model: the accounts are read in that
-   * model's scope and ranked by the crew allowance bands, as routing ranked
-   * the model (INF-1714); a decision model's call names none.
+   * A helper's spawn names its `studio` model: the accounts are read in that
+   * model's scope and ranked by the studio allowance bands, as routing ranked
+   * the model; a decision model's call names none.
    */
   async selectForSpawn(
     taskId: string,
     provider: string,
-    crew?: { model: string },
+    studio?: { model: string },
   ): Promise<string | undefined> {
-    const pick = await this.pickForSpawn(taskId, provider, crew);
+    const pick = await this.pickForSpawn(taskId, provider, studio);
     pick.record();
     pick.selected();
     return pick.accountId;
@@ -182,10 +182,10 @@ export class AccountSelector {
   async pickForSpawn(
     taskId: string,
     piProviderId: string,
-    crew?: { model: string; passing?: readonly string[] },
+    studio?: { model: string; passing?: readonly string[] },
   ): Promise<{ accountId?: string; record(): void; selected(): void }> {
     const placed = await this.preparePlaced();
-    const decision = this.readFacts(() => this.decide(piProviderId, crew, placed, taskId));
+    const decision = this.readFacts(() => this.decide(piProviderId, studio, placed, taskId));
     if (!decision) return { record: () => {}, selected: () => {} };
     const as = this.options.recordAs;
     const key = (accountId: string) => (as ? as.key(accountId) : accountId);
@@ -308,7 +308,7 @@ export class AccountSelector {
   }
 
   /**
-   * The account a crewmate's spawn on `model` would bind now, recording
+   * The account a helper's spawn on `model` would bind now, recording
    * nothing: routing ranks the model by this account's reading, so the
    * model and the account that serves it are judged on the same facts.
    * `placed` is the work the routing evaluation already read; `passing`
@@ -316,7 +316,7 @@ export class AccountSelector {
    * account the task's project may use serves the model, which leaves the
    * model out of that task's choice.
    */
-  crewAccount(
+  studioAccount(
     piProviderId: string,
     model: string | undefined,
     placed?: PlacedWorkData,
@@ -403,15 +403,15 @@ export class AccountSelector {
 
   private decide(
     piProviderId: string,
-    crew: { model?: string; passing?: readonly string[] } | undefined,
+    studio: { model?: string; passing?: readonly string[] } | undefined,
     placed: PlacedWorkData | undefined,
     taskId?: string,
   ) {
     const project = this.projectOf(taskId);
     // An account that already failed to open the model is passed over.
     const candidatesBy = (heldModel: "spent" | "as-read") =>
-      this.candidatesFor(piProviderId, crew?.model, placed, project, heldModel).filter(
-        (row) => !crew?.passing?.includes(row.accountId),
+      this.candidatesFor(piProviderId, studio?.model, placed, project, heldModel).filter(
+        (row) => !studio?.passing?.includes(row.accountId),
       );
     const pinned = this.options.pool.pinnedAccount(piProviderId);
     const flagship = this.options.flagshipAccountId();
@@ -423,7 +423,7 @@ export class AccountSelector {
         ...(flagship
           ? { protect: { accountId: flagship, floorPercent: FLAGSHIP_RESERVE_FLOOR_PERCENT } }
           : {}),
-        ...(crew ? { bands: true } : {}),
+        ...(studio ? { bands: true } : {}),
         project,
       }),
       pool: candidates,
@@ -432,7 +432,7 @@ export class AccountSelector {
     const candidates = candidatesBy("spent");
     if (candidates.length === 0) return undefined;
     const free = pickFrom(candidates);
-    if (free.accountId || !candidates.some((row) => this.holdsModel(row.accountId, crew?.model)))
+    if (free.accountId || !candidates.some((row) => this.holdsModel(row.accountId, studio?.model)))
       return free;
     // Routing reads no hold on one model, so it still chose this one: the pick
     // binds an account that holds it, whose lane waits for the hold's reset,
@@ -442,8 +442,8 @@ export class AccountSelector {
 
   /**
    * The account of the provider that would take `project`'s work off
-   * `fromAccountId` if the captain moved it (the switch card): past the pin,
-   * since the captain's click is the move, never past Use on. Records
+   * `fromAccountId` if the person moved it (the switch card): past the pin,
+   * since the person's click is the move, never past Use on. Records
    * nothing.
    */
   roomElsewhere(
@@ -463,7 +463,7 @@ export class AccountSelector {
         ? { protect: { accountId: flagship, floorPercent: FLAGSHIP_RESERVE_FLOOR_PERCENT } }
         : {}),
       project,
-      // Only for the switch card's offer to the captain, never for binding.
+      // Only for the switch card's offer to the person, never for binding.
       accountMode: "spread",
     }).accountId;
   }
@@ -637,7 +637,7 @@ export class AccountSelector {
       .list(piProviderId)
       .filter((account) => account.enabled && !this.allows(account.id, project))
       .map(
-        // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+        // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
         (account) => `skipped ${account.label}: its Use on leaves out this project`,
       );
   }

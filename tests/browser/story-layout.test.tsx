@@ -19,7 +19,7 @@ import { inCardBody } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * INF-467 direction B, and INF-706's approved table (the captain: "a table
+ * And an earlier task's approved table (the person: "a table
  * format may work better, and before/after would be in the table header"):
  * real release-note pictures, two per state, stay whole; each view's caption
  * sits above its table, Before and After head their own columns, matching
@@ -27,7 +27,7 @@ import { openWindow } from "./window";
  * before the table keeps its old drawing. Publication itself is owned by
  * forge-signin.spec.ts; this owns the layout.
  *
- * INF-16998's approved plan (the captain: "each before/after comparison
+ * An approved plan (the person: "each before/after comparison
  * needs to have an easy toggle between this new mode vs the side by side
  * view"): each changed view's pair opens as one picture split by a line, at
  * one scale, and flips to side by side on its own. How the line moves is
@@ -36,7 +36,7 @@ import { openWindow } from "./window";
 
 test("a saved story pairs the states of each view and preserves the old drawing", async () => {
   const bridge = fakeBridge(await seededHome(STORY));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await page.viewport(1280, 1800);
   await openWindow(bridge);
 
@@ -69,7 +69,7 @@ test("a saved story pairs the states of each view and preserves the old drawing"
       { word: "Side by side", checked: "false", focused: false },
     ]);
     expect(pair.stage).toMatchObject({ role: "slider", now: 50, text: "Before 50%, After 50%" });
-    // An up-down finger scrolls the card; only a sideways one moves the line (INF-13060).
+    // An up-down finger scrolls the card; only a sideways one moves the line.
     expect(pair.stage?.touch).toBe("pan-y");
     const [beforeLabel, afterLabel] = pair.labels;
     if (!pair.switchBox || !pair.headBox || !beforeLabel?.box || !afterLabel?.box) {
@@ -131,7 +131,7 @@ test("a saved story pairs the states of each view and preserves the old drawing"
   await commands.clickInFrame(BODY, SWITCH(1, "side"), { x: 0.5, y: 0.5 });
   await expect.poll(async () => (await pairs()).map((pair) => pair.mode)).toEqual(["side", "side"]);
 
-  // Section: side by side is the INF-706 table look. Each view: its caption,
+  // Section: side by side is the earlier task table look. Each view: its caption,
   // then its pairs, each picture under its own label, Before left of After.
   const sideBySide = await pairs();
   const caption = await inCardBody(
@@ -184,12 +184,12 @@ test("a saved story pairs the states of each view and preserves the old drawing"
   await showDrawnCard(FIGURE);
   expect(await picturesDecoded(FIGURE)).toBe(2);
   const figure = await inCardBody(FIGURE, () => {
-    const block = document.querySelector(".inf-compare");
-    const stage = block?.querySelector(".inf-compare-stage");
+    const block = document.querySelector(".gm-compare");
+    const stage = block?.querySelector(".gm-compare-stage");
     return {
-      mode: block?.getAttribute("data-inf-compare-mode"),
-      labels: [...(block?.querySelectorAll("[data-inf-compare-label]") ?? [])].map((label) =>
-        label.getAttribute("data-inf-word"),
+      mode: block?.getAttribute("data-gm-compare-mode"),
+      labels: [...(block?.querySelectorAll("[data-gm-compare-label]") ?? [])].map((label) =>
+        label.getAttribute("data-gm-word"),
       ),
       name: stage?.getAttribute("aria-label"),
       captionAfter: block?.nextElementSibling?.localName,

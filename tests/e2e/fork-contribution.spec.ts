@@ -50,7 +50,7 @@ test("a contribution asks once for its fork, publishes text upstream and waits w
     await expect(
       cardBody(page, CONTRIBUTION_TITLE).getByText(CONTRIBUTION_WORDS.waiting, { exact: true }),
     ).toBeVisible();
-    // The captain's approved plan for commits that credit nobody: the home's git names
+    // The person's approved plan for commits that credit nobody: the home's git names
     // contributor@example.invalid, a reserved address, so the card says so and the request opened.
     await expect(
       cardBody(page, CONTRIBUTION_TITLE).getByText(m.cardContributionUncredited({ count: 1 }), {

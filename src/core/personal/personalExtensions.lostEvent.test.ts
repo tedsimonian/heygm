@@ -55,7 +55,7 @@ async function atRest(): Promise<void> {
   expect(vi.getTimerCount(), "no clock runs at rest").toBe(0);
 }
 
-// Intent (INF-14934): a file saved in the personal panel workspace reaches the
+// Intent: a file saved in the personal panel workspace reaches the
 // rails even when macOS loses its folder event, while a workspace at rest
 // still wakes nothing.
 describe("a save whose folder event is lost", () => {

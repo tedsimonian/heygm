@@ -23,7 +23,7 @@ import java.net.URL
 import java.security.MessageDigest
 
 /**
- * The `push` part (scripts/android-test-plan.ts), what the iPhone's `testCardPushes` checks, on Android (INF-11631;
+ * The `push` part (scripts/android-test-plan.ts), what the iPhone's `testCardPushes` checks, on Android (an earlier task;
  * docs/android.md, "Card alerts"). Intent: the phone asks once after joining, hands its computer an FCM registration,
  * and a new card on the computer reaches the phone as an alert with the card's own words whose tap opens that card.
  *

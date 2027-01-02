@@ -20,18 +20,18 @@ import { pressKey, runFromSearch } from "./windowKeys";
 const PULL = 55;
 
 /**
- * INF-3169's plan, piece 3: "a Close as done button on a started task's
+ * A plan, piece 3: "a Close as done button on a started task's
  * record with one confirm", reached from command search too, and the
  * delivery facts the close read shown on the record, in its Delivered
- * row. The captain's picks keep an open pull request open. The
+ * row. The person's picks keep an open pull request open. The
  * record, the host's close, the saved record and the stand-in GitHub it
  * reads are real; no model turn runs and no account or shared data is used.
  */
-test("Close as done on a started task's record asks once, closes it on the captain's word and shows how it was delivered", async () => {
+test("Close as done on a started task's record asks once, closes it on the person's word and shows how it was delivered", async () => {
   const userDataDir = scratchDir("heygm-close-as-done-");
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = "fm/task-meter";
+  const branch = "heygm/task-meter";
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");

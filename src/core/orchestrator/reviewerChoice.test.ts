@@ -9,7 +9,7 @@ import {
   reviewerChoiceOptions,
 } from "./reviewerChoice";
 
-// INF-5021's approved plan: the decision model's answer becomes a pick only
+// An approved plan: the decision model's answer becomes a pick only
 // as the plan says - a model a direction calls for, a wait only for a model
 // that cannot review now and a direction that says to wait, else the usual pick.
 
@@ -77,7 +77,7 @@ describe("askReviewerChoice", () => {
       model: "Opus 5.5",
       rigor: "Default",
     },
-    started: "first-mate",
+    started: "gm",
     usual: "GPT-6.2 Sol (openai-codex/gpt-6.2-sol)",
     directions: ["Independent reviews run on GPT-6.2 Sol."],
     models,

@@ -1,6 +1,6 @@
 /**
  * The folder-holder stop signals a program only once its birth reads equal
- * to the one recorded with it (INF-3504, filed from INF-3457's test-run
+ * to the one recorded with it (filed from an earlier task's test-run
  * cleanup; docs/leftover-programs.md, "At the close"). A failed read of the
  * process table proves nothing about who holds the number now, so the
  * program is left as it is and counts as surviving, never as ended.
@@ -10,7 +10,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { endHolder, type FolderHolder } from "./folderHolders";
 import type { ProcessReading } from "./processResources";
 
-// INF-2570's Nov 3 leftovers: a VM process holding a closed task's folder.
+// An earlier task's Nov 3 leftovers: a VM process holding a closed task's folder.
 const HOLDER: FolderHolder = {
   pid: 4242,
   started: "Tue Nov  3 21:25:01 2026",

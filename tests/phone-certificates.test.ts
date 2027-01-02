@@ -4,7 +4,7 @@ import { certificateCleanup, signingFingerprints } from "../scripts/phone-certif
 import type { AppleRead } from "../scripts/phone-release";
 import { phoneCertificateFixture } from "./helpers/phoneCertificateFixture";
 
-// INF-259: only release-key API certificates, not a job signer, older than a day,
+// Only release-key API certificates, not a job signer, older than a day,
 // on the Mac mini. Real public X.509 fixtures; no private key or keychain access.
 let certificates: Record<string, X509Certificate>;
 beforeAll(() => {
@@ -37,7 +37,7 @@ function options(read: AppleRead) {
   };
 }
 
-describe("INF-259 safe certificate cleanup", () => {
+describe("HGM-259 safe certificate cleanup", () => {
   it("lists an old key-made certificate without revoking, and keeps personal, other-key and distribution certificates", async () => {
     const calls: string[] = [];
     const result = await certificateCleanup(

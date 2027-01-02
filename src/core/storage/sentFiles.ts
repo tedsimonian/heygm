@@ -3,9 +3,9 @@ import { steerPictures } from "./sentPictureRead";
 
 /**
  * Files you sent (docs/composer.md, "Files you sent"): the text files a
- * captain's line carried, read back by name and size from the record that
- * kept them, for a view to draw as a row in place of the preview the first
- * mate read. Where each copy lives stays here.
+ * person's line carried, read back by name and size from the record that
+ * kept them, for a view to draw as a row in place of the preview the
+ * GM read. Where each copy lives stays here.
  */
 
 function parsed(json: string | null | undefined): unknown {
@@ -29,13 +29,13 @@ export function filesIn(value: unknown): SentFile[] {
   });
 }
 
-/** A message's text files (`captain_asks.images_json`, beside its pictures). */
+/** A message's text files (`person_asks.images_json`, beside its pictures). */
 export function askFiles(json: string | null): SentFile[] {
   return filesIn(parsed(json));
 }
 
 /**
- * A captain's thread line's text files (`card_messages.files_json`), kept by
+ * A person's thread line's text files (`card_messages.files_json`), kept by
  * name and size alone; a line a build before that kept whole entries reads
  * the same.
  */
@@ -74,20 +74,20 @@ export function spanWords(steer: SteerShape): string | undefined {
 }
 
 /**
- * The words a captain's steer that sent files typed: those it saved apart
+ * The words a person's steer that sent files typed: those it saved apart
  * (`SteerEventData.typed`), else the span its text carries; undefined for a
  * steer that sent no file, or one whose words cannot be found.
  */
 export function steerTyped(steer: SteerShape): string | undefined {
-  if (steer.actor !== "captain" || !steerFiles(steer).length) return undefined;
+  if (steer.actor !== "person" || !steerFiles(steer).length) return undefined;
   const typed = steer.data?.typed;
   return typeof typed === "string" ? typed : spanWords(steer);
 }
 
 /**
- * A captain's steer as a text-only reader shows it (task history, task
+ * A person's steer as a text-only reader shows it (task history, task
  * detail, the event stream): their words and the files' names, never the
- * previews and pointers the crewmate was sent. The saved steer keeps them.
+ * previews and pointers the helper was sent. The saved steer keeps them.
  */
 export function steerReceipt(steer: SteerShape): string {
   const typed = steerTyped(steer);

@@ -5,7 +5,7 @@ import {
   phoneRenderProcesses,
 } from "./helpers/phoneStacks";
 
-// INF-1936: the captain asks for the owned WebContent and GPU on a rendering
+// The person asks for the owned WebContent and GPU on a rendering
 // fault, never processes on another simulator. App/service identities come from
 // run 41091833322's host readings. Child PIDs and observation times come from its
 // native running-state readings; the process reader stands in for live ps using
@@ -51,7 +51,7 @@ const extensions: PhoneWebProcess[] = [
 const base = [app, manager, launcher];
 const all = [...base, web, gpu];
 
-describe("INF-1936 samples only the fault's app-owned WebKit processes", () => {
+describe("HGM-1936 samples only the fault's app-owned WebKit processes", () => {
   it("confirms stable host identities and places the fault's children first", async () => {
     const read = vi.fn(async (_pids: number[]) => all);
     expect(await phoneRenderProcesses(owner, app.pid, extensions, read)).toEqual({

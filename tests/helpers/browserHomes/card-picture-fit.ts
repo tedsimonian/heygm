@@ -7,11 +7,11 @@ import type { HomeRead } from "../browserFreshHome";
 const CARD_ID = "card-picture-fit";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 type Words = { title: string; picture: SeedPicture };
 
-/** A crewmate's card naming one very wide picture it wrote into its working copy. */
+/** A helper's card naming one very wide picture it wrote into its working copy. */
 export default async function seed(userDataDir: string, { title, picture }: Words): Promise<void> {
   const db = openDatabase(userDataDir);
   try {
@@ -27,8 +27,8 @@ export default async function seed(userDataDir: string, { title, picture }: Word
       {
         id: CARD_ID,
         taskId: task.id,
-        author: "crewmate",
-        meta: "crewmate",
+        author: "helper",
+        meta: "helper",
         priority: 15,
         title,
         body: `<p>The meter row, end to end.</p><img src="${picture.path}" alt="${picture.alt}">`,

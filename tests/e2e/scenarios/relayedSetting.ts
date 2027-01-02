@@ -2,21 +2,21 @@ import type { Scenario, ScenarioAnswer } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * Hermetic replay for INF-751, not a claim that a live model obeys: the
- * captain chooses a setting on a crewmate's card and never types it. The
- * crewmate puts up a decision whose default switches the app to the light
- * theme; his click reaches the crewmate, which reports it with
- * needs_firstmate. The first mate, woken by that report and not by his
+ * Hermetic replay for an earlier task, not a claim that a live model obeys: the
+ * person chooses a setting on a helper's card and never types it. The
+ * helper puts up a decision whose default switches the app to the light
+ * theme; his click reaches the helper, which reports it with
+ * needs_gm. The GM, woken by that report and not by his
  * words, applies the catalog's `theme` line through app_change with his
  * choice as its evidence. The journey that names this scenario passes a
- * `seen` box, where the first mate's tool results land for it to read.
+ * `seen` box, where the GM's tool results land for it to read.
  */
-// e2e-typed-words: the captain's own words that start a scripted spawn; they only share a phrase with the product's
+// e2e-typed-words: the person's own words that start a scripted spawn; they only share a phrase with the product's
 export const RELAYED_SETTING_MARKER = "compare the board in both themes";
 export const RELAYED_SETTING_CARD = "The task board reads better in the light theme";
 export const RELAYED_SETTING_CHOICE = { id: "use-light", label: "Use the light theme" };
-/** The first mate's evidence: his choice, as the crewmate relayed it. */
-// e2e-typed-words: the scripted first mate's own evidence; it only shares a phrase with the product's
+/** The GM's evidence: his choice, as the helper relayed it. */
+// e2e-typed-words: the scripted GM's own evidence; it only shares a phrase with the product's
 export const RELAYED_SETTING_EVIDENCE = `The user chose "${RELAYED_SETTING_CHOICE.label}" on the helper's card about the task board.`;
 const RELAY_ASK = "switch the app to the light theme, as the user chose on my card";
 
@@ -24,17 +24,13 @@ export type RelayedSettingSeen = { results: string[] };
 
 export function relayedSetting(seen: RelayedSettingSeen): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream }) =>
-      wantsStream ? move(body, isFirstmate, seen) : undefined;
+    ({ body, isGm, wantsStream }) =>
+      wantsStream ? move(body, isGm, seen) : undefined;
 }
 
-function move(
-  body: string,
-  firstmate: boolean,
-  seen: RelayedSettingSeen,
-): ScenarioAnswer | undefined {
+function move(body: string, gm: boolean, seen: RelayedSettingSeen): ScenarioAnswer | undefined {
   const { user, results } = sinceLastUser(body);
-  if (firstmate) {
+  if (gm) {
     // Only the report that relays his choice; the shared stand-in spawns.
     if (!user.includes(RELAY_ASK)) return undefined;
     if (results.length > 0) {
@@ -64,7 +60,7 @@ function move(
           args: {
             text: `The user chose "${RELAYED_SETTING_CHOICE.label}" on the card.`,
             summary: "The user chose the light theme for the task board.",
-            needs_firstmate: RELAY_ASK,
+            needs_gm: RELAY_ASK,
           },
         },
       ],

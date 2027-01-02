@@ -113,7 +113,7 @@ class Trial {
 const read = () => new Promise<void>((resolve) => setImmediate(resolve));
 const STEPS = 6;
 
-// INF-17728: a paired trial goes on while its builder's background work runs and through the turn that
+// A paired trial goes on while its builder's background work runs and through the turn that
 // work's end brings, and ends only at the accepted story, a turn that leaves none, or a limit. Bounded
 // check: every order of up to six client steps with up to two jobs, each read by the runner in every
 // grouping, since a busy runner reads several of the client's lines in one go.

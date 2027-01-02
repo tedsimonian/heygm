@@ -5,10 +5,10 @@ import { type Options, query } from "@anthropic-ai/claude-agent-sdk";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { writeMockClaudeClient } from "../../../tests/e2e/mockClaudeClient";
 import { type StubApi, startStubApi } from "../../../tests/helpers/anthropicDialect";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seatSpec } from "../../../tests/helpers/seatSession";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { questionSessionSpec } from "../session/questionSession";
 import { LOCAL_MACHINE_ID, type SessionSpec } from "../session/session";
@@ -22,8 +22,8 @@ import { encodeClaudeProjectDir } from "./claudeTranscript";
 vi.setConfig({ testTimeout: 15_000 });
 
 /**
- * The person's own Claude notes never reach a session the app opens
- * (FI3-795), on the client the product would run - the override, else the
+ * The person's own Claude notes never reach a session the app opens,
+ * on the client the product would run - the override, else the
  * installed one, else the SDK's own copy - boxed by the e2e stub
  * (`tests/e2e/mockClaudeClient.ts` turn mode) with the options the app opens
  * each shape with (`claudeSessionOptions`).
@@ -79,7 +79,7 @@ function plantNotes(folder: string): void {
   );
 }
 
-type Shape = "crewmate" | "seat" | "question";
+type Shape = "helper" | "seat" | "question";
 
 /**
  * A session of the given shape in a box of its own: a throwaway HOME holding
@@ -99,16 +99,16 @@ function boxed(shape: Shape) {
   for (const folder of folders) plantNotes(folder);
   const binding = { backend: "claude" as const, accountId: "acct_claude_notes" };
   const spec: SessionSpec =
-    shape === "crewmate"
-      ? crewmateSessionSpec(
+    shape === "helper"
+      ? helperSessionSpec(
           appPathsFor(scratchDir("heygm-claude-notes-app-")),
-          { ...crewmateToolDelegate(), machineId: LOCAL_MACHINE_ID, cwd },
+          { ...helperToolDelegate(), machineId: LOCAL_MACHINE_ID, cwd },
           binding,
         )
       : shape === "seat"
         ? seatSpec({
             cwd,
-            sessionsDir: join(home, "firstmate", "sessions"),
+            sessionsDir: join(home, "gm", "sessions"),
             binding,
             model: { provider: "anthropic-claude", id: MODEL },
             tools: [],
@@ -159,7 +159,7 @@ async function served(options: Options): Promise<string> {
 }
 
 describe("the person's Claude notes and a session the app opens", () => {
-  for (const shape of ["crewmate", "seat", "question"] as const) {
+  for (const shape of ["helper", "seat", "question"] as const) {
     it(`serves the ${shape} none of the notes, nor where they are kept`, async () => {
       const box = boxed(shape);
       const sent = await served(box.options());

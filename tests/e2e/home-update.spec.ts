@@ -15,22 +15,22 @@ import { HELD_CALL_MARKER, heldCall, heldCallPipe, releaseHeldCall } from "./sce
 import { pressKey, runFromSearch, untilFocused } from "./windowKeys";
 
 /**
- * Updating the first mate's computer from a paired Mac (docs/view.md,
- * "Updating the first mate's computer"; INF-4012's direction 1, which the
- * captain chose with "1 and 2 together"). The Mac where Firstmate lives speaks
+ * Updating the GM's computer from a paired Mac (docs/view.md,
+ * "Updating the GM's computer"; an earlier task, which the
+ * person chose with "1 and 2 together"). The Mac where GM lives speaks
  * a newer major past this build's floor, so the view reads only; from
  * Settings, General it still starts that Mac's own update by keys, which runs
- * the real update controller and the crew's save there, and that Mac's update
+ * the real update controller and the studio's save there, and that Mac's update
  * notice opens and names the view that asked. Data: two throwaway data
  * folders; the newer contract and floor stood in on the home
  * (`HEYGM_CONTRACT_VERSION`, `HEYGM_VIEW_FLOOR`) and its release
  * feed and copy replacement stood in (`HEYGM_MAC_UPDATE_STAND_IN`,
  * src/main/host/macUpdateStandIn.ts), so nothing is downloaded or replaced.
- * In the first journey a crewmate there makes a call that runs until the
+ * In the first journey a helper there makes a call that runs until the
  * journey ends it (scenarios/heldCall.ts), so the update saves running
- * work and the view's Update later lets it go. The other journeys' first
- * mate is started by a command (docs/run.md), so the window opened beside it
- * installs, as a release's would; when that window is closed, the first mate
+ * work and the view's Update later lets it go. The other journeys'
+ * GM is started by a command (docs/run.md), so the window opened beside it
+ * installs, as a release's would; when that window is closed, the GM
  * asks for it, and the journey opens it as macOS would
  * (`HEYGM_OPEN_WINDOW_STAND_IN`, src/main/host/openWindowStandIn.ts).
  */
@@ -58,8 +58,8 @@ async function viewJoining(home: LaunchedApp): Promise<LaunchedApp> {
 }
 
 /**
- * The view opens the row by command search, where the first mate's computer
- * leads (INF-14651's plan): Check for updates reads that computer's release
+ * The view opens the row by command search, where the GM's computer
+ * leads (a plan): Check for updates reads that computer's release
  * source now, and Update by keys asks first, naming the version and the
  * computers that follow it.
  */
@@ -67,7 +67,7 @@ async function armFromView(view: LaunchedApp, shots: string): Promise<Locator> {
   await runFromSearch(view.app, view.page, "updates.home");
   const row = view.page.locator("[data-home-update]");
   await expect(row).toHaveAttribute("data-home-update", "offered");
-  await expect(row).toContainText(m.settingsHomeUpdateFirstMate());
+  await expect(row).toContainText(m.settingsHomeUpdateGm());
   // The plan keeps the command working: its focus rests on Update, past Check for updates.
   await untilFocused(row.getByRole("button", { name: m.viewHomeUpdateButton({ name: HOME }) }));
   await expect(row.locator("[data-home-update-line]")).toContainText(
@@ -76,7 +76,7 @@ async function armFromView(view: LaunchedApp, shots: string): Promise<Locator> {
   await runFromSearch(view.app, view.page, "updates.check");
   await expect(row.locator("[data-home-update-line]")).toContainText(m.updateCheckedNow());
   await expect(row.locator(`[data-home-follower-here]`)).toContainText(VIEW);
-  // The captain's pick on INF-14651 (others_shown=rows): each computer that
+  // The person's pick on an earlier task (others_shown=rows): each computer that
   // follows shows its own step, here connected on the same version.
   await expect(row.locator(`[data-home-follower-here]`)).toHaveAttribute(
     "data-home-follower",
@@ -94,7 +94,7 @@ async function armFromView(view: LaunchedApp, shots: string): Promise<Locator> {
   return row;
 }
 
-/** The home's controller downloads, saves the crew's work and installs; the row says it restarts. */
+/** The home's controller downloads, saves the studio's work and installs; the row says it restarts. */
 async function restarting(row: Locator, shots: string): Promise<void> {
   // The stand-in replaces nothing and never answers, as a release quitting to restart would not.
   await expect(row).toHaveAttribute("data-home-update", "restarting", { timeout: 60_000 });
@@ -119,7 +119,7 @@ async function homeSaysWhoAsked(home: LaunchedApp, shot: string): Promise<void> 
   await regionShot(home.page.locator("[data-update-channel]"), test.info().outputPath(shot));
 }
 
-test("a Mac reading only starts the first mate's computer's own update, puts it off while work runs there, and that computer says who asked", async () => {
+test("a Mac reading only starts the GM's computer's own update, puts it off while work runs there, and that computer says who asked", async () => {
   test.setTimeout(240_000);
   const opened: LaunchedApp[] = [];
   const pipe = heldCallPipe(scratchDir("heygm-home-update-held-"));
@@ -136,7 +136,7 @@ test("a Mac reading only starts the first mate's computer's own update, puts it 
       },
     });
     opened.push(home);
-    // A crewmate on the first mate's computer makes a call that has not finished.
+    // A helper on the GM's computer makes a call that has not finished.
     await promptInput(home.page).fill(`${SPAWN_PROMPT_MARKER} ${HELD_CALL_MARKER}`);
     await promptInput(home.page).press("Enter");
     const view = await viewJoining(home);
@@ -150,7 +150,7 @@ test("a Mac reading only starts the first mate's computer's own update, puts it 
     // Past the floor: the view reads only, and its pill names the side to update.
     await expect(view.page.locator("[data-view-pill]")).toHaveCount(1);
 
-    // Update counts the running work in the open and names it in a closed list, the captain's
+    // Update counts the running work in the open and names it in a closed list, the person's
     // "this gigantic text blob is bad UX", and the home saves it first: Update later lets it go.
     const row = await armFromView(view, "view");
     await expect(row.locator("[data-home-update-stops]")).toContainText(
@@ -176,7 +176,7 @@ test("a Mac reading only starts the first mate's computer's own update, puts it 
     await pressKey(row.getByRole("button", { name: m.viewHomeUpdateLater() }), "Enter");
     await expect(row).toHaveAttribute("data-home-update", "offered");
     await regionShot(row, test.info().outputPath("view-later.png"));
-    // Nothing was installed, and the crewmate's call was never cut off.
+    // Nothing was installed, and the helper's call was never cut off.
     expect(await home.page.evaluate(() => window.heygm.update.status())).toMatchObject({
       updateAvailable: true,
       latestVersion: OFFERED,
@@ -200,7 +200,7 @@ test("a Mac reading only starts the first mate's computer's own update, puts it 
   }
 });
 
-test("a first mate a command started installs a view's update through the window beside it", async () => {
+test("a GM a command started installs a view's update through the window beside it", async () => {
   test.setTimeout(180_000);
   const opened: LaunchedApp[] = [];
   try {
@@ -219,14 +219,14 @@ test("a first mate a command started installs a view's update through the window
     opened.push(view);
     await updateFromView(view, "command-view");
     await homeSaysWhoAsked(beside, "command-beside-notice.png");
-    // The command is still the first mate: the window's install never replaced it.
+    // The command is still the GM: the window's install never replaced it.
     expect(ran.child.exitCode).toBeNull();
   } finally {
     for (const app of opened.reverse()) await app.close().catch(() => {});
   }
 });
 
-test("a first mate a command started opens its closed window to install a view's update", async () => {
+test("a GM a command started opens its closed window to install a view's update", async () => {
   test.setTimeout(240_000);
   const opened: LaunchedApp[] = [];
   try {
@@ -240,14 +240,14 @@ test("a first mate a command started opens its closed window to install a view's
     opened.push(first);
     const view = await viewJoining(first);
     opened.push(view);
-    // The window closes; the view still reaches the first mate the command runs.
+    // The window closes; the view still reaches the GM the command runs.
     await first.close();
     const row = await armFromView(view, "closed-view");
     await view.page.keyboard.press("Enter");
     await expect(row).toHaveAttribute("data-home-update", "starting");
     await expect(row).toContainText(m.viewHomeUpdateStarting({ name: HOME }));
     await regionShot(row, test.info().outputPath("closed-view-starting.png"));
-    // The first mate asked once for its window; the journey opens it as macOS would.
+    // The GM asked once for its window; the journey opens it as macOS would.
     await expect.poll(() => existsSync(asks), { timeout: 30_000 }).toBe(true);
     expect(readFileSync(asks, "utf8")).toBe("open\n");
     const reopened = await launchApp({ userDataDir, env: standIn });
@@ -261,14 +261,14 @@ test("a first mate a command started opens its closed window to install a view's
 });
 
 /**
- * #1605: a first mate whose copy cannot confirm how it was installed, such as
+ * #1605: a GM whose copy cannot confirm how it was installed, such as
  * one started from a copy a computer that runs work kept, offers no update
  * of its own, and a Mac reading it says why on the row, never that it is up
- * to date (docs/view.md, "Updating the first mate's computer"). Data: a
+ * to date (docs/view.md, "Updating the GM's computer"). Data: a
  * throwaway data folder, the home's update stood in with a receipt no
  * installation has (`HEYGM_MAC_UPDATE_STAND_IN_RECEIPT`).
  */
-test("a first mate whose copy is unconfirmed says why on a Mac's row instead of up to date", async () => {
+test("a GM whose copy is unconfirmed says why on a Mac's row instead of up to date", async () => {
   test.setTimeout(180_000);
   const opened: LaunchedApp[] = [];
   try {

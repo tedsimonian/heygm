@@ -1,7 +1,7 @@
 /**
  * Where the app keeps its data, for the offline tools that read it: the
  * platform's userData folder under the newest name that is there, and the
- * rolling Firstmate session the settings row names.
+ * rolling GM session the settings row names.
  */
 
 import Database from "better-sqlite3";
@@ -23,7 +23,7 @@ export function defaultUserDataDir(): string {
       : process.platform === "win32"
         ? (process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"))
         : (process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"));
-  // The installed app's folder under its newest name that is there: Firstmate
+  // The installed app's folder under its newest name that is there: GM
   // 3000's until the one-time move brings it to HeyGM's.
   const folders = userDataFoldersNewestFirst("release").map((folder) => join(appData, folder));
   return folders.find((folder) => existsSync(folder)) ?? join(appData, RELEASE_USER_DATA_FOLDER);
@@ -44,12 +44,12 @@ export function settingString(value: string | undefined): string | null {
   }
 }
 
-/** The rolling Firstmate session file the app last wrote, when recorded. */
-export function readFirstmateSessionFile(dbPath: string): string | null {
+/** The rolling GM session file the app last wrote, when recorded. */
+export function readGmSessionFile(dbPath: string): string | null {
   const db = new Database(dbPath, { readonly: true, fileMustExist: true });
   try {
     const row = db
-      .prepare("SELECT value FROM settings WHERE key = 'firstmate-session-file'")
+      .prepare("SELECT value FROM settings WHERE key = 'gm-session-file'")
       .get() as { value: string } | undefined;
     return settingString(row?.value);
   } catch {

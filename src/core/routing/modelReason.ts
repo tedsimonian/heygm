@@ -21,13 +21,13 @@ export function chosen(
 }
 
 /**
- * Why a task's crewmate runs on its model (`TaskDetail.modelReason`,
- * FI3-427): the typed columns of its newest routing decision that chose
+ * Why a task's helper runs on its model (`TaskDetail.modelReason`,
+ * an earlier task): the typed columns of its newest routing decision that chose
  * something - the same row `servedSlots` reads - beside the shape that
  * decision was made from. The reasons prose is never read. Absent when the
  * task never routed, when the row predates the rule column, or when the
  * session runs on another model than the decision chose (the record's
- * dispatched model is the one the captain sees named).
+ * dispatched model is the one the person sees named).
  */
 export function modelReasonOf(
   task: Pick<TaskRecord, "id" | "model" | "shape" | "parentId">,
@@ -54,8 +54,8 @@ export function modelReasonOf(
       : undefined;
   const asked = decision.bucket;
   const served = decision.served ?? decision.bucket;
-  // The reviewer placement's own typed outcome (INF-9161), and the outcomes
-  // a fall is read from (INF-11730), saved with the decision.
+  // The reviewer placement's own typed outcome, and the outcomes
+  // a fall is read from, saved with the decision.
   const facts =
     decision.rule === "R9" || served !== asked
       ? sources.decisions.routingFacts?.(decision.id)

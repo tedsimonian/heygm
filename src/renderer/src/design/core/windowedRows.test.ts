@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { rowsInView, standsAtEnd } from "./windowedRows";
 
 /**
- * Formal verification, bounded check (INF-10069's approved plan, part
+ * Formal verification, bounded check (an approved plan, part
  * long-lists: "draw only the rows on screen"): for every list of up to five
  * rows of heights 0, 1 or 3, every gap, box, overscan and scroll place up to
  * past the list's end, the rows drawn are exactly the rows that touch the

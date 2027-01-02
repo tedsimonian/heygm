@@ -18,9 +18,9 @@ import {
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
- * INF-16009: told as a call opened that the card in front "changed", GPT-Live
+ * Told as a call opened that the card in front "changed", GPT-Live
  * answered "Show me the next important card" with "Here it is" and the card
- * already in front, and started no work. The captain's ask on that fix: keep
+ * already in front, and started no work. The person's ask on that fix: keep
  * the voices consistent unless something rules it out. Every voice hears the
  * card a call opens on in the same words, in its instructions or as a note,
  * and each later card as a change. Each adapter runs against a stand-in, so

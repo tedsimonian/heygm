@@ -1,7 +1,7 @@
 import HeyGMKit
 import SwiftUI
 
-/// INF-1963: the question bubble itself opens and folds the message, with no separate Show all link.
+/// The question bubble itself opens and folds the message, with no separate Show all link.
 /// The caller owns its label, time and expansion state.
 struct PhoneQuestionBubble: View {
     let text: String

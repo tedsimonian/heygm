@@ -13,7 +13,7 @@ import java.net.URL
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.concurrent.thread
 
-/** A journey's ask when its connection breaks, as the emulator's network breaks it (INF-17321). */
+/** A journey's ask when its connection breaks, as the emulator's network breaks it. */
 class HomeControlTest {
     private val home = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
     private val asks = CopyOnWriteArrayList<String>()

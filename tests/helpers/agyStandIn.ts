@@ -1,6 +1,6 @@
 /**
  * A scripted stand-in for the Antigravity program's mode for other apps
- * (`agy acp`), for the Antigravity backend's tests (INF-3776's approved plan:
+ * (`agy acp`), for the Antigravity backend's tests (an approved plan:
  * "test against a scripted stand-in", never a real Google sign-in). It
  * speaks the Agent Client Protocol on its stdin and stdout, one JSON-RPC
  * message per line, the way the program does, and plays one scenario: what
@@ -15,7 +15,7 @@
  * what the client sent; the tool server's key is logged only as present.
  * The log outlives the process, so a scenario's turns count across restarts.
  *
- * Given the program's own folder (`--gemini-dir <dir>`), as a crewmate
+ * Given the program's own folder (`--gemini-dir <dir>`), as a helper
  * starts it, it logs what it found there: the sign-in token's link and the
  * environment settings it read.
  *
@@ -699,7 +699,7 @@ async function handle(message: Message): Promise<void> {
       const steps = turns[promptCount] ?? [{ say: "Nothing more scripted." }];
       promptCount += 1;
       if (running) {
-        // The app holds a crewmate's steer for its next turn, so a prompt
+        // The app holds a helper's steer for its next turn, so a prompt
         // while one runs is the app's fault: refuse it, as the program does.
         log({ refusedSteer: message.id });
         send({ id: message.id, error: { code: -32603, message: "Prompt refused" } });

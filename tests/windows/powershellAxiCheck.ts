@@ -6,7 +6,7 @@ import { type AddressInfo, createServer as createNetServer, type Socket } from "
 import { join } from "node:path";
 import type { ResourceObservation } from "@shared/resources";
 import { AxiChannel } from "../../src/core/axi/channel";
-import { CREW_REFUSED, openCommandDoor } from "../../src/core/axi/commandDoor";
+import { openCommandDoor, STUDIO_REFUSED } from "../../src/core/axi/commandDoor";
 import { openLocalDoor } from "../../src/core/connection/localDoor";
 import { createKeyIdentity } from "../../src/core/devices/identity";
 import type { CoreDispatch } from "../../src/core/dispatcher";
@@ -26,11 +26,11 @@ export type PowerShellAxiReport = {
   shells: Array<{
     name: string;
     version: string;
-    crewCommands: Record<string, string>;
+    studioCommands: Record<string, string>;
     stopsStatus: number;
-    captainGetCommand: string;
-    captainDoorStatus: number;
-    captainDoorStdout: string;
+    personGetCommand: string;
+    personDoorStatus: number;
+    personDoorStdout: string;
     jsonCall: { name: string; action: string; input: unknown; reason?: string };
     askAheadRows: unknown;
     malformedJsonStatus: number;
@@ -39,14 +39,14 @@ export type PowerShellAxiReport = {
       pid: number;
       exitCode: number | null;
       loadGroup: number;
-      crewShellJobs: number[];
+      studioShellJobs: number[];
       caller: HeavyRunCaller;
     };
     cancelledRun: { listing: string; cancel: string; exitCode: number | null; ended: string };
   }>;
 };
 
-const CREW_COMMANDS = [
+const STUDIO_COMMANDS = [
   "heygm-browser-axi",
   "heygm-card-axi",
   "heygm-change-axi",
@@ -82,15 +82,15 @@ const ADMIT_READING: ResourceObservation = {
  * What the loopback caller check reads of a running heavy run's payload:
  * the programs holding the connection's client end, the answer with the
  * command door's own inputs, and the answer with no app above any program,
- * beside the two facts that cannot make it the crew's on their own here:
- * whether its own job is a crewmate shell's, and whether this process,
+ * beside the two facts that cannot make it the studio's on their own here:
+ * whether its own job is a helper shell's, and whether this process,
  * standing in for the app, is above it.
  */
 type HeavyRunCaller = {
   owners: number[] | null;
   asTheDoorAsks: CallerReading;
   descentRuledOut: CallerReading;
-  ownGroupIsCrewShell: boolean;
+  ownGroupIsStudioShell: boolean;
   descendsFromApp: boolean | undefined;
 };
 
@@ -181,7 +181,7 @@ async function pollUntil<T>(
 }
 
 /**
- * INF-10198 finding 2, the captain's pick to build it: a task stops its own heavy run only
+ * The person's pick to build it: a task stops its own heavy run only
  * with `heygm-load-axi cancel`, which on Windows ends the run's job, the bare command
  * lists the run's command and folder from its Windows process, and the wrapper says a signal
  * ended the run after its program started. Fails when the listing misses the run, the cancel
@@ -246,7 +246,7 @@ async function cancelOwnRun(
       throw new Error(
         `${ps.name} cancelled run expected exit 143 and its ended line, got ${exitCode}: ${errors}`,
       );
-    // INF-10486 part run-peak-line: the wrapper's last line names the run's peak memory
+    // An earlier task part run-peak-line: the wrapper's last line names the run's peak memory
     // beside its 1024 MiB declaration, after the ended line. This check feeds the line
     // readings with no process table, which records no peak, so the line says so.
     const peakLine =
@@ -271,7 +271,7 @@ async function cancelOwnRun(
   }
 }
 
-/** Whether the app's job led by `leader` is the one a crewmate shell claimed, born when the claim says. */
+/** Whether the app's job led by `leader` is the one a helper shell claimed, born when the claim says. */
 function claimedShellJob(leader: number, shellGroups: ShellGroups): boolean {
   const claimed = shellGroups.of(leader)?.started;
   return claimed !== undefined && claimed === windowsJobs.started(leader);
@@ -280,9 +280,9 @@ function claimedShellJob(leader: number, shellGroups: ShellGroups): boolean {
 /**
  * Reads a running heavy run's payload (`pid`, in the run's own job
  * `loadGroup`) through the loopback caller check while it holds a connection
- * to this process, and fails unless it reads as the crew's: with the command
+ * to this process, and fails unless it reads as the studio's: with the command
  * door's own inputs, and with no app above any program, which leaves only the
- * crewmate shell's job around the run's own to answer.
+ * helper shell's job around the run's own to answer.
  */
 async function heavyRunCaller(
   shell: string,
@@ -306,22 +306,22 @@ async function heavyRunCaller(
   const byPid = new Map(((await readProcesses()) ?? []).map((row) => [row.pid, row]));
   const caller: HeavyRunCaller = {
     owners: readWindowsLoopbackOwners(ends),
-    // This process started PowerShell, as the app starts a crewmate's shell.
+    // This process started PowerShell, as the app starts a helper's shell.
     asTheDoorAsks: await loopbackCaller(ends, { shells }),
     // System (4) is above no program a shell starts.
     descentRuledOut: await loopbackCaller(ends, { appPid: 4, shells }),
     // A shell claim outlives its shell while the task is open, and Windows soon gives its
     // number to another program, so only the birth tells the run's job from a claimed shell's.
-    ownGroupIsCrewShell: claimedShellJob(loadGroup, shellGroups),
+    ownGroupIsStudioShell: claimedShellJob(loadGroup, shellGroups),
     descendsFromApp: descendsFrom(pid, process.pid, byPid),
   };
-  const crew = JSON.stringify({ status: "checked", crew: true });
+  const studio = JSON.stringify({ status: "checked", studio: true });
   if (
     JSON.stringify(caller.owners) !== JSON.stringify([pid]) ||
     // Its own job must be the run's, or this would not read through the shell's job around it.
-    caller.ownGroupIsCrewShell ||
-    JSON.stringify(caller.asTheDoorAsks) !== crew ||
-    JSON.stringify(caller.descentRuledOut) !== crew
+    caller.ownGroupIsStudioShell ||
+    JSON.stringify(caller.asTheDoorAsks) !== studio ||
+    JSON.stringify(caller.descentRuledOut) !== studio
   )
     throw new Error(
       `${shell} heavy run payload did not read as the helpers' from its run's own job: ${JSON.stringify({ pid, loadGroup, ...caller })}`,
@@ -330,11 +330,11 @@ async function heavyRunCaller(
 }
 
 /**
- * Shared Windows PowerShell 5.1 + PowerShell 7 verification for INF-9314 part 2:
- * runs every crew `.cmd` launcher by name via `PATHEXT`, checks quotes/spaces/JSON,
+ * Shared Windows PowerShell 5.1 + PowerShell 7 verification for an earlier task:
+ * runs every studio `.cmd` launcher by name via `PATHEXT`, checks quotes/spaces/JSON,
  * checks that `heygm-axi` has no launcher and is refused at the local door
  * even with `HEYGM_AXI_KEY` cleared, and verifies `heygm-load-axi run`
- * claims its crew-shell Windows job and admits/releases its heavy run.
+ * claims its studio-shell Windows job and admits/releases its heavy run.
  */
 export async function verifyPowerShellTaskCommands(options: {
   axiBinDir: string;
@@ -364,7 +364,7 @@ export async function verifyPowerShellTaskCommands(options: {
   });
 
   // Serve the real CommandDoor over pinned TLS on the local door so any
-  // regression in CommandDoor's crew-refusal check fails this test.
+  // regression in CommandDoor's studio-refusal check fails this test.
   const commandDoor = openCommandDoor({
     dispatch: (async () => ({})) as CoreDispatch,
     events: { subscribe: () => () => {} },
@@ -488,16 +488,16 @@ export async function verifyPowerShellTaskCommands(options: {
       }
       const psVersion = verProbe.stdout.trim();
 
-      // 1. Every crew command resolves by bare name via PATHEXT and answers.
-      const crewCommands: Record<string, string> = {};
-      for (const cmd of CREW_COMMANDS) {
+      // 1. Every studio command resolves by bare name via PATHEXT and answers.
+      const studioCommands: Record<string, string> = {};
+      for (const cmd of STUDIO_COMMANDS) {
         const ver = await runPsNative(ps.exe, `${cmd} -v`, env, dir);
         if (ver.status !== 0 || ver.stdout.trim() !== "9.9.9-test") {
           throw new Error(
             `${ps.name} ${cmd} -v failed (status=${ver.status}): stdout=${ver.stdout} stderr=${ver.stderr}`,
           );
         }
-        crewCommands[cmd] = ver.stdout.trim();
+        studioCommands[cmd] = ver.stdout.trim();
       }
       const stops = await runPsNative(ps.exe, "heygm-stops-axi", env, dir);
       if (stops.status !== 0) {
@@ -577,20 +577,20 @@ export async function verifyPowerShellTaskCommands(options: {
           `${ps.name} unexpectedly resolved a Windows launcher for heygm-axi: ${capCmd.stdout}`,
         );
       }
-      const posixCaptain = join(axiBinDir, "heygm-axi").replace(/\\/g, "/");
+      const posixPerson = join(axiBinDir, "heygm-axi").replace(/\\/g, "/");
       const doorAttempt = await runPsNative(
         ps.exe,
-        `$env:HEYGM_AXI_KEY=''; $env:HEYGM_DATA='${dataDir}'; & '${bashPath}' '${posixCaptain}'`,
+        `$env:HEYGM_AXI_KEY=''; $env:HEYGM_DATA='${dataDir}'; & '${bashPath}' '${posixPerson}'`,
         env,
         dir,
       );
       if (
         doorAttempt.status !== 1 ||
         !doorAttempt.stdout.includes("code: REFUSED") ||
-        !doorAttempt.stdout.includes(CREW_REFUSED)
+        !doorAttempt.stdout.includes(STUDIO_REFUSED)
       ) {
         throw new Error(
-          `${ps.name} expected local door crew refusal (status=${doorAttempt.status}): stdout=${doorAttempt.stdout} stderr=${doorAttempt.stderr}`,
+          `${ps.name} expected local door studio refusal (status=${doorAttempt.status}): stdout=${doorAttempt.stdout} stderr=${doorAttempt.stderr}`,
         );
       }
 
@@ -669,8 +669,8 @@ export async function verifyPowerShellTaskCommands(options: {
         );
       }
 
-      // 4. Heavy run via heygm-load-axi lands in its claimed crew-shell
-      // Windows job and its nested load job, reads as the crew's to the
+      // 4. Heavy run via heygm-load-axi lands in its claimed studio-shell
+      // Windows job and its nested load job, reads as the studio's to the
       // loopback caller check while it runs, then releases cleanly on exit.
       const listener = await acceptOne();
       const payload = join(dir, `payload-${ps.name.replace(/\W+/g, "")}.js`);
@@ -716,10 +716,10 @@ export async function verifyPowerShellTaskCommands(options: {
         if (loadGroup <= 0) {
           throw new Error(`${ps.name} payload has no Windows job group: ${JSON.stringify(row)}`);
         }
-        // Verify the payload sits inside a Windows job claimed by heygm-crew-shell
-        // in ShellGroups (nested under the load wrapper's smaller job; INF-9363).
+        // Verify the payload sits inside a Windows job claimed by heygm-studio-shell
+        // in ShellGroups (nested under the load wrapper's smaller job).
         const members = windowsJobs.members();
-        const crewShellJobs = [...(members?.entries() ?? [])]
+        const studioShellJobs = [...(members?.entries() ?? [])]
           .filter(
             ([jobLeader, pids]) =>
               pids.includes(pid) &&
@@ -727,7 +727,7 @@ export async function verifyPowerShellTaskCommands(options: {
               claimedShellJob(jobLeader, shellGroups),
           )
           .map(([jobLeader]) => jobLeader);
-        if (crewShellJobs.length === 0) {
+        if (studioShellJobs.length === 0) {
           const byPid = new Map(rows.map((r) => [r.pid, r]));
           const chain: string[] = [];
           let cur: number | undefined = pid;
@@ -739,7 +739,7 @@ export async function verifyPowerShellTaskCommands(options: {
             cur = r?.parent || undefined;
           }
           throw new Error(
-            `${ps.name} payload ${pid} is not inside any claimed crew-shell job (self=${process.pid}, chain=${chain.join("->")}, members=${JSON.stringify([...(members?.entries() ?? [])])})`,
+            `${ps.name} payload ${pid} is not inside any claimed studio-shell job (self=${process.pid}, chain=${chain.join("->")}, members=${JSON.stringify([...(members?.entries() ?? [])])})`,
           );
         }
         const caller = await heavyRunCaller(ps.name, pid, loadGroup, listener.socket, shellGroups);
@@ -758,16 +758,16 @@ export async function verifyPowerShellTaskCommands(options: {
         report.shells.push({
           name: ps.name,
           version: psVersion,
-          crewCommands,
+          studioCommands,
           stopsStatus: stops.status,
-          captainGetCommand: capCmd.stdout.trim(),
-          captainDoorStatus: doorAttempt.status,
-          captainDoorStdout: doorAttempt.stdout.trim(),
+          personGetCommand: capCmd.stdout.trim(),
+          personDoorStatus: doorAttempt.status,
+          personDoorStdout: doorAttempt.stdout.trim(),
           jsonCall,
           askAheadRows: receivedAskAhead[0],
           malformedJsonStatus: badJson.status,
           chainedMetaStatus: chained.status,
-          heavyRun: { pid, exitCode, loadGroup, crewShellJobs, caller },
+          heavyRun: { pid, exitCode, loadGroup, studioShellJobs, caller },
           cancelledRun,
         });
       } finally {

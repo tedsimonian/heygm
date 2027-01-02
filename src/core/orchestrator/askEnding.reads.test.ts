@@ -4,14 +4,14 @@ import { expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { outsideCensus } from "../../../tests/helpers/statementCheck";
 import { statementsDuring } from "../../../tests/helpers/statementRuns";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { AnswerDeliveryCheck } from "./answerDeliveryCheck";
 import { askEndingOf } from "./askEnding";
 
-// INF-2249: the end-of-turn sweep must not reload the same ask for its
-// root list, root lookup and membership. The captain's measured record
+// The end-of-turn sweep must not reload the same ask for its
+// root list, root lookup and membership. The person's measured record
 // had 33 open messages in 13 chains (tests/scale-check.test.ts).
 function fixture() {
   const db = freshDatabase();
@@ -38,7 +38,7 @@ function fixture() {
   });
   const message = (id: string, task: string, text: string) => {
     tasks.capture.openAsk({ id, text });
-    tasks.capture.attachAsk(id, task, "tool:steer_crewmate");
+    tasks.capture.attachAsk(id, task, "tool:steer_helper");
     tasks.capture.closeAsk(id, "closed");
     tasks.capture.setAskDelivery(id, "covered");
   };
@@ -49,7 +49,7 @@ function fixture() {
 function askReads(db: Database.Database, run: () => void): string[] {
   const ids: string[] = [];
   const record = (source: string, row: unknown) => {
-    if (/\bFROM captain_asks\b/i.test(source) && row && typeof row === "object" && "id" in row)
+    if (/\bFROM person_asks\b/i.test(source) && row && typeof row === "object" && "id" in row)
       ids.push(String(row.id));
   };
   for (const { source, rows } of statementsDuring(db, run).runs)
@@ -81,14 +81,14 @@ it("reads each ask once in a turn-end sweep and sees the next saved change", () 
       }
     });
     const expected = groups.flat();
-    // Every message is its own thread (INF-6115): three messages about one
+    // Every message is its own thread: three messages about one
     // task are three threads.
     const before = f.ending.openThreads();
     expect(before.map((thread) => thread.ask.id)).toEqual(expected);
     expect(before.every((thread) => f.ending.state(thread).kind === "working")).toBe(true);
     const reads = askReads(f.db, () => f.check.endTurn({ asks: [], held: false, unread: [] }));
     expect(reads.toSorted()).toEqual(expected.toSorted());
-    expect(f.inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
+    expect(f.inbox.allFor(GM_RECIPIENT)).toEqual([]);
     // No long-lived cache: just-accepted messages whose work completed leave the very next sweep.
     for (const id of groups[0]!) f.tasks.capture.acceptAnswer(id, "card-work-0-answer");
     f.tasks.close("work-0", { status: "done", reason: "answered", actor: "host" });
@@ -103,7 +103,7 @@ it("reads each ask once in a turn-end sweep and sees the next saved change", () 
   }
 });
 
-// INF-2249, rewritten for INF-6115 (every message is its own thread): the
+// Rewritten for an earlier task (every message is its own thread): the
 // one read of open threads leaves out a message that ended - given its
 // notice, or answered - and a message whose turn is still open unless the
 // reply that reads it is still running; each thread is its message alone.
@@ -114,7 +114,7 @@ it("lists each unended message as its own thread, and an open turn only while it
     f.message("plan", "panels", "How could personal panels work?");
     f.message("detail", "panels", "Keep each panel isolated.");
     f.tasks.capture.openAsk({ id: "newest", text: "Also preserve keyboard navigation." });
-    f.tasks.capture.attachAsk("newest", "panels", "tool:steer_crewmate");
+    f.tasks.capture.attachAsk("newest", "panels", "tool:steer_helper");
     f.tasks.capture.setAskDelivery("detail", "unresolved");
     expect(f.ending.openThreads()).toEqual([f.ending.thread("plan")]);
     expect(f.ending.openThreads(true).map((thread) => thread.ask.id)).toEqual(["plan", "newest"]);

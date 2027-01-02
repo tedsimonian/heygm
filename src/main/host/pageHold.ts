@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { ProtocolPage, ProtocolState } from "./pageProtocol";
 
 /**
- * Whether the captain holds the page's browser, so its documents may write
+ * Whether the person holds the page's browser, so its documents may write
  * the clipboard (`pickerGuard` in pageGuard.ts, docs/task-browser.md,
  * "Copy"), and the hold each session's new documents run, by session ("" for
  * the page's own). Each change runs after the last.
@@ -31,7 +31,7 @@ export function newHolding(): Holding {
 }
 
 /**
- * Tells a document's guard (`pickerGuard`) whether the captain holds the
+ * Tells a document's guard (`pickerGuard`) whether the person holds the
  * browser. `window` is the one name for the document's own global the
  * page's script cannot replace, so the key never reaches that script.
  */
@@ -55,7 +55,7 @@ export function answerScript(
 
 /**
  * Hold or release every document of the page's clipboard: held while the
- * captain holds the browser, released at Return control.
+ * person holds the browser, released at Return control.
  */
 export function holdPage(page: ProtocolPage, state: ProtocolState, held: boolean): Promise<void> {
   const holding = state.holding;
@@ -76,7 +76,7 @@ export function holdPage(page: ProtocolPage, state: ProtocolState, held: boolean
 
 /**
  * A session whose guard is now in, which runs the hold after the guard in
- * each new document: a frame that starts while the captain holds the
+ * each new document: a frame that starts while the person holds the
  * browser is held too.
  */
 export function holdReady(

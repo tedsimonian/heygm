@@ -218,7 +218,7 @@ export function publishedContract() {
         refusal: received("The pair refusal", pairRefusalSchema),
         refusalStatus: PAIR_REFUSAL_STATUS,
       },
-      // Where a command on another Mac gets Firstmate with its link's code;
+      // Where a command on another Mac gets GM with its link's code;
       // the answer is a gzipped tar of the app's one bundle.
       fetchApp: {
         path: FETCH_APP_PATH,
@@ -311,7 +311,7 @@ export function publishedContract() {
       ),
     },
     // What a home asks a computer that runs work about that computer's own
-    // files, for a crewmate on another computer (`src/shared/files.ts`,
+    // files, for a helper on another computer (`src/shared/files.ts`,
     // docs/files.md), on the current work major, published the same way.
     fileOrders: {
       requests: Object.fromEntries(
@@ -329,7 +329,7 @@ export function publishedContract() {
       ),
     },
     // What a home asks the computer it moves to (`src/shared/homeMove.ts`,
-    // docs/devices.md, "Moving the first mate"), from the `home-move` change on.
+    // docs/devices.md, "Moving the GM"), from the `home-move` change on.
     homeMoveOrders: {
       change: HOME_MOVE_CHANGE,
       requests: Object.fromEntries(
@@ -451,7 +451,7 @@ export function publishedContract() {
       ),
     },
     // The update order a home asks a computer that runs work whatever its
-    // version, from `since` on (`src/shared/work.ts`): bring Firstmate there
+    // version, from `since` on (`src/shared/work.ts`): bring GM there
     // to the home's own. Its name and shape never change across majors.
     updateOrders: {
       since: WORK_UPDATE_SINCE,

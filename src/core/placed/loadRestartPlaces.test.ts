@@ -8,7 +8,7 @@ import { LoadLine } from "./loadLine";
 import { RESTART_PLACES_FILE } from "./loadRestartPlaces";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// Outside request #2120's approved plan (INF-15829): the place of a waiting run an app restart
+// Outside request #2120's approved plan: the place of a waiting run an app restart
 // ended is saved beside the holds, survives further restarts, keeps the run's spent passing
 // window, and goes when its task closes or a day after the app opens.
 

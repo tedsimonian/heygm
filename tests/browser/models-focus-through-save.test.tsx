@@ -66,8 +66,8 @@ test("a level and Try first pressed by keys keep focus through their saves, so E
   const levelSave = held<ModelSlotsView>();
   const pinSave = held<RoutingSettings>();
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:models:slots", () => slots);
-  bridge.answer("inf:models:slots:set", (key, slot, on) => {
+  bridge.answer("gm:models:slots", () => slots);
+  bridge.answer("gm:models:slots:set", (key, slot, on) => {
     slots = {
       ...slots,
       models: slots.models.map((model) =>
@@ -78,8 +78,8 @@ test("a level and Try first pressed by keys keep focus through their saves, so E
     };
     return levelSave.answer(slots);
   });
-  bridge.answer("inf:settings:routing:get", () => routing);
-  bridge.answer("inf:settings:routing:set", (next) => {
+  bridge.answer("gm:settings:routing:get", () => routing);
+  bridge.answer("gm:settings:routing:set", (next) => {
     routing = next;
     return pinSave.answer(routing);
   });
@@ -104,7 +104,7 @@ test("a level and Try first pressed by keys keep focus through their saves, so E
 
   // A level: Space saves it, and focus falls to the page while the save holds the section.
   await userEvent.keyboard(" ");
-  await expect.poll(() => bridge.requests("inf:models:slots:set").length).toBe(1);
+  await expect.poll(() => bridge.requests("gm:models:slots:set").length).toBe(1);
   await expect.poll(() => document.activeElement).toBe(document.body);
   levelSave.release();
   await expect.element(premium).toHaveAttribute("aria-checked", "true");
@@ -120,7 +120,7 @@ test("a level and Try first pressed by keys keep focus through their saves, so E
     await userEvent.tab();
   await expect.element(tryFirst).toHaveFocus();
   await userEvent.keyboard(" ");
-  await expect.poll(() => bridge.requests("inf:settings:routing:set").length).toBe(1);
+  await expect.poll(() => bridge.requests("gm:settings:routing:set").length).toBe(1);
   await expect.poll(() => document.activeElement).toBe(document.body);
   pinSave.release();
   await expect.element(tryFirst).toHaveAttribute("aria-checked", "true");

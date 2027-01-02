@@ -38,7 +38,7 @@ import {
  *   Grok meter's rule - a shape we do not understand is a failure, not a
  *   window and not a verdict.
  * - **Certainty stays inside.** Jev's `confidence` never crosses the
- *   `DecisionAnswer` interface (the captain's call). It is used here, and
+ *   `DecisionAnswer` interface (the person's call). It is used here, and
  *   only here, to decide when the answer becomes the question's declared
  *   abstention, and it is written to the record as free-text `detail`.
  * - **Abstention.** Questions normally withhold it. The merge question serves

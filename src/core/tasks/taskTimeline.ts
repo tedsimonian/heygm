@@ -44,7 +44,6 @@ import {
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskSessionObservationRecord } from "../storage/taskSessionStore";
 import type { SavedSpecification } from "../storage/taskSpecificationStore";
-import type { SourcedAction } from "./crewActions";
 import {
   activityPlaceOf,
   type ConcernedEventView,
@@ -52,17 +51,18 @@ import {
   reportHeadline,
 } from "./recordActivity";
 import { type ReportEntry, reportEntryOf } from "./reportEntry";
+import type { SourcedAction } from "./studioActions";
 import { savedSaid } from "./taskFeed";
 import type { TaskService } from "./taskService";
 import { areaOfRecord } from "./taskView";
 import { threadLineSummary } from "./threadLineSummary";
 
 /**
- * The one reader of a task's durable entries (INF-1296 piece 1,
+ * The one reader of a task's durable entries (an earlier task,
  * docs/task-record.md "The unified timeline"). It normalizes, read-only,
  * what the owners keep - the task's events and the events of other tasks
  * that concern it, its cards' evidence and thread lines, and the actions in
- * its crewmate's kept sessions - into `TimelineEntry` rows. It copies
+ * its helper's kept sessions - into `TimelineEntry` rows. It copies
  * nothing, writes nothing, wakes nothing and grants nothing: an entry is a
  * reference, and `expand` reads the exact record it names from its owner.
  *
@@ -183,7 +183,7 @@ export type TaskTimelineOptions = {
     CardStore,
     "observationsForTask" | "observationById" | "messagesForTask" | "messageById" | "get"
   >;
-  /** What the task's crewmate did, from its kept sessions (`CrewActions.sourced`). */
+  /** What the task's helper did, from its kept sessions (`StudioActions.sourced`). */
   actions?: (task: TaskRecord) => readonly SourcedAction[];
 };
 
@@ -214,7 +214,7 @@ export class TaskTimeline {
    * Each recently read task's card words, by offer observation id. An
    * observation never changes once written, so its words are read from its
    * body once; the window reads a task's history again on every push while
-   * its record is open, and a body can run to megabytes (INF-3909).
+   * its record is open, and a body can run to megabytes.
    */
   private readonly words = new Map<string, Map<string, string>>();
 
@@ -370,7 +370,7 @@ export class TaskTimeline {
   }
 
   /**
-   * The card a captain's reply was typed under and the reply's line in its
+   * The card a person's reply was typed under and the reply's line in its
    * thread (`AskRecord.typedUnder`), each as the record keeps it; either is
    * absent when this timeline holds no cards or the record no longer does.
    */
@@ -740,7 +740,7 @@ function eventRecord(tasks: TaskService, event: TaskEvent): TimelineRecord {
 /**
  * A note its writer saved as a fact whose text is one line, however long,
  * so its summary is that whole line. Any other line saved as a fact, such as
- * a note quoting a crewmate's several lines or a failure naming a long error,
+ * a note quoting a helper's several lines or a failure naming a long error,
  * keeps the one-line summary every reading has, worded from its fact, and its
  * whole text below it, as a note saved as words reads.
  */
@@ -1035,7 +1035,7 @@ function actionEntry(taskId: string, id: string, action: SourcedAction): Placed 
       id,
       taskId,
       at: dated ? action.at : null,
-      actor: { kind: "crewmate" },
+      actor: { kind: "helper" },
       summary: timelineSummaryLine(action.text),
       content: {
         kind: "session-action",

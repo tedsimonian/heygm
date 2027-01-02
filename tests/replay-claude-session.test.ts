@@ -3,15 +3,15 @@ import { join, resolve } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { extractTurnsFromJsonl } from "../scripts/dispatch-corpus/dispatchTurns.ts";
 import { replaySession } from "../scripts/replay/engine";
-import { discoverSources, exportFixture } from "../scripts/replay-captain-session";
+import { discoverSources, exportFixture } from "../scripts/replay-person-session";
 import { resetStoreLeasesForTest } from "../src/core/claude/claudeStoreLease";
-import { CrewSupervisor } from "../src/core/orchestrator/crewSupervisor";
-import { FirstmateAgent, type FirstmateTurnOutcome } from "../src/core/orchestrator/firstmateAgent";
+import { GmAgent, type GmTurnOutcome } from "../src/core/orchestrator/gmAgent";
+import { StudioSupervisor } from "../src/core/orchestrator/studioSupervisor";
 import { appPathsFor } from "../src/core/paths";
 import { PI_CONTROL_PROFILE } from "../src/core/pi/controlProfile";
-import { firstmatePromptSha } from "../src/core/pi/piResources";
+import { gmPromptSha } from "../src/core/pi/piResources";
 import type { ModelRuntime } from "../src/core/pi/types";
-import { FIRSTMATE_CONTRACT_VERSION } from "../src/core/prompts/contractVersion";
+import { GM_CONTRACT_VERSION } from "../src/core/prompts/contractVersion";
 import type { ModelSession, SessionFactory } from "../src/core/session/session";
 import { CardStore } from "../src/core/storage/cardStore";
 import { InboxStore } from "../src/core/storage/inboxStore";
@@ -41,11 +41,11 @@ import { fakeBinding, fakeSession } from "./helpers/fakeSession";
 
 /**
  * The Claude-served replay fixture, recorded (W1 S11, owner answer Q7 a): a
- * scripted captain session played through the REAL Firstmate agent on the
+ * scripted person session played through the REAL GM agent on the
  * Claude seat, over the SDK's own client boxed by the seat's hermetic
  * harness (`tests/helpers/claudeSeatHarness.ts`) - two spawns, a steer the
- * captain typed while the Firstmate was mid-tool, a decision card and the
- * captain's choice on it. Only the model is scripted; the agent, its tools,
+ * person typed while the GM was mid-tool, a decision card and the
+ * person's choice on it. Only the model is scripted; the agent, its tools,
  * the seat, the client and the app's record are the real ones.
  *
  * Every run records the session afresh and reads it back through the one
@@ -63,12 +63,12 @@ vi.setConfig({ testTimeout: 15_000 });
 const FIXTURE = resolve(__dirname, "fixtures", "replay", "sep26-claude");
 const WRITE_FIXTURE = process.env.HEYGM_WRITE_CLAUDE_FIXTURE === "1";
 /** Where the committed fixture says the recording's userData lived. */
-const FIXTURE_USER_DATA = "/Users/captain/Library/Application Support/firstmate-3000";
+const FIXTURE_USER_DATA = "/Users/person/Library/Application Support/gm-3000";
 
 const MODEL = "claude-opus-5-5";
 
-/** The captain's words, in the order the session hears them. */
-const CAPTAIN = {
+/** The person's words, in the order the session hears them. */
+const PERSON = {
   fix: "Can you fix the flaky sign-in test? It fails about one run in five.",
   status: "How is the helpers doing?",
   steer: "Also have someone fix the typo on the settings page.",
@@ -76,19 +76,19 @@ const CAPTAIN = {
 };
 
 /**
- * The status answer: a captain's message ends on a card (INF-1610 piece 2,
+ * The status answer: a person's message ends on a card (an earlier task,
  * docs/task-capture.md "How a message ends"), so the status turn shows one.
  */
 const STATUS_CARD = {
   title: "Helper 1 is on the flaky sign-in test",
-  body: "<p>Crewmate 1 is fixing the sign-in test that fails about one run in five.</p>",
+  body: "<p>Helper 1 is fixing the sign-in test that fails about one run in five.</p>",
   answering: true,
   standalone: true,
 };
 
 const CARD = {
   title: "Release tonight or wait for the sign-in fix?",
-  body: "<p>Wait for the fix, then release.</p><ul><li>The sign-in test still fails about one run in five.</li><li>Releasing tonight would put that failure in front of everyone who signs in.</li><li>Crewmate 1 is already working on the fix.</li></ul>",
+  body: "<p>Wait for the fix, then release.</p><ul><li>The sign-in test still fails about one run in five.</li><li>Releasing tonight would put that failure in front of everyone who signs in.</li><li>Helper 1 is already working on the fix.</li></ul>",
   actions: [
     { id: "release-tonight", label: "Release tonight" },
     { id: "wait-for-fix", label: "Wait for the fix", default: true },
@@ -110,14 +110,14 @@ afterEach(async () => {
   await seatBoxesFlushed();
 });
 
-/** Crewmates that take their brief and stay at work: the session is about the Firstmate. */
-function quietCrew(): SessionFactory {
+/** Helpers that take their brief and stay at work: the session is about the GM. */
+function quietStudio(): SessionFactory {
   return {
     backend: "pi",
     controlProfile: PI_CONTROL_PROFILE,
     open: async (spec) =>
       fakeSession({
-        sessionId: `recorded-crewmate-${spec.owner}`,
+        sessionId: `recorded-helper-${spec.owner}`,
         owner: spec.owner,
         controlProfile: PI_CONTROL_PROFILE,
         model: { provider: "anthropic-claude", id: MODEL },
@@ -138,7 +138,7 @@ function recordingApp(b: ClaudeSeatBox) {
     createTaskWorktree: async (taskId: string) => ({
       taskId,
       cwd: join(paths.worktreesDir, taskId),
-      branch: `fm/task-${taskId}`,
+      branch: `heygm/task-${taskId}`,
       repoDir: paths.defaultWorkspaceDir,
     }),
     removeTaskWorktree: async () => {},
@@ -151,8 +151,8 @@ function recordingApp(b: ClaudeSeatBox) {
     installDependencies: async () => ({ outcome: "skipped" as const }),
     listTaskBranches: async () => [] as { branch: string; taskId: string }[],
   } as unknown as WorkspaceService;
-  const supervisor = new CrewSupervisor({
-    sessions: { pi: quietCrew() },
+  const supervisor = new StudioSupervisor({
+    sessions: { pi: quietStudio() },
     bind: async (accountId) => fakeBinding(accountId),
     workspace,
     repos,
@@ -174,9 +174,9 @@ function recordingApp(b: ClaudeSeatBox) {
     },
   };
   // The agent's own account of each turn it settled: the order the script waits on.
-  const settled: FirstmateTurnOutcome[] = [];
+  const settled: GmTurnOutcome[] = [];
   const waiters: { count: number; resolve: () => void }[] = [];
-  const onTurnSettled = (outcome: FirstmateTurnOutcome) => {
+  const onTurnSettled = (outcome: GmTurnOutcome) => {
     settled.push(outcome);
     for (const waiter of waiters.filter((entry) => settled.length >= entry.count)) {
       waiters.splice(waiters.indexOf(waiter), 1);
@@ -185,7 +185,7 @@ function recordingApp(b: ClaudeSeatBox) {
   };
   const selfSourceDir = join(paths.userData, "self-source");
   mkdirSync(selfSourceDir, { recursive: true });
-  const agent = new FirstmateAgent({
+  const agent = new GmAgent({
     paths,
     inbox,
     settings,
@@ -255,12 +255,12 @@ function writeFixture(sources: ReturnType<typeof discoverSources>, home: string)
   }
 }
 
-describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", () => {
-  it("reads back through the one reader and replays every captain turn", async () => {
+describe("a Claude-served GM session, recorded and replayed (W1 S11)", () => {
+  it("reads back through the one reader and replays every person turn", async () => {
     const b = claudeSeatBox(api);
     const app = recordingApp(b);
 
-    // The status turn's first answer is held until the captain's steer is
+    // The status turn's first answer is held until the person's steer is
     // in the client's queue: the steer lands while the turn is mid-tool.
     let releaseStatus!: () => void;
     const statusHeld = new Promise<void>((resolve) => {
@@ -272,10 +272,10 @@ describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", ()
     });
     const script: ((request: StubRequest, res: Parameters<typeof answerText>[1]) => void)[] = [
       (request, res) =>
-        answerTool(request, res, "spawn_crewmate", {
+        answerTool(request, res, "spawn_helper", {
           title: "Fix the flaky sign-in test",
           goal: "The sign-in test passes on every run.",
-          user_words: CAPTAIN.fix,
+          user_words: PERSON.fix,
         }),
       (request, res) => answerText(request, res, "Helper 1 is on the flaky sign-in test."),
       (request, res) => {
@@ -283,10 +283,10 @@ describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", ()
         void statusHeld.then(() => answerTool(request, res, "emit_card", STATUS_CARD));
       },
       (request, res) =>
-        answerTool(request, res, "spawn_crewmate", {
+        answerTool(request, res, "spawn_helper", {
           title: "Fix the settings page typo",
           goal: "The settings page reads correctly.",
-          user_words: CAPTAIN.steer,
+          user_words: PERSON.steer,
         }),
       (request, res) =>
         answerText(
@@ -309,20 +309,20 @@ describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", ()
       }
     });
 
-    await app.agent.converse(CAPTAIN.fix);
+    await app.agent.converse(PERSON.fix);
     await app.turnsSettled(1);
-    await app.agent.converse(CAPTAIN.status);
+    await app.agent.converse(PERSON.status);
     await statusRequested;
     const session = app.session();
     if (!session) throw new Error("the agent never attached the Claude seat");
     const queued = clientTranscript(b, session.sessionId, (entries) =>
-      holdsQueued(entries, CAPTAIN.steer),
+      holdsQueued(entries, PERSON.steer),
     );
-    await app.agent.converse(CAPTAIN.steer);
+    await app.agent.converse(PERSON.steer);
     await queued;
     releaseStatus();
     await app.turnsSettled(2);
-    await app.agent.converse(CAPTAIN.ask);
+    await app.agent.converse(PERSON.ask);
     await app.turnsSettled(3);
     const card = app.supervisor.cards.snapshot().find((open) => open.title === CARD.title);
     if (!card) throw new Error("the card never showed");
@@ -331,16 +331,16 @@ describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", ()
     await app.closed();
     // The last turn's served stamp is in the sidecar before anything reads it.
     await b.store.flushed();
-    writeFileSync(join(app.paths.userData, "firstmate.db"), app.db.serialize());
+    writeFileSync(join(app.paths.userData, "gm.db"), app.db.serialize());
 
     // The script ran as written: every scripted answer served, nothing else asked.
     expect(unscripted).toEqual([]);
     expect(script).toEqual([]);
     expect(app.settled).toEqual([
-      { trigger: "captain", failed: false },
-      { trigger: "captain", failed: false },
-      { trigger: "captain", failed: false },
-      { trigger: "captain", failed: false }, // the effect-free card choice is the captain's request
+      { trigger: "person", failed: false },
+      { trigger: "person", failed: false },
+      { trigger: "person", failed: false },
+      { trigger: "person", failed: false }, // the effect-free card choice is the person's request
     ]);
 
     const sources = discoverSources({ name: "recorded", root: app.paths.userData });
@@ -359,24 +359,24 @@ describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", ()
     ).toEqual([
       {
         kind: "user",
-        user: CAPTAIN.fix,
+        user: PERSON.fix,
         ops: [],
-        names: ["spawn_crewmate"],
+        names: ["spawn_helper"],
         closing: "Helper 1 is on the flaky sign-in test.",
       },
-      { kind: "user", user: CAPTAIN.status, ops: [], names: ["emit_card"], closing: "" },
+      { kind: "user", user: PERSON.status, ops: [], names: ["emit_card"], closing: "" },
       // The steer the client folded into the running turn is a turn of its
       // own, exactly as a Pi session records one.
       {
         kind: "user",
-        user: CAPTAIN.steer,
+        user: PERSON.steer,
         ops: [],
-        names: ["spawn_crewmate"],
+        names: ["spawn_helper"],
         closing: "Helper 1 is still on the sign-in test; helper 2 is fixing the settings typo.",
       },
       {
         kind: "user",
-        user: CAPTAIN.ask,
+        user: PERSON.ask,
         ops: [],
         names: ["emit_card"],
         closing: "The choice is on the card.",
@@ -398,21 +398,21 @@ describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", ()
     ).toBe(true);
     for (const turn of turns) {
       expect(turn.contract).toMatchObject({
-        version: FIRSTMATE_CONTRACT_VERSION,
-        prompt_sha: firstmatePromptSha("claude"),
+        version: GM_CONTRACT_VERSION,
+        prompt_sha: gmPromptSha("claude"),
       });
       expect(turn.model).toBe(`${CLAUDE_PROVIDER_ID}/mock-1`);
     }
 
-    // The four independent captain asks and the card choice all replay;
-    // the card resolution does not send a duplicate captain turn.
+    // The four independent person asks and the card choice all replay;
+    // the card resolution does not send a duplicate person turn.
     const report = await replaySession(sources);
     expect(report.fidelity).toMatchObject({
-      recorded_captain_turns: 5,
-      replayed_captain_turns: 5,
+      recorded_person_turns: 5,
+      replayed_person_turns: 5,
       recorded_op_turns: 0,
       played_op_turns: 0,
-      unrecorded_firstmate_wakes: 0,
+      unrecorded_gm_wakes: 0,
       missing_tools: [],
       skipped_card_resolutions: 0,
       settle_timeouts: 0,

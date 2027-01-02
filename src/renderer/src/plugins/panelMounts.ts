@@ -41,17 +41,17 @@ import { railStore } from "./railStore";
  * The window's answer about its panels (docs/personal-panels.md, "Placed on
  * the rail"): for every panel it knows, whether it drew it, and if not why,
  * read from the same records the rails draw from - the registered panels,
- * the captain's layout, what each panel's own code said, what refused one,
- * how each of the captain's own bodies fared, what each rail folded or
+ * the person's layout, what each panel's own code said, what refused one,
+ * how each of the person's own bodies fared, what each rail folded or
  * gathered into its More row for room, and whether the rails themselves are
  * folded away or Settings is open. Sent to the core whenever
- * it changes, where a crewmate's `place_panel` waits on it and the
- * Firstmate's surfaces list reads it.
+ * it changes, where a helper's `place_panel` waits on it and the
+ * GM's surfaces list reads it.
  */
 export type MountFacts = {
   panels: readonly SidePanelContribution[];
   layout: Layout;
-  /** The panels of the captain's and the ones he added, as the core's snapshot has them. */
+  /** The panels of the person's and the ones he added, as the core's snapshot has them. */
   views: readonly PersonalExtensionView[];
   /** What refused a panel, by `refusalKey`. */
   refusals: ReadonlyMap<string, RailRefusal>;
@@ -87,12 +87,12 @@ function versionOf(view: PersonalExtensionView | undefined): string | null {
 
 /** Why a registered panel has nothing on its rail: its compile, or its presence rule. */
 function emptyWhy(view: PersonalExtensionView | undefined): string {
-  // i18n-exempt: served to the crew (why a panel is not drawn)
+  // i18n-exempt: served to the studio (why a panel is not drawn)
   if (!view) return "it has nothing to show right now";
   if (view.error) return view.error.message;
-  // i18n-exempt: served to the crew (why a panel is not drawn)
+  // i18n-exempt: served to the studio (why a panel is not drawn)
   if (!view.panel && !view.frame) return "it has no compiled panel";
-  // i18n-exempt: served to the crew (why a panel is not drawn)
+  // i18n-exempt: served to the studio (why a panel is not drawn)
   return "its presence rule finds nothing to show (no data in the store key it names)";
 }
 
@@ -100,7 +100,7 @@ function emptyWhy(view: PersonalExtensionView | undefined): string {
 function focusWhy(facts: MountFacts, panelId: string, focus: string): string {
   const name = (id: string) => facts.projectNames?.get(id) ?? id;
   const shownIn = (panelProjectsOf(facts.layout, panelId) ?? []).map(name).join(", ");
-  // i18n-exempt: served to the crew (why a panel is not drawn)
+  // i18n-exempt: served to the studio (why a panel is not drawn)
   return `the window is focused on ${name(focus)}, and the user set this panel to show only in ${shownIn}; it is back on its rail at All projects or a focus on one of those`;
 }
 
@@ -110,14 +110,14 @@ function kindOfPlugin(pluginId: string): PanelMountKind {
   return "app";
 }
 
-/** Off by the captain's Hide: in the side place only a panel switched off by name is. */
+/** Off by the person's Hide: in the side place only a panel switched off by name is. */
 const hiddenIn = (facts: MountFacts, id: string): boolean =>
   facts.inPlace ? isPanelOff(facts.layout, id) : isPanelHidden(facts.layout, id);
 
 function mountOf(panel: SidePanelContribution, facts: MountFacts): PanelMount {
   const kind = kindOfPlugin(panel.pluginId);
   // The app's own panels are not in the core's snapshot; a panel of the
-  // captain's sharing an app panel's id is not this one.
+  // person's sharing an app panel's id is not this one.
   const view =
     kind === "app"
       ? undefined
@@ -134,14 +134,14 @@ function mountOf(panel: SidePanelContribution, facts: MountFacts): PanelMount {
   if (panel.source.get() === null) return { ...base, state: "off", why: cut(emptyWhy(view)) };
   const said = facts.said(panel.id);
   if (panel.rail?.decides === true && said.shown !== true) {
-    // i18n-exempt: served to the crew (why a panel is not drawn)
+    // i18n-exempt: served to the studio (why a panel is not drawn)
     const why =
       said.shown === false
         ? `its own code has it off its rail${said.why ? `: ${said.why}` : ""}`
         : "its own code has not put it on its rail yet";
     return { ...base, state: "off", why: cut(why) };
   }
-  // The captain's own panel's page says how its body fared (`panel.body`):
+  // The person's own panel's page says how its body fared (`panel.body`):
   // a body that stopped says so wherever it sits.
   const body = kind === "personal" ? facts.bodies.get(panel.id) : undefined;
   const current = body !== undefined && body.version === base.version;
@@ -164,7 +164,7 @@ function mountOf(panel: SidePanelContribution, facts: MountFacts): PanelMount {
 /**
  * The window's whole answer: every panel it registered, refused, or keeps
  * in the slot, each named by its kind and id, since a refused panel of the
- * captain's and the app's panel holding its id share the id.
+ * person's and the app's panel holding its id share the id.
  */
 export function readPanelMounts(facts: MountFacts): PanelMount[] {
   const mounts = facts.panels.map((panel) => mountOf(panel, facts));
@@ -181,7 +181,7 @@ export function readPanelMounts(facts: MountFacts): PanelMount[] {
       version: versionOf(view),
       state: "refused",
       rail: effectivePlacement(facts.layout, view.id, view.placement).x,
-      // i18n-exempt: served to the crew (why a panel is not drawn)
+      // i18n-exempt: served to the studio (why a panel is not drawn)
       why: cut(facts.refusals.get(key)?.why ?? "the window did not mount it"),
     });
   }
@@ -208,7 +208,7 @@ export function readPanelMounts(facts: MountFacts): PanelMount[] {
       version: null,
       state: "refused",
       rail: null,
-      // i18n-exempt: served to the crew (why a panel is not drawn)
+      // i18n-exempt: served to the studio (why a panel is not drawn)
       why: cut(`${refusal.by}'s panel: ${refusal.why}`),
       runbook: refusal.runbook,
     });
@@ -227,13 +227,13 @@ export function readPanelMounts(facts: MountFacts): PanelMount[] {
         : { ...slot, state: "off", why: facts.slot.why },
   );
   // The panel's state is what its rail holds; whether that rail is on
-  // screen is the window's, so a crewmate told "drawn" also hears that the
-  // captain cannot see it, and why.
+  // screen is the window's, so a helper told "drawn" also hears that the
+  // person cannot see it, and why.
   const { away, inPlace } = facts;
   return mounts.map((mount) => {
     if (!ON_RAIL_STATES.has(mount.state)) return mount;
     if (away) return { ...mount, away };
-    // A panel whose tab is not in front of the captain is as far away as a folded rail.
+    // A panel whose tab is not in front of the person is as far away as a folded rail.
     return inPlace && !inPlace.includes(mount.id) ? { ...mount, away: "folded" } : mount;
   });
 }
@@ -245,21 +245,21 @@ function awayNow(): RailsAway | null {
 }
 
 function slotNow(layout: Layout): MountFacts["slot"] {
-  const thirdCrewmateDoneAt = useShellStore.getState().firstRun?.thirdCrewmateDoneAt;
+  const thirdHelperDoneAt = useShellStore.getState().firstRun?.thirdHelperDoneAt;
   const { panelsOn, ownPanel } = createPanelSlot.facts();
   const hidden = isPanelHidden(layout, CREATE_PANEL_SLOT_ID);
-  if (showsCreatePanelSlot({ thirdCrewmateDoneAt, panelsOn, ownPanel, hidden })) {
+  if (showsCreatePanelSlot({ thirdHelperDoneAt, panelsOn, ownPanel, hidden })) {
     return { shows: true };
   }
-  // i18n-exempt: served to the crew (why a panel is not drawn)
+  // i18n-exempt: served to the studio (why a panel is not drawn)
   if (!panelsOn) return { shows: false, why: "the user's own panels are switched off" };
   if (ownPanel !== false)
     return {
       shows: false,
-      // i18n-exempt: served to the crew (why a panel is not drawn)
+      // i18n-exempt: served to the studio (why a panel is not drawn)
       why: "it shows only until the user has a panel of their own",
     };
-  // i18n-exempt: served to the crew (why a panel is not drawn)
+  // i18n-exempt: served to the studio (why a panel is not drawn)
   return { shows: false, why: "it shows once their third task has finished" };
 }
 
@@ -341,7 +341,7 @@ export function startPanelMounts(
     createPanelSlot.subscribe(changed),
     useShellStore.subscribe((state, before) => {
       if (
-        state.firstRun?.thirdCrewmateDoneAt !== before.firstRun?.thirdCrewmateDoneAt ||
+        state.firstRun?.thirdHelperDoneAt !== before.firstRun?.thirdHelperDoneAt ||
         state.view !== before.view
       )
         changed();

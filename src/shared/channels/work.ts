@@ -27,9 +27,9 @@ function channelsOf<R extends Record<string, WorkRequest>>(requests: R): WorkCha
 }
 
 /**
- * What a computer that runs work asks its home: about a crewmate's
- * conversation it holds, with the shapes in src/shared/work.ts (docs/helper.md,
+ * What a computer that runs work asks its home: about a helper's
+ * conversation it holds, with the shapes in src/shared/work.ts (docs/work-mode.md,
  * "Holding a conversation"), and about its own sign-ins, with the shapes in
- * src/shared/signIns.ts (docs/helper.md, "Its own sign-ins").
+ * src/shared/signIns.ts (docs/work-mode.md, "Its own sign-ins").
  */
 export const workChannels = { ...channelsOf(workRequests), ...channelsOf(signInWorkRequests) };

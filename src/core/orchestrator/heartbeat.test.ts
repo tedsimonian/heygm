@@ -1,9 +1,9 @@
 /**
- * The heartbeat (INF-6664 piece 2; docs/automation.md, "The heartbeat"), as
- * the captain chose its cadence on the plan: a beat only when one of the two
- * reasons holds - a changed or due handoff, or the first mate's cache
+ * The heartbeat (docs/automation.md, "The heartbeat"), as
+ * the person chose its cadence on the plan: a beat only when one of the two
+ * reasons holds - a changed or due handoff, or the GM's cache
  * about to end after a quiet spell on a seat whose cache lasts an hour.
- * The gaps come from the plan's measured record of the first mate: quiet
+ * The gaps come from the plan's measured record of the GM: quiet
  * gaps of 44.5 minutes kept the cache, the one gap of 61.8 minutes lost it,
  * and a cold read took 23.4% of its input from the cache.
  */
@@ -18,9 +18,9 @@ import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { runbookRulesOf } from "../runbooks/runbookFiles";
 import { CardStore } from "../storage/cardStore";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
-import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
+import { GM_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { AskEnding } from "./askEnding";
@@ -47,8 +47,8 @@ function turn(startedAt: number, endedAt: number, inboxIds: number[]): DecisionR
     startedAt,
     endedAt,
     producer: {
-      actor: "firstmate",
-      role: "firstmate",
+      actor: "gm",
+      role: "gm",
       model: null,
       accountId: null,
       thinkingLevel: null,
@@ -122,10 +122,10 @@ function fixture(seat: string = CLAUDE_PROVIDER_ID) {
           }
         : { serving: new Map(), rules: [] },
     store: schedules,
-    notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+    notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
     inbox,
     broadcastEvent: (event) => {
-      if (event.type === "firstmate_note") notes.push(event.text);
+      if (event.type === "gm_note") notes.push(event.text);
     },
     now,
     heartbeat: (at, line) =>
@@ -155,22 +155,22 @@ function fixture(seat: string = CLAUDE_PROVIDER_ID) {
     scheduler.keepRunbookRules();
   };
   /**
-   * One first mate request ending now. Its default is the plan's median quiet
+   * One GM request ending now. Its default is the plan's median quiet
    * turn: 157,398 tokens read from the cache and 2,326 written.
    */
   const request = (cache: Cache = WARM) =>
     usage.record({
-      taskId: FIRSTMATE_USAGE_TASK_ID,
+      taskId: GM_USAGE_TASK_ID,
       model: { provider: seat, id: "served-model" },
       usage: { input: 3, output: 56, cacheRead: cache.read, cacheWrite: cache.write },
       at: clock.now,
     });
-  /** The heartbeat's prompts waiting in the first mate's inbox. */
+  /** The heartbeat's prompts waiting in the GM's inbox. */
   const beats = () =>
     inbox
-      .allFor(FIRSTMATE_RECIPIENT)
+      .allFor(GM_RECIPIENT)
       .filter((row) => row.facts?.kind === "scheduled" && row.facts.rule?.id === HEARTBEAT_RULE_ID);
-  /** The first mate handles every waiting beat in a turn of one request, a minute long. */
+  /** The GM handles every waiting beat in a turn of one request, a minute long. */
   const handle = (cache?: Cache) => {
     const ids = beats().map((row) => row.id);
     const started = clock.now;
@@ -211,7 +211,7 @@ function fixture(seat: string = CLAUDE_PROVIDER_ID) {
 }
 
 describe("the heartbeat rule", () => {
-  it("comes with the runbook's rule file as one captain-requested rule every 55 minutes, and goes with it", () => {
+  it("comes with the runbook's rule file as one person-requested rule every 55 minutes, and goes with it", () => {
     const f = fixture();
     f.keep(true);
     f.keep(true);
@@ -222,7 +222,7 @@ describe("the heartbeat rule", () => {
         prompt: HEARTBEAT_LINE,
         nextFire: T0 + 55 * MINUTE,
         createdAt: T0,
-        captainRequested: true,
+        personRequested: true,
         name: "Heartbeat",
         state: "enabled",
         revision: 1,
@@ -291,14 +291,14 @@ describe("when a beat goes out", () => {
     expect(f.run(T0 + 60 * MINUTE + 44.5 * MINUTE)).toEqual([]);
   });
 
-  it("rests after twelve quiet beats in a row until the first mate's next turn", () => {
+  it("rests after twelve quiet beats in a row until the GM's next turn", () => {
     const f = fixture();
     f.keep(true);
     f.request();
     const fired = f.run(T0 + 14 * 55 * MINUTE);
     expect(fired).toHaveLength(12);
     expect(f.schedules.runs(HEARTBEAT_RULE_ID).at(-1)?.found).toBe("Found: nothing needed me.");
-    // Another turn: the captain asked something.
+    // Another turn: the person asked something.
     f.request();
     expect(f.run(f.clock.now + 51 * MINUTE)).toHaveLength(1);
   });
@@ -333,7 +333,7 @@ describe("when a beat goes out", () => {
       startPolicy: "on-request",
       createdAt: f.clock.now,
     });
-    expect(f.tasks.starts.declareCaptainStop("p2", "firstmate")).toEqual({
+    expect(f.tasks.starts.declarePersonStop("p2", "gm")).toEqual({
       ok: true,
       changed: true,
     });
@@ -360,7 +360,7 @@ describe("when a beat goes out", () => {
       startPolicy: "on-request",
       createdAt: T0,
     });
-    f.tasks.starts.declareCaptainStop("p4", "firstmate");
+    f.tasks.starts.declarePersonStop("p4", "gm");
     f.clock.now = T0 + 54 * MINUTE;
     f.scheduler.tick(f.clock.now);
     f.clock.now = T0 + 55 * MINUTE;
@@ -369,7 +369,7 @@ describe("when a beat goes out", () => {
     if (row?.facts?.kind !== "scheduled") throw new Error("No beat went out.");
     expect(row.facts.prompt.startsWith(`${HEARTBEAT_LINE}\n\n`)).toBe(true);
     expect(row.facts.prompt).toContain(parked.key);
-    expect(row.facts.captainRequested).toBe(true);
+    expect(row.facts.personRequested).toBe(true);
     expect(f.inbox.woken("p4", `standing:${T0}:0`)).toBe(true);
     f.inbox.ack([row.id]);
     f.scheduler.noteDecision(turn(f.clock.now, f.clock.now + MINUTE, [row.id]));
@@ -378,8 +378,8 @@ describe("when a beat goes out", () => {
     expect(f.run(T0 + 24 * 60 * MINUTE)).toEqual([T0 + 24 * 60 * MINUTE]);
   });
 
-  it("sends a beat when a new batch forms without a change in line, and again at the next one (INF-12070 fix 2)", () => {
-    // INF-10838: approved into the line, its crewmate idle, while batches
+  it("sends a beat when a new batch forms without a change in line, and again at the next one", () => {
+    // Approved into the line, its helper idle, while batches
     // formed without it and no beat came on a seat whose cache life is not known.
     const f = fixture("openai-codex");
     f.keep(true);
@@ -436,7 +436,7 @@ describe("when a beat goes out", () => {
     f.clock.now += 55 * MINUTE;
     f.scheduler.tick(f.clock.now);
     expect(f.beats()).toEqual([]);
-    // The first mate's next turn warms the cache again, and the quiet beat comes 50 minutes on.
+    // The GM's next turn warms the cache again, and the quiet beat comes 50 minutes on.
     f.request();
     const warmed = f.clock.now;
     expect(f.run(warmed + 50 * MINUTE)).toEqual([warmed + 50 * MINUTE]);
@@ -461,7 +461,7 @@ describe("when a beat goes out", () => {
       startPolicy: "on-request",
       createdAt: f.clock.now,
     });
-    f.tasks.starts.declareCaptainStop("p2", "firstmate");
+    f.tasks.starts.declarePersonStop("p2", "gm");
     f.clock.now += 60 * MINUTE;
     f.scheduler.tick(f.clock.now);
     expect(f.beats()).toHaveLength(1);
@@ -469,9 +469,9 @@ describe("when a beat goes out", () => {
 });
 
 describe("what a check reads", () => {
-  // Once a beat is due, the scheduler asks on every tick until one goes; reading the first
-  // mate's request history on each ask stalled the main process every minute (INF-11174).
-  it("reads the first mate's requests only when a quiet beat could go, in every case of seat, new row, last beat and last request", () => {
+  // Once a beat is due, the scheduler asks on every tick until one goes; reading the
+  // GM's request history on each ask stalled the main process every minute.
+  it("reads the GM's requests only when a quiet beat could go, in every case of seat, new row, last beat and last request", () => {
     const now = T0 + 120 * MINUTE;
     let cases = 0;
     for (const seat of [CLAUDE_PROVIDER_ID, "openai-codex"])

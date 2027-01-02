@@ -19,13 +19,13 @@ import { cardLeave, showCard, shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * The captain's ask: "We need to be very clear about which cards are
+ * The person's ask: "We need to be very clear about which cards are
  * actually visible by the user versus like it's put aside, waiting." On the
- * night it came up, the captain put aside an automation's card whose one row
+ * night it came up, the person put aside an automation's card whose one row
  * was another task's question, and the row read as if it stood on their
- * stack. Here the captain's command reads that row with the run card put
+ * stack. Here the person's command reads that row with the run card put
  * aside and again once it is back.
- * - Data: one automation run's crew task with one question, which the rule's
+ * - Data: one automation run's studio task with one question, which the rule's
  *   card draws as its row, seeded before launch.
  * - Completion signal: `card list` and `card show` through the linked
  *   command, against the running app, name the row's place each time.
@@ -49,7 +49,7 @@ const WAITING = "card-reply-waits";
 
 /**
  * The row's task and card; with `more`, a question of another task on the
- * stack, and one waiting for its author to answer the captain's reply.
+ * stack, and one waiting for its author to answer the person's reply.
  */
 function fixture(more = false): string {
   const userDataDir = scratchDir("heygm-card-places-");
@@ -72,9 +72,9 @@ function fixture(more = false): string {
   new CardStore(db).upsert({
     id: ROW,
     taskId: "export",
-    author: "crewmate",
+    author: "helper",
     title: "Send this week's reach export?",
-    meta: "crewmate",
+    meta: "helper",
     body: "<p>The export is drafted for 14 subscribers.</p>",
     priority: 30,
     actions: [
@@ -91,9 +91,9 @@ function fixture(more = false): string {
     store.upsert({
       id: PLAIN,
       taskId: "notes",
-      author: "crewmate",
+      author: "helper",
       title: "Which release note title?",
-      meta: "crewmate",
+      meta: "helper",
       body: "<p>Two titles are drafted.</p>",
       priority: 30,
       actions: [
@@ -106,9 +106,9 @@ function fixture(more = false): string {
     store.upsert({
       id: WAITING,
       taskId: "reply",
-      author: "crewmate",
+      author: "helper",
       title: "Is the pricing page right?",
-      meta: "crewmate",
+      meta: "helper",
       body: "<p>The page lists three plans.</p>",
       priority: 30,
       actions: [{ id: "yes", label: "It is right", default: true }],
@@ -135,7 +135,7 @@ function sh(line: string): Promise<string> {
 
 /** Turn the command on and link it, then read its answers as a person's own script does. */
 async function linkedCommand(app: LaunchedApp["app"], page: LaunchedApp["page"], linkDir: string) {
-  // The command answers once the captain turns it on and links it (docs/integrations.md).
+  // The command answers once the person turns it on and links it (docs/integrations.md).
   await runFromSearch(app, page, "settings.integrations");
   const tab = await openSettingsPlace(page, "integrations", { item: "inbox", keys: true });
   const section = tab.locator("[data-inbox-section]");
@@ -210,13 +210,13 @@ test("the command says a row of an automation card put aside is inside it, aside
 });
 
 /**
- * INF-15559's plan, part 2: "we need to be able to move the cards either
+ * A plan, part 2: "we need to be able to move the cards either
  * from put aside to in front of the user or the other way." The command
  * moves cards with the requests the window's minus and its show send, and
  * says where each landed; a move naming a row moves its automation card,
  * from the command and from the minus's own request alike.
  * - Data: the row's automation run, a question of another task on the
- *   stack and a card waiting for its author to answer the captain's reply,
+ *   stack and a card waiting for its author to answer the person's reply,
  *   seeded before launch.
  * - Completion signal: the shown card in the window, and each move's answer.
  * - Platform prerequisites and shared resources: as the test above.

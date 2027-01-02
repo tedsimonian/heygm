@@ -5,9 +5,9 @@ import type { QuotaProviderView } from "@shared/quota";
 import { type ComputerSignIns, devicePlace } from "@shared/signIns";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
-import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
-import type { CrewMachines } from "../placed/crewMachines";
+import { fakeHelper, fakeStudioTimersEachTest, setup } from "../../../tests/helpers/studioHarness";
 import { PlacedAccounts } from "../placed/placedAccounts";
+import type { StudioMachines } from "../placed/studioMachines";
 import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
 
@@ -16,7 +16,7 @@ import { seedProject } from "../workspace/seedProject";
 // for a named model (an allowance kept going on credits has room, an unread one is not spent),
 // takes no move: Move to, the line wait's offer and move_task each name when it resets.
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const NOW = Date.parse("2026-12-17T18:40:00Z");
 const WEEKLY_RESET = Date.parse("2026-12-19T09:00:00Z");
@@ -82,7 +82,7 @@ function says(allowances: readonly Allowance[]): ComputerSignIns {
 }
 
 /**
- * The first mate's computer runs a started Claude Opus 5.5 task; the MacBook Pro, the one other
+ * The GM's computer runs a started Claude Opus 5.5 task; the MacBook Pro, the one other
  * computer that runs work, is in reach and takes moves, and its pool is read the way the home
  * reads it (`PlacedAccounts.served`) from what it says.
  */
@@ -108,8 +108,8 @@ function twoComputers(allowances: readonly Allowance[]) {
     served: (machine: string, fresh?: boolean, taskId?: string) =>
       accounts.served(machine, fresh, taskId),
     moveIn,
-  } as unknown as CrewMachines;
-  const h = setup(fakeCrewmate(), { machines });
+  } as unknown as StudioMachines;
+  const h = setup(fakeHelper(), { machines });
   const repo = seedProject(h.db, {
     id: "website",
     name: "website",
@@ -120,7 +120,7 @@ function twoComputers(allowances: readonly Allowance[]) {
     id: "t-opus",
     title: "Rework the sync engine",
     repoId: repo.id,
-    branch: "fm/task-t-opus",
+    branch: "heygm/task-t-opus",
     worktreeDir: "/work/t-opus",
     sessionFile: "/sessions/t-opus.jsonl",
     model: OPUS,
@@ -136,7 +136,7 @@ const SPENT_WORDS = `The allowance for ${OPUS.id} on ${PRO_NAME} is used up; it 
 const SPENT_THERE = {
   unavailable: SPENT_WORDS,
   unavailableSaid: {
-    m: "crewmateMoveSpentThere",
+    m: "helperMoveSpentThere",
     a: { model: OPUS.id, computer: PRO_NAME, time: resetWhen(WEEKLY_RESET, NOW) },
   },
 };
@@ -149,7 +149,7 @@ describe("a move to a computer whose allowance for the task's model is spent", (
     // The line wait reads only the computers it would offer (`readMoveOptions` with `only`).
     const offer = await h.supervisor.moves.readMoveOptions(task.id, new Set([PRO]));
     expect(offer.ok && offer.destinations).toEqual([{ id: PRO, name: PRO_NAME, ...SPENT_THERE }]);
-    expect(await h.supervisor.moves.requestComputerMove(task.id, PRO, "firstmate")).toEqual({
+    expect(await h.supervisor.moves.requestComputerMove(task.id, PRO, "gm")).toEqual({
       ok: false,
       text: `${task.key || task.id} "${task.title}" cannot move: ${SPENT_WORDS}`,
     });

@@ -6,7 +6,7 @@ import { loadSpeechModel, type SpeechModel, speechModelPath } from "./speechDete
 
 /**
  * The detector a quiet call reopens on (docs/live-voice.md, "A quiet call";
- * the captain's ask to stop paying for a call's silence). Fixtures are real
+ * the person's ask to stop paying for a call's silence). Fixtures are real
  * recordings at 16 kHz mono, as the window sends them: a public-domain
  * LibriVox reading (tests/fixtures/sound/README.md) with a pause ffmpeg's
  * silencedetect placed at 0.62-2.04 s, and a noisy room tone.
@@ -49,7 +49,7 @@ describe("speech detector", () => {
     expect((first ?? 99) / 10).toBeLessThanOrEqual(2.14);
   });
 
-  // INF-15549: the call-start trace keeps each piece's score, so a sound that
+  // The call-start trace keeps each piece's score, so a sound that
   // opened a turn can be told from room noise afterwards.
   it("scores each piece with the highest chance of speech it read: high in words, low in the pause", async () => {
     const detector = model.detector();
@@ -73,7 +73,7 @@ describe("speech detector", () => {
     expect(await heardPieces(model, pcmOf("room-tone-16k.wav"))).toEqual([]);
   });
 
-  // The hum a call plays to keep the sound device awake (INF-15074's steady
+  // The hum a call plays to keep the sound device awake (an earlier task's steady
   // way) may reach the microphone; it must neither open a quiet call's
   // session nor hide the next word.
   describe("with the call's wake hum at full level in the microphone", () => {

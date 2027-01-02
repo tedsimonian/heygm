@@ -14,10 +14,10 @@ import { branchOfTask } from "./taskBranches";
 export type CommitName = { name: string; email: string };
 
 /**
- * The name a crew commit carries when nothing else names anyone: the app's
+ * The name a studio commit carries when nothing else names anyone: the app's
  * own identity, whose address has no account behind it.
  */
-export const CREW_FALLBACK_COMMIT_NAME: CommitName = {
+export const STUDIO_FALLBACK_COMMIT_NAME: CommitName = {
   name: APP_GIT_NAME,
   email: APP_GIT_EMAIL,
 };
@@ -27,7 +27,7 @@ const RESOLVE_TIMEOUT_MS = 10 * 1000;
 
 /**
  * The variables git reads a commit's author from ahead of saved settings,
- * dropped for the read: an app started from a crewmate's shell inherits
+ * dropped for the read: an app started from a helper's shell inherits
  * that shell's pair.
  */
 const INHERITED_AUTHOR = { GIT_AUTHOR_NAME: undefined, GIT_AUTHOR_EMAIL: undefined };
@@ -58,7 +58,7 @@ async function savedCommitName(cwd: string, signal?: AbortSignal): Promise<Commi
  * batch's own merge commit.
  */
 export async function resolveCommitName(cwd: string, signal?: AbortSignal): Promise<CommitName> {
-  return (await savedCommitName(cwd, signal)) ?? CREW_FALLBACK_COMMIT_NAME;
+  return (await savedCommitName(cwd, signal)) ?? STUDIO_FALLBACK_COMMIT_NAME;
 }
 
 /**
@@ -79,7 +79,7 @@ export async function missingNameArgs(cwd: string): Promise<readonly string[]> {
 }
 
 /**
- * The names one host's sign-in gives a crew commit: the connection's
+ * The names one host's sign-in gives a studio commit: the connection's
  * Commits as, and the account's private commit address.
  */
 export type HostCommitNames = { commitsAs: CommitName | null; account: CommitName | null };
@@ -88,7 +88,7 @@ export type HostCommitNames = { commitsAs: CommitName | null; account: CommitNam
 export const NO_HOST_NAMES: HostCommitNames = { commitsAs: null, account: null };
 
 /**
- * The name a crewmate session commits under (`docs/forge.md`, "Commit
+ * The name a helper session commits under (`docs/forge.md`, "Commit
  * identity on a connection"), highest first: the task's host connection's
  * Commits as, Git's saved settings, the account's private commit address,
  * then HeyGM. Git's settings outrank the address because a person who
@@ -110,11 +110,11 @@ export async function sessionCommitName(
   const host = forgeOf(url).host;
   const named = host && isForgeHostName(host) ? names(host) : NO_HOST_NAMES;
   if (named.commitsAs) return named.commitsAs;
-  return (await savedCommitName(cwd, signal)) ?? named.account ?? CREW_FALLBACK_COMMIT_NAME;
+  return (await savedCommitName(cwd, signal)) ?? named.account ?? STUDIO_FALLBACK_COMMIT_NAME;
 }
 
 /**
- * A crewmate session's shell with its commit name laid over it. Git reads
+ * A helper session's shell with its commit name laid over it. Git reads
  * these variables ahead of `-c user.name` and every saved setting, so a
  * command that passes another name that way still commits under this one;
  * a command's own `--author`, or its own `GIT_AUTHOR_*` or

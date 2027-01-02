@@ -10,16 +10,16 @@ import { SSH_FAILED, SSH_OPTIONS, type SshProgram, sshArguments, sshEnv } from "
 import { sshRefusal } from "./sshRefusal";
 
 /**
- * Letting Firstmate's own key in on a Mac that did not let the captain's in,
+ * Letting GM's own key in on a Mac that did not let the person's in,
  * with that user's password, typed once (docs/devices.md, "The password,
- * once"). The password goes only to the Mac whose check line the captain
+ * once"). The password goes only to the Mac whose check line the person
  * confirmed: the run checks the remembered key alone, and SSH checks it
  * before it signs in, so a Mac that answers unlike it never sees the
  * password. The password is never in an argument, the environment or a file:
- * SSH asks for it through a small program of Firstmate's (`SSH_ASKPASS`),
+ * SSH asks for it through a small program of GM's (`SSH_ASKPASS`),
  * which says so on SSH's own notes with a word only this run knows, then
  * reads it from SSH's input, which it shares, and hands it straight to SSH.
- * Firstmate writes it there once, only when that program asks, and only
+ * GM writes it there once, only when that program asks, and only
  * before SSH has signed in, then ends that input. The remote command is a
  * fixed script that adds the public half to that user's `authorized_keys`.
  */
@@ -79,9 +79,9 @@ export function passwordSshOptions(methods: readonly PasswordMethod[] | null): s
 }
 
 /**
- * Adds `$1`, Firstmate's public key line, to that user's `authorized_keys`
+ * Adds `$1`, GM's public key line, to that user's `authorized_keys`
  * once, making the folder and the file only that user may change. A system
- * Firstmate is set up on over SSH only (`FAR_SYSTEMS`): anything else is said
+ * GM is set up on over SSH only (`FAR_SYSTEMS`): anything else is said
  * and nothing is written.
  */
 const PLACE = [
@@ -111,7 +111,7 @@ export type PlaceKeyOutcome =
   | "wrong"
   /** That Mac never asked for one: it lets no one in with a password. */
   | "off"
-  /** A system Firstmate is not set up on over SSH. */
+  /** A system GM is not set up on over SSH. */
   | "other-system"
   | { refusal: RemoteLoginRefusal };
 
@@ -121,14 +121,14 @@ export type PlaceKeyOptions = {
   /** The remembered check (`hostTrustSshOptions`): a password goes only to that Mac. */
   trusted: readonly string[];
   methods: readonly PasswordMethod[] | null;
-  /** Firstmate's public key line. */
+  /** GM's public key line. */
   publicLine: string;
   /** Zeroed once written, or once the run ends without asking. */
   password: Buffer;
   timeoutMs?: number;
 };
 
-/** Places Firstmate's own key there with the password, typed at most once. */
+/** Places GM's own key there with the password, typed at most once. */
 export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOutcome> {
   const { password } = options;
   const signal = options.ssh.remoteAccessSignal?.();
@@ -161,7 +161,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     const args = sshArguments(
       options.ssh,
       options.address,
-      ["/bin/sh", "-c", PLACE, "firstmate", options.publicLine],
+      ["/bin/sh", "-c", PLACE, "gm", options.publicLine],
       [...passwordSshOptions(options.methods), ...options.trusted],
     );
     const env = { ...sshEnv(), SSH_ASKPASS: askpass, SSH_ASKPASS_REQUIRE: "force" };

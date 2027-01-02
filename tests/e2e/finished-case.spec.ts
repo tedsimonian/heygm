@@ -1,15 +1,15 @@
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { crewLooks } from "./crew";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import type { Scenario } from "./mockProvider";
+import { studioLooks } from "./studio";
 import { STUDIO, seedStudio, studioAtWork } from "./studioHome";
 import { pressKey } from "./windowKeys";
 
 /**
- * Finished work goes into the case beside the GM (docs/crew-stage.md, "The
+ * Finished work goes into the case beside the GM (docs/studio-stage.md, "The
  * cartridge table").
  *
  * - Promised result: a job the GM settles as done shows its tick, leaves its
@@ -26,9 +26,9 @@ const RAIN = "Rain is too slow on old laptops";
 
 const rainEnds: Scenario = () => {
   let settled = false;
-  return ({ body, isFirstmate, wantsStream, hasToolResults }) => {
+  return ({ body, isGm, wantsStream, hasToolResults }) => {
     // Its helper reports, so nothing holds the job open; the other helpers go on.
-    if (!isFirstmate)
+    if (!isGm)
       return body.includes("studio-rain/evidence")
         ? { text: "The rain runs smoothly." }
         : undefined;
@@ -68,7 +68,7 @@ test("a finished job goes from its place into a case that comes and goes", async
   try {
     await resizeWindow(app, page, { width: 1440, height: 900 });
     await expect
-      .poll(async () => (await crewLooks(page))["studio-rain"], { timeout: 20_000 })
+      .poll(async () => (await studioLooks(page))["studio-rain"], { timeout: 20_000 })
       .toBe("resting");
     const count = STUDIO.news.length;
     await expect.poll(() => held(page)).toBe(`${count}:away`);

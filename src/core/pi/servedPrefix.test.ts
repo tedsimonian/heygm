@@ -4,7 +4,7 @@ import { ServedPrefix } from "./servedPrefix";
 
 // A Pi session hashed its whole conversation as each prompt was served, in
 // the listeners of Pi's own event, and held the core's main thread for tens
-// to hundreds of milliseconds a prompt on long crew conversations. The
+// to hundreds of milliseconds a prompt on long studio conversations. The
 // fingerprint must stay the one the decision record keeps
 // (docs/provenance-capture.md, `served.prompt.prefix`): the message count and
 // sha256 of the JSON of the live messages the prompt was appended to, after

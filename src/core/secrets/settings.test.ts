@@ -35,11 +35,11 @@ import { SecretsSettings } from "./settings";
 // Ubuntu), and the card names the program that runs.
 const SH = basename(realpathSync("/bin/sh"));
 
-// Intent: INF-1109's trusted Settings controls and INF-30's selections: secure
+// Intent: An earlier task's trusted Settings controls and an earlier task's selections: secure
 // entry, metadata-only views, exact-use/rule confirmation, global discovery
-// (the captain on INF-1109: "remove the discovery link concept altogether. it
+// (the person on an earlier task: "remove the discovery link concept altogether. it
 // should just be global discovery"), bounded reads, End access and history
-// kept until the captain deletes it.
+// kept until the person deletes it.
 // Native custody/authentication are explicit stand-ins; this proves controller
 // behavior, never a platform store or a person's live system confirmation.
 
@@ -81,7 +81,7 @@ function withBackups() {
 
 describe("trusted Secrets settings", () => {
   it("a delayed refresh cannot bring deleted history back into the current view", async () => {
-    // INF-1109: the displayed result of an explicit deletion must stay deleted.
+    // The displayed result of an explicit deletion must stay deleted.
     const f = fixture();
     await f.settings.put(INPUT);
     const receipt = await f.request("before-history-deletion");
@@ -124,7 +124,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("an earlier metadata refresh cannot replace the restored home's view", async () => {
-    // INF-1109 recovery: queued views must not republish the retired owner.
+    // An earlier task recovery: queued views must not republish the retired owner.
     const f = fixture();
     let backup: RecoveryFiles | undefined;
     const settings = f.make(true, {
@@ -284,8 +284,8 @@ describe("trusted Secrets settings", () => {
     expect(restore.home).toBe(original.home);
   });
 
-  it("Start over turns a removed data folder's leftover custody into an empty list the captain can add to", async () => {
-    // INF-3865: a data folder removed while custody kept its items opened as
+  it("Start over turns a removed data folder's leftover custody into an empty list the person can add to", async () => {
+    // A data folder removed while custody kept its items opened as
     // tampered, with only a restore from recovery files. Starting over asks the
     // system once, says what happened and reopens; a usable store asks nothing.
     const f = fixture();
@@ -316,7 +316,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("where storage needs recovery and nothing can confirm the person, Restore and Start over answer so and ask nothing", async () => {
-    // INF-10063, from outside issue #451: on a Linux home polkit cannot ask, both
+    // From outside issue #451: on a Linux home polkit cannot ask, both
     // asked the system for a certain no and answered "Confirmation was not accepted".
     const f = fixture();
     await f.settings.put(INPUT);
@@ -351,7 +351,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("a data folder that comes back while Settings is open is used, never started over", async () => {
-    // INF-3865's careful review: the controller kept the owner that opened
+    // An earlier task's careful review: the controller kept the owner that opened
     // without its records, so Start over acted on that old tampered reading and
     // replaced custody the returned folder could still read.
     const f = fixture();
@@ -373,7 +373,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("a core consumer can register after storage opens, but cannot replace a registered adapter", async () => {
-    // INF-1109 supplies INF-785's consumer seam without moving its protocol or renewer.
+    // An earlier task supplies an earlier task's consumer seam without moving its protocol or renewer.
     const f = fixture();
     const controller = f.make(false);
     await controller.put(INPUT);
@@ -399,7 +399,7 @@ describe("trusted Secrets settings", () => {
       withdraw: () => {},
       changed: () => {},
     });
-    // INF-1690's accepted answer: such a build offers no Secrets tab at all.
+    // An earlier task's accepted answer: such a build offers no Secrets tab at all.
     expect(settings.shown()).toBe(false);
     expect(await settings.view()).toMatchObject({
       availability: "not-enabled",
@@ -442,8 +442,8 @@ describe("trusted Secrets settings", () => {
     expect(f.custody.writes).toContain("root");
   });
 
-  it("every crewmate's command lists the same catalog, which names no value and grants no use", async () => {
-    // The captain on INF-1109: "it should just be global discovery". Listing is
+  it("every helper's command lists the same catalog, which names no value and grants no use", async () => {
+    // The person on an earlier task: "it should just be global discovery". Listing is
     // metadata only; each use still needs this computer's exact approval.
     const f = fixture();
     await f.settings.put(INPUT);
@@ -455,7 +455,7 @@ describe("trusted Secrets settings", () => {
     });
     await f.settings.put({ ...INPUT, ref: "notes", label: "Notes key", environment: "" });
     // A record sealed without the agent-facing mark stays out of the catalog and cannot be used.
-    await (await f.owner()).putSecret("internal-root", "Internal", Buffer.from("not-for-crew"));
+    await (await f.owner()).putSecret("internal-root", "Internal", Buffer.from("not-for-studio"));
     // The environment label is context beside a name, never a filter.
     const catalog = [
       { ref: INPUT.ref, label: INPUT.label, version: "1", environment: "Personal" },
@@ -487,7 +487,7 @@ describe("trusted Secrets settings", () => {
     });
     const listed = await otherProject.inject(use(INPUT.ref));
     expect(listed.state).toBe("waiting");
-    // INF-7339's plan: a program's run names the program, and the task stays in the line above.
+    // A plan: a program's run names the program, and the task stays in the line above.
     expect(f.cards.at(-1)?.title).toBe(SECRET_APPROVAL_CARD_WORDS.titleProgram([INPUT.label], SH));
     expect(f.cards.at(-1)?.meta).toBe(TASK_TITLES["task-b"]);
     expect(f.confirms()).toBe(0);
@@ -496,7 +496,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("names each requested secret as its use prepared it, so two of one name stay apart", async () => {
-    // The captain on INF-1109: "right now it's not even clear what secrets are
+    // The person on an earlier task: "right now it's not even clear what secrets are
     // being requested". Each one carries the name, environment, reference and
     // version of the record the use prepared, never a later replacement's.
     const f = fixture();
@@ -559,7 +559,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("adds a secret with no reference under a stable one made from its name", async () => {
-    // INF-1109's revision: adding a value never asks the captain to invent a reference.
+    // An earlier task's revision: adding a value never asks the person to invent a reference.
     const f = fixture();
     const { ref: _ref, ...unnamed } = INPUT;
     const first = await f.settings.put({ ...unnamed, label: "GitHub token (work)" });
@@ -624,7 +624,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("a replacement form cannot overwrite a removed and re-added entry with the same version", async () => {
-    // INF-1109 recovery/secure entry: a displayed version is not an entry's identity.
+    // An earlier task recovery/secure entry: a displayed version is not an entry's identity.
     const f = fixture();
     const original = (await f.settings.put(INPUT)).entries[0];
     if (!original) throw new Error("No entry to replace.");
@@ -646,7 +646,7 @@ describe("trusted Secrets settings", () => {
     expect(f.sent).toEqual([`Bearer ${TOKEN}`]);
   });
 
-  // Intent: the captain's ask (INF-4090, direction A): "let's plan for the
+  // Intent: the person's ask: "let's plan for the
   // confirmation flow to happen in the settings page right where the forget
   // flow already is". Forget asks on its row with no card, and only the
   // one-time pass the host made for that question, spent once from the
@@ -753,7 +753,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("a Forget offer cannot delete a different entry that reused its displayed version", async () => {
-    // INF-1109's trusted deletion must keep the exact entry the person reviewed.
+    // An earlier task's trusted deletion must keep the exact entry the person reviewed.
     const f = fixture();
     await f.settings.put(INPUT);
     const asked = (await f.settings.action({ kind: "forget", ref: INPUT.ref })).question;
@@ -763,9 +763,9 @@ describe("trusted Secrets settings", () => {
     expect((await f.settings.view()).entries).toEqual(recreated.entries);
   });
 
-  // INF-4096's accepted plan: an app sign-in stays listed, kept for its service, with no
+  // An accepted plan: an app sign-in stays listed, kept for its service, with no
   // Replace, Forget or saved decision; a decision naming it stops applying and showing,
-  // and the next decision the captain confirms leaves it out of the record.
+  // and the next decision the person confirms leaves it out of the record.
   it("keeps an app sign-in out of Replace, Forget and saved decisions, and drops its decision at the next confirmed save", async () => {
     const f = fixture();
     const kept = await f.settings.keepHidden({
@@ -883,16 +883,16 @@ describe("trusted Secrets settings", () => {
     expect(f.confirms()).toBe(1);
   });
 
-  // INF-6265 piece 1: the use card for a task's ask names that task and is
-  // answered by its crewmate; a use with no task has no one to answer it.
-  it("heads a task's use card with the task, for its crewmate to answer, and a taskless one as before", async () => {
+  // The use card for a task's ask names that task and is
+  // answered by its helper; a use with no task has no one to answer it.
+  it("heads a task's use card with the task, for its helper to answer, and a taskless one as before", async () => {
     const f = fixture();
     await f.settings.put(INPUT);
     await f.request("asked-by-a-task", "task-a");
     expect(f.cards.at(-1)).toMatchObject({
       taskId: "task-a",
       meta: TASK_TITLES["task-a"],
-      answeredBy: "crewmate",
+      answeredBy: "helper",
     });
     await f.request("asked-by-no-task");
     expect(f.cards.at(-1)?.answeredBy).toBeUndefined();
@@ -970,13 +970,13 @@ describe("trusted Secrets settings", () => {
     expect(exposed).not.toContain('"summary":"Planning"');
   });
 
-  it("a service's use keeps a card of its own beside the crew's shared card", async () => {
-    // INF-10968's plan, part 1: crew uses that wait together share one card; a
+  it("a service's use keeps a card of its own beside the studio's shared card", async () => {
+    // A plan, part 1: studio uses that wait together share one card; a
     // use no task asked for keeps its own card and its own end.
     const f = fixture();
     await f.settings.put(INPUT);
     const cwd = await realpath(f.dir);
-    const crew = (task: string) =>
+    const studio = (task: string) =>
       f.settings.commandFor({ task }).inject({
         id: "planning-check",
         reason: "Check the approved planning key",
@@ -984,9 +984,9 @@ describe("trusted Secrets settings", () => {
         argv: ["/bin/sh", "-c", "exit 0"],
         env: { SERVICE_TOKEN: "calendar" },
       });
-    const a = await crew("task-a");
+    const a = await studio("task-a");
     const service = await f.request("planning-read");
-    const b = await crew("task-b");
+    const b = await studio("task-b");
     const up = new Set(f.cards.map((card) => card.id).filter((id) => !f.withdrawn.includes(id)));
     expect([...up].sort()).toEqual(
       [`card-secrets-use-${a.request}`, `card-secrets-use-${service.request}`].sort(),
@@ -1032,7 +1032,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("namespaces command intent IDs by task without making the task a grant", async () => {
-    // INF-30 retains task-scoped idempotency; INF-1093 gives task labels no secret authority.
+    // An earlier task retains task-scoped idempotency; an earlier task gives task labels no secret authority.
     const f = fixture();
     await f.settings.put(INPUT);
     const cwd = await realpath(f.dir);
@@ -1064,7 +1064,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("names the task that last used each secret, across a restart", async () => {
-    // INF-1690 piece 1 (the captain's direction B): each row on the Secrets
+    // An earlier task (the person's direction B): each row on the Secrets
     // page says which task used the secret and when.
     const f = fixture();
     await f.settings.put(INPUT);
@@ -1119,7 +1119,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("says a secret was used only by a use that ran: a request refused, cancelled or waiting leaves the row as it was", async () => {
-    // INF-13473's finding on a Windows PC: a task asked, Not now was pressed
+    // An earlier task's finding on a Windows PC: a task asked, Not now was pressed
     // and nothing ran, yet the row read "Used today by" that task. The row
     // names the newest use that gave the secret out; Use history keeps every
     // request with how it ended (docs/secrets.md, "Trusted controller").
@@ -1171,12 +1171,12 @@ describe("trusted Secrets settings", () => {
   });
 
   it("after a restore on the same computer, lists each use once, newest last, and the row names the newest", async () => {
-    // INF-14396: a backup carries this home's history, and a restore here
+    // A backup carries this home's history, and a restore here
     // keeps the local journal and each secret's reference. The row read the
     // last listed use, and history listed the backup's copies after the live
     // ones, so a use that ran after the restore lost to an older recovered
     // copy (docs/secrets.md, "Trusted controller").
-    // INF-14407: Use history listed each earlier use twice, the recovered
+    // Use history listed each earlier use twice, the recovered
     // copy last, which the page shows first; it lists each use once, by the
     // request it was asked under, in date order (docs/secrets.md, "History").
     const { f, settings, use, listed } = withBackups();
@@ -1205,7 +1205,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("after a restore of a backup whose uses this home deleted, lists the recovered use among its own by date", async () => {
-    // INF-14407: history listed recovered uses after this home's own
+    // History listed recovered uses after this home's own
     // whatever their dates, so the page showed an older recovered use above
     // a newer one. A recovered use the home no longer holds stays, labeled
     // recovered, in date order (docs/secrets.md, "History").
@@ -1234,7 +1234,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("delivers one terminal receipt to each waiting requester, never the broker's value or result", async () => {
-    // INF-30: an Ask releases the command channel and the outcome resumes its task through the inbox.
+    // An Ask releases the command channel and the outcome resumes its task through the inbox.
     const f = fixture();
     await f.settings.put(INPUT);
     const receipt = await f.request("shared-planning-read", "task-a");
@@ -1273,7 +1273,7 @@ describe("trusted Secrets settings", () => {
   });
 
   it("clears a refused confirmation notice when the reoffered card completes the use", async () => {
-    // INF-1109 app capture: the request completed but Settings still said it was waiting.
+    // An earlier task app capture: the request completed but Settings still said it was waiting.
     const f = fixture();
     await f.settings.put(INPUT);
     await f.request("reoffered-use");
@@ -1334,7 +1334,7 @@ describe("trusted Secrets settings", () => {
     expect(again?.body).toContain(SECRET_APPROVAL_CARD_WORDS.unconfirmed);
   });
 
-  // Intent: INF-1690's accepted plan, "Only from the approval card": Settings
+  // Intent: An accepted plan, "Only from the approval card": Settings
   // can remove a saved decision but never add or change one, whatever it sends.
   it("adds no decision from Settings: only a removal is offered, and nothing else is saved", async () => {
     const f = fixture();
@@ -1357,9 +1357,9 @@ describe("trusted Secrets settings", () => {
     expect(f.sent).toEqual([]);
   });
 
-  // Intent: INF-1690's accepted plan, the captain's answer on how a saved
+  // Intent: An accepted plan, the person's answer on how a saved
   // decision is made: "Only from the approval card: Always allow this run [...].
-  // The page lists saved decisions with Remove and has no editor." INF-4088
+  // The page lists saved decisions with Remove and has no editor." an earlier task
   // removed the other half, Don't allow and stop asking.
   async function deployRun(f: ReturnType<typeof fixture>) {
     await f.settings.put({
@@ -1384,7 +1384,7 @@ describe("trusted Secrets settings", () => {
   }
   const STAGING = SECRET_APPROVAL_CARD_WORDS.titleProgram(["Website deployment"], SH);
 
-  // Intent: INF-15946's plan, part 1, from the captain's ask for "a setting
+  // Intent: A plan, part 1, from the person's ask for "a setting
   // that makes a secret never ask the user for approval (always allow for any
   // usage from within heygm)": the card's Always allow runs the shown use
   // and sets its secret to Always allowed under the card's one confirmation,
@@ -1397,9 +1397,9 @@ describe("trusted Secrets settings", () => {
     expect(first.state).toBe("waiting");
     const card = f.cards.at(-1);
     expect(card?.title).toBe(STAGING);
-    // INF-4087's answer 5: refusal first. The default comes first here and the
+    // An answer 5: refusal first. The default comes first here and the
     // footer draws it last, so the card reads Not now, Always allow, Allow for
-    // this task, Only this time (INF-7339's plan, piece 4).
+    // this task, Only this time (a plan, piece 4).
     expect(card?.actions.map((action) => action.label)).toEqual([
       SECRETS_WORDS.once,
       SECRETS_WORDS.deny,
@@ -1414,7 +1414,7 @@ describe("trusted Secrets settings", () => {
     ]);
     expect(card?.body).toContain(SECRET_APPROVAL_CARD_WORDS.reason("Deploy the site"));
     expect(card?.body).toContain(SECRET_APPROVAL_CARD_WORDS.always);
-    // The checked program's own path (the captain's review answer), not the request's word.
+    // The checked program's own path (the person's review answer), not the request's word.
     const run1 = `${await realpath("/bin/sh")} deploy.sh --staging`;
     expect(card?.body).toContain(run1);
     expect(card?.body).toContain(cwd);
@@ -1488,9 +1488,9 @@ describe("trusted Secrets settings", () => {
     expect((await run("deploy-5", ["--staging"])).state).toBe("waiting");
   });
 
-  // Review of INF-1690 piece 2: the decision was saved only after the run ended,
+  // Review of an earlier task: the decision was saved only after the run ended,
   // by when its confirmation could have expired. A run that outlasts it keeps
-  // the setting (INF-15946's plan, part 1: Always allow sets it).
+  // the setting (a plan, part 1: Always allow sets it).
   it("Always allow sets the secret once the run starts, however long the run takes", async () => {
     const f = fixture();
     const { cwd } = await deployRun(f);
@@ -1538,7 +1538,7 @@ describe("trusted Secrets settings", () => {
     expect(f.cards.at(-1)?.title).toBe(STAGING);
   });
 
-  // Intent: INF-4088's accepted plan, the captain: the "Stop asking" card after
+  // Intent: An accepted plan, the person: the "Stop asking" card after
   // Don't allow "is totally unnecessary". Don't allow only refuses this use.
   it("Don't allow ends the use, raises no other card and saves nothing, so the next run asks again", async () => {
     const f = fixture();
@@ -1557,7 +1557,7 @@ describe("trusted Secrets settings", () => {
     expect(f.cards.at(-1)?.title).toBe(STAGING);
   });
 
-  // Intent: INF-4088's accepted plan, the captain's answer on Never decisions a
+  // Intent: An accepted plan, the person's answer on Never decisions a
   // computer already saved: "Keep them. Each keeps refusing its secret, and
   // Settings → Secrets lists it with Remove."
   it("a Never decision saved earlier still refuses its secret, and Settings removes it with Remove", async () => {
@@ -1627,7 +1627,7 @@ describe("trusted Secrets settings", () => {
 
   // Intent: outside request #1637, from the review of its fix: on a computer
   // with no screen whose keyring is unlocked over SSH after a restart, the
-  // crew's commands, an app service's uses and the other Secrets readers read
+  // studio's commands, an app service's uses and the other Secrets readers read
   // the store again once it is unlocked elsewhere, with no Settings read
   // between. Each reader is the first to open the restarted controller's
   // store, so no other reader's opening stands in for its own.
@@ -1647,7 +1647,7 @@ describe("trusted Secrets settings", () => {
     }
     type Work = Awaited<ReturnType<typeof work>>;
     type Reading = (settings: SecretsSettings, w: Work) => Promise<void>;
-    const crew = (settings: SecretsSettings) => settings.commandFor({ task: "task-a" });
+    const studio = (settings: SecretsSettings) => settings.commandFor({ task: "task-a" });
     const use = (id: string) => ({
       id,
       reason: "Read my next planning meeting",
@@ -1663,18 +1663,18 @@ describe("trusted Secrets settings", () => {
       [
         "the helpers' list",
         {
-          locked: async (s) => expect(await crew(s).list()).toEqual([]),
+          locked: async (s) => expect(await studio(s).list()).toEqual([]),
           unlocked: async (s) =>
-            expect((await crew(s).list()).map((one) => one.label)).toEqual([INPUT.label]),
+            expect((await studio(s).list()).map((one) => one.label)).toEqual([INPUT.label]),
         },
       ],
       [
         "the helpers' check",
         {
           locked: async (s, w) =>
-            expect(await crew(s).check(w.run)).toEqual({ problem: "unavailable" }),
+            expect(await studio(s).check(w.run)).toEqual({ problem: "unavailable" }),
           unlocked: async (s, w) =>
-            expect(await crew(s).check(w.run)).toMatchObject({ decision: "ask" }),
+            expect(await studio(s).check(w.run)).toMatchObject({ decision: "ask" }),
         },
       ],
       [
@@ -1682,12 +1682,12 @@ describe("trusted Secrets settings", () => {
         {
           locked: async (s, w) =>
             expect(
-              (await crew(s).inject({ ...w.run, id: "before", reason: "Check the planning key" }))
+              (await studio(s).inject({ ...w.run, id: "before", reason: "Check the planning key" }))
                 .state,
             ).toBe("unavailable"),
           unlocked: async (s, w) =>
             expect(
-              (await crew(s).inject({ ...w.run, id: "after", reason: "Check the planning key" }))
+              (await studio(s).inject({ ...w.run, id: "after", reason: "Check the planning key" }))
                 .state,
             ).toBe("waiting"),
         },
@@ -1749,7 +1749,7 @@ describe("trusted Secrets settings", () => {
     });
   });
 
-  // INF-17628: a connection told "locked, or a key is no longer there" when
+  // A connection told "locked, or a key is no longer there" when
   // neither was so. An app service's use says which: a secret no longer kept
   // reads as gone, never as a lock.
   it("says an app service's use found its secret gone, apart from a lock", async () => {

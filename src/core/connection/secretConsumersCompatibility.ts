@@ -19,7 +19,7 @@ const LATER_CONSUMERS: readonly (readonly [SecretConsumer, ContractChangeName])[
   ["live-voice", LIVE_VOICE_CALLS],
 ];
 
-const SECRETS_VIEWS = new Set(["inf:secrets:view", "inf:secrets:entry", "inf:secrets:action"]);
+const SECRETS_VIEWS = new Set(["gm:secrets:view", "gm:secrets:entry", "gm:secrets:action"]);
 
 /**
  * A Secrets answer as a view reads it: each entry whose consumer came with a

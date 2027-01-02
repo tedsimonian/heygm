@@ -40,7 +40,7 @@ internal object CardAnswers {
 
     /**
      * As the Mac counts: the picks a person made (a skipped question's default is no pick), the required questions still
-     * waiting, and those left to their Default (INF-4425), in a decision's words on every card.
+     * waiting, and those left to their Default, in a decision's words on every card.
      */
     fun words(reading: JsonElement?): String {
         val of = reading["of"].numeric?.toInt() ?: 0

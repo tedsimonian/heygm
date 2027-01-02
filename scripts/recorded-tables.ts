@@ -2,7 +2,7 @@
  * The recorded tables the interaction evals read (P3: WI-19 replay harness,
  * WI-20 duplicate deriver), from either source a session arrives in:
  *
- * - an exported `firstmate.db` (read-only, `SELECT *`, so a database from
+ * - an exported `gm.db` (read-only, `SELECT *`, so a database from
  *   before or after any migration reads without a column list to keep in
  *   sync), or
  * - a scrubbed JSON dump (`tables.json`: `{ "<table>": [row, ...] }`, column
@@ -29,7 +29,7 @@ export const RECORDED_TABLE_NAMES = [
   "tasks",
   "cards",
   "supervision_outcomes",
-  "captain_asks",
+  "person_asks",
   "card_messages",
   "allowances",
 ] as const;
@@ -41,7 +41,7 @@ export type TableRow = Record<string, unknown>;
 export type RecordedTables = Record<RecordedTableName, TableRow[]>;
 
 export function emptyTables(): RecordedTables {
-  return { tasks: [], cards: [], supervision_outcomes: [], captain_asks: [], card_messages: [], allowances: [] };
+  return { tasks: [], cards: [], supervision_outcomes: [], person_asks: [], card_messages: [], allowances: [] };
 }
 
 export function readRecordedTables(path: string): RecordedTables {

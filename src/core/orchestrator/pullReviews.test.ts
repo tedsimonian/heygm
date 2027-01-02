@@ -7,9 +7,9 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { heldPullReview, observePullReview } from "./pullReviews";
 
-// Intent: INF-8759's approved plan, piece 1 - every reading of a task's pull
+// Intent: An approved plan, piece 1 - every reading of a task's pull
 // request records the review fact the host gives on its delivery, and unknown
-// never reads as none; and the captain's answer to its question 2: the crew
+// never reads as none; and the person's answer to its question 2: the studio
 // keeps waiting for their word on a changes request, and when the Pull
 // request comments runbook is off the app tells them about that runbook.
 
@@ -119,7 +119,7 @@ describe("the review a task's pull request reading keeps", () => {
     });
   });
 
-  it("tells the captain once about the Pull request comments runbook while it is off", () => {
+  it("tells the person once about the Pull request comments runbook while it is off", () => {
     const tasks = fixture();
     const changes = pull({ review: { state: "changes-requested", changesBy: [{ name: "bob" }] } });
     observePullReview(tasks, "invite", changes, 5_000, false);
@@ -137,7 +137,7 @@ describe("the review a task's pull request reading keeps", () => {
     expect(runbookLines(tasks)).toEqual([]);
   });
 
-  // INF-8780 review, f15: the fact is the task's own pull request's; a
+  // An earlier task review, f15: the fact is the task's own pull request's; a
   // reading of another one the task reviews keeps nothing and tells nothing.
   it("keeps nothing from another pull request the task reads", () => {
     const tasks = fixture();
@@ -170,10 +170,10 @@ describe("the review that holds the version on offer", () => {
   });
 });
 
-// INF-8759 piece 2: the crew's draft says who marking it ready would ask, and
+// The studio's draft says who marking it ready would ask, and
 // "a draft a person returns to after the click is never marked ready again
 // under the same approval", so each reading keeps whether it is a draft.
-describe("the crew's review draft a reading keeps", () => {
+describe("the studio's review draft a reading keeps", () => {
   const draft = (fields: Partial<ForgePull> = {}) =>
     pull({ readiness: "draft", review: { state: "none", asks: [{ name: "alice" }] }, ...fields });
 
@@ -199,7 +199,7 @@ describe("the crew's review draft a reading keeps", () => {
     expect(tasks.get("invite")?.delivery?.reviewDraft).toEqual({ number: 12, draft: false });
     observePullReview(tasks, "invite", draft(), 6_000, false);
     expect(tasks.get("invite")?.delivery?.reviewDraft).toEqual({ number: 12, draft: true });
-    // Another pull request's reading leaves the crew's draft alone.
+    // Another pull request's reading leaves the studio's draft alone.
     observePullReview(tasks, "invite", pull({ number: 13 }), 7_000, false);
     expect(tasks.get("invite")?.delivery?.reviewDraft).toEqual({ number: 12, draft: true });
   });

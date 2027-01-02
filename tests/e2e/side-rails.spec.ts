@@ -45,7 +45,7 @@ test.afterEach(async () => {
 });
 
 /**
- * The docked home: the spec's one task commissioned the way the captain
+ * The docked home: the spec's one task commissioned the way the person
  * does, until its started line is in the feed and its row is in the now
  * panel. Returns the task's key.
  */
@@ -56,7 +56,7 @@ async function commissionFirstTask(page: Page): Promise<string> {
   await input.press("Enter");
   const key = await taskKey(page, TITLE);
   await expect(startedLine(page, key)).toBeVisible({ timeout: 20_000 });
-  // The now panel has content - the crewmate stays in the working group
+  // The now panel has content - the helper stays in the working group
   // whether it is still working or has reported and gone idle.
   await expect(page.locator('[data-side-panel="now"] [data-side-panel-compact]')).toContainText(
     "working",
@@ -90,15 +90,15 @@ test("collapse is host chrome: the header stays, the body goes out of sight, the
   await input.fill(said);
   await input.press("Enter");
   await expect(words).not.toHaveText(before);
-  // The collapse's own line may show first and the captain's wait its turn
-  // behind it, so the captain's own line is the one this waits for.
+  // The collapse's own line may show first and the person's wait its turn
+  // behind it, so the person's own line is the one this waits for.
   await expect(words).toContainText(said);
   await expect(dockSummaryLine(page, "activity")).toHaveAttribute("aria-description", /.+/);
   await expect(dockSummaryLine(page, "activity")).toHaveCount(1);
   await expect(activity.locator("[data-panel-summary-line-leaving]")).toHaveCount(0);
 
-  // A newer line that replaces the focused line keeps focus on the line
-  // (INF-1100): collapsing Tasks writes one, and its click moves no focus.
+  // A newer line that replaces the focused line keeps focus on the line:
+  // collapsing Tasks writes one, and its click moves no focus.
   await focusOn(dockSummaryLine(page, "activity"));
   await page.getByRole("button", { name: `Collapse ${dockTitle("now")}` }).dispatchEvent("click");
   await expect(words).not.toContainText(said);

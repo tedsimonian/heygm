@@ -3,13 +3,13 @@ package com.heygm.app.scene
 import java.util.Collections
 import java.util.WeakHashMap
 
-/** A scene event the crew reacts to: a report, a steer, a failed turn, or a turn's token usage. */
+/** A scene event the studio reacts to: a report, a steer, a failed turn, or a turn's token usage. */
 data class SceneSignal(val kind: Kind, val taskId: String, val tokens: Double) {
     enum class Kind { REPORT, STEER, FAILED, USAGE }
 }
 
-/** A crew scene on screen, which hears every signal that is not the first mate's own usage. */
-fun interface SceneCrew {
+/** A studio scene on screen, which hears every signal that is not the GM's own usage. */
+fun interface SceneStudio {
     fun receive(signal: SceneSignal)
 }
 
@@ -26,9 +26,9 @@ object CharacterReactions {
 
     /** The characters on screen now; a reaction reaches only these, never one shown later. */
     private val shownSet: MutableSet<CharacterMotion> = Collections.newSetFromMap(WeakHashMap())
-    private val crewSet: MutableSet<SceneCrew> = Collections.newSetFromMap(WeakHashMap())
+    private val studioSet: MutableSet<SceneStudio> = Collections.newSetFromMap(WeakHashMap())
 
-    /** This phone's own presses on cards, by card id; a card leaving within 15 s of one counts as the captain's. */
+    /** This phone's own presses on cards, by card id; a card leaving within 15 s of one counts as the person's. */
     private val pressedAt = HashMap<String, Double>()
 
     /** The last-card fidget's request time, while one waits for the next scene. */
@@ -52,9 +52,9 @@ object CharacterReactions {
 
     fun isShown(motion: CharacterMotion): Boolean = synchronized(lock) { motion in shownSet }
 
-    /** Registers a crew scene for the signals, held weakly as the shown characters are. */
-    fun crew(scene: SceneCrew, visible: Boolean) {
-        synchronized(lock) { if (visible) crewSet += scene else crewSet -= scene }
+    /** Registers a studio scene for the signals, held weakly as the shown characters are. */
+    fun studio(scene: SceneStudio, visible: Boolean) {
+        synchronized(lock) { if (visible) studioSet += scene else studioSet -= scene }
     }
 
     fun pressed(cardId: String, at: Double = now()) {
@@ -70,7 +70,7 @@ object CharacterReactions {
     }
 
     /**
-     * The last-card fidget: the crew scene Home shows next plays one fidget, after any greeting. It waits a few seconds
+     * The last-card fidget: the studio scene Home shows next plays one fidget, after any greeting. It waits a few seconds
      * at most, so a card coming up first leaves the next scene still.
      */
     fun fidgetOnNextSight(at: Double = now()) { synchronized(lock) { clearFidget = at } }
@@ -93,12 +93,12 @@ object CharacterReactions {
         }
     }
 
-    /** The first mate's own usage flickers every shown character; every other signal goes to the crew scenes. */
+    /** The GM's own usage flickers every shown character; every other signal goes to the studio scenes. */
     fun signal(signal: SceneSignal) {
-        if (signal.kind == SceneSignal.Kind.USAGE && signal.taskId == CharacterCatalog.shared.firstmateID) {
+        if (signal.kind == SceneSignal.Kind.USAGE && signal.taskId == CharacterCatalog.shared.gmID) {
             for (motion in synchronized(lock) { shownSet.toList() }) motion.flicker(signal.tokens)
         } else {
-            for (scene in synchronized(lock) { crewSet.toList() }) scene.receive(signal)
+            for (scene in synchronized(lock) { studioSet.toList() }) scene.receive(signal)
         }
     }
 

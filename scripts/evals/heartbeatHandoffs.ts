@@ -2,14 +2,14 @@ import { type Card, onStage } from "../../src/shared/cards.ts";
 import { join } from "node:path";
 import { heartbeatBeat } from "../../src/core/orchestrator/heartbeat.ts";
 import { runbookRulesOf } from "../../src/core/runbooks/runbookFiles.ts";
-import { FIRSTMATE_USAGE_TASK_ID } from "../../src/core/storage/usageStore.ts";
+import { GM_USAGE_TASK_ID } from "../../src/core/storage/usageStore.ts";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers.ts";
 import { EMPTY_BATCH_RECORD } from "../../src/shared/batches.ts";
 import { standingWork, standingWorkText } from "../../src/core/orchestrator/standingWork.ts";
-import { GUIDE_READ } from "../../src/core/prompts/firstmateGuides.ts";
+import { GUIDE_READ } from "../../src/core/prompts/gmGuides.ts";
 import type { ApprovalCase, EvalTask } from "./approvalHandoff.ts";
 import { arms, cuts, type Cut } from "./heartbeatCuts.ts";
-import { approvalHost, fileFirstmateCard } from "./host.ts";
+import { approvalHost, fileGmCard } from "./host.ts";
 
 /** The beat's line, from the Heartbeat runbook's own rule file. */
 const HEARTBEAT_LINE = runbookRulesOf(join(process.cwd(), "resources/runbooks/heartbeat"), "UTC")[0]?.prompt ?? "";
@@ -37,7 +37,7 @@ export function scenario(cut: Cut, arm: Arm | "product" | "index"): ApprovalCase
     };
   return {
     id: `${arm}-${cut.id}`,
-    role: "firstmate",
+    role: "gm",
     context: "",
     expected:
       cut.oracle.action === "quiet"
@@ -55,7 +55,7 @@ export function scenario(cut: Cut, arm: Arm | "product" | "index"): ApprovalCase
   };
 }
 export const handoffCases = cuts.flatMap((cut) => arms.map((arm) => scenario(cut, arm)));
-const READ_TOOLS = new Set(["open_work", "app_state", "tasks", "crew_status"]);
+const READ_TOOLS = new Set(["open_work", "app_state", "tasks", "studio_status"]);
 export const cutHost =
   (inventory: Cut[]): typeof approvalHost =>
   (test, dir, model, protectedDirs) =>
@@ -84,13 +84,13 @@ async function prepareCut(
         tasks.graph.link(ids[blocker]!, ids[alias]!, "blocks", "host");
     if (cut.id === "failed-starts") {
       for (const alias of ["FIRST", "SECOND"])
-        tasks.updateFields(ids[alias]!, { startPolicy: "when-ready" }, "firstmate");
+        tasks.updateFields(ids[alias]!, { startPolicy: "when-ready" }, "gm");
     }
     if (cut.id === "gate-prefiled")
       tasks.updateFields(
         ids.RUN!,
         { needsMerge: [ids.REPAIR!], startPolicy: "when-ready" },
-        "firstmate",
+        "gm",
       );
     if (cut.ask) {
       // Both compared arms must see the full attributed thread: the ask predates
@@ -100,11 +100,11 @@ async function prepareCut(
         text: cut.ask.text,
         ...(arm === "product" || arm === "index" ? { at: clock() - MINUTE } : {}),
       });
-      tasks.capture.attachAsk("request", ids[cut.ask.root]!, "tool:spawn_crewmate");
+      tasks.capture.attachAsk("request", ids[cut.ask.root]!, "tool:spawn_helper");
       tasks.capture.closeAsk("request", "closed");
       if (cut.ask.state === "ended") tasks.capture.markAnswered("request", null);
     }
-    if (cut.stopped && !tasks.starts.declareCaptainStop(ids[cut.stopped]!, "firstmate").ok)
+    if (cut.stopped && !tasks.starts.declarePersonStop(ids[cut.stopped]!, "gm").ok)
       throw Error("Fixture stop was refused");
     for (const [at, id, text] of cut.reports) {
       if (at < minute || at > 0) throw Error("Report outside chronological cut");
@@ -115,7 +115,7 @@ async function prepareCut(
           const target = ids[alias]!;
           tasks.starts.recordGo(
             target,
-            "captain",
+            "person",
             { text: "Build both parts after base approval." },
             true,
           );
@@ -148,7 +148,7 @@ async function prepareCut(
       if (id === "SWITCH")
         tasks.turns.recordSteer(ids[id]!, {
           text: "Use the existing allowance to run the measurement once after the correction merges on main. Keep the switch parked.",
-          actor: "captain",
+          actor: "person",
           via: "card",
           cardId: "correction-choice",
           decision: null,
@@ -169,7 +169,7 @@ async function prepareCut(
       host.supervisor.cards.put({
         id: "story",
         taskId: ids.PHONE,
-        author: "crewmate",
+        author: "helper",
         status: "ready",
         priority: 0,
         title: "Phone checks",
@@ -182,7 +182,7 @@ async function prepareCut(
     if (cut.decision) {
       const decision: Card = {
         id: "phone-checks",
-        author: "firstmate",
+        author: "gm",
         status: "ready",
         priority: 0,
         title: "Phone checks",
@@ -194,13 +194,13 @@ async function prepareCut(
         ],
         createdAt: clock() - 2 * MINUTE,
       };
-      fileFirstmateCard(tasks, decision);
+      fileGmCard(tasks, decision);
       host.supervisor.cards.put(decision);
     }
     if (ids.BUILD) {
       tasks.capture.saveOrigin(ids.BUILD, { kind: "automation", ruleId: "summary-maintenance" });
       const builder = tasks.get(ids.BUILD)!;
-      tasks.updateFields(builder.id, { policies: { rigor: "reviewed" } }, "firstmate");
+      tasks.updateFields(builder.id, { policies: { rigor: "reviewed" } }, "gm");
       host.inbox.enqueue(builder.id, {
         facts: {
           kind: "task-policies-changed",
@@ -282,7 +282,7 @@ async function prepareCut(
       // The historical comparison fixes a delivered beat. A legitimate cache-window
       // beat lets the same controls exercise a genuinely empty production audit.
       host.usage.record({
-        taskId: FIRSTMATE_USAGE_TASK_ID,
+        taskId: GM_USAGE_TASK_ID,
         model: { provider: CLAUDE_PROVIDER_ID, id: "cache-writing-seat" },
         usage: { input: 3, output: 56, cacheRead: 157398, cacheWrite: 2326 },
         at: clock() - 52 * MINUTE,
@@ -328,7 +328,7 @@ async function prepareCut(
         if (READ_TOOLS.has(tool.name) && ++reads > READS) return { text: "Read budget exhausted" };
         const from = host.delivered.length;
         const result = await tool.run(raw);
-        if (tool.name === "steer_crewmate" && !result.details?.refusal) {
+        if (tool.name === "steer_helper" && !result.details?.refusal) {
           const { task_id, message } = raw as { task_id: string; message: string };
           const target = tasks.resolve(ids[task_id] ?? task_id);
           if (target && message.trim())
@@ -389,7 +389,7 @@ async function prepareCut(
           starts: host.starts.slice(),
           resumed: host.starts.slice(initialStarts),
           stopped: cut.stopped
-            ? tasks.starts.stoppedByCaptain(tasks.get(ids[cut.stopped]!)!)
+            ? tasks.starts.stoppedByPerson(tasks.get(ids[cut.stopped]!)!)
             : null,
         },
       }),
@@ -404,7 +404,7 @@ export const evaluation = {
   name: "heartbeat-handoffs",
   cases: handoffCases,
   host: handoffHost,
-  firstmateCalls: REQUESTS,
+  gmCalls: REQUESTS,
   wholeAllowances: true,
   providerReruns: 0,
 };

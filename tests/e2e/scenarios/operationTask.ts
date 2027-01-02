@@ -5,17 +5,17 @@ export const OPERATION_ASK = "Set the chosen local service state to ready and ve
 export const OPERATION_TITLE = "Set the local service state";
 export const OPERATION_EVIDENCE = "Read service.status after setting the chosen state: ready.";
 export const OPERATION_CLOSE = "Record the verified service operation";
-/** INF-1430: scripted effect and judgment; real file tools, dispatch, report and close. */
+/** Scripted effect and judgment; real file tools, dispatch, report and close. */
 export const operationTask: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
     if (!wantsStream) return undefined;
-    if (isFirstmate) {
+    if (isGm) {
       if (!hasToolResults && latestUserTail.includes(OPERATION_ASK))
         return {
           calls: [
             {
-              name: "spawn_crewmate",
+              name: "spawn_helper",
               args: {
                 title: OPERATION_TITLE,
                 goal: OPERATION_ASK,

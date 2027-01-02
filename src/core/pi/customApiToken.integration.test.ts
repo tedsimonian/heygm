@@ -219,7 +219,7 @@ describe("Settings-approved token commands (accepted enterprise access plan)", (
     expect(requests).toBe(0);
   });
 
-  // Captain’s token-review answer: current, in-flight, and only the last few briefly.
+  // Person’s token-review answer: current, in-flight, and only the last few briefly.
   it("bounds retired tokens by count and time while preserving current and active tokens", async () => {
     const command = helper();
     vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
@@ -324,7 +324,7 @@ describe("Settings-approved token commands (accepted enterprise access plan)", (
     mkdirSync(dir);
     await owner.save(
       result.view?.draftId ?? "",
-      { accountId: "custom", providerId: "fm-custom-0123456789abcdef", dir },
+      { accountId: "custom", providerId: "gm-custom-0123456789abcdef", dir },
       true,
     );
     const saved = readFileSync(join(dir, "custom-auth.json"), "utf8");

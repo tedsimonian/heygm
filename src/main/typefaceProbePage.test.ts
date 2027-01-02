@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { sanitizerReasons, TYPEFACE_LOAD_MS, typefaceScript } from "./typefaceProbePage";
 
-// INF-145's re-review: each font in the probe page keeps its own clock, so a
+// An earlier task's re-review: each font in the probe page keeps its own clock, so a
 // refusal names the font that stalled, not every font the card names.
 
 type Load = "loads" | "refused" | "stalls";
@@ -61,7 +61,7 @@ describe("the probe page's script", () => {
 describe("sanitizerReasons", () => {
   it("gives each refused font the sanitizer's words that follow it in the console", () => {
     const urls = ["app-frame://probe/t/file/0", "app-frame://probe/t/file/1"];
-    // As Chromium writes them (INF-128's probe of a truncated WOFF2).
+    // As Chromium writes them (an earlier task's probe of a truncated WOFF2).
     const said = [
       `Failed to decode downloaded font: ${urls[1]}`,
       "OTS parsing error: Failed to convert WOFF 2.0 font to SFNT",

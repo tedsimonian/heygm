@@ -1,11 +1,11 @@
 import { dialHome } from "@core/devices/dial";
 import { HomeLink } from "@core/devices/homeLink";
 import { JoinedHome } from "@core/devices/joinedHome";
-import type { BackgroundContext } from "@core/helper/background";
-import { homePlace } from "@core/helper/homePlace";
-import { STOPPED_RUN_WAIT_MS, takeFolderWithin } from "@core/helper/lock";
-import { homeDialOptions } from "@core/helper/route";
-import { homeLabel } from "@core/helper/words";
+import type { BackgroundContext } from "@core/workMode/background";
+import { homePlace } from "@core/workMode/homePlace";
+import { STOPPED_RUN_WAIT_MS, takeFolderWithin } from "@core/workMode/lock";
+import { homeDialOptions } from "@core/workMode/route";
+import { homeLabel } from "@core/workMode/words";
 import type { DeviceGrant } from "@shared/devices";
 
 /** The part of a link to the home a leave uses. */
@@ -75,7 +75,7 @@ export async function leaveWorkHome(
       );
     }
     // Loaded at a reset alone: it reaches the work's own code, which a window never runs otherwise.
-    const { cleanUp } = await import("@core/helper/cleanUp");
+    const { cleanUp } = await import("@core/workMode/cleanUp");
     const { unremoved } = await cleanUp({ dataDir: input.dataDir, background: input.background });
     return !unremoved?.length;
   } finally {

@@ -3,7 +3,7 @@ import { seedTask } from "@core/tasks/seedTask";
 import { revisedCardBody } from "./phoneRevisedCard";
 
 /**
- * The body sizes, in KB, of a long card list read from a real record for sizes only (INF-17652): 46 open cards, 14 of
+ * The body sizes, in KB, of a long card list read from a real record for sizes only: 46 open cards, 14 of
  * them put aside, 0.93 MB in all, bodies of 9 KB at the median and 69 KB at most. The front eleven are the ones a run
  * decides, at the size of `revisedCardBody`.
  */
@@ -29,7 +29,7 @@ export function phoneFullList(core: Core) {
       title: `Chart harbour approach ${n} before the storm season`,
       status: "idle",
     });
-    const card = cards.emitCrewmateCard(
+    const card = cards.emitHelperCard(
       task.id,
       {
         id: `full-list-${n}`,
@@ -45,19 +45,19 @@ export function phoneFullList(core: Core) {
       "Opus 5.5",
       "on Mac mini",
     );
-    cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
+    cards.closeOut({ kind: "helper", taskId: task.id }, "idle");
     cards.flushBroadcast();
     raised.push({ task: task.id, card });
     return card;
   };
-  /** Leaves the home as the list found it: its cards back, and no task of the list's in its crew. */
+  /** Leaves the home as the list found it: its cards back, and no task of the list's in its studio. */
   const clear = () => {
-    // Closing a crewmate's decision only puts it aside, so its author withdraws each one. A withdrawn card the phone has
+    // Closing a helper's decision only puts it aside, so its author withdraws each one. A withdrawn card the phone has
     // seen stays on the stack as ended unless it was put aside first (`EndedCards.end`).
     for (const { task, card } of raised) {
       if (cards.chosenAction(card) === undefined) {
         cards.setMinimized(card, true);
-        core.services.supervisor.closeCard(card, { kind: "crewmate", taskId: task }, "Full list");
+        core.services.supervisor.closeCard(card, { kind: "helper", taskId: task }, "Full list");
       }
       core.services.tasks.close(task, { status: "dropped", reason: "cancelled", actor: "host" });
     }
@@ -78,7 +78,7 @@ export function phoneFullList(core: Core) {
       // A thread message on the card named, or on one put aside that no phone shows.
       const thread = /^POST full-list-thread(?::(.+))?$/.exec(command);
       if (thread) {
-        cards.addMessage(thread[1] ?? behind().card, "crewmate", "I read the harbour log again.");
+        cards.addMessage(thread[1] ?? behind().card, "helper", "I read the harbour log again.");
         return { ok: true };
       }
       switch (command) {
@@ -92,13 +92,13 @@ export function phoneFullList(core: Core) {
             const card = raise(LINE.repeat(Math.ceil((kb * 1000) / LINE.length)));
             if (n < ASIDE) cards.setMinimized(card, true);
           }
-          const list = await core.dispatch("inf:cards:list", []);
+          const list = await core.dispatch("gm:cards:list", []);
           return { shown, cards: list.length, bytes: Buffer.byteLength(JSON.stringify(list)) };
         }
         case "POST full-list-clear": {
           const listed = new Set(raised.map(({ card }) => card));
           clear();
-          const list = await core.dispatch("inf:cards:list", []);
+          const list = await core.dispatch("gm:cards:list", []);
           return { left: list.filter(({ id }) => listed.has(id)).length };
         }
         case "POST full-list-sort": {

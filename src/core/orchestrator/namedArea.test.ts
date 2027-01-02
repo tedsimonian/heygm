@@ -1,5 +1,5 @@
 /**
- * Work the first mate files in a game names its area (`namedArea.ts`): a real
+ * Work the GM files in a game names its area (`namedArea.ts`): a real
  * model left the optional fact out, so a coin picture stood at Code with a
  * helper called only "random guy". Asked through the served tools, with the call a
  * model makes when it leaves the area out.
@@ -7,7 +7,7 @@
 
 import { WORK_AREA_IDS, WORK_AREA_RULE } from "@shared/workAreas";
 import { describe, expect, it } from "vitest";
-import { fakeClockEachTest, setup } from "../../../tests/helpers/firstmateHarness";
+import { fakeClockEachTest, setup } from "../../../tests/helpers/gmHarness";
 import { piToolsOf } from "../pi/toolSpec";
 import { missingPartAreaRefusal } from "../tasks/planChain";
 
@@ -56,13 +56,13 @@ async function served(game: boolean) {
 describe("the area of work filed in a game", () => {
   it("stands beside the goal in the tool, with its rule, where a model fills it in", async () => {
     const { tool } = await served(true);
-    const { area, shape } = tool("spawn_crewmate").parameters.properties;
+    const { area, shape } = tool("spawn_helper").parameters.properties;
     expect(area?.enum).toEqual(WORK_AREA_IDS);
     expect(area?.description).toBe(WORK_AREA_RULE);
     expect(shape?.description).not.toContain(WORK_AREA_RULE);
   });
 
-  for (const name of ["spawn_crewmate", "create_task"])
+  for (const name of ["spawn_helper", "create_task"])
     it(`${name} without one files nothing and says which there are; named, it stands there`, async () => {
       const { call, filed } = await served(true);
       const refused = await call(name);
@@ -76,13 +76,13 @@ describe("the area of work filed in a game", () => {
 
   it("is still read from shape, where an older session names it", async () => {
     const { call, filed } = await served(true);
-    await call("spawn_crewmate", { shape: { area: "art" } });
+    await call("spawn_helper", { shape: { area: "art" } });
     expect(filed().map((task) => task.shape?.area)).toEqual(["art"]);
   });
 
   it("is asked of nothing outside a game", async () => {
     const { call, filed } = await served(false);
-    await call("spawn_crewmate");
+    await call("spawn_helper");
     expect(filed()).toHaveLength(1);
   });
 

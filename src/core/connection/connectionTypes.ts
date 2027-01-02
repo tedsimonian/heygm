@@ -27,7 +27,7 @@ export const LOCAL_CLIENT = "local";
 
 /**
  * A device the pairing seam vouches for (docs/devices.md): a `mac` both
- * controls this Firstmate and runs work, a `view` only controls, a `work`
+ * controls this GM and runs work, a `view` only controls, a `work`
  * device only runs work. Each connection says which it is (`DeviceRole`).
  */
 export type PairedDevice = {
@@ -109,20 +109,20 @@ export type PairedDevices = {
    */
   heardRemoval?(deviceId: string): void;
   /**
-   * Whether a paired device may control this first mate now: its Can control
-   * your first mate is on (docs/devices.md, "What a computer can do"). Asked
+   * Whether a paired device may control this GM now: its Can control
+   * your GM is on (docs/devices.md, "What a computer can do"). Asked
    * at each window's welcome and each of its requests.
    */
   controls(deviceId: string): boolean;
-  /** Whether the first mate may give a paired device new work: its Can take work is on. */
+  /** Whether the GM may give a paired device new work: its Can take work is on. */
   takesWork(deviceId: string): boolean;
   /** A device uses its link: the parsed JSON body of `POST /pair`, and the request it came on. */
   claim(body: unknown, request: IncomingMessage): PairOutcome | Promise<PairOutcome>;
   /**
-   * Whether a command may get Firstmate with this body's code at
+   * Whether a command may get GM with this body's code at
    * `FETCH_APP_PATH`: null for an open link made for a computer that runs
    * work, else why not. Reading it never spends it. A body with no code is a
-   * computer that runs work already paired, getting its home's Firstmate to
+   * computer that runs work already paired, getting its home's GM to
    * update itself: null when the key the request's TLS socket showed is one.
    */
   opened?(body: unknown, request: IncomingMessage): FetchAppRefusal | null;
@@ -150,7 +150,7 @@ export type PairedDevices = {
 
 export type WorkDeviceContact = { deviceId: string; contact: "in-reach" | "gone" };
 
-/** A Mac that controls this Firstmate connected or keeps fewer connections to this home, or its last one went. */
+/** A Mac that controls this GM connected or keeps fewer connections to this home, or its last one went. */
 export type ViewDeviceContact = { deviceId: string; contact: "in-reach" | "gone" };
 
 /** Who the home's connection holds welcomed now, as its listeners were told (`welcomedNow`). */
@@ -159,13 +159,13 @@ export type WelcomedNow = {
   versions: [string, WorkDeviceVersion][];
   /** The computers that run work in reach now: welcomed and taking work. */
   work: string[];
-  /** The Macs that control this Firstmate connected now. */
+  /** The Macs that control this GM connected now. */
   views: string[];
 };
 
 /**
  * What a connected computer that runs work said of itself in its hello: the
- * contract version it speaks, the version of Firstmate it runs when it said
+ * contract version it speaks, the version of GM it runs when it said
  * one, and whether its welcome let it take work (docs/devices.md, "Another
  * version").
  */
@@ -181,7 +181,7 @@ export type WorkDeviceVersion = {
   /**
    * It went back to the copy it kept, because one an update brought did not
    * reach this home, which is this home's own version, the one it sent
-   * (docs/helper.md, "A copy that does not start").
+   * (docs/work-mode.md, "A copy that does not start").
    */
   failedUpdate?: true;
   /** It runs on Linux with no copy of its own for the update order to replace, such as Ubuntu's system package (`system-package-hello`). */
@@ -297,7 +297,7 @@ export type ConnectionOptions = {
   localDoorRun?: LocalDoorRun;
   localDoorOpened?: () => void;
   /**
-   * The captain's own command at the local door (docs/axi-commands.md,
+   * The person's own command at the local door (docs/axi-commands.md,
    * "HeyGM from your terminal"): a POST on `COMMAND_PATH` carrying the
    * door's key goes to it, answered as the command prints it. Absent, that
    * path is 404 as any other.
@@ -305,7 +305,7 @@ export type ConnectionOptions = {
   command?: (request: IncomingMessage, response: ServerResponse) => void;
   /**
    * The yes at this computer (docs/managed-policy.md, "A yes on this
-   * computer"): a paired window or phone controls this first mate only
+   * computer"): a paired window or phone controls this GM only
    * while it holds one, and asks for it when it connects without.
    */
   localYes?: Pick<LocalYes, "gate" | "holds" | "subscribe">;
@@ -313,11 +313,11 @@ export type ConnectionOptions = {
   deviceName?: (deviceId: string) => string | undefined;
   /**
    * Whether the program at the other end of a local door's connection is
-   * the crew's (`loopbackCaller`): words that refuse it, or undefined for
+   * the studio's (`loopbackCaller`): words that refuse it, or undefined for
    * the person's own. Asked before each of `PERSON_HERE_CHANNELS`; absent,
    * nothing is refused.
    */
-  crewAtDoor?: (ends: LoopbackEnds) => Promise<string | undefined>;
+  studioAtDoor?: (ends: LoopbackEnds) => Promise<string | undefined>;
   /**
    * This Mac's own name, which the welcome tells a device (a view says the
    * Mac it controls by it). Read at each welcome; absent, the welcome names
@@ -330,7 +330,7 @@ export type ConnectionOptions = {
    */
   app?: () => string | null;
   /**
-   * The Firstmate for a computer that names its system and chip at
+   * The GM for a computer that names its system and chip at
    * `FETCH_APP_PATH` (docs/devices.md, "HeyGM for another system"): this
    * home's own when it suits, else the one published for them, got and
    * checked; null when there is none to send.
@@ -398,7 +398,7 @@ export type HomeConnection = {
    */
   onWorkDevice(listener: (contact: WorkDeviceContact) => void): () => void;
   /**
-   * Hears each Mac that controls this Firstmate connect, welcomed, and its
+   * Hears each Mac that controls this GM connect, welcomed, and its
    * last connection go, and in reach again when one of several goes;
    * answers its own unsubscribe.
    */
@@ -414,7 +414,7 @@ export type HomeConnection = {
   /**
    * What the three listeners above were told and still holds: each
    * connected computer's version, the computers in reach and the Macs that
-   * control this Firstmate. One that starts listening after devices were
+   * control this GM. One that starts listening after devices were
    * welcomed reads it once, so none is missed: the home attaches its
    * connection only once its window opened (`WorkDevices.attach`).
    */
@@ -426,7 +426,7 @@ export type HomeConnection = {
    */
   onListening(listener: (listening: string[]) => void): () => void;
   /**
-   * Hears each piece of Firstmate this home sends a computer on its list at
+   * Hears each piece of GM this home sends a computer on its list at
    * `FETCH_APP_PATH`, as it goes, by that computer's id and the piece's
    * bytes (docs/devices.md, "Downloading over the connection"); a command's
    * get, which carries a code, names no computer and is not heard. Answers
@@ -434,28 +434,28 @@ export type HomeConnection = {
    */
   onAppSent(listener: (deviceId: string, bytes: number) => void): () => void;
   /**
-   * The first mate is moving to another computer (docs/devices.md, "Moving
-   * the first mate"): from now on work a computer asks is held unanswered
+   * The GM is moving to another computer (docs/devices.md, "Moving
+   * the GM"): from now on work a computer asks is held unanswered
    * and a change a view asks is refused with `why`; null lets both through
    * again. A move that did not finish starts the app again instead.
    */
   hold(why: string | null): void;
   /**
    * The move finished: every welcomed device is told, as a live frame
-   * (`inf:home:moved`), where the new home answers and its number.
+   * (`gm:home:moved`), where the new home answers and its number.
    * Resolves once each was sent or a short wait passed; the connection ends
    * with the old home's process.
    */
   moved(payload: unknown): Promise<void>;
   /**
    * This computer is going to sleep: every welcomed device is told, as a
-   * live frame (`inf:home:goodbye`), so a computer that keeps a copy says so
+   * live frame (`gm:home:goodbye`), so a computer that keeps a copy says so
    * beside Take over (docs/devices.md, "Taking over"). Resolves as `moved` does.
    */
   goodbye(): Promise<void>;
   /**
    * Where this home's copies would answer changed: every welcomed device is
-   * told the welcome's addresses again, as a live frame (`inf:home:routes`),
+   * told the welcome's addresses again, as a live frame (`gm:home:routes`),
    * so one connected before a copy was kept follows a takeover there
    * (docs/devices.md, "Taking over"). Resolves as `moved` does.
    */

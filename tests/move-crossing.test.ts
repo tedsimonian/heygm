@@ -6,7 +6,7 @@ import { DOCS, drawn, END, problems, START } from "../scripts/move-crossing.ts";
 
 // Intent: the crossing map's plan (part 1 of the plan for robust task moves): "a build-time
 // check fails when a per-task store on a computer has no row, as scripts/second-copies.ts
-// does", and docs/helper.md, "Moving a started task", draws its table from the map.
+// does", and docs/work-mode.md, "Moving a started task", draws its table from the map.
 
 const REPO_ROOT = resolve(__dirname, "..");
 
@@ -44,7 +44,7 @@ describe("the crossing map's build check", () => {
     expect(problems(root)).toEqual([]);
     append(
       root,
-      "src/core/helper/placedTasks.ts",
+      "src/core/workMode/placedTasks.ts",
       'export const draftsOf = (tasks: PlacedTasks, task: string) => join(tasks.folders(task).root, "drafts.json");',
     );
 
@@ -52,12 +52,12 @@ describe("the crossing map's build check", () => {
 
     expect(found).toHaveLength(1);
     expect(found[0]).toContain('"drafts.json"');
-    expect(found[0]).toContain("src/core/helper/placedTasks.ts");
+    expect(found[0]).toContain("src/core/workMode/placedTasks.ts");
   });
 
   it("fails on a new folder of a computer that holds per-task entries", () => {
     const root = copyOfTheProject();
-    const cleanUp = join(root, "src/core/helper/cleanUp.ts");
+    const cleanUp = join(root, "src/core/workMode/cleanUp.ts");
     writeFileSync(
       cleanUp,
       readFileSync(cleanUp, "utf8").replace("const ALWAYS = [", 'const ALWAYS = [\n  "drafts",'),
@@ -69,12 +69,12 @@ describe("the crossing map's build check", () => {
     expect(found[0]).toContain('computer folder "drafts"');
   });
 
-  it("fails on a new file the first mate's computer keeps in a task's folder", () => {
+  it("fails on a new file the GM's computer keeps in a task's folder", () => {
     const root = copyOfTheProject();
     append(
       root,
       "src/core/paths.ts",
-      'export const crewmateDraftsDir = (paths: AppPaths, taskId: string) => join(paths.crewmatesDir, taskId, "drafts");',
+      'export const helperDraftsDir = (paths: AppPaths, taskId: string) => join(paths.helpersDir, taskId, "drafts");',
     );
 
     expect(problems(root)).toEqual([expect.stringContaining('task folder name "drafts"')]);

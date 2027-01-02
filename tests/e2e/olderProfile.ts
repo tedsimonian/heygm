@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader.
+ * Fixture ownership follows the product reader.
  * @journey-area src/core/storage/
  * @journey-area src/core/storage/savedDataCompatibility.ts
  */
@@ -89,7 +89,7 @@ export type OlderProfile = {
 export function asSavedByOlderRelease(userDataDir: string): OlderProfile {
   // Each format change is undone newest first, every one opening the
   // database only as far as its own migration, so none runs again.
-  if (existsSync(join(userDataDir, "firstmate.db"))) {
+  if (existsSync(join(userDataDir, "gm.db"))) {
     const db = openDatabase(userDataDir);
     try {
       dropViews(db);
@@ -113,13 +113,13 @@ export function asSavedByOlderRelease(userDataDir: string): OlderProfile {
 }
 
 /**
- * Each task's delivery facts as a release before INF-1296 piece 4 saved
+ * Each task's delivery facts as a release before an earlier task saved
  * them: its change evidence and its permissions and effects in the
  * delivery column beside the history, and a settle that has not run in its
  * own column on the task row, with no tables of their own.
  */
 function olderTaskDelivery(userDataDir: string): OlderProfile["delivery"] {
-  if (!existsSync(join(userDataDir, "firstmate.db"))) return [];
+  if (!existsSync(join(userDataDir, "gm.db"))) return [];
   const db = openDatabase(userDataDir, TASK_DELIVERY_RECORDS_VERSION);
   try {
     const rows = db
@@ -162,13 +162,13 @@ function olderTaskDelivery(userDataDir: string): OlderProfile["delivery"] {
 }
 
 /**
- * Each task's policy inputs as a release before INF-1296 piece 3 saved
+ * Each task's policy inputs as a release before an earlier task saved
  * them: the delivery, merging and care asked at filing and the live edits
  * since in its work shape (`delivery_ask`, `autonomy_ask`, `rigor_ask`,
  * `policies`), with no table of their own.
  */
 function olderTaskPolicies(userDataDir: string): OlderProfile["policies"] {
-  if (!existsSync(join(userDataDir, "firstmate.db"))) return [];
+  if (!existsSync(join(userDataDir, "gm.db"))) return [];
   const db = openDatabase(userDataDir, TASK_POLICIES_VERSION);
   try {
     const rows = db
@@ -193,14 +193,14 @@ function olderTaskPolicies(userDataDir: string): OlderProfile["policies"] {
 }
 
 /**
- * Each task's running work as a release before INF-1296 piece 3 saved it:
+ * Each task's running work as a release before an earlier task saved it:
  * the resume token, computer, account, placement, idle clock, recovery
  * rung and start notice on the task row, and the current turn's
  * declarations on its delivery facts. That release named no conversation
  * for the token, so the next launch's migration names the one recorded.
  */
 function olderTaskExecution(userDataDir: string): OlderProfile["execution"] {
-  if (!existsSync(join(userDataDir, "firstmate.db"))) return [];
+  if (!existsSync(join(userDataDir, "gm.db"))) return [];
   const db = openDatabase(userDataDir, TASK_EXECUTION_VERSION);
   try {
     const rows = db
@@ -232,14 +232,14 @@ function olderTaskExecution(userDataDir: string): OlderProfile["execution"] {
 }
 
 /**
- * Each task's references as a release before INF-1296 piece 2 saved them:
+ * Each task's references as a release before an earlier task saved them:
  * the name of its basis, the task it branches from and the attempt it
  * retries in its work shape (`basis`, `branch_from`, `escalate_from`), with
  * no table of their own. Its database had not run the migration that moved
  * them, so the next launch runs it.
  */
 function olderTaskReferences(userDataDir: string): OlderProfile["references"] {
-  if (!existsSync(join(userDataDir, "firstmate.db"))) return [];
+  if (!existsSync(join(userDataDir, "gm.db"))) return [];
   const db = openDatabase(userDataDir, TASK_REFERENCES_VERSION);
   try {
     const rows = db
@@ -266,13 +266,13 @@ function olderTaskReferences(userDataDir: string): OlderProfile["references"] {
 }
 
 /**
- * Each task's history as a release before INF-1296 piece 1 saved it. That
+ * Each task's history as a release before an earlier task saved it. That
  * release also kept the newest report's result on the task's delivery
  * facts (`delivery.result`, `{ at, value }` with the report's own time),
  * and its card choice events named no card evidence (`observation`).
  */
 function olderTaskHistory(userDataDir: string): Pick<OlderProfile, "resultCopies" | "decisions"> {
-  if (!existsSync(join(userDataDir, "firstmate.db"))) return { resultCopies: [], decisions: [] };
+  if (!existsSync(join(userDataDir, "gm.db"))) return { resultCopies: [], decisions: [] };
   const db = openDatabase(userDataDir, TASK_RECORD_RETIREMENT_VERSION - 1);
   try {
     const resultCopies = db
@@ -384,7 +384,7 @@ export function saveKeepOpenCard(userDataDir: string, card: LegacyCard): void {
   }
 }
 
-/** INF-882's existing installation: keep the real server's discovery, under its old allowed name. */
+/** An earlier task's existing installation: keep the real server's discovery, under its old allowed name. */
 export async function seedLegacyGithubServer(userData: string, runs: string): Promise<void> {
   const server = mcpIntegration({
     root: join(userData, "integrations"),

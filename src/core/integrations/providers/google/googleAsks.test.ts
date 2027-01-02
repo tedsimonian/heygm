@@ -7,7 +7,7 @@ import { type GoogleWorld, googleWorld } from "../../../../../tests/helpers/goog
 import { IntegrationSettingsStore } from "../../store";
 
 /**
- * INF-10361, the captain's answer "Reads and changes: HeyGM asks only
+ * The person's answer "Reads and changes: HeyGM asks only
  * before sends": Google asks the person itself before reading or changing
  * what others own or see, so its reads and changes start at Google asks
  * (Always allowed, with no card of HeyGM's) and only its send keeps
@@ -70,7 +70,7 @@ describe("Google asks alone before its reads and changes", () => {
     expect(label.refused).toBeUndefined();
     expect(world.google.mail.get(id)?.labelIds?.length).toBeGreaterThan(0);
     expect(asksOf(world)).toEqual([]);
-    // The crewmate's list says Google asks itself, so a call held on Google's question is expected.
+    // The helper's list says Google asks itself, so a call held on Google's question is expected.
     const [listed] = await task.list();
     expect(listed).toMatchObject({
       name: "Google",
@@ -168,10 +168,10 @@ describe("Google asks alone before its reads and changes", () => {
     ]);
   });
 
-  // INF-10853, the captain's yes to "a reader runs a Google read only when the
-  // captain saved an explicit Always allowed grant for it": a read automation's
+  // The person's yes to "a reader runs a Google read only when the
+  // person saved an explicit Always allowed grant for it": a read automation's
   // reader had run search_mail at Always allow until Google asks held it.
-  it("runs an unsafe data reader's Google read the captain saved at Always allow, and keeps its card before a change and a read left at Google asks", async () => {
+  it("runs an unsafe data reader's Google read the person saved at Always allow, and keeps its card before a change and a read left at Google asks", async () => {
     const world = await signedIn();
     const id = world.google.deliver(ARRIVING);
     const labels = [...(world.google.mail.get(id)?.labelIds ?? [])];

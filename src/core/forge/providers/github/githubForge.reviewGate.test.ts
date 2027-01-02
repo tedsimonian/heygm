@@ -13,7 +13,7 @@ const PULL = {
   html_url: "https://github.com/octo/meter/pull/23",
   title: "fix: correct meter",
   body: "Why",
-  head: { sha: "feedbeef", ref: "fm/task-1" },
+  head: { sha: "feedbeef", ref: "heygm/task-1" },
 };
 
 describe("GitHubForge in a project whose merges need a review", () => {
@@ -38,8 +38,8 @@ describe("GitHubForge in a project whose merges need a review", () => {
     ).rejects.toMatchObject({ outcome: "failed", failure: "permission" });
   });
 
-  // INF-8759 piece 2: before the click, the merge card names who marking the
-  // crew's draft ready would ask, "or says no one would be asked
+  // Before the click, the merge card names who marking the
+  // studio's draft ready would ask, "or says no one would be asked
   // automatically"; unknown never reads as no one.
   describe("who marking a draft ready would ask", () => {
     const draft = {
@@ -47,11 +47,11 @@ describe("GitHubForge in a project whose merges need a review", () => {
       state: "open",
       draft: true,
       base: { ref: "main" },
-      user: { login: "crew-bot" },
+      user: { login: "studio-bot" },
       mergeable: true,
       mergeable_state: "draft",
     };
-    const codeOwners = "* @octo/maintainers\n/src/billing/ @alice @crew-bot\n";
+    const codeOwners = "* @octo/maintainers\n/src/billing/ @alice @studio-bot\n";
     const contents =
       (text: string): Route =>
       () => ({
@@ -135,7 +135,7 @@ describe("GitHubForge in a project whose merges need a review", () => {
     expect(await noReview.forge.reviewRequired("main")).toBe(false);
   });
 
-  // The captain's answer on the review of INF-8763: a refused draft stops
+  // The person's answer on the review of an earlier task: a refused draft stops
   // "without opening ready or asking reviewers".
   it("opens nothing when the repository's plan refuses a review draft", async () => {
     const { forge, seen } = await stub({
@@ -156,7 +156,7 @@ describe("GitHubForge in a project whose merges need a review", () => {
     });
     await expect(
       forge.openChange({
-        branch: "fm/task-1",
+        branch: "heygm/task-1",
         title: "fix: correct meter",
         body: "Why",
         draft: true,

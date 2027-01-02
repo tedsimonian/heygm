@@ -31,7 +31,7 @@ import {
 
 /**
  * Moving by keys of a person's own (docs/keyboard.md, "Moving by a key of
- * your own"; INF-3547's accepted plan, piece 2: "a key bound to Move down
+ * your own"; HGM-3547's accepted plan, piece 2: "a key bound to Move down
  * does what ↓ does everywhere it works today"). With Move down, Move up,
  * Move right, Move to the end, Cancel and the directional parts given keys
  * held with ⌥, each key does what its arrow, End or Escape does: command
@@ -66,9 +66,9 @@ const OWN_KEYS: SavedKeymap = {
 /** A decision with a question to pick and a body longer than the card shows. */
 function decisionCard(): Card {
   return {
-    id: "card-fm-launch-window",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-launch-window",
+    author: "gm",
+    meta: "gm",
     priority: 20,
     title: TITLE,
     body:

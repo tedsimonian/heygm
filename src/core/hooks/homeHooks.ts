@@ -61,9 +61,9 @@ export type HomeHooksOptions = {
   policy?: () => ManagedPolicy;
 };
 
-/** How the crewmate's words and the record name a hook: where it came from, and its command. */
+/** How the helper's words and the record name a hook: where it came from, and its command. */
 function hookName(hook: Pick<FoundHook, "source" | "project" | "command">): string {
-  // i18n-exempt: served to the crewmate model and the first mate with the gate's line.
+  // i18n-exempt: served to the helper model and the GM with the gate's line.
   const from =
     hook.source === "user"
       ? "Claude Code user settings"

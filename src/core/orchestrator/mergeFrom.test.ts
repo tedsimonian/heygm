@@ -2,7 +2,7 @@
  * Where the parts a program part combines stand (`merge_from`,
  * docs/programs.md, "Parts that combine"): what files, what starts, what
  * waits and what the brief names, read from the real task record. The
- * approved plan's part combine-parts (INF-10622, the captain's Approve and
+ * approved plan's part combine-parts (the person's Approve and
  * build) states the rule its bounded check holds.
  */
 import { describe, expect, it } from "vitest";
@@ -172,14 +172,14 @@ describe("a program part that combines others", () => {
   });
 });
 
-/** A standing merge approval of `id`'s work, as the captain's merge click records it. */
+/** A standing merge approval of `id`'s work, as the person's merge click records it. */
 function approve(tasks: TaskService, id: string) {
   seedDelivery(tasks, id, {
     mergeAuthorization: {
       version: 1,
       id: `approval-${id}`,
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: 1,
       card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
       target: {
@@ -199,11 +199,11 @@ function approve(tasks: TaskService, id: string) {
   });
 }
 
-// INF-10622 part firstmate-merge-from, the captain's "Yes, the first mate's
-// tasks take a list too": the first mate's spawn_crewmate, create_task and
+// An earlier task part gm-merge-from, the person's "Yes, the GM's
+// tasks take a list too": the GM's spawn_helper, create_task and
 // update_task take merge_from, and the task waits for each listed task.
-describe("the first mate's task that combines others", () => {
-  /** Every state a listed task can hold when the first mate files the combining task. */
+describe("the GM's task that combines others", () => {
+  /** Every state a listed task can hold when the GM files the combining task. */
   const LISTED = [
     "queued",
     "running-here",
@@ -217,10 +217,10 @@ describe("the first mate's task that combines others", () => {
 
   /**
    * The formal-verification rule: a task that combines others never starts
-   * while a listed task is still open or running, even once the captain
+   * while a listed task is still open or running, even once the person
    * approved that task's merge on batched pull requests; it starts once
    * each listed task it waits on closed done, and a listed task dropped
-   * after filing leaves a dead wait the first mate hears of
+   * after filing leaves a dead wait the GM hears of
    * (`listDeadBlocked`). Bounded check: every ordered list of two or three
    * distinct tasks over every state above (30 + 120 lists), each filed with
    * the waits `mergeFromWaits` gives, then each listed task it waits on

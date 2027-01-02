@@ -69,16 +69,16 @@ export function DiscordSetup({
 
   const discord = connected?.discord;
   return (
-    <div className="fm-connect-aside fm-forges-aside">
+    <div className="gm-connect-aside gm-forges-aside">
       <form
         ref={box}
         tabIndex={-1}
-        className="fm-integrations-notice"
+        className="gm-integrations-notice"
         data-integration-discord-setup=""
         aria-labelledby={`${ids}-title`}
         onSubmit={(event) => void connect(event)}
       >
-        <div id={`${ids}-title`} className="fm-integrations-notice-title">
+        <div id={`${ids}-title`} className="gm-integrations-notice-title">
           {connected && discord
             ? m.integrationsDiscordConnectedTitle({ name: connected.account ?? connected.name })
             : m.integrationsDiscordSetupTitle()}
@@ -86,10 +86,10 @@ export function DiscordSetup({
         {connected && discord ? (
           <>
             {!discord.messageContent && <DiscordMessageContent application={discord.application} />}
-            <ol className="fm-integrations-setup-steps">
+            <ol className="gm-integrations-setup-steps">
               <li>
                 <p>{m.integrationsDiscordSetupStepInvite()}</p>
-                <div className="fm-forges-aside-actions">
+                <div className="gm-forges-aside-actions">
                   <Button
                     variant="secondary"
                     size="sm"
@@ -102,8 +102,8 @@ export function DiscordSetup({
               </li>
               <li>
                 <p>{m.integrationsDiscordSetupStepCheck()}</p>
-                <div className="fm-integrations-notice-group">
-                  <div className="fm-forges-aside-actions">
+                <div className="gm-integrations-notice-group">
+                  <div className="gm-forges-aside-actions">
                     <Button
                       variant="secondary"
                       size="sm"
@@ -121,11 +121,11 @@ export function DiscordSetup({
             <span
               role="alert"
               data-integration-discord-problem=""
-              className="fm-integrations-setup-problem"
+              className="gm-integrations-setup-problem"
             >
               {problem}
             </span>
-            <div className="fm-forges-aside-actions">
+            <div className="gm-forges-aside-actions">
               <Button variant="primary" size="sm" data-integration-discord-done="" onClick={onDone}>
                 {m.integrationsDiscordDone()}
               </Button>
@@ -133,11 +133,11 @@ export function DiscordSetup({
           </>
         ) : (
           <>
-            <p className="fm-integrations-notice-lead">{m.integrationsDiscordSetupLead()}</p>
-            <ol className="fm-integrations-setup-steps">
+            <p className="gm-integrations-notice-lead">{m.integrationsDiscordSetupLead()}</p>
+            <ol className="gm-integrations-setup-steps">
               <li>
                 <p>{m.integrationsDiscordSetupStepPortal()}</p>
-                <div className="fm-forges-aside-actions">
+                <div className="gm-forges-aside-actions">
                   <Button
                     variant="secondary"
                     size="sm"
@@ -153,7 +153,7 @@ export function DiscordSetup({
               </li>
               <li>
                 <p>{m.integrationsDiscordSetupStepToken()}</p>
-                <div className="fm-forges-field">
+                <div className="gm-forges-field">
                   <label htmlFor={`${ids}-token`}>{m.integrationsDiscordTokenField()}</label>
                   <Input
                     mono
@@ -180,19 +180,19 @@ export function DiscordSetup({
             <span
               role="alert"
               data-integration-discord-problem=""
-              className="fm-integrations-setup-problem"
+              className="gm-integrations-setup-problem"
             >
               {problem}
             </span>
-            <ul className="fm-integrations-notice-closing" data-integration-discord-before="">
+            <ul className="gm-integrations-notice-closing" data-integration-discord-before="">
               <li>{m.integrationsDiscordBeforeName()}</li>
               <li>{m.integrationsDiscordBeforeChannels()}</li>
               <li>{m.integrationsDiscordBeforeReview()}</li>
             </ul>
-            <p className="fm-integrations-notice-closing" data-integration-discord-training="">
+            <p className="gm-integrations-notice-closing" data-integration-discord-training="">
               {m.integrationsDiscordSetupTraining()}
             </p>
-            <div className="fm-forges-aside-actions">
+            <div className="gm-forges-aside-actions">
               <Button
                 type="submit"
                 variant="primary"
@@ -277,19 +277,19 @@ export function DiscordRowDetail({
   const signedOut = integration.health === "needs_reauth";
   return (
     <div
-      className="fm-integrations-renamed fm-integrations-notice-group"
+      className="gm-integrations-renamed gm-integrations-notice-group"
       data-integration-discord-row={integration.id}
     >
       {signedOut && (
         <form
-          className="fm-integrations-notice-group"
+          className="gm-integrations-notice-group"
           onSubmit={(event) => {
             event.preventDefault();
             if (token.trim()) void ask({ ask: "token", id: integration.id, token });
           }}
         >
           <p style={{ margin: 0 }}>{m.integrationsDiscordSignedOut()}</p>
-          <div className="fm-forges-field">
+          <div className="gm-forges-field">
             <label htmlFor={`${ids}-token`}>{m.integrationsDiscordNewToken()}</label>
             <Input
               mono
@@ -303,7 +303,7 @@ export function DiscordRowDetail({
               onChange={(event) => setToken(event.target.value)}
             />
           </div>
-          <div className="fm-forges-aside-actions">
+          <div className="gm-forges-aside-actions">
             <Button
               type="submit"
               variant="secondary"
@@ -327,7 +327,7 @@ export function DiscordRowDetail({
         <DiscordMessageContent application={discord.application} />
       )}
       <DiscordServers servers={discord.servers} />
-      <div className="fm-forges-aside-actions">
+      <div className="gm-forges-aside-actions">
         <Button
           variant="ghost"
           size="sm"
@@ -364,7 +364,7 @@ export function DiscordRowDetail({
           <span style={HINT}>{m.integrationsDiscordTeamWhy()}</span>
         </fieldset>
       )}
-      <span role="alert" className="fm-integrations-setup-problem">
+      <span role="alert" className="gm-integrations-setup-problem">
         {problem}
       </span>
     </div>

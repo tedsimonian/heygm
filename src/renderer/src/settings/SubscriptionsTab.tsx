@@ -33,7 +33,7 @@ import { HOME_GROUP } from "./accountArrival";
 import { clockOf, computerTabWhy, groupRowView, rowView } from "./accountRows";
 import { ComputerAccountGroups } from "./DeviceSignIns";
 import { DECISIONS_ITEM } from "./decisionsLanding";
-import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
+import { GM_SELECT_STYLE, GmModelRow, SettingRow } from "./GeneralTab";
 import { ImageGenerationSection } from "./ImageGenerationSection";
 import { LiveVoiceGroup } from "./LiveVoiceGroup";
 import { LIVE_VOICE_ITEM } from "./liveVoiceLanding";
@@ -47,13 +47,13 @@ import { useSettingSave } from "./useSettingSave";
 import { WebSearchSection } from "./WebSearchSection";
 import "./subscriptions.css";
 import { AccountSpendContext } from "../accounts/AccountSpend";
-import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useGmPlace } from "../devices/useGmPlace";
 
 /** The row rules live in `accountRows.ts`, which the phone runs too; this tab draws what they answer. */
 export { rowView };
 
 /**
- * The Subscriptions tab, Instruments direction (captain's pick from the
+ * The Subscriptions tab, Instruments direction (person's pick from the
  * prototype review, 2026-09-05): ONE flat list of accounts, in catalog order
  * then age, where each row is a status dot, the provider, the account's
  * label and plan, every quota window as a micro-meter with the row's one
@@ -77,27 +77,27 @@ export { rowView };
 
 export { LABEL_STYLE };
 
-export type FirstmateAccountChoice = { id: string; label: string; unavailable?: string };
+export type GmAccountChoice = { id: string; label: string; unavailable?: string };
 
 /**
- * The accounts of the provider Firstmate answers with, in the list's order,
- * for the Firstmate account picker. One that cannot run Firstmate stays
+ * The accounts of the provider GM answers with, in the list's order,
+ * for the GM account picker. One that cannot run GM stays
  * listed with its row's own word for why - paused, sign in again, not
  * ready - and cannot be picked; anything else the app knows it refuses in
- * words. A choice needs two accounts that can answer (the captain, FI3-215),
+ * words. A choice needs two accounts that can answer (the person),
  * so with fewer the picker offers nothing.
  */
-export function firstmateAccountChoices(
+export function gmAccountChoices(
   accounts: readonly AccountView[],
   providerId: string | undefined,
   quotaRowFor: (account: AccountView) => QuotaProviderView | undefined,
   now: number,
-): FirstmateAccountChoice[] {
+): GmAccountChoice[] {
   if (!providerId) return [];
   const oneActive = isOneActiveProvider(providerId);
   const choices = accounts
     .filter((account) => account.providerId === providerId && (!oneActive || account.pinned))
-    .map((account): FirstmateAccountChoice => {
+    .map((account): GmAccountChoice => {
       const view = rowView(account, quotaRowFor(account), now);
       const blocked =
         view.kind === "paused" ||
@@ -114,18 +114,18 @@ export function firstmateAccountChoices(
 }
 
 /**
- * Which account Firstmate itself answers on, the dropdown beside its model:
- * the seat's own pin, apart from the account crew work prefers (the row
- * menu's ✱). A pick moves Firstmate at its next idle moment, never
+ * Which account GM itself answers on, the dropdown beside its model:
+ * the seat's own pin, apart from the account studio work prefers (the row
+ * menu's ✱). A pick moves GM at its next idle moment, never
  * mid-answer.
  */
-export function FirstmateAccountSelect({
+export function GmAccountSelect({
   choices,
   chosen,
   saving,
   onChoose,
 }: {
-  choices: readonly FirstmateAccountChoice[];
+  choices: readonly GmAccountChoice[];
   chosen: string | null;
   saving: boolean;
   onChoose: (accountId: string) => void;
@@ -134,13 +134,13 @@ export function FirstmateAccountSelect({
   usePrivateVersion();
   return (
     <select
-      aria-label={m.settingsSubscriptionsFirstmateAccountLabel()}
+      aria-label={m.settingsSubscriptionsGmAccountLabel()}
       value={current}
       disabled={saving}
       onChange={(event) => {
         if (event.target.value) onChoose(event.target.value);
       }}
-      style={{ ...FIRSTMATE_SELECT_STYLE, maxWidth: "calc(var(--space-9) * 2)" }}
+      style={{ ...GM_SELECT_STYLE, maxWidth: "calc(var(--space-9) * 2)" }}
     >
       {current === "" ? (
         <option value="" disabled>
@@ -211,10 +211,10 @@ function imageAccountsKey(
  * What a page of AI and spending takes from here (`settings/pages/`). They
  * share one read of the accounts and models, since each speaks of the others.
  */
-export type SubscriptionsPart = "accounts" | "firstmate" | "models" | "voice" | "search" | "paid";
+export type SubscriptionsPart = "accounts" | "gm" | "models" | "voice" | "search" | "paid";
 
 export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
-  const place = useFirstMatePlace();
+  const place = useGmPlace();
   const { open: openPage } = useContext(SettingsPlaceContext);
   const [providers, setProviders] = useState<ProviderView[]>([]);
   // The list is the saved state an account's edit returns to when refused.
@@ -237,9 +237,9 @@ export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
   const slots = slotSave.value;
   const decisions = decisionSave.value;
   const routing = routingSave.value;
-  // Firstmate's own seat: its account (beside the row menu's crew ✱) and the
+  // GM's own seat: its account (beside the row menu's studio ✱) and the
   // model whose provider that account must belong to.
-  const accountSave = useSettingSave(() => window.heygm.settings.getFirstmateAccount());
+  const accountSave = useSettingSave(() => window.heygm.settings.getGmAccount());
   const flagshipAccountId = accountSave.value;
   const [seatModel, setSeatModel] = useState<PiModelRefView | null>(null);
   const [busyProvider, setBusyProvider] = useState<string | null>(null);
@@ -251,7 +251,7 @@ export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
   const [error, setError] = useState<string | null>(null);
   // How a sign-in ended when it did not end signed in: its words, or a code
   // that expired, beside the step it belongs to - the row signing in again,
-  // or the "Add account" foot (INF-838). The person's own Cancel says nothing.
+  // or the "Add account" foot. The person's own Cancel says nothing.
   const [signInEnded, setSignInEnded] = useState<{
     providerId: string;
     accountId?: string;
@@ -272,7 +272,7 @@ export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
     void accountsSave.refresh();
     void accountSave.refresh();
     void window.heygm.settings
-      .getFirstmateModel()
+      .getGmModel()
       .then(setSeatModel)
       .catch(() => {});
     // The shortlist follows the routing pool, which moves when an account
@@ -313,7 +313,7 @@ export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
     const offNotice = window.heygm.auth.onNotice((notice) => {
       setNotices((current) => ({ ...current, [notice.providerId]: notice }));
     });
-    // A Firstmate model change takes an account of its provider with it.
+    // A GM model change takes an account of its provider with it.
     const offModels = window.heygm.models.onChanged(refresh);
     return () => {
       clearInterval(interval);
@@ -510,7 +510,7 @@ export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
     applySavedReset(account);
   }, [pendingUseSavedReset, accounts, applySavedReset]);
 
-  // An account's reader sheet a card or the first mate named (`reader:<id>`):
+  // An account's reader sheet a card or the GM named (`reader:<id>`):
   // it opens under that account's row, here or on a computer that runs work,
   // keeping a draft a card's button already put in it.
   const readerArrival = useShellStore((s) =>
@@ -555,8 +555,8 @@ export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
     if (!saved) throw refusal ?? new Error(m.settingsSaveFailed());
   };
 
-  const chooseFirstmateAccount = (accountId: string) => {
-    void accountSave.save(() => window.heygm.settings.setFirstmateAccount(accountId));
+  const chooseGmAccount = (accountId: string) => {
+    void accountSave.save(() => window.heygm.settings.setGmAccount(accountId));
   };
 
   const useOnProjects = useUseOnProjects();
@@ -682,7 +682,7 @@ export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
     snapshot?.providers.find((row) => row.accountId === account.id);
   const seatProvider =
     seatModel?.provider ?? accounts.find((account) => account.id === flagshipAccountId)?.providerId;
-  const firstmateChoices = firstmateAccountChoices(
+  const gmChoices = gmAccountChoices(
     orderedAccounts(accounts, providers),
     seatProvider,
     quotaRowFor,
@@ -705,20 +705,20 @@ export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
       )}
     </>
   );
-  if (part === "firstmate")
+  if (part === "gm")
     return (
-      <FirstmateModelRow
-        {...(seatProvider && firstmateChoices.length > 0
+      <GmModelRow
+        {...(seatProvider && gmChoices.length > 0
           ? {
               account: {
                 providerName: providerName(seatProvider),
                 error: accountSave.error,
                 select: (
-                  <FirstmateAccountSelect
-                    choices={firstmateChoices}
+                  <GmAccountSelect
+                    choices={gmChoices}
                     chosen={flagshipAccountId}
                     saving={accountSave.saving}
-                    onChoose={chooseFirstmateAccount}
+                    onChoose={chooseGmAccount}
                   />
                 ),
               },
@@ -861,8 +861,8 @@ export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
                   inviteRename={inviteRename}
                   framed={!tabbed}
                 />
-                {/* On the tabs, the first mate's computer's own connections sit in its panel. */}
-                <div className={tabbed ? "fm-computer-custom" : undefined}>
+                {/* On the tabs, the GM's computer's own connections sit in its panel. */}
+                <div className={tabbed ? "gm-computer-custom" : undefined}>
                   <CustomApiAccountsSection />
                 </div>
               </>

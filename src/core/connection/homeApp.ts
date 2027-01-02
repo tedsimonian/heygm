@@ -31,7 +31,7 @@ export type AppAnswerSeams = Pick<
   options: Pick<ConnectionOptions, "app" | "build">;
 };
 
-// A command on another Mac gets Firstmate with its link's code
+// A command on another Mac gets GM with its link's code
 // (docs/devices.md, "Getting HeyGM from this Mac"), and a computer
 // its home updates gets it with its own key: pairing says whether the
 // code is open, without spending it, or the key is on its list, and the
@@ -69,10 +69,10 @@ export async function answerApp(
   if (why) return refused(why, FETCH_APP_REASONS[why]);
   const want = fetchAppRequestSchema.safeParse(body).data;
   // A command asks first whether its code is open, before it downloads
-  // Firstmate elsewhere: nothing is sent, and the code is not spent.
+  // GM elsewhere: nothing is sent, and the code is not spent.
   if (want?.check) return void response.writeHead(204, { Connection: "close" }).end();
   // A computer on the list, proven by its key, is heard as it is sent
-  // Firstmate; a command's get names no computer yet.
+  // GM; a command's get names no computer yet.
   let sentTo: string | null = null;
   if (want && want.code === undefined) {
     try {
@@ -81,7 +81,7 @@ export async function answerApp(
       sentTo = null;
     }
   }
-  // A computer that names its system gets the Firstmate for it; one that
+  // A computer that names its system gets the GM for it; one that
   // names none is a Mac that asks as Macs always have, and gets this
   // home's own bundle, or nothing from a home that is not a Mac. A home
   // wired with no builds answers its own bundle to every computer.
