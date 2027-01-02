@@ -35,7 +35,6 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Plugins from other AI tools.** Settings → Runbooks takes the address of a skill or plugin made for another AI tool, shows what it brings and what it costs in tokens, and adds it after a yes (`docs/runbooks.md`, "Skills and plugins from other tools").
 - **Game tools.** Settings → Integrations has buttons for Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy. Actions that may cost money ask first, unless a listed price fits the person's limit for paid jobs (`docs/integrations.md`, "Game tools" and "Paid actions").
 - **Player messages.** On New Game+ a game can gather what players say in Discord, Slack, Gmail, Steam's reviews and crash tools, sorted into notes with a daily card from the GM (`docs/game-path.md`, "Player messages"). Settings → Integrations has buttons for Sentry, BugSplat and Firebase Crashlytics.
-- **After release.** Added our own skills `game-crash-reports`, with a script that groups crash reports, and `game-updates`, with one that checks patch notes for each store.
 
 ## Not changed yet
 

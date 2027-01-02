@@ -31,8 +31,6 @@ Name the skill to open in the helper's brief when the job fits a line below. Nam
 - Which coding language, or moving a slow part to a faster one: game-code. Pick it yourself and say it in one sentence.
 - The person wants to see, tune or arrange powers, items, a skill tree, levels, drops or a map themselves: game-editors. It makes a screen for it in HeyGM, under Editors.
 - Choosing languages, translating, text shown as boxes or cut off: game-languages.
-- Crash reports in the game itself, before the first public build, or reading crash files and logs: game-crash-reports.
-- Sending out an update, going back a version, patch notes for a store: game-updates.
 - Xbox, PlayStation, Nintendo Switch, Steam Deck, dev kits, a console maker's check: game-consoles.
 - How a system should work before it is first built: saving, cloud saves, databases, handmade or generated levels, luck, big worlds, enemy brains: game-techniques.
 

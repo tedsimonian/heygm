@@ -617,7 +617,6 @@
         "!src/core/orchestrator/mergeReviews.outside.test.ts",
         "!src/core/orchestrator/mergeRefreshRace.test.ts",
         "!tests/game-languages-check.test.ts",
-        "!tests/game-live-scripts.test.ts",
         "!tests/game-multiplayer-tools.test.ts",
         "!tests/game-techniques-sketch.test.ts",
         "!tests/gitlabMergeReview.test.ts",
