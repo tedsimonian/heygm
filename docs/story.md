@@ -84,6 +84,8 @@ with the words themselves in the message (`gm:story:pages:build`,
 `putInGame` in `src/renderer/src/story/desk.ts`).
 A helper says where its work put a page with the `story` tool's `placed`: the place in a few plain words, which lines, and a picture from the game's own files.
 It counts as being built until that task's work lands, and a dropped task's places are not shown.
+Once the work on a piece was dropped and no task is at it any more, its button comes back (`cameToNothing` in `src/core/story/storyService.ts`);
+until then the piece offers to ask the GM again, who may have answered without starting any work.
 When the page is approved again later, the piece says that the game still has the older words.
 
 ### A page

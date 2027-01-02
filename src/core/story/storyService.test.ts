@@ -24,12 +24,14 @@ let turnFor: ((named: StoryModelRef) => QuestionTurn) | undefined;
 let picked: StoryModelRef | null;
 let ready: string[];
 let status: TaskStatus;
+let made: string[];
 let asked: { named?: StoryModelRef; text: string }[];
 
 beforeEach(() => {
   db = openDatabase(scratchDir("heygm-story-"));
   changes = 0;
   status = "active";
+  made = [];
   picked = null;
   ready = ["strong", "small"];
   asked = [];
@@ -60,6 +62,7 @@ beforeEach(() => {
       { id: OTHER, name: "Other game" },
     ],
     task: (id) => (id === "t1" ? { title: "Build the bridge", status } : undefined),
+    madeSince: () => made,
     changed: () => {
       changes += 1;
     },
@@ -500,6 +503,24 @@ describe("where the story is in the game", () => {
     status = "dropped";
     expect(story.book(PROJECT).placed).toEqual([]);
     expect(stageOf(duel)).toBe("ready");
+  });
+  it("can be asked for again once the work on it was dropped, before or after the helper read it", () => {
+    const lines = [{ text: "Mind your light.", when: [] }];
+    const who = add({ ...mara(), body: "She keeps the lamps.", lines }, false);
+    build([who]);
+    const stages = () => [stageOf(who), stageOf(who, "Mind your light.")];
+    expect(stages()).toEqual(["asked", "asked"]);
+    made = ["t1"];
+    expect(stages()).toEqual(["asked", "asked"]);
+    status = "dropped";
+    expect(stages()).toEqual(["ready", "ready"]);
+
+    made = [];
+    status = "active";
+    read({ action: "read", pages: ["Mara"] }, "t1");
+    expect(stages()).toEqual(["asked", "asked"]);
+    status = "dropped";
+    expect(stages()).toEqual(["ready", "ready"]);
   });
   it("counts only the lines the helper named", () => {
     const lines = ["Mind your light.", "I row."].map((text) => ({ text, when: [] }));

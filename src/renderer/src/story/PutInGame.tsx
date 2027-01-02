@@ -48,7 +48,23 @@ export function PutInGame({
         <p data-story-hint="">{m.storyMeetsAt({ place: last.place })}</p>
       ) : null}
       {stage === "in" && moved ? <p>{m.storyOlderWords()}</p> : null}
-      {stage === "asked" ? <p data-story-hint="">{m.storyAskedGm()}</p> : null}
+      {stage === "asked" ? (
+        <>
+          <p data-story-hint="">{m.storyAskedGm()}</p>
+          <div>
+            {/* The GM may have answered without starting any work. */}
+            <Button
+              variant="secondary"
+              size="sm"
+              data-story-again=""
+              pending={busy}
+              onClick={() => void put()}
+            >
+              {m.cardAskNoticeAskAgain()}
+            </Button>
+          </div>
+        </>
+      ) : null}
       {stage === "building" ? <p data-story-hint="">{m.storyBuildsNow()}</p> : null}
       {offers ? (
         <>

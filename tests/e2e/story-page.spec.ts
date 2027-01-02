@@ -105,6 +105,12 @@ test("a story starts with a person, holds together and goes into the game", asyn
       await pressKey(screen.getByRole("radio", { name: m.storyPlan(), exact: true }), "ArrowLeft");
       await expect(screen.locator('[data-story-met="asked"]')).toContainText(SAID.first);
     });
+    await test.step("the GM can be asked again while it has the scene", async () => {
+      await pressKey(screen.locator('[data-story-met="asked"]'), "Enter");
+      await expect(screen.getByText(m.storyAskedGm())).toBeVisible();
+      await expect(screen.locator("[data-story-again]")).toBeVisible();
+      await expect(screen.locator("[data-story-put]")).toHaveCount(0);
+    });
   } finally {
     await close();
   }
@@ -114,10 +120,11 @@ test("a story starts with a person, holds together and goes into the game", asyn
  * The story shows where players meet it (docs/story.md, "In your game").
  *
  * - Promised result: a scene whose task landed says where it is, one whose
- *   task still works is being built, and newer words say the game is behind;
+ *   task still works is being built, one whose task was thrown away can go in
+ *   again, and newer words say the game is behind;
  *   Read shows the whole story in order.
  * - Data: `seedStory`, with one finished task and one at work that each put a
- *   scene into the game.
+ *   scene into the game, and one thrown away.
  * - Completion signal: the words beside each scene.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
@@ -144,6 +151,10 @@ test("the story says where the game uses it, and reads from beginning to end", a
   putBy("landed", ids.first);
   tasks.close("landed", { status: "done", reason: "merged", actor: "person" });
   putBy("working", ids.second);
+  // Asked for, and then its work was thrown away.
+  store.noteAsked(ids.project, ids.third, Date.now());
+  seedTask(tasks, { id: "thrown", title: "The bell", repoId: ids.project, status: "idle" });
+  tasks.close("thrown", { status: "dropped", reason: "discarded", actor: "person" });
   db.close();
   const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
   const screen = page.locator("[data-story-screen]");
@@ -173,6 +184,13 @@ test("the story says where the game uses it, and reads from beginning to end", a
       await expect(book).toContainText(
         new RegExp(`${STORY.first}.*${STORY.second}.*${STORY.third}`, "s"),
       );
+    });
+    await test.step("a scene whose work was thrown away can go in the game again", async () => {
+      await view(m.storyInGame(), "ArrowRight");
+      await expect(screen.locator('[data-story-met="asked"]')).toHaveCount(0);
+      await pressKey(screen.locator('[data-story-met="ready"]', { hasText: STORY.third }), "Enter");
+      await expect(screen.locator("[data-story-put]")).toBeVisible();
+      await expect(screen.getByText(m.storyAskedGm())).toHaveCount(0);
     });
   } finally {
     await close();

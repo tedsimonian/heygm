@@ -53,6 +53,8 @@ export class StoryService {
       writer: StoryWriter;
       projects: () => Project[];
       task: (taskId: string) => { title: string; status: TaskStatus } | undefined;
+      /** The ids of a project's tasks made at this moment or later. */
+      madeSince: (projectId: string, at: number) => string[];
       changed: () => void;
       now: () => number;
     },
@@ -78,8 +80,10 @@ export class StoryService {
 
   book(projectId: string): StoryBook {
     const { store, task } = this.options;
+    const held = store.book(projectId);
     return {
-      ...store.book(projectId),
+      ...held,
+      asked: held.asked.filter((ask) => !this.cameToNothing(projectId, ask)),
       uses: store.uses(projectId).flatMap((use) => {
         const title = task(use.taskId)?.title;
         return title === undefined ? [] : [{ ...use, taskTitle: title }];
@@ -92,6 +96,21 @@ export class StoryService {
           : [{ ...one, landed: status === "done" }];
       }),
     };
+  }
+
+  /**
+   * Whether the work on what the person asked for was dropped and nobody is at
+   * it any more, so they can ask again. The work is every task that was made,
+   * or read or placed the page, since they asked.
+   */
+  private cameToNothing(projectId: string, { pageId, at }: StoryBook["asked"][number]): boolean {
+    const { store, task, madeSince } = this.options;
+    const touched = [...store.uses(projectId), ...store.placed(projectId)].filter(
+      (one) => one.pageId === pageId && one.at >= at,
+    );
+    const ids = new Set([...madeSince(projectId, at), ...touched.map(({ taskId }) => taskId)]);
+    const stands = [...ids].map((id) => task(id)?.status ?? "dropped");
+    return stands.includes("dropped") && stands.every((s) => s === "dropped" || s === "done");
   }
 
   saveOutline(projectId: string, outline: StoryOutline, revision: number): StorySaved {
