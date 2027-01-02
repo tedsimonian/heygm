@@ -1,4 +1,4 @@
-import { BEDROCK_SIGN_IN } from "./providers";
+import { BEDROCK_SIGN_IN, CODEX_PROVIDER_ID } from "./providers";
 
 /**
  * Classifies an error as a provider auth failure (needs sign-in) from real
@@ -53,6 +53,25 @@ const PAYMENT_STATUS_PATTERNS: readonly RegExp[] = [
  */
 export function isOutOfCreditsRefusal(provider: string | undefined, message: string): boolean {
   return provider === "xai" && PAYMENT_STATUS_PATTERNS.some((pattern) => pattern.test(message));
+}
+
+/** OpenAI's whole answer to a model the ChatGPT plan leaves out; it carries no status or code. */
+const CODEX_REFUSED_MODEL_PATTERN =
+  /\bThe '([^'\s]+)' model is not supported when using Codex with a ChatGPT account\b/;
+
+/**
+ * The model OpenAI says this ChatGPT account may not use in Codex, or
+ * undefined for any other failure. It is a fact about the account and that
+ * one model: no retry passes it, and the account's other models serve. Read
+ * only from Codex's own error, as `isOutOfCreditsRefusal` is from xAI's.
+ */
+export function codexRefusedModel(
+  provider: string | undefined,
+  message: string,
+): string | undefined {
+  return provider === CODEX_PROVIDER_ID
+    ? CODEX_REFUSED_MODEL_PATTERN.exec(message)?.[1]
+    : undefined;
 }
 
 /** HTTP reason phrases: standalone words in provider errors, not prose. */
@@ -120,6 +139,8 @@ export type CutOffClass = (typeof CUT_OFF_CLASSES)[number];
  * shares with a group of the account's models, named as the provider names
  * the group (an Antigravity usage report's "Claude and GPT models"), not
  * usage credits.
+ * `model` on a `refused` is a model the plan leaves out (`codexRefusedModel`):
+ * the account never offers it again and serves its others (`refusedModelOf`).
  * `credits` rides a `refused` the provider gave because this sign-in has too
  * few usage credits for what it sent, not because it declines the sign-in.
  */
@@ -130,6 +151,11 @@ export type CutOff = {
   limit?: string;
   credits?: true;
 };
+
+/** The one model a cut-off says the account may not use, when that is all it says. */
+export function refusedModelOf(cutOff: CutOff | undefined): string | undefined {
+  return cutOff?.class === "refused" ? cutOff.model : undefined;
+}
 
 /** Bedrock's named refusal, never its HTTP status or message. */
 export function classifyBedrockCode(code: string | undefined): { error: string; cutOff?: CutOff } {

@@ -72,6 +72,8 @@ export const QUIET_CARD_MS = 20 * 60 * 1000;
 const TURN_WALL_CLOCK_MS = JOB_BOUND_MS;
 
 const WATCHDOG_TICK_MS = 60 * 1000;
+/** A minute's pass this late means the computer slept, not that a pass ran slowly. */
+const SLEPT_MS = 5 * WATCHDOG_TICK_MS;
 
 /** How many working copies no record knows it takes to doubt the record rather than the copies. */
 const UNKNOWN_COPIES_MIN = 3;
@@ -99,6 +101,9 @@ export class StudioWatch {
   private watchdog: (() => void)[] | undefined;
   /** Ready sweeps running now, each until it ends (`sweepGates`). */
   private readonly sweeping = new Set<Promise<void>>();
+  /** When the minute's idle pass last ran, to hear that the computer slept (`tickIdle`). */
+  private idleTickAt: number | undefined;
+
   /** Serializes inbox sweeps: a resume-heavy pass must not overlap itself. */
   private sweepingInbox = false;
   /** Each lane's steer that is not answered yet; a lane swept by itself may have two. */
@@ -503,7 +508,7 @@ export class StudioWatch {
         if (!republish && taskIds.length > 0) this.lookAtNamedTasks(taskIds);
       }),
       ticker.register("quiet-turns", WATCHDOG_TICK_MS, (now) => this.checkQuietTasks(now)),
-      ticker.register("idle-ladder", WATCHDOG_TICK_MS, (now) => this.reconcileIdle(now)),
+      ticker.register("idle-ladder", WATCHDOG_TICK_MS, (now) => this.tickIdle(now)),
       ticker.register("gm-quiet", WATCHDOG_TICK_MS, (now) => this.core.hooks().checkQuiet?.(now)),
       ticker.register("gate-sweep", WATCHDOG_TICK_MS, (now) => this.sweepGates(now)),
       ticker.register("quiet-looks", WATCHDOG_TICK_MS, () => this.sendQuietLooks()),
@@ -1283,9 +1288,24 @@ export class StudioWatch {
     });
   }
 
+  /**
+   * The minute's idle pass. One that comes long after the last means the
+   * computer slept, so the clocks count from here as they do from a start.
+   */
+  private tickIdle(now: number): void {
+    if (this.idleTickAt !== undefined && now - this.idleTickAt > SLEPT_MS) this.reopened(now);
+    this.idleTickAt = now;
+    this.reconcileIdle(now);
+  }
+
   /** The idle reconciler over every live idle record (docs/report-sort.md; idleLadder.ts). */
   reconcileIdle(now: number): void {
     this.core.ladder.reconcileIdle(now);
+  }
+
+  /** HeyGM opened now: the time it was closed starts no paid work (`IdleLadder.reopened`). */
+  reopened(now: number): void {
+    this.core.ladder.reopened(now);
   }
 
   /** The start's sweep: the same pass, a page of tasks per turn of the main thread. */

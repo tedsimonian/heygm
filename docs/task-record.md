@@ -2050,6 +2050,13 @@ it is refused in words naming that level and when the task's spent allowance res
 or that the reset is not known,
 and nothing changes.
 Its routing row's reasons say it was moved to carry on at its level.
+
+**A dearer model asks first.**
+A move the GM asks for without naming a model is the app's pick, and a pick that costs more than the model the task runs on moves nothing.
+The refusal tells the GM to ask the person on a card and to call again with `from` naming it; the cited words are the person's yes (`MoveAsk.agreed`).
+The wakes that name the model say the same, so the GM asks before it tries.
+`costsMore` (`src/core/models/modelPrice.ts`) compares Pi's list prices, a Claude subscription's model at Claude's own.
+A model with no known price, or one priced at nothing, is not compared, and a model the person named is their word already.
 Asked while the helper's turn runs,
 it waits on the record with `carryOn` on its `model_switch`,
 so a quit keeps it,

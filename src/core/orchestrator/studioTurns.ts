@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { fileSizeWords } from "@shared/attachments";
-import type { CutOff } from "@shared/authFailure";
+import { type CutOff, refusedModelOf } from "@shared/authFailure";
 import type { TurnImage } from "@shared/cards";
 import { isRepairAssessment } from "@shared/checkRepair";
 import { reportSummary } from "@shared/feed";
@@ -860,6 +860,12 @@ export class StudioTurns {
     // account, whose GM and studio keep serving.
     if (cutOff && task.accountId && this.core.facts.machineOf(task.id) === LOCAL_MACHINE_ID)
       this.core.options.noteCutOff?.(task.accountId, cutOff);
+    // A model the plan leaves out cuts off nothing else: the account serves
+    // its other models, so nothing holds the lane until a moment comes. No
+    // retry passes it either, so the lane is stuck at the first refusal and
+    // the GM hears the ways on at once.
+    const refusedModel = refusedModelOf(cutOff);
+    if (refusedModel !== undefined) cutOff = undefined;
     // A spent allowance that named no reset (xAI's 402) was held against the
     // sign-in's own reading when it was recorded: the retry waits for that.
     if (cutOff?.class === "no_headroom" && cutOff.resetsAt === undefined && task.accountId) {
@@ -1060,7 +1066,7 @@ export class StudioTurns {
       !overflowed &&
       inFlight.length > 0;
     const firstFailure = !retrying || outage.failures === 0;
-    const stuckAt = bypassWithheld ? 1 : STUCK_REFUSAL_LIMIT;
+    const stuckAt = bypassWithheld || refusedModel !== undefined ? 1 : STUCK_REFUSAL_LIMIT;
     const stuck = retrying && !cutOff && released !== undefined && released.refusals >= stuckAt;
     if (stuck) this.core.options.inbox.holdStuck(task.id);
     // The outage as it stands after this failure, for the feed line.
@@ -1103,7 +1109,8 @@ export class StudioTurns {
     // A refusal is told once per account and words (docs/inbox.md, "The
     // same refusal on one account"); a turn that went through ends that.
     // A model's typed refusal belongs to its conversation, never the
-    // account, so only a refusal read from its words counts here.
+    // account, so only a refusal read from its words counts here. A model the
+    // plan leaves out is told for each task, since each needs its own move.
     const account = this.core.ladder.accountOf(task.id);
     if (account && !providerError && !paused && !cut) this.accountRefusals.answered(account);
     const accountRefusal =
@@ -1112,6 +1119,7 @@ export class StudioTurns {
       providerError !== undefined &&
       !signInFailure &&
       !cutOff &&
+      refusedModel === undefined &&
       !overflowed &&
       isProviderRefusal(providerError)
         ? this.accountRefusals.tell(account, refusalWords(providerError, serverReason), task.id)
@@ -1333,6 +1341,7 @@ export class StudioTurns {
           retry?.since ?? this.core.now(),
           released?.refusals ?? 0,
           serverReason,
+          refusedModel,
         );
       } else if (
         (computerOutage ? computerOutage.first : firstFailure) &&
@@ -1471,8 +1480,9 @@ export class StudioTurns {
     taskId: string,
     how: "restart" | "move",
     refusal?: string,
+    agreed?: boolean,
   ): Promise<{ ok: boolean; text: string }> {
-    return this.renewals.unstick(taskId, how, refusal);
+    return this.renewals.unstick(taskId, how, refusal, agreed);
   }
 
   /** A studio hold's Resume (`StudioRenewals.resumeRefused`). */

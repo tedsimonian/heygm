@@ -1,0 +1,42 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "closed-time-is-free",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Opening HeyGM no longer starts paid work by itself",
+      "body": "Time while HeyGM was closed, or while your computer slept, no longer counts as waiting. Before, a job left overnight could make your GM start paid work seconds after you opened the app.",
+      "noPicture": "Nothing on screen looks different; the work simply does not start.",
+      "noDocsSite": "No page says when an idle job is picked up again.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "refused-models-stay-out",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Models your ChatGPT plan leaves out are not tried again",
+      "body": "When ChatGPT says your plan cannot use a model, HeyGM remembers it for that account, stops offering it, and moves the job on. Upgrade your plan or sign in again and the model comes back.",
+      "noPicture": "The model leaves the lists that already exist.",
+      "noDocsSite": "No page lists which models a plan serves.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "dearer-model-asks-first",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Your GM asks before moving a job to a dearer model",
+      "body": "When a job cannot go on with its model and the next one costs more, your GM now asks you first. A model that costs the same or less still takes over by itself.",
+      "noPicture": "It uses the question card that already exists.",
+      "noDocsSite": "No page describes how a stopped job moves to another model.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

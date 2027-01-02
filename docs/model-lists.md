@@ -114,6 +114,8 @@ An alias row whose model the shipped list does not name is named by that model's
 The Pi account's own list is a **filter, never a source**: Pi cannot run an id it has no definition for.
 It sits behind a **safety rail** (person's decision A, 2026-09-23; `railVerdict` in `src/core/models/piAccountLists.ts`).
 An answer that omits any starter or kept id Pi can serve is treated as unrecognised: no filter, and a silent fallback.
+One fact proves such an answer right: it also omits a model the provider itself refused to that account ([quota](quota.md), "A model the plan leaves out") and names at least one model Pi can run.
+Then the whole answer filters, so a plan that serves few models is offered only those.
 Neither endpoint can be verified from here without the credentials HeyGM never reads, and a filter that could remove a default would break the rule that a read never says a model is gone.
 **The accepted cost:** in-app dead-default detection comes only from the Claude read; the CI check still covers Pi defaults.
 `CODEX_MODELS_CLIENT_VERSION` is shipped beside the Pi SDK version - review the two together.
