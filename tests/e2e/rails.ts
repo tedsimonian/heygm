@@ -761,7 +761,24 @@ export function shownTaskFacts(scope: Locator): Promise<[string, string][]> {
 
 /** The control that closes the shown record entry. It does not drop the task. */
 export function hideRecord(page: Page): Locator {
-  return recordCard(page).getByRole("button", { name: HIDE_RECORD_LABEL, exact: true });
+  return recordCard(page)
+    .locator("[data-card-corner]")
+    .getByRole("button", { name: HIDE_RECORD_LABEL, exact: true });
+}
+
+/** The "Are you sure?" over the window, asked before Drop task and Close as done. */
+export function sureBox(page: Page): Locator {
+  return page.getByRole("alertdialog");
+}
+
+/** Its button that goes on with the act, named as the button that opened it. */
+export function sureAct(page: Page): Locator {
+  return sureBox(page).locator("[data-confirm-act]");
+}
+
+/** Its Go back, which holds the focus when it opens. */
+export function sureBack(page: Page): Locator {
+  return sureBox(page).locator("[data-confirm-back]");
 }
 
 /**
@@ -778,7 +795,7 @@ export function recordDrawings(page: Page, taskId: string): Locator {
 /**
  * The shown record's action bar (an earlier task layout B): the end
  * slot at its left edge and the next slot at its right, each holding at most
- * one button, and between them the confirm sentence while Drop task asks.
+ * one button, and Hide just left of the next slot.
  */
 export function recordBar(page: Page): Locator {
   return recordCard(page).locator("[data-record-footer]");

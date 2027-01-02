@@ -13,7 +13,6 @@ import {
 import type { Card } from "../../src/shared/cards";
 import { RECORD_NEXT_LABELS } from "../../src/shared/recordBar";
 import {
-  DROP_CANCEL_LABEL,
   DROP_TASK_LABEL,
   DROPPED_BEFORE_START_ACTIVITY,
   dropConfirmLead,
@@ -48,6 +47,9 @@ import {
   recordFrame,
   reportLine,
   showRecordTab,
+  sureAct,
+  sureBack,
+  sureBox,
   taskFact,
   taskKey,
   taskLine,
@@ -63,7 +65,7 @@ import { focusOn, pressKey } from "./windowKeys";
  *
  * The bar is the host's own row, read off typed state through the shared
  * `recordBarOf` (`expectRecordBar`): Drop task in the end slot in every open
- * state (one inline confirm that says whether unfinished work is kept), and
+ * state (one "Are you sure?" that says whether unfinished work is kept), and
  * the next slot - Start on planned work (disabled while something blocks
  * it, which the body's attention box names), Continue on interrupted work,
  * Show the card while a decision card waits, nothing otherwise. Tab reaches
@@ -332,7 +334,7 @@ test("a blocked planned task offers Start disabled and names what it waits on", 
   await closeRecord(page);
 });
 
-test("Start starts a planned task on request and dismisses its record; Drop task on started work asks once, inline, then ends it", async () => {
+test("Start starts a planned task on request and dismisses its record; Drop task on started work asks once, then ends it", async () => {
   const { page } = launched;
   await openRecord(page, "rc-start");
   await expectRecordTaskStatus(page);
@@ -358,7 +360,10 @@ test("Start starts a planned task on request and dismisses its record; Drop task
   await expect(end(page)).toHaveAccessibleName(DROP_TASK_LABEL);
   await expect(next(page)).toHaveAccessibleName(RECORD_NEXT_LABELS.start);
   await expect(recordCard(page).locator("[data-job-quest]")).toBeVisible();
+  const hide = footer(page).locator("[data-record-hide]");
   await pressKey(end(page), "Tab");
+  await expect(hide).toBeFocused();
+  await pressKey(hide, "Tab");
   await expect(next(page)).toBeFocused();
   await page.screenshot({ path: test.info().outputPath("record-start.png") });
   await next(page).click();
@@ -385,25 +390,24 @@ test("Start starts a planned task on request and dismisses its record; Drop task
   await expectRecordBar(page);
   await expect(end(page)).toHaveAccessibleName(DROP_TASK_LABEL);
 
-  // Drop task asks first, in the row itself, saying its unfinished work is
-  // kept; Cancel takes the end slot and puts the row back.
+  // Drop task asks first, in the box over the window, saying its unfinished
+  // work is kept; Go back holds the focus and changes nothing.
   await end(page).click();
   await expect(footer(page)).toHaveAttribute("data-record-footer", "confirm");
-  await expect(footer(page).locator("[data-record-confirm]")).toHaveText(
+  await expect(sureBox(page)).toHaveAccessibleName("Are you sure?");
+  await expect(sureBox(page)).toHaveAccessibleDescription(
     dropConfirmLead(keys["rc-start"] as string, true),
   );
-  await expect(end(page)).toHaveAccessibleName(DROP_CANCEL_LABEL);
-  await expect(end(page)).toBeFocused();
+  await expect(sureBack(page)).toBeFocused();
   await page.screenshot({ path: test.info().outputPath("record-drop-started-confirm.png") });
-  await end(page).click();
+  await sureBack(page).click();
   await expect(footer(page)).toHaveAttribute("data-record-footer", "bar");
   await expect(
     page.evaluate(() => window.heygm.tasks.detail("rc-start").then((task) => task.status)),
   ).resolves.toBe("active");
 
-  // A second click on the same spot cancels; the confirm sits in the next slot.
   await end(page).click();
-  await next(page).click();
+  await sureAct(page).click();
   await reopenDropped(page, "rc-start");
   await expectRecordTaskStatus(page);
   await expectRecordBar(page);
@@ -606,6 +610,7 @@ test("a press on the bar that goes down before the record's body draws lands on 
     await expect
       .poll(async () => (await cardSurface(page).boundingBox())?.height)
       .toBeGreaterThan(card.height);
+    await sureBack(page).click();
     await closeRecord(page);
     await expect(
       page.evaluate(() => window.heygm.tasks.detail("rc-press").then((task) => task.status)),
@@ -626,14 +631,14 @@ test("Drop task asks once, then hides the record, keeps the task on it and leave
 
   await end(page).click();
   await expect(footer(page)).toHaveAttribute("data-record-footer", "confirm");
-  await expect(footer(page).locator("[data-record-confirm]")).toHaveAttribute(
-    "data-record-confirm",
+  await expect(sureBox(page).locator("[data-confirm]")).toHaveAttribute(
+    "data-confirm",
     "drop-task",
   );
   const waiting = dropWaitingLine([{ key: keys["rc-waiter"] as string }]);
-  await expect(footer(page)).toContainText(dropConfirmLead(keys["rc-drop"] as string));
-  if (waiting) await expect(footer(page)).toContainText(waiting);
-  await expect(footer(page).getByRole("button", { name: DROP_CANCEL_LABEL })).toBeFocused();
+  await expect(sureBox(page)).toContainText(dropConfirmLead(keys["rc-drop"] as string));
+  if (waiting) await expect(sureBox(page)).toContainText(waiting);
+  await expect(sureBack(page)).toBeFocused();
   await page.screenshot({ path: test.info().outputPath("drop-task/confirm.png") });
 
   await page.keyboard.press("Enter");
@@ -642,11 +647,16 @@ test("Drop task asks once, then hides the record, keeps the task on it and leave
     page.evaluate(() => window.heygm.tasks.detail("rc-drop").then((task) => task.status)),
   ).resolves.toBe("open");
 
-  // Hidden while it asks: nothing is dropped, and the record met again is
-  // afresh, its bar at rest.
+  // Escape leaves the box alone, never the record under it, and drops nothing.
   await footer(page).getByRole("button", { name: DROP_TASK_LABEL }).click();
   await expect(footer(page)).toHaveAttribute("data-record-footer", "confirm");
-  await closeRecord(page);
+  await pressKey(sureBack(page), "Escape");
+  await expect(sureBox(page)).toHaveCount(0);
+  await expect(footer(page)).toHaveAttribute("data-record-footer", "bar");
+
+  // Hide puts the record away and ends nothing; met again, its bar is at rest.
+  await footer(page).locator("[data-record-hide]").click();
+  await expect(recordDrawings(page, "rc-drop")).toHaveCount(0, { timeout: 15_000 });
   await expect(
     page.evaluate(() => window.heygm.tasks.detail("rc-drop").then((task) => task.status)),
   ).resolves.toBe("open");
@@ -654,7 +664,7 @@ test("Drop task asks once, then hides the record, keeps the task on it and leave
   await openRecord(page, "rc-drop");
   expect(await expectRecordBar(page)).toMatchObject({ end: "drop-task", next: "start" });
   await end(page).click();
-  await next(page).click();
+  await sureAct(page).click();
   await reopenDropped(page, "rc-drop");
   await expectRecordTaskStatus(page);
   await expectRecordBar(page);
@@ -694,7 +704,7 @@ test("a blocked backlog task can be dropped, and so can a parent, whose open par
   await expect(next(page)).toBeDisabled();
   await expect(end(page)).toBeEnabled();
   await end(page).click();
-  await next(page).click();
+  await sureAct(page).click();
   await reopenDropped(page, "rc-blocked");
   await expectRecordTaskStatus(page);
   await closeRecord(page);
@@ -707,11 +717,11 @@ test("a blocked backlog task can be dropped, and so can a parent, whose open par
   // and the drop goes through.
   const partKey = keys["rc-part"] as string;
   await expect(footer(page)).toHaveAttribute("data-record-footer", "confirm");
-  await expect(footer(page)).toContainText(
+  await expect(sureBox(page)).toContainText(
     dropPartsLine([{ key: partKey, title: "Mark the bar" }]) as string,
   );
   await page.screenshot({ path: test.info().outputPath("drop-parent-confirm.png") });
-  await next(page).click();
+  await sureAct(page).click();
   await reopenDropped(page, "rc-parent");
   await expect(
     page.evaluate(() =>
@@ -767,7 +777,7 @@ test("at the narrowest window Drop task still asks once and drops the task", asy
   await expect(footer(page)).toHaveAttribute("data-record-footer", "confirm");
   const before = await resizeWindow(app, page, await minimumWindowSize(app));
   await page.screenshot({ path: test.info().outputPath("record-narrow-confirm.png") });
-  await next(page).click();
+  await sureAct(page).click();
   await expect
     .poll(() =>
       page.evaluate(() => window.heygm.tasks.detail("rc-queued").then((task) => task.status)),

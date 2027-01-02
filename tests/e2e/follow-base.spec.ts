@@ -18,7 +18,7 @@ import { hostRepo, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubS
 import { launchApp, SHORT_TICK } from "./launch";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { hideRecord, openRecord, recordBar, recordBarButton, recordCard } from "./rails";
+import { hideRecord, openRecord, recordBar, recordBarButton, recordCard, sureAct } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   BRING_FIRST_UP_TO_DATE,
@@ -474,7 +474,7 @@ test("a chained part is told once when the part under it closes without merging"
     await openRecord(page, saved(first)?.key ?? "", first);
     await recordBarButton(page, "end").click();
     await expect(recordBar(page)).toHaveAttribute("data-record-footer", "confirm");
-    await recordBarButton(page, "next").click();
+    await sureAct(page).click();
     await expect.poll(() => saved(first)?.status, { timeout: 30_000 }).toBe("dropped");
     if ((await recordCard(page).count()) > 0) {
       await hideRecord(page).click();

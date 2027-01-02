@@ -806,6 +806,14 @@
     <string name="cardAdvanced">Erweiterte Infos</string>
     <string name="cardAdvancedAi">KI und Kosten</string>
     <string name="cardAdvancedAsked">Dein Wunsch</string>
+    <string name="cardAdvancedBranchDrawing">Die Branches deines Spiels, neuester Stand zuerst</string>
+    <string name="cardAdvancedBranchEmpty">Hier ist noch nichts gespeichert</string>
+    <string name="cardAdvancedBranchGone">Diese Kopie liegt nicht auf dem Computer des GM, darum lassen sich ihre Branches nicht zeichnen.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="one">%1$s weiterer Stand</item>
+        <item quantity="other">%1$s weitere Stände</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Beginnt hier: %1$s</string>
     <string name="cardAdvancedClose">Schließen</string>
     <string name="cardAdvancedCopy">Kopie</string>
     <string name="cardAdvancedCopyGame">Dein Spiel</string>
@@ -13089,6 +13097,8 @@
     <string name="uiCardStackShowNew">Nächste neue Karte anzeigen</string>
     <string name="uiCardTaskRecord">Aufgabenprotokoll</string>
     <string name="uiCardViews">Ansichten</string>
+    <string name="uiConfirmBack">Zurück</string>
+    <string name="uiConfirmTitle">Bist du sicher?</string>
     <string name="uiConsentNotNow">Nicht jetzt</string>
     <string name="uiDayMonthAfter">Nächster Monat</string>
     <string name="uiDayMonthBefore">Vorheriger Monat</string>

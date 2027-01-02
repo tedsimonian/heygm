@@ -872,6 +872,16 @@
     <string name="cardAdvanced">Pokročilé informace</string>
     <string name="cardAdvancedAi">AI a cena</string>
     <string name="cardAdvancedAsked">Co jsi chtěl/a</string>
+    <string name="cardAdvancedBranchDrawing">Větve vaší hry od nejnovějšího uložení</string>
+    <string name="cardAdvancedBranchEmpty">Zatím tu není nic uloženo</string>
+    <string name="cardAdvancedBranchGone">Tato kopie není na počítači GM, takže její větve nelze nakreslit.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="one">Ještě %1$s uložení</item>
+        <item quantity="few">Ještě %1$s uložení</item>
+        <item quantity="many">Ještě %1$s uložení</item>
+        <item quantity="other">Ještě %1$s uložení</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Začíná zde: %1$s</string>
     <string name="cardAdvancedClose">Zavřít</string>
     <string name="cardAdvancedCopy">Kopie</string>
     <string name="cardAdvancedCopyGame">Vaše hra</string>
@@ -13831,6 +13841,8 @@
     <string name="uiCardStackShowNew">Zobrazit další novou kartu</string>
     <string name="uiCardTaskRecord">Záznam úkolu</string>
     <string name="uiCardViews">Zobrazení</string>
+    <string name="uiConfirmBack">Zpět</string>
+    <string name="uiConfirmTitle">Opravdu?</string>
     <string name="uiConsentNotNow">Teď ne</string>
     <string name="uiDayMonthAfter">Další měsíc</string>
     <string name="uiDayMonthBefore">Předchozí měsíc</string>

@@ -227,6 +227,7 @@ import type { TagSuggestionRequest, TagSuggestionResult } from "./tagSuggestion"
 import type { ProjectTagChange, ProjectTagChangeResult } from "./tags";
 import type { DeviceTailscale, TailscaleStatus } from "./tailscale";
 import type { TakeBackResult } from "./takeBack";
+import type { TaskBranches } from "./taskBranches";
 import type {
   BrowserMenuPick,
   SavedSignInsView,
@@ -1038,6 +1039,8 @@ export type GmApi = {
     board: (read?: TaskBoardRead) => Promise<TaskBoard>;
     /** One record in full: view, intent, brief, outcome, timeline, asks. */
     detail: (taskId: string) => Promise<TaskDetail>;
+    /** The job's copy and the lines beside it as Git holds them; null where the GM's computer does not hold it. */
+    branches: (taskId: string) => Promise<TaskBranches | null>;
     /** The person opened a filing's record. Clears its new mark. */
     opened: (taskId: string) => Promise<{ opened: boolean }>;
     /** One call's whole result in the Helper tab, by the ref its line carries. */

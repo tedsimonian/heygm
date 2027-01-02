@@ -671,6 +671,10 @@
 "cardAdvanced" = "معلومات متقدمة";
 "cardAdvancedAi" = "الذكاء الاصطناعي والتكلفة";
 "cardAdvancedAsked" = "ما طلبته";
+"cardAdvancedBranchDrawing" = "فروع لعبتك، الأحدث حفظًا أولًا";
+"cardAdvancedBranchEmpty" = "لا شيء محفوظ هنا بعد";
+"cardAdvancedBranchGone" = "هذه النسخة ليست على حاسوب GM، لذلك لا يمكن رسم فروعها.";
+"cardAdvancedBranchStarts" = "يبدأ هنا: %1$@";
 "cardAdvancedClose" = "إغلاق";
 "cardAdvancedCopy" = "النسخة";
 "cardAdvancedCopyGame" = "لعبتك";
@@ -11602,6 +11606,8 @@
 "uiCardStackShowNew" = "عرض البطاقة الجديدة التالية";
 "uiCardTaskRecord" = "سجل المهمة";
 "uiCardViews" = "طرق العرض";
+"uiConfirmBack" = "رجوع";
+"uiConfirmTitle" = "هل أنت متأكد؟";
 "uiConsentNotNow" = "ليس الآن";
 "uiDayMonthAfter" = "الشهر التالي";
 "uiDayMonthBefore" = "الشهر السابق";

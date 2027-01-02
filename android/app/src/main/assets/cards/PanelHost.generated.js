@@ -26401,6 +26401,279 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What you asked`;
   }
+  function cardAdvancedBranchDrawing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فروع لعبتك، الأحدث حفظًا أولًا`;
+      case "cs":
+        return `Větve vaší hry od nejnovějšího uložení`;
+      case "de":
+        return `Die Branches deines Spiels, neuester Stand zuerst`;
+      case "es":
+        return `Las ramas de tu juego, el guardado más reciente primero`;
+      case "fr":
+        return `Les branches de votre jeu, la dernière sauvegarde en premier`;
+      case "ja":
+        return `ゲームのブランチ(新しい保存が先)`;
+      case "ko":
+        return `게임의 분기, 최신 저장부터`;
+      case "pl":
+        return `Gałęzie twojej gry, od najnowszego zapisu`;
+      case "pt-BR":
+        return `Os branches do seu jogo, o salvamento mais novo primeiro`;
+      case "ru":
+        return `Ветки вашей игры, сначала новые сохранения`;
+      case "vi":
+        return `Các nhánh của trò chơi, bản lưu mới nhất trước`;
+      case "zh-Hans":
+        return `游戏的分支,最新保存在前`;
+      case "zh-Hant":
+        return `遊戲的分支,最新儲存在前`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé'š ƀŕáñçĥéš, ñéŵéšţ šáṽé ƒîŕšţ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game's branches, newest save first‬`;
+    }
+    return `Your game's branches, newest save first`;
+  }
+  function cardAdvancedBranchEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء محفوظ هنا بعد`;
+      case "cs":
+        return `Zatím tu není nic uloženo`;
+      case "de":
+        return `Hier ist noch nichts gespeichert`;
+      case "es":
+        return `Aquí aún no hay nada guardado`;
+      case "fr":
+        return `Rien n’est encore enregistré ici`;
+      case "ja":
+        return `まだ何も保存されていません`;
+      case "ko":
+        return `아직 저장된 것이 없습니다`;
+      case "pl":
+        return `Nic tu jeszcze nie zapisano`;
+      case "pt-BR":
+        return `Nada salvo aqui ainda`;
+      case "ru":
+        return `Здесь пока ничего не сохранено`;
+      case "vi":
+        return `Chưa lưu gì ở đây`;
+      case "zh-Hans":
+        return `这里还没有保存内容`;
+      case "zh-Hant":
+        return `這裡還沒有儲存內容`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ šáṽéð ĥéŕé ýéţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing saved here yet‬`;
+    }
+    return `Nothing saved here yet`;
+  }
+  function cardAdvancedBranchGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه النسخة ليست على حاسوب GM، لذلك لا يمكن رسم فروعها.`;
+      case "cs":
+        return `Tato kopie není na počítači GM, takže její větve nelze nakreslit.`;
+      case "de":
+        return `Diese Kopie liegt nicht auf dem Computer des GM, darum lassen sich ihre Branches nicht zeichnen.`;
+      case "es":
+        return `Esta copia no está en la computadora del GM, así que no se pueden dibujar sus ramas.`;
+      case "fr":
+        return `Cette copie n’est pas sur l’ordinateur du GM, ses branches ne peuvent donc pas être dessinées.`;
+      case "ja":
+        return `このコピーはGMのコンピューターにないため、ブランチを描けません。`;
+      case "ko":
+        return `이 사본은 GM의 컴퓨터에 없어 분기를 그릴 수 없습니다.`;
+      case "pl":
+        return `Tej kopii nie ma na komputerze GM, więc nie można narysować jej gałęzi.`;
+      case "pt-BR":
+        return `Esta cópia não está no computador do GM, então não dá para desenhar seus branches.`;
+      case "ru":
+        return `Этой копии нет на компьютере GM, поэтому её ветки нельзя нарисовать.`;
+      case "vi":
+        return `Bản sao này không nằm trên máy tính của GM nên không vẽ được các nhánh của nó.`;
+      case "zh-Hans":
+        return `此副本不在 GM 的电脑上,因此无法画出它的分支。`;
+      case "zh-Hant":
+        return `此副本不在 GM 的電腦上,因此無法畫出它的分支。`;
+      case "en-XA":
+        return `[Ţĥîš çöþý îš ñöţ öñ ţĥé ĜṀ'š çöɱþûţéŕ, šö îţš ƀŕáñçĥéš çáññöţ ƀé ðŕáŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This copy is not on the GM's computer, so its branches cannot be drawn.‬`;
+    }
+    return `This copy is not on the GM's computer, so its branches cannot be drawn.`;
+  }
+  function cardAdvancedBranchMore(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا حفظات أخرى`;
+          case "one":
+            return `حفظة أخرى (${count})`;
+          case "two":
+            return `حفظتان أخريان (${count})`;
+          case "few":
+            return `${count} حفظات أخرى`;
+          case "many":
+            return `${count} حفظة أخرى`;
+          default:
+            return `${count} حفظة أخرى`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ještě ${count} uložení`;
+          case "few":
+            return `Ještě ${count} uložení`;
+          case "many":
+            return `Ještě ${count} uložení`;
+          default:
+            return `Ještě ${count} uložení`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} weiterer Stand`;
+          default:
+            return `${count} weitere Stände`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} guardado más`;
+          case "many":
+            return `${count} de guardados más`;
+          default:
+            return `${count} guardados más`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} autre sauvegarde`;
+          case "many":
+            return `${count} d’autres sauvegardes`;
+          default:
+            return `${count} autres sauvegardes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `ほか${count}件の保存`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `저장 ${count}개 더`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Jeszcze ${count} zapis`;
+          case "few":
+            return `Jeszcze ${count} zapisy`;
+          case "many":
+            return `Jeszcze ${count} zapisów`;
+          default:
+            return `Jeszcze ${count} zapisu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Mais ${count} salvamento`;
+          case "many":
+            return `Mais ${count} de salvamentos`;
+          default:
+            return `Mais ${count} salvamentos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ещё ${count} сохранение`;
+          case "few":
+            return `Ещё ${count} сохранения`;
+          case "many":
+            return `Ещё ${count} сохранений`;
+          default:
+            return `Ещё ${count} сохранения`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Thêm ${count} bản lưu`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `还有 ${count} 次保存`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `還有 ${count} 次儲存`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ɱöŕé šáṽé ~~~~]`;
+          default:
+            return `[${count} ɱöŕé šáṽéš ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ more save‬`;
+          default:
+            return `${count}‮ more saves‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} more save`;
+      default:
+        return `${count} more saves`;
+    }
+  }
+  function cardAdvancedBranchStarts(input2) {
+    const names = input2.names;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبدأ هنا: ${names}`;
+      case "cs":
+        return `Začíná zde: ${names}`;
+      case "de":
+        return `Beginnt hier: ${names}`;
+      case "es":
+        return `Empieza aquí: ${names}`;
+      case "fr":
+        return `Commence ici : ${names}`;
+      case "ja":
+        return `ここから開始: ${names}`;
+      case "ko":
+        return `여기서 시작: ${names}`;
+      case "pl":
+        return `Zaczyna się tutaj: ${names}`;
+      case "pt-BR":
+        return `Começa aqui: ${names}`;
+      case "ru":
+        return `Начинается здесь: ${names}`;
+      case "vi":
+        return `Bắt đầu từ đây: ${names}`;
+      case "zh-Hans":
+        return `从这里开始:${names}`;
+      case "zh-Hant":
+        return `從這裡開始:${names}`;
+      case "en-XA":
+        return `[${names} šţáŕţš ĥéŕé ~~~~]`;
+      case "ar-XB":
+        return `${names}‮ starts here‬`;
+    }
+    return `${names} starts here`;
+  }
   function cardAdvancedClose() {
     switch (currentLanguage()) {
       case "ar":
@@ -408937,6 +409210,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Views`;
   }
+  function uiConfirmBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجوع`;
+      case "cs":
+        return `Zpět`;
+      case "de":
+        return `Zurück`;
+      case "es":
+        return `Volver`;
+      case "fr":
+        return `Retour`;
+      case "ja":
+        return `戻る`;
+      case "ko":
+        return `돌아가기`;
+      case "pl":
+        return `Wróć`;
+      case "pt-BR":
+        return `Voltar`;
+      case "ru":
+        return `Назад`;
+      case "vi":
+        return `Quay lại`;
+      case "zh-Hans":
+        return `返回`;
+      case "zh-Hant":
+        return `返回`;
+      case "en-XA":
+        return `[Ĝö ƀáçķ ~~~]`;
+      case "ar-XB":
+        return `‮Go back‬`;
+    }
+    return `Go back`;
+  }
+  function uiConfirmTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل أنت متأكد؟`;
+      case "cs":
+        return `Opravdu?`;
+      case "de":
+        return `Bist du sicher?`;
+      case "es":
+        return `¿Seguro?`;
+      case "fr":
+        return `Vous êtes sûr ?`;
+      case "ja":
+        return `本当によろしいですか？`;
+      case "ko":
+        return `정말 진행할까요?`;
+      case "pl":
+        return `Na pewno?`;
+      case "pt-BR":
+        return `Tem certeza?`;
+      case "ru":
+        return `Вы уверены?`;
+      case "vi":
+        return `Bạn có chắc không?`;
+      case "zh-Hans":
+        return `确定吗？`;
+      case "zh-Hant":
+        return `確定嗎？`;
+      case "en-XA":
+        return `[Åŕé ýöû šûŕé? ~~~~~]`;
+      case "ar-XB":
+        return `‮Are you sure?‬`;
+    }
+    return `Are you sure?`;
+  }
   function uiConsentNotNow() {
     switch (currentLanguage()) {
       case "ar":
@@ -427204,6 +427547,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardAdvanced,
     cardAdvancedAi,
     cardAdvancedAsked,
+    cardAdvancedBranchDrawing,
+    cardAdvancedBranchEmpty,
+    cardAdvancedBranchGone,
+    cardAdvancedBranchMore,
+    cardAdvancedBranchStarts,
     cardAdvancedClose,
     cardAdvancedCopy,
     cardAdvancedCopyGame,
@@ -437241,6 +437589,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardStackShowNew,
     uiCardTaskRecord,
     uiCardViews,
+    uiConfirmBack,
+    uiConfirmTitle,
     uiConsentNotNow,
     uiDayMonthAfter,
     uiDayMonthBefore,
@@ -438231,6 +438581,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardAdvanced": [],
     "cardAdvancedAi": [],
     "cardAdvancedAsked": [],
+    "cardAdvancedBranchDrawing": [],
+    "cardAdvancedBranchEmpty": [],
+    "cardAdvancedBranchGone": [],
+    "cardAdvancedBranchMore": ["count"],
+    "cardAdvancedBranchStarts": ["names"],
     "cardAdvancedClose": [],
     "cardAdvancedCopy": [],
     "cardAdvancedCopyGame": [],
@@ -448268,6 +448623,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardStackShowNew": [],
     "uiCardTaskRecord": [],
     "uiCardViews": [],
+    "uiConfirmBack": [],
+    "uiConfirmTitle": [],
     "uiConsentNotNow": [],
     "uiDayMonthAfter": [],
     "uiDayMonthBefore": [],

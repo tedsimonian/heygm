@@ -671,6 +671,10 @@
 "cardAdvanced" = "Thông tin nâng cao";
 "cardAdvancedAi" = "AI và chi phí";
 "cardAdvancedAsked" = "Bạn đã nhờ";
+"cardAdvancedBranchDrawing" = "Các nhánh của trò chơi, bản lưu mới nhất trước";
+"cardAdvancedBranchEmpty" = "Chưa lưu gì ở đây";
+"cardAdvancedBranchGone" = "Bản sao này không nằm trên máy tính của GM nên không vẽ được các nhánh của nó.";
+"cardAdvancedBranchStarts" = "Bắt đầu từ đây: %1$@";
 "cardAdvancedClose" = "Đóng";
 "cardAdvancedCopy" = "Bản sao";
 "cardAdvancedCopyGame" = "Trò chơi của bạn";
@@ -11602,6 +11606,8 @@
 "uiCardStackShowNew" = "Hiện thẻ mới tiếp theo";
 "uiCardTaskRecord" = "Hồ sơ tác vụ";
 "uiCardViews" = "Chế độ xem";
+"uiConfirmBack" = "Quay lại";
+"uiConfirmTitle" = "Bạn có chắc không?";
 "uiConsentNotNow" = "Để sau";
 "uiDayMonthAfter" = "Tháng sau";
 "uiDayMonthBefore" = "Tháng trước";

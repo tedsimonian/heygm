@@ -671,6 +671,10 @@
 "cardAdvanced" = "고급 정보";
 "cardAdvancedAi" = "AI와 비용";
 "cardAdvancedAsked" = "내가 부탁한 것";
+"cardAdvancedBranchDrawing" = "게임의 분기, 최신 저장부터";
+"cardAdvancedBranchEmpty" = "아직 저장된 것이 없습니다";
+"cardAdvancedBranchGone" = "이 사본은 GM의 컴퓨터에 없어 분기를 그릴 수 없습니다.";
+"cardAdvancedBranchStarts" = "여기서 시작: %1$@";
 "cardAdvancedClose" = "닫기";
 "cardAdvancedCopy" = "사본";
 "cardAdvancedCopyGame" = "내 게임";
@@ -11604,6 +11608,8 @@
 "uiCardStackShowNew" = "다음 새 카드 보기";
 "uiCardTaskRecord" = "작업 기록";
 "uiCardViews" = "보기";
+"uiConfirmBack" = "돌아가기";
+"uiConfirmTitle" = "정말 진행할까요?";
 "uiConsentNotNow" = "나중에";
 "uiDayMonthAfter" = "다음 달";
 "uiDayMonthBefore" = "이전 달";

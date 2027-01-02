@@ -1,4 +1,4 @@
-import { answerDoneRest } from "@shared/cardLeave";
+import { answerDoneRest, CARD_LEAVE } from "@shared/cardLeave";
 import type { DropTaskReview, TaskLifecycleOp } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import type { Said } from "@shared/i18n/said";
@@ -14,11 +14,12 @@ import { dropQuestionOf, dropRefusalOf } from "@shared/recordDrop";
 import type { TaskStatusReading } from "@shared/taskPresentation";
 import type { ComputerMoveView, DropEffects, MoveDestination, MoveOptions } from "@shared/tasks";
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { useCommandKeys } from "../app/keyHints";
 import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
 import { useCardFindField } from "../design/cards/CardFind";
-import { CardCorner } from "../design/cards/CardSize";
+import { CardCorner, CardSizeContext } from "../design/cards/CardSize";
+import { ConfirmDialog } from "../design/core/ConfirmDialog";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
 import { useGmName, useHereAs, useSaidAs } from "../devices/useGmPlace";
 import { retryFailedReads } from "../plugins/reads/resync";
@@ -257,20 +258,23 @@ export type RecordMove = {
  * start could not begin, said between the slots beside Try again. Closed records, and open
  * rows with no button, have none.
  *
- * Drop task asks once, inline: Cancel takes the end slot and focus, the
- * confirm sentence sits between the slots and says whether unfinished work
- * is kept, and the danger Drop task takes the next slot. Cancel restores the
- * bar and writes nothing. A click is pending until the record changes;
- * competing buttons disable immediately. A refusal is an inline error and
- * writes nothing. Enter does not approve a drop: Cancel takes focus, and
- * both buttons are type="button". Show the card only points at the waiting
- * decision. Tab reaches the buttons in the order shown.
+ * Drop task asks "Are you sure?" first, in the dialog over the window
+ * (`ConfirmDialog`), whose sentence says whether unfinished work is kept. Go
+ * back holds the focus, so Enter does not approve a drop; it and Escape write
+ * nothing. Once agreed, the dialog goes and the button it came from is pending
+ * until the record changes; competing buttons disable immediately. A refusal
+ * is an inline error and writes nothing. Show the card only points at the
+ * waiting decision. Tab reaches the buttons in the order shown.
  *
  * Close as done (a plan, piece 3) sits in its own slot just left
- * of the next slot on started work, and asks once the same way: Cancel
- * takes the end slot and focus, the confirm sentence says what the close
- * does to the work, and a primary Close as done takes the next slot. The
- * record stays, and reads Done once the close is accepted.
+ * of Hide on started work, and asks the same way, its sentence saying what
+ * the close does to the work. The record stays, and reads Done once the close
+ * is accepted.
+ *
+ * Hide stands in every state, just left of the next slot, and does what the
+ * corner's minus does: it puts the record away and ends nothing. It is drawn
+ * as a button while the two that end the task stay plain words, so the way
+ * out a person sees first is the safe one.
  */
 export function RecordPaneFooter({
   bar,
@@ -318,6 +322,8 @@ export function RecordPaneFooter({
   const doneKeys = useCommandKeys("cards.done");
   const closeDoneKeys = useCommandKeys("task.close-done");
   const hereAs = useHereAs();
+  const hideKeys = useCommandKeys("cards.minimize");
+  const size = useContext(CardSizeContext);
   const sentence = useMoveSentence();
   const reviewKey = effects ? JSON.stringify(effects) : "";
 
@@ -352,9 +358,9 @@ export function RecordPaneFooter({
   const run = (op: TaskLifecycleOp, review?: DropTaskReview) => {
     setPending(op);
     setError(null);
+    setConfirming(null);
     onRun(op, review).catch((caught: unknown) => {
       setPending(null);
-      setConfirming(null);
       setError(caught instanceof Error ? caught.message : String(caught));
     });
   };
@@ -382,10 +388,10 @@ export function RecordPaneFooter({
     if (!closeDone) return;
     setClosingDone(true);
     setError(null);
+    setConfirming(null);
     closeDone
       .close()
       .then((done) => {
-        setConfirming(null);
         if (!done.ok) {
           setClosingDone(false);
           setError(done.text);
@@ -393,7 +399,6 @@ export function RecordPaneFooter({
       })
       .catch((caught: unknown) => {
         setClosingDone(false);
-        setConfirming(null);
         setError(caught instanceof Error ? caught.message : String(caught));
       });
   };
@@ -443,40 +448,13 @@ export function RecordPaneFooter({
 
   const askingDone = confirming === "close-done" && offersDone;
   const asking = confirming === "drop" && end !== null;
-  const choosing = !asking && !askingDone && picking !== null;
-  let confirmLine = "";
-  if (askingDone) confirmLine = closeDoneConfirm();
-  else if (asking) confirmLine = dropQuestionOf(taskKey, end, effects);
+  const choosing = picking !== null;
 
   let endButton: React.ReactNode = null;
   let nextButton: React.ReactNode = null;
   let doneButton: React.ReactNode = null;
-  let between: React.ReactNode = confirmLine;
-  if (askingDone) {
-    // Its own key: the end slot's Drop task must not be reused, or autoFocus never runs.
-    endButton = (
-      <Button
-        key="close-done-cancel"
-        variant="secondary"
-        autoFocus
-        disabled={closingDone}
-        onClick={() => setConfirming(null)}
-      >
-        {m.recordDropCancel()}
-      </Button>
-    );
-    nextButton = (
-      <Button
-        variant="primary"
-        data-record-close-done-confirm=""
-        pending={closingDone}
-        disabled={closingDone}
-        onClick={confirmDone}
-      >
-        {CLOSE_DONE_LABEL}
-      </Button>
-    );
-  } else if (choosing) {
+  let between: React.ReactNode = null;
+  if (choosing) {
     endButton = (
       <Button
         variant="secondary"
@@ -532,17 +510,6 @@ export function RecordPaneFooter({
         {RECORD_NEXT_LABELS["show-card"]}
       </Button>
     );
-  } else if (asking) {
-    endButton = (
-      <Button variant="secondary" autoFocus disabled={busy} onClick={() => setConfirming(null)}>
-        {m.recordDropCancel()}
-      </Button>
-    );
-    nextButton = (
-      <Button variant="danger" pending={pending === end} disabled={busy} onClick={confirm}>
-        {m.recordDropTask()}
-      </Button>
-    );
   } else {
     const waiting =
       move?.computerMove?.state === "waiting" && !move.computerMove.cancelling
@@ -588,7 +555,14 @@ export function RecordPaneFooter({
       endButton = (
         <>
           {end && (
-            <Button variant="secondary" disabled={busy} onClick={beginDrop}>
+            <Button
+              variant="ghost"
+              pending={pending === end}
+              disabled={busy}
+              onClick={beginDrop}
+              // Plain words: they start on the card's one left edge.
+              style={{ paddingInline: 6, marginInlineStart: "calc(-6px - var(--button-line))" }}
+            >
               {m.recordDropTask()}
             </Button>
           )}
@@ -622,9 +596,10 @@ export function RecordPaneFooter({
     if (offersDone)
       doneButton = (
         <Button
-          variant="secondary"
+          variant="ghost"
           data-record-close-done=""
           {...closeDoneKeys}
+          pending={closingDone}
           disabled={busy}
           onClick={() => {
             setError(null);
@@ -694,24 +669,50 @@ export function RecordPaneFooter({
         flexShrink: 0,
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
+      {confirming === "drop" && end && (
+        <ConfirmDialog
+          asks={end}
+          message={dropQuestionOf(taskKey, end, effects)}
+          act={m.recordDropTask()}
+          danger
+          onAct={confirm}
+          onClose={() => setConfirming(null)}
+        />
+      )}
+      {askingDone && (
+        <ConfirmDialog
+          asks="close-done"
+          message={closeDoneConfirm()}
+          act={CLOSE_DONE_LABEL}
+          onAct={confirmDone}
+          onClose={() => setConfirming(null)}
+        />
+      )}
+      {/* A tight card moves the last buttons to a second line, at the same edge. */}
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "flex-end",
+          alignItems: "center",
+          gap: "var(--space-2) var(--space-3)",
+        }}
+      >
         <div
           data-record-slot="end"
           style={{ display: "flex", flexShrink: 0, gap: "var(--space-2)" }}
         >
           {endButton}
         </div>
-        {/* Between the slots: empty at rest, the confirm sentence while Drop
-            task asks, the computers while Move to a computer picks, where a
-            move stands while one does, and why a start could not begin. */}
+        {/* Between the slots: empty at rest, the computers while Move to a
+            computer picks, where a move stands while one does, and why a
+            start could not begin. */}
         <div
-          {...(asking ? { "data-record-confirm": end } : {})}
-          {...(askingDone ? { "data-record-confirm": "close-done" } : {})}
-          {...(!asking && !askingDone && !choosing && move?.computerMove
+          {...(!choosing && move?.computerMove
             ? { "data-record-move": move.computerMove.state }
             : {})}
           style={{
-            flex: "1 1 0",
+            flex: between ? "1 1 12em" : "1 1 0",
             minWidth: 0,
             fontSize: "var(--text-sm)",
             color: "var(--fg-2)",
@@ -723,6 +724,19 @@ export function RecordPaneFooter({
         {doneButton && (
           <div data-record-slot="done" style={{ display: "flex", flexShrink: 0 }}>
             {doneButton}
+          </div>
+        )}
+        {!choosing && (
+          <div data-record-slot="hide" style={{ display: "flex", flexShrink: 0 }}>
+            <Button
+              variant="secondary"
+              data-record-hide=""
+              keys={hideKeys.keys}
+              aria-keyshortcuts={hideKeys["aria-keyshortcuts"]}
+              onClick={() => size?.minimize?.run()}
+            >
+              {CARD_LEAVE.record.label}
+            </Button>
           </div>
         )}
         <div data-record-slot="next" style={{ display: "flex", flexShrink: 0 }}>
@@ -737,12 +751,8 @@ export function RecordPaneFooter({
       {/* A switch to another model, and a change of effort, each have their
           own line under the slots, beside whatever a move to another computer
           says between them. */}
-      {modelSwitch && !asking && !askingDone && !choosing && (
-        <ModelSwitchLine change={modelSwitch} />
-      )}
-      {effortSwitch && !asking && !askingDone && !choosing && (
-        <EffortSwitchLine change={effortSwitch} />
-      )}
+      {modelSwitch && !choosing && <ModelSwitchLine change={modelSwitch} />}
+      {effortSwitch && !choosing && <EffortSwitchLine change={effortSwitch} />}
     </div>
   );
 }
