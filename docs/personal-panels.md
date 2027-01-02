@@ -79,7 +79,10 @@ It is called from Step 2's `seedPersonalWorkspace`, so a heal rides the same com
 
 The seed is **exact**: every boot makes the managed skill directories match their source, restoring what was deleted and removing what was added, so the rules cannot be quietly rewritten from inside.
 The extensions themselves are never touched.
-The captain's panel instructions are not files here: each is a standing direction scoped to the personal workspace, served to every crewmate there, once per conversation and again after a change (`primitives/standing-directions.md`).
+The captain's panel instructions are not files here:
+each is a standing direction scoped to the personal workspace,
+served to every crewmate there,
+once per conversation and again after a change (`docs/primitives/standing-directions.md`).
 
 **One home, twice enforced.**
 `src/core/personal/skillText.test.ts` pins that no persona prompt and no card contract repeats a sentence of an authoring skill, AND that the skills and the workspace's own `AGENTS.md` do not repeat each other: the personal-panel skill owns a panel's mechanics and its look, and `AGENTS.md` keeps the common workspace rules and points there.

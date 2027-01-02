@@ -467,7 +467,7 @@ export class ChangeContext {
 
   /**
    * Make the named pull request the task's current change (INF-2490,
-   * `primitives/changes.md`): the slot's readings then follow it. The task's
+   * `docs/primitives/changes.md`): the slot's readings then follow it. The task's
    * own branch needs no selection; any other branch is selected by the
    * review that named it. The review is kept either way.
    */

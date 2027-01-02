@@ -6,7 +6,7 @@ import { pluginHost } from "../host";
 
 /**
  * The one way a place in Settings is opened by name (docs/ui-plugins.md,
- * "Opening Settings"; primitives/app-actions.md, "Pointing"): a panel's
+ * "Opening Settings"; docs/primitives/app-actions.md, "Pointing"): a panel's
  * `point.openSettings` and the first mate's `show-settings` both open only
  * a section this window offers now - registered, shown on this kind of
  * window (`showsSection`), and with its own gate open, as the Settings

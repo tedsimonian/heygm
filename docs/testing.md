@@ -1133,7 +1133,6 @@ the captain's decision "Skip pushes that change only the phone app or the docs")
 its `paths` filter excludes `ios/`,
 `android/`,
 `docs/`,
-`primitives/`,
 `release-notes/changes/` and `website/`.
 It includes the shared font notice under `ios/` and the generated `docs/contract.json`, which are desktop build inputs.
 Phone check helpers in `scripts/` and `tests/helpers/` are not the phone app, so a push that touches them runs.
@@ -1789,8 +1788,7 @@ The phone contract flag, `scripts/phone-contract-flag.ts`, compares the contract
 Its paths step, `scripts/pr-paths.ts`, reads the change against the merge commit's base parent and decides two things.
 The build and the critical path run unless every changed path is a test (under `tests/`,
 or a `.test` or `.spec` file),
-docs (`docs/`,
-`primitives/` or any Markdown file),
+docs (`docs/` or any Markdown file),
 a release note,
 a phone app (`ios/`,
 except the shared font notice,

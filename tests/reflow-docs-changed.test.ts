@@ -27,7 +27,7 @@ it("asks only for what a change touched, and nothing of a merge batch", () => {
   };
   git("init", "-q", "-b", "main");
   write("docs/forge.md", `# Forge\n\n${long}\n\nAn old line.\n`);
-  write("primitives/README.md", "# Primitives\n");
+  write("docs/primitives/README.md", "# Primitives\n");
   write(".claude/skills/heygm-design/readme.md", "# Design\n");
   git("add", "-A");
   git("commit", "-q", "-m", "docs: say what the batch runs");
@@ -77,7 +77,7 @@ it("leaves the lines of the batch a branch is built on", () => {
   git("init", "-q", "-b", "main");
   write("docs/helper.md", "# Helper\n\nA move waits for the turn.\n");
   write("docs/helper/README.md", "# Helper notes\n");
-  write("primitives/README.md", "# Primitives\n");
+  write("docs/primitives/README.md", "# Primitives\n");
   write(".claude/skills/heygm-design/readme.md", "# Design\n");
   commit("docs(move): say what a move waits for");
 

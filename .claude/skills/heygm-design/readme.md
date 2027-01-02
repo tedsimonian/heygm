@@ -238,7 +238,7 @@ The artwork source is `packaging/build/dmg-background.svg`, with the look's ligh
 ## Index
 - `SKILL.md`: where an AI helper starts.
 - `tokens/`: colors, typography, spacing, effects, fonts and the rails' width, as CSS.
-  The app's copy is `src/renderer/src/design/tokens/`, and `rebrand/apply-look.mjs` writes a new look into both.
+  The app's copy is `src/renderer/src/design/tokens/`, and `look/apply-look.mjs` writes a new look into both.
 - `_adherence.oxlintrc.json`: the checks that keep raw colors, raw sizes and made-up props out of the app's code.
 - `copy/`: the Vocabulary and one glossary for each language.
 - `assets/`: the fonts and the app icon.

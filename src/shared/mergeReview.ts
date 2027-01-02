@@ -89,7 +89,7 @@ export type AuthorCarefulRecord = {
 
 /**
  * Any open pull request in the task's project, whoever opened it: naming it
- * makes it one of the task's changes (INF-2490, `primitives/changes.md`).
+ * makes it one of the task's changes (INF-2490, `docs/primitives/changes.md`).
  * A review saved before then also names whose it was; nothing reads that.
  */
 export type MergeReview = {

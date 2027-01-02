@@ -862,7 +862,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.broadcastEvent({ type: "past_card_shown", cardId });
       return past;
     },
-    // Pointing, as show-card does (primitives/app-actions.md): the window
+    // Pointing, as show-card does (docs/primitives/app-actions.md): the window
     // opens the record or the Settings page, and nothing is stored.
     "inf:tasks:show": (ref) => {
       const task = services.tasks.get(ref) ?? services.tasks.byKey(ref);

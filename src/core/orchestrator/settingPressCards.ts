@@ -36,7 +36,7 @@ function parsedArg(raw: string | undefined): SettingPressArg | undefined {
 }
 
 /**
- * The cards whose press changes a setting (primitives/app-actions.md, "A card
+ * The cards whose press changes a setting (docs/primitives/app-actions.md, "A card
  * whose press changes the setting"). The first mate asks for one and changes
  * nothing; the captain's press runs the line's change as the captain. The facts
  * the card says are read again before the card closes, and once more in the

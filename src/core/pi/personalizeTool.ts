@@ -35,7 +35,7 @@ import { boundTool, stringEnum } from "../session/tools";
  * sections 5.2 and 5.3; Tier A). Removing a panel stays here after catalog
  * piece 4. Theme and arrangement use app_change, and a standing instruction
  * for the captain's panels is an ordinary direction scoped to the personal
- * workspace (app_change direction; primitives/standing-directions.md).
+ * workspace (app_change direction; docs/primitives/standing-directions.md).
  * Applied changes leave one feed line, never a card. Anything that needs a
  * new panel or a change to how one draws is crewmate work, not this tool.
  *
