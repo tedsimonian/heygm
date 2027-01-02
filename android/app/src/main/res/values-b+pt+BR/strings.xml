@@ -839,6 +839,15 @@
     <string name="cardAdvanced">Informações avançadas</string>
     <string name="cardAdvancedAi">IA e custo</string>
     <string name="cardAdvancedAsked">O que você pediu</string>
+    <string name="cardAdvancedBranchDrawing">Os branches do seu jogo, o salvamento mais novo primeiro</string>
+    <string name="cardAdvancedBranchEmpty">Nada salvo aqui ainda</string>
+    <string name="cardAdvancedBranchGone">Esta cópia não está no computador do GM, então não dá para desenhar seus branches.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="one">Mais %1$s salvamento</item>
+        <item quantity="many">Mais %1$s de salvamentos</item>
+        <item quantity="other">Mais %1$s salvamentos</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Começa aqui: %1$s</string>
     <string name="cardAdvancedClose">Fechar</string>
     <string name="cardAdvancedCopy">Cópia</string>
     <string name="cardAdvancedCopyGame">Seu jogo</string>
@@ -13460,6 +13469,8 @@
     <string name="uiCardStackShowNew">Mostrar o próximo cartão novo</string>
     <string name="uiCardTaskRecord">Registro da tarefa</string>
     <string name="uiCardViews">Visualizações</string>
+    <string name="uiConfirmBack">Voltar</string>
+    <string name="uiConfirmTitle">Tem certeza?</string>
     <string name="uiConsentNotNow">Agora não</string>
     <string name="uiDayMonthAfter">Próximo mês</string>
     <string name="uiDayMonthBefore">Mês anterior</string>

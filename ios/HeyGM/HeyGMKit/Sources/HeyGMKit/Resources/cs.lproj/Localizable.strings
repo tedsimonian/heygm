@@ -671,6 +671,10 @@
 "cardAdvanced" = "Pokročilé informace";
 "cardAdvancedAi" = "AI a cena";
 "cardAdvancedAsked" = "Co jsi chtěl/a";
+"cardAdvancedBranchDrawing" = "Větve vaší hry od nejnovějšího uložení";
+"cardAdvancedBranchEmpty" = "Zatím tu není nic uloženo";
+"cardAdvancedBranchGone" = "Tato kopie není na počítači GM, takže její větve nelze nakreslit.";
+"cardAdvancedBranchStarts" = "Začíná zde: %1$@";
 "cardAdvancedClose" = "Zavřít";
 "cardAdvancedCopy" = "Kopie";
 "cardAdvancedCopyGame" = "Vaše hra";
@@ -11602,6 +11606,8 @@
 "uiCardStackShowNew" = "Zobrazit další novou kartu";
 "uiCardTaskRecord" = "Záznam úkolu";
 "uiCardViews" = "Zobrazení";
+"uiConfirmBack" = "Zpět";
+"uiConfirmTitle" = "Opravdu?";
 "uiConsentNotNow" = "Teď ne";
 "uiDayMonthAfter" = "Další měsíc";
 "uiDayMonthBefore" = "Předchozí měsíc";

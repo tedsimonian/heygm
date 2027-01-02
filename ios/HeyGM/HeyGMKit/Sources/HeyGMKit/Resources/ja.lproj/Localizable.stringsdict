@@ -465,6 +465,20 @@
       <string>失敗したチェックは再実行で通過しました。残り %1$ld 件のチェックが終わると自動でマージされます。あなたの操作は不要です。</string>
     </dict>
   </dict>
+  <key>cardAdvancedBranchMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>ほか%1$ld件の保存</string>
+    </dict>
+  </dict>
   <key>cardAfterMergeWait</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -872,6 +872,16 @@
     <string name="cardAdvanced">Informacje zaawansowane</string>
     <string name="cardAdvancedAi">AI i koszt</string>
     <string name="cardAdvancedAsked">Twoja prośba</string>
+    <string name="cardAdvancedBranchDrawing">Gałęzie twojej gry, od najnowszego zapisu</string>
+    <string name="cardAdvancedBranchEmpty">Nic tu jeszcze nie zapisano</string>
+    <string name="cardAdvancedBranchGone">Tej kopii nie ma na komputerze GM, więc nie można narysować jej gałęzi.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="one">Jeszcze %1$s zapis</item>
+        <item quantity="few">Jeszcze %1$s zapisy</item>
+        <item quantity="many">Jeszcze %1$s zapisów</item>
+        <item quantity="other">Jeszcze %1$s zapisu</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Zaczyna się tutaj: %1$s</string>
     <string name="cardAdvancedClose">Zamknij</string>
     <string name="cardAdvancedCopy">Kopia</string>
     <string name="cardAdvancedCopyGame">Twoja gra</string>
@@ -13831,6 +13841,8 @@
     <string name="uiCardStackShowNew">Pokaż następną nową kartę</string>
     <string name="uiCardTaskRecord">Dziennik zadania</string>
     <string name="uiCardViews">Widoki</string>
+    <string name="uiConfirmBack">Wróć</string>
+    <string name="uiConfirmTitle">Na pewno?</string>
     <string name="uiConsentNotNow">Nie teraz</string>
     <string name="uiDayMonthAfter">Następny miesiąc</string>
     <string name="uiDayMonthBefore">Poprzedni miesiąc</string>

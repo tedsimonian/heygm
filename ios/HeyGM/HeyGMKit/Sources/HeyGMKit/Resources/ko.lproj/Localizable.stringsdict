@@ -465,6 +465,20 @@
       <string>실패한 검사가 다시 실행되어 통과했습니다. 나머지 검사 %1$ld개가 끝나면 자동으로 병합됩니다. 따로 할 일은 없습니다.</string>
     </dict>
   </dict>
+  <key>cardAdvancedBranchMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>저장 %1$ld개 더</string>
+    </dict>
+  </dict>
   <key>cardAfterMergeWait</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

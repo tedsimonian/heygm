@@ -9,6 +9,15 @@
   "cardAdvanced": "Advanced information",
   "cardAdvancedAi": "AI and cost",
   "cardAdvancedAsked": "What you asked",
+  "cardAdvancedBranchDrawing": "Your game's branches, newest save first",
+  "cardAdvancedBranchEmpty": "Nothing saved here yet",
+  "cardAdvancedBranchGone": "This copy is not on the GM's computer, so its branches cannot be drawn.",
+  "cardAdvancedBranchMore": {
+    "plural": "count",
+    "one": "{count} more save",
+    "other": "{count} more saves"
+  },
+  "cardAdvancedBranchStarts": "{names} starts here",
   "cardAdvancedClose": "Close",
   "cardAdvancedCopy": "Copy",
   "cardAdvancedCopyGame": "Your game",

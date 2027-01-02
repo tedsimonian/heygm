@@ -806,6 +806,14 @@
     <string name="cardAdvanced">Advanced information</string>
     <string name="cardAdvancedAi">AI and cost</string>
     <string name="cardAdvancedAsked">What you asked</string>
+    <string name="cardAdvancedBranchDrawing">Your game\'s branches, newest save first</string>
+    <string name="cardAdvancedBranchEmpty">Nothing saved here yet</string>
+    <string name="cardAdvancedBranchGone">This copy is not on the GM\'s computer, so its branches cannot be drawn.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="one">%1$s more save</item>
+        <item quantity="other">%1$s more saves</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">%1$s starts here</string>
     <string name="cardAdvancedClose">Close</string>
     <string name="cardAdvancedCopy">Copy</string>
     <string name="cardAdvancedCopyGame">Your game</string>
@@ -13089,6 +13097,8 @@
     <string name="uiCardStackShowNew">Show the next new card</string>
     <string name="uiCardTaskRecord">Task record</string>
     <string name="uiCardViews">Views</string>
+    <string name="uiConfirmBack">Go back</string>
+    <string name="uiConfirmTitle">Are you sure?</string>
     <string name="uiConsentNotNow">Not now</string>
     <string name="uiDayMonthAfter">The month after</string>
     <string name="uiDayMonthBefore">The month before</string>

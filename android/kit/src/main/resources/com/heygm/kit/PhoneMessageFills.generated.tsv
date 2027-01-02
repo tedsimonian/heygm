@@ -703,6 +703,11 @@ cardAccountSwitchRemovedBody	provider
 cardAdvanced		
 cardAdvancedAi		
 cardAdvancedAsked		
+cardAdvancedBranchDrawing		
+cardAdvancedBranchEmpty		
+cardAdvancedBranchGone		
+cardAdvancedBranchMore	count	count
+cardAdvancedBranchStarts	names	
 cardAdvancedClose		
 cardAdvancedCopy		
 cardAdvancedCopyGame		
@@ -11972,6 +11977,8 @@ uiCardStackPrevious
 uiCardStackShowNew		
 uiCardTaskRecord		
 uiCardViews		
+uiConfirmBack		
+uiConfirmTitle		
 uiConsentNotNow		
 uiDayMonthAfter		
 uiDayMonthBefore		

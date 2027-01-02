@@ -4,7 +4,7 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
-import { expandDock, nowFrame, nowRow, recordBarButton, recordCard } from "./rails";
+import { expandDock, hideRecord, nowFrame, nowRow, recordBarButton, recordCard } from "./rails";
 import { focusOn, pressKey, untilFocused } from "./windowKeys";
 
 test("keyboard Start again replaces dropped work, moves its wait and leaves the old record closed", async () => {
@@ -42,7 +42,7 @@ test("keyboard Start again replaces dropped work, moves its wait and leaves the 
     await page.keyboard.press("Enter");
     await expect(recordCard(page)).toHaveAttribute("data-task-record", old.id);
     // Tab reaches the new control without needing focus inside its body frame.
-    await focusOn(recordCard(page).getByRole("button", { name: "Hide", exact: true }));
+    await focusOn(hideRecord(page));
     const next = recordBarButton(page, "next");
     for (let count = 0; count < 12; count++) {
       await page.keyboard.press("Tab");

@@ -1,0 +1,101 @@
+/* The Copy tab's drawing (docs/advanced-information.md, "The branch drawing"). */
+.gm-branches {
+  /* Each line's own color, told apart beside its neighbors; its name and its shape say it too. */
+  --line-color: var(--ok);
+  display: flex;
+  gap: var(--space-2);
+}
+.gm-branches [data-line="1"] {
+  --line-color: var(--hot);
+}
+.gm-branches [data-line="2"] {
+  --line-color: var(--slot-premium);
+}
+.gm-branches [data-line="3"] {
+  --line-color: var(--warn);
+}
+.gm-branches [data-line="4"] {
+  --line-color: var(--person);
+}
+.gm-branches svg {
+  flex: none;
+}
+[dir="rtl"] .gm-branches svg {
+  transform: scaleX(-1);
+}
+.gm-branches path {
+  fill: none;
+  stroke: var(--line-color);
+  stroke-width: 3;
+}
+.gm-branches path[data-faint] {
+  stroke-dasharray: 3 5;
+}
+.gm-branches :is(rect, circle) {
+  fill: var(--line-color);
+  stroke: var(--bg-1);
+  stroke-width: 2;
+}
+/* A copy with no save yet: an open point. */
+.gm-branches circle[data-empty] {
+  fill: var(--bg-1);
+  stroke: var(--line-color);
+  stroke-width: 3;
+}
+.gm-branches ol {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gm-branches li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 20px;
+  min-width: 0;
+}
+.gm-branches .first {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.gm-branches .name,
+.gm-branches .words {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gm-branches .name {
+  align-self: flex-start;
+  max-width: 100%;
+  font-weight: 600;
+  color: var(--line-color);
+}
+.gm-branches .words {
+  min-width: 0;
+  color: var(--fg-1);
+}
+.gm-branches .first .words {
+  flex: 1 1 0;
+}
+.gm-branches .words.quiet {
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+}
+.gm-branches .age {
+  flex: none;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+}
+.gm-branches-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

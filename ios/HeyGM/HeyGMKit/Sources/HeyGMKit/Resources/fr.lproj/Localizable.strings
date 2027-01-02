@@ -671,6 +671,10 @@
 "cardAdvanced" = "Informations avancées";
 "cardAdvancedAi" = "IA et coût";
 "cardAdvancedAsked" = "Ta demande";
+"cardAdvancedBranchDrawing" = "Les branches de votre jeu, la dernière sauvegarde en premier";
+"cardAdvancedBranchEmpty" = "Rien n’est encore enregistré ici";
+"cardAdvancedBranchGone" = "Cette copie n’est pas sur l’ordinateur du GM, ses branches ne peuvent donc pas être dessinées.";
+"cardAdvancedBranchStarts" = "Commence ici : %1$@";
 "cardAdvancedClose" = "Fermer";
 "cardAdvancedCopy" = "Copie";
 "cardAdvancedCopyGame" = "Votre jeu";
@@ -11602,6 +11606,8 @@
 "uiCardStackShowNew" = "Afficher la carte nouvelle suivante";
 "uiCardTaskRecord" = "Fiche de la tâche";
 "uiCardViews" = "Vues";
+"uiConfirmBack" = "Retour";
+"uiConfirmTitle" = "Vous êtes sûr ?";
 "uiConsentNotNow" = "Pas maintenant";
 "uiDayMonthAfter" = "Mois suivant";
 "uiDayMonthBefore" = "Mois précédent";

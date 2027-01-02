@@ -671,6 +671,10 @@
 "cardAdvanced" = "Erweiterte Infos";
 "cardAdvancedAi" = "KI und Kosten";
 "cardAdvancedAsked" = "Dein Wunsch";
+"cardAdvancedBranchDrawing" = "Die Branches deines Spiels, neuester Stand zuerst";
+"cardAdvancedBranchEmpty" = "Hier ist noch nichts gespeichert";
+"cardAdvancedBranchGone" = "Diese Kopie liegt nicht auf dem Computer des GM, darum lassen sich ihre Branches nicht zeichnen.";
+"cardAdvancedBranchStarts" = "Beginnt hier: %1$@";
 "cardAdvancedClose" = "Schließen";
 "cardAdvancedCopy" = "Kopie";
 "cardAdvancedCopyGame" = "Dein Spiel";
@@ -11602,6 +11606,8 @@
 "uiCardStackShowNew" = "Nächste neue Karte anzeigen";
 "uiCardTaskRecord" = "Aufgabenprotokoll";
 "uiCardViews" = "Ansichten";
+"uiConfirmBack" = "Zurück";
+"uiConfirmTitle" = "Bist du sicher?";
 "uiConsentNotNow" = "Nicht jetzt";
 "uiDayMonthAfter" = "Nächster Monat";
 "uiDayMonthBefore" = "Vorheriger Monat";

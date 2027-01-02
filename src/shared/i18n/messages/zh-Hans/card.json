@@ -9,6 +9,14 @@
   "cardAdvanced": "高级信息",
   "cardAdvancedAi": "AI 与费用",
   "cardAdvancedAsked": "你的要求",
+  "cardAdvancedBranchDrawing": "游戏的分支,最新保存在前",
+  "cardAdvancedBranchEmpty": "这里还没有保存内容",
+  "cardAdvancedBranchGone": "此副本不在 GM 的电脑上,因此无法画出它的分支。",
+  "cardAdvancedBranchMore": {
+    "plural": "count",
+    "other": "还有 {count} 次保存"
+  },
+  "cardAdvancedBranchStarts": "从这里开始:{names}",
   "cardAdvancedClose": "关闭",
   "cardAdvancedCopy": "副本",
   "cardAdvancedCopyGame": "你的游戏",

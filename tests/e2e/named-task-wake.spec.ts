@@ -15,6 +15,7 @@ import {
   recordBar,
   recordBarButton,
   recordCard,
+  sureAct,
 } from "./rails";
 import {
   NAMED_WAKE_CARD_ID,
@@ -97,7 +98,7 @@ test("a task an open card names is dropped, and the card's helper hears it once"
     await openRecord(page, named.key, named.id);
     await recordBarButton(page, "end").click();
     await expect(recordBar(page)).toHaveAttribute("data-record-footer", "confirm");
-    await recordBarButton(page, "next").click();
+    await sureAct(page).click();
     await expect.poll(() => tasks.get(named.id)?.status, { timeout: 30_000 }).toBe("dropped");
     if ((await recordCard(page).count()) > 0) await hideRecord(page).click();
 

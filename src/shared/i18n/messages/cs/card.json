@@ -9,6 +9,17 @@
   "cardAdvanced": "Pokročilé informace",
   "cardAdvancedAi": "AI a cena",
   "cardAdvancedAsked": "Co jsi chtěl/a",
+  "cardAdvancedBranchDrawing": "Větve vaší hry od nejnovějšího uložení",
+  "cardAdvancedBranchEmpty": "Zatím tu není nic uloženo",
+  "cardAdvancedBranchGone": "Tato kopie není na počítači GM, takže její větve nelze nakreslit.",
+  "cardAdvancedBranchMore": {
+    "plural": "count",
+    "one": "Ještě {count} uložení",
+    "few": "Ještě {count} uložení",
+    "many": "Ještě {count} uložení",
+    "other": "Ještě {count} uložení"
+  },
+  "cardAdvancedBranchStarts": "Začíná zde: {names}",
   "cardAdvancedClose": "Zavřít",
   "cardAdvancedCopy": "Kopie",
   "cardAdvancedCopyGame": "Vaše hra",
