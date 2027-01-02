@@ -1,4 +1,5 @@
 import { notJoined } from "@shared/tasks";
+import { currentReceipt } from "../storage/changeProjection";
 import type { AppDatabase } from "../storage/db";
 import type { TaskService } from "../tasks/taskService";
 import { GameNotebook } from "./gameNotebook";
@@ -29,7 +30,8 @@ export function homeGameNotebook({
     landed: (taskId) => {
       const task = tasks.get(taskId);
       if (!task?.repoId) return undefined;
-      const { landedFrom: from, mergedSha: to } = task.delivery ?? {};
+      // The close moves the merge's versions off the delivery and onto its receipt.
+      const { from, sha: to } = currentReceipt(task) ?? {};
       return { repoId: task.repoId, key: task.key || task.id, from, to };
     },
   });
