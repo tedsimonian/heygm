@@ -3176,7 +3176,7 @@
     <string name="gameConsoleNote">Ein Konsolenhersteller wie Nintendo, Sony oder Microsoft muss dich zuerst zulassen. Mach zuerst die Computerversion, dann kannst du spielen und testen, während du wartest.</string>
     <string name="gameContinue">Weiter</string>
     <string name="gameCostChange">Betrag ändern</string>
-    <string name="gameCostFirst">In unseren Tests hat ein kleines 2D-Spiel etwa %3$s bis %2$s verbraucht. Ein aufwendiges 3D-Spiel hat etwa %1$s verbraucht, mit der zusätzlichen Prüfung, die HeyGM gestartet hat. Deins kann mehr brauchen.</string>
+    <string name="gameCostFirst">In unseren Tests hat ein kleines 2D-Spiel etwa %3$s bis %2$s verbraucht. Ein aufwendiges 3D-Spiel hat etwa %1$s verbraucht, mit einer zusätzlichen Prüfung, die erste Versionen nicht mehr bekommen. Deins kann mehr brauchen.</string>
     <string name="gameCostLimit">Bei etwa %1$s halte ich an und frage dich.</string>
     <string name="gameCostNoLimit">Die Kostengrenze ist aus. Ich halte also nicht an, um zu fragen.</string>
     <string name="gameCostOnlyFirst">Die erste Version dieses Spiels hat etwa %1$s verbraucht. Andere Teile sind noch nicht gemessen.</string>

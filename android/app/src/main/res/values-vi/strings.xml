@@ -3069,7 +3069,7 @@
     <string name="gameConsoleNote">Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.</string>
     <string name="gameContinue">Tiếp tục</string>
     <string name="gameCostChange">Đổi số tiền này</string>
-    <string name="gameCostFirst">Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng %3$s đến %2$s. Một trò chơi 3D công phu dùng khoảng %1$s, gồm cả lần kiểm tra thêm mà HeyGM tự bắt đầu. Trò chơi của bạn có thể dùng nhiều hơn.</string>
+    <string name="gameCostFirst">Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng %3$s đến %2$s. Một trò chơi 3D công phu dùng khoảng %1$s, gồm cả một lần kiểm tra thêm mà bản đầu tiên nay không còn nữa. Trò chơi của bạn có thể dùng nhiều hơn.</string>
     <string name="gameCostLimit">Đến khoảng %1$s, tôi dừng lại và hỏi bạn.</string>
     <string name="gameCostNoLimit">Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.</string>
     <string name="gameCostOnlyFirst">Phiên bản đầu tiên của trò chơi này dùng khoảng %1$s. Chưa có phần nào khác được đo.</string>

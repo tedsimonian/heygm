@@ -2745,7 +2745,7 @@
 "gameConsoleNote" = "Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.";
 "gameContinue" = "Continuer";
 "gameCostChange" = "Changer ce montant";
-"gameCostFirst" = "Dans nos tests, un petit jeu 2D a coûté environ %3$@ à %2$@. Un jeu 3D riche a coûté environ %1$@, avec la vérification en plus lancée par HeyGM. Le vôtre peut coûter plus.";
+"gameCostFirst" = "Dans nos tests, un petit jeu 2D a coûté environ %3$@ à %2$@. Un jeu 3D riche a coûté environ %1$@, avec une vérification en plus que les premières versions ne reçoivent plus. Le vôtre peut coûter plus.";
 "gameCostLimit" = "Je m’arrête et je te demande à environ %1$@.";
 "gameCostNoLimit" = "La limite de coût est désactivée : je ne m’arrête pas pour demander.";
 "gameCostOnlyFirst" = "La première version de ce jeu a coûté environ %1$@. Aucune autre partie n’est encore mesurée.";
