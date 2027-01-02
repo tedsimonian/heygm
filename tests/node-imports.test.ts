@@ -25,6 +25,24 @@ describe("imports plain Node can load", () => {
     expect(entries).not.toContain("scripts/account-models.ts");
   });
 
+  it("reads the file after any flags, and answers at once for a long run of them", () => {
+    const root = scratchDir("node-imports-");
+    mkdirSync(join(root, "scripts"), { recursive: true });
+    const started = ["plain", "joined", "spaced", "short"];
+    for (const name of started) writeFileSync(join(root, `scripts/${name}.ts`), "");
+    const scripts = {
+      plain: "node scripts/plain.ts",
+      joined: "node --test --max-old-space-size=4096 scripts/joined.ts",
+      spaced: "node --import ./hook.mjs --no-warnings scripts/spaced.ts",
+      short: "node -r ./hook.cjs scripts/short.ts",
+      long: `node ${"--a --b ".repeat(9)}`,
+    };
+    writeFileSync(join(root, "package.json"), JSON.stringify({ scripts }, null, 2));
+    const before = performance.now();
+    expect(nodeEntries(root)).toEqual(started.map((name) => `scripts/${name}.ts`).sort());
+    expect(performance.now() - before).toBeLessThan(1_000);
+  });
+
   it("passes the project as it is", () => {
     expect(refusedImports(ROOT, nodeEntries(ROOT))).toEqual([]);
   });

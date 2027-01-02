@@ -447302,7 +447302,7 @@ ${FRAME_PRIVATE_FINDER}
     const { at, guard } = guardPlace(kind, text);
     return text.slice(0, at) + guard + text.slice(at);
   }
-  const USE_STRICT = /^(?:\s|\/\/[^\n\r\u2028\u2029]*|\/\*[\s\S]*?\*\/)*(["'])use strict\1(?:[ \t]*;|(?=[ \t]*(?:\r|\n|\u2028|\u2029)))/;
+  const USE_STRICT = /^(?:\s|\/\/[^\n\r\u2028\u2029]*(?=[\n\r\u2028\u2029])|\/\*[^*]*\*+(?:[^*/][^*]*\*+)*\/)*(["'])use strict\1(?:[ \t]*;|(?=[ \t]*(?:\r|\n|\u2028|\u2029)))/;
   const WORDS_SKIPPED = "script,style,noscript,template,textarea,input,select,svg,code,pre,kbd,.gm-mono,a,button,summary,label:has(input,select,textarea),[contenteditable],[inert],[aria-hidden=true],[role=button],[role=link],[role=tab],[role=option],[role=radio],[role=checkbox],[role=switch],[role=menuitem],[role=tooltip],[data-no-words]";
   const FRAME_WORDS_SCRIPT = `
   var wordLines = { pattern: null, ids: [], found: new Map(), pointing: null, queued: false, timer: 0, watching: false, x: 0, y: 0 };

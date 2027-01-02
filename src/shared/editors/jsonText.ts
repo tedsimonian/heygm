@@ -146,7 +146,7 @@ export function rewriteJson(text: string, now: Json): string {
 
 /** `globalThis.powers = `, with comments above it or without. */
 const SCRIPT_HEAD =
-  /^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*(?:globalThis|window)\.([A-Za-z_$][\w$]*)\s*=(?!=)/;
+  /^(?:\s|\/\/[^\n]*\n|\/\*[^*]*\*+(?:[^*/][^*]*\*+)*\/)*(?:globalThis|window)\.([A-Za-z_$][\w$]*)\s*=(?!=)/;
 
 /**
  * A data file in its pieces. A page opened from the disk may load a script and

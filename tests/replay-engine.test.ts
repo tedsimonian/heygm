@@ -253,6 +253,13 @@ describe("recorded questions in today's authoring (contract 4.56)", () => {
     const preview = `${preanswered}<script>gm.stage("look", {})</script>`;
     expect(recordedQuestions(preview, actions)).toBe(preview);
   });
+
+  it("answers at once for a start tag with a long run of attributes it cannot read", () => {
+    const long = `${lead}<label><input type="radio" name="pace" value="slow" required checked${' x=""'.repeat(23)} = > Slow</label><label><input type="radio" name="pace" value="other" data-gm-write-in> Something else</label>`;
+    const before = performance.now();
+    expect(recordedQuestions(long, actions)).toBe(long);
+    expect(performance.now() - before).toBeLessThan(1_000);
+  });
 });
 
 /**

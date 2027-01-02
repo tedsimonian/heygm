@@ -256,6 +256,11 @@ export async function gatewayAnswerBytes(
   return bytes;
 }
 
+/** Whether a lowercase host name is Amazon S3's: a bucket's or a region's own, in any of its forms. */
+export function isAmazonStorage(host: string): boolean {
+  return /(?:^|\.)s3(?:[.-][a-z0-9-]+(?:\.[a-z0-9-]+)*)?\.amazonaws\.com$/.test(host);
+}
+
 /**
  * One request to where the project lives, headers and body, within `ms`
  * (`docs/forge.md`, "Time limits"). At the limit the request rejects as a

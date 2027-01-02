@@ -5,6 +5,7 @@ import type { TaskService } from "../../../tasks/taskService";
 import type { RepoRegistry } from "../../../workspace/repoRegistry";
 import type { ForgeWorkflows } from "../../workflows";
 import { BitbucketForge } from "./bitbucketForge";
+import { isBitbucketLogStorage } from "./client";
 
 // The task's intent (the person's "adding bitbucket as another forge
 // integration just like github and gitlab, reaching parity as much as
@@ -144,6 +145,27 @@ describe("Bitbucket Pipelines for the helper's evidence tools", () => {
     expect(elsewhere.sent.some((entry) => entry.url.startsWith("https://logs.example.com"))).toBe(
       false,
     );
+  });
+
+  it("knows its log storage by the host's name, and answers at once for a very long one", () => {
+    const storage = (host: string) => isBitbucketLogStorage(new URL(`https://${host}/log`));
+    for (const host of [
+      "s3.amazonaws.com",
+      "logs.s3.amazonaws.com",
+      "logs.s3.us-east-1.amazonaws.com",
+      "logs.s3-us-west-2.amazonaws.com",
+      "logs.s3.dualstack.us-east-1.amazonaws.com",
+    ])
+      expect(storage(host), host).toBe(true);
+    for (const host of [
+      "logss3.amazonaws.com",
+      "s3.amazonaws.com.example.com",
+      "s3x.amazonaws.com",
+    ])
+      expect(storage(host), host).toBe(false);
+    const before = performance.now();
+    expect(storage(`logs.s3${"-".repeat(43)}x.example.com`)).toBe(false);
+    expect(performance.now() - before).toBeLessThan(1_000);
   });
 
   it("names how steps are numbered when asked for one past the last", async () => {

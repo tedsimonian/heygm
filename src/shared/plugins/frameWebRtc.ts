@@ -71,7 +71,8 @@ export function guardScript(kind: "classic" | "module", text: string): string {
 
 /**
  * Whitespace and comments, then a `"use strict"` or `'use strict'` directive
- * closed by a semicolon or by the end of its line.
+ * closed by a semicolon or by the end of its line. A comment is read whole, as
+ * the browser reads it.
  */
 const USE_STRICT =
-  /^(?:\s|\/\/[^\n\r\u2028\u2029]*|\/\*[\s\S]*?\*\/)*(["'])use strict\1(?:[ \t]*;|(?=[ \t]*(?:\r|\n|\u2028|\u2029)))/;
+  /^(?:\s|\/\/[^\n\r\u2028\u2029]*(?=[\n\r\u2028\u2029])|\/\*[^*]*\*+(?:[^*/][^*]*\*+)*\/)*(["'])use strict\1(?:[ \t]*;|(?=[ \t]*(?:\r|\n|\u2028|\u2029)))/;

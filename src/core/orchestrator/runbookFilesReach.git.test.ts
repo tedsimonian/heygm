@@ -51,7 +51,12 @@ const service = [
   ...["api/orders.go", "api/users.go", "store/orders.go", "store/users.go", "deploy/api.yaml"],
 ];
 
-async function started(on: boolean, files: string[], helpers = [fakeHelper()]) {
+async function started(
+  on: boolean,
+  files: string[],
+  helpers = [fakeHelper()],
+  delivery: "direct-pr" | "local-only" = "direct-pr",
+) {
   const repo = gitRepo();
   commit(repo.dir, files);
   const builder = fakeHelper();
@@ -65,10 +70,17 @@ async function started(on: boolean, files: string[], helpers = [fakeHelper()]) {
     }),
   });
   const { repo: view } = await h.repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
-  h.repos.configure(view.id, { delivery: "direct-pr" });
+  h.repos.configure(view.id, { delivery });
   const { taskId, started: start } = await h.supervisor.intake.commission({
     title: "Load the orders",
-    intent: intentOf("load the orders"),
+    // A plan the GM skipped makes a local change a small job, and a
+    // note of its own keeps it from a plain model.
+    ...(delivery === "local-only"
+      ? {
+          intent: { ...intentOf("load the orders"), deliveryNote: "Keep the order ids." },
+          shape: { skipped_plan_because: "One small change." },
+        }
+      : { intent: intentOf("load the orders") }),
     repoId: view.id,
   });
   await start;
@@ -104,6 +116,17 @@ describe("a runbook that names files, through the host's own start and review", 
     try {
       expect(h.spec.runbookSkills?.map(({ name }) => name)).toContain("clean-ui");
       expect(h.spec.runbooks).toContainEqual({ id: "clean-ui", source: "builtin" });
+    } finally {
+      h.repo.dispose();
+    }
+  });
+
+  // Seen on Windows with a real model: Review first on a small job named the
+  // careful-change skill, which that job could not open.
+  it("offers a small job the Careful skill its care notice names, and no other", async () => {
+    const h = await started(true, [...service, "web/App.tsx"], undefined, "local-only");
+    try {
+      expect(h.spec.runbookSkills?.map(({ name }) => name)).toEqual(["careful-change"]);
     } finally {
       h.repo.dispose();
     }
