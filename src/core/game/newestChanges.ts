@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { access } from "node:fs/promises";
 import type { TaskRecord } from "../storage/taskRecords";
 import { defaultBranchName } from "../workspace/changeReading";
 import { git } from "../workspace/git";
@@ -159,8 +159,9 @@ export async function changedFiles(
   repoDir: string,
   copy: string | null | undefined,
 ): Promise<string[]> {
-  if (!copy || copy === repoDir || !existsSync(copy)) return [];
+  if (!copy || copy === repoDir) return [];
   try {
+    await access(copy);
     const main = await git(repoDir, ["rev-parse", "HEAD"]);
     const base = await git(copy, ["merge-base", "HEAD", main]);
     const listed = await Promise.all([
