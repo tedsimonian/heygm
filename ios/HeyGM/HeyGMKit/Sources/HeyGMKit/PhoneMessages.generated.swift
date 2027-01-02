@@ -3399,6 +3399,31 @@ public enum PhoneMessages {
     public static func `gameSaidWhy`() -> String { PhoneWords.format("gameSaidWhy", []) }
     public static func `gameSaveFailed`() -> String { PhoneWords.format("gameSaveFailed", []) }
     public static func `gameSend`() -> String { PhoneWords.format("gameSend", []) }
+    public static func `gameShotsAnytime`() -> String { PhoneWords.format("gameShotsAnytime", []) }
+    public static func `gameShotsAsk`() -> String { PhoneWords.format("gameShotsAsk", []) }
+    public static func `gameShotsBig`() -> String { PhoneWords.format("gameShotsBig", []) }
+    public static func `gameShotsFirst`() -> String { PhoneWords.format("gameShotsFirst", []) }
+    public static func `gameShotsFree`() -> String { PhoneWords.format("gameShotsFree", []) }
+    public static func `gameShotsHide`() -> String { PhoneWords.format("gameShotsHide", []) }
+    public static func `gameShotsLater`() -> String { PhoneWords.format("gameShotsLater", []) }
+    public static func `gameShotsMac`() -> String { PhoneWords.format("gameShotsMac", []) }
+    public static func `gameShotsMacOpen`() -> String { PhoneWords.format("gameShotsMacOpen", []) }
+    public static func `gameShotsMacWhy`() -> String { PhoneWords.format("gameShotsMacWhy", []) }
+    public static func `gameShotsNo`() -> String { PhoneWords.format("gameShotsNo", []) }
+    public static func `gameShotsOff`() -> String { PhoneWords.format("gameShotsOff", []) }
+    public static func `gameShotsOffChip`() -> String { PhoneWords.format("gameShotsOffChip", []) }
+    public static func `gameShotsOffNote`() -> String { PhoneWords.format("gameShotsOffNote", []) }
+    public static func `gameShotsOnly`() -> String { PhoneWords.format("gameShotsOnly", []) }
+    public static func `gameShotsSetting`() -> String { PhoneWords.format("gameShotsSetting", []) }
+    public static func `gameShotsSettingNote`() -> String { PhoneWords.format("gameShotsSettingNote", []) }
+    public static func `gameShotsShots`() -> String { PhoneWords.format("gameShotsShots", []) }
+    public static func `gameShotsSmall`() -> String { PhoneWords.format("gameShotsSmall", []) }
+    public static func `gameShotsSwitch`() -> String { PhoneWords.format("gameShotsSwitch", []) }
+    public static func `gameShotsTaking`() -> String { PhoneWords.format("gameShotsTaking", []) }
+    public static func `gameShotsTakingNote`() -> String { PhoneWords.format("gameShotsTakingNote", []) }
+    public static func `gameShotsTurnOn`() -> String { PhoneWords.format("gameShotsTurnOn", []) }
+    public static func `gameShotsWhy`() -> String { PhoneWords.format("gameShotsWhy", []) }
+    public static func `gameShotsYes`() -> String { PhoneWords.format("gameShotsYes", []) }
     public static func `gameSizeLarge`() -> String { PhoneWords.format("gameSizeLarge", []) }
     public static func `gameSizeMedium`() -> String { PhoneWords.format("gameSizeMedium", []) }
     public static func `gameSizeSmall`() -> String { PhoneWords.format("gameSizeSmall", []) }
@@ -15855,6 +15880,31 @@ extension PhoneWords {
         "gameSaidWhy": [],
         "gameSaveFailed": [],
         "gameSend": [],
+        "gameShotsAnytime": [],
+        "gameShotsAsk": [],
+        "gameShotsBig": [],
+        "gameShotsFirst": [],
+        "gameShotsFree": [],
+        "gameShotsHide": [],
+        "gameShotsLater": [],
+        "gameShotsMac": [],
+        "gameShotsMacOpen": [],
+        "gameShotsMacWhy": [],
+        "gameShotsNo": [],
+        "gameShotsOff": [],
+        "gameShotsOffChip": [],
+        "gameShotsOffNote": [],
+        "gameShotsOnly": [],
+        "gameShotsSetting": [],
+        "gameShotsSettingNote": [],
+        "gameShotsShots": [],
+        "gameShotsSmall": [],
+        "gameShotsSwitch": [],
+        "gameShotsTaking": [],
+        "gameShotsTakingNote": [],
+        "gameShotsTurnOn": [],
+        "gameShotsWhy": [],
+        "gameShotsYes": [],
         "gameSizeLarge": [],
         "gameSizeMedium": [],
         "gameSizeSmall": [],

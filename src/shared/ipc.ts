@@ -40,6 +40,7 @@ import { dictationSettingsSchema } from "./dictation";
 import { gmEventSchema } from "./events";
 import { forgesViewSchema } from "./forges";
 import { gameDiarySchema } from "./game/diary";
+import { gameMemorySchema } from "./game/pastChoices";
 import { playerMailViewSchema } from "./game/playerPlaces";
 import { gmsViewSchema } from "./gms";
 import { homeMoveProgressSchema } from "./homeMove";
@@ -383,6 +384,7 @@ export const pushContract = {
   // A picture of a game being built was taken, or its job closed: every diary, without the pictures.
   "gm:game:building-changed": { payload: z.string(), surface: "core" },
   "gm:game:mail-changed": { payload: playerMailViewSchema, surface: "core" },
+  "gm:game:memory-changed": { payload: gameMemorySchema, surface: "core" },
   "gm:game:diaries-changed": { payload: z.array(gameDiarySchema), surface: "core" },
   // The person clicked a card's notification: the window takes which card
   // (`gm:cards:take-notified`) and brings it to the front (src/main/notifiedCard.ts).

@@ -981,6 +981,16 @@ export type HostCapabilities = {
   readonly playtestPages?: HostPlaytestPages;
   /** What a test of a Windows program needs of the desktop (docs/playtest.md, "Windows games"); absent elsewhere. */
   readonly gameDesktop?: HostGameDesktop;
+  /** A Mac's own yes to pictures of windows (docs/game-path.md, "The game's own window"); absent elsewhere. */
+  readonly screenPictures?: HostScreenPictures;
+};
+
+export type HostScreenPictures = {
+  allowed: () => boolean;
+  /** Has the Mac ask, and opens the list where the person turns HeyGM on. */
+  ask: () => Promise<void>;
+  /** How long the keyboard and mouse have been still. */
+  idleMs: () => number;
 };
 
 /** A window as the system names it; a long name is a bigint, and no reader shortens it. */
@@ -1028,6 +1038,8 @@ export type HostGameDesktop = {
     take: (x: number, y: number, into: Buffer) => Promise<void>;
     close: () => Promise<void>;
   };
+  /** The window's content alone, whatever stands over it: four bytes a pixel, as `camera` gives them. */
+  picture: (window: HostGameWindow) => Promise<Buffer>;
   /** The graphics card that draws the desktop, as Windows names it. */
   graphics: () => string;
 };

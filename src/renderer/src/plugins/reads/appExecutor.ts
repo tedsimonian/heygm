@@ -102,6 +102,7 @@ const PUSHES: Record<Exclude<CorePushChannel, "gm:event">, ReadApi["onPush"]> = 
   "gm:game:building-changed": (_channel, listener) => window.heygm.game.onBuilding(listener),
   "gm:game:mail-changed": (_channel, listener) => window.heygm.game.onMail(listener),
   // The pictures of a game being built: the Studio's facts line subscribes directly.
+  "gm:game:memory-changed": (_channel, listener) => window.heygm.game.onMemory(listener),
   "gm:game:diaries-changed": (_channel, listener) => window.heygm.game.onDiaries(listener),
   "gm:auth:prompt": (_channel, listener) => window.heygm.auth.onPrompt(listener),
   "gm:auth:notice": (_channel, listener) => window.heygm.auth.onNotice(listener),

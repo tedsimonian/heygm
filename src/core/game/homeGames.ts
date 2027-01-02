@@ -1,10 +1,11 @@
 import { noteEnd } from "@shared/game/players";
 import { saidLine } from "@shared/i18n/said";
 import type { CoreEventSink } from "../events";
-import { homeJudgeAsker, type JudgeAsker } from "../factory/gameJudge";
+import { homeJudgeAsker } from "../factory/gameJudge";
 import type { HostCapabilities } from "../host";
 import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { AppPaths } from "../paths";
+import type { Playtests } from "../playtest/playtests";
 import type { HomeQuestionOptions } from "../session/homeQuestionTurns";
 import { CostLimitStore } from "../storage/costLimitStore";
 import type { TaskService } from "../tasks/taskService";
@@ -16,6 +17,7 @@ import { GameMemories } from "./gameMemories";
 import { GamePaths } from "./gamePaths";
 import { GamePlay } from "./gamePlay";
 import { type GameTurns, startGameTurns } from "./gameTurns";
+import { GameWindows } from "./gameWindow/gameWindow";
 import { homeGameNotebook } from "./homeGameNotebook";
 import { KeepBuilding } from "./keepBuilding";
 import { RoundsKept } from "./roundsKept";
@@ -33,10 +35,10 @@ export function startHomeGames({
   studio,
   note,
   paths,
-  judges,
+  playtests,
   ...notebook
 }: {
-  host: Pick<HostCapabilities, "openExternal" | "playtestPages">;
+  host: Pick<HostCapabilities, "openExternal" | "playtestPages" | "gameDesktop" | "screenPictures">;
   tasks: TaskService;
   repos: RepoRegistry;
   emit: CoreEventSink;
@@ -45,9 +47,12 @@ export function startHomeGames({
   studio: () => StudioSupervisor;
   /** One line in the GM's chat. */
   note: (line: ReturnType<typeof saidLine>) => void;
-  /** Whether the person lets a judge read each version. */
-  judges: JudgeAsker["on"];
-  paths: Pick<AppPaths, "gameMemoryFile" | "keepBuildingFile" | "gameRoundsFile">;
+  /** Whether the person lets a judge read each version, and the engines they let the app look for. */
+  playtests: Pick<Playtests, "judges" | "ready" | "view">;
+  paths: Pick<
+    AppPaths,
+    "gameMemoryFile" | "keepBuildingFile" | "gameRoundsFile" | "gamePicturesDir"
+  >;
 } & Pick<Parameters<typeof homeGameNotebook>[0], "db" | "tell" | "now">) {
   const gamePlay = new GamePlay({
     // A copy someone is still writing in is not ready to play.
@@ -69,15 +74,28 @@ export function startHomeGames({
     },
     openExternal: (url) => host.openExternal(url),
   });
-  const gameDiaries = new GameDiaries({
+  const gameMemories = new GameMemories(paths.gameMemoryFile, (memory, before) => {
+    emit("gm:game:memory-changed", memory);
+    if (memory.pictures !== before.pictures) gameDiaries.wantedChanged();
+  });
+  void gameMemories.read().catch(() => {});
+  const gameDiaries: GameDiaries = new GameDiaries({
     tasks,
     repoPath: (repoId) => repos.get(repoId)?.path,
     pages: host.playtestPages,
+    windows: new GameWindows({
+      folder: paths.gamePicturesDir,
+      engines: async () => {
+        await playtests.ready();
+        return playtests.view().engines;
+      },
+      desktop: host.gameDesktop,
+      screen: host.screenPictures,
+    }),
+    wanted: () => gameMemories.last.pictures,
     changed: (diaries) => emit("gm:game:diaries-changed", diaries),
   });
   const gameNotebook = homeGameNotebook({ ...notebook, repos, tasks });
-  const gameMemories = new GameMemories(paths.gameMemoryFile);
-  void gameMemories.read().catch(() => {});
   const keepBuilding = new KeepBuilding({
     file: paths.keepBuildingFile,
     tasks,
@@ -113,6 +131,6 @@ export function startHomeGames({
     keepBuilding,
     gameTurns,
     freshChoices: new FreshChoices(gameTurns),
-    judgeAsker: homeJudgeAsker(questions, judges),
+    judgeAsker: homeJudgeAsker(questions, () => playtests.judges()),
   };
 }

@@ -1,0 +1,22 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "engine-game-pictures",
+      "kind": "feature",
+      "area": "other",
+      "title": "Watch your game grow, in any engine",
+      "body": "HeyGM now asks: “Would you like to get picture updates?” Say yes, and the newest picture of your game stays in the corner of the studio while helpers build it, whatever engine you use. HeyGM opens your game for a few seconds and takes a screenshot of that window only, with no AI and no tokens. Hide the corner, or turn pictures off there or in Settings, at any time.",
+      "picture": {
+        "dark": "engine-game-pictures-dark.webp",
+        "light": "engine-game-pictures-light.webp",
+        "alt": "A card in the studio's corner with the newest picture of a small game, a Hide button and the Picture updates switch, turned on."
+      },
+      "noDocsSite": "The website does not say which games get pictures while they are built.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

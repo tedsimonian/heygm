@@ -232,6 +232,14 @@ export const gameChannels = {
     /** A PNG, base64; null once a newer picture took its place. */
     response: z.base64().nullable(),
   },
+  // A Mac asks on its own screen, so only its own window may bring that up.
+  "gm:game:allow-pictures": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([]),
+    response: z.null(),
+  },
   // A path is on the GM's own computer, so only its own window asks. A
   // pasted screenshot has no path, so it comes whole.
   "gm:game:add-picture": {

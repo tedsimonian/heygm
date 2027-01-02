@@ -13,5 +13,9 @@ export const gameDiarySchema = z.strictObject({
   since: z.number(),
   /** Oldest first; empty while the first version does not run yet. */
   shots: z.array(gameShotSchema),
+  /** The person wants pictures, and their Mac still has to let HeyGM take them. */
+  systemAsks: z.literal(true).optional(),
+  /** A picture is being taken right now. */
+  taking: z.literal(true).optional(),
 });
 export type GameDiary = z.infer<typeof gameDiarySchema>;

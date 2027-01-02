@@ -799,7 +799,7 @@ async function buildServices(
     emit,
     now: ticker.now,
     tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
-    judges: () => playtests.judges(),
+    playtests,
     studio: () => supervisor,
     note: (line) => broadcastEvent({ type: "gm_note", ...line }),
     questions: {

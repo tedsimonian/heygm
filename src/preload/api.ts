@@ -299,6 +299,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): GmApi {
       picture: (repoId, file) => invoke("gm:game:picture", repoId, file),
       diaries: () => invoke("gm:game:diaries"),
       diaryPicture: (taskId, id) => invoke("gm:game:diary-picture", taskId, id),
+      allowPictures: () => invoke("gm:game:allow-pictures"),
+      onMemory: (listener) => subscribe("gm:game:memory-changed", listener),
       onDiaries: (listener) => subscribe("gm:game:diaries-changed", listener),
       addPicture: (repoId, from, mine) =>
         readableRequest("gm:game:add-picture", () =>

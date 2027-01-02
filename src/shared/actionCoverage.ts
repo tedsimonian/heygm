@@ -196,6 +196,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The person asks for new answers to one question about their game (docs/game-path.md), not an app setting",
   ],
+  "gm:game:allow-pictures": [
+    "consent",
+    "Has a Mac ask the person for its own permission to picture a game's window",
+  ],
   "gm:game:add-picture": [
     "not-a-setting",
     "A picture the person picks for their game, a file in that project (docs/game-path.md), not an app setting",

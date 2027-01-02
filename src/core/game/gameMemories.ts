@@ -20,7 +20,10 @@ export class GameMemories {
   /** What was last read, for a reader that cannot wait. */
   last: GameMemory = newGameMemory();
 
-  constructor(private readonly file: string) {}
+  constructor(
+    private readonly file: string,
+    private readonly changed?: (memory: GameMemory, before: GameMemory) => void,
+  ) {}
 
   async read(): Promise<GameMemory> {
     let text: string;
@@ -40,9 +43,11 @@ export class GameMemories {
 
   change(change: GameMemoryChange): Promise<GameMemory> {
     const changed = this.tail.then(async () => {
-      const next = changeMemory(await this.read(), change);
+      const before = await this.read();
+      const next = changeMemory(before, change);
       await replaceFile(this.file, `${JSON.stringify(next, null, 2)}\n`);
       this.last = next;
+      this.changed?.(next, before);
       return next;
     });
     this.tail = changed.catch(() => {});
