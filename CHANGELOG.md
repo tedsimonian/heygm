@@ -2,6 +2,14 @@
 
 Every version of HeyGM, newest first.
 
+## 0.5.6 (2027-01-02)
+
+### Fixed
+
+- **Opening HeyGM no longer starts paid work by itself**: Time while HeyGM was closed, or while your computer slept, no longer counts as waiting. Before, a job left overnight could make your GM start paid work seconds after you opened the app.
+- **Models your ChatGPT plan leaves out are not tried again**: When ChatGPT says your plan cannot use a model, HeyGM remembers it for that account, stops offering it, and moves the job on. Upgrade your plan or sign in again and the model comes back.
+- **Your GM asks before moving a job to a dearer model**: When a job cannot go on with its model and the next one costs more, your GM now asks you first. A model that costs the same or less still takes over by itself.
+
 ## 0.5.5 (2027-01-02)
 
 Small work behind the scenes. Nothing you use looks or works differently.
