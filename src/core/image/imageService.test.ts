@@ -114,6 +114,10 @@ const ASKED: Asked[] = [
   { path: "jpg" },
 ];
 
+/** What a service's own trouble adds once no service is left. */
+const NONE_LEFT =
+  " No other picture service that is on here is left to try: give the person this reason in one short line.";
+
 function folder() {
   const cwd = join(scratchDir("image-service-"), "work");
   mkdirSync(cwd, { recursive: true });
@@ -171,7 +175,7 @@ function world(
       reached.push(id);
       formats.push(request.format);
       const { usage: _codexUsage, ...outcome } = answer(id);
-      return outcome;
+      return { model: "the-picked-model", ...outcome };
     },
   };
   return { reached, formats, options };
@@ -295,7 +299,7 @@ describe("generate_image's accounts", () => {
     };
     const balance = await call("balance");
     expect(balance.reached).toEqual(["first", "second"]);
-    expect(balance.text).toContain("the OpenRouter balance is too low");
+    expect(balance.text).toContain("OpenRouter answered that the balance is too low");
     const key = await call("key");
     expect(key.reached).toEqual(["first", "second"]);
     expect(key.text).toContain("OpenRouter did not accept the key");
@@ -579,7 +583,10 @@ describe("generate_image's accounts", () => {
           { prompt: "A fox", path: "fox.png" },
         )
       ).text,
-    ).toBe("generate_image made nothing: the Codex plan is limited for now; try again later.");
+    ).toBe(
+      "generate_image made nothing: the Codex plan is limited for now; try again later." +
+        NONE_LEFT,
+    );
     let reads = 0;
     const away = world(() => {
       reads += 1;
@@ -627,7 +634,7 @@ describe("generate_image's accounts", () => {
     const call = (path: string) =>
       generateImage(options, { taskId: "task-1", cwd, roots: [cwd] }, { prompt: "A fox", path });
     expect((await call("a.png")).text).toBe(
-      "generate_image made nothing: the Codex plan does not include image generation.",
+      `generate_image made nothing: the Codex plan does not include image generation.${NONE_LEFT}`,
     );
     expect((await call("b.png")).text).toBe(
       "generate_image made nothing: the Codex plan here does not include image generation.",
@@ -717,22 +724,30 @@ describe("generate_image's accounts", () => {
     expect(existsSync(join(cwd, "fox.jpg"))).toBe(false);
   });
 
-  it("passes only a limit on to the next account", async () => {
+  it("passes a service's own trouble on to the next, and never a declined prompt", async () => {
     const cwd = folder();
-    const failures: ImageFailure[] = [
-      "refused",
-      "unsupported",
-      "plan",
-      "no-picture",
-      "timeout",
-      "failed",
-    ];
-    for (const failure of failures) {
+    const reachedWith: Record<ImageFailure, string[]> = {
+      limited: ["acct-a", "acct-g", "acct-o"],
+      plan: ["acct-a", "acct-g", "acct-o"],
+      balance: ["acct-a", "acct-g", "acct-o"],
+      "key-limit": ["acct-a", "acct-g", "acct-o"],
+      key: ["acct-a", "acct-g", "acct-o"],
+      unavailable: ["acct-a", "acct-g", "acct-o"],
+      failed: ["acct-a", "acct-g", "acct-o"],
+      // Codex names its tool or model with it; xAI answers a declined prompt with it too.
+      unsupported: ["acct-a", "acct-g"],
+      refused: ["acct-a"],
+      "no-picture": ["acct-a"],
+      timeout: ["acct-a"],
+      stopped: ["acct-a"],
+    };
+    for (const [failure, expected] of Object.entries(reachedWith) as [ImageFailure, string[]][]) {
       const { reached, options } = world(
-        () => ({}),
+        () => ({ openrouter: true }),
         () => [
           { id: "acct-a", ...plus },
           { id: "acct-g", ...grok },
+          { id: "acct-o", ...openrouter },
         ],
         () => ({ failure }),
       );
@@ -741,8 +756,33 @@ describe("generate_image's accounts", () => {
         { taskId: "task-1", cwd, roots: [cwd] },
         { prompt: "A fox", path: "fox.jpg" },
       );
-      expect(reached).toEqual(["acct-a"]);
+      expect(reached, failure).toEqual(expected);
     }
+  });
+
+  it("keeps a paid OpenRouter picture under the ending it came back with", async () => {
+    const cwd = folder();
+    const png = readFileSync(
+      join(__dirname, "../../../tests/fixtures/before-after-pictures/d376baa0bcd6124d.png"),
+    );
+    const { options } = world(
+      () => ({ openrouter: true }),
+      () => [{ id: "acct-o", ...openrouter }],
+      () => ({ picture: png.toString("base64") }),
+    );
+    const ask = () =>
+      generateImage(
+        options,
+        { taskId: "task-1", cwd, roots: [cwd] },
+        { prompt: "A fox", path: "fox.jpg" },
+      );
+    const answer = await ask();
+    expect(answer.text).toContain('generate_image made "fox.png" with OpenRouter');
+    expect(answer.text).toContain('it is not at "fox.jpg"');
+    expect(existsSync(join(cwd, "fox.jpg"))).toBe(false);
+    expect(readFileSync(join(cwd, "fox.png")).equals(png)).toBe(true);
+    // It never replaces a file.
+    expect((await ask()).isError).toBe(true);
   });
 });
 

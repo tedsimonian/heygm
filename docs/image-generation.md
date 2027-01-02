@@ -7,8 +7,9 @@ with its `generate_image` tool:
 OpenAI's image model through the person's Codex plan,
 or xAI's Grok Imagine through their Grok subscription,
 counted on that plan's allowance;
-or OpenAI's image model through their OpenRouter account,
+or OpenAI's image model, with Google's as its backup, through their OpenRouter account,
 paid from its balance.
+HeyGM picks the service and its model at each call, and the next one when that is not available; neither the person nor the helper names one.
 The Image generation list in Settings > Intelligence, after Web search, names where a helper may make pictures, each with a switch.
 
 ## The list
@@ -18,7 +19,8 @@ The Image generation list in Settings > Intelligence, after Web search, names wh
 - **Grok**: the person's Grok subscription, counted on its allowance; prompts and pictures go to xAI.
   Shown only while a Grok subscription sign-in that is on is connected, here or on a computer that runs work; a Grok API key, which xAI bills per picture in dollars, never shows it or makes pictures.
 
-- **OpenRouter**: the person's OpenRouter balance, which each picture costs a few cents of; prompts and pictures go to OpenRouter, which passes them on to OpenAI.
+- **OpenRouter**: the person's OpenRouter balance, which each picture costs a few cents of; prompts and pictures go to OpenRouter, which passes them on to OpenAI,
+  or to Google when OpenAI is not available.
   Shown only while an OpenRouter account that is on is connected, here or on a computer that runs work.
 
 The Codex and Grok rows start on.
@@ -111,9 +113,18 @@ An OpenRouter account may make a picture until the spending budget the person ga
    below).
 5. A Codex account with no Codex model in use or no picture session to open is passed over without a request; "no Codex model is in use" stands only when no other account drew.
    Of the requests sent,
-   only a limit,
-   an OpenRouter balance too low or an OpenRouter key refused passes the call to the next account;
-   any other failure is the picture's own,
+   a failure that is the account's or the service's passes the call to the next account (`passesOn`):
+   a limit,
+   a plan without pictures,
+   a balance too low,
+   a limit on the key used up,
+   a key refused,
+   a service that is down or fails,
+   and a picture tool or model the Codex backend does not take.
+   A declined prompt,
+   a request xAI or OpenRouter calls wrong,
+   an answer with no picture and a call out of time are the picture's own and stop it,
+   so another service is never a way around a refusal,
    and the helper reads fixed words for it,
    never the provider's.
 
@@ -171,7 +182,20 @@ with the asked background,
 the size as an aspect ratio as for Grok,
 and the reference pictures as `data:` addresses in `input_references`.
 It always names `quality` `medium`, because the quality alone can change a picture's price by ten times.
-A status is read by its code only: 401 is a key refused, 402 a balance too low, 403 the key's own limit or a prompt declined, 429 a limit, and 400, 404, 413 and 422 an unsupported request.
+A status is read by its code only: 401 is a key refused, 402 a balance too low, 403 a prompt declined, 429 a limit, 400, 413 and 422 an unsupported request, and 404 and every 5xx a model that is not available.
+With a 402 or 403, the code in `error.metadata.limit_source` ([its page on limits](https://openrouter.ai/docs/api/reference/limits)) tells a limit set on the key or its workspace from an empty balance, so the person hears which one to raise.
+
+When that model is limited or not available,
+the same call asks the backup,
+`google/gemini-nano-banana-3`,
+within the same 5 minutes:
+another company's model,
+so one company's outage never stops both.
+It costs about the same at the `1K` resolution the request names,
+and it takes no `quality` and no `output_format`:
+it answers a transparent picture as PNG and any other as JPEG.
+A picture that comes back in the other format is saved under its own ending, and the answer names that path.
+OpenRouter bills no failed request, so the two count as one picture toward the limit below, and what the picture cost is booked under the model that made it.
 OpenRouter answers 402 while $1 or less is left,
 whatever the picture costs ([its page on image errors](https://openrouter.ai/blog/tutorials/image-generation-models/)),
 and the helper's fixed words say so.
@@ -183,7 +207,7 @@ A picture that would pass the limit is not sent: the helper is told to stop, to 
 A computer that runs work asks its home this with `gm:work:image-paid`, and an unanswered ask sends nothing.
 The answer for a picture made names what it cost, so the helper's report can say it.
 
-Only the prompt and the reference pictures leave the computer, to OpenRouter and through it to OpenAI.
+Only the prompt and the reference pictures leave the computer, to OpenRouter and through it to OpenAI, or to Google when the backup is asked.
 
 ## Usage and Activity
 

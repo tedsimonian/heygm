@@ -9724,7 +9724,7 @@
     <string name="settingsImageGenerationHeading">Generación de imágenes</string>
     <string name="settingsImageGenerationIntro">Los ayudantes crean imágenes con estas fuentes cuando su trabajo necesita una, como un icono, un sprite o una ilustración.</string>
     <string name="settingsImageGenerationOpenrouterUses">Tu saldo de OpenRouter, cada imagen cuesta unos centavos</string>
-    <string name="settingsImageGenerationOpenrouterWhere">Las indicaciones y las imágenes van a OpenRouter y OpenAI</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Las indicaciones y las imágenes van a OpenRouter y OpenAI, o a Google cuando OpenAI no está disponible</string>
     <string name="settingsImageGenerationSaveFailed">No se pudo guardar la lista de generación de imágenes. Inténtalo de nuevo.</string>
     <string name="settingsInnerAccounts">Cuentas de IA</string>
     <string name="settingsInnerAccountsAbout">HeyGM usa el plan de IA que ya tienes.</string>
@@ -10370,7 +10370,7 @@
     <string name="settingsPlaceWordsInbox">bandeja de entrada, notas, línea de comandos, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, atajos, teclas</string>
     <string name="settingsPlaceWordsNotifications">notificaciones, alertas, avisos</string>
-    <string name="settingsPlaceWordsPaidJobLimit">arte, sonido, música, voz, modelo 3D, precio, de pago, gasto, juego</string>
+    <string name="settingsPlaceWordsPaidJobLimit">arte, sonido, música, voz, modelo 3D, precio, de pago, gasto, juego, imagen, ilustración</string>
     <string name="settingsPlaceWordsPrivateDetails">privacidad, correo, dirección IP, clave, compartir pantalla, streaming, grabación, ocultar</string>
     <string name="settingsPlaceWordsPurge">eliminar, borrar, limpiar, espacio en disco</string>
     <string name="settingsPlaceWordsReset">empezar de nuevo, borrar, fábrica</string>

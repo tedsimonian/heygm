@@ -9437,7 +9437,7 @@
     <string name="settingsImageGenerationHeading">Image generation</string>
     <string name="settingsImageGenerationIntro">Helpers make pictures with these when their work needs one, such as an icon, a sprite or an illustration.</string>
     <string name="settingsImageGenerationOpenrouterUses">Your OpenRouter balance, each picture costs a few cents</string>
-    <string name="settingsImageGenerationOpenrouterWhere">Prompts and pictures go to OpenRouter and OpenAI</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Prompts and pictures go to OpenRouter and OpenAI, or Google when OpenAI is not available</string>
     <string name="settingsImageGenerationSaveFailed">The Image generation list could not be saved. Try again.</string>
     <string name="settingsInnerAccounts">AI accounts</string>
     <string name="settingsInnerAccountsAbout">HeyGM uses the AI plan you already have.</string>
@@ -10073,7 +10073,7 @@
     <string name="settingsPlaceWordsInbox">inbox, notes, command line, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">preset, vim, emacs, tmux, shortcuts, keys</string>
     <string name="settingsPlaceWordsNotifications">notify, notifications, alerts, banners</string>
-    <string name="settingsPlaceWordsPaidJobLimit">art, sound, music, voice, 3D model, price, paid, spending, game</string>
+    <string name="settingsPlaceWordsPaidJobLimit">art, sound, music, voice, 3D model, price, paid, spending, game, picture, image</string>
     <string name="settingsPlaceWordsPrivateDetails">privacy, email, IP address, key, screen sharing, streaming, recording, hide</string>
     <string name="settingsPlaceWordsPurge">delete, erase, clean up, disk space</string>
     <string name="settingsPlaceWordsReset">start over, erase, factory</string>

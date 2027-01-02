@@ -10011,7 +10011,7 @@
     <string name="settingsImageGenerationHeading">Generowanie obrazów</string>
     <string name="settingsImageGenerationIntro">Pomocnicy tworzą nimi obrazy, gdy wymaga tego ich praca – na przykład ikonę, sprite’a albo ilustrację.</string>
     <string name="settingsImageGenerationOpenrouterUses">Twoje saldo OpenRouter, każdy obraz kosztuje kilka centów</string>
-    <string name="settingsImageGenerationOpenrouterWhere">Opisy i obrazy trafiają do OpenRouter i OpenAI</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Opisy i obrazy trafiają do OpenRouter i OpenAI albo do Google, gdy OpenAI jest niedostępne</string>
     <string name="settingsImageGenerationSaveFailed">Nie udało się zapisać listy „Generowanie obrazów”. Spróbuj ponownie.</string>
     <string name="settingsInnerAccounts">Konta AI</string>
     <string name="settingsInnerAccountsAbout">HeyGM używa planu AI, który już masz.</string>
@@ -10667,7 +10667,7 @@
     <string name="settingsPlaceWordsInbox">skrzynka odbiorcza, notatki, wiersz poleceń, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, skróty, klawisze</string>
     <string name="settingsPlaceWordsNotifications">powiadomienia, alerty, banery</string>
-    <string name="settingsPlaceWordsPaidJobLimit">grafika, dźwięk, muzyka, głos, model 3D, cena, płatne, wydatki, gra</string>
+    <string name="settingsPlaceWordsPaidJobLimit">grafika, dźwięk, muzyka, głos, model 3D, cena, płatne, wydatki, gra, obraz, obrazek</string>
     <string name="settingsPlaceWordsPrivateDetails">prywatność, e-mail, adres IP, klucz, udostępnianie ekranu, transmisja, nagrywanie, ukryj</string>
     <string name="settingsPlaceWordsPurge">usuń, wymaż, wyczyść, miejsce na dysku</string>
     <string name="settingsPlaceWordsReset">zacznij od nowa, wymaż, reset, ustawienia fabryczne</string>

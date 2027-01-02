@@ -26,7 +26,7 @@ import { GROK_CREDITS_WINDOW } from "../quota/providers/grok";
 import { LOCAL_MACHINE_ID, type SessionBinding, type SessionFactory } from "../session/session";
 import type { ToolOutput } from "../session/tools";
 import { GROK_IMAGE_MODEL, runGrokImage } from "./grokImage";
-import { OPENROUTER_IMAGE_MODEL, runOpenRouterImage } from "./openRouterImage";
+import { runOpenRouterImage } from "./openRouterImage";
 import {
   MAX_REFERENCE_MB,
   MAX_REFERENCES,
@@ -220,6 +220,11 @@ function costWords(usage: GmUsage | undefined): string {
 // i18n-exempt: served to a helper model
 const UNBOUND_WORDS = "no account here that makes pictures could be signed in";
 
+/** What a service's own trouble adds once every service that may draw was tried. */
+// i18n-exempt: served to a helper model
+const NONE_LEFT_WORDS =
+  "No other picture service that is on here is left to try: give the person this reason in one short line";
+
 /** The fixed words for a home that could not be asked for the switch. */
 // i18n-exempt: served to a helper model
 const UNREACHABLE_WORDS =
@@ -229,12 +234,16 @@ const UNREACHABLE_WORDS =
 // i18n-exempt: served to a helper model
 const OPENROUTER_FAILURE_WORDS: Partial<Record<ImageFailure, string>> = {
   refused:
-    "OpenRouter refused this request: the key may have reached its own limit or may not use this model, or the prompt was declined",
+    "OpenRouter refused this request: the prompt or its reference pictures were declined, or the key may not use this model",
   limited: "OpenRouter takes no more requests for now; try again later",
   unsupported:
     "OpenRouter did not accept the picture request; change the prompt or its reference pictures, or check that the privacy settings at openrouter.ai allow OpenAI",
+  unavailable:
+    "no picture model on OpenRouter is available for now; try again later, or check that the privacy settings at openrouter.ai allow OpenAI and Google",
   balance:
-    "the OpenRouter balance is too low: OpenRouter makes a picture only while more than $1 is left, and the person can add credits at openrouter.ai",
+    "OpenRouter answered that the balance is too low: it makes a picture only while more than $1 is left, and the person can add credits at openrouter.ai",
+  "key-limit":
+    "the spending limit set on this OpenRouter key or its workspace is used up, whatever the balance holds; the person can raise it at openrouter.ai",
   key: "OpenRouter did not accept the key of the account connected in Settings",
 };
 
@@ -258,13 +267,39 @@ function failureWords(row: ImageGenerationRow, failure: ImageFailure): string {
         ? "the Codex plan does not include image generation"
         : "xAI refused pictures for this Grok subscription",
     balance: `the ${name} balance is too low for a picture`,
+    "key-limit": `the spending limit set on the ${name} key is used up`,
     key: `${name} did not accept the sign-in`,
+    unavailable: `${name} makes no pictures for now; try again later`,
     "no-picture": `${name} answered without making a picture`,
     timeout: "the picture took longer than 5 minutes",
     stopped: "the call was stopped",
     failed: "the picture request failed",
   };
   return words[failure];
+}
+
+/**
+ * Whether a failure is the account's or the service's, so the next one may
+ * still make the picture. A declined prompt, a picture the service cannot
+ * make, no picture, and a call stopped or out of time are the picture's own:
+ * another service is never a way around a refusal.
+ */
+function passesOn(row: ImageGenerationRow, failure: ImageFailure): boolean {
+  switch (failure) {
+    case "limited":
+    case "balance":
+    case "key-limit":
+    case "key":
+    case "plan":
+    case "unavailable":
+    case "failed":
+      return true;
+    case "unsupported":
+      // The Codex backend's codes name the tool or its model, never the prompt.
+      return row === "codex";
+    default:
+      return false;
+  }
 }
 
 /** The fixed words for a picture that came back in another format than the one asked. */
@@ -291,6 +326,8 @@ function madeAnswer(
   format: PictureFormat,
   bytes: Buffer,
   picture: string,
+  /** The path asked, when the picture was saved under another ending. */
+  asked?: string,
 ): ToolOutput & { isError?: true } {
   const read = readPicture(bytes);
   const facts = format === "png" ? pngFacts(bytes) : undefined;
@@ -307,7 +344,7 @@ function madeAnswer(
       : "";
   return {
     // i18n-exempt: served to a helper model
-    text: `generate_image made ${named(shown)} with ${SERVICE_NAMES[row]}: ${size}${alpha}. Look at it before you use it; for a change, call again with it as a reference and a new path.`,
+    text: `generate_image made ${named(shown)} with ${SERVICE_NAMES[row]}: ${size}${alpha}.${asked ? ` It came back in this format, so it is not at ${named(asked)}: use the new path, or convert it.` : ""} Look at it before you use it; for a change, call again with it as a reference and a new path.`,
     images: [{ mimeType: format === "png" ? "image/png" : "image/jpeg", data: picture }],
   };
 }
@@ -391,8 +428,7 @@ export async function generateImage(
         overLimit = true;
         break;
       }
-      model = { provider: OPENROUTER_PROVIDER_ID, id: OPENROUTER_IMAGE_MODEL };
-      outcome = await (options.runOpenRouter ?? runOpenRouterImage)(
+      const ran = await (options.runOpenRouter ?? runOpenRouterImage)(
         {
           runtime: binding.runtime,
           ...(options.openRouterUrl ? { url: options.openRouterUrl } : {}),
@@ -406,6 +442,9 @@ export async function generateImage(
         },
         signal,
       );
+      // HeyGM picks the model, a backup when the first is not available.
+      model = { provider: OPENROUTER_PROVIDER_ID, id: ran.model };
+      outcome = ran;
     } else {
       const open = options.open;
       if (!open) continue;
@@ -450,11 +489,29 @@ export async function generateImage(
       });
     if (outcome.picture) {
       const bytes = Buffer.from(outcome.picture, "base64");
-      if (readPicture(bytes)?.format.extension !== target.format)
-        return failed(wrongFormatWords(now.row, target.format));
-      if (!(await writeNewFile(target.path, bytes)))
-        return failed(`${named(input.path)} ${PATH_WORDS.exists}`);
-      const made = madeAnswer(input.path, now.row, target.format, bytes, outcome.picture);
+      const came = readPicture(bytes)?.format.extension;
+      let shown = input.path.trim();
+      let place = target;
+      // OpenRouter's backup model picks the format itself: a picture already
+      // paid for is kept under the ending it really has.
+      if (now.row === "openrouter" && !needs.transparent && came !== target.format) {
+        if (came !== "png" && came !== "jpg")
+          return failed(wrongFormatWords(now.row, target.format));
+        shown = shown.replace(/\.[a-z]+$/i, `.${came}`);
+        const other = await pictureTarget(shown, caller.cwd, caller.roots);
+        if ("problem" in other) return failed(`${named(shown)} ${PATH_WORDS[other.problem]}`);
+        place = other;
+      } else if (came !== target.format) return failed(wrongFormatWords(now.row, target.format));
+      if (!(await writeNewFile(place.path, bytes)))
+        return failed(`${named(shown)} ${PATH_WORDS.exists}`);
+      const made = madeAnswer(
+        shown,
+        now.row,
+        place.format,
+        bytes,
+        outcome.picture,
+        ...(place === target ? [] : [input.path]),
+      );
       return now.row === "openrouter"
         ? { ...made, text: made.text + costWords(outcome.usage) }
         : made;
@@ -462,12 +519,14 @@ export async function generateImage(
     const failure = outcome.failure ?? "no-picture";
     last = { row: now.row, failure };
     if (failure === "plan") options.onPlanRefused?.(now);
-    // Only an account's own limit, balance or key passes the call to the next; any other failure is the picture's own.
-    const passesOn = failure === "limited" || failure === "balance" || failure === "key";
-    if (!passesOn || signal?.aborted) break;
+    if (!passesOn(now.row, failure) || signal?.aborted) break;
   }
   if (overLimit) return failed(ASK_FIRST_WORDS);
-  if (last) return failed(failureWords(last.row, last.failure));
+  if (last) {
+    const words = failureWords(last.row, last.failure);
+    // i18n-exempt: served to a helper model
+    return failed(passesOn(last.row, last.failure) ? `${words}. ${NONE_LEFT_WORDS}` : words);
+  }
   // i18n-exempt: served to a helper model
   if (noCodexModel) return failed("no Codex model is in use");
   // No request went out: say why as the switches and accounts last read stand,

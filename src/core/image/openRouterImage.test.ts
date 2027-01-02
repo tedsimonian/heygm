@@ -9,7 +9,11 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { ImageRequest } from "../pi/codexImage";
 import { LOCAL_MACHINE_ID, type SessionBinding } from "../session/session";
 import { HomeImages } from "./homeImages";
-import { OPENROUTER_IMAGE_MODEL, runOpenRouterImage } from "./openRouterImage";
+import {
+  OPENROUTER_BACKUP_IMAGE_MODEL,
+  OPENROUTER_IMAGE_MODEL,
+  runOpenRouterImage,
+} from "./openRouterImage";
 
 /**
  * A picture paid from an OpenRouter balance (docs/image-generation.md): one
@@ -34,7 +38,8 @@ afterEach(() => {
   for (const server of servers.splice(0)) server.close();
 });
 
-async function standIn(status: number, answer: unknown) {
+/** OpenRouter's stand-in: one answer for every model, or `down` for the first model alone. */
+async function standIn(status: number, answer: unknown, down?: number) {
   const seen: Seen[] = [];
   const server = createServer((request, response) => {
     let text = "";
@@ -47,8 +52,10 @@ async function standIn(status: number, answer: unknown) {
         headers: request.headers,
         body: JSON.parse(text) as Record<string, unknown>,
       });
-      response.writeHead(status, { "content-type": "application/json" });
-      response.end(JSON.stringify(answer));
+      const first = seen.at(-1)?.body.model === OPENROUTER_IMAGE_MODEL;
+      const refused = first && down !== undefined;
+      response.writeHead(refused ? down : status, { "content-type": "application/json" });
+      response.end(JSON.stringify(refused ? { error: { code: down } } : answer));
     });
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -86,6 +93,7 @@ describe("runOpenRouterImage", () => {
       n: 1,
     });
     expect(outcome).toEqual({
+      model: OPENROUTER_IMAGE_MODEL,
       picture: MADE.data[0]?.b64_json,
       usage: { input: 40, output: 1400, cost: 0.0422, costSource: "reported" },
     });
@@ -111,33 +119,87 @@ describe("runOpenRouterImage", () => {
   });
 
   it.each([
-    [400, "unsupported"],
-    [401, "key"],
-    [402, "balance"],
-    [403, "refused"],
-    [404, "unsupported"],
-    [429, "limited"],
-    [502, "failed"],
-  ] as const)("reads status %i as %s, never OpenRouter's own words", async (status, failure) => {
-    const { url } = await standIn(status, { error: { code: status, message: "its own words" } });
-    expect(await runOpenRouterImage({ runtime, url }, REQUEST)).toEqual({ failure });
-  });
+    [400, "unsupported", 1],
+    [401, "key", 1],
+    [402, "balance", 1],
+    [403, "refused", 1],
+    [404, "unavailable", 2],
+    [429, "limited", 2],
+    [502, "unavailable", 2],
+  ] as const)(
+    "reads status %i as %s after %i models, never OpenRouter's own words",
+    async (status, failure, models) => {
+      const { seen, url } = await standIn(status, {
+        error: { code: status, message: "its own words" },
+      });
+      expect(await runOpenRouterImage({ runtime, url }, REQUEST)).toEqual({
+        model: models === 2 ? OPENROUTER_BACKUP_IMAGE_MODEL : OPENROUTER_IMAGE_MODEL,
+        failure,
+      });
+      expect(seen).toHaveLength(models);
+    },
+  );
+
+  it.each([
+    [402, "openrouter_credits", "balance"],
+    [402, "openrouter_key_limit", "key-limit"],
+    [403, "openrouter_key_limit", "key-limit"],
+    [403, "openrouter_workspace_budget", "key-limit"],
+    [402, "openrouter_in_flight_budget", "limited"],
+  ] as const)(
+    "tells an empty balance from a limit on the key: %i %s",
+    async (status, limit_source, failure) => {
+      const { url } = await standIn(status, {
+        error: { code: status, metadata: { limit_source } },
+      });
+      expect(await runOpenRouterImage({ runtime, url }, REQUEST)).toMatchObject({ failure });
+    },
+  );
+
+  it.each([404, 429, 503])(
+    "makes the picture with the backup model when the first answers %i",
+    async (down) => {
+      const { seen, url } = await standIn(200, MADE, down);
+      const outcome = await runOpenRouterImage({ runtime, url }, REQUEST);
+      expect(outcome).toMatchObject({
+        model: OPENROUTER_BACKUP_IMAGE_MODEL,
+        picture: MADE.data[0]?.b64_json,
+      });
+      expect(outcome.failure).toBeUndefined();
+      expect(seen.map(({ body }) => body.model)).toEqual([
+        OPENROUTER_IMAGE_MODEL,
+        OPENROUTER_BACKUP_IMAGE_MODEL,
+      ]);
+      // Google's model takes no quality and no format, so neither is sent.
+      expect(seen[1]?.body).toEqual({
+        model: OPENROUTER_BACKUP_IMAGE_MODEL,
+        prompt: "A fox sprite",
+        aspect_ratio: "3:2",
+        resolution: "1K",
+        background: "transparent",
+        n: 1,
+      });
+    },
+  );
 
   it("sends nothing without a key, and says so when the answer holds no picture", async () => {
     const { seen, url } = await standIn(200, { created: 1, data: [] });
     const keyless = { getAuth: async () => undefined } as unknown as typeof runtime;
     expect(await runOpenRouterImage({ runtime: keyless, url }, REQUEST)).toEqual({
+      model: OPENROUTER_IMAGE_MODEL,
       failure: "key",
     });
     expect(seen).toEqual([]);
-    expect(await runOpenRouterImage({ runtime, url }, REQUEST)).toEqual({ failure: "no-picture" });
+    expect(await runOpenRouterImage({ runtime, url }, REQUEST)).toMatchObject({
+      failure: "no-picture",
+    });
   });
 });
 
 /** A person with a Free ChatGPT plan and an OpenRouter account, as their home makes a picture. */
 describe("a helper's picture on an OpenRouter account", () => {
-  async function picture(choice: ImageGenerationChoice) {
-    const { seen, url } = await standIn(200, MADE);
+  async function picture(choice: ImageGenerationChoice, down?: number) {
+    const { seen, url } = await standIn(200, MADE, down);
     const cwd = join(scratchDir("openrouter-image-"), "work");
     mkdirSync(cwd, { recursive: true });
     const booked: unknown[] = [];
@@ -190,6 +252,15 @@ describe("a helper's picture on an OpenRouter account", () => {
         model: { provider: OPENROUTER_PROVIDER_ID, id: OPENROUTER_IMAGE_MODEL },
         usage: { input: 40, output: 1400, cost: 0.0422, costSource: "reported" },
       },
+    ]);
+  });
+
+  it("books the backup model that made the picture, and counts one picture", async () => {
+    const { answer, booked, seen } = await picture({ openrouter: true }, 503);
+    expect(answer.isError).toBeUndefined();
+    expect(seen).toHaveLength(2);
+    expect(booked).toMatchObject([
+      { model: { provider: OPENROUTER_PROVIDER_ID, id: OPENROUTER_BACKUP_IMAGE_MODEL } },
     ]);
   });
 

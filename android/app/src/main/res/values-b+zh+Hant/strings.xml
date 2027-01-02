@@ -9150,7 +9150,7 @@
     <string name="settingsImageGenerationHeading">圖像生成</string>
     <string name="settingsImageGenerationIntro">當工作需要圖片時，例如圖示、精靈圖或插圖，助手用這些來源生成圖片。</string>
     <string name="settingsImageGenerationOpenrouterUses">你的 OpenRouter 餘額，每張圖片花費幾美分</string>
-    <string name="settingsImageGenerationOpenrouterWhere">提示詞和圖片傳送給 OpenRouter 和 OpenAI</string>
+    <string name="settingsImageGenerationOpenrouterWhere">提示詞和圖片傳送給 OpenRouter 和 OpenAI，OpenAI 無法使用時傳送給 Google</string>
     <string name="settingsImageGenerationSaveFailed">無法儲存圖像生成清單。請再試一次。</string>
     <string name="settingsInnerAccounts">AI 帳號</string>
     <string name="settingsInnerAccountsAbout">HeyGM 使用你已有的 AI 方案。</string>
@@ -9776,7 +9776,7 @@
     <string name="settingsPlaceWordsInbox">收件匣, 筆記, 命令列, 終端機</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, 快捷鍵, 按鍵</string>
     <string name="settingsPlaceWordsNotifications">通知, 提醒, 橫幅</string>
-    <string name="settingsPlaceWordsPaidJobLimit">美術, 聲音, 音樂, 語音, 3D 模型, 價格, 付費, 花費, 遊戲</string>
+    <string name="settingsPlaceWordsPaidJobLimit">美術, 聲音, 音樂, 語音, 3D 模型, 價格, 付費, 花費, 遊戲, 圖片, 圖像</string>
     <string name="settingsPlaceWordsPrivateDetails">隱私, 電子郵件, IP 位址, 金鑰, 螢幕分享, 直播, 錄影, 隱藏</string>
     <string name="settingsPlaceWordsPurge">刪除, 清除, 清理, 磁碟空間</string>
     <string name="settingsPlaceWordsReset">重新開始, 清除, 回復原廠</string>

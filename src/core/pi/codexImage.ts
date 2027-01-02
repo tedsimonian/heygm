@@ -68,8 +68,12 @@ export type ImageFailure =
   | "plan"
   /** A service paid from a balance: too little is left for a picture. */
   | "balance"
+  /** A spending limit set on the account's key, not its balance, is used up. */
+  | "key-limit"
   /** The service refused the account's key. */
   | "key"
+  /** The service or its picture model is down or gone, whatever the picture. */
+  | "unavailable"
   | "no-picture"
   | "timeout"
   | "stopped"

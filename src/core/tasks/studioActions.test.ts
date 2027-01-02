@@ -500,5 +500,16 @@ describe("a helper's pictures in its actions", () => {
       ]),
     );
     expect(reader.of(task("t1"))).toEqual([{ at: T0 + 1000, text: "Made a picture: art/fox.png" }]);
+    // A picture saved under the ending it really has is named by that ending.
+    appendFileSync(
+      path,
+      jsonl([
+        piAnswer(6, "c5", 'generate_image made "art/bear.jpg" with OpenRouter: 64 x 64 JPEG.'),
+      ]),
+    );
+    expect(reader.of(task("t1")).at(-1)).toEqual({
+      at: T0 + 5000,
+      text: "Made a picture: art/bear.jpg",
+    });
   });
 });

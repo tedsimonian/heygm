@@ -10011,7 +10011,7 @@
     <string name="settingsImageGenerationHeading">Generování obrázků</string>
     <string name="settingsImageGenerationIntro">Pomocníci s nimi vytvářejí obrázky, když je jejich práce potřebuje, například ikonu, sprite nebo ilustraci.</string>
     <string name="settingsImageGenerationOpenrouterUses">Váš kredit OpenRouter, každý obrázek stojí několik centů</string>
-    <string name="settingsImageGenerationOpenrouterWhere">Prompty a obrázky jdou do OpenRouter a OpenAI</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Prompty a obrázky jdou do OpenRouter a OpenAI, nebo do Googlu, když OpenAI není dostupné</string>
     <string name="settingsImageGenerationSaveFailed">Seznam „Generování obrázků“ se nepodařilo uložit. Zkuste to znovu.</string>
     <string name="settingsInnerAccounts">Účty AI</string>
     <string name="settingsInnerAccountsAbout">HeyGM používá tarif AI, který už máte.</string>
@@ -10667,7 +10667,7 @@
     <string name="settingsPlaceWordsInbox">doručená pošta, inbox, poznámky, příkazový řádek, terminál</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, zkratky, klávesy</string>
     <string name="settingsPlaceWordsNotifications">upozornění, oznámení, výstrahy, bannery</string>
-    <string name="settingsPlaceWordsPaidJobLimit">grafika, zvuk, hudba, hlas, 3D model, cena, placené, výdaje, hra</string>
+    <string name="settingsPlaceWordsPaidJobLimit">grafika, zvuk, hudba, hlas, 3D model, cena, placené, výdaje, hra, obrázek, obraz</string>
     <string name="settingsPlaceWordsPrivateDetails">soukromí, e-mail, IP adresa, klíč, sdílení obrazovky, streamování, nahrávání, skrýt</string>
     <string name="settingsPlaceWordsPurge">smazat, vymazat, uklidit, místo na disku</string>
     <string name="settingsPlaceWordsReset">začít znovu, vymazat, tovární nastavení</string>

@@ -9724,7 +9724,7 @@
     <string name="settingsImageGenerationHeading">Génération d’images</string>
     <string name="settingsImageGenerationIntro">Les assistants créent des images avec ces sources quand leur travail en demande une, comme une icône, un sprite ou une illustration.</string>
     <string name="settingsImageGenerationOpenrouterUses">Votre solde OpenRouter, chaque image coûte quelques centimes</string>
-    <string name="settingsImageGenerationOpenrouterWhere">Les consignes et les images vont à OpenRouter et OpenAI</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Les consignes et les images vont à OpenRouter et OpenAI, ou à Google quand OpenAI n’est pas disponible</string>
     <string name="settingsImageGenerationSaveFailed">La liste de génération d’images n’a pas pu être enregistrée. Réessayez.</string>
     <string name="settingsInnerAccounts">Comptes IA</string>
     <string name="settingsInnerAccountsAbout">HeyGM utilise l’abonnement IA que vous avez déjà.</string>
@@ -10370,7 +10370,7 @@
     <string name="settingsPlaceWordsInbox">boîte de réception, notes, ligne de commande, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, raccourcis, touches</string>
     <string name="settingsPlaceWordsNotifications">notifications, alertes, bannières</string>
-    <string name="settingsPlaceWordsPaidJobLimit">graphismes, son, musique, voix, modèle 3D, prix, payant, dépenses, jeu</string>
+    <string name="settingsPlaceWordsPaidJobLimit">graphismes, son, musique, voix, modèle 3D, prix, payant, dépenses, jeu, image, illustration</string>
     <string name="settingsPlaceWordsPrivateDetails">confidentialité, e-mail, adresse IP, clé, partage d’écran, streaming, enregistrement, masquer</string>
     <string name="settingsPlaceWordsPurge">supprimer, effacer, nettoyer, espace disque</string>
     <string name="settingsPlaceWordsReset">recommencer, effacer, usine</string>

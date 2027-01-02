@@ -10011,7 +10011,7 @@
     <string name="settingsImageGenerationHeading">Создание изображений</string>
     <string name="settingsImageGenerationIntro">Помощники создают с их помощью изображения, когда работе нужно, например, значок, спрайт или иллюстрация.</string>
     <string name="settingsImageGenerationOpenrouterUses">Ваш баланс OpenRouter, каждое изображение стоит несколько центов</string>
-    <string name="settingsImageGenerationOpenrouterWhere">Запросы и изображения уходят в OpenRouter и OpenAI</string>
+    <string name="settingsImageGenerationOpenrouterWhere">Запросы и изображения уходят в OpenRouter и OpenAI или в Google, когда OpenAI недоступен</string>
     <string name="settingsImageGenerationSaveFailed">Не удалось сохранить список создания изображений. Попробуйте ещё раз.</string>
     <string name="settingsInnerAccounts">Аккаунты ИИ</string>
     <string name="settingsInnerAccountsAbout">HeyGM использует подписку на ИИ, которая у вас уже есть.</string>
@@ -10667,7 +10667,7 @@
     <string name="settingsPlaceWordsInbox">входящие, заметки, командная строка, терминал</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, сочетания, клавиши</string>
     <string name="settingsPlaceWordsNotifications">уведомления, оповещения, баннеры</string>
-    <string name="settingsPlaceWordsPaidJobLimit">графика, звук, музыка, голос, 3D-модель, цена, платно, расходы, игра</string>
+    <string name="settingsPlaceWordsPaidJobLimit">графика, звук, музыка, голос, 3D-модель, цена, платно, расходы, игра, изображение, картинка</string>
     <string name="settingsPlaceWordsPrivateDetails">конфиденциальность, почта, IP-адрес, ключ, демонстрация экрана, трансляция, запись, скрыть</string>
     <string name="settingsPlaceWordsPurge">удалить, стереть, очистить, место на диске</string>
     <string name="settingsPlaceWordsReset">начать заново, стереть, заводские</string>

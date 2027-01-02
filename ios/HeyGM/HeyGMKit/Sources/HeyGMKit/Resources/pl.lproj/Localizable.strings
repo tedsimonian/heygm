@@ -8286,7 +8286,7 @@
 "settingsImageGenerationHeading" = "Generowanie obrazów";
 "settingsImageGenerationIntro" = "Pomocnicy tworzą nimi obrazy, gdy wymaga tego ich praca – na przykład ikonę, sprite’a albo ilustrację.";
 "settingsImageGenerationOpenrouterUses" = "Twoje saldo OpenRouter, każdy obraz kosztuje kilka centów";
-"settingsImageGenerationOpenrouterWhere" = "Opisy i obrazy trafiają do OpenRouter i OpenAI";
+"settingsImageGenerationOpenrouterWhere" = "Opisy i obrazy trafiają do OpenRouter i OpenAI albo do Google, gdy OpenAI jest niedostępne";
 "settingsImageGenerationSaveFailed" = "Nie udało się zapisać listy „Generowanie obrazów”. Spróbuj ponownie.";
 "settingsInnerAccounts" = "Konta AI";
 "settingsInnerAccountsAbout" = "HeyGM używa planu AI, który już masz.";
@@ -8882,7 +8882,7 @@
 "settingsPlaceWordsInbox" = "skrzynka odbiorcza, notatki, wiersz poleceń, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, skróty, klawisze";
 "settingsPlaceWordsNotifications" = "powiadomienia, alerty, banery";
-"settingsPlaceWordsPaidJobLimit" = "grafika, dźwięk, muzyka, głos, model 3D, cena, płatne, wydatki, gra";
+"settingsPlaceWordsPaidJobLimit" = "grafika, dźwięk, muzyka, głos, model 3D, cena, płatne, wydatki, gra, obraz, obrazek";
 "settingsPlaceWordsPrivateDetails" = "prywatność, e-mail, adres IP, klucz, udostępnianie ekranu, transmisja, nagrywanie, ukryj";
 "settingsPlaceWordsPurge" = "usuń, wymaż, wyczyść, miejsce na dysku";
 "settingsPlaceWordsReset" = "zacznij od nowa, wymaż, reset, ustawienia fabryczne";

@@ -281,7 +281,9 @@ function nameClientSearches(text: string, held: Followed): void {
  * nothing` when it was not; only the first is the helper's action.
  */
 // i18n-exempt: a pattern over the tool's answer, which is served to a model in English
-const MADE_ANSWER = /^generate_image made "/;
+const MADE_ANSWER = /^generate_image made "[^"]*?(\.\w+)?"/;
+/** The picture ending an action's words name, the last one in them. */
+const PICTURE_ENDING = /\.(?:png|jpe?g)(?!.*\.(?:png|jpe?g))/i;
 
 function madePictures(text: string, held: Followed): void {
   for (const line of text.split("\n")) {
@@ -291,7 +293,14 @@ function madePictures(text: string, held: Followed): void {
       const at = held.pictures.findIndex((picture) => picture.id === answer.id);
       if (at < 0) continue;
       const picture = held.pictures.splice(at, 1)[0];
-      if (picture && MADE_ANSWER.test(answer.text)) held.actions.push(picture.action);
+      const made = MADE_ANSWER.exec(answer.text);
+      if (!picture || !made) continue;
+      // The answer may name another ending than the call asked, the one the picture was saved under.
+      const ending = made[1] ?? "";
+      const text = ending
+        ? picture.action.text.replace(PICTURE_ENDING, () => ending)
+        : picture.action.text;
+      held.actions.push({ ...picture.action, text });
     }
   }
 }

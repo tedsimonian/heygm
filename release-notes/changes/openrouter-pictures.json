@@ -6,7 +6,7 @@
       "kind": "feature",
       "area": "settings",
       "title": "Make game pictures with OpenRouter",
-      "body": "Connect an OpenRouter account, then turn on OpenRouter under Image generation in Settings. Your helpers can then make icons, sprites and drawings with it, see-through backgrounds too. Each picture costs a few cents from your OpenRouter balance, so it stays off until you turn it on, and a plan you already pay for is used first.",
+      "body": "Connect an OpenRouter account, then turn on OpenRouter under Image generation in Settings. Your helpers can then make icons, sprites and drawings with it, see-through backgrounds too. Each picture costs a few cents from your OpenRouter balance, so it stays off until you turn it on, and a plan you already pay for is used first. HeyGM picks the service and the model for you, and moves on to the next one when one is not available.",
       "noPicture": "It adds one row with a switch to a list in Settings that looks as it did.",
       "noDocsSite": "The art page says a Codex or Grok plan can create pictures, which stays true; the website's own work adds OpenRouter to it.",
       "provenance": {

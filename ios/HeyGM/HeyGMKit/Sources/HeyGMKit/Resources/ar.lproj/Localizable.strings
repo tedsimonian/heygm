@@ -8286,7 +8286,7 @@
 "settingsImageGenerationHeading" = "إنشاء الصور";
 "settingsImageGenerationIntro" = "يصنع المساعدون الصور بهذه المصادر عندما يحتاج عملهم إلى صورة، مثل أيقونة أو رسم لشخصية أو رسم توضيحي.";
 "settingsImageGenerationOpenrouterUses" = "رصيدك في OpenRouter، تكلّف كل صورة بضعة سنتات";
-"settingsImageGenerationOpenrouterWhere" = "تذهب الطلبات والصور إلى OpenRouter وOpenAI";
+"settingsImageGenerationOpenrouterWhere" = "تذهب الطلبات والصور إلى OpenRouter وOpenAI، أو إلى Google عندما لا يكون OpenAI متاحًا";
 "settingsImageGenerationSaveFailed" = "تعذّر حفظ قائمة إنشاء الصور. حاول مرة أخرى.";
 "settingsInnerAccounts" = "حسابات الذكاء الاصطناعي";
 "settingsInnerAccountsAbout" = "يستخدم HeyGM اشتراك الذكاء الاصطناعي الذي لديك.";
@@ -8882,7 +8882,7 @@
 "settingsPlaceWordsInbox" = "صندوق الوارد, ملاحظات, سطر الأوامر, الطرفية";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, اختصارات, مفاتيح";
 "settingsPlaceWordsNotifications" = "إشعارات, تنبيهات, لافتات";
-"settingsPlaceWordsPaidJobLimit" = "رسوم, صوت, موسيقى, تعليق صوتي, نموذج ثلاثي الأبعاد, سعر, مدفوع, إنفاق, لعبة";
+"settingsPlaceWordsPaidJobLimit" = "رسوم, صوت, موسيقى, تعليق صوتي, نموذج ثلاثي الأبعاد, سعر, مدفوع, إنفاق, لعبة, صورة, صور";
 "settingsPlaceWordsPrivateDetails" = "الخصوصية, بريد إلكتروني, عنوان IP, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء";
 "settingsPlaceWordsPurge" = "حذف, مسح, تنظيف, مساحة القرص";
 "settingsPlaceWordsReset" = "البدء من جديد, مسح, ضبط المصنع";

@@ -8286,7 +8286,7 @@
 "settingsImageGenerationHeading" = "Génération d’images";
 "settingsImageGenerationIntro" = "Les assistants créent des images avec ces sources quand leur travail en demande une, comme une icône, un sprite ou une illustration.";
 "settingsImageGenerationOpenrouterUses" = "Votre solde OpenRouter, chaque image coûte quelques centimes";
-"settingsImageGenerationOpenrouterWhere" = "Les consignes et les images vont à OpenRouter et OpenAI";
+"settingsImageGenerationOpenrouterWhere" = "Les consignes et les images vont à OpenRouter et OpenAI, ou à Google quand OpenAI n’est pas disponible";
 "settingsImageGenerationSaveFailed" = "La liste de génération d’images n’a pas pu être enregistrée. Réessayez.";
 "settingsInnerAccounts" = "Comptes IA";
 "settingsInnerAccountsAbout" = "HeyGM utilise l’abonnement IA que vous avez déjà.";
@@ -8882,7 +8882,7 @@
 "settingsPlaceWordsInbox" = "boîte de réception, notes, ligne de commande, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, raccourcis, touches";
 "settingsPlaceWordsNotifications" = "notifications, alertes, bannières";
-"settingsPlaceWordsPaidJobLimit" = "graphismes, son, musique, voix, modèle 3D, prix, payant, dépenses, jeu";
+"settingsPlaceWordsPaidJobLimit" = "graphismes, son, musique, voix, modèle 3D, prix, payant, dépenses, jeu, image, illustration";
 "settingsPlaceWordsPrivateDetails" = "confidentialité, e-mail, adresse IP, clé, partage d’écran, streaming, enregistrement, masquer";
 "settingsPlaceWordsPurge" = "supprimer, effacer, nettoyer, espace disque";
 "settingsPlaceWordsReset" = "recommencer, effacer, usine";
