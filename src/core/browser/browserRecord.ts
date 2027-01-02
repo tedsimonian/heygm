@@ -128,6 +128,8 @@ export type Browser = {
   guard: ConnectionGuardHandle;
   /** Origins on this Mac the helper opened: the local servers every page of it reaches. */
   origins: Set<string>;
+  /** The origins another task's browser had open first: a picture there may show that task's page. */
+  sharedOrigins: Set<string>;
   /**
    * Origins on this Mac a page's own top-level move reached, such as a
    * sign-in's return to a program (docs/task-browser.md, "Where a page may

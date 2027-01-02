@@ -26,7 +26,7 @@ import {
 } from "./browserRecord";
 import { changesOf } from "./changes";
 import { browserCommand } from "./commandWords";
-import { checkOpenable } from "./destinations";
+import { checkOpenable, originKey } from "./destinations";
 import type { DiagnosticsList } from "./diagnostics";
 import { helperEngineRefusal } from "./engineRefusal";
 import { captureFileName, writePicture } from "./evidenceFiles";
@@ -592,19 +592,17 @@ export class HelperCommands {
 
   /**
    * One port of this computer holds one program, so an address another
-   * task's browser has open shows that task's files: two helpers that both
-   * started a server on 8765 photographed one game, and one of them showed
-   * the other's as its own result.
+   * task's browser has open may show that task's files: two helpers that
+   * both started a server on 8765 photographed one game, and one of them
+   * showed the other's as its own result. A server tasks share on purpose
+   * still opens; its pictures alone are not kept as this task's own result.
    */
-  private portOfAnother(taskId: string, origin: string | undefined): BrowserAnswer | undefined {
+  private portOfAnother(taskId: string, origin: string | undefined): string | undefined {
     if (!origin) return undefined;
     const { port } = new URL(origin);
     for (const [other, { origins }] of this.core.browsers)
       if (other !== taskId && [...origins].some((held) => new URL(held).port === port))
-        return refused(
-          // i18n-exempt: a command answer served to the helper, not shown to a person
-          `Another task's browser has port ${port || "80"} of ${HERE.this} open, so this address may show that task's files, not yours. Leave its server running. Open your own page by its file, such as index.html, which needs no server, or start your server on a free port and open that.`,
-        );
+        return port || "80";
     return undefined;
   }
 
@@ -624,8 +622,6 @@ export class HelperCommands {
       });
       return refused(check.reason);
     }
-    const shared = this.portOfAnother(taskId, check.origin);
-    if (shared) return shared;
     let browser = this.core.browsers.get(taskId);
     // The site the person already reads, when this page is on another one.
     const site = browser ? siteOf(addressOf(browser, browser.current)) : undefined;
@@ -664,9 +660,13 @@ export class HelperCommands {
         : "";
     }
     if (cancelled()) return browserPolicyRefusal();
-    // Another task may have opened it while this browser started.
-    const taken = this.portOfAnother(taskId, check.origin);
-    if (taken) return taken;
+    const shared = this.portOfAnother(taskId, check.origin);
+    if (check.origin && shared) browser.sharedOrigins.add(check.origin);
+    else if (check.origin) browser.sharedOrigins.delete(check.origin);
+    // i18n-exempt: a command answer served to the helper, not shown to a person
+    const mine = shared
+      ? ` Another task's browser had port ${shared} of ${HERE.this} open first, so this may be that task's page, not yours, and a picture of it does not count as your before or after. Leave its server running. Open your own page by its file, such as index.html, which needs no server, or start your server on a free port and open that.`
+      : "";
     browser.did = openedWords(check.url, site);
     // A page on this Mac is reachable once opened; a public website always is.
     if (check.origin) browser.origins.add(check.origin);
@@ -681,7 +681,10 @@ export class HelperCommands {
       const inProfile = await this.core.grants.openIn(taskId, opened, href);
       if (cancelled()) return browserPolicyRefusal();
       const outcome = inProfile ?? (await loadOwn(opened.current, opened.current.page.load(href)));
-      return answer(opened, () => `${fresh}${loadLead(opened, outcome, `Opened ${href}.`, href)}`);
+      return answer(
+        opened,
+        () => `${fresh}${loadLead(opened, outcome, `Opened ${href}.`, href)}${mine}`,
+      );
     });
   }
 
@@ -864,7 +867,9 @@ export class HelperCommands {
       const dir = this.core.options.evidenceDir(taskId);
       await mkdir(dir, { recursive: true });
       const path = await writePicture(dir, captureFileName(input.name), shot.png);
-      await noteTakenPicture(dir, shot.png);
+      const at = addressOf(browser, browser.current);
+      if (!URL.canParse(at) || !browser.sharedOrigins.has(originKey(new URL(at))))
+        await noteTakenPicture(dir, shot.png);
       const what = entry
         ? `the visible part of ${labelOf(entry)}`
         : fullPage

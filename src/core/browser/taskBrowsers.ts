@@ -1118,6 +1118,7 @@ export class TaskBrowsers {
       generation: (this.generations.get(taskId) ?? 0) + 1,
       booksFrom: (this.books.get(taskId) ?? 0) + 1,
       origins: new Set(),
+      sharedOrigins: new Set(),
       hiddenAddresses: new Set(),
       reached: new Set(),
       insecure: new Set(),

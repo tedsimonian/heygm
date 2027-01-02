@@ -6,7 +6,7 @@
       "kind": "fix",
       "area": "helpers",
       "title": "Helpers leave your other programs alone",
-      "body": "A helper stops only the programs it started, never one it found by its name or its port. HeyGM now shows a web game from its files by itself, so two helpers at work on one game no longer open each other’s copy.",
+      "body": "A helper stops only the programs it started, never one it found by its name or its port. HeyGM now shows a web game from its files by itself, so two helpers at work on one game each see their own copy.",
       "noPicture": "Nothing on screen looks different; helpers open and stop programs another way.",
       "noDocsSite": "No page says how a helper opens a game or stops a program, so none says otherwise.",
       "provenance": { "origin": "change" }

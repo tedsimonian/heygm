@@ -32,7 +32,7 @@ describe("a story's pictures were taken of the running result", () => {
     const { at, root, take } = await story();
     await take("dark.webp");
     const refusal = stageChangePresentation(at.draft, root);
-    await expect(refusal).rejects.toThrow("this task's browser did not take light.webp.");
+    await expect(refusal).rejects.toThrow("this task's browser did not take light.webp,");
     await expect(refusal).rejects.toThrow("heygm-browser-axi screenshot");
     await expect(refusal).rejects.toThrow("takenWith");
   });

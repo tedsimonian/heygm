@@ -18,8 +18,8 @@ import { stopTaskBrowsers } from "./taskBrowser";
 
 /**
  * Two helpers at work on one game each see their own copy
- * (docs/task-browser.md, "A page from the project"): an address on a port
- * the first one's browser has open is refused to the second, whose game
+ * (docs/task-browser.md, "A page from the project"): the second is told an
+ * address is on a port the first one's browser had open, and its own game
  * opens by its file with no server of its own.
  */
 
@@ -33,7 +33,7 @@ test.afterAll(async () => {
   await launched.close();
 });
 
-test("a helper never opens another helper's game, and shows its own by its file", async () => {
+test("a helper is told a page may be another helper's, and shows its own by its file", async () => {
   test.setTimeout(120_000);
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const { page } = launched;
@@ -61,7 +61,7 @@ test("a helper never opens another helper's game, and shows its own by its file"
     expect(first.browser).toMatchObject({ state: "open", title: "Sun game" });
 
     const second = await ask(`${OWN_FILE_MARKER}http://localhost:${port}/`, OWN_FILE_REPORT);
-    expect(second.outcome).toContain(`Another task's browser has port ${port}`);
+    expect(second.outcome).toContain(`Another task's browser had port ${port}`);
     expect(second.browser).toMatchObject({ state: "open", title: OWN_GAME_TITLE });
     expect(second.outcome).toContain("after.png");
     const own = second.browser && "url" in second.browser ? second.browser.url : "";

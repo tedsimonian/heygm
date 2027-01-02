@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type FakePage, harness } from "../../../tests/helpers/taskBrowserStandIn";
+import { takenPictures } from "./takenPictures";
 
 /**
  * A helper's own page file (docs/task-browser.md, "A page from the
@@ -59,24 +60,24 @@ describe("a helper opens a page of its own files", () => {
     browsers.closeTask("t1");
   });
 
-  it("never opens an address another task's browser has, whatever name it goes by", async () => {
-    const { browsers, pages } = harness();
+  it("counts no picture of an address another task's browser had open first, whatever its name", async () => {
+    const { browsers, evidence } = harness();
+    const taken = async () => (await takenPictures(join(evidence, "t2"))).size;
     await browsers.forTask("t1").navigate({ url: "http://localhost:8765/" });
     const helper = browsers.forTask("t2");
     const same = await helper.navigate({ url: "http://127.0.0.1:8765/index.html" });
-    expect(same).toMatchObject({ refused: "refused" });
-    expect(same.text).toContain("Another task's browser has port 8765");
-    expect(pages).toHaveLength(1);
-    // The ways the refusal names both pass, and the first task keeps its own.
-    expect((await helper.navigate({ url: "http://localhost:8766/" })).refused).toBeUndefined();
-    expect(
-      (await helper.navigate({ url: "index.html", folder: game("Two") })).refused,
-    ).toBeUndefined();
-    const again = await browsers.forTask("t1").navigate({ url: "http://localhost:8765/" });
-    expect(again.refused).toBeUndefined();
-    // Once the first browser closes, the port is free to open.
-    await browsers.forTask("t1").close();
-    expect((await helper.navigate({ url: "http://localhost:8765/" })).refused).toBeUndefined();
+    expect(same.refused).toBeUndefined();
+    expect(same.text).toContain("Another task's browser had port 8765");
+    expect((await helper.capture({})).image).toBeDefined();
+    expect(await taken()).toBe(0);
+    // The two ways the answer names are the task's own, and the first task keeps its page.
+    const own = await helper.navigate({ url: "index.html", folder: game("Two") });
+    expect(own.text).not.toContain("Another task's browser");
+    await helper.capture({});
+    expect(await taken()).toBe(1);
+    const again = await browsers.forTask("t1").navigate({ url: "http://localhost:8766/" });
+    expect(again.text).not.toContain("Another task's browser");
+    browsers.closeTask("t1");
     browsers.closeTask("t2");
   });
 
