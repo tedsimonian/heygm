@@ -194,6 +194,8 @@ export type MoveAsk = {
    * level of its own.
    */
   carryOn?: true;
+  /** The user's own words, cited, take a model that costs more than the one the task runs on. */
+  agreed?: true;
   /** The spent allowance that held the task as a carry-on was asked, which the move's lines name. */
   ranOut?: SpentHold;
 };

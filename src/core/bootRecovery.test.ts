@@ -53,10 +53,12 @@ function boot(options: { enteredSafeMode: boolean; sweepRead?: Promise<void>; jo
   const db = openInMemoryDatabase();
   const inbox = new InboxStore(db, { now: () => 5_000 });
   const happened: string[] = [];
+  const reopened: string[] = [];
   const events: GmEvent[] = [];
   return {
     inbox,
     happened,
+    reopened,
     events,
     run: () =>
       recoverAtBoot({
@@ -78,6 +80,7 @@ function boot(options: { enteredSafeMode: boolean; sweepRead?: Promise<void>; jo
           watch: {
             announceCarryOn: () => void happened.push("carry-on"),
             sweepInbox: async (now) => void happened.push(`inbox sweep at ${now}`),
+            reopened: (now) => void reopened.push(`${now} after ${happened.at(-1)}`),
             reconcileIdleInTurns: async (now) => void happened.push(`idle sweep at ${now()}`),
             holdJobDeliveries: () => {
               happened.push("job end deliveries held");
@@ -116,6 +119,13 @@ describe("recoverAtBoot", () => {
       "inbox sweep at 5000",
       "idle sweep at 5000",
     ]);
+  });
+
+  it("counts idle time from the opening before the idle sweep, so closed time starts no paid work", async () => {
+    const { happened, reopened, run } = boot({ enteredSafeMode: false });
+    await run();
+    expect(reopened).toEqual(["5000 after inbox sweep at 5000"]);
+    expect(happened.at(-1)).toBe("idle sweep at 5000");
   });
 
   it("says nothing of safe mode on a launch that did not enter it", async () => {

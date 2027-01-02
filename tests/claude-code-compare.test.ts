@@ -356,6 +356,7 @@ const ROW_CHANGES: {
     to: { "claude-opus-5-5": { since: 1798000000000, resetsAt: 1798100000000 } },
     signIn: false,
   },
+  refusedModels: { to: { "gpt-6.1-sol": { since: 1798000000000 } }, signIn: false },
   keepGoingOnCredits: { to: true, signIn: false },
   useSavedResets: { to: true, signIn: false },
   useOn: { to: ["heygm"], signIn: false },

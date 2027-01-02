@@ -3,6 +3,7 @@ import { CUT_OFF_CLASSES, type CutOffClass } from "@shared/authFailure";
 import type { AccountBudget } from "@shared/budget";
 import type { CredentialStamp } from "../accounts/credentialHealth";
 import type { ModelHold } from "./modelHolds";
+import type { RefusedModel } from "./refusedModels";
 
 /**
  * One account's row in the vault's `registry.json` (`AccountVault`, its one
@@ -30,6 +31,8 @@ export type AccountRecord = {
   cutOff?: AccountCutOff;
   /** One model's spent allowances (`./modelHolds`); absent is none, as on an older row. */
   modelHolds?: Record<string, ModelHold>;
+  /** Models the provider says this account may not use (`./refusedModels`); absent is none, as on an older row. */
+  refusedModels?: Record<string, RefusedModel>;
   /**
    * Keep going on credits (docs/quota.md): once the allowance is spent, the
    * account keeps serving on its provider's credits. Absent is off, as on a

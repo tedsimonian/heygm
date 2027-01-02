@@ -9,6 +9,7 @@
 
 import type { SpawnIntent } from "@core/orchestrator/intentBrief";
 import { GM_RECIPIENT } from "@core/storage/inboxStore";
+import type { CutOff } from "@shared/authFailure";
 import { beforeEach, vi } from "vitest";
 import {
   endTurn,
@@ -57,7 +58,12 @@ export async function failTurn(
   helper: FakeHelper,
   taskId: string,
   error = "upstream 529",
-  typed: { refused?: { category?: string }; bypassWithheld?: true; serverReason?: string } = {},
+  typed: {
+    refused?: { category?: string };
+    bypassWithheld?: true;
+    serverReason?: string;
+    cutOff?: CutOff;
+  } = {},
 ) {
   helper.emit({ type: "turn_failed", taskId, error, ...typed });
   helper.emit({ type: "turn_end", taskId });

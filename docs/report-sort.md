@@ -1152,7 +1152,13 @@ and the task's studio row in the GM's context carries the time the idle began an
 
 **Restarts and sleeps.**
 The clock is the saved `idle_since`; a record from before the clock, or one a quit interrupted mid-turn, starts its clock at the first reconcile that sees it.
-A record overdue when the app opens acts at the boot sweep, coalesced with its siblings into one GM turn (`WAKE_COALESCE_MS`); the rung and count survive, so there is no storm.
+Time the app was not running never starts paid work.
+As the app opens, `recoverAtBoot` tells the ladder (`StudioWatch.reopened`), and from there a nudge, a wake, a next-move check and a finished task's open wake each wait their whole time again (`IdleLadder.waited`).
+A wake names only the open time in "has been idle for".
+A night asleep counts the same: a gap of more than five ticks between two passes means the computer slept.
+The rung and count survive, so a nudge already sent is not sent again.
+The host's own stall card costs nothing, so it still reads the whole time since `idle_since`.
+Guidance a quit cut short, and a check-back whose time came, still go out as the app opens: someone asked for those.
 The boot sweep runs on turns of its own once the timers due as the start finishes have run (`recoverAtBoot`), and the core's start waits for it.
 On one turn with the start, the two are one stretch of the main thread that comes near the freeze line on a slow processor (`docs/freeze-recorder.md`).
 On a turn of its own, the whole sweep still held the main thread about 0.15 s on a record of 1,600 live tasks.

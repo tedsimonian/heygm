@@ -1310,6 +1310,7 @@ export function serveabilityOf(options: StudioSupervisorOptions): AccountServeab
     cutOff: (account) => machines?.cutOffOf(account) ?? here?.cutOff(account),
     modelHeld: (account, model) =>
       machines?.modelHeldOf?.(account, model) ?? here?.modelHeld?.(account, model),
+    refusesModel: (account, model) => here?.refusesModel?.(account, model) === true,
     providerName: (account) => {
       const place = machines?.accountPlace(account);
       return place

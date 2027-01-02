@@ -333,6 +333,7 @@ export type SetupExtras = {
   noteCutOff?: (accountId: string, cutOff: import("@shared/authFailure").CutOff) => void;
   /** A model's Settings name (`ModelSlots.nameOf`). */
   modelName?: (model: { provider: string; id: string }) => string;
+  costsMore?: StudioSupervisorOptions["costsMore"];
   serveability?: AccountServeability;
   /** Where the GM's reading of a refusal holds an account (`StudioSupervisorOptions.refusals`). */
   refusals?: StudioSupervisorOptions["refusals"];
@@ -780,6 +781,7 @@ export function setup(helper: FakeHelper, extras: SetupExtras = {}) {
     ...(extras.costLimits ? { costLimits: extras.costLimits(db) } : {}),
     ...(extras.noteCutOff ? { noteCutOff: extras.noteCutOff } : {}),
     ...(extras.modelName ? { modelName: extras.modelName } : {}),
+    ...(extras.costsMore ? { costsMore: extras.costsMore } : {}),
     ...(extras.serveability ? { serveability: extras.serveability } : {}),
     ...(extras.refusals ? { refusals: extras.refusals } : {}),
     ...(extras.quotaGateCleared ? { quotaGateCleared: extras.quotaGateCleared } : {}),

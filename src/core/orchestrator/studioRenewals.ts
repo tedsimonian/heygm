@@ -1,4 +1,5 @@
 import { englishOf, said } from "@shared/i18n/said";
+import { parseOfferingKey } from "@shared/modelSlots";
 import { capWithOverflow } from "../overflow";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -14,6 +15,12 @@ export { CONTEXT_CONTINUE_TEXT };
 
 /** The task's timeline line when a new conversation replaces one over the model's context limit. */
 const CONTEXT_RENEWED_NOTE = said("recordNoteStudioContextRenewed");
+
+/** A move's model in a wake, where it costs more than the one the task runs on. */
+function askFirst(model: string): string {
+  // i18n-exempt: served to the GM, never shown to a person
+  return `${model}, which costs more, so ask the user on a card first`;
+}
 
 /**
  * A helper's conversation let go for a fresh one (docs/inbox.md, "Stuck at
@@ -38,6 +45,7 @@ export class StudioRenewals {
     since: number,
     refusals: number,
     serverReason?: string,
+    refusedModel?: string,
   ): Promise<void> {
     const move = await this.plannedMove(task.id);
     const record = this.core.options.tasks.get(task.id);
@@ -49,6 +57,7 @@ export class StudioRenewals {
         {
           error,
           ...(serverReason ? { serverReason } : {}),
+          ...(refusedModel ? { refusedModel } : {}),
           since,
           refusals,
           ...move,
@@ -119,7 +128,21 @@ export class StudioRenewals {
   private unstickMove(taskId: string): "off-provider" | "carry-on" | undefined {
     // The spent hold first: moving off the provider keeps no level.
     if (this.core.facts.spentHold(taskId)) return "carry-on";
+    // The plan leaves out this one model: another of the same account serves.
+    if (this.modelRefused(taskId)) return "carry-on";
     return this.core.options.inbox.stuck(taskId) ? "off-provider" : undefined;
+  }
+
+  /** Whether the lane is stuck because the account may not use the task's model. */
+  private modelRefused(taskId: string): boolean {
+    const model = this.core.options.tasks.get(taskId)?.model;
+    const account = this.core.ladder.accountOf(taskId);
+    return Boolean(
+      model &&
+        account &&
+        this.core.options.inbox.stuck(taskId) &&
+        this.core.facts.serveability()?.refusesModel?.(account, parseOfferingKey(model).id),
+    );
   }
 
   /** What a stuck or crash-held lane's wake says `unstick` move would do; empty when no move can work. */
@@ -127,14 +150,19 @@ export class StudioRenewals {
     const { moves, turns } = this.core;
     try {
       if (this.unstickMove(taskId) === "carry-on") {
-        const { moveTo, otherAccount } = await moves.planCarryOn(taskId);
+        const { moveTo, otherAccount, costsMore } = await moves.planCarryOn(taskId);
         if (!moveTo) return {};
+        if (costsMore) return { moveTo: askFirst(moveTo) };
         // i18n-exempt: served to the GM, never shown to a person
         return { moveTo: otherAccount ? `${moveTo} on another account` : moveTo };
       }
       const plan = await moves.planMove(taskId);
       if ("refused" in plan || !plan.from) return {};
-      return { moveTo: turns.modelName(plan.choice), provider: moves.providerLabel(plan.from) };
+      const moveTo = turns.modelName(plan.choice);
+      return {
+        moveTo: moves.costsMore(plan) ? askFirst(moveTo) : moveTo,
+        provider: moves.providerLabel(plan.from),
+      };
     } catch (caught) {
       console.warn("[studio] another model could not be evaluated:", caught);
       return {};
@@ -180,12 +208,15 @@ export class StudioRenewals {
    * `restart` too. A `move` that carries the provider's refusal, as the
    * GM read it in the helper's report, moves the task whether or
    * not it is stuck, and holds the account it ran on (`moveOffRefused`).
+   * A `move` to a model that costs more is refused until the user's own
+   * words are cited for it (`agreed`).
    * Any other task is refused as text and nothing changes.
    */
   async unstick(
     taskId: string,
     how: "restart" | "move",
     refusal?: string,
+    agreed = false,
   ): Promise<{ ok: boolean; text: string }> {
     const record = this.core.options.tasks.get(taskId);
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
@@ -197,7 +228,7 @@ export class StudioRenewals {
         // i18n-exempt: a tool answer served to the agent, not shown to a person
         text: `A provider's refusal goes with unstick move, which moves ${handle} off that provider; nothing changed.`,
       };
-    if (words) return this.moveOffRefused(record, words);
+    if (words) return this.moveOffRefused(record, words, agreed);
     const full = how === "restart" && this.core.tasks.get(taskId)?.contextSpent === true;
     if (how === "move") {
       const move = this.unstickMove(taskId);
@@ -210,6 +241,7 @@ export class StudioRenewals {
       return this.core.moves.requestMove(taskId, {
         by: "gm",
         ...(move === "carry-on" ? { carryOn: true as const } : {}),
+        ...(agreed ? { agreed: true as const } : {}),
       });
     }
     if (!full && !this.core.options.inbox.stuck(taskId))
@@ -301,6 +333,7 @@ export class StudioRenewals {
   private async moveOffRefused(
     record: TaskRecord,
     words: string,
+    agreed: boolean,
   ): Promise<{ ok: boolean; text: string }> {
     const handle = `${record.key || record.id} "${record.title}"`;
     const accountKey = this.core.ladder.accountOf(record.id);
@@ -330,7 +363,10 @@ export class StudioRenewals {
     }
     // The card names the move only once it is answered, so its words stay
     // true when the move is refused and the hold stands alone.
-    const moved = await this.core.moves.requestMove(record.id, { by: "gm" });
+    const moved = await this.core.moves.requestMove(record.id, {
+      by: "gm",
+      ...(agreed ? { agreed: true as const } : {}),
+    });
     if (accountKey && held) {
       this.core.cards.hostCards.raiseHostCard(
         studioRefusedCard({
