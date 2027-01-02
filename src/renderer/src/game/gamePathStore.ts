@@ -437,6 +437,38 @@ export async function changeGame(change: PathChange): Promise<boolean> {
   return true;
 }
 
+/**
+ * Changes a game's name at any time, open or not, and answers why it did not,
+ * or null. Its project takes the new name too, while it still has the one the
+ * game gave it; the folder and the task numbers stay.
+ */
+export async function renameGame(repoId: string, name: string): Promise<string | null> {
+  const was = read().games?.find((game) => game.repoId === repoId)?.name;
+  const saved = await run(m.gameSaveFailed(), () => window.heygm.game.change(repoId, { name }));
+  if (!saved) {
+    const why = read().error ?? m.gameSaveFailed();
+    set({ error: null });
+    return why;
+  }
+  if (read().game?.repoId === repoId) set({ game: saved });
+  await readGames();
+  const projects = await window.heygm.repos.list().catch(() => []);
+  const project = projects.find(({ id }) => id === repoId);
+  const given = was && gameFolderName(was, []);
+  if (
+    project &&
+    given &&
+    (project.name === given || /^-\d+$/.test(project.name.replace(given, "")))
+  ) {
+    const taken = projects.filter(({ id }) => id !== repoId).map((other) => other.name);
+    // The game has its new name; a project that kept the old one is renamed in Settings.
+    await window.heygm.repos
+      .configure(repoId, { name: gameFolderName(name, taken) })
+      .catch(() => {});
+  }
+  return null;
+}
+
 export const freshKey = (game: GameView, question: QuestionId) => `${game.repoId}/${question}`;
 
 /** New choices for a question, after the ones it already got. The rest of the screen goes on. */

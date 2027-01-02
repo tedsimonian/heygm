@@ -2,7 +2,6 @@ import { formatUsd } from "@shared/costLimit";
 import { COMFORTS, GAME_PITCH_MAX, type PathAnswers, SAFE, STORES } from "@shared/game/answers";
 import { type KeepBuildingView, stopSaid } from "@shared/game/keepBuilding";
 import {
-  GAME_NAME_MAX,
   type GameView,
   isOpenStep,
   type OpenStepId,
@@ -643,32 +642,8 @@ function IdeaPage({ game }: PageProps) {
         )}
         {waits && told && <CostNote repoId={game.repoId} work="first" />}
       </Now>
-      <GameName key={journey.name} name={journey.name} />
       <GameFiles game={game} />
     </>
-  );
-}
-
-function GameName({ name }: { name: string }) {
-  const id = useId();
-  const [text, setText] = useState(name);
-  const talking = useTalking();
-  const next = text.trim();
-  const ready = next !== "" && next !== name && fits(text, GAME_NAME_MAX) && !talking;
-  return (
-    <form
-      className="gm-game-form gm-game-namer"
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (ready) void changeGame({ name: next });
-      }}
-    >
-      <label htmlFor={id}>{m.gameNameLabel()}</label>
-      <TextBox id={id} marker="name" single max={GAME_NAME_MAX} value={text} onChange={setText} />
-      <Button type="submit" variant="secondary" disabled={!ready} data-game-rename="">
-        {m.gameNameSave()}
-      </Button>
-    </form>
   );
 }
 

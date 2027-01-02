@@ -49,15 +49,19 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
     const row = page.locator("[data-game-go-on]").getByRole("button");
     await expect(row).toHaveText([
       new RegExp(`${m.gameResume({ name: "Frog Hops" })}.*${m.gameStepIdea()}$`),
+      // The pen that changes the name has a picture and no word.
+      "",
       m.shellSideTalk(),
       m.gameNew(),
     ]);
     await expect(row.first().locator("[data-game-step-badge]")).toBeInViewport({ ratio: 1 });
-    const [first, talk, last] = await Promise.all([0, 1, 2].map((at) => row.nth(at).boundingBox()));
-    if (!first || !talk || !last) throw new Error("The row under the board is not whole");
+    const [first, pen, talk, last] = await Promise.all(
+      [0, 1, 2, 3].map((at) => row.nth(at).boundingBox()),
+    );
+    if (!first || !pen || !talk || !last) throw new Error("The row under the board is not whole");
     expect(first.y).toBe(last.y);
     // A new game stands apart from this game's own buttons.
-    expect(last.x - (talk.x + talk.width)).toBeGreaterThan(talk.x - (first.x + first.width));
+    expect(last.x - (talk.x + talk.width)).toBeGreaterThan(talk.x - (pen.x + pen.width));
 
     const art = m.studioPlaceArt();
     await pressKey(place(page, "art"), "Enter");

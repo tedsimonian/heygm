@@ -163,8 +163,15 @@ test("a first game goes from one box to a release, with a second round", async (
       await expect(page.locator("[data-game-which]")).toContainText("Moth Post");
       await expect(page.locator("[data-game-mine]")).toHaveCount(0);
       await page.locator("[data-game-name-change]").click();
-      await expect(page.locator('[data-game-text="name"]')).toHaveValue("Moth Post");
+      const box = page.locator('[data-game-text="name"]');
+      await expect(box).toBeFocused();
+      await expect(box).toHaveValue("Moth Post");
       await expect(page.locator("[data-game-name-change]")).toHaveCount(0);
+      // Escape leaves the name as it was, and the Roadmap stays open.
+      await box.fill("Not this");
+      await box.press("Escape");
+      await expect(page.locator("[data-game-name-change]")).toBeFocused();
+      await expect(page.locator("[data-game-which] b")).toHaveText("Moth Post");
       await page.locator('[data-game-step="live"]').click();
       await expect(page.getByText(m.gameLiveWhy())).toBeVisible();
       await expect(page.locator('[data-game-stands="not-started"]')).toBeVisible();
@@ -176,11 +183,11 @@ test("a first game goes from one box to a release, with a second round", async (
     await test.step("play it, then say it is fun", async () => {
       // e2e-fixture: input -- the first room a helper built and the person accepted.
       writeFileSync(join(folder, "game", "index.html"), "<title>Moth Post</title>");
-      await page.locator('[data-game-step="idea"]').click();
+      await page.locator("[data-game-name-change]").click();
       await page.locator('[data-game-text="name"]').fill("Moth Post Office");
+      await picture(page, "06-rename");
       await page.locator("[data-game-rename]").click();
-      await expect(page.locator("[data-game-rename]")).toBeDisabled();
-      await page.locator('[data-game-step="prototype"]').click();
+      await expect(page.locator("[data-game-which] b")).toHaveText("Moth Post Office");
       // Its helper is still at work here, so what opens is the game as it was.
       await expect(page.locator('[data-game-row="play"]')).toContainText(m.gamePlayBefore());
       await page.locator("[data-game-play]").click();
@@ -858,6 +865,7 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       await expect(page.locator('[data-game-file="My-notes.txt"]')).toBeVisible();
       await expect(page.locator('[data-game-file="shot.png"] img')).toBeVisible();
       await picture(page, "42-idea-page");
+      await page.locator("[data-game-name-change]").click();
       const name = page.locator('[data-game-text="name"]');
       await name.fill(FERRY);
       await expect(name).toHaveValue(FERRY);
@@ -1716,6 +1724,53 @@ test("nothing starts before the person accepts a name, and their own wins", asyn
     expect(nameAsked).toHaveLength(1);
     expect(await projects()).toBe(before + 1);
     await picture(page, "67-typed-name");
+  } finally {
+    await launched.close();
+  }
+});
+
+test("a game's name changes on the studio page at any time, and its project follows", async () => {
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { page } = launched;
+    const named = () =>
+      page.evaluate(async () => ({
+        game: (await window.heygm.game.list())[0]?.name,
+        project: (await window.heygm.repos.list()).find(({ kind }) => kind === "project")?.name,
+      }));
+    await givenGame(page, "Fog Bell");
+    await page.keyboard.press("Escape");
+    const row = page.locator("[data-game-go-on]");
+    const pen = row.locator("[data-game-name-change]");
+    const box = row.locator('[data-game-text="name"]');
+    await expect(pen).toBeVisible();
+    await picture(page, "68-studio-name");
+    await pen.click();
+    await expect(box).toBeFocused();
+    await picture(page, "69-studio-rename");
+    await box.fill("");
+    await expect(row.locator("[data-game-rename]")).toBeDisabled();
+    await box.fill("Wrong");
+    await row.locator("[data-game-rename-back]").click();
+    await expect(pen).toBeFocused();
+    expect(await named()).toEqual({ game: "Fog Bell", project: "fog-bell" });
+    await pressKey(pen, "Enter");
+    await box.fill("Bell of the Deep");
+    await box.press("Enter");
+    await expect(row).toContainText("Bell of the Deep");
+    await expect(pen).toBeFocused();
+    await expect.poll(named).toEqual({ game: "Bell of the Deep", project: "bell-of-the-deep" });
+    await picture(page, "70-studio-renamed");
+    // A project the person named themselves keeps that name.
+    await page.evaluate(async () => {
+      const repo = (await window.heygm.repos.list()).find(({ kind }) => kind === "project");
+      if (repo) await window.heygm.repos.configure(repo.id, { name: "my-own" });
+    });
+    await pen.click();
+    await box.fill("Deep Bell");
+    await box.press("Enter");
+    await expect(row).toContainText("Deep Bell");
+    await expect.poll(named).toEqual({ game: "Deep Bell", project: "my-own" });
   } finally {
     await launched.close();
   }

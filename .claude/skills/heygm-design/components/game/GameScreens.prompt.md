@@ -14,7 +14,7 @@ The last sheet, "Shall I make this into a game?", shows the idea as a quote, its
 **My games.**
 "Keep going with a game" stands under the start: two columns of tiles, each a name over its step in `--text-sm`; a game that cannot be read says why and is off.
 "My games" beside an open game's name leads here, and shows only with more than one game.
-On Home, one row over the message box holds "Resume {name}" with the step as a small badge, a green Play when there is something to play, and New Game apart at the end.
+On Home, one row over the message box holds "Resume {name}" with the step as a small badge, a pen that turns the row into a box to change the name, a green Play when there is something to play, and New Game apart at the end.
 
 **A text box.**
 One frame holds the words and its 40px round-cornered icon buttons: a 2px `--control-edge` border, `--accent` while it has focus or a file is over it, `--radius-l` and `--surface-input`.

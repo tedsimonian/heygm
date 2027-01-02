@@ -19,7 +19,7 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
   the app makes a project,
   gives it a short name,
   and starts the first helper (`startFromIdea`).
-  The name changes on the Idea page.
+  The name can change at any time ("The name").
   With an empty box it says what to do and starts nothing.
 - The button and Enter both ask first, on one sheet that shows the idea and what the start will cost.
   It also has a box with a suggested name for the game.
@@ -49,6 +49,13 @@ The files are copied in after that, one at a time.
 Leaving the screen keeps the idea and its files until the game starts or the app closes.
 
 On Home, one row above the message box names the open game and its step, with **Play** when there is something to play (`GoOn.tsx`).
+
+## The name
+
+The name changes at any time: with the pen beside it on Home, and with **Change the name** above the Roadmap on every step (`GameName.tsx`).
+The row turns into a box with **Save the name** and **Back**; Enter saves, and Escape leaves the name as it was.
+The game's project takes the new name too, unless the person gave the project a name of its own in Settings (`renameGame`).
+The folder on the computer and the task numbers stay as they are.
 
 ## The cost comes first
 
