@@ -11,14 +11,13 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import checkPackedLicenses from "../scripts/check-packed-licenses.mjs";
 import {
   KEPT_TEXTS,
   licensesText,
-  PACKAGE_LICENSES_FILE,
   packageText,
   productionPackages,
 } from "../scripts/package-licenses";
-import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const scratch: string[] = [];
@@ -38,8 +37,6 @@ function installed(json: object, files: Record<string, string> = {}): string {
 afterEach(() => {
   for (const dir of scratch.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
-
-type Resources = { extraResources?: Array<{ from: string; to: string }> };
 
 describe("the license texts a download carries", () => {
   it("finds a text for every npm package the app depends on", () => {
@@ -89,33 +86,23 @@ describe("the license texts a download carries", () => {
     expect(kept.sort()).toEqual([...named, "git-GPL-2.0.txt"].sort());
   });
 
-  it("packs the texts on every system, and git's, Electron's and Chromium's on a Mac", () => {
-    const config = loadYamlFile("electron-builder.yml") as Resources & { mac: Resources };
-    const shared = [
-      { from: PACKAGE_LICENSES_FILE, to: "licenses/npm-packages-LICENSES.txt" },
-      {
-        from: "src/shared/story/LICENSE-story-boarder.txt",
-        to: "licenses/story-boarder-LICENSE.txt",
-      },
-      {
-        from: "resources/runbooks/game-craft/LICENSE.txt",
-        to: "licenses/gamedev-craft-LICENSE.txt",
-      },
-    ];
-    for (const entry of shared) expect(config.extraResources).toContainEqual(entry);
-    expect(config.mac.extraResources).toEqual([
-      { from: "packaging/license-texts/git-GPL-2.0.txt", to: "licenses/git-LICENSE.txt" },
-      { from: "node_modules/electron/dist/LICENSE", to: "licenses/electron-LICENSE.txt" },
-      {
-        from: "node_modules/electron/dist/LICENSES.chromium.html",
-        to: "licenses/chromium-LICENSES.html",
-      },
-    ]);
-    for (const { from } of [...shared.slice(1), ...(config.mac.extraResources ?? []).slice(0, 1)]) {
-      expect(existsSync(join(root, from)), from).toBe(true);
-    }
-    expect(readFileSync(join(root, "packaging/license-texts/git-GPL-2.0.txt"), "utf8")).toContain(
-      "GNU GENERAL PUBLIC LICENSE",
+  it("stops a package that lacks a license file the configuration names", () => {
+    const resources = installed(
+      { name: "packed" },
+      { "licenses/here.txt": "Text", "licenses/empty.txt": "" },
     );
+    const check = (shared: string[], system: string[]) => () =>
+      checkPackedLicenses({
+        appOutDir: resources,
+        packager: {
+          config: { extraResources: shared.map((to) => ({ to })) },
+          platformSpecificBuildOptions: { extraResources: system.map((to) => ({ to })) },
+          getResourcesDir: (dir) => dir,
+        },
+      });
+    expect(check(["licenses/here.txt", "git"], [])).not.toThrow();
+    expect(check(["licenses/here.txt"], ["licenses/gone.txt"])).toThrow(/licenses\/gone\.txt/);
+    expect(check(["licenses/empty.txt"], [])).toThrow(/licenses\/empty\.txt/);
+    expect(check([], [])).toThrow(/none are named/);
   });
 });
