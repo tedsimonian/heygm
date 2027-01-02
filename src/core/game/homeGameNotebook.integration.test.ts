@@ -59,8 +59,7 @@ it("hears where a landed job changed its file, from the record as the close leav
     seedTask(tasks, {
       id,
       title: id,
-      status: "active",
-      activity: "running",
+      status: "running",
       repoId: GAME,
       repoDir: game,
       worktreeDir,
