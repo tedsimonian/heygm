@@ -134,9 +134,7 @@
   "tests/e2e/discord-events-hold.spec.ts": [
     "a task's hold until a member posts in a Discord channel ends on that member's message, not the bot's or another member's"
   ],
-  "tests/e2e/every-screen.spec.ts": [
-    "every screen opens and can be read, light"
-  ],
+  "tests/e2e/every-screen.spec.ts": ["every screen opens and can be read, light"],
   "tests/e2e/finished-case.spec.ts": [
     "a finished job goes from its place into a case that comes and goes"
   ],
@@ -328,9 +326,7 @@
     "a GM whose main thread is stuck or busy is never restarted, and one stopped with a signal is not even woken",
     "a computer that runs work is restarted once by its background when it stays paused, left running when started by hand, and the home's Activity names it"
   ],
-  "tests/e2e/source-start.spec.ts": [
-    "the isolated source work entry reports its version"
-  ],
+  "tests/e2e/source-start.spec.ts": ["the isolated source work entry reports its version"],
   "tests/e2e/standby-copy.spec.ts": [
     "two computers keep a live copy: one follows, one stops and catches up, all three records compare equal, and a killed home leaves copies that open"
   ],
@@ -343,12 +339,8 @@
   "tests/e2e/status-command.spec.ts": [
     "status observes a live command, its clean stop and its forced stop without starting another app"
   ],
-  "tests/e2e/story.spec.ts": [
-    "the storyboard opens, orders, approves and adds scenes"
-  ],
-  "tests/e2e/studio-hover.spec.ts": [
-    "sliding into a Tasks row from either side opens its summary"
-  ],
+  "tests/e2e/story.spec.ts": ["the storyboard opens, orders, approves and adds scenes"],
+  "tests/e2e/studio-hover.spec.ts": ["sliding into a Tasks row from either side opens its summary"],
   "tests/e2e/tailscale.spec.ts": [
     "built-in Tailscale switch, sign-in, link address, caller label, and gm consent card",
     "controlling computer shows this computer's Tailscale on its own row and signs in separately from the home",
