@@ -1,7 +1,7 @@
 # Checks on a real Windows PC that HeyGM shows its own icon everywhere
 # (docs/windows.md, "The first setup"): in the installer, in the installed
 # program, in the Start menu and on the taskbar, and on the window of a run
-# from source. It installs HeyGM, so it is for a throwaway PC, and keeps a
+# from source. A copy from source leaves the installed app's entry alone. It installs HeyGM, so it is for a throwaway PC, and keeps a
 # picture of the whole screen in -Pictures.
 param(
   [Parameter(Mandatory)][string]$Setup,
@@ -57,6 +57,20 @@ function Save-Screen([string]$name) {
   $shot = [Drawing.Bitmap]::new($bounds.Width, $bounds.Height)
   [Drawing.Graphics]::FromImage($shot).CopyFromScreen($bounds.Location, [Drawing.Point]::Empty, $bounds.Size)
   $shot.Save((Join-Path $Pictures "$name.png"))
+  $shot
+}
+
+# The taskbar is the screen's last 48 rows, and only HeyGM's console is this red.
+function Assert-Taskbar([string]$what, [Drawing.Bitmap]$screen) {
+  $red = 0
+  foreach ($y in ($screen.Height - 48)..($screen.Height - 1)) {
+    foreach ($x in 0..($screen.Width - 1)) {
+      $p = $screen.GetPixel($x, $y)
+      if ([Math]::Abs($p.R - 224) -lt 20 -and [Math]::Abs($p.G - 62) -lt 20 -and [Math]::Abs($p.B - 44) -lt 20) { $red++ }
+    }
+  }
+  "The taskbar with ${what}: $red pixels of HeyGM's red"
+  if ($red -lt 60) { $script:wrong += "The taskbar with $what" }
 }
 
 function Wait-Window([string]$program) {
@@ -65,7 +79,7 @@ function Wait-Window([string]$program) {
     if ($found) { Start-Sleep 8; return $found }
     Start-Sleep 1
   }
-  Save-Screen 'icons-no-window'
+  $null = Save-Screen 'icons-no-window'
   throw "$program opened no window"
 }
 
@@ -89,19 +103,21 @@ Assert-Own 'The Start menu entry' (Get-FileIcon $drawn 32)
 
 Start-Process $link.FullName
 $null = Wait-Window $installed
-Save-Screen 'icons-installed'
+Assert-Taskbar 'the installed program' (Save-Screen 'icons-installed')
 Stop-Program $installed
 
 # A run from source: its program is Electron's, so the window carries the icon.
 $data = Join-Path ([IO.Path]::GetTempPath()) 'heygm-icon-data'
 Start-Process $electron -ArgumentList "`"$root`"", "--user-data-dir=$data" -WorkingDirectory $root
 $source = Wait-Window $electron
-Save-Screen 'icons-from-source'
+Assert-Taskbar 'a run from source' (Save-Screen 'icons-from-source')
 foreach ($kind in 1, 0) {
   $handle = [Native]::SendMessageW($source.MainWindowHandle, 0x7F, [IntPtr]$kind, [IntPtr]::Zero)
   if ($handle -eq [IntPtr]::Zero) { $wrong += 'The window of a run from source, which has no icon'; continue }
   Assert-Own 'The window of a run from source' ([Drawing.Icon]::FromHandle($handle).ToBitmap())
 }
 Stop-Program $electron
+$kept = (New-Object -ComObject WScript.Shell).CreateShortcut($link.FullName).TargetPath
+if ($kept -ne $installed) { $wrong += "The Start menu entry, which now opens $kept" }
 
 if ($wrong) { throw "Not HeyGM's icon: $($wrong -join '; ')" }
