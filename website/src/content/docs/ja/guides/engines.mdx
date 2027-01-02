@@ -1,0 +1,47 @@
+---
+title: エンジンを選ぶ
+description: 決めるのはゲーム。HeyGM はどのエンジンでも使えます。
+---
+import Pick from '../../../../components/Pick.astro';
+
+どのエンジンがいいかをネットで調べ始めると、1 週間読み続けることになります。答えはゲームしだいなので、まずそこから始めましょう。
+
+<Pick
+	title="何を作っていますか？"
+	answers={[
+		{ pick: '選択肢のある物語', name: "Ren'Py か Twine", text: '枝分かれする物語のために作られています。' },
+		{ pick: '2D ゲーム', name: 'Godot か GameMaker', text: '2D のツールが強く、すぐに試せます。アクション、ローグライク、サバイバルにぴったりです。' },
+		{ pick: 'ブラウザーゲーム', name: 'Phaser か Godot', text: 'Phaser はウェブのために作られ、Godot はウェブに書き出せます。' },
+		{ pick: 'コードなしの 2D', name: 'GDevelop か Construct 3', text: 'イベントとブロックで組み立てます。' },
+		{ pick: '王道の RPG', name: 'RPG Maker MZ', text: 'マップ、戦闘、会話が最初から入っています。' },
+		{ pick: '小さな 3D ゲーム', name: 'Godot か Unity', text: '大がかりな 3D 環境より軽く始められます。' },
+		{ pick: '大量のユニット', name: 'Unity か Unreal Engine', text: 'どちらも、たくさんの動くものをさばけます。' },
+		{ pick: '本物のような 3D の世界', name: 'Unreal Engine か Unity', text: 'グラフィックのツールがいちばん強力です。' },
+	]}
+/>
+
+HeyGM にひいきのエンジンはありません。「プロトタイプ」のステップで、ジャンル、見た目、機能、対応機器を見て、理由と一緒に 2 つ提案します。価格やライセンスがそれを左右することはありません。どちらかを選んでも、別のものを選んでも、HeyGM が聞いたことのないエンジンを挙げてもかまいません。
+
+## そもそもエンジンは必要？
+
+いらないことも多いものです。ブラウザー向けの小さな 2D ゲームはエンジンなしで気持ちよく動きますし、最初のプロトタイプもそうやって作られます。文章と選択肢の物語なら [Twine](https://twinery.org/) で十分です。ゲームが求めてきたら、いつでもエンジンに移れます。
+
+## エンジンの費用
+
+ほとんどのゲームは、エンジンに何も払わずに終わります。それでも、ヒットしたときにどうなるかは知っておきましょう。
+
+| エンジン | 払う額 |
+| --- | --- |
+| **Godot** | ずっと無料。ゲームに [ライセンスの文章](https://godotengine.org/license/) を入れてください |
+| **Unity** | Personal は無料。年間の売り上げか資金調達が $200,000 を超えると [有料プラン](https://unity.com/products/pricing-updates) が必要です |
+| **Unreal Engine** | ゲームの売り上げの最初の $1,000,000 までは無料。その後は [売り上げの 5%](https://www.unrealengine.com/license)（Epic Games Store での販売分を除く）、または [Epic の Launch Everywhere プログラムのゲームなら 3.5%](https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9) |
+
+たとえば、Unreal で作ったゲームが Steam で $1,200,000 を売り上げたとします。最初の $1,000,000 はあなたのもの。残りの $200,000 の 5%、つまり $10,000 を払います。
+
+価格は 2026 年 12 月 26 日に確認しました。販売を始める前に、エンジン公式のページを読んでください。
+
+## 次のステップ
+
+- [エンジンを準備する](../../features/engine-setup/)
+- [スタジオにつなぐ](../../features/game-tools/)
+- [ストアを選ぶ](../stores/)。ストアにも費用があります
