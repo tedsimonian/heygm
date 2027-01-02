@@ -207,7 +207,7 @@ const OPENROUTER_PICTURE_USD = paidJobEstimate([OPENROUTER_PICTURE]) ?? 0;
 
 /** The fixed words for an OpenRouter picture that would pass the person's limit for paid jobs. */
 // i18n-exempt: served to a helper model
-const OVER_LIMIT_WORDS = `an OpenRouter picture costs about $${OPENROUTER_PICTURE_USD.toFixed(2)}, and this task has reached the amount the person lets paid pictures cost before they are asked. Stop here: report how many more pictures the work needs and about what they cost, and that the person allows them by raising that amount under Paid art and sound in Settings`;
+const ASK_FIRST_WORDS = `an OpenRouter picture costs about $${OPENROUTER_PICTURE_USD.toFixed(2)}, and this task has reached the amount the person lets paid pictures cost before they are asked. Stop here: report how many more pictures the work needs and about what they cost, and that the person allows them by raising that amount under Paid art and sound in Settings`;
 
 /** What a picture paid from a balance adds to its answer, so the person hears the cost. */
 function costWords(usage: GmUsage | undefined): string {
@@ -466,7 +466,7 @@ export async function generateImage(
     const passesOn = failure === "limited" || failure === "balance" || failure === "key";
     if (!passesOn || signal?.aborted) break;
   }
-  if (overLimit) return failed(OVER_LIMIT_WORDS);
+  if (overLimit) return failed(ASK_FIRST_WORDS);
   if (last) return failed(failureWords(last.row, last.failure));
   // i18n-exempt: served to a helper model
   if (noCodexModel) return failed("no Codex model is in use");
