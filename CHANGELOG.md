@@ -2,6 +2,16 @@
 
 Every version of HeyGM, newest first.
 
+## 0.5.0 (2027-01-02)
+
+### New
+
+- **See what you are changing, big**: Editors put the thing you picked on a big stage, in your game's own art, with the rest in a row under it and its numbers beside it. When your game opens as a page, the running game takes the picture's place. Change a number, press Play with your changes, and feel it before you save.
+
+### Fixed
+
+- **Sliders fill the right way in right-to-left languages**: In Arabic and other languages read from right to left, a slider's color now ends at its handle.
+
 ## 0.4.1 (2027-01-02)
 
 ### Better
