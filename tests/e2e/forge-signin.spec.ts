@@ -8,6 +8,7 @@ import { TaskStore } from "../../src/core/storage/taskRecords";
 import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS } from "../../src/shared/forges";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { CHECK_WORDS, MERGE_WORDS } from "../../src/shared/vocabulary";
+import { shellProgram } from "../helpers/programStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { API_WRITE_GUARD_MARKER, mergeWriteCases } from "./apiWriteCases";
 import {
@@ -459,7 +460,7 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
  */
 function standInGitHubCli(): { path: string; calls: () => string[] } {
   const dir = scratchDir("heygm-github-cli-");
-  const log = join(dir, "gh-calls.log");
+  const log = join(dir, "gh-calls.log").replaceAll("\\", "/");
   const path = join(dir, "gh");
   writeFileSync(
     path,
@@ -467,7 +468,7 @@ function standInGitHubCli(): { path: string; calls: () => string[] } {
     { mode: 0o755 },
   );
   return {
-    path,
+    path: shellProgram(path),
     calls: () => (existsSync(log) ? readFileSync(log, "utf8").trimEnd().split("\n") : []),
   };
 }

@@ -53,5 +53,6 @@ export async function computerMemory(): Promise<ResourceMemory | null> {
       { ...base, purgeableBytes: 0 },
       await readMacMemoryFacts(memoryPressureStandIn(process.env, false)),
     );
-  return null;
+  // Windows' own free figure already counts what it can hand out.
+  return platform() === "win32" ? base : null;
 }

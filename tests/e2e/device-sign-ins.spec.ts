@@ -32,11 +32,11 @@ import {
   GITHUB_ENTERPRISE,
 } from "../../src/shared/forges";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { INTEGRATIONS_WORDS } from "../../src/shared/integrations";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import type { AccountSpend } from "../../src/shared/quota";
 import { type DeviceSignIns, signInPlace } from "../../src/shared/signIns";
 import { signInsGitSends } from "../helpers/gitUpstream";
+import { shellProgram } from "../helpers/programStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
@@ -60,6 +60,7 @@ import { type HelperRun, startHelper } from "./helperRun";
 import { askFirstmate } from "./lastTurn";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { readInMain } from "./mainProcess";
+import { writeMockClaudeClient } from "./mockClaudeClient";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import {
   closeModelPanel,
@@ -429,6 +430,10 @@ async function homeAndComputer(
     ...(options.github ? { env: options.github.env } : {}),
   });
   apps.push(app);
+  // That computer looks for Claude Code's program itself, and offers to install
+  // one it cannot find. It finds this stand-in, never the one on the machine
+  // that plays the test, which may have none.
+  process.env.HEYGM_CLAUDE_CLI = writeMockClaudeClient(scratchDir("heygm-claude-stub-"));
   const { page } = app;
   const invite = await page.evaluate(() => window.heygm.devices.invite({ kind: "work" }));
   const dataDir = scratchDir("heygm-e2e-computer-");
@@ -1171,7 +1176,7 @@ test("a computer signs in to GitHub Enterprise with a key typed here, by keys, a
 /** GitHub CLI on the computer, signed in to github.com with a sign-in of its own; it logs every call. */
 function standInGitHubCli(): { path: string; calls: () => string[] } {
   const dir = scratchDir("heygm-e2e-computer-gh-");
-  const log = join(dir, "gh-calls.log");
+  const log = join(dir, "gh-calls.log").replaceAll("\\", "/");
   const path = join(dir, "gh");
   writeFileSync(
     path,
@@ -1179,7 +1184,7 @@ function standInGitHubCli(): { path: string; calls: () => string[] } {
     { mode: 0o755 },
   );
   return {
-    path,
+    path: shellProgram(path),
     calls: () => (existsSync(log) ? readFileSync(log, "utf8").trimEnd().split("\n") : []),
   };
 }

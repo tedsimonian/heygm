@@ -324,7 +324,10 @@ for (const runtime of READER_RUNTIMES) {
       (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcome ?? "";
     // A file outside its working copy is refused; its own project's answer
     // arrives fenced; another project is never read.
-    expect(firstReport).toContain(`${UNSAFE_DATA_READER_FILE} is outside this task's working copy`);
+    // Windows writes the same path with its own slashes, and may name the drive.
+    expect(firstReport.replace(/[A-Z]:(?=\\)/g, "").replaceAll("\\", "/")).toContain(
+      `${UNSAFE_DATA_READER_FILE} is outside this task's working copy`,
+    );
     // The file's own words never reached the crewmate.
     expect(firstReport).not.toMatch(/localhost/);
     expect(firstReport).toContain("github-data");

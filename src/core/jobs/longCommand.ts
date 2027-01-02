@@ -3,8 +3,11 @@
  * characters, and a quote or a backslash in an argument can take two. Node
  * then answers ENAMETOOLONG and the command never runs, so a helper that
  * writes a long file through its shell wrote nothing.
+ *
+ * Git Bash cuts a shorter one: a command of 22,700 characters reached the bash
+ * it hands over to without its end, and one of 6,700 reached it whole.
  */
-const LINE_ROOM = 24_000;
+const LINE_ROOM = 6_000;
 
 /**
  * For a command too long for one line on Windows: the word Git Bash's `-c`

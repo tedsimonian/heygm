@@ -15,9 +15,16 @@ function run(command: string) {
 describe("a command too long for one line on Windows", () => {
   it("stays on the line when it fits, its quotes counted twice", () => {
     expect(longCommandWord("echo hi")).toBeUndefined();
-    expect(longCommandWord("x".repeat(24_000))).toBeUndefined();
-    expect(longCommandWord('"'.repeat(12_001))).toBeDefined();
-    expect(longCommandWord('"'.repeat(12_000))).toBeUndefined();
+    expect(longCommandWord("x".repeat(6_000))).toBeUndefined();
+    expect(longCommandWord('"'.repeat(3_001))).toBeDefined();
+    expect(longCommandWord('"'.repeat(3_000))).toBeUndefined();
+  });
+
+  it("reaches the second bash whole when it stays on the line", () => {
+    const command = `printf '%s' '${"x".repeat(5_900)}' | wc -c`;
+    expect(longCommandWord(command)).toBeUndefined();
+    const args = ["-c", 'exec "$@" 2>&1', "sh", "/usr/bin/env", "bash", "-c", command];
+    expect(spawnSync(BASH as string, args, { encoding: "utf8" }).stdout.trim()).toBe("5900");
   });
 
   it("runs whole from the shell's input, with no words of its own, and finds its input empty", () => {

@@ -1,5 +1,4 @@
 import { cpSync, rmSync } from "node:fs";
-import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
@@ -16,6 +15,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { openSettingsPlace } from "./settingsPlaces";
+import { thisUser } from "./thisUser";
 
 /**
  * One computer, one row (docs/devices.md, "One computer, one entry"; INF-4835's
@@ -32,7 +32,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 
 const PROJECT = "ledger";
 const AIR = "MacBook Air";
-const user = { name: userInfo().username, uid: userInfo().uid };
+const user = thisUser();
 
 const topLine = (page: Page) => page.locator("[data-remote-control]");
 

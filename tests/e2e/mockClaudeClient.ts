@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { CLAUDE_FOLDER_FILE, ownFolderFor } from "../../src/core/claude/claudeAuth";
 import { OWN_FOLDER_PREFIX } from "../../src/core/claude/claudeTranscript";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
-import { startableScript } from "../helpers/programStandIn";
+import { shellProgram, startableScript } from "../helpers/programStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 
 /**
@@ -919,7 +919,7 @@ exec ${shellLiteral(client)} "$@"
     { mode: 0o755 },
   );
   chmodSync(path, 0o755);
-  return path;
+  return shellProgram(path);
 }
 
 /** The initialize handshake reads rows or the client's literal error response from this file. */

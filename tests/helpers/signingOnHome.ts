@@ -33,7 +33,7 @@ export function signingOnHome(): {
       "[gpg]",
       "\tformat = ssh",
       '[gpg "ssh"]',
-      `\tprogram = ${signer}`,
+      `\tprogram = ${JSON.stringify(signer)}`,
       "[commit]",
       "\tgpgsign = true",
       "[tag]",
@@ -46,6 +46,7 @@ export function signingOnHome(): {
       const env: NodeJS.ProcessEnv = {
         ...base,
         HOME: home,
+        USERPROFILE: home,
         XDG_CONFIG_HOME: join(home, ".config"),
       };
       // It would read global settings from somewhere other than this HOME.

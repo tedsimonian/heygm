@@ -173,6 +173,8 @@ export async function readFrameOnce<T>(
       return await held.locator("body").evaluate(read);
     } catch (error) {
       if (!(await holder.evaluate((element) => element.isConnected))) return gone;
+      // The engine dropped the answer before it was read, so the next look asks again.
+      if (String(error).includes("promise was garbage collected")) return gone;
       throw error;
     }
   } finally {

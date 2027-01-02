@@ -25,8 +25,12 @@ export const SCREEN_EVIDENCE = "The screen's response";
 const [evidenceLead = "", evidenceTail = ""] = crewmateEvidenceNote("\u0000").split("\u0000");
 const pattern = (words: string) => words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const EVIDENCE = new RegExp(
-  `${pattern(evidenceLead)}(\\/[^\\n"\\\\]+?)${pattern(evidenceTail.slice(0, 15))}`,
+  `${pattern(evidenceLead)}((?:\\/|[A-Za-z]:)[^\\n"]+?)${pattern(evidenceTail.slice(0, 15))}`,
 );
+
+/** The evidence folder a request names, a Windows path's backslashes read back from its JSON. */
+const evidenceFolder = (body: unknown) =>
+  JSON.stringify(body).match(EVIDENCE)?.[1]?.replaceAll("\\\\", "\\");
 
 function steps(head: string, evidence: string): ScriptedCall[] {
   const record = (text: string, validation: LiveValidationInput): ScriptedCall => ({
@@ -160,7 +164,7 @@ export const plannedGap: Scenario =
     if (!turn.results.length)
       return { calls: [{ name: "bash", args: { command: "git rev-parse HEAD" } }] };
     const head = turn.results[0]?.match(/[0-9a-f]{40}/)?.[0];
-    const evidence = JSON.stringify(body).match(EVIDENCE)?.[1];
+    const evidence = evidenceFolder(body);
     if (!head || !evidence)
       throw new Error("The scripted helper needs its commit and its evidence folder.");
     const all = steps(head, evidence);
@@ -277,7 +281,7 @@ export const plannedGapFail: Scenario =
     if (!turn.results.length)
       return { calls: [{ name: "bash", args: { command: "git rev-parse HEAD" } }] };
     const head = turn.results[0]?.match(/[0-9a-f]{40}/)?.[0];
-    const evidence = JSON.stringify(body).match(EVIDENCE)?.[1];
+    const evidence = evidenceFolder(body);
     if (!head || !evidence)
       throw new Error("The scripted helper needs its commit and its evidence folder.");
     const next = failSteps(head, evidence)[turn.results.length - 1];

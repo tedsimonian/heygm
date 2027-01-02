@@ -61,6 +61,7 @@ import {
 import { settingRow, settingsSection } from "./settings";
 import { showCard, shownCard } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
+import { thisUser } from "./thisUser";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -906,7 +907,7 @@ test("a computer added by its address while closed lets the run's Start at login
       text: (await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }))).link,
       dataDir: join(userDataDir, "work"),
       io: { say: () => {}, ask: async () => "yes" },
-      device: { name: "Mac mini", user: { name: userInfo().username, uid: userInfo().uid } },
+      device: { name: "Mac mini", user: thisUser() },
       timeoutMs: 10_000,
     });
     if (!joined.ok) throw new Error(joined.reason);

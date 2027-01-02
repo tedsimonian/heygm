@@ -216,16 +216,16 @@ test("a game is played only after a yes from the keyboard, and each result says 
       await regionShot(section, evidence("settings.png"));
       // An engine that is not here says how to install it, from the keyboard too.
       await pressKey(missing, "Enter");
-      const how = section.getByLabel(m.playtestHowLabel({ engine: "RPG Maker MZ" }));
-      await pressKey(how, "Enter");
-      await expect(section.locator('[data-engine-setup="rpgmaker"]')).toBeVisible();
-      await pressKey(section.getByLabel(m.playtestHowLabel({ engine: "Defold" })), "Enter");
-      await expect(section.locator('[data-engine-setup="defold"] li')).toHaveCount(3);
-      await regionShot(
-        settingRow(page, "playtest-engine").filter({ hasText: "Defold" }),
-        evidence("install.png"),
-      );
       if (["linux", "win32"].includes(process.platform)) {
+        const how = section.getByLabel(m.playtestHowLabel({ engine: "RPG Maker MZ" }));
+        await pressKey(how, "Enter");
+        await expect(section.locator('[data-engine-setup="rpgmaker"]')).toBeVisible();
+        await pressKey(section.getByLabel(m.playtestHowLabel({ engine: "Defold" })), "Enter");
+        await expect(section.locator('[data-engine-setup="defold"] li')).toHaveCount(3);
+        await regionShot(
+          settingRow(page, "playtest-engine").filter({ hasText: "Defold" }),
+          evidence("install.png"),
+        );
         const android = settingRow(page, "playtest-android");
         const steps = m.playtestHowLabel({ engine: m.playtestAndroid() });
         await pressKey(android.getByLabel(steps), "Enter");

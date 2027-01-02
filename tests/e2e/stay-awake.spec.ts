@@ -10,7 +10,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchClaudeCrew } from "./claudeCrew";
 import { CLAUDE_CREW_PROMPT_MARKER } from "./crewScripts";
-import { openDevices } from "./deviceFixtures";
+import { openDevices, openDevicesPage } from "./deviceFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -80,6 +80,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
       const first = await startHeldTurn(launched, `count the rivets ${CLAUDE_CREW_PROMPT_MARKER}`);
       await expect.poll(() => sleepHolds(pid).length, { timeout: 15_000 }).toBe(1);
       await openDevices(page);
+      await openDevicesPage(page, "here");
       await expect(ownAwakeLine(page)).toHaveText(m.settingsDevicesAwakeKeeps());
 
       await page.evaluate((id) => window.heygm.task.interrupt(id), first);
@@ -161,6 +162,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
       const { page } = launched;
       await startHeldTurn(launched, `count the rivets ${CLAUDE_CREW_PROMPT_MARKER}`);
       await openDevices(page);
+      await openDevicesPage(page, "here");
       await expect(ownAwakeLine(page)).toHaveText(m.settingsDevicesAwakeBattery());
       expect(sleepHolds(pid)).toEqual([]);
     } finally {
@@ -211,6 +213,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
       await expect.poll(() => jev.asked.length, { timeout: 30_000 }).toBeGreaterThan(0);
       expect(jev.asked[0]?.standing_directions).toBe(`da: ${NEVER_AWAKE}`);
       await openDevices(page);
+      await openDevicesPage(page, "here");
       await expect(ownAwakeLine(page)).toHaveText(
         m.settingsDevicesAwakeSleepsDirection({ direction: NEVER_AWAKE }),
       );

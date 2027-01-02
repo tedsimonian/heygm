@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 import { REPOSITORY_GIT_VARIABLES } from "../../src/core/hostEnv";
 import { appPathsFor } from "../../src/core/paths";
@@ -115,7 +115,7 @@ test("an app started inside a git bisect run step commits only in its own folder
   }
 
   for (const workspace of [paths.personalWorkspaceDir, paths.defaultWorkspaceDir]) {
-    expect(git(workspace, "rev-parse", "--absolute-git-dir")).toBe(
+    expect(resolve(git(workspace, "rev-parse", "--absolute-git-dir"))).toBe(
       realpathSync(join(workspace, ".git")),
     );
     expect(git(workspace, "log", "--format=%s"), workspace).not.toBe("");

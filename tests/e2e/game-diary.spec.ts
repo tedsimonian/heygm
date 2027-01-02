@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
-import { expectClearOf, within } from "./layout";
+import { expectClearOf, resizeWindow, within } from "./layout";
 import { heldHelper } from "./scenarios/heldHelper";
 import { setThemeViaSettings } from "./theme";
 import { pressKey } from "./windowKeys";
@@ -122,14 +122,7 @@ test("the studio shows a game while it is built, and it can be played early", as
         [1360, 900],
         [960, 640],
       ] as const) {
-        await app.evaluate(
-          ({ BrowserWindow }, size) => {
-            for (const win of BrowserWindow.getAllWindows())
-              if (win.isVisible()) win.setContentSize(...size);
-          },
-          [width, height] as [number, number],
-        );
-        await expect.poll(() => page.evaluate(() => innerWidth)).toBe(width);
+        await resizeWindow(app, page, { width, height });
         await fact.click();
         await expect(screen.locator("img")).toBeVisible();
         const window = { x: 0, y: 0, width, height };

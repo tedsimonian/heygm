@@ -10,6 +10,8 @@ import { FIRSTMATE_PERSONA, KIND_CLASSIFIER_OPENING } from "../../../src/core/pi
 import { STARTER_SLOTS } from "../../../src/shared/modelSlots";
 import { BEDROCK_PROVIDER_ID } from "../../../src/shared/providers";
 import { bedrockEvent as event } from "../../helpers/bedrockEventStream";
+import { SH_PATH } from "../../helpers/programName";
+import { startableScript, windowsProgram } from "../../helpers/programStandIn";
 import { scratchDir } from "../../helpers/scratchDirs";
 import {
   seedAccountAuth,
@@ -111,7 +113,9 @@ esac
 `,
     { mode: 0o700 },
   );
-  return executable;
+  return process.platform === "win32"
+    ? windowsProgram(executable, [SH_PATH, executable])
+    : executable;
 }
 
 /** A policy file private to this worker and a witness of the real child environment. */
@@ -150,7 +154,7 @@ child.on('exit', code => process.exit(code ?? 1));
   setManaged("off");
   return {
     env: {
-      HEYGM_CLAUDE_CLI: wrapper,
+      HEYGM_CLAUDE_CLI: startableScript(wrapper),
       HEYGM_PLACED_CLAUDE_POLICY_FIXTURE: policy,
       CLAUDE_CODE_USE_BEDROCK: "1",
       AWS_PROFILE: "ambient",

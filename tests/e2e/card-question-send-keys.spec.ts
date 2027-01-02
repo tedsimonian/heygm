@@ -145,6 +145,8 @@ test("the send key in a card's question sends a reply, and only the person's own
       await inQuestion("#sign");
       await typeInto(body.locator("#sign"), "Petrel");
       await sendKey("#sign");
+      // Its own offer lands first, after the bridge's timer and a round trip: a slow machine takes a moment.
+      await page.waitForTimeout(500);
       await body.locator("#line").evaluate(() => {
         (window as unknown as { makeSendKey: () => void }).makeSendKey();
       });

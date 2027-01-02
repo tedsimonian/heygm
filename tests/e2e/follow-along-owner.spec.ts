@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { joinHome } from "../../src/core/helper/join";
@@ -15,6 +14,7 @@ import {
   type ServiceManagerStandIn,
   serviceManagerStandIn,
 } from "./serviceManagerStandIn";
+import { thisUser } from "./thisUser";
 
 /**
  * Following along beside a command (docs/view.md, "Following along"; the review of INF-5409):
@@ -36,7 +36,7 @@ import {
  */
 
 const LABEL = runLabelOf("dev");
-const user = { name: userInfo().username, uid: userInfo().uid };
+const user = thisUser();
 
 let standIn: ServiceManagerStandIn | null = null;
 

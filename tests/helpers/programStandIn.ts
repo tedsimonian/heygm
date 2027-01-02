@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { SH_PATH } from "./programName";
 import { scratchDir } from "./scratchDirs";
 
 /**
@@ -115,7 +116,10 @@ function windowsLauncher(): string {
 export function windowsProgram(path: string, command: readonly string[]): string {
   const program = path.endsWith(".exe") ? path : `${path}.exe`;
   mkdirSync(dirname(program), { recursive: true });
-  writeFileSync(`${program}.command`, command.map((word) => `"${word}"`).join(" "));
+  writeFileSync(
+    `${program}.command`,
+    command.map((word) => `"${word.replaceAll('"', '\\"')}"`).join(" "),
+  );
   copyFileSync(windowsLauncher(), program);
   return program;
 }
@@ -125,4 +129,9 @@ export function startableScript(script: string): string {
   return process.platform === "win32"
     ? windowsProgram(script.replace(/\.[cm]?js$/, ""), [process.execPath, script])
     : script;
+}
+
+/** The path that starts a shell script by its first line: itself, or its program on Windows. */
+export function shellProgram(script: string): string {
+  return process.platform === "win32" ? windowsProgram(script, [SH_PATH, script]) : script;
 }

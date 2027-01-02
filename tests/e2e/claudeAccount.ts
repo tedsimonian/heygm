@@ -5,6 +5,7 @@
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { shellProgram } from "../helpers/programStandIn";
 import { type LaunchedApp, type LaunchOptions, launchApp } from "./launch";
 import { claudeOwnFolderHome, signedInClaudeHome } from "./mockClaudeClient";
 
@@ -82,7 +83,7 @@ export function claudeSettingsGateway(address: string, token: string) {
       join(claude, "settings.json"),
       `${JSON.stringify(
         {
-          apiKeyHelper: command,
+          apiKeyHelper: shellProgram(command).replaceAll("\\", "/"),
           env: { ANTHROPIC_BASE_URL: address, DISABLE_TELEMETRY: "1" },
           model: "opus",
         },

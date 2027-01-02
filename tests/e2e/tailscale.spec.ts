@@ -1,5 +1,5 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir, userInfo } from "node:os";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { claimLink } from "@core/devices/dial";
 import { JoinedHome } from "@core/devices/joinedHome";
@@ -21,6 +21,7 @@ import {
 import { type HelperRun, startHelper } from "./helperRun";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
+import { thisUser } from "./thisUser";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -171,7 +172,7 @@ test("controlling computer shows this computer's Tailscale on its own row and si
       kind: "mac",
       name: "MacBook Air",
       window: true,
-      user: { name: userInfo().username, uid: userInfo().uid },
+      user: thisUser(),
     });
     new JoinedHome(join(airData, "joined")).join(grant, Date.now(), "MacBook Pro");
 
@@ -285,7 +286,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
       io: { say: () => {}, ask: async () => "yes" },
       device: {
         name: "Linux Box",
-        user: { name: userInfo().username, uid: userInfo().uid },
+        user: thisUser(),
       },
       timeoutMs: 5_000,
     });
@@ -308,7 +309,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
       kind: "mac",
       name: "MacBook Air",
       window: true,
-      user: { name: userInfo().username, uid: userInfo().uid },
+      user: thisUser(),
     });
     const airId = airGrant.deviceId;
     new JoinedHome(join(airData, "joined")).join(airGrant, Date.now(), "MacBook Pro");
@@ -467,7 +468,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
     preferExistingProxy: true,
   });
   try {
-    const user = { name: userInfo().username, uid: userInfo().uid };
+    const user = thisUser();
     const invite = async (kind: "mac" | "work") =>
       (await pro.page.evaluate((k) => window.heygm.devices.invite({ kind: k }), kind)).link;
 
@@ -645,7 +646,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
   });
   const phones: Awaited<ReturnType<typeof connectClient>>[] = [];
   try {
-    const user = { name: userInfo().username, uid: userInfo().uid };
+    const user = thisUser();
     const join_ = async (name: string) => {
       const link = (await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" })))
         .link;

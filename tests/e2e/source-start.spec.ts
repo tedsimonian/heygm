@@ -59,16 +59,17 @@ test("a source desktop opens with private state and a usable host bridge", async
 test("the isolated source work entry reports its version", async () => {
   const home = scratchDir("heygm-source-work-home-");
   const data = scratchDir("heygm-source-work-data-");
+  // Windows counts an empty name as set, and then Electron starts as plain Node.
+  const { ELECTRON_RUN_AS_NODE: _node, ELECTRON_RENDERER_URL: _url, ...base } = hostEnv();
   const result = await promisify(execFile)(
     electronPath as unknown as string,
     [builtAppDir(), "work", "version"],
     {
       timeout: 20_000,
       env: {
-        ...hostEnv(),
-        ELECTRON_RENDERER_URL: "",
-        ELECTRON_RUN_AS_NODE: "",
+        ...base,
         HOME: home,
+        USERPROFILE: home,
         TMPDIR: scratchDir("heygm-source-work-tmp-"),
         CFFIXED_USER_HOME: home,
         XDG_CONFIG_HOME: join(home, ".config"),
