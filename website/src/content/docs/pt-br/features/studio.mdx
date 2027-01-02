@@ -1,0 +1,73 @@
+---
+title: O estúdio
+description: Um GM para conversar, e tantos agentes de IA quanto o seu jogo precisar.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+O HeyGM é uma fábrica de software para jogos, e uma fábrica funciona com muitos agentes de IA ao mesmo tempo. Você poderia cuidar de todos. Ou poderia falar com um só.
+
+Esse é o seu **GM**. Em um RPG de mesa, o game master ouve os jogadores e conduz a aventura inteira. O seu ouve você e conduz o estúdio.
+
+<Look
+	alt="O estúdio: um console portátil vermelho no centro de uma placa de circuito, com cartuchos trabalhando em lugares chamados design do jogo, história, fases, interface, som, arte, animação, código, testes e lançamento."
+	stops={[
+		{ screen: 'studio', name: 'A placa', text: 'Seu estúdio trabalhando. Dá para sentir o movimento sem ler tudo.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'O GM', text: 'Ele transforma o que você diz em trabalhos, distribui e traz os resultados de volta.' },
+		{ screen: 'studio', area: '9 45 52 24', name: 'Os caras', text: 'Um cartucho aceso está trabalhando. Um que salta para fora precisa de você. Aperte para ver o que foi pedido a ele, qual modelo usa e quanto gastou.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Os trabalhos', text: 'Cada trabalho tem um nome simples, e você abre quando quiser.' },
+	]}
+/>
+
+## Tantos caras quanto o trabalho precisar
+
+Três programadores, quatro artistas e um tester no mesmo momento? Seu GM põe todos para trabalhar. Os únicos limites são o seu computador e o seu plano de IA, e dá para [adicionar outro computador](../../setup/computers/).
+
+<Try
+	scene="fleet"
+	title="Qual é o tamanho do trabalho?"
+	alt="O GM no centro de uma placa grande. Conforme o trabalho cresce, mais e mais cartuchos se encaixam em volta dele."
+	slide={{ key: 'much', label: 'Tamanho do trabalho', from: 0, to: 100, at: 35, low: 'Um conserto pequeno', high: 'A demo inteira' }}
+/>
+
+## Conheça os caras
+
+Cada parte de fazer um jogo tem o seu próprio tipo de cara.
+
+<Pick
+	title="Quem faz o quê?"
+	answers={[
+		{ pick: 'Design do jogo', name: 'O cara do design', text: 'Regras, sistemas, e como o jogo se ensina sozinho sem uma parede de texto de tutorial.' },
+		{ pick: 'História', name: 'O cara da história', text: 'Personagens, cenas, escolhas e diálogos. <a href="../story/">Veja o storyboard</a>' },
+		{ pick: 'Fases', name: 'O cara das fases', text: 'Mapas, ritmo e onde deve ficar o primeiro susto.' },
+		{ pick: 'Interface', name: 'O cara da interface', text: 'Menus, HUD e tudo o que os jogadores leem.' },
+		{ pick: 'Som', name: 'O cara do som', text: 'Efeitos, música e vozes.' },
+		{ pick: 'Arte', name: 'O cara da arte', text: 'Imagens, sprites, modelos e um estilo que une tudo. <a href="../art-and-sound/">Arte e som</a>' },
+		{ pick: 'Animação', name: 'O cara da animação', text: 'Movimento, timing e sensação. O motivo de um pulo ser gostoso.' },
+		{ pick: 'Código', name: 'O cara do código', text: 'O código que faz tudo funcionar.' },
+		{ pick: 'Testes', name: 'O cara dos testes', text: 'Joga as versões e verifica o trabalho dos outros. <a href="../playtesting/">Como funciona o playtest</a>' },
+		{ pick: 'Lançamento', name: 'O cara do lançamento', text: 'Versões, lojas e atualizações.' },
+	]}
+/>
+
+Você nunca precisa escolher. Diga “deixe o chefe mais assustador”, e o GM descobre se é questão de som, de animação ou dos dois.
+
+## O que acontece quando você pede
+
+1. **Você diz o que quer,** digitando ou [falando](../../setup/voice-and-shortcuts/).
+2. **O GM divide.** Trabalhos que não dependem um do outro andam ao mesmo tempo.
+3. **Cada cara trabalha na própria cópia** do seu jogo, então ninguém tropeça em ninguém.
+4. **O HeyGM [verifica o resultado](../playtesting/).** Ele abre o jogo, joga e deixa um juiz comparar com a sua visão. Uma versão que falha volta.
+5. **Você joga.** Fique com ela, peça outra passada ou descarte.
+
+:::tip[Fale como em um set de filmagem]
+Diga o que o jogador deve sentir. “Na caverna, a gente tem que sentir que está prendendo a respiração” leva você mais longe do que “reduza a luz ambiente em 20%”. Se você quer exatamente 20%, diga, e vai ter exatamente 20%.
+:::
+
+## Próximos passos
+
+- [Deixe o estúdio continuar construindo](../keep-building/) enquanto você faz outra coisa
+- [Responda com imagens](../questions/) quando faltarem palavras
+- [Veja como o estúdio divide um só registro](../one-record/) do seu jogo
+- [Escolha quais modelos fazem quais trabalhos](../../setup/ai/)

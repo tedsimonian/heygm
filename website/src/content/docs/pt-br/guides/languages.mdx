@@ -1,0 +1,45 @@
+---
+title: Fale mais idiomas
+description: Prepare-se no primeiro dia, traduza no fim.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Aqui está um botão desenhado para o inglês, e um feito para crescer.
+
+<Pick
+	title="Qual idioma?"
+	answers={[
+		{ pick: 'Inglês', name: 'Cabe nos dois', text: '<span class="sample-word tight">Settings</span> <span class="sample-word">Settings</span>' },
+		{ pick: 'Alemão', name: 'Fica sem espaço', text: '<span class="sample-word tight" lang="de">Einstellungen</span> <span class="sample-word" lang="de">Einstellungen</span>' },
+		{ pick: 'Francês', name: 'Um pouco comprido demais', text: '<span class="sample-word tight" lang="fr">Paramètres</span> <span class="sample-word" lang="fr">Paramètres</span>' },
+		{ pick: 'Japonês', name: 'Curto, se a sua fonte tiver os caracteres', text: '<span class="sample-word tight" lang="ja">設定</span> <span class="sample-word" lang="ja">設定</span>' },
+		{ pick: 'Árabe', name: 'Lê-se da direita para a esquerda', text: '<span class="sample-word tight" lang="ar" dir="rtl">الإعدادات</span> <span class="sample-word" lang="ar" dir="rtl">الإعدادات</span>' },
+		{ pick: 'Um inventado', name: 'Acha o problema antes de você traduzir', text: '<span class="sample-word tight">[Šéţţîñĝš ~~~]</span> <span class="sample-word">[Šéţţîñĝš ~~~]</span>' },
+	]}
+/>
+
+Uma palavra curta em inglês pode precisar de [duas ou três vezes o espaço](https://www.w3.org/International/articles/article-text-size) em outro idioma. O HeyGM prepara o seu jogo para isso desde o começo, mesmo que você só planeje lançar em um.
+
+## Pronto desde o primeiro dia
+
+- **Cada palavra mora em arquivos de idioma,** nunca enterrada no código nem pintada nas imagens.
+- **As caixas de texto têm espaço para crescer.**
+- **Plurais, datas e nomes** seguem as regras de cada idioma.
+- **As fontes e o motor são verificados** para os idiomas que você escolher. Japonês, árabe e tailandês têm necessidades que é bom conhecer cedo.
+
+## Teste com um idioma inventado
+
+Antes de você traduzir uma única linha, o HeyGM pode rodar seu jogo em um idioma que não existe, como o último botão acima. Qualquer palavra que ainda apareça em inglês normal foi esquecida. Qualquer colchete cortado quer dizer que a caixa é pequena demais.
+
+## Traduza quando as palavras estiverem prontas
+
+Quando uma parte do seu jogo está definida, o HeyGM escreve uma lista de palavras para os nomes ficarem iguais em todo lugar, e depois traduz com notas sobre quem está falando e onde a linha aparece. Peça a um falante nativo que jogue antes do lançamento. Ele vai notar a piada que não sobreviveu.
+
+## Verifique cada idioma, toda vez
+
+Sempre que o texto muda, o HeyGM procura em todos os seus idiomas linhas que faltam, marcadores quebrados, plurais ausentes e linhas que parecem compridas demais. Depois abre o jogo em cada idioma e tira imagens das telas que costumam quebrar.
+
+## Próximos passos
+
+- [Aprove sua história](../../features/story/) primeiro
+- [Prepare sua página na loja](../../features/launch/) nos mesmos idiomas
