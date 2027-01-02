@@ -71,7 +71,7 @@ test("no picture shows what was typed, or a key, on a page the person handed bac
         const { TaskBrowsers, createTaskBrowserHost } = require(input.bundle);
         const browsers: TaskBrowsers = new TaskBrowsers({
           host: createTaskBrowserHost(),
-          evidenceDir: () => input.dir,
+          evidenceDir: () => `${input.dir}/evidence`,
         });
         try {
           const helper = browsers.forTask("drawn");

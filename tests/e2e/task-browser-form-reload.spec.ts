@@ -134,7 +134,7 @@ test("POST popups refuse reload for both drivers while GET documents still reloa
             host: {
               open: async (input) => observe(await host.open({ ...input, ...events(input) })),
             } satisfies HostTaskBrowser,
-            evidenceDir: () => input.dir,
+            evidenceDir: () => `${input.dir}/evidence`,
           }),
         };
       },

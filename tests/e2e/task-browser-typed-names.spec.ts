@@ -79,7 +79,7 @@ test("no name reads back what was typed on a page the person handed back, howeve
         const { TaskBrowsers, createTaskBrowserHost } = require(input.bundle);
         const browsers: TaskBrowsers = new TaskBrowsers({
           host: createTaskBrowserHost(),
-          evidenceDir: () => input.dir,
+          evidenceDir: () => `${input.dir}/evidence`,
         });
         try {
           const helper = browsers.forTask("pairs");

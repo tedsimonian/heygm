@@ -127,7 +127,10 @@ test("sites and their popups see Chrome from the first request without replaying
           `${app.getAppPath()}/package.json`,
         )(input.bundle);
         (globalThis as typeof globalThis & { __userAgentProbe: TaskBrowsers }).__userAgentProbe =
-          new TaskBrowsers({ host: createTaskBrowserHost(), evidenceDir: () => input.dir });
+          new TaskBrowsers({
+            host: createTaskBrowserHost(),
+            evidenceDir: () => `${input.dir}/evidence`,
+          });
         return `Chrome/${process.versions.chrome}`;
       },
       { bundle, dir, url, pause: COMMIT_PAUSE_MS },
