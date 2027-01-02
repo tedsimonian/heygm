@@ -262,6 +262,19 @@ describe("renderReviewHandoff", () => {
     expect(text.length).toBeLessThan(RECORDED_WHOLE_HANDOFF / 8);
   });
 
+  it("serves the rules for judging a proof run only to a review that has one, from its first read or later", () => {
+    const planned = facts();
+    const none = facts({ validation: undefined });
+    const rule = "A person-accepted gap is kept by the check's id";
+    expect(whole(planned)).toContain(rule);
+    expect(whole(none)).not.toContain(rule);
+    expect(whole(none)).toContain("the reason says no live validation was planned for this change");
+    expect(whole(facts({ validation: record() })).length - whole(none).length).toBeGreaterThan(
+      5_000,
+    );
+    expect(handoff(readOf(none), planned)).toContain(rule);
+  });
+
   it("names the commits and paths since the read when the head moved, not the whole checklist", () => {
     const before = facts();
     const now = facts({

@@ -62,6 +62,26 @@ export class CorrectionConsumer {
     this.options.inbox.ack([...rows, ...discarded, ...reviews].map((row) => row.id));
   }
 
+  /**
+   * The GM saved a direction it heard in these words (docs/decision-models.md,
+   * "Optional reply checks"), so nothing asks it about them again: a check
+   * still waiting or running ends unasked, and a flagged case ends with its
+   * wake. An offer on a card is the person's to answer, so it stays.
+   */
+  heard(said: (source: CorrectionSource) => boolean): void {
+    const ended = [CORRECTION_QUESTIONS, CORRECTION_CASES]
+      .flatMap((lane) => [...this.options.inbox.allFor(lane), ...this.options.inbox.inFlight(lane)])
+      .filter((row) => {
+        const parsed = correctionInputSchema.safeParse(row.facts);
+        return parsed.success && !parsed.data.offer && said(parsed.data.source);
+      });
+    const ids = new Set(ended.map((row) => row.id));
+    const reviews = this.options.inbox
+      .allFor(GM_RECIPIENT)
+      .filter((row) => row.facts?.kind === "correction-review" && ids.has(row.facts.inputId));
+    this.options.inbox.ack([...ids, ...reviews.map((row) => row.id)]);
+  }
+
   async drain(): Promise<void> {
     if (this.busy || this.stopped) return;
     this.busy = true;

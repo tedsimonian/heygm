@@ -26,7 +26,7 @@ type SmallTask = { title: string; intent: SpawnIntent; shape: WorkShapeAsk };
  * said"). A stranger may have written it, so its helper reads it as a report.
  */
 export const playerNoteTask = (note: string): SmallTask => ({
-  ...smallChangeTask(note),
+  ...ownWordsTask(note),
   title: shortTaskTitle(m.gameNoteTask({ note })),
   intent: {
     // i18n-exempt: served to a model, not shown to a person
@@ -50,7 +50,7 @@ export function gatheredNoteTask(note: PlayerNote): SmallTask {
   const words = [note.text, note.about, frame, ...from].filter(Boolean).join("\n");
   const fence = { label: PLAYER_DATA_FENCE, value: randomBytes(8).toString("hex"), at: Date.now() };
   return {
-    ...smallChangeTask(note.text),
+    ...ownWordsTask(note.text),
     title: shortTaskTitle(m.gameNoteTask({ note: note.text })),
     intent: {
       goal: [
@@ -75,7 +75,7 @@ export function gatheredNoteTask(note: PlayerNote): SmallTask {
 export function roundCheckTask({ words, shows, by, parts }: RoundFix): SmallTask {
   const fence = { label: ROUND_DATA_FENCE, value: randomBytes(8).toString("hex"), at: Date.now() };
   return {
-    ...smallChangeTask(words),
+    ...ownWordsTask(words),
     title: shortTaskTitle(m.gameRoundCheckTask({ what: words })),
     intent: {
       goal: [
@@ -93,7 +93,27 @@ export function roundCheckTask({ words, shows, by, parts }: RoundFix): SmallTask
   };
 }
 
+/** What a helper does with a wish that only sounds like one small change: the GM's game design answers it. */
+// i18n-exempt: served to a model, not shown to a person
+const SAYS_WHAT =
+  "The person asked for one small change. Where their words do not say what to change, as with a wish that the game feel better or be more fun, change nothing and do not guess: answer only with what is open. The GM knows game design and takes it from there.";
+
+/**
+ * One small change, asked in the person's own words: no search for a cause
+ * and no plan, so the middle AI does it. Nothing here reads how clear the
+ * words are; the helper does, and a turn that changed nothing goes to the GM
+ * (docs/orchestrator-contract.md, "A small job goes to a plain model").
+ */
 export function smallChangeTask(words: string): SmallTask {
+  const task = ownWordsTask(words);
+  return {
+    ...task,
+    intent: { goal: SAYS_WHAT, userWords: words },
+    shape: { ...task.shape, intelligence: "medium" },
+  };
+}
+
+function ownWordsTask(words: string): SmallTask {
   return {
     title: shortTaskTitle(words),
     intent: { goal: words, userWords: words },

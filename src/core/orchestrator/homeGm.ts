@@ -122,7 +122,7 @@ export function startHomeGm({
   projectChanges,
   settingPress,
 }: {
-  corrections: Pick<ReturnType<typeof startCorrections>, "cases">;
+  corrections: Pick<ReturnType<typeof startCorrections>, "cases" | "directionHeard">;
   decisions: Pick<DecisionModels, "active" | "allowsUse">;
   workDevices: Pick<WorkDevices, "runningVersions">;
   /** Your devices' computers, for the versions each one runs. */
@@ -197,6 +197,7 @@ export function startHomeGm({
     ownTurn: runOnOwnTurn,
     personThinking: readGmEffort(paths.userData),
     correctionCase: (request) => corrections.cases.handle(request),
+    directionHeard: (words) => corrections.directionHeard(words),
     computerVersions: () =>
       runningComputerVersions({
         home: {

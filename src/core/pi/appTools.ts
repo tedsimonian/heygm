@@ -31,6 +31,7 @@ import { seatTool, seatWords } from "../axi/appToolWords";
 import { LOCAL_CLIENT } from "../connection/connection";
 import type { CoreDispatch } from "../dispatcher";
 import { renderSignInRefusal, SignInRequiredError } from "../forge";
+import { callSource } from "../orchestrator/askAttribution";
 import { DIRECTION_HEARD_FIELD_REFUSAL } from "../orchestrator/personOverrides";
 import { boundTool, stringEnum } from "../session/tools";
 import {
@@ -62,6 +63,8 @@ export type AppToolsDelegate = {
   heard?: (
     change: DirectionCitation & { op: string; id?: string; text?: string; scope?: string },
   ) => { ok: true; heard?: KnowledgeDirectionHeard } | { ok: false; text: string };
+  /** A direction change was saved with the person's words heard there; `messages` are those the call named. */
+  directionSaved?: (heard: KnowledgeDirectionHeard, messages: readonly string[]) => void;
   /**
    * For a direction change that cites no words of the person's, read before
    * it saves: the words its answer opens with once saved, when the turn
@@ -313,7 +316,7 @@ function stateFlag(name: string): string {
 }
 
 function actionIndexNext(): string {
-  return `${stateFlag("area")} <area> answers an area's actions, ${stateFlag("action")} <name> one in full; ${stateFlag("area")} reads lists the reads.`;
+  return `${stateFlag("area")} <area> answers an area's actions in short, ${stateFlag("action")} <name> one in full; ${stateFlag("area")} reads lists the reads.`;
 }
 
 /**
@@ -321,23 +324,31 @@ function actionIndexNext(): string {
  * one setting read whole areas of about 60,000 characters instead.
  */
 function oneActionPointer(): string {
-  return `${stateFlag("action")} <name> answers one action's value format, current value and who may act.`;
+  return `${stateFlag("action")} <name> answers one action's whole rule, value format, current value and who may act.`;
 }
 
-/** The longest value or schema an area read carries; a longer one names its own read. */
-const AREA_FIELD_MAX = 2_000;
+/** The longest current value and the longest sentence an area read carries. */
+const AREA_FIELD_MAX = 200;
 
 /**
  * An area answers many actions at once, and the conversation carries the whole
- * answer through every later request. One area once answered 200,000
- * characters, nearly all of it the same model list again under each action, to
- * pause two accounts. So a long value or schema is left to the one-action read.
+ * answer through every later request: the general area alone was 38,000
+ * characters and more, to find one setting. So an area answers what finds one,
+ * and the one-action read its whole rule, its value format and a long value.
  */
-function areaField(name: ActionName, value: unknown): unknown {
+function areaValue(name: ActionName, value: unknown): unknown {
   const length = JSON.stringify(value)?.length ?? 0;
   return length > AREA_FIELD_MAX
     ? `${length} characters, left out: ${stateFlag("action")} ${name} answers it`
     : value;
+}
+
+/** A line's first sentence, cut at a word when it is long. */
+function areaLine(line: string): string {
+  const first = /^.*?[.](?=\s|$)/s.exec(line)?.[0] ?? line;
+  return first.length > AREA_FIELD_MAX
+    ? `${first.slice(0, first.lastIndexOf(" ", AREA_FIELD_MAX))}…`
+    : first;
 }
 
 /**
@@ -358,7 +369,11 @@ function actionIndex(): { areas: { area: string; actions: ActionName[] }[]; next
 }
 
 export function createAppTools(delegate: AppToolsDelegate) {
-  /** What a one-action read answers, and every area line carries too. */
+  const lineOf = (name: ActionName): string => {
+    const line = ACTIONS[name];
+    return seatWords(line.lineOn?.(delegate.platform ?? "darwin") ?? line.line);
+  };
+  /** What a one-action read answers; an area line carries the short of it. */
   const actionReading = async (
     name: ActionName,
     namedWindow?: { deviceId: string; name: string },
@@ -367,6 +382,8 @@ export function createAppTools(delegate: AppToolsDelegate) {
     const line = ACTIONS[name];
     return {
       action: name,
+      tier: line.tier,
+      line: lineOf(name),
       ...actionActors(line),
       allowedNow:
         line.proposes === true ||
@@ -387,7 +404,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
       name: "app_state",
       label: "App actions",
       description:
-        "App actions. Bare: each area's action names; area answers them: schemas, current values, who may act (personAllowed, gmAllowed), long ones left out; action answers one in full; asked: the user asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, among them a runbook's studio part your text leaves out.",
+        "App actions. Bare: each area's action names; area answers them in short: what each does, its current value and who may act; action answers one in full, its value format and whole rule, before you change it. asked: the user asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, among them a runbook's studio part your text leaves out.",
       parameters: Type.Object({
         area: Type.Optional(
           stringEnum([
@@ -457,16 +474,14 @@ export function createAppTools(delegate: AppToolsDelegate) {
           const lines = await Promise.all(
             ACTION_NAMES.filter((name) => !params.area || ACTIONS[name].area === params.area).map(
               async (name) => {
-                const line = ACTIONS[name];
-                const { action, ...reading } = await actionReading(name, namedWindow, windowReads);
+                const reading = await actionReading(name, namedWindow, windowReads);
                 return {
-                  action,
-                  area: line.area,
-                  tier: line.tier,
-                  line: seatWords(line.lineOn?.(delegate.platform ?? "darwin") ?? line.line),
-                  ...reading,
-                  valueSchema: areaField(name, reading.valueSchema),
-                  current: areaField(name, reading.current),
+                  action: name,
+                  tier: reading.tier,
+                  line: areaLine(reading.line),
+                  allowedNow: reading.allowedNow,
+                  ...(reading.window ? { window: true } : {}),
+                  current: areaValue(name, reading.current),
                 };
               },
             ),
@@ -586,6 +601,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 },
               })
             : await asked(line.change as CoreInvokeChannel, args);
+          if (cited.heard) delegate.directionSaved?.(cited.heard, callSource(params).messages);
           // A window answers its whole value with the change, checked as it
           // arrives, so a change it made is never lost to a read after it.
           const result =

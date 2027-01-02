@@ -139,6 +139,17 @@ export function startCorrections(options: {
   return {
     cases,
     consumer,
+    /** The GM saved a direction from these messages, or from the person's newest words on a card. */
+    directionHeard: (words: { messages: readonly string[] } | { card: string }): void => {
+      if ("messages" in words) {
+        consumer.heard((source) => words.messages.includes(source.askId ?? ""));
+        return;
+      }
+      const newest = cards
+        .observations(words.card)
+        .findLast((entry) => cards.personInput(entry.id) !== undefined)?.id;
+      if (newest) consumer.heard((source) => source.observationId === newest);
+    },
     stop: () => {
       stopped = true;
       for (const stop of stops) stop();

@@ -2714,6 +2714,9 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 ## Careful live validation
 
+A reviewer reads the rules for judging a proof run only when its builder has a live-validation record; without one its brief says how to answer that none was planned (`validationRules` in `src/core/orchestrator/reviewBrief.ts`).
+A record that arrives between two rounds brings the rules with it.
+
 Careful change work uses the builder to gather proof,
 with gm coordination when needed,
 and its existing independent review as the judge of coverage and proof (person's accepted in an earlier task plan,

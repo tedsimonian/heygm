@@ -395,6 +395,8 @@ and the name of the game's `vision.md` when it has one (`gm:game:small-change`,
 with no GM turn,
 and shows its row on the page (`docs/orchestrator-contract.md`,
 "A small job goes to a plain model").
+It starts on the middle AI (`intelligence: "medium"`), since one small thing in the person's own words needs no search for a cause; a player's note to fix and a round's check keep their level.
+Words that do not say what to change, such as "make it more fun", are the GM's: the helper changes nothing and says what is open, and a turn that changed nothing goes to the GM, who knows game design.
 Anything bigger goes to the GM, as the line under the box says.
 A small change asked in the chat still costs the GM's own turn; the GM then starts the same plain model.
 

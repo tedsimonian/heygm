@@ -148,12 +148,12 @@ describe("what the GM and panels read of Settings, driven through the core with 
       expect(actions).toEqual(ACTION_NAMES.filter((name) => ACTIONS[name].area === area));
     expect(index.areas.flatMap(({ actions }) => actions).sort()).toEqual([...ACTION_NAMES].sort());
     expect(index.next).toBe(
-      "area <area> answers an area's actions, action <name> one in full; area reads lists the reads.",
+      "area <area> answers an area's actions in short, action <name> one in full; area reads lists the reads.",
     );
     expect(bare).not.toContain("valueSchema");
     const general = (await state.run({ area: "general" })).text;
-    expect(bare.length * 10).toBeLessThan(general.length);
-    const lines = JSON.parse(general) as { action: string; valueSchema: unknown }[];
+    expect(bare.length).toBeLessThan(general.length);
+    const lines = JSON.parse(general) as { action: string; line: string }[];
     expect(lines.map((line) => line.action)).toEqual(
       ACTION_NAMES.filter((name) => ACTIONS[name].area === "general"),
     );
@@ -167,21 +167,21 @@ describe("what the GM and panels read of Settings, driven through the core with 
       "allowedNow",
       "current",
       "gmAllowed",
+      "line",
       "personAllowed",
+      "tier",
       "valueSchema",
     ]);
-    expect(one).toMatchObject(
-      Object.fromEntries(
-        Object.entries(lines.find((line) => line.action === "notifications") ?? {}).filter(
-          ([key]) => key in one,
-        ),
-      ),
-    );
+    const { line: short, ...rest } = lines.find((line) => line.action === "notifications") ?? {};
+    expect(one).toMatchObject(rest);
+    // An area says the first sentence of each rule, and the action its whole rule.
+    expect(ACTIONS.notifications.line.startsWith(short ?? "missing")).toBe(true);
+    expect(one.line).toBe(ACTIONS.notifications.line);
     expect((await state.run({ action: "no-such-action" })).text).toBe(
       `No such app action "no-such-action". ${index.next}`,
     );
     const pointer =
-      "action <name> answers one action's value format, current value and who may act.";
+      "action <name> answers one action's whole rule, value format, current value and who may act.";
     expect((await state.run({ read: "no-such-read" })).text.endsWith(` ${pointer}`)).toBe(true);
     const refusedArea = validateToolArgs(state, { area: "settings" });
     expect(refusedArea.ok).toBe(false);
@@ -213,7 +213,14 @@ describe("what the GM and panels read of Settings, driven through the core with 
     expect(slots?.current).toMatch(/^\d+ characters, left out: action studio-slots answers it$/);
     expect(slots?.line).toBeTruthy();
     expect(lines.find(({ action }) => action === "account-pause")?.current).toBeTypeOf("object");
-    expect(area.length).toBeLessThan(60_000);
+    // Each area stays short whole, however many actions it holds: general was 38,788 characters.
+    for (const [name, most] of [
+      ["general", 14_000],
+      ["intelligence", 10_000],
+      ["projects", 5_000],
+      ["appearance", 5_000],
+    ] as const)
+      expect((await state.run({ area: name })).text.length, name).toBeLessThan(most);
 
     const one = JSON.parse((await state.run({ action: "studio-slots" })).text);
     expect(one.current.slots.models).toHaveLength(20);
@@ -296,16 +303,14 @@ describe("what the GM and panels read of Settings, driven through the core with 
         `The read automation.history could not answer: The rule "${rule.id}" has no recent run ${ran.id + 1}.`,
       );
       const automationLines = JSON.parse((await state.run({ area: "automation" })).text);
-      const editLine = automationLines.find(
-        (line: { action: string }) => line.action === "automation-edit",
-      );
+      const editLine = JSON.parse((await state.run({ action: "automation-edit" })).text);
       expect(
         editLine.current.rules.find((entry: { id: string }) => entry.id === rule.id),
       ).toMatchObject({ lastFired: dueAt });
       expect(editLine.line).toContain("app_state read automation.history");
       // No automation line's current value carries a rule's prompt (the
       // person's follow-up on an earlier task); automation.rule answers it.
-      expect(JSON.stringify(automationLines)).not.toContain("Review what waits on me.");
+      expect(JSON.stringify([automationLines, editLine])).not.toContain("Review what waits on me.");
       expect((await read("automation.rule", { id: rule.id })).value.prompt).toBe(
         "Review what waits on me.",
       );
@@ -372,8 +377,7 @@ describe("what the GM and panels read of Settings, driven through the core with 
       expect(await read("devices.move-ready", { id: "no-such-computer" })).toMatch(
         /could not answer: This GM cannot move to another computer\./,
       );
-      const lines = JSON.parse((await state.run({ area: "automation" })).text);
-      const edit = lines.find((line: { action: string }) => line.action === "automation-edit");
+      const edit = JSON.parse((await state.run({ action: "automation-edit" })).text);
       for (const detail of SCHEDULE_DETAILS) expect(edit.line).toContain(detail.token);
     } finally {
       await core.dispatch("gm:settings:keys:set", [savedKeys.saved]);

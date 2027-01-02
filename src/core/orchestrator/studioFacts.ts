@@ -43,7 +43,7 @@ import type { AccountServeability } from "./idleLadder";
 import { blockedText, gateText } from "./intake";
 import type { PersonalBriefFacts } from "./intentBrief";
 import { studioJob } from "./jobWakes";
-import { coveringApproval, keptMergeRestsNow } from "./mergeAuthorization";
+import { coveringApproval, keptMergeRestsNow, standingAuthorization } from "./mergeAuthorization";
 import { foldPriorityNotices, isPriorityNotice, withoutOlderNotices } from "./priorityNotice";
 import { candidateFrameBytes, overFrame, type Remark } from "./promptContext";
 import { type LaneRest, longChecksWake, quietRow, restingNotedLine } from "./restingBuilder";
@@ -65,9 +65,16 @@ import {
 } from "./wakes";
 import { deliverableOf } from "./workShape";
 
+/** What changed in the game around a helper's work (docs/game-notebook.md, "Who hears of a change"). */
+export function isGameNotice(
+  facts: WakeFacts | undefined,
+): facts is Extract<WakeFacts, { kind: "game-notebook-changed" | "editor-changed" }> {
+  return facts?.kind === "game-notebook-changed" || facts?.kind === "editor-changed";
+}
+
 /**
- * A policy, override, allowance, kept-copy, left-computer, quiet hand-over or Review first notice: guidance a turn
- * carries, never a reason to start or resume one, nor the task moving.
+ * A policy, override, allowance, kept-copy, left-computer, quiet hand-over, Review first, game's notebook or
+ * editor notice: guidance a turn carries, never a reason to start or resume one, nor the task moving.
  */
 export function isStandingNotice(row: InboxRow): boolean {
   return (
@@ -77,7 +84,8 @@ export function isStandingNotice(row: InboxRow): boolean {
     (row.facts?.kind === "work-handed-over" && !row.facts.running) ||
     row.facts?.kind === "task-override-changed" ||
     row.facts?.kind === "task-allowed-changed" ||
-    row.facts?.kind === "review-from-card"
+    row.facts?.kind === "review-from-card" ||
+    isGameNotice(row.facts)
   );
 }
 
@@ -458,8 +466,26 @@ export class StudioFacts {
         !(running && isPriorityNotice(row)),
     );
     // A policy, override or kept-copy notice alone is guidance, not permission to resume or start.
-    if (!this.core.tasks.get(taskId)?.turn.running && rest.every(isStandingNotice)) return [];
+    if (
+      !this.core.tasks.get(taskId)?.turn.running &&
+      rest.every((row) => isStandingNotice(row) && !this.hearsGameNow(taskId, row.facts))
+    )
+      return [];
     return rest;
+  }
+
+  /**
+   * Whether a change in the game starts a turn of its own: only for work that
+   * may go into the game before its helper's next turn, on an open merge card
+   * or under a standing approval. Unheard there, the game would drift from what
+   * the person just decided (docs/game-notebook.md, "Who hears of a change").
+   */
+  hearsGameNow(taskId: string, facts: WakeFacts | undefined): boolean {
+    return (
+      isGameNotice(facts) &&
+      (this.core.helperCards.openMergeCard(taskId) !== undefined ||
+        standingAuthorization(this.core.options.tasks.get(taskId)?.delivery) !== undefined)
+    );
   }
 
   /**

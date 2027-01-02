@@ -12,6 +12,7 @@ import type { StudioStop } from "@shared/tasks";
 import { keepFiles, keepImages } from "../attachments";
 import { seatTool } from "../axi/appToolWords";
 import { OrderTooLongError } from "../connection/orderFrame";
+import { joinEditorChanges } from "../game/editorWakes";
 import { capWithOverflow, type MessageFile, withPastedFiles } from "../overflow";
 import type { OverAskFacts } from "../placed/overAskNotice";
 import { NotOpenThere } from "../placed/studioMachines";
@@ -40,6 +41,7 @@ import { noteSend } from "./repairConversations";
 import { reviewHandoffOf } from "./reportWakes";
 import { describeStatus } from "./settleService";
 import type { StudioCore } from "./studioCore";
+import { isGameNotice } from "./studioFacts";
 import { handedFold } from "./studioFolds";
 import type {
   HandedInput,
@@ -66,6 +68,7 @@ import {
   replyWordsSpan,
   type TypedWake,
   type WakeBody,
+  type WakeFacts,
   withAttachmentsDropped,
   withAttachmentsKept,
   withFilesCrossing,
@@ -277,10 +280,44 @@ export class StudioSteer {
    * record before they steer.
    */
   programEvent(taskId: string, wake: TypedWake): void {
+    if (
+      isGameNotice(wake.facts) &&
+      !this.core.tasks.get(taskId)?.turn.running &&
+      !this.core.facts.hearsGameNow(taskId, wake.facts)
+    ) {
+      this.keepGameNotice(taskId, wake.facts);
+      return;
+    }
     this.core.options.tasks.turns.endIdle(taskId);
     void this.steerInternal(taskId, wake, SUPERVISION).catch(() => {
       console.warn("[studio] A program event's steer not delivered.");
     });
+  }
+
+  /**
+   * A change in the game around a helper that is not in a turn costs no turn
+   * of its own: it waits on the lane for the next one (`isStandingNotice`),
+   * or until the work may go into the game (`StudioFacts.hearsGameNow`), and a
+   * person's saves of one editor wait as one notice.
+   */
+  private keepGameNotice(
+    taskId: string,
+    facts: Extract<WakeFacts, { kind: "game-notebook-changed" | "editor-changed" }>,
+  ): void {
+    const { inbox } = this.core.options;
+    if (facts.kind === "editor-changed")
+      for (const row of inbox.allFor(taskId))
+        if (row.facts?.kind === "editor-changed" && row.facts.editor === facts.editor) {
+          inbox.revise(row.id, { facts: joinEditorChanges(row.facts, facts) });
+          return;
+        }
+    this.recordSteer(
+      taskId,
+      renderWake({ facts }),
+      SUPERVISION,
+      "recorded-held",
+      inbox.enqueue(taskId, { facts }),
+    );
   }
 
   /**

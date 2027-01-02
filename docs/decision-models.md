@@ -574,6 +574,8 @@ The card keeps both ends with its middle marked as left out, older exchange drop
 
 `CorrectionConsumer` uses source-keyed inbox rows and the decision ledger, retaining a first completed result and atomically queuing a gm case only for `review`.
 Ordinary, unclear, failed and withdrawn checks add no retention-specific agent wake or fallback detection duty.
+A direction the GM saves from the person's own words answers the check of those words, so the app ends it itself (`CorrectionConsumer.heard`): a check still waiting or running ends, and a flagged case goes with its wake, unless its offer is already on a card.
+A turn that read several messages and named none with `ask_id` leaves each to its own check.
 Switching reply checks off stops new checks and aborts and withdraws queued ones, including unoffered cases recovered after restart, without changing an existing explicit save request; switching them on again checks only later replies.
 Neither a receipt nor a draft offer is an active direction.
 

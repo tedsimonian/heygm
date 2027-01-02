@@ -210,6 +210,8 @@ export type GmAgentOptions = {
   /** Synchronous acceptance witness; applies to main input and card-thread turns alike. */
   onPersonTurnAccepted?: () => void;
   correctionCase?: (request: CorrectionCaseRequest) => Promise<unknown>;
+  /** The GM saved a direction from these messages, or from the person's newest words on this card. */
+  directionHeard?: (words: { messages: readonly string[] } | { card: string }) => void;
   /**
    * Hands the GM's words to a live call as the reply beside message
    * `askId` (`Calls.say`); whether a spoken request took them. Late-bound:

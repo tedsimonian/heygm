@@ -1066,6 +1066,12 @@ export function buildGmTools(
         return appDispatch(channel, args, actor);
       },
       heard: (change) => heardDirection(host.authority(), change, supervisor.overrides),
+      directionSaved: ({ from, card }, named) => {
+        // A turn that read several messages and named none leaves each to its own check.
+        const messages = named.length > 0 || host.turn.read.size > 1 ? named : [...host.turn.read];
+        if (from === "turn") host.options.directionHeard?.({ messages });
+        else if (card) host.options.directionHeard?.({ card });
+      },
       unheard: (change) =>
         unheardDirectionNotice(
           host.authority(),

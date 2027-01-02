@@ -338,6 +338,7 @@ export function setup(
     listedModels?: () => { provider: string; id: string }[];
     offeredModels?: ConstructorParameters<typeof GmAgent>[0]["offeredModels"];
     routingRung?: ConstructorParameters<typeof GmAgent>[0]["routingRung"];
+    directionHeard?: ConstructorParameters<typeof GmAgent>[0]["directionHeard"];
     readsPictures?: ConstructorParameters<typeof GmAgent>[0]["readsPictures"];
     modelName?: ConstructorParameters<typeof GmAgent>[0]["modelName"];
     /** Task records that exist before the agent boots (a studio already at work). */
@@ -509,6 +510,7 @@ export function setup(
       ...(options.listedModels ? { listedModels: options.listedModels } : {}),
       ...(options.offeredModels ? { offeredModels: options.offeredModels } : {}),
       ...(options.routingRung ? { routingRung: options.routingRung } : {}),
+      ...(options.directionHeard ? { directionHeard: options.directionHeard } : {}),
       ...(options.readsPictures ? { readsPictures: options.readsPictures } : {}),
       ...(options.modelName ? { modelName: options.modelName } : {}),
       quotaLine: options.quotaLine ?? (() => "codex 62% weekly on_pace"),
