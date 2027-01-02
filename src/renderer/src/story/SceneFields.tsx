@@ -155,6 +155,7 @@ export function SceneChoices({ book, pageId, scene, onScene }: SceneEdit) {
             <Button
               size="sm"
               variant="secondary"
+              data-story-kind="happens"
               onClick={() =>
                 landInNew(() =>
                   set({

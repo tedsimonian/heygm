@@ -253,17 +253,25 @@ function Paper({
               key={person.id}
               size="sm"
               variant="secondary"
+              data-story-kind="people"
               onClick={() => add(leadFor(person))}
             >
               {m.storySays({ name: person.draft.title })}
             </Button>
           ))}
-          <Button size="sm" variant="secondary" data-story-see="" onClick={() => add("")}>
+          <Button
+            size="sm"
+            variant="secondary"
+            data-story-see=""
+            data-story-kind="places"
+            onClick={() => add("")}
+          >
             {m.storyPlayersSee()}
           </Button>
           <Button
             size="sm"
             variant="secondary"
+            data-story-kind="happens"
             onClick={() => set({ scene: { ...scene, choices: [...scene.choices, newChoice] } })}
           >
             {m.storyPlayerChooses()}

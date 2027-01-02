@@ -3549,8 +3549,9 @@
     <string name="gameAfterWholeSub">تابع إلى الصقل</string>
     <string name="gameAndroidNote">لاختبار لعبة على Android تحتاج إلى محاكي Android، أي هاتف افتراضي على حاسوبك. يمكنني أن أريك طريقة إعداده لاحقًا.</string>
     <string name="gameAnother">ابدأ لعبة أخرى</string>
-    <string name="gameAnswersMore">أجب عن أسئلة أخرى (%1$s)</string>
-    <string name="gameAnswersTitle">ما أخبرتني به</string>
+    <string name="gameAnswersAll">أجب عن كل الأسئلة</string>
+    <string name="gameAnswersOpen">لا إجابة بعد، لذلك يختار GM. اضغط على سؤال لتجيب عنه بنفسك.</string>
+    <string name="gameAnswersTitle">اختياراتك</string>
     <string name="gameArtistFree">حزم رسوم مجانية</string>
     <string name="gameArtistHave">لديّ بعضها بالفعل</string>
     <string name="gameArtistHaveEmpty">لا توجد ملفات في هذا المجلد. اختر مجلدًا آخر.</string>
@@ -3771,7 +3772,12 @@
     <string name="gameGenreStrategy3d">استراتيجية أو بناء ثلاثي الأبعاد</string>
     <string name="gameGenreTitle">ما نوع اللعبة؟</string>
     <string name="gameGenreWhy">يكفي اختيار الأقرب.</string>
+    <string name="gameGoNext">الخطوة التالية: %1$s</string>
     <string name="gameGoOn">الانتقال إلى: %1$s</string>
+    <string name="gameGoOpen">افتح خارطة الطريق</string>
+    <string name="gameGoSee">شاهد ما يُبنى الآن</string>
+    <string name="gameGoShow">دورك: اعرض العرض التجريبي</string>
+    <string name="gameGoTry">دورك: العب النموذج الأولي</string>
     <string name="gameGuideChecked">قُرئت من صفحات المتاجر نفسها في %1$s. تغيّر المتاجر قواعدها، فانظر مرة أخرى قبل أن تدفع.</string>
     <string name="gameGuideConsole">لا يعرض كل صانع أجهزة ألعاب خطواته إلا بعد أن يقبلك. اسأل GM كيف تقدّم الطلب.</string>
     <string name="gameGuideCut">ما يحتفظ به المتجر</string>
@@ -4129,7 +4135,6 @@
     <string name="gameReleasedSay">لعبتي صدرت</string>
     <string name="gameReleasedTitle">هل صدرت لعبتك؟</string>
     <string name="gameReleasedWhy">أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.</string>
-    <string name="gameResume">استأنف %1$s</string>
     <string name="gameRetryHint">تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.</string>
     <string name="gameRetryTitle">ماذا يحدث عندما يفشل اللاعب؟</string>
     <string name="gameRetryWhy">ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.</string>

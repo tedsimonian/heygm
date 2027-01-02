@@ -2690,8 +2690,9 @@
 "gameAfterWholeSub" = "Passer aux finitions";
 "gameAndroidNote" = "Pour tester un jeu Android, il vous faut un émulateur Android, un téléphone simulé sur votre ordinateur. Je pourrai vous montrer comment l’installer plus tard.";
 "gameAnother" = "Commencer un autre jeu";
-"gameAnswersMore" = "Répondre à d’autres questions (%1$@)";
-"gameAnswersTitle" = "Ce que vous m’avez dit";
+"gameAnswersAll" = "Répondre à toutes";
+"gameAnswersOpen" = "Pas encore de réponse : votre GM choisit. Appuyez sur une question pour répondre vous-même.";
+"gameAnswersTitle" = "Vos choix";
 "gameArtistFree" = "Packs graphiques gratuits";
 "gameArtistHave" = "J’en ai déjà";
 "gameArtistHaveEmpty" = "Ce dossier ne contient aucun fichier. Choisissez-en un autre.";
@@ -2896,7 +2897,12 @@
 "gameGenreStrategy3d" = "Stratégie ou construction 3D";
 "gameGenreTitle" = "Quel genre de jeu est-ce ?";
 "gameGenreWhy" = "Le plus proche suffit.";
+"gameGoNext" = "Étape suivante : %1$@";
 "gameGoOn" = "Passer à : %1$@";
+"gameGoOpen" = "Ouvrir la feuille de route";
+"gameGoSee" = "Voir ce qui se construit";
+"gameGoShow" = "À vous : montrez votre démo";
+"gameGoTry" = "À vous : jouez au prototype";
 "gameGuideChecked" = "Lu sur les pages des boutiques le %1$@. Les boutiques changent leurs règles : vérifiez encore avant de payer.";
 "gameGuideConsole" = "Chaque fabricant de consoles ne montre ses étapes qu’après vous avoir accepté. Demandez au GM comment faire la demande.";
 "gameGuideCut" = "Ce que la boutique garde";
@@ -3246,7 +3252,6 @@
 "gameReleasedSay" = "Mon jeu est sorti";
 "gameReleasedTitle" = "Votre jeu est-il sorti ?";
 "gameReleasedWhy" = "Faites vous-même les dernières étapes dans la boutique. Le GM vous guide et ne publie jamais à votre place.";
-"gameResume" = "Reprendre %1$@";
 "gameRetryHint" = "La lettre s’envole, mais le jardin a maintenant une lumière de moins.";
 "gameRetryTitle" = "Que se passe-t-il quand on échoue ?";
 "gameRetryWhy" = "Et pourquoi voudrait-on réessayer ? Passez cette question si on ne peut pas échouer dans votre jeu.";

@@ -4,6 +4,7 @@ import type { StoryChapter } from "@shared/story/types";
 import { useContext, useEffect, useRef } from "react";
 import { Button } from "../design";
 import { newChapter, useDesk } from "./desk";
+import { KindMark } from "./Kind";
 import { Knob } from "./Knob";
 import { PieceCard, type Tied } from "./Pieces";
 import { stopAsks, stopWord } from "./partWords";
@@ -68,6 +69,7 @@ export function StoryLine({
             <article
               key={chapter?.id ?? "end"}
               data-story-stop={at}
+              data-story-kind="happens"
               data-story-chapter={chapter?.id ?? "end"}
               data-held={i < held || undefined}
               data-joined={joined || undefined}
@@ -91,6 +93,7 @@ export function StoryLine({
                   data-story-plus="small"
                   onClick={() => ask({ type: "event", stop: i })}
                 >
+                  <KindMark kind="happens" />
                   {isLast ? m.storyAddEnding() : m.storyAddHappens()}
                 </button>
               ) : (
@@ -155,7 +158,12 @@ export function StoryLine({
         })}
       </div>
       <div>
-        <Button variant="secondary" data-story-add-chapter="" onClick={() => void add()}>
+        <Button
+          variant="secondary"
+          data-story-add-chapter=""
+          data-story-kind="happens"
+          onClick={() => void add()}
+        >
           {m.storyAddBeforeEnd()}
         </Button>
       </div>

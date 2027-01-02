@@ -3014,8 +3014,9 @@
     <string name="gameAfterWholeSub">계속해서 다듬기</string>
     <string name="gameAndroidNote">Android 게임을 시험하려면 컴퓨터 안의 가상 휴대폰인 Android 에뮬레이터가 필요해요. 설정 방법은 나중에 알려 드릴게요.</string>
     <string name="gameAnother">다른 게임 시작하기</string>
-    <string name="gameAnswersMore">질문에 더 답하기(%1$s)</string>
-    <string name="gameAnswersTitle">알려 주신 내용</string>
+    <string name="gameAnswersAll">모두 답하기</string>
+    <string name="gameAnswersOpen">아직 답이 없어서 GM이 골라요. 직접 답하려면 질문을 누르세요.</string>
+    <string name="gameAnswersTitle">내 선택</string>
     <string name="gameArtistFree">무료 아트 팩</string>
     <string name="gameArtistHave">이미 가지고 있어요</string>
     <string name="gameArtistHaveEmpty">이 폴더에는 파일이 없어요. 다른 폴더를 골라 주세요.</string>
@@ -3226,7 +3227,12 @@
     <string name="gameGenreStrategy3d">3D 전략 또는 건설</string>
     <string name="gameGenreTitle">어떤 종류의 게임인가요?</string>
     <string name="gameGenreWhy">가장 가까운 것이면 돼요.</string>
+    <string name="gameGoNext">다음 단계: %1$s</string>
     <string name="gameGoOn">다음으로: %1$s</string>
+    <string name="gameGoOpen">로드맵 열기</string>
+    <string name="gameGoSee">만들고 있는 것 보기</string>
+    <string name="gameGoShow">내 차례: 데모 보여 주기</string>
+    <string name="gameGoTry">내 차례: 프로토타입 플레이하기</string>
     <string name="gameGuideChecked">%1$s에 스토어의 자체 페이지에서 확인했어요. 스토어는 규칙을 바꾸니, 돈을 내기 전에 다시 확인하세요.</string>
     <string name="gameGuideConsole">콘솔 제조사는 당신을 받아들인 뒤에만 단계를 보여 줘요. 신청 방법은 GM에게 물어보세요.</string>
     <string name="gameGuideCut">스토어가 가져가는 몫</string>
@@ -3579,7 +3585,6 @@
     <string name="gameReleasedSay">내 게임이 나왔어요</string>
     <string name="gameReleasedTitle">게임이 출시됐나요?</string>
     <string name="gameReleasedWhy">스토어의 마지막 단계는 직접 하세요. GM은 안내만 하고 대신 출시하지 않아요.</string>
-    <string name="gameResume">%1$s 이어서 하기</string>
     <string name="gameRetryHint">편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.</string>
     <string name="gameRetryTitle">실패하면 어떤 일이 생기나요?</string>
     <string name="gameRetryWhy">그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.</string>

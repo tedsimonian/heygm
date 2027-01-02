@@ -1,0 +1,48 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "studio-says-now",
+      "kind": "improvement",
+      "area": "other",
+      "title": "The studio button says what comes now",
+      "body": "The button under your studio board no longer says Resume, because nothing was stopped. It says what is true now: your next step, your turn, or a look at what is being built. Your game's name stands beside it.",
+      "picture": {
+        "dark": "studio-says-now-dark.webp",
+        "light": "studio-says-now-light.webp",
+        "alt": "The studio board with a row under it: the name Moth Post, a yellow button Next step: Prototype, Talk to your GM, and New Game apart on the right"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": { "origin": "change" }
+    },
+    {
+      "id": "choices-stand-open",
+      "kind": "improvement",
+      "area": "projects",
+      "title": "See your choices on the step they belong to",
+      "body": "On the Roadmap, press a step and the choices you made there stand open under it, each with its own Change button. Questions you have not answered stand there too: press one to answer only that one, or leave it to your GM.",
+      "picture": {
+        "dark": "choices-stand-open-dark.webp",
+        "light": "choices-stand-open-light.webp",
+        "alt": "The Prototype step with the idea written out beside a Change button, and under it two questions with no answer yet"
+      },
+      "noDocsSite": "The public help pages for the Roadmap are not written yet, and no page describes these questions.",
+      "provenance": { "origin": "change" }
+    },
+    {
+      "id": "story-colors",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Story has a color for each kind of thing",
+      "body": "On the Story page, what happens is blue, people are purple, places are teal and things to find are pink, each with its own small drawing. The one yellow button is what to do next. Cards in a row keep their words at the top and their buttons lined up at the bottom.",
+      "picture": {
+        "dark": "story-colors-dark.webp",
+        "light": "story-colors-light.webp",
+        "alt": "The start of a story: three blue cards for the beginning, middle and end, a purple card for a person and a teal card for a world"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

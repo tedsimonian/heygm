@@ -3228,8 +3228,9 @@
     <string name="gameAfterWholeSub">Seguir y pulirlo</string>
     <string name="gameAndroidNote">Para probar un juego de Android necesitas un emulador de Android, un teléfono simulado en tu ordenador. Más adelante puedo enseñarte a configurarlo.</string>
     <string name="gameAnother">Empezar otro juego</string>
-    <string name="gameAnswersMore">Responder más preguntas (%1$s)</string>
-    <string name="gameAnswersTitle">Lo que me contaste</string>
+    <string name="gameAnswersAll">Responder a todas</string>
+    <string name="gameAnswersOpen">Aún sin respuesta, así que elige tu GM. Pulsa una pregunta para responderla tú.</string>
+    <string name="gameAnswersTitle">Tus elecciones</string>
     <string name="gameArtistFree">Paquetes de arte gratuitos</string>
     <string name="gameArtistHave">Ya tengo algo</string>
     <string name="gameArtistHaveEmpty">Esta carpeta no tiene archivos. Elige otra.</string>
@@ -3444,7 +3445,12 @@
     <string name="gameGenreStrategy3d">Estrategia o construcción en 3D</string>
     <string name="gameGenreTitle">¿Qué tipo de juego es?</string>
     <string name="gameGenreWhy">Basta con el más parecido.</string>
+    <string name="gameGoNext">Siguiente paso: %1$s</string>
     <string name="gameGoOn">Seguir con: %1$s</string>
+    <string name="gameGoOpen">Abrir la hoja de ruta</string>
+    <string name="gameGoSee">Mira lo que se está creando</string>
+    <string name="gameGoShow">Te toca: enseña tu demo</string>
+    <string name="gameGoTry">Te toca: juega el prototipo</string>
     <string name="gameGuideChecked">Leído en las páginas de las tiendas el %1$s. Las tiendas cambian sus reglas, así que vuelve a mirar antes de pagar.</string>
     <string name="gameGuideConsole">Cada fabricante de consolas muestra sus pasos solo cuando te acepta. Pregunta al GM cómo solicitarlo.</string>
     <string name="gameGuideCut">Lo que se queda la tienda</string>
@@ -3799,7 +3805,6 @@
     <string name="gameReleasedSay">Mi juego ya salió</string>
     <string name="gameReleasedTitle">¿Ha salido ya tu juego?</string>
     <string name="gameReleasedWhy">Los últimos pasos en la tienda los haces tú. El GM te guía y nunca publica por ti.</string>
-    <string name="gameResume">Reanudar %1$s</string>
     <string name="gameRetryHint">La carta se va volando, pero ahora el jardín tiene una luz menos.</string>
     <string name="gameRetryTitle">¿Qué pasa cuando se falla?</string>
     <string name="gameRetryWhy">¿Y por qué apetece volver a intentarlo? Sáltalo si en tu juego no se puede perder.</string>

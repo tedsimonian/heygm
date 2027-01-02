@@ -4,6 +4,7 @@ import { itemWords, placedLast, type StoryStage, storyStage } from "@shared/stor
 import type { StoryPage } from "@shared/story/types";
 import { useEffect, useRef, useState } from "react";
 import { type Desk, useDesk } from "./desk";
+import { kindOfPage } from "./Kind";
 import { linesOf, pagesOf, scenesOf } from "./pagesOf";
 import { stageTone, stageWord } from "./partWords";
 import { PageState } from "./storyParts";
@@ -42,10 +43,12 @@ export function Pic({ pages, name }: { pages: readonly StoryPage[]; name?: strin
     .map(({ id }) => placedLast(book, id)?.picture)
     .find((picture) => picture !== undefined);
   const data = useGamePicture(book.projectId, path);
+  // Drawn under a name of its own, it wears the color of what it stands in.
+  const kind = name === undefined ? kindOfPage(pages[0]?.draft.kind) : undefined;
   return data ? (
     <img data-story-pic="" alt="" src={data} />
   ) : (
-    <i data-story-pic="letter" aria-hidden="true">
+    <i data-story-pic="letter" data-story-kind={kind} aria-hidden="true">
       {letterOf(name ?? pages[0]?.draft.title ?? "")}
     </i>
   );
@@ -109,6 +112,7 @@ export function PieceCard({
       type="button"
       data-story-piece-card={kind}
       data-story-item={page.id}
+      data-story-kind={kindOfPage(kind)}
       data-tied={tied}
       data-fresh={desk.fresh === page.id || undefined}
       onClick={() => desk.card(page.id)}
@@ -152,6 +156,7 @@ export function LineCard({
     <button
       type="button"
       data-story-piece-card="line"
+      data-story-kind="people"
       data-tied={tied}
       onClick={() => desk.tool("lines")}
       onMouseEnter={() => onPoint(speaker.id)}

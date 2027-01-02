@@ -3014,8 +3014,9 @@
     <string name="gameAfterWholeSub">次に進んで磨き上げる</string>
     <string name="gameAndroidNote">Android ゲームを試すには、Android エミュレーター（コンピューター上の仮のスマートフォン）が必要です。設定方法はあとでご案内します。</string>
     <string name="gameAnother">別のゲームを始める</string>
-    <string name="gameAnswersMore">もっと質問に答える（%1$s）</string>
-    <string name="gameAnswersTitle">教えてもらったこと</string>
+    <string name="gameAnswersAll">すべてに答える</string>
+    <string name="gameAnswersOpen">まだ答えがないため、GMが選びます。自分で答えたい質問を押してください。</string>
+    <string name="gameAnswersTitle">選んだこと</string>
     <string name="gameArtistFree">無料のアート素材</string>
     <string name="gameArtistHave">もう持っています</string>
     <string name="gameArtistHaveEmpty">このフォルダにはファイルがありません。別のフォルダを選んでください。</string>
@@ -3226,7 +3227,12 @@
     <string name="gameGenreStrategy3d">3D 戦略・建設</string>
     <string name="gameGenreTitle">どんな種類のゲームですか？</string>
     <string name="gameGenreWhy">いちばん近いもので大丈夫です。</string>
+    <string name="gameGoNext">次のステップ：%1$s</string>
     <string name="gameGoOn">次へ：%1$s</string>
+    <string name="gameGoOpen">ロードマップを開く</string>
+    <string name="gameGoSee">作っているものを見る</string>
+    <string name="gameGoShow">あなたの番：デモを見せる</string>
+    <string name="gameGoTry">あなたの番：プロトタイプで遊ぶ</string>
     <string name="gameGuideChecked">%1$s にストア自身のページで確かめました。ストアの決まりは変わるので、支払う前にもう一度見てください。</string>
     <string name="gameGuideConsole">ゲーム機のメーカーは、あなたを受け入れてから手順を見せます。申し込み方は GM に聞いてください。</string>
     <string name="gameGuideCut">ストアの取り分</string>
@@ -3579,7 +3585,6 @@
     <string name="gameReleasedSay">ゲームを公開した</string>
     <string name="gameReleasedTitle">ゲームは公開されましたか？</string>
     <string name="gameReleasedWhy">ストアでの最後の手順は自分で行います。GM は案内しますが、代わりに公開することはありません。</string>
-    <string name="gameResume">%1$s を再開</string>
     <string name="gameRetryHint">手紙は飛ばされてしまいますが、庭の明かりが 1 つ減ります。</string>
     <string name="gameRetryTitle">失敗すると何が起きますか？</string>
     <string name="gameRetryWhy">そして、なぜもう一度やりたくなるのでしょうか？失敗のないゲームなら、この質問は飛ばしてください。</string>

@@ -3228,8 +3228,9 @@
     <string name="gameAfterWholeSub">Seguir e polir</string>
     <string name="gameAndroidNote">Para testar um jogo de Android, você precisa de um emulador de Android, um celular simulado no seu computador. Posso mostrar como configurar mais tarde.</string>
     <string name="gameAnother">Começar outro jogo</string>
-    <string name="gameAnswersMore">Responder mais perguntas (%1$s)</string>
-    <string name="gameAnswersTitle">O que você me contou</string>
+    <string name="gameAnswersAll">Responder a todas</string>
+    <string name="gameAnswersOpen">Ainda sem resposta, então seu GM escolhe. Pressione uma pergunta para responder você mesmo.</string>
+    <string name="gameAnswersTitle">Suas escolhas</string>
     <string name="gameArtistFree">Pacotes de arte gratuitos</string>
     <string name="gameArtistHave">Eu já tenho</string>
     <string name="gameArtistHaveEmpty">Esta pasta não tem arquivos. Escolha outra.</string>
@@ -3444,7 +3445,12 @@
     <string name="gameGenreStrategy3d">Estratégia ou construção em 3D</string>
     <string name="gameGenreTitle">Que tipo de jogo é?</string>
     <string name="gameGenreWhy">O mais parecido já serve.</string>
+    <string name="gameGoNext">Próximo passo: %1$s</string>
     <string name="gameGoOn">Seguir para: %1$s</string>
+    <string name="gameGoOpen">Abrir o roteiro</string>
+    <string name="gameGoSee">Veja o que está sendo criado</string>
+    <string name="gameGoShow">Sua vez: mostre sua demo</string>
+    <string name="gameGoTry">Sua vez: jogue o protótipo</string>
     <string name="gameGuideChecked">Lido nas páginas das lojas em %1$s. As lojas mudam suas regras, então confira de novo antes de pagar.</string>
     <string name="gameGuideConsole">Cada fabricante de console só mostra seus passos depois de aceitar você. Pergunte ao GM como se inscrever.</string>
     <string name="gameGuideCut">O que a loja fica</string>
@@ -3799,7 +3805,6 @@
     <string name="gameReleasedSay">Meu jogo saiu</string>
     <string name="gameReleasedTitle">Seu jogo já saiu?</string>
     <string name="gameReleasedWhy">Faça você os últimos passos na loja. O GM orienta e nunca publica por você.</string>
-    <string name="gameResume">Retomar %1$s</string>
     <string name="gameRetryHint">A carta sai voando, mas agora o jardim tem uma luz a menos.</string>
     <string name="gameRetryTitle">O que acontece quando alguém falha?</string>
     <string name="gameRetryWhy">E por que vai querer tentar de novo? Pule se não dá para perder no seu jogo.</string>
