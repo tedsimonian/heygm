@@ -21,6 +21,7 @@ export function HoldButton({
   name,
   onDone,
   onAsk,
+  sameWords = false,
   variant = "secondary",
   size = "md",
   disabled = false,
@@ -42,6 +43,8 @@ export function HoldButton({
   onDone: (key?: HeldKey) => void;
   /** Opens the surface's own question in place of this one's. */
   onAsk?: () => void;
+  /** Keeps its own words while held, in a row with no room for "Keep holding...", such as a card's foot; it still fills. */
+  sameWords?: boolean;
 } & Omit<ButtonProps, "children" | "onClick" | "label" | "name">) {
   const question = asks ?? m.uiConfirmTitle();
   const [asking, setAsking] = useState(false);
@@ -118,7 +121,7 @@ export function HoldButton({
       data-holding={holding ? "" : undefined}
       {...press}
     >
-      {label === undefined ? (
+      {label === undefined && !sameWords ? (
         // Both words keep their room, so the button never shrinks away from under the pointer.
         <span className="gm-hold-words">
           <span aria-hidden={holding || undefined}>{children}</span>

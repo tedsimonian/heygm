@@ -685,6 +685,7 @@ export function StackedCard({
                   key={action.id}
                   {...shown}
                   name="discard"
+                  sameWords
                   onAsk={() => {
                     // A press that closed an open note's editor only queued it.
                     if (!pressQueuedNote()) askDiscard(offer);

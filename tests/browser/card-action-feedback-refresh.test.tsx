@@ -89,12 +89,16 @@ const quotaFeedback = () =>
 
 /** The Purge task data row, which says a purge's refusal and its result. */
 const purgeRow = () => document.querySelector<HTMLElement>('[data-setting="purge-task-data"]');
-/** Types the words the purge's box waits for. */
-const agreeing = () =>
-  userEvent.fill(
-    document.querySelector<HTMLElement>('[data-agree="purge"] [data-agree-words]') as HTMLElement,
+/** Types the words the purge's box waits for, once the box has grown to its size. */
+const agreeing = async () => {
+  const asks = document.querySelector<HTMLElement>('[data-agree="purge"]') as HTMLElement;
+  const dialog = asks.closest('[role="alertdialog"]') as HTMLElement;
+  await Promise.all(dialog.getAnimations().map((grows) => grows.finished));
+  await userEvent.fill(
+    asks.querySelector<HTMLElement>("[data-agree-words]") as HTMLElement,
     m.uiAgreePhrase(),
   );
+};
 const purgeButton = () =>
   page
     .elementLocator(purgeRow() as HTMLElement)

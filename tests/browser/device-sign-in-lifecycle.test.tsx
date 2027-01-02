@@ -357,6 +357,7 @@ test("an older home keeps accounts, allowance, custom connections and forge mana
     expect(signedIn.textContent).toContain("octocat");
     await userEvent.click(button(signedIn, "GitHub on Work computer actions"));
     await userEvent.click(await shown('[role="menuitem"]'));
+    await userEvent.click(await shown("[data-confirm-act]"));
     expect(bridge.requests("gm:forges:sign-out")).toEqual([["github.com", "work"]]);
     const unsigned = await shown('[data-device-forge-row="unsigned"]');
     expect(button(unsigned, "Sign in").getAttribute("aria-disabled")).toBe("true");

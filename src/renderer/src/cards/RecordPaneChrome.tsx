@@ -567,6 +567,7 @@ export function RecordPaneFooter({
           {end && (
             <HoldButton
               name="drop-task"
+              sameWords
               variant="ghost"
               pending={pending === end}
               disabled={busy}
@@ -609,6 +610,7 @@ export function RecordPaneFooter({
       doneButton = (
         <HoldButton
           name="close-done"
+          sameWords
           variant="ghost"
           data-record-close-done=""
           {...closeDoneKeys}

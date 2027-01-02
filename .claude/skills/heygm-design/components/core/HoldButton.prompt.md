@@ -22,6 +22,8 @@ Everyone can act, and a slip never does.
 On the Roadmap the button says it: `Hold to go on without this step`.
 Elsewhere it keeps its own word, such as `Remove`, and its label on rest says "Press and hold.
 A click asks first."
+While it is held it says "Keep holding...", and it keeps room for both so its width never changes.
+In a card's foot, where the reply box needs that room, it keeps its own word and only fills (`sameWords`).
 
 **The keys.**
 Enter and Space are held as the pointer is.
