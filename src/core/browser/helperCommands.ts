@@ -151,6 +151,8 @@ export type BrowserAnswer = {
   picture?: { path: string; width: number; height: number; what: string };
   /** A page's console or network list (docs/task-browser.md, "Console and network lists"). */
   diagnostics?: DiagnosticsList;
+  /** The words are lines of their own and are printed as they are, such as a comparison's. */
+  plain?: true;
   /** Every page the browser holds, for a helper that lists them. */
   pages?: { place: number; title: string; url: string; current: boolean }[];
 };

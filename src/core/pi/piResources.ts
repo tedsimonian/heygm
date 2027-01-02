@@ -553,7 +553,7 @@ The user sees cards and their threads, never a chat of your own. Follow ${appToo
  * its home view and help say how. `command` is the name its shell serves.
  */
 export function helperBrowserLine(command: string = BROWSER_COMMAND): string {
-  return `This task has its own browser: run \`${command}\` to see or use a web page. Never press the last step of a purchase or booking; ask the user on a card.`;
+  return `This task has its own browser: run \`${command}\` to see or use a web page, and \`${command} compare index.html\` for a page's pictures before and after your change. Never press the last step of a purchase or booking; ask the user on a card.`;
 }
 
 export const HELPER_BROWSER_LINE = helperBrowserLine();

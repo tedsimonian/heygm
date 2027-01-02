@@ -68,7 +68,7 @@ DO THE WORK
 - Read what the change touches, not the whole project.
 - Prove it by using the result as the user will: for a bug, make it happen first, then show it gone; for something new, use it from start to finish, every way it can end or restart included. Fix what you find. Say plainly what you could not try.
 - Commit under the name your shell already gives. Keep pictures and proof in ${evidenceDir} and scratch files in ${tempDir}, never in the project. A card's body is an HTML file in your card body folder, ${cardBodiesDir} (create it if missing). Stop every program you start, each by its own process id: one found by its name or port may be the user's or another helper's.
-- Look at an HTML page, and photograph it, with \`heygm-browser-axi open index.html\` and \`heygm-browser-axi screenshot\`: no server of yours, no port.
+- Look at an HTML page, and photograph it, with \`heygm-browser-axi open index.html\` and \`heygm-browser-axi screenshot\`: no server of yours, no port. For a change you can see, \`heygm-browser-axi compare index.html\` takes the before and after pictures in one step and gives the card's views.
 
 FINISH, in this order
 1. Commit, then show the one card that offers your change. Write the story to a file in ${tempDir}, then run \`heygm-change-axi merge-card --id <short-name> --story @<file>\`. Its shape, every field required:

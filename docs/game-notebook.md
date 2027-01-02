@@ -95,7 +95,11 @@ Git tells the place, so a merge on a pull request, whose versions this computer 
 The notice is one line for each changed fact, with what it said before, and rides the durable inbox like any other wake.
 A helper in a turn reads it in that turn.
 One that is not in a turn gets no turn for it: the notice waits on its lane for its next turn, whatever starts that (`isStandingNotice`).
-One exception keeps the game true to what was decided: while the task's merge card is open or its merge is approved, its work could go in before its next turn, so the notice starts one at once, and a notice that waited goes with it (`StudioFacts.hearsGameNow`).
+One exception keeps the game true to what was decided:
+while the task's merge card is open or its merge is approved,
+its work could go in before its next turn,
+so the notice starts one at once,
+and a notice that waited goes with it (`StudioFacts.hearsGameNow`).
 
 ## What it points at
 

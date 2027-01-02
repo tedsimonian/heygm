@@ -53,6 +53,7 @@ One command in its shell, `heygm-browser-axi`, on Pi and the Claude client alike
   into the task's evidence folder,
   where the helper opens it with its read tool;
   once the person has handed the browser back it needs `--reason` ("A signed-in page").
+- `compare` photographs a page before and after the change in one step ("Before and after").
 - A file a page downloads is saved in the task's evidence folder, and the next answer says where ("A download").
 - `stop` stops the browser, and `closepage` closes only a second page; `pages`, `console` and `network` read the browser's pages and the page's lists.
 
@@ -123,6 +124,28 @@ whether anything answers at a page's loopback address (`pageOutages.ts`),
 who holds a browser and its helper's request for help (`browserControl.ts`) and what each of its pages does,
 a second page included (`pageEvents.ts`).
 Callers drive every browser through `TaskBrowsers`, and import the shapes and words they share from the part that owns them.
+
+## Before and after
+
+A card that changes what a person sees shows a picture of before and one of after.
+Taking them by hand cost a helper one request for each step, and three jobs of one real game built a server of their own only to show the older version.
+`heygm-browser-axi compare index.html` does those steps with no model (`src/core/browser/comparePage.ts`):
+
+- It copies the version the change started from out of git into the task's temp folder, and removes it after: `--from`, or the last commit while files are uncommitted.
+- It plays that page and the page in the working copy the same way,
+  with the same random numbers and the presses of `--press`,
+  in the playtester's hidden page (`docs/playtest.md`,
+  "Permission"),
+  which reaches nothing but the game's own files.
+- It saves both pictures in the evidence folder and records them as the browser's own (`takenPictures.ts`), so a story takes them.
+- It answers how much of the picture changed and where, what the page logged as an error, one joined picture to look at, and the `views` line for the card.
+
+The helper still looks at the joined picture, and writes what it shows: a script cannot tell whether a change looks right.
+It refuses a page the older version does not have, a version over 500 MB and presses longer than 15 seconds, and says what to do instead.
+A page that needs a server of its project,
+a sign-in or another site is photographed with `open` and `screenshot`,
+and so is any page on a computer that runs work,
+whose app has no such hidden page for it.
 
 ## Finding pages without the browser
 

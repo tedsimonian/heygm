@@ -230,15 +230,14 @@ describe("the core, driven with no Electron in the process", () => {
     expect(lines.map((l: { action: string }) => l.action)).toEqual(
       ACTION_NAMES.filter((name) => ACTIONS[name].area === "intelligence"),
     );
-    expect(
-      lines.every(
-        (l: { action: keyof typeof ACTIONS; personAllowed: boolean; gmAllowed: boolean }) =>
-          l.personAllowed &&
-          l.gmAllowed ===
-            (["asked", "own-words", "judgment"].includes(ACTIONS[l.action].tier) ||
-              ACTIONS[l.action].proposes === true),
-      ),
-    ).toBe(true);
+    for (const { action } of lines as { action: keyof typeof ACTIONS }[]) {
+      const one = JSON.parse((await state.run({ action })).text);
+      expect(one.personAllowed, action).toBe(true);
+      expect(one.gmAllowed, action).toBe(
+        ["asked", "own-words", "judgment"].includes(ACTIONS[action].tier) ||
+          ACTIONS[action].proposes === true,
+      );
+    }
     expect(core.services.tasks.list().filter((t) => t.kind === "operation").length).toBeGreaterThan(
       before,
     );

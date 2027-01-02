@@ -190,7 +190,7 @@ function unphotographed(
   if (unsaid.length === 0) return;
   // i18n-exempt: refusal served only to the helper
   throw new Error(
-    `Story refused: this task's browser did not take ${unsaid.map(({ path }) => path).join(", ")}, or took it at an address another task's browser had open first. A before or after picture is a photograph of the running result, never a drawing of it. Open the page with ${browserCommand("open <url or file.html>")} and take it with ${browserCommand("screenshot <name>")}, the Before from the files at base. For a picture another program took of the running result, or one you cropped or converted, add takenWith saying how. When neither can show the change, give noPicture instead.`,
+    `Story refused: this task's browser did not take ${unsaid.map(({ path }) => path).join(", ")}, or took it at an address another task's browser had open first. A before or after picture is a photograph of the running result, never a drawing of it. Open the page with ${browserCommand("open <url or file.html>")} and take it with ${browserCommand("screenshot <name>")}, the Before from the files at base, or take both with ${browserCommand("compare <file.html> --from <base>")}. For a picture another program took of the running result, or one you cropped or converted, add takenWith saying how. When neither can show the change, give noPicture instead.`,
   );
 }
 

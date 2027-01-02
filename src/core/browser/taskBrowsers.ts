@@ -53,13 +53,14 @@ import {
   titleOf,
   toldApp,
 } from "./browserRecord";
+import { type BrowserCompareInput, comparePage, NO_COMPARE_WORDS } from "./comparePage";
 import { type ConnectionGuardHandle, startConnectionGuard } from "./connectionGuard";
 import { checkOpenable, decidePageRequest, headersOf, originKey, pageBlock } from "./destinations";
 import { PageDiagnostics } from "./diagnostics";
 import { personEngineRefusal } from "./engineRefusal";
 import { saveDownload } from "./evidenceFiles";
 import { onGoogleRefusal } from "./googleRefusal";
-import { HelperCommands, refused } from "./helperCommands";
+import { type BrowserAnswer, HelperCommands, refused } from "./helperCommands";
 import { HiddenKeys } from "./hiddenKeys";
 import { RefBook } from "./outline";
 import { PageActions } from "./pageActions";
@@ -656,10 +657,18 @@ export class TaskBrowsers {
    * whether the person holds the browser, so a command queued behind the
    * one running when he took it refuses too.
    */
+  /** A hidden page of its own, so the person's hold on the task's browser and its queue do not matter. */
+  private async compare(taskId: string, input: BrowserCompareInput): Promise<BrowserAnswer> {
+    if (this.disabled()) return browserPolicyRefusal();
+    const places = this.options.compare?.(taskId);
+    return places ? comparePage(input, places) : refused(NO_COMPARE_WORDS);
+  }
+
   forTask(taskId: string): HelperBrowser {
     const commands = this.commands;
     const policy = () => (this.disabled() ? browserPolicyRefusal() : undefined);
     return {
+      compare: (input) => this.compare(taskId, input),
       navigate: async ({ start: asked, ...input }) => {
         if (this.disabled()) return browserPolicyRefusal();
         const cancelled = this.policyCancellation();

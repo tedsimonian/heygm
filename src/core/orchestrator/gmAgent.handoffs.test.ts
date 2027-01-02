@@ -645,7 +645,7 @@ describe("GmAgent", () => {
     );
     const state = specs[0]?.tools.find((entry) => entry.name === "app_state");
     if (!state) throw new Error("Missing app_state");
-    const facts = JSON.stringify(JSON.parse((await state.run({ area: "intelligence" })).text));
+    const facts = JSON.stringify(JSON.parse((await state.run({ action: "device-sign-in" })).text));
     expect(facts).toContain('"windowConnected":true');
     expect(facts).toContain('"reach":"out-of-reach"');
     expect(facts).toContain('"reason":"background-off"');

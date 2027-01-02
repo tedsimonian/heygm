@@ -120,6 +120,8 @@ async function started(stop?: string, commands = true, storyPages?: number, note
   h.repos.configure(repo.id, { delivery: "local-only", rigor: "standard" });
   const { taskId, started: opened } = await h.supervisor.intake.commission({
     ...smallChangeTask(WORDS),
+    // Any plain job, as the GM asks one; the small change box adds a line of its own.
+    intent: { goal: WORDS, userWords: WORDS },
     repoId: repo.id,
   });
   await opened;

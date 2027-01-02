@@ -1,3 +1,4 @@
+import type { BrowserCompareInput } from "../browser/comparePage";
 import type {
   BrowserActInput,
   BrowserAnswer,
@@ -34,7 +35,7 @@ import type { StopsOp, StopsReply } from "./stopCommands";
 export const AXI_KEY_HEADER = "x-heygm-axi-key";
 
 /** The task browser's operations a command may ask for: `HelperBrowser`'s, nothing more. */
-export type BrowserOp = "navigate" | "inspect" | "act" | "capture" | "close" | "pages";
+export type BrowserOp = "navigate" | "inspect" | "act" | "capture" | "close" | "pages" | "compare";
 
 export type BrowserOpInput = {
   navigate: BrowserNavigateInput;
@@ -43,6 +44,7 @@ export type BrowserOpInput = {
   capture: BrowserCaptureInput;
   close: BrowserCloseInput;
   pages: Record<string, never>;
+  compare: BrowserCompareInput;
 };
 
 /** A browser answer as it crosses into the command process: never the picture's bytes. */

@@ -91,6 +91,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "an area read leaves a longer schema or value out and names the one-action read, which answers it whole",
     ),
   },
+  "src/core/browser/comparePage.ts": {
+    VERSION_MAX_BYTES: physical(
+      "an older version past 500 MB is not copied out of git to be played; the refusal names open and screenshot, which photograph any page",
+    ),
+    PLAY_MAX_SECONDS: physical(
+      "both versions are played inside the command's own minute, so each play ends by 15 seconds; a longer one goes through open, press and screenshot",
+    ),
+  },
   "src/core/hooks/hookRunner.ts": {
     OUTPUT_MAX: physical(
       "a hook's output past 64 KiB per stream is not read; its exit code still decides, and the hook writes its answer first",

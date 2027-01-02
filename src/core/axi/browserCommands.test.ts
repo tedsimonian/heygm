@@ -126,6 +126,16 @@ describe("heygm-browser-axi's commands", () => {
       { name: "after-send", fullPage: true, reason: "The booking reference" },
     ],
     [["screenshot", "--uid", "@g3:e4"], "capture", { ref: "g3:e4" }],
+    [
+      ["compare", "index.html", "--from", "abc123", "--name", "cactus", "--press", "Enter a:2"],
+      "compare",
+      { page: "index.html", from: "abc123", name: "cactus", press: "Enter a:2" },
+    ],
+    [
+      ["compare", "game/index.html", "--after", "0.5", "--size", "800x600"],
+      "compare",
+      { page: "game/index.html", after: 0.5, size: { width: 800, height: 600 } },
+    ],
     [["pages"], "pages", {}],
     [["selectpage", "2"], "navigate", { page: 2 }],
     [["closepage", "2"], "close", { page: 2 }],
@@ -161,6 +171,9 @@ describe("heygm-browser-axi's commands", () => {
     ["snapshot", "--from", "zero"],
     ["snapshot", "--find", "x", "--full"],
     ["screenshot", "--uid", "@g3:e1", "--full-page"],
+    ["compare"],
+    ["compare", "index.html", "--after", "soon"],
+    ["compare", "index.html", "--size", "big"],
     ["wait"],
     ["back", "now"],
     ["withdraw", "now"],
@@ -180,6 +193,7 @@ describe("heygm-browser-axi's commands", () => {
         "back",
         "click",
         "closepage",
+        "compare",
         "console",
         "drag",
         "fill",
@@ -340,6 +354,15 @@ describe("heygm-browser-axi's commands", () => {
     expect(network.stdout).toContain(
       'rows[1]{method,url,type,result}:\n  GET,"https://shop.example/api",Fetch,status 200',
     );
+  });
+
+  it("prints a comparison's lines as they are, so its views can be copied", async () => {
+    const text = '1.0% of the picture changed.\nFor your card: {"id":"cactus"}';
+    const answer = await run(["compare", "index.html"], () => ({
+      kind: "answer",
+      answer: { text, plain: true },
+    }));
+    expect(answer.stdout.trim()).toBe(text);
   });
 
   it("prints a picture's path for the read tool, never its bytes", async () => {

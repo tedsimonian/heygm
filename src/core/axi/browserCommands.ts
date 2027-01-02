@@ -144,6 +144,8 @@ function messageOutput(answer: ChannelAnswer, rules: readonly string[]): string 
       help: [`\`${BROWSER_COMMAND} selectpage <n>\` makes a page current`, ...rules],
     });
   }
+  if (answer.plain)
+    return [answer.text, ...(rules.length > 0 ? [encode({ help: rules })] : [])].join("\n");
   return encode({ browser: answer.text, ...(rules.length > 0 ? { help: rules } : {}) });
 }
 
@@ -236,6 +238,9 @@ function command(
 const NO_RULES: readonly string[] = [];
 // i18n-exempt: a command's usage, read in the helper's shell
 const OPEN_SPEC = "open <url or file.html> [--start <command> --within <seconds>]";
+// i18n-exempt: a command's usage, read in the helper's shell
+const COMPARE_SPEC =
+  "compare <file.html> [--from <commit>] [--name <name>] [--press <keys>] [--after <seconds>] [--size <WxH>]";
 const SCROLL_DIRECTIONS = ["up", "down", "top", "bottom"] as const;
 type ScrollDirection = (typeof SCROLL_DIRECTIONS)[number];
 
@@ -506,6 +511,52 @@ export function browserCommands(
         );
       },
       { "--uid": "value", "--full-page": "switch", "--reason": "value" },
+    ),
+    compare: command(
+      COMPARE_SPEC,
+      // i18n-exempt: a command's help, read in the helper's shell
+      `Show what your change did to a page of plain files in one step: plays the page from the commit your change started from and the page you have now the same way, in hidden pages with the same random numbers, and saves name-before.png, name-after.png and name-both.png, the two beside each other, in your evidence folder. It says how much changed and where, and gives the views line for your card. No server, no checkout and no open browser needed. --from is that start commit; without it, your uncommitted files against the last commit. --press plays into the game first, such as "Enter ArrowUp:2 click:0.5,0.5": a key, a key held 2 seconds, a click at parts of the width and height. --after waits that many seconds, 2 without it.`,
+      async (args, browser) => {
+        const page = args.positional[0];
+        if (!page || args.positional.length > 1)
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid("compare needs one HTML file", usage("compare", COMPARE_SPEC));
+        const { "--from": from, "--name": name, "--press": press } = args.flags;
+        const after = args.flags["--after"];
+        const size = args.flags["--size"];
+        const seconds = after === undefined ? undefined : Number(after);
+        if (seconds !== undefined && !(seconds >= 0))
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid("--after needs a number of seconds", usage("compare", COMPARE_SPEC));
+        const [, width, height] = /^(\d{3,4})x(\d{3,4})$/.exec(String(size ?? "")) ?? [];
+        if (size !== undefined && !width)
+          // i18n-exempt: a command refusal read in the helper's shell
+          invalid(
+            "--size needs a width and height, such as 1280x720",
+            usage("compare", COMPARE_SPEC),
+          );
+        return ask(
+          browser,
+          "compare",
+          "compare",
+          {
+            page,
+            ...(typeof from === "string" ? { from } : {}),
+            ...(typeof name === "string" ? { name } : {}),
+            ...(typeof press === "string" ? { press } : {}),
+            ...(seconds !== undefined ? { after: seconds } : {}),
+            ...(width ? { size: { width: Number(width), height: Number(height) } } : {}),
+          },
+          NO_RULES,
+        );
+      },
+      {
+        "--from": "value",
+        "--name": "value",
+        "--press": "value",
+        "--after": "value",
+        "--size": "value",
+      },
     ),
     pages: command(
       "pages",

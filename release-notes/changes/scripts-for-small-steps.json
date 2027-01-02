@@ -1,0 +1,42 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "before-after-by-app",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Before and after pictures cost less",
+      "body": "HeyGM now takes the before and after pictures of a game's page by itself, so your AI no longer spends steps on them.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "small-change-box-middle-ai",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "The small change box costs less",
+      "body": "One small change now goes to a mid-priced AI. A wish that leaves things open, such as \"make it more fun\", goes to your GM, who knows game design.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "fewer-side-costs",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Fewer hidden costs",
+      "body": "Your GM no longer gets asked about a rule it already saved, and helpers that are done no longer start again for each small change around them. They still check before their work goes into your game.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
