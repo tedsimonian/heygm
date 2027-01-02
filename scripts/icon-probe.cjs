@@ -3,10 +3,10 @@ const { app, BrowserWindow } = require("electron");
 const { join } = require("node:path");
 const way = process.argv.at(-1);
 const icon = join(__dirname, "..", "packaging", "build", "icon.ico");
-const id = `dev.heygm.probe.${way}`;
+const id = way === "realid" ? "com.heygm.heygm.dev" : `dev.heygm.probe.${way}`;
 if (way !== "none") app.setAppUserModelId(id);
 app.whenReady().then(() => {
-  const win = new BrowserWindow({ width: 600, height: 300, show: false, title: way });
+  const win = new BrowserWindow({ width: 600, height: 300, show: false, title: way, frame: way !== "frameless" });
   win.setIcon(icon);
   if (way === "details") win.setAppDetails({ appId: id, appIconPath: icon, appIconIndex: 0 });
   if (way === "relaunch")

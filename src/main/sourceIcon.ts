@@ -24,5 +24,20 @@ export function wearOwnIcon(
   }
   // The .ico holds a drawing for each size Windows asks for.
   const icon = platform === "win32" ? "icon.ico" : join("linux-icons", "256x256.png");
-  app.on("browser-window-created", (_event, window) => window.setIcon(join(build, icon)));
+  app.on("browser-window-created", (_event, window) => {
+    window.setIcon(join(build, icon));
+    const way = process.env.ICON_WAY;
+    const win = window as unknown as BrowserWindow;
+    const appId = process.env.ICON_ID ?? "com.heygm.heygm.dev";
+    if (way === "late") win.on("show", () => win.setIcon(join(build, icon)));
+    if (way === "details") win.setAppDetails({ appId, appIconPath: join(build, icon), appIconIndex: 0 });
+    if (way === "relaunch")
+      win.setAppDetails({
+        appId,
+        appIconPath: join(build, icon),
+        appIconIndex: 0,
+        relaunchCommand: `"${process.execPath}" "${app.getAppPath()}"`,
+        relaunchDisplayName: "HeyGM",
+      });
+  });
 }
