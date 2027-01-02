@@ -24,7 +24,7 @@ describe("model news", () => {
       text: "Claude added Claude Opus 5.6. HeyGM now uses it in place of Claude Opus 5.5.",
       said: {
         m: "settingsModelsTookOver",
-        fills: { provider: "Claude", model: "Claude Opus 5.6", replaced: "Claude Opus 5.5" },
+        a: { provider: "Claude", model: "Claude Opus 5.6", replaced: "Claude Opus 5.5" },
       },
     });
     expect(modelAddedLead("Claude")).toBe("Claude added ");
