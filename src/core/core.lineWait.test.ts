@@ -16,19 +16,19 @@ import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import * as processResources from "./placed/processResources";
 import { ResourceSampler } from "./placed/resourceSampler";
 import { thisDeviceSystem } from "./platform";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "./storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "./storage/inboxStore";
 import { seedTask } from "./tasks/seedTask";
 
-// INF-7916 part 2: use the home feed, persisted inbox, real first-mate
+// Use the home feed, persisted inbox, real gm
 // delivery and supervisor; stand in for system sampling, peer transport and
-// the model. The crew's memory groups start off (tests/helpers/bootedCore.ts),
-// so no computer's crew ceiling caps this test's 8 GiB claim.
+// the model. The studio's memory groups start off (tests/helpers/bootedCore.ts),
+// so no computer's studio ceiling caps this test's 8 GiB claim.
 it("serves one heavy-run wait and bounds the same hold from its admission once it runs", async () => {
   const dir = scratchDir("home-line-wait-");
   const provider = await startMockProvider();
   const clock = { now: Date.parse("2026-11-30T05:59:00Z") };
   const clockSpy = vi.spyOn(Date, "now").mockImplementation(() => clock.now);
-  // The crewmate's shell, the load wrapper it runs and the run's own group.
+  // The helper's shell, the load wrapper it runs and the run's own group.
   const rows =
     processResources.processesFromPs(`  117 1 117 0:00.02 1984 Tue Oct 27 11:03:35 2026
   118 117 117 0:00.03 3100 Tue Oct 27 11:03:35 2026
@@ -82,7 +82,7 @@ it("serves one heavy-run wait and bounds the same hold from its admission once i
       }),
       ask: async (id, order) => {
         switch (order) {
-          case "inf:session:roster":
+          case "gm:session:roster":
             return {
               tasksDir: join(dir, id, "tasks"),
               worktreesDir: join(dir, id, "worktrees"),
@@ -118,7 +118,7 @@ it("serves one heavy-run wait and bounds the same hold from its admission once i
             .map((part) => part.body) ?? [],
       );
   const onceNames = (ref: string, prefix: string) => {
-    const db = new Database(join(dir, "firstmate.db"), { readonly: true });
+    const db = new Database(join(dir, "gm.db"), { readonly: true });
     try {
       return new InboxStore(db).wokenNames(ref, prefix);
     } finally {
@@ -158,14 +158,14 @@ it("serves one heavy-run wait and bounds the same hold from its admission once i
     );
     // Advance the seat clock only after the feed has queued the wake.
     clock.now += 5_000;
-    core.services.firstmate.pokeInbox();
+    core.services.gm.pokeInbox();
     const served = "with a heavy run waiting over 30 minutes in the line can move";
     await waitFor(() => segments(served).length === 1, 20_000);
     expect(segments(served)[0]).toContain(
       "Call heygm-task-axi move only on the user's ask, with the destination's moveTo as computer and from_card line-move-home; for each task their choice keeps here, call heygm-task-axi move with stay_from line-move-home.",
     );
     const facts = JSON.parse(segments(served)[0]?.split("\nFacts: ")[1] ?? "null");
-    // INF-16813 part quiet-line-wakes: the wake names what can move, never the run it rode on,
+    // An earlier task part quiet-line-wakes: the wake names what can move, never the run it rode on,
     // what runs there or what was kept. The line has no reading of its own yet, so it
     // compared no room and the wake names none.
     expect(Object.keys(facts).sort()).toEqual(["card", "computerId", "kind", "label", "movable"]);
@@ -179,7 +179,7 @@ it("serves one heavy-run wait and bounds the same hold from its admission once i
         ],
       },
     ]);
-    await waitFor(() => !core?.services.firstmate.isBusy(), 20_000);
+    await waitFor(() => !core?.services.gm.isBusy(), 20_000);
     const beforeRestart = provider.requestBodies().length;
     await core.dispose();
     const enqueue = vi.spyOn(InboxStore.prototype, "enqueueWake");
@@ -189,11 +189,11 @@ it("serves one heavy-run wait and bounds the same hold from its admission once i
       expect(core.services.loadLine.snapshot().runs).toMatchObject([
         { id: claim.id, state: "waiting" },
       ]);
-      const db = new Database(join(dir, "firstmate.db"), { readonly: true });
+      const db = new Database(join(dir, "gm.db"), { readonly: true });
       try {
         const inbox = new InboxStore(db);
         expect(
-          [...inbox.allFor(FIRSTMATE_RECIPIENT), ...inbox.inFlight(FIRSTMATE_RECIPIENT)].filter(
+          [...inbox.allFor(GM_RECIPIENT), ...inbox.inFlight(GM_RECIPIENT)].filter(
             (row) => row.facts?.kind === "line-wait",
           ),
         ).toEqual([]);
@@ -216,7 +216,7 @@ it("serves one heavy-run wait and bounds the same hold from its admission once i
       { id: claim.id, state: "running" },
     ]);
     expect(core.services.tasks.get(task.id)).toMatchObject({ status: "active", activity: "idle" });
-    // INF-16813 part quiet-line-wakes: a run's bound counts from its admission, so its note
+    // An earlier task part quiet-line-wakes: a run's bound counts from its admission, so its note
     // means it held the line two hours, never that it waited.
     clock.now = admittedAt + bound - 1;
     expect(core.services.supervisor.waits.witnesses(task.id, clock.now).jobsRunning).toBe(true);
@@ -234,7 +234,7 @@ it("serves one heavy-run wait and bounds the same hold from its admission once i
     expect(lineAfterAdmission.runs).toMatchObject([
       { id: claim.id, state: "running", ageMs: 12_605_000, runningMs: 7_205_000 },
     ]);
-    core.services.firstmate.pokeInbox();
+    core.services.gm.pokeInbox();
     await waitFor(() => segments("Nothing stopped the run.").length === 1, 20_000);
     expect(segments(served, beforeRestart)).toEqual([]);
     expect(segments("Nothing stopped the run.")[0]).toContain("is running after 2h in its line");

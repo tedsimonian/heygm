@@ -34,7 +34,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * INF-11895, as the iPhone's talk-compose part keeps them: the message box's unsent words and photo stay when Android
+ * As the iPhone's talk-compose part keeps them: the message box's unsent words and photo stay when Android
  * makes the activity again for the phone turning on its side, and again for it turning back.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -66,7 +66,7 @@ class MessageDraftTest {
         }
     }
 
-    /** INF-14048: a photo opened from the box stays open through the turn a wide screenshot invites, on the photo opened. */
+    /** A photo opened from the box stays open through the turn a wide screenshot invites, on the photo opened. */
     @Test fun anOpenedPhotoStaysOpenThroughATurnOnItsSide() {
         val phone = Robolectric.buildActivity(DraftHost::class.java).setup()
         val screenshot = compose.onRoot().captureToImage().asAndroidBitmap()

@@ -6,7 +6,7 @@ import { type BoundTool, toolContent } from "../session/tools";
 /**
  * The Pi half of the one tool spec (primitives P7): Pi's tool for a bound
  * tool. The spec itself - every entry, the bound-tool shape and the
- * Firstmate's tool set - is runtime-neutral and lives in
+ * GM's tool set - is runtime-neutral and lives in
  * `src/core/session/tools.ts`; the Claude generator is `claudeToolOf`
  * (`src/core/claude/claudeTaskTools.ts`).
  */

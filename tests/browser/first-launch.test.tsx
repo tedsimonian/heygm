@@ -9,13 +9,13 @@ import { intersects } from "./layout";
 import { openSize, openWindow } from "./window";
 
 /**
- * The first launch (captain decisions 2026-09-19; docs/first-launch.md): the
+ * The first launch (person decisions 2026-09-19; docs/first-launch.md): the
  * gate is derived, never flagged, so it returns once the last account that
- * could answer the first mate is removed - over a conversation, whose last
+ * could answer the GM is removed - over a conversation, whose last
  * turn hangs above the input. The gate's band, its words and its provider
  * chips, ends above that last turn, at the smallest window and at a common
  * one, so the caption never draws under those words. The input waits hidden
- * meanwhile (INF-17677), and the last turn stays in view without it.
+ * meanwhile, and the last turn stays in view without it.
  */
 
 const ASK = "Please pause the work for now";
@@ -43,8 +43,8 @@ async function atRest(element: Element): Promise<void> {
 
 test("a gate that reopens over a conversation keeps its words and chips clear of the last turn", async () => {
   const home = await seededHome({ ask: ASK, reply: REPLY });
-  // The home's own reading: nothing in it can answer the first mate.
-  const reopened = home["inf:app:first-run"];
+  // The home's own reading: nothing in it can answer the GM.
+  const reopened = home["gm:app:first-run"];
   if (!reopened || typeof reopened === "function") throw new Error("The home answers no first run");
   expect(reopened.gateOpen).toBe(true);
   // The same home while a model could still answer: the conversation, with no gate.
@@ -64,15 +64,15 @@ test("a gate that reopens over a conversation keeps its words and chips clear of
 
   // Section: the last account is removed. The core reads the gate open again
   // and tells the window the models changed, and the window reads it.
-  bridge.answer("inf:app:first-run", reopened);
-  bridge.push("inf:models:changed", { ok: true });
+  bridge.answer("gm:app:first-run", reopened);
+  bridge.push("gm:models:changed", { ok: true });
   await expect.poll(() => document.querySelector(OPEN_GATE)).not.toBeNull();
   const gate = document.querySelector<HTMLElement>(OPEN_GATE) as HTMLElement;
   await expect.element(gate).toBeVisible();
   const part = (selector: string) => gate.querySelector<HTMLElement>(selector) as HTMLElement;
   await expect.element(part("[data-gate-title]")).toHaveTextContent(GATE_HOME_TITLE);
   await expect.element(part("[data-mac-choice]")).toHaveTextContent(gateIntro());
-  // The first mate asks where it lives first (INF-6207); This computer opens the chips.
+  // The GM asks where it lives first; This computer opens the chips.
   await chooseAtWelcome("here");
   await expect
     .poll(() => gate.querySelectorAll("[data-connect-provider]").length)

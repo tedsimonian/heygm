@@ -3,7 +3,7 @@
  * "Fonts by reference"). Pure and dependency-free like `./pictureFormat`: a
  * WOFF2, WOFF, TrueType or OpenType font whose header agrees with the file's
  * size and whose table directory lies inside it, or the one reason it is
- * not, worded for the crewmate who named it.
+ * not, worded for the helper who named it.
  *
  * Reading the header is a check of the file, not of its glyphs: the host
  * still loads the font in its own font engine before it keeps one

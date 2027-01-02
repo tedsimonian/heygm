@@ -15,11 +15,11 @@ import { SECRET_BRING_WORDS } from "./commandWords";
 import { ProtectedSecrets } from "./protected";
 import { SecretsSettings } from "./settings";
 
-// Intent: INF-7282's approved plan, part 2 (option B, the captain's choice:
+// Intent: An approved plan, part 2 (option B, the person's choice:
 // "Also on the phone, with Face ID, as its Allow once works"). A bring that
 // hands a kept key to its program is approved where it is pressed: a phone
 // or Mac enrolled to approve signs its Bring as it signs an Allow once, and
-// the first mate's computer accepts that in place of its own Touch ID. The
+// the GM's computer accepts that in place of its own Touch ID. The
 // plan's option text: "Today a Bring pressed on another Mac raises Touch ID
 // on Kun's MacBook Pro, where nobody is", so an unsigned press from a paired
 // view runs nothing. The home's Secrets and brings are the real owners,
@@ -75,7 +75,7 @@ function home() {
     },
   });
   const pair = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
-  /** The unlock key, as the captain kept it in Settings → Secrets; it also sets Secrets up. */
+  /** The unlock key, as the person kept it in Settings → Secrets; it also sets Secrets up. */
   let unlockKept: Promise<unknown> | undefined;
   const keepUnlock = () => {
     unlockKept ??= settings.put({
@@ -88,7 +88,7 @@ function home() {
     });
     return unlockKept;
   };
-  /** The captain turns on a phone's approvals and confirms its code on the home. */
+  /** The person turns on a phone's approvals and confirms its code on the home. */
   const enroll = async () => {
     await keepUnlock();
     const key = pair.publicKey.export({ format: "der", type: "spki" }).toString("base64");
@@ -200,7 +200,7 @@ describe("a bring that hands a kept key to its program, approved where it is pre
       expect(h.confirms()).toBe(before);
       expect(ran()).toBe(false);
       expect(h.heard).toEqual([]);
-      // The card and its pass still wait, so the first mate's computer can still bring it with its own confirmation.
+      // The card and its pass still wait, so the GM's computer can still bring it with its own confirmation.
       expect(await h.brings.bringInto({ pass, picked: ["s1"] })).toEqual({ brought: true });
       expect(h.confirms()).toBe(before + 1);
       expect(ran()).toBe(true);

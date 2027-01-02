@@ -20,7 +20,7 @@ import { wordedLine } from "@shared/i18n/said";
 import { hasNotTypingKeys } from "@shared/keyboard";
 import { questionSendKeyLabel } from "@shared/questionSend";
 import { hostLineShown } from "@shared/threadLines";
-import { CAPTAIN_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
+import { PERSON_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
 import {
   type CSSProperties,
   createContext,
@@ -45,8 +45,8 @@ import { VoiceNotice } from "../app/VoiceNotice";
 import { replyDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
 import { helperOf } from "../character/cartridge/helperOf";
-import { useBoardTasks } from "../character/crew/useCrewBoard";
 import { prefersReducedMotion } from "../character/reducedMotion";
+import { useBoardTasks } from "../character/studio/useStudioBoard";
 import {
   Button,
   focusWithRing,
@@ -70,7 +70,7 @@ import { TypingMark } from "../design/core/TypingMark";
 import { AttachedFileChip, DictationMark, PastedTextChip } from "../design/voice/VoiceInput";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { AnnotationPopovers, NO_NOTES, NoteAnchor, QueuedNotes } from "./AnnotationControls";
-import { FOLLOW_SLACK_PX } from "./CrewmateView";
+import { FOLLOW_SLACK_PX } from "./HelperView";
 import { LinkedText } from "./LinkedText";
 import type { CollectAnswers } from "./PrototypeBody";
 import { useAsking } from "./questionSend";
@@ -98,35 +98,35 @@ const NO_REPLY_FILES: AttachedFile[] = [];
 const NO_REPLY_IMAGES: ImageAttachment[] = [];
 
 /**
- * A card's thread: the host chrome between the captain and the card's
+ * A card's thread: the host chrome between the person and the card's
  * author (cards-as-threads phase 1; the design skill's
  * `components/cards/CardThread.prompt.md` owns every rule here). The card's
  * body frame is untouched - a thread is never the author's HTML.
  *
  * Two shapes, and the same one field in both: above the card's choices,
  * with Chat at the right edge of their row, while the card has no thread
- * open (INF-924), and at the foot of the column beside the card once the
- * first message is sent, with its own Chat. A thread the captain collapses
+ * open, and at the foot of the column beside the card once the
+ * first message is sent, with its own Chat. A thread the person collapses
  * goes back into the card: the field returns above the choices with the
- * thread's latest line above it (FI3-1130).
+ * thread's latest line above it.
  */
 
 const WHO: Record<CardMessageWho, { label: string; color: string }> = {
-  captain: {
+  person: {
     get label() {
-      return THREAD_WHO_LABELS.captain;
+      return THREAD_WHO_LABELS.person;
     },
-    color: "var(--captain)",
+    color: "var(--person)",
   },
-  crewmate: {
+  helper: {
     get label() {
-      return THREAD_WHO_LABELS.crewmate;
+      return THREAD_WHO_LABELS.helper;
     },
     color: "var(--accent)",
   },
-  firstmate: {
+  gm: {
     get label() {
-      return THREAD_WHO_LABELS.firstmate;
+      return THREAD_WHO_LABELS.gm;
     },
     color: "var(--accent)",
   },
@@ -162,7 +162,7 @@ function useHelper(card: Pick<Card, "taskId">): string | undefined {
  */
 function WhoCell({ who, color }: { who: CardMessageWho; color: string }) {
   const helper = useContext(HelperContext);
-  const names = { ...THREAD_WHO_LABELS, ...(helper ? { crewmate: helper } : {}) };
+  const names = { ...THREAD_WHO_LABELS, ...(helper ? { helper: helper } : {}) };
   return (
     <span
       data-thread-who=""
@@ -236,15 +236,15 @@ const fieldIn = (from: Element, cardId: string) =>
   null;
 
 /**
- * Chat (INF-924): the quiet button that sends the card's field as a reply,
+ * Chat: the quiet button that sends the card's field as a reply,
  * at the right edge of the card's choices, after the default, wherever they
- * sit (INF-9039), or alone at the right edge of a row under a thread's field
+ * sit, or alone at the right edge of a row under a thread's field
  * with no choices under it. It never closes the card and takes no number
  * key; its hover label names ⏎, which does the same from the field, and it lights once there is
  * something to send, reading Send, or still Chat beside a card's choices, whose own button may
  * say Send my answers. With nothing to send it puts the caret in the field. While
  * focus rests on a question of the body it shows the key that sends from there. While notes
- * wait it reads Send 2 notes as the primary button (INF-3786), so the send is
+ * wait it reads Send 2 notes as the primary button, so the send is
  * named; the notes and the field's words still leave as one reply.
  */
 export function ChatButton({
@@ -383,7 +383,7 @@ const byKey = (event: MouseEvent) => event.detail === 0;
 const REPLY_LINE_CAP = 5;
 
 /**
- * The captain's own input under a card, its one field (INF-924): the
+ * The person's own input under a card, its one field: the
  * composer's field (`ComposerField`) at `--text-sm`, with its keys and its
  * count against a reply's limit. Enter, or Chat, sends the words as a reply
  * to the card's author and never resolves anything; a click on any of the
@@ -548,7 +548,7 @@ export function ReplyRow({
       />
       <div style={{ display: "flex" }}>
         <div
-          className="inf-reply-pill"
+          className="gm-reply-pill"
           style={{
             position: "relative",
             display: "flex",
@@ -709,7 +709,7 @@ export function ReplyRow({
  * left border - one hairline, no gap and no second surface, so the pair
  * reads as one object. The head names only the thread: the card beside it
  * already carries the author, the model and the close. Its one control
- * collapses the thread back into the card (FI3-1130), never an ×.
+ * collapses the thread back into the card, never an ×.
  */
 export function CardThread({
   cardId,
@@ -819,12 +819,12 @@ export function ThreadCue({
 }
 
 /**
- * A collapsed thread's latest line (FI3-1130, the captain's cue B): one row
+ * A collapsed thread's latest line (the person's cue B): one row
  * at the card's foot, between the hairline and the reply field, that opens
  * the thread beside the card again. It says who wrote last and the newest
  * message on one line, or the waiting line's sentence with no who, and how
  * many messages there are, or `working` while the author's turn runs - the
- * same tail the message list ends with, so what the crewmate is doing on
+ * same tail the message list ends with, so what the helper is doing on
  * the reply stands in for the newest message while it works.
  */
 export function LatestLine({
@@ -840,7 +840,7 @@ export function LatestLine({
   cardId: string;
   messages: readonly CardMessage[];
   working?: boolean;
-  /** What the crewmate is doing on the reply while it works (`useReplyDoing`). */
+  /** What the helper is doing on the reply while it works (`useReplyDoing`). */
   doing?: string | undefined;
   /** What the helper on the task is called, when its work has a kind (`helperOf`). */
   helper?: string | undefined;
@@ -864,7 +864,7 @@ export function LatestLine({
       onClick={(event) => onOpen(byKey(event))}
     >
       <span data-thread-cue-who="" style={{ color: who.color }}>
-        {waitingText !== undefined ? "" : last.who === "crewmate" && helper ? helper : who.label}
+        {waitingText !== undefined ? "" : last.who === "helper" && helper ? helper : who.label}
       </span>
       <span
         data-thread-cue-said=""
@@ -917,7 +917,7 @@ type ThreadCard = Pick<Card, "author" | "awaiting" | "taskId" | "sentBackAt"> &
   Partial<Pick<Card, "id" | "ended" | "lifecycleId" | "offerId">>;
 
 /**
- * An ended card's app line (INF-3071): who ended it, its reason and that
+ * An ended card's app line: who ended it, its reason and that
  * nothing on it waits, with Close card under it - the same close as the
  * card's own Close. The core saved the line's fact beside its English, so
  * the window words it in its own language; the thread keeps no row.
@@ -982,7 +982,7 @@ type Unread = { from: number; count: number };
  * in view, except that new messages taller than the list open at their
  * first line. Once the reader scrolls up, nothing but the reader moves it,
  * and the jump down floats over its foot, counting what arrived below.
- * The captain's own reply always takes the list to its foot.
+ * The person's own reply always takes the list to its foot.
  */
 export function MessageList({
   messages,
@@ -999,15 +999,15 @@ export function MessageList({
   pending?: ReactNode;
   pendingCount?: number;
   working?: boolean;
-  /** What the crewmate is doing on the reply, beside `working` (`useReplyDoing`). */
+  /** What the helper is doing on the reply, beside `working` (`useReplyDoing`). */
   doing?: string | undefined;
   /** The waiting line; `working` wins while a turn runs. */
   waiting?: ThreadWaitLine;
-  /** An ended card's app line, in place of any wait (INF-3071). */
+  /** An ended card's app line, in place of any wait. */
   ended?: ReactNode;
   /**
    * When the card ended: its line sits among the messages in time, so a
-   * line written after it, such as the one naming the work the captain's
+   * line written after it, such as the one naming the work the person's
    * reply started, reads below it.
    */
   endedAt?: number | undefined;
@@ -1072,8 +1072,8 @@ export function MessageList({
     placed.current = count;
     if (!node || (count === 0 && tail === undefined && pendingCount === 0)) return;
     const arrived = messages.slice(from);
-    if (arrived.some((message) => message.who === "captain")) {
-      // The captain's own reply: the foot, to watch the author take it up.
+    if (arrived.some((message) => message.who === "person")) {
+      // The person's own reply: the foot, to watch the author take it up.
       toFoot(node);
     } else if (!atFoot.current) {
       // Reading above: the list stays, and the jump down counts the arrivals.
@@ -1220,7 +1220,7 @@ const STATUS_LINE = "calc(var(--text-xs) * var(--leading-body))";
  * in it too, and never gives back height it reached while the same card
  * version shows at the same width: the card's height follows the thread's,
  * and the stage keeps the card centred, so a row coming and going would move
- * both of its edges on every turn (INF-7551). A new version, a new width or
+ * both of its edges on every turn. A new version, a new width or
  * a window resize starts the hold again.
  */
 function StatusLine({ version, children }: { version: string; children: ReactNode }) {
@@ -1289,10 +1289,10 @@ function WaitingRow({ waiting, entrance }: { waiting: ThreadWaitLine; entrance: 
 }
 
 /**
- * `working` while the author's turn runs, and beside it, on a crewmate's
- * card the captain replied under, what the crewmate did last since the
- * captain's line - the description of the command it runs - so a long piece of work
- * shows itself as it goes (INF-990 friction 3).
+ * `working` while the author's turn runs, and beside it, on a helper's
+ * card the person replied under, what the helper did last since the
+ * person's line - the description of the command it runs - so a long piece of work
+ * shows itself as it goes.
  */
 function WorkingRow({ entrance, doing }: { entrance: boolean; doing?: string | undefined }) {
   const [reveal] = useState(entrance);
@@ -1331,14 +1331,14 @@ function WorkingRow({ entrance, doing }: { entrance: boolean; doing?: string | u
 }
 
 /**
- * A line's words as the thread shows them: a captain's line that sent
+ * A line's words as the thread shows them: a person's line that sent
  * pictures or files shows their own words, its pictures and files drawn
  * apart, never the line naming them or a file's preview; a line saved
  * beside its fact reads in the window's language, and so does a revision's
  * line saved before lines kept one (`hostLineShown`).
  */
 function shownText(message: CardMessage): string {
-  if (message.who === "captain" && message.words !== undefined) return message.words;
+  if (message.who === "person" && message.words !== undefined) return message.words;
   if (message.who === "host" && !message.said) return hostLineShown(message.text);
   return wordedLine(message);
 }
@@ -1352,8 +1352,8 @@ function pictureOnly(message: CardMessage): string {
 
 /**
  * One line of the thread, from any author: its words, with every recorded
- * task's key in them a link to that task, the card's own task's included
- * (FI3-1271), and every address the opener takes a link to that address.
+ * task's key in them a link to that task, the card's own task's included,
+ * and every address the opener takes a link to that address.
  */
 function Message({ message }: { message: CardMessage }) {
   const reveal = useMessageEntrance(message.id, message.at);
@@ -1400,17 +1400,17 @@ function Message({ message }: { message: CardMessage }) {
             })}
           </span>
         ) : null}
-        {message.who === "captain" && message.through ? (
+        {message.who === "person" && message.through ? (
           <span data-thread-through="" style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
             {message.through === THROUGH_THE_VOICE
               ? m.uiCallSpoken()
-              : m.cardThreadFromCommand({ command: CAPTAIN_COMMAND })}
+              : m.cardThreadFromCommand({ command: PERSON_COMMAND })}
           </span>
         ) : null}
         {message.notes?.map((note, at) => (
           <div
             key={JSON.stringify([note.key, note.start, note.span, placeKey(note.place)])}
-            className="inf-sent-note"
+            className="gm-sent-note"
           >
             <NoteAnchor
               cardId={message.cardId}
@@ -1420,9 +1420,9 @@ function Message({ message }: { message: CardMessage }) {
             <span>{note.comment || m.cardThreadNoComment()}</span>
           </div>
         ))}
-        {message.who === "captain" && <SentRows sent={message.sent} files={message.files} />}
+        {message.who === "person" && <SentRows sent={message.sent} files={message.files} />}
         {message.who === "host" && <RevisionLinks message={message} />}
-        {message.who === "captain" && message.answers?.length ? (
+        {message.who === "person" && message.answers?.length ? (
           <ReplySettings answers={message.answers} at={message.at} />
         ) : null}
       </div>
@@ -1480,8 +1480,8 @@ function leafRows(value: unknown, path: string, rows: SettingsRow[]): void {
 }
 
 /**
- * The settings a captain's reply carried, kept apart from his words
- * (FI3-617, treatment A): one quiet mono line under them, collapsed by
+ * The settings a person's reply carried, kept apart from his words
+ * (treatment A): one quiet mono line under them, collapsed by
  * default, that opens a boxed panel of readable rows. The author still
  * reads words and settings together; this only stops the thread showing
  * them as if he typed them.

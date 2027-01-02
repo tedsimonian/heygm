@@ -1,10 +1,10 @@
-import type { AccountAttachment } from "@core/orchestrator/crewSupervisorOptions";
 import type { AccountServeability } from "@core/orchestrator/idleAccountHolds";
+import type { AccountAttachment } from "@core/orchestrator/studioSupervisorOptions";
 import type { ModelSession, SessionSpec } from "@core/session/session";
 import { offeringKey } from "@shared/modelSlots";
 import { expect, vi } from "vitest";
-import { type FakeCrewmate, fakeCrewmate, intentOf, setup } from "./crewHarness";
 import { grok, levelPoolRouter, mini, sol, sonnet } from "./levelPool";
+import { type FakeHelper, fakeHelper, intentOf, setup } from "./studioHarness";
 
 /** The newest routing row's model and reasons for the task. */
 export function newestRouting(h: ReturnType<typeof setup>, taskId: string) {
@@ -22,7 +22,7 @@ export function newestRouting(h: ReturnType<typeof setup>, taskId: string) {
 
 /**
  * A Hard task started on Grok, the pool's roomiest Hard model, on the Grok
- * account `acct-grok`; every crewmate the host opens answers on the model
+ * account `acct-grok`; every helper the host opens answers on the model
  * its spec asked for and is kept in `opened`.
  */
 export async function startedOnGrok(
@@ -45,19 +45,19 @@ export async function startedOnGrok(
     [offeringKey(sonnet), 40],
     [offeringKey(mini), 90],
   ]);
-  const opened: FakeCrewmate[] = [];
+  const opened: FakeHelper[] = [];
   const opens: SessionSpec[] = [];
   const open = vi.fn(async (spec: SessionSpec) => {
     opens.push(spec);
-    const crewmate = fakeCrewmate({
+    const helper = fakeHelper({
       model: spec.model ?? grok,
       sessionId: `s-${opened.length + 1}`,
       resume: { backend: "pi", sessionFile: `/tmp/s-${opened.length + 1}.jsonl` },
     });
-    opened.push(crewmate);
-    return crewmate as ModelSession;
+    opened.push(helper);
+    return helper as ModelSession;
   });
-  const h = setup(fakeCrewmate(), {
+  const h = setup(fakeHelper(), {
     realRouter: (db) => levelPoolRouter(db, left),
     open,
     accounts: extras.accounts ?? {

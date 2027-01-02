@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -11,7 +11,6 @@ import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { waitForFirstmateIdle } from "./crew";
 import { seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
@@ -27,13 +26,14 @@ import {
   recordTab,
 } from "./rails";
 import { completionAction } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { focusOn, pressKey, pressWindowKey, typeInto, untilFocused } from "./windowKeys";
 
 /**
  * A task's Activity holds what happened to the tasks linked to it
- * (FI3-1189's rule 1; docs/task-record.md, "Whom an event concerns"). The
- * journey the plan names: a task files a follow-up, Firstmate drops the
- * follow-up for a replacement, the captain merges the replacement, and the
+ * (an earlier task's rule 1; docs/task-record.md, "Whom an event concerns"). The
+ * journey the plan names: a task files a follow-up, GM drops the
+ * follow-up for a replacement, the person merges the replacement, and the
  * first task's record lists all three - and its key opens the other record.
  */
 
@@ -44,7 +44,7 @@ function seeded() {
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString();
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = "fm/task-fix";
+  const branch = "heygm/task-fix";
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
   git("-C", repoDir, "config", "user.email", "test@localhost");
@@ -60,7 +60,7 @@ function seeded() {
 
   const db = openDatabase(userDataDir);
   seedProject(db, {
-    id: "repo-fm",
+    id: "repo-gm",
     path: repoDir,
     name: "r",
     setupKind: "clone",
@@ -76,7 +76,7 @@ function seeded() {
     status: "idle",
     worktreeDir: originWork,
   });
-  // The origin's crewmate files the follow-up through the one writer, as
+  // The origin's helper files the follow-up through the one writer, as
   // its file_followup does.
   const followup = tasks.fileFollowup({
     id: "hang",
@@ -90,7 +90,7 @@ function seeded() {
     id: "fix",
     title: "Stop the work-posture hang",
     status: "idle",
-    repoId: "repo-fm",
+    repoId: "repo-gm",
     repoDir,
     worktreeDir,
     branch,
@@ -108,7 +108,7 @@ function seeded() {
   new CardStore(db).upsert({
     id: "card-fix-1",
     taskId: "fix",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: "The hang fix is ready",
     meta: "helper 2",
@@ -131,9 +131,9 @@ function seeded() {
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]) {
   if (!app.mockProvider) throw new Error("The journey needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -164,8 +164,8 @@ test("a task's record lists its follow-up's drop for a replacement and that repl
       page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     const [hang, fix] = [seed.followup.key, seed.fix.key];
 
-    // Firstmate closes the follow-up for its replacement: done through it,
-    // since the replacement carries on its work (INF-1825).
+    // GM closes the follow-up for its replacement: done through it,
+    // since the replacement carries on its work.
     const dropped = await ask(app, `Drop ${hang}; ${fix} does its work.`, [
       {
         name: "update_task",
@@ -192,13 +192,13 @@ test("a task's record lists its follow-up's drop for a replacement and that repl
     await pressKey(recordTab(page, "activity"), "Enter");
     await expect(body.locator(`[data-record-from="${hang}"]`)).toBeVisible();
     const merged = body.locator(`[data-record-from="${fix}"][data-record-event="merged"]`);
-    // The line's key is a link to that task, as every task key in the record is
-    // (FI3-1271): its number part is the task's (#311).
+    // The line's key is a link to that task, as every task key in the record is:
+    // its number part is the task's (#311).
     const key = framedKeyPart(linkedTaskKeys(merged.locator("[data-record-from-key]")), "number");
     await focusOn(key);
     await untilFocused(key);
-    // Work goes on while the captain reads: a push keeps this unchanged
-    // line mounted (INF-1140), and its key keeps the keyboard (FI3-1279).
+    // Work goes on while the person reads: a push keeps this unchanged
+    // line mounted, and its key keeps the keyboard.
     // Observe a repaint separately from the key's identity - the More row's
     // preview, which every push writes anew: a retained key alone cannot
     // prove that the update reached the record.

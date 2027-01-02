@@ -170,7 +170,7 @@ describe("the Remote Login lines in every language", () => {
       });
   });
 
-  it("keep a line's English for the feed and the first mate whatever the process speaks", () => {
+  it("keep a line's English for the feed and the GM whatever the process speaks", () => {
     const fact = remoteLoginSaid.refused("out-of-reach", { address: "mini", name: "Mac mini" })[0];
     const french = inLanguage("fr", () => remoteLoginLineFacts(fact));
     expect(french.text).toBe("Mac mini is out of reach, so this computer cannot update it now.");
@@ -179,7 +179,7 @@ describe("the Remote Login lines in every language", () => {
     );
   });
 
-  it("name the first mate's computer on a computer that controls it", () => {
+  it("name the GM's computer on a computer that controls it", () => {
     const fact = remoteLoginSaid.updated(mini, "running") as Said;
     for (const language of LANGUAGES)
       inLanguage(language, () => {

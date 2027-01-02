@@ -13,7 +13,7 @@ const whyOnlyYou = z
   .regex(/^[^\r\n\u2028\u2029]+$/);
 
 /**
- * A plan card's step filed only when the captain's answer to `question` holds one of `values`,
+ * A plan card's step filed only when the person's answer to `question` holds one of `values`,
  * as a part's `when` (docs/required-actions.md, "A plan's steps"); start_plan reads it and the
  * step it files no longer carries it.
  */
@@ -29,7 +29,7 @@ export const requiredActionWhenSchema: z.ZodType<RequiredActionWhen> = z.object(
 export type RequiredActionCompletion =
   | { kind: "manual"; label: string }
   | { kind: "device-version"; deviceId: string; minVersion: string }
-  /** Only a successful run the captain started can complete this step automatically. */
+  /** Only a successful run the person started can complete this step automatically. */
   | { kind: "terminal" };
 const requiredActionCompletionSchema: z.ZodType<RequiredActionCompletion> = z.discriminatedUnion(
   "kind",
@@ -98,7 +98,7 @@ export const requiredActionSchema: z.ZodObject<RequiredActionShape, z.core.$stri
    */
   waits_for: (planEventSchema as z.ZodType<PlanEvent>).optional(),
   /**
-   * The exact command the captain reviews before running locally or over SSH
+   * The exact command the person reviews before running locally or over SSH
    * (docs/required-actions.md, "A step that runs in your terminal").
    */
   terminal: requiredActionTerminalSchema.optional(),
@@ -156,8 +156,8 @@ export type RequiredActionText = z.infer<typeof requiredActionTextSchema>;
  */
 export const requiredActionCorrectionSchema = z.object({
   operationId: z.string().min(1).max(128),
-  actor: z.enum(["crewmate", "firstmate"]),
-  /** The contributing crewmate's task; absent for the first mate. */
+  actor: z.enum(["helper", "gm"]),
+  /** The contributing helper's task; absent for the GM. */
   taskId: z.string().optional(),
   /** The host's words for who made it, as every view shows them. */
   label: z.string().min(1).max(160),
@@ -194,7 +194,7 @@ const stepReceipt = z.object({
 });
 export type StepReceipt = z.infer<typeof stepReceipt>;
 
-export const captainActionSchema = z.object({
+export const personActionSchema = z.object({
   requirements: z.array(
     z.object({
       source: z.string(),
@@ -223,7 +223,7 @@ export const captainActionSchema = z.object({
    * "A step's waits").
    */
   tag: z.object({ name: z.string(), inputs: z.string() }).optional(),
-  /** A terminal step the captain ran: which run exited 0, and on which computer. */
+  /** A terminal step the person ran: which run exited 0, and on which computer. */
   ran: stepReceipt.optional(),
   /**
    * A local or SSH run whose result the home still waits for. One left at a
@@ -231,7 +231,7 @@ export const captainActionSchema = z.object({
    */
   opened: stepReceipt.optional(),
 });
-export type CaptainAction = z.infer<typeof captainActionSchema>;
+export type PersonAction = z.infer<typeof personActionSchema>;
 export type RequiredActionOffer = {
   cardId: string;
   offerId: string;
@@ -241,9 +241,9 @@ export type RequiredActionOffer = {
   chain?: PlanChain;
 };
 
-export function captainActionResult(action: CaptainAction): string {
+export function personActionResult(action: PersonAction): string {
   if (action.state === "confirmed" || action.state === "checked")
-    return englishOf(captainActionDoneSaid(action.state, action.ran));
+    return englishOf(personActionDoneSaid(action.state, action.ran));
   return action.state === "cancelled"
     ? action.carriedBy
       ? m.feedCarriedOnBy({ key: action.carriedBy })
@@ -253,15 +253,15 @@ export function captainActionResult(action: CaptainAction): string {
 }
 
 /**
- * The close line of a step the captain or the first mate finished, as a
- * fact (docs/i18n.md, "Saved facts"): its English is `captainActionResult`'s,
+ * The close line of a step the person or the GM finished, as a
+ * fact (docs/i18n.md, "Saved facts"): its English is `personActionResult`'s,
  * and the record words it in the reader's language.
  */
-export function captainActionDoneSaid(
+export function personActionDoneSaid(
   done: "confirmed" | "checked",
   ran: Pick<StepReceipt, "ssh"> | undefined,
 ): Said {
-  if (done === "checked") return said("recordClosedTaskCheckedByFirstmate");
+  if (done === "checked") return said("recordClosedTaskCheckedByGm");
   if (!ran) return said("recordClosedTaskConfirmedByYou");
   return ran.ssh ? said("cardRequiredActionSshResult") : said("recordClosedTaskRanInTerminal");
 }
@@ -311,13 +311,13 @@ export const requiredActionStatusSchema = z.object({
 export type RequiredActionStatus = z.infer<typeof requiredActionStatusSchema>;
 
 /**
- * Whether an open step asks the captain now: its card is up (ready), or they
+ * Whether an open step asks the person now: its card is up (ready), or they
  * put it off (deferred). A step still held on its waits (blocked) asks
  * nothing until its card comes up by itself, so Tasks lists it under Queued,
  * never Waiting on you (docs/required-actions.md, "A step's waits"). Every
  * reader of "waiting on you" asks this, the phones' generated group table
  * included, which reads blocked as its one held state.
  */
-export function stepAsksCaptain(step: Pick<RequiredActionStatus, "state">): boolean {
+export function stepAsksPerson(step: Pick<RequiredActionStatus, "state">): boolean {
   return step.state !== "blocked";
 }

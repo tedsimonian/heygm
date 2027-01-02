@@ -1,16 +1,16 @@
-import { crewmateRestartText } from "../../../src/core/orchestrator/crewSession";
+import { helperRestartText } from "../../../src/core/orchestrator/studioSession";
 import type { Scenario } from "../mockProvider";
 
-/** INF-849: a crewmate whose provider signs it out, and that goes on wherever its task moves. */
+/** A helper whose provider signs it out, and that goes on wherever its task moves. */
 export const MOVE_TASK_PROMPT_MARKER = "survey the hull plates";
 export const MOVED_TASK_REPORT = "The hull plates are surveyed; two need new rivets.";
 
 /**
- * The opening a moved crewmate's first prompt carries, for the provider it
+ * The opening a moved helper's first prompt carries, for the provider it
  * moved to: the owner's own restart words, up to the reason.
  */
 export function movedOpening(providerName: string): string {
-  const text = crewmateRestartText({
+  const text = helperRestartText({
     restart: { from: "", changed: "moved", to: providerName },
     taskKey: "",
   });
@@ -18,15 +18,15 @@ export function movedOpening(providerName: string): string {
 }
 
 /**
- * Every turn of the marked crewmate is refused the way Anthropic refuses a
+ * Every turn of the marked helper is refused the way Anthropic refuses a
  * signed-out login (a 401), until its task moves to `providerName`; there it
  * reports once and ends its turn.
  */
 export function moveTask(providerName: string): Scenario {
   const opening = movedOpening(providerName);
   return () =>
-    ({ body, isFirstmate, hasToolResults }) => {
-      if (isFirstmate || !body.includes(MOVE_TASK_PROMPT_MARKER)) return undefined;
+    ({ body, isGm, hasToolResults }) => {
+      if (isGm || !body.includes(MOVE_TASK_PROMPT_MARKER)) return undefined;
       if (!body.includes(opening))
         return {
           refusal: {

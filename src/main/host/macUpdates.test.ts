@@ -88,9 +88,9 @@ async function downloadedOffer(driver: ReturnType<typeof createMacUpdateDriver>)
   return offer.version;
 }
 
-// INF-640: the Electron adapter never silently downloads, downgrades, installs on quit or bypasses shutdown.
+// The Electron adapter never silently downloads, downgrades, installs on quit or bypasses shutdown.
 describe("Mac updater native effects", () => {
-  // Captain's revised INF-643: a Homebrew-owned copy never reaches the native updater.
+  // Person's revised an earlier task: a Homebrew-owned copy never reaches the native updater.
   it("refuses Homebrew ownership even if it changes after the offer was checked", async () => {
     const shutdown = vi.fn();
     const driver = createMacUpdateDriver(shutdown);

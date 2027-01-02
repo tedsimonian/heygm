@@ -17,7 +17,7 @@ import type { ResolveClaudeSettings } from "../../src/core/claude/claudeAccess";
  * and a user-scope entry in `installed_plugins.json` (version 2). The plugin
  * is laid out as the official marketplace's claude-security is: a skill that
  * runs a script kept outside its skills folder, and hooks, agents, commands,
- * a workflow, an MCP server and installed packages that never reach a crewmate.
+ * a workflow, an MCP server and installed packages that never reach a helper.
  */
 export function installClaudePlugin(
   home: string,

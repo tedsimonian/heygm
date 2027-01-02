@@ -23,8 +23,8 @@ import org.junit.Test
 import java.util.Base64
 
 /**
- * A call from the phone (docs/live-voice.md, "From a phone"), the iPhone's `PhoneCallTests`: the captain's "it should
- * feel like a phone call with the first mate", and the plan's rule that the microphone is open only while a call is on.
+ * A call from the phone (docs/live-voice.md, "From a phone"), the iPhone's `PhoneCallTests`: the person's "it should
+ * feel like a phone call with the GM", and the plan's rule that the microphone is open only while a call is on.
  */
 class PhoneCallTest {
     @Before fun words() = EnglishWords.use()
@@ -107,7 +107,7 @@ class PhoneCallTest {
 
     private fun silent(pcm: ByteArray) = pcm.all { it == 0.toByte() }
 
-    // INF-16277's plan, part iphone-call-speaker: the phone tells the home "their output kind at the call's start and on
+    // A plan, part iphone-call-speaker: the phone tells the home "their output kind at the call's start and on
     // each change (loudspeaker, earpiece, wired, Bluetooth, other; never a device name)".
     @Test fun tellsTheHomeWhereTheVoicePlaysAtTheStartAndOnEachChange() {
         val bench = Bench()
@@ -283,10 +283,10 @@ class PhoneCallTest {
 
     private enum class Event { Press, Yes, No, Named, HangUp, Left, Drop, Mute, Speak }
 
-    /** What a first mate's computer says of calls when the phone reaches it. */
+    /** What a GM's computer says of calls when the phone reaches it. */
     private enum class Build { Alpha, Stable, BeforeCalls }
 
-    // Formal verification, bounded: the captain's "let's gate this to alpha builds for now", over every order of up to
+    // Formal verification, bounded: the person's "let's gate this to alpha builds for now", over every order of up to
     // three computers a phone reaches in turn: an alpha, a stable release and one from before calls.
     @Test fun aCallIsOfferedOnlyWhileTheComputerInReachOffersCalls() = runTest {
         var orders = listOf(emptyList<Build>())
@@ -335,15 +335,15 @@ class PhoneCallTest {
         session.start(); runCurrent()
         val hello = computer.sent.first { it["t"].text == "hello" }
         assertTrue("The greeting lists the voices' providers", hello["changes"].list.any { it.text == PhoneContract.liveVoiceSources })
-        // INF-15533's plan, part voice-phone-calls: the home sends this phone's call the voice's moves and lights.
+        // A plan, part voice-phone-calls: the home sends this phone's call the voice's moves and lights.
         assertTrue("The greeting lists the voice's moves", hello["changes"].list.any { it.text == PhoneContract.callVoiceMoves })
         assertTrue("The greeting lists held presses", hello["changes"].list.any { it.text == PhoneContract.callVoiceHeldPresses })
-        // INF-17557: the home sends this phone's call between the parts of a long board.
+        // The home sends this phone's call between the parts of a long board.
         assertTrue("The greeting lists a call between parts", hello["changes"].list.any { it.text == PhoneContract.callBetweenParts })
         session.stop(); runCurrent()
     }
 
-    // INF-15533's plan, part voice-phone-calls: the phone holding the call runs the voice's moves on its own cards and
+    // A plan, part voice-phone-calls: the phone holding the call runs the voice's moves on its own cards and
     // answers each, in the order the voice made them.
     @Test fun runsTheVoicesMovesInOrderAndAnswersEach() {
         val bench = Bench()
@@ -390,7 +390,7 @@ class PhoneCallTest {
         bench.close()
     }
 
-    // INF-15533's plan: the button held for the captain's click is lit while the voice waits for their yes.
+    // A plan: the button held for the person's click is lit while the voice waits for their yes.
     @Test fun lightsTheArmedButtonUntilTheHomePutsItOutOrTheCallEnds() {
         val bench = Bench()
         bench.connect("card-footer")
@@ -416,7 +416,7 @@ class PhoneCallTest {
         assertNull(PhoneVoiceMoves.goTo(move(null), cards))
     }
 
-    // The home reads `inf:call:moved` strictly (`callMovedSchema`), so each answer has exactly the window's shape.
+    // The home reads `gm:call:moved` strictly (`callMovedSchema`), so each answer has exactly the window's shape.
     @Test fun answersAMoveInTheShapeTheHomeReads() {
         assertEquals(PhoneJson.parse("""{"ran":true,"cardId":"card-release","from":"aside"}"""), PhoneVoiceMoved.Ran("card-release", "aside").payload)
         assertEquals(PhoneJson.parse("""{"ran":true,"cardId":null}"""), PhoneVoiceMoved.Ran(null).payload)
@@ -528,7 +528,7 @@ class PhoneCallTest {
         assertEquals(PhoneCall.Problem.NotStarted, problem { answers(true, true, true); sound.lost?.invoke() })
     }
 
-    @Test fun speechThatArrivesBeforeTheLoudspeakerOpensIsPlayedOnceItDoesUnlessTheCaptainTalkedOverIt() {
+    @Test fun speechThatArrivesBeforeTheLoudspeakerOpensIsPlayedOnceItDoesUnlessThePersonTalkedOverIt() {
         val bench = Bench()
         bench.press()
         repeat(3) { bench.answer() }
@@ -580,8 +580,8 @@ class PhoneCallTest {
         assertEquals(PhoneCallLive.Ended("busy"), read("""{"callId":"c","kind":"state","state":"ended","ended":"busy"}"""))
         assertArrayEquals(byteArrayOf(1, 2), (read("""{"callId":"c","kind":"audio","pcm":"AQI="}""") as PhoneCallLive.Audio).pcm)
         assertEquals(PhoneCallLive.Cut, read("""{"callId":"c","kind":"cut"}"""))
-        assertEquals(PhoneCallLive.Heard("Hi"), read("""{"callId":"c","kind":"words","who":"captain","text":"Hi"}"""))
-        assertEquals(PhoneCallLive.Said("Aye"), read("""{"callId":"c","kind":"words","who":"first-mate","text":"Aye"}"""))
+        assertEquals(PhoneCallLive.Heard("Hi"), read("""{"callId":"c","kind":"words","who":"person","text":"Hi"}"""))
+        assertEquals(PhoneCallLive.Said("Aye"), read("""{"callId":"c","kind":"words","who":"gm","text":"Aye"}"""))
         assertEquals(PhoneCallLive.Working(2), read("""{"callId":"c","kind":"working","open":2}"""))
         assertEquals(
             PhoneCallLive.Move(PhoneVoiceMove("m", "cards.go-to", "release")),

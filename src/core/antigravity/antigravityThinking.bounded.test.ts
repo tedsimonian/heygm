@@ -4,7 +4,7 @@ import { effectiveReasoning } from "../routing/modelSlots";
 import { openingThinking, thinkingCapabilitiesOf, thinkingChoiceOf } from "./acpReading";
 
 /**
- * Formal verification (bounded check, INF-11388 part 2, outside issues #997
+ * Formal verification (bounded check, an earlier task, outside issues #997
  * and #982). Rules:
  * 1. "A session never sends a thinking level the chosen model does not offer."
  * 2. "A model's thinking menu lists exactly the levels the program offers it."

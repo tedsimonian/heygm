@@ -1,20 +1,20 @@
 import type { GateAction, GateVerdict } from "@shared/actionGate";
-import type { CrewApproval } from "@shared/approvalMode";
+import type { StudioApproval } from "@shared/approvalMode";
 import { describe, expect, it } from "vitest";
 import { actionKey, gateOrder, verdictOf } from "../policy/actionOrder";
 import { claudeActionGate } from "./claudeActionGate";
 
 /**
- * A Claude crewmate's entry points to the action gate (INF-10838's brief:
+ * A Claude helper's entry points to the action gate (an earlier task's brief:
  * "Claude: the PreToolUse hook and canUseTool"), with a stand-in home that
- * stops every call it is asked about, and the captain's words "when we know
+ * stops every call it is asked about, and the person's words "when we know
  * claude ... is forced to auto review, we should disable ours to avoid
  * double gates".
  */
 
 const signal = new AbortController().signal;
 
-function gate(mode: CrewApproval["mode"], clientMode: string, managedRulesOnly?: true) {
+function gate(mode: StudioApproval["mode"], clientMode: string, managedRulesOnly?: true) {
   const asked: GateAction[] = [];
   const ask = async (action: GateAction): Promise<GateVerdict> => {
     asked.push(action);
@@ -71,8 +71,8 @@ describe("the PreToolUse hook", () => {
     expect(asked[0]).toMatchObject({ runtimeReviews: true });
   });
 
-  it("leaves a line the crewmate's command tool carries to the home's reviewer in auto mode", async () => {
-    // INF-15280's brief: under a sandbox policy the command tool carries the lines the
+  it("leaves a line the helper's command tool carries to the home's reviewer in auto mode", async () => {
+    // An earlier task's brief: under a sandbox policy the command tool carries the lines the
     // shell would have run, and the client's allow rule runs the app's tools unreviewed.
     const { hook, asked } = gate("auto", "auto");
     const command = "heygm-integrations-axi call github issues '{}' && git push origin HEAD";
@@ -82,7 +82,7 @@ describe("the PreToolUse hook", () => {
   });
 
   it("leaves that line to the client's reviewer when its policy ignores the app's allow rule", async () => {
-    // Review of INF-15280: under allowManagedPermissionRulesOnly the client's reviewer
+    // Review of an earlier task: under allowManagedPermissionRulesOnly the client's reviewer
     // reviews the app's tools too, and two reviews never stack.
     const { hook, asked } = gate("auto", "auto", true);
     const command = "heygm-integrations-axi call github issues '{}' && git push origin HEAD";
@@ -92,7 +92,7 @@ describe("the PreToolUse hook", () => {
 });
 
 describe("canUseTool", () => {
-  it("treats a call the client's auto mode escalated as held for the captain's yes", async () => {
+  it("treats a call the client's auto mode escalated as held for the person's yes", async () => {
     const { canUseTool, asked } = gate("auto", "auto");
     const out = await canUseTool("Bash", { command: "rm -rf build" }, {
       signal,
@@ -113,10 +113,10 @@ describe("canUseTool", () => {
   });
 });
 
-// INF-10838's brief: "ask refuses unless the captain's yes on a consent card
+// An earlier task's brief: "ask refuses unless the person's yes on a consent card
 // covers that exact action, once" - under Ask first, a Claude client in its
 // default mode asks the hook and then canUseTool about the same call.
-describe("the captain's yes through both entry points", () => {
+describe("the person's yes through both entry points", () => {
   it("runs the approved call once across the hook and canUseTool, and stops the same call again", async () => {
     const command = { command: "curl https://example.com" };
     const grants = new Set([actionKey({ tool: "Bash", input: JSON.stringify(command) })]);

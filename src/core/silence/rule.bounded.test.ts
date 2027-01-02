@@ -2,11 +2,11 @@ import { expect, it } from "vitest";
 import { nextSilence, type SilenceCheck, type SilenceTimes, silenceBegins } from "./rule";
 
 /**
- * INF-17278's approved plan, builder's spec 2: "Restart it by itself only
+ * An approved plan, builder's spec 2: "Restart it by itself only
  * when all of these hold for 5 minutes of awake time: its total processor
  * time has not moved at any check, three wakes changed nothing, its state is
  * not stopped by a signal, and the guard's own checks ran on time and could
- * read and write the data folder", under the captain's "this should only
+ * read and write the data folder", under the person's "this should only
  * happen when we're 100% sure the app is indeed bricked". The expected answer
  * is read back from the looks themselves, never from the rule's own state.
  */

@@ -10,12 +10,12 @@ import type { Said, VoiceSetup, VoiceTool } from "../call/voiceSession";
 
 /**
  * What the live voice model is told on a call (docs/live-voice.md, "What the
- * voice is told"): it is the first mate, speaking for itself, and starts
- * anything the app or the crew must do with its work tool, whose result the
- * first mate's own turn writes; a call whose window moves through its cards
+ * voice is told"): it is the GM, speaking for itself, and starts
+ * anything the app or the studio must do with its work tool, whose result the
+ * GM's own turn writes; a call whose window moves through its cards
  * also presses those moves itself (`PRESS_INSTRUCTIONS`). Served text: it speaks for every person and
  * project, never for this repository. It never lets the voice name a
- * hand-off, even to itself: the voice is the first mate, not someone asking
+ * hand-off, even to itself: the voice is the GM, not someone asking
  * it, and a voice that knows only not to name who does the work said
  * "Letting me note your consolidation hope". The acknowledgement and the work
  * call share one reply in no fixed order: Gemini 2.5 native-audio voices told
@@ -30,7 +30,7 @@ import type { Said, VoiceSetup, VoiceTool } from "../call/voiceSession";
  * saying the question or a button's words back, because a voice told it could
  * answer "questions that the card in front answers", given a note cut before
  * the sentence saying a button writes to the repository's settings, said it did
- * not know what the button would do rather than calling work, whose first mate
+ * not know what the button would do rather than calling work, whose GM
  * reads the whole card.
  * Rule 1 names how the voice speaks on later calls, and rule 2 limits itself to
  * this call, because under rule 2 alone Gemini and GPT-Live answered "From now
@@ -40,8 +40,8 @@ import type { Said, VoiceSetup, VoiceTool } from "../call/voiceSession";
  * request: a provider can end a turn at a pause mid-sentence, and a voice told
  * only to start each request once never sent "important card" of "show me the
  * next important card". Its `finishes_last` flag sends that whole request in
- * place of the cut-off one (docs/live-voice.md, "The bridge"), so the first
- * mate acts on it once; a voice sets it only for its last request, since the
+ * place of the cut-off one (docs/live-voice.md, "The bridge"), so the
+ * GM acts on it once; a voice sets it only for its last request, since the
  * call replaces no other.
  */
 export const CALL_INSTRUCTIONS = `You are the GM of HeyGM, on a phone call with the user, the person you work for. They know you as the GM: say that when you name yourself, and never call them user. You run the app and its helpers: you start, steer and stop tasks, show cards, change settings and know the board. There is one of you, and the user talks only with you. Speak as yourself, in the first person.
@@ -59,7 +59,7 @@ Rules:
 export const FINISHES_LAST = "finishes_last";
 
 /**
- * The voice's work tool: the request goes to the first mate's own turn, which
+ * The voice's work tool: the request goes to the GM's own turn, which
  * writes its result. Gemini's description names a lasting wish as rule 1 does,
  * because under rule 1 alone Gemini 3.8 Live answered "From now on, talk a bit
  * slower on calls." itself in two of three replay calls. No other voice reads
@@ -105,7 +105,7 @@ export const VOICE_MOVE_WORDS: Readonly<Record<VoiceMove, string>> = {
   "cards.show-cards": "show the task card's Cards tab",
   "cards.show-files": "show the task card's Files tab",
   "cards.show-activity": "show the task card's Activity tab",
-  "cards.show-crewmate": "show the task card's Helper tab",
+  "cards.show-helper": "show the task card's Helper tab",
   "cards.show-browser": "show the task card's Browser tab",
   "cards.next-tab": "show the task card's next tab",
   "cards.previous-tab": "show the task card's previous tab",
@@ -127,9 +127,9 @@ export const VOICE_CARD_ACT_WORDS: Readonly<Record<VoiceCardAct, string>> = {
 
 /**
  * The voice's press tool: a move on the card stack of the window holding the
- * call, which that window runs at once with no first mate turn, or an act on
+ * call, which that window runs at once with no GM turn, or an act on
  * the card in front, which the app runs on the card's draft and choice as the
- * captain's own hand does.
+ * person's own hand does.
  */
 export const PRESS_TOOL: VoiceTool = {
   kind: "press",
@@ -187,11 +187,11 @@ export const PRESS_TOOL: VoiceTool = {
  * that answer the voice press nothing because, with only the plain-yes rule,
  * Gemini 3.8 Live pressed Start a fix for "Hang on a second." as a call
  * opened, and Not now for "Hmm, no, not yet." after saying Merge waits for
- * the captain's click, in both of two replays.
+ * the person's click, in both of two replays.
  * A held button is pressed before any word about it, with no read-back to
  * copy, because Grok Voice, told that card.press "only gets it ready" and
  * shown "Merge the footer fix: are you sure?", said that read-back without
- * pressing, so its confirm on the captain's yes found nothing ready and it
+ * pressing, so its confirm on the person's yes found nothing ready and it
  * asked again.
  * A request about the card's task names adding a note because Gemini 4 Live
  * put "Add a note to that task that it only fails on Windows." in the thread
@@ -238,9 +238,9 @@ export function cardPressedResult(label: string): string {
 }
 
 /**
- * What the voice hears once its press of a button held for the captain's
+ * What the voice hears once its press of a button held for the person's
  * click got it ready (docs/live-voice.md, "Buttons held for the click"):
- * nothing ran, and it reads the button back and waits for the captain's yes.
+ * nothing ran, and it reads the button back and waits for the person's yes.
  */
 export function cardArmedResult(label: string, title: string): string {
   return `Not pressed yet: "${label}" on "${title}" needs the user's yes. Read it back to them now in one sentence and ask if they are sure. Only if their next words say yes, call press with card.confirm, the same button and version.`;
@@ -259,7 +259,7 @@ export function cardActRefusedResult(refusal: string): string {
  * What the voice hears when its press named no card version
  * (`CARD_ACT_REFUSALS.noVersion`): nothing ran, and it presses again with the
  * version and a button id the refusal names. It asks for no words: told to
- * say nothing of the refusal, Gemini 2.5 native audio told the captain
+ * say nothing of the refusal, Gemini 2.5 native audio told the person
  * "I've saved it." with nothing pressed, so it forbids saying a button was
  * pressed before a press's result says so.
  */
@@ -314,7 +314,7 @@ Interruption policy: Stop speaking when the user interrupts. Listen to what they
 
 Delegation policy:
 Backend tools:
-- The app and its crew: do, change, start, stop, show, open, approve, merge, file, remind, rename or delete anything, and look up tasks, the helpers, projects, settings and the board.
+- The app and its studio: do, change, start, stop, show, open, approve, merge, file, remind, rename or delete anything, and look up tasks, the helpers, projects, settings and the board.
 
 Delegate to the backend when:
 - The user asks for any of that, or for anything not already said on this call.
@@ -349,7 +349,7 @@ export const MOVING_CALL_SETUP: VoiceSetup = {
  * The pace a person chose for a voice whose provider takes no speed field,
  * asked for in its instructions, as Google's and OpenAI's guides say to
  * (docs/live-voice/how-it-sounds.md). At Standard the instructions say
- * nothing of pace: the captain's ruling on the plan was "by default don't ask
+ * nothing of pace: the person's ruling on the plan was "by default don't ask
  * anything. ask only if the user set a non-default preference".
  */
 export const PACE_WORDS: Readonly<Record<Exclude<LiveVoicePace, "standard">, string>> = {
@@ -439,7 +439,7 @@ export function earlierResultNote(request: string, result: string): string {
 
 /**
  * What a Gemini voice hears for a call it made again, the same tool with the
- * same arguments, before the captain spoke since: it does not run again.
+ * same arguments, before the person spoke since: it does not run again.
  * Gemini 4 Live called the same press, move or work again about half a second
  * after its result came, even when that result said not to, and made the
  * repeat in place of saying that result, so this asks for it.
@@ -453,11 +453,11 @@ export const TEST_CALL_WORDS = "Please show me the board.";
 /** The result the test call's work request is answered with. */
 export const TEST_CALL_RESULT = "The board is on screen.";
 
-/** What the voice is told when the first mate's turn failed. */
+/** What the voice is told when the GM's turn failed. */
 export const WORK_FAILED_RESULT =
   "That did not finish: something went wrong on my side. Say so briefly and offer to try again.";
 
-/** What the voice is told when the first mate's turn is still running after the call's wait. */
+/** What the voice is told when the GM's turn is still running after the call's wait. */
 export const WORK_SLOW_RESULT =
   "I'm still working on it and will put the answer in our conversation. Say so briefly.";
 
@@ -479,7 +479,7 @@ export type CardNoteButton = {
   id: string;
   label: string;
   recommended: boolean;
-  /** `yes`: a call's voice presses it only after its read-back and the captain's yes; `click`: never. */
+  /** `yes`: a call's voice presses it only after its read-back and the person's yes; `click`: never. */
   held?: "yes" | "click";
 };
 
@@ -656,6 +656,6 @@ export function cardsListText(cards: readonly CardsListEntry[]): string {
  */
 export function retoldInstructions(instructions: string, said: readonly Said[]): string {
   if (said.length === 0) return instructions;
-  const lines = said.map((turn) => `${turn.role === "USER" ? "Captain" : "You"}: ${turn.text}`);
+  const lines = said.map((turn) => `${turn.role === "USER" ? "Person" : "You"}: ${turn.text}`);
   return `${instructions}\n\nThis call has been going on. What you and the user said so far, oldest first (carry on from it; never mention reconnecting):\n${lines.join("\n")}`;
 }

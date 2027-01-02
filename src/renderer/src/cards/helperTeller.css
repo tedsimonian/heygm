@@ -1,5 +1,5 @@
 /* The helper that tells a card when something is in the way, and its bubble (HelperTeller.tsx). */
-.fm-teller {
+.gm-teller {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -12,11 +12,11 @@
   color: var(--fg-1);
   text-align: center;
 }
-.fm-teller b {
+.gm-teller b {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-.fm-teller .fm-game-gm {
+.gm-teller .gm-game-gm {
   width: 84px;
   aspect-ratio: 1.6;
 }

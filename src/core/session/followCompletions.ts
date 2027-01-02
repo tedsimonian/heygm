@@ -95,7 +95,7 @@ export async function followCompletions(
     // writes a line once a message or block ends, and the tool event, next
     // request start or turn end after it scans that line. Scanning on every
     // piece would read the transcript on the main thread once per piece, and
-    // a slow disk holds the app inside each read (INF-14708).
+    // a slow disk holds the app inside each read.
     if (event.type !== "assistant_delta" && event.type !== "thinking_delta") schedule();
   });
   schedule();

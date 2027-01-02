@@ -4,7 +4,7 @@ import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { watchStatements } from "../../tests/helpers/statementRuns";
 import { startCore } from "./index";
-import { CrewWatch } from "./orchestrator/crewWatch";
+import { StudioWatch } from "./orchestrator/studioWatch";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import { openDatabase } from "./storage/db";
 import { RECORDS_AHEAD } from "./storage/liveTasksAhead";
@@ -18,7 +18,7 @@ vi.mock("./utilityQos", async (importOriginal) =>
   (await import("../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// INF-17504: a start whose record is in no cache waits for its open and
+// A start whose record is in no cache waits for its open and
 // active tasks' pages on the database thread, so that read must have ended
 // before the start first lists those tasks on the main thread.
 it("a start has read its live tasks ahead before it first lists them", async () => {
@@ -66,7 +66,7 @@ it("a start has read its live tasks ahead before it first lists them", async () 
 const TASK_ROWS =
   /FROM (task_records|task_references|task_policies|task_execution|task_delivery_evidence|task_permissions)\b/;
 
-// INF-17647: the start's idle sweep and the first board also read closed
+// The start's idle sweep and the first board also read closed
 // tasks - those live work waits on or was asked about, and the week's with
 // what they link to - so each of those must be read on the database thread
 // before the main thread first reads it.
@@ -77,7 +77,7 @@ it("a start has read the closed tasks its idle sweep and its first board read ah
   const tasks = new TaskService({ db: saved, strict: true, now: () => at });
   const closed = (id: string, options: { kind?: "decision"; parentId?: string } = {}) => {
     tasks.create({ id, title: `Survey ${id}`, prompt: "Survey it", repoId: null, ...options });
-    return () => tasks.close(id, { status: "done", reason: "answered", actor: "captain" });
+    return () => tasks.close(id, { status: "done", reason: "answered", actor: "person" });
   };
   const closeSurvey = closed("survey");
   closed("soundings", { parentId: "survey" })();
@@ -102,10 +102,10 @@ it("a start has read the closed tasks its idle sweep and its first board read ah
     // It starts once a tag holds the merges of what it waits on, so the sweep reads those.
     shape: { kind: "chore", side_effect: true, side_effect_moment: "tag" },
   });
-  tasks.graph.link("survey", "gauge", "blocks", "firstmate");
-  tasks.graph.link("question", "gauge", "related", "firstmate");
-  tasks.graph.link("tides", "origin", "discovered-from", "firstmate");
-  tasks.graph.link("almanac", "tides", "related", "firstmate");
+  tasks.graph.link("survey", "gauge", "blocks", "gm");
+  tasks.graph.link("question", "gauge", "related", "gm");
+  tasks.graph.link("tides", "origin", "discovered-from", "gm");
+  tasks.graph.link("almanac", "tides", "related", "gm");
   const closedIds = ["survey", "soundings", "question", "origin", "almanac", "regatta", "tides"];
 
   const ahead = new Set<string>();
@@ -138,7 +138,7 @@ it("a start has read the closed tasks its idle sweep and its first board read ah
       }
     } as never);
   };
-  during(CrewWatch.prototype, "reconcileIdleInTurns", "sweep");
+  during(StudioWatch.prototype, "reconcileIdleInTurns", "sweep");
   during(TaskProtocol.prototype, "boardRead", "board");
   saved.close();
   vi.stubEnv("PI_OFFLINE", "1");
@@ -146,7 +146,7 @@ it("a start has read the closed tasks its idle sweep and its first board read ah
   try {
     const core = await startCore(fakeHost(home, true).host);
     try {
-      const board = await core.dispatch("inf:tasks:board", []);
+      const board = await core.dispatch("gm:tasks:board", []);
       expect(board.tasks.map((task) => task.id).sort()).toEqual(["gauge", "regatta", "tides"]);
       const readBy = (name: typeof by) =>
         new Set(read.filter((each) => each.by === name).map((each) => each.id));

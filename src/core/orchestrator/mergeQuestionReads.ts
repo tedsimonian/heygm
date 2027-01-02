@@ -1,7 +1,7 @@
 import { setImmediate as nextTurn } from "node:timers/promises";
 import type { MergeQuestionAnswer, MergeQuestionInput } from "../recordReads/protocol";
 import type { TaskRecord } from "../storage/taskRecords";
-import { TRANSCRIPT_EVENT_KINDS } from "../tasks/crewTranscript";
+import { TRANSCRIPT_EVENT_KINDS } from "../tasks/studioTranscript";
 import { STARTED_RUN_KEY } from "../tasks/taskOrigin";
 import type { TaskService } from "../tasks/taskService";
 import { standingApprovals } from "./mergeAuthorization";
@@ -12,7 +12,7 @@ import { offerHead } from "./mergeIssuerWords";
 export type MergeReadsAhead = {
   /** The rows the question reads, read in the record's own process (`RecordReader.mergeQuestion`). */
   rowsAhead?(input: MergeQuestionInput): Promise<MergeQuestionAnswer>;
-  /** The files the captain's words are read from, read off the main thread (`CrewTranscripts.readAhead`). */
+  /** The files the person's words are read from, read off the main thread (`StudioTranscripts.readAhead`). */
   wordsAhead?(record: TaskRecord): Promise<void>;
 };
 

@@ -20,7 +20,7 @@ import { WebSignIns } from "./webSignIns";
 /**
  * Each task's own browser, against the stand-in host whose page records every
  * effect it is asked for (tests/helpers/taskBrowserStandIn.ts): a signed-in
- * page and the saved sign-ins a captain grants a task. The host's real page is
+ * page and the saved sign-ins a person grants a task. The host's real page is
  * the desktop's (src/main/host/taskBrowser.ts), driven end to end by the task
  * browser journeys (tests/e2e/task-browser*.spec.ts).
  */
@@ -55,9 +55,9 @@ describe('a browser handed back keeps only what the task needs (docs/task-browse
     );
   });
 
-  it("never reads out or photographs what the captain typed, and reads what the crewmate types itself", async () => {
+  it("never reads out or photographs what the person typed, and reads what the helper types itself", async () => {
     const { browsers, browser, page, evidence } = await signedIn();
-    // The captain typed a name and a card number into the page and sent nothing.
+    // The person typed a name and a card number into the page and sent nothing.
     const typed = (name: string, card: string): BrowserNode[] => [
       ...formNodes().map((node) => {
         if (node.role === "textbox") return { ...node, value: name };
@@ -98,7 +98,7 @@ describe('a browser handed back keeps only what the task needs (docs/task-browse
     expect(existsSync(join(evidence, "t1", "pay.png"))).toBe(false);
     await browser.act({ action: "type", ref: "g2:e1", text: "Sam Rivera" });
     expect((await browser.inspect({})).text).toContain('textbox "Name" [g2:e1]: "Sam Rivera"');
-    // The captain holds the page again: once he hands it back, the name may be his.
+    // The person holds the page again: once he hands it back, the name may be his.
     const handle = { session: browsers.session, generation: 1 };
     expect(await browsers.takeControl("t1", handle)).toEqual({ ok: true });
     expect(await browsers.returnControl("t1", handle)).toEqual({ ok: true });
@@ -122,9 +122,9 @@ describe('a browser handed back keeps only what the task needs (docs/task-browse
     for (const kept of ["token=abc", "AUR-7K2Q", "4421", "session=s3cret"]) {
       expect(look).not.toContain(kept);
     }
-    // The fact the captain's own view reads keeps the whole address.
+    // The fact the person's own view reads keeps the whole address.
     expect(browsers.fact("t1")).toMatchObject({ url: page.current });
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     expect(browsers.fact("t1")).toMatchObject({
       state: "stopped",
       url: "https://aurora.example/manage",
@@ -133,7 +133,7 @@ describe('a browser handed back keeps only what the task needs (docs/task-browse
 });
 
 describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in sites")', () => {
-  // INF-4585's plan, piece 3: a sign-in request opens its site in the kept profile;
+  // A plan, piece 3: a sign-in request opens its site in the kept profile;
   // a task may open there only its allowed sites and the sign-in pages passed through.
   const request = {
     site: "localhost:5173",
@@ -189,7 +189,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(await h.browsers.takeControl("t1", handle)).toEqual({ ok: true });
     const page = h.pages.at(-1) as FakePage;
     expect(page.opened.kept).toBe(true);
-    // The captain passes through the sign-in page and comes back signed in.
+    // The person passes through the sign-in page and comes back signed in.
     await page.load("https://login.example/authorize");
     await page.load("http://localhost:5173/account");
     h.kept.cookies.cookies = SIGNED_IN.map((cookie) => ({ ...cookie }));
@@ -222,7 +222,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(first.closed).toBe(true);
     expect(kept.opened.kept).toBe(true);
     expect(kept.effects).toContain("load http://localhost:5173/account");
-    expect(h.browsers.fact("t1")).toMatchObject({ kept: true, control: "captain" });
+    expect(h.browsers.fact("t1")).toMatchObject({ kept: true, control: "person" });
     await kept.load("https://login.example/authorize");
     await kept.load("http://localhost:5173/account");
     h.kept.cookies.cookies = SIGNED_IN.map((cookie) => ({ ...cookie }));
@@ -244,7 +244,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(h.kept.cookies.cookies.map((cookie) => cookie.name)).toContain("sid");
   });
 
-  it("carries the site's rule on this computer's list in the fact while the captain holds the kept browser, so Return control starts from it", async () => {
+  it("carries the site's rule on this computer's list in the fact while the person holds the kept browser, so Return control starts from it", async () => {
     const h = onThisComputer();
     await signedInAndReturned(h, true);
     expect(h.browsers.fact("t1")).not.toHaveProperty("rule");
@@ -253,7 +253,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(await h.browsers.takeControl("t1", asked.handle)).toEqual({ ok: true });
     expect(h.browsers.fact("t1")).toMatchObject({
       kept: true,
-      control: "captain",
+      control: "person",
       rule: "automatic",
     });
     expect(
@@ -265,7 +265,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(h.signIns.get("localhost:5173")?.automatic).toBe(true);
   });
 
-  it("keeps a request without a sign-in, and the captain's own take, in the browser's own context", async () => {
+  it("keeps a request without a sign-in, and the person's own take, in the browser's own context", async () => {
     const h = onThisComputer();
     const { handle } = await asking(h);
     await h.browsers.takeControl("t2", handle);
@@ -305,7 +305,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     await h.browsers.requestHelp("t1", request);
     await h.browsers.takeControl("t1", handle);
     const held = h.pages.at(-1) as FakePage;
-    // The captain passes through a sign-in service another kept site signed in to, and the
+    // The person passes through a sign-in service another kept site signed in to, and the
     // sign-in returns once, with a one-time code, to an address that keeps nothing.
     h.kept.cookies.cookies = SIGNED_IN.filter((cookie) => cookie.domain === "login.example");
     const callback = "http://localhost:5173/auth/callback?code=once";
@@ -331,8 +331,8 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(held.effects.filter((effect) => effect === `load ${callback}`)).toHaveLength(1);
   });
 
-  // Formal verification bounded check (INF-9502):
-  // Rule: after the captain returns control of a task's browser from the kept profile, it may
+  // Formal verification bounded check:
+  // Rule: after the person returns control of a task's browser from the kept profile, it may
   // open there only the sites its saved sign-ins name and the sign-in pages those entries passed
   // through, and the page it was left on is not loaded again.
   it("bounded check: Return control from the kept profile leaves only what the task's entries allow, across earlier grants, pages passed through and how the return ended", async () => {
@@ -418,7 +418,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
             probe.opened.onClosed();
           }
 
-          // The crewmate's own open of a site it may not use there leaves for an empty context.
+          // The helper's own open of a site it may not use there leaves for an empty context.
           const refused = SITES.find((site) => !mayOpen(site));
           if (refused) {
             await browser.navigate({ url: URLS[refused] });
@@ -436,7 +436,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(cases).toBe(48);
   });
 
-  it("signs a second task in with the captain's allowance, and leaves a task without it signed out", async () => {
+  it("signs a second task in with the person's allowance, and leaves a task without it signed out", async () => {
     const h = onThisComputer();
     await signedInAndReturned(h);
     const { browser, page, handle } = await asking(h);
@@ -459,7 +459,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
       did: "fresh look at the page",
       saved: ["localhost:5173"],
     });
-    expect(h.browsers.withCaptain("t2")).toBe(false);
+    expect(h.browsers.withPerson("t2")).toBe(false);
     expect(h.notes).toContain("t2: you let it use your sign-in at localhost:5173");
     expect(h.returned.filter((entry) => entry.taskId === "t2")).toEqual([
       {
@@ -475,7 +475,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect((await browser.inspect({})).text).toContain(
       "The user let this task use the sign-in kept for localhost:5173 on this computer, and the page opened with it",
     );
-    // The page may show the captain's account, so a picture needs the task's reason.
+    // The page may show the person's account, so a picture needs the task's reason.
     expect((await browser.capture({})).image).toBeUndefined();
     const third = h.browsers.forTask("t3");
     await third.navigate({ url: "http://localhost:5173/account" });
@@ -534,7 +534,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(openPopup(inKept, "https://login.example/authorize")?.opened.kept).toBe(true);
   });
 
-  it("uses a site whose rule allows it without asking on a crewmate's own open, and says so", async () => {
+  it("uses a site whose rule allows it without asking on a helper's own open, and says so", async () => {
     const h = onThisComputer();
     await signedInAndReturned(h, true);
     const browser = h.browsers.forTask("t2");
@@ -548,7 +548,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(h.notes).toContain(
       "t2: used your sign-in at localhost:5173, as your rule for it allows",
     );
-    // A site asked about each time opens signed out until the captain allows it.
+    // A site asked about each time opens signed out until the person allows it.
     expect(
       h.signIns.allowAutomatic("localhost:5173", h.signIns.get("localhost:5173")?.id ?? "", false),
     ).toBe(true);
@@ -567,12 +567,12 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
       offer: { site: "localhost:5173", savedAt: 1_000 },
     });
     await h.browsers.grantSavedSignIn("t2", handle);
-    // The kept sign-in ended at the site: the crewmate asks again, and the captain signs in.
+    // The kept sign-in ended at the site: the helper asks again, and the person signs in.
     expect(await h.browsers.requestHelp("t2", request)).toMatchObject({ ok: true });
     expect(h.browsers.savedSignInFor("t2", "localhost:5173")).toBeUndefined();
   });
 
-  it("refuses a grant to a browser not waiting for the captain, a stale one, or a site not kept", async () => {
+  it("refuses a grant to a browser not waiting for the person, a stale one, or a site not kept", async () => {
     const h = onThisComputer();
     const { handle } = await asking(h);
     expect(await h.browsers.grantSavedSignIn("t2", handle)).toEqual({
@@ -590,8 +590,8 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     });
   });
 
-  // INF-1849 piece 2: only the crewmate says a sign-in failed, and the next task's card reads the mark.
-  it("marks the entry a browser was given when its crewmate says it failed, and offers it marked to the next task", async () => {
+  // Only the helper says a sign-in failed, and the next task's card reads the mark.
+  it("marks the entry a browser was given when its helper says it failed, and offers it marked to the next task", async () => {
     const h = onThisComputer();
     await signedInAndReturned(h);
     const { handle } = await asking(h);
@@ -609,8 +609,8 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     });
   });
 
-  // INF-10718 finding 3: a kept sign-in offered on the sign-in page it passed through is the one marked.
-  it("names the kept sign-in and its sign-in page when the captain lets a task use it there, and marks that entry once when it failed", async () => {
+  // A kept sign-in offered on the sign-in page it passed through is the one marked.
+  it("names the kept sign-in and its sign-in page when the person lets a task use it there, and marks that entry once when it failed", async () => {
     const h = onThisComputer();
     await signedInAndReturned(h);
     // Another kept site passed through the same sign-in page; this task is never given it.
@@ -694,9 +694,9 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(h.kept.cookies.cookies.map((cookie) => cookie.name)).toEqual(["idp", "tracker"]);
   });
 
-  // INF-9453, Fix 2: removing one signed-in site drops grants and passed-through pages on running
+  // Fix 2: removing one signed-in site drops grants and passed-through pages on running
   // browsers and reopens open pages out of the kept profile unless remaining grants allow them.
-  it("reopens running browsers out of the kept profile and drops shared sign-in pages on single-site Remove (INF-9453)", async () => {
+  it("reopens running browsers out of the kept profile and drops shared sign-in pages on single-site Remove", async () => {
     const h = onThisComputer();
     const { browser: signedBrowser } = await signedInAndReturned(h);
     // Another kept site shares login.example so its cookies stay in the kept profile.
@@ -709,7 +709,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(await h.browsers.removeSavedSignIn("localhost:5173")).toEqual({ ok: true });
     expect(h.kept.cookies.cookies.map((cookie) => cookie.name)).toEqual(["idp", "tracker"]);
 
-    // Both the captain's own sign-in browser (where passed held localhost:5173 itself) and the
+    // Both the person's own sign-in browser (where passed held localhost:5173 itself) and the
     // granted browser leave the kept profile and lose access to both the removed site and the
     // shared sign-in page.
     for (const [taskId, browser] of [
@@ -726,21 +726,21 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     }
   });
 
-  it("leaves a browser held by the captain until Return control on Remove, then reopens it out of the kept profile (INF-9453)", async () => {
+  it("leaves a browser held by the person until Return control on Remove, then reopens it out of the kept profile", async () => {
     const h = onThisComputer();
     const { browser, page, handle } = await signedInAndReturned(h);
     expect(await h.browsers.takeControl("t1", handle)).toEqual({ ok: true });
     const pagesBefore = h.pages.length;
 
     expect(await h.browsers.removeSavedSignIn("localhost:5173")).toEqual({ ok: true });
-    // While the captain holds the browser, its page stays put and is not reopened underneath him.
+    // While the person holds the browser, its page stays put and is not reopened underneath him.
     expect(h.pages).toHaveLength(pagesBefore);
     expect(page.closed).toBe(false);
-    expect(h.browsers.fact("t1")).toMatchObject({ kept: true, control: "captain" });
+    expect(h.browsers.fact("t1")).toMatchObject({ kept: true, control: "person" });
     expect(h.browsers.fact("t1")).not.toHaveProperty("saved");
 
-    // Once the captain returns control without signing in again, the browser leaves the kept profile
-    // and the crewmate's first look carries both the removal notice and the signed-out reopen words.
+    // Once the person returns control without signing in again, the browser leaves the kept profile
+    // and the helper's first look carries both the removal notice and the signed-out reopen words.
     expect(await h.browsers.returnControl("t1", handle, { site: "localhost:5173" })).toMatchObject({
       ok: true,
     });
@@ -759,7 +759,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect((h.pages.at(-1) as FakePage).opened.kept).toBeUndefined();
   });
 
-  it("closes a second page on a removed site while keeping a remaining granted site in the kept profile (INF-9453)", async () => {
+  it("closes a second page on a removed site while keeping a remaining granted site in the kept profile", async () => {
     const h = onThisComputer();
     await signedInAndReturned(h, true);
     h.signIns.record("aurora.example", { automatic: true, via: ["sso.example"] });
@@ -793,7 +793,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect((h.pages.at(-1) as FakePage).opened.kept).toBeUndefined();
   });
 
-  // Formal verification bounded check (INF-9453, Fix 2):
+  // Formal verification bounded check (Fix 2):
   // Rule: after you remove one signed-in site, a running task browser may open in the kept profile
   // only what its remaining saved sign-ins allow, and no page it had open there keeps running on
   // the removed sign-in.
@@ -813,13 +813,13 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     let cases = 0;
     for (const remainingGrant of [false, true]) {
       for (const sharedVia of [false, true]) {
-        for (const acquiredBy of ["grant", "captain-sign-in"] as const) {
+        for (const acquiredBy of ["grant", "person-sign-in"] as const) {
           const currentSites: SiteKey[] = remainingGrant
             ? ["alpha", "beta", "login"]
             : ["alpha", "login"];
           for (const currentSite of currentSites) {
             for (const secondPage of ["none", "alpha", "login"] as const) {
-              for (const control of ["crewmate", "waiting", "captain"] as const) {
+              for (const control of ["helper", "waiting", "person"] as const) {
                 cases += 1;
                 const h = onThisComputer();
                 const alphaCookie: HostCookie = {
@@ -836,7 +836,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
                 h.signIns.record("beta.example", { automatic: remainingGrant, via: betaVia });
 
                 const browser = h.browsers.forTask("t1");
-                if (acquiredBy === "captain-sign-in") {
+                if (acquiredBy === "person-sign-in") {
                   await browser.navigate({ url: URLS.alpha });
                   const handle = { session: h.browsers.session, generation: 1 };
                   await h.browsers.requestHelp("t1", {
@@ -890,15 +890,15 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
                     reason: "Need review",
                     after: "continue",
                   });
-                } else if (control === "captain") {
+                } else if (control === "person") {
                   await h.browsers.takeControl("t1", handle);
                 }
 
                 const openPageCountBefore = h.pages.length;
                 expect(await h.browsers.removeSavedSignIn(SITES.alpha)).toEqual({ ok: true });
 
-                if (control === "captain") {
-                  // A browser held by the captain is left untouched until Return control.
+                if (control === "person") {
+                  // A browser held by the person is left untouched until Return control.
                   expect(h.pages).toHaveLength(openPageCountBefore);
                   expect(
                     await h.browsers.returnControl("t1", handle, { site: SITES[currentSite] }),
@@ -949,7 +949,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(cases).toBe(180);
   });
 
-  // The captain's answer on INF-4597's review: "Say the sign-in stays, and add Remove all to Settings."
+  // The person's answer on a review: "Say the sign-in stays, and add Remove all to Settings."
   it("signs the kept profile out of every site on Remove all, listed or not, and moves every kept browser out first", async () => {
     const h = onThisComputer();
     await signedInAndReturned(h);
@@ -972,7 +972,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     );
   });
 
-  // INF-4767's review of Remove all: no grant may outlive the press, while the profile empties or after it failed.
+  // A review of Remove all: no grant may outlive the press, while the profile empties or after it failed.
   it("keeps a browser out of the kept profile while Remove all empties it, and after it failed", async () => {
     const h = onThisComputer();
     await signedInAndReturned(h);
@@ -1019,12 +1019,12 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
   });
 });
 
-// On a computer that runs work, a crewmate's sign-in request reaches its
+// On a computer that runs work, a helper's sign-in request reaches its
 // browser only after crossing to the home as a card and back as an order.
 describe("a sign-in request from a computer that runs work, across its home", () => {
-  it("keeps the captain's sign-in in the kept profile past the browser's stop", async () => {
+  it("keeps the person's sign-in in the kept profile past the browser's stop", async () => {
     const site = "app.notion.example";
-    const [{ card }] = parseInvokeRequest("inf:work:card", [
+    const [{ card }] = parseInvokeRequest("gm:work:card", [
       {
         task: "t1",
         callId: "c1",
@@ -1043,7 +1043,7 @@ describe("a sign-in request from a computer that runs work, across its home", ()
     ]);
     const handoff = card.browserHandoff;
     if (!handoff) throw new Error("the home dropped the card's browser handoff");
-    const [{ request }] = browserOrders["inf:task-browser:request"].request.parse([
+    const [{ request }] = browserOrders["gm:task-browser:request"].request.parse([
       { task: "t1", request: handoff },
     ]);
     const signIns = new WebSignIns(scratchDir("heygm-web-sign-ins-"), () => 1_000);

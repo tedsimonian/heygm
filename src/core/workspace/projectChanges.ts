@@ -3,7 +3,7 @@ import { access } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { ACTIONS, type ActionActor, type ActionName, isProjectChange } from "@shared/actions";
 import { BATCH_GAP_WORDS } from "@shared/batches";
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, GM_CARD_META } from "@shared/cards";
 import { DEFAULT_CONTRIBUTOR_DISCLOSURE } from "@shared/contributorDisclosure";
 import { type CostLimit, formatUsd } from "@shared/costLimit";
 import { DECISION_CARDS_WORDS, decisionCardsOf } from "@shared/decisionCards";
@@ -47,7 +47,7 @@ const offerSchema = z.object({
 });
 type Offer = z.infer<typeof offerSchema>;
 
-/** One path for project changes: exact captain words, or an app-written exact-change card. */
+/** One path for project changes: exact person words, or an app-written exact-change card. */
 export class ProjectChanges {
   private dispatch: CoreDispatch | undefined;
   private readonly consumed = new Set<string>();
@@ -56,7 +56,7 @@ export class ProjectChanges {
       repos: RepoRegistry;
       devices: () => readonly DeviceView[];
       /**
-       * What a move of repositories takes along, for its card (INF-5005): the
+       * What a move of repositories takes along, for its card: the
        * tasks that join, and how many automations are about a project it
        * empties.
        */
@@ -108,14 +108,14 @@ export class ProjectChanges {
     }
     // A normal card choice is not authority for a different change. Only
     // the host button below applies the exact stored patch. A destination
-    // discovered in git always needs that button, even on a captain turn.
-    // His words apply at any other wake, relayed or sent mid-turn (INF-751).
+    // discovered in git always needs that button, even on a person turn.
+    // His words apply at any other wake, relayed or sent mid-turn.
     const address =
       action === "project-settings" && (value.changes as RepoPolicyPatch).origin !== undefined;
     if (
       !address &&
-      actor.kind === "firstmate" &&
-      actor.wake !== "captain-choice" &&
+      actor.kind === "gm" &&
+      actor.wake !== "person-choice" &&
       actor.projectWords === true &&
       actor.evidence?.trim()
     ) {
@@ -142,7 +142,7 @@ export class ProjectChanges {
     this.options.raiseCard({
       id: cardId,
       title,
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       body:
         found === "folder-address"
           ? `${saidMark(said("projectsAddressDiffers"), "p")}${changeRows(offer, this.options.devices())}${saidMark(said("projectsAddressKept"), "p")}`
@@ -178,14 +178,14 @@ export class ProjectChanges {
         // The card's digest goes with the move, which compares it in the
         // same run as its write (`moveRepositories`).
         const args = (await actionRequest(dispatch, offer.action, offer.value)) as unknown[];
-        await dispatch("inf:repos:move", [...args, offer.before], { kind: "captain" });
+        await dispatch("gm:repos:move", [...args, offer.before], { kind: "person" });
       } else {
         if (!isDeepStrictEqual(offer.before, await this.current(offer.action, offer.value)))
           throw new Error("The project changed since this card was written. Ask for a new card.");
         const args = await actionRequest(dispatch, offer.action, offer.value);
         // A one-project change rechecks its row in dispatch.
         await dispatch(ACTIONS[offer.action].change as CoreInvokeChannel, args, {
-          kind: "captain",
+          kind: "person",
           projectBefore: offer.before,
         });
       }
@@ -210,9 +210,9 @@ export class ProjectChanges {
     const repo = this.options.repos.get(repoId);
     if (!repo || repo.kind === "personal") return;
     // A missing folder says nothing about the address, and a task bound for
-    // another computer needs no folder here (INF-572). The look is never
+    // another computer needs no folder here. The look is never
     // made on the main thread: a folder on a volume that stopped answering
-    // must not hold the app (INF-4622).
+    // must not hold the app.
     const here = await access(repo.path).then(
       () => true,
       () => false,
@@ -223,7 +223,7 @@ export class ProjectChanges {
       await this.request(
         "project-settings",
         { repoId, changes: { origin, ...(!origin ? { delivery: "local-only" } : {}) } },
-        { kind: "firstmate", wake: "other" },
+        { kind: "gm", wake: "other" },
         "folder-address",
       );
   }
@@ -237,7 +237,7 @@ export class ProjectChanges {
     }
   }
   /**
-   * A move of repositories (INF-5005): exact captain words apply it at
+   * A move of repositories: exact person words apply it at
    * once; otherwise one app-written card per target project asks, with
    * Apply move and Not now only.
    */
@@ -251,17 +251,17 @@ export class ProjectChanges {
       value.project as RepoMoveTarget,
     );
     if (
-      actor.kind === "firstmate" &&
-      actor.wake !== "captain-choice" &&
+      actor.kind === "gm" &&
+      actor.wake !== "person-choice" &&
       actor.projectWords === true &&
       actor.evidence?.trim()
     ) {
       const args = await actionRequest(dispatch, "project-move", value);
-      await dispatch("inf:repos:move", args, actor);
+      await dispatch("gm:repos:move", args, actor);
       return {
         text: JSON.stringify({
           action: "project-move",
-          current: actionValue("project-move", await dispatch("inf:projects:list", [])),
+          current: actionValue("project-move", await dispatch("gm:projects:list", [])),
         }),
       };
     }
@@ -279,7 +279,7 @@ export class ProjectChanges {
     this.options.raiseCard({
       id: cardId,
       title,
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       body: `${cardWordsMark([titleSaid, MOVE_CARD_SAID.apply, MOVE_CARD_SAID.notNow])}${moveBody(plan, joining)}`,
       actions: [
         {
@@ -324,7 +324,7 @@ export class ProjectChanges {
 }
 
 /**
- * The move card's body (the design skill's ChangeCard, INF-5005): the
+ * The move card's body (the design skill's ChangeCard): the
  * repositories with their project now and after the click, then what goes
  * with them - the tasks with their keys, the automations, the directions -
  * and the rows that leave the project list.
@@ -347,7 +347,7 @@ function moveBody(plan: RepositoryMove, joining: MoveImpact): string {
     .map((repo) => {
       const from = sources.get(repo.from);
       const now = from ? `${from.name} (${from.key})` : "";
-      return `<tr><th>${escapeCardText(repo.name)}</th><td class="inf-mono">${escapeCardText(now)}</td><td class="inf-mono">${after}</td></tr>`;
+      return `<tr><th>${escapeCardText(repo.name)}</th><td class="gm-mono">${escapeCardText(now)}</td><td class="gm-mono">${after}</td></tr>`;
     })
     .join("");
   const project = plan.target.name;
@@ -366,7 +366,7 @@ function moveBody(plan: RepositoryMove, joining: MoveImpact): string {
         `<ul>${open
           .map(
             (task) =>
-              `<li><span class="inf-mono">${escapeCardText(task.key)}</span> ${escapeCardText(task.title)}</li>`,
+              `<li><span class="gm-mono">${escapeCardText(task.key)}</span> ${escapeCardText(task.title)}</li>`,
           )
           .join("")}</ul>`,
       );
@@ -391,7 +391,7 @@ function moveBody(plan: RepositoryMove, joining: MoveImpact): string {
       `<ul>${leaving
         .map(
           (source) =>
-            `<li>${escapeCardText(source.name)} (<span class="inf-mono">${escapeCardText(source.key)}</span>)</li>`,
+            `<li>${escapeCardText(source.name)} (<span class="gm-mono">${escapeCardText(source.key)}</span>)</li>`,
         )
         .join("")}</ul>`,
     );
@@ -492,7 +492,7 @@ function changeRows(offer: Offer, devices: readonly DeviceView[]): string {
   )
     .map(
       ([key, value]) =>
-        `<tr><th>${escapeCardText(labels[key] ?? key)}</th><td class="inf-mono">${escapeCardText(words(key, now(key)))}</td><td class="inf-mono">${escapeCardText(words(key, value))}</td></tr>`,
+        `<tr><th>${escapeCardText(labels[key] ?? key)}</th><td class="gm-mono">${escapeCardText(words(key, now(key)))}</td><td class="gm-mono">${escapeCardText(words(key, value))}</td></tr>`,
     )
     .join("")}</tbody></table>`;
 }

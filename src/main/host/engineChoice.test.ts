@@ -157,7 +157,7 @@ describe("under the managed key no outcome lands on the built-in engine", () => 
             const label = JSON.stringify({ order, chrome, edge, installedOnly });
             // The rule's sentence: the first installed browser that opens wins,
             // and under the key one missing a forced extension ends the choice
-            // (the captain's answer to INF-10824's review, F2).
+            // (the person's answer to a review, F2).
             const stop = installedOnly
               ? kinds.findIndex((kind) => outcome[kind] === "extension-missing")
               : -1;

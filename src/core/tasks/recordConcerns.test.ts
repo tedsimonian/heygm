@@ -12,7 +12,7 @@ import { carriedOnClose, TaskService } from "./taskService";
 import { TIMELINE_CAP } from "./timelineCompaction";
 
 /**
- * Whom an event concerns (FI3-1189's rule 1; docs/task-record.md). Each
+ * Whom an event concerns (an earlier task's rule 1; docs/task-record.md). Each
  * event is written once, on its own task, and names the other tasks it
  * concerns from the typed links; those tasks' Activity reads it as a row
  * from that task. One case per link: filed from, blocks, parent and child,
@@ -45,18 +45,18 @@ function setup() {
   return { db, tasks, protocol, detail, keyOf, fromOthers, everyLine };
 }
 
-/** A task the way a crewmate takes it, so its milestones are real. */
+/** A task the way a helper takes it, so its milestones are real. */
 function work(tasks: TaskService, id: string, title: string, parentId?: string) {
   tasks.create({
     id,
     title,
     prompt: "p",
     repoId: null,
-    actor: "firstmate",
+    actor: "gm",
     ...(parentId ? { parentId } : {}),
   });
   tasks.starts.dispatch(id, {
-    workspace: { repoDir: "", worktreeDir: `/w/${id}`, branch: `fm/task-${id}` },
+    workspace: { repoDir: "", worktreeDir: `/w/${id}`, branch: `heygm/task-${id}` },
     accountId: null,
     assignee: `helper ${id}`,
   });
@@ -69,10 +69,10 @@ function merge(tasks: TaskService, id: string, pr: number) {
     { prNumber: pr, changeLabel: `#${pr}` },
     { kind: "pr_opened", text: `PR #${pr}` },
   );
-  tasks.close(id, { status: "done", reason: "merged", actor: "captain", text: "merged" });
+  tasks.close(id, { status: "done", reason: "merged", actor: "person", text: "merged" });
 }
 
-describe("whom an event concerns (FI3-1189's rule 1)", () => {
+describe("whom an event concerns (PI3-1189's rule 1)", () => {
   it("filed from: a follow-up's milestones reach the task it was filed from, and the filing reads on both ends", () => {
     const { tasks, keyOf, fromOthers, everyLine } = setup();
     seedTask(tasks, { id: "origin", title: "Cut the alpha", status: "idle" });
@@ -85,7 +85,7 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
       why: "It hung.",
     });
     tasks.starts.dispatch("hang", {
-      workspace: { repoDir: "", worktreeDir: "/w/hang", branch: "fm/task-hang" },
+      workspace: { repoDir: "", worktreeDir: "/w/hang", branch: "heygm/task-hang" },
       accountId: null,
       assignee: "helper 4",
     });
@@ -110,9 +110,9 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
     const { tasks, keyOf, fromOthers, detail } = setup();
     seedTask(tasks, { id: "waiter", title: "Ship the alpha", status: "idle" });
     work(tasks, "runner", "Bring the Mac runner back");
-    tasks.graph.link("runner", "waiter", "blocks", "firstmate");
+    tasks.graph.link("runner", "waiter", "blocks", "gm");
     tasks.close("runner", { status: "done", reason: "finished", actor: "host" });
-    tasks.graph.unlink("runner", "waiter", "blocks", "firstmate");
+    tasks.graph.unlink("runner", "waiter", "blocks", "gm");
     const [waiter, runner] = [keyOf("waiter"), keyOf("runner")];
     expect(detail("waiter").activityLog.map((row) => row.text)).toEqual(
       expect.arrayContaining([
@@ -139,7 +139,7 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
       repoId: null,
       parentId: "parent",
     });
-    tasks.dropWithChildren("icons", { reason: "the old icons stay", actor: "firstmate" });
+    tasks.dropWithChildren("icons", { reason: "the old icons stay", actor: "gm" });
     tasks.close("notes", { status: "dropped", reason: "failed", actor: "host", error: "boom" });
     const [notes, icons] = [keyOf("notes"), keyOf("icons")];
     expect(fromOthers("parent")).toEqual([
@@ -165,14 +165,14 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
     work(tasks, "fix", "Stop the hang");
     tasks.dropWithChildren("hang", {
       reason: "the fix is underway as its own task",
-      actor: "firstmate",
+      actor: "gm",
       replacedBy: "fix",
     });
     merge(tasks, "fix", 977);
     const [hang, fix] = [keyOf("hang"), keyOf("fix")];
     // The first task lists all three: the filing, the close for its
     // replacement, and the replacement's merge. Work another task carries
-    // on closes done through it, never dropped (INF-1825).
+    // on closes done through it, never dropped.
     const origin = detail("origin").activityLog.map((row) => row.text);
     expect(origin).toContainEqual(`follow-up filed: "Journey hangs" (${hang})`);
     expect(fromOthers("origin")).toEqual([
@@ -194,16 +194,16 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
     ]);
   });
 
-  // INF-1825, the captain's words: "its record reads \"Done through
-  // INF-1737\"". The status is Done from the close; the words beside it
+  // The person's words: "its record reads \"Done through
+  // an earlier task\"". The status is Done from the close; the words beside it
   // follow the task carrying the work, so "Done through" is never said
   // before that task is done, and a chain names its last task.
   it("carried on: the record reads where the work stands, through the last task carrying it", () => {
     const { tasks, keyOf, detail } = setup();
     work(tasks, "old", "Fix the notice");
     work(tasks, "next", "Fix the notice in its own pull request");
-    tasks.graph.link("old", "next", "replaced-by", "firstmate");
-    tasks.close("old", carriedOnClose({ id: "next", key: keyOf("next") }, "firstmate"));
+    tasks.graph.link("old", "next", "replaced-by", "gm");
+    tasks.close("old", carriedOnClose({ id: "next", key: keyOf("next") }, "gm"));
     const [old, next] = [keyOf("old"), keyOf("next")];
     const reads = (id: string) => ({
       status: detail(id).status,
@@ -221,8 +221,8 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
 
     // The task carrying it was carried on in turn: the last one is named.
     work(tasks, "last", "Finish the notice");
-    tasks.graph.link("next", "last", "replaced-by", "firstmate");
-    tasks.close("next", carriedOnClose({ id: "last", key: keyOf("last") }, "firstmate"));
+    tasks.graph.link("next", "last", "replaced-by", "gm");
+    tasks.close("next", carriedOnClose({ id: "last", key: keyOf("last") }, "gm"));
     const last = keyOf("last");
     expect(detail("old").closing?.note).toBe(`Carried on by ${last}`);
 
@@ -233,17 +233,17 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
     // A carrier dropped later is said as it is; the close stays done.
     work(tasks, "lost", "Fix the banner");
     work(tasks, "taker", "Fix the banner elsewhere");
-    tasks.graph.link("lost", "taker", "replaced-by", "firstmate");
-    tasks.close("lost", carriedOnClose({ id: "taker", key: keyOf("taker") }, "firstmate"));
-    tasks.close("taker", { status: "dropped", reason: "cancelled", actor: "firstmate" });
+    tasks.graph.link("lost", "taker", "replaced-by", "gm");
+    tasks.close("lost", carriedOnClose({ id: "taker", key: keyOf("taker") }, "gm"));
+    tasks.close("taker", { status: "dropped", reason: "cancelled", actor: "gm" });
     expect(detail("lost")).toMatchObject({
       status: "done",
       closing: { note: `Carried on by ${keyOf("taker")}, which was dropped` },
     });
   });
 
-  // INF-976: INF-926 built INF-797's answer and merged, and nothing on
-  // INF-797's record said so, so the same build was filed again.
+  // An earlier task built an answer and merged, and nothing on
+  // an earlier task's record said so, so the same build was filed again.
   it("basis: the milestones of work built on an answer reach the answer, by key or id", () => {
     const { tasks, keyOf, fromOthers } = setup();
     seedTask(tasks, {
@@ -258,11 +258,11 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
       title: "Build the plan",
       prompt: "p",
       repoId: null,
-      actor: "firstmate",
+      actor: "gm",
       shape: { kind: "implement", basis: keyOf("answer") },
     });
     tasks.starts.dispatch("builder", {
-      workspace: { repoDir: "", worktreeDir: "/w/builder", branch: "fm/task-builder" },
+      workspace: { repoDir: "", worktreeDir: "/w/builder", branch: "heygm/task-builder" },
       accountId: null,
       assignee: "helper builder",
     });
@@ -272,10 +272,10 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
       title: "Build the plan again",
       prompt: "p",
       repoId: null,
-      actor: "firstmate",
+      actor: "gm",
       shape: { kind: "implement", basis: "answer" },
     });
-    tasks.close("again", { status: "dropped", reason: "cancelled", actor: "firstmate" });
+    tasks.close("again", { status: "dropped", reason: "cancelled", actor: "gm" });
     const [builder, again] = [keyOf("builder"), keyOf("again")];
     expect(fromOthers("answer")).toEqual([
       [builder, `${builder}, built on this task, was filed.`],
@@ -294,9 +294,9 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
     seedTask(tasks, { id: "gone", title: "Gone", status: "cancelled" });
     const before = tasks.timeline("a").length;
     for (const replacedBy of ["a", "a-part", "gone"]) {
-      expect(() =>
-        tasks.dropWithChildren("a", { reason: "r", actor: "firstmate", replacedBy }),
-      ).toThrow(TaskGraphRefusal);
+      expect(() => tasks.dropWithChildren("a", { reason: "r", actor: "gm", replacedBy })).toThrow(
+        TaskGraphRefusal,
+      );
     }
     expect(tasks.get("a")?.status).toBe("open");
     expect(tasks.timeline("a")).toHaveLength(before);
@@ -308,7 +308,7 @@ describe("whom an event concerns (FI3-1189's rule 1)", () => {
     seedTask(tasks, { id: "waiter", title: "Ship", status: "idle" });
     seedTask(tasks, { id: "runner", title: "Runner", status: "idle" });
     seedTask(tasks, { id: "stranger", title: "Unlinked", status: "idle" });
-    tasks.graph.link("runner", "waiter", "blocks", "firstmate");
+    tasks.graph.link("runner", "waiter", "blocks", "gm");
     tasks.note("waiter", "Cannot merge: it waits on Runner.", {
       news: true,
       data: { refused: "merge-pr" },

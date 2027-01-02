@@ -15,7 +15,7 @@ import { openDatabase, openInMemoryDatabase } from "./db";
 import { ProjectStore } from "./projectStore";
 import { dropViews } from "./views";
 
-it("INF-1117: upgrades existing projects with empty scope, saves it across reopen and reverses without losing rows", () => {
+it("upgrades existing projects with empty scope, saves it across reopen and reverses without losing rows", () => {
   const dir = tmpUserData();
   const legacy = openDatabase(dir, 91);
   const columns = columnNames(legacy, "repos");
@@ -81,7 +81,7 @@ describe("migration 36 (the repository's standing rigor, delivery rigor phase 3)
   });
 });
 
-describe("migration 37 (the workspace kind, crew-posture rationalization Task A)", () => {
+describe("migration 37 (the workspace kind, studio-posture rationalization Task A)", () => {
   it("adds the kind column, maps a live repo to the personal kind on local-only, and reverses", () => {
     const dir = tmpUserData();
     const atThirtySix = openDatabase(dir, 36);
@@ -237,7 +237,7 @@ describe("migration 64 (where a project's tasks run, multi-machine piece 11)", (
   });
 });
 
-// INF-4220 piece 1: each repository names the project it belongs to, filled from the project it was made with.
+// Each repository names the project it belongs to, filled from the project it was made with.
 describe("project membership (a project can hold several repositories)", () => {
   it("fills each repository's project from a record with several projects, reads the same projects, and reverses", () => {
     const dir = tmpUserData();
@@ -288,7 +288,7 @@ describe("project membership (a project can hold several repositories)", () => {
     upgraded.close();
   });
 
-  // INF-4269's review: a project made for a repository saved without one
+  // A review: a project made for a repository saved without one
   // must list that repository, as the app's own add does.
   it("names the project made for a registered repository that names none", () => {
     const db = openInMemoryDatabase();

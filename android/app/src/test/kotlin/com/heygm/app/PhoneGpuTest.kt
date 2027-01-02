@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The live proof of INF-10375 found the app ending in Android's render thread while the frosted top bar drew a card
+ * The live proof of an earlier task found the app ending in Android's render thread while the frosted top bar drew a card
  * body 10,146 pixels tall, the desktop's long revised decision, on an emulator GPU whose largest texture is 8,192
  * pixels; a 2,512-pixel body beside it drew. Home keeps the frost only while every kept body fits.
  */

@@ -3,16 +3,16 @@ import type { Core } from "@core/index";
 import { seedTask } from "@core/tasks/seedTask";
 import * as m from "@shared/i18n/messages.generated";
 import type { Scenario } from "../e2e/mockProvider";
-import { clearPhoneCards } from "./phoneCrewCards";
+import { clearPhoneCards } from "./phoneStudioCards";
 
 /**
  * The phone cards-run part's fixture (docs/automation.md, "A run's card"): one
- * automation rule whose run led to three tasks of the crew's own work, each
- * asking the captain one question, which the test home's real core gathers
+ * automation rule whose run led to three tasks of the studio's own work, each
+ * asking the person one question, which the test home's real core gathers
  * on the rule's one run card. Each row asks whether to close an issue as
- * a duplicate, keep it open or ask its reporter, the crew's pick closing it.
- * Each task runs a scripted crewmate (`phoneRunCardCrew`) that asks its row's
- * question and ends its turn, then reports once it hears the captain's choice.
+ * a duplicate, keep it open or ask its reporter, the studio's pick closing it.
+ * Each task runs a scripted helper (`phoneRunCardStudio`) that asks its row's
+ * question and ends its turn, then reports once it hears the person's choice.
  */
 const RULE = "phone-harbour-intake";
 const RUN_CARD = `card-run-${RULE}`;
@@ -20,16 +20,16 @@ const ISSUES = [501, 502, 503] as const;
 const KEEP = "Keep it open";
 const ASK = "Ask the reporter";
 const REVISED = "I checked again: the reporter runs the current release.";
-/** The words in a run task's prompt that `phoneRunCardCrew` answers. */
-const CREW_MARKER = "as the harbour intake run asked";
+/** The words in a run task's prompt that `phoneRunCardStudio` answers. */
+const STUDIO_MARKER = "as the harbour intake run asked";
 const HEARD = "Heard the user's pick.";
 
 /**
- * The run tasks' scripted crewmate: its first turn asks its issue's question on
- * a card and ends; the turn that carries the captain's choice reports.
+ * The run tasks' scripted helper: its first turn asks its issue's question on
+ * a card and ends; the turn that carries the person's choice reports.
  */
-export const phoneRunCardCrew: Scenario = () => (request) => {
-  if (request.isFirstmate || !request.wantsStream || !request.body.includes(CREW_MARKER))
+export const phoneRunCardStudio: Scenario = () => (request) => {
+  if (request.isGm || !request.wantsStream || !request.body.includes(STUDIO_MARKER))
     return undefined;
   if (request.hasToolResults) return { text: "Waiting on the user." };
   if (request.latestUserTail.includes('the user chose \\"'))
@@ -58,15 +58,14 @@ function question(issue: number): string {
 }
 
 /**
- * The phone part's controls. `bodies` reads every request the stand-in model has taken, where each crewmate's input
+ * The phone part's controls. `bodies` reads every request the stand-in model has taken, where each helper's input
  * shows what it was told.
  */
 export function phoneRunCardControls(core: Core, until: Until, bodies: () => readonly string[]) {
   const cards = core.services.supervisor.cards;
   let rows: { task: string; card: string; issue: number }[] = [];
   const runCard = () => cards.snapshot().find((card) => card.id === RUN_CARD);
-  const drawn = (cardId: string) =>
-    (runCard()?.body ?? "").includes(`data-inf-run-row="${cardId}"`);
+  const drawn = (cardId: string) => (runCard()?.body ?? "").includes(`data-gm-run-row="${cardId}"`);
   const cardOf = (task: string) =>
     cards.snapshot().find((card) => card.taskId === task && card.title.startsWith("Close issue"))
       ?.id;
@@ -77,7 +76,7 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
       const tasks = core.services.tasks;
       const suffix = randomBytes(4).toString("hex");
       const started = ISSUES.map((issue) => {
-        const words = `Triage issue #${issue} ${CREW_MARKER}.`;
+        const words = `Triage issue #${issue} ${STUDIO_MARKER}.`;
         const task = seedTask(tasks, {
           id: `phone-run-${issue}-${suffix}`,
           title: `Triage issue #${issue}`,
@@ -100,15 +99,15 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
         });
         return { task: task.id, issue };
       });
-      // Each crewmate asks its question and ends its turn, which brings its card to the stage. One starts once the
+      // Each helper asks its question and ends its turn, which brings its card to the stage. One starts once the
       // last one's row is drawn, so the card draws the rows in the issues' order, which the phone test reads them in.
       for (const row of started) {
-        await core.services.supervisor.starts.startQueuedNow(row.task, { audience: "captain" });
+        await core.services.supervisor.starts.startQueuedNow(row.task, { audience: "person" });
         await until(() => drawn(cardOf(row.task) ?? ""));
       }
       rows = started.map((row) => ({ ...row, card: cardOf(row.task) ?? "" }));
       const order = rows.map((row) =>
-        (runCard()?.body ?? "").indexOf(`data-inf-run-row="${row.card}"`),
+        (runCard()?.body ?? "").indexOf(`data-gm-run-row="${row.card}"`),
       );
       if (order.some((at, index) => at < 0 || (index > 0 && at < (order[index - 1] ?? 0))))
         throw new Error(
@@ -126,7 +125,7 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
     },
     /**
      * Waits until the computer's draft of the run card holds exactly these picks, by issue, on the rows the card
-     * draws now, and answers each drawn row's pick: none when the row keeps the crew's pick.
+     * draws now, and answers each drawn row's pick: none when the row keeps the studio's pick.
      */
     async picks(want: Record<string, string | null>) {
       const read = () => {
@@ -157,7 +156,7 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
         actor: "host",
       });
       // A list brings the run cards in step with the stack, as any view's read of the cards does.
-      await core.dispatch("inf:cards:list", []);
+      await core.dispatch("gm:cards:list", []);
       await until(() => !drawn(first.card) && rows.slice(1).every((row) => drawn(row.card)));
       cards.flushBroadcast();
       return { left: question(first.issue) };
@@ -166,7 +165,7 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
     async revise() {
       const last = rows.at(-1);
       if (!last) throw new Error("Raise the run card first");
-      cards.emitCrewmateCard(
+      cards.emitHelperCard(
         last.task,
         ask(last.issue, REVISED),
         "Scripted model",
@@ -174,27 +173,27 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
         undefined,
         false,
       );
-      cards.closeOut({ kind: "crewmate", taskId: last.task }, "idle");
+      cards.closeOut({ kind: "helper", taskId: last.task }, "idle");
       await until(() => (runCard()?.body ?? "").includes(REVISED));
       cards.flushBroadcast();
       return {};
     },
     /**
-     * Waits for the run card to go and for each row still open when it went to have its crewmate report, then
-     * answers each row's choice as its own card's record kept it, the captain's words its task's lane kept, and the
-     * choices its crewmate's input carried.
+     * Waits for the run card to go and for each row still open when it went to have its helper report, then
+     * answers each row's choice as its own card's record kept it, the person's words its task's lane kept, and the
+     * choices its helper's input carried.
      */
     async sent() {
       await until(() => !runCard());
       const heard = (task: string) =>
         core.services.tasks
           .timeline(task)
-          .filter((event) => event.kind === "steered" && event.actor === "captain")
+          .filter((event) => event.kind === "steered" && event.actor === "person")
           .map((event) => event.text);
       // A request carries its words JSON-escaped, so a quoted label reads \"label\" there.
       const input = (issue: number) =>
         bodies()
-          .filter((body) => body.includes(`Triage issue #${issue} ${CREW_MARKER}`))
+          .filter((body) => body.includes(`Triage issue #${issue} ${STUDIO_MARKER}`))
           .flatMap((body) =>
             [...body.matchAll(/the user chose \\"([^"\\]+)\\" \((\w+)\)/g)].map((m) => m[2]),
           )
@@ -209,7 +208,7 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
         rows: await Promise.all(
           rows.map(async (row) => ({
             issue: row.issue,
-            chosen: (await core.dispatch("inf:cards:past", [row.card]))?.ending.actionId ?? null,
+            chosen: (await core.dispatch("gm:cards:past", [row.card]))?.ending.actionId ?? null,
             heard: heard(row.task),
             input: input(row.issue),
           })),
@@ -221,14 +220,14 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
     /** Answers the part's commands - `run-card`, `run-card-picks-<picks>`, `run-card-leave`, `run-card-revise` and
      * `run-card-sent` - and leaves every other command to the next owner. */
     async command(command: string): Promise<unknown> {
-      // `run-card-picks-502.keep_503.crew`: each drawn row's issue and the pick the draft holds, crew for none.
+      // `run-card-picks-502.keep_503.studio`: each drawn row's issue and the pick the draft holds, studio for none.
       const picks = /^POST run-card-picks-([\w.]+)$/.exec(command)?.[1];
       if (picks)
         return steps.picks(
           Object.fromEntries(
             picks.split("_").map((entry) => {
               const [issue, pick] = entry.split(".");
-              return [issue, pick === "crew" ? null : (pick ?? null)];
+              return [issue, pick === "studio" ? null : (pick ?? null)];
             }),
           ),
         );

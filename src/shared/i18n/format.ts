@@ -70,7 +70,7 @@ export function dateTimeFormat(options?: Intl.DateTimeFormatOptions): Intl.DateT
 
 /**
  * The locale of text served to a model, which stays English whatever the
- * captain's language (docs/i18n.md, "What stays English"): a count in a
+ * person's language (docs/i18n.md, "What stays English"): a count in a
  * tool's answer reads `1,234`.
  */
 export const SERVED_LOCALE = "en-US";

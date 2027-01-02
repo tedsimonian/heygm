@@ -2,19 +2,19 @@ import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { appPathsFor, crewmateSessionsDir } from "../paths";
+import { appPathsFor, helperSessionsDir } from "../paths";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
 import { RepoRegistry } from "../workspace/repoRegistry";
-import { startHomeCrewRecords } from "./homeCrewRecords";
+import { startHomeStudioRecords } from "./homeStudioRecords";
 import { startHomeTaskProtocol } from "./homeTaskProtocol";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
 // What a close reads ahead (docs/task-record.md, "A finished task's time,
-// kept"): its crewmate's sessions, then the whole read of its time, each on a
-// turn apart from the close's own save (INF-17250).
+// kept"): its helper's sessions, then the whole read of its time, each on a
+// turn apart from the close's own save.
 
 const T0 = Date.parse("2026-11-02T17:00:00.000Z");
 const line = (seconds: number, role: "user" | "assistant", text: string) =>
@@ -31,7 +31,7 @@ function home() {
   const tasks = new TaskService({ db, now: () => T0 + 600_000 });
   const repos = new RepoRegistry(db, join(root, "fleet"));
   const cardStore = new CardStore(db);
-  const crewRecords = startHomeCrewRecords({
+  const studioRecords = startHomeStudioRecords({
     paths,
     vault: { backendIdOf: () => "pi" } as never,
     tasks,
@@ -44,7 +44,7 @@ function home() {
     paths,
     repos,
     cardStore,
-    crewRecords,
+    studioRecords,
     ledger: new DecisionStore(db),
     settings: { getRoutingSettings: () => ({ pins: [] }) } as never,
     recordReader: undefined,
@@ -61,7 +61,7 @@ function home() {
     emit: () => {},
   });
   seedTask(tasks, { id: "harbour", title: "Chart the harbour", status: "idle", createdAt: T0 });
-  const dir = crewmateSessionsDir(paths, "harbour");
+  const dir = helperSessionsDir(paths, "harbour");
   mkdirSync(dir, { recursive: true });
   const session = join(dir, "2026-11-02T17-00-00-000Z_pi-harbour.jsonl");
   writeFileSync(

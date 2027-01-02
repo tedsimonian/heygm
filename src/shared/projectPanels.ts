@@ -102,7 +102,7 @@ export function isProjectPanelSliceOf(slice: string, repoId: string): boolean {
 
 /**
  * One standalone project panel as Settings, Panels lists it under From your
- * projects: what a read offered or the captain added, by its project.
+ * projects: what a read offered or the person added, by its project.
  */
 export const projectPanelViewSchema = z.strictObject({
   /** Its switch's id (`projectPanelItemId`). */
@@ -119,7 +119,7 @@ export const projectPanelViewSchema = z.strictObject({
   folder: z.string(),
   /** The commit it draws, once added, or the one its folder was last read at. */
   commit: z.string().optional(),
-  /** Its add card is up, waiting for the captain's Add it. */
+  /** Its add card is up, waiting for the person's Add it. */
   asking: z.literal(true).optional(),
   waiting: projectFolderWaitingSchema().optional(),
 });

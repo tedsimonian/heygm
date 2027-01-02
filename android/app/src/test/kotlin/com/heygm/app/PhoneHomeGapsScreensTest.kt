@@ -46,7 +46,7 @@ import org.robolectric.annotation.GraphicsMode
 class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
     private fun json(value: Any?) = StandInComputer.json(value)
 
-    // docs/first-launch.md: a computer whose first mate has not had its first turn answers `inf:app:first-run` with the
+    // docs/first-launch.md: a computer whose GM has not had its first turn answers `gm:app:first-run` with the
     // stage greeting, which shows in place of the empty stage; a starter puts its words in the message box unsent.
 
     private val greeting get() = json(mapOf("gateOpen" to false, "greetingState" to "stage", "firstTurnAt" to null))
@@ -60,7 +60,7 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("stage-greeting-title").assertTextEquals(PhoneMessages.`welcomeGreetingTitle`())
         compose.onNodeWithTag("stage-greeting-sub").assertTextEquals(PhoneMessages.`welcomeGreetingSub`())
         compose.onNodeWithTag("stage-greeting-lead").assertTextEquals(PhoneMessages.`welcomeGreetingStartersLead`())
-        for (id in listOf("build", "folder", "clone", "find", "firstmate")) compose.onNodeWithTag("stage-starter-$id").performScrollTo().assertIsDisplayed()
+        for (id in listOf("build", "folder", "clone", "find", "gm")) compose.onNodeWithTag("stage-starter-$id").performScrollTo().assertIsDisplayed()
 
         compose.onNodeWithTag("stage-starter-folder").performScrollTo().performClick()
         compose.waitForIdle()
@@ -76,14 +76,14 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("message-input").assertTextEquals(PhoneMessages.`welcomeStarterBuildWords`() + " a tide clock")
     }
 
-    @Test fun aComputerPastItsFirstTurnShowsTheCrewInstead() {
+    @Test fun aComputerPastItsFirstTurnShowsTheStudioInstead() {
         val done = json(mapOf("gateOpen" to false, "greetingState" to "stage", "firstTurnAt" to 1_793_000_000_000L))
         inReach(StandInComputer(mapOf(PhoneRequest.`firstRun`.raw to done)), cards = noCards)
         compose.waitForIdle()
         compose.onAllNodesWithTag("stage-greeting").assertCountEquals(0)
     }
 
-    // docs/ios.md, the notice: a card that waited on its author after the captain's answer comes back as a Reply notice,
+    // docs/ios.md, the notice: a card that waited on its author after the person's answer comes back as a Reply notice,
     // on Home too, and leaves after five seconds; a new card's notice still shows only off Home.
 
     private fun replyComesBack(): StandInComputer {
@@ -91,7 +91,7 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
         val waiting = JsonArray(home.map { if (it["id"].text == "c-buoys") JsonObject(it.jsonObject + ("awaiting" to JsonPrimitive("answer"))) else it })
         val computer = StandInComputer()
         inReach(computer, cards = waiting)
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(home))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(home))
         return computer
     }
 
@@ -130,7 +130,7 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
     }
 
     // docs/ios.md, Settings: the computer's page always says, under its computers, what this phone may do on the computer
-    // and that the conversation stays there (INF-14041).
+    // and that the conversation stays there.
 
     @Test fun thisPhoneSaysWhatItMayDo() {
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
@@ -158,7 +158,7 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
 
     // docs/ios.md, the record: the plan with its count, its earlier finished items behind Show earlier and the ages of
     // finished ones, a skipped item's word; Cards with each card's kind and where it stands; Activity's last eight with
-    // Show earlier, a row's folded events and the task it came from; and a tool's result in the Crewmate tab.
+    // Show earlier, a row's folded events and the task it came from; and a tool's result in the Helper tab.
 
     private val start = System.currentTimeMillis().toDouble()
     private fun ago(minutes: Int) = start - minutes * 60_000.0
@@ -190,12 +190,12 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
             ),
             "activityLog" to (1..10).map { n ->
                 when (n) {
-                    1 -> mapOf("id" to n, "at" to ago(110), "kind" to "dispatched", "text" to "The crewmate started.")
+                    1 -> mapOf("id" to n, "at" to ago(110), "kind" to "dispatched", "text" to "The helper started.")
                     9 -> mapOf("id" to n, "at" to ago(20), "kind" to "progress", "text" to "The south buoy's lamp is in.",
                         "folded" to listOf(mapOf("at" to ago(22), "kind" to "progress", "text" to "Fitted the south lamp")),
                         "actions" to listOf(mapOf("at" to ago(21), "text" to "Ran the lamp check")))
                     10 -> mapOf("id" to n, "at" to ago(3), "kind" to "linked", "text" to "Waits on the lamp order.",
-                        "from" to mapOf("id" to "t-3000", "key" to "INF-3000"))
+                        "from" to mapOf("id" to "t-3000", "key" to "HGM-3000"))
                     else -> mapOf("id" to n, "at" to ago(110 - n * 10), "kind" to "note", "text" to "Step $n went as planned.")
                 }
             },
@@ -214,7 +214,7 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
         return StandInComputer(mapOf(
             PhoneRequest.`board`.raw to board,
             PhoneRequest.`detail`.raw to task,
-            PhoneRequest.`crew`.raw to transcript,
+            PhoneRequest.`studio`.raw to transcript,
             PhoneRequest.`result`.raw to json(mapOf("text" to "north.txt\neast.txt\nwest.txt\nsouth.txt", "cut" to 0)),
         ))
     }
@@ -260,38 +260,38 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
         openRecord(computer)
         tab(computer, "activity")
         picture("task-record-activity")
-        compose.onNodeWithText("The crewmate started.").assertDoesNotExist()
-        compose.onNodeWithTag("record-activity-from-INF-3000").assertTextEquals(PhoneMessages.`phoneAskedFrom`(`key` = "INF-3000"))
+        compose.onNodeWithText("The helper started.").assertDoesNotExist()
+        compose.onNodeWithTag("record-activity-from-HGM-3000").assertTextEquals(PhoneMessages.`phoneAskedFrom`(`key` = "HGM-3000"))
         compose.onNodeWithText("Ran the lamp check").assertDoesNotExist()
         compose.onNodeWithText("+2").performClick()
         compose.onNodeWithText("Ran the lamp check").assertIsDisplayed()
         compose.onNodeWithText("Fitted the south lamp").assertIsDisplayed()
         compose.onNodeWithTag("record-activity-earlier").assertTextEquals(PhoneMessages.`phoneRecordShowEarlier`(`count` = "2")).performClick()
-        compose.onNodeWithText("The crewmate started.").assertExists()
+        compose.onNodeWithText("The helper started.").assertExists()
     }
 
-    @Test fun aToolsResultOpensFromTheCrewmateTab() {
+    @Test fun aToolsResultOpensFromTheHelperTab() {
         val computer = recordComputer()
         openRecord(computer)
-        tab(computer, "crewmate")
-        until { computer.answer(); compose.onAllNodesWithTag("crew-line-tool").fetchSemanticsNodes().isNotEmpty() }
-        picture("task-record-crew-result")
+        tab(computer, "helper")
+        until { computer.answer(); compose.onAllNodesWithTag("studio-line-tool").fetchSemanticsNodes().isNotEmpty() }
+        picture("task-record-studio-result")
         val lines = PhoneMessages.`phoneRecordResultLines`(`count` = 4, `preview` = "north.txt east.txt west.txt")
-        compose.onNodeWithTag("crew-result-s1.jsonl#r2").assertTextContains(lines).performClick()
+        compose.onNodeWithTag("studio-result-s1.jsonl#r2").assertTextContains(lines).performClick()
         until { computer.answer(); compose.onAllNodesWithText("south.txt", substring = true).fetchSemanticsNodes().isNotEmpty() }
         assertEquals(listOf(task["id"].text, "s1.jsonl#r2"),
             computer.invokes.last { it["channel"].text == PhoneRequest.`result`.raw }["args"].list.map { it.text })
-        picture("task-record-crew-result-open")
+        picture("task-record-studio-result-open")
     }
 
     // A result the computer could not read says why while open, and the next open asks again instead of keeping the error.
     @Test fun aToolsResultThatFailedToReadIsReadAgainOnTheNextOpen() {
         val computer = recordComputer()
         openRecord(computer)
-        tab(computer, "crewmate")
-        until { computer.answer(); compose.onAllNodesWithTag("crew-line-tool").fetchSemanticsNodes().isNotEmpty() }
+        tab(computer, "helper")
+        until { computer.answer(); compose.onAllNodesWithTag("studio-line-tool").fetchSemanticsNodes().isNotEmpty() }
         fun reads() = computer.invokes.filter { it["channel"].text == PhoneRequest.`result`.raw }
-        val row = compose.onNodeWithTag("crew-result-s1.jsonl#r2")
+        val row = compose.onNodeWithTag("studio-result-s1.jsonl#r2")
         row.performClick()
         until { reads().size == 1 }
         computer.frame("t" to "result", "id" to reads()[0]["id"].whole, "ok" to false, "error" to "The session file is busy")
@@ -335,11 +335,11 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
         keyTo("record-activity-fold-9")
         compose.onNodeWithText("Ran the lamp check").assertIsDisplayed()
         keyTo("record-activity-earlier")
-        compose.onNodeWithText("The crewmate started.").assertExists()
+        compose.onNodeWithText("The helper started.").assertExists()
 
-        tab(computer, "crewmate")
-        until { computer.answer(); compose.onAllNodesWithTag("crew-result-s1.jsonl#r2").fetchSemanticsNodes().isNotEmpty() }
-        keyTo("crew-result-s1.jsonl#r2")
+        tab(computer, "helper")
+        until { computer.answer(); compose.onAllNodesWithTag("studio-result-s1.jsonl#r2").fetchSemanticsNodes().isNotEmpty() }
+        keyTo("studio-result-s1.jsonl#r2")
         until { computer.answer(); compose.onAllNodesWithText("south.txt", substring = true).fetchSemanticsNodes().isNotEmpty() }
     }
 }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// INF-2928 piece 3: the Mac's moves on one task, as its task board offers them on a tile's menu and its Tasks panel on a
+/// The Mac's moves on one task, as its task board offers them on a tile's menu and its Tasks panel on a
 /// row at rest - `boardMenuOf`, `boardMoveOf`, `dropAskOf` (src/panels/now/boardMoves.ts), `rowStartOf` and
 /// `rowControlsOf` (src/panels/now/rows.ts) - and the long press that offers both. Every move is one the record's own
 /// rule allows (the row's `moves`), the host checks it again when it runs, and an entry that cannot run keeps the Mac's
@@ -53,13 +53,13 @@ public enum PhoneRowMoves {
     /// A row with no task behind it, only a card put aside (`isCardOnly`): nothing to open, move or pin.
     private static func cardOnly(_ task: PhoneTask) -> Bool { task.key.isEmpty && task.minimizedCardId != nil }
     private static var openEntry: Entry { Entry(id: .open, label: openLabel, detail: nil, disabled: false, danger: false, target: nil) }
-    /// INF-3127: Pin keeps the task at the top of Tasks, whatever its state; Unpin lists it under its state again.
+    /// Pin keeps the task at the top of Tasks, whatever its state; Unpin lists it under its state again.
     private static func pinEntry(pinned: Bool) -> Entry {
         pinned ? Entry(id: .pin, label: PhoneRowMoveWords.unpin, detail: PhoneRowMoveWords.unpinDetail, disabled: false, danger: false, target: nil)
             : Entry(id: .pin, label: PhoneRowMoveWords.pin, detail: PhoneRowMoveWords.pinDetail, disabled: false, danger: false, target: nil)
     }
 
-    /// "INF-3", "INF-3 and INF-4", "INF-3, INF-4 and INF-5".
+    /// "HGM-3", "HGM-3 and HGM-4", "HGM-3, HGM-4 and HGM-5".
     static func keyList(_ keys: [String]) -> String {
         guard keys.count > 1, let last = keys.last else { return keys.first ?? PhoneMessages.phoneRowMoveAnotherTask() }
         return PhoneMessages.phoneRowMoveKeyList(last: last, rest: keys.dropLast().joined(separator: ", "))
@@ -209,7 +209,7 @@ public enum PhoneRowMoves {
             items.append(.entry(Entry(id: .start, label: PhoneRowMoveWords.startNow, detail: refusal(start) ?? PhoneMessages.phoneRowMoveStartDetail(),
                                       disabled: refusal(start) != nil, danger: false, target: .working)))
         }
-        // INF-3127: after the moves, as on the Mac, so a move stays where it was in the menu.
+        // After the moves, as on the Mac, so a move stays where it was in the menu.
         items.append(.entry(pinEntry(pinned: task.pinnedAt != nil)))
         let drop = self.move(task, from: lane, to: .drop)
         items.append(.separator)

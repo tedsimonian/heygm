@@ -9,13 +9,13 @@ name: windows
 # Start menu entry carrying the app's identity, opened after install the
 # way the Start menu opens it, Git for Windows offered and installed on the
 # person's yes, the command with no window started through this person's
-# Task Scheduler, a crew turn whose commands run in that Git's Git Bash with
+# Task Scheduler, a studio turn whose commands run in that Git's Git Bash with
 # its job stopped, and removal that keeps the saved work. Both files stay
 # on the run; nothing here signs or uploads them anywhere else. A release's
 # upload job, alpha or stable, publishes the installer and zip this run
 # checked (release.yml).
 #
-# The captain's pick on INF-4243: it runs on each combined batch that
+# The person's pick on an earlier task: it runs on each combined batch that
 # touches Windows-relevant files (batch-checks.yml, scripts/windows-paths.ts)
 # and on every alpha and stable (release.yml), and on request.
 #
@@ -126,9 +126,9 @@ env:
   # asset; the project publishes no list of its own.
   WIN32_OPENSSH: https://github.com/PowerShell/Win32-OpenSSH/releases/download/10.4.0.0p1-Preview/OpenSSH-Win64.zip
   WIN32_OPENSSH_SHA256: b67ff8becd203502190ec42ac7787c24c2cd3325ed7700485fe7a1c83d2a7957
-  # Portable PowerShell 7 for checking crew task command launchers under both
+  # Portable PowerShell 7 for checking studio task command launchers under both
   # Windows PowerShell 5.1 and PowerShell 7 on the clean Windows 11 machine
-  # (INF-9314 part 2; docs/windows.md, "The checks").
+  # (docs/windows.md, "The checks").
   POWERSHELL_7: https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/PowerShell-7.7.0-win-x64.zip
   POWERSHELL_7_SHA256: 7c74e03b20a75b59715847439d046a6214b1863ee79b187872980f139bb4a05f
 
@@ -140,7 +140,7 @@ jobs:
     name: ${{ format('{0} · Build the Windows installer', (inputs.trigger || 'Manual request')) }}
     # The unsigned installer reads no secret, so it builds on GitHub's hosted
     # Windows, which costs nothing a minute in a public project and leaves the
-    # PC's cores to the fresh Windows 11 check (INF-6155). The repository
+    # PC's cores to the fresh Windows 11 check. The repository
     # variable WINDOWS_RUNNER pins it back to a place of the project's own
     # (a fresh standard account on the PC, removed when the job ends); hosted
     # always takes the hosted machine.
@@ -685,7 +685,7 @@ jobs:
         journey: ${{ fromJSON(needs.build.outputs.checks) }}
         round: ${{ fromJSON(needs.build.outputs.rounds) }}
     # A fresh Windows 11 virtual machine on the PC for each check (the
-    # captain's pick on INF-4243): a standard person signed in at its
+    # person's pick on an earlier task): a standard person signed in at its
     # desktop, no Git installed, removed when the job ends (docs/windows.md,
     # "The checks"). The caller's queue picks the label: the PC's placement
     # service starts a release's first, then a merge batch's, then every
@@ -858,7 +858,7 @@ jobs:
           if ((Get-FileHash -Algorithm SHA256 $zip).Hash.ToLower() -ne $env:WIN32_OPENSSH_SHA256) { throw 'the OpenSSH download differs from its release' }
           Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'openssh-server')
       # Portable PowerShell 7 unpacked into the job's temp folder so the
-      # installed-Windows journey checks crew task commands under both Windows
+      # installed-Windows journey checks studio task commands under both Windows
       # PowerShell 5.1 and PowerShell 7 without installing it system-wide.
       - name: Portable PowerShell 7 for the task-command check
         if: ${{ matrix.journey == 'installed-windows' }}

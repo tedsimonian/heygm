@@ -7,11 +7,11 @@ import { parseGitLabApiRequest } from "./providers/gitlab/api";
 
 /**
  * Bounded check of the gateway's path rules on every host's policy
- * (docs/forge.md, "The gateway"). Crew reads were refused 47 times in 807
+ * (docs/forge.md, "The gateway"). Studio reads were refused 47 times in 807
  * for a path such as `repos/{owner}/{repo}/releases`, given without its
- * leading slash, with words that did not say what passes (INF-15661).
+ * leading slash, with words that did not say what passes.
  *
- * 1. Whatever path a crewmate gives, a request the gateway accepts goes to
+ * 1. Whatever path a helper gives, a request the gateway accepts goes to
  *    the host's own API address, under its API path, never another host.
  * 2. A path given without its leading slash reads as the same path with it.
  * 3. A URL, a `host:port` or an empty path is refused, and the refusal names
@@ -39,7 +39,7 @@ type Host = {
   name: string;
   base: string;
   route: (method: string, raw: string) => ApiRoute;
-  /** Paths as crew read them on this host, without their leading slash. */
+  /** Paths as studio read them on this host, without their leading slash. */
   shapes: string[];
 };
 
@@ -146,10 +146,10 @@ it("keeps every accepted path on the host's API, reads one without its leading s
 
 /**
  * Bounded check of whose project a path names (docs/forge.md, "The
- * gateway"; the captain asked why check runs a standing direction allows
+ * gateway"; the person asked why check runs a standing direction allows
  * raised approval cards). The app's own words and a project's documents
- * write `/repos/{owner}/{repo}/...`, and crewmates sent it unfilled, which
- * read as another project, so each one's run start asked the captain.
+ * write `/repos/{owner}/{repo}/...`, and helpers sent it unfilled, which
+ * read as another project, so each one's run start asked the person.
  *
  * 4. A path that names its project only by its host's own placeholders is
  *    the same request as the task's project spelled out.

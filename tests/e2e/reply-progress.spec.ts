@@ -15,19 +15,19 @@ import {
 import { cardReply, shownCard, shownEntry } from "./stack";
 
 /**
- * A reply that asks for work shows that work (INF-990 friction 3, from the
- * nightly audit of the captain's sessions: replies asking INF-799's and
- * INF-887's crewmates for code changes went 41 and 26 minutes with no sign
- * of work). Through the real path - a crewmate session on the mock
+ * A reply that asks for work shows that work (from the
+ * nightly audit of the person's sessions: replies asking an earlier task's and
+ * an earlier task's helpers for code changes went 41 and 26 minutes with no sign
+ * of work). Through the real path - a helper session on the mock
  * provider, the real `reply` and command tools, the real card chrome -
- * the captain's reply under a crewmate's card gets, before its answer:
- *  1. the crewmate's one interim line in the thread, which leaves the
- *     reply waiting for the answer even though it names the captain's
- *     message (INF-2730);
- *  2. the thread's working row naming the command the crewmate runs.
+ * the person's reply under a helper's card gets, before its answer:
+ *  1. the helper's one interim line in the thread, which leaves the
+ *     reply waiting for the answer even though it names the person's
+ *     message;
+ *  2. the thread's working row naming the command the helper runs.
  * Then the real answer lands and ends the wait.
  */
-test("a reply that asks for work shows the crewmate's interim line and what it runs, before its answer", async () => {
+test("a reply that asks for work shows the helper's interim line and what it runs, before its answer", async () => {
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [replyProgress],
@@ -48,7 +48,7 @@ test("a reply that asks for work shows the crewmate's interim line and what it r
     const thread = shownEntry(page).locator("[data-card-thread]");
     await expect(thread.getByText(REPLY_PROGRESS_REPLY)).toBeVisible({ timeout: 30_000 });
     await expect(
-      thread.locator('[data-thread-message="crewmate"]').getByText(REPLY_PROGRESS_INTERIM),
+      thread.locator('[data-thread-message="helper"]').getByText(REPLY_PROGRESS_INTERIM),
     ).toBeVisible({ timeout: 30_000 });
     await expect(thread.locator("[data-thread-working] [data-thread-doing]")).toHaveText(
       REPLY_PROGRESS_DOING,
@@ -64,7 +64,7 @@ test("a reply that asks for work shows the crewmate's interim line and what it r
     expect(await awaiting()).toBe("answer");
 
     await expect(
-      thread.locator('[data-thread-message="crewmate"]').getByText(REPLY_PROGRESS_ANSWER),
+      thread.locator('[data-thread-message="helper"]').getByText(REPLY_PROGRESS_ANSWER),
     ).toBeVisible({ timeout: 60_000 });
     await expect.poll(awaiting, { timeout: 30_000 }).not.toBe("answer");
     await expect(thread.locator("[data-thread-working]")).toHaveCount(0, { timeout: 30_000 });

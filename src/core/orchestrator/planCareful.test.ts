@@ -1,5 +1,5 @@
 /**
- * Careful review on a plan card (INF-7994, the captain: "careful review vs
+ * Careful review on a plan card (the person: "careful review vs
  * not is an orthogonal choice that should not affect the technical
  * decisions"): the app draws a careful review tick on each part's row, a
  * plan card never asks it itself, and filing reads the ticks apart from
@@ -7,12 +7,12 @@
  * the body").
  */
 import { describe, expect, it } from "vitest";
-import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
 import { plannerWithPlanCard } from "../../../tests/helpers/planCards";
+import { fakeStudioTimersEachTest, tick } from "../../../tests/helpers/studioHarness";
 import { KeptTaskRecords } from "../storage/keptTaskRecords";
 import { stampPlanChainTicks } from "../storage/planChainTicks";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const PRIVACY = {
   id: "privacy-page",
@@ -36,12 +36,12 @@ const shownBody = (h: Awaited<ReturnType<typeof plannerWithPlanCard>>) =>
 const section = (body: string) => body.slice(0, body.indexOf("</section>"));
 /** The English of each saved fact in a card body, in order. */
 const lines = (body: string) =>
-  [...body.matchAll(/<(?:p|span|div)[^>]*data-inf-said="[^"]*"[^>]*>([^<]*)</g)].map((hit) =>
+  [...body.matchAll(/<(?:p|span|div)[^>]*data-gm-said="[^"]*"[^>]*>([^<]*)</g)].map((hit) =>
     (hit[1] ?? "").replaceAll("&quot;", '"'),
   );
 
 describe("careful review on a plan card's part rows", () => {
-  // The captain's pick on INF-7994: careful review sits on each part's row, beside the answer
+  // The person's pick on an earlier task: careful review sits on each part's row, beside the answer
   // that builds it, apart from every question's options.
   it("draws a careful review tick on each part's row, ticking and marking a part with a review reason", async () => {
     const PHONE = {
@@ -54,37 +54,37 @@ describe("careful review on a plan card's part rows", () => {
       needs: [{ on: "guard" }],
     };
     const h = await plannerWithPlanCard({
-      body: '<fieldset><legend>Show the chain</legend><label><input type="radio" name="show-chain" value="draw"> Draw it</label><label><input type="radio" name="show-chain" value="list" data-inf-recommended> List it</label><label><input type="radio" name="show-chain" value="other" data-inf-write-in> Something else</label></fieldset>',
+      body: '<fieldset><legend>Show the chain</legend><label><input type="radio" name="show-chain" value="draw"> Draw it</label><label><input type="radio" name="show-chain" value="list" data-gm-recommended> List it</label><label><input type="radio" name="show-chain" value="other" data-gm-write-in> Something else</label></fieldset>',
       parts: [GUARD, PHONE],
       required_actions: [],
     });
     const rows = [
-      ...section(shownBody(h)).matchAll(/<li data-inf-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g),
+      ...section(shownBody(h)).matchAll(/<li data-gm-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g),
     ];
     expect(rows.map((row) => row[1])).toEqual(["guard", "phone"]);
     // Each row's words, before the chart's track beside them.
-    const [guard, phone] = rows.map((row) => (row[2] ?? "").split('<span class="inf-gantt"')[0]);
+    const [guard, phone] = rows.map((row) => (row[2] ?? "").split('<span class="gm-gantt"')[0]);
     expect(guard).toContain('<input type="checkbox" name="careful" value="guard">');
     expect(lines(guard ?? "")).toEqual([
       "Starts when you approve this plan",
       "Build part 1 with a careful review",
     ]);
     expect(phone).toContain(
-      '<input type="checkbox" name="careful" value="phone" checked data-inf-recommended>',
+      '<input type="checkbox" name="careful" value="phone" checked data-gm-recommended>',
     );
     expect(lines(phone ?? "")).toEqual([
       "Starts after part 1 merges",
       "Only if you choose “Draw it”",
       "Build part 2 with a careful review",
     ]);
-    expect(phone).toContain(`<p class="inf-plan-careful-why">${PHONE.review}</p>`);
+    expect(phone).toContain(`<p class="gm-plan-careful-why">${PHONE.review}</p>`);
     // The ticks are one question, labelled apart from the body's own questions.
     expect(section(shownBody(h))).toMatch(
-      /<span id="inf-plan-careful-prompt" hidden data-inf-said="[^"]*">Careful review<\/span><div role="group" aria-labelledby="inf-plan-careful-prompt">/,
+      /<span id="gm-plan-careful-prompt" hidden data-gm-said="[^"]*">Careful review<\/span><div role="group" aria-labelledby="gm-plan-careful-prompt">/,
     );
   });
 
-  // INF-9056, the captain: "one part still needs to offer that option, cuz otherwise how would i
+  // The person: "one part still needs to offer that option, cuz otherwise how would i
   // ask for a careful build?"
   it("draws the careful review tick on a plan of one part, and files the part at Careful when it is ticked", async () => {
     const plan = async () => {
@@ -92,7 +92,7 @@ describe("careful review on a plan card's part rows", () => {
       return { h, strip: section(shownBody(h)) };
     };
     const { h, strip } = await plan();
-    const rows = [...strip.matchAll(/<li[^>]*data-inf-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+    const rows = [...strip.matchAll(/<li[^>]*data-gm-plan-part="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
     expect(rows.map((row) => row[1])).toEqual(["guard"]);
     expect(rows[0]?.[2]).toContain('<input type="checkbox" name="careful" value="guard">');
     expect(lines(rows[0]?.[2] ?? "")).toEqual([
@@ -119,7 +119,7 @@ describe("careful review on a plan card's part rows", () => {
     expect(rigorOf(plain)).not.toBe("reviewed");
   });
 
-  // The captain on INF-7994: "careful review vs not is an orthogonal choice that should not affect
+  // The person on an earlier task: "careful review vs not is an orthogonal choice that should not affect
   // the technical decisions". The ticks on the part rows ask it for every part, whatever the answer.
   it("files a ticked part its answer builds at Careful, and nothing for a ticked part its answer leaves out", async () => {
     const DRAW = {
@@ -156,9 +156,9 @@ describe("careful review on a plan card's part rows", () => {
     expect(byTitle(h, DRAW.title)).toBeUndefined();
   });
 
-  // INF-7994: careful review is a choice apart from the approach, so clearing every tick files
+  // Careful review is a choice apart from the approach, so clearing every tick files
   // nothing at Careful, even when the approach question's values happen to be part ids.
-  it("files no part at Careful when the captain clears every tick, whatever the approach answer", async () => {
+  it("files no part at Careful when the person clears every tick, whatever the approach answer", async () => {
     const h = await plannerWithPlanCard({ parts: [GUARD, PRIVACY], required_actions: [] });
     h.supervisor.cardActions.act(h.plan.id, "build", "chrome", {
       answers: [
@@ -177,8 +177,8 @@ describe("careful review on a plan card's part rows", () => {
   });
 
   // A plan card saved between alphas 91 and 98 offered careful review in a part's own question
-  // (INF-7784's rule); once its chain took the tick reading (INF-8230's conversion) it still files
-  // as its captain answered, though emit_card now refuses it.
+  // (an earlier task's rule); once its chain took the tick reading (an earlier task's conversion) it still files
+  // as its person answered, though emit_card now refuses it.
   it("files a converted saved card's part at Careful when its own question's answer holds one of its careful values", async () => {
     const PHONE = {
       id: "phone",
@@ -269,7 +269,7 @@ describe("careful review on a plan card's part rows", () => {
     const box = (name: string, value: string, words: string) =>
       `<label><input type="checkbox" name="${name}" value="${value}"> ${words}</label>`;
     const list = (name: string, parts: (typeof GUARD)[]) =>
-      `<fieldset data-inf-options-only><legend>Careful review</legend>${parts.map((part) => box(name, part.id, part.title)).join("")}</fieldset>`;
+      `<fieldset data-gm-options-only><legend>Careful review</legend>${parts.map((part) => box(name, part.id, part.title)).join("")}</fieldset>`;
     for (const parts of [[GUARD, PRIVACY], [GUARD]])
       for (const name of ["review", "careful"])
         await expect(
@@ -281,7 +281,7 @@ describe("careful review on a plan card's part rows", () => {
         ).rejects.toThrow(`the body asks careful review in its own question ${name}`);
   });
 
-  // INF-7994: a careful review tick never decides whether a part is built.
+  // A careful review tick never decides whether a part is built.
   it("refuses a plan card whose part is built on the careful ticks' answer, one of one part too", async () => {
     const h = await plannerWithPlanCard({ parts: [GUARD], required_actions: [] });
     const gated = { ...PRIVACY, when: { question: "careful", values: ["guard"] } };
@@ -292,10 +292,10 @@ describe("careful review on a plan card's part rows", () => {
   });
 
   // The approved plan keeps every saved answer: a chain kept without ticks, such as one of one part
-  // kept before INF-9056 drew its tick, keeps its answers as they were, even one named as the ticks are.
+  // kept before an earlier task drew its tick, keeps its answers as they were, even one named as the ticks are.
   it("files a part of a chain kept without ticks by its own answer named careful, as before the ticks", async () => {
     const question = (name: string) =>
-      `<fieldset data-inf-options-only><legend>Build the guard?</legend><label><input type="radio" name="${name}" value="build" data-inf-recommended> Build it</label><label><input type="radio" name="${name}" value="skip"> Not now</label></fieldset>`;
+      `<fieldset data-gm-options-only><legend>Build the guard?</legend><label><input type="radio" name="${name}" value="build" data-gm-recommended> Build it</label><label><input type="radio" name="${name}" value="skip"> Not now</label></fieldset>`;
     const h = await plannerWithPlanCard({
       body: question("build-guard"),
       parts: [{ ...GUARD, when: { question: "build-guard", values: ["build"] } }],
@@ -303,7 +303,7 @@ describe("careful review on a plan card's part rows", () => {
     });
     const offer = h.tasks.get(h.taskId)?.delivery?.requiredActionOffer;
     if (!offer?.chain) throw new Error("the plan card kept no chain");
-    // Kept as a card of one part was before INF-9056: no row ticks, its question named careful.
+    // Kept as a card of one part was before an earlier task: no row ticks, its question named careful.
     const { rowTicks: _drawn, ...kept } = offer.chain;
     h.tasks.delivery.recordPermissionRecords(h.taskId, {
       requiredActionOffer: {

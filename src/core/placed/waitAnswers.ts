@@ -12,7 +12,7 @@ export const WAIT_ANSWER_SPREAD_MS = 20_000;
  * time. A change in the line reaches every run behind it, and each answered
  * wrapper asks again two seconds later on a new connection: told together, a
  * long line overflows the connections the system keeps waiting for a busy app,
- * and any crew command sent in that moment is refused (INF-17309). Turns
+ * and any studio command sent in that moment is refused. Turns
  * chain, each set after the last, so an app that was busy catches up at the
  * same pace instead of all at once.
  */

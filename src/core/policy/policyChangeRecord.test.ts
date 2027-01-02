@@ -7,7 +7,7 @@ import { createManagedPolicy, keepsStableNow } from "./managedPolicy";
 import { policyChangeRecordPath } from "./policyChangeRecord";
 import { POLICY_REGISTRY_KEY, type PolicyIo, systemPolicyIo } from "./readPolicy";
 
-// INF-15837's approved plan, part policy-read-reason (#2124): an unreadable
+// An approved plan, part policy-read-reason (#2124): an unreadable
 // source says why and since when, and the owner that keeps a data folder's
 // files records each change of a source in logs/policy-changes.jsonl, with
 // the programs the read started and no policy value; part policy-read-hold
@@ -112,7 +112,7 @@ it("records each change of a Windows key with why, since when and each program's
     expect(owner.current().sources).toEqual([
       expect.not.objectContaining({ unreadableSince: expect.anything() }),
     ]);
-    // INF-15837's plan, part policy-read-hold (#2124): a silent read after an
+    // A plan, part policy-read-hold (#2124): a silent read after an
     // answered one holds that reading, and the record says held.
     pc.silent = true;
     await owner.refresh();

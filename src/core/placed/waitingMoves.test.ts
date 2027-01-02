@@ -8,7 +8,7 @@ import { waitMoveLine } from "./waitingMoves";
 import { GIB, MINUTE, OTHER, waitingWorld } from "./waitingMovesTestKit";
 
 /**
- * INF-16603's plan, part 3 (the captain's answer: "Yes, at its next safe
+ * A plan, part 3 (the person's answer: "Yes, at its next safe
  * pause, unless you named or kept its computer"), by example; every
  * combination of the rule is `waitingMoves.bounded.test.ts`'s.
  */
@@ -46,15 +46,15 @@ describe("the room a move takes where it goes", () => {
   });
 });
 
-describe("a task the captain placed", () => {
-  it("is never moved for a wait off a computer the captain moved it to", async () => {
+describe("a task the person placed", () => {
+  it("is never moved for a wait off a computer the person moved it to", async () => {
     const w = waitingWorld({ start: waited(120) });
     const row = { taskId: "ledger", demand: { cpu: 2, memoryBytes: GIB }, joined: waited(40) };
     w.waits(row, OTHER);
     w.lands("ledger", {
       from: OTHER,
       to: "this-mac",
-      by: "captain",
+      by: "person",
       at: waited(120),
       phase: "moving",
     });
@@ -130,7 +130,7 @@ it("asks an idle computer for a reading before a move lands there", async () => 
   expect(w.unread.has(OTHER)).toBe(false);
 });
 
-// docs/heavy-runs.md: what the line reads costs in proportion to the tasks in it (INF-17248).
+// docs/heavy-runs.md: what the line reads costs in proportion to the tasks in it.
 it("reads the lines once a look while every waiting task was already answered", async () => {
   let reads = 0;
   const w = waitingWorld({ start: NOW, overrides: { choose: async () => "stays" } });

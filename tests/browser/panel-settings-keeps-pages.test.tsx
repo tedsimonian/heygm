@@ -72,11 +72,11 @@ async function readPage(frame: HTMLIFrameElement): Promise<{ mark: string; typed
 
 test("Settings and back keeps every docked panel's frame, mount, page and scroll place", async () => {
   const home = subscribed(freshHome());
-  const mountAnswer = home["inf:frames:mount"];
+  const mountAnswer = home["gm:frames:mount"];
   if (typeof mountAnswer !== "function") throw new Error("the fresh home answers every mount");
-  const bridge = fakeBridge({ ...home, "inf:plugins:personal:list": { extensions: PANELS } });
+  const bridge = fakeBridge({ ...home, "gm:plugins:personal:list": { extensions: PANELS } });
   let mounts = 0;
-  bridge.answer("inf:frames:mount", (request) => {
+  bridge.answer("gm:frames:mount", (request) => {
     if (request.kind !== "panel" || request.panel.source === "builtin") return mountAnswer(request);
     mounts += 1;
     const mountId = `panel-${mounts}`;
@@ -86,9 +86,9 @@ test("Settings and back keeps every docked panel's frame, mount, page and scroll
   // main process holds its answer, which counts no tick against a frame
   // (frameController's `tick`); the watchdog would otherwise mount each
   // frame again a few seconds in, whatever Settings did.
-  bridge.answer("inf:frames:alive", () => new Promise(() => {}));
+  bridge.answer("gm:frames:alive", () => new Promise(() => {}));
   const unmounted: string[] = [];
-  bridge.answer("inf:frames:unmount", (mountId) => {
+  bridge.answer("gm:frames:unmount", (mountId) => {
     unmounted.push(String(mountId));
     return { ok: true };
   });

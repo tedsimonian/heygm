@@ -2,7 +2,7 @@
  * The feed's notes on a provider's models changing (docs/model-lists.md):
  * one for a model a read brought in, and one for a listed or kept model a
  * later successful read no longer serves. `provider` is the provider's
- * name as the captain reads it, `slots` the levels the model is used at.
+ * name as the person reads it, `slots` the levels the model is used at.
  */
 import type { ComputerSignIns } from "@shared/signIns";
 import type { Computer } from "../computers/computers";
@@ -87,7 +87,7 @@ export type ModelNewsSources = {
   /** What each computer that runs work last said of its sign-ins (`reportsOf`), read for departures alike. */
   computers?: readonly { deviceId: string; said: ComputerSignIns }[];
   slots: Pick<ModelSlots, "departures" | "reconcile" | "labelOf">;
-  /** The provider's name as the captain reads it. */
+  /** The provider's name as the person reads it. */
   providerName: (providerId: string) => string;
   /** One note on the feed. */
   note: (text: string) => void;
@@ -96,7 +96,7 @@ export type ModelNewsSources = {
 /**
  * Seeds never-seen offerings from the starter map and reports live-catalog
  * newcomers - once each, as an ordinary feed line, because a model arriving
- * into a subscription is fleet news the captain should see without a card.
+ * into a subscription is fleet news the person should see without a card.
  * A first-time seed for a provider announces nothing. A later arrival is
  * placed when the map names it, otherwise off until the user slots it.
  *

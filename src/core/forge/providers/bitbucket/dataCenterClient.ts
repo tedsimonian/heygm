@@ -148,7 +148,7 @@ export class DataCenterClient {
     const user = response.headers.get("x-ausername");
     if (!response.ok) {
       const said = await this.refusalOf(response);
-      // i18n-exempt: names the request in an error served to the crewmate
+      // i18n-exempt: names the request in an error served to the helper
       const what = `${this.place} answered ${response.status} to ${method} ${path.split("?")[0]}${said.message ? `: ${said.message}` : ""}`;
       const refusal = new DataCenterRefusal(response.status, said.exception, what);
       if (refusal.failure === "sign-in") this.options.onSignInRejected?.();

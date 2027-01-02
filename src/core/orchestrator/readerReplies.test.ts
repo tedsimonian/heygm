@@ -1,10 +1,10 @@
 /**
- * Intent (INF-17057): every agent read of a captain's reply under an unsafe
- * data reader's card - the first mate's own turn, the card read, the
+ * Intent: every agent read of a person's reply under an unsafe
+ * data reader's card - the GM's own turn, the card read, the
  * reader's own timeline, the open-work read, the lines after a fold and a
  * brief built on the answer - shows the notes' excerpts and places, and the
- * labels in its settings, marked as the reader's words, as the by-key read of another task does
- * (INF-17013), and the captain's own words as written (docs/agents-reach.md,
+ * labels in its settings, marked as the reader's words, as the by-key read of another task does,
+ * and the person's own words as written (docs/agents-reach.md,
  * "An unsafe data reader").
  */
 import { cardReplyText } from "@shared/cardAnswerLines";
@@ -13,13 +13,13 @@ import { fencedSpans } from "@shared/outsideData";
 import { parseServedInput } from "@shared/servedFrame";
 import { expect, it } from "vitest";
 import {
-  crewCard,
   decodeContext,
   fakeClockEachTest,
   setup,
+  studioCard,
   tick,
   toolsOf,
-} from "../../../tests/helpers/firstmateHarness";
+} from "../../../tests/helpers/gmHarness";
 import {
   answerShapes,
   broken,
@@ -50,7 +50,7 @@ fakeClockEachTest();
 
 type Fixture = ReturnType<typeof setup>;
 
-/** A reply the captain sent and how it was built. */
+/** A reply the person sent and how it was built. */
 type Sent = { askId: string; line: number; typed: string; notes: number; shape: number };
 
 /** The two shapes of the reader's words, each on a reader task, an ordinary task and a run card. */
@@ -135,7 +135,7 @@ async function openWork(f: Fixture, input: Record<string, unknown>) {
   return JSON.parse(whole);
 }
 
-/** The words of the captain's turn the first mate was served last, and its context block. */
+/** The words of the person's turn the GM was served last, and its context block. */
 function servedTurn(f: Fixture, before: { prompts: number; steers: number }) {
   const fresh = [
     ...f.session.prompts.slice(before.prompts),
@@ -151,23 +151,23 @@ function servedTurn(f: Fixture, before: { prompts: number; steers: number }) {
 /**
  * Formal verification, bounded check: for every card a reply is typed under
  * - a reader's card, an automation run's card drawing it in a row, that run
- * card once the row left, and an ordinary crewmate's card - with the
- * reader's words plain or forging a closing mark, the captain's words empty,
+ * card once the row left, and an ordinary helper's card - with the
+ * reader's words plain or forging a closing mark, the person's words empty,
  * one line or several, no notes, one note or two, and settings absent,
  * picked, skipped or written in, each read below shows every word of the
- * reader's between marks, every word of the captain's outside them, and the
+ * reader's between marks, every word of the person's outside them, and the
  * reply as saved once the marks go; the ordinary card's reply reads as saved
  * in each.
  */
 async function everyReadMarked({ rule, kinds, own }: Home & { rule: string }) {
   const sets = SETS.map((set) => {
-    const reader = crewCard(`card-${set.readerId}-1`, set.readerId, READER_TITLE, set.body);
+    const reader = studioCard(`card-${set.readerId}-1`, set.readerId, READER_TITLE, set.body);
     return {
       ...set,
       reader,
       run: runCard(readerRow(reader), set.rule),
       left: runCard("", set.rule),
-      ordinary: crewCard(`card-${set.builderId}-1`, set.builderId, READER_TITLE, set.body),
+      ordinary: studioCard(`card-${set.builderId}-1`, set.builderId, READER_TITLE, set.body),
     };
   });
   const f = setup({
@@ -253,7 +253,7 @@ async function everyReadMarked({ rule, kinds, own }: Home & { rule: string }) {
             if (!ask) throw new Error(`the reply under ${card.id} opened no message`);
             const each = { askId: ask.id, line, typed, notes: noteCount, shape };
             sent.push(each);
-            // The first mate's own turn: the words it is served, and its thread activity line.
+            // The GM's own turn: the words it is served, and its thread activity line.
             const turn = servedTurn(f, before);
             if (ordinary) expect(turn.words, said(each)).toBe(ask.text);
             else expectMarked(turn.words, ask.text, each, said(each));
@@ -313,7 +313,7 @@ async function everyReadMarked({ rule, kinds, own }: Home & { rule: string }) {
         checked(`open-work unanswered line: ${kind}`);
       }
       const overview = (await openWork(f, {})).asks as { ask_id: string; words?: string }[];
-      // The context after a fold says each open message as a line (INF-16820).
+      // The context after a fold says each open message as a line.
       const host = openWorkHost(f.tasks, f.supervisor);
       for (const each of sent) {
         const ask = f.tasks.capture.getAsk(each.askId);
@@ -377,7 +377,7 @@ async function everyReadMarked({ rule, kinds, own }: Home & { rule: string }) {
           const summary = found.entry.summary;
           for (const words of readerWords)
             expect(outsideMarks(summary), said(each)).not.toContain(words);
-          // A summary of the captain's words alone stays theirs.
+          // A summary of the person's words alone stays theirs.
           if (each.notes === 0) expect(fencedSpans(summary), said(each)).toEqual([]);
           checked("reader's own timeline");
         }
@@ -411,7 +411,7 @@ async function everyReadMarked({ rule, kinds, own }: Home & { rule: string }) {
     }
   }
   // 3 typed, 3 note counts and 4 settings, less the empty reply: 35 replies a card,
-  // 3 of them settings alone. Only a crewmate's card waits on its author's answer.
+  // 3 of them settings alone. Only a helper's card waits on its author's answer.
   const replies = kinds.length * (3 * 3 * 4 - 1);
   expect(reads).toEqual({
     "GM's turn": replies,

@@ -27,8 +27,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 /**
- * INF-148, the captain's words: a passed review should not start over only
- * because main moved. INF-416 G: the reading is stored with the version, so
+ * The person's words: a passed review should not start over only
+ * because main moved. An earlier task G: the reading is stored with the version, so
  * the kept merge compares that fact and does not read the branch.
  */
 describe("a kept merge carries a passed review across a pure update", () => {
@@ -56,14 +56,14 @@ describe("a kept merge carries a passed review across a pure update", () => {
     const lines = Array.from({ length: 20 }, (_, index) => `line ${index + 1}`);
     const base = `${lines.join("\n")}\n`;
     commit(base, "chore: base lines");
-    run("checkout", "-b", "fm/task-review01");
+    run("checkout", "-b", "heygm/task-review01");
     const reviewed = commit(
       `${lines.map((line) => (line === "line 20" ? "line 20 changed" : line)).join("\n")}\n`,
       "feat: change line 20",
     );
     run("checkout", "main");
     commit(base.replace("line 1\n", "line 1 main\n"), "chore: main edits a nearby line");
-    run("checkout", "fm/task-review01");
+    run("checkout", "heygm/task-review01");
     run("rebase", "main");
     const updated = run("rev-parse", "HEAD");
     seedTask(tasks, {
@@ -73,7 +73,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
       repoId: repo.id,
       repoDir: dir,
       worktreeDir: dir,
-      branch: "fm/task-review01",
+      branch: "heygm/task-review01",
       sessionFile: null,
       accountId: null,
       status: "idle",
@@ -83,7 +83,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
       version: 1,
       id: "auth-1",
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: 1,
       card: { id: "card-1", offerId: "offer-1", actionId: "merge" },
       target: {
@@ -92,7 +92,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
         owner: "x",
         name: "y",
         prNumber: 23,
-        branch: "fm/task-review01",
+        branch: "heygm/task-review01",
         delivery: "direct-pr",
         method: "squash",
       },
@@ -155,7 +155,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
       notifyOp: () => undefined,
       pokeInbox: () => undefined,
       sweepGates: async () => undefined,
-      broadcastCrewCounts: () => undefined,
+      broadcastStudioCounts: () => undefined,
       broadcastEvent: () => undefined,
       workspace: { branchHead: async () => updated },
       mergePullRequest: async (_taskId: string, guard?: MergeGuard, boundary?: MergeBoundary) => {
@@ -175,9 +175,9 @@ describe("a kept merge carries a passed review across a pure update", () => {
   }
 
   it("does not read the branch when the stored readings match", async () => {
-    // INF-416 G: a kept merge brought up to date compares the reading stored
+    // An earlier task G: a kept merge brought up to date compares the reading stored
     // with the repair. A branch read would fail once the checkout is gone.
-    // The host holds nothing on the review's verdict (INF-1876): the kept
+    // The host holds nothing on the review's verdict: the kept
     // merge goes on to its checks, and the pass carries by the stored fact.
     const { tasks, host, updated, dir, merged } = await reviewedUpdate();
     execFileSync("rm", ["-rf", join(dir, ".git")]);
@@ -192,7 +192,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
 
   it("records that the pass does not cover the head when the stored reading does not match, and holds nothing on it", async () => {
     // Whether a merge waits for the review's verdict is the care runbook's
-    // guidance to the crew (INF-1876); the host keeps the typed fact only.
+    // guidance to the studio; the host keeps the typed fact only.
     const { tasks, host, updated, dir, merged } = await reviewedUpdate();
     execFileSync("rm", ["-rf", join(dir, ".git")]);
     const current = tasks.get("review01")?.delivery;
@@ -214,7 +214,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
   });
 
   it("stores the repaired head's reading when the repair is accepted", () => {
-    // INF-416 G: the reading is stored where the repair is recorded, so the
+    // An earlier task G: the reading is stored where the repair is recorded, so the
     // kept merge can compare it without reading the branch.
     const db = freshDatabase();
     const tasks = new TaskService({ db, strict: true });
@@ -225,7 +225,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
       repoId: null,
       repoDir: "/tmp/repair",
       worktreeDir: "/tmp/repair",
-      branch: "fm/task-repair01",
+      branch: "heygm/task-repair01",
       sessionFile: null,
       accountId: null,
       status: "idle",
@@ -241,7 +241,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
         version: 1,
         id: "auth-1",
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at: 1,
         card: { id: "card-1", offerId: "offer-1", actionId: "merge" },
         target: {
@@ -250,7 +250,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
           owner: "x",
           name: "y",
           prNumber: 1,
-          branch: "fm/task-repair01",
+          branch: "heygm/task-repair01",
           delivery: "direct-pr",
           method: "squash",
         },
@@ -293,8 +293,8 @@ describe("a kept merge carries a passed review across a pure update", () => {
   });
 
   it("carries a pass from before the reading was stored when the commit is still here", async () => {
-    // INF-148 assumption 4: a pass recorded before this ships carries by
-    // reading the reviewed commit. INF-8988's approved part 1, point 3: a
+    // An earlier task assumption 4: a pass recorded before this ships carries by
+    // reading the reviewed commit. Point 3: a
     // task on another computer carries the same way, its versions read
     // through the reader that asks that computer (`taskChangeReader`).
     const db = freshDatabase();
@@ -306,7 +306,7 @@ describe("a kept merge carries a passed review across a pure update", () => {
       repoId: null,
       repoDir: "/tmp/old",
       worktreeDir: "/tmp/old",
-      branch: "fm/task-oldpass",
+      branch: "heygm/task-oldpass",
       sessionFile: null,
       accountId: null,
       status: "idle",
@@ -353,8 +353,8 @@ describe("a kept merge carries a passed review across a pure update", () => {
   });
 });
 
-// INF-1965: a plain/local story binds one attempt, including one waiting across restart.
-// INF-3623 (captain: "all non-code changes to the PR should keep my approval"): only
+// A plain/local story binds one attempt, including one waiting across restart.
+// An earlier task (person: "all non-code changes to the PR should keep my approval"): only
 // another commit stops the click; a story revised at the clicked version lands.
 // The positive land is owned by story-destinations.spec.ts; this layer owns the final refusal.
 describe("a local story at the final dispatch boundary", () => {
@@ -449,7 +449,7 @@ describe("a local story at the final dispatch boundary", () => {
     if (when === "restored-wait") {
       tasks.delivery.setPendingSettle(story.taskId, {
         mode: "land",
-        actor: "captain",
+        actor: "person",
         requestedAt: 1,
         proceedWithOpen: false,
         story: binding,
@@ -482,7 +482,7 @@ describe("a local story at the final dispatch boundary", () => {
       workspace: { landTaskWork },
       cards: { releaseMerged: () => undefined, values: () => new Map().values() },
     } as unknown as SettleServiceHost).settle;
-    const outcome = await service.settleTask(story.taskId, "land", undefined, "captain");
+    const outcome = await service.settleTask(story.taskId, "land", undefined, "person");
     expect(validateLocalStory).toHaveBeenCalledOnce();
     expect(landTaskWork).toHaveBeenCalledOnce();
     if (change === "words") {

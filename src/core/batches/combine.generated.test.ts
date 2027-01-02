@@ -15,7 +15,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // 2.6 s on the Mac, five times that rounded up.
 vi.setConfig({ testTimeout: 15_000 });
 
-// Intent: INF-10669's approved plan, from the captain's pick "a clash only in files a project
+// Intent: An approved plan, from the person's pick "a clash only in files a project
 // marks generated no longer leaves a change out": in a project whose batches took a generated
 // commit, a change whose merge with the batch clashes only in files both sides mark
 // linguist-generated, and that both sides still hold, goes in with the batch's whole copy of
@@ -158,15 +158,15 @@ describe("an ordinary change that clashes with the batch", () => {
     const at = host();
     marked(at);
     const axis = change(at, AHEAD);
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-legend", "origin/main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-legend", "origin/main");
     run(at.work, "rm", "--quiet", GENERATED);
     write(at.work, "src/legend.ts", "export const legend = true;\n");
     run(at.work, "add", "-A");
     run(at.work, "commit", "-m", "wip: task-legend");
-    run(at.work, "push", "--force", "origin", "HEAD:refs/heads/fm/task-legend");
+    run(at.work, "push", "--force", "origin", "HEAD:refs/heads/heygm/task-legend");
     const legend: BatchChange = {
       taskId: "task-legend",
-      branch: "fm/task-legend",
+      branch: "heygm/task-legend",
       head: run(at.work, "rev-parse", "HEAD"),
       title: LATER.title,
       body: "",
@@ -266,8 +266,8 @@ describe("a change whose clash git reports as a folder split", () => {
   });
 });
 
-describe("a held batch's fix whose batch was combined again (INF-10603)", () => {
-  // INF-10603: a batch held, one change went back, and the fix built on the held version
+describe("a held batch's fix whose batch was combined again", () => {
+  // A batch held, one change went back, and the fix built on the held version
   // regenerated the card file that change had written; on the version combined without it the
   // fix clashed only in that generated file and was left out.
   const BATCH = "heygm-batch/5e1d";
@@ -335,8 +335,8 @@ describe("a held batch's fix whose batch was combined again (INF-10603)", () => 
   });
 });
 
-describe("a change rebuilt on the open batch, and the line's try against it (INF-10482)", () => {
-  // INF-10482: a change rebuilt on one batch version went into a batch that carried one more
+describe("a change rebuilt on the open batch, and the line's try against it", () => {
+  // A change rebuilt on one batch version went into a batch that carried one more
   // change ahead of it, which regenerated the same card file; it clashed only in that file.
   async function rebuiltOnBatch(at: Host) {
     marked(at);

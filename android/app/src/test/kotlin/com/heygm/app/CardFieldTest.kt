@@ -44,7 +44,7 @@ import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ApplicationProvider
-import com.heygm.app.scene.CrewSceneHost
+import com.heygm.app.scene.StudioSceneHost
 import com.heygm.kit.JoinedMac
 import com.heygm.kit.PhoneCard
 import com.heygm.kit.PhoneCardRequest
@@ -108,8 +108,8 @@ class CardFieldTest {
     @After fun end() = scope.cancel()
 
     private val cardJson = PhoneJson.obj(
-        "id" to JsonPrimitive("card-fm-phone-carried"), "title" to JsonPrimitive("The harbour chart goes to print"),
-        "author" to JsonPrimitive("firstmate"), "body" to JsonPrimitive("<p>The new chart moves the north buoy twenty metres east.</p>"),
+        "id" to JsonPrimitive("card-gm-phone-carried"), "title" to JsonPrimitive("The harbour chart goes to print"),
+        "author" to JsonPrimitive("gm"), "body" to JsonPrimitive("<p>The new chart moves the north buoy twenty metres east.</p>"),
         "actions" to JsonArray(listOf(
             PhoneJson.obj("id" to JsonPrimitive("print"), "label" to JsonPrimitive("Print it"), "default" to JsonPrimitive(true)),
             PhoneJson.obj("id" to JsonPrimitive("hold"), "label" to JsonPrimitive("Hold the print")),
@@ -157,7 +157,7 @@ class CardFieldTest {
         compose.setContent {
             view = LocalView.current
             PhoneLook(dark = false) {
-                val scene = remember { CrewSceneHost(context, session) }
+                val scene = remember { StudioSceneHost(context, session) }
                 DisposableEffect(scene) { onDispose { scene.release() } }
                 val cards by session.cards.collectAsState()
                 HomeStage(session, cards, remember { mutableStateMapOf() }, scene, null, Modifier.fillMaxSize(), onHidePast = {}, fieldPhotos = photos)
@@ -262,7 +262,7 @@ class CardFieldTest {
     }
 
     /**
-     * INF-5448: while the reply holds the software keyboard and words, a tap on a choice only puts the keyboard down, so a
+     * While the reply holds the software keyboard and words, a tap on a choice only puts the keyboard down, so a
      * tap meant for send never decides the card. The next tap chooses.
      */
     @Test fun aChoiceTappedWhileTheReplyIsTypingOnlyPutsTheKeyboardDown() {
@@ -282,7 +282,7 @@ class CardFieldTest {
     }
 
     /**
-     * INF-13580: words sent with the field's Send are the reply's text alone, as the Mac and the iPhone send a reply, never
+     * Words sent with the field's Send are the reply's text alone, as the Mac and the iPhone send a reply, never
      * also an `anything_else` answer, which the computer stores as a settings block repeating them under the words.
      */
     @Test fun aReplySendsItsTypedWordsAsItsTextAlone() {

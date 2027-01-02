@@ -1,6 +1,6 @@
 # The live Claude model-catalog probe
 
-`CLAUDE_MODELS` (`src/core/claude/claudeModels.ts`) is the hand-maintained list HeyGM routes Claude crewmate work to; the probe fails when it drifts from a current installed client's catalog.
+`CLAUDE_MODELS` (`src/core/claude/claudeModels.ts`) is the hand-maintained list HeyGM routes Claude helper work to; the probe fails when it drifts from a current installed client's catalog.
 
 Pi providers get a live per-account catalog.
 This is the same gate for Claude, against **Claude's own current client, for the subscription connected on this machine**.
@@ -19,7 +19,7 @@ The read costs nothing.
 The session's input stream never yields a message, so no turn is ever started and no tokens are spent; the session is closed on every path, including the timeout.
 Nobody is signed in, no browser is opened, and nothing but model ids is read or printed.
 
-It runs under the same boundary a crewmate run does (`claudeEnvFor`, see `docs/claude-client.md`): the installed executable or the `HEYGM_CLAUDE_CLI` override, the account's own login folder named by `CLAUDE_CONFIG_DIR` (left **unset** only for an account still on the Terminal's `~/.claude`), no ambient `ANTHROPIC_API_KEY` / `CLAUDE_CODE_OAUTH_TOKEN` / `ANTHROPIC_BASE_URL`, and `settingSources: []`, with only the person's own token command, address and gateway headers as flag settings (`docs/claude-client.md`, "Access a company set up").
+It runs under the same boundary a helper run does (`claudeEnvFor`, see `docs/claude-client.md`): the installed executable or the `HEYGM_CLAUDE_CLI` override, the account's own login folder named by `CLAUDE_CONFIG_DIR` (left **unset** only for an account still on the Terminal's `~/.claude`), no ambient `ANTHROPIC_API_KEY` / `CLAUDE_CODE_OAUTH_TOKEN` / `ANTHROPIC_BASE_URL`, and `settingSources: []`, with only the person's own token command, address and gateway headers as flag settings (`docs/claude-client.md`, "Access a company set up").
 
 ## How the two catalogs are compared
 
@@ -47,7 +47,7 @@ These rows illustrate the current Opus, Fable and Sonnet families (Claude Code 2
 Then it holds `CLAUDE_MODELS` and the starter map to the shared catalog-check contract (`src/core/models/catalogChecks.ts`, `docs/model-lists.md`).
 It fails on what would break or quietly stale a default, never on a mere catalog addition:
 
-- **a family's newest generation missing** from `CLAUDE_MODELS` - invisible capacity, the FI3-74 shape;
+- **a family's newest generation missing** from `CLAUDE_MODELS` - invisible capacity, the earlier task shape;
 - **a dead id**, a starter or a `CLAUDE_MODELS` row the subscription no longer serves - that route fails at spawn, in front of a task;
 - **a default a generation behind** its family, unless `HELD_BACK` says why.
 
@@ -89,6 +89,6 @@ The runtime treats that incomplete answer as an unavailable read and uses the ex
 That temporarily limits by-name choices to the shipped models until a current catalog is available; saved placements are never erased.
 The global SDK-derived client floor is unchanged: it is a session compatibility floor, not a guarantee of current catalog metadata.
 Haiku 5.5 accepts explicit medium and Quick-low coding effort on the SDK floor client and on 2.1.290/2.1.293; legacy Haiku still omits effort.
-The bounded question keeps low effort and its 15-second deadline, leaving Claude's output allowance to the client so hidden thinking has room before the answer (INF-1451; `docs/kind-classifier.md`).
+The bounded question keeps low effort and its 15-second deadline, leaving Claude's output allowance to the client so hidden thinking has room before the answer (`docs/kind-classifier.md`).
 An explicit session cap still reaches these clients, which omit the thinking field for Haiku 5.5 when asked to disable it.
 The hermetic session and classifier integration tests exercise the real client against a local reply server; they do not claim subscription entitlement or model quality.

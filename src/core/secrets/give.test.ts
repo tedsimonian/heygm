@@ -36,7 +36,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 afterEach(closeOpened);
 
-// Intent: INF-17632, from the captain's words "the app should NEVER rely on
+// Intent: From the person's words "the app should NEVER rely on
 // the user to do manual steps like this ... the user should only need to grant
 // permissions": one Allow hands a kept secret to a connection's program, which
 // has it at every start; the press keeps what was allowed on the connection,
@@ -89,7 +89,7 @@ async function home() {
       ...input,
     };
     const command = f.settings.commandFor({ task: asker ?? "" });
-    return asker ? command.give?.(request) : f.settings.firstMateAsks().give(request);
+    return asker ? command.give?.(request) : f.settings.gmAsks().give(request);
   };
   const card = () => f.up().find((one) => one.id === cardOfUse(f));
   return {
@@ -106,7 +106,7 @@ async function home() {
     heard,
     failures,
     rules,
-    /** The hidden copies connections hold: every entry the crew's list leaves out. */
+    /** The hidden copies connections hold: every entry the studio's list leaves out. */
     copies: async () => (await f.entries()).filter((entry) => !entry.discoverable),
     ended: () => vi.waitFor(() => expect(heard).toHaveLength(1), { timeout: 10_000 }),
   };
@@ -209,7 +209,7 @@ describe("handing a kept secret to a connection", () => {
       { to: { connection: "Notes", variable: NOTES_KEY_VARIABLE, runs: h.program } },
       null,
     );
-    expect(h.f.settings.firstMateAsks().giveCard("notes")).toBe(h.card()?.id);
+    expect(h.f.settings.gmAsks().giveCard("notes")).toBe(h.card()?.id);
     expect(h.card()?.body).toContain(SECRET_GIVE_WORDS.added);
     expect(h.row()).toBeUndefined();
     await h.f.click(SECRET_GIVE_WORDS.allow, h.card());
@@ -321,7 +321,7 @@ describe("handing a kept secret to a connection", () => {
       await refusal(to("Fresh", NOTES_KEY_VARIABLE, "https://mcp.example.com/mcp")),
     ).toMatchObject({ refused: "not-a-program" });
     h.policy.mcp = OTHER_PROGRAM_ONLY;
-    // The crew reads English whatever the captain's language, and never the captain's own sentence.
+    // The studio reads English whatever the person's language, and never the person's own sentence.
     expect(await refusal(to("Notes"))).toMatchObject({
       refused: "policy",
       help: SECRET_GIVE_COMMAND_WORDS.refused.policy,

@@ -9,7 +9,7 @@ A later move has another time and is repaired in its turn, and an older build ig
 The mark is not in `folder-move.json`, because an older build refuses a record with a field it does not know.
 
 A start makes the repair on the database thread (`openDatabaseForStart`, `src/core/storage/db.ts`) and hands out the database only after it.
-On a record of 24,000 tasks with none of its pages in the system's file cache, the repair held the main thread for 2 to 4 s at every start (INF-17565).
+On a record of 24,000 tasks with none of its pages in the system's file cache, the repair held the main thread for 2 to 4 s at every start.
 When that thread fails, the start logs it and repairs on the main thread.
 
 `src/core/folderMove/rewrite.test.ts` checks the repair, its one run per move, the thread it runs on and the failed thread.

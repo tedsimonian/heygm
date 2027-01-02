@@ -19,9 +19,9 @@ export function takesPlaces(changes: readonly string[] | undefined): boolean {
  * (docs/heavy-runs.md, "A task that moves"). The task record keeps each place
  * (`WorkShape.line_places`) from when the home hears the run left; at the
  * move's end every one goes to the computer the task continues on, and the
- * crewmate is woken once with what left and where it runs. The home's own
+ * helper is woken once with what left and where it runs. The home's own
  * line takes its places on each pass, another computer's in the next
- * `inf:computer:load` order, sent at once.
+ * `gm:computer:load` order, sent at once.
  */
 export class MovedPlaces {
   constructor(
@@ -33,7 +33,7 @@ export class MovedPlaces {
       /** Sends that computer's order now, `this-mac` for the home's own line, so its places go at once. */
       resend?: (computer: string) => void;
       /**
-       * Whether the task's crewmate takes a turn on its own for what waits on
+       * Whether the task's helper takes a turn on its own for what waits on
        * its lane: not in the backlog, stopped, or on a held lane, where the
        * wake waits for words sent to it and never tells it to carry on.
        */
@@ -43,7 +43,7 @@ export class MovedPlaces {
 
   /**
    * The task's move ended, as its one written ending says (`MoveEnding`):
-   * its places go to where it runs now, and its crewmate hears it once,
+   * its places go to where it runs now, and its helper hears it once,
    * naming each run whose place waits for it. A second telling of the same
    * ending does nothing.
    */

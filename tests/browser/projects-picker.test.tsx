@@ -6,7 +6,7 @@ import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { type PickerProject, ProjectsPicker } from "../../src/renderer/src/settings/ProjectsPicker";
 
-// The captain's reply on the plan (INF-12223): "we should assume people can
+// The person's reply on the plan: "we should assume people can
 // have 50-100 projects, so the UI needs to be more scalable than a dropdown
 // ... and i want to make it easy to say "apply to every project" without
 // the user having to click every single project manually". The picker is

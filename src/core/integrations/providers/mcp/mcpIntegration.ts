@@ -94,17 +94,17 @@ import { X_ABOUT } from "./x";
 import { X_KEPT, xCredits } from "./xRow";
 
 /**
- * MCP servers as integrations (docs/integrations.md, "MCP servers"; INF-775
+ * MCP servers as integrations (docs/integrations.md, "MCP servers"; an earlier task
  * piece 2): each server the person adds is one row, reached over the MCP
  * client of the SDK's second version, which speaks both the 2025 protocol
  * and the 2026-07-28 one. A server runs as a program on this computer - a
  * child with the host's environment, below the UI - or answers at an
  * address, reached through the guarded fetch.
  *
- * The server's own list is trusted (the captain's q7): every tool becomes
+ * The server's own list is trusted (the person's q7): every tool becomes
  * an action, one the server marks read-only `reads` and every other
  * `changes`, and the row shows the list after it connects. A read runs; a
- * change asks the captain on a card, which the service keeps as an ask and
+ * change asks the person on a card, which the service keeps as an ask and
  * runs here once on his click. A server that tells when its resources change
  * has one event, `resource_changed`, which a listening rule looks for.
  *
@@ -116,7 +116,7 @@ import { X_KEPT, xCredits } from "./xRow";
  * stays on the line: it goes into Secrets as the server is added, or as an
  * earlier version's line moves, and the line keeps NAME={secret:REF}. Such
  * a program starts inside Secrets, through the broker this binding
- * registers. Putting a key on the line is the captain's consent to the
+ * registers. Putting a key on the line is the person's consent to the
  * server's use of it, so no start asks (docs/secrets.md, "Programs that
  * keep running").
  *
@@ -874,7 +874,7 @@ export function mcpIntegration(
           if (webKeys.refused(id)) throw new McpConnectError(m.integrationsMcpKeyRefused({ name }));
           // A server that asks for a sign-in: the person signs in in their browser.
           if (!challenge || !address) throw error;
-          // Only the first mate's add comes here (Settings passes signIn), so
+          // Only the GM's add comes here (Settings passes signIn), so
           // the words name its passing call with the values it holds: a
           // refusal carries what passes (docs/principles.md).
           if (!signIn)
@@ -1076,14 +1076,14 @@ export function mcpIntegration(
       const waiting = waits?.refusal(id, tool.tool);
       if (waiting) return waiting;
       // The service checked this tool's current declaration and either a
-      // persistent grant or the captain's once-only choice before reaching it.
+      // persistent grant or the person's once-only choice before reaching it.
       const linked = await linkOf(id);
       const ready = () => {
         const { client, tools } = linked();
         const definition = tools.get(tool.tool);
         if (!definition || !declaresSame(server, serverOf(id), tool.tool))
           throw new McpConnectError(
-            // i18n-exempt: words served to the crew, which stay English
+            // i18n-exempt: words served to the studio, which stay English
             `its ${action} changed as it was called, so nothing ran. Call it again with a reason.`,
           );
         return { client, definition };
@@ -1111,7 +1111,7 @@ export function mcpIntegration(
           return credits.ranOut(id, server.name);
         const why = error instanceof Error ? error.message : String(error);
         if (refusedUnrun)
-          // i18n-exempt: words served to the crew, which stay English
+          // i18n-exempt: words served to the studio, which stay English
           throw new McpConnectError(`it refused the headers, so nothing ran: ${why}`);
         // The call left for the server: whether its tool acted is not known.
         throw new IntegrationOutcomeUnknown(why);
@@ -1127,7 +1127,7 @@ export function mcpIntegration(
       if (event === ANSWER_CHANGED)
         return lookAtAction(
           connectionOf(server).events?.find((spec) => spec.name === ANSWER_CHANGED),
-          (action, input) => binding.call(id, action, input, { kind: "firstmate" }),
+          (action, input) => binding.call(id, action, input, { kind: "gm" }),
           cursor,
           filter,
         );

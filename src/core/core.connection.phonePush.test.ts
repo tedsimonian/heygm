@@ -36,7 +36,7 @@ vi.mock("./utilityQos", async (importOriginal) =>
 );
 
 /**
- * INF-2631, the captain's "Approve and build" on a phone's usage events going
+ * The person's "Approve and build" on a phone's usage events going
  * through its computer, gated on the computer's own Diagnostics: a paired
  * phone hands an event over the connection, and the real core posts it to a
  * stand-in Umami under the phone's own install ID - only while the switch is
@@ -91,15 +91,15 @@ describe("a phone's usage events reach Diagnostics through its computer", () => 
   ];
 
   it("posts a phone's event under its own ID while Diagnostics is on, nothing while off, and a new ID after", async () => {
-    await core.dispatch("inf:settings:sharing:viewed", ["diagnostics"]);
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    await core.dispatch("gm:settings:sharing:viewed", ["diagnostics"]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" } });
 
-    expect(await phone.invoke("inf:settings:sharing:phone", handed("ios_launch"))).toBeNull();
+    expect(await phone.invoke("gm:settings:sharing:phone", handed("ios_launch"))).toBeNull();
     await waitFor(() => phoneEvents().length === 1, 10_000);
-    const computerId = (await core.dispatch("inf:settings:sharing:get", [])).diagnostics.installId;
+    const computerId = (await core.dispatch("gm:settings:sharing:get", [])).diagnostics.installId;
     const [launch] = phoneEvents();
     expect(launch?.payload).toMatchObject({
       website: "site-1",
@@ -111,33 +111,33 @@ describe("a phone's usage events reach Diagnostics through its computer", () => 
     expect(launch?.payload.id).not.toBe(computerId);
     // Only a paired phone hands one: the computer's own window cannot.
     await expect(
-      core.dispatch("inf:settings:sharing:phone", handed("ios_launch") as never),
+      core.dispatch("gm:settings:sharing:phone", handed("ios_launch") as never),
     ).rejects.toThrow("handed only by a paired phone");
 
-    await core.dispatch("inf:settings:sharing:set", ["diagnostics", false]);
-    await phone.invoke("inf:settings:sharing:phone", handed("ios_opened"));
-    const off = (await core.dispatch("inf:settings:sharing:get", [])).diagnostics;
+    await core.dispatch("gm:settings:sharing:set", ["diagnostics", false]);
+    await phone.invoke("gm:settings:sharing:phone", handed("ios_opened"));
+    const off = (await core.dispatch("gm:settings:sharing:get", [])).diagnostics;
     expect(off).toMatchObject({ pending: [], phones: {} });
 
-    await core.dispatch("inf:settings:sharing:set", ["diagnostics", true]);
-    await phone.invoke("inf:settings:sharing:phone", handed("ios_opened"));
+    await core.dispatch("gm:settings:sharing:set", ["diagnostics", true]);
+    await phone.invoke("gm:settings:sharing:phone", handed("ios_opened"));
     await waitFor(() => phoneEvents().length === 2, 10_000);
     expect(phoneEvents().map((body) => body.payload.name)).toEqual(["ios_launch", "ios_opened"]);
     expect(phoneEvents()[1]?.payload.id).not.toBe(launch?.payload.id);
 
-    await core.dispatch("inf:devices:remove", [grant.deviceId]);
+    await core.dispatch("gm:devices:remove", [grant.deviceId]);
     expect(await phone.closed).toBe(CONNECTION_CLOSE.unpaired);
-    expect((await core.dispatch("inf:settings:sharing:get", [])).diagnostics.phones).toEqual({});
+    expect((await core.dispatch("gm:settings:sharing:get", [])).diagnostics.phones).toEqual({});
   }, 60_000);
 });
 
-// INF-4774's plan, approved by the captain: a paired phone gets the cards the
+// A plan, approved by the person: a paired phone gets the cards the
 // Mac's own notifications show, sealed under its own key through HeyGM's
 // relay, quiet while this computer's window is in front, and nothing once the
 // phone is removed or leaves. The
 // relay is a stand-in on loopback; the phone opens what it was posted as
 // docs/phone-push.md says a phone does.
-/** Letters the phone's own code sealed (INF-5275), which the computer opens. */
+/** Letters the phone's own code sealed, which the computer opens. */
 const LETTERS = JSON.parse(
   readFileSync(
     fileURLToPath(
@@ -165,7 +165,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
   const posted: string[] = [];
   const withdrawals: string[] = [];
   const letterReads: string[] = [];
-  // INF-5275: the stand-in relay keeps letters by box, as the relay's
+  // The stand-in relay keeps letters by box, as the relay's
   // letter requests do, and refuses the grants named here with a 403.
   const letters = new Map<string, string>();
   const refusedGrants = new Set<string>();
@@ -252,7 +252,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
   const card = async (id: string, title: string) => {
     let seen = false;
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:cards" && (payload as Card[]).some((entry) => entry.id === id))
+      if (channel === "gm:cards" && (payload as Card[]).some((entry) => entry.id === id))
         seen = true;
     });
     core.services.supervisor.cards.hostCards.addSystemNoteCard(
@@ -270,25 +270,25 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     JSON.parse(readFileSync(join(userDataDir, "devices", "pushes.json"), "utf8")).devices;
 
   it("seals each new card for the phone that asked, only while the window is not in front", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" } });
     const pushes = registration();
 
     // Only the phone itself hands it: not this computer's window, not a Mac.
-    await expect(core.dispatch("inf:devices:push", [pushes])).rejects.toThrow(
+    await expect(core.dispatch("gm:devices:push", [pushes])).rejects.toThrow(
       "handed only by that paired phone",
     );
     const macGrant = await claimLink(
-      (await core.dispatch("inf:devices:invite", [{ kind: "mac", at }])).link,
+      (await core.dispatch("gm:devices:invite", [{ kind: "mac", at }])).link,
       { ...AT_FIRST_LAUNCH, name: "MacBook Air" },
     );
     const mac = await connectClient(macGrant, { system: { system: "macos", chip: "arm64" } });
-    await expect(mac.invoke("inf:devices:push", [pushes])).rejects.toThrow(
+    await expect(mac.invoke("gm:devices:push", [pushes])).rejects.toThrow(
       "Only a paired phone has its cards pushed.",
     );
-    expect(await phone.invoke("inf:devices:push", [pushes])).toEqual({ kept: true });
+    expect(await phone.invoke("gm:devices:push", [pushes])).toEqual({ kept: true });
     expect(Object.keys(pushesFile())).toEqual([grant.deviceId]);
 
     await card("card-launch-week", "Plan the launch week");
@@ -309,7 +309,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       // This push's name, which a withdrawal names in turn.
       push: expect.any(String),
       // What the phone's Home Screen widget shows of this computer as it goes
-      // (INF-7404's plan, piece 3): no task here, and this card alone open.
+      // (a plan, piece 3): no task here, and this card alone open.
       glance: {
         at: expect.any(Number),
         waiting: 0,
@@ -331,29 +331,28 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     await mac.close();
     await phone.close();
     // Leaves no phone on the list for the next test.
-    await core.dispatch("inf:devices:remove", [grant.deviceId]);
-    await core.dispatch("inf:devices:remove", [macGrant.deviceId]);
+    await core.dispatch("gm:devices:remove", [grant.deviceId]);
+    await core.dispatch("gm:devices:remove", [macGrant.deviceId]);
   }, 60_000);
 
-  // The captain's words: "when i'm literally working actively on my desktop
+  // The person's words: "when i'm literally working actively on my desktop
   // app, my phone still gets push notification", and their answers to
-  // INF-7038's plan, Part 2: the phone stays quiet while they are at a
+  // a plan, Part 2: the phone stays quiet while they are at a
   // computer, and hears what came meanwhile once they leave it. A window in
-  // a program of its own - the window beside a first mate a command started,
+  // a program of its own - the window beside a GM a command started,
   // or a view on another Mac - says on its own connection whether someone is
   // at its computer; one from before that request says only that it is in
   // front, which counts while it says it.
   it("holds each card's push while a window in another program says someone is there, and sends the ones still unseen once that ends or its connection drops", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" } });
     const pushes = registration();
-    await phone.invoke("inf:devices:push", [pushes]);
+    await phone.invoke("gm:devices:push", [pushes]);
     const shown = new Map<string, Card>();
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:cards")
-        for (const entry of payload as Card[]) shown.set(entry.id, entry);
+      if (channel === "gm:cards") for (const entry of payload as Card[]) shown.set(entry.id, entry);
     });
     const before = posted.length;
     /** The pushes the relay took since the last call, as the phone opens them, by card. */
@@ -367,23 +366,23 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     const seen = async (id: string) => {
       const card = shown.get(id);
       if (!card?.lifecycleId || !card.currentUpdateId) throw new Error("the card has an update");
-      await phone.invoke("inf:cards:seen-update", [id, card.lifecycleId, card.currentUpdateId]);
+      await phone.invoke("gm:cards:seen-update", [id, card.lifecycleId, card.currentUpdateId]);
       await waitFor(() => shown.get(id)?.currentUpdateSeen === true, 10_000);
     };
     const macGrant = await claimLink(
-      (await core.dispatch("inf:devices:invite", [{ kind: "mac", at }])).link,
+      (await core.dispatch("gm:devices:invite", [{ kind: "mac", at }])).link,
       { ...AT_FIRST_LAUNCH, name: "MacBook Air" },
     );
     const mac = await connectClient(macGrant, { system: { system: "macos", chip: "arm64" } });
     try {
       // Someone is at the other Mac: two cards wait, and one seen there meanwhile never goes.
-      await mac.invoke("inf:window:someone-here", [true]);
+      await mac.invoke("gm:window:someone-here", [true]);
       await card("card-held-launch", "Plan the launch week");
       await card("card-held-seen", "Review the footer links");
       await card("card-held-venue", "Pick a venue");
       await seen("card-held-seen");
       expect(posted.length).toBe(before);
-      await mac.invoke("inf:window:someone-here", [false]);
+      await mac.invoke("gm:window:someone-here", [false]);
       expect(await sent(2)).toEqual([
         expect.objectContaining({
           cardId: "card-held-launch",
@@ -396,12 +395,12 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       ]);
 
       // Its window in front with nobody at it holds nothing.
-      await mac.invoke("inf:window:front", [true]);
+      await mac.invoke("gm:window:front", [true]);
       await card("card-front-nobody", "Sent with nobody at the window in front");
       expect((await sent(1)).map((each) => each.cardId)).toEqual(["card-front-nobody"]);
 
       // The view's connection drops with someone there: what it held goes.
-      await mac.invoke("inf:window:someone-here", [true]);
+      await mac.invoke("gm:window:someone-here", [true]);
       await card("card-held-until-closed", "Sent once the view closed");
       await mac.close();
       expect((await sent(1)).map((each) => each.cardId)).toEqual(["card-held-until-closed"]);
@@ -410,7 +409,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       const gone: (() => void)[] = [];
       const window: BrowserViewer = { show: () => {}, onGone: (listener) => gone.push(listener) };
       const front = (inFront: boolean) =>
-        core.dispatch("inf:window:front", [inFront], { kind: "captain" }, window);
+        core.dispatch("gm:window:front", [inFront], { kind: "person" }, window);
       await front(true);
       await card("card-older-front", "Sent once the older window left the front");
       await card("card-older-seen", "Seen in the older window");
@@ -425,30 +424,30 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       detach();
       await mac.close();
       await phone.close();
-      await core.dispatch("inf:devices:remove", [grant.deviceId]);
-      await core.dispatch("inf:devices:remove", [macGrant.deviceId]);
+      await core.dispatch("gm:devices:remove", [grant.deviceId]);
+      await core.dispatch("gm:devices:remove", [macGrant.deviceId]);
     }
   }, 60_000);
 
-  // INF-7038's question 3, the captain's yes: acting on the phone counts as
+  // An earlier task's question 3, the person's yes: acting on the phone counts as
   // having left a computer, so each window's program hears when the
-  // captain's input came from a paired phone or iPad.
-  it("tells each window when the captain's input came from a paired phone, and not when it came from a computer", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+  // person's input came from a paired phone or iPad.
+  it("tells each window when the person's input came from a paired phone, and not when it came from a computer", async () => {
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" } });
     const macGrant = await claimLink(
-      (await core.dispatch("inf:devices:invite", [{ kind: "mac", at }])).link,
+      (await core.dispatch("gm:devices:invite", [{ kind: "mac", at }])).link,
       { ...AT_FIRST_LAUNCH, name: "MacBook Air" },
     );
     const mac = await connectClient(macGrant, { system: { system: "macos", chip: "arm64" } });
-    const told = () => mac.pushes.filter((push) => push.channel === "inf:window:captain-on-phone");
+    const told = () => mac.pushes.filter((push) => push.channel === "gm:window:person-on-phone");
     try {
       await card("card-closed-on-the-mac", "Closed on the Mac");
       await card("card-closed-on-the-phone", "Closed on the phone");
-      await mac.invoke("inf:cards:close", ["card-closed-on-the-mac"]);
-      await phone.invoke("inf:cards:close", ["card-closed-on-the-phone"]);
+      await mac.invoke("gm:cards:close", ["card-closed-on-the-mac"]);
+      await phone.invoke("gm:cards:close", ["card-closed-on-the-phone"]);
       await waitFor(() => told().length > 0, 10_000);
       // The Mac hears its pushes in order: one its own close set off would sit before this card.
       await card("card-after-the-phone", "Pick a venue");
@@ -456,7 +455,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
         () =>
           mac.pushes.some(
             (push) =>
-              push.channel === "inf:cards" &&
+              push.channel === "gm:cards" &&
               (push.payload as Card[]).some((entry) => entry.id === "card-after-the-phone"),
           ),
         10_000,
@@ -465,18 +464,18 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     } finally {
       await mac.close();
       await phone.close();
-      await core.dispatch("inf:devices:remove", [grant.deviceId]);
-      await core.dispatch("inf:devices:remove", [macGrant.deviceId]);
+      await core.dispatch("gm:devices:remove", [grant.deviceId]);
+      await core.dispatch("gm:devices:remove", [macGrant.deviceId]);
     }
   }, 60_000);
   it("forgets the phone's push address when it leaves, is removed, withdraws, or the relay says it is gone", async () => {
     const pushTo = async (name: string) => {
-      const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+      const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
       await connection.settled();
       const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name });
       const phone = await connectClient(grant, { system: { system: "ios" } });
       const pushes = registration();
-      await phone.invoke("inf:devices:push", [pushes]);
+      await phone.invoke("gm:devices:push", [pushes]);
       return { grant, phone, pushes };
     };
     const before = posted.length;
@@ -488,13 +487,13 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     expect(Object.keys(pushesFile())).not.toContain(leaving.grant.deviceId);
 
     const removed = await pushTo("iPhone mini");
-    await core.dispatch("inf:devices:remove", [removed.grant.deviceId]);
+    await core.dispatch("gm:devices:remove", [removed.grant.deviceId]);
     expect(Object.keys(pushesFile())).not.toContain(removed.grant.deviceId);
 
     // A phone whose own notifications are off withdraws: it stays paired,
     // and its computer forgets where to push.
     const withdrawn = await pushTo("iPad mini");
-    expect(await withdrawn.phone.invoke("inf:devices:push", [null])).toEqual({ kept: false });
+    expect(await withdrawn.phone.invoke("gm:devices:push", [null])).toEqual({ kept: false });
     expect(Object.keys(pushesFile())).not.toContain(withdrawn.grant.deviceId);
     expect(core.services.devices.list().map((device) => device.id)).toContain(
       withdrawn.grant.deviceId,
@@ -528,12 +527,12 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     await removed.phone.closed;
   }, 60_000);
 
-  // INF-5275's plan, piece 2: a computer the phone keeps but is not showing
+  // A plan, piece 2: a computer the phone keeps but is not showing
   // cannot hear its renewed grant, so the phone leaves it a sealed letter at
   // the relay. Here the letter is one the phone's own code sealed
   // (`PhonePushLetters.json`), and the phone is out of reach.
   it("delivers a card after its old grant was refused, through the letter the phone left in its box", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" } });
@@ -543,7 +542,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       key: LETTERS.key,
       grant: `1797000000.${randomBytes(32).toString("base64url")}`,
     };
-    expect(await phone.invoke("inf:devices:push", [old])).toEqual({ kept: true });
+    expect(await phone.invoke("gm:devices:push", [old])).toEqual({ kept: true });
     await phone.close();
     letters.set(LETTERS.box, LETTERS.renew.sealed);
     refusedGrants.add(old.grant);
@@ -587,28 +586,28 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     } finally {
       letters.clear();
       refusedGrants.clear();
-      await core.dispatch("inf:devices:remove", [grant.deviceId]);
+      await core.dispatch("gm:devices:remove", [grant.deviceId]);
     }
   }, 60_000);
 
-  // INF-5209's plan, piece 3: a card pushed to a phone that takes
+  // A plan, piece 3: a card pushed to a phone that takes
   // withdrawals, once its newest version is seen, is named in a sealed
   // withdrawal the relay forwards silently.
   it("withdraws a pushed card once it is seen, only from a phone that asked for withdrawals", async () => {
     const pushTo = async (name: string, withdrawing: boolean) => {
-      const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+      const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
       await connection.settled();
       const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name });
       const phone = await connectClient(grant, { system: { system: "ios" } });
       const pushes = { ...registration(), ...(withdrawing ? { withdrawals: true as const } : {}) };
-      expect(await phone.invoke("inf:devices:push", [pushes])).toEqual({ kept: true });
+      expect(await phone.invoke("gm:devices:push", [pushes])).toEqual({ kept: true });
       return { grant, phone, pushes };
     };
     const newer = await pushTo("iPhone", true);
     const older = await pushTo("iPad", false);
     let shown: Card | undefined;
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel !== "inf:cards") return;
+      if (channel !== "gm:cards") return;
       shown = (payload as Card[]).find((entry) => entry.id === "card-review-footer") ?? shown;
     });
     const before = posted.length;
@@ -630,9 +629,9 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       if (!seen?.lifecycleId || !seen.currentUpdateId) throw new Error("the card has an update");
       expect(seen.currentUpdateSeen).toBe(false);
 
-      // The captain sees it in a view: its newest version is marked seen.
+      // The person sees it in a view: its newest version is marked seen.
       seenAt = Date.now();
-      await newer.phone.invoke("inf:cards:seen-update", [
+      await newer.phone.invoke("gm:cards:seen-update", [
         seen.id,
         seen.lifecycleId,
         seen.currentUpdateId,
@@ -671,30 +670,30 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     expect(withdrawals).toHaveLength(1);
     await newer.phone.close();
     await older.phone.close();
-    await core.dispatch("inf:devices:remove", [newer.grant.deviceId]);
-    await core.dispatch("inf:devices:remove", [older.grant.deviceId]);
+    await core.dispatch("gm:devices:remove", [newer.grant.deviceId]);
+    await core.dispatch("gm:devices:remove", [older.grant.deviceId]);
   }, 60_000);
 
-  // INF-7404's plan, piece 3: the widget's counts and rows come from the
+  // A plan, piece 3: the widget's counts and rows come from the
   // board a phone reads, as it is when the push goes.
   it("tells the phone's widget which tasks work, from the board as each push goes", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" } });
     const pushes = registration();
-    expect(await phone.invoke("inf:devices:push", [pushes])).toEqual({ kept: true });
-    // The widget counts only work its row marks working now (INF-9261). A
-    // crewmate seeded running has no live turn here, so its row reads idle;
-    // work the first mate holds reads working now without a live session.
+    expect(await phone.invoke("gm:devices:push", [pushes])).toEqual({ kept: true });
+    // The widget counts only work its row marks working now. A
+    // helper seeded running has no live turn here, so its row reads idle;
+    // work the GM holds reads working now without a live session.
     const working = seedTask(core.services.tasks, {
       id: "glance-working",
       title: "Compress the hero images",
-      shape: { kind: "unclear", doer: "firstmate" },
+      shape: { kind: "unclear", doer: "gm" },
       status: "queued",
       startPolicy: "on-request",
     });
-    expect(core.services.tasks.starts.handToFirstmate(working.id, "captain")).toBe(true);
+    expect(core.services.tasks.starts.handToGm(working.id, "person")).toBe(true);
     const before = posted.length;
     await card("card-glance-venue", "Pick a venue");
     // A phone an earlier test left paired hears it too: read this phone's.
@@ -709,19 +708,19 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       { id: "glance-working", key: working.key, title: "Compress the hero images" },
     ]);
     await phone.close();
-    await core.dispatch("inf:devices:remove", [grant.deviceId]);
+    await core.dispatch("gm:devices:remove", [grant.deviceId]);
   }, 60_000);
 
-  // INF-9451's accepted app change: a copied data folder (such as a lab copy
+  // An earlier task's accepted app change: a copied data folder (such as a lab copy
   // or backup opened elsewhere) sends no card pushes and reads no letters
   // until the phone connects to it and hands its registration again.
   it("sends no push and reads no letters from a copied data folder until the phone hands its registration there", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
     const phone = await connectClient(grant, { system: { system: "ios" } });
     const pushes = registration();
-    expect(await phone.invoke("inf:devices:push", [pushes])).toEqual({ kept: true });
+    expect(await phone.invoke("gm:devices:push", [pushes])).toEqual({ kept: true });
     await phone.close();
 
     // Copy the paired home's devices folder into a second data folder and boot a new core there.
@@ -732,7 +731,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     const emitOnCopy = async (targetCore: Core, id: string, title: string, body: string) => {
       let seen = false;
       const detach = targetCore.events.subscribe((channel, payload) => {
-        if (channel === "inf:cards" && (payload as Card[]).some((entry) => entry.id === id))
+        if (channel === "gm:cards" && (payload as Card[]).some((entry) => entry.id === id))
           seen = true;
       });
       targetCore.services.supervisor.cards.hostCards.addSystemNoteCard(id, title, body);
@@ -775,7 +774,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
         { system: { system: "ios" } },
       );
       try {
-        expect(await phoneOnCopy.invoke("inf:devices:push", [pushes])).toEqual({ kept: true });
+        expect(await phoneOnCopy.invoke("gm:devices:push", [pushes])).toEqual({ kept: true });
         await emitOnCopy(
           copiedCore,
           "card-copied-home-after-hand",
@@ -798,11 +797,11 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       await copiedConnection?.connection.close();
       await copiedCore?.dispose();
       rmSync(copiedDir, { recursive: true, force: true });
-      await core.dispatch("inf:devices:remove", [grant.deviceId]);
+      await core.dispatch("gm:devices:remove", [grant.deviceId]);
     }
   }, 60_000);
 
-  // The captain's ask: "ever since i moved first mate to the mac mini, my
+  // The person's ask: "ever since i moved GM to the mac mini, my
   // phone app's push notifications stopped working"; the cause was the
   // Notifications switch, and their answer to that finding: a phone follows
   // only its own notification setting, and the switch covers computers only.
@@ -810,7 +809,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
   // hold while someone is at a computer stays.
   it("pushes to the phone with the Notifications switch off, while the computer shows nothing, and withdraws and holds as before", async () => {
     const pair = async (name: string) => {
-      const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+      const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
       await connection.settled();
       const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name });
       const phone = await connectClient(grant, { system: { system: "ios" } });
@@ -820,19 +819,18 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     const ipad = await pair("iPad mini");
     const pushes = { ...registration(), withdrawals: true as const };
     const ipadPushes = registration();
-    expect(await iphone.phone.invoke("inf:devices:push", [pushes])).toEqual({ kept: true });
-    expect(await ipad.phone.invoke("inf:devices:push", [ipadPushes])).toEqual({ kept: true });
+    expect(await iphone.phone.invoke("gm:devices:push", [pushes])).toEqual({ kept: true });
+    expect(await ipad.phone.invoke("gm:devices:push", [ipadPushes])).toEqual({ kept: true });
     // The iPad's own notifications are turned off: it hands null.
-    expect(await ipad.phone.invoke("inf:devices:push", [null])).toEqual({ kept: false });
+    expect(await ipad.phone.invoke("gm:devices:push", [null])).toEqual({ kept: false });
     const macGrant = await claimLink(
-      (await core.dispatch("inf:devices:invite", [{ kind: "mac", at }])).link,
+      (await core.dispatch("gm:devices:invite", [{ kind: "mac", at }])).link,
       { ...AT_FIRST_LAUNCH, name: "MacBook Air" },
     );
     const mac = await connectClient(macGrant, { system: { system: "macos", chip: "arm64" } });
     const shown = new Map<string, Card>();
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:cards")
-        for (const entry of payload as Card[]) shown.set(entry.id, entry);
+      if (channel === "gm:cards") for (const entry of payload as Card[]) shown.set(entry.id, entry);
     });
     const before = posted.length;
     const withdrawnBefore = withdrawals.length;
@@ -845,7 +843,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
         .map((raw) => opened(pushes.key, raw).card.cardId);
     macShows = true;
     try {
-      await core.dispatch("inf:settings:notifications:set", [false]);
+      await core.dispatch("gm:settings:notifications:set", [false]);
       await card("card-switch-off", "Sent with the switch off");
       await card("card-switch-off-next", "Sent next with the switch off");
       await waitFor(() => toIphone().length === 2, 10_000);
@@ -856,7 +854,7 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       // Seen on a computer with the switch off: the withdrawal still goes.
       const seen = shown.get("card-switch-off");
       if (!seen?.lifecycleId || !seen.currentUpdateId) throw new Error("the card has an update");
-      await mac.invoke("inf:cards:seen-update", [seen.id, seen.lifecycleId, seen.currentUpdateId]);
+      await mac.invoke("gm:cards:seen-update", [seen.id, seen.lifecycleId, seen.currentUpdateId]);
       await waitFor(() => withdrawals.length === withdrawnBefore + 1, 10_000);
       const withdrawal = phonePushRelayRequestSchema.parse(
         JSON.parse(withdrawals[withdrawnBefore] ?? ""),
@@ -880,13 +878,13 @@ describe("a phone's cards reach it sealed through the push relay", () => {
       // Someone at a computer still holds the phone's push with the switch off:
       // a card seen there meanwhile never reaches the phone, so a push that
       // went while they were there shows up in the list.
-      await mac.invoke("inf:window:someone-here", [true]);
+      await mac.invoke("gm:window:someone-here", [true]);
       await card("card-switch-off-held", "Held while someone is here");
       await card("card-switch-off-held-seen", "Seen while someone is here");
       const heldSeen = shown.get("card-switch-off-held-seen");
       if (!heldSeen?.lifecycleId || !heldSeen.currentUpdateId)
         throw new Error("the card has an update");
-      await mac.invoke("inf:cards:seen-update", [
+      await mac.invoke("gm:cards:seen-update", [
         heldSeen.id,
         heldSeen.lifecycleId,
         heldSeen.currentUpdateId,
@@ -895,14 +893,14 @@ describe("a phone's cards reach it sealed through the push relay", () => {
         () => shown.get("card-switch-off-held-seen")?.currentUpdateSeen === true,
         10_000,
       );
-      await mac.invoke("inf:window:someone-here", [false]);
+      await mac.invoke("gm:window:someone-here", [false]);
       await waitFor(() => toIphone().length >= 3, 10_000);
       expect(toIphone().slice(2)).toEqual(["card-switch-off-held"]);
       expect(tokens()).not.toContain(ipadPushes.token);
       expect(macShown).toEqual([]);
 
       // The switch on again: this computer shows its own notifications.
-      await core.dispatch("inf:settings:notifications:set", [true]);
+      await core.dispatch("gm:settings:notifications:set", [true]);
       await card("card-switch-on", "Shown here with the switch on");
       await waitFor(() => toIphone().includes("card-switch-on"), 10_000);
       expect(toIphone()).toEqual([
@@ -915,13 +913,13 @@ describe("a phone's cards reach it sealed through the push relay", () => {
     } finally {
       macShows = false;
       detach();
-      await core.dispatch("inf:settings:notifications:set", [true]);
+      await core.dispatch("gm:settings:notifications:set", [true]);
       await mac.close();
       await iphone.phone.close();
       await ipad.phone.close();
-      await core.dispatch("inf:devices:remove", [iphone.grant.deviceId]);
-      await core.dispatch("inf:devices:remove", [ipad.grant.deviceId]);
-      await core.dispatch("inf:devices:remove", [macGrant.deviceId]);
+      await core.dispatch("gm:devices:remove", [iphone.grant.deviceId]);
+      await core.dispatch("gm:devices:remove", [ipad.grant.deviceId]);
+      await core.dispatch("gm:devices:remove", [macGrant.deviceId]);
     }
   }, 60_000);
 });
@@ -980,7 +978,7 @@ describe("an Android phone's cards reach it sealed through the relay's FCM path"
   };
 
   it("hands an fcm registration, and each card and withdrawal goes through FCM within a minute", async () => {
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Pixel" });
     const phone = await connectClient(grant, { system: { system: "android" } });
@@ -1006,9 +1004,9 @@ describe("an Android phone's cards reach it sealed through the relay's FCM path"
     };
     // An Android phone's address is always production.
     await expect(
-      phone.invoke("inf:devices:push", [{ ...pushes, environment: "development" } as never]),
+      phone.invoke("gm:devices:push", [{ ...pushes, environment: "development" } as never]),
     ).rejects.toThrow();
-    expect(await phone.invoke("inf:devices:push", [pushes])).toEqual({ kept: true });
+    expect(await phone.invoke("gm:devices:push", [pushes])).toEqual({ kept: true });
     // pushes.json keeps the shape an older app reads, without this phone.
     const devices = join(userDataDir, "devices");
     expect(JSON.parse(readFileSync(join(devices, "pushes.json"), "utf8")).devices).toEqual({});
@@ -1018,8 +1016,7 @@ describe("an Android phone's cards reach it sealed through the relay's FCM path"
 
     const shown = new Map<string, Card>();
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:cards")
-        for (const entry of payload as Card[]) shown.set(entry.id, entry);
+      if (channel === "gm:cards") for (const entry of payload as Card[]) shown.set(entry.id, entry);
     });
     const sent = (kind: "push" | "withdraw") =>
       relay.fcm().filter((message) => message.kind === kind);
@@ -1027,7 +1024,7 @@ describe("an Android phone's cards reach it sealed through the relay's FCM path"
       await waitFor(() => shown.get(id)?.currentUpdateId !== undefined, 10_000);
       const card = shown.get(id);
       if (!card?.lifecycleId || !card.currentUpdateId) throw new Error("the card has an update");
-      await phone.invoke("inf:cards:seen-update", [id, card.lifecycleId, card.currentUpdateId]);
+      await phone.invoke("gm:cards:seen-update", [id, card.lifecycleId, card.currentUpdateId]);
       return Date.now();
     };
     try {
@@ -1061,7 +1058,7 @@ describe("an Android phone's cards reach it sealed through the relay's FCM path"
       );
       expect(cards.sort()).toEqual(["card-android-footer", "card-android-venue"]);
 
-      // The captain reads one card, then the other: each withdrawal goes within a minute, not 20 apart.
+      // The person reads one card, then the other: each withdrawal goes within a minute, not 20 apart.
       const firstSeen = await see("card-android-venue");
       await waitFor(() => sent("withdraw").length === 1, 10_000);
       const secondSeen = await see("card-android-footer");
@@ -1082,7 +1079,7 @@ describe("an Android phone's cards reach it sealed through the relay's FCM path"
     } finally {
       detach();
       await phone.close();
-      await core.dispatch("inf:devices:remove", [grant.deviceId]);
+      await core.dispatch("gm:devices:remove", [grant.deviceId]);
     }
   }, 90_000);
 });
@@ -1211,7 +1208,7 @@ describe("HeyGM's own notes on an update launch (#656)", () => {
       const core = await startCore(fakeHost(userDataDir).host);
       owned.core = core;
       const { connection, at } = await serveConnection(core);
-      const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
+      const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at }]);
       await connection.settled();
       const phone = await connectClient(
         await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" }),
@@ -1219,7 +1216,7 @@ describe("HeyGM's own notes on an update launch (#656)", () => {
           system: { system: "ios" },
         },
       );
-      expect(await phone.invoke("inf:devices:push", [pushes])).toEqual({ kept: true });
+      expect(await phone.invoke("gm:devices:push", [pushes])).toEqual({ kept: true });
       await phone.close();
       await connection.close();
       await core.dispose();
@@ -1242,7 +1239,7 @@ describe("HeyGM's own notes on an update launch (#656)", () => {
     // the note's, so a notice or push for the note would come before it.
     let seen = false;
     const detach = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:cards" && (payload as Card[]).some((card) => card.id === "card-venue"))
+      if (channel === "gm:cards" && (payload as Card[]).some((card) => card.id === "card-venue"))
         seen = true;
     });
     core.services.supervisor.cards.hostCards.addSystemNoteCard(

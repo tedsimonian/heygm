@@ -10,14 +10,14 @@ import { ordinaryChange } from "./providers/forgeRoutes";
 import { READER_WORDS } from "./readerReach";
 
 /**
- * INF-7339 piece 6, the captain's words "it should be a toggle in the
+ * The person's words "it should be a toggle in the
  * decision model settings. when toggled off, things still need to work":
  * with the use off no decision model is asked and every uncovered call
  * raises its card; with it on, a call in a project the task's yes does not
  * cover runs once only on an answered inside, and a removal, a project's
  * own path or settings, an unsure or failed answer, and a switch turned off
  * while the model thinks each raise the card. The independent review of
- * this change (its findings named on each test) asked that the captain's
+ * this change (its findings named on each test) asked that the person's
  * other checks hold when the answer arrives, that each yes is read on its
  * own, and that a Not now is never screened past.
  */
@@ -84,7 +84,7 @@ function fixture(stand?: InsideJobModels, on: { gitlab?: boolean } = {}) {
   const allowances = new Map<string, IntegrationAllowance[]>();
   const declines = new Map<string, IntegrationDecline[]>();
   const notes: string[] = [];
-  /** Each call held for the captain's card, as its task's approval card shows it. */
+  /** Each call held for the person's card, as its task's approval card shows it. */
   const presented: string[] = [];
   const service = new IntegrationsService({
     bindings: [binding],
@@ -134,7 +134,7 @@ function fixture(stand?: InsideJobModels, on: { gitlab?: boolean } = {}) {
     reason = "Next step of the job.",
     body = "{}",
   ) => service.forTask(taskId).call(connection, "write", { method, path, body }, undefined, reason);
-  /** The captain's answer on the card a call raised. */
+  /** The person's answer on the card a call raised. */
   const answerCard = async (
     taskId: string,
     method: string,
@@ -146,7 +146,7 @@ function fixture(stand?: InsideJobModels, on: { gitlab?: boolean } = {}) {
     const ask = [...kept.values()].at(-1)!;
     await service.sendAsk(taskId, ask.id, choice);
   };
-  /** The captain's Allow for this task on the scratch repository's first change. */
+  /** The person's Allow for this task on the scratch repository's first change. */
   const allowScratch = (taskId = "task-1") =>
     answerCard(
       taskId,
@@ -155,7 +155,7 @@ function fixture(stand?: InsideJobModels, on: { gitlab?: boolean } = {}) {
       "Live check you allowed: fork the scratch repository into octo-org.",
       "task",
     );
-  /** A call that must wait on the captain's card: refused now, and held on the card. */
+  /** A call that must wait on the person's card: refused now, and held on the card. */
   const held = async (taskId: string, method: string, path: string, body?: string) => {
     const before = presented.length;
     const answer = await write(taskId, method, path, undefined, body);
@@ -177,7 +177,7 @@ function fixture(stand?: InsideJobModels, on: { gitlab?: boolean } = {}) {
   };
 }
 
-describe("a request inside a job the captain allowed (INF-7339 piece 6)", () => {
+describe("a request inside a job the person allowed", () => {
   it("asks no decision model with the use off, and the call raises its card as before", async () => {
     const { stand, asked } = models({ value: "inside" }, () => false);
     const f = fixture(stand);
@@ -273,13 +273,13 @@ describe("a request inside a job the captain allowed (INF-7339 piece 6)", () => 
       ["POST", "/user/repos"],
     ] as const)
       await f.held("task-1", method, path);
-    // A task that holds no yes asks the captain without asking a model.
+    // A task that holds no yes asks the person without asking a model.
     await f.held("task-2", "PUT", "/repos/octo-org/scratch/contents/a");
     expect(asked).toEqual([]);
     expect(f.writes).toHaveLength(1);
   });
 
-  // Review INF-7941 (exercise-guarded-service-paths): an unsafe data reader's
+  // Review an earlier task (exercise-guarded-service-paths): an unsafe data reader's
   // call and a forced GitLab commit each stop before any model is asked,
   // through the service, and send nothing. A reader never reaches a forge
   // connection at all (docs/agents-reach.md, "An unsafe data reader").
@@ -327,7 +327,7 @@ describe("a request inside a job the captain allowed (INF-7339 piece 6)", () => 
     ]);
   });
 
-  it("names on the timeline the shared card the captain clicked, and keeps its row apart (review finding audit-joined-card)", async () => {
+  it("names on the timeline the shared card the person clicked, and keeps its row apart (review finding audit-joined-card)", async () => {
     const { stand } = models({ value: "inside" }, () => true);
     const f = fixture(stand);
     await f.write("task-1", "POST", "/repos/octo/scratch/forks", "Fork the scratch repository.");
@@ -360,7 +360,7 @@ describe("a request inside a job the captain allowed (INF-7339 piece 6)", () => 
     expect(f.notes).toEqual([]);
   });
 
-  it("keeps the reason of the card the captain said yes on with the task's yes", async () => {
+  it("keeps the reason of the card the person said yes on with the task's yes", async () => {
     const f = fixture();
     await f.allowScratch();
     expect(f.allowances.get("task-1")?.[0]?.reason).toBe(
@@ -390,7 +390,7 @@ describe("a request inside a job the captain allowed (INF-7339 piece 6)", () => 
     }
   });
 
-  it("never screens past the captain's Not now on the same connection and action (respect-explicit-no)", async () => {
+  it("never screens past the person's Not now on the same connection and action (respect-explicit-no)", async () => {
     const { stand, asked } = models({ value: "inside" }, () => true);
     const f = fixture(stand);
     await f.allowScratch();
@@ -468,7 +468,7 @@ describe("a request inside a job the captain allowed (INF-7339 piece 6)", () => 
   });
 });
 
-describe("one screening's deadline and switch (INF-7339 piece 6, review finding screening-deadline)", () => {
+describe("one screening's deadline and switch (HGM-7339 piece 6, review finding screening-deadline)", () => {
   const yes: IntegrationAllowance = {
     connection: "c-1",
     action: "write",

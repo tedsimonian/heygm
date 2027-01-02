@@ -1,4 +1,4 @@
-/// Someone else's pull request a card is about (INF-16705, docs/delivery-rigor.md "Someone else's pull request"), as the
+/// Someone else's pull request a card is about (docs/delivery-rigor.md "Someone else's pull request"), as the
 /// computer stamps it on the card's `theirs`: the chip's words in the card's head and the rest words its hint reads, as
 /// the Mac's `ResponseCard` draws them, and whether a press of Review carefully asks first because the author's own
 /// HeyGM record already covers the version on offer.

@@ -58,12 +58,12 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
   return (
     <>
       <QuestionHead title={m.gameReadyTitle({ engine: name })} why="" heading={heading} />
-      <p className="fm-game-why" role="status" data-game-engine-here={looking ? "looking" : state}>
+      <p className="gm-game-why" role="status" data-game-engine-here={looking ? "looking" : state}>
         {looking ? m.gameReadyLooking() : WORDS[state]()}
       </p>
-      {here?.path && <p className="fm-game-small">{here.path}</p>}
-      {tool && <p className="fm-game-small">{m.gameReadyNeeds({ engine: name, tool })}</p>}
-      {engine.kind === "other" && <p className="fm-game-note">{m.gameReadyOther()}</p>}
+      {here?.path && <p className="gm-game-small">{here.path}</p>}
+      {tool && <p className="gm-game-small">{m.gameReadyNeeds({ engine: name, tool })}</p>}
+      {engine.kind === "other" && <p className="gm-game-note">{m.gameReadyOther()}</p>}
       {here && state === "missing" && view && (
         <EngineSetup
           engine={here}
@@ -73,12 +73,12 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
         />
       )}
       {failed && (
-        <p role="alert" className="fm-game-error">
+        <p role="alert" className="gm-game-error">
           {m.playtestError()}
         </p>
       )}
       {!ready && (
-        <div className="fm-game-row">
+        <div className="gm-game-row">
           {(state === "not-checked" || state === "missing") && (
             <Button
               variant={state === "missing" ? "secondary" : undefined}
@@ -125,11 +125,11 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
           </Button>
         </div>
       )}
-      <div className="fm-game-foot">
+      <div className="gm-game-foot">
         <Button variant="secondary" size="lg" onClick={() => stepBy(-1)}>
           {m.gameBack()}
         </Button>
-        <span className="fm-game-grow" />
+        <span className="gm-game-grow" />
         {!ready && !said && (
           <Button variant="secondary" size="lg" data-game-skip="" onClick={() => stepBy(1)}>
             {m.gameSkip()}

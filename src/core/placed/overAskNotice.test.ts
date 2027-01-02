@@ -10,9 +10,9 @@ import { type LoadJournalEntry, LoadLine } from "./loadLine";
 import { OverAskNotice } from "./overAskNotice";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// The captain, on a voice run that filled a Mac's memory: "if a crewmate asked for A, but used
-// much more than A, we should automatically nudge the crewmate to do something about it"
-// (INF-17878). Fixture: that run as the computer read it (SCR-3109): 9,000 MiB asked on a
+// The person, on a voice run that filled a Mac's memory: "if a helper asked for A, but used
+// much more than A, we should automatically nudge the helper to do something about it".
+// Fixture: that run as the computer read it (SCR-3109): 9,000 MiB asked on a
 // 48 GB Mac, 4.6 GB resident, 36 GB held, 33 GB of it graphics memory.
 const GIB = 1024 ** 3;
 const MIB = 1024 ** 2;
@@ -130,7 +130,7 @@ function spending(f: Awaited<ReturnType<typeof fixture>>) {
 }
 
 describe("a heavy run that outgrows its ask", () => {
-  it("wakes its crewmate at twice the ask and again at four times it, once each", async () => {
+  it("wakes its helper at twice the ask and again at four times it, once each", async () => {
     const f = await fixture();
     f.read(120, voiceRun(8 * GIB));
     expect(f.wakes).toEqual([]);
@@ -191,7 +191,7 @@ describe("a heavy run that outgrows its ask", () => {
     expect(f.wakes.map((wake) => wake.once?.slice(-1))).toEqual(["1", "2"]);
   });
 
-  it("tells no crewmate of a closed task", async () => {
+  it("tells no helper of a closed task", async () => {
     const f = await fixture(() => false);
     f.read(120, voiceRun(36 * GIB));
     expect(f.wakes).toEqual([]);
@@ -227,8 +227,8 @@ describe("a heavy run that outgrows its ask", () => {
     ]);
   });
 
-  // The captain's answer: "Memory, graphics and processors, like asking for 2 and using 8".
-  it("wakes its crewmate once for processors after five minutes at twice its ask", async () => {
+  // The person's answer: "Memory, graphics and processors, like asking for 2 and using 8".
+  it("wakes its helper once for processors after five minutes at twice its ask", async () => {
     const f = await fixture();
     const busy = spending(f);
     busy(1, 0);

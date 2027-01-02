@@ -76,8 +76,8 @@ import { useShellStore } from "./store";
 import "./firstRunGate.css";
 
 /**
- * The first-launch gate (captain decisions 2026-09-19; docs/first-launch.md).
- * While no model can answer the Firstmate, the null state carries one
+ * The first-launch gate (person decisions 2026-09-19; docs/first-launch.md).
+ * While no model can answer the GM, the null state carries one
  * caption under the character in the design system's reserved null-state
  * display type, and the same list of AIs Settings has, so
  * the sign-in happens right here; the input is disabled meanwhile. It is
@@ -85,25 +85,25 @@ import "./firstRunGate.css";
  * account is ever removed, and an account connected that cannot answer yet
  * shows in place of its row while the caption restates the one remaining
  * need. When the gate closes the caption dissolves over `--dur-slow`, and
- * the host commits approved Firstmate copy before publishing readiness.
+ * the host commits approved GM copy before publishing readiness.
  *
- * On the first mate's own computer the gate holds one step at a time with
+ * On the GM's own computer the gate holds one step at a time with
  * one main button: set up Claude, or sign in to it where Claude Code is
  * already here. Use another AI opens the list of the others, and an install
  * takes the page with its bar until it is ready or stopped
  * (../accounts/useClientSetups.ts). Use another computer, in the corner,
- * asks where the first mate lives: three choices, This computer, Another
+ * asks where the GM lives: three choices, This computer, Another
  * computer (set up there over SSH from here, or the commands that set it up
  * there, ending at Paste its link) and One already running (the chips that
  * join it, docs/view.md). An account connected that cannot answer yet opens
- * on the list, where it shows. After this app left a first mate, a line
+ * on the list, where it shows. After this app left a GM, a line
  * says which. An organization's remote access policy leaves only the
  * choices its kinds allow, and its line stands in for whatever it took away
  * (docs/managed-policy.md, "Remote access by kind"). An app that controls
- * another computer shows that computer's gate with its list, and the first
- * mate there signs in from here (docs/view.md).
+ * another computer shows that computer's gate with its list, and the
+ * GM there signs in from here (docs/view.md).
  *
- * When the gate is open only because the custom connection the Firstmate
+ * When the gate is open only because the custom connection the GM
  * was chosen on needs one fresh check (`FreshCheck`, saved checks an earlier
  * version made), the caption names that connection and the check runs right
  * here, ahead of the chips.
@@ -153,7 +153,7 @@ export function FirstRunGate() {
     setJoining(false);
   }, [pickedClosed]);
   const open = firstRun?.gateOpen === true;
-  // A first mate on an older version answers no check from here: the update line says so.
+  // A GM on an older version answers no check from here: the update line says so.
   const waits = waitsForUpdate(thisMac);
   const fresh = open && !waits ? firstRun?.freshCheck : undefined;
   // The caption stays mounted while it dissolves.
@@ -219,7 +219,7 @@ export function FirstRunGate() {
     }
     start(provider, methods[0] ?? "api_key");
   };
-  // The person's own Cancel ends the sign-in quietly (INF-838); a code
+  // The person's own Cancel ends the sign-in quietly; a code
   // step's Enterprise row starts it again on the chosen host.
   const cancelled = useRef(false);
   const restart = useRef<{ provider: ProviderView; host: string | undefined } | null>(null);
@@ -345,7 +345,7 @@ export function FirstRunGate() {
     providers.find((entry) => entry.id === busyProviderId)?.name ??
     null;
   const busyProvider = providers.find((entry) => entry.id === busyProviderId);
-  // The first mate's own computer opens on one step; a view and a fresh check show the list.
+  // The GM's own computer opens on one step; a view and a fresh check show the list.
   const asks = !view && !fresh;
   const recovery = accounts.length > 0;
   const step: GateStep | null = asks
@@ -395,7 +395,7 @@ export function FirstRunGate() {
     const gate = gateRef.current;
     const next =
       gate?.querySelector<HTMLElement>(
-        "[data-gate-main], .fm-gate-choice:not(:disabled), .fm-ai-row:not(:disabled)",
+        "[data-gate-main], .gm-gate-choice:not(:disabled), .gm-ai-row:not(:disabled)",
       ) ?? gate?.querySelector<HTMLElement>("button:not(:disabled)");
     next?.focus({ preventScroll: true });
   }, [place]);
@@ -414,7 +414,7 @@ export function FirstRunGate() {
   }, [open]);
   if (!shown) return null;
   const leftNote = left && (
-    <p className="fm-join-left" data-left-mac={left.reason}>
+    <p className="gm-join-left" data-left-mac={left.reason}>
       {leftLine(left)}
     </p>
   );
@@ -454,7 +454,7 @@ export function FirstRunGate() {
   return (
     <>
       {asks && !connecting && choices.length > 1 && policySettled && !placeStep(step) && (
-        <div className="fm-gate-corner" data-open={open}>
+        <div className="gm-gate-corner" data-open={open}>
           <Button variant="ghost" data-gate-where-open="" onClick={() => pick("where")}>
             {m.shellGateAnotherComputer()}
           </Button>
@@ -462,7 +462,7 @@ export function FirstRunGate() {
       )}
       <div
         ref={gateRef}
-        className="fm-gate"
+        className="gm-gate"
         data-first-run-gate={open ? "open" : "closing"}
         data-open={open}
         data-gate-step={page}
@@ -470,31 +470,31 @@ export function FirstRunGate() {
           methodChoice || notice || prompt || expired || step === "another" ? "" : undefined
         }
       >
-        <div className="fm-gate-inner">
+        <div className="gm-gate-inner">
           {/* The commands route is a setup step, as a sign-in is: it takes the heading's room. */}
           {(step !== "another" || connecting) && (
-            <p className="fm-gate-display" data-gate-title="" aria-live="polite">
+            <p className="gm-gate-display" data-gate-title="" aria-live="polite">
               {title}
             </p>
           )}
           {!connecting && !install && ideaKept && (
-            <p className="fm-gate-sub" data-idea-kept="">
+            <p className="gm-gate-sub" data-idea-kept="">
               {m.gameIdeaKept()}
             </p>
           )}
           {!connecting && !install && view && !fresh && (
-            <p className="fm-gate-sub" data-run-line="">
+            <p className="gm-gate-sub" data-run-line="">
               {thisMac.needsUpdateThere ? updateThereWords(thisMac) : gateRunLine(thisMac.name)}
             </p>
           )}
           {!connecting && !joining && fresh && (
-            <div className="fm-gate-check" data-fresh-check={fresh.accountId}>
+            <div className="gm-gate-check" data-fresh-check={fresh.accountId}>
               {checkError ? (
-                <p role="alert" className="fm-gate-error" data-fresh-check-line="">
+                <p role="alert" className="gm-gate-error" data-fresh-check-line="">
                   {checkError}
                 </p>
               ) : (
-                <p className="fm-gate-sub" data-fresh-check-line="">
+                <p className="gm-gate-sub" data-fresh-check-line="">
                   {freshCheckLine(fresh)}
                 </p>
               )}
@@ -532,13 +532,13 @@ export function FirstRunGate() {
             />
           )}
           {!connecting && !install && step === "list" && recovery && (
-            <p className="fm-gate-sub" data-mac-choice="">
+            <p className="gm-gate-sub" data-mac-choice="">
               {GATE_STILL_NEEDS()}
             </p>
           )}
           {!connecting && step === "where" && (
             <>
-              <p className="fm-gate-sub" data-gate-later="">
+              <p className="gm-gate-sub" data-gate-later="">
                 {movesLater ? gateMoveLater() : gateStaysOn()}
               </p>
               <GateChoices
@@ -551,7 +551,7 @@ export function FirstRunGate() {
           {!connecting && !install && (step === "start" || step === "where") && (
             <>
               {policySettled && policyLine && (
-                <p className="fm-gate-later" data-gate-policy="">
+                <p className="gm-gate-later" data-gate-policy="">
                   {policyLine}
                 </p>
               )}
@@ -604,7 +604,7 @@ export function FirstRunGate() {
           )}
           {/* A fresh check shows One already running's group unasked; the policy's line stands in for it. */}
           {!connecting && step === null && !view && !runningOpen && policyLine && (
-            <p className="fm-gate-later" data-gate-policy="">
+            <p className="gm-gate-later" data-gate-policy="">
               {policyLine}
             </p>
           )}
@@ -633,7 +633,7 @@ export function FirstRunGate() {
           {!connecting && !joining && (step === "another" || step === "running") && back}
           {connecting && connectingName && !methodChoice && !prompt && !notice && !expired && (
             <>
-              <p className="fm-gate-sub" data-connecting={connectingName}>
+              <p className="gm-gate-sub" data-connecting={connectingName}>
                 {m.shellGateConnecting({ name: connectingName })}
               </p>
               <Button
@@ -648,7 +648,7 @@ export function FirstRunGate() {
             </>
           )}
           {error && (
-            <p role="alert" className="fm-gate-error">
+            <p role="alert" className="gm-gate-error">
               {error}
             </p>
           )}
@@ -716,7 +716,7 @@ export function FirstRunGate() {
   );
 }
 
-/** The gate's steps on the first mate's own computer: its first page, the AIs, and where the GM lives. */
+/** The gate's steps on the GM's own computer: its first page, the AIs, and where the GM lives. */
 type GateStep = "start" | "list" | "where" | "another" | "running";
 
 const placeStep = (step: GateStep | null) =>
@@ -779,14 +779,14 @@ function StartStep({
       : { does: "choose", words: m.shellGateChooseAi(), go: onChoose };
   return (
     <>
-      <p className="fm-gate-sub" data-mac-choice="" data-connect-wsl={wsl || undefined}>
+      <p className="gm-gate-sub" data-mac-choice="" data-connect-wsl={wsl || undefined}>
         {here
           ? m.shellGateFoundClient({ client: CLIENT_SETUP_NAMES.claude })
           : wsl
             ? m.accountsClaudeInWsl()
             : gateIntro()}
       </p>
-      <div className="fm-gate-acts">
+      <div className="gm-gate-acts">
         <Button
           size="lg"
           data-gate-main={main.does}
@@ -818,9 +818,9 @@ function InstallStep({
 }) {
   if (setupRuns(state))
     return (
-      <div className="fm-gate-install" data-client-setup={state.step}>
+      <div className="gm-gate-install" data-client-setup={state.step}>
         <SetupProgress state={state} />
-        <p className="fm-gate-sub" data-mac-choice="">
+        <p className="gm-gate-sub" data-mac-choice="">
           {m.shellGateInstallAside()}
         </p>
         {other}
@@ -828,11 +828,11 @@ function InstallStep({
     );
   const failed = state.step === "failed";
   return (
-    <div className="fm-gate-install" data-client-setup={state.step}>
-      <p className="fm-gate-sub" data-mac-choice="" role="status">
+    <div className="gm-gate-install" data-client-setup={state.step}>
+      <p className="gm-gate-sub" data-mac-choice="" role="status">
         {failed ? clientSetupWords(state) : m.shellGateLastStep({ provider })}
       </p>
-      <div className="fm-gate-acts">
+      <div className="gm-gate-acts">
         {failed ? (
           <Button size="lg" data-gate-main="again" onClick={onAgain}>
             {m.settingsForgeTryAgain()}
@@ -849,8 +849,8 @@ function InstallStep({
 }
 
 /**
- * The choices of where the first mate lives (captain's approval of
- * INF-6207), those the organization's policy leaves open: equal cards one
+ * The choices of where the GM lives (person's approval of
+ * an earlier task), those the organization's policy leaves open: equal cards one
  * under the other, each a button saying what happens before it is pressed. Tab reaches
  * each, the arrow keys move between them, and Enter or Space opens one.
  */
@@ -879,20 +879,20 @@ function GateChoices({
     focusWithRing(next);
   };
   return (
-    <div ref={row} className="fm-gate-choices" data-gate-choices="">
+    <div ref={row} className="gm-gate-choices" data-gate-choices="">
       {choices.map((choice) => {
         const words = gateChoiceWords(choice);
         return (
           <button
             key={choice}
             type="button"
-            className="fm-gate-choice"
+            className="gm-gate-choice"
             data-gate-choice={choice}
             onClick={() => onPick(choice)}
             onKeyDown={move}
           >
-            <span className="fm-gate-choice-name">{words.name}</span>
-            <span className="fm-gate-choice-line">{words.line}</span>
+            <span className="gm-gate-choice-name">{words.name}</span>
+            <span className="gm-gate-choice-line">{words.line}</span>
           </button>
         );
       })}
@@ -907,9 +907,9 @@ function GateChoices({
  */
 function CommandsRoute({ onPaste }: { onPaste: () => void }) {
   return (
-    <div className="fm-connect-aside-frame fm-join-aside fm-gate-commands" data-gate-commands="">
-      <p className="fm-join-head">{m.shellGateCommandsHead()}</p>
-      <ol className="fm-gate-steps">
+    <div className="gm-connect-aside-frame gm-join-aside gm-gate-commands" data-gate-commands="">
+      <p className="gm-join-head">{m.shellGateCommandsHead()}</p>
+      <ol className="gm-gate-steps">
         <li>{m.shellGateCommandsInstall()}</li>
         <li>
           <span>{m.shellGateCommandsStart()}</span>
@@ -926,7 +926,7 @@ function CommandsRoute({ onPaste }: { onPaste: () => void }) {
           </Button>
         </li>
       </ol>
-      <p className="fm-join-sub fm-gate-mac">{m.shellGateCommandsMac({ path: MAC_COMMAND })}</p>
+      <p className="gm-join-sub gm-gate-mac">{m.shellGateCommandsMac({ path: MAC_COMMAND })}</p>
     </div>
   );
 }
@@ -936,8 +936,8 @@ function CommandLine({ text, name }: { text: string; name: string }) {
   const [copied, copy] = useCopied();
   return (
     <>
-      <div className="fm-join-copy" data-gate-command={name}>
-        <code className="fm-devices-link">{text}</code>
+      <div className="gm-join-copy" data-gate-command={name}>
+        <code className="gm-devices-link">{text}</code>
         <Button variant="secondary" size="sm" type="button" onClick={() => void copy(text)}>
           {copied === "copied" ? m.settingsDevicesCopied() : m.devicesJoinSetUpCopy()}
         </Button>

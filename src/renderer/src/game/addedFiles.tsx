@@ -127,10 +127,10 @@ export function FileChips({
 }) {
   if (files.length === 0) return null;
   return (
-    <ul className="fm-game-chips" aria-label={m.gameFilesAdded()}>
+    <ul className="gm-game-chips" aria-label={m.gameFilesAdded()}>
       {files.map(({ id, name, picture, note }) => (
         <li key={id} data-game-file={name}>
-          {picture ? <img src={picture} alt="" /> : <i className="fm-game-paper" />}
+          {picture ? <img src={picture} alt="" /> : <i className="gm-game-paper" />}
           <span title={name}>{name}</span>
           {note && <small>{note}</small>}
           <IconButton label={m.uiVoiceRemove({ name })} size={32} onClick={() => onRemove(id)}>

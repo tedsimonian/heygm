@@ -4,9 +4,9 @@ import { query } from "@anthropic-ai/claude-agent-sdk";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { writeMockClaudeClient } from "../../../tests/e2e/mockClaudeClient";
 import { type StubApi, startStubApi } from "../../../tests/helpers/anthropicDialect";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
@@ -22,8 +22,8 @@ import { createClaudeSessionFactory } from "./session";
 vi.setConfig({ testTimeout: 20_000 });
 
 /**
- * A Claude crewmate's commands may ask for a time limit of up to 3 days (the
- * captain, 2026-11-04, after INF-2490 and INF-2225 lost queued heavy runs to
+ * A Claude helper's commands may ask for a time limit of up to 3 days (the
+ * person, 2026-11-04, after earlier tasks lost queued heavy runs to
  * the client's 2-hour background ceiling while still waiting in the
  * computer's line: "change highest to 3 days, not 24 which is too much").
  * Every coding session sets the client's `BASH_MAX_TIMEOUT_MS`
@@ -36,7 +36,7 @@ vi.setConfig({ testTimeout: 20_000 });
  * foreground ceiling on every version, and on a client that stops background
  * commands (the installed 2.1.317; the SDK's 2.1.234 has no such limit) the
  * background default and ceiling, the same figure that caps each background
- * command's own limit. The case reads that tool from the crewmate's request:
+ * command's own limit. The case reads that tool from the helper's request:
  * both ceilings are 3 days, and the background default is the client's own.
  * A control proves the case would see the client's defaults: with the setting
  * taken out, neither ceiling is 3 days.
@@ -61,7 +61,7 @@ afterEach(async () => {
   await Promise.all(stores.splice(0).map((store) => store.flushed()));
 });
 
-function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
+function boxedHelper(sdkQuery?: ClaudeQueryFactory) {
   const home = scratchDir("heygm-claude-time-limit-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
@@ -82,10 +82,10 @@ function boxedCrewmate(sdkQuery?: ClaudeQueryFactory) {
     },
     ...(sdkQuery ? { query: sdkQuery } : {}),
   });
-  const spec = crewmateSessionSpec(
+  const spec = helperSessionSpec(
     appPathsFor(scratchDir("heygm-claude-time-limit-app-")),
     {
-      ...crewmateToolDelegate(),
+      ...helperToolDelegate(),
       machineId: LOCAL_MACHINE_ID,
       cwd,
       model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
@@ -100,15 +100,15 @@ type ServedTool = {
   input_schema?: { properties?: Record<string, { description?: string }> };
 };
 
-/** The limits the client served the crewmate in its Bash tool, in milliseconds. */
+/** The limits the client served the helper in its Bash tool, in milliseconds. */
 type ServedLimits = {
   foregroundCeiling: number | undefined;
   background: { default: number; ceiling: number } | undefined;
 };
 
-async function servedLimits(crewmate: ReturnType<typeof boxedCrewmate>): Promise<ServedLimits> {
+async function servedLimits(helper: ReturnType<typeof boxedHelper>): Promise<ServedLimits> {
   const from = api.requests.length;
-  const session = await crewmate.factory.open(crewmate.spec);
+  const session = await helper.factory.open(helper.spec);
   await session.prompt("Run the build in the background.");
   session.dispose();
   await session.closed();
@@ -137,10 +137,10 @@ const withClientDefault: ClaudeQueryFactory = ({ prompt, options }) => {
   return query({ prompt, options: { ...options, env } });
 };
 
-describe("the longest time limit a Claude crewmate's command may ask for", () => {
+describe("the longest time limit a Claude helper's command may ask for", () => {
   it("is 3 days in the foreground and the background, with the client's own background default", async () => {
-    const raised = await servedLimits(boxedCrewmate());
-    const own = await servedLimits(boxedCrewmate(withClientDefault));
+    const raised = await servedLimits(boxedHelper());
+    const own = await servedLimits(boxedHelper(withClientDefault));
 
     expect(raised.foregroundCeiling, "the client served the Bash tool's ceiling").toBe(
       CLAUDE_COMMAND_TIME_CEILING_MS,

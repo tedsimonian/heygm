@@ -12,7 +12,7 @@ import { input, vault, vaults } from "./customApiAccountsFixture";
 import { CustomApiError } from "./customApiPolicy";
 import { customRetryAfterMs } from "./customApiTransport";
 
-// INF-8364's plan, part 2: a custom connection's models are checked several at
+// A plan, part 2: a custom connection's models are checked several at
 // once; a refusal for rate limits says how long to wait, and the check waits
 // that long before it tries the model once more.
 
@@ -62,8 +62,8 @@ async function server() {
       sendCustomStream(
         res,
         transcript.includes('"role":"tool"') || transcript.includes("data:image/png;base64,")
-          ? customChatText("FIRSTMATE_CUSTOM_API_OK")
-          : customChatCall("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}'),
+          ? customChatText("GM_CUSTOM_API_OK")
+          : customChatCall("gm_echo", '{"text":"GM_CUSTOM_API_OK"}'),
       );
     } finally {
       inFlight -= 1;

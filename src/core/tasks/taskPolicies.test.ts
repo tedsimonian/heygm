@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import {
-  CAPTAIN_OWNED_SHAPE_FIELDS,
   DERIVED_SHAPE_FIELDS,
   HOST_KEPT_SHAPE_FIELDS,
   HOST_STAMP_FIELDS,
+  PERSON_OWNED_SHAPE_FIELDS,
   workShapeSchema,
 } from "../../shared/routingPolicy";
 import { effectiveTaskPolicies, type PolicyRepo } from "../../shared/taskPolicies";
@@ -58,14 +58,10 @@ describe("live task policies", () => {
       ciRounds: 2,
       reviewRounds: 1,
     });
-    tasks.updateFields(
-      task.id,
-      { policies: { delivery: "local-only", autonomy: true } },
-      "firstmate",
-    );
+    tasks.updateFields(task.id, { policies: { delivery: "local-only", autonomy: true } }, "gm");
     const changed = current(tasks, task.id);
     // A local merge keeps Careful: its review runs before the local merge
-    // (the captain's choice on INF-7174).
+    // (the person's choice on an earlier task).
     expect(tasks.policiesOf(changed)).toMatchObject({
       delivery: { value: "local-only", source: "task" },
       autonomy: { value: true, source: "task" },
@@ -88,7 +84,7 @@ describe("live task policies", () => {
     tasks.updateFields(
       task.id,
       { policies: { delivery: null, autonomy: null, rigor: null } },
-      "firstmate",
+      "gm",
     );
     expect(tasks.policiesOf(current(tasks, task.id))).toMatchObject({
       delivery: { value: "direct-pr", source: "project" },
@@ -116,10 +112,10 @@ describe("live task policies", () => {
         status,
         repoId: "project",
         startPolicy: "on-request",
-        gate: { kind: "captain", ref: "unrelated" },
+        gate: { kind: "person", ref: "unrelated" },
       });
       const before = current(tasks, task.id);
-      tasks.updateFields(task.id, { policies: { autonomy: true, rigor: "quick" } }, "firstmate");
+      tasks.updateFields(task.id, { policies: { autonomy: true, rigor: "quick" } }, "gm");
       expect(tasks.get(task.id)).toMatchObject({
         status: before.status,
         activity: before.activity,
@@ -140,15 +136,15 @@ describe("live task policies", () => {
     for (let revision = 1; revision <= 2; revision++) {
       tasks.delivery.setPendingSettle(task.id, {
         mode: "merge-pr",
-        actor: "captain",
+        actor: "person",
         requestedAt: 1,
         proceedWithOpen: false,
       });
-      tasks.updateFields(task.id, { policies: { autonomy: false } }, "firstmate");
+      tasks.updateFields(task.id, { policies: { autonomy: false } }, "gm");
       expect(tasks.get(task.id)?.pendingSettle).toBeNull();
       expect(tasks.policiesOf(current(tasks, task.id))?.revision).toBe(revision);
     }
-    tasks.updateFields(task.id, { policies: { autonomy: true } }, "firstmate");
+    tasks.updateFields(task.id, { policies: { autonomy: true } }, "gm");
     expect(tasks.policiesOf(current(tasks, task.id))?.autonomy.value).toBe(true);
   });
 
@@ -175,7 +171,7 @@ describe("live task policies", () => {
       repoId: "project",
       status: "idle",
     });
-    tasks.graph.link(dependency.id, task.id, "blocks", "firstmate");
+    tasks.graph.link(dependency.id, task.id, "blocks", "gm");
     seedDelivery(tasks, task.id, {
       reviewVerdict: "findings",
       reviewRounds: 3,
@@ -184,12 +180,12 @@ describe("live task policies", () => {
       ciRounds: 3,
       ciCapAt: 124,
     });
-    // The parent edge is the review's one join (INF-1876): a care change
+    // The parent edge is the review's one join: a care change
     // adds no edge and removes none, the recorded wait stays and holds the
-    // close until the dependency closes (INF-3167), and the record keeps
+    // close until the dependency closes, and the record keeps
     // its history.
     for (const rigor of ["quick", "reviewed", "standard"] as const) {
-      tasks.updateFields(task.id, { policies: { rigor } }, "firstmate");
+      tasks.updateFields(task.id, { policies: { rigor } }, "gm");
       expect(tasks.policiesOf(current(tasks, task.id))?.rigor.value).toBe(rigor);
       expect(tasks.graph.blockers(task.id).map((row) => row.id)).toEqual([dependency.id]);
       expect(tasks.graph.blockersHoldingClose(task.id).map((row) => row.id)).toEqual([
@@ -228,12 +224,12 @@ describe("live task policies", () => {
         tasks.close(task.id, {
           status: kind,
           reason: kind === "done" ? "merged" : "discarded",
-          actor: "captain",
+          actor: "person",
         });
       const before = current(tasks, task.id);
       const events = tasks.timeline(task.id);
       expect(() =>
-        tasks.updateFields(task.id, { title: "Wrong", policies: { autonomy: true } }, "firstmate"),
+        tasks.updateFields(task.id, { title: "Wrong", policies: { autonomy: true } }, "gm"),
       ).toThrow("Policies can only change");
       expect(tasks.get(task.id)).toEqual(before);
       expect(tasks.timeline(task.id)).toEqual(events);
@@ -244,7 +240,7 @@ describe("live task policies", () => {
     }
   });
 
-  // The captain's written-in answer on the approved plan: "make sure this can
+  // The person's written-in answer on the approved plan: "make sure this can
   // be overriden at task level" (docs/fleet.md, "Decision cards").
   it("keeps a task's own Decision cards over its project's, on an answer too, and resets it to the project's", () => {
     const { tasks, project } = setup();
@@ -256,7 +252,7 @@ describe("live task policies", () => {
       shape: { kind: "fix", deliverable: "answer" },
     });
     expect(tasks.decisionCardsOf(answer)).toEqual({ value: "ask", source: "project" });
-    tasks.updateFields(answer.id, { policies: { decisionCards: "choose" } }, "firstmate");
+    tasks.updateFields(answer.id, { policies: { decisionCards: "choose" } }, "gm");
     expect(tasks.decisionCardsOf(current(tasks, answer.id))).toEqual({
       value: "choose",
       source: "task",
@@ -268,7 +264,7 @@ describe("live task policies", () => {
     );
     (project as PolicyRepo & { decisionCards?: string }).decisionCards = "recommend";
     expect(tasks.decisionCardsOf(current(tasks, answer.id)).value).toBe("choose");
-    tasks.updateFields(answer.id, { policies: { decisionCards: null } }, "firstmate");
+    tasks.updateFields(answer.id, { policies: { decisionCards: null } }, "gm");
     expect(tasks.decisionCardsOf(current(tasks, answer.id))).toEqual({
       value: "recommend",
       source: "project",
@@ -276,7 +272,7 @@ describe("live task policies", () => {
     project.kind = "personal";
     expect(tasks.decisionCardsOf(current(tasks, answer.id)).value).toBe("ask");
     expect(() =>
-      tasks.updateFields(answer.id, { policies: { decisionCards: "choose" } }, "firstmate"),
+      tasks.updateFields(answer.id, { policies: { decisionCards: "choose" } }, "gm"),
     ).toThrow("Decision cards can only change on an open task in a project");
   });
 
@@ -289,7 +285,7 @@ describe("live task policies", () => {
       status: "idle",
     });
     expect(task.shape).toBeNull();
-    tasks.close(task.id, { status: "done", reason: "merged", actor: "captain" });
+    tasks.close(task.id, { status: "done", reason: "merged", actor: "person" });
     project.autonomy = true;
     expect(current(tasks, task.id).shape).toBeNull();
     expect(tasks.policiesOf(current(tasks, task.id))?.autonomy.value).toBe(false);
@@ -310,7 +306,7 @@ describe("live task policies", () => {
       tasks.updateFields(
         task.id,
         { project: other.id, title: "Changed", parent: "missing", policies: { autonomy: true } },
-        "firstmate",
+        "gm",
       ),
     ).toThrow("Unknown parent");
     expect(current(tasks, task.id)).toEqual(before);
@@ -326,7 +322,7 @@ describe("live task policies", () => {
       status: "queued",
       shape: { kind: "unclear" },
     });
-    tasks.updateFields(task.id, { policies: { rigor: "reviewed" } }, "firstmate");
+    tasks.updateFields(task.id, { policies: { rigor: "reviewed" } }, "gm");
     tasks.placement.recordShape(
       task.id,
       { ...(task.shape ?? { kind: "unclear" }), kind: "fix" },
@@ -335,7 +331,7 @@ describe("live task policies", () => {
     expect(tasks.policiesOf(current(tasks, task.id))?.rigor.value).toBe("reviewed");
   });
 
-  it("an awaited classifier keeps where the captain said a task runs, set or cleared while it ran", () => {
+  it("an awaited classifier keeps where the person said a task runs, set or cleared while it ran", () => {
     const { tasks } = setup();
     const task = seedTask(tasks, {
       id: "placed",
@@ -345,17 +341,17 @@ describe("live task policies", () => {
       shape: { kind: "unclear", runs_on_ask: "mini" },
     });
     const stale = { ...(task.shape ?? { kind: "unclear" as const }), kind: "fix" as const };
-    tasks.updateFields(task.id, { runsOn: { ask: "this-mac", words: "This Mac" } }, "firstmate");
+    tasks.updateFields(task.id, { runsOn: { ask: "this-mac", words: "This Mac" } }, "gm");
     tasks.placement.recordShape(task.id, stale, "high");
     expect(current(tasks, task.id).shape).toMatchObject({ kind: "fix", runs_on_ask: "this-mac" });
-    tasks.updateFields(task.id, { runsOn: { ask: null, words: "Mac mini" } }, "firstmate");
+    tasks.updateFields(task.id, { runsOn: { ask: null, words: "Mac mini" } }, "gm");
     tasks.placement.recordShape(task.id, stale, "high");
     expect(current(tasks, task.id).shape?.runs_on_ask).toBeUndefined();
   });
 
-  // FI3-1812 review R1: the captain's own speed and reasoning for a task are
+  // An earlier task review R1: the person's own speed and reasoning for a task are
   // edits like Runs on, which a classifier's earlier snapshot never undoes.
-  it("an awaited classifier keeps the task's own crew speed and reasoning, set or cleared while it ran", () => {
+  it("an awaited classifier keeps the task's own studio speed and reasoning, set or cleared while it ran", () => {
     const { tasks } = setup();
     const task = seedTask(tasks, {
       id: "named",
@@ -365,22 +361,22 @@ describe("live task policies", () => {
       shape: { kind: "unclear", override_speed: "fast", override_reasoning: "low" },
     });
     const stale = { ...(task.shape ?? { kind: "unclear" as const }), kind: "fix" as const };
-    tasks.updateFields(task.id, { speed: "ultrafast", reasoning: "xhigh" }, "firstmate");
+    tasks.updateFields(task.id, { speed: "ultrafast", reasoning: "xhigh" }, "gm");
     tasks.placement.recordShape(task.id, stale, "high");
     expect(current(tasks, task.id).shape).toMatchObject({
       kind: "fix",
       override_speed: "ultrafast",
       override_reasoning: "xhigh",
     });
-    tasks.updateFields(task.id, { speed: null, reasoning: null }, "firstmate");
+    tasks.updateFields(task.id, { speed: null, reasoning: null }, "gm");
     tasks.placement.recordShape(task.id, stale, "high");
     expect(current(tasks, task.id).shape).not.toHaveProperty("override_speed");
     expect(current(tasks, task.id).shape).not.toHaveProperty("override_reasoning");
   });
 
-  // INF-416 piece F (T2): the old writer copied six fields back by name and
+  // An earlier task (T2): the old writer copied six fields back by name and
   // still wrote the classifier's copy over model and basis.
-  it("writes a host stamp onto the record as it stands, so six captain edits survive an old copy", () => {
+  it("writes a host stamp onto the record as it stands, so six person edits survive an old copy", () => {
     const { tasks } = setup();
     const first = seedTask(tasks, {
       id: "first",
@@ -411,11 +407,11 @@ describe("live task policies", () => {
       status: "queued",
       shape: old,
     });
-    tasks.updateFields(task.id, { policies: { rigor: "reviewed" } }, "firstmate");
-    tasks.updateFields(task.id, { basis: second.key }, "firstmate");
-    tasks.updateFields(task.id, { model: "new-model" }, "firstmate");
-    tasks.updateFields(task.id, { speed: "ultrafast", reasoning: "xhigh" }, "firstmate");
-    tasks.updateFields(task.id, { runsOn: { ask: "this-mac", words: "This Mac" } }, "firstmate");
+    tasks.updateFields(task.id, { policies: { rigor: "reviewed" } }, "gm");
+    tasks.updateFields(task.id, { basis: second.key }, "gm");
+    tasks.updateFields(task.id, { model: "new-model" }, "gm");
+    tasks.updateFields(task.id, { speed: "ultrafast", reasoning: "xhigh" }, "gm");
+    tasks.updateFields(task.id, { runsOn: { ask: "this-mac", words: "This Mac" } }, "gm");
     tasks.placement.recordShape(
       task.id,
       { ...old, kind: "fix", kind_source: "classifier:test", deliverable: "change" },
@@ -436,8 +432,8 @@ describe("live task policies", () => {
       basis: first.key,
       override_model_id: "old-model",
     });
-    // The list INF-409 reuses names each of those six, and every shape field once.
-    expect(CAPTAIN_OWNED_SHAPE_FIELDS).toEqual(
+    // The list an earlier task reuses names each of those six, and every shape field once.
+    expect(PERSON_OWNED_SHAPE_FIELDS).toEqual(
       expect.arrayContaining([
         "policies",
         "basis",
@@ -449,7 +445,7 @@ describe("live task policies", () => {
     );
     expect(
       new Set([
-        ...CAPTAIN_OWNED_SHAPE_FIELDS,
+        ...PERSON_OWNED_SHAPE_FIELDS,
         ...HOST_STAMP_FIELDS,
         ...HOST_KEPT_SHAPE_FIELDS,
         ...DERIVED_SHAPE_FIELDS,
@@ -457,8 +453,8 @@ describe("live task policies", () => {
     ).toEqual(new Set(workShapeSchema.keyof().options));
   });
 
-  // FI3-1812 review R3: update_task's direction says the record names it.
-  it("names the standing direction behind a crew speed or reasoning edit", () => {
+  // An earlier task review R3: update_task's direction says the record names it.
+  it("names the standing direction behind a studio speed or reasoning edit", () => {
     const { tasks } = setup();
     const task = seedTask(tasks, {
       id: "directed",
@@ -471,7 +467,7 @@ describe("live task policies", () => {
       tasks.updateFields(
         task.id,
         { speed: "fast", reasoning: "high", direction: "d:careful-reviews" },
-        "firstmate",
+        "gm",
       ),
     ).toEqual([
       "helper speed fast, from d:careful-reviews",
@@ -481,7 +477,7 @@ describe("live task policies", () => {
       tasks.updateFields(
         task.id,
         { speed: null, reasoning: null, direction: "d:careful-reviews" },
-        "firstmate",
+        "gm",
       ),
     ).toEqual([
       "helper speed follows the model default, from d:careful-reviews",
@@ -501,12 +497,10 @@ describe("live task policies", () => {
       tasks.updateFields(
         filed.id,
         { runsOn: { ask: "mini", words: "Mac mini (This task)" } },
-        "firstmate",
+        "gm",
       ),
     ).toEqual(["Runs on: Mac mini (This task)"]);
-    expect(
-      tasks.updateFields(filed.id, { runsOn: { ask: "mini", words: "x" } }, "firstmate"),
-    ).toEqual([]);
+    expect(tasks.updateFields(filed.id, { runsOn: { ask: "mini", words: "x" } }, "gm")).toEqual([]);
     const going = seedTask(tasks, {
       id: "going",
       title: "Going",
@@ -514,7 +508,7 @@ describe("live task policies", () => {
       status: "running",
     });
     expect(() =>
-      tasks.updateFields(going.id, { runsOn: { ask: "mini", words: "x" } }, "firstmate"),
+      tasks.updateFields(going.id, { runsOn: { ask: "mini", words: "x" } }, "gm"),
     ).toThrow("a started task finishes where it started");
     expect(current(tasks, going.id).shape?.runs_on_ask).toBeUndefined();
   });

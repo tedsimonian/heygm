@@ -5,7 +5,7 @@ Interaction-system program P3 (WI-20).
 It is offline, reads tables only, and has no UI - the same shape as the miss deriver (`docs/miss-deriver.md`).
 
 ```
-pnpm derive:duplicates --db /path/to/firstmate.db --out candidates.jsonl
+pnpm derive:duplicates --db /path/to/gm.db --out candidates.jsonl
 pnpm derive:duplicates --user-data /path/to/exported/userData
 pnpm derive:duplicates --db tests/fixtures/replay/sep14/tables.json
 ```
@@ -34,10 +34,10 @@ The replay harness scores `duplicate_card_pairs` with the same functions (`docs/
 ## What it never does
 
 - **It never writes.**
-  Not the captain's `duplicate_of` / `duplicate_note` / `duplicate_at` stamp (WI-14), and not anything else.
+  Not the person's `duplicate_of` / `duplicate_note` / `duplicate_at` stamp (WI-14), and not anything else.
   The database is opened read-only.
 - **A candidate is not a verdict.**
   Every record is labelled `weak: true, confirmed: false`.
-  A card the captain already stamped is observed as `captain_stamped: true` and still stays unconfirmed - the stamp is its own captain-gated path.
+  A card the person already stamped is observed as `person_stamped: true` and still stays unconfirmed - the stamp is its own person-gated path.
 - **An unpaired card is not a confirmed negative.**
   Similar wording is not the same card, and different wording can be.

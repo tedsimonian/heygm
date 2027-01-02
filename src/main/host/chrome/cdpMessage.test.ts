@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CdpMessage } from "./cdpMessage";
 
 // Intent: while a page in a task's Chrome uploads a large file, nothing Chrome
-// sends about it may freeze the app or stop that browser (INF-17844's ask).
+// sends about it may freeze the app or stop that browser (an earlier task's ask).
 // The rule: whatever pieces an event of Chrome's arrives in, the app reads it
 // exactly as Chrome wrote it, except that each request's and WebSocket
 // message's body is null.

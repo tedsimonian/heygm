@@ -3,7 +3,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-1066: real published board/pairing readings own the scene, not names or invented activity.
+/// Real published board/pairing readings own the scene, not names or invented activity.
 /// The disposable home seeds through TaskService and its routing/pairing owners; no accounts or real computers.
 @MainActor final class PhoneSceneRosterTests: XCTestCase {
     private func home(_ action: String) async throws -> [String: Any] {
@@ -32,7 +32,7 @@ import XCTest
         _ = try await recordNativeSceneCadence(window: window, state: state, source: source, drawing: .scene, reaction: reply.map { (character, $0) })
     }
 
-    /// INF-2566, the captain's approved direction B: "the scene on its own render thread". While the main thread is
+    /// The person's approved direction B: "the scene on its own render thread". While the main thread is
     /// held, as a busy board read or a card's web view once held it, the crowded scene keeps drawing and moving.
     private func drawThroughMainThreadStall(_ roster: PhoneSceneRoster) async throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -88,7 +88,7 @@ import XCTest
                 if state == "waiting" {
                     let cache = CharacterPainter.Cache()
                     let renderer = ImageRenderer(content: Canvas { context, _ in
-                        PhoneCrewPainter.draw(frame, roster: roster, now: 0, still: true, in: &context, palette: cache.palette(context.environment))
+                        PhoneStudioPainter.draw(frame, roster: roster, now: 0, still: true, in: &context, palette: cache.palette(context.environment))
                         var center = context; center.translateBy(x: roster.homeX - 140, y: roster.height / 2 - 140)
                         CharacterPainter.draw(.still(.idle, at: 0), in: &center, size: CGSize(width: 280, height: 280), cache: cache)
                     }.frame(width: roster.width, height: roster.height).background(PhoneTheme.background).environment(\.colorScheme, .dark))
@@ -104,7 +104,7 @@ import XCTest
                     let cache = CharacterPainter.Cache()
                     let renderer = ImageRenderer(content: VStack(spacing: 8) {
                         Canvas { context, _ in
-                            PhoneCrewPainter.draw(PhoneSceneMotion.Frame(glyphs: [fixed], marks: [], packets: [], links: []), roster: roster,
+                            PhoneStudioPainter.draw(PhoneSceneMotion.Frame(glyphs: [fixed], marks: [], packets: [], links: []), roster: roster,
                                                   now: at, still: still, in: &context, palette: cache.palette(context.environment))
                         }.frame(width: 120, height: 120)
                         HStack { PhoneTaskMark(status: status); Text(PhoneTaskRowWords.batch).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary) }
@@ -151,7 +151,7 @@ import XCTest
             let plannedID = try XCTUnwrap(fixture["planned"] as? String), finishedID = try XCTUnwrap(fixture["finished"] as? String)
             let cache = PhoneSceneRoster.Cache()
             let roster = cache.read(board: board, presence: computers, homeName: "Test Mac mini", inReach: true, generation: 1, revision: board.seq)
-            // INF-1066: loading the real roster must preserve home, not add a second resize-anchor shift.
+            // Loading the real roster must preserve home, not add a second resize-anchor shift.
             let windowScene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             let size = windowScene.coordinateSpace.bounds.size
             func viewport(_ reading: PhoneSceneRoster, _ size: CGSize, generation: Int = 1) -> PhoneSceneViewport {
@@ -200,12 +200,12 @@ import XCTest
             XCTAssertEqual(Set(first.marks.map(\.id)).count, first.marks.count, "One program may have real parts on more than one computer")
             XCTAssertEqual(Set(first.marks.flatMap(\.parts)), Set(expected.filter { $0.parentId == programID }.map(\.id)))
             XCTAssertTrue(first.marks.allSatisfy { $0.task.id == programID })
-            // INF-1543, the captain's direction A: the crewmate under Waiting on you wears the beacon, and only it.
+            // The person's direction A: the helper under Waiting on you wears the beacon, and only it.
             let waitingID = try XCTUnwrap(fixture["waiting"] as? String)
-            XCTAssertEqual(first.glyphs.filter { $0.captain > 0 }.map(\.task.id), [waitingID])
+            XCTAssertEqual(first.glyphs.filter { $0.person > 0 }.map(\.task.id), [waitingID])
             XCTAssertEqual(first.glyphs.first { $0.task.id == waitingID }?.task.group, .waiting)
-            XCTAssertEqual(first.glyphs.first { $0.task.id == waitingID }?.captain, 1)
-            // INF-1777: a background command and a checks watch both rest banked inside the wait ring, ember wires only for the local one.
+            XCTAssertEqual(first.glyphs.first { $0.task.id == waitingID }?.person, 1)
+            // A background command and a checks watch both rest banked inside the wait ring, ember wires only for the local one.
             let jobID = try XCTUnwrap(fixture["job"] as? String), checksID = try XCTUnwrap(fixture["checks"] as? String)
             XCTAssertEqual(Set(first.glyphs.filter { $0.wait > 0 }.map(\.task.id)), [jobID, checksID])
             let job = try XCTUnwrap(first.glyphs.first { $0.task.id == jobID }), checks = try XCTUnwrap(first.glyphs.first { $0.task.id == checksID })
@@ -213,24 +213,24 @@ import XCTest
             XCTAssertEqual(checks.wait, 1); XCTAssertEqual(checks.job, 0); XCTAssertEqual(checks.work, 0)
             let remote = try XCTUnwrap(first.glyphs.first { $0.task.id == remoteID })
             XCTAssertTrue(remote.unknown); XCTAssertEqual(remote.work, 0)
-            // INF-1854, the captain's "on desktop i think we shrink them a little": another computer's crew draw at the
+            // The person's "on desktop i think we shrink them a little": another computer's studio draw at the
             // desktop's cluster glyph, smaller than home's crowded one (computers.ts, orbit.ts), not one size for all.
             let ring = CharacterCatalog.shared.ring
             XCTAssertEqual(remote.px, ring["remoteGlyphPx"]); XCTAssertLessThan(remote.px, try XCTUnwrap(ring["glyphPx"]))
-            let homeCrew = first.glyphs.filter { $0.task.executionDeviceId == nil && !$0.programPart }
-            XCTAssertFalse(homeCrew.isEmpty); XCTAssertTrue(homeCrew.allSatisfy { $0.px == ring["glyphPx"] })
+            let homeStudio = first.glyphs.filter { $0.task.executionDeviceId == nil && !$0.programPart }
+            XCTAssertFalse(homeStudio.isEmpty); XCTAssertTrue(homeStudio.allSatisfy { $0.px == ring["glyphPx"] })
             let advanced = motion.frame(roster: roster, now: 2, settled: false)
             XCTAssertEqual(advanced.glyphs.first { $0.task.id == remoteID }?.point, remote.point)
             XCTAssertEqual(advanced.glyphs.first { $0.task.id == remoteID }?.spin, remote.spin)
-            // INF-2566: the render thread draws on between touch-down and the tap's recognition (the phone check's iPhone
-            // rest part missed an orbiting crewmate so), so a tap reads the frame on screen when the finger landed.
+            // The render thread draws on between touch-down and the tap's recognition (the phone check's iPhone
+            // rest part missed an orbiting helper so), so a tap reads the frame on screen when the finger landed.
             let riding = PhoneSceneMotion()
             _ = riding.frame(roster: empty, now: 0, settled: false)
             let shown = riding.frame(roster: roster, now: 1, settled: false)
             let landedAt = ProcessInfo.processInfo.systemUptime
             var drawnOn = shown
             for tick in 1...120 { drawnOn = riding.frame(roster: roster, now: 1 + Double(tick) / 60, settled: false) }
-            let touches = PhoneSceneTouchView(crew: riding)
+            let touches = PhoneSceneTouchView(studio: riding)
             touches.roster = roster
             let landed = riding.frame(at: landedAt)
             XCTAssertEqual(landed.glyphs.map(\.point), shown.glyphs.map(\.point), "Touch-down reads the frame on screen then")
@@ -242,7 +242,7 @@ import XCTest
             XCTAssertGreaterThan(travel(rider), 22, "\(rider.task.title) leaves its 44-point square over two seconds of frames")
             XCTAssertEqual(touches.target(at: rider.point, in: landed)?.id, rider.task.id, "A finger on its drawn place opens it")
             XCTAssertNotEqual(touches.target(at: rider.point)?.id, rider.task.id, "The latest frame no longer has it there")
-            // INF-1520: a reachable crewmate whose posture reads unknown/unobserved, the reviewer among them, still orbits as on the desktop.
+            // A reachable helper whose posture reads unknown/unobserved, the reviewer among them, still orbits as on the desktop.
             let reviewID = try XCTUnwrap(fixture["review"] as? String)
             let unobserved = first.glyphs.filter { $0.task.executionDeviceId == nil && $0.task.workPosture?.state == "unknown" }
             XCTAssertTrue(unobserved.contains { $0.task.id == reviewID }, "The fixture's reviewer must read unknown/unobserved")
@@ -266,7 +266,7 @@ import XCTest
             for theme in [ColorScheme.dark, .light] {
                 let cache = CharacterPainter.Cache()
                 let renderer = ImageRenderer(content: Canvas { context, _ in
-                    PhoneCrewPainter.draw(still, roster: roster, now: 0, still: true, in: &context, palette: cache.palette(context.environment))
+                    PhoneStudioPainter.draw(still, roster: roster, now: 0, still: true, in: &context, palette: cache.palette(context.environment))
                     var center = context; center.translateBy(x: roster.homeX - 140, y: roster.height / 2 - 140)
                     CharacterPainter.draw(.still(.idle, at: 0), in: &center, size: CGSize(width: 280, height: 280), cache: cache)
                 }.frame(width: roster.width, height: roster.height).background(PhoneTheme.background).environment(\.colorScheme, theme))
@@ -275,16 +275,16 @@ import XCTest
                 picture.name = "native-scene-complete-formations-\(theme == .dark ? "dark" : "light")"
                 picture.lifetime = .keepAlways; add(picture)
             }
-            // INF-1543: the beacon up close, at its brightest and on the still frame, in both themes.
+            // The beacon up close, at its brightest and on the still frame, in both themes.
             let beacon = try XCTUnwrap(still.glyphs.first { $0.task.id == waitingID })
             for (name, at, settled) in [("bright", 1.6, false), ("still", 0.0, true)] {
-                var lit = beacon; lit.captainSince = 0
+                var lit = beacon; lit.personSince = 0
                 let frame = PhoneSceneMotion.Frame(glyphs: [lit], marks: [], packets: [], links: [])
                 for theme in [ColorScheme.dark, .light] {
                     let cache = CharacterPainter.Cache()
                     let renderer = ImageRenderer(content: Canvas { context, _ in
                         context.translateBy(x: 60 - beacon.point.x, y: 60 - beacon.point.y)
-                        PhoneCrewPainter.draw(frame, roster: roster, now: at, still: settled, in: &context, palette: cache.palette(context.environment))
+                        PhoneStudioPainter.draw(frame, roster: roster, now: at, still: settled, in: &context, palette: cache.palette(context.environment))
                     }.frame(width: 120, height: 120).background(PhoneTheme.background).environment(\.colorScheme, theme))
                     renderer.scale = 3
                     let picture = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))

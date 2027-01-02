@@ -23,12 +23,12 @@ const SYSTEM_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
 
 /** The packages run's files wsl.yml fetched and checked: the Ubuntu package, the AppImage and SHA256SUMS. */
 export function packagesFolder(): string {
-  return fromRun("INF_WSL_PACKAGES");
+  return fromRun("HEYGM_WSL_PACKAGES");
 }
 
 /** The folder the run keeps as its evidence; a check may add its own files there. */
 export function evidenceFolder(): string {
-  return fromRun("INF_WSL_EVIDENCE");
+  return fromRun("HEYGM_WSL_EVIDENCE");
 }
 
 function fromRun(name: string): string {
@@ -39,7 +39,7 @@ function fromRun(name: string): string {
 
 /**
  * One phase of scripts/wsl-computer.sh as the worker, as wsl.yml runs it,
- * with `env` added: `join` with INF_WSL_LINK, or `sample`, which exits 3 once
+ * with `env` added: `join` with HEYGM_WSL_LINK, or `sample`, which exits 3 once
  * the home removed the computer. runuser gives the worker its own HOME and
  * USER; the phase finds the user's systemd itself. The worker gets the
  * system's own PATH, never the one reaching the stand-in home's Node. It runs
@@ -51,10 +51,14 @@ export function asWorker(
   env: NodeJS.ProcessEnv = {},
 ): Promise<{ code: number | null; out: string }> {
   return new Promise((resolve, reject) => {
-    const child = spawn("runuser", ["-u", WORKER, "--", "bash", fromRun("INF_WSL_SCRIPT"), phase], {
-      env: { ...process.env, PATH: SYSTEM_PATH, ...env },
-      stdio: ["ignore", "pipe", "pipe"],
-    });
+    const child = spawn(
+      "runuser",
+      ["-u", WORKER, "--", "bash", fromRun("HEYGM_WSL_SCRIPT"), phase],
+      {
+        env: { ...process.env, PATH: SYSTEM_PATH, ...env },
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
     let out = "";
     child.stdout.on("data", (chunk: Buffer) => {
       out += chunk.toString("utf8");

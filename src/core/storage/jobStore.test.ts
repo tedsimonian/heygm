@@ -11,7 +11,7 @@ describe("JobStore", () => {
     before.keep({ id: "j3", ownerId: "t1", command: "pnpm build", startedAt: 3 });
     before.keep({
       id: "j4",
-      ownerId: "firstmate",
+      ownerId: "gm",
       command: "pnpm lint",
       startedAt: 4,
       exit: { exitCode: 1, durationMs: 900, tail: "2 problems" },
@@ -25,7 +25,7 @@ describe("JobStore", () => {
       { id: "j3", ownerId: "t1", command: "pnpm build", startedAt: 3, stoppedAt: 60 },
       {
         id: "j4",
-        ownerId: "firstmate",
+        ownerId: "gm",
         command: "pnpm lint",
         startedAt: 4,
         exit: { exitCode: 1, durationMs: 900, tail: "2 problems" },

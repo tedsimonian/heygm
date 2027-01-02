@@ -14,7 +14,7 @@ import { PHONE_APPS_LISTED, phoneAppStores } from "@shared/sitePages";
 import { TAILSCALE_CONSOLE_DNS_URL, type TailscaleStatus } from "@shared/tailscale";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { Button, focusWithRing, Switch } from "../design";
-import { useFirstMateName, useHereAs, useSaidAs } from "../devices/useFirstMatePlace";
+import { useGmName, useHereAs, useSaidAs } from "../devices/useGmPlace";
 import type { DevicesTabViewProps, LinkPanel, PhoneStep } from "./devicesState";
 import {
   type DevicePanelMake,
@@ -61,13 +61,13 @@ export function FirewallLine({
   const { lines, way } = firewallWords(firewall);
   return (
     <div
-      className="fm-devices-firewall"
+      className="gm-devices-firewall"
       data-device-firewall={firewall.name}
       data-under={under}
       role="note"
     >
-      <div className="fm-devices-firewall-say">{here(lines.join(" "))}</div>
-      <code className="fm-devices-firewall-way">{way}</code>
+      <div className="gm-devices-firewall-say">{here(lines.join(" "))}</div>
+      <code className="gm-devices-firewall-way">{way}</code>
     </div>
   );
 }
@@ -92,7 +92,7 @@ export function WaysSection({
   homePlace,
 }: DevicesTabViewProps) {
   const here = useHereAs();
-  const firstMateName = useFirstMateName();
+  const gmName = useGmName();
   if (!addresses) return null;
   const local = addresses.addresses.filter((entry) => entry.network === "local");
   const priv = addresses.addresses.filter((entry) => entry.network === "private");
@@ -107,18 +107,18 @@ export function WaysSection({
       onOpenExternal={onOpenExternal}
       standing={
         tailnets
-          ? tailnetStanding(tailnets.home, homePlace ?? firstMateName ?? m.placeThisComputer())
+          ? tailnetStanding(tailnets.home, homePlace ?? gmName ?? m.placeThisComputer())
           : undefined
       }
-      {...(firstMateName
+      {...(gmName
         ? {
-            title: m.settingsDevicesTailscaleOnPlace({ place: firstMateName }),
-            switchLabel: m.settingsDevicesTailscaleSwitchOnPlace({ place: firstMateName }),
-            offSummary: m.settingsDevicesTailscaleOffPlace({ place: firstMateName }),
-            needsLoginSummary: m.settingsDevicesTailscaleNeedsLoginPlace({ place: firstMateName }),
-            waitingSummary: m.settingsDevicesTailscaleSignInWaitingPlace({ place: firstMateName }),
+            title: m.settingsDevicesTailscaleOnPlace({ place: gmName }),
+            switchLabel: m.settingsDevicesTailscaleSwitchOnPlace({ place: gmName }),
+            offSummary: m.settingsDevicesTailscaleOffPlace({ place: gmName }),
+            needsLoginSummary: m.settingsDevicesTailscaleNeedsLoginPlace({ place: gmName }),
+            waitingSummary: m.settingsDevicesTailscaleSignInWaitingPlace({ place: gmName }),
             unreachableSummary: m.settingsDevicesTailscaleSignInUnreachablePlace({
-              place: firstMateName,
+              place: gmName,
             }),
           }
         : {})}
@@ -168,9 +168,9 @@ export function WaysSection({
             title={m.settingsDevicesAddressTitle()}
             description={here(WAYS_WORDS.noNetwork)}
             control={
-              <span className="fm-devices-address">
-                {firstMateName
-                  ? m.settingsDevicesAddressOnly({ place: firstMateName })
+              <span className="gm-devices-address">
+                {gmName
+                  ? m.settingsDevicesAddressOnly({ place: gmName })
                   : m.settingsDevicesAddressOnlyHere()}
               </span>
             }
@@ -190,9 +190,9 @@ export function WaysSection({
             state={wayState(0, false)}
             way="internet"
           />
-          <div className="fm-devices-ways-foot">
+          <div className="gm-devices-ways-foot">
             <p>{WAYS_WORDS.foot}</p>
-            <div className="fm-devices-ways-actions">
+            <div className="gm-devices-ways-actions">
               <Button
                 size="sm"
                 variant="secondary"
@@ -314,14 +314,14 @@ export function TailscaleWayRow({
 
   return (
     <div
-      className="fm-devices-row"
+      className="gm-devices-row"
       data-device-way="tailscale"
       data-on={running ? "yes" : "no"}
       data-tailscale-state={tailscale.state}
       data-tailscale-sign-in-state={signIn ?? undefined}
     >
       <span
-        className="fm-devices-dot"
+        className="gm-devices-dot"
         data-tone={
           running && !standing?.warn
             ? "ok"
@@ -332,17 +332,17 @@ export function TailscaleWayRow({
                 : undefined
         }
       />
-      <span className="fm-devices-text">
-        <span className="fm-devices-name">{title ?? m.settingsDevicesTailscaleTitle()}</span>
+      <span className="gm-devices-text">
+        <span className="gm-devices-name">{title ?? m.settingsDevicesTailscaleTitle()}</span>
         {detailParts.length > 0 && (
-          <span className="fm-devices-detail">{detailParts.join(" · ")}</span>
+          <span className="gm-devices-detail">{detailParts.join(" · ")}</span>
         )}
         {summary && !(standing && !tailscale.enabled) && (
-          <span className="fm-devices-summary">{summary}</span>
+          <span className="gm-devices-summary">{summary}</span>
         )}
         {standing && (!tailscale.enabled || running) && (
           <span
-            className="fm-devices-summary"
+            className="gm-devices-summary"
             data-tailscale-standing={standing.warn ? "gap" : "on"}
             data-tone={standing.warn ? "warn" : undefined}
           >
@@ -350,7 +350,7 @@ export function TailscaleWayRow({
           </span>
         )}
         {signIn === "link" && onOpenExternal && (
-          <span className="fm-devices-tailscale-actions" data-tailscale-sign-in="">
+          <span className="gm-devices-tailscale-actions" data-tailscale-sign-in="">
             <Button
               size="sm"
               variant="secondary"
@@ -363,13 +363,13 @@ export function TailscaleWayRow({
           </span>
         )}
         {signIn === "unreachable" && (
-          <details className="fm-devices-tailscale-said" data-tailscale-login-error="">
+          <details className="gm-devices-tailscale-said" data-tailscale-login-error="">
             <summary>{m.settingsDevicesTailscaleSaid()}</summary>
-            <span className="fm-devices-tailscale-said-words">{tailscale.error}</span>
+            <span className="gm-devices-tailscale-said-words">{tailscale.error}</span>
           </details>
         )}
         {signIn === "unreachable" && onToggle && (
-          <span className="fm-devices-tailscale-actions" data-tailscale-try-again="">
+          <span className="gm-devices-tailscale-actions" data-tailscale-try-again="">
             {/* Turning it on again restarts the helper, which tries Tailscale's sign-in service at once. */}
             <Button size="sm" variant="secondary" disabled={busy} onClick={() => onToggle(true)}>
               {m.settingsDevicesTryAgain()}
@@ -377,7 +377,7 @@ export function TailscaleWayRow({
           </span>
         )}
         {dnsWarning && (
-          <span className="fm-devices-tailscale-warn" data-tailscale-dns-warning="">
+          <span className="gm-devices-tailscale-warn" data-tailscale-dns-warning="">
             <span>{dnsWarning}</span>
             {onOpenExternal && (
               <span data-tailscale-console="">
@@ -393,7 +393,7 @@ export function TailscaleWayRow({
           </span>
         )}
         {running && onLogout && (
-          <span className="fm-devices-tailscale-actions" data-tailscale-sign-out="">
+          <span className="gm-devices-tailscale-actions" data-tailscale-sign-out="">
             <Button size="sm" variant="ghost" disabled={busy} onClick={onLogout}>
               {m.settingsDevicesTailscaleSignOut()}
             </Button>
@@ -426,14 +426,14 @@ function WayRow({
   way: string;
 }) {
   return (
-    <div className="fm-devices-row" data-device-way={way} data-on={on ? "yes" : "no"}>
-      <span className="fm-devices-dot" data-tone={on ? "ok" : undefined} />
-      <span className="fm-devices-text">
-        <span className="fm-devices-name">{title}</span>
-        {detail && <span className="fm-devices-detail">{detail}</span>}
-        <span className="fm-devices-summary">{line}</span>
+    <div className="gm-devices-row" data-device-way={way} data-on={on ? "yes" : "no"}>
+      <span className="gm-devices-dot" data-tone={on ? "ok" : undefined} />
+      <span className="gm-devices-text">
+        <span className="gm-devices-name">{title}</span>
+        {detail && <span className="gm-devices-detail">{detail}</span>}
+        <span className="gm-devices-summary">{line}</span>
       </span>
-      <span className="fm-devices-state" data-tone={state.tone}>
+      <span className="gm-devices-state" data-tone={state.tone}>
         {state.text}
       </span>
     </div>
@@ -471,7 +471,7 @@ export function usePanelReveal({
     if (busy === "link" && shown === asked.from) return;
     setAsked(null);
     const drawn = shown
-      ? tab.current?.querySelector<HTMLElement>(":scope > .fm-devices-panel")
+      ? tab.current?.querySelector<HTMLElement>(":scope > .gm-devices-panel")
       : null;
     if (!drawn) return;
     drawn.scrollIntoView({ block: "nearest" });
@@ -518,8 +518,8 @@ export function LinkPanelView({
   if (!panel) return null;
   if (panel.state === "joined")
     return (
-      <div className="fm-devices-panel" data-panel-state="joined" role="status">
-        <span className="fm-devices-dot" data-tone="ok" />
+      <div className="gm-devices-panel" data-panel-state="joined" role="status">
+        <span className="gm-devices-dot" data-tone="ok" />
         <div style={{ flex: 1 }}>
           <div style={{ color: "var(--fg-1)" }}>
             {panel.said ? saidHere(panel.said) : here(panel.line)}
@@ -537,7 +537,7 @@ export function LinkPanelView({
     );
   if (panel.state === "expired")
     return (
-      <div className="fm-devices-panel" data-panel-state="expired" role="status">
+      <div className="gm-devices-panel" data-panel-state="expired" role="status">
         <div style={{ flex: 1 }}>
           <div style={{ color: "var(--fg-1)" }}>
             {panel.make === "phone"
@@ -600,7 +600,7 @@ type OpenLinkProps = {
 function OpenLink(props: OpenLinkProps) {
   const words = PANEL_WORDS[props.make];
   return (
-    <div className="fm-devices-panel" data-panel-state="open" data-panel-holds={words.thing}>
+    <div className="gm-devices-panel" data-panel-state="open" data-panel-holds={words.thing}>
       <SectionLabel>{words.label}</SectionLabel>
       <LinkBody {...props} />
     </div>
@@ -634,7 +634,7 @@ function PhonePanel({
   const id = useId();
   return (
     <div
-      className="fm-devices-panel"
+      className="gm-devices-panel"
       data-panel-state={panel.state}
       data-panel-holds="link"
       data-phone-step={step}
@@ -657,7 +657,7 @@ function PhonePanel({
         {panel.state === "app" ? (
           <>
             <PhoneStores />
-            <div className="fm-devices-panel-foot">
+            <div className="gm-devices-panel-foot">
               <Button size="sm" disabled={busy === "link"} onClick={() => onPhoneStep("join")}>
                 {m.settingsDevicesPanelPhoneHaveApp()}
               </Button>
@@ -699,16 +699,16 @@ export function PhoneStores({
   if (stores.length === 1)
     return (
       <>
-        <div className="fm-devices-panel-say">{m.settingsDevicesPanelPhoneAppScan()}</div>
+        <div className="gm-devices-panel-say">{m.settingsDevicesPanelPhoneAppScan()}</div>
         <PhoneCode link={stores[0]?.page ?? ""} label={m.settingsDevicesPhoneAppCodeLabel()} />
       </>
     );
   return (
     <>
-      <div className="fm-devices-panel-say">{m.settingsDevicesPanelPhoneAppScanStores()}</div>
-      <div className="fm-devices-stores">
+      <div className="gm-devices-panel-say">{m.settingsDevicesPanelPhoneAppScanStores()}</div>
+      <div className="gm-devices-stores">
         {stores.map(({ store, page }) => (
-          <figure key={store} className="fm-devices-store" data-phone-store={store}>
+          <figure key={store} className="gm-devices-store" data-phone-store={store}>
             <PhoneCode
               link={page}
               label={
@@ -769,7 +769,7 @@ function PhoneSteps({
     <div
       role="tablist"
       aria-label={m.settingsDevicesPanelPhoneSteps()}
-      className="fm-devices-steps"
+      className="gm-devices-steps"
       data-phone-steps=""
       onKeyDown={onKeyDown}
     >
@@ -777,7 +777,7 @@ function PhoneSteps({
         const done = index < at;
         return (
           <Fragment key={each.id}>
-            {index > 0 && <span className="fm-devices-step-rule" aria-hidden="true" />}
+            {index > 0 && <span className="gm-devices-step-rule" aria-hidden="true" />}
             <button
               ref={(node) => {
                 buttons.current[index] = node;
@@ -789,12 +789,12 @@ function PhoneSteps({
               aria-selected={each.id === step}
               aria-busy={busy && each.id !== step ? true : undefined}
               tabIndex={each.id === step ? 0 : -1}
-              className="fm-devices-step"
+              className="gm-devices-step"
               data-step={each.id}
               data-done={done ? "" : undefined}
               onClick={() => onStep(each.id)}
             >
-              <span className="fm-devices-step-mark" aria-hidden="true">
+              <span className="gm-devices-step-mark" aria-hidden="true">
                 {done ? (
                   <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
                     <path
@@ -851,26 +851,26 @@ function LinkBody({ invite, make, now, firewall, startCopied, onStop }: OpenLink
   const say = onlyPanelSay(make, invite.link) ?? words.say;
   return (
     <>
-      <div className="fm-devices-panel-say" data-device-panel-can={canOf(invite.link)}>
+      <div className="gm-devices-panel-say" data-device-panel-can={canOf(invite.link)}>
         {here(say.join(" "))}
       </div>
       {make === "phone" && (
         <>
-          <div className="fm-devices-panel-say">{here(phoneRouteWords(invite.link))}</div>
+          <div className="gm-devices-panel-say">{here(phoneRouteWords(invite.link))}</div>
           <PhoneCode link={invite.link} />
         </>
       )}
       {firewall && <FirewallLine firewall={firewall} />}
-      <div className="fm-devices-panel-line" data-device-copy-line="">
-        <code className="fm-devices-link" data-device-link="">
+      <div className="gm-devices-panel-line" data-device-copy-line="">
+        <code className="gm-devices-link" data-device-link="">
           {text}
         </code>
         <Button size="sm" onClick={() => void copy()}>
           {copied === "copied" ? m.settingsDevicesCopied() : words.copy}
         </Button>
       </div>
-      <div className="fm-devices-panel-foot">
-        <span className="fm-devices-count">
+      <div className="gm-devices-panel-foot">
+        <span className="gm-devices-count">
           {m.settingsDevicesWorksOnce({ left: linkTimeLeft(invite.expiresAt, now) })}
         </span>
         <Button variant="ghost" size="sm" onClick={onStop}>

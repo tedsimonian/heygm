@@ -58,7 +58,7 @@ export function BoardTagChips({
   const stop = chips.some((chip) => chipKey(chip.id) === at) ? at : chipKey(held);
   return (
     <div
-      className="fm-board-chips fm-board-tags"
+      className="gm-board-chips gm-board-tags"
       data-board-tags=""
       role="toolbar"
       aria-label={m.nowPanelTags()}
@@ -68,7 +68,7 @@ export function BoardTagChips({
         <button
           key={chipKey(chip.id)}
           type="button"
-          className="fm-board-chip"
+          className="gm-board-chip"
           data-board-tag={chipKey(chip.id)}
           aria-pressed={held === chip.id ? "true" : "false"}
           tabIndex={chipKey(chip.id) === stop ? 0 : -1}
@@ -77,7 +77,7 @@ export function BoardTagChips({
         >
           {chip.label}
           {chip.count !== null && (
-            <span className="fm-board-tag-n" data-board-tag-count="">
+            <span className="gm-board-tag-n" data-board-tag-count="">
               {chip.count}
             </span>
           )}
@@ -99,17 +99,17 @@ export function BoardTagTable({
   const stop = rows.some((row) => row.id === at) ? at : (rows[0]?.id ?? null);
   return (
     <table
-      className="fm-board-tag-table"
+      className="gm-board-tag-table"
       data-board-tag-table=""
       aria-label={m.nowPanelBoardTagsTable()}
     >
       <thead>
         <tr>
-          <th scope="col" className="fm-board-lane-label">
+          <th scope="col" className="gm-board-lane-label">
             {m.nowPanelTags()}
           </th>
           {BOARD_TAG_LANES.map((name) => (
-            <th key={name} scope="col" className="fm-board-lane-label">
+            <th key={name} scope="col" className="gm-board-lane-label">
               {BOARD_LANE_LABELS[name]}
             </th>
           ))}
@@ -121,7 +121,7 @@ export function BoardTagTable({
             <th scope="row">
               <button
                 type="button"
-                className="fm-board-tag-name"
+                className="gm-board-tag-name"
                 data-board-tag-row={row.id}
                 tabIndex={row.id === stop ? 0 : -1}
                 onFocus={() => setAt(row.id)}

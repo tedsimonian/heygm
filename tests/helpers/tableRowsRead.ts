@@ -30,7 +30,7 @@ function watchRows(table: string): { rows: Rows; stop: () => void } {
 /**
  * What `read` answers, and every row its statements returned from one table,
  * in the order they came back: how a test sees how much of the saved record a
- * read decoded, by work and never by time (docs/testing.md, the captain's B1
+ * read decoded, by work and never by time (docs/testing.md, the person's B1
  * timing rule). A statement counts when its text names the table.
  */
 export function tableRowsRead<T>(table: string, read: () => T): { answer: T; rows: Rows } {

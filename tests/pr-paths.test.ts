@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { prRuns } from "../scripts/pr-paths.ts";
 
-// INF-2915's plan, the captain's direction B with the light profile: a pull
+// A plan, the person's direction B with the light profile: a pull
 // request version that touches only tests, docs, release notes or the phone
 // app skips the build and the critical path, and every browser test runs only
 // when it touches the renderer or its browser tests. Each list is a real
@@ -17,11 +17,11 @@ describe("what a pull request version's build check runs", () => {
       ],
     ],
     [
-      "test(crew): pin the helpers supervisor's task moves and override words before they move",
+      "test(studio): pin the helpers supervisor's task moves and override words before they move",
       [
-        "release-notes/changes/crew-supervisor-moves-and-override-guardrails.json",
-        "src/core/orchestrator/crewSupervisor.moves.test.ts",
-        "src/core/orchestrator/crewSupervisor.overrides.test.ts",
+        "release-notes/changes/studio-supervisor-moves-and-override-guardrails.json",
+        "src/core/orchestrator/studioSupervisor.moves.test.ts",
+        "src/core/orchestrator/studioSupervisor.overrides.test.ts",
       ],
     ],
     [
@@ -35,7 +35,7 @@ describe("what a pull request version's build check runs", () => {
         "ios/HeyGM/HeyGMApp/PhoneSceneTouches.swift",
         "ios/HeyGM/HeyGMUITests/PhoneJourney+Rest.swift",
         "ios/HeyGM/HeyGMUITests/PhoneJourney+TalkDrafts.swift",
-        "release-notes/changes/phone-tap-after-scroll-opens-tapped-crewmate.json",
+        "release-notes/changes/phone-tap-after-scroll-opens-tapped-helper.json",
       ],
     ],
     // The website is its own package, built and checked by docs.yml.
@@ -50,7 +50,7 @@ describe("what a pull request version's build check runs", () => {
       ],
     ],
     // The Android app is its own Gradle project, built and checked by
-    // android.yml (INF-10335): the Android files of the change that started
+    // android.yml: the Android files of the change that started
     // its check.
     [
       "ci(android): an Android lane in CI on free Linux runners",

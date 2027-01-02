@@ -1,14 +1,14 @@
 import type { Scenario } from "../mockProvider";
 
-/** "add the shared one <id>" and "look for shared <words>", each one call of the first mate's. */
+/** "add the shared one <id>" and "look for shared <words>", each one call of the GM's. */
 export const ADD_LISTED_MARKER = "add the shared one ";
 export const FIND_LISTED_MARKER = "look for shared ";
 
-/** INF-17178: a listed add is one install_plugin call naming the listing, and a search one app_state read. */
+/** A listed add is one install_plugin call naming the listing, and a search one app_state read. */
 export const listedAdds: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream || hasToolResults) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream || hasToolResults) return undefined;
     const said = (marker: string) =>
       latestUserTail
         .split(marker)[1]

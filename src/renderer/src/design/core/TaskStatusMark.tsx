@@ -2,7 +2,7 @@ import { BATCH_GATE } from "@shared/batchGate";
 import { type TaskStatusReading, taskStatusLabel } from "@shared/taskPresentation";
 
 /**
- * One lifecycle shape at every density, independent of the stage's crew geometry.
+ * One lifecycle shape at every density, independent of the stage's studio geometry.
  * The SVG title is the standalone symbol's tooltip. A caller that already shows
  * the same status passes `nativeTitle={false}` and keeps the accessible name.
  */
@@ -14,12 +14,12 @@ export function TaskStatusMark({
   nativeTitle?: boolean;
 }) {
   const { mark } = reading;
-  // Working on a background wait, as the stage draws it (INF-676, INF-1777):
+  // Working on a background wait, as the stage draws it:
   // a dot in a dashed accent ring, so it never reads as Waiting on you's full
   // ring; the dot is the accent for checks, ember for local work. Out of
   // reach keeps the warn shape.
   const wait = reading.outOfReach ? undefined : reading.wait;
-  // Its computer is out of reach: the same shape, in warn (docs/helper.md).
+  // Its computer is out of reach: the same shape, in warn (docs/work-mode.md).
   const color = reading.outOfReach
     ? "var(--warn)"
     : wait === "checks" || wait === "batch"

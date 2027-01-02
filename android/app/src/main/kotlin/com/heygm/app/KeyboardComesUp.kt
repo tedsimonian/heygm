@@ -27,7 +27,7 @@ private val looksToCome = AtomicInteger()
 
 /**
  * How many fields' looks at their keyboard are still to come. A keyboard closed before its field's look comes back once,
- * the cost INF-14080 took, so the keyboard journeys wait until none is to come before they close the keyboard themselves.
+ * the cost an earlier task took, so the keyboard journeys wait until none is to come before they close the keyboard themselves.
  */
 internal fun keyboardLooksToCome(): Int = looksToCome.get()
 
@@ -45,8 +45,8 @@ private object SystemSoftKeyboard : SoftKeyboard {
 }
 
 /**
- * Brings up the keyboard a text field under `content`, in this window or one it opens, asked for and Android lost
- * (INF-14080). Android 16 removes a closed keyboard's surface half a second after it closed, and a field that takes the
+ * Brings up the keyboard a text field under `content`, in this window or one it opens, asked for and Android lost.
+ * Android 16 removes a closed keyboard's surface half a second after it closed, and a field that takes the
  * focus about a quarter of a second after that can start the keyboard's input with the keyboard never drawn. Android then
  * holds the ask as granted, so another tap or another show changes nothing; only a hide lets the next show through.
  *
@@ -54,7 +54,7 @@ private object SystemSoftKeyboard : SoftKeyboard {
  * keyboard every time, so each field's input is watched from its start and no later tap on it is.
  *
  * A field that asks sooner after the removal can have its window's insets report the keyboard up for a moment, from the
- * control of the removed surface the window still holds, and down again with no keyboard drawn (INF-14149). So only the
+ * control of the removed surface the window still holds, and down again with no keyboard drawn. So only the
  * keyboard as it stands when the wait is over counts, never one seen up before that.
  */
 @Composable

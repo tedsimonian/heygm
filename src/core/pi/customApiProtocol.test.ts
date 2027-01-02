@@ -127,8 +127,8 @@ describe.each(["openai-completions", "openai-responses"] as const)(
         sendCustomStream(
           res,
           wire.length === 1
-            ? callStream("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}')
-            : textStream("FIRSTMATE_CUSTOM_API_OK"),
+            ? callStream("gm_echo", '{"text":"GM_CUSTOM_API_OK"}')
+            : textStream("GM_CUSTOM_API_OK"),
         );
       });
       const config = candidate(base, protocol);
@@ -175,7 +175,7 @@ describe.each(["openai-completions", "openai-responses"] as const)(
               role: "assistant",
               tool_calls: [expect.objectContaining({ id: "check_call", type: "function" })],
             }),
-            { role: "tool", tool_call_id: "check_call", content: "FIRSTMATE_CUSTOM_API_OK" },
+            { role: "tool", tool_call_id: "check_call", content: "GM_CUSTOM_API_OK" },
           ]),
         );
       } else {
@@ -185,13 +185,13 @@ describe.each(["openai-completions", "openai-responses"] as const)(
             {
               type: "function_call_output",
               call_id: "check_call",
-              output: "FIRSTMATE_CUSTOM_API_OK",
+              output: "GM_CUSTOM_API_OK",
             },
           ]),
         );
       }
       const independent = await generateCustomApi(client(base), generation(protocol));
-      expect(textOf(independent)).toBe("FIRSTMATE_CUSTOM_API_OK");
+      expect(textOf(independent)).toBe("GM_CUSTOM_API_OK");
       expect(independent.usage.input).toBe(0);
       expect(independent.usage.output).toBe(0);
       expect(independent.usage.cost.total).toBeNaN();
@@ -207,10 +207,10 @@ describe.each(["openai-completions", "openai-responses"] as const)(
     });
 
     it.each([
-      ["unknown tool", "other_action", '{"text":"FIRSTMATE_CUSTOM_API_OK"}'],
-      ["wrong arguments", "firstmate_echo", '{"text":"wrong"}'],
-      ["extra arguments", "firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK","path":"ignored"}'],
-      ["malformed arguments", "firstmate_echo", '{"text":'],
+      ["unknown tool", "other_action", '{"text":"GM_CUSTOM_API_OK"}'],
+      ["wrong arguments", "gm_echo", '{"text":"wrong"}'],
+      ["extra arguments", "gm_echo", '{"text":"GM_CUSTOM_API_OK","path":"ignored"}'],
+      ["malformed arguments", "gm_echo", '{"text":'],
     ])("cannot grant proof for %s or execute another action", async (_case, name, args) => {
       let calls = 0;
       const base = await fixture((_req, res) => {
@@ -258,7 +258,7 @@ describe.each(["openai-completions", "openai-responses"] as const)(
         checkCustomApiModel({ ...config, limits: { context: 100, output: 100 } }),
       ).rejects.toMatchObject({ category: "limits" });
       expect(requests).toBe(0);
-      // INF-202: a message the old bytes-per-token check refused is sent.
+      // A message the old bytes-per-token check refused is sent.
       expect(
         textOf(
           await generateCustomApi(client(base), {
@@ -297,8 +297,8 @@ describe.each(["openai-completions", "openai-responses"] as const)(
         sendCustomStream(
           res,
           requests % 2
-            ? callStream("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}')
-            : textStream("FIRSTMATE_CUSTOM_API_OK"),
+            ? callStream("gm_echo", '{"text":"GM_CUSTOM_API_OK"}')
+            : textStream("GM_CUSTOM_API_OK"),
         );
       });
       const config = candidate(base, protocol);
@@ -344,8 +344,8 @@ describe.each(["openai-completions", "openai-responses"] as const)(
           sendCustomStream(
             res,
             wire.length === 1
-              ? callStream("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}')
-              : textStream(wire.length === 2 ? "FIRSTMATE_CUSTOM_API_OK" : answer),
+              ? callStream("gm_echo", '{"text":"GM_CUSTOM_API_OK"}')
+              : textStream(wire.length === 2 ? "GM_CUSTOM_API_OK" : answer),
           );
         });
         const config = candidate(base, protocol);
@@ -368,8 +368,8 @@ describe.each(["openai-completions", "openai-responses"] as const)(
         sendCustomStream(
           res,
           requests === 1
-            ? callStream("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}')
-            : textStream(requests === 2 ? "FIRSTMATE_CUSTOM_API_OK" : "47"),
+            ? callStream("gm_echo", '{"text":"GM_CUSTOM_API_OK"}')
+            : textStream(requests === 2 ? "GM_CUSTOM_API_OK" : "47"),
         );
       });
       await expect(
@@ -385,8 +385,8 @@ describe.each(["openai-completions", "openai-responses"] as const)(
         sendCustomStream(
           res,
           requests === 1
-            ? callStream("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}')
-            : textStream("FIRSTMATE_CUSTOM_API_OK"),
+            ? callStream("gm_echo", '{"text":"GM_CUSTOM_API_OK"}')
+            : textStream("GM_CUSTOM_API_OK"),
         );
       });
       const proof = await checkCustomApiModel(candidate(base, protocol), undefined, (options) => {
@@ -530,9 +530,7 @@ it.each([
     ...generation("openai-responses"),
     context: normalizeContext({
       messages: [],
-      tools: [
-        { name: "firstmate_echo", description: "Synthetic tool", parameters: Type.Object({}) },
-      ],
+      tools: [{ name: "gm_echo", description: "Synthetic tool", parameters: Type.Object({}) }],
     }),
   }).catch((error: unknown) => error);
   expect(result).toHaveProperty("category");
@@ -543,7 +541,7 @@ it.each([
 it.each(["arguments", "name"] as const)(
   "Responses keeps the streamed tool call when the finalized %s disagrees",
   async (kind) => {
-    const original = customResponsesCall("firstmate_echo", '{"text":"safe"}');
+    const original = customResponsesCall("gm_echo", '{"text":"safe"}');
     const stream =
       kind === "arguments"
         ? original.replace(
@@ -551,8 +549,7 @@ it.each(["arguments", "name"] as const)(
             '"arguments":"{\\"text\\":\\"changed\\"}","status":"completed"}]}"',
           )
         : original.replace(
-            '"name":"firstmate_echo","' +
-              '"arguments":"{\\"text\\":\\"safe\\"}","status":"completed"}]}"',
+            '"name":"gm_echo","' + '"arguments":"{\\"text\\":\\"safe\\"}","status":"completed"}]}"',
             '"name":"different","arguments":"{\\"text\\":\\"safe\\"}","status":"completed"}]}"',
           );
     const base = await fixture((_req, res) => sendCustomStream(res, stream));
@@ -560,13 +557,11 @@ it.each(["arguments", "name"] as const)(
       ...generation("openai-responses"),
       context: normalizeContext({
         messages: [],
-        tools: [
-          { name: "firstmate_echo", description: "Synthetic tool", parameters: Type.Object({}) },
-        ],
+        tools: [{ name: "gm_echo", description: "Synthetic tool", parameters: Type.Object({}) }],
       }),
     });
     expect(callsOf(reply)).toEqual([
-      { id: "check_call|fc_1", name: "firstmate_echo", arguments: { text: "safe" } },
+      { id: "check_call|fc_1", name: "gm_echo", arguments: { text: "safe" } },
     ]);
   },
 );
@@ -1083,7 +1078,7 @@ it.each(["openai-completions", "openai-responses"] as const)(
     const [sent = 0] = received;
     expect(sent).toBeGreaterThan(1.9 * room);
     expect(sent).toBeLessThanOrEqual(customApiRequestBytes(limits.context));
-    // INF-202: a byte past the old admission estimate is still sent. The wire
+    // A byte past the old admission estimate is still sent. The wire
     // cap, not a token estimate, is what refuses before anything leaves.
     expect(textOf(await generateCustomApi(turn, conversation(fill + 1)))).toBe("read");
     expect(received).toHaveLength(2);
@@ -1175,7 +1170,7 @@ function proxyEnding(body: string, usage = { input: 20, output: 8 }): string {
 }
 
 it("treats a streamed context overflow as the refusal, and discards the server text", async () => {
-  // INF-202: an overflow reported inside the reply, not as an error status.
+  // An overflow reported inside the reply, not as an error status.
   const base = await fixture((_req, res) => {
     sendCustomStream(
       res,
@@ -1195,7 +1190,7 @@ it("treats a streamed context overflow as the refusal, and discards the server t
 });
 
 it("keeps a reply that used its full output allowance and stopped there", async () => {
-  // INF-202: a reply that used the allowance it was given is kept.
+  // A reply that used the allowance it was given is kept.
   const base = await fixture(async (req, res) => {
     const body = await bodyOf(req);
     const asked = Number(body.max_completion_tokens ?? body.max_tokens);
@@ -1255,15 +1250,15 @@ it("accepts a working proxy ending on the connection check and reads its usage",
     sendCustomStream(
       res,
       requests === 1
-        ? proxyEnding(customChatCall("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}'))
-        : proxyEnding(customChatText("FIRSTMATE_CUSTOM_API_OK")),
+        ? proxyEnding(customChatCall("gm_echo", '{"text":"GM_CUSTOM_API_OK"}'))
+        : proxyEnding(customChatText("GM_CUSTOM_API_OK")),
     );
   });
   const proof = await checkCustomApiModel(candidate(base, "openai-completions"));
   expect(proof.profile).toBe("pi-capabilities-v4");
   expect(requests).toBe(3);
   const reply = await generateCustomApi(client(base), generation("openai-completions"));
-  expect(textOf(reply)).toBe("FIRSTMATE_CUSTOM_API_OK");
+  expect(textOf(reply)).toBe("GM_CUSTOM_API_OK");
   expect(reply.usage).toMatchObject({ input: 20, output: 8 });
   expect(reply.stopReason).toBe("stop");
 });
@@ -1299,7 +1294,7 @@ it.each(["openai-completions", "openai-responses"] as const)(
     expect(png.data.length / 3).toBeGreaterThan(input.limits.context);
     expect((await generateCustomApi(client(base), input)).stopReason).toBe("stop");
     expect(requests).toBe(1);
-    // INF-202: pixel size no longer refuses before the request is sent.
+    // Pixel size no longer refuses before the request is sent.
     expect(
       (
         await generateCustomApi(client(base), {
@@ -1330,7 +1325,7 @@ function assistant(
   return {
     role: "assistant",
     api: protocol,
-    provider: "firstmate-custom",
+    provider: "gm-custom",
     model: "synthetic-model",
     content,
     timestamp: 0,
@@ -1346,7 +1341,7 @@ function assistant(
   };
 }
 
-// INF-1996, accepted pictures=keep: three-picture comparisons must not rewrite prior requests.
+// Accepted pictures=keep: three-picture comparisons must not rewrite prior requests.
 it.each(["openai-completions", "openai-responses", "anthropic-messages"] as const)(
   "%s retains pictures and the serialized history across interleaved rereads",
   async (protocol) => {
@@ -1467,8 +1462,8 @@ describe("an OpenCode address's session header", () => {
       sendCustomStream(
         res,
         body.tools && !JSON.stringify(body.messages).includes('"role":"tool"')
-          ? customChatCall("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}')
-          : customChatText("FIRSTMATE_CUSTOM_API_OK"),
+          ? customChatCall("gm_echo", '{"text":"GM_CUSTOM_API_OK"}')
+          : customChatText("GM_CUSTOM_API_OK"),
       );
     });
     return { base, sessions };
@@ -1527,12 +1522,12 @@ describe("an OpenCode address's session header", () => {
   });
 });
 
-// INF-7872, part 1 of its approved plan: a local Qwen3 4B on Ollama, sent no
+// Part 1 of its approved plan: a local Qwen3 4B on Ollama, sent no
 // reasoning level, spent the check's whole 128 tokens reasoning and stopped at
 // its allowance, so Save refused it; given room it called the tool after 214 to
 // 497 tokens. Its server streams that reasoning in the `reasoning` field.
 describe("a check reply that ran out of room only reasoning", () => {
-  const thought = "The check asks me to call firstmate_echo with the token, so I will.";
+  const thought = "The check asks me to call gm_echo with the token, so I will.";
   // How the 128-token reply shows it only reasoned: streamed reasoning, the
   // same beside a blank text delta, or reasoning tokens counted but never sent.
   const outOfRoom = {
@@ -1571,8 +1566,8 @@ describe("a check reply that ran out of room only reasoning", () => {
           (transcript.includes("data:image/png;base64,")
             ? customChatText("47")
             : transcript.includes('"role":"tool"')
-              ? customChatText("FIRSTMATE_CUSTOM_API_OK")
-              : customChatCall("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}')),
+              ? customChatText("GM_CUSTOM_API_OK")
+              : customChatCall("gm_echo", '{"text":"GM_CUSTOM_API_OK"}')),
       );
     });
   }
@@ -1644,12 +1639,12 @@ describe("a check reply that ran out of room only reasoning", () => {
       const transcript = JSON.stringify(payload);
       if (transcript.includes('"type":"image"')) writeAnthropicText(res, 0, "47");
       else if (transcript.includes('"type":"tool_result"'))
-        writeAnthropicText(res, 0, "FIRSTMATE_CUSTOM_API_OK");
+        writeAnthropicText(res, 0, "GM_CUSTOM_API_OK");
       else {
         writeAnthropicToolUse(res, 0, {
           id: `toolu_${wire.length}`,
-          name: "firstmate_echo",
-          args: { text: "FIRSTMATE_CUSTOM_API_OK" },
+          name: "gm_echo",
+          args: { text: "GM_CUSTOM_API_OK" },
         });
         finishAnthropicStream(res, "tool_use", 20);
         return;
@@ -1679,8 +1674,8 @@ describe("a check reply that ran out of room only reasoning", () => {
           (transcript.includes("data:image/png;base64,")
             ? customChatText("47")
             : transcript.includes('"role":"tool"')
-              ? customChatText("FIRSTMATE_CUSTOM_API_OK")
-              : customChatCall("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}')),
+              ? customChatText("GM_CUSTOM_API_OK")
+              : customChatCall("gm_echo", '{"text":"GM_CUSTOM_API_OK"}')),
       );
     });
     const config = {

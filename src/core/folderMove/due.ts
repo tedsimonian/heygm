@@ -10,7 +10,7 @@ import { leftBehind } from "./tree";
  * Whether the one-time move is due (./move.ts), read cheaply and
  * synchronously before anything opens a folder: the window asks before
  * Electron reads its folder, and the work mode before it opens its work
- * (docs/helper.md, "Under the other name"). Nothing here loads the move
+ * (docs/work-mode.md, "Under the other name"). Nothing here loads the move
  * itself.
  */
 

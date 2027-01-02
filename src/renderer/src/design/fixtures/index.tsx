@@ -17,11 +17,11 @@ import { UiKitGallery } from "./UiKitGallery";
  * (`personal/personalPlugins.ts`): same chrome, same body region.
  *
  * It is OFF unless this window's own `localStorage` asks for it, which no
- * product path ever writes - nothing here reaches a captain's app.
+ * product path ever writes - nothing here reaches a person's app.
  */
 
 export const DESIGN_FIXTURES_KEY = "heygm.designFixtures";
-/** The same switch under Firstmate 3000's name, from before the HeyGM rename. */
+/** The same switch under GM 3000's name, from before the HeyGM rename. */
 const OLDER_DESIGN_FIXTURES_KEY = "fm3000.designFixtures";
 
 export function designFixturesEnabled(): boolean {
@@ -36,7 +36,7 @@ export function designFixturesEnabled(): boolean {
 }
 
 const manifest: PluginManifest = parsePluginManifest({
-  id: "firstmate-design-fixtures",
+  id: "gm-design-fixtures",
   name: "Design fixtures",
   version: "1.0.0",
   contributes: {

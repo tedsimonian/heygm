@@ -1,6 +1,6 @@
 import type { Scenario } from "../mockProvider";
 
-/** The first mate's card a journey selects words in to copy them with the pointer. */
+/** The GM's card a journey selects words in to copy them with the pointer. */
 export const POINTER_COPY_PROMPT = "Show the release-check summary";
 export const POINTER_COPY_TITLE = "The release check failed on the Windows installer";
 /**
@@ -13,8 +13,8 @@ const BODY = `<p>${POINTER_COPY_PARAGRAPH}</p><p>Nothing else in the release wai
 
 export function pointerCopy(): Scenario {
   return () =>
-    ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-      if (!wantsStream || hasToolResults || !isFirstmate) return undefined;
+    ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+      if (!wantsStream || hasToolResults || !isGm) return undefined;
       if (!latestUserTail.includes(POINTER_COPY_PROMPT)) return undefined;
       return {
         calls: [

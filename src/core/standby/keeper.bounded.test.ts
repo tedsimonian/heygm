@@ -21,7 +21,7 @@ import { packBytes, sha256Of } from "../homeMove/packs";
 import { readStandbyState, STANDBY_COPY, STANDBY_DIR, StandbyKeeper } from "./keeper";
 import { FULL_PART_BYTES, fullParts } from "./stream";
 
-// Outside issue #1061 (INF-12550): a full copy the home gave up was built
+// Outside issue #1061: a full copy the home gave up was built
 // again from nothing, each time holding the thread that answers the home.
 
 const STREAM = "2b0f5a0e-1f63-4a35-9d5b-1c1f6a3f0c11";

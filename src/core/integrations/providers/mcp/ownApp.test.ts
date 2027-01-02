@@ -220,7 +220,7 @@ describe("an MCP server that signs in only with the person's own app", () => {
     },
   );
 
-  // The captain's answer to question 1 of the X integration plan: "Any pair;
+  // The person's answer to question 1 of the X integration plan: "Any pair;
   // the waiting form names the token host" (docs/integrations.md, "An app of
   // the person's own").
   it("signs in where the token address is on another host than the page, the wait naming that host", async () => {
@@ -408,7 +408,7 @@ describe("the trade a kept app secret is added to", () => {
 
 /**
  * The rule the sign-in keeps for an app of your own (docs/integrations.md,
- * "An app of the person's own"; the captain's answer to question 1 of the X
+ * "An app of the person's own"; the person's answer to question 1 of the X
  * integration plan, "Any pair; the waiting form names the token host"): any
  * token address the documents name may take the app's code and secret, and
  * while the browser is open the form names its host whenever it is not the

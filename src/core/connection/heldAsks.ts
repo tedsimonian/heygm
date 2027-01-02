@@ -20,7 +20,7 @@ type Window = {
 
 /**
  * Each ask sent to one window (`liveToView`'s `one`), by its id, held for
- * the connection it went to (docs/view.md, "What the first mate asks of a
+ * the connection it went to (docs/view.md, "What the GM asks of a
  * window"). Only that connection answers it, and an ask stops being held one
  * way: its answer, its wait running out, or its window leaving.
  */
@@ -71,13 +71,13 @@ export function heldAsks<Client extends Window>() {
       return windows;
     },
     /**
-     * Whether a frame is a window's answer (`inf:view:answer`) to an ask held
+     * Whether a frame is a window's answer (`gm:view:answer`) to an ask held
      * for another connection or none, which is then dropped: an answer comes
      * from the connection its ask was sent to, never another window.
      */
     stray(channel: string, args: unknown, client: Client): boolean {
       return (
-        channel === "inf:view:answer" && !answered((args as unknown[] | undefined)?.[0], client)
+        channel === "gm:view:answer" && !answered((args as unknown[] | undefined)?.[0], client)
       );
     },
     left(client: Client) {

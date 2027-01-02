@@ -1,35 +1,35 @@
 /* A job's first page: the quest list beside its newest picture (docs/advanced-information.md). */
-.fm-quest {
+.gm-quest {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   padding-block: var(--space-1) var(--space-2);
   container-type: inline-size;
 }
-.fm-quest p {
+.gm-quest p {
   margin: 0;
 }
-.fm-quest .now {
+.gm-quest .now {
   overflow-wrap: anywhere;
   color: var(--fg-2);
 }
-.fm-quest .beside {
+.gm-quest .beside {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
 }
-.fm-quest ol,
-.fm-quest ul {
+.gm-quest ol,
+.gm-quest ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.fm-quest ol {
+.gm-quest ol {
   flex: 1 1 260px;
   min-width: 0;
 }
-.fm-quest ol li {
+.gm-quest ol li {
   position: relative;
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) auto;
@@ -39,23 +39,23 @@
   color: var(--fg-3);
 }
 /* Each step draws its own half of the line, so a step of two lines joins too. */
-.fm-quest ol li:not(:last-child)::before,
-.fm-quest ol li:not(:first-child)::after {
+.gm-quest ol li:not(:last-child)::before,
+.gm-quest ol li:not(:first-child)::after {
   content: "";
   position: absolute;
   inset-inline-start: 11px;
   width: 2px;
   background: var(--line-2);
 }
-.fm-quest ol li:not(:last-child)::before {
+.gm-quest ol li:not(:last-child)::before {
   top: calc(50% + 12px);
   bottom: 0;
 }
-.fm-quest ol li:not(:first-child)::after {
+.gm-quest ol li:not(:first-child)::after {
   top: 0;
   bottom: calc(50% + 12px);
 }
-.fm-quest .mark {
+.gm-quest .mark {
   display: grid;
   place-items: center;
   width: 24px;
@@ -64,20 +64,20 @@
   border-radius: var(--radius-s);
   background: var(--bg-1);
 }
-.fm-quest [data-quest-step="current"] {
+.gm-quest [data-quest-step="current"] {
   color: var(--fg-1);
   font-weight: 600;
 }
-.fm-quest [data-quest-step="current"] .mark {
+.gm-quest [data-quest-step="current"] .mark {
   border-color: var(--accent);
 }
-.fm-quest [data-quest-step="done"] {
+.gm-quest [data-quest-step="done"] {
   color: var(--fg-2);
 }
-.fm-quest [data-quest-step="skipped"] > span:not(.mark) {
+.gm-quest [data-quest-step="skipped"] > span:not(.mark) {
   text-decoration: line-through;
 }
-.fm-quest ol button {
+.gm-quest ol button {
   min-height: 36px;
   padding: 0 var(--space-2);
   border: 0;
@@ -89,21 +89,21 @@
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-.fm-quest ol button:hover,
-.fm-quest ol button[aria-expanded="true"] {
+.gm-quest ol button:hover,
+.gm-quest ol button[aria-expanded="true"] {
   background: var(--bg-3);
   color: var(--fg-1);
 }
-.fm-quest ol li > span:not(.mark) {
+.gm-quest ol li > span:not(.mark) {
   padding-inline: var(--space-2);
 }
-.fm-quest em {
+.gm-quest em {
   font-style: normal;
   font-weight: 400;
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
-.fm-quest .picture {
+.gm-quest .picture {
   flex: 1 1 280px;
   min-width: 0;
   padding: 0;
@@ -113,35 +113,35 @@
   background: var(--bg-1);
   cursor: zoom-in;
 }
-.fm-quest .picture img {
+.gm-quest .picture img {
   display: block;
   width: 100%;
   height: 220px;
   object-fit: contain;
 }
-.fm-quest section {
+.gm-quest section {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-m);
   background: var(--bg-1);
 }
-.fm-quest h3 {
+.gm-quest h3 {
   margin: 0 0 var(--space-1);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--fg-1);
 }
-.fm-quest section li {
+.gm-quest section li {
   display: flex;
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-1) 0;
   color: var(--fg-2);
 }
-.fm-quest section li > span:first-child {
+.gm-quest section li > span:first-child {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.fm-quest .page {
+.gm-quest .page {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -151,11 +151,11 @@
   background: var(--bg-1);
   color: var(--fg-2);
 }
-.fm-quest .ways {
+.gm-quest .ways {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-.fm-quest .ways > .fm-advanced-button {
+.gm-quest .ways > .gm-advanced-button {
   margin-inline-start: auto;
 }

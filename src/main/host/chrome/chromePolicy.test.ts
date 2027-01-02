@@ -4,9 +4,9 @@ import { readInstalledBrowserPolicy } from "./chromePolicy";
 
 /**
  * An installed browser's own managed policy, read where the browser reads
- * it, decides whether the crew's browser may open in it under
+ * it, decides whether the studio's browser may open in it under
  * disableBuiltInBrowserEngine: RemoteDebuggingAllowed off refuses, and each
- * force-installed extension is waited for (INF-10824's goal). The sources
+ * force-installed extension is waited for (an earlier task's goal). The sources
  * here are written as an administrator writes them.
  */
 
@@ -118,7 +118,7 @@ describe("an installed browser's own managed policy", () => {
     });
   });
 
-  // INF-10824's review, F6: docs/task-browser.md says ExtensionSettings
+  // A review, F6: docs/task-browser.md says ExtensionSettings
   // force_installed entries are waited for; on Windows that policy is a
   // string value holding JSON, and one entry may name several ids.
   it("reads ExtensionSettings from the registry, an entry naming several extensions", async () => {
@@ -148,7 +148,7 @@ describe("an installed browser's own managed policy", () => {
     });
   });
 
-  // INF-10824's review, F15 (the captain's answer: PowerShell only where
+  // A review, F15 (the person's answer: PowerShell only where
   // reg.exe is blocked): a hive with no Google key, as HKCU usually is, has
   // no policy, and must not start PowerShell where reg.exe answers.
   it("reads a missing vendor key with reg.exe alone, starting no PowerShell", async () => {
@@ -178,7 +178,7 @@ describe("an installed browser's own managed policy", () => {
     expect(started).not.toContain(io.powershell);
   });
 
-  // INF-10824's review, F7 (the captain's answer: fall back to PowerShell, as
+  // A review, F7 (the person's answer: fall back to PowerShell, as
   // the app's own policy reader does): an organization may block reg.exe for
   // every account, and the browser's policy must still be read.
   it("reads the policy through PowerShell where reg.exe is blocked", async () => {

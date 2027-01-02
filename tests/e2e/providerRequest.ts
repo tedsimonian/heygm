@@ -9,8 +9,8 @@ import { decode } from "@toon-format/toon";
 import { NotPlainCommand, type PlainCommand, shellCommands } from "../../src/core/axi/commandLine";
 import { SEAT_COMMAND_TOOL_NAME } from "../../src/core/axi/seatCommands";
 import { SEAT_COMMANDS, seatCommandWords } from "../../src/core/axi/seatRegistry";
-import type { WakeChoice } from "../../src/core/orchestrator/captainWakes";
 import { CHECK_OBSERVATIONS_LEAD } from "../../src/core/orchestrator/deliveryWakes";
+import type { WakeChoice } from "../../src/core/orchestrator/personWakes";
 import {
   PENDING_RESPONSES_END,
   PENDING_RESPONSES_OPENING,
@@ -28,11 +28,11 @@ export type ProviderContext = {
   directions?: string | { note: string; rows?: Array<Record<string, unknown>> };
   repos: Array<{ name: string; repo_id: string; lives?: string }>;
   /** Started work: running, idle, paused or held. */
-  crew: Array<{ task_id: string; title: string; status: string; model?: string }>;
+  studio: Array<{ task_id: string; title: string; status: string; model?: string }>;
   /** After a fold, a project's `delivery` here says its row stands in for the one in repos. */
   project_scopes?: { projects: Array<{ repo_id: string; name: string; delivery?: string }> };
-  /** After a fold, the quiet rows of crew, one line each. */
-  crew_lines?: Array<{ key: string; title: string; waits_on: string }>;
+  /** After a fold, the quiet rows of studio, one line each. */
+  studio_lines?: Array<{ key: string; title: string; waits_on: string }>;
   /** Unstarted work is a count per project; the tasks query reads it. */
   backlog?: Array<{ project: string; unstarted: number; on_request?: number }>;
   project_filter?: string;
@@ -110,9 +110,9 @@ export function providerMessages(body: string): ProviderMessage[] {
 }
 
 /**
- * Whether a request is the crewmate's of the task with this title. The
- * captain's words precede the goal, so the task is known by its goal line,
- * not its position (INF-1366).
+ * Whether a request is the helper's of the task with this title. The
+ * person's words precede the goal, so the task is known by its goal line,
+ * not its position.
  */
 export function isTaskRequest(body: string, title: string): boolean {
   return (
@@ -141,8 +141,8 @@ function parsedArgs(text: string | undefined): Record<string, unknown> {
  * dialect carried them: chat completions put them on an assistant message's
  * `tool_calls`, Anthropic's messages as `tool_use` parts, the Responses API
  * as `function_call` items. Read from the calls themselves, never from the
- * request's text, where an answer may repeat a command's words. A first mate
- * served commands (docs/axi-commands.md, "The first mate's commands") calls a
+ * request's text, where an answer may repeat a command's words. A GM
+ * served commands (docs/axi-commands.md, "The GM's commands") calls a
  * tool by running its command through the command tool, so each such command
  * reads as the call it runs (`asSeatCalls`).
  */
@@ -172,7 +172,7 @@ export function providerToolCalls(body: string): ProviderToolCall[] {
     .flatMap(asSeatCalls);
 }
 
-/** Each first mate command, `command verb`, and the tool it runs (`SEAT_COMMANDS`). */
+/** Each GM command, `command verb`, and the tool it runs (`SEAT_COMMANDS`). */
 const SEAT_TOOL_BY_WORDS = new Map<string, string>(
   SEAT_COMMANDS.flatMap((entry) =>
     entry.verbs.map(({ verb, tool }) => [`${entry.command} ${verb}`, tool] as const),
@@ -217,8 +217,8 @@ function seatCommandArgs(argv: readonly string[]): Record<string, unknown> | und
 }
 
 /**
- * A call as the calls it runs: a call of the first mate's command tool reads
- * as the calls its line runs (`seatLineCalls`); a line naming no first mate
+ * A call as the calls it runs: a call of the GM's command tool reads
+ * as the calls its line runs (`seatLineCalls`); a line naming no GM
  * command, or that is not plain commands, and every other call stay as they
  * were made.
  */
@@ -229,11 +229,11 @@ function asSeatCalls(call: ProviderToolCall): ProviderToolCall[] {
 }
 
 /**
- * The tool calls a first mate's command line runs, the one reading of a line
+ * The tool calls a GM's command line runs, the one reading of a line
  * every reader here counts from: each command's call, a help read as none,
  * and a line holding another program or JSON that does not parse as none at
  * all, since the command tool then runs nothing of it. Undefined for a line
- * that is not plain commands or names no first mate command.
+ * that is not plain commands or names no GM command.
  */
 function seatLineCalls(line: string): ProviderToolCall[] | undefined {
   let commands: PlainCommand[];
@@ -276,25 +276,25 @@ export function requestToolNames(body: string): string[] {
   });
 }
 
-/** The command tool under either name a first mate's request offers it by. */
+/** The command tool under either name a GM's request offers it by. */
 const SEAT_COMMAND_TOOL_NAMES = [
   SEAT_COMMAND_TOOL_NAME,
   `${CLAUDE_SEAT_TOOL_PREFIX}${SEAT_COMMAND_TOOL_NAME}`,
 ];
 
 /**
- * A line of the list a first mate served commands is told its tools by: the tool, then the call
+ * A line of the list a GM served commands is told its tools by: the tool, then the call
  * template of its command, which opens with the command and verb.
  */
 const SEAT_COMMAND_LISTED = /^- ([a-z_]+): `([a-z-]+ [a-z-]+)(?: [^`]*)?` - /gm;
 
 /**
- * The tools a first mate's request gives it, by each tool's own name: the
+ * The tools a GM's request gives it, by each tool's own name: the
  * ones it offers and, where it offers the command tool in their place
- * (docs/axi-commands.md, "The first mate's commands"), the ones its
+ * (docs/axi-commands.md, "The GM's commands"), the ones its
  * instructions list a command for.
  */
-export function firstmateToolNames(body: string): string[] {
+export function gmToolNames(body: string): string[] {
   const offered = requestToolNames(body);
   if (!offered.some((name) => SEAT_COMMAND_TOOL_NAMES.includes(name))) return offered;
   const listed = [...servedInstructions(body).matchAll(SEAT_COMMAND_LISTED)].flatMap(
@@ -381,27 +381,27 @@ export function holdsSegment(turn: ServedTurn, segment: ServedSegment): boolean 
 }
 
 /**
- * The user's click on one of the Firstmate's cards, as the Firstmate is
+ * The user's click on one of the GM's cards, as the GM is
  * served it: the facts the spec read off the card (`window.heygm.cards`)
- * rendered by the product's own wake renderer and framed as the captain's
+ * rendered by the product's own wake renderer and framed as the person's
  * turn. The served body is prose and carries no typed facts, so the only
  * honest recognition is this: expect the whole segment the facts render to,
  * never a phrase copied out of it.
  */
-export function captainCardChoice(
+export function personCardChoice(
   card: { id: string; title: string; taskId?: string },
   choice: WakeChoice,
 ): ServedSegment {
   return served({
     kind: "user",
-    origin: "captain",
+    origin: "person",
     body: renderWake({
-      facts: { kind: "card-choice", to: "firstmate", source: "chrome", card, choice },
+      facts: { kind: "card-choice", to: "gm", source: "chrome", card, choice },
     }),
   });
 }
 
-/** INF-1555 F12: scripted crews read the tool's typed facts, never retired readiness prose. */
+/** An earlier task F12: scripted studios read the tool's typed facts, never retired readiness prose. */
 export function checkFactsSnapshot(reading: string): CheckSnapshot | undefined {
   const line = reading.split("\n").find((line) => line.startsWith("facts: "));
   if (!line) return undefined;
@@ -416,7 +416,7 @@ export function checkFactsSnapshot(reading: string): CheckSnapshot | undefined {
 }
 
 /**
- * INF-2214: these generic operational notices acknowledge delivery, not a
+ * These generic operational notices acknowledge delivery, not a
  * new assignment. Preserve the raw provider request for evidence; only the
  * deterministic stand-in's scenario routing omits their quoted old commands.
  */
@@ -456,10 +456,10 @@ export function scriptedResponseInput(
             segment.kind === "context"
               ? { kind: "context", body: segment.body }
               : segment.kind === "user"
-                ? { kind: "user", origin: "captain", body: segment.body }
+                ? { kind: "user", origin: "person", body: segment.body }
                 : {
                     kind: "wake",
-                    origin: segment.origin === "captain" ? "agent" : (segment.origin ?? "agent"),
+                    origin: segment.origin === "person" ? "agent" : (segment.origin ?? "agent"),
                     body: segment.body,
                   },
         ),
@@ -544,7 +544,7 @@ export function sinceLastAsked(
 
 /**
  * Words made only of the check watch's notices, for `sinceLastAsked`: when
- * the app's own reading of a pushed version comes before the crewmate's, the
+ * the app's own reading of a pushed version comes before the helper's, the
  * watch steers its notice into the running turn (docs/forge.md, "The check
  * watch"), and it asks nothing new. A lane's rows due together ride one
  * message, a paragraph each (`laneTurnText`), so a message that also carries
@@ -555,7 +555,7 @@ export function onlyCheckNotices(words: string): boolean {
 }
 
 /**
- * The task a spawn_crewmate answer names (`crewTools.ts`): it is recorded
+ * The task a spawn_helper answer names (`studioTools.ts`): it is recorded
  * and starting, or queued behind a wait. The id comes first, followed by
  * the record's key and title after a comma when it has them, otherwise by
  * the semicolon. Undefined for any other answer.
@@ -583,11 +583,11 @@ export function servedInstructions(body: string): string {
 }
 
 /**
- * The captain message a reply's served words name - a crewmate's thread
- * steer ("This is the captain's message N") or the first mate's about line
+ * The person message a reply's served words name - a helper's thread
+ * steer ("This is the person's message N") or the GM's about line
  * ("replied in its thread as message N") - as `answers_message`, which a
- * real answer passes: only a line naming it ends the captain's question
- * (the captain's "Only a line that says it answers it; a handoff stays
+ * real answer passes: only a line naming it ends the person's question
+ * (the person's "Only a line that says it answers it; a handoff stays
  * open"). Empty when the words name none, so an acknowledgement stays unnamed.
  */
 export function answering(served: string): { answers_message?: number } {
@@ -611,7 +611,7 @@ function callOpening(name: string): string {
 }
 
 /**
- * Every line a first mate's command tool was called with in `body`: the
+ * Every line a GM's command tool was called with in `body`: the
  * `command` of a call whose arguments ride as JSON text (chat completions,
  * the Responses API) or as an object (Anthropic's messages).
  */
@@ -636,8 +636,8 @@ function seatCommandLines(body: string): string[] {
  * not parsed JSON, because some callers pass only a request's tail. Short
  * string fields may sit between the name and the call's arguments: Pi 1.8.0's
  * Responses items carry `"status":"completed"` there. A definition carries
- * `parameters` or `input_schema`, never `arguments` or `input`. A first mate
- * served commands (docs/axi-commands.md, "The first mate's commands") calls a
+ * `parameters` or `input_schema`, never `arguments` or `input`. A GM
+ * served commands (docs/axi-commands.md, "The GM's commands") calls a
  * tool by running its command through the command tool, so each such command
  * counts as that tool's call.
  */
@@ -653,12 +653,12 @@ export function toolCallCount(body: string, name: string): number {
   );
 }
 
-/** The crew a context holds: whole rows, and after a fold the quiet ones' lines, whose key every task tool takes. */
-function contextCrew(body: string): { task_id: string; title: string }[] {
+/** The studio a context holds: whole rows, and after a fold the quiet ones' lines, whose key every task tool takes. */
+function contextStudio(body: string): { task_id: string; title: string }[] {
   const context = latestContext(body);
   return [
-    ...(context?.crew ?? []),
-    ...(context?.crew_lines ?? []).map((line) => ({ task_id: line.key, title: line.title })),
+    ...(context?.studio ?? []),
+    ...(context?.studio_lines ?? []).map((line) => ({ task_id: line.key, title: line.title })),
   ];
 }
 
@@ -671,17 +671,17 @@ export function contextRepos(body: string): Array<[name: string, id: string]> {
   return [...whole, ...named].map((repo) => [repo.name, repo.repo_id]);
 }
 
-/** A started task's id off the context's crew, by a phrase its title holds. */
-export function findCrewTaskId(body: string, titleNeedle: string): string | undefined {
+/** A started task's id off the context's studio, by a phrase its title holds. */
+export function findStudioTaskId(body: string, titleNeedle: string): string | undefined {
   const needle = titleNeedle.trim();
   return needle
-    ? contextCrew(body).find((entry) => entry.title.includes(needle))?.task_id
+    ? contextStudio(body).find((entry) => entry.title.includes(needle))?.task_id
     : undefined;
 }
 
-/** A started task's id off the context's crew, by its exact title. */
+/** A started task's id off the context's studio, by its exact title. */
 export function indexTaskId(body: string, title: string): string | undefined {
-  return contextCrew(body).find((entry) => entry.title === title)?.task_id;
+  return contextStudio(body).find((entry) => entry.title === title)?.task_id;
 }
 
 /** A task's key off a `tasks` list's result, by its exact title. */
@@ -694,7 +694,7 @@ function queriedTaskKey(result: string | undefined, title: string): string | und
 }
 
 /**
- * Unstarted work is not in the context (INF-1712): the first mate reads it
+ * Unstarted work is not in the context: the GM reads it
  * with `tasks` by its title, then makes the call that names it by the key a
  * list row carries. Undefined once both went out; the caller's later moves
  * count two results more.

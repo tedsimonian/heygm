@@ -15,11 +15,11 @@ afterEach(async () => {
   for (const close of cleanup.splice(0)) await close();
 });
 
-/** The crewmate's github_read, bound to one seeded task's own reads. */
+/** The helper's github_read, bound to one seeded task's own reads. */
 async function readerOf(taskId: string) {
   const at = await fixture();
   const tool = bindTool(GITHUB_READ_TOOL, {
-    onGithubRead: (input) => at.service.readForCrew(taskId, input),
+    onGithubRead: (input) => at.service.readForStudio(taskId, input),
   });
   return {
     ...at,
@@ -27,7 +27,7 @@ async function readerOf(taskId: string) {
   };
 }
 
-// INF-7454: an outside intake send task holds a standing yes to post replies
+// An outside intake send task holds a standing yes to post replies
 // and has a shell, so a stranger's issue text must never reach it. It reads
 // only the facts a reply rests on.
 describe("github_read's fields", () => {
@@ -123,7 +123,7 @@ describe("github_read's fields", () => {
     expect(seen).toEqual([]);
   });
 
-  // INF-8950 finding 4: the cap measured the whole answer before the fields
+  // The cap measured the whole answer before the fields
   // were kept, so 80 reads that named fields came back at a smaller page and
   // 22 were refused, and one task made 99 reads to count issues.
   it("serves a listing over 256 KiB at the asked page in one read once its kept fields fit", async () => {

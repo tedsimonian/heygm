@@ -17,10 +17,10 @@ import type { Layout, PanelArrangement } from "./preferences";
 import { BUILTIN_SURFACES } from "./surfaces";
 
 /**
- * The one saved layout of the rails (INF-2344, captain: "Both: the tab, and
+ * The one saved layout of the rails (person: "Both: the tab, and
  * arranging on the rails"): every panel's slot and its place in it. The
  * panels here are the app's own, read from their folders, and three of the
- * captain's own as the core serves them.
+ * person's own as the core serves them.
  */
 const APP: ArrangedPanel[] = BUILTIN_SURFACES.map((surface) => ({
   id: surface.id,
@@ -57,7 +57,7 @@ function arrangement(
 
 describe("arrangePanels", () => {
   it("writes the arrangement once from where the rails drew each panel, so nothing moves", () => {
-    // A placement the captain chose before decides the slot, and the newest
+    // A placement the person chose before decides the slot, and the newest
     // More pick leads at its slot's edge: the top of a top group, the
     // bottom of a bottom group. The rest keep their declared order, ties on id.
     const before = layout({
@@ -139,7 +139,7 @@ describe("movePanel", () => {
 });
 
 describe("pickToEdge", () => {
-  // INF-2344, captain: "Yes, to the end of its slot, saved in the layout
+  // Person: "Yes, to the end of its slot, saved in the layout
   // where you can see it."
   it("moves a More row pick to its slot's end at the window's edge", () => {
     const saved = arrangement([], ["activity"], ["open-prs", "tokyo-clock"], ["now", "knowledge"]);
@@ -218,7 +218,7 @@ describe("defaultArrangement", () => {
 });
 
 describe("resetChangesLayout", () => {
-  // INF-8435: Reset to defaults went dim once the order matched the
+  // Reset to defaults went dim once the order matched the
   // default, though a More pick left from earlier still kept its header on
   // a short rail and only a reset clears it.
   const atDefault = layout({ arrangement: defaultArrangement(PANELS) });
@@ -264,7 +264,7 @@ describe("resetChangesLayout", () => {
 });
 
 describe("knownPanels", () => {
-  it("knows every app panel, gated or not, and the captain's own, but never the create-your-own-panel slot", () => {
+  it("knows every app panel, gated or not, and the person's own, but never the create-your-own-panel slot", () => {
     const view = (id: string): PersonalExtensionView => ({
       id,
       source: "yours",

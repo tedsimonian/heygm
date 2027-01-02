@@ -14,8 +14,8 @@ vi.mock("@shared/sitePages", async (original) => ({
 }));
 
 /**
- * The first mate's Connect your phone card in Settings -> Devices
- * (docs/devices.md, "Asking the first mate"; docs/ios.md, "Joining and
+ * The GM's Connect your phone card in Settings -> Devices
+ * (docs/devices.md, "Asking the GM"; docs/ios.md, "Joining and
  * trust"): its click opens the phone panel by + A phone's rule, so a first
  * phone gets the app before any link exists and a listed phone goes straight
  * to Join, which makes the link.
@@ -32,16 +32,16 @@ async function arrive() {
 test("the phone card opens at Get the app unless a phone is listed, and only Join makes a link", async () => {
   const bridge = fakeBridge(freshHome());
   const list: { listed: DeviceView[]; refuse: boolean } = { listed: [], refuse: false };
-  bridge.answer("inf:devices:list", () => {
-    if (list.refuse) throw refusedAs("inf:devices:list", "unavailable");
+  bridge.answer("gm:devices:list", () => {
+    if (list.refuse) throw refusedAs("gm:devices:list", "unavailable");
     return list.listed;
   });
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:devices:stop", { ok: true });
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("gm:devices:stop", { ok: true });
   bridge.answer(
-    "inf:devices:invite",
+    "gm:devices:invite",
     (request: DeviceInviteRequest): DeviceInvite => ({
       id: "link-1",
       link: LINK,
@@ -49,7 +49,7 @@ test("the phone card opens at Get the app unless a phone is listed, and only Joi
       expiresAt: Date.now() + 30 * 60_000,
     }),
   );
-  const invites = () => bridge.requests("inf:devices:invite");
+  const invites = () => bridge.requests("gm:devices:invite");
   await openSize();
   await openWindow(bridge);
   await openDevices();
@@ -79,5 +79,5 @@ test("the phone card opens at Get the app unless a phone is listed, and only Joi
   await arrive();
   await shown('[data-panel-state="app"]');
   expect(invites()).toHaveLength(1);
-  await expect.poll(() => bridge.requests("inf:devices:stop")).toEqual([["link-1"]]);
+  await expect.poll(() => bridge.requests("gm:devices:stop")).toEqual([["link-1"]]);
 });

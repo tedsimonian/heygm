@@ -10,8 +10,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { AxiChannel, type TaskShell } from "../axi/channel";
-import { withCrewShell } from "../claude/claudeCrewShell";
-import { ComputerBrowsers } from "../helper/browsers";
+import { withStudioShell } from "../claude/claudeStudioShell";
 import { hostEnv } from "../hostEnv";
 import { createEventBashTool } from "../pi/bashTool";
 import { windowsBash } from "../pi/windowsBash";
@@ -21,6 +20,7 @@ import { readProcesses } from "../placed/processResources";
 import { ShellGroups } from "../placed/shellGroups";
 import { windowsJobs } from "../placed/windowsProcesses";
 import { forkChildProcess } from "../sql/forkChildProcess";
+import { ComputerBrowsers } from "../workMode/browsers";
 import { type JobExit, JobManager, type JobStop, withJobStop } from "./jobManager";
 
 const exec = promisify(execFile);
@@ -66,7 +66,7 @@ afterEach(async () => {
 });
 
 /** A job manager and the load line that knows a task's own runs by its shells, as each app wires them. */
-function crewShell(dir: string): {
+function studioShell(dir: string): {
   line: LoadLine;
   jobs: JobManager;
   exits: JobExit[];
@@ -87,7 +87,7 @@ function crewShell(dir: string): {
   return { line, jobs, exits, shellGroups };
 }
 
-/** One load command in the task's shell, as a crewmate runs it: on Windows, in Git Bash. */
+/** One load command in the task's shell, as a helper runs it: on Windows, in Git Bash. */
 async function command(
   shell: TaskShell,
   dir: string,
@@ -109,12 +109,12 @@ async function command(
 }
 
 /**
- * INF-11899 part H: a crewmate waited an hour on its own earlier test job,
+ * A helper waited an hour on its own earlier test job,
  * which held its working copy: the job manager stopped jobs only for a whole
  * task or at quit, and the job's heavy run had taken its own place in the
- * line, in a process group of its own. A crewmate now stops one of its own
+ * line, in a process group of its own. A helper now stops one of its own
  * jobs with its load command's cancel, by the id its shell answered.
- * Fixture: the crewmate's bash tool and the home's load grant
+ * Fixture: the helper's bash tool and the home's load grant
  * (`withJobStop`), the real job manager running a background job in a task's
  * shell, whose command takes its own place through the real native load wrapper,
  * as a self-placing gate does; the real task channel and command processes.
@@ -125,7 +125,7 @@ async function command(
 describe.skipIf(process.platform === "win32")("stopping a task's own background job", () => {
   it("stops the owner's job and the heavy run it placed, refuses another task, and tells the end once", async () => {
     const dir = scratchDir("heygm-job-stop-");
-    const { line, jobs, exits } = crewShell(dir);
+    const { line, jobs, exits } = studioShell(dir);
     const channel = await AxiChannel.open({
       spawner: forkChildProcess(entry),
       binDir: bin,
@@ -140,7 +140,7 @@ describe.skipIf(process.platform === "win32")("stopping a task's own background 
       load: withJobStop(line.forTask("other"), jobs, "other"),
     });
 
-    // The crewmate's own bash tool, in a shell that has the load command.
+    // The helper's own bash tool, in a shell that has the load command.
     const bash = createEventBashTool(
       (input) =>
         jobs.run({
@@ -199,7 +199,7 @@ describe.skipIf(process.platform === "win32")("stopping a task's own background 
   // runs working. The shell here ends before its run asks, so only its kept group shows whose it is.
   it("takes the run a task's ended shell left behind, and no program the task did not start", async () => {
     const dir = scratchDir("heygm-job-owner-");
-    const { line, jobs } = crewShell(dir);
+    const { line, jobs } = studioShell(dir);
     const channel = await AxiChannel.open({
       spawner: forkChildProcess(entry),
       binDir: bin,
@@ -342,7 +342,7 @@ describe.runIf(process.platform === "win32")(
   () => {
     async function nestedRunJob() {
       const dir = scratchDir("heygm-job-stop-windows-");
-      const { line, jobs, exits } = crewShell(dir);
+      const { line, jobs, exits } = studioShell(dir);
       const channel = await AxiChannel.open({
         spawner: forkChildProcess(entry),
         binDir: bin,
@@ -418,10 +418,10 @@ describe.runIf(process.platform === "win32")(
     }, 180_000);
 
     // The ask on the line's false hold, as above. Git Bash leaves no parents to go up through, so
-    // a Claude crewmate's run is its task's here only by the job its shell claimed.
-    it("takes a Claude crewmate's run as its task's, and makes no job for a program the task did not start", async () => {
+    // a Claude helper's run is its task's here only by the job its shell claimed.
+    it("takes a Claude helper's run as its task's, and makes no job for a program the task did not start", async () => {
       const dir = scratchDir("heygm-job-owner-windows-");
-      const { line, shellGroups } = crewShell(dir);
+      const { line, shellGroups } = studioShell(dir);
       const channel = await AxiChannel.open({
         spawner: forkChildProcess(entry),
         binDir: bin,
@@ -431,7 +431,7 @@ describe.runIf(process.platform === "win32")(
       });
       channels.push(channel);
       const owner = channel.grant("owner", { load: line.forTask("owner") });
-      const env = withCrewShell(hostEnv(owner.env), { path: [bin] });
+      const env = withStudioShell(hostEnv(owner.env), { path: [bin] });
       const slashed = (path: string) => path.replace(/\\/g, "/");
       const program = join(dir, "payload.js");
       writeFileSync(program, "process.stdin.resume().on('end', () => process.exit(0));");

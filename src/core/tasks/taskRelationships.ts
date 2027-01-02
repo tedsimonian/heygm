@@ -3,7 +3,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskReferenceKind } from "../storage/taskReferenceStore";
 
 /**
- * The checked relationships between tasks (INF-1296 piece 2,
+ * The checked relationships between tasks (an earlier task,
  * `docs/task-record.md` "Relationships"): one contract over the parent
  * edge, the typed links and the three references a task names one of.
  * Each kind keeps its own rule; what they share is how they are read.
@@ -111,7 +111,7 @@ export type ReferenceCheck = {
 /**
  * Why a task cannot branch from work in another repository: one of its own
  * project is named, with its own, since "another project" would be untrue
- * there (INF-6536 finding 1).
+ * there.
  */
 export function elsewhereWords(
   field: string,
@@ -123,7 +123,7 @@ export function elsewhereWords(
   const theirs = repositoryName?.(source);
   const own = repositoryName?.(task);
   if (source.projectId === task.projectId && theirs && own)
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     return `${field} ${key} is in the ${theirs} repository and this task in ${own}; a task branches only from work in its own repository.`;
   return `${field} ${key} is in another project; a task branches only from work in its own project.`;
 }
@@ -161,5 +161,5 @@ export function referenceRefusal(
 
 /** The refusal when one task names both where it branches from and what it combines. */
 export const MERGE_FROM_BESIDE_BRANCH_FROM =
-  // i18n-exempt: tool text served to the first mate, never shown to a person
+  // i18n-exempt: tool text served to the GM, never shown to a person
   "merge_from and branch_from both say where a task starts: a task that combines others starts at the branch work goes into, so give one.";

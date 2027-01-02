@@ -15,10 +15,6 @@ import {
   COMPUTER_TAILNET,
   COMPUTER_UPDATING,
   COMPUTER_WORK_HOURS,
-  CREW_GROUPING,
-  CREW_GROUPING_NONE,
-  CREW_GROUPING_NONE_UNREAD,
-  CREW_LABELS,
   DEVICE_ADDS_BY_ADDRESS,
   DEVICE_SAVED_NAMES,
   DISCORD_INTEGRATION,
@@ -48,6 +44,10 @@ import {
   SIGN_IN_ATTEMPTS,
   SIZES_BELOW_100,
   SMALLER_SIZES,
+  STUDIO_GROUPING,
+  STUDIO_GROUPING_NONE,
+  STUDIO_GROUPING_NONE_UNREAD,
+  STUDIO_LABELS,
   SYSTEM_PACKAGE_HELLO,
   UPDATE_LET_GO_CHANGE,
   USAGE_WRAPPED_CHOICES,
@@ -78,7 +78,7 @@ export const DEVICES_FROM_A_VIEW = "devices-from-a-view" satisfies FoldedInto16;
  */
 export const BROWSER_FROM_ANY_VIEW = "browser-from-any-view" satisfies FoldedInto16;
 
-/** A view draws the captain's panels from the home's own files. */
+/** A view draws the person's panels from the home's own files. */
 export const PANELS_IN_EVERY_WINDOW = "panels-in-every-window" satisfies FoldedInto16;
 
 /**
@@ -132,9 +132,9 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, AMBIENT_PAUSE) ? [] : ["ambientPaused"]),
     ...(listsChange(hello.changes, AMBIENT_STYLE) ? [] : ["ambientStyle"]),
     ...(listsChange(hello.changes, AMBIENT_AWAY) ? [] : ["ambientPlaysWhenAway"]),
-    ...(listsChange(hello.changes, CREW_GROUPING) ? [] : ["crewGrouping"]),
-    ...(listsChange(hello.changes, CREW_GROUPING_NONE) ? [] : [CREW_GROUPING_NONE_UNREAD]),
-    ...(listsChange(hello.changes, CREW_LABELS) ? [] : ["crewLabels"]),
+    ...(listsChange(hello.changes, STUDIO_GROUPING) ? [] : ["studioGrouping"]),
+    ...(listsChange(hello.changes, STUDIO_GROUPING_NONE) ? [] : [STUDIO_GROUPING_NONE_UNREAD]),
+    ...(listsChange(hello.changes, STUDIO_LABELS) ? [] : ["studioLabels"]),
     ...(listsChange(hello.changes, CARD_VIEW) ? [] : ["cardView"]),
     ...(listsChange(hello.changes, SIDE_BY_SIDE_VIEWS) ? [] : ["sideBySideViews"]),
     ...(listsChange(hello.changes, PRIVATE_DETAILS_SHOWN) ? [] : ["privateDetailsShown"]),

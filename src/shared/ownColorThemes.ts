@@ -1,5 +1,5 @@
 // A person's own color themes (docs/themes.md, "Your own themes"): a theme
-// the first mate makes from someone's words, as at most six colors, never
+// the GM makes from someone's words, as at most six colors, never
 // code. The app works out every token from them and holds each floor
 // (./colorThemes.ts); this module is the format, its check and the names
 // the action line, the store and the window share.
@@ -18,15 +18,15 @@ import {
   workOutTheme,
 } from "./colorThemes";
 
-/** Each color's job, as the first mate is told it and as docs/themes.md's table says it. */
-// i18n-exempt: served to the first mate, a model, never shown
+/** Each color's job, as the GM is told it and as docs/themes.md's table says it. */
+// i18n-exempt: served to the GM, a model, never shown
 export const THEME_COLOR_JOBS = {
   background: "the window's own color; every surface steps from it, and Dark or Light follows it",
   text: "words",
   accent: "calm: done, links, the GM's light",
   hot: "working and attention",
   danger: "errors",
-  captain: "the person's own activity",
+  person: "the person's own activity",
 } as const satisfies Record<keyof ThemeSeed, string>;
 
 const color = z
@@ -39,7 +39,7 @@ const describedColor = (job: keyof ThemeSeed) =>
 
 const nameSchema = z.string().min(1).max(40).describe("The theme's name, as the person said it");
 
-/** A theme as the first mate asks for it: a name, a built-in theme to start from, and the colors that differ. */
+/** A theme as the GM asks for it: a name, a built-in theme to start from, and the colors that differ. */
 export const ownThemeAskSchema = z.strictObject({
   name: nameSchema,
   like: z
@@ -53,7 +53,7 @@ export const ownThemeAskSchema = z.strictObject({
       accent: describedColor("accent").optional(),
       hot: describedColor("hot").optional(),
       danger: describedColor("danger").optional(),
-      captain: describedColor("captain").optional(),
+      person: describedColor("person").optional(),
     })
     .describe("background and accent are needed unless like gives them"),
 });
@@ -69,7 +69,7 @@ export const savedOwnThemeSchema = z.strictObject({
     accent: color,
     hot: color,
     danger: color,
-    captain: color,
+    person: color,
   }),
 });
 export type SavedOwnTheme = z.infer<typeof savedOwnThemeSchema>;
@@ -91,7 +91,7 @@ export function findOwnTheme(
 
 /** What a name no saved theme has answers: the saved themes' names, to name one of them. */
 export function noOwnTheme(nameOrId: string, saved: readonly SavedOwnTheme[]): string {
-  // i18n-exempt: served to the first mate in English
+  // i18n-exempt: served to the GM in English
   return `No own theme ${nameOrId}. Saved: ${saved.map((own) => own.name).join(", ") || "none"}.`;
 }
 
@@ -104,20 +104,20 @@ export type CheckedOwnTheme =
  * Fills an ask's six colors and checks them. A color left out comes from
  * `like`; else text is worked out from the background and the rest are
  * Dark's or Light's own, by the background's base. A theme with any fault
- * is refused in words the first mate can act on.
+ * is refused in words the GM can act on.
  */
 export function checkOwnTheme(ask: OwnThemeAsk): CheckedOwnTheme {
   const refused = (why: string) => ({
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     refusal: `The theme was not saved, and nothing changed. ${why}`,
   });
   if (ask.like !== undefined && !isBuiltInTheme(ask.like))
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     return refused(`No built-in theme ${ask.like}. Built-in: ${BUILT_IN_THEME_IDS.join(", ")}.`);
   const start: Partial<ThemeSeed> = ask.like ? BUILT_IN_THEMES[ask.like].seed : {};
   const given = { ...start, ...ask.colors };
   if (!given.background || !given.accent)
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     return refused("Give background and accent, or like a built-in theme.");
   const shipped = shippedTokens(themeBase(given.background));
   const colors: ThemeSeed = {
@@ -126,18 +126,18 @@ export function checkOwnTheme(ask: OwnThemeAsk): CheckedOwnTheme {
     accent: given.accent,
     hot: given.hot ?? (shipped["--hot"] as string),
     danger: given.danger ?? (shipped["--danger"] as string),
-    captain: given.captain ?? (shipped["--captain"] as string),
+    person: given.person ?? (shipped["--person"] as string),
   };
   const lower = Object.fromEntries(
     Object.entries(colors).map(([job, value]) => [job, value.toLowerCase()]),
   ) as ThemeSeed;
   const worked = workOutTheme(lower);
-  // What the app would also have moved tells the first mate which colors were too dim to keep.
+  // What the app would also have moved tells the GM which colors were too dim to keep.
   if (worked.faults.length > 0)
     return refused(
       [
         ...worked.faults,
-        // i18n-exempt: served to the first mate in English
+        // i18n-exempt: served to the GM in English
         ...(worked.moved.length > 0 ? [`The app would also move ${worked.moved.join("; ")}.`] : []),
       ].join(" "),
     );

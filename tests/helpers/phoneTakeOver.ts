@@ -22,9 +22,9 @@ import { claimedPort } from "./claimedPort";
 import { scratchDir } from "./scratchDirs";
 
 /**
- * INF-4207 piece 9's phone part (`take-over` in scripts/phone-test-plan.ts): a computer that keeps a copy of the
+ * An earlier task's phone part (`take-over` in scripts/phone-test-plan.ts): a computer that keeps a copy of the
  * test home's record, standing in beside it. Its link for phones, its copy and its takeover are the core's own
- * (`StandbyPeers`, `StandbyKeeper`, `TakeOverHere`); only the first mate it starts is a stand-in: the test home
+ * (`StandbyPeers`, `StandbyKeeper`, `TakeOverHere`); only the GM it starts is a stand-in: the test home
  * itself answers again at its own key with the takeover's number, as the computer that took over would.
  */
 export type PhoneTakeOverHome = {
@@ -52,7 +52,7 @@ export function phoneTakeOverControls(home: PhoneTakeOverHome) {
   };
   const startStandby = async () => {
     const workDir = scratchDir("heygm-phone-standby-");
-    const own = createKeyIdentity("Firstmate device");
+    const own = createKeyIdentity("GM device");
     const deviceId = randomUUID();
     const name = "Test Mac Studio";
     const logged: string[] = [];
@@ -136,10 +136,10 @@ export function phoneTakeOverControls(home: PhoneTakeOverHome) {
       own: async () => ({ deviceId, name }),
       homeNumber: () => 1,
       inReach: () => homeAnswers,
-      // No first mate of its own answers on this stand-in computer.
-      firstMateHere: async () => false,
+      // No GM of its own answers on this stand-in computer.
+      gmHere: async () => false,
       filesOf: (move) => join(workDir, "moves", move, "files"),
-      // The stand-in first mate: the test home answers again at its own key, as the next home.
+      // The stand-in GM: the test home answers again at its own key, as the next home.
       arrive: async (order) => {
         homeNumber = order.homeNumber;
         tookOverNumber = order.homeNumber;

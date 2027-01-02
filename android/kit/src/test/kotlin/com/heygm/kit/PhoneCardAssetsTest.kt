@@ -44,7 +44,7 @@ class PhoneCardAssetsTest {
         "contentType" to JsonPrimitive(type),
     )
 
-    // Formal verification, the namespace rule (INF-11052): a card body's address reaches the computer only when it is
+    // Formal verification, the namespace rule: a card body's address reaches the computer only when it is
     // a minted picture, project-font, recording, sound-clip or proof-log name in its host's namespace, or the app's own
     // font by its file name; any other address asks the computer nothing. Each case takes a real name's shape and
     // changes one part of its address, so the expected answer is the change's own.
@@ -80,7 +80,7 @@ class PhoneCardAssetsTest {
         assertTrue("Some cases keep a real name", reached > CASES / 20)
     }
 
-    // Formal verification, the reading-back rule (INF-11052): a recording read in pieces gives back exactly the
+    // Formal verification, the reading-back rule: a recording read in pieces gives back exactly the
     // computer's bytes, asked from where the last piece ended, and a size that changes between pieces, a size past 16 MB
     // or none, an empty piece, or bytes past the size are refused. Every size up to MAX_SIZE bytes, every way the
     // computer may cut it into pieces, and each fault at each piece.
@@ -142,7 +142,7 @@ class PhoneCardAssetsTest {
         assertTrue(refused { Computer { _, _ -> piece(limit + 1, ByteArray(pieceBytes)) }.assets.load(RECORDING) })
     }
 
-    // INF-17658's plan, section 3: a card's library and engine reach the page a piece at a time, by minted names alone.
+    // A plan, section 3: a card's library and engine reach the page a piece at a time, by minted names alone.
     @Test fun aLibraryIsAskedForByItsMintedNameAPieceAtATime() {
         val engine = ByteArray(6) { (it + 1).toByte() }
         val computer = Computer { _, args -> piece(6, engine.copyOfRange(args[1].numeric!!.toInt(), 6)) }
@@ -197,7 +197,7 @@ class PhoneCardAssetsTest {
         assertEquals("A picture is not a diagram", PICTURE, runBlocking { computer.assets.withFaces(PICTURE) })
     }
 
-    // Formal verification, the data-file rule (INF-11137): a card body's request for a data file reaches the computer
+    // Formal verification, the data-file rule: a card body's request for a data file reaches the computer
     // only for a minted data-file name - an owner of 1 to 64 letters, digits, underscores or hyphens, a hyphen, 32
     // lowercase hex digits and `.json` (docs/card-authoring.md, "Data by reference") - and asks for exactly that name;
     // any other name asks the computer nothing and is refused with the words the card's script hears. Each case takes a
@@ -294,7 +294,7 @@ class PhoneCardAssetsTest {
             "fonts" to Host(null, listOf("woff2"), 0),
         )
 
-        /** Who keeps a card's files: a task's id, a crewmate's, or the startup note's own owner. */
+        /** Who keeps a card's files: a task's id, a helper's, or the startup note's own owner. */
         val OWNERS = listOf("8e3f395c", "phone-fixture", "release-notes", "c7d2a91f-41b8-4e0a-9d6c-2b5f8e3a1c70", "task_42")
         val FONTS = listOf("spacegrotesk-latin.woff2", "jetbrainsmono-latin.woff2", "spacegrotesk-latin-ext.woff2")
         val HEX = "0123456789abcdef"

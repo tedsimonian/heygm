@@ -35,7 +35,7 @@ export type SecretsAnswer = {
   secret?: SecretReference;
   requests?: UseReceipt[];
   receipt?: InjectAnswer;
-  /** The crew's pre-check: the failed check, or the checked run and its saved decision. */
+  /** The studio's pre-check: the failed check, or the checked run and its saved decision. */
   check?: UseCheck;
   /** An ask to keep secrets: waiting, kept with references, not kept, unavailable (its help beside it), or withdrawn. */
   ask?:
@@ -169,7 +169,7 @@ const COMMANDS: Record<string, AxiCommand<SecretsConnection>> = {
     usage:
       "ask --name '<name>' [--place '<place>'] [--how '<HTML>'] --reason '<why>' --id <ask> | ask --replace <reference> [--how '<HTML>'] --reason '<why>' --id <ask> | ask --secrets '<JSON list>' [--how '<HTML>'] --reason '<why>' --id <ask>",
     description:
-      'Ask the user to keep a secret, by name and reason, never a value: HeyGM draws its own field for them. When the work needs a secret the user has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: HeyGM draws its own field for the user, and you hear once which reference was kept, never the value. A value you can make yourself, such as a random token, is never asked of the user: keep it with `bring` from a generator, such as `openssl rand -hex 32` read as value. Keep the name short ("Bitbucket API token"). A place is only a short label such as staging that tells two secrets of one name apart. --place is only a short label that tells two secrets of one name apart, such as staging or production, never where to get it. When the user must make or find the secret themselves, give `--how`: the clearest layout of how to get it, which its help describes. --how is how the user gets it when they must make or find it themselves: an HTML fragment you design, drawn on the card under "How to get it", such as an <ol> of steps, a <ul class="inf-grid"> of exact scope names in <code>, a <table>, or <details> for what most need not read. Make it the clearest layout for this case. It may use only text, headings, paragraphs, lists, tables, details, code, kbd, mark and links (classes inf-mono, inf-muted, inf-row, inf-grid, inf-panel): no script, style, form field or picture. Each link is a full https:// address with that address as its text. --replace names one already kept that stopped working. --secrets asks for several on one card, as [{"name":"...","place":"...","replace":"..."}], with one --how for all of them. Answers at once; whether it was kept, and each reference, reach your inbox once. Cancel a waiting ask with cancel <ask>.',
+      'Ask the user to keep a secret, by name and reason, never a value: HeyGM draws its own field for them. When the work needs a secret the user has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: HeyGM draws its own field for the user, and you hear once which reference was kept, never the value. A value you can make yourself, such as a random token, is never asked of the user: keep it with `bring` from a generator, such as `openssl rand -hex 32` read as value. Keep the name short ("Bitbucket API token"). A place is only a short label such as staging that tells two secrets of one name apart. --place is only a short label that tells two secrets of one name apart, such as staging or production, never where to get it. When the user must make or find the secret themselves, give `--how`: the clearest layout of how to get it, which its help describes. --how is how the user gets it when they must make or find it themselves: an HTML fragment you design, drawn on the card under "How to get it", such as an <ol> of steps, a <ul class="gm-grid"> of exact scope names in <code>, a <table>, or <details> for what most need not read. Make it the clearest layout for this case. It may use only text, headings, paragraphs, lists, tables, details, code, kbd, mark and links (classes gm-mono, gm-muted, gm-row, gm-grid, gm-panel): no script, style, form field or picture. Each link is a full https:// address with that address as its text. --replace names one already kept that stopped working. --secrets asks for several on one card, as [{"name":"...","place":"...","replace":"..."}], with one --how for all of them. Answers at once; whether it was kept, and each reference, reach your inbox once. Cancel a waiting ask with cancel <ask>.',
     flags: {
       "--name": "value",
       "--place": "value",
@@ -284,7 +284,7 @@ export function secretsAxi(
     description:
       "Request approved program operations using secret references, ask the user to keep a secret, bring secrets from another tool, or give a kept secret to a connection. Task names are context, not secret authority. No value-returning command.",
     commands: COMMANDS,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     bare: "the secrets the user added, as the list command does",
     home: (connection) => call(connection, "list", "secrets.list", {}),
   };

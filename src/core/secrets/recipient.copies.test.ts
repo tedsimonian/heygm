@@ -13,8 +13,8 @@ import { canonical, sha256 } from "./custody";
 import { copiedSlots, operationKeys, prepareRecipient, recipientBase } from "./recipient";
 
 /**
- * Intent: part 1 of INF-7917's approved plan (protected-run-check), with the
- * captain's choice "Allow for this task in place, and native programs where
+ * Intent: part 1 of an approved plan (protected-run-check), with the
+ * person's choice "Allow for this task in place, and native programs where
  * they are": a protected run never names one of HeyGM's own task
  * commands; the app's git keeps working inside it; the check names which
  * parts start from a private copy; a native program runs where it is and is
@@ -83,7 +83,7 @@ describe("what reaches a protected run from the app's environment", () => {
       {
         PATH: "/Applications/HeyGM.app/Contents/Resources/git-bin:/usr/bin:/bin",
         HEYGM_GIT_DIR: "/Applications/HeyGM.app/Contents/Resources/git",
-        HEYGM_AXI_CHANNEL: "/Users/captain/Library/Application Support/heygm/axi/task.key",
+        HEYGM_AXI_CHANNEL: "/Users/person/Library/Application Support/heygm/axi/task.key",
       },
       "darwin",
       undefined,

@@ -31,11 +31,11 @@ import type { ChangeChecks } from "./changeChecks";
 import {
   type ChangeContext,
   type ChangeDeliveryOptions,
-  crewSignInText,
   type Located,
   numberLabel,
   projectOf,
   reviewOf,
+  studioSignInText,
 } from "./changeContext";
 import {
   atDispatch,
@@ -64,7 +64,7 @@ import { mergedPastRulesLine } from "./settleWords";
 import { mergesInOwnBatch, taskContributesUpstream } from "./workShape";
 
 /**
- * What naming a pull request does, in the answer that names it (INF-2490):
+ * What naming a pull request does, in the answer that names it:
  * it becomes the task's current change, and the card that merges it says
  * whether the task closes.
  */
@@ -78,8 +78,8 @@ type Reread =
 
 /**
  * Merge reviews (`docs/forge.md`, "A requested merge"): a pull request the
- * crew names by its number, kept on the task at the version read, shown on
- * a merge card and merged once on the captain's click - an ordinary
+ * studio names by its number, kept on the task at the version read, shown on
+ * a merge card and merged once on the person's click - an ordinary
  * one, or one past the branch rules.
  */
 export class MergeReviews {
@@ -107,7 +107,7 @@ export class MergeReviews {
       return "Merge review refused: pull must be the pull request's number.";
     }
     // The number is read in the task's own project, or in the other managed
-    // project the current change is in when it names that change (INF-2510).
+    // project the current change is in when it names that change.
     const target = this.options.tasks.get(taskId.trim())?.delivery?.checkTarget;
     const located = this.context.locate(
       taskId,
@@ -124,7 +124,7 @@ export class MergeReviews {
       return "Merge review refused: where this project lives has no pull requests to read.";
     }
     // Someone else's HeyGM Careful record is read only where the app
-    // writes one, a github.com pull request's description (INF-1793).
+    // writes one, a github.com pull request's description.
     const recorded = forge.kind === "github" && origin.host === GITHUB_COM;
     const read = await this.openPull(
       located,
@@ -162,7 +162,7 @@ export class MergeReviews {
       },
     );
     this.context.select(record, review, pull.url ?? null);
-    const checks = await this.checks.run(taskId, "crewmate");
+    const checks = await this.checks.run(taskId, "helper");
     const where = forge.place ?? "where the project lives";
     return [
       checks.text,
@@ -174,13 +174,13 @@ export class MergeReviews {
             `This change comes from a contributor's fork. Read its code before running it. Check out the reviewed commit unchanged, then ${appTool("prepare_change")} and ${appTool("open_change")} with presentation to publish the helpers' story in a comment and the merged commit, keeping the contributor's description.`,
             "Offer this contributor change with asks_first on its merge effect: the user's click authorizes merging this version. A later push needs a new review and a new click.",
             batch
-              ? // i18n-exempt: served to the reviewing crewmate, never shown to a person
+              ? // i18n-exempt: served to the reviewing helper, never shown to a person
                 "The user's click puts this pull request in line for the project's next batch instead of merging it alone, and approves it on the host at once under the user's sign-in. The batch carries the contributor's own commits unchanged under a merge commit, so the pull request reads merged when that batch merges. Your review comment for the contributor may say an approved change waits for the next batch; it never promises the merge."
-              : // i18n-exempt: served to the reviewing crewmate, never shown to a person
+              : // i18n-exempt: served to the reviewing helper, never shown to a person
                 "The user's click merges this pull request alone, not in a batch.",
             ...(pull.maintainerCanModify
               ? [
-                  // i18n-exempt: served to the reviewing crewmate, never shown to a person
+                  // i18n-exempt: served to the reviewing helper, never shown to a person
                   `The contributor allows maintainer edits, so the helpers may push to their branch, ${branch} in ${pull.headRepo}. Bring it up to date there only with an update that leaves the reviewed behavior unchanged, follow the project's own method for outside pull requests, and review the update's difference again with ${appTool("check_change")} pull before its merge card. After the user's click, declare such an update with conflictRepair. Anything else goes back to the contributor.`,
                 ]
               : []),
@@ -196,7 +196,7 @@ export class MergeReviews {
   }
 
   /**
-   * Whether the captain's click puts this pull request in line for the
+   * Whether the person's click puts this pull request in line for the
    * project's next batch (docs/forge.md, "An outside pull request in a
    * batch"): one from another repository onto the default branch of the
    * task's own batched project on GitHub, whose rules allow the merge commit
@@ -221,8 +221,8 @@ export class MergeReviews {
   }
 
   /**
-   * Prepare a merge past the branch rules (FI3-1571 piece 2): GitHub only,
-   * squash only, at the version the crewmate read. It is stored only when
+   * Prepare a merge past the branch rules: GitHub only,
+   * squash only, at the version the helper read. It is stored only when
    * something holds the pull request - a rule, or a failed check - and
    * GitHub says this sign-in may skip every rule set holding the default
    * branch. The review names each rule it skips, each rule set the sign-in
@@ -276,7 +276,7 @@ export class MergeReviews {
       { skips: { rules, failedChecks, ...(exempt.length ? { exempt } : {}) } },
     );
     this.context.select(record, review, pull.url ?? null);
-    const checks = await this.checks.run(taskId, "crewmate");
+    const checks = await this.checks.run(taskId, "helper");
     const where = forge.place ?? "GitHub";
     // With no rule to skip, skipState has refused a pull request held
     // otherwise, so its failed checks are all that hold it.
@@ -284,12 +284,12 @@ export class MergeReviews {
       checks.text,
       rules.length
         ? `Merge review ${review.id} for #${number} at ${pull.headSha} into ${pull.base} on ${where}, skipping the branch rules.`
-        : // i18n-exempt: served to the crewmate as check_change's answer
+        : // i18n-exempt: served to the helper as check_change's answer
           `Merge review ${review.id} for #${number} at ${pull.headSha} into ${pull.base} on ${where}, past its failed checks.`,
       "Your merge card merges it, its review naming this review.",
       ...(exempt.length
         ? [
-            // i18n-exempt: served to the crewmate as check_change's answer
+            // i18n-exempt: served to the helper as check_change's answer
             `${where} says your sign-in is exempt from ${exempt.map((name) => `the rule set ${name}`).join(", ")}: ${where} applies none of ${exempt.length === 1 ? "its" : "their"} rules to it, so this merge skips none of them and ${where} records no bypass of ${exempt.length === 1 ? "that rule set" : "those rule sets"}. Your card says so, not that it skips them.`,
           ]
         : []),
@@ -299,7 +299,7 @@ export class MergeReviews {
       failedChecks.length
         ? rules.length
           ? `It merges with these checks failed: ${failedChecks.join(", ")}.`
-          : // i18n-exempt: served to the crewmate as check_change's answer
+          : // i18n-exempt: served to the helper as check_change's answer
             `Only these failed checks hold it, which an ordinary merge waits on: ${failedChecks.join(", ")}.`
         : "No terminal check failures were reported.",
       "The merge card names this review; the app names each rule and failed check on the card. Only the user's click on that card sends it, once, at this version; the who-merges setting and every other path never do. A new version needs a new review.",
@@ -308,7 +308,7 @@ export class MergeReviews {
 
   /**
    * Pull request `number` read for a new review: open, naming its branch,
-   * version and destination, at `head` when the crew named one, and a
+   * version and destination, at `head` when the studio named one, and a
    * branch in `project` itself. Otherwise the refusal.
    */
   private async openPull(
@@ -325,7 +325,7 @@ export class MergeReviews {
     } catch (caught) {
       if (isSignInForgeFailure(caught))
         return {
-          said: crewSignInText(
+          said: studioSignInText(
             this.context.signInFact(forge, located.repo?.id ?? located.record.repoId),
           ),
         };
@@ -359,7 +359,7 @@ export class MergeReviews {
   }
 
   /**
-   * Whether a stored review may be shown to the captain now. Undefined when
+   * Whether a stored review may be shown to the person now. Undefined when
    * it may; otherwise the refusal. Does not merge.
    */
   async reviewGate(taskId: string, reviewId: string): Promise<string | undefined> {
@@ -391,7 +391,7 @@ export class MergeReviews {
   }
 
   /**
-   * Merge the stored review after the captain's click: the pull request it
+   * Merge the stored review after the person's click: the pull request it
    * names, whoever opened it, read again by its number at the reviewed
    * version with the same identity, check and readiness gates. Whether the
    * task closes is the caller's (`SettleService.requestMerge`).
@@ -436,7 +436,7 @@ export class MergeReviews {
   /**
    * The merge a review made, stored on it at the head it merged; answers the
    * receipt. Every route a review merges by ends here. `by` is who sent a
-   * merge the app made, the captain's click or the app on its own, and is
+   * merge the app made, the person's click or the app on its own, and is
    * left out for one found already merged. `from` is where the branch stood
    * before a merge that names it (`MergeAnswer.from`), kept only with `sha`.
    * `newer` says the host put in a later push than the version the app
@@ -448,7 +448,7 @@ export class MergeReviews {
     reviewId: string,
     head: string,
     sha?: string,
-    by?: "captain" | "app",
+    by?: "person" | "app",
     from?: string,
     newer?: boolean,
   ): { head: string; sha?: string; from?: string } {
@@ -466,7 +466,7 @@ export class MergeReviews {
                 ...(receipt.sha ? { sha: receipt.sha } : {}),
                 ...(receipt.from ? { from: receipt.from } : {}),
                 at: this.context.now(),
-                ...(by === "captain" ? { by } : {}),
+                ...(by === "person" ? { by } : {}),
                 ...(by ? { approved: !newer } : {}),
               },
             }
@@ -577,7 +577,7 @@ export class MergeReviews {
   }
 
   /**
-   * The captain's click on a merge past the rules: re-read it, mark it
+   * The person's click on a merge past the rules: re-read it, mark it
    * sent, then send it once. A result the app cannot read is unknown and is
    * never sent again; a confirmed merge keeps its receipt like any review.
    */
@@ -650,7 +650,7 @@ export class MergeReviews {
       ok: true,
       text: `${merged.line}.`,
       ...merged,
-      receipt: this.storeReviewReceipt(taskId, review.id, review.headSha, sha, "captain"),
+      receipt: this.storeReviewReceipt(taskId, review.id, review.headSha, sha, "person"),
     });
     const unknown = async (why: string): Promise<PrOutcome> => {
       const after = await forge.pull?.(review.number).catch(() => undefined);
@@ -709,7 +709,7 @@ export class MergeReviews {
 
   /**
    * Re-read a review's pull request. `ok` means it still matches and may
-   * merge. At the captain's click, or before a merge GitHub refused because
+   * merge. At the person's click, or before a merge GitHub refused because
    * the main branch moved is sent again (`click`), a pull request GitHub has
    * not decided on yet is read again until it decides (`readDecided`).
    */
@@ -718,7 +718,7 @@ export class MergeReviews {
     review: MergeReview,
     click = false,
   ): Promise<Reread> {
-    // The review's own project: the task's, or the one open_change opened it in (INF-2510).
+    // The review's own project: the task's, or the one open_change opened it in.
     const located = this.context.locate(taskId, "check", review);
     if ("said" in located)
       return located.stop === "identity"
@@ -830,7 +830,7 @@ export class MergeReviews {
   }
 
   /**
-   * The captain's click on a merge card that names a review: the pull request it
+   * The person's click on a merge card that names a review: the pull request it
    * names, read again by its number, sent once at the reviewed version (or
    * the version a declared repair carried the approval to). A story
    * published on that pull request must still be the published one.
@@ -843,7 +843,7 @@ export class MergeReviews {
     settle = false,
   ): Promise<MergeAttempt> {
     // A contributor's own later push needs a new review and click. The one
-    // later version a fork's approval reaches is the crew's update on the
+    // later version a fork's approval reaches is the studio's update on the
     // contributor's branch, once a repair declaration the host checked
     // carried this review's approval to it (docs/forge.md, "A requested merge").
     if (
@@ -925,7 +925,7 @@ export class MergeReviews {
               review.id,
               receipt.head,
               receipt.sha,
-              receipt.already ? undefined : guard?.unattended ? "app" : "captain",
+              receipt.already ? undefined : guard?.unattended ? "app" : "person",
               receipt.from,
             );
             return {
@@ -942,7 +942,7 @@ export class MergeReviews {
         text:
           guard && fresh.stop === "moved"
             ? isForkReview(review)
-              ? // i18n-exempt: served to the crewmate as check_change's answer
+              ? // i18n-exempt: served to the helper as check_change's answer
                 `Cannot merge: the pull request moved past the approved version. If the helpers brought it up to date on the contributor's branch, declare that update with ${appTool("check_change")} conflictRepair; ${approvalOwner(guard.issuer)} approval is kept. A contributor's own later version needs a new review and a new click.`
               : `Cannot merge: the pull request moved past the approved version. Declare its repair with ${appTool("check_change")} conflictRepair; ${approvalOwner(guard.issuer)} approval is kept.`
             : `Cannot merge: ${fresh.text}`,
@@ -973,7 +973,7 @@ export class MergeReviews {
         review.id,
         receipt.head,
         receipt.sha,
-        guard?.unattended ? "app" : "captain",
+        guard?.unattended ? "app" : "person",
         receipt.from,
         receipt.newer,
       );
@@ -1041,7 +1041,7 @@ export class MergeReviews {
     if (send.kind === "unconfirmed")
       return {
         ok: false,
-        // i18n-exempt: served to the first mate in the merge answer, stays English
+        // i18n-exempt: served to the GM in the merge answer, stays English
         text: `Cannot merge: ${send.message}`,
         problem: send.message,
         stop: "outcome",
@@ -1079,16 +1079,16 @@ export class MergeReviews {
  */
 function authorRecordWords(record: AuthorCarefulRecord | undefined, head: string): string {
   if (!record)
-    // i18n-exempt: served to the crewmate as check_change's answer
+    // i18n-exempt: served to the helper as check_change's answer
     return "Its description carries no HeyGM Careful record.";
   const live = record.liveValidation;
-  // i18n-exempt: served to the crewmate as check_change's answer
+  // i18n-exempt: served to the helper as check_change's answer
   const counts = live
     ? `, live validation ${live.verdict}, ${live.live} of ${live.total} live`
     : "";
   return record.head === head
-    ? // i18n-exempt: served to the crewmate as check_change's answer
+    ? // i18n-exempt: served to the helper as check_change's answer
       `Its description carries its author's HeyGM Careful record for this version${counts}. A merge card shows it, as the author's word, only when someone else opened the pull request; it is no review of yours, sets no care and passes no hold.`
-    : // i18n-exempt: served to the crewmate as check_change's answer
+    : // i18n-exempt: served to the helper as check_change's answer
       `Its description carries its author's HeyGM Careful record for an earlier version, ${record.head}${counts}. A merge card shows it as passed at an earlier version only when someone else opened the pull request; it is no review of yours, sets no care and passes no hold.`;
 }

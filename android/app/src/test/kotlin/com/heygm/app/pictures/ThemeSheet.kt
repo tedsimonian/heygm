@@ -61,7 +61,7 @@ fun ThemeSheet() {
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-                for (state in listOf(palette.ok, palette.warning, palette.danger, palette.idle, palette.captain)) {
+                for (state in listOf(palette.ok, palette.warning, palette.danger, palette.idle, palette.person)) {
                     Box(Modifier.size(12.dp).background(state, CircleShape))
                 }
             }

@@ -206,7 +206,7 @@ function readResult(files: SectionFiles, file: string, where: string): Record<st
   }
 }
 
-/** A brief with the row's goal and why drawn as the captain read them. */
+/** A brief with the row's goal and why drawn as the person read them. */
 export function fillBrief(
   brief: SectionTemplate,
   goal: string,
@@ -221,7 +221,7 @@ export function fillBrief(
   ).trim();
 }
 
-/** What a row kept for the captain keeps of its offer (`ReaderOfferRow`). */
+/** What a row kept for the person keeps of its offer (`ReaderOfferRow`). */
 export function offerRow(
   definition: ReaderOfferDefinition,
   row: { goal: string; why: string },

@@ -38,11 +38,11 @@ import { isWorkingBranchName } from "@shared/workingBranch";
 import type { KeyboardEvent, ReactNode, RefObject } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button, GroupedPills, Input, Switch } from "../design";
-import { useFirstMatePlace, useHereAs } from "../devices/useFirstMatePlace";
+import { useGmPlace, useHereAs } from "../devices/useGmPlace";
 import { AccountChoice, choosableAccounts } from "./AccountChoice";
 import { AddProject } from "./AddProject";
 import { BatchHoldPanel, BatchWaitPanel } from "./BatchHoldPanel";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { GM_SELECT_STYLE } from "./GeneralTab";
 import { MoveRepository } from "./MoveRepository";
 import { ProjectAccounts } from "./ProjectAccounts";
 import { ProjectCostLimit } from "./ProjectCostLimit";
@@ -70,7 +70,7 @@ import { ROW_GAP, SETTINGS_TOP_PAD_PX, SettingError } from "./settingRows";
 
 /**
  * One project's own page in Settings -> Projects (design skill
- * components/projects/ProjectPage; INF-4408 from INF-4395's plan). It
+ * components/projects/ProjectPage; an earlier task from a plan). It
  * replaces the list while it is open: Back, the heading, then one framed
  * panel of settings: Changes, Tasks and Details, then Move and Remove naming
  * the repository. A project of one repository keeps its Tags, Accounts and
@@ -981,7 +981,7 @@ function NameForm({
 const BESIDE_LABEL = { width: 640, maxWidth: "100%" } as const;
 
 function ProjectDetails({ repo, withName }: { repo: RepoView; withName: boolean }) {
-  const place = useFirstMatePlace();
+  const place = useGmPlace();
   const [name, setName] = useState(repo.name);
   const [scope, setScope] = useState(repo.scope ?? "");
   const [path, setPath] = useState(repo.path);
@@ -1172,7 +1172,7 @@ const NO_GAP = "now";
 /**
  * When a batched project's next batch may start (docs/forge.md, "The batch
  * gap"): as soon as a change is approved, or at most every so many hours.
- * A gap the first mate set that is not among the choices is offered too.
+ * A gap the GM set that is not among the choices is offered too.
  */
 function BatchGapPicker({
   gap,
@@ -1192,7 +1192,7 @@ function BatchGapPicker({
       onChange={(event) =>
         onChange(event.target.value === NO_GAP ? null : Number(event.target.value))
       }
-      style={FIRSTMATE_SELECT_STYLE}
+      style={GM_SELECT_STYLE}
     >
       <option value={NO_GAP}>{BATCH_GAP_WORDS.label(null)}</option>
       {choices.map((choice) => (
@@ -1316,7 +1316,7 @@ function ForgeAccountField({
           data-forge-account=""
           value={current}
           onChange={(event) => onPatch({ forgeAccount: event.target.value })}
-          style={FIRSTMATE_SELECT_STYLE}
+          style={GM_SELECT_STYLE}
         >
           {repo.forgeAccount && !accounts.some((entry) => entry.user === repo.forgeAccount) && (
             <option value={repo.forgeAccount}>{m.settingsProjectsForgeAccountSignedOut()}</option>
@@ -1406,7 +1406,7 @@ function PolicyRow({
   /**
    * Words that can run long wrap beside the control, which keeps its place at
    * the row's end until the words would be narrower than the Keyboard tab's
-   * rows allow (INF-2114: Require pull request checks names when and by whom).
+   * rows allow (Require pull request checks names when and by whom).
    */
   wrapsBesideControl?: boolean;
 }) {

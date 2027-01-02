@@ -1,10 +1,10 @@
 /**
- * How the crew takes in work as `TaskIntake` does it
+ * How the studio takes in work as `TaskIntake` does it
  * (docs/task-graph.md): an unknown project refused loudly, planned work,
  * parents and their children, cycles and drops, follow-ups and the settle
  * facts a card carries, and the model a task record names.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
  */
 
 import {
@@ -26,10 +26,11 @@ import {
   DEFAULT_WORKSPACE_WORD,
 } from "@shared/vocabulary";
 import { describe, expect, it, vi } from "vitest";
+import { deferred } from "../../../tests/helpers/deferred";
 import {
   completionBody,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   handedCard,
   intentOf,
   reportTurn,
@@ -37,33 +38,32 @@ import {
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { deferred } from "../../../tests/helpers/deferred";
+} from "../../../tests/helpers/studioHarness";
 import { tableRowsRead } from "../../../tests/helpers/tableRowsRead";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import type { KindInput } from "../routing/kindClassifier";
 import { tierFor } from "../routing/policy";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { legacyStateOf, seedTask } from "../tasks/seedTask";
 import { taskFeedLine } from "../tasks/taskFeed";
 import { queryTasks } from "../tasks/taskQuery";
-import { QUIT_SETTLE_MS } from "./crewRuntime";
-import type { CrewmateSpec } from "./crewSession";
 import { FOLLOWUP_PROVENANCE_OPENING } from "./intentBrief";
 import { discardedText } from "./settleWords";
+import { QUIT_SETTLE_MS } from "./studioRuntime";
+import type { HelperSpec } from "./studioSession";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** A fact or a list of them as a card's markup carries it in an attribute. */
 const attribute = (value: unknown) => JSON.stringify(value).replaceAll('"', "&quot;");
 
-describe("CrewSupervisor", () => {
+describe("StudioSupervisor", () => {
   it("rejects an unknown repo id loudly instead of defaulting", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor } = setup(helper);
     await expect(
       supervisor.intake.commission({ title: "x", intent: intentOf("do x"), repoId: "nope" }),
     ).rejects.toThrow(/Unknown repo_id/);
@@ -72,20 +72,20 @@ describe("CrewSupervisor", () => {
 
 describe("the task graph (task-system P2)", () => {
   it("plans work without starting it; when-ready dispatches on the sweep, on-request never does", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, events, sessions } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks, events, sessions } = setup(helper);
     const planned = supervisor.intake.plan({
       title: "Write the ADR",
       intent: intentOf("write it"),
     });
     expect(planned).toMatchObject({ status: "open", startPolicy: "on-request", key: "SCR-1" });
     expect(events.at(-2)).toMatchObject({
-      type: "firstmate_note",
-      // INF-2715 (folding INF-2601): filed work says it waits in the backlog.
+      type: "gm_note",
+      // An earlier task (folding an earlier task): filed work says it waits in the backlog.
       text: 'Planned "Write the ADR" (SCR-1) - waits in the backlog.',
     });
     expect(
-      supervisor.facts.crewStatus().find((entry) => entry.taskId === planned.id),
+      supervisor.facts.studioStatus().find((entry) => entry.taskId === planned.id),
     ).toMatchObject({
       status: "queued",
       gate: queryTasks(tasks, { key: planned.id }, () => undefined).rows[0]?.waiting,
@@ -102,9 +102,9 @@ describe("the task graph (task-system P2)", () => {
       priority: 1,
     });
     expect(tasks.graph.blockers(step.id).map((r) => r.id)).toEqual([planned.id]);
-    // Queued work starts with its moment, never "filed" (INF-2715).
+    // Queued work starts with its moment, never "filed".
     expect(events.at(-2)).toMatchObject({
-      type: "firstmate_note",
+      type: "gm_note",
       text: 'Planned "Implement the ADR" (SCR-2) - starts when SCR-1 finishes.',
     });
     await supervisor.watch.sweepGates(Date.now());
@@ -116,11 +116,11 @@ describe("the task graph (task-system P2)", () => {
     expect(legacyStateOf(tasks.get(step.id))).toBe("running");
   });
 
-  it("ends the quit after a running ready sweep, which starts nothing more (INF-1440)", async () => {
-    // INF-1440: the account evaluation closed its database once the quit
+  it("ends the quit after a running ready sweep, which starts nothing more", async () => {
+    // The account evaluation closed its database once the quit
     // returned, while a ready sweep it had not waited for still wrote to it.
     const classified = deferred<{ kind: "implement"; source: string; version: string }>();
-    const { supervisor, tasks, sessions } = setup(fakeCrewmate(), {
+    const { supervisor, tasks, sessions } = setup(fakeHelper(), {
       classifier: { classify: () => classified.promise },
     });
     const first = supervisor.intake.plan({
@@ -149,7 +149,7 @@ describe("the task graph (task-system P2)", () => {
     expect(tasks.get(second.id)?.status).toBe("open");
   });
 
-  // Intent: INF-4461, main's failing check - docs/task-graph.md, "A start
+  // Intent: Main's failing check - docs/task-graph.md, "A start
   // the quit stops part way, whoever began it ... did not fail". The queue's
   // own start, as the ready sweep or a computer's new sign-in begins it, can
   // fail only once the quit returned and the host closed its database, as a
@@ -168,7 +168,7 @@ describe("the task graph (task-system P2)", () => {
         await held.promise;
         throw new Error("This computer is stopping.");
       };
-      const { supervisor, tasks, sessions, db } = setup(fakeCrewmate(), {
+      const { supervisor, tasks, sessions, db } = setup(fakeHelper(), {
         ...(where === "classify" ? { classifier: { classify: stopping } } : {}),
       });
       if (where === "open") vi.mocked(sessions.open).mockImplementationOnce(stopping);
@@ -192,8 +192,8 @@ describe("the task graph (task-system P2)", () => {
   );
 
   it("spawns under a parent and behind blockers, resolving keys", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, sessions } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks, sessions } = setup(helper);
     const parent = supervisor.intake.plan({ title: "Epic", intent: intentOf("the whole thing") });
     const first = await supervisor.intake.commission({
       title: "Step one",
@@ -209,7 +209,7 @@ describe("the task graph (task-system P2)", () => {
       blockedBy: [first.taskId],
       priority: 0,
     });
-    expect(second.crewmate).toBe("queued");
+    expect(second.helper).toBe("queued");
     expect(tasks.get(second.taskId)).toMatchObject({
       parentId: parent.id,
       status: "open",
@@ -223,8 +223,8 @@ describe("the task graph (task-system P2)", () => {
   });
 
   it("refuses a cycle as tool text and lifts a dead wait when its edge is removed", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, cards, ops } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks, cards, ops } = setup(helper);
     const a = supervisor.intake.plan({ title: "A", intent: intentOf("a") });
     const b = supervisor.intake.plan({ title: "B", intent: intentOf("b"), blockedBy: [a.id] });
     expect(supervisor.intake.linkTasks(b.key, a.key, "blocks")).toMatch(/would close a cycle/);
@@ -253,9 +253,9 @@ describe("the task graph (task-system P2)", () => {
     expect(supervisor.intake.unlinkTasks(a.key, b.key, "blocks")).toMatch(/^No such link/);
   });
 
-  // INF-4517 piece 3, done item 1: the at-approval mark sits on one of the part's own waits.
+  // Done item 1: the at-approval mark sits on one of the part's own waits.
   it("files a part that starts at its prerequisite's approval, and refuses a mark on another task", () => {
-    const { supervisor, tasks } = setup(fakeCrewmate());
+    const { supervisor, tasks } = setup(fakeHelper());
     const a = supervisor.intake.plan({ title: "A", intent: intentOf("a") });
     const other = supervisor.intake.plan({ title: "Other", intent: intentOf("o") });
     expect(() =>
@@ -277,8 +277,8 @@ describe("the task graph (task-system P2)", () => {
   });
 
   it("drops a parent only with confirm, cascading its open children as superseded", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, events } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks, events } = setup(helper);
     const parent = supervisor.intake.plan({ title: "Epic", intent: intentOf("all") });
     const child = supervisor.intake.plan({
       title: "Part",
@@ -295,7 +295,7 @@ describe("the task graph (task-system P2)", () => {
     expect(tasks.get(child.id)).toMatchObject({ status: "dropped", closedReason: "superseded" });
     expect(tasks.get(parent.id)).toMatchObject({ status: "dropped", closedReason: "cancelled" });
     expect(events.at(-2)).toMatchObject({
-      type: "firstmate_note",
+      type: "gm_note",
       text: 'Dropped "Epic" (SCR-1) and 1 child under it - changed course.',
     });
     const running = await supervisor.intake.commission({ title: "Live", intent: intentOf("live") });
@@ -304,22 +304,22 @@ describe("the task graph (task-system P2)", () => {
       /a helper holds it\. When another task does SCR-3's work itself, close SCR-3 with settle_task done, why carried_on, carried_by that task\. Discard it with settle_task only when its work is not wanted\./,
     );
     const container = supervisor.intake.plan({ title: "Holder", intent: intentOf("hold") });
-    tasks.setParent(running.taskId, container.id, "firstmate");
+    tasks.setParent(running.taskId, container.id, "gm");
     expect(supervisor.intake.dropTask(container.id, { reason: "nah", confirm: true })).toMatch(
       /its child has started .*Settle them first/,
     );
   });
 
-  it("drops never-started charted work for the captain, keeps its open parts planned, and refuses a start", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, cards, cardStore, ops } = setup(crewmate);
+  it("drops never-started charted work for the person, keeps its open parts planned, and refuses a start", async () => {
+    const helper = fakeHelper();
+    const { supervisor, tasks, cards, cardStore, ops } = setup(helper);
     const planned = supervisor.intake.plan({
       title: "Write the ADR",
       intent: intentOf("write it"),
     });
     const waiter = supervisor.intake.plan({ title: "Follow on", intent: intentOf("after") });
     supervisor.intake.linkTasks(planned.key, waiter.key, "blocks");
-    const cardId = supervisor.addFirstmateCard({
+    const cardId = supervisor.addGmCard({
       title: "Still open",
       body: "<p>Which way?</p>",
       taskId: planned.id,
@@ -342,7 +342,7 @@ describe("the task graph (task-system P2)", () => {
       closedReason: "cancelled",
     });
     expect(tasks.timeline(planned.id).at(-1)).toMatchObject({
-      actor: "captain",
+      actor: "person",
       text: `dropped - ${NO_LONGER_WANTED}`,
     });
     expect(tasks.get(waiter.id)?.status).toBe("open");
@@ -364,7 +364,7 @@ describe("the task graph (task-system P2)", () => {
       intent: intentOf("part"),
       parent: parent.id,
     });
-    // The one drop (INF-3169's piece 4, the captain's pick "Also fold the
+    // The one drop (the person's pick "Also fold the
     // three into one drop"): the parent drops and its open part stays planned.
     expect(
       supervisor.hostOps.runTaskOp(
@@ -389,12 +389,12 @@ describe("the task graph (task-system P2)", () => {
   });
 
   it("a parent cannot be settled while a child is open", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper);
     const parent = await supervisor.intake.commission({ title: "Parent", intent: intentOf("p") });
     await tick();
     supervisor.intake.plan({ title: "Child", intent: intentOf("c"), parent: parent.taskId });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     expect(await supervisor.settling.settle.settleTask(parent.taskId, "discard")).toMatch(
       /^Cannot close SCR-1 while its child is still open: SCR-2 "Child"/,
@@ -405,26 +405,26 @@ describe("the task graph (task-system P2)", () => {
     expect(tasks.get(parent.taskId)?.status).toBe("active");
   });
 
-  it("lands the work the captain asked for even with follow-ups filed under way", async () => {
-    // The regression (captain, 2026-09-14): "i asked for the keychain thing
+  it("lands the work the person asked for even with follow-ups filed under way", async () => {
+    // The regression (person, 2026-09-14): "i asked for the keychain thing
     // to be fixed, and all these sub task blockers were auto filed - i don't
     // even know they existed. and they automatically blocked what i asked
     // from landing." Filing is not choosing; only blocks_me holds a merge.
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, specs } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks, specs } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Fix the keychain prompt",
       intent: intentOf("fix the keychain thing"),
     });
     await tick();
-    const spec = specs[0] as CrewmateSpec;
+    const spec = specs[0] as HelperSpec;
     for (const title of ["Flaky meter test", "Stale keychain docs", "Untyped helper"]) {
       spec.onFollowup?.({ title, goal: "g", why: "w" });
     }
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     expect(tasks.graph.discoveredFrom(taskId)).toHaveLength(3);
-    expect(await supervisor.settling.settle.settleTask(taskId, "land", undefined, "captain")).toBe(
+    expect(await supervisor.settling.settle.settleTask(taskId, "land", undefined, "person")).toBe(
       'Merged "Fix the keychain prompt" into main.',
     );
     expect(tasks.get(taskId)).toMatchObject({ status: "done", closedReason: "landed" });
@@ -437,12 +437,12 @@ describe("the task graph (task-system P2)", () => {
   });
 
   it("a recorded wait holds the merge until the work it names closes", async () => {
-    // INF-3167, the captain's choice A: a wait the first mate records holds
+    // The person's choice A: a wait the GM records holds
     // the start, draws the arrow and holds the merge like a blocks_me
     // filing; the waited-on task's close, or dropping it, clears the way.
-    // (INF-416 piece E had landTask merge past it.)
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate);
+    // (an earlier task had landTask merge past it.)
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Fix the keychain prompt",
       intent: intentOf("fix the keychain thing"),
@@ -464,70 +464,70 @@ describe("the task graph (task-system P2)", () => {
     expect(tasks.graph.linksTo(taskId).find((link) => link.type === "blocks")?.holdsMerge).toBe(
       false,
     );
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
-    expect(await supervisor.settling.settle.settleTask(taskId, "land", undefined, "captain")).toBe(
-      `Cannot merge: Cannot close SCR-1 while it waits on: ${waiter.key} "Wait for the fixture". Leaving it waiting needs no one: the link already holds SCR-1 until that task closes. When that task does SCR-1's work itself, close SCR-1 with settle_task done, why carried_on, carried_by ${waiter.key}. The wait also ends when that task closes: merge it, close it with settle_task done, why answered, when it is a step whose report was all SCR-1 needed, or drop it if the work is not wanted; remove the wait with link_tasks remove only when it names the wrong task. ${softHoldWords("waits", "firstmate")}`,
+    expect(await supervisor.settling.settle.settleTask(taskId, "land", undefined, "person")).toBe(
+      `Cannot merge: Cannot close SCR-1 while it waits on: ${waiter.key} "Wait for the fixture". Leaving it waiting needs no one: the link already holds SCR-1 until that task closes. When that task does SCR-1's work itself, close SCR-1 with settle_task done, why carried_on, carried_by ${waiter.key}. The wait also ends when that task closes: merge it, close it with settle_task done, why answered, when it is a step whose report was all SCR-1 needed, or drop it if the work is not wanted; remove the wait with link_tasks remove only when it names the wrong task. ${softHoldWords("waits", "gm")}`,
     );
     expect(tasks.get(taskId)).toMatchObject({ status: "active" });
     expect(supervisor.intake.dropTask(waiter.key ?? waiter.id, { reason: "not needed" })).toMatch(
       /^Dropped/,
     );
     await tick();
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
-    expect(await supervisor.settling.settle.settleTask(taskId, "land", undefined, "captain")).toBe(
+    expect(await supervisor.settling.settle.settleTask(taskId, "land", undefined, "person")).toBe(
       'Merged "Fix the keychain prompt" into main.',
     );
     expect(tasks.get(taskId)).toMatchObject({ status: "done", closedReason: "landed" });
   });
 
   it("a blocks_me follow-up does hold the merge, and says which task and how to clear it", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, specs } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks, specs } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Fix the keychain prompt",
       intent: intentOf("fix the keychain thing"),
     });
     await tick();
-    const spec = specs[0] as CrewmateSpec;
+    const spec = specs[0] as HelperSpec;
     spec.onFollowup?.({ title: "Rotate the signing key", goal: "g", why: "w", blocksMe: true });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
-    expect(await supervisor.settling.settle.settleTask(taskId, "land", undefined, "captain")).toBe(
-      `Cannot merge: Cannot close SCR-1 while it waits on: SCR-2 "Rotate the signing key". Leaving it waiting needs no one: the link already holds SCR-1 until that task closes. When that task does SCR-1's work itself, close SCR-1 with settle_task done, why carried_on, carried_by SCR-2. The wait also ends when that task closes: merge it, close it with settle_task done, why answered, when it is a step whose report was all SCR-1 needed, or drop it if the work is not wanted; remove the wait with link_tasks remove only when it names the wrong task. ${softHoldWords("waits", "firstmate")}`,
+    expect(await supervisor.settling.settle.settleTask(taskId, "land", undefined, "person")).toBe(
+      `Cannot merge: Cannot close SCR-1 while it waits on: SCR-2 "Rotate the signing key". Leaving it waiting needs no one: the link already holds SCR-1 until that task closes. When that task does SCR-1's work itself, close SCR-1 with settle_task done, why carried_on, carried_by SCR-2. The wait also ends when that task closes: merge it, close it with settle_task done, why answered, when it is a step whose report was all SCR-1 needed, or drop it if the work is not wanted; remove the wait with link_tasks remove only when it names the wrong task. ${softHoldWords("waits", "gm")}`,
     );
     expect(tasks.get(taskId)?.status).toBe("active");
     // Dropping the blocker is one of the ways out the refusal names: work
-    // that is not happening cannot hold a merge hostage. The crewmate that
-    // waited on it hears so (FI3-250), and its turn ends before the merge.
+    // that is not happening cannot hold a merge hostage. The helper that
+    // waited on it hears so, and its turn ends before the merge.
     expect(supervisor.intake.dropTask("SCR-2", { reason: "handled upstream" })).toMatch(/^Dropped/);
     await tick();
-    expect(crewmate.promptCalls.at(-1)).toBe(
+    expect(helper.promptCalls.at(-1)).toBe(
       'SCR-2 "Rotate the signing key", which your task could not merge before, was dropped and no longer holds it. Carry on from where you stopped.',
     );
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     expect(
-      await supervisor.settling.settle.settleTask(taskId, "land", undefined, "captain"),
+      await supervisor.settling.settle.settleTask(taskId, "land", undefined, "person"),
     ).toContain("into main.");
   });
 
   it("a wait never forbids a discard - only containment does", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, specs } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks, specs } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Fix the keychain prompt",
       intent: intentOf("fix the keychain thing"),
     });
     await tick();
-    (specs[0] as CrewmateSpec).onFollowup?.({
+    (specs[0] as HelperSpec).onFollowup?.({
       title: "Rotate the signing key",
       goal: "g",
       why: "w",
       blocksMe: true,
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     expect(await supervisor.settling.settle.settleTask(taskId, "discard")).toBe(discardedText());
     expect(tasks.get(taskId)).toMatchObject({ status: "dropped", closedReason: "discarded" });
@@ -537,18 +537,18 @@ describe("the task graph (task-system P2)", () => {
     // The Sep 15 completion cards led with the repo, PR and CI state and
     // were refused for it; those facts are the host's to render now, from
     // the task record, so the body cannot contradict them.
-    const crewmate = fakeCrewmate();
-    const { supervisor, specs, cards } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, specs, cards } = setup(helper);
     await supervisor.intake.commission({
       title: "Fix the keychain prompt",
       intent: intentOf("fix the keychain thing"),
       shape: { rigor_ask: "quick" },
     });
     await tick();
-    // INF-2744: autonomy off, so the merge card stays up with its buttons
+    // Autonomy off, so the merge card stays up with its buttons
     // instead of the app merging from it as it goes up.
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
-    (specs[0] as CrewmateSpec).onCard?.({
+    (specs[0] as HelperSpec).onCard?.({
       requiredActions: [],
       title: "The keychain prompt is fixed",
       body: completionBody(
@@ -567,22 +567,22 @@ describe("the task graph (task-system P2)", () => {
       ) +
         SETTLE_FACTS_OPEN +
         // The facts the host's own buttons are worded from, in each
-        // window's language (INF-16965).
-        `<template data-inf-card-words="${attribute([
+        // window's language.
+        `<template data-gm-card-words="${attribute([
           { text: "Not now", said: { m: "mergeButtonNotNow" } },
           { text: "Review first", said: { m: "mergeButtonReviewCarefully" } },
           { text: "Merge anyway", said: { m: "mergeButtonAnyway" } },
         ])}"></template>` +
-        // The status line (INF-3709's plan): a task with no checks has no
+        // The status line (a plan): a task with no checks has no
         // state, so the line holds only the reference - the project, and
         // the rigor level because it is not Default.
-        `<p class="inf-foot-line"><span class="inf-foot-ref"><span data-fact="project"><span class="${SETTLE_FACT_VALUE_CLASS}">${DEFAULT_WORKSPACE_WORD}</span></span>` +
-        `<span data-fact="care"><span class="${SETTLE_FACT_VALUE_CLASS}"><span data-inf-said="${attribute({ m: "settleCare", a: { care: { m: "feedCareQuick" } } })}">Quick rigor</span></span></span></span></p>` +
-        // The app's line says the merge closes the task (INF-2490).
-        `<p class="inf-merge-closes" ${MERGE_CLOSES_MARK} data-inf-said="${attribute({ m: "mergeLineCloses" })}">${MERGE_CLOSES_WORDS.closes}</p>` +
+        `<p class="gm-foot-line"><span class="gm-foot-ref"><span data-fact="project"><span class="${SETTLE_FACT_VALUE_CLASS}">${DEFAULT_WORKSPACE_WORD}</span></span>` +
+        `<span data-fact="care"><span class="${SETTLE_FACT_VALUE_CLASS}"><span data-gm-said="${attribute({ m: "settleCare", a: { care: { m: "feedCareQuick" } } })}">Quick rigor</span></span></span></span></p>` +
+        // The app's line says the merge closes the task.
+        `<p class="gm-merge-closes" ${MERGE_CLOSES_MARK} data-gm-said="${attribute({ m: "mergeLineCloses" })}">${MERGE_CLOSES_WORDS.closes}</p>` +
         "</div>",
     );
-    (specs[0] as CrewmateSpec).onCard?.({
+    (specs[0] as HelperSpec).onCard?.({
       title: "Two ways to silence it",
       body: "<p>Pick the course to take.</p><ul><li>Both work.</li></ul>",
       actions: [
@@ -592,14 +592,14 @@ describe("the task graph (task-system P2)", () => {
     });
     await tick();
     expect(cards().find((card) => card.title === "Two ways to silence it")?.body).not.toContain(
-      "inf-facts",
+      "gm-facts",
     );
   });
 
   it.each([false, true])(
-    "shows version-bound measured lines, never unread zero counts (remote=%s, INF-820, INF-1235)",
+    "shows version-bound measured lines, never unread zero counts (remote=%s, HGM-820, HGM-1235)",
     async (remote) => {
-      // INF-820, the captain's words: "add line added/deleted stats to merge
+      // The person's words: "add line added/deleted stats to merge
       // completion card". The host reads the counts from git (the git side is
       // workspaceService.test.ts's); this owns what the strip shows of them.
       const revision = vi.fn(async (_device: string, _task: string, head?: string) => ({
@@ -611,12 +611,12 @@ describe("the task graph (task-system P2)", () => {
             ? { changeLines: { base: "0".repeat(40), added: 1204, deleted: 7 } }
             : {}),
       }));
-      const { supervisor, specs, cards, tasks, workspace } = setup(fakeCrewmate(), {
+      const { supervisor, specs, cards, tasks, workspace } = setup(fakeHelper(), {
         machines: {
           revision,
           computers: () => [],
           placeOf: () => ({ where: "on Studio Mac", name: "Studio Mac" }),
-        } as unknown as CrewMachines,
+        } as unknown as StudioMachines,
       });
       const base = "0".repeat(40);
       const first = "1".repeat(40);
@@ -634,7 +634,7 @@ describe("the task graph (task-system P2)", () => {
         shape: { rigor_ask: "quick" },
       });
       await tick();
-      // INF-2744: autonomy off, so the merge card stays up with its buttons
+      // Autonomy off, so the merge card stays up with its buttons
       // instead of the app merging from it as it goes up.
       vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
       const lines = () =>
@@ -642,7 +642,7 @@ describe("the task graph (task-system P2)", () => {
           .find((card) => card.taskId === taskId && card.actions.length > 0)
           ?.body.match(/<span data-fact="lines"[^>]*>[\s\S]*?<\/span><\/span>/)?.[0];
       const emit = () =>
-        (specs[0] as CrewmateSpec).onCard?.({
+        (specs[0] as HelperSpec).onCard?.({
           requiredActions: [],
           id: "done",
           title: "The meter is fixed",
@@ -653,7 +653,7 @@ describe("the task graph (task-system P2)", () => {
           ],
         });
 
-      // INF-1235: remote work uses the computer's host reading, never the home branch.
+      // Remote work uses the computer's host reading, never the home branch.
       if (remote) tasks.placement.setDevice(taskId, "computer");
       // The offered version cannot be read here: no cell, never a zero.
       seedDelivery(tasks, taskId, { headSha: "9".repeat(40), ci: "green", ciAt: Date.now() });
@@ -683,7 +683,7 @@ describe("the task graph (task-system P2)", () => {
       });
       const body = cards().find((card) => card.taskId === taskId)?.body ?? "";
       expect(body.indexOf('data-fact="checks"')).toBeLessThan(body.indexOf('data-fact="lines"'));
-      expect(body.indexOf('class="inf-foot-ref"')).toBeLessThan(body.indexOf('data-fact="lines"'));
+      expect(body.indexOf('class="gm-foot-ref"')).toBeLessThan(body.indexOf('data-fact="lines"'));
 
       seedDelivery(tasks, taskId, { headSha: revised, ci: "green", ciAt: Date.now() });
       await tick();
@@ -730,15 +730,15 @@ describe("the task graph (task-system P2)", () => {
   );
 
   it("names the DISPATCHED model on the card's top line, never the routing choice (review F1)", async () => {
-    const crewmate = fakeCrewmate({ modelLabel: "Mock 1" });
+    const helper = fakeHelper({ modelLabel: "Mock 1" });
     // The router chose one model, but the transport actually served
-    // another (fm-mock/mock-1, fakeCrewmate's modelRef): the card names
+    // another (gm-mock/mock-1, fakeHelper's modelRef): the card names
     // what served, by the session's own word, on its top line. Its foot
-    // names no model (INF-3709's plan: the top line already does).
-    const { supervisor, specs, cards } = setup(crewmate, {
+    // names no model (a plan: the top line already does).
+    const { supervisor, specs, cards } = setup(helper, {
       routedModel: { provider: "anthropic", id: "claude-fable-5" },
     });
-    // The captain's word on care keeps this at the quick tier, so the
+    // The person's word on care keeps this at the quick tier, so the
     // completion card publishes bare and the strip is what is under test.
     const { taskId } = await supervisor.intake.commission({
       title: "Fix the keychain prompt",
@@ -746,10 +746,10 @@ describe("the task graph (task-system P2)", () => {
       shape: { rigor_ask: "quick" },
     });
     await tick();
-    // INF-2744: autonomy off, so the merge card stays up with its buttons
+    // Autonomy off, so the merge card stays up with its buttons
     // instead of the app merging from it as it goes up.
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
-    (specs[0] as CrewmateSpec).onCard?.({
+    (specs[0] as HelperSpec).onCard?.({
       requiredActions: [],
       title: "The keychain prompt is fixed",
       body: completionBody(
@@ -773,30 +773,30 @@ describe("the task graph (task-system P2)", () => {
     expect(care).toBeGreaterThan(project);
   });
 
-  it("keeps the task record on the model that answers, says what moved it, and names it on the card (FI3-967)", async () => {
+  it("keeps the task record on the model that answers, says what moved it, and names it on the card", async () => {
     const opus55 = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
     const opus48 = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-4-8" };
     const served = (model: { provider: string; id: string }) => `${model.provider}/${model.id}`;
-    const crewmate = fakeCrewmate({ model: opus55, modelLabel: "Claude Opus 5.5" });
-    const { supervisor, specs, cards, tasks, events } = setup(crewmate, { routedModel: opus55 });
+    const helper = fakeHelper({ model: opus55, modelLabel: "Claude Opus 5.5" });
+    const { supervisor, specs, cards, tasks, events } = setup(helper, { routedModel: opus55 });
     const { taskId } = await supervisor.intake.commission({
       title: "Read the Mac mini's network logs",
       intent: intentOf("find why adding the computer by address fails"),
       shape: { rigor_ask: "quick" },
     });
     await tick();
-    // INF-2744: autonomy off, so the merge card stays up with its buttons
+    // Autonomy off, so the merge card stays up with its buttons
     // instead of the app merging from it as it goes up.
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     const moves = () =>
       tasks.timeline(taskId).filter((event) => event.kind === "note" && event.data?.servedModel);
     expect(tasks.get(taskId)?.model).toBe(served(opus55));
 
-    crewmate.emit({ type: "model_served", model: opus55 });
+    helper.emit({ type: "model_served", model: opus55 });
     expect(moves()).toEqual([]);
 
     // Claude Code moved the session after Opus 5.5's safeguards stopped a reply.
-    crewmate.emit({
+    helper.emit({
       type: "model_served",
       model: opus48,
       fallback: { from: opus55, category: "cyber" },
@@ -820,10 +820,10 @@ describe("the task graph (task-system P2)", () => {
     expect(events.some((event) => (event as { type: string }).type === "model_served")).toBe(false);
 
     // The completion card names the model doing the work now on its top
-    // line (its foot names no model, INF-3709's plan): a session's own word
+    // line (its foot names no model, a plan): a session's own word
     // follows the model that answers, as a Claude session's does.
-    crewmate.modelLabel = () => "Claude Opus 4.8";
-    (specs[0] as CrewmateSpec).onCard?.({
+    helper.modelLabel = () => "Claude Opus 4.8";
+    (specs[0] as HelperSpec).onCard?.({
       requiredActions: [],
       title: "Adding a computer by its address works",
       body: completionBody(
@@ -840,7 +840,7 @@ describe("the task graph (task-system P2)", () => {
     );
 
     // A reattach asked for the routed model again, and the client honored it.
-    crewmate.emit({ type: "model_served", model: opus55 });
+    helper.emit({ type: "model_served", model: opus55 });
     expect(tasks.get(taskId)?.model).toBe(served(opus55));
     const back = moves().at(-1);
     expect(back?.data).toEqual({
@@ -857,18 +857,18 @@ describe("the task graph (task-system P2)", () => {
   });
 
   it("turns a merge card back while a wait would refuse the click, and takes it once the wait is gone", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, specs, cards } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks, specs, cards } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Fix the meter",
       intent: intentOf("fix it"),
       shape: { rigor_ask: "quick" },
     });
     await tick();
-    // INF-2744: autonomy off, so the merge card stays up with its buttons
+    // Autonomy off, so the merge card stays up with its buttons
     // instead of the app merging from it as it goes up.
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
-    const spec = specs[0] as CrewmateSpec;
+    const spec = specs[0] as HelperSpec;
     spec.onFollowup?.({ title: "Live checks", goal: "g", why: "w", blocksMe: true });
     const blocker = tasks.graph.blockers(taskId)[0];
     const card = () => ({
@@ -885,21 +885,21 @@ describe("the task graph (task-system P2)", () => {
     );
     expect(cards().some((c) => c.taskId === taskId && c.actions.length > 0)).toBe(false);
 
-    tasks.graph.unlink(blocker?.id ?? "", taskId, "blocks", "firstmate");
+    tasks.graph.unlink(blocker?.id ?? "", taskId, "blocks", "gm");
     spec.onCard?.(card());
     await tick();
     expect(cards().some((c) => c.taskId === taskId && c.actions.length > 0)).toBe(true);
   });
 
-  it("a crewmate's follow-up is its own task, not a child, and notes progress on its timeline", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, specs, ops, events } = setup(crewmate);
+  it("a helper's follow-up is its own task, not a child, and notes progress on its timeline", async () => {
+    const helper = fakeHelper();
+    const { supervisor, tasks, specs, ops, events } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Fix the meter",
       intent: intentOf("fix it"),
     });
     await tick();
-    const spec = specs[0] as CrewmateSpec;
+    const spec = specs[0] as HelperSpec;
     const text = spec.onFollowup?.({
       title: "Flaky meter test",
       goal: "The meter test passes ten runs in a row",
@@ -922,13 +922,13 @@ describe("the task graph (task-system P2)", () => {
     expect(tasks.graph.discoveredFrom(taskId).map((r) => r.id)).toEqual([followup?.id]);
     expect(tasks.graph.blockers(taskId)).toEqual([]);
     expect(events).toContainEqual({
-      type: "firstmate_note",
+      type: "gm_note",
       text: "Task Fix the meter follow-up filed: SCR-2 Flaky meter test",
     });
     // Filing is cheap (cards/tasks/agents P0, WI-4): a row, a link and a
     // feed line, never a wake of its own.
     expect(ops).toEqual([]);
-    // Filing must never gate the work the captain actually asked for.
+    // Filing must never gate the work the person actually asked for.
     expect(tasks.graph.openChildren(taskId)).toEqual([]);
     expect(tasks.graph.closeRefusal(taskId)).toBeUndefined();
     expect(tasks.graph.blockerRefusal(taskId)).toBeUndefined();
@@ -941,13 +941,13 @@ describe("the task graph (task-system P2)", () => {
     expect(ops).toEqual([]);
     expect(tasks.graph.blockerRefusal(taskId)?.text).toMatch(/while it waits on: SCR-3 "Unblock"/);
 
-    // The Firstmate hears about both with the report, in one wake.
-    crewmate.emit({ type: "assistant_delta", taskId, text: "Meter fixed; two follow-ups filed." });
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    // The GM hears about both with the report, in one wake.
+    helper.emit({ type: "assistant_delta", taskId, text: "Meter fixed; two follow-ups filed." });
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await tick();
     expect(ops).toHaveLength(1);
-    expect(ops[0]).toContain(`[fm-op] helper 1 reported on task ${taskId} "Fix the meter"`);
+    expect(ops[0]).toContain(`[gm-op] helper 1 reported on task ${taskId} "Fix the meter"`);
     expect(ops[0]).toContain(
       'Filed this turn: SCR-2 "Flaky meter test" (not blocking), SCR-3 "Unblock" (blocks this task).',
     );
@@ -955,18 +955,18 @@ describe("the task graph (task-system P2)", () => {
     expect(ops[0]).toContain("Each waits on request, discovered from this task.");
     expect(ops[0]).not.toContain("update_task");
     // The next turn's report names nothing filed: the list is per turn.
-    await supervisor.steer.steerCrewmate(taskId, "carry on");
-    crewmate.emit({ type: "assistant_delta", taskId, text: "Nothing more to file today." });
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    await supervisor.steer.steerHelper(taskId, "carry on");
+    helper.emit({ type: "assistant_delta", taskId, text: "Nothing more to file today." });
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await tick();
     expect(ops).toHaveLength(2);
     expect(ops[1]).toContain("Nothing more to file today.");
     expect(ops[1]).not.toContain("Filed this turn");
 
-    // A plan rides the note as declared (FI3-734); one no surface could draw is refused in words, writing nothing.
+    // A plan rides the note as declared; one no surface could draw is refused in words, writing nothing.
     const plan = [{ label: "Fix the meter", short: "Fix", state: "current" }];
-    // A list with a current item hears its count and the next note it owes (INF-13427).
+    // A list with a current item hears its count and the next note it owes.
     expect(spec.onProgress?.("briefed", plan)).toBe(
       "Noted on your task's timeline, with your plan: 0 of 1 · Fix the meter. When Fix the meter finishes, send the whole list again in the same message as your next call.",
     );
@@ -976,8 +976,8 @@ describe("the task graph (task-system P2)", () => {
       /^plan was refused: plan\[0\]\.state is "soon"/,
     );
     expect(tasks.timeline(taskId)).toHaveLength(before);
-    // A note that omits the list keeps the last one (INF-484 move 5), and its
-    // answer hands that list back (INF-9143: a fold can drop it from the conversation).
+    // A note that omits the list keeps the last one (an earlier task move 5), and its
+    // answer hands that list back (a fold can drop it from the conversation).
     expect(spec.onProgress?.("tests pass; opening the PR")).toBe(
       'Noted on your task\'s timeline; your saved plan, sent just now, reads 0 of 1 · Fix the meter: [{"label":"Fix the meter","short":"Fix","state":"current"}]. If an item has moved, send the whole list with your next note.',
     );
@@ -989,7 +989,7 @@ describe("the task graph (task-system P2)", () => {
     );
     expect(tasks.timeline(taskId).at(-1)).toMatchObject({
       kind: "progress",
-      actor: "crewmate",
+      actor: "helper",
       text: "tests pass; opening the PR",
       feed: false,
     });
@@ -1001,9 +1001,9 @@ describe("the task graph (task-system P2)", () => {
 /**
  * The generic graph pieces a parent task with child steps runs on
  * (docs/sequences.md): a planned step names its basis and is judged on it
- * when it starts, a parent no crewmate holds completes with its children,
+ * when it starts, a parent no helper holds completes with its children,
  * and the basis section hands the next step the working copy and what the
- * captain said under the card. None of it knows what a sequence is.
+ * person said under the card. None of it knows what a sequence is.
  */
 describe("parent tasks with planned children", () => {
   const byTitle = {
@@ -1015,8 +1015,8 @@ describe("parent tasks with planned children", () => {
 
   /** A plan step under a container, its card up, and an implement step planned behind it. */
   async function plannedBehindAPlan() {
-    const planner = fakeCrewmate();
-    const builder = fakeCrewmate();
+    const planner = fakeHelper();
+    const builder = fakeHelper();
     const decideCalls: { shape: WorkShape }[] = [];
     // Serve the policy's requested slot, rather than hardcoding high for every shape.
     const routeResult: import("../routing/router").RouteResult = {
@@ -1026,7 +1026,7 @@ describe("parent tasks with planned children", () => {
       rule: "R2",
     };
     const harness = setup(planner, {
-      crewmates: [builder],
+      helpers: [builder],
       classifier: byTitle,
       routeResult,
       onRouteDecide: (args) => {
@@ -1090,7 +1090,7 @@ describe("parent tasks with planned children", () => {
 
     const asked = supervisor.cards.addMessage(
       card.id,
-      "captain",
+      "person",
       "B, but keep the gear icon where it is",
     );
     planner.emit({
@@ -1100,7 +1100,7 @@ describe("parent tasks with planned children", () => {
     });
     supervisor.cards.addMessage(
       card.id,
-      "crewmate",
+      "helper",
       "B groups the rows into sections and keeps the gear icon in place.",
       undefined,
       undefined,
@@ -1193,7 +1193,7 @@ describe("parent tasks with planned children", () => {
     cardStore.resolve(`${card.id}-retired`, "task-retired");
     expect(cardStore.resolvedSince(0, 1, () => true, plan.taskId)[0]?.action).toBe("task-retired");
     expect(supervisor.cards.newestResolutionForTask(plan.taskId)?.answers).toEqual(answers);
-    // A plan that also shipped ends on a merge card: it never replaces the answered card (FI3-658).
+    // A plan that also shipped ends on a merge card: it never replaces the answered card.
     cardStore.upsert({
       ...card,
       id: `${card.id}-merge`,
@@ -1211,7 +1211,7 @@ describe("parent tasks with planned children", () => {
     await vi.advanceTimersByTimeAsync(1);
     cardStore.resolve(`${card.id}-merge`, "merge");
 
-    // The Firstmate decides to start on acceptance; the generic host never parses "Agree".
+    // The GM decides to start on acceptance; the generic host never parses "Agree".
     expect(await supervisor.starts.startQueuedNow(implement.key)).toContain("is starting.");
     await tick();
     expect(builder.promptCalls[0]).toContain(`grounded in ${planKey}`);
@@ -1275,11 +1275,11 @@ describe("parent tasks with planned children", () => {
     expect(builder.promptCalls[0] ?? "").not.toContain("grounded in");
   });
 
-  // INF-3846 piece 1: the secrets work stream's parent read finished 224 ms
-  // after its plan was approved, before the first mate filed the parts the
-  // plan named under it (INF-1492, INF-774).
-  it("keeps a container open until the first mate has acted on its plan's approval", async () => {
-    const planner = fakeCrewmate();
+  // The secrets work stream's parent read finished 224 ms
+  // after its plan was approved, before the GM filed the parts the
+  // plan named under it.
+  it("keeps a container open until the GM has acted on its plan's approval", async () => {
+    const planner = fakeHelper();
     const { supervisor, tasks, specs, cards, inbox } = setup(planner, { classifier: byTitle });
     const parent = supervisor.intake.plan({
       title: "Move website sign-ins into Settings → Privacy and data",
@@ -1312,8 +1312,8 @@ describe("parent tasks with planned children", () => {
     await tick();
     expect(tasks.get(plan.taskId)).toMatchObject({ status: "done", closedReason: "answered" });
 
-    // The approval waits on the first mate's lane: the parent stays open.
-    expect(inbox.holdsUnhandled(FIRSTMATE_RECIPIENT, plan.taskId)).toBe(true);
+    // The approval waits on the GM's lane: the parent stays open.
+    expect(inbox.holdsUnhandled(GM_RECIPIENT, plan.taskId)).toBe(true);
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(parent.id)?.status).toBe("open");
 
@@ -1323,17 +1323,17 @@ describe("parent tasks with planned children", () => {
       intent: intentOf("move the section"),
       parent: parent.key,
     });
-    inbox.ack(inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+    inbox.ack(inbox.allFor(GM_RECIPIENT).map((row) => row.id));
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(parent.id)?.status).toBe("open");
     expect(tasks.get(part.id)?.parentId).toBe(parent.id);
 
-    // INF-4509: the first mate's own turn closes the last part, which purges
+    // The GM's own turn closes the last part, which purges
     // that part's news. The parent waits for the turn's end, and the close's
-    // answer names the parent, its goal and its basis for the first mate.
-    supervisor.intake.firstmateTurnBegan();
+    // answer names the parent, its goal and its basis for the GM.
+    supervisor.intake.gmTurnBegan();
     supervisor.intake.dropTask(part.id, { reason: "not wanted" });
-    expect(inbox.holdsUnhandled(FIRSTMATE_RECIPIENT, part.id)).toBe(false);
+    expect(inbox.holdsUnhandled(GM_RECIPIENT, part.id)).toBe(false);
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(parent.id)?.status).toBe("open");
     const note = supervisor.intake.parentCloseNote(part.id);
@@ -1347,38 +1347,38 @@ describe("parent tasks with planned children", () => {
     );
 
     // A turn that filed nothing leaves nothing to wait for: the parent closes as it ends.
-    supervisor.intake.firstmateTurnEnded();
+    supervisor.intake.gmTurnEnded();
     expect(tasks.get(parent.id)).toMatchObject({ status: "done", closedReason: "finished" });
     expect(supervisor.intake.parentCloseNote(part.id)).toBe("");
   });
 
-  // INF-4509: a part filed in that turn keeps the parent open past its end.
+  // A part filed in that turn keeps the parent open past its end.
   it("keeps a container open when the turn that closed its last part files another", async () => {
-    const { supervisor, tasks } = setup(fakeCrewmate());
+    const { supervisor, tasks } = setup(fakeHelper());
     const planOf = (title: string, parent?: string) =>
       supervisor.intake.plan({ title, intent: intentOf(title), ...(parent ? { parent } : {}) });
     const container = planOf("Rebuild the home page around the hero shots");
     const shot = planOf("Record the first hero shot", container.key);
-    supervisor.intake.firstmateTurnBegan();
-    tasks.close(shot.id, { status: "done", reason: "answered", actor: "firstmate" });
+    supervisor.intake.gmTurnBegan();
+    tasks.close(shot.id, { status: "done", reason: "answered", actor: "gm" });
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(container.id)?.status).toBe("open");
     const build = planOf("Build the page in the site project", container.key);
-    supervisor.intake.firstmateTurnEnded();
+    supervisor.intake.gmTurnEnded();
     expect(tasks.get(container.id)?.status).toBe("open");
     expect(supervisor.intake.parentCloseNote(shot.id)).toBe("");
     expect(tasks.get(build.id)).toMatchObject({ status: "open", parentId: container.id });
   });
 
   it("opens a container again when a part is filed or moved under it, and no other closed parent", async () => {
-    const { supervisor, tasks } = setup(fakeCrewmate());
+    const { supervisor, tasks } = setup(fakeHelper());
     const planOf = (title: string, parent?: string) =>
       supervisor.intake.plan({ title, intent: intentOf(title), ...(parent ? { parent } : {}) });
     const container = planOf("Declutter the settings page");
     tasks.close(planOf("Plan it", container.id).id, {
       status: "done",
       reason: "answered",
-      actor: "captain",
+      actor: "person",
     });
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(container.id)).toMatchObject({ status: "done", closedReason: "finished" });
@@ -1391,7 +1391,7 @@ describe("parent tasks with planned children", () => {
       startPolicy: "on-request",
     });
     expect(tasks.timeline(container.id).at(-1)).toMatchObject({
-      actor: "firstmate",
+      actor: "gm",
       kind: "status",
       text: `open again: a part was filed under it (${build.key})`,
       data: { status: "open", reopened: true },
@@ -1403,25 +1403,25 @@ describe("parent tasks with planned children", () => {
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(container.id)?.status).toBe("done");
     const loose = planOf("Group the rows");
-    tasks.setParent(loose.id, container.id, "firstmate");
+    tasks.setParent(loose.id, container.id, "gm");
     expect(tasks.get(container.id)?.status).toBe("open");
 
     // A parent that closed for its own reasons keeps its close: the part carries its work on.
     const merged = planOf("Fix the meter");
     tasks.close(merged.id, { status: "done", reason: "merged", actor: "host" });
     const dropped = planOf("Rename the dock");
-    tasks.close(dropped.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close(dropped.id, { status: "dropped", reason: "cancelled", actor: "person" });
     planOf("Follow the meter fix", merged.key);
-    tasks.setParent(loose.id, dropped.id, "firstmate");
+    tasks.setParent(loose.id, dropped.id, "gm");
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(merged.id)).toMatchObject({ status: "done", closedReason: "merged" });
     expect(tasks.get(dropped.id)).toMatchObject({ status: "dropped", closedReason: "cancelled" });
   });
 
-  // INF-3846 review: opening a container must never leave it waiting on its
+  // An earlier task review: opening a container must never leave it waiting on its
   // own part while that part waits on it, a loop nothing would ever wake.
   it("refuses a part under a closed container that waits on it, and opens no container into that loop", async () => {
-    const { supervisor, tasks } = setup(fakeCrewmate());
+    const { supervisor, tasks } = setup(fakeHelper());
     const planOf = (title: string, parent?: string, blockedBy?: string[]) =>
       supervisor.intake.plan({
         title,
@@ -1433,7 +1433,7 @@ describe("parent tasks with planned children", () => {
     tasks.close(planOf("Plan it", container.id).id, {
       status: "done",
       reason: "answered",
-      actor: "captain",
+      actor: "person",
     });
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(container.id)?.status).toBe("done");
@@ -1442,7 +1442,7 @@ describe("parent tasks with planned children", () => {
     expect(() => planOf("Build it", container.key, [container.key])).toThrow("Circular wait");
     const between = planOf("Agree the layout", undefined, [container.key]);
     expect(() => planOf("Build it", container.key, [between.key])).toThrow("Circular wait");
-    expect(() => tasks.setParent(between.id, container.id, "firstmate")).toThrow(
+    expect(() => tasks.setParent(between.id, container.id, "gm")).toThrow(
       `Refused: ${container.key} would wait on its part ${between.key}`,
     );
     // Each refusal rolled its opening back.
@@ -1458,22 +1458,22 @@ describe("parent tasks with planned children", () => {
       actor: "host",
       data: { container: true },
     });
-    tasks.graph.link(stream.id, part.id, "blocks", "firstmate");
+    tasks.graph.link(stream.id, part.id, "blocks", "gm");
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(stream.id)?.status).toBe("done");
     // Nor does a part filed or moved under it with no wait of its own.
     expect(() => planOf("Rotate the keys", stream.key)).toThrow("Circular wait");
     const loose = planOf("Audit the keychain");
-    expect(() => tasks.setParent(loose.id, stream.id, "firstmate")).toThrow("Circular wait");
+    expect(() => tasks.setParent(loose.id, stream.id, "gm")).toThrow("Circular wait");
     expect(tasks.get(stream.id)?.status).toBe("done");
     expect(tasks.get(loose.id)?.parentId).toBeNull();
   });
 
   it("opens again each container an earlier release closed while a part under it is live", async () => {
-    const { supervisor, tasks } = setup(fakeCrewmate());
+    const { supervisor, tasks } = setup(fakeHelper());
     const planOf = (title: string, parent?: string) =>
       supervisor.intake.plan({ title, intent: intentOf(title), ...(parent ? { parent } : {}) });
-    // INF-774's record: its plan approved, the host's container close, then
+    // An earlier task's record: its plan approved, the host's container close, then
     // parts filed under the closed parent, as an earlier release allowed.
     const stream = planOf("Secrets management");
     const part = planOf("Encrypt saved sign-ins", stream.id);
@@ -1484,10 +1484,10 @@ describe("parent tasks with planned children", () => {
       text: "everything under it is finished",
       data: { container: true },
     });
-    // The captain's own drop keeps its open parts planned on purpose.
+    // The person's own drop keeps its open parts planned on purpose.
     const dropped = planOf("Rename the dock");
     const kept = planOf("Pick the new name", dropped.id);
-    tasks.close(dropped.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close(dropped.id, { status: "dropped", reason: "cancelled", actor: "person" });
 
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(stream.id)).toMatchObject({ status: "open", closedReason: null });
@@ -1503,8 +1503,8 @@ describe("parent tasks with planned children", () => {
     expect(tasks.timeline(stream.id)).toHaveLength(lines);
   });
 
-  it("closes a parent no crewmate holds once every child is closed", async () => {
-    const { supervisor, tasks } = setup(fakeCrewmate());
+  it("closes a parent no helper holds once every child is closed", async () => {
+    const { supervisor, tasks } = setup(fakeHelper());
     const planOf = (title: string, parent?: string) =>
       supervisor.intake.plan({ title, intent: intentOf(title), ...(parent ? { parent } : {}) });
     const closeAs = (id: string, status: "done" | "dropped") =>
@@ -1548,7 +1548,7 @@ describe("parent tasks with planned children", () => {
     await supervisor.watch.sweepGates(Date.now());
     expect(tasks.get(waiting.id)?.status).toBe("open");
 
-    // A parent that carries a crewmate is its crewmate's to settle.
+    // A parent that carries a helper is its helper's to settle.
     const held = seedTask(tasks, {
       id: "held1",
       title: "Own work",
@@ -1567,10 +1567,10 @@ describe("parent tasks with planned children", () => {
   /**
    * The sweep runs after every close and every minute. Reading each planned
    * parent's parts whole to find one still open held the main thread on a
-   * record with over a hundred parents filed for later (INF-5130).
+   * record with over a hundred parents filed for later.
    */
   it("reads no part of a planned parent while one of its parts is open", async () => {
-    const { supervisor, tasks } = setup(fakeCrewmate());
+    const { supervisor, tasks } = setup(fakeHelper());
     const planOf = (title: string, parent?: string) =>
       supervisor.intake.plan({ title, intent: intentOf(title), ...(parent ? { parent } : {}) });
     const finished = (id: string) =>
@@ -1591,7 +1591,7 @@ describe("parent tasks with planned children", () => {
     const inner = planOf("Fix the clock drift");
     const last = planOf("Reproduce the drift", inner.id);
     const outer = planOf("Make the clocks agree");
-    tasks.setParent(inner.id, outer.id, "firstmate");
+    tasks.setParent(inner.id, outer.id, "gm");
     finished(last.id);
 
     const { rows } = tableRowsRead("task_records", () => supervisor.intake.completeContainers());
@@ -1602,14 +1602,14 @@ describe("parent tasks with planned children", () => {
   });
 
   it("names the basis's branch, or its kept work, and quotes its card's thread", async () => {
-    const builder = fakeCrewmate();
+    const builder = fakeHelper();
     const { supervisor, tasks, cardStore } = setup(builder);
     seedTask(tasks, {
       id: "rep1",
       title: "Reproduce the meter bug",
       status: "completed",
       worktreeDir: "/w/rep1",
-      branch: "fm/task-rep1",
+      branch: "heygm/task-rep1",
       outcome: "reproduced: yes - the failing check is saved on the working copy.",
     });
     await supervisor.intake.commission({
@@ -1620,7 +1620,7 @@ describe("parent tasks with planned children", () => {
     await tick();
     const onBranch = builder.promptCalls.at(-1) ?? "";
     expect(onBranch).toContain(
-      "Its work is on branch fm/task-rep1 in this repository (worktrees share refs: git log fm/task-rep1)",
+      "Its work is on branch heygm/task-rep1 in this repository (worktrees share refs: git log heygm/task-rep1)",
     );
     expect(onBranch).not.toContain("What was said under its card");
 
@@ -1632,7 +1632,7 @@ describe("parent tasks with planned children", () => {
       title: "Reproduce the clock drift",
       status: "completed",
       worktreeDir: "/w/rep0",
-      branch: "fm/task-rep0",
+      branch: "heygm/task-rep0",
       shape: { kind: "reproduce", kind_source: "classifier:test", deliverable: "answer" },
       outcome: "reproduced: yes - the clock drifts a second a minute.",
     });
@@ -1644,17 +1644,17 @@ describe("parent tasks with planned children", () => {
     await tick();
     const onAnswer = builder.promptCalls.at(-1) ?? "";
     expect(onAnswer).toContain("reproduced: yes - the clock drifts a second a minute.");
-    expect(onAnswer).not.toContain("fm/task-rep0");
+    expect(onAnswer).not.toContain("heygm/task-rep0");
 
     seedTask(tasks, {
       id: "rep2",
       title: "Reproduce the dock bug",
       status: "completed",
       worktreeDir: "/w/rep2",
-      branch: "fm/task-rep2",
+      branch: "heygm/task-rep2",
       outcome: "reproduced: yes",
     });
-    tasks.close("rep2", { status: "dropped", reason: "superseded", actor: "firstmate" });
+    tasks.close("rep2", { status: "dropped", reason: "superseded", actor: "gm" });
     tasks.placement.markWorkspaceRemoved("rep2");
     tasks.note("rep2", "working copy removed - 1 commit not in yet saved first", {
       news: false,
@@ -1681,7 +1681,7 @@ describe("parent tasks with planned children", () => {
     cardStore.upsert({
       id: "card-ans1-1",
       taskId: "ans1",
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "The claim query filters on repo_id",
       meta: "",
@@ -1690,8 +1690,8 @@ describe("parent tasks with planned children", () => {
       status: "ready",
       createdAt: Date.now(),
     });
-    supervisor.cards.addMessage("card-ans1-1", "captain", "and the dock too?");
-    supervisor.cards.addMessage("card-ans1-1", "crewmate", "Yes,\n the dock reads the same query.");
+    supervisor.cards.addMessage("card-ans1-1", "person", "and the dock too?");
+    supervisor.cards.addMessage("card-ans1-1", "helper", "Yes,\n the dock reads the same query.");
     await supervisor.intake.commission({
       title: "Fix the claim query",
       intent: intentOf("fix it"),
@@ -1707,15 +1707,15 @@ describe("parent tasks with planned children", () => {
   });
 });
 
-// INF-15889's approved plan, part refusal-ways: "the drop refusal for
+// An approved plan, part refusal-ways: "the drop refusal for
 // started work names only discard or carried_on; name linking the wait and
-// leaving the task waiting first when it declares a wait". INF-15700's
-// first mate met that refusal on a review its crewmate stopped to wait on
-// INF-15699, and the next card reached the captain.
-describe("update_task drop of work a crewmate holds names the ways that need no one first", () => {
+// leaving the task waiting first when it declares a wait". An earlier task's
+// GM met that refusal on a review its helper stopped to wait on
+// an earlier task, and the next card reached the person.
+describe("update_task drop of work a helper holds names the ways that need no one first", () => {
   it("names leaving it waiting, then the carried-on close by the task it waits on, then the discard", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper);
     const sender = supervisor.intake.plan({
       title: "Send the accepted reply",
       intent: intentOf("send"),
@@ -1725,7 +1725,7 @@ describe("update_task drop of work a crewmate holds names the ways that need no 
       intent: intentOf("review #519"),
     });
     await tick();
-    tasks.graph.link(sender.id, review.taskId, "blocks", "firstmate");
+    tasks.graph.link(sender.id, review.taskId, "blocks", "gm");
     const key = tasks.get(review.taskId)?.key;
     expect(supervisor.intake.dropTask(review.taskId, { reason: "it waits on the reply" })).toBe(
       `Cannot drop ${key} "Review outside pull request #519" here: a helper holds it. It waits on ${sender.key}. Leaving it waiting needs no one: the link already holds ${key} until that task closes. When ${sender.key} does ${key}'s work itself, close ${key} with settle_task done, why carried_on, carried_by ${sender.key}. Discard it with settle_task only when its work is not wanted.`,
@@ -1733,28 +1733,28 @@ describe("update_task drop of work a crewmate holds names the ways that need no 
     expect(tasks.get(review.taskId)?.status).toBe("active");
   });
 
-  it("names linking a wait its crewmate declared in words before the discard", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, specs } = setup(crewmate);
+  it("names linking a wait its helper declared in words before the discard", async () => {
+    const helper = fakeHelper();
+    const { supervisor, tasks, specs } = setup(helper);
     const review = await supervisor.intake.commission({
       title: "Review outside pull request #519",
       intent: intentOf("review #519"),
     });
     await tick();
-    // INF-15700's stop, as its crewmate reported it.
+    // An earlier task's stop, as its helper reported it.
     await specs[0]?.onReport?.("Stopped at the first gate.", undefined, {
       stop: {
         why: "the pull request has no accepted label yet",
         until:
-          "Pull request #519 carries the accepted label, posted by INF-15699 or another send task.",
+          "Pull request #519 carries the accepted label, posted by HGM-15699 or another send task.",
       },
     });
-    await reportTurn(crewmate, review.taskId, "Stopped at the first gate.");
+    await reportTurn(helper, review.taskId, "Stopped at the first gate.");
     const record = tasks.get(review.taskId);
     expect(record?.backlogSince).not.toBeNull();
     const key = record?.key;
     expect(supervisor.intake.dropTask(review.taskId, { reason: "nothing to review yet" })).toBe(
-      `Cannot drop ${key} "Review outside pull request #519" here: a helper holds it. Its helper stopped it to wait until Pull request #519 carries the accepted label, posted by INF-15699 or another send task. When another task's close ends that wait, link it with link_tasks type blocks, from that task to ${key}, and leave ${key} waiting. When another task does ${key}'s work itself, close ${key} with settle_task done, why carried_on, carried_by that task. Discard it with settle_task only when its work is not wanted.`,
+      `Cannot drop ${key} "Review outside pull request #519" here: a helper holds it. Its helper stopped it to wait until Pull request #519 carries the accepted label, posted by HGM-15699 or another send task. When another task's close ends that wait, link it with link_tasks type blocks, from that task to ${key}, and leave ${key} waiting. When another task does ${key}'s work itself, close ${key} with settle_task done, why carried_on, carried_by that task. Discard it with settle_task only when its work is not wanted.`,
     );
   });
 });

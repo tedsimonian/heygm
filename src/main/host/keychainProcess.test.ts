@@ -33,7 +33,7 @@ function fixture(allowInteraction = true) {
 }
 afterEach(() => vi.useRealTimers());
 
-// INF-2321, approved slim step 5: all Keychain work leaves main, without losing
+// Approved slim step 5: all Keychain work leaves main, without losing
 // silent reads, honest failures, explicit unlocks or cleanup of a stuck native call.
 it("returns presence metadata and values only after their child exits", async () => {
   const f = fixture();
@@ -167,7 +167,7 @@ it("the child rejects malformed or unapproved unlock requests without invoking n
   expect(reader.findGenericPassword).not.toHaveBeenCalled();
 });
 
-// Intent: INF-3869's second review of INF-1659 - the Mac's Secrets Unlock
+// Intent: An earlier task's second review of an earlier task - the Mac's Secrets Unlock
 // opens the custody's own keychain file by its path, never whichever store an
 // item search finds, and only an explicitly interactive child may unlock it.
 it("unlocks a keychain file by its path only in an interactive child of its own", async () => {

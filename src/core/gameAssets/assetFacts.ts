@@ -23,7 +23,7 @@ type Wanted = Pick<AssetRecord, "kind" | "loop" | "frame">;
 /** Past this many pixels a picture's pixels are not read, only its header. */
 const PIXELS_READ_MAX = 40_000_000;
 
-// i18n-exempt: every sentence below is read by a crewmate, in English
+// i18n-exempt: every sentence below is read by a helper, in English
 
 export function fileReport(
   bytes: Buffer,

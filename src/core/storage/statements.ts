@@ -6,9 +6,9 @@ const compiled = new WeakMap<AppDatabase, Map<string, Statement>>();
 /**
  * A statement compiled once per database and reused, for a read the host
  * repeats many times a second. Compiling `SELECT *` on the wide task table
- * costs more than running it: crew status reads each live row on every
- * crew event, and recompiling those reads stalled the main process long
- * enough to delay keystrokes in the message box (INF-683). SQLite
+ * costs more than running it: studio status reads each live row on every
+ * studio event, and recompiling those reads stalled the main process long
+ * enough to delay keystrokes in the message box. SQLite
  * recompiles a statement on its own when the schema changes under it.
  * Only for statements run to completion (`get`, `all`, `run`), never one
  * iterated, whose cursor a second caller would share.

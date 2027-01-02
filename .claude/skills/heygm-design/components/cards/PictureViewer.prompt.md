@@ -5,9 +5,9 @@ It is host chrome over the whole window - the stage, the top bar and an open sid
 **What opens it.**
 A click on any picture in any card body.
 The viewer pages every picture in the body, in reading order, opening at the one pressed, so a merge card's Before and After, each in a cell of its own, are one arrow key apart.
-Pictures past a group's thumbnails and in a closed section are in the set; a picture in a control, a demo's poster and the other theme's hidden copy (`data-inf-theme`) are not.
+Pictures past a group's thumbnails and in a closed section are in the set; a picture in a control, a demo's poster and the other theme's hidden copy (`data-gm-theme`) are not.
 A click on a group's mono `+N` tile opens the set at the first picture the strip does not show.
-A picture inside a link, a button, a `summary`, a `label` or a `data-inf-action` element belongs to that control and opens nothing, and a body's own script that handles the click first keeps it.
+A picture inside a link, a button, a `summary`, a `label` or a `data-gm-action` element belongs to that control and opens nothing, and a body's own script that handles the click first keeps it.
 A click on a diagram opens it the same way, alone, as a set of one, never in the pictures' set: the outermost inline drawing in a figure, or one drawn the width of what holds it.
 A small mark beside words, a drawing in a control or a `figcaption`, and a playable preview's drawings open nothing.
 A mouse drag that selects words in a diagram keeps exactly those words selected and opens nothing, even when it ends on the box past the last letter.

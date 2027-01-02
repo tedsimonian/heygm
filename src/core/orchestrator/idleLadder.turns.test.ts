@@ -1,13 +1,12 @@
 /**
- * INF-17647: the start's idle sweep goes over the live tasks a page per turn
+ * The start's idle sweep goes over the live tasks a page per turn
  * of the main thread (`IdleLadder.reconcileIdleInTurns`), where the minute's
- * pass takes them in one. Each case drives a real CrewSupervisor through the
- * crew harness and reads what the first mate was served, the cards and the
+ * pass takes them in one. Each case drives a real StudioSupervisor through the
+ * studio harness and reads what the GM was served, the cards and the
  * record.
  */
 
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import {
   idleLadderHarness,
   idleWakes,
@@ -15,23 +14,24 @@ import {
   settle,
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
+import { fakeHelper, fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import { seedTask } from "../tasks/seedTask";
 import { IDLE_IGNORED_MS, STALL_WAKE_MS } from "./idleLadder";
 import { IDLE_NUDGE_TEXT } from "./idleWakes";
 import { nextMoveCardId } from "./nextMove";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** One more than the parts a turn of the sweep reads, and two more than its started tasks. */
 const PARTS = 101;
 const STARTED = 7;
 
-describe("the start's idle sweep, a page of tasks per turn (INF-17647)", () => {
+describe("the start's idle sweep, a page of tasks per turn", () => {
   const { clock, clockedSetup } = idleLadderHarness();
 
   function harness() {
-    const crewmate = fakeCrewmate();
-    const h = wakesThroughInbox(clockedSetup(crewmate));
+    const helper = fakeHelper();
+    const h = wakesThroughInbox(clockedSetup(helper));
     /** One sweep, `between` run before each of its turns; answers how many turns it took. */
     const sweep = async (between: (turn: number) => void = () => {}) => {
       let turns = 0;
@@ -87,7 +87,7 @@ describe("the start's idle sweep, a page of tasks per turn (INF-17647)", () => {
       });
     };
     const card = (id: string) => h.cards().find((shown) => shown.id === nextMoveCardId(id));
-    return { ...h, crewmate, sweep, pass, idle, workstream, card };
+    return { ...h, helper, sweep, pass, idle, workstream, card };
   }
 
   it("does what the pass in one turn does, for tasks past its first page of each kind", async () => {
@@ -104,9 +104,9 @@ describe("the start's idle sweep, a page of tasks per turn (INF-17647)", () => {
         if (way === "sweep") turns = await h.sweep();
         else await h.pass();
       }
-      // The nudged conversations open again one per turn of the main thread (INF-17249).
+      // The nudged conversations open again one per turn of the main thread.
       await vi.waitFor(() =>
-        expect(h.crewmate.promptCalls).toEqual(Array(STARTED).fill(IDLE_NUDGE_TEXT)),
+        expect(h.helper.promptCalls).toEqual(Array(STARTED).fill(IDLE_NUDGE_TEXT)),
       );
       expect(h.ops.filter((line) => line.includes("is begun work"))).toHaveLength(PARTS);
       if (way === "sweep") expect(turns).toBe(2 + 2 + 1);
@@ -136,7 +136,7 @@ describe("the start's idle sweep, a page of tasks per turn (INF-17647)", () => {
     const [closed, ...others] = ids.toReversed() as [string, ...string[]];
     await h.sweep((turn) => {
       if (turn === 1)
-        h.tasks.close(closed, { status: "dropped", reason: "cancelled", actor: "captain" });
+        h.tasks.close(closed, { status: "dropped", reason: "cancelled", actor: "person" });
     });
     expect(h.sorts.map((sort) => [sort.taskId, sort.rule]).toSorted()).toEqual(
       others.map((id) => [id, "idle-nudge"]).toSorted(),
@@ -152,14 +152,14 @@ describe("the start's idle sweep, a page of tasks per turn (INF-17647)", () => {
     // The turn of the one page of parts.
     await h.sweep((turn) => {
       if (turn === 1)
-        h.tasks.close(closed, { status: "dropped", reason: "cancelled", actor: "captain" });
+        h.tasks.close(closed, { status: "dropped", reason: "cancelled", actor: "person" });
     });
     const told = h.ops.filter((line) => line.includes("is begun work"));
     expect(told).toHaveLength(1);
     expect(told[0]).toContain(h.tasks.get(open)?.key);
   });
 
-  it("takes down the card of a part the captain stopped between its page's turn and the last", async () => {
+  it("takes down the card of a part the person stopped between its page's turn and the last", async () => {
     const h = harness();
     const [part] = h.workstream(1) as [string];
     for (const later of [0, STALL_WAKE_MS, IDLE_IGNORED_MS, IDLE_IGNORED_MS]) {
@@ -170,7 +170,7 @@ describe("the start's idle sweep, a page of tasks per turn (INF-17647)", () => {
     clock.now += minutes(1);
     // One page of started tasks, one of parts, then the cards.
     const turns = await h.sweep((turn) => {
-      if (turn === 2) h.tasks.starts.declareCaptainStop(part, "firstmate");
+      if (turn === 2) h.tasks.starts.declarePersonStop(part, "gm");
     });
     expect(turns).toBe(3);
     expect(h.card(part)).toBeUndefined();

@@ -10,13 +10,13 @@ import { HOME_APP, stops, world } from "../../../tests/helpers/computerUpdateWor
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { accessLists, windowsZip, zipTar } from "../../../tests/helpers/windowsZip";
 import { changesWithout } from "../connection/contractChanges";
-import { type BackgroundContext, readInstalled } from "../helper/background";
-import { isWindowsCopy, type WindowsCopies } from "../helper/windowsCopy";
-import type { Schtasks } from "../helper/windowsTask";
+import { type BackgroundContext, readInstalled } from "../workMode/background";
+import { isWindowsCopy, type WindowsCopies } from "../workMode/windowsCopy";
+import type { Schtasks } from "../workMode/windowsTask";
 
 /**
  * A Windows PC that runs work, updated by its home as a Mac elsewhere is
- * (INF-12171's plan, "Give the Windows work its own copy, as on a Mac";
+ * (a plan, "Give the Windows work its own copy, as on a Mac";
  * docs/devices.md, "Updating a Windows PC"): the home names its version's
  * Windows zip, the PC's own run downloads it, checks its SHA-256, unpacks it
  * into a copy of its own and registers its Task Scheduler entry anew; one
@@ -165,7 +165,7 @@ describe("a Windows PC whose work keeps its own copy", () => {
     expect(at.feed().at(-1)).toBe(
       m.devicesWindowsInstallThere({ device: "Mac mini", version: HOME_APP }),
     );
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
     expect(running.state().contact).toBe("in-reach");
     expect(readInstalled(at.dataDir).app).toBeNull();
   });

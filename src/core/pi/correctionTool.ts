@@ -10,7 +10,7 @@ export function createCorrectionTool(handle: (request: CorrectionCaseRequest) =>
   return boundTool({
     name: "correction_case",
     label: "Handle a flagged correction",
-    // i18n-exempt: served to the first mate, stays English
+    // i18n-exempt: served to the GM, stays English
     description:
       "Only for the correction-review wake's case, whose words say which op comes when. recover confirms only a matching saved revision; guide with no task ids finishes without interrupting anyone. Never writes directions or authorizes work.",
     parameters: Type.Object({
@@ -18,7 +18,7 @@ export function createCorrectionTool(handle: (request: CorrectionCaseRequest) =>
       inputId: Type.Integer(),
       // The flagged correction-review wake names each reach's value and when it fits.
       reach: Type.Optional(
-        // i18n-exempt: a parameter description served only to the first mate's model
+        // i18n-exempt: a parameter description served only to the GM's model
         Type.String({
           description:
             "On offer, where the instruction applies, named on the card's question and its default Keep. A replacement keeps its kept direction's reach unless this names another.",
@@ -28,7 +28,7 @@ export function createCorrectionTool(handle: (request: CorrectionCaseRequest) =>
       // expectedRevision and reply carry on an offer, so they are served bare.
       secondReach: Type.Optional(Type.String()),
       projectId: Type.Optional(
-        // i18n-exempt: a parameter description served only to the first mate's model
+        // i18n-exempt: a parameter description served only to the GM's model
         Type.String({ description: "The older name of reach." }),
       ),
       text: Type.Optional(Type.String()),

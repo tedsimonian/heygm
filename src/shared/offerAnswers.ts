@@ -2,9 +2,9 @@ import { z } from "zod";
 
 /**
  * The app-raised offers whose "no" is kept in one home record
- * (`SettingsStore`, key `app-offer-declines`; INF-9313 part 2):
+ * (`SettingsStore`, key `app-offer-declines`):
  *
- * - `credits`: the crew's run-out card (`creditsOfferCard`), keyed by account
+ * - `credits`: the studio's run-out card (`creditsOfferCard`), keyed by account
  *   (or `<accountId>@<deviceId>` on a computer that runs work), holding while
  *   the card would offer the same choices.
  * - `claude-switch`: the Claude account switch card (`claudeSwitchCard`),

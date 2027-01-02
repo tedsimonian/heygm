@@ -17,23 +17,23 @@ import { sinceLastUser } from "../providerRequest";
 /**
  * An unsafe data reader's turn (docs/agents-reach.md, "An unsafe data reader"): a
  * file read and two reads where its project lives, a Build row, two writes and a
- * follow-up, then a report asking the first mate to start that follow-up; once the captain's
+ * follow-up, then a report asking the GM to start that follow-up; once the person's
  * click answers, a decision card with a question, its own reply under it and a report of what it answered;
- * once the captain answers that card, a last report.
+ * once the person answers that card, a last report.
  * Its kept writes and Build row go on the app's own approval card, never its own.
  */
 export const unsafeDataReader: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(UNSAFE_DATA_READER_MARKER)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(UNSAFE_DATA_READER_MARKER)) return undefined;
     // The last words a person or the app said, past tool results, which
     // Claude's client sends as user messages and Pi as tool messages.
     const { user, results } = sinceLastUser(body);
-    // The follow-up it filed names it in its brief; that crewmate is no reader.
+    // The follow-up it filed names it in its brief; that helper is no reader.
     if (user.includes(FOLLOWUP_PROVENANCE_OPENING)) return undefined;
     if (user.includes(WRITE_ASK_SENT_WAKE)) {
       // Its decision card goes up only now: while one is open its report
-      // waits on the captain and never wakes the first mate (`sortReport`).
+      // waits on the person and never wakes the GM (`sortReport`).
       if (!results.length) return { calls: [{ name: "emit_card", args: UNSAFE_DATA_READER_CARD }] };
       if (results.length === 1) {
         const card = results[0]?.match(/card-[\w-]+/)?.[0];
@@ -92,8 +92,8 @@ export const unsafeDataReader: Scenario =
             args: {
               text: results.join("\n---\n"),
               summary: "Two writes wait on the user's card.",
-              // The app's approval card is up, so only an ask wakes the first mate (`sortReport`).
-              needs_firstmate: UNSAFE_DATA_READER_ASK,
+              // The app's approval card is up, so only an ask wakes the GM (`sortReport`).
+              needs_gm: UNSAFE_DATA_READER_ASK,
             },
           },
         ],

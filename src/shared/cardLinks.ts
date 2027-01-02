@@ -5,16 +5,16 @@ import { SHARED_NAME_MAX } from "./share/sharedCard";
 
 /**
  * A card shared as a link, as the app keeps and shows it (docs/card-links.md, "Sharing from the app"): the Share
- * panel's choices and preview, an open link, and the free allowance. The first mate's computer alone builds, seals and
+ * panel's choices and preview, an open link, and the free allowance. The GM's computer alone builds, seals and
  * sends the copy (`src/core/cardLinks/`); every window reads and asks through these shapes.
  */
 
 /**
  * The free allowance, as the share service's limits table holds it (the heygm-infra repository's
- * `infra/share/limits.mjs`): open links at once and the most days one lasts, and the smaller allowance a first mate has
+ * `infra/share/limits.mjs`): open links at once and the most days one lasts, and the smaller allowance a GM has
  * for the week after its first link. The service has no read for it, so the app keeps this copy: it shows it, and
  * Create link refuses on its own count of open links before asking the service, which refuses past its own limits too.
- * A first mate whose open links the service does not count is told so with each new link, and the app then holds no
+ * A GM whose open links the service does not count is told so with each new link, and the app then holds no
  * count either (`CardLinkAllowance.unlimited`).
  */
 export const CARD_LINK_ALLOWANCE = { links: 10, days: 30 } as const;
@@ -107,12 +107,12 @@ export const cardLinkAllowanceSchema = z.strictObject({
   days: z.number().int().positive(),
   /** While the first week lasts, when it ends and the allowance grows. */
   grows: z.number().optional(),
-  /** The share service counts no open links for this first mate; `links` stays the free number, which an older view reads. */
+  /** The share service counts no open links for this GM; `links` stays the free number, which an older view reads. */
   unlimited: z.boolean().optional(),
 });
 export type CardLinkAllowance = z.infer<typeof cardLinkAllowanceSchema>;
 
-/** Every open link and the allowance, pushed whole as `inf:card-links` after each change. */
+/** Every open link and the allowance, pushed whole as `gm:card-links` after each change. */
 export const cardLinksViewSchema = z.strictObject({
   /** The administrator turned card sharing off (`disableCardSharing`). */
   disabled: z.boolean(),

@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { join } from "node:path";
-import type { CrewApproval } from "@shared/approvalMode";
+import type { StudioApproval } from "@shared/approvalMode";
 import { CONNECTION_MAX_FRAME_BYTES } from "@shared/connection";
 import { HERE } from "@shared/deviceNames";
 import type { HookRun } from "@shared/hooks";
@@ -16,8 +16,8 @@ import type {
 import { claudeModelName } from "../claude/claudeModels";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { orderFrameBytes } from "../connection/orderFrame";
-import { crewmateResume } from "../orchestrator/crewSession";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
+import { helperResume } from "../orchestrator/studioSession";
 import {
   type ControlProfile,
   type ModelSession,
@@ -30,13 +30,13 @@ import {
   StoppedBeforeStartError,
   type ThinkingLevel,
 } from "../session/session";
-import type { CrewmateToolDelegate } from "../session/tools";
-import { UseOnRefusal } from "./crewMachines";
+import type { HelperToolDelegate } from "../session/tools";
 import { nextMark } from "./placedState";
+import { UseOnRefusal } from "./studioMachines";
 
 /**
- * The home's stand-in for a crewmate's conversation held on a computer that
- * runs work (docs/helper.md, "Holding a conversation"): a `ModelSession`
+ * The home's stand-in for a helper's conversation held on a computer that
+ * runs work (docs/work-mode.md, "Holding a conversation"): a `ModelSession`
  * whose every control is an order to that computer (src/shared/work.ts) and
  * whose events are the ones the computer numbered and sent. What a session
  * answers at once - streaming, its model, its record - it answers from the
@@ -57,16 +57,16 @@ export type PlacedSessionLink = {
   readonly backend: SessionBackend;
   /** The home's copy of the conversation's record. */
   readonly recordDir: string;
-  readonly callbacks: CrewmateToolDelegate | undefined;
+  readonly callbacks: HelperToolDelegate | undefined;
   /** Asks the computer one order; refused with `DeviceOutOfReachError` while it is out of reach. */
   order<C extends WorkOrderChannel>(channel: C, args: unknown): Promise<WorkOrderResponse<C>>;
   /** The home's summary rule as it is now, which each prompt carries (`summary-point.md`). */
   compaction?(): SessionCompaction | undefined;
   /**
-   * The crew's approval as it is now, which each prompt carries to a
-   * computer that lists `crew-approval.md`; undefined for one that does not.
+   * The studio's approval as it is now, which each prompt carries to a
+   * computer that lists `studio-approval.md`; undefined for one that does not.
    */
-  approval?(): CrewApproval | undefined;
+  approval?(): StudioApproval | undefined;
   /**
    * The task's turned-on hooks now, which each prompt carries to a computer
    * that lists `personal-hooks.md`; undefined for one that does not.
@@ -122,7 +122,7 @@ export function promptOrderArgs(
   text: string,
   images: readonly SessionImage[] | undefined,
   compaction: SessionCompaction | undefined,
-  approval?: CrewApproval | undefined,
+  approval?: StudioApproval | undefined,
   hooks?: HookRun[] | undefined,
 ) {
   return [
@@ -188,7 +188,7 @@ export class PlacedSession implements ModelSession {
     });
   }
 
-  get callbacks(): CrewmateToolDelegate | undefined {
+  get callbacks(): HelperToolDelegate | undefined {
     return this.link.callbacks;
   }
 
@@ -197,7 +197,7 @@ export class PlacedSession implements ModelSession {
   }
 
   resume(): SessionResume | undefined {
-    return crewmateResume(this.state.resume, this.link.backend);
+    return helperResume(this.state.resume, this.link.backend);
   }
 
   recordPath(): string | undefined {
@@ -230,7 +230,7 @@ export class PlacedSession implements ModelSession {
 
   /**
    * Working there, as far as the events taken here and the computer's
-   * answers say: a prompt asked here, a turn it runs, or a turn its crewmate
+   * answers say: a prompt asked here, a turn it runs, or a turn its helper
    * carries on by itself. A turn whose end never arrives is ended once the
    * computer answers that it no longer works (`endedThere`).
    */
@@ -274,7 +274,7 @@ export class PlacedSession implements ModelSession {
         reject,
       };
       this.prompts.set(orderId, asked);
-      this.send("inf:session:prompt", this.promptArgs(orderId, text, images)).then(
+      this.send("gm:session:prompt", this.promptArgs(orderId, text, images)).then(
         ({ turn }) => {
           if (this.prompts.get(orderId) !== asked) return;
           asked.turn = turn;
@@ -300,7 +300,7 @@ export class PlacedSession implements ModelSession {
   promptOverflow(text: string, images?: SessionImage[], order?: string): number {
     const args = this.promptArgs(order ?? `prompt:${randomUUID()}`, text, images);
     return (
-      orderFrameBytes("inf:session:prompt", args) + ORDER_ADDED_BYTES - CONNECTION_MAX_FRAME_BYTES
+      orderFrameBytes("gm:session:prompt", args) + ORDER_ADDED_BYTES - CONNECTION_MAX_FRAME_BYTES
     );
   }
 
@@ -342,7 +342,7 @@ export class PlacedSession implements ModelSession {
       images,
       undefined,
     );
-    const asked = this.send("inf:session:steer", [
+    const asked = this.send("gm:session:steer", [
       { ...args, ...(first ? { first: true as const } : {}) },
     ]).then(({ delivered }) => {
       // No turn ran there to take them: the words are left over, newest
@@ -364,7 +364,7 @@ export class PlacedSession implements ModelSession {
   async backgroundCommands(): Promise<boolean> {
     if (this.disposed || !this.link.inReach() || !this.link.takesBackgroundCommands()) return false;
     const answer = await this.link
-      .order("inf:session:background", [
+      .order("gm:session:background", [
         { orderId: `background:${randomUUID()}`, task: this.link.task },
       ])
       .catch(() => undefined);
@@ -398,7 +398,7 @@ export class PlacedSession implements ModelSession {
   async abort(failure?: string): Promise<void> {
     if (this.disposed) return;
     const promptOrderId = this.running?.orderId ?? this.prompts.keys().next().value;
-    const asked = this.send("inf:session:abort", [
+    const asked = this.send("gm:session:abort", [
       {
         orderId: `abort:${randomUUID()}`,
         task: this.link.task,
@@ -424,7 +424,7 @@ export class PlacedSession implements ModelSession {
   async detach(): Promise<void> {
     if (this.disposed || !this.link.inReach()) return;
     await this.link
-      .order("inf:session:detach", [{ orderId: `detach:${randomUUID()}`, task: this.link.task }])
+      .order("gm:session:detach", [{ orderId: `detach:${randomUUID()}`, task: this.link.task }])
       .catch(() => undefined);
   }
 
@@ -436,7 +436,7 @@ export class PlacedSession implements ModelSession {
   async letGoIdle(): Promise<boolean> {
     if (this.disposed || !this.link.inReach() || !this.link.takesIdleLetGo()) return false;
     const answer = await this.link
-      .order("inf:session:detach", [
+      .order("gm:session:detach", [
         { orderId: `detach:${randomUUID()}`, task: this.link.task, idle: true },
       ])
       .catch(() => undefined);
@@ -558,8 +558,8 @@ export class PlacedSession implements ModelSession {
 
   /**
    * The computer's roster: a turn running there that this session does not
-   * follow yet is followed now - a prompt's, or one its crewmate carries on
-   * by itself, whose start a restart here left untaken (INF-2332). A
+   * follow yet is followed now - a prompt's, or one its helper carries on
+   * by itself, whose start a restart here left untaken. A
    * carried-on turn is read only from a row no event taken here has passed
    * (`current`), since its end has no turn number to compare.
    */
@@ -579,15 +579,15 @@ export class PlacedSession implements ModelSession {
 
   /**
    * The computer answered that this conversation is not working, with every
-   * event it had counted taken here (INF-2332): a turn this session still
+   * event it had counted taken here: a turn this session still
    * holds as running there, which began by an event taken here, ended out of
    * sight. It ends as interrupted. A prompt not started there yet is left to
    * its own answer.
    *
    * An answer that found the home's place an earlier conversation's says
    * when it was asked (`askedAfter`): the events of a turn whose prompt was
-   * answered before then may have been taken as that place's and dropped
-   * (INF-14979), so that turn ended out of sight too.
+   * answered before then may have been taken as that place's and dropped,
+   * so that turn ended out of sight too.
    */
   async endedThere(askedAfter?: number): Promise<void> {
     const running = this.running;
@@ -756,7 +756,7 @@ export class PlacedSession implements ModelSession {
   private detachThere(): Promise<void> {
     if (!this.link.inReach()) return Promise.resolve();
     return this.link
-      .order("inf:session:detach", [{ orderId: `detach:${randomUUID()}`, task: this.link.task }])
+      .order("gm:session:detach", [{ orderId: `detach:${randomUUID()}`, task: this.link.task }])
       .then(
         () => undefined,
         () => undefined,

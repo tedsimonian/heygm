@@ -8,12 +8,12 @@ import {
 } from "./scopes";
 
 /**
- * What one Allow for this task covers on a forge (INF-7339 piece 1, the
- * captain's pick "Adds and changes inside the same place; removals ask
- * separately"): the calls of INF-2957's run, which wrote into one throwaway
+ * What one Allow for this task covers on a forge (the
+ * person's pick "Adds and changes inside the same place; removals ask
+ * separately"): the calls of an earlier task's run, which wrote into one throwaway
  * repository, read as their places.
  */
-describe("Allow for this task's place on a forge (INF-7339 piece 1)", () => {
+describe("Allow for this task's place on a forge", () => {
   const github = forgeScope("github");
 
   it("covers every add or change inside a GitHub repository, in lower case, whatever its method", () => {
@@ -70,7 +70,7 @@ describe("Allow for this task's place on a forge (INF-7339 piece 1)", () => {
     });
   });
 
-  // A key kept before INF-7339 named a method and a repository; no new key
+  // A key kept before an earlier task named a method and a repository; no new key
   // reads that way, so an older yes covers no call it did not cover then.
   it("gives no change a key an older allowance could hold", () => {
     for (const [method, path] of [
@@ -81,9 +81,9 @@ describe("Allow for this task's place on a forge (INF-7339 piece 1)", () => {
       expect(github({ method, path }).key).not.toMatch(/^(POST|PATCH|PUT|DELETE) \/repos\//);
   });
 
-  // The asks as INF-2957's report counted them; where its record kept no
+  // The asks as a report counted them; where its record kept no
   // path for an ask, the one path it kept for that kind of ask stands in.
-  it("gives INF-2957's twenty recorded asks three places", () => {
+  it("gives HGM-2957's twenty recorded asks three places", () => {
     const repo = "/repos/octo/queue-proof-4ca5";
     const asks = [
       ["POST", "/user/repos"],
@@ -157,7 +157,7 @@ describe("Allow for this task's place on a forge (INF-7339 piece 1)", () => {
   });
 });
 
-describe("Allow for this task's place off a forge (INF-2993)", () => {
+describe("Allow for this task's place off a forge", () => {
   it("names a calendar with whom it notifies, and a message by its recipients in any order", () => {
     expect(calendarScope({ event: {} })).toEqual(
       calendarScope({ calendar: "primary", send_updates: "none" }),
@@ -173,14 +173,14 @@ describe("Allow for this task's place off a forge (INF-2993)", () => {
     expect(recipientsScope({ to: ["ada <ada@example.com>"] }).key).not.toBe(sent.key);
   });
 
-  // INF-6447 piece 2: one allowance covers one doc or one spreadsheet, as one covers one calendar.
+  // One allowance covers one doc or one spreadsheet, as one covers one calendar.
   it("names one Google Doc or Sheet by its id, and a new one by the folder it is made in", () => {
     const sheet = googleFileScope("spreadsheet");
     expect(sheet({ id: "1ShEeTbUdGeT", range: "Costs!B2", rows: [[400]] })).toEqual({
       key: "1ShEeTbUdGeT",
       words: "the spreadsheet 1ShEeTbUdGeT",
     });
-    expect(sheet({ id: "1ShEeTbUdGeT", tab: "Crew rates", rows: [["Lena"]] }).key).toBe(
+    expect(sheet({ id: "1ShEeTbUdGeT", tab: "Studio rates", rows: [["Lena"]] }).key).toBe(
       "1ShEeTbUdGeT",
     );
     const made = newGoogleFileScope("document");

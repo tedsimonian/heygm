@@ -16,16 +16,16 @@ import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { Computers } from "../devices/computers";
 import { ComputerWorkSaves } from "../devices/computerWorkSaves";
 import { pauseTasksFor, saveThereFor } from "../devices/saveThere";
-import { QUIT_SETTLE_MS } from "../orchestrator/crewRuntime";
-import { HELD_ASK_AGAIN_MS, type SaveThere } from "../orchestrator/crewUpdates";
+import { QUIT_SETTLE_MS } from "../orchestrator/studioRuntime";
+import { HELD_ASK_AGAIN_MS, type SaveThere } from "../orchestrator/studioUpdates";
 import { renderWake } from "../orchestrator/wakes";
 import { RESTART_RESUMED_WORDS } from "../tasks/recordActivity";
 import { seedTask } from "../tasks/seedTask";
 
 /**
- * A computer that runs work saves its own crew's work before its home
- * updates it (docs/devices.md, "Saving work before an update"; docs/helper.md,
- * "Saving its work before an update"): the call a crewmate runs there
+ * A computer that runs work saves its own studio's work before its home
+ * updates it (docs/devices.md, "Saving work before an update"; docs/work-mode.md,
+ * "Saving its work before an update"): the call a helper runs there
  * finishes, its turn stops there, the home has its end before the update
  * goes on, and it carries on once after - or goes on as if never asked when
  * the update is let go.
@@ -52,7 +52,7 @@ function aheadOf(contract: string): string {
   return `${major}.${(minor ?? 0) + 1}.0`;
 }
 
-describe("a computer that runs work saving its crew's work before its update", () => {
+describe("a computer that runs work saving its studio's work before its update", () => {
   it("waits for the call a turn runs there, has the turn's end before it is saved, and carries it on once after repeated restarts", async () => {
     const progress = holdingProgress();
     const at = await world(undefined, { tools: progress.tools });
@@ -156,7 +156,7 @@ describe("a computer that runs work saving its crew's work before its update", (
     expect(home.tasks.timeline("t-later").some((event) => event.kind === "failed")).toBe(false);
   });
 
-  // The captain's choice on the review: a computer that comes back while this
+  // The person's choice on the review: a computer that comes back while this
   // Mac no longer follows its update is asked to let its save go first.
   it("asks a computer that comes back after its home restarted mid-update to let its save go, and carries the stopped turn on there", async () => {
     const progress = holdingProgress();
@@ -232,7 +232,7 @@ describe("a computer that runs work saving its crew's work before its update", (
     expect(home.tasks.timeline("t-withdrawn").some((event) => event.kind === "failed")).toBe(false);
   });
 
-  // The captain's pick for every update: a save still waiting at its limit
+  // The person's pick for every update: a save still waiting at its limit
   // (2 minutes) cuts the turn its computer's save holds, from here, and the
   // update goes on; the cut turn carries on once after, from its row.
   it("cuts the turn its computer's save still waits for at the limit, and carries it on once after", async () => {
@@ -261,7 +261,7 @@ describe("a computer that runs work saving its crew's work before its update", (
         args,
         options,
       ) => {
-        if (channel === "inf:session:abort") aborts.push(deviceId);
+        if (channel === "gm:session:abort") aborts.push(deviceId);
         return ask(deviceId, channel, args, options);
       }) as typeof home.devices.ask);
       const limits: (() => void)[] = [];
@@ -415,7 +415,7 @@ describe("a computer that runs work saving its crew's work before its update", (
       await updating?.catch(() => {});
     }
   });
-  // Review INF-8024: the let-go a returning computer asks for speaks only for
+  // Review an earlier task: the let-go a returning computer asks for speaks only for
   // what there was when it was asked. A turn an update's limit cut while that answer
   // was on its way keeps its row and the newer update's restart record, and
   // the inbox carries it on once after - whether the cut turn ends before or
@@ -468,7 +468,7 @@ describe("a computer that runs work saving its crew's work before its update", (
             .filter((row) => row.facts?.kind === "turn-resumed")
             .map((row) => row.facts);
         expect(resumedRows()).toEqual(cutRow);
-        const restart = () => home.supervisor.facts.crewStatus("t-back")[0]?.restart?.text;
+        const restart = () => home.supervisor.facts.studioStatus("t-back")[0]?.restart?.text;
         expect(restart()).toContain("is being updated");
         const turnEnds = async () => {
           // An app tool's call takes no abort: the cut turn ends once that call returns.
@@ -563,9 +563,9 @@ describe("a computer that runs work saving its crew's work before its update", (
     }
   });
 
-  // INF-11585, the captain's ask: a computer from before
+  // The person's ask: a computer from before
   // `work-update-save-past-let-go` may never answer its save once its turns
-  // stopped (INF-11578), so its home goes on once no turn runs there, as
+  // stopped, so its home goes on once no turn runs there, as
   // past the save's limit, and stops asking that save.
   it("goes on once the stopped turn's end is here when an older computer's save never answers, and carries it on once after", async () => {
     const progress = holdingProgress();
@@ -649,11 +649,11 @@ describe("a computer that runs work saving its crew's work before its update", (
 
   // Outside issue #1349: a new task sent to a computer that holds new turns
   // for an update this Mac no longer follows stays open and goes once that
-  // save is let go (docs/helper.md, "Saving its work before an update").
+  // save is let go (docs/work-mode.md, "Saving its work before an update").
   describe("a new task sent while its computer still holds for an update this Mac does not follow", () => {
     type At = Awaited<ReturnType<typeof world>>;
     const prompts = (at: At) =>
-      at.ordered.filter((channel) => channel === "inf:session:prompt").length;
+      at.ordered.filter((channel) => channel === "gm:session:prompt").length;
     const failed = (at: At, id: string) =>
       at
         .home()

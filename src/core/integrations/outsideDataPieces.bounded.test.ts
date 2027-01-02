@@ -8,7 +8,7 @@ import { ClearedFiles, type DueKind, dueRule, PIECE_BYTES, rewrite } from "./out
 
 /**
  * A pass over words from outside reads a saved file a piece at a time, and a
- * visit tried again skips the files it already found clear (INF-17642: "The
+ * visit tried again skips the files it already found clear ("The
  * clean-up must still remove exactly the same words"; docs/task-retention.md,
  * "Words from outside"). Three rules, each checked on every case up to its
  * bound, on real files:
@@ -23,7 +23,7 @@ import { ClearedFiles, type DueKind, dueRule, PIECE_BYTES, rewrite } from "./out
  *    written since a visit last read it.
  *    Bound: two files, and every sequence of up to five events that ends
  *    in a visit tried again, among: a passage is written to either, another
- *    line is written to the first, an hour passes, the captain deletes
+ *    line is written to the first, an hour passes, the person deletes
  *    everything read so far, and the visit is tried.
  * 3. Wherever reading a file fails, the visit says so, finds nothing in that
  *    file and never takes it for clear, so the next one reads it again.
@@ -127,7 +127,7 @@ describe("reading a saved file in pieces", () => {
   it.each(cases)(
     "replaces what is due and nothing else, wherever a read of $name ends",
     async ({ file: name, saved, after, noWriter }) => {
-      const file = join(scratchDir("fm-pieces-"), name);
+      const file = join(scratchDir("gm-pieces-"), name);
       const size = Buffer.byteLength(saved);
       let length = 1;
       await watchReads(() => length);
@@ -141,7 +141,7 @@ describe("reading a saved file in pieces", () => {
   );
 
   it("replaces what is due in and after a line longer than a piece", async () => {
-    const file = join(scratchDir("fm-pieces-"), "2026-09-20T16-05-00-000Z_01a09ddd.jsonl");
+    const file = join(scratchDir("gm-pieces-"), "2026-09-20T16-05-00-000Z_01a09ddd.jsonl");
     const log = "請求書 2214 filed 🧾 ".repeat(Math.ceil((2.5 * PIECE_BYTES) / 28));
     const long = result("c0", log);
     expect(Buffer.byteLength(long)).toBeGreaterThan(2 * PIECE_BYTES);
@@ -166,7 +166,7 @@ describe("trying a visit again", () => {
   }
 
   it("finds every file that holds a passage due by then, and reads no file it need not, after every sequence of events", async () => {
-    const dir = scratchDir("fm-again-");
+    const dir = scratchDir("gm-again-");
     const reads = await watchReads();
     for (const [sequence, events] of sequences.entries()) {
       const files = ["a", "b"].map((name) => join(dir, `${sequence}-${name}.jsonl`));
@@ -223,7 +223,7 @@ describe("trying a visit again", () => {
   ])(
     "reads $name again after a read of it failed, wherever that was, and not the clear one beside it",
     async ({ file: name, saved }) => {
-      const dir = scratchDir("fm-failed-");
+      const dir = scratchDir("gm-failed-");
       const [failing, clear] = [name, "clear.jsonl"].map((file) => join(dir, file)) as [
         string,
         string,
@@ -268,7 +268,7 @@ describe("trying a visit again", () => {
   );
 
   it("reads a clear conversation again once nothing writes it any more, for a last line that was cut", async () => {
-    const file = join(scratchDir("fm-cut-"), "a.jsonl");
+    const file = join(scratchDir("gm-cut-"), "a.jsonl");
     const line = result("c0", whole);
     writeFileSync(file, `${result("c1", "Filed")}\n${line.slice(0, line.indexOf("Lena"))}`);
     const cleared = new ClearedFiles();

@@ -8,7 +8,7 @@ import { CHANGED_PER_MESSAGE } from "./lookThread";
 export type WatchPlace = {
   dir: string;
   recursive: boolean;
-  /** It holds tasks' folders (`crewmates/`), whose own temporary and move folders the watch skips. */
+  /** It holds tasks' folders (`helpers/`), whose own temporary and move folders the watch skips. */
   inTasks: boolean;
 };
 

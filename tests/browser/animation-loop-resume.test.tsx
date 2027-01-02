@@ -6,9 +6,9 @@ import { useAnimationLoop } from "../../src/renderer/src/character/motion";
 
 /**
  * A figure's loop tells its frame when it comes back after standing unseen,
- * so the crew catches up on that frame only (docs/renderer.md, "When the
- * figures can be seen"). A restart for a new reset key, as the crew's loop
- * takes on every crew change, is no gap: a slow frame then keeps its one
+ * so the studio catches up on that frame only (docs/renderer.md, "When the
+ * figures can be seen"). A restart for a new reset key, as the studio's loop
+ * takes on every studio change, is no gap: a slow frame then keeps its one
  * step and the cues it raises.
  */
 

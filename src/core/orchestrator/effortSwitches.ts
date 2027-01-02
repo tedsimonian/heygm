@@ -3,17 +3,17 @@ import { offeringKey, type ReasoningChoice } from "@shared/modelSlots";
 import type { EffortSwitch, EffortSwitchView } from "@shared/modelSwitch";
 import { type Reasoning, reasoningWordInEnglish, reasoningWordPart } from "@shared/reasoning";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { TaskRuntime } from "./crewRuntime";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { reopenedOn } from "./reopenedOn";
+import type { TaskRuntime } from "./studioRuntime";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import type { TaskMovesHost } from "./taskMoves";
 
-type By = "captain" | "firstmate";
+type By = "person" | "gm";
 type Level = Reasoning["level"];
 type Answer = { ok: true; text: string } | { ok: false; text: string };
 
 export type EffortSwitchesDeps = {
-  options: CrewSupervisorOptions;
+  options: StudioSupervisorOptions;
   host: Pick<
     TaskMovesHost,
     | "now"
@@ -26,7 +26,7 @@ export type EffortSwitchesDeps = {
     | "laneHeld"
     | "stopForSwitch"
     | "disposed"
-    | "broadcastCrewCounts"
+    | "broadcastStudioCounts"
   >;
   /** Tasks moving now, shared with every other move (`TaskMoves.moving`). */
   moving: Set<string>;
@@ -39,7 +39,7 @@ export type EffortSwitchesDeps = {
 
 /**
  * A started task's change of reasoning effort (docs/task-record.md,
- * "Changing a started task's effort"; INF-15298, the captain's pick
+ * "Changing a started task's effort"; an earlier task, the person's pick
  * next-turn). The task's own effort (`override_reasoning`) takes the new
  * ask at once, so every reopen - a model switch, an account switch, a move
  * to another computer, a quit - opens at it. A conversation open at another
@@ -139,7 +139,7 @@ export class EffortSwitches {
           ...keptLine(by, running, ended),
         });
       }
-      // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
+      // i18n-exempt: an answer to the GM's tool, which no view shows (docs/i18n.md)
       return { ok: true, text: `${handle} already runs at ${word(running)} effort.` };
     }
     const next: EffortSwitch = {
@@ -162,11 +162,11 @@ export class EffortSwitches {
     if (!runtime || runtime.turn.busy || !runtime.session || this.deps.otherMove(taskId))
       return {
         ok: true,
-        // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
+        // i18n-exempt: an answer to the GM's tool, which no view shows (docs/i18n.md)
         text: `${handle} reopens at ${to ? word(to) : "its new"} effort once its helper's turn ends.`,
       };
     void this.run(taskId);
-    // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
+    // i18n-exempt: an answer to the GM's tool, which no view shows (docs/i18n.md)
     return { ok: true, text: `${handle} reopens at ${to ? word(to) : "its new"} effort now.` };
   }
 
@@ -220,19 +220,19 @@ export class EffortSwitches {
   }
 
   /**
-   * The record's Change now, the captain's choice: the running turn ends as
-   * the Crewmate tab's Stop ends it, keeping a kept merge approval, the
+   * The record's Change now, the person's choice: the running turn ends as
+   * the Helper tab's Stop ends it, keeping a kept merge approval, the
    * conversation reopens at that turn's end, and the work carries on. With no
    * turn running it reopens at once.
    */
   async now(taskId: string): Promise<Answer> {
     const record = this.deps.options.tasks.get(taskId);
-    // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
+    // i18n-exempt: an answer to the GM's tool, which no view shows (docs/i18n.md)
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const handle = this.handle(record);
     const ok = {
       ok: true as const,
-      // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
+      // i18n-exempt: an answer to the GM's tool, which no view shows (docs/i18n.md)
       text: `${handle} reopens at its new effort once its turn ends.`,
     };
     if (this.runs.has(taskId)) return ok;
@@ -255,7 +255,7 @@ export class EffortSwitches {
    */
   keep(taskId: string, by: By): Answer {
     const record = this.deps.options.tasks.get(taskId);
-    // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
+    // i18n-exempt: an answer to the GM's tool, which no view shows (docs/i18n.md)
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const handle = this.handle(record);
     const waiting = record.shape?.effort_switch;
@@ -275,7 +275,7 @@ export class EffortSwitches {
     );
     return {
       ok: true,
-      // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
+      // i18n-exempt: an answer to the GM's tool, which no view shows (docs/i18n.md)
       text: `${handle} keeps ${running ? word(running) : "its"} effort; its change of effort ended.`,
     };
   }
@@ -305,10 +305,10 @@ export class EffortSwitches {
     this.runs.set(taskId, run);
     const ended = () => {
       if (this.runs.get(taskId) === run) this.runs.delete(taskId);
-      this.deps.host.broadcastCrewCounts();
+      this.deps.host.broadcastStudioCounts();
     };
     run.then(ended, ended);
-    this.deps.host.broadcastCrewCounts();
+    this.deps.host.broadcastStudioCounts();
     return run;
   }
 
@@ -365,7 +365,7 @@ export class EffortSwitches {
       const opened = resumed.session?.reasoning();
       const model = asked.model ? offeringKey(asked.model) : record.model;
       // An ask that landed while the conversation opened keeps waiting unless
-      // this open already serves it: the first mate was told it applies.
+      // this open already serves it: the GM was told it applies.
       const now = options.tasks.get(taskId);
       const newer = now?.shape?.effort_switch;
       const kept =
@@ -382,11 +382,11 @@ export class EffortSwitches {
       else host.deliverPendingToTask(resumed);
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : String(caught);
-      const failed = saidLine(said("crewmateEffortReopenFailed", { message }));
+      const failed = saidLine(said("helperEffortReopenFailed", { message }));
       options.tasks.note(taskId, failed.text, { news: true, data: { said: failed.said } });
       options.broadcastEvent({
-        type: "firstmate_note",
-        // i18n-exempt: served to the first mate, whose words stay English (docs/i18n.md)
+        type: "gm_note",
+        // i18n-exempt: served to the GM, whose words stay English (docs/i18n.md)
         text: `Task ${record.title} could not change its effort: ${message}`,
         taskId,
       });
@@ -399,7 +399,7 @@ export class EffortSwitches {
         if (now?.at === waiting.at) options.tasks.placement.setEffortSwitch(taskId, null);
       }
       moving.delete(taskId);
-      host.broadcastCrewCounts();
+      host.broadcastStudioCounts();
     }
   }
 }
@@ -417,13 +417,13 @@ function word(level: Level): string {
 
 type Line = { text: string; said: Said };
 
-/** The Activity line of a change of effort asked while the crewmate's conversation runs. */
+/** The Activity line of a change of effort asked while the helper's conversation runs. */
 export function effortAskedLine(by: By, to: Level): Line {
   const part = reasoningWordPart(to);
   return saidLine(
-    by === "captain"
-      ? said("crewmateEffortAskedCaptain", { to: part })
-      : said("crewmateEffortAskedFirstmate", { to: part }),
+    by === "person"
+      ? said("helperEffortAskedPerson", { to: part })
+      : said("helperEffortAskedGm", { to: part }),
   );
 }
 const askedLine = effortAskedLine;
@@ -433,15 +433,15 @@ export function effortKeptLine(by: By, running: Level | undefined, to: Level | u
   const was = reasoningWordPart(to ?? "default");
   if (!running)
     return saidLine(
-      by === "captain"
-        ? said("crewmateEffortKeptCurrentCaptain", { to: was })
-        : said("crewmateEffortKeptCurrentFirstmate", { to: was }),
+      by === "person"
+        ? said("helperEffortKeptCurrentPerson", { to: was })
+        : said("helperEffortKeptCurrentGm", { to: was }),
     );
   const kept = reasoningWordPart(running);
   return saidLine(
-    by === "captain"
-      ? said("crewmateEffortKeptCaptain", { running: kept, to: was })
-      : said("crewmateEffortKeptFirstmate", { running: kept, to: was }),
+    by === "person"
+      ? said("helperEffortKeptPerson", { running: kept, to: was })
+      : said("helperEffortKeptGm", { running: kept, to: was }),
   );
 }
 const keptLine = effortKeptLine;
@@ -451,21 +451,21 @@ export function effortChangedLine(by: By, from: Level | undefined, to: Level | u
   const now = reasoningWordPart(to ?? "default");
   if (!from)
     return saidLine(
-      by === "captain"
-        ? said("crewmateEffortChangedToCaptain", { to: now })
-        : said("crewmateEffortChangedToFirstmate", { to: now }),
+      by === "person"
+        ? said("helperEffortChangedToPerson", { to: now })
+        : said("helperEffortChangedToGm", { to: now }),
     );
   const was = reasoningWordPart(from);
   return saidLine(
-    by === "captain"
-      ? said("crewmateEffortChangedCaptain", { from: was, to: now })
-      : said("crewmateEffortChangedFirstmate", { from: was, to: now }),
+    by === "person"
+      ? said("helperEffortChangedPerson", { from: was, to: now })
+      : said("helperEffortChangedGm", { from: was, to: now }),
   );
 }
 const changedLine = effortChangedLine;
 
 export function noEffortWaiting(handle: string): string {
-  // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
+  // i18n-exempt: an answer to the GM's tool, which no view shows (docs/i18n.md)
   return `${handle} has no change of effort still waiting.`;
 }
 

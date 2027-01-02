@@ -38,9 +38,9 @@ export const pullReviewSchema = z.strictObject({
   changesBy: z.array(pullReviewerSchema).optional(),
   /**
    * The host lets the signed-in account merge without this review, as an
-   * administrator under rules that allow it: the captain's click merges at
-   * once, so the card offers a plain merge and says so (INF-8780 f1, the
-   * captain's answer).
+   * administrator under rules that allow it: the person's click merges at
+   * once, so the card offers a plain merge and says so (an earlier task f1, the
+   * person's answer).
    */
   signInMaySkip: z.literal(true).optional(),
   /**
@@ -69,7 +69,7 @@ export const keptPullReviewSchema = pullReviewSchema.extend({
 export type KeptPullReview = z.infer<typeof keptPullReviewSchema>;
 
 /**
- * The crew's pull request a project's review rule opened as a draft
+ * The studio's pull request a project's review rule opened as a draft
  * (docs/forge.md, "A project whose merges need a review"): `draft` as its
  * host last read it; `sent` the one ready step an approved merge made, at
  * the version and under the approval that made it, with who the host then
@@ -93,7 +93,7 @@ export type ReviewDraft = {
 };
 
 /**
- * Whether the merge card offers the crew's review draft: the task's own pull
+ * Whether the merge card offers the studio's review draft: the task's own pull
  * request, a draft as its host last read it. One a person returned to a
  * draft after an approved merge sent it is offered again: only a new click
  * marks it ready again.

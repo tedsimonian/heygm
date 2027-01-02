@@ -12,7 +12,7 @@ import { TaskProtocol } from "./taskProtocol";
 import { TaskService } from "./taskService";
 
 /**
- * The core read behind the task board's Your asks (INF-16976's approved
+ * The core read behind the task board's Your asks (an earlier task's approved
  * plan, part 1, "asks-board"; docs/task-board.md, "Your asks"), over a real
  * task record, the open work list's rule (`AskEnding.ownWorkOf`) and the
  * board's own rows. The release facts are given as a project's git would
@@ -86,7 +86,7 @@ function fixture() {
   /** A message at `at` that started `taskId` as its own work, or tied it with `tie`. */
   const message = (id: string, text: string, taskId: string, tie = false) => {
     tasks.capture.openAsk({ id, text, at: clock.t });
-    tasks.capture.attachAsk(id, taskId, "tool:spawn_crewmate", true, tie);
+    tasks.capture.attachAsk(id, taskId, "tool:spawn_helper", true, tie);
     tasks.capture.closeAsk(id, "closed");
   };
   const work = (id: string, title: string) => {
@@ -134,7 +134,7 @@ afterEach(() => {
 });
 
 describe("Your asks' read (tasks.asks)", () => {
-  // Plan: "each followed captain message whose own work holds a task the
+  // Plan: "each followed person message whose own work holds a task the
   // board lists (askCoverage, the open work list's rule, tied tasks left out)".
   it("lists followed messages whose own work the board lists, newest first, tied work and taken-back messages left out", async () => {
     const h = open();
@@ -159,13 +159,13 @@ describe("Your asks' read (tasks.asks)", () => {
       kind: "decision",
       title: "Which export format?",
       status: "queued",
-      gate: { kind: "captain", ref: "card-pick" },
+      gate: { kind: "person", ref: "card-pick" },
     });
     h.message("a-pick", "Export the report, whichever format you think", "t-pick");
     h.work("t-new", "Sort the backlog by age");
     h.message("a-new", "Sort the backlog by age", "t-new");
     h.work("t-both", "Write the release note");
-    h.tasks.capture.attachAsk("a-new", "t-both", "tool:spawn_crewmate", true);
+    h.tasks.capture.attachAsk("a-new", "t-both", "tool:spawn_helper", true);
 
     const answer = await h.read();
 
@@ -209,7 +209,7 @@ describe("Your asks' read (tasks.asks)", () => {
     expect(answer.asks.at(-1)?.id).toBe("a-5");
   });
 
-  // The captain's keep answer on the plan: "Until seven days after its work
+  // The person's keep answer on the plan: "Until seven days after its work
   // is closed and in effect".
   it("keeps a message until seven days after its merged work is closed and in the home's build", async () => {
     const h = open();

@@ -1,7 +1,7 @@
 /**
  * A small change to a game, asked on its own page (docs/game-path.md, "A small
  * change"). The app hands the person's words to a plain model itself and spends
- * no first mate turn on them (docs/orchestrator-contract.md, "A small job goes
+ * no GM turn on them (docs/orchestrator-contract.md, "A small job goes
  * to a plain model").
  */
 

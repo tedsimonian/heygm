@@ -34,7 +34,7 @@
     "pubspec.yaml",
     "index.html"
   ],
-  "crew": {
+  "studio": {
     "file": "review.md",
     "when": {
       "kind": ["review"],

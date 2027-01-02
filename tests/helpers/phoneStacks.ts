@@ -149,7 +149,7 @@ export async function phoneRenderProcesses(
   return { targets: [...children, ...base], unavailable };
 }
 
-/** INF-1936: a launcher-file spawn binds this child to the app and simulator.
+/** A launcher-file spawn binds this child to the app and simulator.
  * The second-resolution host birth time must match the native spawn second.
  * The child may already have execed its intended target while the launcher still
  * reports xpcproxy; retain that actual executable rather than guessing its phase.
@@ -188,7 +188,7 @@ export async function phoneProxyProcess(
   return child;
 }
 
-/** INF-1066: capture the missing blocking stack on the real UIKit fault, not after
+/** Capture the missing blocking stack on the real UIKit fault, not after
  * the typing wait has expired. One capture per owned part; never another process,
  * a tap retry, or a new readiness condition. Cleanup joins the sampler.
  */
@@ -252,15 +252,15 @@ export function capturePhoneKeyboardTimeout({
  * keyboard's own two. */
 const IDLE_PEERS = new Set(["SpringBoard", "backboardd", "InputUI", "kbd"]);
 
-/** XCTest's runner line when the app's main run loop never went idle (INF-2767), and the app's own line when a query
+/** XCTest's runner line when the app's main run loop never went idle, and the app's own line when a query
  * found its main thread busy for 30 seconds, as when the merge card part's app froze for minutes right after its three
- * cards were replaced and the runner reported only a UI query timeout 90 seconds into the freeze (INF-6750). */
+ * cards were replaced and the runner reported only a UI query timeout 90 seconds into the freeze. */
 const STUCK_APP =
   /\bApp event loop idle notification not received\b|\bprocess main thread busy for \d/;
 
 /** CoreSimulator's host rendering services: SimRenderServer answers the simulator's IOSurface lookups and screen
  * captures, SimMetalHost its Metal work. In TestFlight runs 48508254089 and 48521035203 backboardd waited on
- * SimRenderServer while the app's main thread was busy (INF-11475, INF-11490). They are XPC services of the host's
+ * SimRenderServer while the app's main thread was busy. They are XPC services of the host's
  * CoreSimulatorService, children of launchd, and host metadata names no device for them, so every one on this Mac is
  * sampled; on a Mac running several lanes that includes the other lanes' services. */
 const RENDER_SERVICES = new Set(["SimRenderServer", "SimMetalHost"]);
@@ -272,7 +272,7 @@ function phoneRenderServices(host: PhoneProcess[]): PhoneProcess[] {
   );
 }
 
-/** INF-2767: XCTest waited a minute for the app's main run loop to go idle and it never did, as when the app stopped
+/** XCTest waited a minute for the app's main run loop to go idle and it never did, as when the app stopped
  * right after a turn with the keyboard up. Sample the stuck app, the simulator processes a turn waits on and the host's
  * rendering services while they are still stuck, so the next stop leaves its stacks. Once per part, from host process
  * metadata only: a simulator command issued now can queue behind the stuck app. Cleanup joins the samplers.

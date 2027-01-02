@@ -46,7 +46,7 @@ import com.heygm.kit.text
 internal val CARD_BAR = 48.dp
 
 /**
- * INF-6136 on Android, the iPhone's `bar`: the one line of a card that stays in place on an upright phone, holding the
+ * An earlier task on Android, the iPhone's `bar`: the one line of a card that stays in place on an upright phone, holding the
  * kind of card, its review and quick marks, its task's key and where the task runs, which shortens first, then a shared
  * card's count and the card menu (`CardShareControls`), Report on a card a model wrote and the minus, all centred on one
  * line. The title, body, thread, reply and choices scroll beneath it. `links` and `counts` are the computer's, given
@@ -57,7 +57,7 @@ internal fun CardBar(
     session: PhoneSession, card: PhoneCard, enabled: Boolean, onPutAside: () -> Unit,
     links: PhoneCardLinks.View? = session.cardLinks.collectAsState().value,
     counts: PhoneCardLinks.Counts? = session.cardLinkCounts.collectPart(card.id) { it[card.id] }.value,
-    /** The captain's full-screen cards: the pager's count, which the bar shows while the pager's pill has stepped aside. */
+    /** The person's full-screen cards: the pager's count, which the bar shows while the pager's pill has stepped aside. */
     count: String? = null,
 ) {
     val palette = LocalPalette.current
@@ -74,7 +74,7 @@ internal fun CardBar(
             if (card.reviewTaskId != null) {
                 Text(PhoneCardWords.reviewFinding, style = PhoneFonts.caption, color = palette.warning, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            // INF-4344: the app's Quick answer mark on a crewmate's card from a task sorted as a quick answer.
+            // The app's Quick answer mark on a helper's card from a task sorted as a quick answer.
             if (card.value["quick"].flag) {
                 Text(
                     PhoneMessages.`cardQuickAnswer`(), style = PhoneFonts.micro, color = palette.secondary, maxLines = 1,
@@ -116,7 +116,7 @@ internal fun CardBar(
 }
 
 /**
- * INF-16705: someone else's pull request the card is about, named by its author, as the Mac's head names it. It leads
+ * Someone else's pull request the card is about, named by its author, as the Mac's head names it. It leads
  * the head's first line, under the bar, since a 320-wide bar's kind, key and controls leave it no width; it shortens in
  * the middle, as the iPhone's does, so a long handle keeps "pull request".
  */

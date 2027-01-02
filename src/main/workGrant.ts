@@ -1,24 +1,24 @@
-import type { FirstMates } from "@core/devices/firstMates";
+import type { Gms } from "@core/devices/gms";
 import type { Joined, JoinedHome } from "@core/devices/joinedHome";
-import { controlSaidThere, foldProof, windowFromWork } from "@core/helper/fromWindow";
+import { controlSaidThere, foldProof, windowFromWork } from "@core/workMode/fromWindow";
 import type { DeviceFold } from "@shared/devices";
 
 /**
- * The grant this computer's work keeps, as its window reads it (docs/helper.md,
+ * The grant this computer's work keeps, as its window reads it (docs/work-mode.md,
  * "A Mac that also controls"; docs/view.md, "A Mac that runs work"): the one
  * it follows, where it dials, the entry beside its own for the same home,
  * and what that home last said of this computer's Can control (docs/view.md,
  * "A computer that cannot control"). None of it without a work folder.
  */
 export class WorkGrant {
-  /** This window heard this launch that the first mate its work runs for refused its control. */
+  /** This window heard this launch that the GM its work runs for refused its control. */
   private controlRefusedSeen = false;
 
   constructor(
     private readonly options: {
       workDir: string | undefined;
       joined: JoinedHome;
-      firstMates: FirstMates;
+      gms: Gms;
     },
   ) {}
 
@@ -28,18 +28,18 @@ export class WorkGrant {
    * runs for, with the grant its work keeps, and no new link. Never the
    * device this app last left or was removed as. `asked` is the person's own
    * Control it from here, which follows even a grant this window kept its
-   * own first mate beside.
+   * own GM beside.
    */
   open(asked = false): Joined | null {
     const found = this.waiting(asked);
     if (!found) return null;
     this.controlRefusedSeen = false;
-    return this.options.firstMates.joinAsTop(found.grant, found.joinedAt, found.name);
+    return this.options.gms.joinAsTop(found.grant, found.joinedAt, found.name);
   }
 
   /**
    * The grant this computer's work keeps for its window (`windowFromWork`),
-   * unless this window kept its own first mate when that grant came: a
+   * unless this window kept its own GM when that grant came: a
    * profile with something done stays itself, a restart included, until the
    * person asks to follow it (`asked`).
    */
@@ -66,7 +66,7 @@ export class WorkGrant {
 
   /**
    * The entry this Mac's work keeps for the same home as `record`, when it is
-   * another one than the window holds (docs/helper.md, "A Mac that also
+   * another one than the window holds (docs/work-mode.md, "A Mac that also
    * controls"): a `mac`'s, never the one `record` names.
    */
   entryBeside(record: Joined): Joined | null {
@@ -98,7 +98,7 @@ export class WorkGrant {
   }
 
   /**
-   * What a window showing this computer's own first mate says of the one its
+   * What a window showing this computer's own GM says of the one its
    * work runs for (docs/view.md, "A computer that cannot control"): that it
    * cannot control it, while its Can control is off there, and once it is
    * turned back on, that it may, until the window follows it (`open`).

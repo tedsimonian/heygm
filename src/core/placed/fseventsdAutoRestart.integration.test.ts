@@ -15,7 +15,7 @@ import {
 } from "./fseventsdAutoRestart";
 import { FSEVENTSD_PATH } from "./fseventsdReading";
 
-// INF-8106's plan, part fseventsd-auto-restart: the root job restarts fseventsd past 2 GB,
+// A plan, part fseventsd-auto-restart: the root job restarts fseventsd past 2 GB,
 // at most once a day, saves a sample first, and writes one line to its own log.
 // ps's actual row for the copy observed in that incident.
 const row = `Tue Dec  1 18:11:29 2026         1     0 ${FSEVENTSD_PATH}`;
@@ -275,7 +275,7 @@ describe("the automatic restart's log as the app reads it", () => {
   );
 });
 
-// The captain's answer on the Login Items question: the job runs a signed HeyGM program, and
+// The person's answer on the Login Items question: the job runs a signed HeyGM program, and
 // the goal's "takes no input": it runs only the script its root-owned definition names, with no
 // environment value of whoever started it.
 describe.skipIf(process.platform !== "darwin")("the automatic restart's program", () => {

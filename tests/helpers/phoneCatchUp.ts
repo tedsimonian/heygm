@@ -24,13 +24,13 @@ export function phoneCatchUpCommands(core: Core, home: CatchUpHome) {
           return awayTraffic(core, home);
         case "POST away-cleanup":
           for (const card of home.awayCards.splice(0))
-            core.services.supervisor.closeCard(card, { kind: "firstmate" }, "Catch-up test");
+            core.services.supervisor.closeCard(card, { kind: "gm" }, "Catch-up test");
           closeCatchUpBoard(core, opened);
           return { ok: true };
         case "POST board-task-pushed":
           home.heldBoard()?.pushes?.();
           return boardTaskPushed(core, home);
-        // INF-14775: a change whose push stays held, then the held read answered alone, so the phone's board is read
+        // A change whose push stays held, then the held read answered alone, so the phone's board is read
         // at a version between two pushes.
         case "POST board-task-added":
           return { id: addBoardTask(core, home.nextBoardTask()) };
@@ -47,16 +47,16 @@ export function phoneCatchUpCommands(core: Core, home: CatchUpHome) {
 const bytes = (value: unknown) => Buffer.byteLength(JSON.stringify(value) ?? "null");
 
 /**
- * The test home's `catch-up-board` (INF-6817 piece 2, `PhoneCatchUpTests`): a returning phone replays what it
+ * The test home's `catch-up-board` (`PhoneCatchUpTests`): a returning phone replays what it
  * missed only while the replay weighs no more than its reload, whose board is the light board it last read
  * (docs/connection.md, "Catching up"). On a short record `away-traffic`'s two whole card lists outweigh it. Opens
  * tasks until the light board outweighs the traffic, sized from the card list now since other checks' cards stay on
  * this home; `closeCatchUpBoard` closes them, so a later check's light board again holds only its own open work.
  */
 export async function openCatchUpBoard(core: Core, opened: string[]) {
-  const target = 4 * bytes(await core.dispatch("inf:cards:list", [])) + 64_000;
-  const light = async () => bytes(await core.dispatch("inf:tasks:board", [{ closed: false }]));
-  const rows = async () => (await core.dispatch("inf:tasks:board", [])).tasks.length;
+  const target = 4 * bytes(await core.dispatch("gm:cards:list", [])) + 64_000;
+  const light = async () => bytes(await core.dispatch("gm:tasks:board", [{ closed: false }]));
+  const rows = async () => (await core.dispatch("gm:tasks:board", [])).tasks.length;
   // The pages an earlier call opened and `closeCatchUpBoard` closed stay in the record, so a later call starts past them.
   let page = 0;
   while ((await light()) < target)
@@ -81,7 +81,7 @@ export function closeCatchUpBoard(core: Core, opened: string[]): void {
 }
 
 /**
- * The test home's `away-traffic` (INF-2773): what a phone misses while away, replayed at its return: board updates,
+ * The test home's `away-traffic`: what a phone misses while away, replayed at its return: board updates,
  * cards and a reaction. The board and the cards each go out on their own short timer, so each change waits for its
  * own push: six board updates and two card lists, never one coalesced update, and none the phone reads live.
  */
@@ -90,13 +90,13 @@ export async function awayTraffic(core: Core, home: CatchUpHome) {
   const cardsPushed = new Set<string>();
   const stopWatching = core.events.subscribe((channel, payload) => {
     const rows =
-      channel === "inf:tasks:delta"
+      channel === "gm:tasks:delta"
         ? (payload as { upserts: { id: string }[] }).upserts
-        : channel === "inf:tasks"
+        : channel === "gm:tasks"
           ? (payload as { tasks: { id: string }[] }).tasks
           : [];
     for (const row of rows) pushed.add(row.id);
-    if (channel === "inf:cards")
+    if (channel === "gm:cards")
       for (const card of payload as { id: string }[]) cardsPushed.add(card.id);
   });
   const ids: string[] = [];
@@ -114,7 +114,7 @@ export async function awayTraffic(core: Core, home: CatchUpHome) {
       await home.until(() => pushed.has(id));
     }
     for (const [n, title] of ["The pilot boat came in", "The tide turned"].entries()) {
-      const card = core.services.supervisor.addFirstmateCard({
+      const card = core.services.supervisor.addGmCard({
         id: `phone-away-${n}`,
         title,
         body: `<p>${title} while you were away.</p>`,
@@ -127,12 +127,12 @@ export async function awayTraffic(core: Core, home: CatchUpHome) {
   } finally {
     stopWatching();
   }
-  core.events.emit("inf:event", { type: "firstmate_emote", emote: "salute" });
+  core.events.emit("gm:event", { type: "gm_emote", emote: "salute" });
   return { ids, cards };
 }
 
 /**
- * The test home's `board-task-pushed` (INF-14706, `PhoneCatchUpTests`): lets go the pushes held with a held board read,
+ * The test home's `board-task-pushed` (`PhoneCatchUpTests`): lets go the pushes held with a held board read,
  * adds one queued task and answers once its change is pushed, naming the channel it went on. With the read held, the
  * change reaches the phone before the read answers, as one does while a large board's first read is still out.
  */
@@ -142,9 +142,9 @@ async function boardTaskPushed(core: Core, home: CatchUpHome) {
   let channel: string | undefined;
   const stopWatching = core.events.subscribe((pushed, payload) => {
     const rows =
-      pushed === "inf:tasks:delta"
+      pushed === "gm:tasks:delta"
         ? (payload as { upserts: { id: string }[] }).upserts
-        : pushed === "inf:tasks"
+        : pushed === "gm:tasks"
           ? (payload as { tasks: { id: string }[] }).tasks
           : [];
     if (rows.some((row) => row.id === id)) channel ??= pushed;

@@ -19,19 +19,19 @@ import {
 import { focusedRegion, regionAfter, runFromSearch } from "./windowKeys";
 
 /**
- * Collapsing a task with parts in the Tasks panel (INF-3823's plan,
- * direction B, the captain's "Approve and build" with "None. Everything
+ * Collapsing a task with parts in the Tasks panel (a plan,
+ * direction B, the person's "Approve and build" with "None. Everything
  * starts expanded as today, and a task stays collapsed once you collapse
  * it." and "Every task filed under it, reviews and dropped ones included,
- * as the app counts today."), the way the captain uses it: by keys - ←
+ * as the app counts today."), the way the person uses it: by keys - ←
  * from a part goes up to its task, ← there collapses it, → expands it - a
  * restart that finds it still collapsed, and Expand all parts and Collapse
  * all parts from command search. Resting on a segment of the collapsed
- * task's bar rests on the part it names (INF-4147's plan, direction B, the
- * captain's "Every segment, finished ones too"): the finished part's
+ * task's bar rests on the part it names (a plan, direction B, the
+ * person's "Every segment, finished ones too"): the finished part's
  * summary, then an open part's, then the task's own back on its title. A
  * click on a segment the pointer rests on opens the part it names, as a
- * click on that part's own row does (INF-4172), an open part and a finished
+ * click on that part's own row does, an open part and a finished
  * one, and a click on the row's title still opens the task.
  *
  * The pointer is Chromium's routed pointer, and it lands only once its

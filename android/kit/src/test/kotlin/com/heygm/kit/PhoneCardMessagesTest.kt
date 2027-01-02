@@ -5,25 +5,25 @@ import org.junit.Test
 import kotlinx.serialization.json.JsonElement
 
 /**
- * The lines a card's back shows, as the iPhone's `PhoneCardPane.messages` reads them: INF-3071, a card its author ended
- * after the captain saw it carries the computer's app line in its thread, among the messages by when it ended, as on the
+ * The lines a card's back shows, as the iPhone's `PhoneCardPane.messages` reads them: A card its author ended
+ * after the person saw it carries the computer's app line in its thread, among the messages by when it ended, as on the
  * Mac. The ended fact is as `CardService` wrote it before it saved the line's fact beside it (src/shared/endedCard.ts),
  * so its line reads as saved.
  */
 class PhoneCardMessagesTest {
-    private val question = mapOf("who" to "crewmate", "text" to "Should the meter read kWh or MWh?", "at" to 1_793_000_001_000)
-    private val reply = mapOf("who" to "captain", "text" to "kWh, as the bills do.", "at" to 1_793_000_002_000)
-    private val later = mapOf("who" to "crewmate", "text" to "Started the kWh change on the meter page.", "at" to 1_793_000_004_000)
-    private val line = "Your first mate ended this card: The crewmate on this task answered it under its own card. Nothing on it waits on you."
+    private val question = mapOf("who" to "helper", "text" to "Should the meter read kWh or MWh?", "at" to 1_793_000_001_000)
+    private val reply = mapOf("who" to "person", "text" to "kWh, as the bills do.", "at" to 1_793_000_002_000)
+    private val later = mapOf("who" to "helper", "text" to "Started the kWh change on the meter page.", "at" to 1_793_000_004_000)
+    private val line = "Your GM ended this card: The helper on this task answered it under its own card. Nothing on it waits on you."
     private val thread = json(mapOf("cardId" to "meter-plan", "messages" to listOf(question, reply, later)))
 
     private fun card(extra: Map<String, Any?>) = PhoneCard.read(json(mapOf(
-        "id" to "meter-plan", "title" to "The meter reads kWh", "author" to "crewmate", "taskId" to "t-meter",
+        "id" to "meter-plan", "title" to "The meter reads kWh", "author" to "helper", "taskId" to "t-meter",
         "body" to "<p>The meter page reads kWh.</p>", "actions" to emptyList<Any>(),
     ) + extra))
 
     @Test fun anEndedCardsLineReadsAmongItsThreadByWhenItEnded() {
-        val ended = card(mapOf("ended" to mapOf("by" to "firstmate", "at" to 1_793_000_003_000, "line" to line)))
+        val ended = card(mapOf("ended" to mapOf("by" to "gm", "at" to 1_793_000_003_000, "line" to line)))
         assertEquals(
             json(listOf(question, reply, mapOf("who" to "host", "text" to line, "at" to 1_793_000_003_000), later)).list,
             ended.messages(thread),
@@ -37,8 +37,8 @@ class PhoneCardMessagesTest {
      */
     @Test fun everyShortThreadReadsTheEndedLineWhereItsTimeFalls() {
         val endedAt = 1_793_000_003_000L
-        val ended = card(mapOf("ended" to mapOf("by" to "firstmate", "at" to endedAt, "line" to line)))
-        val writers = listOf("captain", "crewmate", "firstmate", "host")
+        val ended = card(mapOf("ended" to mapOf("by" to "gm", "at" to endedAt, "line" to line)))
+        val writers = listOf("person", "helper", "gm", "host")
         val times = listOf(endedAt - 60_000, endedAt - 1, endedAt, endedAt + 1, endedAt + 60_000)
         fun threads(left: Int, from: Int): List<List<Long>> =
             if (left == 0) listOf(emptyList()) else listOf(emptyList<Long>()) + times.indices.drop(from).flatMap { index ->
@@ -64,7 +64,7 @@ class PhoneCardMessagesTest {
     @Test fun aCardNoOneEndedShowsItsThreadAndAPastCardItsOwnLines() {
         assertEquals(json(listOf(question, reply, later)).list, card(emptyMap()).messages(thread))
         // A past card's lines are its own, kept with its ending; the computer's thread no longer speaks for it.
-        val past = card(mapOf("ending" to mapOf("by" to "captain", "at" to 1_793_000_005_000), "messages" to listOf(question)))
+        val past = card(mapOf("ending" to mapOf("by" to "person", "at" to 1_793_000_005_000), "messages" to listOf(question)))
         assertEquals(json(listOf(question)).list, past.messages(thread))
     }
 

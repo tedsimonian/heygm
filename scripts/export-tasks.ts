@@ -4,10 +4,10 @@
  * the data).
  *
  * The record is the five tables the task system owns - projects, tasks,
- * timeline events, links, captain asks - and the export is those rows
+ * timeline events, links, person asks - and the export is those rows
  * verbatim (`src/core/tasks/taskExport.ts`). Session JSONL is not part of
- * it: sessions stay where they are under `crewmates/<id>/sessions`,
- * durable by captain decision D2, and `pnpm measure:sessions` sizes them.
+ * it: sessions stay where they are under `helpers/<id>/sessions`,
+ * durable by person decision D2, and `pnpm measure:sessions` sizes them.
  *
  * Export reads through the same `TaskService` the app uses and writes one
  * file. Import runs the writer's `importRecords`: one transaction, refused

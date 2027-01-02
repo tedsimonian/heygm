@@ -16,7 +16,7 @@ import { TASK_BROWSER_IDLE_MS } from "./taskBrowsers";
 /**
  * A task's close reaches its browser through the task channel's watch of the
  * task board (docs/task-browser.md: Open again is "refused ... once the task
- * has closed"). Intent: INF-3307's audit row 12, a browser stopped before its
+ * has closed"). Intent: An earlier task's audit row 12, a browser stopped before its
  * task closes could still be opened again after the close.
  */
 async function wired(options: Parameters<typeof harness>[0] = {}) {
@@ -58,11 +58,11 @@ async function wired(options: Parameters<typeof harness>[0] = {}) {
 }
 
 describe("a closed task's browser", () => {
-  it("stopped by the captain before the close cannot be opened again", async () => {
+  it("stopped by the person before the close cannot be opened again", async () => {
     const { browsers, status, close } = await wired();
     status.set("t1", "active");
     await browsers.forTask("t1").navigate({ url: "http://localhost:5173/" });
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     close("t1", "done");
     const fact = browsers.fact("t1");
     expect(fact).toMatchObject({ state: "stopped", stopped: "task-closed" });
@@ -93,9 +93,9 @@ describe("a closed task's browser", () => {
   });
 });
 
-// INF-16759: the first presentation pass after a start names every live task
+// The first presentation pass after a start names every live task
 // in one turn, and the task channel read each one's kept page there, which
-// held the start's busiest turn on a record the captain's size
+// held the start's busiest turn on a record the person's size
 // (tests/e2e/main-thread-freeze.spec.ts). Only a close reaches a browser.
 describe("an open task's change after a restart", () => {
   it("reads no kept page, which the task's own browser read still finds", async () => {
@@ -125,7 +125,7 @@ describe("an open task's change after a restart", () => {
   });
 });
 
-// INF-7971: a crewmate the four-browser limit refused has no browser yet, so
+// A helper the four-browser limit refused has no browser yet, so
 // only its wait tells the task channel's watch that its close must reach it.
 describe("a closed task the browser limit refused", () => {
   it("is forgotten at its close, so a later stop wakes nobody", async () => {
@@ -137,7 +137,7 @@ describe("a closed task the browser limit refused", () => {
     expect(browsers.waits("t5")).toBe(true);
     close("t5", "dropped");
     expect(browsers.waits("t5")).toBe(false);
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     expect(slotFree).toEqual([]);
   });
 
@@ -151,7 +151,7 @@ describe("a closed task the browser limit refused", () => {
     move("t5", "work");
     move("t5", undefined);
     expect(browsers.waits("t5")).toBe(false);
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     expect(slotFree).toEqual([]);
   });
 });
@@ -159,8 +159,8 @@ describe("a closed task the browser limit refused", () => {
 /**
  * The computers that run work, as the home picks them for Settings' signed-in
  * sites and its browser policy order (docs/task-browser.md, "Signed-in sites";
- * docs/managed-policy.md, "The crew's browser"). Intent: INF-15603, a
- * computer that also controls the first mate (kind `mac`) runs work too, yet
+ * docs/managed-policy.md, "The studio's browser"). Intent: A
+ * computer that also controls the GM (kind `mac`) runs work too, yet
  * its sites never showed in Settings, so Remove, the rule and Remove all could
  * not reach them. Each case is one device kind; every kind is covered.
  */
@@ -199,7 +199,7 @@ function homeWith(paired: typeof PAIRED) {
     paths: {
       webSignInsDir: join(dir, "web-sign-ins"),
       privateSitesFile: join(dir, "private-sites.json"),
-      crewmatesDir: join(dir, "crewmates"),
+      helpersDir: join(dir, "helpers"),
     } as never,
     tasks: {
       get: () => undefined,
@@ -210,9 +210,9 @@ function homeWith(paired: typeof PAIRED) {
     workDevices: {
       ask: async (deviceId, channel, args) => {
         asked.push([deviceId, channel, args]);
-        if (channel === "inf:task-browser:sign-ins")
+        if (channel === "gm:task-browser:sign-ins")
           return { signIns: [paired.find((one) => one.device.id === deviceId)?.site] };
-        if (channel === "inf:task-browser:facts") return { facts: [] };
+        if (channel === "gm:task-browser:facts") return { facts: [] };
         return { ok: true };
       },
       onWorkDevice: (listener) => {
@@ -280,7 +280,7 @@ describe("the computers that run work, of every kind", () => {
       await settled();
       expect(asked, kind).toEqual(
         RUNS_WORK[kind]
-          ? paired.map(({ device }) => [device.id, "inf:task-browser:policy", [{ disabled: true }]])
+          ? paired.map(({ device }) => [device.id, "gm:task-browser:policy", [{ disabled: true }]])
           : [],
       );
       stores.closeAll();

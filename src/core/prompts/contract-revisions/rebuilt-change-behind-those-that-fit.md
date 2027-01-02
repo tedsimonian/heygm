@@ -1,4 +1,4 @@
-INF-17171, from the captain's choice "Behind every change that fits" on INF-17152's card: a change told to rebuild while it waits gets a version carrying every waiting change that fits, and goes in line behind them, so its return pushes none of them out.
+From the person's choice "Behind every change that fits" on an earlier task's card: a change told to rebuild while it waits gets a version carrying every waiting change that fits, and goes in line behind them, so its return pushes none of them out.
 The `batch-rebuild` wake, the one home of these rules, says where the rebuilt version goes and which changes moving bring a new instruction.
 The prompt and the tools are unchanged, so the fixed context does not grow.
 

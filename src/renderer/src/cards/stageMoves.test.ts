@@ -27,8 +27,8 @@ describe("the move that replaces the shown card", () => {
   });
 });
 
-// INF-916: a cached Info return must not acquire a whole-card close entrance.
+// A cached Info return must not acquire a whole-card close entrance.
 it("crossfades tabs of the same task instead of closing their card", () => {
-  expect(stageMove("info", stack("crew"), null, true)).toEqual({ kind: "swap" });
+  expect(stageMove("info", stack("studio"), null, true)).toEqual({ kind: "swap" });
   expect(stageMove("browser", stack("info"), null, true)).toEqual({ kind: "swap" });
 });

@@ -1,6 +1,6 @@
-import type { AlreadyAllowed, CaptainAllowance, ServedAllowance } from "@shared/captainAllowances";
 import { type HoldOverride, STANDING_WORDS_FROM, standingOverride } from "@shared/holds";
 import type { ValidationAllowance } from "@shared/liveValidation";
+import type { AlreadyAllowed, PersonAllowance, ServedAllowance } from "@shared/personAllowances";
 import type { IntegrationAllowance } from "@shared/writeAsk";
 import type { StandingDirections } from "../knowledge/directions";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -12,8 +12,8 @@ type AllowedReaderTasks = Pick<TaskService, "get" | "byKey"> & {
 };
 
 /**
- * The tasks whose work this one does again (INF-3170 piece 2, the
- * captain's pick "That task, its reviewer, a stronger-model retry and a
+ * The tasks whose work this one does again (the
+ * person's pick "That task, its reviewer, a stronger-model retry and a
  * takeover of its work", and "Count branch takeovers" for a filing that
  * continues another task's branch): the task itself and every task whose
  * work it was handed (`TaskCapture.handedOver`: a `replaced-by` link into
@@ -29,11 +29,11 @@ export function sameWorkLineage(tasks: AllowedReaderTasks, record: TaskRecord): 
 /**
  * The tasks whose yeses this one is served (`alreadyAllowed`): its
  * `sameWorkLineage`, and the plan whose approval filed it as a part, with
- * that plan's own lineage (INF-15656's finding 2, the captain's pick "Also
+ * that plan's own lineage (the person's pick "Also
  * the parts its approved plan files"). Only a part the approved plan's
  * filing recorded counts (`chain.filed`), so a plan saved and deferred or
  * abandoned, a build that only names the plan as its basis and a follow-up
- * a part files carry nothing. A yes the captain gives on a part stays on
+ * a part files carry nothing. A yes the person gives on a part stays on
  * that part: it never reaches the plan or the plan's other parts.
  */
 export function allowedLineage(tasks: AllowedReaderTasks, record: TaskRecord): TaskRecord[] {
@@ -68,11 +68,11 @@ function lineage(tasks: AllowedReaderTasks, record: TaskRecord, planParts: boole
 }
 
 /**
- * What a turn on this task is served as already allowed: the captain's
+ * What a turn on this task is served as already allowed: the person's
  * override standing on the task itself at this version, and every yes the
  * app recorded on the task, on a task whose work it does again or on the
  * approved plan that filed it (`allowedLineage`), oldest first. The app
- * reads none of the words; the crewmate judges whether an ask falls inside
+ * reads none of the words; the helper judges whether an ask falls inside
  * one.
  */
 export function alreadyAllowed(
@@ -84,7 +84,7 @@ export function alreadyAllowed(
   const sameWork = new Set(sameWorkLineage(tasks, record).map((task) => task.id));
   const allowances: ServedAllowance[] = allowedLineage(tasks, record)
     .flatMap((task) =>
-      (task.delivery?.captainAllowances ?? []).map((entry) =>
+      (task.delivery?.personAllowances ?? []).map((entry) =>
         task.id === record.id
           ? entry
           : {
@@ -107,8 +107,8 @@ export function alreadyAllowed(
 }
 
 /**
- * The override standing on the nearest task this one is part of (INF-1939
- * friction 5), with that task: a fact its crewmate is served labeled as
+ * The override standing on the nearest task this one is part of (an earlier task
+ * friction 5), with that task: a fact its helper is served labeled as
  * inherited, never as its own ask, and never one that passes a hold here.
  */
 export function inheritedOverride(
@@ -130,29 +130,28 @@ export function inheritedOverride(
 
 /**
  * Every consent source a validation request may rest
- * on (INF-4446): each kept yes by its card, the captain's standing
+ * on: each kept yes by its card, the person's standing
  * override by `standing` while it stands at `head`, the version under
  * validation, given when it was recorded, and each direction the task's
- * crew reads - its project's and every everywhere one, a task with no
- * project included (#395, the captain's pick "a yes in every project, like
+ * studio reads - its project's and every everywhere one, a task with no
+ * project included (#395, the person's pick "a yes in every project, like
  * a project direction", and on its review "count a heard one as yes") - whose
- * current revision was heard from the captain (docs/knowledge.md, "Heard
- * from the captain"). One the first mate saved on its own judgment, or
- * from before heard marks were kept, is no yes until the captain is heard.
+ * current revision was heard from the person (docs/knowledge.md, "Heard
+ * from the person"). One the GM saved on its own judgment, or
+ * from before heard marks were kept, is no yes until the person is heard.
  */
 export function keptYeses(
   tasks: AllowedReaderTasks,
   record: TaskRecord,
   head = record.delivery?.headSha,
   directions?: Pick<StandingDirections, "standing">,
-): (ValidationAllowance & Pick<CaptainAllowance, "words">)[] {
+): (ValidationAllowance & Pick<PersonAllowance, "words">)[] {
   const override = standingOverride(record.delivery, head);
-  const crewDirections =
-    directions?.standing({ kind: "crewmate", taskId: record.id, repoId: record.repoId ?? "" }) ??
-    [];
+  const studioDirections =
+    directions?.standing({ kind: "helper", taskId: record.id, repoId: record.repoId ?? "" }) ?? [];
   return [
-    ...crewDirections
-      .filter((row) => row.origin === "captain-turn" && row.heard)
+    ...studioDirections
+      .filter((row) => row.origin === "person-turn" && row.heard)
       .map((row) => ({
         card: `d:${row.id}`,
         words: row.text,
@@ -166,7 +165,7 @@ export function keptYeses(
 
 /**
  * A task's Allow for the rest of this task yeses, and those of every task
- * whose work it does again (`sameWorkLineage`, INF-8232 part 3): none once
+ * whose work it does again (`sameWorkLineage`): none once
  * the task itself closed. An earlier task closed with its yeses kept on its
  * record, so a retry or takeover of its work reads them.
  */

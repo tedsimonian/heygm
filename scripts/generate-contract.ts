@@ -12,7 +12,7 @@ import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
  * nothing and fails when the file differs from what it would write: a
  * published shape changed without `pnpm generate:contract` passed the pull
  * request check, because the freshness test runs only when it reads a
- * changed file (INF-4500's weekly audit, addition 5).
+ * changed file (an earlier task's weekly audit, addition 5).
  */
 const runner = await openModuleRunner();
 try {

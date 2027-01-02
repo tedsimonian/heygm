@@ -6,7 +6,7 @@ import { SessionRecordStore } from "../storage/sessionRecordStore";
 import { SessionWords } from "./sessionWords";
 
 /**
- * INF-6587's approved plan, piece 3: with the content switch on, the
+ * An approved plan, piece 3: with the content switch on, the
  * person's reporting connection carries each turn's prompts, outputs and
  * tool arguments from HeyGM's own session records, for every provider
  * alike. The records are session files as Pi and the Claude client write
@@ -205,7 +205,7 @@ describe("SessionWords", () => {
         }),
       ]),
     );
-    const words = new SessionWords(() => [path]).between("firstmate", start, start + 5000);
+    const words = new SessionWords(() => [path]).between("gm", start, start + 5000);
 
     expect(words?.claude).toBe(true);
     expect(words?.messages.map((message) => [message.role, message.parts])).toEqual([
@@ -225,7 +225,7 @@ describe("SessionWords", () => {
     ]);
   });
 
-  // INF-10097's review: a typed line now reaches the model as its own text block - marked in a Pi
+  // A review: a typed line now reaches the model as its own text block - marked in a Pi
   // record, cut into blocks in a Claude one - and every provider's prompt still reads as one text.
   it("reads a typed line as one clean prompt from a Pi record's marks and a Claude record's blocks", () => {
     const start = at(-30);

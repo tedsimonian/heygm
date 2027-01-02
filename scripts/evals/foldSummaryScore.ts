@@ -44,7 +44,7 @@ export function verbatimShare(quote: string, summary: string): number {
   return kept / quoteRuns.length;
 }
 
-/** A quote counts as kept in the captain's words when nine in ten of its four-word runs are there. */
+/** A quote counts as kept in the person's words when nine in ten of its four-word runs are there. */
 export const VERBATIM_KEPT = 0.9;
 
 /** Share of the summary's six-word runs that also appear in the summary it was carried from. */

@@ -10,7 +10,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * The phone takes back the captain's newest message within its minute, as the Mac does (docs/task-capture.md, "Taking
+ * The phone takes back the person's newest message within its minute, as the Mac does (docs/task-capture.md, "Taking
  * back a message"; docs/android.md, "The message box and the Conversation"). The iPhone's `PhoneTakeBackTests`, on the
  * same recording of the core's readings (`scripts/generate-phone-conversation.ts`): a conversation at rest, and one where
  * a message was replaced before any turn read it and the replacement was then taken back.

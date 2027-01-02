@@ -13,7 +13,7 @@ import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 
 /**
- * INF-16365, from the captain's words: "audit our decision model selection
+ * From the person's words: "audit our decision model selection
  * flow to see if there are similar problems as well" - the live voice list
  * hid every provider not signed in. With a Codex subscription alone,
  * Decisions lists every choice in the open, each locked one saying what it
@@ -121,7 +121,7 @@ test("a Codex subscription alone lists every decision choice, each locked one wi
   ]);
   const openrouter = text('[data-decision-provider="openrouter"]');
   expect(openrouter).toContain(m.settingsDecisionsModelCount({ count: 48 }));
-  // What each needs is its step's own description, shown on rest (INF-17677, candidate 23).
+  // What each needs is its step's own description, shown on rest (candidate 23).
   const needOf = (id: string) =>
     document.querySelector(`[data-decision-unlock="${id}"]`)?.getAttribute("aria-description");
   expect(needOf("openrouter")).toBe(m.settingsDecisionsNeedSignIn({ provider: "OpenRouter" }));
@@ -159,7 +159,7 @@ test("every row and step is reached and pressed from the keyboard, in the order 
   expect(useShellStore.getState().accountArrival).toMatchObject({ providerId: "opencode-go" });
 });
 
-// INF-12346: a choice saved without its approval, as a configuration command can save it.
+// A choice saved without its approval, as a configuration command can save it.
 test("a saved choice that does not answer yet says so, who answers instead and until when", async () => {
   draw({
     ...CODEX_ONLY,
@@ -179,7 +179,7 @@ test("a saved choice that does not answer yet says so, who answers instead and u
   expect(writes).toEqual([]);
 });
 
-// INF-10279: the key dialog holds until the save answers and says a refusal in place.
+// The key dialog holds until the save answers and says a refusal in place.
 test("the key dialog stays open with the refusal until the key is kept, and only then picks the model", async () => {
   keySaved = false;
   draw(CODEX_ONLY);
@@ -217,7 +217,7 @@ test("a refused decisions write is said inside the group", async () => {
 });
 
 /**
- * INF-16350's approved plan: "The Gemini keys for Decisions and Live voice stay two keys, because
+ * An approved plan: "The Gemini keys for Decisions and Live voice stay two keys, because
  * each is spent only through its own broker in Secrets. Google's row says so when the other is
  * kept." Drawn through the Models board, which hears Live voice's key from Live voice's own view.
  */
@@ -229,7 +229,7 @@ test.each([
   "with Live voice's Gemini key %s, Gemini Decision 1's locked row says so",
   async (geminiKey, said) => {
     useShellStore.setState({ callsShown: true });
-    bridge.answer("inf:settings:live-voice", {
+    bridge.answer("gm:settings:live-voice", {
       pick: null,
       state: "none",
       models: [],

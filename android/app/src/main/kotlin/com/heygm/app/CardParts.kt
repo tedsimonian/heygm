@@ -70,8 +70,8 @@ internal class CardOpeners(
 internal val LocalCardOpeners = compositionLocalOf<CardOpeners?> { null }
 
 /**
- * What happens after the merge, as the iPhone's `PhoneAfterMerge` and the Mac's AfterMergeStrip (INF-3149): the person's
- * own steps first under a lead in the warning color, then the steps the crew starts on its own, each with its goal, what it
+ * What happens after the merge, as the iPhone's `PhoneAfterMerge` and the Mac's AfterMergeStrip: the person's
+ * own steps first under a lead in the warning color, then the steps the studio starts on its own, each with its goal, what it
  * waits for and who does it. A merge card draws them below its body; a card that merges nothing, such as a plan, leads its
  * body with its steps for the person, in the words that say no merge comes first (docs/required-actions.md, "A plan's
  * steps"). `beforeBody` names the place being drawn, so each card draws the strip once, in its own place.
@@ -80,7 +80,7 @@ internal val LocalCardOpeners = compositionLocalOf<CardOpeners?> { null }
 internal fun CardSteps(card: PhoneCard, beforeBody: Boolean) {
     val merges = card.merges
     if (beforeBody == merges) return
-    val actions = card.captainSteps(merges)
+    val actions = card.personSteps(merges)
     val steps = card.afterMerge
     if (actions.isEmpty() && steps.isEmpty()) return
     val palette = LocalPalette.current
@@ -91,7 +91,7 @@ internal fun CardSteps(card: PhoneCard, beforeBody: Boolean) {
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
     ) {
         if (actions.isNotEmpty()) {
-            StepGroup(if (merges) PhoneCardWords.requiredActionsLead else PhoneCardWords.captainStepsLead, palette.warning, "card-required-actions") {
+            StepGroup(if (merges) PhoneCardWords.requiredActionsLead else PhoneCardWords.personStepsLead, palette.warning, "card-required-actions") {
                 for (action in actions) {
                     StepEntry("${action["title"].text ?: ""} · ${action["target"].text ?: ""}", listOfNotNull(
                         action["consequence"].text,
@@ -107,7 +107,7 @@ internal fun CardSteps(card: PhoneCard, beforeBody: Boolean) {
                     StepEntry((step["key"].text?.let { "$it " } ?: "") + (step["title"].text ?: ""), listOfNotNull(
                         step["goal"].text,
                         waits.takeIf { it.isNotEmpty() }?.let(PhoneCardWords::afterMergeWait),
-                        PhoneCardWords.afterMergeDoer[step["doer"].text ?: "crewmate"],
+                        PhoneCardWords.afterMergeDoer[step["doer"].text ?: "helper"],
                     ))
                 }
             }
@@ -146,8 +146,8 @@ private fun riskColor(level: String?): Color {
 
 /**
  * A merge card's risk as one row of seven dots, one per dimension in the Mac's order and in its level's color, as the
- * iPhone's `PhoneRiskDots` (INF-1524 piece 3). A press, a tap or Enter, opens a sheet naming each dimension, its level's
- * words and the crewmate's why.
+ * iPhone's `PhoneRiskDots`. A press, a tap or Enter, opens a sheet naming each dimension, its level's
+ * words and the helper's why.
  */
 @Composable
 internal fun CardRiskDots(declared: JsonElement) {
@@ -200,7 +200,7 @@ internal fun revisedLine(card: PhoneCard, now: Double = System.currentTimeMillis
 }
 
 /**
- * The card's asked line, as the iPhone's `PhoneAskedLine` (INF-1610, INF-2326): the label says who asked and when, a click
+ * The card's asked line, as the iPhone's `PhoneAskedLine`: the label says who asked and when, a click
  * or an automation, or the task the work came from, and opens the card a click or reply was on. The person's own words sit
  * in a bubble folded to two lines, which a press opens and folds; an automation's name or a task's title sits without one.
  */
@@ -227,7 +227,7 @@ internal fun CardAskedLine(card: PhoneCard, asked: PhoneAsked) {
 }
 
 /**
- * The question bubble, as the iPhone's `PhoneQuestionBubble` (INF-1963): it folds a long message to two lines and opens
+ * The question bubble, as the iPhone's `PhoneQuestionBubble`: it folds a long message to two lines and opens
  * and folds it on a press, with no separate Show all; a message that fits takes no press.
  */
 @Composable
@@ -247,10 +247,10 @@ internal fun QuestionBubble(text: String, open: Boolean, onToggle: () -> Unit, t
 }
 
 /**
- * A crewmate's browser on its card, as the iPhone's `PhoneBrowserStrip` (INF-1524 piece 4): Browser, the page's site and
+ * A helper's browser on its card, as the iPhone's `PhoneBrowserStrip`: Browser, the page's site and
  * who is driving, read from its task's record. The browser itself stays on the computer, so its button says where to open
- * it. The strip reads the record again as the task's activity or record moves (`PhoneRecord.browserLineRead`, INF-4578),
- * so a take and a return land on it, and each time the computer comes in reach (INF-14068).
+ * it. The strip reads the record again as the task's activity or record moves (`PhoneRecord.browserLineRead`),
+ * so a take and a return land on it, and each time the computer comes in reach.
  */
 @Composable
 internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment: JsonElement) {
@@ -325,7 +325,7 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
 private val BROWSER_LINE_ROOM = 120.dp
 
 /**
- * The desktop's stepMomentLines: when a step for the captain asks beyond the
+ * The desktop's stepMomentLines: when a step for the person asks beyond the
  * merge its lead names, a tag holding the merged work or an outside event.
  */
 internal fun stepMomentLines(action: JsonElement?): List<String> = listOfNotNull(

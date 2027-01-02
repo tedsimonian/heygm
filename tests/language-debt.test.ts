@@ -31,7 +31,7 @@ it("accounts for each occurrence of two catalog blanks independently", () => {
 // The sweep measured different line widths on Linux and Mac. A finding belongs only to the platform that showed it.
 it("keeps each screen allowance on its measured platforms", () => {
   const on = ["en-XA home/first-launch"];
-  const issues = ["fm-gate-choice-line horizontal overflow"];
+  const issues = ["gm-gate-choice-line horizontal overflow"];
   for (const platform of [...screenPlatforms, undefined]) {
     const groups = { "app/stage": [{ platform, on, issues }] };
     for (const runner of screenPlatforms) {

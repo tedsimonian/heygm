@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-/** One secret an allowance covers, at the exact record the captain allowed. */
+/** One secret an allowance covers, at the exact record the person allowed. */
 export type TaskUseSecret = { ref: string; version: number; revision: string };
 
 /**

@@ -144,7 +144,7 @@ function list(
  * A plugin's files that travel, by their paths under the set's plugin folder
  * for its id (`PLUGIN_SET_ROOT`), whatever version the home has: its
  * manifest, and every top-level entry but the parts that never reach a
- * crewmate (`carriedPluginEntries`). Undefined past `budget`.
+ * helper (`carriedPluginEntries`). Undefined past `budget`.
  */
 function listPlugin(
   plugin: { id: string; root: string },
@@ -196,7 +196,7 @@ function listPlugin(
 }
 
 /**
- * A plugin's files a crewmate may read, by their paths inside it: the same
+ * A plugin's files a helper may read, by their paths inside it: the same
  * files the set carries, each inside the plugin's own folder, whatever its
  * links say (`stagePluginTrees`). Undefined for a plugin larger than the
  * whole set may be, which no computer could be sent either.

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { writeFileSync } from "node:fs";
 
-// Recorded WebKit readings from run 40952227386, attempt 2 (INF-1888).
+// Recorded WebKit readings from run 40952227386, attempt 2 (HGM-1888).
 export const launched =
   "2026-10-29 23:24:48.649 F  HeyGM[6999:81f3] [com.apple.WebKit:Process] WebContent process (0x1260b00c0) took 202.786854 seconds to launch";
 const forwarded =

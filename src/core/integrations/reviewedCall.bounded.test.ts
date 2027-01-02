@@ -12,13 +12,13 @@ import { IntegrationSettingsStore } from "./store";
  * defect found by reading while an outside change to the same calls was
  * reviewed: a call ran on a review made before its tool changed):
  *
- * Under Automatic review, a crewmate's change or send runs only if its
+ * Under Automatic review, a helper's change or send runs only if its
  * connection and action are, once the reviewer has answered, the ones the
  * call was checked against; otherwise nothing runs and nothing is kept for
- * the captain.
+ * the person.
  *
  * Bound: one connection with one action, a change or a send; no yes held or
- * each of the four a crewmate's call goes on; each reviewer answer; and
+ * each of the four a helper's call goes on; each reviewer answer; and
  * nothing moved, or one of ten things that can move while the reviewer reads.
  */
 
@@ -38,7 +38,7 @@ const NOTE: IntegrationActionSpec = {
     };
   },
 };
-/** The change the board offered when the captain pressed its group's rule. */
+/** The change the board offered when the person pressed its group's rule. */
 const PIN: IntegrationActionSpec = { ...NOTE, name: "pin_note", label: "Pin a note" };
 const INPUT = { board: "release", body: "The release moves to Thursday." };
 
@@ -130,7 +130,7 @@ async function reviewed(
       },
       allowances: () => allowances,
     },
-    crew: {
+    studio: {
       mode: () => (auto ? "auto" : "full"),
       review: async () => {
         reviews++;
@@ -159,7 +159,7 @@ async function reviewed(
   return { answer, ran, kept: asks.size, reviews };
 }
 
-describe("a crewmate's call the reviewer read", () => {
+describe("a helper's call the reviewer read", () => {
   it("runs only on the connection and action it was checked against", async () => {
     let cases = 0;
     const broken: string[] = [];
@@ -188,7 +188,7 @@ describe("a crewmate's call the reviewer read", () => {
     expect(cases).toBe(2 * 5 * 6 * 11);
   });
 
-  it("tells the crewmate the action changed and to read it again", async () => {
+  it("tells the helper the action changed and to read it again", async () => {
     const { answer } = await reviewed(
       "changes",
       "task",

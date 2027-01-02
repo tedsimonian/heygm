@@ -3,10 +3,10 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// The meteor fidgets play on the phone as on the Mac (the captain's ask: "a few variants of a meteor shower fidget
-/// animation to the pool of first mate fidget animations. it should look visually pleasing and inspire a sense of awe";
-/// the approved plan lights only the crew circling the first mate and moves none of them): the carriage, eyes, lights,
-/// storm points and crew light replay the desktop's own readings, and the crew end as they were.
+/// The meteor fidgets play on the phone as on the Mac (the person's ask: "a few variants of a meteor shower fidget
+/// animation to the pool of GM fidget animations. it should look visually pleasing and inspire a sense of awe";
+/// the approved plan lights only the studio circling the GM and moves none of them): the carriage, eyes, lights,
+/// storm points and studio light replay the desktop's own readings, and the studio end as they were.
 @MainActor final class PhoneMeteorsTests: XCTestCase {
     private struct Reading: Decodable {
         let variant: String
@@ -25,7 +25,7 @@ import XCTest
         let readings = try JSONDecoder().decode([Reading].self, from: Data(contentsOf: url))
         XCTAssertEqual(Set(readings.map(\.variant)), ["shower", "storm", "fireball"])
         let close = 0.000001
-        let crew: [(Double, Double)] = [(0, 0), (110, -40), (-150, 60), (40, 180), (-90, -200), (220, 90)]
+        let studio: [(Double, Double)] = [(0, 0), (110, -40), (-150, 60), (40, 180), (-90, -200), (220, 90)]
         for reading in readings {
             let variant = try XCTUnwrap(CharacterMachine.Fidget(rawValue: reading.variant)), et = reading.et
             let label = "\(reading.variant) at \(et)"
@@ -37,7 +37,7 @@ import XCTest
             let sky = CharacterMeteors.lights(variant, et, flights: flights)
             XCTAssertEqual(sky.lights.count, reading.lights, label)
             for (a, b) in zip([sky.watch.x, sky.watch.y, sky.watch.v], reading.watch) { XCTAssertEqual(a, b, accuracy: close, label) }
-            for ((x, y), theirs) in zip(crew, reading.lit) {
+            for ((x, y), theirs) in zip(studio, reading.lit) {
                 XCTAssertEqual(CharacterMeteors.lit(sky.lights, x, y), theirs, accuracy: close, "\(label) at \(x), \(y)")
             }
             let body = CharacterMeteors.body(variant, et)
@@ -76,7 +76,7 @@ import XCTest
     }
 
     /// Plays one meteor fidget to `endAt` seconds, or the whole of it, and then a second more, beside a scene with
-    /// none. Returns how far any crewmate moved and how brightly the home crew lit, and checks other computers' crew
+    /// none. Returns how far any helper moved and how brightly the home studio lit, and checks other computers' studio
     /// stay dark.
     private func play(_ variant: CharacterMachine.Fidget, _ roster: PhoneSceneRoster, endAt: Double? = nil) throws
         -> (moved: Double, lit: Double, last: PhoneSceneMotion.Frame, still: PhoneSceneMotion.Frame, motion: PhoneSceneMotion) {
@@ -107,12 +107,12 @@ import XCTest
         for glyph in frame.glyphs { XCTAssertEqual(glyph.flash, other[glyph.task.id]?.flash, "\(label) \(glyph.task.id)") }
     }
 
-    func testTheMeteorsLightOnlyTheHomeCrewAndMoveNone() throws {
+    func testTheMeteorsLightOnlyTheHomeStudioAndMoveNone() throws {
         let roster = try roster(home: 12, remote: 3)
         for variant in [CharacterMachine.Fidget.shower, .storm, .fireball] {
             let played = try play(variant, roster)
-            XCTAssertEqual(played.moved, 0, accuracy: 0.000001, "\(variant) moves no crewmate")
-            XCTAssertGreaterThan(played.lit, 0.3, "\(variant) lights the home crew it passes")
+            XCTAssertEqual(played.moved, 0, accuracy: 0.000001, "\(variant) moves no helper")
+            XCTAssertGreaterThan(played.lit, 0.3, "\(variant) lights the home studio it passes")
             XCTAssertNil(played.motion.meteors, "\(variant) has ended")
             assertAsTwin(played.last, played.still, "\(variant) played whole")
         }

@@ -10,7 +10,7 @@ import { cardNotesSchema } from "./cardNotes.ts";
 export const pastCarriedSchema = z.strictObject({
   notes: cardNotesSchema.optional(),
   pictures: z.array(z.string().max(120)).optional(),
-  /** The same pictures, each read with `inf:pictures:sent`, when the captain made the choice. */
+  /** The same pictures, each read with `gm:pictures:sent`, when the person made the choice. */
   sent: sentPicturesSchema.optional(),
   /** The text files it sent, by name and size, never their previews (docs/composer.md, "Files you sent"). */
   files: sentFilesSchema.optional(),

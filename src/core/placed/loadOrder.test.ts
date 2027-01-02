@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { addReading, percentile90 } from "./loadOrder";
 
-// INF-11418, the captain's "P90 of all memory usage reads so far": a run counts at the
+// The person's "P90 of all memory usage reads so far": a run counts at the
 // nearest-rank 90th percentile of its readings, the least reading at or above nine in ten.
 describe("a run's 90th-percentile memory reading", () => {
   const gib = 1024 ** 3;

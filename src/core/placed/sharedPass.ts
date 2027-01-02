@@ -1,11 +1,11 @@
 /**
  * One reading shared by every caller that asks while it waits to begin
- * (docs/helper.md, "Running tasks’ resource use").
+ * (docs/work-mode.md, "Running tasks’ resource use").
  *
  * A caller that asks while no reading runs begins one at once. A caller that
  * asks while one runs waits for the next, which begins as soon as the running
  * one ends, and every caller that asks before that next one begins shares it.
- * So no caller ever receives a reading that began before it asked: a crew
+ * So no caller ever receives a reading that began before it asked: a studio
  * shell's claim must see the shell that started just before it asked, which
  * a reading already under way may have missed.
  *

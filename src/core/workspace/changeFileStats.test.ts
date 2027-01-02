@@ -23,7 +23,7 @@ const git = (dir: string, args: string[]) =>
 // The merge question reads, for each changed test file, the tests the change
 // added, removed and newly skipped, counted by the computer holding the copy
 // through the same read that serves file stats (the batch-repair merge plan,
-// INF-15301's merge-question-test-facts part).
+// an earlier task's merge-question-test-facts part).
 describe("changeFileStats test counts", () => {
   const dirs: string[] = [];
   afterEach(() => {

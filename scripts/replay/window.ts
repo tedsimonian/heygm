@@ -6,16 +6,16 @@
  * - JSONL: keep every entry that is not a `message` (`session`,
  *   `model_change`, `thinking_level_change`, `custom`, ...), and a `message`
  *   only when its timestamp falls inside the window. The readers walk lines
- *   in order and a crewmate segment opens at each user message, so dropping
+ *   in order and a helper segment opens at each user message, so dropping
  *   messages by timestamp never splits a turn the window keeps. A
- *   Claude-served session, the seat's or a crewmate's (its dialect read off
+ *   Claude-served session, the seat's or a helper's (its dialect read off
  *   its first line by the one session reader), is trimmed by the same rule
  *   over the client's conversation lines - `user`, `assistant` and
  *   `attachment`.
- * - Crewmate sessions: only those with a message inside the window.
+ * - Helper sessions: only those with a message inside the window.
  * - Tables: every `tasks` row (a task created before the window is the state
  *   the evening started from), and the `cards` created or resolved inside
- *   it, plus the `supervision_outcomes`, `captain_asks` and card-thread
+ *   it, plus the `supervision_outcomes`, `person_asks` and card-thread
  *   messages (`card_messages`) inside it.
  *
  * Both ends are inclusive; a missing end is open. Plain Node can load this
@@ -115,7 +115,7 @@ export function windowTables(
     allowances: tables.allowances,
     cards: tables.cards.filter((row) => at("created_at")(row) || at("resolved_at")(row)),
     supervision_outcomes: tables.supervision_outcomes.filter(at("at")),
-    captain_asks: tables.captain_asks.filter(at("at")),
+    person_asks: tables.person_asks.filter(at("at")),
     card_messages: tables.card_messages.filter(at("at")),
   };
 }

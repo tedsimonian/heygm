@@ -12,7 +12,7 @@ import { seedTask } from "./seedTask";
 import { exportTaskRecords, parseTaskExport } from "./taskExport";
 import { TaskService } from "./taskService";
 
-// INF-1296 piece 3, the captain's approved plan B: scheduling, policy and
+// The person's approved plan B: scheduling, policy and
 // execution state as owned records, and "good e2e test coverage to ensure
 // exsiting users don't get regressed during this migration".
 
@@ -36,8 +36,8 @@ const PLACEMENT = {
  */
 function olderProfile() {
   const dir = scratchDir("running-work-");
-  // The older conversation file sits in its crewmate's folder, as it did.
-  const legacyFolder = join(dir, "crewmates", "legacy", "sessions");
+  // The older conversation file sits in its helper's folder, as it did.
+  const legacyFolder = join(dir, "helpers", "legacy", "sessions");
   mkdirSync(legacyFolder, { recursive: true });
   const legacyFile = join(legacyFolder, "old.jsonl");
   writeFileSync(legacyFile, "");
@@ -64,12 +64,12 @@ function olderProfile() {
     status: "idle",
     shape: { kind: "implement", autonomy_ask: "yes" as unknown as boolean },
   });
-  const boundFile = "/fleet/crewmates/bound/sessions/a1.jsonl";
+  const boundFile = "/fleet/helpers/bound/sessions/a1.jsonl";
   tasks.turns.setSessionFile("bound", boundFile, {
     file: boundFile,
     computer: "this-mac",
     device_id: null,
-    provider: "fm-mock",
+    provider: "gm-mock",
     model: "mock-1",
     account_id: "acct-1",
     began: "start",
@@ -92,7 +92,7 @@ function olderProfile() {
     "Could not start: the project folder is missing.",
     JSON.stringify({
       pr: 41,
-      captainWait: { at: 6_500, reason: "Pick the colors" },
+      personWait: { at: 6_500, reason: "Pick the colors" },
       checkBack: { at: 6_500, until: 66_500, waitingFor: "the checks" },
     }),
     "legacy",
@@ -115,7 +115,7 @@ function olderProfile() {
         rigor: { value: "standard", source: "project", requested: "standard" },
         revision: 1,
       },
-      needsFirstmate: { at: 9_000, request: "merge it" },
+      needsGm: { at: 9_000, request: "merge it" },
     }),
     "asked",
   );
@@ -178,11 +178,11 @@ describe("the migration of an older release's running work and policy inputs", (
         task_id: "asked",
         session_file: null,
         conversation: null,
-        turn_json: JSON.stringify({ needsFirstmate: { at: 9_000, request: "merge it" } }),
+        turn_json: JSON.stringify({ needsGm: { at: 9_000, request: "merge it" } }),
       },
       {
         task_id: "bound",
-        session_file: "/fleet/crewmates/bound/sessions/a1.jsonl",
+        session_file: "/fleet/helpers/bound/sessions/a1.jsonl",
         conversation: "a1",
         turn_json: null,
       },
@@ -191,7 +191,7 @@ describe("the migration of an older release's running work and policy inputs", (
         session_file: legacyFile,
         conversation: null,
         turn_json: JSON.stringify({
-          captainWait: { at: 6_500, reason: "Pick the colors" },
+          personWait: { at: 6_500, reason: "Pick the colors" },
           checkBack: { at: 6_500, until: 66_500, waitingFor: "the checks" },
         }),
       },
@@ -217,14 +217,14 @@ describe("the migration of an older release's running work and policy inputs", (
             (column) => column.name,
           ),
         ).not.toContain(field);
-      expect(row.delivery_json ?? "").not.toMatch(/captainWait|checkBack|needsFirstmate/);
+      expect(row.delivery_json ?? "").not.toMatch(/personWait|checkBack|needsGm/);
     }
     expect(JSON.parse(rows.find((row) => row.id === "asked")!.delivery_json!)).toHaveProperty(
       "closedPolicies",
     );
     expect(JSON.parse(rows.find((row) => row.id === "asked")!.shape_json!)).toEqual({
       kind: "implement",
-      // INF-1605: keep the source clock that startup recorded when it returned this fixture to the queue.
+      // Keep the source clock that startup recorded when it returned this fixture to the queue.
       start_wait_since: readBefore.asked?.shape?.start_wait_since,
     });
     expect(JSON.parse(rows.find((row) => row.id === "odd")!.shape_json!)).toMatchObject({
@@ -247,14 +247,14 @@ describe("the migration of an older release's running work and policy inputs", (
     tasks.turns.recordReport("legacy", { text: "Done.", declared: { finished: true } });
     const legacy = tasks.get("legacy")!;
     expect(legacy.delivery).toMatchObject({ pr: 41, finishedAt: expect.any(Number) });
-    expect(legacy.delivery).not.toHaveProperty("captainWait");
+    expect(legacy.delivery).not.toHaveProperty("personWait");
     // A new resume token that its conversation records is now named by it.
-    const next = "/fleet/crewmates/legacy/sessions/b2.jsonl";
+    const next = "/fleet/helpers/legacy/sessions/b2.jsonl";
     tasks.turns.setSessionFile("legacy", next, {
       file: next,
       computer: "this-mac",
       device_id: null,
-      provider: "fm-mock",
+      provider: "gm-mock",
       model: "mock-1",
       account_id: null,
       began: "resume",
@@ -274,7 +274,7 @@ describe("the migration of an older release's running work and policy inputs", (
     const again = openDatabase(dir);
     const reread = setup(again).tasks;
     expect(reread.get("legacy")?.sessionFile).toBe(next);
-    expect(reread.get("legacy")?.delivery).not.toHaveProperty("captainWait");
+    expect(reread.get("legacy")?.delivery).not.toHaveProperty("personWait");
     expect(reread.get("asked")?.shape).toMatchObject({ kind: "fix", rigor_ask: "reviewed" });
     again.close();
   });
@@ -303,18 +303,18 @@ describe("a record export of running work", () => {
   it("carries the binding's conversation, and an older export derives it as the migration does", () => {
     const { tasks } = setup();
     seedTask(tasks, { id: "bound", title: "Draw the chart", status: "idle" });
-    const file = "/fleet/crewmates/bound/sessions/a1.jsonl";
+    const file = "/fleet/helpers/bound/sessions/a1.jsonl";
     tasks.turns.setSessionFile("bound", file, {
       file,
       computer: "this-mac",
       device_id: null,
-      provider: "fm-mock",
+      provider: "gm-mock",
       model: "mock-1",
       account_id: null,
       began: "start",
     });
     seedTask(tasks, { id: "legacy", title: "Fix the axis", status: "idle" });
-    tasks.turns.setSessionFile("legacy", "/fleet/crewmates/legacy/sessions/old.jsonl");
+    tasks.turns.setSessionFile("legacy", "/fleet/helpers/legacy/sessions/old.jsonl");
     const lines = exportTaskRecords(tasks, 1);
     const taskLines = lines.map((line) => JSON.parse(line)).filter((line) => line.kind === "task");
     expect(taskLines.map((line) => [line.id, line.conversation])).toEqual([

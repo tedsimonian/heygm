@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { GRADES_BUDGETS } from "../helpers/budgets";
 
 /**
- * Durations, and the one place they are graded (captain's B1, "one clock,
+ * Durations, and the one place they are graded (person's B1, "one clock,
  * budgets measured", 2026-09-24).
  *
  * A timing CLAIM in an end-to-end spec is an order or a count read off the
@@ -43,7 +43,7 @@ export function measured(name: string, values: number[], budgetMs: number): void
 }
 
 /**
- * `measured` for a bar with more than one bound (INF-2078's plan, the
+ * `measured` for a bar with more than one bound (a plan, the
  * latency check): report `values` under `name`, in `unit`, and on a perf
  * run hold their 95th percentile under `bar.p95` and their maximum under
  * `bar.max`, each a soft hold as `measured`'s is.

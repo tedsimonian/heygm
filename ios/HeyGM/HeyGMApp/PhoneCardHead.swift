@@ -5,10 +5,10 @@ import SwiftUI
 /// minus that the thread's head draws too. The pane's state stays in PhoneCardPane.swift.
 
 extension PhoneCardPane {
-    /// INF-6136, the captain: the one row that stays in place, on one centre line: the kind of card, its marks, its task's
+    /// The person: the one row that stays in place, on one centre line: the kind of card, its marks, its task's
     /// key and computer, which shortens first, then the size control and the minus.
     var bar: some View {
-        // The captain's full-screen cards: while the pager's pill has stepped aside, the head says the count, always whole.
+        // The person's full-screen cards: while the pager's pill has stepped aside, the head says the count, always whole.
         // The place gives it the room, and so does a key that would not fit whole beside it; both come back with the pill.
         let count = tucked && messageContext.chromeHidden ? messageContext.pagerCount : nil
         return HStack(alignment: .center, spacing: PhoneTheme.space2) {
@@ -16,7 +16,7 @@ extension PhoneCardPane {
             if card.reviewTaskId != nil {
                 Text(PhoneCardWords.reviewFinding).font(PhoneFont.caption).foregroundStyle(PhoneTheme.warning).lineLimit(1)
             }
-            // INF-4344: the app's Quick answer mark on a crewmate's card from a task sorted as a quick answer.
+            // The app's Quick answer mark on a helper's card from a task sorted as a quick answer.
             if card.value["quick"].flag {
                 Text(PhoneMessages.cardQuickAnswer()).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary).lineLimit(1)
                     .padding(.horizontal, 6).padding(.vertical, 2)
@@ -49,7 +49,7 @@ extension PhoneCardPane {
         .frame(minHeight: 44)
         .padding(.horizontal, PhoneTheme.space4)
         .contentShape(Rectangle())
-        // INF-3106 direction B: a tap on the card's head puts the keyboard away; the head's own buttons keep their taps.
+        // A tap on the card's head puts the keyboard away; the head's own buttons keep their taps.
         // A tap there also brings back the chrome that reading stepped aside.
         .onTapGesture {
             if messageContext.keyboardUp { dismissPhoneKeyboard() }
@@ -57,7 +57,7 @@ extension PhoneCardPane {
         }
     }
 
-    /// The captain's full-screen cards: the shown card on the bottom row's Home, whose foot and edge move with the chrome.
+    /// The person's full-screen cards: the shown card on the bottom row's Home, whose foot and edge move with the chrome.
     var tucked: Bool { shown && messageContext.besideRow }
     /// While the chrome is hidden the scroller keeps one frame and its words run this much further, so the end zone's
     /// ride-in, which moves the foot and the card's edge up by as much, leaves the last line meeting the foot's top.
@@ -66,13 +66,13 @@ extension PhoneCardPane {
     /// ride has brought in.
     var edgeRise: CGFloat { tucked && messageContext.chromeHidden ? messageContext.chromeRide * messageContext.chromeSpan : 0 }
 
-    /// The rest of the head, which scrolls away with the body: the model and risk, the first mate's line, the title, the
+    /// The rest of the head, which scrolls away with the body: the model and risk, the GM's line, the title, the
     /// revised line and the asked lines.
     var headRest: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             PhoneCardHeadChips(card: card)
-            // A core from before INF-2714 names the task a first mate card speaks about; a crewmate's own name stays off the head.
-            if card.author == "firstmate", let meta = card.meta, meta != "firstmate" {
+            // A core from before an earlier task names the task a GM card speaks about; a helper's own name stays off the head.
+            if card.author == "gm", let meta = card.meta, meta != "gm" {
                 Text(meta).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
             }
             Text(card.title).font(.custom("SpaceGrotesk-Light", size: 20, relativeTo: .title3).weight(.semibold))
@@ -81,7 +81,7 @@ extension PhoneCardPane {
             if let asked = card.asked {
                 PhoneAskedLine(asked: asked, open: $askedOpen, onOpenCard: { messageContext.openCard($0, in: session) })
             }
-            // A crewmate's card from an unsafe data reader: a link or request on it may be a stranger's.
+            // A helper's card from an unsafe data reader: a link or request on it may be a stranger's.
             if card.value["unsafeData"].flag {
                 Text(PhoneMessages.cardReaderUnsafeData()).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
                     .accessibilityIdentifier("card-unsafe-data")
@@ -90,7 +90,7 @@ extension PhoneCardPane {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, PhoneTheme.space4).padding(.bottom, PhoneTheme.space3)
         .contentShape(Rectangle())
-        // INF-3106 direction B: tapping only while the keyboard is up, so the body's taps, such as Point at's, reach it.
+        // Tapping only while the keyboard is up, so the body's taps, such as Point at's, reach it.
         .gesture(TapGesture().onEnded { dismissPhoneKeyboard() }, including: messageContext.keyboardUp ? .all : .subviews)
     }
 
@@ -107,7 +107,7 @@ extension PhoneCardPane {
             .disabled(host.changing || (!card.isPast && !session.canChange))
     }
 
-    /// Report, before the size control on both sides, on a card the first mate or a crewmate wrote, past ones too; the
+    /// Report, before the size control on both sides, on a card the GM or a helper wrote, past ones too; the
     /// app's own cards have no model's words to report. It opens whatever the computer's version, so the sheet can say
     /// what waits for an update.
     @ViewBuilder func reportButton(_ side: CardSide) -> some View {
@@ -120,7 +120,7 @@ extension PhoneCardPane {
         }
     }
 
-    /// The words after a control's name in the Mac's rest line ("Close · stays on INF-1's record"), as its VoiceOver hint.
+    /// The words after a control's name in the Mac's rest line ("Close · stays on HGM-1's record"), as its VoiceOver hint.
     func rest(_ line: String) -> String {
         let words = line.components(separatedBy: " · ").dropFirst().joined(separator: " · ")
         return words.prefix(1).uppercased() + words.dropFirst()
@@ -137,8 +137,8 @@ extension PhoneCardPane {
     }
 }
 
-/// The card's saved question label and time; the shared bubble owns its interaction (INF-1610, INF-1963).
-/// INF-2326: the label also says a click, an automation or the task the work came from, as the Mac does.
+/// The card's saved question label and time; the shared bubble owns its interaction.
+/// The label also says a click, an automation or the task the work came from, as the Mac does.
 /// The card holds whether it is open: opening it can move the head into or out of the scroller, a new line.
 private struct PhoneAskedLine: View {
     let asked: PhoneAsked
@@ -160,7 +160,7 @@ private struct PhoneAskedLine: View {
             if asked.inBubble {
                 PhoneQuestionBubble(text: asked.shown, open: $open, identifier: "card-asked-toggle")
             } else if !asked.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                // INF-2326: an automation's name or a task's title is not the captain's words, so no bubble.
+                // An automation's name or a task's title is not the person's words, so no bubble.
                 Text(asked.text).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
                     .accessibilityIdentifier("card-asked-name")
             }

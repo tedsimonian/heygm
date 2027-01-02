@@ -4,10 +4,10 @@ import { DraftRelay, LEND_LIMIT_MS } from "./overlayDraft";
 
 /**
  * One main message in two places (docs/card-overlay.md, "The message box"):
- * the captain asked for the first mate's message box in the card overlay, and
+ * the person asked for the GM's message box in the card overlay, and
  * the accepted plan has one draft move between it and the window - lent as
  * the overlay opens, handed back once as it goes, to the window that lent it.
- * On INF-7228's review the captain chose to keep words no window lent for
+ * On a review the person chose to keep words no window lent for
  * "for the next overlay opening or window". Its follow-up asks that both
  * drafts survive typing in the window as the overlay's words come back, so
  * words a window gives back are kept beside those already kept.

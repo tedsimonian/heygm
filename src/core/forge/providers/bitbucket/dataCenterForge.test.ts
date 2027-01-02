@@ -89,7 +89,7 @@ const change = {
 describe("Bitbucket Data Center sign-in", () => {
   function signIns(routes: Record<string, (body: unknown) => Response>) {
     const { fetcher } = server(routes);
-    const store = new ForgeSignInStore(join(scratchDir("fm-bitbucket-dc-key-"), "forges"));
+    const store = new ForgeSignInStore(join(scratchDir("gm-bitbucket-dc-key-"), "forges"));
     const service = new ForgeSignIns({
       store,
       providers: [],
@@ -457,7 +457,7 @@ describe("Bitbucket Data Center pull requests", () => {
     }
   });
 
-  // Intent: INF-16705's approved plan, part 1: each pull request read keeps
+  // Intent: An approved plan, part 1: each pull request read keeps
   // who opened it by the host's lasting user name, which its sign-ins keep as the number, and their handle.
   it("keeps who opened a pull request by the server's user name", async () => {
     const { fetcher } = server({
@@ -471,7 +471,7 @@ describe("Bitbucket Data Center pull requests", () => {
     expect((await forgeWith(fetcher).pull(7)).author).toEqual({ id: "jane", handle: "jane" });
   });
 
-  // INF-8759: a vetoed merge names the reviewers it waits on by their typed
+  // A vetoed merge names the reviewers it waits on by their typed
   // status, never the veto's words.
   it("reads who a vetoed pull request waits on from its reviewers' statuses", async () => {
     const vetoed = {
@@ -506,7 +506,7 @@ describe("Bitbucket Data Center pull requests", () => {
     expect(await review([])).toEqual({ state: "unknown" });
   });
 
-  // INF-8759 (review finding bitbucket-default-reviewers): marking a draft
+  // An earlier task (review finding bitbucket-default-reviewers): marking a draft
   // ready reaches the reviewers it lists; with none listed, the strip names
   // the default reviewers the server's conditions name for its source and
   // target as who may approve, and a lookup that fails is unknown.

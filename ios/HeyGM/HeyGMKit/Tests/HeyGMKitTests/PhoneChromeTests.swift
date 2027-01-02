@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-16351, the captain: "allow the cards to be more full screen and those persistent elements become more floating
+/// The person: "allow the cards to be more full screen and those persistent elements become more floating
 /// and can disappear when not needed". The approved plan's rule: 40 points of unbroken downward travel hides the top bar,
 /// the bottom row and the card's foot; 24 points up, the top or the end shows them; nothing hides for an overflow under
 /// 120 points or while an assistive setting, Undo, the reason pill, the swipe menu or a live call holds the chrome; and at the end

@@ -9,15 +9,15 @@ import {
 import { PLACED_COPY_CHUNK_BYTES } from "./work";
 
 /**
- * Moving the first mate to another computer (docs/devices.md, "Moving the
- * first mate"): the captain's one click in Settings, Devices moves the live
+ * Moving the GM to another computer (docs/devices.md, "Moving the
+ * GM"): the person's one click in Settings, Devices moves the live
  * home, its whole record, to a paired computer that runs work. The old home
  * stops acting, the record crosses, the new home starts with the next home
  * number, and every device follows it.
  *
  * The contract change that carries it is `home-move`
  * (`src/shared/contract-changes/home-move.md`): the welcome's `homeNumber`,
- * the `inf:home:moved` live frame, and the orders below.
+ * the `gm:home:moved` live frame, and the orders below.
  */
 
 /** The contract change's name (`src/shared/contract-changes/home-move.md`). */
@@ -52,14 +52,14 @@ export type MoveChallenge = z.infer<typeof moveChallengeSchema>;
  * keeps the addresses and the number, then dials there; one that does not
  * know the frame ignores it and finds the new home by its announcement.
  */
-export const HOME_MOVED_LIVE = "inf:home:moved";
+export const HOME_MOVED_LIVE = "gm:home:moved";
 
 /**
- * The captain's Start my first mate here again, which the move's hold lets
- * through: the hold refuses every other change while the first mate moves
+ * The person's Start my GM here again, which the move's hold lets
+ * through: the hold refuses every other change while the GM moves
  * (docs/devices.md, "A destination that never answers").
  */
-export const HOME_MOVE_START_HERE = "inf:home-move:start-here";
+export const HOME_MOVE_START_HERE = "gm:home-move:start-here";
 
 export const homeMovedSchema = z.object({
   homeNumber: z.number().int().min(2),
@@ -160,7 +160,7 @@ export const homeMoveManifestSchema = z.object({
   checkedAddress: z.object({ at: dialAddressSchema, by: z.string().min(1).max(64) }).optional(),
   /**
    * The old home's sign-ins, by name only: nothing of them crosses, and the
-   * new home asks the captain for each (docs/devices.md, "What stays").
+   * new home asks the person for each (docs/devices.md, "What stays").
    */
   signIns: z
     .object({
@@ -195,7 +195,7 @@ export const HOME_MOVE_MANIFEST_LINES = "home-move-manifest.jsonl";
 export const homeMoveManifestHeadSchema = homeMoveManifestSchema.omit({ files: true });
 export type HomeMoveManifestHead = z.infer<typeof homeMoveManifestHeadSchema>;
 
-/** What the destination says of itself before a move (`inf:home:ready`). */
+/** What the destination says of itself before a move (`gm:home:ready`). */
 export const homeMoveFactsSchema = z.object({
   /** The HeyGM version it runs, for the Ready list to compare. */
   appVersion: z.string().min(1).max(64).nullable(),
@@ -208,18 +208,18 @@ export const homeMoveFactsSchema = z.object({
    * (`home-move-holding-space.md`).
    */
   holdingFreeBytes: z.number().int().nonnegative().nullable().optional(),
-  /** Where its first mate would answer once the home moves there. */
+  /** Where its GM would answer once the home moves there. */
   addresses: z.array(dialAddressSchema).max(PAIRING_LINK_ALSO_MAX + 1),
-  /** Its data folder holds a first mate's record of its own, which a move sets aside. */
+  /** Its data folder holds a GM's record of its own, which a move sets aside. */
   ownRecord: z.boolean(),
-  /** A first mate runs there now, in its window or a command. */
-  firstMateRunning: z.boolean(),
-  /** It can start a first mate in the background, with no window open. */
+  /** A GM runs there now, in its window or a command. */
+  gmRunning: z.boolean(),
+  /** It can start a GM in the background, with no window open. */
   background: z.boolean(),
   /**
-   * What it can do with the first mate's Secrets (`home-move-secrets`):
+   * What it can do with the GM's Secrets (`home-move-secrets`):
    * `lock`, it keeps a lock the Secrets can be sealed to; `own`, it keeps
-   * Secrets of its own, so the first mate there asks which to use. Absent
+   * Secrets of its own, so the GM there asks which to use. Absent
    * from a computer without the change.
    */
   secrets: z.object({ lock: z.boolean(), own: z.boolean() }).optional(),
@@ -231,12 +231,12 @@ export const homeMoveFactsSchema = z.object({
    */
   leftBytes: z.number().int().nonnegative().optional(),
   /**
-   * It can set whether a first mate there starts at login, as the manifest's
+   * It can set whether a GM there starts at login, as the manifest's
    * `startAtLogin` asks (`home-move-start-at-login`).
    */
   canStartAtLogin: z.literal(true).optional(),
   /**
-   * Whether the first mate started there could update itself
+   * Whether the GM started there could update itself
    * (`home-move-self-update`): false where it would run from a copy macOS
    * reads as outside Applications. Absent where that computer cannot say,
    * and from one without the change.
@@ -245,27 +245,27 @@ export const homeMoveFactsSchema = z.object({
 });
 export type HomeMoveFacts = z.infer<typeof homeMoveFactsSchema>;
 
-export const HOME_READY_ORDER = "inf:home:ready";
-export const HOME_RECEIVE_ORDER = "inf:home:receive";
-export const HOME_ARRIVE_ORDER = "inf:home:arrive";
-export const HOME_ABANDON_ORDER = "inf:home:abandon";
-export const HOME_LOCK_ORDER = "inf:home:lock";
-export const HOME_PACK_ORDER = "inf:home:pack";
-export const HOME_HOLDS_ORDER = "inf:home:holds";
-export const HOME_REACH_ORDER = "inf:home:reach";
-export const HOME_DIAL_ORDER = "inf:home:dial";
-export const HOME_ARRIVE_STEPS_ORDER = "inf:home:arrive-steps";
-export const HOME_PROGRAMS_ORDER = "inf:home:programs";
+export const HOME_READY_ORDER = "gm:home:ready";
+export const HOME_RECEIVE_ORDER = "gm:home:receive";
+export const HOME_ARRIVE_ORDER = "gm:home:arrive";
+export const HOME_ABANDON_ORDER = "gm:home:abandon";
+export const HOME_LOCK_ORDER = "gm:home:lock";
+export const HOME_PACK_ORDER = "gm:home:pack";
+export const HOME_HOLDS_ORDER = "gm:home:holds";
+export const HOME_REACH_ORDER = "gm:home:reach";
+export const HOME_DIAL_ORDER = "gm:home:dial";
+export const HOME_ARRIVE_STEPS_ORDER = "gm:home:arrive-steps";
+export const HOME_PROGRAMS_ORDER = "gm:home:programs";
 
 /**
  * The Ready list asking the destination whether each local server's
  * program is there (docs/devices.md, "The Ready list"): the contract
  * change's name (`src/shared/contract-changes/home-move-programs.md`). A
- * home asks `inf:home:programs` only of a computer whose hello lists it.
+ * home asks `gm:home:programs` only of a computer whose hello lists it.
  */
 export const HOME_MOVE_PROGRAMS_CHANGE = "home-move-programs";
 
-/** How many local servers' programs one `inf:home:programs` names at most. */
+/** How many local servers' programs one `gm:home:programs` names at most. */
 export const HOME_PROGRAMS_MAX = 64;
 
 /**
@@ -291,7 +291,7 @@ export const HOME_MOVE_PACKS_CHANGE = "home-move-packs";
  * A move picking up what an earlier unfinished one left (docs/devices.md,
  * "Out of reach before the stop", "What an earlier move left"): the contract
  * change's name (`src/shared/contract-changes/home-move-resume.md`). A home
- * asks `inf:home:holds`, and sends `cancelled` with its abandon, only to a
+ * asks `gm:home:holds`, and sends `cancelled` with its abandon, only to a
  * computer whose hello lists it.
  */
 export const HOME_MOVE_RESUME_CHANGE = "home-move-resume";
@@ -309,14 +309,14 @@ export const HOME_MOVE_ADDED_ADDRESS_CHANGE = "home-move-added-address";
  * The destination saying how far its arrive went while it runs
  * (docs/devices.md, "Where a move stands"): the contract change's name
  * (`src/shared/contract-changes/home-move-arrive-steps.md`). A home asks
- * `inf:home:arrive-steps` only of a computer whose hello lists it.
+ * `gm:home:arrive-steps` only of a computer whose hello lists it.
  */
 export const HOME_MOVE_ARRIVE_STEPS_CHANGE = "home-move-arrive-steps";
 
 /**
  * The arrive's own steps on the destination, in the order it takes them:
  * checking every file the list names, putting the record in place,
- * cloning each project, and starting the first mate.
+ * cloning each project, and starting the GM.
  */
 export const HOME_ARRIVE_PHASES = ["check", "place", "clone", "starting"] as const;
 export type HomeArrivePhase = (typeof HOME_ARRIVE_PHASES)[number];
@@ -333,7 +333,7 @@ export const homeArriveStepSchema = z.object({
 });
 export type HomeArriveStep = z.infer<typeof homeArriveStepSchema>;
 
-/** How long the destination listens after `inf:home:reach`, in milliseconds. */
+/** How long the destination listens after `gm:home:reach`, in milliseconds. */
 export const HOME_REACH_LISTEN_MS = 60_000;
 
 /**
@@ -344,7 +344,7 @@ export const HOME_REACH_LISTEN_MS = 60_000;
 export const homeReachListenFailureSchema = z.enum(["not-here", "in-use", "failed"]);
 export type HomeReachListenFailure = z.infer<typeof homeReachListenFailureSchema>;
 
-/** What the destination answers to `inf:home:reach`. */
+/** What the destination answers to `gm:home:reach`. */
 export const homeReachAnswerSchema = z.object({
   /** Each address it would offer, and why it could not listen there, absent where it listens. */
   addresses: z
@@ -361,14 +361,14 @@ export type HomeReachAnswer = z.infer<typeof homeReachAnswerSchema>;
  * Your other devices checking the destination too (docs/devices.md, "The
  * Ready list"): the contract change's name
  * (`src/shared/contract-changes/home-move-reach-devices.md`). A home asks a
- * computer that runs work `inf:home:dial`, and a window `inf:devices:reach`,
+ * computer that runs work `gm:home:dial`, and a window `gm:devices:reach`,
  * only when its hello lists it.
  */
 export const HOME_MOVE_REACH_DEVICES_CHANGE = "home-move-reach-devices";
 
 /**
  * A phone answering the same check (`src/shared/contract-changes/home-move-reach-phone.md`):
- * the home asks a phone `inf:devices:reach`, as a window, only when its hello lists it.
+ * the home asks a phone `gm:devices:reach`, as a window, only when its hello lists it.
  */
 export const HOME_MOVE_REACH_PHONE_CHANGE = "home-move-reach-phone";
 
@@ -402,7 +402,7 @@ export const HOME_MOVE_ORDERS_IN_FLIGHT = 8;
 
 /**
  * How many files one order of a record's copy names at most, a move's
- * `inf:home:pack` and a copy's `inf:standby:lacks` and `inf:standby:full`
+ * `gm:home:pack` and a copy's `gm:standby:lacks` and `gm:standby:full`
  * alike (`STANDBY_FILES_PER_ORDER`).
  */
 export const FILES_PER_ORDER = 4096;
@@ -413,7 +413,7 @@ export const LOCK_HALF_KEY_CHARS = 1608;
 /**
  * The Secrets crossing in a move (docs/devices.md, "Secrets in a move"): the
  * contract change's name (`src/shared/contract-changes/home-move-secrets.md`).
- * A home asks `inf:home:lock` only of a computer whose hello lists it.
+ * A home asks `gm:home:lock` only of a computer whose hello lists it.
  */
 export const HOME_MOVE_SECRETS_CHANGE = "home-move-secrets";
 
@@ -482,7 +482,7 @@ export const homeMoveOrders = {
   },
   /**
    * Which of these files the destination lacks for this move, by their place
-   * in the list, as a kept copy's `inf:standby:lacks` answers
+   * in the list, as a kept copy's `gm:standby:lacks` answers
    * (`home-move-resume`). A file this move already kept whole is not lacking;
    * one an earlier move that never reached the stop left there with the same
    * path, size and SHA-256 is taken into this move and is not lacking
@@ -501,7 +501,7 @@ export const homeMoveOrders = {
   /**
    * The move's commit: the destination checks every file the manifest names,
    * puts the record in place as its own with the next home number, and
-   * starts its first mate. Asked again after it answered, it answers the same.
+   * starts its GM. Asked again after it answered, it answers the same.
    */
   [HOME_ARRIVE_ORDER]: {
     effect: "change",
@@ -589,14 +589,14 @@ export const homeMoveOrders = {
   [HOME_ABANDON_ORDER]: {
     effect: "change",
     /**
-     * `cancelled`, the captain cancelled the move (`home-move-resume`): every
+     * `cancelled`, the person cancelled the move (`home-move-resume`): every
      * folder an earlier unfinished move left there goes too.
      */
     request: z.tuple([z.object({ move: homeMoveIdSchema, cancelled: z.boolean().optional() })]),
     /**
      * `dropped` once nothing of the move is in place there: false while its
      * arrive still runs, or once it arrived, so the old home never starts its
-     * first mate again beside the new one.
+     * GM again beside the new one.
      */
     response: z.object({ dropped: z.boolean() }),
   },
@@ -620,7 +620,7 @@ export function homeMoveText(text: string): string {
 
 /**
  * One line of the Ready list (docs/devices.md, "The Ready list"): a gap on
- * the destination the captain should know before the click. `blocks` keeps
+ * the destination the person should know before the click. `blocks` keeps
  * the move from starting; `notes` says what will differ after it.
  */
 export const homeMoveGapSchema = z.object({
@@ -660,7 +660,7 @@ export const homeMoveGapSchema = z.object({
 export type HomeMoveGap = z.infer<typeof homeMoveGapSchema>;
 
 /**
- * The sign-ins this first mate uses that a computer holds none of its own
+ * The sign-ins this GM uses that a computer holds none of its own
  * for, each one the home's window can start there: a provider's in
  * Settings, Subscriptions, a host's where projects live in Settings,
  * Integrations.
@@ -686,7 +686,7 @@ export const homeMoveReadySchema = z.object({
    */
   missing: signInsMissingSchema.optional(),
   canGiveAddress: z.literal(true).optional(),
-  /** The list offers Start the first mate when that computer signs in (`home-move-start-at-login`). */
+  /** The list offers Start the GM when that computer signs in (`home-move-start-at-login`). */
   canStartAtLogin: z.literal(true).optional(),
   addressCheck: z.enum(["reached", "other-key", "no-answer"]).optional(),
 });
@@ -699,7 +699,7 @@ export type HomeMoveReady = z.infer<typeof homeMoveReadySchema>;
 export const HOME_MOVE_STEPS = ["tasks", "projects", "list", "copy", "last", "start"] as const;
 export type HomeMoveStepId = (typeof HOME_MOVE_STEPS)[number];
 
-/** Times are milliseconds since the epoch on the computer the first mate moves from. */
+/** Times are milliseconds since the epoch on the computer the GM moves from. */
 export const homeMoveStepSchema = z.object({
   id: z.enum(HOME_MOVE_STEPS),
   /** `waiting` and `failed` are the running step's own states: it waits for the destination, or the move failed there. */
@@ -725,7 +725,7 @@ export const homeMoveStepSchema = z.object({
 });
 export type HomeMoveStep = z.infer<typeof homeMoveStepSchema>;
 
-/** Each step of a move with when it began, when the first mate stopped, and the copy's recent rate. */
+/** Each step of a move with when it began, when the GM stopped, and the copy's recent rate. */
 export const homeMoveStepsSchema = z.object({
   /** Absent on a move a launch took up again after the stop, whose start this computer no longer knows. */
   startedAt: z.number().int().nonnegative().optional(),
@@ -743,7 +743,7 @@ export function moveShare(steps: readonly Pick<HomeMoveStep, "share" | "fill">[]
   return steps.reduce((sum, step) => sum + step.share * step.fill, 0) / 100;
 }
 
-/** Where a move stands, pushed whole at each change (`inf:home-move:progress`). */
+/** Where a move stands, pushed whole at each change (`gm:home-move:progress`). */
 export const homeMoveProgressSchema = z.object({
   deviceId: z.string().min(1).max(64),
   name: z.string().min(1).max(160),
@@ -753,8 +753,8 @@ export const homeMoveProgressSchema = z.object({
   total: z.number().int().nonnegative().optional(),
   text: z.string().min(1).max(HOME_MOVE_TEXT_MAX),
   /**
-   * The destination stayed out of reach so long that the captain may start
-   * the first mate here again (docs/devices.md, "A destination that never answers").
+   * The destination stayed out of reach so long that the person may start
+   * the GM here again (docs/devices.md, "A destination that never answers").
    */
   startHere: z.literal(true).optional(),
   /** Each step of the move, beside `stage` and `text` (contract change `home-move-steps`); an older home sends none. */

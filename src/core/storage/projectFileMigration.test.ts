@@ -1,5 +1,5 @@
 /**
- * The saved-data step for rules from a project's own files (INF-8221's
+ * The saved-data step for rules from a project's own files (an earlier task's
  * approved plan, the project-file-rules part; docs/saved-data-compatibility.md,
  * "Rules from a repository's own files"): a rule saved before it reads back
  * as a rule of the app, with no source, and one repository's key names one
@@ -20,7 +20,7 @@ const rule = (id: string, extra: Partial<ScheduleRecord> = {}): ScheduleRecord =
   prompt: "Reply to each outside reporter.",
   nextFire: 1_796_000_000_000,
   createdAt: 1_795_000_000_000,
-  captainRequested: true,
+  personRequested: true,
   name: "Outside intake",
   state: "enabled",
   revision: 3,
@@ -38,10 +38,10 @@ it("keeps a rule saved before as the app's own, and keeps one rule per repositor
   const store = new ScheduleStore(db);
   expect(store.get("saved")).toEqual(rule("saved"));
   const source = { repoId: "repo-harbour", key: "outside-intake", commit: "a".repeat(40) };
-  store.insert(rule("from-file", { source, state: "draft", captainRequested: false }));
+  store.insert(rule("from-file", { source, state: "draft", personRequested: false }));
   expect(store.get("from-file")?.source).toEqual(source);
   expect(() =>
-    store.insert(rule("again", { source, state: "draft", captainRequested: false })),
+    store.insert(rule("again", { source, state: "draft", personRequested: false })),
   ).toThrow("UNIQUE constraint failed");
   db.close();
 });

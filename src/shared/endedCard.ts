@@ -6,14 +6,14 @@ import { englishOf, type Said, said, saidSchema, wordedLine } from "./i18n/said.
 import type { PutOffUntil } from "./putOff.ts";
 
 /**
- * A card its author ended while the captain had it in front of them
- * (INF-3071): the record ends it at once, as any withdrawal, but the stack
- * keeps drawing it, marked ended, until the captain closes it. Snapshot and
+ * A card its author ended while the person had it in front of them:
+ * the record ends it at once, as any withdrawal, but the stack
+ * keeps drawing it, marked ended, until the person closes it. Snapshot and
  * saved-row facts, never an author's: `CardService` is the one writer.
  */
 export const cardEndedSchema = z.object({
-  by: z.enum(["crewmate", "firstmate"]),
-  /** The author's reason, written for the captain; absent when it gave none. */
+  by: z.enum(["helper", "gm"]),
+  /** The author's reason, written for the person; absent when it gave none. */
   reason: z.string().optional(),
   at: z.number(),
   /** The thread's app line, whole, in English for a view that words nothing itself. */
@@ -40,19 +40,19 @@ function savedLine(fact: Said): Pick<CardEnded, "line" | "said"> {
 
 /**
  * The thread's app line: who ended the card, the reason it gave, and that
- * nothing on it waits on the captain, saved as its fact beside its English.
+ * nothing on it waits on the person, saved as its fact beside its English.
  */
 export function endedLineOf(
   by: CardEnded["by"],
   reason?: string,
 ): Pick<CardEnded, "line" | "said"> {
   const why = reason === undefined ? "" : reasonFill(reason);
-  if (by === "firstmate")
+  if (by === "gm")
     return savedLine(
-      why ? said("cardEndedLineFirstmateReason", { reason: why }) : said("cardEndedLineFirstmate"),
+      why ? said("cardEndedLineGmReason", { reason: why }) : said("cardEndedLineGm"),
     );
   return savedLine(
-    why ? said("cardEndedLineCrewmateReason", { reason: why }) : said("cardEndedLineCrewmate"),
+    why ? said("cardEndedLineHelperReason", { reason: why }) : said("cardEndedLineHelper"),
   );
 }
 
@@ -62,8 +62,8 @@ export function endedLineWords(ended: Pick<CardEnded, "line" | "said">): string 
 }
 
 /**
- * The action a card the captain's reply settled is recorded under (#454,
- * the captain's pick on INF-11646: "Marked settled by your reply, your
+ * The action a card the person's reply settled is recorded under (#454,
+ * the person's pick on an earlier task: "Marked settled by your reply, your
  * words kept as its answer"): its author marked its thread answer as
  * settling the card, and the card ended as a sign-off ends one. Shared, so
  * the card store and the question refusal read the same id.
@@ -71,7 +71,7 @@ export function endedLineWords(ended: Pick<CardEnded, "line" | "said">): string 
 export const SETTLED_BY_REPLY_ACTION_ID = "settled-by-reply";
 
 /**
- * The thread's app line on a card the captain's reply settled: their reply
+ * The thread's app line on a card the person's reply settled: their reply
  * decided it, the reason its author gave, and that nothing on it waits on
  * them, saved as its fact beside its English as every ended line is.
  */
@@ -80,9 +80,9 @@ export function settledLineOf(reason: string): Pick<CardEnded, "line" | "said"> 
 }
 
 /**
- * The action a card its author put off on the captain's thread words is
- * recorded under (INF-13176 part put-off-by-reply): its author named the
- * captain's message asking to see the card later, and the card left the
+ * The action a card its author put off on the person's thread words is
+ * recorded under (an earlier task part put-off-by-reply): its author named the
+ * person's message asking to see the card later, and the card left the
  * stack until its moment as a Not until click leaves it. Shared, so the
  * past card and the phones' past-ending words read the same id.
  */
@@ -92,7 +92,7 @@ export const PUT_OFF_BY_REPLY_ACTION_ID = "put-off-by-reply";
 const SAME_DAY_MS = 20 * 60 * 60 * 1000;
 
 /**
- * The thread's app line on a card put off by the captain's reply: what
+ * The thread's app line on a card put off by the person's reply: what
  * brings it back, saved as its fact beside its English. A time within the
  * day is a time of day each view words itself; a later one is worded with
  * its day once, in the language of the process that ends the card.

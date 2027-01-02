@@ -8,7 +8,7 @@ import {
   type WindowsAuthenticationApi,
 } from "./windowsFreshAuthentication";
 
-// Intent: the captain's answers on INF-4260: "Add Secrets on Windows first"
+// Intent: the person's answers on an earlier task: "Add Secrets on Windows first"
 // and Take over confirmed "with Windows Hello on that PC, or your Windows
 // password when Hello is off". A dismissed Hello approves nothing and never
 // falls back to the password (docs/secrets.md, "Trusted approvals").
@@ -47,7 +47,7 @@ describe("Windows fresh authentication", () => {
     expect(asked).toEqual(["hello:Allow Deploy key:window"]);
   });
 
-  // Intent: INF-16010's plan, part words-outside: the dialog's reason carries no email, network address or key while
+  // Intent: A plan, part words-outside: the dialog's reason carries no email, network address or key while
   // the window hides them (docs/private-details.md, "Words the system draws").
   it("asks with stand-ins for the details the window hides", async () => {
     const { api, asked } = windows({ availability: HELLO_AVAILABILITY.available, hello: VERIFIED });
@@ -123,7 +123,7 @@ describe("Windows fresh authentication", () => {
   });
 });
 
-// Intent: #791 (INF-12094's reproduction, fix direction 2): a run with no window shows its prompt
+// Intent: #791 (an earlier task's reproduction, fix direction 2): a run with no window shows its prompt
 // over the window opened beside it. That window can close as the prompt goes out, and must not
 // cost the person the prompt they had before.
 describe("a prompt shown over another program's window", () => {
@@ -159,7 +159,7 @@ describe("a prompt shown over another program's window", () => {
 });
 
 describe("an unanswered Windows Hello prompt", () => {
-  // Intent: #1591 (INF-13822's reproduction): an unanswered Hello prompt held every later
+  // Intent: #1591 (an earlier task's reproduction): an unanswered Hello prompt held every later
   // confirmation with no limit, and a prompt still asked for a PIN after its ask ended.
   it("comes down when its confirmation ends, and one that ended while waiting is never shown", async () => {
     const shown: string[] = [];

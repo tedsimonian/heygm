@@ -1,4 +1,4 @@
-// INF-1936: original readings from run 41208563961, artifact 13048510832.
+// HGM-1936: original readings from run 41208563961, artifact 13048510832.
 // No proxy process table was captured; tests explicitly model that missing boundary.
 export const phoneProxyReadings = [
   {

@@ -19,7 +19,7 @@ import {
 } from "./recordSections";
 
 /**
- * INF-8259's approved plan, part 2: Live validation is the app's default
+ * An approved plan, part 2: Live validation is the app's default
  * section, drawn from the host's validation record, and a runbook replaces
  * it by declaring the same id. Approvals and kept files stay private to the
  * card ("Private audit only; never published in forge Markdown").
@@ -100,10 +100,10 @@ describe("the Live validation section", () => {
   it("keeps a replacement that opens a kept transcript in the log reader, as the app's own does", () => {
     const root = writeShortValidationRunbook({
       "sections/validation.card.html":
-        '<section data-short-validation>{{#rows}}{{#evidence}}{{#log}}<button type="button" data-inf-log="{{url}}" data-inf-log-bytes="{{bytes}}">{{description}}</button>{{/log}}{{/evidence}}{{/rows}}</section>\n',
+        '<section data-short-validation>{{#rows}}{{#evidence}}{{#log}}<button type="button" data-gm-log="{{url}}" data-gm-log-bytes="{{bytes}}">{{description}}</button>{{/log}}{{/evidence}}{{/rows}}</section>\n',
     });
     expect(liveValidationSection(SUMMARY, lookupOf(root)).card).toBe(
-      `<section data-short-validation><button type="button" data-inf-log="app-frame://logs/ab12cd34-${"a".repeat(64)}.txt" data-inf-log-bytes="4812">Sign in transcript</button></section>`,
+      `<section data-short-validation><button type="button" data-gm-log="app-frame://logs/ab12cd34-${"a".repeat(64)}.txt" data-gm-log-bytes="4812">Sign in transcript</button></section>`,
     );
   });
 
@@ -125,7 +125,7 @@ describe("the Live validation section", () => {
       expect(liveValidationSection(SUMMARY, lookupOf(root))).toEqual(own);
   });
 
-  it("says why a replacement falls back, so the crewmate can report it (the captain's choice on the review)", () => {
+  it("says why a replacement falls back, so the helper can report it (the person's choice on the review)", () => {
     const field = writeShortValidationRunbook({
       "sections/validation.card.html":
         '<section><p>{{label}}</p><input name="again" value="Run again"></section>\n',
@@ -150,7 +150,7 @@ describe("the Live validation section", () => {
 });
 
 /**
- * INF-8259's approved plan, part 3: the checked facts and the How it was
+ * An approved plan, part 3: the checked facts and the How it was
  * checked lines are the app's default sections, drawn from the story's own
  * `checked` and `verification`, and a runbook replaces either by declaring
  * its id.

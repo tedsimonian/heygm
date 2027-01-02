@@ -226,7 +226,7 @@ While the game is on no branch, as in a rebase, the files are only written.
 
 ## Who hears of a change
 
-At a save, the crewmates at work on its changed files are told, and no others, with one short line for each change, as `Fire Ball (fire): damage 10 → 14`.
+At a save, the helpers at work on its changed files are told, and no others, with one short line for each change, as `Fire Ball (fire): damage 10 → 14`.
 The game's notebook says who they are: one who read a notebook page on that file, or whose working copy changed it (`docs/game-notebook.md`, "Who hears of a change").
 A new property is one line for the whole list, not one for each record.
 The GM is not woken, because a person who tunes numbers for an hour would pay for a turn each time; it reads the game's files when it next needs them.

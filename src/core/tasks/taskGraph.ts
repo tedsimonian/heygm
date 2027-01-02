@@ -1,6 +1,6 @@
 import type { OpenEffect } from "@shared/cards";
 import { isHostAssessment } from "@shared/planCritique";
-import { assignedToFirstmate } from "@shared/routingPolicy";
+import { assignedToGm } from "@shared/routingPolicy";
 import { READER_HOLD } from "@shared/sql";
 import { taskStatusSchema } from "@shared/tasks";
 import { seatTool } from "../axi/appToolWords";
@@ -12,7 +12,7 @@ import type { MergeAuthorization, TaskRecord, TaskStatus } from "../storage/task
 import type { TaskReference, TaskReferenceKind } from "../storage/taskReferenceStore";
 import type { ApprovedVersion } from "../workspace/stackedBase";
 import { holdingWaits } from "./holdingWaits";
-import { type FirstmateGo, gateAfterEventWait } from "./queueWait";
+import { type GmGo, gateAfterEventWait } from "./queueWait";
 import { projectShares, type UntaggedWaits } from "./tagProjects";
 import { blockerCleared, liveGate, taskHolds } from "./taskHolds";
 import { TaskGraphRefusal, TaskLinkWrites } from "./taskLinkWrites";
@@ -62,7 +62,7 @@ function statusesWhere(holds: (blocker: Pick<TaskRecord, "status">) => boolean):
 export type TaskFlags = {
   /** An uncleared `blocks` edge points at it. */
   blocked: boolean;
-  /** A gate (quota-reset, at-time, captain) holds it. */
+  /** A gate (quota-reset, at-time, person) holds it. */
   held: boolean;
   /** Open, unblocked, unheld work that dispatches when `startPolicy` is when-ready. */
   ready: boolean;
@@ -82,8 +82,8 @@ export type SettleTaskRef = { id: string; key: string; title: string };
 
 /**
  * One way out of a close refusal (interaction P0, WI-12): a button on the
- * Firstmate's card, or a clause in the refusal prose. `tool` and `args` are
- * exactly what the Firstmate runs to take it - a pointing gesture, never a
+ * GM's card, or a clause in the refusal prose. `tool` and `args` are
+ * exactly what the GM runs to take it - a pointing gesture, never a
  * host mutation of its own.
  */
 export type SettleWay = { label: string } & (
@@ -92,16 +92,16 @@ export type SettleWay = { label: string } & (
       args: Record<string, unknown>;
     }
   /**
-   * A way the captain takes in Settings: the not-signed-in refusal's sign-in
-   * (git integration PR 1.2), an `open` effect the Firstmate carries on its
+   * A way the person takes in Settings: the not-signed-in refusal's sign-in
+   * (git integration PR 1.2), an `open` effect the GM carries on its
    * card as it is.
    */
   | { effect: OpenEffect }
   /**
-   * A way that is not the Firstmate's to take: a button already in front
-   * of the captain, named by the card it sits on and its action id. The
-   * autonomy hold has exactly one way out and this is it - the captain's
-   * own click on the completion card - so the Firstmate reads a way it
+   * A way that is not the GM's to take: a button already in front
+   * of the person, named by the card it sits on and its action id. The
+   * autonomy hold has exactly one way out and this is it - the person's
+   * own click on the completion card - so the GM reads a way it
    * cannot run and says nothing further rather than inventing a card
    * beside the one that is already there.
    */
@@ -109,10 +109,10 @@ export type SettleWay = { label: string } & (
 );
 
 /**
- * Why a close refused, and how to resolve it (interaction P0, WI-12, captain
+ * Why a close refused, and how to resolve it (interaction P0, WI-12, person
  * ruling D5′). A refusal is an OUTCOME with ways out, not prose the model
  * must re-derive: the settle wake and the `settle_task` tool result carry
- * this object, and the Firstmate turns `ways` into effect buttons on one
+ * this object, and the GM turns `ways` into effect buttons on one
  * card. `text` is the same refusal as one line, for the tool result's
  * content and the feed line.
  *
@@ -120,12 +120,12 @@ export type SettleWay = { label: string } & (
  *   rule); its ways start or drop the children, or settle keeping them
  *   planned (`proceed_with_open`), added where the settle mode is known.
  * - `waits-on`: a `blocks_me` promise still stands; its ways land the
- *   blocker or remove the edge - no override, the promise is the crewmate's.
+ *   blocker or remove the edge - no override, the promise is the helper's.
  * - `unlanded-work`: a discard would destroy commits or edits nothing
  *   landed; its ways confirm the discard, or merge/land instead on work
  *   that has a merge (`hasMerge`).
- * - `autonomy-off`: the Firstmate tried to merge or land a task whose
- *   effective autonomy is off, so the decision is the captain's; its one
+ * - `autonomy-off`: the GM tried to merge or land a task whose
+ *   effective autonomy is off, so the decision is the person's; its one
  *   way out is the completion card's own merge button, which he clicks.
  * - `not-signed-in`: the project's host needs the app's sign-in to put the
  *   change in (git integration PR 1.2); its ways are the sign-in and
@@ -185,8 +185,8 @@ export class TaskGraph {
   }
 
   /**
-   * The started work waiting on this task through any `blocks` link from it
-   * (INF-735, INF-3167), in link order, without composing closed waiter
+   * The started work waiting on this task through any `blocks` link from it,
+   * in link order, without composing closed waiter
    * records: its report may carry what that work waits for.
    */
   activeWaiters(id: string): TaskRecord[] {
@@ -222,7 +222,7 @@ export class TaskGraph {
    * statuses, each with that blocker, in edge order. A blocker in any other
    * status is never read whole: a long record links many closed blockers
    * into live work, and composing each of them on every posture read froze
-   * the app (INF-2342, INF-2457).
+   * the app.
    */
   private blocksIn(id: string, statuses: readonly TaskStatus[]): BlockingEdge[] {
     const key = JSON.stringify([id, statuses]);
@@ -261,7 +261,7 @@ export class TaskGraph {
 
   /**
    * The live work waiting on this task - open or started - in link order,
-   * without composing closed waiters (INF-2342, INF-2457).
+   * without composing closed waiters.
    */
   liveWaiters(id: string): TaskRecord[] {
     const links = this.linksFrom(id).filter((link) => link.type === "blocks");
@@ -342,7 +342,7 @@ export class TaskGraph {
     return { ref: basis.ref, verified: this.basisHolds(basis.ref) };
   }
 
-  /** A task's reference of one kind, as recorded (INF-1296 piece 2). */
+  /** A task's reference of one kind, as recorded. */
   reference(id: string, kind: TaskReferenceKind): TaskReference | undefined {
     return this.writer.references.list(id).find((reference) => reference.kind === kind);
   }
@@ -358,7 +358,7 @@ export class TaskGraph {
 
   /**
    * Every task built on this one - each whose basis names it, by key or id
-   * - open, active, done or dropped, oldest first (INF-976). Several may
+   * - open, active, done or dropped, oldest first. Several may
    * stand on one basis; which of them covers a request is the reader's
    * judgment, never the host's. The host's delivery machinery (a review,
    * whose basis is its builder) is a part of the task, never work on it.
@@ -498,7 +498,7 @@ export class TaskGraph {
 
   /**
    * The tasks a merge of this task filed or set to start from its story's
-   * after-merge steps (INF-3846 piece 4), each with when the merge linked it:
+   * after-merge steps, each with when the merge linked it:
    * the discovered-from links the host wrote, which only
    * `TaskDeliveries.activateAfterMergeSteps` writes (`linkMergeStep`). They
    * do the rest of this task's work, so the message it serves covers them,
@@ -522,8 +522,7 @@ export class TaskGraph {
    * host-written discovered-from link `continuations` reads. Its `linked`
    * line saves whether the merge filed the task in the same write (`filed`)
    * or set a task that already existed to start, which `mergesThatFiled`
-   * reads, so the order is a fact the merge knew, never two times compared
-   * (INF-5647).
+   * reads, so the order is a fact the merge knew, never two times compared.
    */
   linkMergeStep(taskId: string, mergedId: string, at: number, filed: boolean): boolean {
     return this.insertLink(taskId, mergedId, "discovered-from", "host", at, false, at, { filed });
@@ -556,7 +555,7 @@ export class TaskGraph {
    * for the rest. A stronger-model move always writes its `escalated` row
    * (`recordEscalation`) before the superseded close repeats `escalated_to`,
    * so that row names the replacement without reading the task's timeline,
-   * which grows with its history (INF-2070).
+   * which grows with its history.
    */
   replacementsOf(ids: readonly string[]): Map<string, string> {
     const found = new Map<string, string>();
@@ -586,7 +585,7 @@ export class TaskGraph {
   }
 
   /**
-   * The task that carries this one's work now (INF-1826): the end of its
+   * The task that carries this one's work now: the end of its
    * `replaced-by` links, or the task itself when nothing replaced it.
    */
   carrierOf(id: string): TaskRecord | undefined {
@@ -603,11 +602,11 @@ export class TaskGraph {
   }
 
   /**
-   * Why `carrierId` cannot carry on `id`'s work (INF-1825), or undefined:
+   * Why `carrierId` cannot carry on `id`'s work, or undefined:
    * not the task itself, not a dropped task, which does no work, and not a
    * task under it when its close drops its parts (an unstarted task's drop
    * does). A done close keeps open parts planned, so one of its own parts
-   * can carry it on (INF-3169's plan, piece 2: `partsStayOpen`).
+   * can carry it on (a plan, piece 2: `partsStayOpen`).
    */
   carrierRefusal(
     id: string,
@@ -634,7 +633,7 @@ export class TaskGraph {
   }
 
   /**
-   * Where the work of a task closed as carried on stands (INF-1825): the
+   * Where the work of a task closed as carried on stands: the
    * task at the end of its replacement chain, and whether that task still
    * runs, is done or was dropped. Undefined for any other close.
    */
@@ -695,7 +694,7 @@ export class TaskGraph {
     // path too, since its waiter can wait on both.
     const ready = this.writer.store
       .listReady()
-      .filter((record) => !this.awaitsFirstmateGo(record) && this.waitsClear(record));
+      .filter((record) => !this.awaitsGmGo(record) && this.waitsClear(record));
     const approved = this.approvedCandidates().filter(
       (record) => this.awaitingPlanParts(record).length === 0,
     );
@@ -715,7 +714,7 @@ export class TaskGraph {
   /**
    * The earlier part whose approved merge this task starts on
    * (docs/task-graph.md, "A part that starts at approval"): that
-   * prerequisite while it is live work whose merge the captain approved and
+   * prerequisite while it is live work whose merge the person approved and
    * it has not merged yet, with the approved version and its pushed branch.
    * Every other unfinished wait must be one that part's own recorded base
    * already carries (`carriedBy`). Undefined when no wait is such a part, a
@@ -828,7 +827,7 @@ export class TaskGraph {
   }
 
   /**
-   * Whether the captain's merge approval of a task still says its work goes
+   * Whether the person's merge approval of a task still says its work goes
    * in: standing, or spent by the merge that is closing it.
    */
   static approvedToMerge(task: Pick<TaskRecord, "delivery">): boolean {
@@ -838,7 +837,7 @@ export class TaskGraph {
 
   /**
    * The newest version an approval covers: the last repair its kept
-   * approval accepted, or the version the captain approved. A part started
+   * approval accepted, or the version the person approved. A part started
    * on it, followed to it and merged at it read this one version
    * (docs/task-graph.md, "Following the part under it").
    */
@@ -848,7 +847,7 @@ export class TaskGraph {
 
   /**
    * The approved version a task's work merged at: it closed done by a
-   * merge, which spent the captain's approval. The merge's receipt names the
+   * merge, which spent the person's approval. The merge's receipt names the
    * version that merged; without one, the newest version the approval
    * covered. Undefined for any other close, a done close without a merge
    * included, and for live work.
@@ -1022,7 +1021,7 @@ export class TaskGraph {
   /**
    * The waits of open side-effect work that every closed done with nothing
    * merged (docs/task-graph.md, "A side-effect task"): there is nothing for
-   * its outside action to tell, so it stays unstarted and the first mate
+   * its outside action to tell, so it stays unstarted and the GM
    * hears of it while the go is its own. Undefined for any other task, one with no waits, or one
    * still waiting on work that is not done.
    */
@@ -1140,12 +1139,12 @@ export class TaskGraph {
   }
 
   /**
-   * Why only the first mate begins this open work, though nothing it waits on
+   * Why only the GM begins this open work, though nothing it waits on
    * is unfinished: a side-effect task's waits closed with nothing merged, a
    * wait on an answered plan whose parts have not taken it, or tag-moment work
    * merged in more than one project (`untaggedWaits`). Undefined when none holds it.
    */
-  awaitsFirstmateGo(record: TaskRecord): FirstmateGo | undefined {
+  awaitsGmGo(record: TaskRecord): GmGo | undefined {
     if (this.nothingMerged(record) !== undefined) return "nothing-merged";
     const untagged = this.untaggedWaits(record);
     if (untagged && "projects" in untagged) return untagged;
@@ -1248,7 +1247,7 @@ export class TaskGraph {
 
   /**
    * Work the ready query would start but for an answered plan's parts, each
-   * with those plans: the ready sweep's wake each, once the first mate
+   * with those plans: the ready sweep's wake each, once the GM
    * has finished a turn on the plan's close.
    */
   listAwaitingPlanParts(): { record: TaskRecord; plans: TaskRecord[] }[] {
@@ -1322,8 +1321,8 @@ export class TaskGraph {
    * belongs here, so it holds a step's card as it holds a start; the ready
    * sweep then starts work, and a step only shows its card. `untaggedClears`
    * lets waits no tag will ever hold (`untaggedWaits`) stand in for the waits
-   * and the tag, as a step's card shows them for the captain to decide where
-   * the ready query leaves them to the first mate (`awaitsFirstmateGo`,
+   * and the tag, as a step's card shows them for the person to decide where
+   * the ready query leaves them to the GM (`awaitsGmGo`,
    * `listDeadBlocked`); the gate still holds.
    */
   waitsClear(record: TaskRecord, read: { kept?: KeptTag; untaggedClears?: boolean } = {}): boolean {
@@ -1347,7 +1346,7 @@ export class TaskGraph {
   /** Explicit Start spends a gate but not a dependency. The approved base covers only open work. */
   requestedStartHolds<T extends TaskRecord | ClosedBlocker = TaskRecord>(
     record: TaskRecord,
-    requested: "tool" | "captain",
+    requested: "tool" | "person",
     linked: readonly (TaskRecord | T)[] = this.blockers(record.id),
   ) {
     const result = taskHolds(record, "start", {
@@ -1365,7 +1364,7 @@ export class TaskGraph {
 
   /**
    * Whether a gate holds a task beyond the one it rests on
-   * (`gateAfterEventWait`): any gate holds work, and a step for the captain
+   * (`gateAfterEventWait`): any gate holds work, and a step for the person
    * rests on its own card's gate, so only another holds it, such as an
    * outside event's wait.
    */
@@ -1443,9 +1442,9 @@ export class TaskGraph {
   /**
    * Derived flags for a live row; everything false once it is closed.
    * `blocked` and `deadBlocker` hold for ACTIVE work too, for every live
-   * edge: a task its crewmate works past a recorded wait must show it is
+   * edge: a task its helper works past a recorded wait must show it is
    * held, since the wait holds its start, draws the arrow and holds its
-   * merge until the work it names closes (INF-3167), unless the captain's
+   * merge until the work it names closes, unless the person's
    * recorded override passed that hold (`holdingClose`, as `blockerRefusal`
    * reads it and Blocked by reads the same rule).
    * `ready` stays a property of open, unstarted work.
@@ -1458,7 +1457,7 @@ export class TaskGraph {
       return {
         blocked,
         held,
-        ready: record.kind === "work" && !blocked && !held && !this.awaitsFirstmateGo(record),
+        ready: record.kind === "work" && !blocked && !held && !this.awaitsGmGo(record),
         deadBlocker: waiting.some((blocker) => blocker.status === "dropped"),
       };
     }
@@ -1468,7 +1467,7 @@ export class TaskGraph {
       // rather than look free until the merge refuses. A dropped blocker does
       // not hold a close (`blockerHoldsClose`), so it is no dead wait here. A
       // gate holds an active row only while something can end it.
-      // The captain's words pass the wait (the recorded override), so a
+      // The person's words pass the wait (the recorded override), so a
       // released row reads free, as its Blocked by and the close gate do.
       return {
         blocked: this.holdingClose(record.id, record).length > 0,
@@ -1481,16 +1480,16 @@ export class TaskGraph {
   }
 
   /**
-   * Whether only a start - the Firstmate's or the captain's - begins this
-   * work (FI3-671): it is open and the ready sweep will not start it (on
+   * Whether only a start - the GM's or the person's - begins this
+   * work: it is open and the ready sweep will not start it (on
    * request, held, or waiting on blockers of its own), or it was dropped.
-   * A task handed to the first mate stays open on request with no session,
+   * A task handed to the GM stays open on request with no session,
    * yet its start already happened: nothing waits for one.
    */
   awaitsStart(record: TaskRecord): boolean {
     if (record.status === "dropped") return true;
     if (record.status !== "open") return false;
-    if (assignedToFirstmate(record) && this.tasks.starts.handedToFirstmate(record.id)) return false;
+    if (assignedToGm(record) && this.tasks.starts.handedToGm(record.id)) return false;
     return !(record.startPolicy === "when-ready" && this.flagsOf(record).ready);
   }
 
@@ -1541,10 +1540,10 @@ export class TaskGraph {
   }
 
   /**
-   * The blockers whose edges hold this task's close, before the captain's
+   * The blockers whose edges hold this task's close, before the person's
    * override (`holdingClose` reads it); empty when none do.
-   * Every live `blocks` edge into the task holds it (INF-3167, the
-   * captain's choice A): a wait the first mate or a crewmate recorded, a
+   * Every live `blocks` edge into the task holds it (the
+   * person's choice A): a wait the GM or a helper recorded, a
    * `blocks_me` filing and a required action's prerequisite alike. The
    * `holdsMerge` mark on an edge is kept as history and changes nothing.
    */
@@ -1557,11 +1556,11 @@ export class TaskGraph {
 
   /**
    * The blockers that hold this task's close now: every live `blocks` edge
-   * into it (`blockersHoldingClose`), unless the captain's recorded override
+   * into it (`blockersHoldingClose`), unless the person's recorded override
    * passed the waits hold at the version on offer (`overridePasses`). The
    * one reading the close refusal, the active blocked flag, the settle
-   * card's follow-up rows and the first mate's task line share, so a wait
-   * the captain's words passed reads free in every one of them, as it does
+   * card's follow-up rows and the GM's task line share, so a wait
+   * the person's words passed reads free in every one of them, as it does
    * in Blocked by (./holdingWaits.ts).
    */
   holdingClose(id: string, record = this.writer.store.get(id)): TaskRecord[] {
@@ -1571,13 +1570,13 @@ export class TaskGraph {
 
   /**
    * What the task's Blocked by names in the tasks reader, by the board's own
-   * rule (./holdingWaits.ts, INF-999): the waits that hold it now.
+   * rule (./holdingWaits.ts): the waits that hold it now.
    */
   waitsHolding(id: string): TaskRecord[] {
     const record = this.writer.store.get(id);
     if (!record) return [];
     // Only live blockers can hold it, so a closed blocker is never read
-    // whole: each tasks listing reads this for every active row (INF-3412).
+    // whole: each tasks listing reads this for every active row.
     return holdingWaits({
       record,
       blockers: this.blockersHoldingClose(id),
@@ -1587,13 +1586,13 @@ export class TaskGraph {
 
   /**
    * The blocks rule at close time: a task that waits on another does not
-   * close until that work has closed (INF-3167). The refusal names the ways
-   * that need no one first (INF-15889's plan), and the caller adds the
-   * captain's override. A wait on `carrierId`, the task a carried-on close
+   * close until that work has closed. The refusal names the ways
+   * that need no one first (a plan), and the caller adds the
+   * person's override. A wait on `carrierId`, the task a carried-on close
    * hands the work to, holds nothing.
    */
   blockerRefusal(id: string, options: { carrierId?: string } = {}): SettleRefusal | undefined {
-    // The captain's override passes a wait on live work (`waits`).
+    // The person's override passes a wait on live work (`waits`).
     const holding = this.holdingClose(id).filter((blocker) => blocker.id !== options.carrierId);
     if (holding.length === 0) return undefined;
     const task = settleRef(this.writer.store.get(id), id);
@@ -1602,7 +1601,7 @@ export class TaskGraph {
     const one = holding.length === 1;
     const them = one ? "it" : "them";
     // No `proceed_with_open`: the wait ends when the other task closes.
-    // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
+    // i18n-exempt: served to the GM inside a close's refusal, never shown to a person
     const ways: SettleWay[] = blockers.flatMap((blocker) => [
       {
         label: `Close ${task.key} as carried on by ${blocker.key}`,
@@ -1620,7 +1619,7 @@ export class TaskGraph {
         args: { from: blocker.key, to: task.key, type: "blocks", remove: true },
       },
     ]);
-    // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
+    // i18n-exempt: served to the GM inside a close's refusal, never shown to a person
     const text = `Cannot close ${task.key} while ${one ? "it waits on" : `it waits on ${holding.length} tasks`}: ${names}. Leaving it waiting needs no one: the link already holds ${task.key} until ${one ? "that task closes" : "they close"}. When ${one ? "that task" : "one of them"} does ${task.key}'s work itself, close ${task.key} with ${seatTool("settle_task")} done, why carried_on, carried_by ${one ? blockers[0]?.key : "that task"}. The wait also ends when ${one ? "that task closes" : "they close"}: merge ${them}, close ${one ? "it" : "one"} with ${seatTool("settle_task")} done, why answered, when it is a step whose report was all ${task.key} needed, or drop ${them} if the work is not wanted; remove ${one ? "the" : "a"} wait with ${seatTool("link_tasks")} remove only when it names the wrong task.`;
     return { refused: "waits-on", task, tasks: blockers, ways, text };
   }

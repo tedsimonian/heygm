@@ -16,7 +16,7 @@ import {
   refused,
   TOP,
   WAIT_POLL_MS,
-} from "./crewmateCommands";
+} from "./helperCommands";
 import { BROWSER_KEYS, type BrowserKey } from "./keys";
 import type { RefEntry } from "./outline";
 import { clip } from "./pageNotices";
@@ -26,8 +26,8 @@ function optionsOf(browser: Browser, options: readonly string[]): string {
 }
 
 /**
- * A crewmate's actions on its task's page (docs/task-browser.md, "What a
- * crewmate does on a page"): click, type, choose, press, scroll, hover,
+ * A helper's actions on its task's page (docs/task-browser.md, "What a
+ * helper does on a page"): click, type, choose, press, scroll, hover,
  * fill, drag and attach a file, each with real input at a control's place,
  * then a wait for the page to answer before the answer reads it again.
  */
@@ -52,7 +52,7 @@ export class PageActions {
     const commands = this.core.commands;
     const browser = this.core.browsers.get(taskId);
     if (!browser) return commands.noBrowser(taskId);
-    // Nothing is pressed or typed on a page the crewmate cannot see.
+    // Nothing is pressed or typed on a page the helper cannot see.
     if (browser.current.hidden) return refused(HIDDEN_PAGE_WORDS);
     const actedPage = browser.current;
     const page = actedPage.page;
@@ -60,7 +60,7 @@ export class PageActions {
     if (needsRef && !input.ref)
       return invalid(`${input.action} needs the ref of what to ${input.action}.`);
     let entry: RefEntry | undefined;
-    // The book the ref came from: what the crewmate types is noted there, and goes with it.
+    // The book the ref came from: what the helper types is noted there, and goes with it.
     const refs = browser.current.refs;
     if (input.ref) {
       entry = refs.resolve(input.ref);
@@ -102,9 +102,9 @@ export class PageActions {
         fields.push({ entry: target, text: field.text });
       }
     }
-    // A human check is the captain's to answer; a crewmate reads it and never uses it.
-    // Whether the page is a search engine's is the crewmate's judgment, so the
-    // refusal names both ways on (INF-10079).
+    // A human check is the person's to answer; a helper reads it and never uses it.
+    // Whether the page is a search engine's is the helper's judgment, so the
+    // refusal names both ways on.
     const checked = [entry, destination, ...fields.map((field) => field.entry)].find(
       (named) => named?.check,
     );
@@ -229,7 +229,7 @@ export class PageActions {
             }
           }
           const clicked = await this.clickAt(browser, page, target.target, () => {
-            // What was typed never reaches the captain's line, only where.
+            // What was typed never reaches the person's line, only where.
             browser.did = `${text ? "typed into" : "cleared"} ${nameOf(target)}${input.submit ? " and pressed Enter" : ""}`;
             refs.noteTyped(target.target, text);
           });
@@ -304,7 +304,7 @@ export class PageActions {
   }
 
   /**
-   * The crewmate's files for the page's request, each a regular file inside
+   * The helper's files for the page's request, each a regular file inside
    * its task's working copy, by its own path there: a link out of the
    * working copy, or a path outside it, is refused.
    */

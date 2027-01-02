@@ -1,8 +1,8 @@
 import HeyGMKit
 import SwiftUI
 
-/// The empty-stage first-run greeting on iPhone and iPad (INF-9573; docs/first-launch.md):
-/// matches the desktop greeting under the first mate character, with the four outcome starters
+/// The empty-stage first-run greeting on iPhone and iPad (docs/first-launch.md):
+/// matches the desktop greeting under the GM character, with the four outcome starters
 /// Tapping a starter puts its words at the start of
 /// the message box without sending (`messageContext.draft`).
 struct PhoneStageGreeting: View {
@@ -28,7 +28,7 @@ struct PhoneStageGreeting: View {
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(spacing: PhoneTheme.space3) {
-                PhoneCrewScene(session: session, pan: pan)
+                PhoneStudioScene(session: session, pan: pan)
                     .frame(maxWidth: .infinity)
                     .frame(height: 176)
 

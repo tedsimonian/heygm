@@ -127,7 +127,7 @@ export function updateSightingId(updateId: string): string {
   return `seen-update:${updateId}`;
 }
 
-export type CaptainCardInput = {
+export type PersonCardInput = {
   sourceId: string;
   kind: "card-message" | "card-choice";
   cardId: string;
@@ -144,14 +144,14 @@ export type CaptainCardInput = {
 
 export type CardEvidenceHost = {
   get: (cardId: string) => Card | undefined;
-  captainCaption: (cardId: string, messageId: number) => string | undefined;
+  personCaption: (cardId: string, messageId: number) => string | undefined;
   quietThrough: (cardId: string, lifecycleId: string, updateId: string) => string[];
   observationById: (id: string) => CardObservation | undefined;
   currentUpdate: (cardId: string, lifecycleId: string, offerId: string) => string | undefined;
 };
 
 export class CardEvidenceStore {
-  private readonly captainListeners = new Set<(observation: string) => void>();
+  private readonly personListeners = new Set<(observation: string) => void>();
   /**
    * Each recently read task's payloads as converted, by row seq (#2092): an
    * open record reads its task's evidence again on every push, and the home
@@ -167,13 +167,13 @@ export class CardEvidenceStore {
   ) {}
 
   /** Factual new-input notification inside the enclosing write, not a history scan. */
-  onCaptainInteraction(listener: (observation: string) => void): () => void {
-    this.captainListeners.add(listener);
-    return () => this.captainListeners.delete(listener);
+  onPersonInteraction(listener: (observation: string) => void): () => void {
+    this.personListeners.add(listener);
+    return () => this.personListeners.delete(listener);
   }
 
   /**
-   * The evidence of cards with no task of their own (a Firstmate decision
+   * The evidence of cards with no task of their own (a GM decision
    * filed as its own row, a host card's operation row): the purge removes
    * it with the rows that stood for those cards. The card rows stay, as
    * they always have.
@@ -244,29 +244,29 @@ export class CardEvidenceStore {
     const inserted = result.changes > 0;
     if (
       inserted &&
-      input.actor === "captain" &&
+      input.actor === "person" &&
       (input.kind === "message_ref" || input.kind === "action")
     ) {
-      for (const listener of this.captainListeners) {
+      for (const listener of this.personListeners) {
         try {
           listener(input.id);
         } catch {
-          // Ancillary classification must never reject the captain's original input.
-          console.warn("[cards] captain-input observer failed");
+          // Ancillary classification must never reject the person's original input.
+          console.warn("[cards] person-input observer failed");
         }
       }
     }
     return inserted;
   }
 
-  /** Read only the original captain input named by a newly recorded interaction. */
-  captainInput(observationId: string): CaptainCardInput | undefined {
+  /** Read only the original person input named by a newly recorded interaction. */
+  personInput(observationId: string): PersonCardInput | undefined {
     const observation = this.host.observationById(observationId);
-    if (observation?.actor !== "captain" || observation.source === "frame") return undefined;
+    if (observation?.actor !== "person" || observation.source === "frame") return undefined;
     let caption = "";
     let precedingMessageId: number;
     if (observation.kind === "message_ref") {
-      const typed = this.host.captainCaption(observation.cardId, observation.payload.messageId);
+      const typed = this.host.personCaption(observation.cardId, observation.payload.messageId);
       // No reconstruction from old decorated text, which may contain attachment contents.
       if (typed === undefined) return undefined;
       caption = typed;
@@ -342,7 +342,7 @@ export class CardEvidenceStore {
 
   /** One observation by its id; undefined when it is gone or its payload no longer reads. */
   observationById(id: string): CardObservation | undefined {
-    // Each card in a snapshot reads its seen facts here (INF-4464).
+    // Each card in a snapshot reads its seen facts here.
     const row = prepared(this.db, "SELECT * FROM card_observations WHERE id = ?").get(id) as
       | ObservationRow
       | undefined;
@@ -392,11 +392,11 @@ export class CardEvidenceStore {
   }
 
   /**
-   * Whether the card's author posted an interim line since the captain's
+   * Whether the card's author posted an interim line since the person's
    * newest message (`ReplyInput.interim`): the reply still waits, and the
    * author said it is at work on it.
    */
-  interimSinceCaptain(cardId: string): boolean {
+  interimSincePerson(cardId: string): boolean {
     return (
       this.db
         // i18n-exempt: SQL, never shown to a person
@@ -404,7 +404,7 @@ export class CardEvidenceStore {
       WHERE o.card_id = ? AND o.kind = 'message_ref'
         AND json_extract(o.payload_json, '$.interim') = 1
         AND o.message_id > COALESCE((SELECT MAX(m.id) FROM card_messages m
-          WHERE m.card_id = ? AND m.who = 'captain'), 0)
+          WHERE m.card_id = ? AND m.who = 'person'), 0)
       LIMIT 1`)
         .get(cardId, cardId) !== undefined
     );
@@ -416,7 +416,7 @@ export class CardEvidenceStore {
       this.db
         .prepare(`SELECT 1 FROM card_observations
       WHERE card_id = ? AND lifecycle_id = ? AND kind = 'message_ref'
-        AND json_extract(payload_json, '$.who') IN ('firstmate', 'crewmate')
+        AND json_extract(payload_json, '$.who') IN ('gm', 'helper')
         AND json_extract(payload_json, '$.interim') IS NOT 1
         AND seq > COALESCE((SELECT MAX(seq) FROM card_observations
           WHERE card_id = ? AND lifecycle_id = ? AND kind = 'availability'
@@ -451,7 +451,7 @@ export class CardEvidenceStore {
   }
 
   /**
-   * The offer the captain last saw on a lifecycle (`seen`), passing over
+   * The offer the person last saw on a lifecycle (`seen`), passing over
    * `except` - the version on the stage, which is compared with the one
    * seen before it.
    */
@@ -466,8 +466,8 @@ export class CardEvidenceStore {
   }
 
   /**
-   * The cards of a task whose current version the captain saw, each with
-   * when they last saw it (INF-2845): what "an answer you saw" reads once a
+   * The cards of a task whose current version the person saw, each with
+   * when they last saw it: what "an answer you saw" reads once a
    * message's work has ended. Only a sighting of the card's current offer
    * counts, and of its current update once one was released, or of an update
    * in its quiet run (`QuietUpdates.through`), since an older sighting cannot

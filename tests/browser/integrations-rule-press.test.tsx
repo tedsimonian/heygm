@@ -56,13 +56,13 @@ test("a rule press shows its rule before the home answers, and only the newest p
     integrations: [TRACKER],
     addable: [{ kind: "mcp", name: "MCP server" }],
   };
-  bridge.answer("inf:integrations:list", () => view);
-  bridge.answer("inf:integrations:places", () => ({ places: [], tasks: [] }));
+  bridge.answer("gm:integrations:list", () => view);
+  bridge.answer("gm:integrations:places", () => ({ places: [], tasks: [] }));
   // Each press waits here until the test answers it as the home would: the
   // home pushes its new view, then answers the request with it.
   const waiting: { answer: (refusal?: Error) => void }[] = [];
   bridge.answer(
-    "inf:integrations:rule",
+    "gm:integrations:rule",
     (_id, action, allowed) =>
       new Promise<IntegrationsView>((resolve, reject) => {
         waiting.push({
@@ -70,7 +70,7 @@ test("a rule press shows its rule before the home answers, and only the newest p
             if (refusal) return reject(refusal);
             view = withRule(view, action, allowed);
             // Two copies, as the push and the reply each cross the bridge on their own.
-            bridge.push("inf:integrations", structuredClone(view));
+            bridge.push("gm:integrations", structuredClone(view));
             resolve(structuredClone(view));
           },
         });
@@ -88,9 +88,9 @@ test("a rule press shows its rule before the home answers, and only the newest p
   // places reads the window has sent: it reads them again on each new view.
   const rule = (action: string) =>
     document.querySelector<HTMLElement>(
-      `[data-integration-action="${action}"] .fm-integration-rule`,
+      `[data-integration-action="${action}"] .gm-integration-rule`,
     )?.dataset.integrationRule;
-  const placesReads = () => bridge.requests("inf:integrations:places").length;
+  const placesReads = () => bridge.requests("gm:integrations:places").length;
   await expect.poll(() => rule("create_issue")).toBe("ask");
 
   // Pressed, it reads Always allowed while the home still works on it.
@@ -99,7 +99,7 @@ test("a rule press shows its rule before the home answers, and only the newest p
   await expect
     .element(page.getByRole("button", { name: "Create issue: Always allowed" }))
     .toBeVisible();
-  expect(bridge.requests("inf:integrations:rule")).toEqual([
+  expect(bridge.requests("gm:integrations:rule")).toEqual([
     ["mcp-tracker", "create_issue", true, TRACKER.runsRevision],
   ]);
   expect(waiting).toHaveLength(1);
@@ -124,5 +124,5 @@ test("a rule press shows its rule before the home answers, and only the newest p
   await expect.poll(() => rule("delete_issue")).toBe("ask");
   await expect.element(page.getByText(integrationsMcpGrantStale())).toBeVisible();
   expect(rule("list_issues")).toBe("ask");
-  expect(bridge.requests("inf:integrations:rule")).toHaveLength(3);
+  expect(bridge.requests("gm:integrations:rule")).toHaveLength(3);
 });

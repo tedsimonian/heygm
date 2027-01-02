@@ -3,7 +3,7 @@ import { useState } from "react";
 
 /**
  * The panel integrations fixture (tests/e2e/panel-integrations.spec.ts,
- * INF-2334 piece 1): one button that calls the stand-in integration's
+ * HGM-2334 piece 1): one button that calls the stand-in integration's
  * `count_items` through `props.integrations`, as its manifest names, and
  * shows the answer the app gave, refusal or words.
  */

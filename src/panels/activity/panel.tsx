@@ -21,11 +21,11 @@ import styles from "./panel.css";
  * `reads`; the app re-runs that read on each feed line, so the panel's job
  * is to keep up - the streaming probe.
  *
- * A quiet crewmate event log: a chromeless thread tied together by a 1px
+ * A quiet helper event log: a chromeless thread tied together by a 1px
  * rail, a semantic kind dot at the far left and relative age at the right,
  * newest at the bottom, a line about a task carrying its key as a dim mono
  * prefix (P3), each row one line. Every recorded task's key on a line - its
- * prefix and any key its words write - is a link to that task (FI3-1271):
+ * prefix and any key its words write - is a link to that task:
  * resting on it opens the task's summary beside the panel, and a click or
  * Enter opens the task, as a Tasks row does. The keys come from the panel's
  * own reads of the board and of earlier work. Rows are keyed by what they say

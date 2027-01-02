@@ -27,14 +27,14 @@ const FRAME_FOCUS_POLICY = "focus-without-user-activation 'none'";
 /**
  * The permissions policy every plugin frame gets, as its `allow` attribute.
  *
- * No focus without the captain's own gesture (docs/ui-plugins.md, "Focus
+ * No focus without the person's own gesture (docs/ui-plugins.md, "Focus
  * and the frames"). A frame's script may move focus inside it while the
- * frame holds the window's focus, which the captain's click or key, or the
+ * frame holds the window's focus, which the person's click or key, or the
  * shell's own move, gives it. A `focus()`, `window.focus()`, dialog or form
- * check it runs while the captain types in the main message does nothing,
+ * check it runs while the person types in the main message does nothing,
  * so the caret and the next keys stay there.
  *
- * No sound before the captain's press inside the frame itself
+ * No sound before the person's press inside the frame itself
  * (docs/live-prototype-security.md, "Sound"). Every app window holds
  * Chromium's `document-user-activation-required` autoplay policy
  * (REQUIRED_WEB_PREFERENCES), under which a frame may start Web Audio, a
@@ -42,7 +42,7 @@ const FRAME_FOCUS_POLICY = "focus-without-user-activation 'none'";
  * an ancestor has had a press. The window's own page holds one from its
  * first script on (src/preload/index.ts), so without `autoplay 'none'` a
  * frame would climb to it; with it, the frame counts only its own presses,
- * and a frame it makes inherits the same `'none'`. A panel the captain has
+ * and a frame it makes inherits the same `'none'`. A panel the person has
  * pressed in before gets FRAME_ALLOW_WITH_SOUND instead.
  */
 // i18n-exempt: a permissions policy the browser reads, never shown to a person
@@ -54,10 +54,10 @@ export const FRAME_ALLOW = `${FRAME_FOCUS_POLICY}; autoplay 'none'`;
  * Two frames carry it.
  *
  * - The app's own file viewer (src/renderer/src/frameRealm/viewer/), which
- *   runs no crew code. The captain's Play press lands in the window's
+ *   runs no studio code. The person's Play press lands in the window's
  *   chrome, never in the frame, and the viewer plays the file only on the
  *   window's word.
- * - A panel the captain has pressed in before (`pressed` on its snapshot
+ * - A panel the person has pressed in before (`pressed` on its snapshot
  *   entry, src/core/personal/panelPresses.ts), so a panel that plays on its
  *   own, such as a timer's alarm, still sounds after a reload or a restart.
  *   Its frame takes the policy from its next document on, since Chromium
@@ -117,9 +117,9 @@ export const SRCDOC_FONT_SOURCE = `${APP_FRAME_SCHEME}://fonts`;
 /**
  * The two sources a frame may load an image from, neither of them a network
  * path: the document itself (a `data:` URI carries its bytes inline and names
- * no host - captain decision, 2026-09-15) and the host's own frame scheme,
+ * no host - person decision, 2026-09-15) and the host's own frame scheme,
  * whose `images` host serves the copy of each picture the host verified in a
- * crewmate's working copy (card pictures, phase 2; the fonts precedent). That
+ * helper's working copy (card pictures, phase 2; the fonts precedent). That
  * host answers only a name the core minted, so a body can name a verified
  * picture and nothing else on the machine.
  */
@@ -128,7 +128,7 @@ export const FRAME_IMAGE_SOURCE = `data: ${APP_FRAME_SCHEME}:`;
 /**
  * What lets a page compile WebAssembly from bytes it holds. It opens no load
  * and no `eval`: the bytes come from the card's own script, which had to be
- * handed them (`inf.bytes`) or make them itself.
+ * handed them (`gm.bytes`) or make them itself.
  */
 const WEB_ASSEMBLY_SOURCE = "'wasm-unsafe-eval'";
 
@@ -167,7 +167,7 @@ export const SRCDOC_FRAME_CSP = frameCsp([], SRCDOC_FONT_SOURCE);
 /**
  * The script sources a PANEL mount may load modules from (one plugin
  * vehicle, Phase A item 4; the frame realm): the panel library its files
- * were built for - the app's own lib, or the first mate's at a host of its
+ * were built for - the app's own lib, or the GM's at a host of its
  * version's own (`frameLibVersionHost`) when the window is on another
  * version - and that mount's own host, which serves exactly the compiled
  * files the host read and hashed when it mounted the panel. Both are paths of the host's own

@@ -57,7 +57,7 @@ function seedFinishedBuild() {
       .trim();
   execFileSync("git", ["init", "-q", "--initial-branch=main", repoDir]);
   git(repoDir, "commit", "--allow-empty", "-m", "init");
-  git(repoDir, "worktree", "add", "-q", "-b", "fm/task-ferry", worktreeDir);
+  git(repoDir, "worktree", "add", "-q", "-b", "heygm/task-ferry", worktreeDir);
   // e2e-fixture: input -- The project file the finished task made.
   writeFileSync(join(worktreeDir, "ferry.txt"), "A ferry.\n");
   git(worktreeDir, "add", "-A");
@@ -71,15 +71,15 @@ function seedFinishedBuild() {
     status: "idle",
     repoDir,
     worktreeDir,
-    branch: "fm/task-ferry",
+    branch: "heygm/task-ferry",
   });
   new CardStore(db).upsert({
     id: "card-ferry-1",
     taskId: "ferry",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: CARD,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>The ferry crosses the river.</p>",
     status: "ready",
     createdAt: Date.now(),

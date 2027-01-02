@@ -71,7 +71,7 @@ test("removes a project from its page after one question, leaves its folder, and
     expect(feed.map((entry) => entry.text)).toContain(
       feedLineFrom({
         type: "repo_unregistered",
-        actor: "captain",
+        actor: "person",
         repoId: repo.id,
         name: repo.name,
       })?.text,

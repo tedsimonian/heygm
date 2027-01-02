@@ -2,11 +2,11 @@ import { z } from "zod";
 import { saidSchema } from "./i18n/said";
 
 /**
- * One task's durable entries in one reading shape (INF-1296 piece 1,
+ * One task's durable entries in one reading shape (an earlier task,
  * docs/task-record.md "The unified timeline"): when, who, a short summary
  * and an exact reference to the record that holds the entry. The owners
  * keep their records - task events, card evidence and threads, a
- * crewmate's kept session - and the reader (`TaskTimeline`) only reads
+ * helper's kept session - and the reader (`TaskTimeline`) only reads
  * them; a timeline entry is never written, and it grants nothing.
  *
  * A reader of a newer `schemaVersion` treats an entry by that version's
@@ -16,16 +16,9 @@ export const TIMELINE_SCHEMA_VERSION = 1;
 
 /**
  * Who did it, as the owner recorded it. `frame` is a card body's own
- * script, never proof the captain did anything.
+ * script, never proof the person did anything.
  */
-export const TIMELINE_ACTORS = [
-  "captain",
-  "firstmate",
-  "crewmate",
-  "supervisor",
-  "host",
-  "frame",
-] as const;
+export const TIMELINE_ACTORS = ["person", "gm", "helper", "supervisor", "host", "frame"] as const;
 export const timelineActorSchema = z.object({ kind: z.enum(TIMELINE_ACTORS) });
 export type TimelineActor = z.infer<typeof timelineActorSchema>;
 
@@ -34,7 +27,7 @@ export type TimelineActor = z.infer<typeof timelineActorSchema>;
  * (the task that wrote it may be another task the event concerns), a card
  * observation by its id with the offer, interaction and thread message it
  * names, a card's thread line by its message id, or one action in a
- * crewmate's kept session by the file's name and the action's place in it.
+ * helper's kept session by the file's name and the action's place in it.
  */
 export const timelineSourceRefSchema = z.discriminatedUnion("source", [
   z.object({
@@ -110,7 +103,7 @@ export const TIMELINE_CONTENT_KINDS = [
   "card-exit",
   "effect-result",
   "card-seen",
-  // A crewmate's kept session.
+  // A helper's kept session.
   "session-action",
   "session-observation",
 ] as const;
@@ -152,7 +145,7 @@ export const timelineEntrySchema = z.object({
   links: z.array(timelineLinkSchema),
   /**
    * Bookkeeping or evidence a view may fold (Activity's folded and
-   * evidence places, a card's availability or seen mark, a crewmate's
+   * evidence places, a card's availability or seen mark, a helper's
    * actions); it stays on the timeline either way.
    */
   quiet: z.boolean(),

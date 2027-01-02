@@ -1,33 +1,33 @@
 import { expect, type Page, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
-import { launchClaudeCrew, signedInAs } from "./claudeCrew";
-import {
-  CLAUDE_CREW_PROMPT_MARKER,
-  CLAUDE_HELD_CARD_MARKER,
-  CLAUDE_HELD_REPLY,
-  CLAUDE_REFUSED_PROMPT_MARKER,
-  MOCK_CLAUDE_HELD_ANSWER,
-  MOCK_CLAUDE_HELD_CARD_TITLE,
-} from "./crewScripts";
+import { launchClaudeStudio, signedInAs } from "./claudeStudio";
 import type { LaunchedApp } from "./launch";
 import { type MockProviderServer, SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { cardReply, showCard } from "./stack";
+import {
+  CLAUDE_HELD_CARD_MARKER,
+  CLAUDE_HELD_REPLY,
+  CLAUDE_REFUSED_PROMPT_MARKER,
+  CLAUDE_STUDIO_PROMPT_MARKER,
+  MOCK_CLAUDE_HELD_ANSWER,
+  MOCK_CLAUDE_HELD_CARD_TITLE,
+} from "./studioScripts";
 
 /**
- * The thread's waiting line (FI3-592; docs/card-threads.md, "The waiting
- * line"). The captain replies under a Claude crewmate's card, and the
+ * The thread's waiting line (docs/card-threads.md, "The waiting
+ * line"). The person replies under a Claude helper's card, and the
  * reply meets Claude refusing the sign-in: the app keeps it on the lane,
  * attempts nothing more, and the thread says so - saved, what holds it and
  * who goes next - instead of going quiet. The line is read from the task's
  * state, so a restart on the same login shows it again; once another login
- * serves, the kept reply goes out, the crewmate answers in the thread, and
+ * serves, the kept reply goes out, the helper answers in the thread, and
  * the line is gone.
  *
  * The login changes between launches, because that is where the app reads
- * it for sure (tests/e2e/claude-crew-cutoff.spec.ts).
+ * it for sure (tests/e2e/claude-studio-cutoff.spec.ts).
  */
 
-const TITLE = `chart the reef ${CLAUDE_CREW_PROMPT_MARKER} ${CLAUDE_REFUSED_PROMPT_MARKER} ${CLAUDE_HELD_CARD_MARKER}`;
+const TITLE = `chart the reef ${CLAUDE_STUDIO_PROMPT_MARKER} ${CLAUDE_REFUSED_PROMPT_MARKER} ${CLAUDE_HELD_CARD_MARKER}`;
 
 function thread(page: Page) {
   return page.locator("[data-card-thread]");
@@ -38,7 +38,7 @@ function heldLine(page: Page) {
   return thread(page).locator('[data-thread-waiting="account"][data-thread-hold="refused"]');
 }
 
-test("a reply kept behind a refused sign-in says so in its thread, across a restart, until the crewmate answers", async () => {
+test("a reply kept behind a refused sign-in says so in its thread, across a restart, until the helper answers", async () => {
   // Three launches of one app: each keeps the minute it would have as a
   // test of its own.
   test.setTimeout(3 * 60_000);
@@ -48,7 +48,7 @@ test("a reply kept behind a refused sign-in says so in its thread, across a rest
   let launched: LaunchedApp | undefined;
   try {
     mockProvider.refuseClaude(false);
-    launched = await launchClaudeCrew({
+    launched = await launchClaudeStudio({
       homeDir,
       reuseMockProvider: mockProvider,
       prepareHome: signedInAs("account-one"),
@@ -85,7 +85,7 @@ test("a reply kept behind a refused sign-in says so in its thread, across a rest
     await launched.close();
     launched = undefined;
 
-    launched = await launchClaudeCrew({
+    launched = await launchClaudeStudio({
       userDataDir,
       homeDir,
       reuseMockProvider: mockProvider,
@@ -101,7 +101,7 @@ test("a reply kept behind a refused sign-in says so in its thread, across a rest
     launched = undefined;
 
     mockProvider.refuseClaude(false);
-    launched = await launchClaudeCrew({
+    launched = await launchClaudeStudio({
       userDataDir,
       homeDir,
       reuseMockProvider: mockProvider,
@@ -111,7 +111,7 @@ test("a reply kept behind a refused sign-in says so in its thread, across a rest
     await showCard(launched.page, MOCK_CLAUDE_HELD_CARD_TITLE);
     await expect(
       thread(launched.page)
-        .locator('[data-thread-message="crewmate"]')
+        .locator('[data-thread-message="helper"]')
         .filter({ hasText: MOCK_CLAUDE_HELD_ANSWER }),
     ).toBeVisible({ timeout: 45_000 });
     await expect(thread(launched.page).locator("[data-thread-waiting]")).toHaveCount(0);

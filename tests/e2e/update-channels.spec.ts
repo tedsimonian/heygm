@@ -35,7 +35,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * published target an installation is offered, and with it the cask the
  * upgrade command names. Each journey runs the real app against a stand-in
  * of the public tap whose targets come from the producer the release
- * writer uses (`buildUpdateTarget`). An app controlling Firstmate on
+ * writer uses (`buildUpdateTarget`). An app controlling GM on
  * another Mac follows that Mac's version and chooses its channel (docs/view.md).
  */
 
@@ -116,7 +116,7 @@ async function launchInstalled(
 ): Promise<LaunchedApp> {
   if (!tap) throw new Error("start the tap first");
   await running?.close();
-  const homeDir = scratchDir("fm-update-home-");
+  const homeDir = scratchDir("gm-update-home-");
   running = await launchApp({
     userDataDir,
     homeDir,
@@ -135,7 +135,7 @@ async function launchInstalled(
 function recordOpenedPages(launched: LaunchedApp): Promise<void> {
   return launched.app.evaluate(({ shell }) => {
     const opened: string[] = [];
-    (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+    (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
     shell.openExternal = async (url: string) => {
       opened.push(url);
     };
@@ -183,11 +183,11 @@ async function expectOffer(
       clip: { x: left, y: 0, width: pageWidth - left, height: box.y + box.height + 16 },
     });
   }
-  // INF-3405, the captain's direction B: the offered version is the link to its release page.
+  // The person's direction B: the offered version is the link to its release page.
   await panel.locator("summary").click();
   await panel.getByRole("button", { name: offer.version, exact: true }).click();
   await expect
-    .poll(() => app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []))
+    .poll(() => app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []))
     .toEqual([target(offer.version).releaseUrl]);
 }
 
@@ -199,7 +199,7 @@ async function expectNoOffer(page: Page, expected: Partial<UpdateStatus>): Promi
 test("an alpha installation is offered alpha.10 over alpha.2 with the alpha cask", async () => {
   tap = await startTap();
   tap.reply.targets = published({ stable: target("0.1.24"), alpha: target("0.1.25-alpha.10") });
-  const userDataDir = scratchDir("fm-update-alpha-");
+  const userDataDir = scratchDir("gm-update-alpha-");
   writeInstallerMarker(userDataDir, "alpha");
   const launched = await launchInstalled(userDataDir, "0.1.25-alpha.2");
   await expectOffer(launched, {
@@ -210,12 +210,12 @@ test("an alpha installation is offered alpha.10 over alpha.2 with the alpha cask
   });
 });
 
-// INF-14651's plan, the captain's "updating the first mate instance is the happy path": this
-// computer follows the first mate's computer and offers no update of its own, so one that cannot
+// A plan, the person's "updating the GM instance is the happy path": this
+// computer follows the GM's computer and offers no update of its own, so one that cannot
 // catch up by itself says why in the notice, across the version split that leaves it reading only.
-test("a Mac controlling a newer Firstmate on another Mac says it cannot catch up by itself", async () => {
+test("a Mac controlling a newer GM on another Mac says it cannot catch up by itself", async () => {
   tap = await startTap();
-  // The Mac where Firstmate lives runs this build's own version, the newest published: its device
+  // The Mac where GM lives runs this build's own version, the newest published: its device
   // list keeps what an app says of catching up with that version alone, and takes no stand-in.
   const { version } = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
   tap.reply.targets = published({ stable: target(version) });
@@ -250,7 +250,7 @@ test("a Mac controlling a newer Firstmate on another Mac says it cannot catch up
       void window.heygm.devices.join(link);
     }, invite.link);
     // It reads, and names this Mac as the one to update before buttons come back; a home on a
-    // newer major still hears this Mac's plain words (INF-4012 piece 2, docs/contract.md).
+    // newer major still hears this Mac's plain words (docs/contract.md).
     const pill = pillWords({
       role: "view",
       name: "MacBook Pro",
@@ -263,7 +263,7 @@ test("a Mac controlling a newer Firstmate on another Mac says it cannot catch up
       caughtUp: 0,
     });
     await expect(air.page.locator('[data-view-pill="newer-there"]')).toContainText(pill ?? "");
-    // INF-4012 piece 2: the message box stays on, and plain words reach the first mate there. A home
+    // The message box stays on, and plain words reach the GM there. A home
     // from major 16 on says it hears them by its version; an older one does not, so this pair owns the proof.
     const words = "Merge the harbour fix";
     await promptInput(air.page).fill(words);
@@ -286,15 +286,15 @@ test("a Mac controlling a newer Firstmate on another Mac says it cannot catch up
   }
 });
 
-// INF-2073, the captain's direction A: Check for updates on a copy that reads the targets file
+// The person's direction A: Check for updates on a copy that reads the targets file
 // (Homebrew, Linux and runs from source), past the 4-hour saved answer.
-// INF-2670, the captain's answers: the up-to-date line says when it checked, and the command
+// The person's answers: the up-to-date line says when it checked, and the command
 // shows in the Version row with Copy command, as in the notice.
-// INF-3405, the captain's direction B: Check for updates stays beside Copy command.
+// The person's direction B: Check for updates stays beside Copy command.
 test("Check for updates reads the targets file again within four hours, and says when it cannot", async () => {
   tap = await startTap();
   tap.reply.targets = published({ stable: target("0.1.30") });
-  const userDataDir = scratchDir("fm-update-check-");
+  const userDataDir = scratchDir("gm-update-check-");
   writeInstallerMarker(userDataDir, "stable");
   const { app, page } = await launchInstalled(userDataDir, "0.1.30");
   await runFromSearch(app, page, "updates.check");
@@ -303,7 +303,7 @@ test("Check for updates reads the targets file again within four hours, and says
   const line = version.locator("[data-update-line]");
   await expect(line).toHaveText(`${UPDATE_NOTICES.latest("stable")} ${m.updateCheckedNow()}`);
   await expect(button).toBeFocused();
-  // INF-2917, the captain: the button "being vertically centered looks really odd", so it sits
+  // The person: the button "being vertically centered looks really odd", so it sits
   // at the section's top right, above the update line, which runs to the same right edge.
   const [buttonBox, lineBox] = await Promise.all([button.boundingBox(), line.boundingBox()]);
   if (!buttonBox || !lineBox) throw new Error("the Version row is not drawn");
@@ -324,7 +324,7 @@ test("Check for updates reads the targets file again within four hours, and says
     page.locator("[data-update-channel]").getByText(upgradeCommandFor("stable"), { exact: true }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
-  // INF-3405, the captain's direction B: a refused read says so and keeps the version it found,
+  // The person's direction B: a refused read says so and keeps the version it found,
   // beside Check for updates and Copy command; it never says the copy is up to date.
   tap.reply.targets = { status: 500 };
   await runFromSearch(app, page, "updates.check");
@@ -357,7 +357,7 @@ function debBuild(version: string) {
   };
 }
 
-// INF-8407: a copy installed from the old alpha downloads page reads as Alpha,
+// A copy installed from the old alpha downloads page reads as Alpha,
 // and outside a Mac it had no way to choose Stable. A deb copy stands in for
 // Windows and Linux copies here: both take the same Update channel row.
 test("a deb copy on an old alpha chooses Stable in Settings and is offered the stable release", async () => {
@@ -370,7 +370,7 @@ test("a deb copy on an old alpha chooses Stable in Settings and is offered the s
       channels: { stable: debBuild("0.8.13"), alpha: debBuild("0.8.14-alpha.106") },
     },
   };
-  const userDataDir = scratchDir("fm-update-deb-");
+  const userDataDir = scratchDir("gm-update-deb-");
   const { app, page } = await launchInstalled(userDataDir, "0.8.9-alpha.42", {
     HEYGM_UPDATE_LINUX_PACKAGE: "deb",
   });
@@ -418,9 +418,9 @@ test("a deb copy on an old alpha chooses Stable in Settings and is offered the s
     .toMatchObject({ channel: "stable", latestVersion: "0.8.13" });
 });
 
-// INF-8407: the reported PC was a window controlling HeyGM on another computer, and could
-// not choose Stable there. INF-14651's plan, which the captain approved: every computer follows
-// the first mate's computer, so that window's Update channel row sets that computer's channel.
+// The reported PC was a window controlling HeyGM on another computer, and could
+// not choose Stable there. A plan, which the person approved: every computer follows
+// the GM's computer, so that window's Update channel row sets that computer's channel.
 test("a window controlling another computer chooses that computer's channel", async () => {
   test.skip(process.platform !== "linux", "a deb copy is a Linux installation");
   tap = await startTap();
@@ -436,7 +436,7 @@ test("a window controlling another computer chooses that computer's channel", as
     HEYGM_UPDATE_CURRENT_VERSION: "0.8.9-alpha.42",
     HEYGM_UPDATE_LINUX_PACKAGE: "deb",
   };
-  const homeData = scratchDir("fm-update-view-home-");
+  const homeData = scratchDir("gm-update-view-home-");
   const home = await launchApp({
     userDataDir: homeData,
     env: { ...installed, HEYGM_DEVICE_NAME: "Home computer" },
@@ -444,7 +444,7 @@ test("a window controlling another computer chooses that computer's channel", as
   let view: LaunchedApp | undefined;
   try {
     const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
-    const viewData = scratchDir("fm-update-view-");
+    const viewData = scratchDir("gm-update-view-");
     view = await launchApp({
       userDataDir: viewData,
       env: { ...installed, HEYGM_DEVICE_NAME: "Linux PC" },

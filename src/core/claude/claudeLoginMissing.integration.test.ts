@@ -6,9 +6,9 @@ import {
   startStubApi,
   writeAnthropicError,
 } from "../../../tests/helpers/anthropicDialect";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { LOCAL_MACHINE_ID, type SessionEvent } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
@@ -55,7 +55,7 @@ afterEach(async () => {
   await Promise.all(stores.splice(0).map((store) => store.flushed()));
 });
 
-function boxedCrewmate(credential: "settings" | "subscription") {
+function boxedHelper(credential: "settings" | "subscription") {
   const home = scratchDir("heygm-claude-login-home-");
   const client = resolveClaudeExecutable();
   const stub = writeMockClaudeClient(home, {
@@ -77,10 +77,10 @@ function boxedCrewmate(credential: "settings" | "subscription") {
     accessSettings: async () => ({ env: { ANTHROPIC_BASE_URL: api.url } }),
     onLoginMissing: (accountId) => missing.push(accountId),
   });
-  const spec = crewmateSessionSpec(
+  const spec = helperSessionSpec(
     appPathsFor(scratchDir("heygm-claude-login-app-")),
     {
-      ...crewmateToolDelegate(),
+      ...helperToolDelegate(),
       machineId: LOCAL_MACHINE_ID,
       cwd: home,
       model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
@@ -90,8 +90,8 @@ function boxedCrewmate(credential: "settings" | "subscription") {
   return { factory, spec, missing };
 }
 
-async function oneTurn(crewmate: ReturnType<typeof boxedCrewmate>) {
-  const session = await crewmate.factory.open(crewmate.spec);
+async function oneTurn(helper: ReturnType<typeof boxedHelper>) {
+  const session = await helper.factory.open(helper.spec);
   const events: SessionEvent[] = [];
   session.subscribe((event) => events.push(event));
   await session.prompt("Say aye.");
@@ -102,25 +102,25 @@ async function oneTurn(crewmate: ReturnType<typeof boxedCrewmate>) {
 
 describe("a Claude client's own word on its login", () => {
   it("fails the turn and asks the account's store, never recording a sign-out, when the client finds no login", async () => {
-    const crewmate = boxedCrewmate("settings");
+    const helper = boxedHelper("settings");
     const from = api.requests.length;
 
-    const failed = await oneTurn(crewmate);
+    const failed = await oneTurn(helper);
 
     expect(api.requests.length, "the client sent the API no turn").toBe(from);
     expect(failed).toHaveLength(1);
     expect(failed[0]).not.toHaveProperty("cutOff");
-    expect(crewmate.missing).toEqual([ACCOUNT]);
+    expect(helper.missing).toEqual([ACCOUNT]);
   });
 
   it("records the sign-out the API's 401 proves, whatever the client's words", async () => {
-    const crewmate = boxedCrewmate("subscription");
+    const helper = boxedHelper("subscription");
     api.answer((_request, res) =>
       writeAnthropicError(res, 401, { type: "authentication_error", message: "invalid token" }),
     );
     const from = api.requests.length;
 
-    const failed = await oneTurn(crewmate);
+    const failed = await oneTurn(helper);
 
     expect(
       api.requests.length,
@@ -128,6 +128,6 @@ describe("a Claude client's own word on its login", () => {
     ).toBeGreaterThan(from);
     expect(failed).toHaveLength(1);
     expect(failed[0]).toMatchObject({ cutOff: { class: "signed_out" } });
-    expect(crewmate.missing).toEqual([]);
+    expect(helper.missing).toEqual([]);
   });
 });

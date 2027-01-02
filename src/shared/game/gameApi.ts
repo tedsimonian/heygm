@@ -30,7 +30,7 @@ export type GameApi = {
   /** What was decided about the game, and the person's change to one decision (docs/game-notebook.md). */
   notebook: (repoId: string) => Promise<GameNotebookView>;
   decide: (repoId: string, decision: GameDecision) => Promise<GameNotebookView>;
-  /** Starts the crewmate that asks its questions and builds the first version. */
+  /** Starts the helper that asks its questions and builds the first version. */
   firstVersion: (repoId: string) => Promise<{ taskId: string }>;
   /** Hands a small change to a plain model, in the person's own words. */
   smallChange: (repoId: string, words: string) => Promise<{ taskId: string }>;

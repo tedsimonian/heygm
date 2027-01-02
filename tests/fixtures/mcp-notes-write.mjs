@@ -1,4 +1,4 @@
-// INF-1573: observe the same public notes file the journey polls while the
+// HGM-1573: observe the same public notes file the journey polls while the
 // real stdio stand-in is between truncation, its first write and completion.
 // Preloaded only by the regression; no delays or changes to the server protocol.
 import fs from "node:fs";

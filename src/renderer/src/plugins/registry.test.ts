@@ -6,12 +6,12 @@ type Item = { id: string; pluginId: string; order: number };
 describe("ContributionRegistry", () => {
   it("refuses a duplicate id loudly, naming both owners", () => {
     const registry = new ContributionRegistry<Item>("card-kind");
-    registry.register({ id: "note", pluginId: "firstmate", order: 0 });
+    registry.register({ id: "note", pluginId: "gm", order: 0 });
     expect(() => registry.register({ id: "note", pluginId: "other", order: 0 })).toThrow(
       ContributionError,
     );
     expect(() => registry.register({ id: "note", pluginId: "other", order: 0 })).toThrow(
-      'card-kind: "note" from "other" is already registered by "firstmate"',
+      'card-kind: "note" from "other" is already registered by "gm"',
     );
   });
 

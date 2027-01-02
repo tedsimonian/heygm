@@ -3,7 +3,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-1325: the captain asked the phone's orbits to work as the desktop's updated ones do.
+/// The person asked the phone's orbits to work as the desktop's updated ones do.
 /// The desktop's own seat choices, recorded by scripts/generate-phone-scene.ts through arrivals and departures,
 /// are replayed here through the phone's roster and scene, a read of the board per step.
 @MainActor final class PhoneOrbitSeatsTests: XCTestCase {
@@ -11,7 +11,7 @@ import XCTest
         let arrive: [String]?
         let leave: [String]?
         let program: Program?
-        let crew: [String: [Double]]?
+        let studio: [String: [Double]]?
         let marks: [String: [Double]]?
         let outer: Double?
         struct Program: Decodable { let id: String; let parts: [String] }
@@ -22,9 +22,9 @@ import XCTest
         return try JSONDecoder().decode([String: [Step]].self, from: Data(contentsOf: url))
     }
 
-    /// The board the phone reads after each step: the crew in arrival order, on one computer, and the program while it runs.
-    private func board(_ crew: [String], arrived: [String: Int], program: Step.Program?, device: String?, seq: Int, waits: [String: String] = [:], reviews: [String: String] = [:]) throws -> PhoneBoard {
-        var tasks: [[String: Any]] = crew.map { id in
+    /// The board the phone reads after each step: the studio in arrival order, on one computer, and the program while it runs.
+    private func board(_ studio: [String], arrived: [String: Int], program: Step.Program?, device: String?, seq: Int, waits: [String: String] = [:], reviews: [String: String] = [:]) throws -> PhoneBoard {
+        var tasks: [[String: Any]] = studio.map { id in
             var task: [String: Any] = ["id": id, "key": id, "projectId": "p", "kind": "work", "title": id, "status": "active",
                                        "createdAt": Double(arrived[id] ?? 0),
                                        "blockedBy": [String](), "activity": "running"]
@@ -59,14 +59,14 @@ import XCTest
         return (atan2(v, u), hypot(u, v))
     }
 
-    /// Each orbit's crew on its own arm, at the desktop's distances out, every one on the arm's spiral.
+    /// Each orbit's studio on its own arm, at the desktop's distances out, every one on the arm's spiral.
     private func galaxy(_ frame: PhoneSceneMotion.Frame, computer: PhoneSceneRoster.Computer, desktop: [String: [Double]], share: Double, label: String) {
         let t = PhoneLargeFleet.tuning, sweep = t.sweepTurns * 2 * .pi, span = t.outerRadiusPx - t.innerRadiusPx
         for plane in CharacterCatalog.shared.planes.indices {
             let expected = desktop.values.filter { Int($0[0]) == plane }.map { Self.onGalaxy(CGPoint(x: $0[1], y: $0[2])).radius }.sorted()
-            let places = frame.glyphs.filter { computer.book.crew[$0.task.id]?.plane == plane }
+            let places = frame.glyphs.filter { computer.book.studio[$0.task.id]?.plane == plane }
                 .map { Self.onGalaxy(CGPoint(x: ($0.point.x - $0.center.x) / share, y: ($0.point.y - $0.center.y) / share)) }
-            XCTAssertEqual(places.count, expected.count, "\(label): crew on arm \(plane)")
+            XCTAssertEqual(places.count, expected.count, "\(label): studio on arm \(plane)")
             for (phone, desk) in zip(places.map(\.radius).sorted(), expected) {
                 XCTAssertEqual(phone, desk, accuracy: 1e-4, "\(label): arm \(plane)'s spacing")
             }
@@ -81,7 +81,7 @@ import XCTest
     private func replay(_ name: String, device: String? = nil) throws {
         let steps = try XCTUnwrap(sequences()[name])
         let presence = try JSONDecoder().decode([PhoneComputerPresence].self, from: Data(#"[{"id":"studio","name":"Studio","inReach":true}]"#.utf8))
-        // The phone draws the desktop's ring at its own scale, so the eight crewmates of the captain's ask fit an iPhone.
+        // The phone draws the desktop's ring at its own scale, so the eight helpers of the person's ask fit an iPhone.
         let share = (device == nil ? 1 : CharacterCatalog.shared.ring["remoteShare"]!) * PhoneSceneRoster.ringScale
         let cache = PhoneSceneRoster.Cache(), motion = PhoneSceneMotion()
         _ = cache.read(board: try board([], arrived: [:], program: nil, device: device, seq: 0), presence: presence, homeName: "Mac", inReach: true, generation: 1, revision: 0)
@@ -92,29 +92,29 @@ import XCTest
             let seq = index + 1
             let roster = cache.read(board: try board(present, arrived: arrived, program: step.program, device: device, seq: seq), presence: presence,
                                     homeName: "Mac", inReach: true, generation: 1, revision: seq)
-            guard let crew = step.crew, !present.isEmpty else { continue }
+            guard let studio = step.studio, !present.isEmpty else { continue }
             let computer = try XCTUnwrap(roster.computers.first { $0.id == (device ?? "home") })
             let frame = motion.frame(roster: roster, now: 0, settled: true)
             let label = "\(name) step \(index + 1)"
-            XCTAssertEqual(Set(computer.book.crew.keys), Set(present), label)
-            for (id, reading) in crew { XCTAssertEqual(computer.book.crew[id]?.plane, Int(reading[0]), "\(label): \(id)'s orbit") }
+            XCTAssertEqual(Set(computer.book.studio.keys), Set(present), label)
+            for (id, reading) in studio { XCTAssertEqual(computer.book.studio[id]?.plane, Int(reading[0]), "\(label): \(id)'s orbit") }
             let marks = frame.marks.filter { $0.computerID == computer.id }
             XCTAssertEqual(Set(marks.map(\.task.id)), Set((step.marks ?? [:]).keys), label)
-            // Past 48 crew each orbit's crew sit along its own arm of the galaxy (INF-10492's pick C), where the desktop
+            // Past 48 studio each orbit's studio sit along its own arm of the galaxy (an earlier task's pick C), where the desktop
             // seats them.
             if PhoneLargeFleet.large(present.count) {
-                galaxy(frame, computer: computer, desktop: crew, share: share, label: label)
+                galaxy(frame, computer: computer, desktop: studio, share: share, label: label)
             } else {
-                // Each orbit has the desktop's size, its crew and program rings evenly spaced around it. Which of several
+                // Each orbit has the desktop's size, its studio and program rings evenly spaced around it. Which of several
                 // equal gaps a newcomer takes rests on the last bit of the desktop's rounding, so the turn of the whole
                 // orbit is not compared.
                 for plane in CharacterCatalog.shared.planes.indices {
-                    let desktop = crew.values.filter { Int($0[0]) == plane }.map { CGPoint(x: $0[1], y: $0[2]) }
+                    let desktop = studio.values.filter { Int($0[0]) == plane }.map { CGPoint(x: $0[1], y: $0[2]) }
                     guard let expected = desktop.first.map({ Self.polar($0, plane: plane).radius }) else { continue }
                     let parts = Set(step.program?.parts ?? [])
-                    var points = frame.glyphs.filter { computer.book.crew[$0.task.id]?.plane == plane && !parts.contains($0.task.id) }
+                    var points = frame.glyphs.filter { computer.book.studio[$0.task.id]?.plane == plane && !parts.contains($0.task.id) }
                         .map { CGPoint(x: ($0.point.x - $0.center.x) / share, y: ($0.point.y - $0.center.y) / share) }
-                    XCTAssertEqual(points.count, desktop.count, "\(label): crew on orbit \(plane)")
+                    XCTAssertEqual(points.count, desktop.count, "\(label): studio on orbit \(plane)")
                     if plane == 0 { points += marks.map { CGPoint(x: ($0.point.x - $0.center.x) / share, y: ($0.point.y - $0.center.y) / share) } }
                     let places = points.map { Self.polar($0, plane: plane) }
                     for place in places { XCTAssertEqual(place.radius, expected, accuracy: 1e-4, "\(label): orbit \(plane)'s size") }
@@ -139,21 +139,21 @@ import XCTest
     /// A program's ring sits on the first orbit; branch parts keep logical membership but no angular reservation.
     func testProgramRingSitsOnTheFirstOrbit() throws { try replay("program") }
 
-    /// INF-1375 approved A: only visible occupants take angular space, on both native devices.
+    /// An earlier task approved A: only visible occupants take angular space, on both native devices.
     func testVisibleSeatsCloseWaitAndReviewGapsAndOpenOnReturn() throws {
-        let ids = (1...8).map { "crew-\($0)" }, arrived = Dictionary(uniqueKeysWithValues: (1...8).map { ("crew-\($0)", $0) })
+        let ids = (1...8).map { "studio-\($0)" }, arrived = Dictionary(uniqueKeysWithValues: (1...8).map { ("studio-\($0)", $0) })
         for device in [nil, "studio"] as [String?] {
             let presence = try JSONDecoder().decode([PhoneComputerPresence].self, from: Data(#"[{"id":"studio","name":"Studio","inReach":true}]"#.utf8))
             let cache = PhoneSceneRoster.Cache(), motion = PhoneSceneMotion()
-            func read(_ seq: Int, waits: [String: String] = [:], reviews: [String: String] = [:], crew: [String]? = nil) throws -> PhoneSceneRoster {
-                cache.read(board: try board(crew ?? ids, arrived: arrived, program: nil, device: device, seq: seq, waits: waits, reviews: reviews), presence: presence,
+            func read(_ seq: Int, waits: [String: String] = [:], reviews: [String: String] = [:], studio: [String]? = nil) throws -> PhoneSceneRoster {
+                cache.read(board: try board(studio ?? ids, arrived: arrived, program: nil, device: device, seq: seq, waits: waits, reviews: reviews), presence: presence,
                            homeName: "Mac", inReach: true, generation: 1, revision: seq)
             }
             func even(_ frame: PhoneSceneMotion.Frame, roster: PhoneSceneRoster, offMain: Set<String> = []) throws {
                 let computer = try XCTUnwrap(roster.computers.first { $0.id == (device ?? "home") })
                 let share = computer.share * PhoneSceneRoster.ringScale
                 for plane in CharacterCatalog.shared.planes.indices {
-                    let glyphs = frame.glyphs.filter { computer.book.crew[$0.task.id]?.plane == plane && !offMain.contains($0.task.id) }
+                    let glyphs = frame.glyphs.filter { computer.book.studio[$0.task.id]?.plane == plane && !offMain.contains($0.task.id) }
                     let places = glyphs.map { Self.polar(CGPoint(x: ($0.point.x - $0.center.x) / share, y: ($0.point.y - $0.center.y) / share), plane: plane) }
                     let angles = places.map(\.angle).sorted()
                     for place in places { XCTAssertEqual(place.radius, PhoneSceneRoster.desktopRadius(plane, counts: computer.book.counts), accuracy: 1e-5) }
@@ -165,16 +165,16 @@ import XCTest
             }
             let ordinary = try read(1)
             try even(motion.frame(roster: ordinary, now: 0, settled: true), roster: ordinary)
-            let waiting = try read(2, waits: ["crew-2": "crew-1"])
+            let waiting = try read(2, waits: ["studio-2": "studio-1"])
             let waitFrame = motion.frame(roster: waiting, now: 0, settled: true)
-            try even(waitFrame, roster: waiting, offMain: ["crew-2"])
+            try even(waitFrame, roster: waiting, offMain: ["studio-2"])
             XCTAssertEqual(waitFrame.links.count, 1)
             // Photograph the production painter, not a proposed drawing or a pixel golden.
             if device == nil {
                 for (name, roster, frame) in [("ordinary", ordinary, PhoneSceneMotion().frame(roster: ordinary, now: 0, settled: true)), ("waiting", waiting, waitFrame)] {
                     let paint = CharacterPainter.Cache()
                     let renderer = ImageRenderer(content: Canvas { context, _ in
-                        PhoneCrewPainter.draw(frame, roster: roster, now: 0, still: true, in: &context, palette: paint.palette(context.environment))
+                        PhoneStudioPainter.draw(frame, roster: roster, now: 0, still: true, in: &context, palette: paint.palette(context.environment))
                         var center = context; center.translateBy(x: roster.homeX - 140, y: roster.height / 2 - 140)
                         CharacterPainter.draw(.still(.idle, at: 0), in: &center, size: CGSize(width: 280, height: 280), cache: paint)
                     }.frame(width: roster.width, height: roster.height).background(PhoneTheme.background).environment(\.colorScheme, .dark))
@@ -183,27 +183,27 @@ import XCTest
                     picture.name = "native-scene-eight-\(name)"; picture.lifetime = .keepAlways; add(picture)
                 }
             }
-            let review = try read(3, reviews: ["crew-2": "crew-1"])
-            try even(motion.frame(roster: review, now: 0, settled: true), roster: review, offMain: ["crew-2"])
+            let review = try read(3, reviews: ["studio-2": "studio-1"])
+            try even(motion.frame(roster: review, now: 0, settled: true), roster: review, offMain: ["studio-2"])
             let returned = try read(4)
             try even(motion.frame(roster: returned, now: 0, settled: true), roster: returned)
-            let fallback = try read(5, reviews: Dictionary(uniqueKeysWithValues: (2...5).map { ("crew-\($0)", "crew-1") }))
+            let fallback = try read(5, reviews: Dictionary(uniqueKeysWithValues: (2...5).map { ("studio-\($0)", "studio-1") }))
             try even(motion.frame(roster: fallback, now: 0, settled: true), roster: fallback)
-            let departed = try read(6, crew: ids.filter { $0 != "crew-2" })
+            let departed = try read(6, studio: ids.filter { $0 != "studio-2" })
             try even(motion.frame(roster: departed, now: 0, settled: true), roster: departed)
             // A fresh scene at restart resolves the same seven visible seats without a prior frame.
-            try even(PhoneSceneMotion().frame(roster: waiting, now: 0, settled: true), roster: waiting, offMain: ["crew-2"])
+            try even(PhoneSceneMotion().frame(roster: waiting, now: 0, settled: true), roster: waiting, offMain: ["studio-2"])
         }
     }
 
-    /// INF-1375: exercise the real native view through wait start/end, retaining its real-speed recording.
-    /// The scene draws on its own render thread (INF-2566), whose first frame also builds its shaders, so the main
+    /// Exercise the real native view through wait start/end, retaining its real-speed recording.
+    /// The scene draws on its own render thread, whose first frame also builds its shaders, so the main
     /// thread's display ticks say nothing of what it has drawn: each check reads the frame the render thread published.
     func testRelationshipCircleReturnsInTheNativeView() async throws {
-        let ids = (1...8).map { "crew-\($0)" }, arrived = Dictionary(uniqueKeysWithValues: (1...8).map { ("crew-\($0)", $0) })
+        let ids = (1...8).map { "studio-\($0)" }, arrived = Dictionary(uniqueKeysWithValues: (1...8).map { ("studio-\($0)", $0) })
         let cache = PhoneSceneRoster.Cache()
         func roster(_ sequence: Int, waiting: Bool) throws -> PhoneSceneRoster {
-            cache.read(board: try board(ids, arrived: arrived, program: nil, device: nil, seq: sequence, waits: waiting ? ["crew-2": "crew-1"] : [:]), presence: [], homeName: "Mac", inReach: true, generation: 1, revision: sequence)
+            cache.read(board: try board(ids, arrived: arrived, program: nil, device: nil, seq: sequence, waits: waiting ? ["studio-2": "studio-1"] : [:]), presence: [], homeName: "Mac", inReach: true, generation: 1, revision: sequence)
         }
         let stage = OrbitGapStage(try roster(1, waiting: false))
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -215,9 +215,9 @@ import XCTest
         /// Waits on the load clock until the render thread has published a frame showing `what`.
         func published(_ what: String, _ shows: (PhoneSceneMotion.Frame) -> Bool) async throws {
             var deadline = PhoneWaitDeadline(20)
-            while !shows(stage.crew.current) {
+            while !shows(stage.studio.current) {
                 if deadline.expired() {
-                    let frame = stage.crew.current
+                    let frame = stage.studio.current
                     XCTFail("The render thread never published \(what): glyphs=\(frame.glyphs.count) links=\(frame.links.count)")
                     return
                 }
@@ -237,7 +237,7 @@ import XCTest
             let (_, response) = try await URLSession.shared.data(for: request)
             XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200)
         }
-        try await published("the eight crew") { $0.glyphs.count == ids.count }
+        try await published("the eight studio") { $0.glyphs.count == ids.count }
         try await capture("capture-orbit-gap-start")
         stage.roster = try roster(2, waiting: true)
         try await published("the wait's link") { $0.glyphs.count == ids.count && $0.links.count == 1 }
@@ -248,70 +248,70 @@ import XCTest
         try await capture("capture-stop")
     }
 
-    /// The captain's ask (INF-5726): no box holds a crewmate in. Through a whole turn of its blocker on a crowded
+    /// The person's ask: no box holds a helper in. Through a whole turn of its blocker on a crowded
     /// home, a waiter keeps its full circle, even where the circle passes the scene's edge.
     func testWaiterKeepsItsFullCircleThroughAWholeLoop() throws {
         for count in [19, 24] {
-            let crew = (1...count).map { "crew-\($0)" }
-            let arrived = Dictionary(uniqueKeysWithValues: crew.enumerated().map { ($1, $0 + 1) })
-            let roster = PhoneSceneRoster(board: try board(crew, arrived: arrived, program: nil, device: nil, seq: 1, waits: ["crew-2": "crew-1"]),
+            let studio = (1...count).map { "studio-\($0)" }
+            let arrived = Dictionary(uniqueKeysWithValues: studio.enumerated().map { ($1, $0 + 1) })
+            let roster = PhoneSceneRoster(board: try board(studio, arrived: arrived, program: nil, device: nil, seq: 1, waits: ["studio-2": "studio-1"]),
                                           presence: [], homeName: "Mac", inReach: true, generation: 1)
             let computer = try XCTUnwrap(roster.computers.first { $0.id == "home" })
-            let plane = try XCTUnwrap(computer.book.crew["crew-1"]?.plane)
+            let plane = try XCTUnwrap(computer.book.studio["studio-1"]?.plane)
             let full = PhoneSceneCompanions.radius(share: computer.share)
             XCTAssertEqual(full, CharacterCatalog.shared.dependency["radiusPx"]! * PhoneSceneRoster.ringScale * computer.share)
-            let cue = PhoneSceneCompanions.Cue(blocker: "crew-1", index: 0, count: 1, circles: true)
+            let cue = PhoneSceneCompanions.Cue(blocker: "studio-1", index: 0, count: 1, circles: true)
             let motion = PhoneSceneMotion(), turn = 360 / abs(CharacterCatalog.shared.planes[plane].speedDegPerSec)
             // Settled frames seat the waiter exactly on its circle; follow its blocker through one loop.
             for step in 0...Int(turn * 4) {
                 let now = Double(step) / 4, frame = motion.frame(roster: roster, now: now, settled: true)
                 let glyphs = Dictionary(uniqueKeysWithValues: frame.glyphs.map { ($0.task.id, $0) })
-                let waiter = try XCTUnwrap(glyphs["crew-2"]), blocker = try XCTUnwrap(glyphs["crew-1"])
-                let orbit = try XCTUnwrap(blocker.orbit, "\(count) crew at \(now) s")
+                let waiter = try XCTUnwrap(glyphs["studio-2"]), blocker = try XCTUnwrap(glyphs["studio-1"])
+                let orbit = try XCTUnwrap(blocker.orbit, "\(count) studio at \(now) s")
                 let expected = PhoneSceneCompanions.offset(cue, orbit: orbit, time: now, settled: true, radius: full).point
-                XCTAssertEqual(waiter.point.x - blocker.point.x, expected.x, accuracy: 0.01, "\(count) crew at \(now) s")
-                XCTAssertEqual(waiter.point.y - blocker.point.y, expected.y, accuracy: 0.01, "\(count) crew at \(now) s")
+                XCTAssertEqual(waiter.point.x - blocker.point.x, expected.x, accuracy: 0.01, "\(count) studio at \(now) s")
+                XCTAssertEqual(waiter.point.y - blocker.point.y, expected.y, accuracy: 0.01, "\(count) studio at \(now) s")
             }
         }
     }
 
-    /// The captain's choice on the large fleet (INF-10510): in the galaxy a waiter's circle shrinks with its arm's
+    /// The person's choice on the large fleet: in the galaxy a waiter's circle shrinks with its arm's
     /// glyphs, so the circle stays round its blocker as the arms fill.
     func testWaiterCircleShrinksWithTheGalaxysGlyphs() throws {
-        let count = 96, crew = (1...count).map { "crew-\($0)" }
-        let arrived = Dictionary(uniqueKeysWithValues: crew.enumerated().map { ($1, $0 + 1) })
-        let roster = PhoneSceneRoster(board: try board(crew, arrived: arrived, program: nil, device: nil, seq: 1, waits: ["crew-2": "crew-1"]),
+        let count = 96, studio = (1...count).map { "studio-\($0)" }
+        let arrived = Dictionary(uniqueKeysWithValues: studio.enumerated().map { ($1, $0 + 1) })
+        let roster = PhoneSceneRoster(board: try board(studio, arrived: arrived, program: nil, device: nil, seq: 1, waits: ["studio-2": "studio-1"]),
                                       presence: [], homeName: "Mac", inReach: true, generation: 1)
         let computer = try XCTUnwrap(roster.computers.first { $0.id == "home" })
-        let plane = try XCTUnwrap(computer.book.crew["crew-1"]?.plane)
-        let seats = computer.book.crew.filter { $0.value.plane == plane && $0.key != "crew-2" }.count
+        let plane = try XCTUnwrap(computer.book.studio["studio-1"]?.plane)
+        let seats = computer.book.studio.filter { $0.value.plane == plane && $0.key != "studio-2" }.count
         let share = PhoneLargeFleet.glyphShare(seats: seats, share: computer.share, glyphPx: PhoneSceneMotion.Glyph.px(computer: computer, programPart: false), blend: 1)
-        XCTAssertLessThan(share, 1, "\(count) crew fill the arm")
+        XCTAssertLessThan(share, 1, "\(count) studio fill the arm")
         let radius = PhoneSceneCompanions.radius(share: computer.share) * share
-        let cue = PhoneSceneCompanions.Cue(blocker: "crew-1", index: 0, count: 1, circles: true)
+        let cue = PhoneSceneCompanions.Cue(blocker: "studio-1", index: 0, count: 1, circles: true)
         let motion = PhoneSceneMotion()
         for step in 0...40 {
             let now = Double(step) / 4, frame = motion.frame(roster: roster, now: now, settled: true)
             let glyphs = Dictionary(uniqueKeysWithValues: frame.glyphs.map { ($0.task.id, $0) })
-            let waiter = try XCTUnwrap(glyphs["crew-2"]), blocker = try XCTUnwrap(glyphs["crew-1"])
+            let waiter = try XCTUnwrap(glyphs["studio-2"]), blocker = try XCTUnwrap(glyphs["studio-1"])
             let expected = PhoneSceneCompanions.offset(cue, orbit: try XCTUnwrap(blocker.orbit), time: now, settled: true, radius: radius).point
             XCTAssertEqual(waiter.point.x - blocker.point.x, expected.x, accuracy: 0.01, "at \(now) s")
             XCTAssertEqual(waiter.point.y - blocker.point.y, expected.y, accuracy: 0.01, "at \(now) s")
         }
     }
 
-    /// The captain's ask: "by default 8 crewmates should all be visible on a portrait screen on ios". Through a whole
-    /// turn of the first orbit, every one of eight crewmates stays inside the narrowest portrait iPhone around home.
-    func testEightCrewmatesFitTheNarrowestPortraitIPhone() throws {
-        let crew = (1...8).map { "crew-\($0)" }
-        let arrived = Dictionary(uniqueKeysWithValues: crew.enumerated().map { ($1, $0 + 1) })
-        let roster = PhoneSceneRoster(board: try board(crew, arrived: arrived, program: nil, device: nil, seq: 1), presence: [],
+    /// The person's ask: "by default 8 helpers should all be visible on a portrait screen on ios". Through a whole
+    /// turn of the first orbit, every one of eight helpers stays inside the narrowest portrait iPhone around home.
+    func testEightHelpersFitTheNarrowestPortraitIPhone() throws {
+        let studio = (1...8).map { "studio-\($0)" }
+        let arrived = Dictionary(uniqueKeysWithValues: studio.enumerated().map { ($1, $0 + 1) })
+        let roster = PhoneSceneRoster(board: try board(studio, arrived: arrived, program: nil, device: nil, seq: 1), presence: [],
                                       homeName: "Mac", inReach: true, generation: 1)
         let motion = PhoneSceneMotion(), half = PhoneSceneRoster.narrowestPortraitWidth / 2
         let turn = 360 / abs(CharacterCatalog.shared.planes[0].speedDegPerSec)
         for step in 0...Int(turn * 4) {
             let frame = motion.frame(roster: roster, now: Double(step) / 4, settled: false)
-            XCTAssertEqual(frame.glyphs.count, crew.count)
+            XCTAssertEqual(frame.glyphs.count, studio.count)
             for glyph in frame.glyphs {
                 XCTAssertLessThanOrEqual(abs(glyph.point.x - roster.homeX) + glyph.size / 2, half, "\(glyph.task.id) at \(Double(step) / 4) s")
             }
@@ -323,7 +323,7 @@ import XCTest
 @Observable @MainActor private final class OrbitGapStage {
     var roster: PhoneSceneRoster
     let renderer = PhoneSceneRenderer()
-    var crew: PhoneSceneMotion { renderer.crew }
+    var studio: PhoneSceneMotion { renderer.studio }
     init(_ roster: PhoneSceneRoster) { self.roster = roster }
 }
 @MainActor private struct OrbitGapView: View {

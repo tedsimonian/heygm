@@ -6522,13 +6522,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "custom-connection": ["credential", "A custom connection's key"],
     "decision-key": ["credential", "A decision model's key"],
     "panel-remove": ["destructive", "Removes a panel and its folder from the rail"],
-    "task-actions": ["crew-only", "A panel moves tasks through its own moves grant"],
+    "task-actions": ["studio-only", "A panel moves tasks through its own moves grant"],
     settle: ["consent", "A merge or discard stays on its task's own card"],
     "card-close": ["consent", "Closing a card stays the user's on that card"],
     "plugin-consent": ["consent", "A panel never answers its own or another panel's approval card"],
     recovery: ["consent", "Recovery buttons stay on the recovery card"],
     "ask-first-merge": ["consent", "An ask-first project's merge stays on its merge card"],
-    "show-card": ["crew-only", "A panel brings a card forward through its own pointing"],
+    "show-card": ["studio-only", "A panel brings a card forward through its own pointing"],
     "card-aside": [
       "window",
       "Putting a card aside stays the user's minus, their voice and the GM on their ask"
@@ -6563,12 +6563,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "kept-files": ["destructive", "A shorter time deletes kept working files at once"],
     "panels-switch": ["consent", "The panels switch is the user's consent to run panels at all"],
     dictation: true,
-    "firstmate-model": true,
-    "firstmate-account": true,
-    "crew-slots": true,
-    "crew-speed": true,
-    "crew-reasoning": true,
-    "crew-slots-reset": true,
+    "gm-model": true,
+    "gm-account": true,
+    "studio-slots": true,
+    "studio-speed": true,
+    "studio-reasoning": true,
+    "studio-slots-reset": true,
     "model-pins": true,
     "decision-model": true,
     "live-voice-style": true,
@@ -6599,7 +6599,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "project-batch-control": true,
     "cost-limit": true,
     "summary-point": true,
-    "crew-actions": [
+    "studio-actions": [
       "consent",
       "Helper actions is the user's choice of how much the helpers do without a yes"
     ],
@@ -6609,9 +6609,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "personal-resources": true,
     "window-wash": true,
     "window-size": true,
-    "crew-model-names": true,
-    "crew-labels": true,
-    "crew-grouping": true,
+    "studio-model-names": true,
+    "studio-labels": true,
+    "studio-grouping": true,
     "side-by-side-views": true,
     "card-view": true,
     "ambient-music": true,
@@ -6633,7 +6633,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "automation-edit": true,
     "automation-state": true,
     "automation-pause-all": true,
-    "automation-notes": ["crew-only", "An automation's notes are written by its run's helper"],
+    "automation-notes": ["studio-only", "An automation's notes are written by its run's helper"],
     "automation-delete": ["destructive", "Deletes an automation and its run history"],
     "automation-apply": ["consent", "Applies a project file's change the user looked at"],
     "project-file-apply": [
@@ -6648,8 +6648,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "keep-home": ["other-computer", "Chooses which of two GMs keeps the record"],
     "kept-job-forget": ["destructive", "Forgets a kept job whose remove did not finish"],
     "secrets-page": ["credential", "Secrets stay in Settings → Privacy and data"],
-    "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
-    "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
+    "show-task": ["studio-only", "A panel opens a task's record through its own pointing"],
+    "show-settings": ["studio-only", "A panel opens Settings through its own pointing"],
     "update-channel": true,
     "update-check": true,
     "models-check": true,
@@ -6688,7 +6688,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "v_cards_v1",
     "v_card_answers_v1",
     "v_card_threads_v1",
-    "v_captain_messages_v1"
+    "v_person_messages_v1"
   ];
   const SQL_VIEW_NAME_PATTERN = /^v_[a-z][a-z0-9_]*_v[1-9][0-9]*$/;
   const sqlViewNameSchema = string().regex(SQL_VIEW_NAME_PATTERN, {
@@ -8262,7 +8262,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Claude models your plan offers start in Not in use, so helpers spend your plan's Claude allowance only after you place one in a level in Settings.`;
   }
-  function accountsAntigravityWarningCrewOnly() {
+  function accountsAntigravityWarningStudioOnly() {
     switch (currentLanguage()) {
       case "ar":
         return `يعمل على Antigravity المساعدين فقط، ويُسلَّم كل منهم مهمة كاملة، كما يسمح ردّ Google على متتبّع المشكلات الخاص به. يعمل GM على اشتراك آخر.`;
@@ -9608,7 +9608,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Copy address`;
   }
-  function accountsConnectCrewOnly() {
+  function accountsConnectStudioOnly() {
     switch (currentLanguage()) {
       case "ar":
         return `للمساعدين فقط`;
@@ -12490,7 +12490,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Which model should your GM answer with?`;
   }
-  function accountsCustomApiColumnFirstmate() {
+  function accountsCustomApiColumnGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -12807,7 +12807,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Context tokens for ${name}`;
   }
-  function accountsCustomApiCrewUse() {
+  function accountsCustomApiStudioUse() {
     switch (currentLanguage()) {
       case "ar":
         return `يُضبط استخدام المساعدين لهذه النماذج في جدول النماذج، في الأسفل ضمن «الذكاء».`;
@@ -12842,7 +12842,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helper use for these models is set on the Models board, further down Intelligence.`;
   }
-  function accountsCustomApiCrewUseRemote(input2) {
+  function accountsCustomApiStudioUseRemote(input2) {
     const who = input2.who;
     switch (currentLanguage()) {
       case "ar":
@@ -12878,7 +12878,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helper use for these models is set on the Models board, further down Intelligence. A model here runs only on ${who}.`;
   }
-  function accountsCustomApiCrewUseSettings() {
+  function accountsCustomApiStudioUseSettings() {
     switch (currentLanguage()) {
       case "ar":
         return `يُضبط استخدام المساعدين لهذه النماذج في جدول النماذج في الإعدادات، ضمن «الذكاء الاصطناعي والإنفاق».`;
@@ -15022,7 +15022,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Find compares replies to see if reasoning starts or stops, and tries the levels the server lists. It can send up to four short test requests per model before checking each level it finds.`;
   }
-  function accountsCustomApiFirstMate() {
+  function accountsCustomApiGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -20752,7 +20752,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Use ${address}`;
   }
-  function accountsCustomApiUseForFirstMate(input2) {
+  function accountsCustomApiUseForGm(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
       case "ar":
@@ -26858,7 +26858,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This could not be read just now.`;
   }
-  function cardAfterMergeDoerCrewmate() {
+  function cardAfterMergeDoerHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `يتولى المساعد هذا في نسخة عمل`;
@@ -26893,7 +26893,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A helper does this in a working copy`;
   }
-  function cardAfterMergeDoerFirstmate() {
+  function cardAfterMergeDoerGm() {
     switch (currentLanguage()) {
       case "ar":
         return `يتولى GM هذا في التطبيق؛ ولا يبدأ أي مساعد`;
@@ -28147,7 +28147,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Leave it if you already have what you need. Ask again sends it once more as a new message.`;
   }
-  function cardAskNoticeCrewmateOwns() {
+  function cardAskNoticeHelperOwns() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعد الذي يعمل عليها يملك البطاقة الخاصة بها بالفعل، لذا رُفضت بطاقة GM.`;
@@ -32428,7 +32428,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Browser`;
   }
-  function cardCaptainStepsLead() {
+  function cardPersonStepsLead() {
     switch (currentLanguage()) {
       case "ar":
         return `خطوات لا يقوم بها غيرك`;
@@ -33285,7 +33285,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A Claude Code policy on ${computer}, or from your Claude organization, turns off permission bypass for the Claude helpers there, and Claude Code would not run in auto mode instead.`;
   }
-  function cardClaudeBypassCrew() {
+  function cardClaudeBypassStudio() {
     switch (currentLanguage()) {
       case "ar":
         return `في ظلها لا يستطيع المساعدون على Claude تشغيل الأوامر أو تعديل الملفات، لذا تتوقف مهامهم ويخبرك GM بها.`;
@@ -37226,7 +37226,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Keep waiting`;
   }
-  function cardCrewRefusedHeld() {
+  function cardStudioRefusedHeld() {
     switch (currentLanguage()) {
       case "ar":
         return `لن يبدأ أي عمل جديد للمساعدين على هذا الحساب، وسينتظر عمل المساعدين الجاري عليه، حتى تستأنفه. يبقى إيقاف الحساب مؤقتًا أو إزالته في الإعدادات.`;
@@ -37261,7 +37261,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No new helper work starts on this account, and helper work already on it waits, until you resume it. Pausing or removing the account stays in Settings.`;
   }
-  function cardCrewRefusedKeep() {
+  function cardStudioRefusedKeep() {
     switch (currentLanguage()) {
       case "ar":
         return `إبقاؤه محتجزًا`;
@@ -37296,7 +37296,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Keep it held`;
   }
-  function cardCrewRefusedMoved(input2) {
+  function cardStudioRefusedMoved(input2) {
     const provider = input2.provider;
     const task = input2.task;
     switch (currentLanguage()) {
@@ -37333,7 +37333,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM read ${task}'s report as ${provider} refusing this account, and moved the task to another provider. The report said:`;
   }
-  function cardCrewRefusedResume() {
+  function cardStudioRefusedResume() {
     switch (currentLanguage()) {
       case "ar":
         return `استئناف عمل المساعدين هناك`;
@@ -37368,7 +37368,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Resume helper work there`;
   }
-  function cardCrewRefusedStayed(input2) {
+  function cardStudioRefusedStayed(input2) {
     const provider = input2.provider;
     const task = input2.task;
     switch (currentLanguage()) {
@@ -37405,7 +37405,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM read ${task}'s report as ${provider} refusing this account. The task could not move to another provider yet. The report said:`;
   }
-  function cardCrewRefusedTitle(input2) {
+  function cardStudioRefusedTitle(input2) {
     const account = input2.account;
     const provider = input2.provider;
     switch (currentLanguage()) {
@@ -37442,7 +37442,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${provider} refused helper work on ${account}`;
   }
-  function cardCrewmateAddFiles() {
+  function cardHelperAddFiles() {
     switch (currentLanguage()) {
       case "ar":
         return `إضافة ملفات للمساعد`;
@@ -37477,7 +37477,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add files for the helper`;
   }
-  function cardCrewmateLog() {
+  function cardHelperLog() {
     switch (currentLanguage()) {
       case "ar":
         return `محادثة المساعد`;
@@ -37512,7 +37512,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The helper's session`;
   }
-  function cardCrewmateSendFailed() {
+  function cardHelperSendFailed() {
     switch (currentLanguage()) {
       case "ar":
         return `تعذّر إرسال هذا السطر الآن.`;
@@ -37547,7 +37547,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This line could not be sent right now.`;
   }
-  function cardCrewmateSurface() {
+  function cardHelperSurface() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعد`;
@@ -37722,7 +37722,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Close · nothing on it waits on you`;
   }
-  function cardEndedLineCrewmate() {
+  function cardEndedLineHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `أنهى المساعد هذه البطاقة. لا شيء فيها بانتظارك.`;
@@ -37757,7 +37757,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its helper ended this card. Nothing on it waits on you.`;
   }
-  function cardEndedLineCrewmateReason(input2) {
+  function cardEndedLineHelperReason(input2) {
     const reason = input2.reason;
     switch (currentLanguage()) {
       case "ar":
@@ -37793,7 +37793,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its helper ended this card: ${reason}. Nothing on it waits on you.`;
   }
-  function cardEndedLineFirstmate() {
+  function cardEndedLineGm() {
     switch (currentLanguage()) {
       case "ar":
         return `أنهى GM هذه البطاقة. لا شيء فيها بانتظارك.`;
@@ -37828,7 +37828,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM ended this card. Nothing on it waits on you.`;
   }
-  function cardEndedLineFirstmateReason(input2) {
+  function cardEndedLineGmReason(input2) {
     const reason = input2.reason;
     switch (currentLanguage()) {
       case "ar":
@@ -39090,7 +39090,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show fewer`;
   }
-  function cardFirstmateCrewOnlyBody(input2) {
+  function cardGmStudioOnlyBody(input2) {
     const model = input2.model;
     const provider = input2.provider;
     switch (currentLanguage()) {
@@ -39127,7 +39127,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${provider} now runs only your helpers, so HeyGM moved your GM to ${model}, on another of your subscriptions. It carries on from your recent conversation.`;
   }
-  function cardFirstmateCrewOnlyChoose() {
+  function cardGmStudioOnlyChoose() {
     switch (currentLanguage()) {
       case "ar":
         return `لاختيار نموذج آخر لـ GM، افتح الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
@@ -39162,7 +39162,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `To choose another model for your GM, open Settings → AI and spending.`;
   }
-  function cardFirstmateCrewOnlyOpen() {
+  function cardGmStudioOnlyOpen() {
     switch (currentLanguage()) {
       case "ar":
         return `افتح الإعدادات`;
@@ -39197,7 +39197,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open settings`;
   }
-  function cardFirstmateCrewOnlyTitle(input2) {
+  function cardGmStudioOnlyTitle(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
       case "ar":
@@ -48534,7 +48534,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `anything to add?`;
   }
-  function cardRequiredActionCrewBrowser() {
+  function cardRequiredActionStudioBrowser() {
     switch (currentLanguage()) {
       case "ar":
         return `نفّذها في متصفح المساعدين`;
@@ -52566,7 +52566,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Once you send these answers, the next rows come up on this card.`;
   }
-  function cardSavedResetCrewWaits() {
+  function cardSavedResetStudioWaits() {
     switch (currentLanguage()) {
       case "ar":
         return `ينتقل عمل المساعدين إلى نموذج أضعف أو ينتظر حتى يُعاد تعيين رصيده، ما لم تستخدم إعادة تعيين محفوظة.`;
@@ -52601,7 +52601,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helper work drops to a weaker model or waits until its allowance resets, unless you use a saved reset.`;
   }
-  function cardSavedResetCrewWaitsThere(input2) {
+  function cardSavedResetStudioWaitsThere(input2) {
     const where = input2.where;
     switch (currentLanguage()) {
       case "ar":
@@ -58575,7 +58575,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Answered. Checks are running on the new version, and this card comes back to you when they finish.`;
   }
-  function cardThreadWhoCaptain() {
+  function cardThreadWhoPerson() {
     switch (currentLanguage()) {
       case "ar":
         return `أنت`;
@@ -58610,7 +58610,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you`;
   }
-  function cardThreadWhoCrewmate() {
+  function cardThreadWhoHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعدون`;
@@ -58645,7 +58645,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `helper`;
   }
-  function cardThreadWhoFirstmate() {
+  function cardThreadWhoGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -59103,7 +59103,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helper working, show its conversation`;
   }
-  function closeYourFirstMate(input2) {
+  function closeYourGm(input2) {
     const sentence = input2.sentence;
     switch (currentLanguage()) {
       case "ar":
@@ -62153,7 +62153,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `task, record, tab, decisions, notes`;
   }
-  function commandCardsShowCrewmate() {
+  function commandCardsShowHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `عرض المساعد`;
@@ -62188,7 +62188,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show Helper`;
   }
-  function commandCardsShowCrewmateWords() {
+  function commandCardsShowHelperWords() {
     switch (currentLanguage()) {
       case "ar":
         return `مهمة, محادثة, ملاحظات, علامة تبويب`;
@@ -62853,7 +62853,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Previous work computers`;
   }
-  function commandCrewBrowse() {
+  function commandStudioBrowse() {
     switch (currentLanguage()) {
       case "ar":
         return `تصفح المساعدين`;
@@ -62888,7 +62888,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Browse helpers`;
   }
-  function commandCrewGroupingComputer() {
+  function commandStudioGroupingComputer() {
     switch (currentLanguage()) {
       case "ar":
         return `تجميع رسوم المساعدين المتحركة حسب الحاسوب`;
@@ -62923,7 +62923,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Group helper animation by computer`;
   }
-  function commandCrewGroupingComputerWords() {
+  function commandStudioGroupingComputerWords() {
     switch (currentLanguage()) {
       case "ar":
         return `مساعدون, رسوم متحركة, حاسوب, تجميع`;
@@ -62958,7 +62958,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `helpers, animation, computer, group`;
   }
-  function commandCrewGroupingNone() {
+  function commandStudioGroupingNone() {
     switch (currentLanguage()) {
       case "ar":
         return `بلا تجميع في رسوم المساعدين المتحركة`;
@@ -62993,7 +62993,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No grouping in helper animation`;
   }
-  function commandCrewGroupingNoneWords() {
+  function commandStudioGroupingNoneWords() {
     switch (currentLanguage()) {
       case "ar":
         return `مساعدون, رسوم متحركة, بلا تجميع, معًا, GM`;
@@ -63028,7 +63028,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `helpers, animation, ungroup, together, GM`;
   }
-  function commandCrewGroupingProject() {
+  function commandStudioGroupingProject() {
     switch (currentLanguage()) {
       case "ar":
         return `تجميع رسوم المساعدين المتحركة حسب المشروع`;
@@ -63063,7 +63063,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Group helper animation by project`;
   }
-  function commandCrewGroupingProjectWords() {
+  function commandStudioGroupingProjectWords() {
     switch (currentLanguage()) {
       case "ar":
         return `مساعدون, رسوم متحركة, مشروع, تجميع`;
@@ -63308,7 +63308,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `feedback, report, problem, bug, idea, suggestion, issue`;
   }
-  function commandFirstMatesGroup() {
+  function commandGmsGroup() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -63343,7 +63343,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GMs`;
   }
-  function commandFirstMatesOpen() {
+  function commandGmsOpen() {
     switch (currentLanguage()) {
       case "ar":
         return `تبديل GM`;
@@ -63378,7 +63378,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Switch GM`;
   }
-  function commandFirstMatesOpenWords() {
+  function commandGmsOpenWords() {
     switch (currentLanguage()) {
       case "ar":
         return `GM, كمبيوتر, تبديل, آخر`;
@@ -63413,7 +63413,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM, computer, switch, other`;
   }
-  function commandFirstMatesShow(input2) {
+  function commandGmsShow(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
@@ -63449,7 +63449,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show your GM on ${name}`;
   }
-  function commandFirstmateReply() {
+  function commandGmReply() {
     switch (currentLanguage()) {
       case "ar":
         return `فتح المحادثة`;
@@ -63484,7 +63484,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open the conversation`;
   }
-  function commandFirstmateReplyWords() {
+  function commandGmReplyWords() {
     switch (currentLanguage()) {
       case "ar":
         return `محادثة, دردشة, سجل, رد, رسالة, بطاقات`;
@@ -65273,7 +65273,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting for a reply`;
   }
-  function commandNoticeStepCrewPlugins() {
+  function commandNoticeStepStudioPlugins() {
     switch (currentLanguage()) {
       case "ar":
         return `تحميل الإضافات`;
@@ -65413,7 +65413,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Opening the local connection`;
   }
-  function commandNoticeStepFirstmateWiring() {
+  function commandNoticeStepGmWiring() {
     switch (currentLanguage()) {
       case "ar":
         return `الاتصال بـ GM`;
@@ -71495,7 +71495,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Kept everywhere: ${text}`;
   }
-  function correctionKeptFirstMate(input2) {
+  function correctionKeptGm(input2) {
     const text = input2.text;
     switch (currentLanguage()) {
       case "ar":
@@ -71708,7 +71708,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Keep everywhere`;
   }
-  function correctionOfferKeepFirstMate() {
+  function correctionOfferKeepGm() {
     switch (currentLanguage()) {
       case "ar":
         return `احفظه لـ GM فقط`;
@@ -71885,7 +71885,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Keep this instruction everywhere, in every project?`;
   }
-  function correctionOfferQuestionFirstMate() {
+  function correctionOfferQuestionGm() {
     switch (currentLanguage()) {
       case "ar":
         return `هل تحفظ هذه التعليمة لـ GM فقط؟`;
@@ -72098,7 +72098,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your correction`;
   }
-  function crewAPart() {
+  function studioAPart() {
     switch (currentLanguage()) {
       case "ar":
         return `جزء`;
@@ -72133,7 +72133,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A part`;
   }
-  function crewAreaAsk(input2) {
+  function studioAreaAsk(input2) {
     const place2 = input2.place;
     switch (currentLanguage()) {
       case "ar":
@@ -72169,7 +72169,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Ask your GM for ${place2}`;
   }
-  function crewAreaAskDraft(input2) {
+  function studioAreaAskDraft(input2) {
     const place2 = input2.place;
     switch (currentLanguage()) {
       case "ar":
@@ -72205,7 +72205,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Start with ${place2}:`;
   }
-  function crewAreaEmpty() {
+  function studioAreaEmpty() {
     switch (currentLanguage()) {
       case "ar":
         return `لا أحد يعمل هنا بعد. سأرسل مساعدًا عندما تحتاج لعبتك إليه.`;
@@ -72240,7 +72240,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nobody works here yet. I send a helper when your game needs it.`;
   }
-  function crewAreaHelpers(input2) {
+  function studioAreaHelpers(input2) {
     const count = formatNumber(input2.count);
     const place2 = input2.place;
     switch (currentLanguage()) {
@@ -72373,7 +72373,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${place2}, ${count} helpers`;
     }
   }
-  function crewAreaResting() {
+  function studioAreaResting() {
     switch (currentLanguage()) {
       case "ar":
         return `لا أحد يعمل هنا الآن. المساعدون في استراحة.`;
@@ -72408,7 +72408,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nobody is busy here right now. The helpers are resting.`;
   }
-  function crewComputerAway() {
+  function studioComputerAway() {
     switch (currentLanguage()) {
       case "ar":
         return `لا أستطيع الوصول إليه الآن. ينتظر مساعدوه حتى يعود.`;
@@ -72443,7 +72443,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I can't reach it right now. Its helpers wait until it is back.`;
   }
-  function crewComputerAwayEmpty() {
+  function studioComputerAwayEmpty() {
     switch (currentLanguage()) {
       case "ar":
         return `لا أستطيع الوصول إليه الآن. لم يكن هناك شيء قيد التشغيل.`;
@@ -72478,7 +72478,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I can't reach it right now. Nothing was running there.`;
   }
-  function crewComputerReady() {
+  function studioComputerReady() {
     switch (currentLanguage()) {
       case "ar":
         return `إنه يعمل وجاهز. سأرسل إليه مهمة عند وجود واحدة.`;
@@ -72513,7 +72513,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `It is on and ready. I send it a job when there is one.`;
   }
-  function crewFamilyBuild() {
+  function studioFamilyBuild() {
     switch (currentLanguage()) {
       case "ar":
         return `البناء`;
@@ -72548,7 +72548,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Build`;
   }
-  function crewFamilyDesign() {
+  function studioFamilyDesign() {
     switch (currentLanguage()) {
       case "ar":
         return `التصميم`;
@@ -72583,7 +72583,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Design`;
   }
-  function crewFirstmateLabel(input2) {
+  function studioGmLabel(input2) {
     const state2 = input2.state;
     switch (currentLanguage()) {
       case "ar":
@@ -72619,7 +72619,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM - ${state2}`;
   }
-  function crewLabelReview(input2) {
+  function studioLabelReview(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
@@ -72655,7 +72655,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Review: ${name}`;
   }
-  function crewLabels() {
+  function studioLabels() {
     switch (currentLanguage()) {
       case "ar":
         return `تسميات المساعدين`;
@@ -72690,7 +72690,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helper labels`;
   }
-  function crewNextComputers() {
+  function studioNextComputers() {
     switch (currentLanguage()) {
       case "ar":
         return `الحواسيب التالية`;
@@ -72725,7 +72725,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Next computers`;
   }
-  function crewNextProjects() {
+  function studioNextProjects() {
     switch (currentLanguage()) {
       case "ar":
         return `المشاريع التالية`;
@@ -72760,7 +72760,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Next projects`;
   }
-  function crewOrbitLabel(input2) {
+  function studioOrbitLabel(input2) {
     const idle = input2.idle;
     const working = input2.working;
     switch (currentLanguage()) {
@@ -72797,7 +72797,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helpers - ${working} working, ${idle} idle`;
   }
-  function crewOutOfReach() {
+  function studioOutOfReach() {
     switch (currentLanguage()) {
       case "ar":
         return `خارج المتناول`;
@@ -72832,7 +72832,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Out of reach`;
   }
-  function crewPartsCount(input2) {
+  function studioPartsCount(input2) {
     const finished = input2.finished;
     const running = input2.running;
     const waiting = input2.waiting;
@@ -72870,7 +72870,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${finished} finished, ${running} running, ${waiting} waiting`;
   }
-  function crewPlaceAnimation() {
+  function studioPlaceAnimation() {
     switch (currentLanguage()) {
       case "ar":
         return `الحركة`;
@@ -72905,7 +72905,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Animation`;
   }
-  function crewPlaceArt() {
+  function studioPlaceArt() {
     switch (currentLanguage()) {
       case "ar":
         return `الرسوم`;
@@ -72940,7 +72940,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Art`;
   }
-  function crewPlaceCode() {
+  function studioPlaceCode() {
     switch (currentLanguage()) {
       case "ar":
         return `الشيفرة`;
@@ -72975,7 +72975,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Code`;
   }
-  function crewPlaceDesign() {
+  function studioPlaceDesign() {
     switch (currentLanguage()) {
       case "ar":
         return `تصميم اللعبة`;
@@ -73010,7 +73010,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Game design`;
   }
-  function crewPlaceLevels() {
+  function studioPlaceLevels() {
     switch (currentLanguage()) {
       case "ar":
         return `المراحل`;
@@ -73045,7 +73045,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Levels`;
   }
-  function crewPlaceRelease() {
+  function studioPlaceRelease() {
     switch (currentLanguage()) {
       case "ar":
         return `الإصدار`;
@@ -73080,7 +73080,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Release`;
   }
-  function crewPlaceSound() {
+  function studioPlaceSound() {
     switch (currentLanguage()) {
       case "ar":
         return `الصوت`;
@@ -73115,7 +73115,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Sound`;
   }
-  function crewPlaceStory() {
+  function studioPlaceStory() {
     switch (currentLanguage()) {
       case "ar":
         return `القصة`;
@@ -73150,7 +73150,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Story`;
   }
-  function crewPlaceTests() {
+  function studioPlaceTests() {
     switch (currentLanguage()) {
       case "ar":
         return `الاختبارات`;
@@ -73185,7 +73185,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tests`;
   }
-  function crewPlaceUi() {
+  function studioPlaceUi() {
     switch (currentLanguage()) {
       case "ar":
         return `الواجهة`;
@@ -73220,7 +73220,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `UI`;
   }
-  function crewPreviousComputers() {
+  function studioPreviousComputers() {
     switch (currentLanguage()) {
       case "ar":
         return `الحواسيب السابقة`;
@@ -73255,7 +73255,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Previous computers`;
   }
-  function crewPreviousProjects() {
+  function studioPreviousProjects() {
     switch (currentLanguage()) {
       case "ar":
         return `المشاريع السابقة`;
@@ -73290,7 +73290,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Previous projects`;
   }
-  function crewProgramsAndParts() {
+  function studioProgramsAndParts() {
     switch (currentLanguage()) {
       case "ar":
         return `البرامج وأجزاؤها`;
@@ -73325,7 +73325,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Programs and their parts`;
   }
-  function crewProjectGroups() {
+  function studioProjectGroups() {
     switch (currentLanguage()) {
       case "ar":
         return `مجموعات المشاريع`;
@@ -73360,7 +73360,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Project groups`;
   }
-  function crewResting() {
+  function studioResting() {
     switch (currentLanguage()) {
       case "ar":
         return `في استراحة`;
@@ -73395,7 +73395,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Resting`;
   }
-  function crewShowAll(input2) {
+  function studioShowAll(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
       case "ar":
@@ -73527,7 +73527,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Show all ${count}`;
     }
   }
-  function crewStateIdle() {
+  function studioStateIdle() {
     switch (currentLanguage()) {
       case "ar":
         return `خامل`;
@@ -73562,7 +73562,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Idle`;
   }
-  function crewStateWorking() {
+  function studioStateWorking() {
     switch (currentLanguage()) {
       case "ar":
         return `يعمل`;
@@ -73597,7 +73597,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Working`;
   }
-  function crewSummaryAnotherTask() {
+  function studioSummaryAnotherTask() {
     switch (currentLanguage()) {
       case "ar":
         return `مهمة أخرى`;
@@ -73632,7 +73632,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `another task`;
   }
-  function crewSummaryBlockedBy() {
+  function studioSummaryBlockedBy() {
     switch (currentLanguage()) {
       case "ar":
         return `تعيقها`;
@@ -73667,7 +73667,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Blocked by`;
   }
-  function crewSummaryFirstmate() {
+  function studioSummaryGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -73702,7 +73702,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM`;
   }
-  function crewSummaryPartOf() {
+  function studioSummaryPartOf() {
     switch (currentLanguage()) {
       case "ar":
         return `جزء من`;
@@ -73737,7 +73737,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Part of`;
   }
-  function crewSummaryParts() {
+  function studioSummaryParts() {
     switch (currentLanguage()) {
       case "ar":
         return `الأجزاء`;
@@ -73772,7 +73772,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Parts`;
   }
-  function crewSummaryReviewing() {
+  function studioSummaryReviewing() {
     switch (currentLanguage()) {
       case "ar":
         return `يراجع`;
@@ -73807,7 +73807,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Reviewing`;
   }
-  function crewSummaryRunning() {
+  function studioSummaryRunning() {
     switch (currentLanguage()) {
       case "ar":
         return `قيد التشغيل`;
@@ -73842,7 +73842,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Running`;
   }
-  function crewUnavailableComputer() {
+  function studioUnavailableComputer() {
     switch (currentLanguage()) {
       case "ar":
         return `حاسوب غير متاح`;
@@ -73877,7 +73877,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Unavailable computer`;
   }
-  function crewWorkComputers() {
+  function studioWorkComputers() {
     switch (currentLanguage()) {
       case "ar":
         return `حواسيب العمل`;
@@ -73912,7 +73912,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Work computers`;
   }
-  function crewmateAccountSwitchFailed(input2) {
+  function helperAccountSwitchFailed(input2) {
     const detail = input2.detail;
     const task = input2.task;
     switch (currentLanguage()) {
@@ -73949,7 +73949,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} could not switch accounts: ${detail}`;
   }
-  function crewmateAccountSwitchedNewConversation(input2) {
+  function helperAccountSwitchedNewConversation(input2) {
     const account = input2.account;
     switch (currentLanguage()) {
       case "ar":
@@ -73985,7 +73985,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You moved this task to ${account}; it starts a new conversation there.`;
   }
-  function crewmateApp() {
+  function helperApp() {
     switch (currentLanguage()) {
       case "ar":
         return `من التطبيق`;
@@ -74020,7 +74020,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `From the app`;
   }
-  function crewmateBrief() {
+  function helperBrief() {
     switch (currentLanguage()) {
       case "ar":
         return `التكليف`;
@@ -74055,7 +74055,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The brief`;
   }
-  function crewmateCard() {
+  function helperCard() {
     switch (currentLanguage()) {
       case "ar":
         return `البطاقة`;
@@ -74090,7 +74090,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Card`;
   }
-  function crewmateCarryOnAsked() {
+  function helperCarryOnAsked() {
     switch (currentLanguage()) {
       case "ar":
         return `طلب GM مواصلته عند انتهاء دوره`;
@@ -74125,7 +74125,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM asked to carry it on when its turn ends`;
   }
-  function crewmateCarryOnNoLevel(input2) {
+  function helperCarryOnNoLevel(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -74161,7 +74161,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} has no level on its record to carry on at, so it stays where it runs.`;
   }
-  function crewmateCarryOnWaitsReset(input2) {
+  function helperCarryOnWaitsReset(input2) {
     const level = input2.level;
     const task = input2.task;
     const time2 = input2.time;
@@ -74199,7 +74199,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No ${level} model can take ${task} now, so it stays where it runs until its allowance resets at ${time2}.`;
   }
-  function crewmateCarryOnWaitsResetUnknown(input2) {
+  function helperCarryOnWaitsResetUnknown(input2) {
     const level = input2.level;
     const task = input2.task;
     switch (currentLanguage()) {
@@ -74236,7 +74236,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No ${level} model can take ${task} now, so it stays where it runs. When its allowance resets is not known.`;
   }
-  function crewmateChange() {
+  function helperChange() {
     switch (currentLanguage()) {
       case "ar":
         return `طلب سحب`;
@@ -74271,7 +74271,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Pull request`;
   }
-  function crewmateClaudeRanOutMoved(input2) {
+  function helperClaudeRanOutMoved(input2) {
     const account = input2.account;
     const from = input2.from;
     switch (currentLanguage()) {
@@ -74308,7 +74308,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${from} ran out of allowance, so this task moved by itself to the Claude account ${account}; it keeps its conversation`;
   }
-  function crewmateClaudeRunOutMoveFailed(input2) {
+  function helperClaudeRunOutMoveFailed(input2) {
     const detail = input2.detail;
     const from = input2.from;
     switch (currentLanguage()) {
@@ -74345,7 +74345,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This task could not move off ${from}, which ran out of allowance: ${detail}`;
   }
-  function crewmateClaudeSwitched(input2) {
+  function helperClaudeSwitched(input2) {
     const account = input2.account;
     switch (currentLanguage()) {
       case "ar":
@@ -74381,7 +74381,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You moved this task to the Claude account ${account}; it keeps its conversation`;
   }
-  function crewmateClosed() {
+  function helperClosed() {
     switch (currentLanguage()) {
       case "ar":
         return `هذه المهمة مغلقة؛ تُقرأ محادثتها كما جرت.`;
@@ -74416,7 +74416,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This task is closed; its session reads as it ran.`;
   }
-  function crewmateCompacted() {
+  function helperCompacted() {
     switch (currentLanguage()) {
       case "ar":
         return `اختُصرت محادثته ليتسع لها المجال.`;
@@ -74451,7 +74451,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its conversation was shortened to fit.`;
   }
-  function crewmateCut(input2) {
+  function helperCut(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
       case "ar":
@@ -74583,7 +74583,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} more characters are not shown.`;
     }
   }
-  function crewmateEarlier(input2) {
+  function helperEarlier(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
       case "ar":
@@ -74715,7 +74715,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} earlier lines are not shown.`;
     }
   }
-  function crewmateEffortAskedCaptain(input2) {
+  function helperEffortAskedPerson(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
       case "ar":
@@ -74751,7 +74751,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you asked for ${to} reasoning when its turn ends`;
   }
-  function crewmateEffortAskedFirstmate(input2) {
+  function helperEffortAskedGm(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
       case "ar":
@@ -74787,7 +74787,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM asked for ${to} reasoning when its turn ends`;
   }
-  function crewmateEffortChangedCaptain(input2) {
+  function helperEffortChangedPerson(input2) {
     const from = input2.from;
     const to = input2.to;
     switch (currentLanguage()) {
@@ -74824,7 +74824,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you changed its reasoning from ${from} to ${to}`;
   }
-  function crewmateEffortChangedFirstmate(input2) {
+  function helperEffortChangedGm(input2) {
     const from = input2.from;
     const to = input2.to;
     switch (currentLanguage()) {
@@ -74861,7 +74861,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM changed its reasoning from ${from} to ${to}`;
   }
-  function crewmateEffortChangedToCaptain(input2) {
+  function helperEffortChangedToPerson(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
       case "ar":
@@ -74897,7 +74897,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you changed its reasoning to ${to}`;
   }
-  function crewmateEffortChangedToFirstmate(input2) {
+  function helperEffortChangedToGm(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
       case "ar":
@@ -74933,7 +74933,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM changed its reasoning to ${to}`;
   }
-  function crewmateEffortKeptCaptain(input2) {
+  function helperEffortKeptPerson(input2) {
     const running = input2.running;
     const to = input2.to;
     switch (currentLanguage()) {
@@ -74970,7 +74970,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you kept ${running} reasoning; the change to ${to} ended`;
   }
-  function crewmateEffortKeptCurrentCaptain(input2) {
+  function helperEffortKeptCurrentPerson(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
       case "ar":
@@ -75006,7 +75006,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you kept its current reasoning; the change to ${to} ended`;
   }
-  function crewmateEffortKeptCurrentFirstmate(input2) {
+  function helperEffortKeptCurrentGm(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
       case "ar":
@@ -75042,7 +75042,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM kept its current reasoning; the change to ${to} ended`;
   }
-  function crewmateEffortKeptFirstmate(input2) {
+  function helperEffortKeptGm(input2) {
     const running = input2.running;
     const to = input2.to;
     switch (currentLanguage()) {
@@ -75079,7 +75079,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM kept ${running} reasoning; the change to ${to} ended`;
   }
-  function crewmateEffortReopenFailed(input2) {
+  function helperEffortReopenFailed(input2) {
     const message = input2.message;
     switch (currentLanguage()) {
       case "ar":
@@ -75115,7 +75115,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its change of reasoning could not reopen it: ${message}`;
   }
-  function crewmateEmpty() {
+  function helperEmpty() {
     switch (currentLanguage()) {
       case "ar":
         return `لا توجد أسطر من المحادثة لعرضها بعد.`;
@@ -75150,7 +75150,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No session lines to show yet.`;
   }
-  function crewmateFailed() {
+  function helperFailed() {
     switch (currentLanguage()) {
       case "ar":
         return `تعذّر إكمال دوره:`;
@@ -75185,7 +75185,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its turn failed:`;
   }
-  function crewmateField() {
+  function helperField() {
     switch (currentLanguage()) {
       case "ar":
         return `رسالة إلى المساعد`;
@@ -75220,7 +75220,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Message to the helper`;
   }
-  function crewmateFieldNamed(input2) {
+  function helperFieldNamed(input2) {
     const helper = input2.helper;
     switch (currentLanguage()) {
       case "ar":
@@ -75256,7 +75256,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Message to the ${helper}`;
   }
-  function crewmateFirstmate() {
+  function helperGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -75291,7 +75291,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM`;
   }
-  function crewmateFold() {
+  function helperFold() {
     switch (currentLanguage()) {
       case "ar":
         return `طي`;
@@ -75326,7 +75326,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `fold`;
   }
-  function crewmateIdle() {
+  function helperIdle() {
     switch (currentLanguage()) {
       case "ar":
         return `خامل`;
@@ -75361,7 +75361,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Idle`;
   }
-  function crewmateInterruptHint() {
+  function helperInterruptHint() {
     switch (currentLanguage()) {
       case "ar":
         return `للمقاطعة`;
@@ -75396,7 +75396,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `to interrupt`;
   }
-  function crewmateModelChoiceKeptCaptain(input2) {
+  function helperModelChoiceKeptPerson(input2) {
     const choice = input2.choice;
     const running = input2.running;
     switch (currentLanguage()) {
@@ -75433,7 +75433,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you chose ${choice}, which keeps it on ${running}`;
   }
-  function crewmateModelChoiceKeptEndedCaptain(input2) {
+  function helperModelChoiceKeptEndedPerson(input2) {
     const choice = input2.choice;
     const running = input2.running;
     const to = input2.to;
@@ -75471,7 +75471,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you chose ${choice}, which keeps it on ${running}; the switch to ${to} ended`;
   }
-  function crewmateModelSwitchAnother() {
+  function helperModelSwitchAnother() {
     switch (currentLanguage()) {
       case "ar":
         return `نموذج آخر`;
@@ -75506,7 +75506,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `another model`;
   }
-  function crewmateModelSwitchAskedCaptain(input2) {
+  function helperModelSwitchAskedPerson(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
       case "ar":
@@ -75542,7 +75542,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you asked to switch it to ${to} when its turn ends`;
   }
-  function crewmateModelSwitchAskedFirstmate(input2) {
+  function helperModelSwitchAskedGm(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
       case "ar":
@@ -75578,7 +75578,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM asked to switch it to ${to} when its turn ends`;
   }
-  function crewmateModelSwitchKeptCaptain(input2) {
+  function helperModelSwitchKeptPerson(input2) {
     const running = input2.running;
     const to = input2.to;
     switch (currentLanguage()) {
@@ -75615,7 +75615,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you kept ${running}; the switch to ${to} ended`;
   }
-  function crewmateModelSwitchKeptFirstmate(input2) {
+  function helperModelSwitchKeptGm(input2) {
     const running = input2.running;
     const to = input2.to;
     switch (currentLanguage()) {
@@ -75652,7 +75652,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM kept ${running}; the switch to ${to} ended`;
   }
-  function crewmateModelSwitchedCaptain(input2) {
+  function helperModelSwitchedPerson(input2) {
     const from = input2.from;
     const to = input2.to;
     switch (currentLanguage()) {
@@ -75689,7 +75689,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you switched it from ${from} to ${to}`;
   }
-  function crewmateModelSwitchedFirstmate(input2) {
+  function helperModelSwitchedGm(input2) {
     const from = input2.from;
     const to = input2.to;
     switch (currentLanguage()) {
@@ -75726,7 +75726,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM switched it from ${from} to ${to}`;
   }
-  function crewmateModelSwitchedProviderCaptain(input2) {
+  function helperModelSwitchedProviderPerson(input2) {
     const from = input2.from;
     const provider = input2.provider;
     const to = input2.to;
@@ -75764,7 +75764,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you switched it from ${from} to ${to} on ${provider}`;
   }
-  function crewmateModelSwitchedProviderFirstmate(input2) {
+  function helperModelSwitchedProviderGm(input2) {
     const from = input2.from;
     const provider = input2.provider;
     const to = input2.to;
@@ -75802,7 +75802,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM switched it from ${from} to ${to} on ${provider}`;
   }
-  function crewmateMoreLines(input2) {
+  function helperMoreLines(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
       case "ar":
@@ -75934,7 +75934,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `+${count} lines`;
     }
   }
-  function crewmateMoveCancelAsked(input2) {
+  function helperMoveCancelAsked(input2) {
     const from = input2.from;
     const to = input2.to;
     switch (currentLanguage()) {
@@ -75971,7 +75971,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its move to ${to} is being cancelled; it stays on ${from} once ${from} confirms the cancel`;
   }
-  function crewmateMoveCancelConfirmed(input2) {
+  function helperMoveCancelConfirmed(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -76007,7 +76007,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} confirmed the cancel, so it stays there`;
   }
-  function crewmateMoveCancelled(input2) {
+  function helperMoveCancelled(input2) {
     const from = input2.from;
     const to = input2.to;
     switch (currentLanguage()) {
@@ -76044,7 +76044,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its move to ${to} was cancelled; it stays on ${from}`;
   }
-  function crewmateMoveCommandsFinish() {
+  function helperMoveCommandsFinish() {
     switch (currentLanguage()) {
       case "ar":
         return `تنتهي الأوامر التي بدأتها`;
@@ -76079,7 +76079,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the commands it started finish`;
   }
-  function crewmateMoveComputerInReach(input2) {
+  function helperMoveComputerInReach(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -76115,7 +76115,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} is in reach`;
   }
-  function crewmateMoveMergeSettles() {
+  function helperMoveMergeSettles() {
     switch (currentLanguage()) {
       case "ar":
         return `يُحسم دمجها`;
@@ -76150,7 +76150,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its merge is settled`;
   }
-  function crewmateMoveModelSwitchEnds() {
+  function helperMoveModelSwitchEnds() {
     switch (currentLanguage()) {
       case "ar":
         return `يكتمل انتقالها إلى نموذج آخر`;
@@ -76185,7 +76185,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its switch to another model ends`;
   }
-  function crewmateMoveNoAnswer(input2) {
+  function helperMoveNoAnswer(input2) {
     const computer = input2.computer;
     const error2 = input2.error;
     switch (currentLanguage()) {
@@ -76222,7 +76222,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} did not answer whether it can take the task (${error2}). Ask again once it answers.`;
   }
-  function crewmateMoveNoAnswerWaiting(input2) {
+  function helperMoveNoAnswerWaiting(input2) {
     const computer = input2.computer;
     const error2 = input2.error;
     switch (currentLanguage()) {
@@ -76259,7 +76259,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} did not answer whether it can take the task (${error2}). The move waits and asks again.`;
   }
-  function crewmateMoveNotStarted(input2) {
+  function helperMoveNotStarted(input2) {
     const from = input2.from;
     const reason = input2.reason;
     const to = input2.to;
@@ -76297,7 +76297,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its move to ${to} did not start: ${reason} It stays on ${from}.`;
   }
-  function crewmateMovePageCloses() {
+  function helperMovePageCloses() {
     switch (currentLanguage()) {
       case "ar":
         return `يُغلق متصفحها`;
@@ -76332,7 +76332,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its browser is closed`;
   }
-  function crewmateMoveRefusedBranchCheckedOut(input2) {
+  function helperMoveRefusedBranchCheckedOut(input2) {
     const branch = input2.branch;
     switch (currentLanguage()) {
       case "ar":
@@ -76368,7 +76368,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The branch ${branch} is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out.`;
   }
-  function crewmateMoveRefusedBranchHoldsMore(input2) {
+  function helperMoveRefusedBranchHoldsMore(input2) {
     const branch = input2.branch;
     switch (currentLanguage()) {
       case "ar":
@@ -76404,7 +76404,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The branch ${branch} where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has.`;
   }
-  function crewmateMoveRefusedBranchOtherTask(input2) {
+  function helperMoveRefusedBranchOtherTask(input2) {
     const branch = input2.branch;
     switch (currentLanguage()) {
       case "ar":
@@ -76440,7 +76440,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The branch ${branch} where this task moves belongs to another task, so the move left it as it was. The task moves there once that branch is gone.`;
   }
-  function crewmateMoveRefusedBranchTaken(input2) {
+  function helperMoveRefusedBranchTaken(input2) {
     const branch = input2.branch;
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -76477,7 +76477,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The branch ${branch} is taken in this project on ${computer}, so the move left it as it was. The task moves there once that branch is gone or is this task's.`;
   }
-  function crewmateMoveRefusedClosed() {
+  function helperMoveRefusedClosed() {
     switch (currentLanguage()) {
       case "ar":
         return `أُغلقت المحادثة السابقة لهذه المهمة حيث تنتقل ولم تُحذف بعد، لذلك لا تستلم عملًا منقولًا. تنتقل المهمة إلى هناك حين تُحذف تلك المحادثة.`;
@@ -76512,7 +76512,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This task's earlier conversation where it moves was closed and is not removed yet, so it takes no moved work. The task moves there once that conversation is removed.`;
   }
-  function crewmateMoveRefusedFolder() {
+  function helperMoveRefusedFolder() {
     switch (currentLanguage()) {
       case "ar":
         return `المجلد الذي تذهب إليه نسخة عمل هذه المهمة يحوي عملًا آخر، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا المجلد.`;
@@ -76547,7 +76547,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The folder where this task's working copy goes holds other work, so the move left it as it was. The task moves there once that folder is gone.`;
   }
-  function crewmateMoveRefusedKept(input2) {
+  function helperMoveRefusedKept(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -76583,7 +76583,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The task was kept on ${computer} before it moved.`;
   }
-  function crewmateMoveRefusedNoAccount(input2) {
+  function helperMoveRefusedNoAccount(input2) {
     const computer = input2.computer;
     const model = input2.model;
     switch (currentLanguage()) {
@@ -76620,7 +76620,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} has no signed-in account that serves ${model} with allowance left. The task moves there once one does.`;
   }
-  function crewmateMoveRefusedNoLonger(input2) {
+  function helperMoveRefusedNoLonger(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -76656,7 +76656,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `By the end of its turn, ${computer} could no longer take it: it was outside its hours, already busy or short of room.`;
   }
-  function crewmateMoveRefusedNoRepository(input2) {
+  function helperMoveRefusedNoRepository(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -76692,7 +76692,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} has no repository for this task's work, so it could not move.`;
   }
-  function crewmateMoveRefusedOtherOrigin() {
+  function helperMoveRefusedOtherOrigin() {
     switch (currentLanguage()) {
       case "ar":
         return `يحتفظ الحاسوب الذي تنتقل إليه باستنساخ للمشروع من عنوان آخر. تنتقل المهمة إلى هناك حين يُحذف هذا الاستنساخ.`;
@@ -76727,7 +76727,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The computer it moves to keeps a clone of the project from another address. The task moves there once that clone is removed.`;
   }
-  function crewmateMoveRefusedSpace(input2) {
+  function helperMoveRefusedSpace(input2) {
     const free = input2.free;
     const need = input2.need;
     switch (currentLanguage()) {
@@ -76764,7 +76764,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The computer it moves to has ${free} free where the task's working copy goes, and the task's work needs about ${need}. The task moves there once that much is free.`;
   }
-  function crewmateMoveRefusedUnreachable() {
+  function helperMoveRefusedUnreachable() {
     switch (currentLanguage()) {
       case "ar":
         return `تعذّر على الحاسوب الذي تنتقل إليه الوصول إلى المشروع حيث يوجد، لذلك تعذّر عليه إنشاء نسخة عمل المهمة. تنتقل المهمة إلى هناك حين يستطيع ذلك الحاسوب جلب المشروع، كأن يسجّل الدخول حيث يوجد المشروع.`;
@@ -76799,7 +76799,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The computer it moves to could not reach the project where it lives, so it could not make the task's working copy. The task moves there once that computer can fetch the project, such as once it is signed in where the project lives.`;
   }
-  function crewmateMoveReviewAsksFirstmate() {
+  function helperMoveReviewAsksGm() {
     switch (currentLanguage()) {
       case "ar":
         return `يجيب GM على المراجعة المستقلة`;
@@ -76834,7 +76834,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM answers its independent review`;
   }
-  function crewmateMoveReviewFinishes() {
+  function helperMoveReviewFinishes() {
     switch (currentLanguage()) {
       case "ar":
         return `تنتهي مراجعتها المستقلة`;
@@ -76869,7 +76869,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its independent review finishes`;
   }
-  function crewmateMoveReviewReadsValidation() {
+  function helperMoveReviewReadsValidation() {
     switch (currentLanguage()) {
       case "ar":
         return `تقرأ المراجعة المستقلة التحقق المباشر`;
@@ -76904,7 +76904,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its independent review reads its live validation`;
   }
-  function crewmateMoveSourceConfirms(input2) {
+  function helperMoveSourceConfirms(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -76940,7 +76940,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} confirms the move`;
   }
-  function crewmateMoveSourceSilent(input2) {
+  function helperMoveSourceSilent(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -76976,7 +76976,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} is connected but does not answer, so the move cannot go on there`;
   }
-  function crewmateMoveSpentThere(input2) {
+  function helperMoveSpentThere(input2) {
     const computer = input2.computer;
     const model = input2.model;
     const time2 = input2.time;
@@ -77014,7 +77014,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The allowance for ${model} on ${computer} is used up; it resets at ${time2}.`;
   }
-  function crewmateMoveSpentThereUnread(input2) {
+  function helperMoveSpentThereUnread(input2) {
     const computer = input2.computer;
     const model = input2.model;
     switch (currentLanguage()) {
@@ -77051,7 +77051,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The allowance for ${model} on ${computer} is used up, and no reading says when it resets.`;
   }
-  function crewmateMoveTurnEnds() {
+  function helperMoveTurnEnds() {
     switch (currentLanguage()) {
       case "ar":
         return `تنتهي الجولة الحالية لمساعدها`;
@@ -77086,7 +77086,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its helper's current turn ends`;
   }
-  function crewmateNoOutput() {
+  function helperNoOutput() {
     switch (currentLanguage()) {
       case "ar":
         return `بلا ناتج`;
@@ -77121,7 +77121,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `no output`;
   }
-  function crewmateNoResult() {
+  function helperNoResult() {
     switch (currentLanguage()) {
       case "ar":
         return `بلا نتيجة`;
@@ -77156,7 +77156,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `no result`;
   }
-  function crewmateOpen() {
+  function helperOpen() {
     switch (currentLanguage()) {
       case "ar":
         return `فتح`;
@@ -77191,7 +77191,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `open`;
   }
-  function crewmatePaused() {
+  function helperPaused() {
     switch (currentLanguage()) {
       case "ar":
         return `متوقف مؤقتًا · متصفحه بيدك`;
@@ -77226,7 +77226,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Paused · you hold its browser`;
   }
-  function crewmatePicture() {
+  function helperPicture() {
     switch (currentLanguage()) {
       case "ar":
         return `صورة أجاب بها استدعاء المساعد`;
@@ -77261,7 +77261,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A picture the helper's call answered with`;
   }
-  function crewmatePictureLarger() {
+  function helperPictureLarger() {
     switch (currentLanguage()) {
       case "ar":
         return `عرض أكبر`;
@@ -77296,7 +77296,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show larger`;
   }
-  function crewmatePictureSmaller() {
+  function helperPictureSmaller() {
     switch (currentLanguage()) {
       case "ar":
         return `عرض أصغر`;
@@ -77331,140 +77331,140 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show smaller`;
   }
-  function crewmatePicturesMissing(input2) {
+  function helperPicturesMissing(input2) {
     const count = formatNumber(input2.count);
-    const crewmate = input2.crewmate;
+    const helper = input2.helper;
     switch (currentLanguage()) {
       case "ar":
         switch (pluralCategory(input2.count)) {
           case "zero":
-            return `الرسالة إلى ${crewmate} محفوظة، لكن ${count} صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.`;
+            return `الرسالة إلى ${helper} محفوظة، لكن ${count} صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.`;
           case "one":
-            return `الرسالة إلى ${crewmate} محفوظة، لكن ${count} صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.`;
+            return `الرسالة إلى ${helper} محفوظة، لكن ${count} صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.`;
           case "two":
-            return `الرسالة إلى ${crewmate} محفوظة، لكن ${count} صورتين بعد الصور الأربع الأولى لم تصلا إلى مجلده. أعد إرسالهما إن احتاج إليهما.`;
+            return `الرسالة إلى ${helper} محفوظة، لكن ${count} صورتين بعد الصور الأربع الأولى لم تصلا إلى مجلده. أعد إرسالهما إن احتاج إليهما.`;
           case "few":
-            return `الرسالة إلى ${crewmate} محفوظة، لكن ${count} صور بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.`;
+            return `الرسالة إلى ${helper} محفوظة، لكن ${count} صور بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.`;
           case "many":
-            return `الرسالة إلى ${crewmate} محفوظة، لكن ${count} صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.`;
+            return `الرسالة إلى ${helper} محفوظة، لكن ${count} صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.`;
           default:
-            return `الرسالة إلى ${crewmate} محفوظة، لكن ${count} صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.`;
+            return `الرسالة إلى ${helper} محفوظة، لكن ${count} صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.`;
         }
       case "cs":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Zpráva pro pomocníka ${crewmate} je uložená, ale ${count} obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.`;
+            return `Zpráva pro pomocníka ${helper} je uložená, ale ${count} obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.`;
           case "few":
-            return `Zpráva pro pomocníka ${crewmate} je uložená, ale ${count} obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
+            return `Zpráva pro pomocníka ${helper} je uložená, ale ${count} obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
           case "many":
-            return `Zpráva pro pomocníka ${crewmate} je uložená, ale ${count} obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
+            return `Zpráva pro pomocníka ${helper} je uložená, ale ${count} obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
           default:
-            return `Zpráva pro pomocníka ${crewmate} je uložená, ale ${count} obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
+            return `Zpráva pro pomocníka ${helper} je uložená, ale ${count} obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
         }
       case "de":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Die Nachricht an ${crewmate} ist gespeichert, aber ${count} Bild nach den ersten vier hat seinen Ordner nicht erreicht. Sende es erneut, falls es gebraucht wird.`;
+            return `Die Nachricht an ${helper} ist gespeichert, aber ${count} Bild nach den ersten vier hat seinen Ordner nicht erreicht. Sende es erneut, falls es gebraucht wird.`;
           default:
-            return `Die Nachricht an ${crewmate} ist gespeichert, aber ${count} Bilder nach den ersten vier haben seinen Ordner nicht erreicht. Sende sie erneut, falls sie gebraucht werden.`;
+            return `Die Nachricht an ${helper} ist gespeichert, aber ${count} Bilder nach den ersten vier haben seinen Ordner nicht erreicht. Sende sie erneut, falls sie gebraucht werden.`;
         }
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `El mensaje para ${crewmate} está guardado, pero ${count} imagen después de las cuatro primeras no llegó a su carpeta. Vuelve a enviarla si hace falta.`;
+            return `El mensaje para ${helper} está guardado, pero ${count} imagen después de las cuatro primeras no llegó a su carpeta. Vuelve a enviarla si hace falta.`;
           case "many":
-            return `El mensaje para ${crewmate} está guardado, pero ${count} de imágenes después de las cuatro primeras no llegaron a su carpeta. Vuelve a enviarlas si hacen falta.`;
+            return `El mensaje para ${helper} está guardado, pero ${count} de imágenes después de las cuatro primeras no llegaron a su carpeta. Vuelve a enviarlas si hacen falta.`;
           default:
-            return `El mensaje para ${crewmate} está guardado, pero ${count} imágenes después de las cuatro primeras no llegaron a su carpeta. Vuelve a enviarlas si hacen falta.`;
+            return `El mensaje para ${helper} está guardado, pero ${count} imágenes después de las cuatro primeras no llegaron a su carpeta. Vuelve a enviarlas si hacen falta.`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Le message pour ${crewmate} est conservé, mais ${count} image après les quatre premières n’a pas atteint son dossier. Renvoyez-la si elle est utile.`;
+            return `Le message pour ${helper} est conservé, mais ${count} image après les quatre premières n’a pas atteint son dossier. Renvoyez-la si elle est utile.`;
           case "many":
-            return `Le message pour ${crewmate} est conservé, mais ${count} d’images après les quatre premières n’ont pas atteint son dossier. Renvoyez-les si elles sont utiles.`;
+            return `Le message pour ${helper} est conservé, mais ${count} d’images après les quatre premières n’ont pas atteint son dossier. Renvoyez-les si elles sont utiles.`;
           default:
-            return `Le message pour ${crewmate} est conservé, mais ${count} images après les quatre premières n’ont pas atteint son dossier. Renvoyez-les si elles sont utiles.`;
+            return `Le message pour ${helper} est conservé, mais ${count} images après les quatre premières n’ont pas atteint son dossier. Renvoyez-les si elles sont utiles.`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${crewmate} へのメッセージは保存されましたが、最初の4枚より後の画像のうち ${count} 枚がフォルダに届きませんでした。必要なら送り直してください。`;
+            return `${helper} へのメッセージは保存されましたが、最初の4枚より後の画像のうち ${count} 枚がフォルダに届きませんでした。必要なら送り直してください。`;
         }
       case "ko":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${crewmate}에게 보낸 메시지는 저장됐지만, 처음 4장 이후의 그림 중 ${count}장이 폴더에 도착하지 않았어요. 필요하면 다시 보내세요.`;
+            return `${helper}에게 보낸 메시지는 저장됐지만, 처음 4장 이후의 그림 중 ${count}장이 폴더에 도착하지 않았어요. 필요하면 다시 보내세요.`;
         }
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Wiadomość dla ${crewmate} jest zachowana, ale ${count} obraz poza pierwszymi czterema nie dotarł do jego folderu. Wyślij go ponownie, jeśli jest potrzebny.`;
+            return `Wiadomość dla ${helper} jest zachowana, ale ${count} obraz poza pierwszymi czterema nie dotarł do jego folderu. Wyślij go ponownie, jeśli jest potrzebny.`;
           case "few":
-            return `Wiadomość dla ${crewmate} jest zachowana, ale ${count} obrazy poza pierwszymi czterema nie dotarły do jego folderu. Wyślij je ponownie, jeśli są potrzebne.`;
+            return `Wiadomość dla ${helper} jest zachowana, ale ${count} obrazy poza pierwszymi czterema nie dotarły do jego folderu. Wyślij je ponownie, jeśli są potrzebne.`;
           case "many":
-            return `Wiadomość dla ${crewmate} jest zachowana, ale ${count} obrazów poza pierwszymi czterema nie dotarło do jego folderu. Wyślij je ponownie, jeśli są potrzebne.`;
+            return `Wiadomość dla ${helper} jest zachowana, ale ${count} obrazów poza pierwszymi czterema nie dotarło do jego folderu. Wyślij je ponownie, jeśli są potrzebne.`;
           default:
-            return `Wiadomość dla ${crewmate} jest zachowana, ale ${count} obrazu poza pierwszymi czterema nie dotarło do jego folderu. Wyślij je ponownie, jeśli są potrzebne.`;
+            return `Wiadomość dla ${helper} jest zachowana, ale ${count} obrazu poza pierwszymi czterema nie dotarło do jego folderu. Wyślij je ponownie, jeśli są potrzebne.`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `A mensagem para ${crewmate} foi guardada, mas ${count} imagem depois das quatro primeiras não chegou à sua pasta. Envie-a de novo se for necessária.`;
+            return `A mensagem para ${helper} foi guardada, mas ${count} imagem depois das quatro primeiras não chegou à sua pasta. Envie-a de novo se for necessária.`;
           case "many":
-            return `A mensagem para ${crewmate} foi guardada, mas ${count} de imagens depois das quatro primeiras não chegaram à sua pasta. Envie-as de novo se forem necessárias.`;
+            return `A mensagem para ${helper} foi guardada, mas ${count} de imagens depois das quatro primeiras não chegaram à sua pasta. Envie-as de novo se forem necessárias.`;
           default:
-            return `A mensagem para ${crewmate} foi guardada, mas ${count} imagens depois das quatro primeiras não chegaram à sua pasta. Envie-as de novo se forem necessárias.`;
+            return `A mensagem para ${helper} foi guardada, mas ${count} imagens depois das quatro primeiras não chegaram à sua pasta. Envie-as de novo se forem necessárias.`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Сообщение помощнику ${crewmate} сохранено, но ${count} изображение сверх первых четырёх не попало в его папку. Отправьте его ещё раз, если оно нужно.`;
+            return `Сообщение помощнику ${helper} сохранено, но ${count} изображение сверх первых четырёх не попало в его папку. Отправьте его ещё раз, если оно нужно.`;
           case "few":
-            return `Сообщение помощнику ${crewmate} сохранено, но ${count} изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
+            return `Сообщение помощнику ${helper} сохранено, но ${count} изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
           case "many":
-            return `Сообщение помощнику ${crewmate} сохранено, но ${count} изображений сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
+            return `Сообщение помощнику ${helper} сохранено, но ${count} изображений сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
           default:
-            return `Сообщение помощнику ${crewmate} сохранено, но ${count} изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
+            return `Сообщение помощнику ${helper} сохранено, но ${count} изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
           default:
-            return `Tin nhắn gửi ${crewmate} đã được giữ lại, nhưng ${count} ảnh sau bốn ảnh đầu tiên không tới được thư mục của nó. Hãy gửi lại nếu cần.`;
+            return `Tin nhắn gửi ${helper} đã được giữ lại, nhưng ${count} ảnh sau bốn ảnh đầu tiên không tới được thư mục của nó. Hãy gửi lại nếu cần.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input2.count)) {
           default:
-            return `发给 ${crewmate} 的消息已保存，但前四张之后有 ${count} 张图片没有到达它的文件夹。如有需要，请重新发送。`;
+            return `发给 ${helper} 的消息已保存，但前四张之后有 ${count} 张图片没有到达它的文件夹。如有需要，请重新发送。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input2.count)) {
           default:
-            return `傳給 ${crewmate} 的訊息已保存，但前四張之後有 ${count} 張圖片沒有送達它的資料夾。如有需要，請重新傳送。`;
+            return `傳給 ${helper} 的訊息已保存，但前四張之後有 ${count} 張圖片沒有送達它的資料夾。如有需要，請重新傳送。`;
         }
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Ţĥé ɱéššáĝé ţö ${crewmate} îš ķéþţ, ƀûţ ${count} þîçţûŕé þášţ ţĥé ƒîŕšţ ƒöûŕ ðîð ñöţ ŕéáçĥ îţš ƒöļðéŕ. Šéñð îţ áĝáîñ îƒ îţ îš ñééðéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ţĥé ɱéššáĝé ţö ${helper} îš ķéþţ, ƀûţ ${count} þîçţûŕé þášţ ţĥé ƒîŕšţ ƒöûŕ ðîð ñöţ ŕéáçĥ îţš ƒöļðéŕ. Šéñð îţ áĝáîñ îƒ îţ îš ñééðéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Ţĥé ɱéššáĝé ţö ${crewmate} îš ķéþţ, ƀûţ ${count} þîçţûŕéš þášţ ţĥé ƒîŕšţ ƒöûŕ ðîð ñöţ ŕéáçĥ îţš ƒöļðéŕ. Šéñð ţĥéɱ áĝáîñ îƒ ţĥéý áŕé ñééðéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ţĥé ɱéššáĝé ţö ${helper} îš ķéþţ, ƀûţ ${count} þîçţûŕéš þášţ ţĥé ƒîŕšţ ƒöûŕ ðîð ñöţ ŕéáçĥ îţš ƒöļðéŕ. Šéñð ţĥéɱ áĝáîñ îƒ ţĥéý áŕé ñééðéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `‮The message to ‬${crewmate}‮ is kept, but ‬${count}‮ picture past the first four did not reach its folder. Send it again if it is needed.‬`;
+            return `‮The message to ‬${helper}‮ is kept, but ‬${count}‮ picture past the first four did not reach its folder. Send it again if it is needed.‬`;
           default:
-            return `‮The message to ‬${crewmate}‮ is kept, but ‬${count}‮ pictures past the first four did not reach its folder. Send them again if they are needed.‬`;
+            return `‮The message to ‬${helper}‮ is kept, but ‬${count}‮ pictures past the first four did not reach its folder. Send them again if they are needed.‬`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `The message to ${crewmate} is kept, but ${count} picture past the first four did not reach its folder. Send it again if it is needed.`;
+        return `The message to ${helper} is kept, but ${count} picture past the first four did not reach its folder. Send it again if it is needed.`;
       default:
-        return `The message to ${crewmate} is kept, but ${count} pictures past the first four did not reach its folder. Send them again if they are needed.`;
+        return `The message to ${helper} is kept, but ${count} pictures past the first four did not reach its folder. Send them again if they are needed.`;
     }
   }
-  function crewmatePlaceholderIdle() {
+  function helperPlaceholderIdle() {
     switch (currentLanguage()) {
       case "ar":
         return `قل للمساعد ما يفعله بعد ذلك`;
@@ -77499,7 +77499,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tell the helper what to do next`;
   }
-  function crewmatePlaceholderIdleNamed(input2) {
+  function helperPlaceholderIdleNamed(input2) {
     const helper = input2.helper;
     switch (currentLanguage()) {
       case "ar":
@@ -77535,7 +77535,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tell the ${helper} what to do next`;
   }
-  function crewmatePlaceholderWorking() {
+  function helperPlaceholderWorking() {
     switch (currentLanguage()) {
       case "ar":
         return `قل شيئًا للمساعد؛ يسمعه في خطوته التالية`;
@@ -77570,7 +77570,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tell the helper something; it hears it at its next step`;
   }
-  function crewmatePlaceholderWorkingNamed(input2) {
+  function helperPlaceholderWorkingNamed(input2) {
     const helper = input2.helper;
     switch (currentLanguage()) {
       case "ar":
@@ -77606,7 +77606,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tell the ${helper} something for the next step`;
   }
-  function crewmatePlan() {
+  function helperPlan() {
     switch (currentLanguage()) {
       case "ar":
         return `الخطة`;
@@ -77641,7 +77641,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Plan`;
   }
-  function crewmateProgress() {
+  function helperProgress() {
     switch (currentLanguage()) {
       case "ar":
         return `التقدّم`;
@@ -77676,7 +77676,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Progress`;
   }
-  function crewmateQueued() {
+  function helperQueued() {
     switch (currentLanguage()) {
       case "ar":
         return `في قائمة الانتظار`;
@@ -77711,7 +77711,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `queued`;
   }
-  function crewmateReport() {
+  function helperReport() {
     switch (currentLanguage()) {
       case "ar":
         return `التقرير`;
@@ -77746,7 +77746,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Report`;
   }
-  function crewmateRoutedAgain(input2) {
+  function helperRoutedAgain(input2) {
     const left = input2.left;
     const model = input2.model;
     switch (currentLanguage()) {
@@ -77783,7 +77783,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${left} is on no level in Settings any more, so this task now uses ${model}`;
   }
-  function crewmateRunning() {
+  function helperRunning() {
     switch (currentLanguage()) {
       case "ar":
         return `قيد التشغيل…`;
@@ -77818,7 +77818,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `running…`;
   }
-  function crewmateSendsTo() {
+  function helperSendsTo() {
     switch (currentLanguage()) {
       case "ar":
         return `إلى المساعد`;
@@ -77853,7 +77853,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `to the helper`;
   }
-  function crewmateSendsToNamed(input2) {
+  function helperSendsToNamed(input2) {
     const helper = input2.helper;
     switch (currentLanguage()) {
       case "ar":
@@ -77889,7 +77889,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `to the ${helper}`;
   }
-  function crewmateShowCard() {
+  function helperShowCard() {
     switch (currentLanguage()) {
       case "ar":
         return `عرض البطاقة`;
@@ -77924,7 +77924,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show the card`;
   }
-  function crewmateSpentCredits(input2) {
+  function helperSpentCredits(input2) {
     const provider = input2.provider;
     const time2 = input2.time;
     switch (currentLanguage()) {
@@ -77961,7 +77961,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${provider}'s extra usage is used up until ${time2}`;
   }
-  function crewmateSpentLimit(input2) {
+  function helperSpentLimit(input2) {
     const limit = input2.limit;
     const provider = input2.provider;
     const time2 = input2.time;
@@ -77999,7 +77999,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${provider}'s own limit for ${limit} is used up until ${time2}`;
   }
-  function crewmateSpentMove(input2) {
+  function helperSpentMove(input2) {
     const move = input2.move;
     const spent = input2.spent;
     switch (currentLanguage()) {
@@ -78036,7 +78036,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${move}: ${spent}`;
   }
-  function crewmateSpentMoveSentence(input2) {
+  function helperSpentMoveSentence(input2) {
     const move = input2.move;
     const spent = input2.spent;
     switch (currentLanguage()) {
@@ -78073,7 +78073,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${move} ${spent}.`;
   }
-  function crewmateSpentUnknown(input2) {
+  function helperSpentUnknown(input2) {
     const provider = input2.provider;
     switch (currentLanguage()) {
       case "ar":
@@ -78109,7 +78109,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${provider}'s allowance is used up`;
   }
-  function crewmateSpentUntil(input2) {
+  function helperSpentUntil(input2) {
     const provider = input2.provider;
     const time2 = input2.time;
     switch (currentLanguage()) {
@@ -78146,7 +78146,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${provider}'s allowance is used up until ${time2}`;
   }
-  function crewmateStop() {
+  function helperStop() {
     switch (currentLanguage()) {
       case "ar":
         return `إيقاف`;
@@ -78181,7 +78181,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stop`;
   }
-  function crewmateStoppedApp() {
+  function helperStoppedApp() {
     switch (currentLanguage()) {
       case "ar":
         return `أُوقف دوره.`;
@@ -78216,7 +78216,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its turn was stopped.`;
   }
-  function crewmateStoppedCaptain() {
+  function helperStoppedPerson() {
     switch (currentLanguage()) {
       case "ar":
         return `أوقفت دوره.`;
@@ -78251,7 +78251,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You stopped its turn.`;
   }
-  function crewmateStoppedFirstmate() {
+  function helperStoppedGm() {
     switch (currentLanguage()) {
       case "ar":
         return `أوقف GM دوره.`;
@@ -78286,7 +78286,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM stopped its turn.`;
   }
-  function crewmateStopping() {
+  function helperStopping() {
     switch (currentLanguage()) {
       case "ar":
         return `جارٍ الإيقاف…`;
@@ -78321,7 +78321,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stopping…`;
   }
-  function crewmateSwitchAfterTurn(input2) {
+  function helperSwitchAfterTurn(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -78357,7 +78357,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} will move once its turn ends.`;
   }
-  function crewmateSwitchAlreadyThere(input2) {
+  function helperSwitchAlreadyThere(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -78393,7 +78393,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} already runs on that account.`;
   }
-  function crewmateSwitchBusy(input2) {
+  function helperSwitchBusy(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -78429,7 +78429,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} is working, so it stays on its account until its turn ends.`;
   }
-  function crewmateSwitchDone(input2) {
+  function helperSwitchDone(input2) {
     const account = input2.account;
     const task = input2.task;
     switch (currentLanguage()) {
@@ -78466,7 +78466,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} moved to ${account}; it keeps its conversation.`;
   }
-  function crewmateSwitchElsewhere(input2) {
+  function helperSwitchElsewhere(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -78502,7 +78502,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} runs on another computer, so it keeps that computer's account.`;
   }
-  function crewmateSwitchMoving(input2) {
+  function helperSwitchMoving(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -78538,7 +78538,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} is already moving.`;
   }
-  function crewmateSwitchNoModel(input2) {
+  function helperSwitchNoModel(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -78574,7 +78574,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} has no model to reopen on.`;
   }
-  function crewmateSwitchNotForProject(input2) {
+  function helperSwitchNotForProject(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -78610,7 +78610,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} stays on its account: that account's Use on leaves out its project.`;
   }
-  function crewmateSwitchNotRunning() {
+  function helperSwitchNotRunning() {
     switch (currentLanguage()) {
       case "ar":
         return `تلك المهمة لا تعمل.`;
@@ -78645,7 +78645,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `That task is not running.`;
   }
-  function crewmateSwitchOtherProvider(input2) {
+  function helperSwitchOtherProvider(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -78681,7 +78681,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} runs on another provider, so it stays on its account.`;
   }
-  function crewmateUndelivered() {
+  function helperUndelivered() {
     switch (currentLanguage()) {
       case "ar":
         return `لم يُسلَّم`;
@@ -78716,7 +78716,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `never delivered`;
   }
-  function crewmateUnreadable() {
+  function helperUnreadable() {
     switch (currentLanguage()) {
       case "ar":
         return `تعذّرت قراءة محادثة المساعد هذا.`;
@@ -78751,7 +78751,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This helper's session could not be read.`;
   }
-  function crewmateWaiting() {
+  function helperWaiting() {
     switch (currentLanguage()) {
       case "ar":
         return `بانتظارك`;
@@ -78786,7 +78786,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting on you`;
   }
-  function crewmateWaitsForModel(input2) {
+  function helperWaitsForModel(input2) {
     const left = input2.left;
     switch (currentLanguage()) {
       case "ar":
@@ -78822,7 +78822,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${left} is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can`;
   }
-  function crewmateWaitsForUpdate(input2) {
+  function helperWaitsForUpdate(input2) {
     const computer = input2.computer;
     const left = input2.left;
     switch (currentLanguage()) {
@@ -78859,7 +78859,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${left} is on no level in Settings any more, and ${computer} needs an update before this task can move to another model there, so it waits until then`;
   }
-  function crewmateWorking() {
+  function helperWorking() {
     switch (currentLanguage()) {
       case "ar":
         return `جارٍ العمل…`;
@@ -81405,7 +81405,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} tasks stayed on ${from}, out of reach, so it stays on your list.`;
     }
   }
-  function devicesFirstMatesAdd() {
+  function devicesGmsAdd() {
     switch (currentLanguage()) {
       case "ar":
         return `إضافة GM آخر`;
@@ -81440,7 +81440,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add another GM`;
   }
-  function devicesFirstMatesAnswers() {
+  function devicesGmsAnswers() {
     switch (currentLanguage()) {
       case "ar":
         return `يستجيب الآن`;
@@ -81475,7 +81475,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Answers now`;
   }
-  function devicesFirstMatesCannotControl() {
+  function devicesGmsCannotControl() {
     switch (currentLanguage()) {
       case "ar":
         return `لا يمكنه التحكم فيه`;
@@ -81510,7 +81510,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cannot control it`;
   }
-  function devicesFirstMatesChecking() {
+  function devicesGmsChecking() {
     switch (currentLanguage()) {
       case "ar":
         return `جارٍ التحقق…`;
@@ -81545,7 +81545,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Checking…`;
   }
-  function devicesFirstMatesLineOwnNamed(input2) {
+  function devicesGmsLineOwnNamed(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
@@ -81581,7 +81581,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM on ${name}`;
   }
-  function devicesFirstMatesManage() {
+  function devicesGmsManage() {
     switch (currentLanguage()) {
       case "ar":
         return `إدارة GM`;
@@ -81616,7 +81616,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Manage GMs`;
   }
-  function devicesFirstMatesMenu() {
+  function devicesGmsMenu() {
     switch (currentLanguage()) {
       case "ar":
         return `GM لديك`;
@@ -81651,7 +81651,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GMs`;
   }
-  function devicesFirstMatesNotAnswering() {
+  function devicesGmsNotAnswering() {
     switch (currentLanguage()) {
       case "ar":
         return `لا يستجيب من هنا`;
@@ -81686,7 +81686,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not answering from here`;
   }
-  function devicesFirstMatesRefusedBusy() {
+  function devicesGmsRefusedBusy() {
     switch (currentLanguage()) {
       case "ar":
         return `لم يتم التبديل: هناك تبديل أو انضمام آخر قيد التنفيذ. حاول مرة أخرى بعد قليل.`;
@@ -81721,7 +81721,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not switched: another switch or join is under way. Try again in a moment.`;
   }
-  function devicesFirstMatesRefusedNotKept() {
+  function devicesGmsRefusedNotKept() {
     switch (currentLanguage()) {
       case "ar":
         return `لم يتم التبديل: لم يعد هذا الكمبيوتر يحتفظ بـ GM هذا.`;
@@ -81756,7 +81756,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not switched: this computer no longer keeps this GM.`;
   }
-  function devicesFirstMatesShownNow() {
+  function devicesGmsShownNow() {
     switch (currentLanguage()) {
       case "ar":
         return `معروض الآن`;
@@ -81791,7 +81791,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Shown now`;
   }
-  function devicesFirstMatesSwitch() {
+  function devicesGmsSwitch() {
     switch (currentLanguage()) {
       case "ar":
         return `تبديل GM`;
@@ -81826,7 +81826,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Switch GM`;
   }
-  function devicesFirstMatesSwitchNamed(input2) {
+  function devicesGmsSwitchNamed(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
@@ -81862,7 +81862,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Switch GM, showing ${name}`;
   }
-  function devicesFirstMatesThisComputer() {
+  function devicesGmsThisComputer() {
     switch (currentLanguage()) {
       case "ar":
         return `على هذا الكمبيوتر`;
@@ -85973,7 +85973,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} uses SSH now. After the move, the GM there takes over its work and needs no SSH connection to it.`;
   }
-  function devicesMoveFirstMateStops(input2) {
+  function devicesMoveGmStops(input2) {
     const computer = input2.computer;
     const provider = input2.provider;
     switch (currentLanguage()) {
@@ -91852,7 +91852,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Log in there, and HeyGM starts by itself.`;
   }
-  function devicesRestartOtherFirstmate(input2) {
+  function devicesRestartOtherGm(input2) {
     const device = input2.device;
     switch (currentLanguage()) {
       case "ar":
@@ -91888,7 +91888,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${device} runs work for another GM now.`;
   }
-  function devicesRestartOtherFirstmateNext() {
+  function devicesRestartOtherGmNext() {
     switch (currentLanguage()) {
       case "ar":
         return `لم يُعَد تشغيل أي شيء هناك.`;
@@ -104188,7 +104188,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Built in place`;
   }
-  function feedByCaptain() {
+  function feedByPerson() {
     switch (currentLanguage()) {
       case "ar":
         return `أنت · `;
@@ -104223,7 +104223,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You · `;
   }
-  function feedByCaptainInPanel(input2) {
+  function feedByPersonInPanel(input2) {
     const panel = input2.panel;
     switch (currentLanguage()) {
       case "ar":
@@ -104259,7 +104259,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You, in the ${panel} panel · `;
   }
-  function feedByFirstMate() {
+  function feedByGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM · `;
@@ -104294,7 +104294,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM · `;
   }
-  function feedCaptainImage() {
+  function feedPersonImage() {
     switch (currentLanguage()) {
       case "ar":
         return `أنت: صورة`;
@@ -104329,7 +104329,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You: image`;
   }
-  function feedCaptainSaid(input2) {
+  function feedPersonSaid(input2) {
     const preview = input2.preview;
     switch (currentLanguage()) {
       case "ar":
@@ -104365,7 +104365,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You: ${preview}`;
   }
-  function feedCaptainSet(input2) {
+  function feedPersonSet(input2) {
     const text = input2.text;
     switch (currentLanguage()) {
       case "ar":
@@ -104401,7 +104401,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You · ${text}`;
   }
-  function feedCaptainSetInPanel(input2) {
+  function feedPersonSetInPanel(input2) {
     const panel = input2.panel;
     const text = input2.text;
     switch (currentLanguage()) {
@@ -106393,7 +106393,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} left.`;
   }
-  function feedComputerOtherFirstMate(input2) {
+  function feedComputerOtherGm(input2) {
     const here = input2.here;
     const name = input2.name;
     const projects = input2.projects;
@@ -106724,7 +106724,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stopped: nothing under it went ahead`;
   }
-  function feedCrewMemoryHeld(input2) {
+  function feedStudioMemoryHeld(input2) {
     const program2 = input2.program;
     switch (currentLanguage()) {
       case "ar":
@@ -106760,7 +106760,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Slowed ${program2}: memory limit reached`;
   }
-  function feedCrewMemoryHeldAny() {
+  function feedStudioMemoryHeldAny() {
     switch (currentLanguage()) {
       case "ar":
         return `تم إبطاء برامج هذه المهمة: بلغ حد الذاكرة`;
@@ -106795,7 +106795,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Slowed this task's programs: memory limit reached`;
   }
-  function feedCrewMemoryRefused(input2) {
+  function feedStudioMemoryRefused(input2) {
     const program2 = input2.program;
     switch (currentLanguage()) {
       case "ar":
@@ -106831,7 +106831,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Refused more memory to ${program2}: memory limit reached`;
   }
-  function feedCrewMemoryRefusedAny() {
+  function feedStudioMemoryRefusedAny() {
     switch (currentLanguage()) {
       case "ar":
         return `رُفض طلب أحد البرامج لمزيد من الذاكرة: بلغ حد الذاكرة`;
@@ -106866,7 +106866,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Refused a program more memory: memory limit reached`;
   }
-  function feedCrewMemoryStopped(input2) {
+  function feedStudioMemoryStopped(input2) {
     const program2 = input2.program;
     switch (currentLanguage()) {
       case "ar":
@@ -106902,7 +106902,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Computer stopped ${program2}: out of memory`;
   }
-  function feedCrewMemoryStoppedAny() {
+  function feedStudioMemoryStoppedAny() {
     switch (currentLanguage()) {
       case "ar":
         return `أوقف الكمبيوتر برنامجًا: نفدت الذاكرة`;
@@ -107509,7 +107509,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Finished`;
   }
-  function feedFirstMateMovedKeptConversation(input2) {
+  function feedGmMovedKeptConversation(input2) {
     const model = input2.model;
     const provider = input2.provider;
     switch (currentLanguage()) {
@@ -107546,7 +107546,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM moved to ${provider} (${model}); it keeps its conversation.`;
   }
-  function feedFirstMateMovedNewConversation(input2) {
+  function feedGmMovedNewConversation(input2) {
     const model = input2.model;
     const provider = input2.provider;
     switch (currentLanguage()) {
@@ -107583,7 +107583,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM moved to ${provider} (${model}); it starts a new conversation there.`;
   }
-  function feedFirstMateProblem(input2) {
+  function feedGmProblem(input2) {
     const problem = input2.problem;
     switch (currentLanguage()) {
       case "ar":
@@ -107619,7 +107619,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM · problem: ${problem}`;
   }
-  function feedFirstMateRenewedInstructions(input2) {
+  function feedGmRenewedInstructions(input2) {
     const model = input2.model;
     const provider = input2.provider;
     switch (currentLanguage()) {
@@ -107656,7 +107656,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM's instructions changed, so it carries on in a new conversation on ${provider} (${model}).`;
   }
-  function feedFirstMateSaid(input2) {
+  function feedGmSaid(input2) {
     const text = input2.text;
     switch (currentLanguage()) {
       case "ar":
@@ -107692,7 +107692,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM: ${text}`;
   }
-  function feedFirstMateSet(input2) {
+  function feedGmSet(input2) {
     const text = input2.text;
     switch (currentLanguage()) {
       case "ar":
@@ -107728,7 +107728,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM · ${text}`;
   }
-  function feedFirstmateStepFiled(input2) {
+  function feedGmStepFiled(input2) {
     const change = input2.change;
     switch (currentLanguage()) {
       case "ar":
@@ -107764,7 +107764,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Filed for your GM when ${change} merged, as its merge card listed`;
   }
-  function feedFirstmateStepFiledWhy(input2) {
+  function feedGmStepFiledWhy(input2) {
     const change = input2.change;
     const why = input2.why;
     switch (currentLanguage()) {
@@ -107801,7 +107801,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Filed for your GM when ${change} merged, as its merge card listed: ${why}`;
   }
-  function feedFirstmateWaitedOnCommand(input2) {
+  function feedGmWaitedOnCommand(input2) {
     const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
@@ -107873,7 +107873,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your merge of "${task}" is kept, and its change keeps its place. It merges once its helper says your newer words leave the work you approved as it was.`;
   }
-  function feedHandedToFirstmate() {
+  function feedHandedToGm() {
     switch (currentLanguage()) {
       case "ar":
         return `سُلّمت إلى GM، الذي ينفّذها بأدواته الخاصة`;
@@ -108665,7 +108665,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Noted: The app's kept merge approval ended: ${why}.`;
   }
-  function feedNotedMergeKeptEndedCaptain(input2) {
+  function feedNotedMergeKeptEndedPerson(input2) {
     const why = input2.why;
     switch (currentLanguage()) {
       case "ar":
@@ -108846,7 +108846,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Problem: ${problem}`;
   }
-  function feedProblemFirstMateTold() {
+  function feedProblemGmTold() {
     switch (currentLanguage()) {
       case "ar":
         return `حدث خطأ - أُبلغ GM`;
@@ -108881,7 +108881,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `something went wrong - your GM is told`;
   }
-  function feedProblemNamedFirstMateTold(input2) {
+  function feedProblemNamedGmTold(input2) {
     const problem = input2.problem;
     switch (currentLanguage()) {
       case "ar":
@@ -112139,7 +112139,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stays on this computer`;
   }
-  function firstCrewmateCards() {
+  function firstHelperCards() {
     switch (currentLanguage()) {
       case "ar":
         return `عندما تكون لديه إجابة، أو يحتاج إلى أن تختار، أعيد ذلك إليك هنا في بطاقة مثل هذه. البطاقات وحدها هي ما يحتاج إليك.`;
@@ -112174,7 +112174,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When it has an answer, or needs you to choose, I bring that back here as a card like this one. Cards are the only part that needs you.`;
   }
-  function firstCrewmateHandoff() {
+  function firstHelperHandoff() {
     switch (currentLanguage()) {
       case "ar":
         return `سلّمت طلبك إلى أحد المساعدين. يعمل في الخلفية، وقد يستغرق ذلك بعض الوقت.`;
@@ -112209,7 +112209,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I gave your ask to a helper. It works in the background, and that can take a while.`;
   }
-  function firstCrewmateLater() {
+  function firstHelperLater() {
     switch (currentLanguage()) {
       case "ar":
         return `لاحقًا`;
@@ -112244,7 +112244,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Later`;
   }
-  function firstCrewmateLaterCard() {
+  function firstHelperLaterCard() {
     switch (currentLanguage()) {
       case "ar":
         return `تعود بطاقة إلى هنا`;
@@ -112279,7 +112279,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A card comes back here`;
   }
-  function firstCrewmateLaterWhat() {
+  function firstHelperLaterWhat() {
     switch (currentLanguage()) {
       case "ar":
         return `إجابة أو خيار`;
@@ -112314,7 +112314,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `An answer or a choice`;
   }
-  function firstCrewmateNow() {
+  function firstHelperNow() {
     switch (currentLanguage()) {
       case "ar":
         return `الآن`;
@@ -112349,7 +112349,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Now`;
   }
-  function firstCrewmateNowWatch() {
+  function firstHelperNowWatch() {
     switch (currentLanguage()) {
       case "ar":
         return `لا داعي لمراقبته`;
@@ -112384,7 +112384,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No need to watch it`;
   }
-  function firstCrewmateNowWorks() {
+  function firstHelperNowWorks() {
     switch (currentLanguage()) {
       case "ar":
         return `مساعد يعمل`;
@@ -112419,7 +112419,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A helper works`;
   }
-  function firstCrewmatePutAway() {
+  function firstHelperPutAway() {
     switch (currentLanguage()) {
       case "ar":
         return `يمكنك إخفاء هذه البطاقة. يستمر العمل، ويمكنك أن تطلب مني شيئًا آخر في الأثناء.`;
@@ -112454,7 +112454,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You can put this card away. The work goes on, and you can ask me for something else meanwhile.`;
   }
-  function firstCrewmateTitle() {
+  function firstHelperTitle() {
     switch (currentLanguage()) {
       case "ar":
         return `أحد المساعدين يتولى الأمر`;
@@ -143115,7 +143115,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${asker} asks before “${action}”`;
   }
-  function integrationsConfirmWhyCrewmate() {
+  function integrationsConfirmWhyHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `السبب، بكلمات المساعد`;
@@ -143150,7 +143150,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why, in the helper’s words`;
   }
-  function integrationsConfirmWhyFirstmate() {
+  function integrationsConfirmWhyGm() {
     switch (currentLanguage()) {
       case "ar":
         return `السبب، بكلمات GM`;
@@ -159203,7 +159203,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Sent ${change} for review on ${place2}.`;
   }
-  function mergeSetByFirstMate() {
+  function mergeSetByGm() {
     switch (currentLanguage()) {
       case "ar":
         return `ضبطه GM لهذه المهمة.`;
@@ -163239,7 +163239,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When a task asks before it spends more`;
   }
-  function panelChangeCrewGrouping() {
+  function panelChangeStudioGrouping() {
     switch (currentLanguage()) {
       case "ar":
         return `كيف تجمّع رسوم المساعدين المتحركة المساعدين`;
@@ -163274,7 +163274,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How the helper animation groups your helpers`;
   }
-  function panelChangeCrewLabels() {
+  function panelChangeStudioLabels() {
     switch (currentLanguage()) {
       case "ar":
         return `ما تعرضه تسميات المساعدين`;
@@ -163309,7 +163309,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What the helper labels show`;
   }
-  function panelChangeCrewModelNames() {
+  function panelChangeStudioModelNames() {
     switch (currentLanguage()) {
       case "ar":
         return `إظهار تسميات المساعدين`;
@@ -163344,7 +163344,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show the helper labels`;
   }
-  function panelChangeCrewReasoning() {
+  function panelChangeStudioReasoning() {
     switch (currentLanguage()) {
       case "ar":
         return `مدى تفكير المساعدين`;
@@ -163379,7 +163379,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How hard your helpers think`;
   }
-  function panelChangeCrewSlots() {
+  function panelChangeStudioSlots() {
     switch (currentLanguage()) {
       case "ar":
         return `نماذج المساعدين`;
@@ -163414,7 +163414,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your helpers' models`;
   }
-  function panelChangeCrewSlotsReset() {
+  function panelChangeStudioSlotsReset() {
     switch (currentLanguage()) {
       case "ar":
         return `إعادة ضبط نماذج المساعدين`;
@@ -163449,7 +163449,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Reset your helpers' models`;
   }
-  function panelChangeCrewSpeed() {
+  function panelChangeStudioSpeed() {
     switch (currentLanguage()) {
       case "ar":
         return `سرعة المساعدين`;
@@ -163799,7 +163799,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Talk instead of type`;
   }
-  function panelChangeFirstmateAccount() {
+  function panelChangeGmAccount() {
     switch (currentLanguage()) {
       case "ar":
         return `حساب GM`;
@@ -163834,7 +163834,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The GM's account`;
   }
-  function panelChangeFirstmateModel() {
+  function panelChangeGmModel() {
     switch (currentLanguage()) {
       case "ar":
         return `نموذج GM`;
@@ -167275,7 +167275,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${title} is being built by ${task}. Remove it once that task's turn ends.`;
   }
-  function panelRemoveBuildingCrew(input2) {
+  function panelRemoveBuildingStudio(input2) {
     const title = input2.title;
     switch (currentLanguage()) {
       case "ar":
@@ -168545,7 +168545,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This panel stopped responding.`;
   }
-  function panelViewCaptainMessages() {
+  function panelViewPersonMessages() {
     switch (currentLanguage()) {
       case "ar":
         return `رسائلك إلى GM`;
@@ -168791,7 +168791,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Decided automatically: ${label}`;
   }
-  function pastEndingCrewmateChose(input2) {
+  function pastEndingHelperChose(input2) {
     const label = input2.label;
     switch (currentLanguage()) {
       case "ar":
@@ -168897,7 +168897,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Closed as a duplicate`;
   }
-  function pastEndingFirstmateChose(input2) {
+  function pastEndingGmChose(input2) {
     const label = input2.label;
     switch (currentLanguage()) {
       case "ar":
@@ -177992,7 +177992,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This automation comes from ${json2} and ${md} in the project's repository. Change those files on its default branch to change it.`;
   }
-  function projectFilesRunbookPartCrew() {
+  function projectFilesRunbookPartStudio() {
     switch (currentLanguage()) {
       case "ar":
         return `أقسام المساعدين`;
@@ -186360,7 +186360,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `chose "${label}"`;
   }
-  function recordClosedCrewAnswerCarriesOn(input2) {
+  function recordClosedStudioAnswerCarriesOn(input2) {
     const key2 = input2.key;
     const title = input2.title;
     switch (currentLanguage()) {
@@ -186397,7 +186397,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `answered - its answer carries on in ${key2} "${title}"`;
   }
-  function recordClosedCrewAnswerReported() {
+  function recordClosedStudioAnswerReported() {
     switch (currentLanguage()) {
       case "ar":
         return `تمت الإجابة - قدّم مساعدها الإجابة`;
@@ -186432,7 +186432,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `answered - its helper reported the answer`;
   }
-  function recordClosedCrewFinishedOnWord() {
+  function recordClosedStudioFinishedOnWord() {
     switch (currentLanguage()) {
       case "ar":
         return `انتهت بناءً على كلمة المستخدم`;
@@ -186467,7 +186467,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `finished on the user's word`;
   }
-  function recordClosedCrewMergedIn(input2) {
+  function recordClosedStudioMergedIn(input2) {
     const line2 = input2.line;
     switch (currentLanguage()) {
       case "ar":
@@ -186503,7 +186503,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${line2}.`;
   }
-  function recordClosedCrewNoAnswerReported() {
+  function recordClosedStudioNoAnswerReported() {
     switch (currentLanguage()) {
       case "ar":
         return `تمت الإجابة - لم يقدّم مساعدها أي إجابة`;
@@ -186538,7 +186538,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `answered - its helper reported no answer`;
   }
-  function recordClosedCrewReleasedOutside(input2) {
+  function recordClosedStudioReleasedOutside(input2) {
     const evidence = input2.evidence;
     switch (currentLanguage()) {
       case "ar":
@@ -186574,7 +186574,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `released outside this task: ${evidence}`;
   }
-  function recordClosedCrewResultHandedOn() {
+  function recordClosedStudioResultHandedOn() {
     switch (currentLanguage()) {
       case "ar":
         return `تمت الإجابة - مُرّرت النتيجة التي قدّمتها`;
@@ -188426,7 +188426,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `superseded`;
   }
-  function recordClosedTaskCheckedByFirstmate() {
+  function recordClosedTaskCheckedByGm() {
     switch (currentLanguage()) {
       case "ar":
         return `تحقّق منها GM`;
@@ -188804,44 +188804,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `created "${title}"`;
   }
-  function recordCrewmateOnModel(input2) {
-    const crewmate = input2.crewmate;
+  function recordHelperOnModel(input2) {
+    const helper = input2.helper;
     const model = input2.model;
     switch (currentLanguage()) {
       case "ar":
-        return `${crewmate} باستخدام ${model}`;
+        return `${helper} باستخدام ${model}`;
       case "cs":
-        return `${crewmate} na modelu ${model}`;
+        return `${helper} na modelu ${model}`;
       case "de":
-        return `${crewmate} mit ${model}`;
+        return `${helper} mit ${model}`;
       case "es":
-        return `${crewmate} con ${model}`;
+        return `${helper} con ${model}`;
       case "fr":
-        return `${crewmate} avec ${model}`;
+        return `${helper} avec ${model}`;
       case "ja":
-        return `${crewmate}（${model}）`;
+        return `${helper}（${model}）`;
       case "ko":
-        return `${crewmate}, ${model} 사용`;
+        return `${helper}, ${model} 사용`;
       case "pl":
-        return `${crewmate} na modelu ${model}`;
+        return `${helper} na modelu ${model}`;
       case "pt-BR":
-        return `${crewmate} com ${model}`;
+        return `${helper} com ${model}`;
       case "ru":
-        return `${crewmate} на модели ${model}`;
+        return `${helper} на модели ${model}`;
       case "vi":
-        return `${crewmate} trên ${model}`;
+        return `${helper} trên ${model}`;
       case "zh-Hans":
-        return `${crewmate}，使用 ${model}`;
+        return `${helper}，使用 ${model}`;
       case "zh-Hant":
-        return `${crewmate}，使用 ${model}`;
+        return `${helper}，使用 ${model}`;
       case "en-XA":
-        return `[${crewmate} öñ ${model} ~~]`;
+        return `[${helper} öñ ${model} ~~]`;
       case "ar-XB":
-        return `${crewmate}‮ on ‬${model}`;
+        return `${helper}‮ on ‬${model}`;
     }
-    return `${crewmate} on ${model}`;
+    return `${helper} on ${model}`;
   }
-  function recordCrewmateRepliedNamed(input2) {
+  function recordHelperRepliedNamed(input2) {
     const helper = input2.helper;
     const title = input2.title;
     const words2 = input2.words;
@@ -188879,7 +188879,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The ${helper} replied under "${title}": ${words2}`;
   }
-  function recordCrewmateRepliedUntitledNamed(input2) {
+  function recordHelperRepliedUntitledNamed(input2) {
     const helper = input2.helper;
     const words2 = input2.words;
     switch (currentLanguage()) {
@@ -190773,7 +190773,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Computer choice`;
   }
-  function recordFactCrewmate() {
+  function recordFactHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعد`;
@@ -191088,7 +191088,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tags`;
   }
-  function recordFirstmateReplied(input2) {
+  function recordGmReplied(input2) {
     const title = input2.title;
     const words2 = input2.words;
     switch (currentLanguage()) {
@@ -191125,7 +191125,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The GM replied under "${title}": ${words2}`;
   }
-  function recordFirstmateRepliedUntitled(input2) {
+  function recordGmRepliedUntitled(input2) {
     const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
@@ -191514,7 +191514,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${words2}. ${spoken}.`;
   }
-  function recordGoCaptain() {
+  function recordGoPerson() {
     switch (currentLanguage()) {
       case "ar":
         return `أعطاه ضغطك على بدء الإذن بالبدء`;
@@ -191549,7 +191549,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your Start gave it the go`;
   }
-  function recordGoFirstmate() {
+  function recordGoGm() {
     switch (currentLanguage()) {
       case "ar":
         return `أعطاه GM الإذن بالبدء`;
@@ -192219,7 +192219,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${handoff2} The change at ${head2} counts ${lines}.`;
   }
-  function recordHelperAskFirstMate() {
+  function recordHelperAskGm() {
     switch (currentLanguage()) {
       case "ar":
         return `اطلب من GM تغيير هذه الإعدادات لهذه المهمة.`;
@@ -195327,7 +195327,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `now under "${title}" (${key2})`;
   }
-  function recordNoteCrewAnotherComputer() {
+  function recordNoteStudioAnotherComputer() {
     switch (currentLanguage()) {
       case "ar":
         return `حاسوب آخر`;
@@ -195362,7 +195362,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `another computer`;
   }
-  function recordNoteCrewAnsweredAskAgain(input2) {
+  function recordNoteStudioAnsweredAskAgain(input2) {
     const tool = input2.tool;
     const waited = input2.waited;
     switch (currentLanguage()) {
@@ -195399,7 +195399,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `answered ${tool} "ask again" for the helper: it had no answer for ${waited}`;
   }
-  function recordNoteCrewAnsweringAgain(input2) {
+  function recordNoteStudioAnsweringAgain(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
       case "ar":
@@ -195531,7 +195531,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Answering again after ${count} failed tries at its provider`;
     }
   }
-  function recordNoteCrewCommittedPersonal(input2) {
+  function recordNoteStudioCommittedPersonal(input2) {
     const sha = input2.sha;
     switch (currentLanguage()) {
       case "ar":
@@ -195567,7 +195567,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `committed ${sha} in the personal workspace`;
   }
-  function recordNoteCrewCommittedPersonalTouched(input2) {
+  function recordNoteStudioCommittedPersonalTouched(input2) {
     const files = input2.files;
     const sha = input2.sha;
     switch (currentLanguage()) {
@@ -195604,7 +195604,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `committed ${sha} in the personal workspace (${files})`;
   }
-  function recordNoteCrewContextRenewed() {
+  function recordNoteStudioContextRenewed() {
     switch (currentLanguage()) {
       case "ar":
         return `بلغت محادثتها حد سياق النموذج، لذا تستمر في محادثة جديدة؛ المحادثة السابقة محفوظة`;
@@ -195639,7 +195639,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its conversation reached the model's context limit, so it continues in a new one; the earlier one is kept`;
   }
-  function recordNoteCrewCopyFrom(input2) {
+  function recordNoteStudioCopyFrom(input2) {
     const copy = input2.copy;
     const ref = input2.ref;
     switch (currentLanguage()) {
@@ -195676,7 +195676,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${copy}, starting from ${ref}`;
   }
-  function recordNoteCrewCopyFromCurrentCommit(input2) {
+  function recordNoteStudioCopyFromCurrentCommit(input2) {
     const copy = input2.copy;
     switch (currentLanguage()) {
       case "ar":
@@ -195712,7 +195712,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${copy}, starting from the project's current commit`;
   }
-  function recordNoteCrewCopyFromLatest(input2) {
+  function recordNoteStudioCopyFromLatest(input2) {
     const copy = input2.copy;
     const ref = input2.ref;
     switch (currentLanguage()) {
@@ -195749,7 +195749,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${copy}, starting from the latest ${ref}`;
   }
-  function recordNoteCrewCopyRefreshFailed(input2) {
+  function recordNoteStudioCopyRefreshFailed(input2) {
     const copy = input2.copy;
     const error2 = input2.error;
     const ref = input2.ref;
@@ -195787,7 +195787,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${copy}; ${ref} could not be refreshed (${error2}), so it starts from the last one this machine saw`;
   }
-  function recordNoteCrewCopyRefreshFailedUnknown(input2) {
+  function recordNoteStudioCopyRefreshFailedUnknown(input2) {
     const copy = input2.copy;
     const ref = input2.ref;
     switch (currentLanguage()) {
@@ -195824,7 +195824,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${copy}; ${ref} could not be refreshed (unknown error), so it starts from the last one this machine saw`;
   }
-  function recordNoteCrewCostLimitBacklogged() {
+  function recordNoteStudioCostLimitBacklogged() {
     switch (currentLanguage()) {
       case "ar":
         return `توقفت عند حد التكلفة: نُقلت إلى المهام المؤجلة`;
@@ -195859,7 +195859,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `stopped at its cost limit: moved to the backlog`;
   }
-  function recordNoteCrewCostLimitFollows() {
+  function recordNoteStudioCostLimitFollows() {
     switch (currentLanguage()) {
       case "ar":
         return `يتبع حد تكلفتها من جديد العمل الذي فوقها أو مشروعها أو التطبيق`;
@@ -195894,7 +195894,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its cost limit follows the work above it, its project or the app again`;
   }
-  function recordNoteCrewCostLimitNone() {
+  function recordNoteStudioCostLimitNone() {
     switch (currentLanguage()) {
       case "ar":
         return `لا حد تكلفة لهذه المهمة`;
@@ -195929,7 +195929,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `no cost limit for this task`;
   }
-  function recordNoteCrewCostLimitNow(input2) {
+  function recordNoteStudioCostLimitNow(input2) {
     const limit = input2.limit;
     switch (currentLanguage()) {
       case "ar":
@@ -195965,7 +195965,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its cost limit is now ${limit}`;
   }
-  function recordNoteCrewCostLimitPassed(input2) {
+  function recordNoteStudioCostLimitPassed(input2) {
     const limit = input2.limit;
     const spent = input2.spent;
     switch (currentLanguage()) {
@@ -196002,7 +196002,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `passed its ${limit} cost limit at about ${spent}: its helper stopped at a safe point and waits for your answer`;
   }
-  function recordNoteCrewDependenciesFailed(input2) {
+  function recordNoteStudioDependenciesFailed(input2) {
     const error2 = input2.error;
     switch (currentLanguage()) {
       case "ar":
@@ -196038,7 +196038,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `could not install the project's dependencies - ${error2}; the helper can do it itself`;
   }
-  function recordNoteCrewDependenciesFetched(input2) {
+  function recordNoteStudioDependenciesFetched(input2) {
     const seconds = input2.seconds;
     switch (currentLanguage()) {
       case "ar":
@@ -196074,7 +196074,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `dependencies installed; the shared pnpm store was missing packages, so they were fetched (${seconds})`;
   }
-  function recordNoteCrewDependenciesInstalled(input2) {
+  function recordNoteStudioDependenciesInstalled(input2) {
     const seconds = input2.seconds;
     switch (currentLanguage()) {
       case "ar":
@@ -196110,7 +196110,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the project's dependencies are installed (${seconds})`;
   }
-  function recordNoteCrewEarlierConversationUnopenable() {
+  function recordNoteStudioEarlierConversationUnopenable() {
     switch (currentLanguage()) {
       case "ar":
         return `تعذّرت إعادة فتح محادثتها السابقة، لذا تبدأ محادثة جديدة`;
@@ -196145,7 +196145,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its earlier conversation could not be reopened, so it starts a fresh one`;
   }
-  function recordNoteCrewGuidanceDropped(input2) {
+  function recordNoteStudioGuidanceDropped(input2) {
     const messages = input2.messages;
     switch (currentLanguage()) {
       case "ar":
@@ -196181,7 +196181,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The GM dropped guidance waiting for its helper: ${messages}`;
   }
-  function recordNoteCrewGuidanceNeverDelivered(input2) {
+  function recordNoteStudioGuidanceNeverDelivered(input2) {
     const guidance = input2.guidance;
     const why = input2.why;
     switch (currentLanguage()) {
@@ -196218,7 +196218,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `guidance never delivered - ${why}: ${guidance}`;
   }
-  function recordNoteCrewLintAtCommit(input2) {
+  function recordNoteStudioLintAtCommit(input2) {
     const count = formatNumber(input2.count);
     const summary = input2.summary;
     switch (currentLanguage()) {
@@ -196351,7 +196351,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `lint at commit: ${count} findings - ${summary}`;
     }
   }
-  function recordNoteCrewMoveNotReopened(input2) {
+  function recordNoteStudioMoveNotReopened(input2) {
     const message = input2.message;
     switch (currentLanguage()) {
       case "ar":
@@ -196387,7 +196387,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its move could not reopen it: ${message}`;
   }
-  function recordNoteCrewMovedConversation(input2) {
+  function recordNoteStudioMovedConversation(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -196423,7 +196423,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `it moved to a new conversation on ${computer}, which cannot reopen its earlier one; the earlier one is kept`;
   }
-  function recordNoteCrewMovedNotReopened(input2) {
+  function recordNoteStudioMovedNotReopened(input2) {
     const error2 = input2.error;
     switch (currentLanguage()) {
       case "ar":
@@ -196459,7 +196459,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `it moved, but could not reopen yet: ${error2}`;
   }
-  function recordNoteCrewNewConversationFailed(input2) {
+  function recordNoteStudioNewConversationFailed(input2) {
     const message = input2.message;
     switch (currentLanguage()) {
       case "ar":
@@ -196495,7 +196495,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its new conversation could not open: ${message}`;
   }
-  function recordNoteCrewNewCopyMade() {
+  function recordNoteStudioNewCopyMade() {
     switch (currentLanguage()) {
       case "ar":
         return `أُنشئت نسخة عمل جديدة`;
@@ -196530,7 +196530,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `a new working copy was made`;
   }
-  function recordNoteCrewNewCopyMadeOn(input2) {
+  function recordNoteStudioNewCopyMadeOn(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -196566,7 +196566,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `a new working copy was made on ${computer}`;
   }
-  function recordNoteCrewPausedForRestartOn(input2) {
+  function recordNoteStudioPausedForRestartOn(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -196602,7 +196602,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `paused while HeyGM on ${computer} is restarted`;
   }
-  function recordNoteCrewPausedForUpdate() {
+  function recordNoteStudioPausedForUpdate() {
     switch (currentLanguage()) {
       case "ar":
         return `توقفت مؤقتًا ريثما يُحدَّث HeyGM`;
@@ -196637,7 +196637,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `paused while HeyGM is updated`;
   }
-  function recordNoteCrewPausedForUpdateOn(input2) {
+  function recordNoteStudioPausedForUpdateOn(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -196673,7 +196673,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `paused while HeyGM on ${computer} is updated`;
   }
-  function recordNoteCrewPersonalCommitFailed(input2) {
+  function recordNoteStudioPersonalCommitFailed(input2) {
     const reason = input2.reason;
     switch (currentLanguage()) {
       case "ar":
@@ -196709,7 +196709,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `could not commit the personal workspace, so its changes are saved there uncommitted: ${reason}`;
   }
-  function recordNoteCrewPersonalRead(input2) {
+  function recordNoteStudioPersonalRead(input2) {
     const computer = input2.computer;
     const version2 = input2.version;
     switch (currentLanguage()) {
@@ -196746,7 +196746,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Read the personal instructions and skills, version ${version2}, on ${computer}.`;
   }
-  function recordNoteCrewPlacedOnRail(input2) {
+  function recordNoteStudioPlacedOnRail(input2) {
     const placed = input2.placed;
     switch (currentLanguage()) {
       case "ar":
@@ -196782,7 +196782,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `placed on the rail: ${placed}`;
   }
-  function recordNoteCrewProgramStartedWhileWorking(input2) {
+  function recordNoteStudioProgramStartedWhileWorking(input2) {
     const key2 = input2.key;
     const title = input2.title;
     switch (currentLanguage()) {
@@ -196819,7 +196819,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `started while working on "${title}" (${key2})`;
   }
-  function recordNoteCrewQueuedGuidanceDelivered() {
+  function recordNoteStudioQueuedGuidanceDelivered() {
     switch (currentLanguage()) {
       case "ar":
         return `سُلّمت إرشادات انتظرت انتهاء دورها`;
@@ -196854,7 +196854,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Delivered guidance that waited for its turn to end`;
   }
-  function recordNoteCrewQuietFor(input2) {
+  function recordNoteStudioQuietFor(input2) {
     const minutes = input2.minutes;
     switch (currentLanguage()) {
       case "ar":
@@ -196890,7 +196890,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `quiet for ${minutes} minutes`;
   }
-  function recordNoteCrewQuietInsideCall(input2) {
+  function recordNoteStudioQuietInsideCall(input2) {
     const tool = input2.tool;
     const waited = input2.waited;
     switch (currentLanguage()) {
@@ -196927,7 +196927,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `inside ${tool} for ${waited}`;
   }
-  function recordNoteCrewQuietMayBeStuck(input2) {
+  function recordNoteStudioQuietMayBeStuck(input2) {
     const minutes = input2.minutes;
     switch (currentLanguage()) {
       case "ar":
@@ -196963,7 +196963,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `quiet for ${minutes} minutes; may be stuck`;
   }
-  function recordNoteCrewQuietMayBeStuckOn(input2) {
+  function recordNoteStudioQuietMayBeStuckOn(input2) {
     const minutes = input2.minutes;
     const waits = input2.waits;
     switch (currentLanguage()) {
@@ -197000,7 +197000,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `quiet for ${minutes} minutes; may be stuck; ${waits}`;
   }
-  function recordNoteCrewQuietSteersUnread(input2) {
+  function recordNoteStudioQuietSteersUnread(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
       case "ar":
@@ -197132,7 +197132,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} steers unread`;
     }
   }
-  function recordNoteCrewRequestLimited(input2) {
+  function recordNoteStudioRequestLimited(input2) {
     const step = input2.step;
     const tool = input2.tool;
     const waited = input2.waited;
@@ -197170,7 +197170,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `answered ${tool} for the helper after ${waited} with no progress; its last step: ${step}`;
   }
-  function recordNoteCrewRestartedAfterCrashes() {
+  function recordNoteStudioRestartedAfterCrashes() {
     switch (currentLanguage()) {
       case "ar":
         return `أعاد GM تشغيلها في محادثة جديدة، لأن التطبيق توقّف فجأة مرتين متتاليتين أثناء دورها؛ المحادثة السابقة محفوظة`;
@@ -197205,7 +197205,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the GM restarted it in a new conversation, because the app stopped unexpectedly twice in a row while its turn ran; the earlier one is kept`;
   }
-  function recordNoteCrewRestartedAfterRefusals() {
+  function recordNoteStudioRestartedAfterRefusals() {
     switch (currentLanguage()) {
       case "ar":
         return `أعاد GM تشغيلها في محادثة جديدة، لأن المزوّد ظل يرفض طلباتها بالطريقة نفسها؛ المحادثة السابقة محفوظة`;
@@ -197240,7 +197240,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the GM restarted it in a new conversation, because the provider kept refusing its requests the same way; the earlier one is kept`;
   }
-  function recordNoteCrewRuleNotesDropped() {
+  function recordNoteStudioRuleNotesDropped() {
     switch (currentLanguage()) {
       case "ar":
         return `حُذفت الأتمتة التي خدمتها هذه المهمة، لذا لم تُحفظ الملاحظات التي قدّمتها`;
@@ -197275,7 +197275,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The automation this task served was deleted, so the notes it reported were not kept`;
   }
-  function recordNoteCrewRuleNotesSaved(input2) {
+  function recordNoteStudioRuleNotesSaved(input2) {
     const rule = input2.rule;
     const version2 = input2.version;
     switch (currentLanguage()) {
@@ -197312,7 +197312,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Saved the notes of the automation "${rule}" (version ${version2})`;
   }
-  function recordNoteCrewRunWatchStarted(input2) {
+  function recordNoteStudioRunWatchStarted(input2) {
     const name = input2.name;
     const run = input2.run;
     switch (currentLanguage()) {
@@ -197349,7 +197349,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Started watching ${name} (run ${run}).`;
   }
-  function recordNoteCrewRunWatchStartedUnnamed(input2) {
+  function recordNoteStudioRunWatchStartedUnnamed(input2) {
     const run = input2.run;
     switch (currentLanguage()) {
       case "ar":
@@ -197385,7 +197385,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Started watching Run ${run} (run ${run}).`;
   }
-  function recordNoteCrewRunWatchStopped(input2) {
+  function recordNoteStudioRunWatchStopped(input2) {
     const name = input2.name;
     const run = input2.run;
     switch (currentLanguage()) {
@@ -197422,7 +197422,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stopped watching ${name} (run ${run}).`;
   }
-  function recordNoteCrewRunWatchStoppedRead(input2) {
+  function recordNoteStudioRunWatchStoppedRead(input2) {
     const name = input2.name;
     const run = input2.run;
     switch (currentLanguage()) {
@@ -197459,7 +197459,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stopped watching ${name} (run ${run}): the helper read its outcome.`;
   }
-  function recordNoteCrewSpeedConfirmed(input2) {
+  function recordNoteStudioSpeedConfirmed(input2) {
     const confirmed = input2.confirmed;
     const lead = input2.lead;
     switch (currentLanguage()) {
@@ -197496,7 +197496,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${lead}. Provider confirmed ${confirmed}.`;
   }
-  function recordNoteCrewSpeedRequested(input2) {
+  function recordNoteStudioSpeedRequested(input2) {
     const speed = input2.speed;
     switch (currentLanguage()) {
       case "ar":
@@ -197532,7 +197532,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helper speed: ${speed} requested`;
   }
-  function recordNoteCrewSpeedRequestedOn(input2) {
+  function recordNoteStudioSpeedRequestedOn(input2) {
     const model = input2.model;
     const speed = input2.speed;
     switch (currentLanguage()) {
@@ -197569,7 +197569,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${model}: ${speed} requested`;
   }
-  function recordNoteCrewSpeedSent(input2) {
+  function recordNoteStudioSpeedSent(input2) {
     const lead = input2.lead;
     const sent = input2.sent;
     switch (currentLanguage()) {
@@ -197606,7 +197606,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${lead}; ${sent} sent, not yet confirmed by the provider.`;
   }
-  function recordNoteCrewSpeedStandard(input2) {
+  function recordNoteStudioSpeedStandard(input2) {
     const lead = input2.lead;
     const reason = input2.reason;
     switch (currentLanguage()) {
@@ -197643,7 +197643,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${lead}. Using Standard on the same model and account because ${reason}.`;
   }
-  function recordNoteCrewSpeedStandardConfirmed(input2) {
+  function recordNoteStudioSpeedStandardConfirmed(input2) {
     const confirmed = input2.confirmed;
     const lead = input2.lead;
     const reason = input2.reason;
@@ -197681,7 +197681,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${lead}. Using Standard on the same model and account because ${reason}. Provider confirmed ${confirmed}.`;
   }
-  function recordNoteCrewSpeedUnnamed(input2) {
+  function recordNoteStudioSpeedUnnamed(input2) {
     const lead = input2.lead;
     const provider = input2.provider;
     switch (currentLanguage()) {
@@ -197718,7 +197718,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${lead} and sent. ${provider} does not say which speed it used.`;
   }
-  function recordNoteCrewStartedAsIs(input2) {
+  function recordNoteStudioStartedAsIs(input2) {
     const why = input2.why;
     switch (currentLanguage()) {
       case "ar":
@@ -197754,7 +197754,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `started without applying your standing directions: ${why}`;
   }
-  function recordNoteCrewTurnEndUnheard() {
+  function recordNoteStudioTurnEndUnheard() {
     switch (currentLanguage()) {
       case "ar":
         return `كان دورها قد انتهى حيث جرى، لكن خبر انتهائه لم يصل قط؛ أُنهي هنا على أنه منقطع`;
@@ -197789,7 +197789,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its turn had already ended where it ran, but that end never arrived; ended here as interrupted`;
   }
-  function recordNoteCrewWaitsForUpdateOn(input2) {
+  function recordNoteStudioWaitsForUpdateOn(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -197825,7 +197825,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `waits for HeyGM on ${computer} to be updated`;
   }
-  function recordNoteCrewWarmCopyReused() {
+  function recordNoteStudioWarmCopyReused() {
     switch (currentLanguage()) {
       case "ar":
         return `أُعيد استخدام نسخة عمل جاهزة`;
@@ -197860,7 +197860,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `a warm working copy was reused`;
   }
-  function recordNoteCrewWarmCopyReusedOn(input2) {
+  function recordNoteStudioWarmCopyReusedOn(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
@@ -197896,7 +197896,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `a warm working copy was reused on ${computer}`;
   }
-  function recordNoteCrewWhyFirstmateFinishedTurn() {
+  function recordNoteStudioWhyGmFinishedTurn() {
     switch (currentLanguage()) {
       case "ar":
         return `أنهى GM دوره دون أن يبدأها`;
@@ -197931,7 +197931,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM finished its turn without starting it`;
   }
-  function recordNoteCrewWhyFirstmateRequestLost() {
+  function recordNoteStudioWhyGmRequestLost() {
     switch (currentLanguage()) {
       case "ar":
         return `ضاع طلب GM لها`;
@@ -197966,7 +197966,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM's request for it was lost`;
   }
-  function recordNoteCrewWhyFirstmateTurnBroke() {
+  function recordNoteStudioWhyGmTurnBroke() {
     switch (currentLanguage()) {
       case "ar":
         return `انقطع دور GM`;
@@ -198001,7 +198001,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM's turn broke`;
   }
-  function recordNoteCrewWhyFirstmateTurnFailed() {
+  function recordNoteStudioWhyGmTurnFailed() {
     switch (currentLanguage()) {
       case "ar":
         return `فشل دور GM`;
@@ -198036,7 +198036,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your GM's turn failed`;
   }
-  function recordNoteCrewWhySubscriptionGone() {
+  function recordNoteStudioWhySubscriptionGone() {
     switch (currentLanguage()) {
       case "ar":
         return `كانت تعمل باشتراك لم يعد HeyGM يقدّمه`;
@@ -198071,7 +198071,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `it ran on a subscription HeyGM does not offer now`;
   }
-  function recordNoteCrewWhyTaskCancelled() {
+  function recordNoteStudioWhyTaskCancelled() {
     switch (currentLanguage()) {
       case "ar":
         return `أُلغيت المهمة أولًا`;
@@ -198106,7 +198106,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the task cancelled first`;
   }
-  function recordNoteCrewWhyTaskFailed() {
+  function recordNoteStudioWhyTaskFailed() {
     switch (currentLanguage()) {
       case "ar":
         return `فشلت المهمة أولًا`;
@@ -198141,7 +198141,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the task failed first`;
   }
-  function recordNoteCrewWhyTaskGone() {
+  function recordNoteStudioWhyTaskGone() {
     switch (currentLanguage()) {
       case "ar":
         return `لم تعد المهمة موجودة`;
@@ -200102,7 +200102,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The app approved merging ${change} at ${head2}, because this task merges on its own. It goes ahead on its own beside the approval of ${other}.`;
   }
-  function recordNoteMergeApprovedCaptain(input2) {
+  function recordNoteMergeApprovedPerson(input2) {
     const change = input2.change;
     const head2 = input2.head;
     switch (currentLanguage()) {
@@ -200139,7 +200139,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The user approved merging ${change} at ${head2}.`;
   }
-  function recordNoteMergeApprovedCaptainBeside(input2) {
+  function recordNoteMergeApprovedPersonBeside(input2) {
     const change = input2.change;
     const head2 = input2.head;
     const other = input2.other;
@@ -202471,7 +202471,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The app's kept merge approval now covers ${head2}: an independent assessment found that the repair left the approved work as it was.`;
   }
-  function recordNoteMergeKeptCoversAssessedCaptain(input2) {
+  function recordNoteMergeKeptCoversAssessedPerson(input2) {
     const head2 = input2.head;
     switch (currentLanguage()) {
       case "ar":
@@ -202579,7 +202579,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The app's kept merge approval now covers ${head2}: its helper declared that the repair leaves the approved work as it was, and the host checked its lineage.`;
   }
-  function recordNoteMergeKeptCoversDeclaredCaptain(input2) {
+  function recordNoteMergeKeptCoversDeclaredPerson(input2) {
     const head2 = input2.head;
     switch (currentLanguage()) {
       case "ar":
@@ -202687,7 +202687,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The app's kept merge approval ended: ${why}.`;
   }
-  function recordNoteMergeKeptEndedCaptain(input2) {
+  function recordNoteMergeKeptEndedPerson(input2) {
     const why = input2.why;
     switch (currentLanguage()) {
       case "ar":
@@ -203825,7 +203825,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The host would not say how the merge it took ended, so the merge stays unsent until its pull request reads merged or closed on the host; nothing is sent again.`;
   }
-  function recordNoteMergeWhyCaptainInterrupted() {
+  function recordNoteMergeWhyPersonInterrupted() {
     switch (currentLanguage()) {
       case "ar":
         return `أوقف المستخدم المساعد`;
@@ -203860,7 +203860,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the user interrupted the helper`;
   }
-  function recordNoteMergeWhyCaptainWithdrew() {
+  function recordNoteMergeWhyPersonWithdrew() {
     switch (currentLanguage()) {
       case "ar":
         return `سحبها المستخدم`;
@@ -203895,7 +203895,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the user withdrew it`;
   }
-  function recordNoteMergeWhyFirstMateInterrupted() {
+  function recordNoteMergeWhyGmInterrupted() {
     switch (currentLanguage()) {
       case "ar":
         return `أوقف GM المساعد`;
@@ -205158,7 +205158,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `review at ${reviewed} covers ${head2}: the same change`;
   }
-  function recordNoteTaskBacklogFirstmate() {
+  function recordNoteTaskBacklogGm() {
     switch (currentLanguage()) {
       case "ar":
         return `أعاد GM هذه المهمة التي بدأت إلى المهام المؤجلة. عملها محفوظ، وهي تنتظر كلمتك.`;
@@ -205193,7 +205193,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM moved this started task back to the backlog. Its work is kept, and it waits for your word.`;
   }
-  function recordNoteTaskBacklogFirstmateWhy(input2) {
+  function recordNoteTaskBacklogGmWhy(input2) {
     const why = input2.why;
     switch (currentLanguage()) {
       case "ar":
@@ -205300,7 +205300,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You moved this started task back to the backlog. Its work is kept, and it waits for your word. ${why}`;
   }
-  function recordNoteTaskCaptainStop() {
+  function recordNoteTaskPersonStop() {
     switch (currentLanguage()) {
       case "ar":
         return `سجّل GM أنك طلبت أن تنتظر هذه المهمة. تبقى متوقفة حتى تبدأ من جديد.`;
@@ -205405,7 +205405,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its conversation was folded into a summary`;
   }
-  function recordNoteTaskFiledAfterCrewmateReport() {
+  function recordNoteTaskFiledAfterHelperReport() {
     switch (currentLanguage()) {
       case "ar":
         return `أُنشئت بعد تقرير من مساعد`;
@@ -205440,7 +205440,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Filed after a helper's report`;
   }
-  function recordNoteTaskFiledAfterCrewmateReportWords() {
+  function recordNoteTaskFiledAfterHelperReportWords() {
     switch (currentLanguage()) {
       case "ar":
         return `أُنشئت بعد تقرير من مساعد نقل كلماتك`;
@@ -205939,7 +205939,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `released`;
   }
-  function recordNoteTaskLeftBacklogFirstmate() {
+  function recordNoteTaskLeftBacklogGm() {
     switch (currentLanguage()) {
       case "ar":
         return `أعاد GM بدء هذه المهمة من المهام المؤجلة. يواصل مساعدها في المحادثة نفسها.`;
@@ -207529,7 +207529,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `set to start on its own when "${title}" (${key2}) merged, as its merge card listed: ${why}`;
   }
-  function recordNoteTaskPinnedFirstmate() {
+  function recordNoteTaskPinnedGm() {
     switch (currentLanguage()) {
       case "ar":
         return `ثبّت GM هذه المهمة في أعلى المهام.`;
@@ -207994,7 +207994,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `temporary files removed, ${size}`;
   }
-  function recordNoteTaskUnpinnedFirstmate() {
+  function recordNoteTaskUnpinnedGm() {
     switch (currentLanguage()) {
       case "ar":
         return `ألغى GM تثبيت هذه المهمة في أعلى المهام.`;
@@ -211310,7 +211310,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${who} started.`;
   }
-  function recordStartedCrewmateNamed(input2) {
+  function recordStartedHelperNamed(input2) {
     const helper = input2.helper;
     switch (currentLanguage()) {
       case "ar":
@@ -211346,7 +211346,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The ${helper} started.`;
   }
-  function recordStartedCrewmateOnNamed(input2) {
+  function recordStartedHelperOnNamed(input2) {
     const helper = input2.helper;
     const model = input2.model;
     switch (currentLanguage()) {
@@ -212058,7 +212058,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No tags`;
   }
-  function recordToldCrewmate(input2) {
+  function recordToldHelper(input2) {
     const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
@@ -212094,7 +212094,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You told the helper: ${words2}`;
   }
-  function recordToldCrewmateNamed(input2) {
+  function recordToldHelperNamed(input2) {
     const helper = input2.helper;
     const words2 = input2.words;
     switch (currentLanguage()) {
@@ -212131,7 +212131,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You told the ${helper}: ${words2}`;
   }
-  function recordToldCrewmateSomething() {
+  function recordToldHelperSomething() {
     switch (currentLanguage()) {
       case "ar":
         return `قلت شيئًا للمساعد.`;
@@ -212166,7 +212166,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You told the helper something.`;
   }
-  function recordToldCrewmateSomethingNamed(input2) {
+  function recordToldHelperSomethingNamed(input2) {
     const helper = input2.helper;
     switch (currentLanguage()) {
       case "ar":
@@ -213325,7 +213325,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Every project is shown`;
   }
-  function refuseFirstMateCannotControl() {
+  function refuseGmCannotControl() {
     switch (currentLanguage()) {
       case "ar":
         return `لا يمكن لهذا الكمبيوتر التحكم فيه`;
@@ -213360,7 +213360,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer cannot control it`;
   }
-  function refuseFirstMateShownNow() {
+  function refuseGmShownNow() {
     switch (currentLanguage()) {
       case "ar":
         return `إنه معروض الآن`;
@@ -214052,7 +214052,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nothing is being found in this card`;
   }
-  function refuseOnlyOneFirstMate() {
+  function refuseOnlyOneGm() {
     switch (currentLanguage()) {
       case "ar":
         return `لا يوجد هنا سوى GM واحد`;
@@ -218490,7 +218490,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${device} had nothing of your GM's to remove.`;
   }
-  function remoteLoginOtherFirstMateNext() {
+  function remoteLoginOtherGmNext() {
     switch (currentLanguage()) {
       case "ar":
         return `أزله من GM ذاك، ثم اطلب مجددًا.`;
@@ -224636,7 +224636,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its reason`;
   }
-  function secretsApprovalReasonCrewmate() {
+  function secretsApprovalReasonHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `سبب المساعد`;
@@ -225275,7 +225275,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Save encrypted Secrets archive`;
   }
-  function secretsAskAskedFirstMate() {
+  function secretsAskAskedGm() {
     switch (currentLanguage()) {
       case "ar":
         return `طلبه GM، بكلماته.`;
@@ -225346,7 +225346,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Asked by the helper on “${task}”, in its own words.`;
   }
-  function secretsAskByCrewmate() {
+  function secretsAskByHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `كتبه المساعد. تحقّق من كل عنوان قبل أن تسجّل الدخول.`;
@@ -225381,7 +225381,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Written by the helper. Check each address before you sign in.`;
   }
-  function secretsAskByFirstMate() {
+  function secretsAskByGm() {
     switch (currentLanguage()) {
       case "ar":
         return `كتبه GM. تحقّق من كل عنوان قبل أن تسجّل الدخول.`;
@@ -234261,7 +234261,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cards shown as a stack`;
   }
-  function settingsAppearanceCrewGroupedByComputer() {
+  function settingsAppearanceStudioGroupedByComputer() {
     switch (currentLanguage()) {
       case "ar":
         return `جُمّعت رسوم المساعدين المتحركة حسب الحاسوب`;
@@ -234296,7 +234296,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helper animation grouped by computer`;
   }
-  function settingsAppearanceCrewGroupedByProject() {
+  function settingsAppearanceStudioGroupedByProject() {
     switch (currentLanguage()) {
       case "ar":
         return `جُمّعت رسوم المساعدين المتحركة حسب المشروع`;
@@ -234331,7 +234331,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helper animation grouped by project`;
   }
-  function settingsAppearanceCrewGrouping() {
+  function settingsAppearanceStudioGrouping() {
     switch (currentLanguage()) {
       case "ar":
         return `تجميع رسوم المساعدين المتحركة`;
@@ -234366,7 +234366,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Group helper animation`;
   }
-  function settingsAppearanceCrewGroupingComputer() {
+  function settingsAppearanceStudioGroupingComputer() {
     switch (currentLanguage()) {
       case "ar":
         return `حسب الحاسوب`;
@@ -234401,7 +234401,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `By computer`;
   }
-  function settingsAppearanceCrewGroupingDescription() {
+  function settingsAppearanceStudioGroupingDescription() {
     switch (currentLanguage()) {
       case "ar":
         return `أي المساعدين يجلسون معًا في رسوم المساعدين المتحركة. مضبوط على هذا الحاسوب فقط.`;
@@ -234436,7 +234436,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Which helpers sit together in the helper animation. Set on this computer only.`;
   }
-  function settingsAppearanceCrewGroupingNone() {
+  function settingsAppearanceStudioGroupingNone() {
     switch (currentLanguage()) {
       case "ar":
         return `بلا تجميع`;
@@ -234471,7 +234471,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No grouping`;
   }
-  function settingsAppearanceCrewGroupingProject() {
+  function settingsAppearanceStudioGroupingProject() {
     switch (currentLanguage()) {
       case "ar":
         return `حسب المشروع`;
@@ -234506,7 +234506,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `By project`;
   }
-  function settingsAppearanceCrewLabels() {
+  function settingsAppearanceStudioLabels() {
     switch (currentLanguage()) {
       case "ar":
         return `تسميات المساعدين`;
@@ -234541,7 +234541,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helper labels`;
   }
-  function settingsAppearanceCrewLabelsDescription() {
+  function settingsAppearanceStudioLabelsDescription() {
     switch (currentLanguage()) {
       case "ar":
         return `ما تعرضه تسمية كل مساعد. لا تظهر التسميات حيث يزدحم المساعدون.`;
@@ -234576,7 +234576,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What each helper's label shows. A crowded place shows no labels.`;
   }
-  function settingsAppearanceCrewLabelsKey() {
+  function settingsAppearanceStudioLabelsKey() {
     switch (currentLanguage()) {
       case "ar":
         return `رمز المهمة`;
@@ -234611,7 +234611,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Task key`;
   }
-  function settingsAppearanceCrewLabelsModel() {
+  function settingsAppearanceStudioLabelsModel() {
     switch (currentLanguage()) {
       case "ar":
         return `النموذج`;
@@ -234646,7 +234646,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Model`;
   }
-  function settingsAppearanceCrewLabelsOff() {
+  function settingsAppearanceStudioLabelsOff() {
     switch (currentLanguage()) {
       case "ar":
         return `متوقف`;
@@ -234681,7 +234681,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Off`;
   }
-  function settingsAppearanceCrewLabelsShort() {
+  function settingsAppearanceStudioLabelsShort() {
     switch (currentLanguage()) {
       case "ar":
         return `عنوان قصير`;
@@ -234716,7 +234716,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Short title`;
   }
-  function settingsAppearanceCrewNotGrouped() {
+  function settingsAppearanceStudioNotGrouped() {
     switch (currentLanguage()) {
       case "ar":
         return `رسوم المساعدين المتحركة بلا تجميع`;
@@ -238443,7 +238443,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `From (an X handle, such as @handle, empty for anyone)`;
   }
-  function settingsAutomationFirstMateGets() {
+  function settingsAutomationGmGets() {
     switch (currentLanguage()) {
       case "ar":
         return `ما يتلقاه GM`;
@@ -240630,7 +240630,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Notes`;
   }
-  function settingsAutomationNotesByCrew(input2) {
+  function settingsAutomationNotesByStudio(input2) {
     const date2 = input2.date;
     const version2 = input2.version;
     switch (currentLanguage()) {
@@ -242443,7 +242443,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Find a job`;
   }
-  function settingsAutomationSetUpByFirstMate() {
+  function settingsAutomationSetUpByGm() {
     switch (currentLanguage()) {
       case "ar":
         return `أعدّها GM`;
@@ -244985,7 +244985,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Auto mode`;
   }
-  function settingsClaudePolicyCrew() {
+  function settingsClaudePolicyStudio() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعدين على Claude`;
@@ -245020,7 +245020,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Claude helpers`;
   }
-  function settingsClaudePolicyCrewAskFirst() {
+  function settingsClaudePolicyStudioAskFirst() {
     switch (currentLanguage()) {
       case "ar":
         return `يعملون في وضع السؤال أولًا لـ Claude Code، لأن السياسة توقف تجاوز الأذونات والوضع التلقائي معًا. تعمل القراءات والتعديلات داخل نسخة العمل، ولا يعمل أي إجراء آخر إلا بعد موافقتك على بطاقة، مهما كان إعداد ما يُسمح للمساعدين بفعله لديك.`;
@@ -245055,7 +245055,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `They work in Claude Code's ask-first mode, because the policy turns off both permission bypass and auto mode. Reads and edits inside the working copy run; every other action runs only after your yes on a card, whatever you chose under “What helpers may do”.`;
   }
-  function settingsClaudePolicyCrewAuto() {
+  function settingsClaudePolicyStudioAuto() {
     switch (currentLanguage()) {
       case "ar":
         return `يعملون في الوضع التلقائي لـ Claude Code، لأن السياسة توقف تجاوز الأذونات. يتحقق مراجع Claude Code نفسه من كل إجراء بدلًا من مراجع HeyGM، ولا يُنفَّذ الإجراء الذي يوقفه إلا بعد موافقتك على بطاقة.`;
@@ -245090,7 +245090,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `They work in Claude Code's auto mode, because the policy turns off permission bypass. Claude Code's own reviewer checks each action in place of HeyGM's, and an action it holds runs only after your yes on a card.`;
   }
-  function settingsClaudePolicyFirstMate() {
+  function settingsClaudePolicyGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM على Claude`;
@@ -245125,7 +245125,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Claude GM`;
   }
-  function settingsClaudePolicyFirstMateStopped() {
+  function settingsClaudePolicyGmStopped() {
     switch (currentLanguage()) {
       case "ar":
         return `تُرفض أدواته، لأن السياسة تقبل أيضًا قواعد أذوناتها فقط. اطلب من مسؤولها السماح بالوضع التلقائي، أو اختر نموذجًا غير Claude.`;
@@ -247074,7 +247074,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Ask me before a job spends over`;
   }
-  function settingsCrewActions() {
+  function settingsStudioActions() {
     switch (currentLanguage()) {
       case "ar":
         return `ما يُسمح للمساعدين بفعله`;
@@ -247109,7 +247109,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What helpers may do`;
   }
-  function settingsCrewActionsAsk() {
+  function settingsStudioActionsAsk() {
     switch (currentLanguage()) {
       case "ar":
         return `السؤال أولًا`;
@@ -247144,7 +247144,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Ask first`;
   }
-  function settingsCrewActionsAskDoes() {
+  function settingsStudioActionsAskDoes() {
     switch (currentLanguage()) {
       case "ar":
         return `يسألك مساعدوك على بطاقة قبل أي أمر، أو أي تعديل خارج نسخة العمل.`;
@@ -247179,7 +247179,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your helpers ask on a card before a command, or an edit outside their working copy.`;
   }
-  function settingsCrewActionsAuto() {
+  function settingsStudioActionsAuto() {
     switch (currentLanguage()) {
       case "ar":
         return `مراجعة تلقائية`;
@@ -247214,7 +247214,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Automatic review`;
   }
-  function settingsCrewActionsAutoDoes() {
+  function settingsStudioActionsAutoDoes() {
     switch (currentLanguage()) {
       case "ar":
         return `يتحقق مراجِع أولًا من كل أمر وكل تعديل وفق قواعد مؤسستك.`;
@@ -247249,7 +247249,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A reviewer checks each command and edit against your organization's rules first.`;
   }
-  function settingsCrewActionsDescription() {
+  function settingsStudioActionsDescription() {
     switch (currentLanguage()) {
       case "ar":
         return `مقدار ما يفعله مساعدوك دون موافقتك. «وصول كامل» يشغّل كل أمر وكل تعديل. وفي «مراجعة تلقائية» يتحقق مراجِع أولًا من كل واحد منها وفق قواعد مؤسستك. و«السؤال أولًا» لا يشغّل أمرًا أو تعديلًا خارج نسخة العمل إلا بعد موافقتك على بطاقة.`;
@@ -247284,7 +247284,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How much your helpers do without your yes. Full access runs every command and edit. Automatic review has a reviewer check each one against your organization's rules first. Ask first runs a command, or an edit outside the working copy, only after your yes on a card.`;
   }
-  function settingsCrewActionsFull() {
+  function settingsStudioActionsFull() {
     switch (currentLanguage()) {
       case "ar":
         return `وصول كامل`;
@@ -247319,7 +247319,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Full access`;
   }
-  function settingsCrewActionsFullDoes() {
+  function settingsStudioActionsFullDoes() {
     switch (currentLanguage()) {
       case "ar":
         return `يشغّل مساعدوك كل أمر وكل تعديل دون سؤالك.`;
@@ -247354,7 +247354,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your helpers run every command and edit without asking.`;
   }
-  function settingsCrewActionsRunsAs(input2) {
+  function settingsStudioActionsRunsAs(input2) {
     const mode = input2.mode;
     switch (currentLanguage()) {
       case "ar":
@@ -253635,7 +253635,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No other computer could run your GM yet.`;
   }
-  function settingsDevicesAbilityFixedOwnFirstMate() {
+  function settingsDevicesAbilityFixedOwnGm() {
     switch (currentLanguage()) {
       case "ar":
         return `يشغّل GM خاصًا به أو يأخذ العمل لـ GM آخر، لذا يتحكم في هذا فقط.`;
@@ -253810,7 +253810,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The computer that runs your GM always takes work.`;
   }
-  function settingsDevicesAbilityFixedRunsFirstMate() {
+  function settingsDevicesAbilityFixedRunsGm() {
     switch (currentLanguage()) {
       case "ar":
         return `يشغّل GM، لذا يتحكم فيه دائمًا.`;
@@ -262901,7 +262901,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Remove once it is updated`;
   }
-  function settingsDevicesRemoveOtherFirstmate(input2) {
+  function settingsDevicesRemoveOtherGm(input2) {
     const device = input2.device;
     switch (currentLanguage()) {
       case "ar":
@@ -270963,7 +270963,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `works once · ${left} left`;
   }
-  function settingsFirstMatesLabel() {
+  function settingsGmsLabel() {
     switch (currentLanguage()) {
       case "ar":
         return `GM لديك`;
@@ -270998,7 +270998,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GMs`;
   }
-  function settingsFirstMatesListedAsWork(input2) {
+  function settingsGmsListedAsWork(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
@@ -271034,7 +271034,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} lists this computer as one that runs work; none runs here`;
   }
-  function settingsFirstMatesRunsWork() {
+  function settingsGmsRunsWork() {
     switch (currentLanguage()) {
       case "ar":
         return `يأخذ هذا الحاسوب العمل له`;
@@ -271069,7 +271069,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer takes work for it`;
   }
-  function settingsFirstMatesSay() {
+  function settingsGmsSay() {
     switch (currentLanguage()) {
       case "ar":
         return `تعرض النافذة واحدًا في كل مرة. بدّل من أعلى النافذة أو من هنا.`;
@@ -271104,7 +271104,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The window shows one at a time. Switch at the top of the window, or here.`;
   }
-  function settingsFirstMatesSwitch() {
+  function settingsGmsSwitch() {
     switch (currentLanguage()) {
       case "ar":
         return `تبديل`;
@@ -271139,7 +271139,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Switch`;
   }
-  function settingsFirstMatesSwitchNamed(input2) {
+  function settingsGmsSwitchNamed(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
@@ -271175,7 +271175,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Switch to ${name}`;
   }
-  function settingsFirstMatesTakeOverNamed(input2) {
+  function settingsGmsTakeOverNamed(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
@@ -273914,7 +273914,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Windows may ask about Filter Keys if you hold Shift for 8 seconds. For long talks, press it once to start and once to stop.`;
   }
-  function settingsGeneralFirstMateModel() {
+  function settingsGeneralGmModel() {
     switch (currentLanguage()) {
       case "ar":
         return `نموذج الذكاء الاصطناعي لـ GM`;
@@ -273949,7 +273949,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM’s AI model`;
   }
-  function settingsGeneralFirstMateModelAccount() {
+  function settingsGeneralGmModelAccount() {
     switch (currentLanguage()) {
       case "ar":
         return `نموذج GM وحسابه`;
@@ -277562,7 +277562,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${names} follow by themselves after.`;
     }
   }
-  function settingsHomeUpdateFirstMate() {
+  function settingsHomeUpdateGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -283216,7 +283216,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Check now`;
   }
-  function settingsIntegrationsCliCrewReach() {
+  function settingsIntegrationsCliStudioReach() {
     switch (currentLanguage()) {
       case "ar":
         return `لا تزال أوامر المساعدين قادرة على قراءة تسجيل الدخول الذي يحفظه GitHub CLI لاستخدامك الخاص.`;
@@ -302259,7 +302259,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `To make, change or delete an automation, open Settings → GM and helpers on ${home}.`;
   }
-  function settingsPhoneByFirstMate() {
+  function settingsPhoneByGm() {
     switch (currentLanguage()) {
       case "ar":
         return `من إعداد GM`;
@@ -303439,7 +303439,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `spending, budget, money, cost, dollars, limit, cap, maximum`;
   }
-  function settingsPlaceWordsCrewLabels() {
+  function settingsPlaceWordsStudioLabels() {
     switch (currentLanguage()) {
       case "ar":
         return `أسماء النماذج, رموز المهام, عناوين قصيرة, رسوم المساعدين المتحركة`;
@@ -323925,7 +323925,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} uses on ${day}`;
     }
   }
-  function settingsSecretsCrewElsewhere(input2) {
+  function settingsSecretsStudioElsewhere(input2) {
     const devices = input2.devices;
     switch (currentLanguage()) {
       case "ar":
@@ -323961,7 +323961,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer cannot confirm it is you, so allow each helper's use once from ${devices}.`;
   }
-  function settingsSecretsCrewOffAppImage() {
+  function settingsSecretsStudioOffAppImage() {
     switch (currentLanguage()) {
       case "ar":
         return `ثبّت HeyGM من حزمة ‎.deb (Ubuntu وDebian) أو ‎.rpm (Fedora وopenSUSE) أو حزمة Arch بدلًا من AppImage: كل منها يثبّت هذا التأكيد.`;
@@ -323996,7 +323996,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Install HeyGM from the .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) or Arch package instead of the AppImage: each installs that confirmation.`;
   }
-  function settingsSecretsCrewOffApprover() {
+  function settingsSecretsStudioOffApprover() {
     switch (currentLanguage()) {
       case "ar":
         return `أو أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار. أكّد إعداد الجهاز الأول على أي حاسوب يتحكم في GM. لإضافة جهاز آخر، استخدم جهاز Mac أو حاسوب Windows يتحكم فيه. شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.`;
@@ -324031,7 +324031,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Or set up a phone, Mac or Windows PC to approve secret uses. Use any computer that controls your GM to confirm the first device. For another, use a Mac or Windows PC that controls your GM. In Settings → Devices, turn on Approves secret uses on the row for the device you’re adding.`;
   }
-  function settingsSecretsCrewOffBody() {
+  function settingsSecretsStudioOffBody() {
     switch (currentLanguage()) {
       case "ar":
         return `لا يستطيع التأكد من أنك أنت، والسماح بأي استخدام يحتاج إلى ذلك. الاستخدامات التي حفظتها بـ«السماح دائمًا» تظل تعمل، وما تحفظه في الأسرار يبقى، وتسجيلات دخولك في التكاملات تظل تعمل.`;
@@ -324066,7 +324066,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep in Secrets stays, and your sign-ins in Integrations keep working.`;
   }
-  function settingsSecretsCrewOffNix() {
+  function settingsSecretsStudioOffNix() {
     switch (currentLanguage()) {
       case "ar":
         return `ثبّت HeyGM في إعدادات نظام NixOS بدلًا من ملف تعريف المستخدم: هذا يثبّت التأكيد.`;
@@ -324101,7 +324101,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Install HeyGM in your NixOS system configuration instead of a user profile: that installs the confirmation.`;
   }
-  function settingsSecretsCrewOffNoDesktop() {
+  function settingsSecretsStudioOffNoDesktop() {
     switch (currentLanguage()) {
       case "ar":
         return `لا يوجد في هذا الحاسوب سطح مكتب على شاشته نفسها حيث يستطيع polkit أن يسألك. فبدلًا من ذلك، أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار. أكّد إعداد الجهاز الأول على أي حاسوب يتحكم في GM. لإضافة جهاز آخر، استخدم جهاز Mac أو حاسوب Windows يتحكم فيه. شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.`;
@@ -324136,7 +324136,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead. Use any computer that controls your GM to confirm the first device. For another, use a Mac or Windows PC that controls your GM. In Settings → Devices, turn on Approves secret uses on the row for the device you’re adding.`;
   }
-  function settingsSecretsCrewOffNoPassword() {
+  function settingsSecretsStudioOffNoPassword() {
     switch (currentLanguage()) {
       case "ar":
         return `ليس لحسابك في Windows كلمة مرور، لذا لا يجد Windows ما يسألك عنه. عيّن كلمة مرور من إعدادات Windows، الحسابات، خيارات تسجيل الدخول، حيث يمكنك أيضًا ضبط Windows Hello.`;
@@ -324171,7 +324171,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your Windows account has no password, so Windows has nothing to ask you for. Set a password in Windows Settings, Accounts, Sign-in options, where you can set up Windows Hello too.`;
   }
-  function settingsSecretsCrewOffNote() {
+  function settingsSecretsStudioOffNote() {
     switch (currentLanguage()) {
       case "ar":
         return `متوقف حتى يستطيع هذا الحاسوب التأكد من أنك أنت`;
@@ -324206,7 +324206,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Off until this computer can confirm it is you`;
   }
-  function settingsSecretsCrewOffNoteThere(input2) {
+  function settingsSecretsStudioOffNoteThere(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
       case "ar":
@@ -324242,7 +324242,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Off until ${mac} can confirm it is you`;
   }
-  function settingsSecretsCrewOffOther() {
+  function settingsSecretsStudioOffOther() {
     switch (currentLanguage()) {
       case "ar":
         return `شغّل HeyGM من جلسة سطح المكتب التي سجّلت الدخول إليها بنفسك، حيث يستطيع التأكد من أنك أنت.`;
@@ -324277,7 +324277,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Start HeyGM from your own signed-in desktop session, where it can confirm it is you.`;
   }
-  function settingsSecretsCrewOffPackage() {
+  function settingsSecretsStudioOffPackage() {
     switch (currentLanguage()) {
       case "ar":
         return `شغّل HeyGM من جلسة سطح المكتب على هذا الكمبيوتر نفسه، حيث يستطيع polkit أن يسألك: فهو يرفض سطح المكتب البعيد وSSH والجلسة التي تعمل في الخلفية. وإن كان يعمل هناك من قبل، فشغّل polkit ووكيل مصادقة polkit في سطح المكتب، أو أعد تثبيت حزمة HeyGM.`;
@@ -324312,7 +324312,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Start HeyGM from the desktop session at this computer, where polkit can ask you: it refuses a remote desktop, SSH or a session in the background. If it runs there already, start polkit and your desktop's polkit authentication agent, or reinstall HeyGM's package.`;
   }
-  function settingsSecretsCrewOffRemote() {
+  function settingsSecretsStudioOffRemote() {
     switch (currentLanguage()) {
       case "ar":
         return `تصل إلى هذا الحاسوب عبر سطح مكتب بعيد أو SSH، حيث لا يستطيع polkit أن يسألك. سجّل الدخول إلى سطح المكتب على شاشته نفسها، أو أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار. أكّد إعداد الجهاز الأول على أي حاسوب يتحكم في GM. لإضافة جهاز آخر، استخدم جهاز Mac أو حاسوب Windows يتحكم فيه. شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.`;
@@ -324347,7 +324347,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses. Use any computer that controls your GM to confirm the first device. For another, use a Mac or Windows PC that controls your GM. In Settings → Devices, turn on Approves secret uses on the row for the device you’re adding.`;
   }
-  function settingsSecretsCrewOffTitle() {
+  function settingsSecretsStudioOffTitle() {
     switch (currentLanguage()) {
       case "ar":
         return `لا يستطيع هذا الحاسوب السماح باستخدامات جديدة للأسرار`;
@@ -330296,7 +330296,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Grok charges Fast at 2× its token rate. On a Grok subscription, Fast can use about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.`;
   }
-  function settingsSpeedCrewSpeed() {
+  function settingsSpeedStudioSpeed() {
     switch (currentLanguage()) {
       case "ar":
         return `سرعة المساعدين`;
@@ -332646,7 +332646,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `change it on ${site}`;
   }
-  function settingsSubscriptionsCrewPreferredMarkTitle() {
+  function settingsSubscriptionsStudioPreferredMarkTitle() {
     switch (currentLanguage()) {
       case "ar":
         return `يفضّل عمل المساعدين هذا الحساب`;
@@ -333070,7 +333070,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your allowance couldn't be read just now.`;
   }
-  function settingsSubscriptionsFirstmateAccountLabel() {
+  function settingsSubscriptionsGmAccountLabel() {
     switch (currentLanguage()) {
       case "ar":
         return `حساب GM`;
@@ -333105,7 +333105,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM account`;
   }
-  function settingsSubscriptionsFirstmateAccountTag() {
+  function settingsSubscriptionsGmAccountTag() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -333140,7 +333140,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM`;
   }
-  function settingsSubscriptionsFirstmateAccountTagTitle() {
+  function settingsSubscriptionsGmAccountTagTitle() {
     switch (currentLanguage()) {
       case "ar":
         return `يعمل GM على هذا الحساب`;
@@ -337330,7 +337330,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer could not take over. Try again.`;
   }
-  function settingsTakeOverFirstMateHere() {
+  function settingsTakeOverGmHere() {
     switch (currentLanguage()) {
       case "ar":
         return `يعمل على هذا الحاسوب GM خاص به بالفعل، لذا لم يُتولَّ شيء. أغلق HeyGM هنا أولًا، ثم تولَّ مرة أخرى.`;
@@ -346606,7 +346606,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `All work`;
   }
-  function settingsUsageScopeFirstmate() {
+  function settingsUsageScopeGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -348616,7 +348616,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nothing in the last 7 days. What your GM and helpers use shows up here.`;
   }
-  function settingsUsageWhereFirstmate() {
+  function settingsUsageWhereGm() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -348651,7 +348651,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GM`;
   }
-  function settingsUsageWhereFirstmateNote() {
+  function settingsUsageWhereGmNote() {
     switch (currentLanguage()) {
       case "ar":
         return `محادثتك`;
@@ -356526,7 +356526,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `this contribution waits for the project's maintainers`;
   }
-  function settleHoldCrewmateWaiting() {
+  function settleHoldHelperWaiting() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعد الخاص بها ينتظرك - أجبه، أو ادمجها بنفسك`;
@@ -356561,7 +356561,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its helper is waiting on you - answer it, or press Merge yourself`;
   }
-  function settleHoldCrewmateWorking() {
+  function settleHoldHelperWorking() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعد الخاص بها ما زال يعمل - ادمجها بعد أن ينتهي`;
@@ -364284,7 +364284,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Fold panels`;
   }
-  function shellCardMateAnswering() {
+  function shellCardGmAnswering() {
     switch (currentLanguage()) {
       case "ar":
         return `GM يجيب في هذه البطاقة`;
@@ -364846,7 +364846,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Comes back when its author's work ends`;
   }
-  function shellCardSearchWaitsForCrewmate() {
+  function shellCardSearchWaitsForHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `تعود عندما تنتهي جولة المساعد`;
@@ -364881,7 +364881,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Comes back when its helper's turn ends`;
   }
-  function shellCardSearchWaitsForFirstMate() {
+  function shellCardSearchWaitsForGm() {
     switch (currentLanguage()) {
       case "ar":
         return `تعود عندما تنتهي جولة GM`;
@@ -365302,7 +365302,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Chose “${label}”`;
   }
-  function shellConversationCrewmate() {
+  function shellConversationHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعد`;
@@ -369518,7 +369518,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `give your GM a task, or hold right ${key2} to talk`;
   }
-  function shellPromptMessageFirstMate() {
+  function shellPromptMessageGm() {
     switch (currentLanguage()) {
       case "ar":
         return `راسل GM`;
@@ -370014,7 +370014,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `To change it, open System Preferences › Accessibility › Display › Reduce motion.`;
   }
-  function shellReducedMotionCrewSubject() {
+  function shellReducedMotionStudioSubject() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعدون`;
@@ -370049,7 +370049,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Helpers`;
   }
-  function shellReducedMotionCrewText() {
+  function shellReducedMotionStudioText() {
     switch (currentLanguage()) {
       case "ar":
         return `يبقون ساكنين على حلقتهم. لا يزال لونهم يتغيّر، لكنك لن تراهم يصلون أو يرسلون تقاريرهم أو ينتهون أو يومضون.`;
@@ -370224,7 +370224,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Reduced motion`;
   }
-  function shellReducedMotionMateSubject() {
+  function shellReducedMotionGmSubject() {
     switch (currentLanguage()) {
       case "ar":
         return `GM`;
@@ -370259,7 +370259,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM`;
   }
-  function shellReducedMotionMateText() {
+  function shellReducedMotionGmText() {
     switch (currentLanguage()) {
       case "ar":
         return `صورة ثابتة واحدة. لا يُظهر متى يستمع أو يعمل، ولا يتفاعل أو يرمش أو يتبع المؤشر.`;
@@ -387762,7 +387762,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Yes`;
   }
-  function taskBacklogCrewStopped(input2) {
+  function taskBacklogStudioStopped(input2) {
     const until = input2.until;
     const why = input2.why;
     switch (currentLanguage()) {
@@ -387981,7 +387981,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your GM started this task again from the backlog on your words: “${words2}”. The app stopped unexpectedly twice during its turn, so the turn stays held until your GM steers it, restarts it or moves it.`;
   }
-  function taskBrowserDriverCaptain() {
+  function taskBrowserDriverPerson() {
     switch (currentLanguage()) {
       case "ar":
         return `التحكم بيدك`;
@@ -388016,7 +388016,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you have control`;
   }
-  function taskBrowserDriverCrewmate() {
+  function taskBrowserDriverHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعد يتحكم فيه`;
@@ -388227,7 +388227,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `this card's browser has stopped`;
   }
-  function taskBrowserStoppedCaptain() {
+  function taskBrowserStoppedPerson() {
     switch (currentLanguage()) {
       case "ar":
         return `أوقفته أنت`;
@@ -388262,7 +388262,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you stopped it`;
   }
-  function taskBrowserStoppedCrewmate() {
+  function taskBrowserStoppedHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `أغلقه المساعد`;
@@ -388437,7 +388437,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `stopped when the task closed`;
   }
-  function taskCaptainPartActivity() {
+  function taskPersonPartActivity() {
     switch (currentLanguage()) {
       case "ar":
         return `طرح GM سؤال هذه المهمة عليك في بطاقة: أنت وحدك من يستطيع الإجابة عنه.`;
@@ -391715,7 +391715,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `working`;
   }
-  function taskHandedToFirstmate(input2) {
+  function taskHandedToGm(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -392939,7 +392939,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The app stopped unexpectedly twice during its turn, so your GM chooses how it goes on.`;
   }
-  function taskMoveWithFirstmate() {
+  function taskMoveWithGm() {
     switch (currentLanguage()) {
       case "ar":
         return `إنها مع GM.`;
@@ -392974,7 +392974,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `It is with your GM.`;
   }
-  function taskNextMoveCrewStopped(input2) {
+  function taskNextMoveStudioStopped(input2) {
     const ago = input2.ago;
     const until = input2.until;
     const why = input2.why;
@@ -393012,7 +393012,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its helper stopped it ${ago} ago and moved it to the backlog: ${why}. It waits until ${until}, and nothing returns to review until it starts.`;
   }
-  function taskNextMoveFirstmateSilent() {
+  function taskNextMoveGmSilent() {
     switch (currentLanguage()) {
       case "ar":
         return `أُبلغ GM مرتين ولم يرد.`;
@@ -394379,7 +394379,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Held, not carried on, because the app stopped unexpectedly twice during its turn.`;
   }
-  function taskRecordCrewRefusedNote(input2) {
+  function taskRecordStudioRefusedNote(input2) {
     const provider = input2.provider;
     switch (currentLanguage()) {
       case "ar":
@@ -394451,7 +394451,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your hold ended once ${tasks} closed. Your GM asks you whether to start it.`;
   }
-  function taskRecordLeftBacklogHeldFirstmate() {
+  function taskRecordLeftBacklogHeldGm() {
     switch (currentLanguage()) {
       case "ar":
         return `بدأ GM هذه المهمة مجددًا من مهامك المؤجلة. توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه GM أو يعيد تشغيله أو ينقله.`;
@@ -394767,7 +394767,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cannot start ${task} yet: it starts once one of its project's tags holds all the merged work it waits on.`;
   }
-  function taskStartWithFirstmate(input2) {
+  function taskStartWithGm(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
@@ -395020,7 +395020,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} is updating`;
   }
-  function taskStatusFirstmateOnStart() {
+  function taskStatusGmOnStart() {
     switch (currentLanguage()) {
       case "ar":
         return `يتولاها GM عندما تضغط على بدء`;
@@ -395233,7 +395233,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Put off · nothing is set to bring its card back`;
   }
-  function taskStatusStoppedByCrewmate(input2) {
+  function taskStatusStoppedByHelper(input2) {
     const why = input2.why;
     switch (currentLanguage()) {
       case "ar":
@@ -395341,7 +395341,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Switching model`;
   }
-  function taskStatusWithFirstmate() {
+  function taskStatusWithGm() {
     switch (currentLanguage()) {
       case "ar":
         return `مع GM`;
@@ -395446,7 +395446,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cards`;
   }
-  function taskTabCrewmate() {
+  function taskTabHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `المساعد`;
@@ -395622,7 +395622,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The decision model tagged this task ${tags}.`;
   }
-  function taskTagsAddedByFirstMate(input2) {
+  function taskTagsAddedByGm(input2) {
     const tags = input2.tags;
     switch (currentLanguage()) {
       case "ar":
@@ -395730,7 +395730,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The decision model took ${tags} off this task.`;
   }
-  function taskTagsRemovedByFirstMate(input2) {
+  function taskTagsRemovedByGm(input2) {
     const tags = input2.tags;
     switch (currentLanguage()) {
       case "ar":
@@ -397196,7 +397196,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Recorded by the app`;
   }
-  function timelineActorCaptain() {
+  function timelineActorPerson() {
     switch (currentLanguage()) {
       case "ar":
         return `سجّلته أنت`;
@@ -397266,7 +397266,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Recorded by the card's script`;
   }
-  function timelineActorCrewmate() {
+  function timelineActorHelper() {
     switch (currentLanguage()) {
       case "ar":
         return `سجّله المساعد`;
@@ -397301,7 +397301,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Recorded by the helper`;
   }
-  function timelineActorFirstmate() {
+  function timelineActorGm() {
     switch (currentLanguage()) {
       case "ar":
         return `سجّله GM`;
@@ -414680,7 +414680,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `لعب اللعبة لمعرفة ما هو ممتع وما هو مربك وما يتعطل.`;
       case "cs":
-        return `Hraní hry, které ukáže, co je zábavné, co mate a co se rozbije.`;
+        return `Hraní hry, které ukáže, co je zábavné, co gm a co se rozbije.`;
       case "de":
         return `Ein Spiel spielen, um herauszufinden, was Spaß macht, was verwirrt und was kaputtgeht.`;
       case "es":
@@ -417804,7 +417804,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsAntigravityTurnLimitUnknown,
     accountsAntigravityWarningAllowed,
     accountsAntigravityWarningClaude,
-    accountsAntigravityWarningCrewOnly,
+    accountsAntigravityWarningStudioOnly,
     accountsAntigravityWarningFaq,
     accountsAntigravityWarningRuns,
     accountsAntigravityWarningSignIn,
@@ -417842,7 +417842,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsConnectConnected,
     accountsConnectConnecting,
     accountsConnectCopyAddress,
-    accountsConnectCrewOnly,
+    accountsConnectStudioOnly,
     accountsConnectCustomApi,
     accountsConnectDeviceCode,
     accountsConnectHow,
@@ -417921,7 +417921,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiChooseFailed,
     accountsCustomApiChooseLater,
     accountsCustomApiChooseQuestion,
-    accountsCustomApiColumnFirstmate,
+    accountsCustomApiColumnGm,
     accountsCustomApiColumnModel,
     accountsCustomApiColumnStatus,
     accountsCustomApiCommandApproval,
@@ -417930,9 +417930,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiConnectWith,
     accountsCustomApiContext,
     accountsCustomApiContextFor,
-    accountsCustomApiCrewUse,
-    accountsCustomApiCrewUseRemote,
-    accountsCustomApiCrewUseSettings,
+    accountsCustomApiStudioUse,
+    accountsCustomApiStudioUseRemote,
+    accountsCustomApiStudioUseSettings,
     accountsCustomApiDestinationMixed,
     accountsCustomApiDestinationMixedNever,
     accountsCustomApiDestinationRefused,
@@ -417990,7 +417990,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiFilterModels,
     accountsCustomApiFindReasoning,
     accountsCustomApiFindReasoningHint,
-    accountsCustomApiFirstMate,
+    accountsCustomApiGm,
     accountsCustomApiFootHint,
     accountsCustomApiFullAddress,
     accountsCustomApiHeaderName,
@@ -418141,7 +418141,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiUnencrypted,
     accountsCustomApiUnreachable,
     accountsCustomApiUseFix,
-    accountsCustomApiUseForFirstMate,
+    accountsCustomApiUseForGm,
     accountsCustomApiUseModel,
     accountsCustomApiUseOn,
     accountsCustomApiUseProfileSizes,
@@ -418299,8 +418299,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardAdvancedThinking,
     cardAdvancedThinkingOf,
     cardAdvancedUnread,
-    cardAfterMergeDoerCrewmate,
-    cardAfterMergeDoerFirstmate,
+    cardAfterMergeDoerHelper,
+    cardAfterMergeDoerGm,
     cardAfterMergeLead,
     cardAfterMergeUses,
     cardAfterMergeWait,
@@ -418327,7 +418327,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardAskNoticeCardRefused,
     cardAskNoticeClosedCard,
     cardAskNoticeClosing,
-    cardAskNoticeCrewmateOwns,
+    cardAskNoticeHelperOwns,
     cardAskNoticeLeaveIt,
     cardAskNoticeNothingSeen,
     cardAskNoticeQuoteLabel,
@@ -418437,7 +418437,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBrowserUnansweredStarting,
     cardBrowserUnansweredWorking,
     cardBrowserWord,
-    cardCaptainStepsLead,
+    cardPersonStepsLead,
     cardCarefulConfirm,
     cardCarefulConfirmYes,
     cardCarriedNotes,
@@ -418453,7 +418453,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardClaudeAccountRemoved,
     cardClaudeBypassBody,
     cardClaudeBypassBodyThere,
-    cardClaudeBypassCrew,
+    cardClaudeBypassStudio,
     cardClaudeBypassSomeComputer,
     cardClaudeBypassTitle,
     cardClaudeBypassWays,
@@ -418542,24 +418542,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardContributionUncredited,
     cardCostClosedTask,
     cardCreditsKeepWaiting,
-    cardCrewRefusedHeld,
-    cardCrewRefusedKeep,
-    cardCrewRefusedMoved,
-    cardCrewRefusedResume,
-    cardCrewRefusedStayed,
-    cardCrewRefusedTitle,
-    cardCrewmateAddFiles,
-    cardCrewmateLog,
-    cardCrewmateSendFailed,
-    cardCrewmateSurface,
+    cardStudioRefusedHeld,
+    cardStudioRefusedKeep,
+    cardStudioRefusedMoved,
+    cardStudioRefusedResume,
+    cardStudioRefusedStayed,
+    cardStudioRefusedTitle,
+    cardHelperAddFiles,
+    cardHelperLog,
+    cardHelperSendFailed,
+    cardHelperSurface,
     cardDecline,
     cardEndedClose,
     cardEndedCloseCard,
     cardEndedCloseRest,
-    cardEndedLineCrewmate,
-    cardEndedLineCrewmateReason,
-    cardEndedLineFirstmate,
-    cardEndedLineFirstmateReason,
+    cardEndedLineHelper,
+    cardEndedLineHelperReason,
+    cardEndedLineGm,
+    cardEndedLineGmReason,
     cardEndedPutOffCloseLine,
     cardEndedPutOffEventLine,
     cardEndedPutOffTimeLine,
@@ -418589,10 +418589,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardFilesSavedAll,
     cardFilesShowAll,
     cardFilesShowFewer,
-    cardFirstmateCrewOnlyBody,
-    cardFirstmateCrewOnlyChoose,
-    cardFirstmateCrewOnlyOpen,
-    cardFirstmateCrewOnlyTitle,
+    cardGmStudioOnlyBody,
+    cardGmStudioOnlyChoose,
+    cardGmStudioOnlyOpen,
+    cardGmStudioOnlyTitle,
     cardGateStripHeading,
     cardGateStripNote,
     cardGotIt,
@@ -418826,7 +418826,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRecordWhy,
     cardRecordYouSaid,
     cardReplyHint,
-    cardRequiredActionCrewBrowser,
+    cardRequiredActionStudioBrowser,
     cardRequiredActionMergedApart,
     cardRequiredActionNothingMerged,
     cardRequiredActionSshOpen,
@@ -418915,8 +418915,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRunUnnamed,
     cardRunWaiting,
     cardRunWaitingHow,
-    cardSavedResetCrewWaits,
-    cardSavedResetCrewWaitsThere,
+    cardSavedResetStudioWaits,
+    cardSavedResetStudioWaitsThere,
     cardSavedResetsNow,
     cardSavedResetsOpenPage,
     cardShareAllowance,
@@ -419057,9 +419057,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardThreadWaitModelCredits,
     cardThreadWaitReworkAuthor,
     cardThreadWaitReworkChecks,
-    cardThreadWhoCaptain,
-    cardThreadWhoCrewmate,
-    cardThreadWhoFirstmate,
+    cardThreadWhoPerson,
+    cardThreadWhoHelper,
+    cardThreadWhoGm,
     cardThreadWhoHost,
     cardThreadWorking,
     cardThreadWrittenAfterClose,
@@ -419072,7 +419072,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardWordingAfter,
     cardWordingBefore,
     cardWorkingCueLabel,
-    closeYourFirstMate,
+    closeYourGm,
     closedDropped,
     closedFinished,
     closedMerged,
@@ -419159,8 +419159,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCardsShowBrowserWords,
     commandCardsShowCards,
     commandCardsShowCardsWords,
-    commandCardsShowCrewmate,
-    commandCardsShowCrewmateWords,
+    commandCardsShowHelper,
+    commandCardsShowHelperWords,
     commandCardsShowFiles,
     commandCardsShowFilesWords,
     commandCardsShowInfo,
@@ -419179,25 +419179,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCommandsSearch,
     commandComputersNext,
     commandComputersPrevious,
-    commandCrewBrowse,
-    commandCrewGroupingComputer,
-    commandCrewGroupingComputerWords,
-    commandCrewGroupingNone,
-    commandCrewGroupingNoneWords,
-    commandCrewGroupingProject,
-    commandCrewGroupingProjectWords,
+    commandStudioBrowse,
+    commandStudioGroupingComputer,
+    commandStudioGroupingComputerWords,
+    commandStudioGroupingNone,
+    commandStudioGroupingNoneWords,
+    commandStudioGroupingProject,
+    commandStudioGroupingProjectWords,
     commandDevicesTryAgain,
     commandDevicesTryAgainWords,
     commandEditorsOpen,
     commandEditorsOpenWords,
     commandFeedbackStart,
     commandFeedbackStartWords,
-    commandFirstMatesGroup,
-    commandFirstMatesOpen,
-    commandFirstMatesOpenWords,
-    commandFirstMatesShow,
-    commandFirstmateReply,
-    commandFirstmateReplyWords,
+    commandGmsGroup,
+    commandGmsOpen,
+    commandGmsOpenWords,
+    commandGmsShow,
+    commandGmReply,
+    commandGmReplyWords,
     commandFocusCardActions,
     commandFocusCardBody,
     commandFocusCardReply,
@@ -419248,11 +419248,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandNoticeStep,
     commandNoticeStepAccountWarm,
     commandNoticeStepConnected,
-    commandNoticeStepCrewPlugins,
+    commandNoticeStepStudioPlugins,
     commandNoticeStepDatabaseOpen,
     commandNoticeStepDevices,
     commandNoticeStepDoor,
-    commandNoticeStepFirstmateWiring,
+    commandNoticeStepGmWiring,
     commandNoticeStepForges,
     commandNoticeStepLaunch,
     commandNoticeStepLocalOrchestrator,
@@ -419417,197 +419417,197 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     correctionEndedNotSaved,
     correctionKept,
     correctionKeptEverywhere,
-    correctionKeptFirstMate,
+    correctionKeptGm,
     correctionKeptHere,
     correctionOfferDecline,
     correctionOfferFromConversation,
     correctionOfferFromTask,
     correctionOfferKeepEverywhere,
-    correctionOfferKeepFirstMate,
+    correctionOfferKeepGm,
     correctionOfferKeepFor,
     correctionOfferKeepWording,
     correctionOfferQuestion,
     correctionOfferQuestionEverywhere,
-    correctionOfferQuestionFirstMate,
+    correctionOfferQuestionGm,
     correctionOfferReword,
     correctionOfferTitle,
     correctionOfferUntilDone,
     correctionOfferUntilMerges,
     correctionOfferYourCorrection,
-    crewAPart,
-    crewAreaAsk,
-    crewAreaAskDraft,
-    crewAreaEmpty,
-    crewAreaHelpers,
-    crewAreaResting,
-    crewComputerAway,
-    crewComputerAwayEmpty,
-    crewComputerReady,
-    crewFamilyBuild,
-    crewFamilyDesign,
-    crewFirstmateLabel,
-    crewLabelReview,
-    crewLabels,
-    crewNextComputers,
-    crewNextProjects,
-    crewOrbitLabel,
-    crewOutOfReach,
-    crewPartsCount,
-    crewPlaceAnimation,
-    crewPlaceArt,
-    crewPlaceCode,
-    crewPlaceDesign,
-    crewPlaceLevels,
-    crewPlaceRelease,
-    crewPlaceSound,
-    crewPlaceStory,
-    crewPlaceTests,
-    crewPlaceUi,
-    crewPreviousComputers,
-    crewPreviousProjects,
-    crewProgramsAndParts,
-    crewProjectGroups,
-    crewResting,
-    crewShowAll,
-    crewStateIdle,
-    crewStateWorking,
-    crewSummaryAnotherTask,
-    crewSummaryBlockedBy,
-    crewSummaryFirstmate,
-    crewSummaryPartOf,
-    crewSummaryParts,
-    crewSummaryReviewing,
-    crewSummaryRunning,
-    crewUnavailableComputer,
-    crewWorkComputers,
-    crewmateAccountSwitchFailed,
-    crewmateAccountSwitchedNewConversation,
-    crewmateApp,
-    crewmateBrief,
-    crewmateCard,
-    crewmateCarryOnAsked,
-    crewmateCarryOnNoLevel,
-    crewmateCarryOnWaitsReset,
-    crewmateCarryOnWaitsResetUnknown,
-    crewmateChange,
-    crewmateClaudeRanOutMoved,
-    crewmateClaudeRunOutMoveFailed,
-    crewmateClaudeSwitched,
-    crewmateClosed,
-    crewmateCompacted,
-    crewmateCut,
-    crewmateEarlier,
-    crewmateEffortAskedCaptain,
-    crewmateEffortAskedFirstmate,
-    crewmateEffortChangedCaptain,
-    crewmateEffortChangedFirstmate,
-    crewmateEffortChangedToCaptain,
-    crewmateEffortChangedToFirstmate,
-    crewmateEffortKeptCaptain,
-    crewmateEffortKeptCurrentCaptain,
-    crewmateEffortKeptCurrentFirstmate,
-    crewmateEffortKeptFirstmate,
-    crewmateEffortReopenFailed,
-    crewmateEmpty,
-    crewmateFailed,
-    crewmateField,
-    crewmateFieldNamed,
-    crewmateFirstmate,
-    crewmateFold,
-    crewmateIdle,
-    crewmateInterruptHint,
-    crewmateModelChoiceKeptCaptain,
-    crewmateModelChoiceKeptEndedCaptain,
-    crewmateModelSwitchAnother,
-    crewmateModelSwitchAskedCaptain,
-    crewmateModelSwitchAskedFirstmate,
-    crewmateModelSwitchKeptCaptain,
-    crewmateModelSwitchKeptFirstmate,
-    crewmateModelSwitchedCaptain,
-    crewmateModelSwitchedFirstmate,
-    crewmateModelSwitchedProviderCaptain,
-    crewmateModelSwitchedProviderFirstmate,
-    crewmateMoreLines,
-    crewmateMoveCancelAsked,
-    crewmateMoveCancelConfirmed,
-    crewmateMoveCancelled,
-    crewmateMoveCommandsFinish,
-    crewmateMoveComputerInReach,
-    crewmateMoveMergeSettles,
-    crewmateMoveModelSwitchEnds,
-    crewmateMoveNoAnswer,
-    crewmateMoveNoAnswerWaiting,
-    crewmateMoveNotStarted,
-    crewmateMovePageCloses,
-    crewmateMoveRefusedBranchCheckedOut,
-    crewmateMoveRefusedBranchHoldsMore,
-    crewmateMoveRefusedBranchOtherTask,
-    crewmateMoveRefusedBranchTaken,
-    crewmateMoveRefusedClosed,
-    crewmateMoveRefusedFolder,
-    crewmateMoveRefusedKept,
-    crewmateMoveRefusedNoAccount,
-    crewmateMoveRefusedNoLonger,
-    crewmateMoveRefusedNoRepository,
-    crewmateMoveRefusedOtherOrigin,
-    crewmateMoveRefusedSpace,
-    crewmateMoveRefusedUnreachable,
-    crewmateMoveReviewAsksFirstmate,
-    crewmateMoveReviewFinishes,
-    crewmateMoveReviewReadsValidation,
-    crewmateMoveSourceConfirms,
-    crewmateMoveSourceSilent,
-    crewmateMoveSpentThere,
-    crewmateMoveSpentThereUnread,
-    crewmateMoveTurnEnds,
-    crewmateNoOutput,
-    crewmateNoResult,
-    crewmateOpen,
-    crewmatePaused,
-    crewmatePicture,
-    crewmatePictureLarger,
-    crewmatePictureSmaller,
-    crewmatePicturesMissing,
-    crewmatePlaceholderIdle,
-    crewmatePlaceholderIdleNamed,
-    crewmatePlaceholderWorking,
-    crewmatePlaceholderWorkingNamed,
-    crewmatePlan,
-    crewmateProgress,
-    crewmateQueued,
-    crewmateReport,
-    crewmateRoutedAgain,
-    crewmateRunning,
-    crewmateSendsTo,
-    crewmateSendsToNamed,
-    crewmateShowCard,
-    crewmateSpentCredits,
-    crewmateSpentLimit,
-    crewmateSpentMove,
-    crewmateSpentMoveSentence,
-    crewmateSpentUnknown,
-    crewmateSpentUntil,
-    crewmateStop,
-    crewmateStoppedApp,
-    crewmateStoppedCaptain,
-    crewmateStoppedFirstmate,
-    crewmateStopping,
-    crewmateSwitchAfterTurn,
-    crewmateSwitchAlreadyThere,
-    crewmateSwitchBusy,
-    crewmateSwitchDone,
-    crewmateSwitchElsewhere,
-    crewmateSwitchMoving,
-    crewmateSwitchNoModel,
-    crewmateSwitchNotForProject,
-    crewmateSwitchNotRunning,
-    crewmateSwitchOtherProvider,
-    crewmateUndelivered,
-    crewmateUnreadable,
-    crewmateWaiting,
-    crewmateWaitsForModel,
-    crewmateWaitsForUpdate,
-    crewmateWorking,
+    studioAPart,
+    studioAreaAsk,
+    studioAreaAskDraft,
+    studioAreaEmpty,
+    studioAreaHelpers,
+    studioAreaResting,
+    studioComputerAway,
+    studioComputerAwayEmpty,
+    studioComputerReady,
+    studioFamilyBuild,
+    studioFamilyDesign,
+    studioGmLabel,
+    studioLabelReview,
+    studioLabels,
+    studioNextComputers,
+    studioNextProjects,
+    studioOrbitLabel,
+    studioOutOfReach,
+    studioPartsCount,
+    studioPlaceAnimation,
+    studioPlaceArt,
+    studioPlaceCode,
+    studioPlaceDesign,
+    studioPlaceLevels,
+    studioPlaceRelease,
+    studioPlaceSound,
+    studioPlaceStory,
+    studioPlaceTests,
+    studioPlaceUi,
+    studioPreviousComputers,
+    studioPreviousProjects,
+    studioProgramsAndParts,
+    studioProjectGroups,
+    studioResting,
+    studioShowAll,
+    studioStateIdle,
+    studioStateWorking,
+    studioSummaryAnotherTask,
+    studioSummaryBlockedBy,
+    studioSummaryGm,
+    studioSummaryPartOf,
+    studioSummaryParts,
+    studioSummaryReviewing,
+    studioSummaryRunning,
+    studioUnavailableComputer,
+    studioWorkComputers,
+    helperAccountSwitchFailed,
+    helperAccountSwitchedNewConversation,
+    helperApp,
+    helperBrief,
+    helperCard,
+    helperCarryOnAsked,
+    helperCarryOnNoLevel,
+    helperCarryOnWaitsReset,
+    helperCarryOnWaitsResetUnknown,
+    helperChange,
+    helperClaudeRanOutMoved,
+    helperClaudeRunOutMoveFailed,
+    helperClaudeSwitched,
+    helperClosed,
+    helperCompacted,
+    helperCut,
+    helperEarlier,
+    helperEffortAskedPerson,
+    helperEffortAskedGm,
+    helperEffortChangedPerson,
+    helperEffortChangedGm,
+    helperEffortChangedToPerson,
+    helperEffortChangedToGm,
+    helperEffortKeptPerson,
+    helperEffortKeptCurrentPerson,
+    helperEffortKeptCurrentGm,
+    helperEffortKeptGm,
+    helperEffortReopenFailed,
+    helperEmpty,
+    helperFailed,
+    helperField,
+    helperFieldNamed,
+    helperGm,
+    helperFold,
+    helperIdle,
+    helperInterruptHint,
+    helperModelChoiceKeptPerson,
+    helperModelChoiceKeptEndedPerson,
+    helperModelSwitchAnother,
+    helperModelSwitchAskedPerson,
+    helperModelSwitchAskedGm,
+    helperModelSwitchKeptPerson,
+    helperModelSwitchKeptGm,
+    helperModelSwitchedPerson,
+    helperModelSwitchedGm,
+    helperModelSwitchedProviderPerson,
+    helperModelSwitchedProviderGm,
+    helperMoreLines,
+    helperMoveCancelAsked,
+    helperMoveCancelConfirmed,
+    helperMoveCancelled,
+    helperMoveCommandsFinish,
+    helperMoveComputerInReach,
+    helperMoveMergeSettles,
+    helperMoveModelSwitchEnds,
+    helperMoveNoAnswer,
+    helperMoveNoAnswerWaiting,
+    helperMoveNotStarted,
+    helperMovePageCloses,
+    helperMoveRefusedBranchCheckedOut,
+    helperMoveRefusedBranchHoldsMore,
+    helperMoveRefusedBranchOtherTask,
+    helperMoveRefusedBranchTaken,
+    helperMoveRefusedClosed,
+    helperMoveRefusedFolder,
+    helperMoveRefusedKept,
+    helperMoveRefusedNoAccount,
+    helperMoveRefusedNoLonger,
+    helperMoveRefusedNoRepository,
+    helperMoveRefusedOtherOrigin,
+    helperMoveRefusedSpace,
+    helperMoveRefusedUnreachable,
+    helperMoveReviewAsksGm,
+    helperMoveReviewFinishes,
+    helperMoveReviewReadsValidation,
+    helperMoveSourceConfirms,
+    helperMoveSourceSilent,
+    helperMoveSpentThere,
+    helperMoveSpentThereUnread,
+    helperMoveTurnEnds,
+    helperNoOutput,
+    helperNoResult,
+    helperOpen,
+    helperPaused,
+    helperPicture,
+    helperPictureLarger,
+    helperPictureSmaller,
+    helperPicturesMissing,
+    helperPlaceholderIdle,
+    helperPlaceholderIdleNamed,
+    helperPlaceholderWorking,
+    helperPlaceholderWorkingNamed,
+    helperPlan,
+    helperProgress,
+    helperQueued,
+    helperReport,
+    helperRoutedAgain,
+    helperRunning,
+    helperSendsTo,
+    helperSendsToNamed,
+    helperShowCard,
+    helperSpentCredits,
+    helperSpentLimit,
+    helperSpentMove,
+    helperSpentMoveSentence,
+    helperSpentUnknown,
+    helperSpentUntil,
+    helperStop,
+    helperStoppedApp,
+    helperStoppedPerson,
+    helperStoppedGm,
+    helperStopping,
+    helperSwitchAfterTurn,
+    helperSwitchAlreadyThere,
+    helperSwitchBusy,
+    helperSwitchDone,
+    helperSwitchElsewhere,
+    helperSwitchMoving,
+    helperSwitchNoModel,
+    helperSwitchNotForProject,
+    helperSwitchNotRunning,
+    helperSwitchOtherProvider,
+    helperUndelivered,
+    helperUnreadable,
+    helperWaiting,
+    helperWaitsForModel,
+    helperWaitsForUpdate,
+    helperWorking,
     devicesAbilityCardControlOff,
     devicesAbilityCardControlOffTitle,
     devicesAbilityCardControlOn,
@@ -419676,20 +419676,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesCarryNotRemoved,
     devicesCarryRunsOn,
     devicesCarryStayed,
-    devicesFirstMatesAdd,
-    devicesFirstMatesAnswers,
-    devicesFirstMatesCannotControl,
-    devicesFirstMatesChecking,
-    devicesFirstMatesLineOwnNamed,
-    devicesFirstMatesManage,
-    devicesFirstMatesMenu,
-    devicesFirstMatesNotAnswering,
-    devicesFirstMatesRefusedBusy,
-    devicesFirstMatesRefusedNotKept,
-    devicesFirstMatesShownNow,
-    devicesFirstMatesSwitch,
-    devicesFirstMatesSwitchNamed,
-    devicesFirstMatesThisComputer,
+    devicesGmsAdd,
+    devicesGmsAnswers,
+    devicesGmsCannotControl,
+    devicesGmsChecking,
+    devicesGmsLineOwnNamed,
+    devicesGmsManage,
+    devicesGmsMenu,
+    devicesGmsNotAnswering,
+    devicesGmsRefusedBusy,
+    devicesGmsRefusedNotKept,
+    devicesGmsShownNow,
+    devicesGmsSwitch,
+    devicesGmsSwitchNamed,
+    devicesGmsThisComputer,
     devicesHandOverRunsOn,
     devicesHandOverTask,
     devicesHomeAccountAsk,
@@ -419800,7 +419800,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesMountLimitNext,
     devicesMoveCheckAddress,
     devicesMoveDestinationSsh,
-    devicesMoveFirstMateStops,
+    devicesMoveGmStops,
     devicesMoveGiveAddress,
     devicesMoveGivenAddressReached,
     devicesMoveListed,
@@ -419956,8 +419956,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesRestartNotBackNext,
     devicesRestartNotLoggedIn,
     devicesRestartNotLoggedInNext,
-    devicesRestartOtherFirstmate,
-    devicesRestartOtherFirstmateNext,
+    devicesRestartOtherGm,
+    devicesRestartOtherGmNext,
     devicesRestartOutOfReach,
     devicesRestartOutOfReachNext,
     devicesRestartUpdateInstead,
@@ -420283,13 +420283,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedBuildRowNotFiled,
     feedBuildRowStarted,
     feedBuiltInPlace,
-    feedByCaptain,
-    feedByCaptainInPanel,
-    feedByFirstMate,
-    feedCaptainImage,
-    feedCaptainSaid,
-    feedCaptainSet,
-    feedCaptainSetInPanel,
+    feedByPerson,
+    feedByPersonInPanel,
+    feedByGm,
+    feedPersonImage,
+    feedPersonSaid,
+    feedPersonSet,
+    feedPersonSetInPanel,
     feedCardView,
     feedCareQuick,
     feedCareReviewed,
@@ -420341,7 +420341,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedComputerJoinedWorkOnlyLocal,
     feedComputerJoinedWorkOnlyPrivate,
     feedComputerLeft,
-    feedComputerOtherFirstMate,
+    feedComputerOtherGm,
     feedComputerOutOfReach,
     feedComputerSchedulerOff,
     feedComputerSchedulerOn,
@@ -420350,12 +420350,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedComputerWorkOn,
     feedContainerFinished,
     feedContainerStopped,
-    feedCrewMemoryHeld,
-    feedCrewMemoryHeldAny,
-    feedCrewMemoryRefused,
-    feedCrewMemoryRefusedAny,
-    feedCrewMemoryStopped,
-    feedCrewMemoryStoppedAny,
+    feedStudioMemoryHeld,
+    feedStudioMemoryHeldAny,
+    feedStudioMemoryRefused,
+    feedStudioMemoryRefusedAny,
+    feedStudioMemoryStopped,
+    feedStudioMemoryStoppedAny,
     feedDeliveryBatched,
     feedDeliveryInPlace,
     feedDeliveryLocal,
@@ -420372,17 +420372,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedFileSettingsCleared,
     feedFileSettingsWaiting,
     feedFinished,
-    feedFirstMateMovedKeptConversation,
-    feedFirstMateMovedNewConversation,
-    feedFirstMateProblem,
-    feedFirstMateRenewedInstructions,
-    feedFirstMateSaid,
-    feedFirstMateSet,
-    feedFirstmateStepFiled,
-    feedFirstmateStepFiledWhy,
-    feedFirstmateWaitedOnCommand,
+    feedGmMovedKeptConversation,
+    feedGmMovedNewConversation,
+    feedGmProblem,
+    feedGmRenewedInstructions,
+    feedGmSaid,
+    feedGmSet,
+    feedGmStepFiled,
+    feedGmStepFiledWhy,
+    feedGmWaitedOnCommand,
     feedGuidanceKeepsPlace,
-    feedHandedToFirstmate,
+    feedHandedToGm,
     feedLineKeptByDirection,
     feedLineKeptByReport,
     feedLineKeptOnCard,
@@ -420404,13 +420404,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedNotedMergeEndedChangedDirections,
     feedNotedMergeEndedChangedSelf,
     feedNotedMergeKeptEndedApp,
-    feedNotedMergeKeptEndedCaptain,
+    feedNotedMergeKeptEndedPerson,
     feedNotedMergeKeptEndedDirection,
     feedNotedMergeQueuedEndedToo,
     feedPersonalized,
     feedProblem,
-    feedProblemFirstMateTold,
-    feedProblemNamedFirstMateTold,
+    feedProblemGmTold,
+    feedProblemNamedGmTold,
     feedProblemRetriedOnItsOwn,
     feedProblemRetryStopped,
     feedProblemUnnamed,
@@ -420484,16 +420484,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     fileReady,
     fileReadyAnnounce,
     fileStaysOnComputer,
-    firstCrewmateCards,
-    firstCrewmateHandoff,
-    firstCrewmateLater,
-    firstCrewmateLaterCard,
-    firstCrewmateLaterWhat,
-    firstCrewmateNow,
-    firstCrewmateNowWatch,
-    firstCrewmateNowWorks,
-    firstCrewmatePutAway,
-    firstCrewmateTitle,
+    firstHelperCards,
+    firstHelperHandoff,
+    firstHelperLater,
+    firstHelperLaterCard,
+    firstHelperLaterWhat,
+    firstHelperNow,
+    firstHelperNowWatch,
+    firstHelperNowWorks,
+    firstHelperPutAway,
+    firstHelperTitle,
     followOnXLead,
     followOnXTail,
     fseventsdAfter,
@@ -421358,8 +421358,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsConfirmStepLine,
     integrationsConfirmStepTitle,
     integrationsConfirmTitle,
-    integrationsConfirmWhyCrewmate,
-    integrationsConfirmWhyFirstmate,
+    integrationsConfirmWhyHelper,
+    integrationsConfirmWhyGm,
     integrationsConfirmWhyPanel,
     integrationsConnectOfferBody,
     integrationsConnectOfferBodyGoogle,
@@ -421797,7 +421797,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeRuleWorkflows,
     mergeSentForReview,
     mergeSentForReviewUnnamed,
-    mergeSetByFirstMate,
+    mergeSetByGm,
     mergeSetInProject,
     mergeStartHoldChanged,
     mergeStartHoldRisk,
@@ -421908,13 +421908,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeCardView,
     panelChangeCopyStop,
     panelChangeCostLimit,
-    panelChangeCrewGrouping,
-    panelChangeCrewLabels,
-    panelChangeCrewModelNames,
-    panelChangeCrewReasoning,
-    panelChangeCrewSlots,
-    panelChangeCrewSlotsReset,
-    panelChangeCrewSpeed,
+    panelChangeStudioGrouping,
+    panelChangeStudioLabels,
+    panelChangeStudioModelNames,
+    panelChangeStudioReasoning,
+    panelChangeStudioSlots,
+    panelChangeStudioSlotsReset,
+    panelChangeStudioSpeed,
     panelChangeCustomConnectionFile,
     panelChangeDecisionModel,
     panelChangeDecisionUseOff,
@@ -421924,8 +421924,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeDeviceRename,
     panelChangeDeviceTryAgain,
     panelChangeDictation,
-    panelChangeFirstmateAccount,
-    panelChangeFirstmateModel,
+    panelChangeGmAccount,
+    panelChangeGmModel,
     panelChangeFont,
     panelChangeHomeMoveCancel,
     panelChangeHomeOnly,
@@ -422017,7 +422017,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelReadsSettings,
     panelReadsTaskAsks,
     panelRemoveBuilding,
-    panelRemoveBuildingCrew,
+    panelRemoveBuildingStudio,
     panelRemoveCancel,
     panelRemoveConfirm,
     panelRemoveFailed,
@@ -422053,17 +422053,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelTitleKnowledge,
     panelTitleTasks,
     panelUnresponsiveLine,
-    panelViewCaptainMessages,
+    panelViewPersonMessages,
     panelViewCardAnswers,
     panelViewCardThreads,
     panelViewCards,
     pastEndingAnOption,
     pastEndingAuthorWithdrawal,
     pastEndingChosenAutomatically,
-    pastEndingCrewmateChose,
+    pastEndingHelperChose,
     pastEndingDismissed,
     pastEndingDuplicate,
-    pastEndingFirstmateChose,
+    pastEndingGmChose,
     pastEndingHostWithdrawal,
     pastEndingPutOffByReply,
     pastEndingSettledByReply,
@@ -422312,7 +422312,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectFilesPendingRemoved,
     projectFilesRuleDelete,
     projectFilesRuleRefused,
-    projectFilesRunbookPartCrew,
+    projectFilesRunbookPartStudio,
     projectFilesRunbookPartGuide,
     projectFilesRunbookPartManifest,
     projectFilesRunbookPartOther,
@@ -422487,13 +422487,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordClosedCancelled,
     recordClosedCardGone,
     recordClosedChose,
-    recordClosedCrewAnswerCarriesOn,
-    recordClosedCrewAnswerReported,
-    recordClosedCrewFinishedOnWord,
-    recordClosedCrewMergedIn,
-    recordClosedCrewNoAnswerReported,
-    recordClosedCrewReleasedOutside,
-    recordClosedCrewResultHandedOn,
+    recordClosedStudioAnswerCarriesOn,
+    recordClosedStudioAnswerReported,
+    recordClosedStudioFinishedOnWord,
+    recordClosedStudioMergedIn,
+    recordClosedStudioNoAnswerReported,
+    recordClosedStudioReleasedOutside,
+    recordClosedStudioResultHandedOn,
     recordClosedDiscarded,
     recordClosedDroppedWhy,
     recordClosedFailed,
@@ -422545,7 +422545,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordClosedScriptStopped,
     recordClosedSettled,
     recordClosedSuperseded,
-    recordClosedTaskCheckedByFirstmate,
+    recordClosedTaskCheckedByGm,
     recordClosedTaskConfirmedByYou,
     recordClosedTaskRanInTerminal,
     recordClosedWithdrawn,
@@ -422553,9 +422553,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordComparedComputers,
     recordContinue,
     recordCreated,
-    recordCrewmateOnModel,
-    recordCrewmateRepliedNamed,
-    recordCrewmateRepliedUntitledNamed,
+    recordHelperOnModel,
+    recordHelperRepliedNamed,
+    recordHelperRepliedUntitledNamed,
     recordDeliveredAnswerCarriesOn,
     recordDeliveredAnswerNone,
     recordDeliveredAnswerReported,
@@ -422600,7 +422600,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordFactBranch,
     recordFactCare,
     recordFactComputerChoice,
-    recordFactCrewmate,
+    recordFactHelper,
     recordFactDelivery,
     recordFactGoesInto,
     recordFactMerging,
@@ -422609,8 +422609,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordFactResult,
     recordFactRunsOn,
     recordFactTags,
-    recordFirstmateReplied,
-    recordFirstmateRepliedUntitled,
+    recordGmReplied,
+    recordGmRepliedUntitled,
     recordFoldedMore,
     recordFromCommand,
     recordFromCommandStop,
@@ -422618,8 +422618,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordFromTask,
     recordFromVoice,
     recordFromVoiceStop,
-    recordGoCaptain,
-    recordGoFirstmate,
+    recordGoPerson,
+    recordGoGm,
     recordGoQueued,
     recordHandoffCard,
     recordHandoffDecided,
@@ -422632,7 +422632,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordHandoffReread,
     recordHandoffShip,
     recordHandoffSized,
-    recordHelperAskFirstMate,
+    recordHelperAskGm,
     recordHelperClosed,
     recordHelperLocalCare,
     recordHitProblem,
@@ -422711,77 +422711,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordMovedTo,
     recordMovedToProject,
     recordMovedUnder,
-    recordNoteCrewAnotherComputer,
-    recordNoteCrewAnsweredAskAgain,
-    recordNoteCrewAnsweringAgain,
-    recordNoteCrewCommittedPersonal,
-    recordNoteCrewCommittedPersonalTouched,
-    recordNoteCrewContextRenewed,
-    recordNoteCrewCopyFrom,
-    recordNoteCrewCopyFromCurrentCommit,
-    recordNoteCrewCopyFromLatest,
-    recordNoteCrewCopyRefreshFailed,
-    recordNoteCrewCopyRefreshFailedUnknown,
-    recordNoteCrewCostLimitBacklogged,
-    recordNoteCrewCostLimitFollows,
-    recordNoteCrewCostLimitNone,
-    recordNoteCrewCostLimitNow,
-    recordNoteCrewCostLimitPassed,
-    recordNoteCrewDependenciesFailed,
-    recordNoteCrewDependenciesFetched,
-    recordNoteCrewDependenciesInstalled,
-    recordNoteCrewEarlierConversationUnopenable,
-    recordNoteCrewGuidanceDropped,
-    recordNoteCrewGuidanceNeverDelivered,
-    recordNoteCrewLintAtCommit,
-    recordNoteCrewMoveNotReopened,
-    recordNoteCrewMovedConversation,
-    recordNoteCrewMovedNotReopened,
-    recordNoteCrewNewConversationFailed,
-    recordNoteCrewNewCopyMade,
-    recordNoteCrewNewCopyMadeOn,
-    recordNoteCrewPausedForRestartOn,
-    recordNoteCrewPausedForUpdate,
-    recordNoteCrewPausedForUpdateOn,
-    recordNoteCrewPersonalCommitFailed,
-    recordNoteCrewPersonalRead,
-    recordNoteCrewPlacedOnRail,
-    recordNoteCrewProgramStartedWhileWorking,
-    recordNoteCrewQueuedGuidanceDelivered,
-    recordNoteCrewQuietFor,
-    recordNoteCrewQuietInsideCall,
-    recordNoteCrewQuietMayBeStuck,
-    recordNoteCrewQuietMayBeStuckOn,
-    recordNoteCrewQuietSteersUnread,
-    recordNoteCrewRequestLimited,
-    recordNoteCrewRestartedAfterCrashes,
-    recordNoteCrewRestartedAfterRefusals,
-    recordNoteCrewRuleNotesDropped,
-    recordNoteCrewRuleNotesSaved,
-    recordNoteCrewRunWatchStarted,
-    recordNoteCrewRunWatchStartedUnnamed,
-    recordNoteCrewRunWatchStopped,
-    recordNoteCrewRunWatchStoppedRead,
-    recordNoteCrewSpeedConfirmed,
-    recordNoteCrewSpeedRequested,
-    recordNoteCrewSpeedRequestedOn,
-    recordNoteCrewSpeedSent,
-    recordNoteCrewSpeedStandard,
-    recordNoteCrewSpeedStandardConfirmed,
-    recordNoteCrewSpeedUnnamed,
-    recordNoteCrewStartedAsIs,
-    recordNoteCrewTurnEndUnheard,
-    recordNoteCrewWaitsForUpdateOn,
-    recordNoteCrewWarmCopyReused,
-    recordNoteCrewWarmCopyReusedOn,
-    recordNoteCrewWhyFirstmateFinishedTurn,
-    recordNoteCrewWhyFirstmateRequestLost,
-    recordNoteCrewWhyFirstmateTurnBroke,
-    recordNoteCrewWhyFirstmateTurnFailed,
-    recordNoteCrewWhySubscriptionGone,
-    recordNoteCrewWhyTaskCancelled,
-    recordNoteCrewWhyTaskFailed,
-    recordNoteCrewWhyTaskGone,
+    recordNoteStudioAnotherComputer,
+    recordNoteStudioAnsweredAskAgain,
+    recordNoteStudioAnsweringAgain,
+    recordNoteStudioCommittedPersonal,
+    recordNoteStudioCommittedPersonalTouched,
+    recordNoteStudioContextRenewed,
+    recordNoteStudioCopyFrom,
+    recordNoteStudioCopyFromCurrentCommit,
+    recordNoteStudioCopyFromLatest,
+    recordNoteStudioCopyRefreshFailed,
+    recordNoteStudioCopyRefreshFailedUnknown,
+    recordNoteStudioCostLimitBacklogged,
+    recordNoteStudioCostLimitFollows,
+    recordNoteStudioCostLimitNone,
+    recordNoteStudioCostLimitNow,
+    recordNoteStudioCostLimitPassed,
+    recordNoteStudioDependenciesFailed,
+    recordNoteStudioDependenciesFetched,
+    recordNoteStudioDependenciesInstalled,
+    recordNoteStudioEarlierConversationUnopenable,
+    recordNoteStudioGuidanceDropped,
+    recordNoteStudioGuidanceNeverDelivered,
+    recordNoteStudioLintAtCommit,
+    recordNoteStudioMoveNotReopened,
+    recordNoteStudioMovedConversation,
+    recordNoteStudioMovedNotReopened,
+    recordNoteStudioNewConversationFailed,
+    recordNoteStudioNewCopyMade,
+    recordNoteStudioNewCopyMadeOn,
+    recordNoteStudioPausedForRestartOn,
+    recordNoteStudioPausedForUpdate,
+    recordNoteStudioPausedForUpdateOn,
+    recordNoteStudioPersonalCommitFailed,
+    recordNoteStudioPersonalRead,
+    recordNoteStudioPlacedOnRail,
+    recordNoteStudioProgramStartedWhileWorking,
+    recordNoteStudioQueuedGuidanceDelivered,
+    recordNoteStudioQuietFor,
+    recordNoteStudioQuietInsideCall,
+    recordNoteStudioQuietMayBeStuck,
+    recordNoteStudioQuietMayBeStuckOn,
+    recordNoteStudioQuietSteersUnread,
+    recordNoteStudioRequestLimited,
+    recordNoteStudioRestartedAfterCrashes,
+    recordNoteStudioRestartedAfterRefusals,
+    recordNoteStudioRuleNotesDropped,
+    recordNoteStudioRuleNotesSaved,
+    recordNoteStudioRunWatchStarted,
+    recordNoteStudioRunWatchStartedUnnamed,
+    recordNoteStudioRunWatchStopped,
+    recordNoteStudioRunWatchStoppedRead,
+    recordNoteStudioSpeedConfirmed,
+    recordNoteStudioSpeedRequested,
+    recordNoteStudioSpeedRequestedOn,
+    recordNoteStudioSpeedSent,
+    recordNoteStudioSpeedStandard,
+    recordNoteStudioSpeedStandardConfirmed,
+    recordNoteStudioSpeedUnnamed,
+    recordNoteStudioStartedAsIs,
+    recordNoteStudioTurnEndUnheard,
+    recordNoteStudioWaitsForUpdateOn,
+    recordNoteStudioWarmCopyReused,
+    recordNoteStudioWarmCopyReusedOn,
+    recordNoteStudioWhyGmFinishedTurn,
+    recordNoteStudioWhyGmRequestLost,
+    recordNoteStudioWhyGmTurnBroke,
+    recordNoteStudioWhyGmTurnFailed,
+    recordNoteStudioWhySubscriptionGone,
+    recordNoteStudioWhyTaskCancelled,
+    recordNoteStudioWhyTaskFailed,
+    recordNoteStudioWhyTaskGone,
     recordNoteHighRiskReviewStarted,
     recordNoteHighRiskReviewUndone,
     recordNoteHostBrowserControlReturned,
@@ -422830,8 +422830,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteHostProgramBound,
     recordNoteMergeApprovedApp,
     recordNoteMergeApprovedAppBeside,
-    recordNoteMergeApprovedCaptain,
-    recordNoteMergeApprovedCaptainBeside,
+    recordNoteMergeApprovedPerson,
+    recordNoteMergeApprovedPersonBeside,
     recordNoteMergeApprovedDirection,
     recordNoteMergeApprovedDirectionBeside,
     recordNoteMergeBatchClashLeft,
@@ -422890,13 +422890,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteMergeGuidanceStranded,
     recordNoteMergeItsPushedBranch,
     recordNoteMergeKeptCoversAssessedApp,
-    recordNoteMergeKeptCoversAssessedCaptain,
+    recordNoteMergeKeptCoversAssessedPerson,
     recordNoteMergeKeptCoversAssessedDirection,
     recordNoteMergeKeptCoversDeclaredApp,
-    recordNoteMergeKeptCoversDeclaredCaptain,
+    recordNoteMergeKeptCoversDeclaredPerson,
     recordNoteMergeKeptCoversDeclaredDirection,
     recordNoteMergeKeptEndedApp,
-    recordNoteMergeKeptEndedCaptain,
+    recordNoteMergeKeptEndedPerson,
     recordNoteMergeKeptEndedDirection,
     recordNoteMergeKeptNotRunYet,
     recordNoteMergeLandedInto,
@@ -422927,9 +422927,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteMergeTookNotIn,
     recordNoteMergeTookNotInPeriod,
     recordNoteMergeTookUnread,
-    recordNoteMergeWhyCaptainInterrupted,
-    recordNoteMergeWhyCaptainWithdrew,
-    recordNoteMergeWhyFirstMateInterrupted,
+    recordNoteMergeWhyPersonInterrupted,
+    recordNoteMergeWhyPersonWithdrew,
+    recordNoteMergeWhyGmInterrupted,
     recordNoteMergeWhyGuidanceChangedWork,
     recordNoteMergeWhyMergedOther,
     recordNoteMergeWhyNoPullDelivery,
@@ -422964,15 +422964,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteReviewRepairAssessmentStarted,
     recordNoteReviewReturnWaitsForComputer,
     recordNoteReviewSameChange,
-    recordNoteTaskBacklogFirstmate,
-    recordNoteTaskBacklogFirstmateWhy,
+    recordNoteTaskBacklogGm,
+    recordNoteTaskBacklogGmWhy,
     recordNoteTaskBacklogYou,
     recordNoteTaskBacklogYouWhy,
-    recordNoteTaskCaptainStop,
+    recordNoteTaskPersonStop,
     recordNoteTaskConfirmationCorrected,
     recordNoteTaskConversationFolded,
-    recordNoteTaskFiledAfterCrewmateReport,
-    recordNoteTaskFiledAfterCrewmateReportWords,
+    recordNoteTaskFiledAfterHelperReport,
+    recordNoteTaskFiledAfterHelperReportWords,
     recordNoteTaskFiledAfterReport,
     recordNoteTaskFiledAfterReportWords,
     recordNoteTaskFiledForAnAutomation,
@@ -422986,7 +422986,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteTaskHeavyRunLeftLine,
     recordNoteTaskHeavyRunRefused,
     recordNoteTaskHeavyRunReleased,
-    recordNoteTaskLeftBacklogFirstmate,
+    recordNoteTaskLeftBacklogGm,
     recordNoteTaskLeftBacklogYou,
     recordNoteTaskLeftoverFoldersUnread,
     recordNoteTaskLeftoverJobKept,
@@ -423019,7 +423019,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteTaskMergeFiled,
     recordNoteTaskMergeSetToStart,
     recordNoteTaskMergeSetToStartWhy,
-    recordNoteTaskPinnedFirstmate,
+    recordNoteTaskPinnedGm,
     recordNoteTaskPinnedYou,
     recordNoteTaskQueued,
     recordNoteTaskReportHeld,
@@ -423032,7 +423032,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteTaskStartedFromReply,
     recordNoteTaskTempPending,
     recordNoteTaskTempRemoved,
-    recordNoteTaskUnpinnedFirstmate,
+    recordNoteTaskUnpinnedGm,
     recordNoteTaskUnpinnedYou,
     recordNoteTaskUnqueued,
     recordNoteTaskUpdated,
@@ -423098,8 +423098,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordStart,
     recordStartAgain,
     recordStarted,
-    recordStartedCrewmateNamed,
-    recordStartedCrewmateOnNamed,
+    recordStartedHelperNamed,
+    recordStartedHelperOnNamed,
     recordStartedOn,
     recordStarting,
     recordStatusCardWaitLifted,
@@ -423119,10 +423119,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordTagsEdit,
     recordTagsFailed,
     recordTagsNone,
-    recordToldCrewmate,
-    recordToldCrewmateNamed,
-    recordToldCrewmateSomething,
-    recordToldCrewmateSomethingNamed,
+    recordToldHelper,
+    recordToldHelperNamed,
+    recordToldHelperSomething,
+    recordToldHelperSomethingNamed,
     recordTryAgain,
     recordUndated,
     recordUnlinkedBlockedBy,
@@ -423152,8 +423152,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseDevicesOn,
     refuseEachNewCardWasAlreadyShown,
     refuseEveryProjectIsShown,
-    refuseFirstMateCannotControl,
-    refuseFirstMateShownNow,
+    refuseGmCannotControl,
+    refuseGmShownNow,
     refuseHeyGMCouldNotConfirmHowThisCopy,
     refuseNoAdvancedInformation,
     refuseNoCallIsOn,
@@ -423170,7 +423170,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoUpdateIsAvailable,
     refuseNoUpdateIsSavingWorkNow,
     refuseNothingIsBeingFound,
-    refuseOnlyOneFirstMate,
+    refuseOnlyOneGm,
     refuseRunbooksFolderOn,
     refuseSecretsIsNotInThisBuild,
     refuseSecretsTab,
@@ -423292,7 +423292,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     remoteLoginNothingChangedThere,
     remoteLoginNothingChangedThereAskAgain,
     remoteLoginNothingThere,
-    remoteLoginOtherFirstMateNext,
+    remoteLoginOtherGmNext,
     remoteLoginOtherSystem,
     remoteLoginOtherSystemNext,
     remoteLoginOutOfReach,
@@ -423449,7 +423449,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsApprovalPromptOpen,
     secretsApprovalRead,
     secretsApprovalReason,
-    secretsApprovalReasonCrewmate,
+    secretsApprovalReasonHelper,
     secretsApprovalRequest,
     secretsApprovalRuns,
     secretsApprovalSecret,
@@ -423467,10 +423467,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsArchiveOpenTitle,
     secretsArchiveSaveMessage,
     secretsArchiveSaveTitle,
-    secretsAskAskedFirstMate,
+    secretsAskAskedGm,
     secretsAskAskedTask,
-    secretsAskByCrewmate,
-    secretsAskByFirstMate,
+    secretsAskByHelper,
+    secretsAskByGm,
     secretsAskCheckAgain,
     secretsAskClosed,
     secretsAskDontSave,
@@ -423693,20 +423693,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCardWide,
     settingsAppearanceCardsList,
     settingsAppearanceCardsStack,
-    settingsAppearanceCrewGroupedByComputer,
-    settingsAppearanceCrewGroupedByProject,
-    settingsAppearanceCrewGrouping,
-    settingsAppearanceCrewGroupingComputer,
-    settingsAppearanceCrewGroupingDescription,
-    settingsAppearanceCrewGroupingNone,
-    settingsAppearanceCrewGroupingProject,
-    settingsAppearanceCrewLabels,
-    settingsAppearanceCrewLabelsDescription,
-    settingsAppearanceCrewLabelsKey,
-    settingsAppearanceCrewLabelsModel,
-    settingsAppearanceCrewLabelsOff,
-    settingsAppearanceCrewLabelsShort,
-    settingsAppearanceCrewNotGrouped,
+    settingsAppearanceStudioGroupedByComputer,
+    settingsAppearanceStudioGroupedByProject,
+    settingsAppearanceStudioGrouping,
+    settingsAppearanceStudioGroupingComputer,
+    settingsAppearanceStudioGroupingDescription,
+    settingsAppearanceStudioGroupingNone,
+    settingsAppearanceStudioGroupingProject,
+    settingsAppearanceStudioLabels,
+    settingsAppearanceStudioLabelsDescription,
+    settingsAppearanceStudioLabelsKey,
+    settingsAppearanceStudioLabelsModel,
+    settingsAppearanceStudioLabelsOff,
+    settingsAppearanceStudioLabelsShort,
+    settingsAppearanceStudioNotGrouped,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
     settingsAppearanceOwnLook,
@@ -423801,7 +423801,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationFilterWatchRead,
     settingsAutomationFilterWatchTell,
     settingsAutomationFilterXFrom,
-    settingsAutomationFirstMateGets,
+    settingsAutomationGmGets,
     settingsAutomationFri,
     settingsAutomationFriday,
     settingsAutomationGoOn,
@@ -423863,7 +423863,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationNoteRetrying,
     settingsAutomationNoteWaiting,
     settingsAutomationNotes,
-    settingsAutomationNotesByCrew,
+    settingsAutomationNotesByStudio,
     settingsAutomationNotesByYou,
     settingsAutomationNotesClear,
     settingsAutomationNotesCount,
@@ -423906,7 +423906,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationSave,
     settingsAutomationSaveDraft,
     settingsAutomationSearch,
-    settingsAutomationSetUpByFirstMate,
+    settingsAutomationSetUpByGm,
     settingsAutomationSetup,
     settingsAutomationStoppedNote,
     settingsAutomationStoppedWhen,
@@ -423978,11 +423978,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsBudgetWindow,
     settingsClaudePolicyAskFirstMode,
     settingsClaudePolicyAutoMode,
-    settingsClaudePolicyCrew,
-    settingsClaudePolicyCrewAskFirst,
-    settingsClaudePolicyCrewAuto,
-    settingsClaudePolicyFirstMate,
-    settingsClaudePolicyFirstMateStopped,
+    settingsClaudePolicyStudio,
+    settingsClaudePolicyStudioAskFirst,
+    settingsClaudePolicyStudioAuto,
+    settingsClaudePolicyGm,
+    settingsClaudePolicyGmStopped,
     settingsClaudePolicyHeading,
     settingsClaudePolicyIntro,
     settingsClaudePolicyStopped,
@@ -424037,15 +424037,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsCostLimitDescriptionUnread,
     settingsCostLimitSwitchLabel,
     settingsCostLimitTitle,
-    settingsCrewActions,
-    settingsCrewActionsAsk,
-    settingsCrewActionsAskDoes,
-    settingsCrewActionsAuto,
-    settingsCrewActionsAutoDoes,
-    settingsCrewActionsDescription,
-    settingsCrewActionsFull,
-    settingsCrewActionsFullDoes,
-    settingsCrewActionsRunsAs,
+    settingsStudioActions,
+    settingsStudioActionsAsk,
+    settingsStudioActionsAskDoes,
+    settingsStudioActionsAuto,
+    settingsStudioActionsAutoDoes,
+    settingsStudioActionsDescription,
+    settingsStudioActionsFull,
+    settingsStudioActionsFullDoes,
+    settingsStudioActionsRunsAs,
     settingsDecisionUseActionReviewDoes,
     settingsDecisionUseActionReviewName,
     settingsDecisionUseActionReviewReads,
@@ -424217,12 +424217,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesAbilityFixedAnotherUser,
     settingsDevicesAbilityFixedJoinedBefore,
     settingsDevicesAbilityFixedNoOtherComputer,
-    settingsDevicesAbilityFixedOwnFirstMate,
+    settingsDevicesAbilityFixedOwnGm,
     settingsDevicesAbilityFixedPhone,
     settingsDevicesAbilityFixedPolicy,
     settingsDevicesAbilityFixedRemoving,
     settingsDevicesAbilityFixedRunnerWork,
-    settingsDevicesAbilityFixedRunsFirstMate,
+    settingsDevicesAbilityFixedRunsGm,
     settingsDevicesAbilityFixedSameComputer,
     settingsDevicesAbilityFixedSettling,
     settingsDevicesAbilityKeepOn,
@@ -424471,7 +424471,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesRemoveNoNewWork,
     settingsDevicesRemoveNow,
     settingsDevicesRemoveOnceUpdated,
-    settingsDevicesRemoveOtherFirstmate,
+    settingsDevicesRemoveOtherGm,
     settingsDevicesRemoveRunsAfter,
     settingsDevicesRemoveStaysThere,
     settingsDevicesRemoveStaysThereOn,
@@ -424676,13 +424676,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWorkRemovalUnfinished,
     settingsDevicesWorkStarting,
     settingsDevicesWorksOnce,
-    settingsFirstMatesLabel,
-    settingsFirstMatesListedAsWork,
-    settingsFirstMatesRunsWork,
-    settingsFirstMatesSay,
-    settingsFirstMatesSwitch,
-    settingsFirstMatesSwitchNamed,
-    settingsFirstMatesTakeOverNamed,
+    settingsGmsLabel,
+    settingsGmsListedAsWork,
+    settingsGmsRunsWork,
+    settingsGmsSay,
+    settingsGmsSwitch,
+    settingsGmsSwitchNamed,
+    settingsGmsTakeOverNamed,
     settingsFontApp,
     settingsFontAppDescription,
     settingsFontCode,
@@ -424759,8 +424759,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralDictationPickingKey,
     settingsGeneralDictationRight,
     settingsGeneralDictationShiftWindows,
-    settingsGeneralFirstMateModel,
-    settingsGeneralFirstMateModelAccount,
+    settingsGeneralGmModel,
+    settingsGeneralGmModelAccount,
     settingsGeneralHeading,
     settingsGeneralKeptFiles,
     settingsGeneralKeptFiles30Days,
@@ -424843,7 +424843,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsHomeUpdateCheckFailed,
     settingsHomeUpdateChecksLater,
     settingsHomeUpdateConfirmFollowers,
-    settingsHomeUpdateFirstMate,
+    settingsHomeUpdateGm,
     settingsHomeUpdateFollowers,
     settingsHomeUpdateFollowersHere,
     settingsHomeUpdateOutOfReach,
@@ -424990,7 +424990,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsAs,
     settingsIntegrationsAskerLine,
     settingsIntegrationsCheckNow,
-    settingsIntegrationsCliCrewReach,
+    settingsIntegrationsCliStudioReach,
     settingsIntegrationsCommandIntro,
     settingsIntegrationsCommandOffKept,
     settingsIntegrationsCommandReach,
@@ -425511,7 +425511,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPhoneAutomationPaused,
     settingsPhoneAutomationUnreadable,
     settingsPhoneAutomationsThere,
-    settingsPhoneByFirstMate,
+    settingsPhoneByGm,
     settingsPhoneLastRan,
     settingsPhoneNextRun,
     settingsPhoneNoAccounts,
@@ -425536,7 +425536,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPlaceWordsCommunityGitHub,
     settingsPlaceWordsCommunityX,
     settingsPlaceWordsCostLimit,
-    settingsPlaceWordsCrewLabels,
+    settingsPlaceWordsStudioLabels,
     settingsPlaceWordsDiagnostics,
     settingsPlaceWordsDictation,
     settingsPlaceWordsInbox,
@@ -426078,19 +426078,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsCopyValue,
     settingsSecretsCountedEnded,
     settingsSecretsCountedUses,
-    settingsSecretsCrewElsewhere,
-    settingsSecretsCrewOffAppImage,
-    settingsSecretsCrewOffApprover,
-    settingsSecretsCrewOffBody,
-    settingsSecretsCrewOffNix,
-    settingsSecretsCrewOffNoDesktop,
-    settingsSecretsCrewOffNoPassword,
-    settingsSecretsCrewOffNote,
-    settingsSecretsCrewOffNoteThere,
-    settingsSecretsCrewOffOther,
-    settingsSecretsCrewOffPackage,
-    settingsSecretsCrewOffRemote,
-    settingsSecretsCrewOffTitle,
+    settingsSecretsStudioElsewhere,
+    settingsSecretsStudioOffAppImage,
+    settingsSecretsStudioOffApprover,
+    settingsSecretsStudioOffBody,
+    settingsSecretsStudioOffNix,
+    settingsSecretsStudioOffNoDesktop,
+    settingsSecretsStudioOffNoPassword,
+    settingsSecretsStudioOffNote,
+    settingsSecretsStudioOffNoteThere,
+    settingsSecretsStudioOffOther,
+    settingsSecretsStudioOffPackage,
+    settingsSecretsStudioOffRemote,
+    settingsSecretsStudioOffTitle,
     settingsSecretsCustodyLinux,
     settingsSecretsCustodyMac,
     settingsSecretsCustodySignIns,
@@ -426259,7 +426259,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSoundVolumeDescription,
     settingsSpeedCostCodex,
     settingsSpeedCostGrok,
-    settingsSpeedCrewSpeed,
+    settingsSpeedStudioSpeed,
     settingsSpeedLabel,
     settingsSpeedLastServed,
     settingsSpeedRepliesUnknown,
@@ -426317,7 +426317,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSubscriptionsCreditsRefusedHoldLabel,
     settingsSubscriptionsCreditsRefusedHoldText,
     settingsSubscriptionsCreditsWhere,
-    settingsSubscriptionsCrewPreferredMarkTitle,
+    settingsSubscriptionsStudioPreferredMarkTitle,
     settingsSubscriptionsDotNoReading,
     settingsSubscriptionsDotNotSignedInYet,
     settingsSubscriptionsDotReading,
@@ -426329,9 +426329,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSubscriptionsEmptySignInAgain,
     settingsSubscriptionsEmptySlowDown,
     settingsSubscriptionsEmptyUnread,
-    settingsSubscriptionsFirstmateAccountLabel,
-    settingsSubscriptionsFirstmateAccountTag,
-    settingsSubscriptionsFirstmateAccountTagTitle,
+    settingsSubscriptionsGmAccountLabel,
+    settingsSubscriptionsGmAccountTag,
+    settingsSubscriptionsGmAccountTagTitle,
     settingsSubscriptionsHeading,
     settingsSubscriptionsKindSubscription,
     settingsSubscriptionsMenuCheckModels,
@@ -426444,7 +426444,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsTakeOverCopy,
     settingsTakeOverCopyNone,
     settingsTakeOverFailed,
-    settingsTakeOverFirstMateHere,
+    settingsTakeOverGmHere,
     settingsTakeOverLabel,
     settingsTakeOverLost,
     settingsTakeOverNeverTold,
@@ -426690,7 +426690,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageRoundsRound,
     settingsUsageRoundsYou,
     settingsUsageScopeAll,
-    settingsUsageScopeFirstmate,
+    settingsUsageScopeGm,
     settingsUsageScopeOther,
     settingsUsageScopeTask,
     settingsUsageSeeLess,
@@ -426747,8 +426747,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageWeekAbout,
     settingsUsageWeekBefore,
     settingsUsageWeekNone,
-    settingsUsageWhereFirstmate,
-    settingsUsageWhereFirstmateNote,
+    settingsUsageWhereGm,
+    settingsUsageWhereGmNote,
     settingsUsageWhereHeading,
     settingsUsageWhereLegend,
     settingsUsageWhereOther,
@@ -426946,8 +426946,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleHoldClosed,
     settleHoldCommitAfterCard,
     settleHoldContribution,
-    settleHoldCrewmateWaiting,
-    settleHoldCrewmateWorking,
+    settleHoldHelperWaiting,
+    settleHoldHelperWorking,
     settleHoldDecision,
     settleHoldEarlierMerge,
     settleHoldFromCard,
@@ -427152,7 +427152,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellCallTryAgain,
     shellCallUnavailable,
     shellCardFoldPanels,
-    shellCardMateAnswering,
+    shellCardGmAnswering,
     shellCardNotesFirst,
     shellCardResize,
     shellCardSearchAside,
@@ -427168,8 +427168,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellCardSearchWaiting,
     shellCardSearchWaitsForAnswer,
     shellCardSearchWaitsForAuthor,
-    shellCardSearchWaitsForCrewmate,
-    shellCardSearchWaitsForFirstMate,
+    shellCardSearchWaitsForHelper,
+    shellCardSearchWaitsForGm,
     shellCardSearchWaitsForMerge,
     shellCardShowPanels,
     shellCardTaskRecord,
@@ -427181,7 +427181,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellConversationAnswered,
     shellConversationCards,
     shellConversationChose,
-    shellConversationCrewmate,
+    shellConversationHelper,
     shellConversationEdited,
     shellConversationEmpty,
     shellConversationEverything,
@@ -427287,7 +427287,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellPromptFirstTask,
     shellPromptFirstTaskVoice,
     shellPromptFirstTaskVoiceShort,
-    shellPromptMessageFirstMate,
+    shellPromptMessageGm,
     shellPromptOnCall,
     shellPromptReturnToMessage,
     shellPromptReturnToMessageShort,
@@ -427301,14 +427301,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellReducedMotionChangeMac,
     shellReducedMotionChangeMacDisplay,
     shellReducedMotionChangeMacPreferences,
-    shellReducedMotionCrewSubject,
-    shellReducedMotionCrewText,
+    shellReducedMotionStudioSubject,
+    shellReducedMotionStudioText,
     shellReducedMotionHeadline,
     shellReducedMotionInterfaceSubject,
     shellReducedMotionInterfaceText,
     shellReducedMotionLabel,
-    shellReducedMotionMateSubject,
-    shellReducedMotionMateText,
+    shellReducedMotionGmSubject,
+    shellReducedMotionGmText,
     shellReducedMotionWaveformSubject,
     shellReducedMotionWaveformText,
     shellSettingSearchGroup,
@@ -427795,26 +427795,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyWriterSaveFailed,
     storyWriterTitle,
     storyYes,
-    taskBacklogCrewStopped,
+    taskBacklogStudioStopped,
     taskBacklogReviewStopped,
     taskBacklogStartedOnReason,
     taskBacklogStartedOnReasonHeld,
     taskBacklogStartedOnWords,
     taskBacklogStartedOnWordsHeld,
-    taskBrowserDriverCaptain,
-    taskBrowserDriverCrewmate,
+    taskBrowserDriverPerson,
+    taskBrowserDriverHelper,
     taskBrowserDriverNamed,
     taskBrowserDriverNobody,
     taskBrowserDriverTaking,
     taskBrowserDriverWaiting,
     taskBrowserStaleAttachment,
-    taskBrowserStoppedCaptain,
-    taskBrowserStoppedCrewmate,
+    taskBrowserStoppedPerson,
+    taskBrowserStoppedHelper,
     taskBrowserStoppedGone,
     taskBrowserStoppedIdle,
     taskBrowserStoppedQuit,
     taskBrowserStoppedTaskClosed,
-    taskCaptainPartActivity,
+    taskPersonPartActivity,
     taskChecksAllowedToFail,
     taskChecksAllowedToFailCount,
     taskChecksCancelled,
@@ -427866,7 +427866,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskGroupWaiting,
     taskGroupWaitingOnOthers,
     taskGroupWorking,
-    taskHandedToFirstmate,
+    taskHandedToGm,
     taskHoldAsksFirst,
     taskHoldChecks,
     taskHoldCostLimit,
@@ -427895,9 +427895,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskMarkersAdded,
     taskMarkersRemoved,
     taskMoveCrashHeld,
-    taskMoveWithFirstmate,
-    taskNextMoveCrewStopped,
-    taskNextMoveFirstmateSilent,
+    taskMoveWithGm,
+    taskNextMoveStudioStopped,
+    taskNextMoveGmSilent,
     taskNextMoveReviewStopped,
     taskNoteReworkHeld,
     taskNoteSameFiles,
@@ -427935,9 +427935,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskQueueWaitTagApartIn,
     taskRecordCrashHeldGuidance,
     taskRecordCrashHeldNote,
-    taskRecordCrewRefusedNote,
+    taskRecordStudioRefusedNote,
     taskRecordHoldEnded,
-    taskRecordLeftBacklogHeldFirstmate,
+    taskRecordLeftBacklogHeldGm,
     taskRecordLeftBacklogHeldYou,
     taskRecordRenewedBoth,
     taskRecordRenewedInstructions,
@@ -427946,34 +427946,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskRecordRenewedUpdate,
     taskRecordStartAgainRoom,
     taskStartWaitsTag,
-    taskStartWithFirstmate,
+    taskStartWithGm,
     taskStatusComputerCatchingUp,
     taskStatusComputerConnecting,
     taskStatusComputerNoNewWork,
     taskStatusComputerOutOfReach,
     taskStatusComputerRestarting,
     taskStatusComputerUpdating,
-    taskStatusFirstmateOnStart,
+    taskStatusGmOnStart,
     taskStatusStepBackOnAnyTag,
     taskStatusStepBackOnEvent,
     taskStatusStepBackOnTag,
     taskStatusStepBackOnWork,
     taskStatusStepPutOff,
-    taskStatusStoppedByCrewmate,
+    taskStatusStoppedByHelper,
     taskStatusStoppedByReview,
     taskStatusSwitchingModel,
-    taskStatusWithFirstmate,
+    taskStatusWithGm,
     taskTabActivity,
     taskTabCards,
-    taskTabCrewmate,
+    taskTabHelper,
     taskTabFiles,
     taskTabInfo,
     taskTabTimeline,
     taskTagsAddedByDecision,
-    taskTagsAddedByFirstMate,
+    taskTagsAddedByGm,
     taskTagsAddedByYou,
     taskTagsRemovedByDecision,
-    taskTagsRemovedByFirstMate,
+    taskTagsRemovedByGm,
     taskTagsRemovedByYou,
     taskTagsTagRemoved,
     taskTimeDaysHours,
@@ -428014,10 +428014,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     terminalStepPress,
     terminalStepVersion,
     timelineActorApp,
-    timelineActorCaptain,
+    timelineActorPerson,
     timelineActorCardScript,
-    timelineActorCrewmate,
-    timelineActorFirstmate,
+    timelineActorHelper,
+    timelineActorGm,
     timelineActorUnknown,
     timelineBriefRevised,
     timelineCardChoiceRecommended,
@@ -428594,7 +428594,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsAntigravityTurnLimitUnknown": [],
     "accountsAntigravityWarningAllowed": [],
     "accountsAntigravityWarningClaude": [],
-    "accountsAntigravityWarningCrewOnly": [],
+    "accountsAntigravityWarningStudioOnly": [],
     "accountsAntigravityWarningFaq": [],
     "accountsAntigravityWarningRuns": ["here"],
     "accountsAntigravityWarningSignIn": [],
@@ -428632,7 +428632,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsConnectConnected": ["provider"],
     "accountsConnectConnecting": [],
     "accountsConnectCopyAddress": [],
-    "accountsConnectCrewOnly": [],
+    "accountsConnectStudioOnly": [],
     "accountsConnectCustomApi": [],
     "accountsConnectDeviceCode": [],
     "accountsConnectHow": ["provider"],
@@ -428711,7 +428711,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiChooseFailed": [],
     "accountsCustomApiChooseLater": [],
     "accountsCustomApiChooseQuestion": [],
-    "accountsCustomApiColumnFirstmate": [],
+    "accountsCustomApiColumnGm": [],
     "accountsCustomApiColumnModel": [],
     "accountsCustomApiColumnStatus": [],
     "accountsCustomApiCommandApproval": [],
@@ -428720,9 +428720,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiConnectWith": [],
     "accountsCustomApiContext": [],
     "accountsCustomApiContextFor": ["name"],
-    "accountsCustomApiCrewUse": [],
-    "accountsCustomApiCrewUseRemote": ["who"],
-    "accountsCustomApiCrewUseSettings": [],
+    "accountsCustomApiStudioUse": [],
+    "accountsCustomApiStudioUseRemote": ["who"],
+    "accountsCustomApiStudioUseSettings": [],
     "accountsCustomApiDestinationMixed": ["answered"],
     "accountsCustomApiDestinationMixedNever": ["answered", "here"],
     "accountsCustomApiDestinationRefused": [],
@@ -428780,7 +428780,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiFilterModels": [],
     "accountsCustomApiFindReasoning": [],
     "accountsCustomApiFindReasoningHint": [],
-    "accountsCustomApiFirstMate": [],
+    "accountsCustomApiGm": [],
     "accountsCustomApiFootHint": ["sent"],
     "accountsCustomApiFullAddress": [],
     "accountsCustomApiHeaderName": [],
@@ -428931,7 +428931,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiUnencrypted": [],
     "accountsCustomApiUnreachable": ["host"],
     "accountsCustomApiUseFix": ["address"],
-    "accountsCustomApiUseForFirstMate": ["model"],
+    "accountsCustomApiUseForGm": ["model"],
     "accountsCustomApiUseModel": ["model"],
     "accountsCustomApiUseOn": ["on"],
     "accountsCustomApiUseProfileSizes": [],
@@ -429089,8 +429089,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardAdvancedThinking": [],
     "cardAdvancedThinkingOf": ["helper"],
     "cardAdvancedUnread": [],
-    "cardAfterMergeDoerCrewmate": [],
-    "cardAfterMergeDoerFirstmate": [],
+    "cardAfterMergeDoerHelper": [],
+    "cardAfterMergeDoerGm": [],
     "cardAfterMergeLead": [],
     "cardAfterMergeUses": ["uses"],
     "cardAfterMergeWait": ["count", "keys"],
@@ -429117,7 +429117,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardAskNoticeCardRefused": [],
     "cardAskNoticeClosedCard": ["title"],
     "cardAskNoticeClosing": [],
-    "cardAskNoticeCrewmateOwns": [],
+    "cardAskNoticeHelperOwns": [],
     "cardAskNoticeLeaveIt": [],
     "cardAskNoticeNothingSeen": [],
     "cardAskNoticeQuoteLabel": ["time"],
@@ -429227,7 +429227,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBrowserUnansweredStarting": ["site"],
     "cardBrowserUnansweredWorking": ["site"],
     "cardBrowserWord": [],
-    "cardCaptainStepsLead": [],
+    "cardPersonStepsLead": [],
     "cardCarefulConfirm": ["handle"],
     "cardCarefulConfirmYes": [],
     "cardCarriedNotes": ["count"],
@@ -429243,7 +429243,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardClaudeAccountRemoved": [],
     "cardClaudeBypassBody": [],
     "cardClaudeBypassBodyThere": ["computer"],
-    "cardClaudeBypassCrew": [],
+    "cardClaudeBypassStudio": [],
     "cardClaudeBypassSomeComputer": [],
     "cardClaudeBypassTitle": [],
     "cardClaudeBypassWays": ["rule"],
@@ -429332,24 +429332,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardContributionUncredited": ["count"],
     "cardCostClosedTask": ["limit", "spent", "task"],
     "cardCreditsKeepWaiting": [],
-    "cardCrewRefusedHeld": [],
-    "cardCrewRefusedKeep": [],
-    "cardCrewRefusedMoved": ["provider", "task"],
-    "cardCrewRefusedResume": [],
-    "cardCrewRefusedStayed": ["provider", "task"],
-    "cardCrewRefusedTitle": ["account", "provider"],
-    "cardCrewmateAddFiles": [],
-    "cardCrewmateLog": [],
-    "cardCrewmateSendFailed": [],
-    "cardCrewmateSurface": [],
+    "cardStudioRefusedHeld": [],
+    "cardStudioRefusedKeep": [],
+    "cardStudioRefusedMoved": ["provider", "task"],
+    "cardStudioRefusedResume": [],
+    "cardStudioRefusedStayed": ["provider", "task"],
+    "cardStudioRefusedTitle": ["account", "provider"],
+    "cardHelperAddFiles": [],
+    "cardHelperLog": [],
+    "cardHelperSendFailed": [],
+    "cardHelperSurface": [],
     "cardDecline": [],
     "cardEndedClose": [],
     "cardEndedCloseCard": [],
     "cardEndedCloseRest": [],
-    "cardEndedLineCrewmate": [],
-    "cardEndedLineCrewmateReason": ["reason"],
-    "cardEndedLineFirstmate": [],
-    "cardEndedLineFirstmateReason": ["reason"],
+    "cardEndedLineHelper": [],
+    "cardEndedLineHelperReason": ["reason"],
+    "cardEndedLineGm": [],
+    "cardEndedLineGmReason": ["reason"],
     "cardEndedPutOffCloseLine": ["task"],
     "cardEndedPutOffEventLine": ["source"],
     "cardEndedPutOffTimeLine": ["time"],
@@ -429379,10 +429379,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardFilesSavedAll": ["folder"],
     "cardFilesShowAll": [],
     "cardFilesShowFewer": [],
-    "cardFirstmateCrewOnlyBody": ["model", "provider"],
-    "cardFirstmateCrewOnlyChoose": [],
-    "cardFirstmateCrewOnlyOpen": [],
-    "cardFirstmateCrewOnlyTitle": ["model"],
+    "cardGmStudioOnlyBody": ["model", "provider"],
+    "cardGmStudioOnlyChoose": [],
+    "cardGmStudioOnlyOpen": [],
+    "cardGmStudioOnlyTitle": ["model"],
     "cardGateStripHeading": ["label"],
     "cardGateStripNote": [],
     "cardGotIt": [],
@@ -429616,7 +429616,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRecordWhy": [],
     "cardRecordYouSaid": [],
     "cardReplyHint": [],
-    "cardRequiredActionCrewBrowser": [],
+    "cardRequiredActionStudioBrowser": [],
     "cardRequiredActionMergedApart": ["project", "rest", "task"],
     "cardRequiredActionNothingMerged": ["task"],
     "cardRequiredActionSshOpen": ["computer"],
@@ -429705,8 +429705,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRunUnnamed": [],
     "cardRunWaiting": ["count"],
     "cardRunWaitingHow": [],
-    "cardSavedResetCrewWaits": [],
-    "cardSavedResetCrewWaitsThere": ["where"],
+    "cardSavedResetStudioWaits": [],
+    "cardSavedResetStudioWaitsThere": ["where"],
     "cardSavedResetsNow": ["account", "count"],
     "cardSavedResetsOpenPage": ["site"],
     "cardShareAllowance": ["inUse", "links"],
@@ -429847,9 +429847,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardThreadWaitModelCredits": ["provider", "who"],
     "cardThreadWaitReworkAuthor": ["who"],
     "cardThreadWaitReworkChecks": [],
-    "cardThreadWhoCaptain": [],
-    "cardThreadWhoCrewmate": [],
-    "cardThreadWhoFirstmate": [],
+    "cardThreadWhoPerson": [],
+    "cardThreadWhoHelper": [],
+    "cardThreadWhoGm": [],
     "cardThreadWhoHost": [],
     "cardThreadWorking": [],
     "cardThreadWrittenAfterClose": [],
@@ -429862,7 +429862,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardWordingAfter": [],
     "cardWordingBefore": [],
     "cardWorkingCueLabel": [],
-    "closeYourFirstMate": ["sentence"],
+    "closeYourGm": ["sentence"],
     "closedDropped": ["key"],
     "closedFinished": ["key"],
     "closedMerged": ["key"],
@@ -429949,8 +429949,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCardsShowBrowserWords": [],
     "commandCardsShowCards": [],
     "commandCardsShowCardsWords": [],
-    "commandCardsShowCrewmate": [],
-    "commandCardsShowCrewmateWords": [],
+    "commandCardsShowHelper": [],
+    "commandCardsShowHelperWords": [],
     "commandCardsShowFiles": [],
     "commandCardsShowFilesWords": [],
     "commandCardsShowInfo": [],
@@ -429969,25 +429969,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCommandsSearch": [],
     "commandComputersNext": [],
     "commandComputersPrevious": [],
-    "commandCrewBrowse": [],
-    "commandCrewGroupingComputer": [],
-    "commandCrewGroupingComputerWords": [],
-    "commandCrewGroupingNone": [],
-    "commandCrewGroupingNoneWords": [],
-    "commandCrewGroupingProject": [],
-    "commandCrewGroupingProjectWords": [],
+    "commandStudioBrowse": [],
+    "commandStudioGroupingComputer": [],
+    "commandStudioGroupingComputerWords": [],
+    "commandStudioGroupingNone": [],
+    "commandStudioGroupingNoneWords": [],
+    "commandStudioGroupingProject": [],
+    "commandStudioGroupingProjectWords": [],
     "commandDevicesTryAgain": [],
     "commandDevicesTryAgainWords": [],
     "commandEditorsOpen": [],
     "commandEditorsOpenWords": [],
     "commandFeedbackStart": [],
     "commandFeedbackStartWords": [],
-    "commandFirstMatesGroup": [],
-    "commandFirstMatesOpen": [],
-    "commandFirstMatesOpenWords": [],
-    "commandFirstMatesShow": ["name"],
-    "commandFirstmateReply": [],
-    "commandFirstmateReplyWords": [],
+    "commandGmsGroup": [],
+    "commandGmsOpen": [],
+    "commandGmsOpenWords": [],
+    "commandGmsShow": ["name"],
+    "commandGmReply": [],
+    "commandGmReplyWords": [],
     "commandFocusCardActions": [],
     "commandFocusCardBody": [],
     "commandFocusCardReply": [],
@@ -430038,11 +430038,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandNoticeStep": ["count", "index", "step"],
     "commandNoticeStepAccountWarm": [],
     "commandNoticeStepConnected": [],
-    "commandNoticeStepCrewPlugins": [],
+    "commandNoticeStepStudioPlugins": [],
     "commandNoticeStepDatabaseOpen": [],
     "commandNoticeStepDevices": [],
     "commandNoticeStepDoor": [],
-    "commandNoticeStepFirstmateWiring": [],
+    "commandNoticeStepGmWiring": [],
     "commandNoticeStepForges": [],
     "commandNoticeStepLaunch": [],
     "commandNoticeStepLocalOrchestrator": [],
@@ -430207,197 +430207,197 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "correctionEndedNotSaved": [],
     "correctionKept": ["project", "text"],
     "correctionKeptEverywhere": ["text"],
-    "correctionKeptFirstMate": ["text"],
+    "correctionKeptGm": ["text"],
     "correctionKeptHere": ["text"],
     "correctionOfferDecline": [],
     "correctionOfferFromConversation": [],
     "correctionOfferFromTask": ["task"],
     "correctionOfferKeepEverywhere": [],
-    "correctionOfferKeepFirstMate": [],
+    "correctionOfferKeepGm": [],
     "correctionOfferKeepFor": ["project"],
     "correctionOfferKeepWording": [],
     "correctionOfferQuestion": ["project"],
     "correctionOfferQuestionEverywhere": [],
-    "correctionOfferQuestionFirstMate": [],
+    "correctionOfferQuestionGm": [],
     "correctionOfferReword": [],
     "correctionOfferTitle": [],
     "correctionOfferUntilDone": ["task", "title"],
     "correctionOfferUntilMerges": ["task"],
     "correctionOfferYourCorrection": [],
-    "crewAPart": [],
-    "crewAreaAsk": ["place"],
-    "crewAreaAskDraft": ["place"],
-    "crewAreaEmpty": [],
-    "crewAreaHelpers": ["count", "place"],
-    "crewAreaResting": [],
-    "crewComputerAway": [],
-    "crewComputerAwayEmpty": [],
-    "crewComputerReady": [],
-    "crewFamilyBuild": [],
-    "crewFamilyDesign": [],
-    "crewFirstmateLabel": ["state"],
-    "crewLabelReview": ["name"],
-    "crewLabels": [],
-    "crewNextComputers": [],
-    "crewNextProjects": [],
-    "crewOrbitLabel": ["idle", "working"],
-    "crewOutOfReach": [],
-    "crewPartsCount": ["finished", "running", "waiting"],
-    "crewPlaceAnimation": [],
-    "crewPlaceArt": [],
-    "crewPlaceCode": [],
-    "crewPlaceDesign": [],
-    "crewPlaceLevels": [],
-    "crewPlaceRelease": [],
-    "crewPlaceSound": [],
-    "crewPlaceStory": [],
-    "crewPlaceTests": [],
-    "crewPlaceUi": [],
-    "crewPreviousComputers": [],
-    "crewPreviousProjects": [],
-    "crewProgramsAndParts": [],
-    "crewProjectGroups": [],
-    "crewResting": [],
-    "crewShowAll": ["count"],
-    "crewStateIdle": [],
-    "crewStateWorking": [],
-    "crewSummaryAnotherTask": [],
-    "crewSummaryBlockedBy": [],
-    "crewSummaryFirstmate": [],
-    "crewSummaryPartOf": [],
-    "crewSummaryParts": [],
-    "crewSummaryReviewing": [],
-    "crewSummaryRunning": [],
-    "crewUnavailableComputer": [],
-    "crewWorkComputers": [],
-    "crewmateAccountSwitchFailed": ["detail", "task"],
-    "crewmateAccountSwitchedNewConversation": ["account"],
-    "crewmateApp": [],
-    "crewmateBrief": [],
-    "crewmateCard": [],
-    "crewmateCarryOnAsked": [],
-    "crewmateCarryOnNoLevel": ["task"],
-    "crewmateCarryOnWaitsReset": ["level", "task", "time"],
-    "crewmateCarryOnWaitsResetUnknown": ["level", "task"],
-    "crewmateChange": [],
-    "crewmateClaudeRanOutMoved": ["account", "from"],
-    "crewmateClaudeRunOutMoveFailed": ["detail", "from"],
-    "crewmateClaudeSwitched": ["account"],
-    "crewmateClosed": [],
-    "crewmateCompacted": [],
-    "crewmateCut": ["count"],
-    "crewmateEarlier": ["count"],
-    "crewmateEffortAskedCaptain": ["to"],
-    "crewmateEffortAskedFirstmate": ["to"],
-    "crewmateEffortChangedCaptain": ["from", "to"],
-    "crewmateEffortChangedFirstmate": ["from", "to"],
-    "crewmateEffortChangedToCaptain": ["to"],
-    "crewmateEffortChangedToFirstmate": ["to"],
-    "crewmateEffortKeptCaptain": ["running", "to"],
-    "crewmateEffortKeptCurrentCaptain": ["to"],
-    "crewmateEffortKeptCurrentFirstmate": ["to"],
-    "crewmateEffortKeptFirstmate": ["running", "to"],
-    "crewmateEffortReopenFailed": ["message"],
-    "crewmateEmpty": [],
-    "crewmateFailed": [],
-    "crewmateField": [],
-    "crewmateFieldNamed": ["helper"],
-    "crewmateFirstmate": [],
-    "crewmateFold": [],
-    "crewmateIdle": [],
-    "crewmateInterruptHint": [],
-    "crewmateModelChoiceKeptCaptain": ["choice", "running"],
-    "crewmateModelChoiceKeptEndedCaptain": ["choice", "running", "to"],
-    "crewmateModelSwitchAnother": [],
-    "crewmateModelSwitchAskedCaptain": ["to"],
-    "crewmateModelSwitchAskedFirstmate": ["to"],
-    "crewmateModelSwitchKeptCaptain": ["running", "to"],
-    "crewmateModelSwitchKeptFirstmate": ["running", "to"],
-    "crewmateModelSwitchedCaptain": ["from", "to"],
-    "crewmateModelSwitchedFirstmate": ["from", "to"],
-    "crewmateModelSwitchedProviderCaptain": ["from", "provider", "to"],
-    "crewmateModelSwitchedProviderFirstmate": ["from", "provider", "to"],
-    "crewmateMoreLines": ["count"],
-    "crewmateMoveCancelAsked": ["from", "to"],
-    "crewmateMoveCancelConfirmed": ["computer"],
-    "crewmateMoveCancelled": ["from", "to"],
-    "crewmateMoveCommandsFinish": [],
-    "crewmateMoveComputerInReach": ["computer"],
-    "crewmateMoveMergeSettles": [],
-    "crewmateMoveModelSwitchEnds": [],
-    "crewmateMoveNoAnswer": ["computer", "error"],
-    "crewmateMoveNoAnswerWaiting": ["computer", "error"],
-    "crewmateMoveNotStarted": ["from", "reason", "to"],
-    "crewmateMovePageCloses": [],
-    "crewmateMoveRefusedBranchCheckedOut": ["branch"],
-    "crewmateMoveRefusedBranchHoldsMore": ["branch"],
-    "crewmateMoveRefusedBranchOtherTask": ["branch"],
-    "crewmateMoveRefusedBranchTaken": ["branch", "computer"],
-    "crewmateMoveRefusedClosed": [],
-    "crewmateMoveRefusedFolder": [],
-    "crewmateMoveRefusedKept": ["computer"],
-    "crewmateMoveRefusedNoAccount": ["computer", "model"],
-    "crewmateMoveRefusedNoLonger": ["computer"],
-    "crewmateMoveRefusedNoRepository": ["computer"],
-    "crewmateMoveRefusedOtherOrigin": [],
-    "crewmateMoveRefusedSpace": ["free", "need"],
-    "crewmateMoveRefusedUnreachable": [],
-    "crewmateMoveReviewAsksFirstmate": [],
-    "crewmateMoveReviewFinishes": [],
-    "crewmateMoveReviewReadsValidation": [],
-    "crewmateMoveSourceConfirms": ["computer"],
-    "crewmateMoveSourceSilent": ["computer"],
-    "crewmateMoveSpentThere": ["computer", "model", "time"],
-    "crewmateMoveSpentThereUnread": ["computer", "model"],
-    "crewmateMoveTurnEnds": [],
-    "crewmateNoOutput": [],
-    "crewmateNoResult": [],
-    "crewmateOpen": [],
-    "crewmatePaused": [],
-    "crewmatePicture": [],
-    "crewmatePictureLarger": [],
-    "crewmatePictureSmaller": [],
-    "crewmatePicturesMissing": ["count", "crewmate"],
-    "crewmatePlaceholderIdle": [],
-    "crewmatePlaceholderIdleNamed": ["helper"],
-    "crewmatePlaceholderWorking": [],
-    "crewmatePlaceholderWorkingNamed": ["helper"],
-    "crewmatePlan": [],
-    "crewmateProgress": [],
-    "crewmateQueued": [],
-    "crewmateReport": [],
-    "crewmateRoutedAgain": ["left", "model"],
-    "crewmateRunning": [],
-    "crewmateSendsTo": [],
-    "crewmateSendsToNamed": ["helper"],
-    "crewmateShowCard": [],
-    "crewmateSpentCredits": ["provider", "time"],
-    "crewmateSpentLimit": ["limit", "provider", "time"],
-    "crewmateSpentMove": ["move", "spent"],
-    "crewmateSpentMoveSentence": ["move", "spent"],
-    "crewmateSpentUnknown": ["provider"],
-    "crewmateSpentUntil": ["provider", "time"],
-    "crewmateStop": [],
-    "crewmateStoppedApp": [],
-    "crewmateStoppedCaptain": [],
-    "crewmateStoppedFirstmate": [],
-    "crewmateStopping": [],
-    "crewmateSwitchAfterTurn": ["task"],
-    "crewmateSwitchAlreadyThere": ["task"],
-    "crewmateSwitchBusy": ["task"],
-    "crewmateSwitchDone": ["account", "task"],
-    "crewmateSwitchElsewhere": ["task"],
-    "crewmateSwitchMoving": ["task"],
-    "crewmateSwitchNoModel": ["task"],
-    "crewmateSwitchNotForProject": ["task"],
-    "crewmateSwitchNotRunning": [],
-    "crewmateSwitchOtherProvider": ["task"],
-    "crewmateUndelivered": [],
-    "crewmateUnreadable": [],
-    "crewmateWaiting": [],
-    "crewmateWaitsForModel": ["left"],
-    "crewmateWaitsForUpdate": ["computer", "left"],
-    "crewmateWorking": [],
+    "studioAPart": [],
+    "studioAreaAsk": ["place"],
+    "studioAreaAskDraft": ["place"],
+    "studioAreaEmpty": [],
+    "studioAreaHelpers": ["count", "place"],
+    "studioAreaResting": [],
+    "studioComputerAway": [],
+    "studioComputerAwayEmpty": [],
+    "studioComputerReady": [],
+    "studioFamilyBuild": [],
+    "studioFamilyDesign": [],
+    "studioGmLabel": ["state"],
+    "studioLabelReview": ["name"],
+    "studioLabels": [],
+    "studioNextComputers": [],
+    "studioNextProjects": [],
+    "studioOrbitLabel": ["idle", "working"],
+    "studioOutOfReach": [],
+    "studioPartsCount": ["finished", "running", "waiting"],
+    "studioPlaceAnimation": [],
+    "studioPlaceArt": [],
+    "studioPlaceCode": [],
+    "studioPlaceDesign": [],
+    "studioPlaceLevels": [],
+    "studioPlaceRelease": [],
+    "studioPlaceSound": [],
+    "studioPlaceStory": [],
+    "studioPlaceTests": [],
+    "studioPlaceUi": [],
+    "studioPreviousComputers": [],
+    "studioPreviousProjects": [],
+    "studioProgramsAndParts": [],
+    "studioProjectGroups": [],
+    "studioResting": [],
+    "studioShowAll": ["count"],
+    "studioStateIdle": [],
+    "studioStateWorking": [],
+    "studioSummaryAnotherTask": [],
+    "studioSummaryBlockedBy": [],
+    "studioSummaryGm": [],
+    "studioSummaryPartOf": [],
+    "studioSummaryParts": [],
+    "studioSummaryReviewing": [],
+    "studioSummaryRunning": [],
+    "studioUnavailableComputer": [],
+    "studioWorkComputers": [],
+    "helperAccountSwitchFailed": ["detail", "task"],
+    "helperAccountSwitchedNewConversation": ["account"],
+    "helperApp": [],
+    "helperBrief": [],
+    "helperCard": [],
+    "helperCarryOnAsked": [],
+    "helperCarryOnNoLevel": ["task"],
+    "helperCarryOnWaitsReset": ["level", "task", "time"],
+    "helperCarryOnWaitsResetUnknown": ["level", "task"],
+    "helperChange": [],
+    "helperClaudeRanOutMoved": ["account", "from"],
+    "helperClaudeRunOutMoveFailed": ["detail", "from"],
+    "helperClaudeSwitched": ["account"],
+    "helperClosed": [],
+    "helperCompacted": [],
+    "helperCut": ["count"],
+    "helperEarlier": ["count"],
+    "helperEffortAskedPerson": ["to"],
+    "helperEffortAskedGm": ["to"],
+    "helperEffortChangedPerson": ["from", "to"],
+    "helperEffortChangedGm": ["from", "to"],
+    "helperEffortChangedToPerson": ["to"],
+    "helperEffortChangedToGm": ["to"],
+    "helperEffortKeptPerson": ["running", "to"],
+    "helperEffortKeptCurrentPerson": ["to"],
+    "helperEffortKeptCurrentGm": ["to"],
+    "helperEffortKeptGm": ["running", "to"],
+    "helperEffortReopenFailed": ["message"],
+    "helperEmpty": [],
+    "helperFailed": [],
+    "helperField": [],
+    "helperFieldNamed": ["helper"],
+    "helperGm": [],
+    "helperFold": [],
+    "helperIdle": [],
+    "helperInterruptHint": [],
+    "helperModelChoiceKeptPerson": ["choice", "running"],
+    "helperModelChoiceKeptEndedPerson": ["choice", "running", "to"],
+    "helperModelSwitchAnother": [],
+    "helperModelSwitchAskedPerson": ["to"],
+    "helperModelSwitchAskedGm": ["to"],
+    "helperModelSwitchKeptPerson": ["running", "to"],
+    "helperModelSwitchKeptGm": ["running", "to"],
+    "helperModelSwitchedPerson": ["from", "to"],
+    "helperModelSwitchedGm": ["from", "to"],
+    "helperModelSwitchedProviderPerson": ["from", "provider", "to"],
+    "helperModelSwitchedProviderGm": ["from", "provider", "to"],
+    "helperMoreLines": ["count"],
+    "helperMoveCancelAsked": ["from", "to"],
+    "helperMoveCancelConfirmed": ["computer"],
+    "helperMoveCancelled": ["from", "to"],
+    "helperMoveCommandsFinish": [],
+    "helperMoveComputerInReach": ["computer"],
+    "helperMoveMergeSettles": [],
+    "helperMoveModelSwitchEnds": [],
+    "helperMoveNoAnswer": ["computer", "error"],
+    "helperMoveNoAnswerWaiting": ["computer", "error"],
+    "helperMoveNotStarted": ["from", "reason", "to"],
+    "helperMovePageCloses": [],
+    "helperMoveRefusedBranchCheckedOut": ["branch"],
+    "helperMoveRefusedBranchHoldsMore": ["branch"],
+    "helperMoveRefusedBranchOtherTask": ["branch"],
+    "helperMoveRefusedBranchTaken": ["branch", "computer"],
+    "helperMoveRefusedClosed": [],
+    "helperMoveRefusedFolder": [],
+    "helperMoveRefusedKept": ["computer"],
+    "helperMoveRefusedNoAccount": ["computer", "model"],
+    "helperMoveRefusedNoLonger": ["computer"],
+    "helperMoveRefusedNoRepository": ["computer"],
+    "helperMoveRefusedOtherOrigin": [],
+    "helperMoveRefusedSpace": ["free", "need"],
+    "helperMoveRefusedUnreachable": [],
+    "helperMoveReviewAsksGm": [],
+    "helperMoveReviewFinishes": [],
+    "helperMoveReviewReadsValidation": [],
+    "helperMoveSourceConfirms": ["computer"],
+    "helperMoveSourceSilent": ["computer"],
+    "helperMoveSpentThere": ["computer", "model", "time"],
+    "helperMoveSpentThereUnread": ["computer", "model"],
+    "helperMoveTurnEnds": [],
+    "helperNoOutput": [],
+    "helperNoResult": [],
+    "helperOpen": [],
+    "helperPaused": [],
+    "helperPicture": [],
+    "helperPictureLarger": [],
+    "helperPictureSmaller": [],
+    "helperPicturesMissing": ["count", "helper"],
+    "helperPlaceholderIdle": [],
+    "helperPlaceholderIdleNamed": ["helper"],
+    "helperPlaceholderWorking": [],
+    "helperPlaceholderWorkingNamed": ["helper"],
+    "helperPlan": [],
+    "helperProgress": [],
+    "helperQueued": [],
+    "helperReport": [],
+    "helperRoutedAgain": ["left", "model"],
+    "helperRunning": [],
+    "helperSendsTo": [],
+    "helperSendsToNamed": ["helper"],
+    "helperShowCard": [],
+    "helperSpentCredits": ["provider", "time"],
+    "helperSpentLimit": ["limit", "provider", "time"],
+    "helperSpentMove": ["move", "spent"],
+    "helperSpentMoveSentence": ["move", "spent"],
+    "helperSpentUnknown": ["provider"],
+    "helperSpentUntil": ["provider", "time"],
+    "helperStop": [],
+    "helperStoppedApp": [],
+    "helperStoppedPerson": [],
+    "helperStoppedGm": [],
+    "helperStopping": [],
+    "helperSwitchAfterTurn": ["task"],
+    "helperSwitchAlreadyThere": ["task"],
+    "helperSwitchBusy": ["task"],
+    "helperSwitchDone": ["account", "task"],
+    "helperSwitchElsewhere": ["task"],
+    "helperSwitchMoving": ["task"],
+    "helperSwitchNoModel": ["task"],
+    "helperSwitchNotForProject": ["task"],
+    "helperSwitchNotRunning": [],
+    "helperSwitchOtherProvider": ["task"],
+    "helperUndelivered": [],
+    "helperUnreadable": [],
+    "helperWaiting": [],
+    "helperWaitsForModel": ["left"],
+    "helperWaitsForUpdate": ["computer", "left"],
+    "helperWorking": [],
     "devicesAbilityCardControlOff": [],
     "devicesAbilityCardControlOffTitle": ["device"],
     "devicesAbilityCardControlOn": [],
@@ -430466,20 +430466,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesCarryNotRemoved": ["from", "why"],
     "devicesCarryRunsOn": ["from", "to"],
     "devicesCarryStayed": ["count", "from"],
-    "devicesFirstMatesAdd": [],
-    "devicesFirstMatesAnswers": [],
-    "devicesFirstMatesCannotControl": [],
-    "devicesFirstMatesChecking": [],
-    "devicesFirstMatesLineOwnNamed": ["name"],
-    "devicesFirstMatesManage": [],
-    "devicesFirstMatesMenu": [],
-    "devicesFirstMatesNotAnswering": [],
-    "devicesFirstMatesRefusedBusy": [],
-    "devicesFirstMatesRefusedNotKept": [],
-    "devicesFirstMatesShownNow": [],
-    "devicesFirstMatesSwitch": [],
-    "devicesFirstMatesSwitchNamed": ["name"],
-    "devicesFirstMatesThisComputer": [],
+    "devicesGmsAdd": [],
+    "devicesGmsAnswers": [],
+    "devicesGmsCannotControl": [],
+    "devicesGmsChecking": [],
+    "devicesGmsLineOwnNamed": ["name"],
+    "devicesGmsManage": [],
+    "devicesGmsMenu": [],
+    "devicesGmsNotAnswering": [],
+    "devicesGmsRefusedBusy": [],
+    "devicesGmsRefusedNotKept": [],
+    "devicesGmsShownNow": [],
+    "devicesGmsSwitch": [],
+    "devicesGmsSwitchNamed": ["name"],
+    "devicesGmsThisComputer": [],
     "devicesHandOverRunsOn": [],
     "devicesHandOverTask": [],
     "devicesHomeAccountAsk": [],
@@ -430590,7 +430590,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesMountLimitNext": ["device"],
     "devicesMoveCheckAddress": [],
     "devicesMoveDestinationSsh": ["computer"],
-    "devicesMoveFirstMateStops": ["computer", "provider"],
+    "devicesMoveGmStops": ["computer", "provider"],
     "devicesMoveGiveAddress": [],
     "devicesMoveGivenAddressReached": ["address", "name"],
     "devicesMoveListed": ["computer", "count"],
@@ -430746,8 +430746,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesRestartNotBackNext": [],
     "devicesRestartNotLoggedIn": ["device"],
     "devicesRestartNotLoggedInNext": [],
-    "devicesRestartOtherFirstmate": ["device"],
-    "devicesRestartOtherFirstmateNext": [],
+    "devicesRestartOtherGm": ["device"],
+    "devicesRestartOtherGmNext": [],
     "devicesRestartOutOfReach": ["device"],
     "devicesRestartOutOfReachNext": [],
     "devicesRestartUpdateInstead": ["device"],
@@ -431073,13 +431073,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedBuildRowNotFiled": ["title"],
     "feedBuildRowStarted": ["task", "title"],
     "feedBuiltInPlace": [],
-    "feedByCaptain": [],
-    "feedByCaptainInPanel": ["panel"],
-    "feedByFirstMate": [],
-    "feedCaptainImage": [],
-    "feedCaptainSaid": ["preview"],
-    "feedCaptainSet": ["text"],
-    "feedCaptainSetInPanel": ["panel", "text"],
+    "feedByPerson": [],
+    "feedByPersonInPanel": ["panel"],
+    "feedByGm": [],
+    "feedPersonImage": [],
+    "feedPersonSaid": ["preview"],
+    "feedPersonSet": ["text"],
+    "feedPersonSetInPanel": ["panel", "text"],
     "feedCardView": ["computer", "view", "who"],
     "feedCareQuick": [],
     "feedCareReviewed": [],
@@ -431131,7 +431131,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedComputerJoinedWorkOnlyLocal": ["computer", "name"],
     "feedComputerJoinedWorkOnlyPrivate": ["computer", "name"],
     "feedComputerLeft": ["name"],
-    "feedComputerOtherFirstMate": ["here", "name", "projects"],
+    "feedComputerOtherGm": ["here", "name", "projects"],
     "feedComputerOutOfReach": ["here", "name", "projects"],
     "feedComputerSchedulerOff": ["name", "where"],
     "feedComputerSchedulerOn": ["name", "where"],
@@ -431140,12 +431140,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedComputerWorkOn": ["name", "where"],
     "feedContainerFinished": [],
     "feedContainerStopped": [],
-    "feedCrewMemoryHeld": ["program"],
-    "feedCrewMemoryHeldAny": [],
-    "feedCrewMemoryRefused": ["program"],
-    "feedCrewMemoryRefusedAny": [],
-    "feedCrewMemoryStopped": ["program"],
-    "feedCrewMemoryStoppedAny": [],
+    "feedStudioMemoryHeld": ["program"],
+    "feedStudioMemoryHeldAny": [],
+    "feedStudioMemoryRefused": ["program"],
+    "feedStudioMemoryRefusedAny": [],
+    "feedStudioMemoryStopped": ["program"],
+    "feedStudioMemoryStoppedAny": [],
     "feedDeliveryBatched": [],
     "feedDeliveryInPlace": [],
     "feedDeliveryLocal": [],
@@ -431162,17 +431162,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedFileSettingsCleared": ["commit", "name"],
     "feedFileSettingsWaiting": ["commit", "name"],
     "feedFinished": [],
-    "feedFirstMateMovedKeptConversation": ["model", "provider"],
-    "feedFirstMateMovedNewConversation": ["model", "provider"],
-    "feedFirstMateProblem": ["problem"],
-    "feedFirstMateRenewedInstructions": ["model", "provider"],
-    "feedFirstMateSaid": ["text"],
-    "feedFirstMateSet": ["text"],
-    "feedFirstmateStepFiled": ["change"],
-    "feedFirstmateStepFiledWhy": ["change", "why"],
-    "feedFirstmateWaitedOnCommand": ["command"],
+    "feedGmMovedKeptConversation": ["model", "provider"],
+    "feedGmMovedNewConversation": ["model", "provider"],
+    "feedGmProblem": ["problem"],
+    "feedGmRenewedInstructions": ["model", "provider"],
+    "feedGmSaid": ["text"],
+    "feedGmSet": ["text"],
+    "feedGmStepFiled": ["change"],
+    "feedGmStepFiledWhy": ["change", "why"],
+    "feedGmWaitedOnCommand": ["command"],
     "feedGuidanceKeepsPlace": ["task"],
-    "feedHandedToFirstmate": [],
+    "feedHandedToGm": [],
     "feedLineKeptByDirection": ["direction"],
     "feedLineKeptByReport": [],
     "feedLineKeptOnCard": [],
@@ -431194,13 +431194,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedNotedMergeEndedChangedDirections": ["approval", "reason"],
     "feedNotedMergeEndedChangedSelf": ["approval", "reason"],
     "feedNotedMergeKeptEndedApp": ["why"],
-    "feedNotedMergeKeptEndedCaptain": ["why"],
+    "feedNotedMergeKeptEndedPerson": ["why"],
     "feedNotedMergeKeptEndedDirection": ["why"],
     "feedNotedMergeQueuedEndedToo": ["names", "why"],
     "feedPersonalized": ["text"],
     "feedProblem": ["problem"],
-    "feedProblemFirstMateTold": [],
-    "feedProblemNamedFirstMateTold": ["problem"],
+    "feedProblemGmTold": [],
+    "feedProblemNamedGmTold": ["problem"],
     "feedProblemRetriedOnItsOwn": ["problem"],
     "feedProblemRetryStopped": ["problem"],
     "feedProblemUnnamed": [],
@@ -431274,16 +431274,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "fileReady": [],
     "fileReadyAnnounce": ["name"],
     "fileStaysOnComputer": [],
-    "firstCrewmateCards": [],
-    "firstCrewmateHandoff": [],
-    "firstCrewmateLater": [],
-    "firstCrewmateLaterCard": [],
-    "firstCrewmateLaterWhat": [],
-    "firstCrewmateNow": [],
-    "firstCrewmateNowWatch": [],
-    "firstCrewmateNowWorks": [],
-    "firstCrewmatePutAway": [],
-    "firstCrewmateTitle": [],
+    "firstHelperCards": [],
+    "firstHelperHandoff": [],
+    "firstHelperLater": [],
+    "firstHelperLaterCard": [],
+    "firstHelperLaterWhat": [],
+    "firstHelperNow": [],
+    "firstHelperNowWatch": [],
+    "firstHelperNowWorks": [],
+    "firstHelperPutAway": [],
+    "firstHelperTitle": [],
     "followOnXLead": [],
     "followOnXTail": [],
     "fseventsdAfter": ["after", "before"],
@@ -432148,8 +432148,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsConfirmStepLine": ["action", "asker", "step"],
     "integrationsConfirmStepTitle": ["action", "asker", "step"],
     "integrationsConfirmTitle": ["action", "asker"],
-    "integrationsConfirmWhyCrewmate": [],
-    "integrationsConfirmWhyFirstmate": [],
+    "integrationsConfirmWhyHelper": [],
+    "integrationsConfirmWhyGm": [],
     "integrationsConfirmWhyPanel": [],
     "integrationsConnectOfferBody": ["name"],
     "integrationsConnectOfferBodyGoogle": [],
@@ -432587,7 +432587,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeRuleWorkflows": [],
     "mergeSentForReview": ["change", "place", "who"],
     "mergeSentForReviewUnnamed": ["change", "place"],
-    "mergeSetByFirstMate": [],
+    "mergeSetByGm": [],
     "mergeSetInProject": [],
     "mergeStartHoldChanged": ["id"],
     "mergeStartHoldRisk": ["id"],
@@ -432698,13 +432698,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeCardView": [],
     "panelChangeCopyStop": [],
     "panelChangeCostLimit": [],
-    "panelChangeCrewGrouping": [],
-    "panelChangeCrewLabels": [],
-    "panelChangeCrewModelNames": [],
-    "panelChangeCrewReasoning": [],
-    "panelChangeCrewSlots": [],
-    "panelChangeCrewSlotsReset": [],
-    "panelChangeCrewSpeed": [],
+    "panelChangeStudioGrouping": [],
+    "panelChangeStudioLabels": [],
+    "panelChangeStudioModelNames": [],
+    "panelChangeStudioReasoning": [],
+    "panelChangeStudioSlots": [],
+    "panelChangeStudioSlotsReset": [],
+    "panelChangeStudioSpeed": [],
     "panelChangeCustomConnectionFile": [],
     "panelChangeDecisionModel": [],
     "panelChangeDecisionUseOff": [],
@@ -432714,8 +432714,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeDeviceRename": [],
     "panelChangeDeviceTryAgain": [],
     "panelChangeDictation": [],
-    "panelChangeFirstmateAccount": [],
-    "panelChangeFirstmateModel": [],
+    "panelChangeGmAccount": [],
+    "panelChangeGmModel": [],
     "panelChangeFont": [],
     "panelChangeHomeMoveCancel": [],
     "panelChangeHomeOnly": ["setting"],
@@ -432807,7 +432807,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelReadsSettings": [],
     "panelReadsTaskAsks": [],
     "panelRemoveBuilding": ["task", "title"],
-    "panelRemoveBuildingCrew": ["title"],
+    "panelRemoveBuildingStudio": ["title"],
     "panelRemoveCancel": [],
     "panelRemoveConfirm": [],
     "panelRemoveFailed": ["title"],
@@ -432843,17 +432843,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelTitleKnowledge": [],
     "panelTitleTasks": [],
     "panelUnresponsiveLine": [],
-    "panelViewCaptainMessages": [],
+    "panelViewPersonMessages": [],
     "panelViewCardAnswers": [],
     "panelViewCardThreads": [],
     "panelViewCards": [],
     "pastEndingAnOption": [],
     "pastEndingAuthorWithdrawal": [],
     "pastEndingChosenAutomatically": ["label"],
-    "pastEndingCrewmateChose": ["label"],
+    "pastEndingHelperChose": ["label"],
     "pastEndingDismissed": [],
     "pastEndingDuplicate": [],
-    "pastEndingFirstmateChose": ["label"],
+    "pastEndingGmChose": ["label"],
     "pastEndingHostWithdrawal": [],
     "pastEndingPutOffByReply": [],
     "pastEndingSettledByReply": [],
@@ -433102,7 +433102,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectFilesPendingRemoved": ["commit"],
     "projectFilesRuleDelete": ["json", "md"],
     "projectFilesRuleRefused": ["json", "md"],
-    "projectFilesRunbookPartCrew": [],
+    "projectFilesRunbookPartStudio": [],
     "projectFilesRunbookPartGuide": [],
     "projectFilesRunbookPartManifest": [],
     "projectFilesRunbookPartOther": [],
@@ -433277,13 +433277,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordClosedCancelled": [],
     "recordClosedCardGone": [],
     "recordClosedChose": ["label"],
-    "recordClosedCrewAnswerCarriesOn": ["key", "title"],
-    "recordClosedCrewAnswerReported": [],
-    "recordClosedCrewFinishedOnWord": [],
-    "recordClosedCrewMergedIn": ["line"],
-    "recordClosedCrewNoAnswerReported": [],
-    "recordClosedCrewReleasedOutside": ["evidence"],
-    "recordClosedCrewResultHandedOn": [],
+    "recordClosedStudioAnswerCarriesOn": ["key", "title"],
+    "recordClosedStudioAnswerReported": [],
+    "recordClosedStudioFinishedOnWord": [],
+    "recordClosedStudioMergedIn": ["line"],
+    "recordClosedStudioNoAnswerReported": [],
+    "recordClosedStudioReleasedOutside": ["evidence"],
+    "recordClosedStudioResultHandedOn": [],
     "recordClosedDiscarded": [],
     "recordClosedDroppedWhy": ["why"],
     "recordClosedFailed": ["error"],
@@ -433335,7 +433335,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordClosedScriptStopped": ["error"],
     "recordClosedSettled": [],
     "recordClosedSuperseded": [],
-    "recordClosedTaskCheckedByFirstmate": [],
+    "recordClosedTaskCheckedByGm": [],
     "recordClosedTaskConfirmedByYou": [],
     "recordClosedTaskRanInTerminal": [],
     "recordClosedWithdrawn": [],
@@ -433343,9 +433343,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordComparedComputers": [],
     "recordContinue": [],
     "recordCreated": ["title"],
-    "recordCrewmateOnModel": ["crewmate", "model"],
-    "recordCrewmateRepliedNamed": ["helper", "title", "words"],
-    "recordCrewmateRepliedUntitledNamed": ["helper", "words"],
+    "recordHelperOnModel": ["helper", "model"],
+    "recordHelperRepliedNamed": ["helper", "title", "words"],
+    "recordHelperRepliedUntitledNamed": ["helper", "words"],
     "recordDeliveredAnswerCarriesOn": ["key", "title"],
     "recordDeliveredAnswerNone": [],
     "recordDeliveredAnswerReported": [],
@@ -433390,7 +433390,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordFactBranch": [],
     "recordFactCare": [],
     "recordFactComputerChoice": [],
-    "recordFactCrewmate": [],
+    "recordFactHelper": [],
     "recordFactDelivery": [],
     "recordFactGoesInto": [],
     "recordFactMerging": [],
@@ -433399,8 +433399,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordFactResult": [],
     "recordFactRunsOn": [],
     "recordFactTags": [],
-    "recordFirstmateReplied": ["title", "words"],
-    "recordFirstmateRepliedUntitled": ["words"],
+    "recordGmReplied": ["title", "words"],
+    "recordGmRepliedUntitled": ["words"],
     "recordFoldedMore": ["count"],
     "recordFromCommand": ["command", "words"],
     "recordFromCommandStop": ["command", "words"],
@@ -433408,8 +433408,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordFromTask": ["key"],
     "recordFromVoice": ["spoken", "words"],
     "recordFromVoiceStop": ["spoken", "words"],
-    "recordGoCaptain": [],
-    "recordGoFirstmate": [],
+    "recordGoPerson": [],
+    "recordGoGm": [],
     "recordGoQueued": [],
     "recordHandoffCard": ["count", "head", "round"],
     "recordHandoffDecided": [],
@@ -433422,7 +433422,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordHandoffReread": ["change", "head", "round"],
     "recordHandoffShip": ["head", "round"],
     "recordHandoffSized": ["handoff", "head", "lines"],
-    "recordHelperAskFirstMate": [],
+    "recordHelperAskGm": [],
     "recordHelperClosed": [],
     "recordHelperLocalCare": [],
     "recordHitProblem": ["error"],
@@ -433501,77 +433501,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordMovedTo": ["to"],
     "recordMovedToProject": ["key", "project", "was"],
     "recordMovedUnder": ["key", "title"],
-    "recordNoteCrewAnotherComputer": [],
-    "recordNoteCrewAnsweredAskAgain": ["tool", "waited"],
-    "recordNoteCrewAnsweringAgain": ["count"],
-    "recordNoteCrewCommittedPersonal": ["sha"],
-    "recordNoteCrewCommittedPersonalTouched": ["files", "sha"],
-    "recordNoteCrewContextRenewed": [],
-    "recordNoteCrewCopyFrom": ["copy", "ref"],
-    "recordNoteCrewCopyFromCurrentCommit": ["copy"],
-    "recordNoteCrewCopyFromLatest": ["copy", "ref"],
-    "recordNoteCrewCopyRefreshFailed": ["copy", "error", "ref"],
-    "recordNoteCrewCopyRefreshFailedUnknown": ["copy", "ref"],
-    "recordNoteCrewCostLimitBacklogged": [],
-    "recordNoteCrewCostLimitFollows": [],
-    "recordNoteCrewCostLimitNone": [],
-    "recordNoteCrewCostLimitNow": ["limit"],
-    "recordNoteCrewCostLimitPassed": ["limit", "spent"],
-    "recordNoteCrewDependenciesFailed": ["error"],
-    "recordNoteCrewDependenciesFetched": ["seconds"],
-    "recordNoteCrewDependenciesInstalled": ["seconds"],
-    "recordNoteCrewEarlierConversationUnopenable": [],
-    "recordNoteCrewGuidanceDropped": ["messages"],
-    "recordNoteCrewGuidanceNeverDelivered": ["guidance", "why"],
-    "recordNoteCrewLintAtCommit": ["count", "summary"],
-    "recordNoteCrewMoveNotReopened": ["message"],
-    "recordNoteCrewMovedConversation": ["computer"],
-    "recordNoteCrewMovedNotReopened": ["error"],
-    "recordNoteCrewNewConversationFailed": ["message"],
-    "recordNoteCrewNewCopyMade": [],
-    "recordNoteCrewNewCopyMadeOn": ["computer"],
-    "recordNoteCrewPausedForRestartOn": ["computer"],
-    "recordNoteCrewPausedForUpdate": [],
-    "recordNoteCrewPausedForUpdateOn": ["computer"],
-    "recordNoteCrewPersonalCommitFailed": ["reason"],
-    "recordNoteCrewPersonalRead": ["computer", "version"],
-    "recordNoteCrewPlacedOnRail": ["placed"],
-    "recordNoteCrewProgramStartedWhileWorking": ["key", "title"],
-    "recordNoteCrewQueuedGuidanceDelivered": [],
-    "recordNoteCrewQuietFor": ["minutes"],
-    "recordNoteCrewQuietInsideCall": ["tool", "waited"],
-    "recordNoteCrewQuietMayBeStuck": ["minutes"],
-    "recordNoteCrewQuietMayBeStuckOn": ["minutes", "waits"],
-    "recordNoteCrewQuietSteersUnread": ["count"],
-    "recordNoteCrewRequestLimited": ["step", "tool", "waited"],
-    "recordNoteCrewRestartedAfterCrashes": [],
-    "recordNoteCrewRestartedAfterRefusals": [],
-    "recordNoteCrewRuleNotesDropped": [],
-    "recordNoteCrewRuleNotesSaved": ["rule", "version"],
-    "recordNoteCrewRunWatchStarted": ["name", "run"],
-    "recordNoteCrewRunWatchStartedUnnamed": ["run"],
-    "recordNoteCrewRunWatchStopped": ["name", "run"],
-    "recordNoteCrewRunWatchStoppedRead": ["name", "run"],
-    "recordNoteCrewSpeedConfirmed": ["confirmed", "lead"],
-    "recordNoteCrewSpeedRequested": ["speed"],
-    "recordNoteCrewSpeedRequestedOn": ["model", "speed"],
-    "recordNoteCrewSpeedSent": ["lead", "sent"],
-    "recordNoteCrewSpeedStandard": ["lead", "reason"],
-    "recordNoteCrewSpeedStandardConfirmed": ["confirmed", "lead", "reason"],
-    "recordNoteCrewSpeedUnnamed": ["lead", "provider"],
-    "recordNoteCrewStartedAsIs": ["why"],
-    "recordNoteCrewTurnEndUnheard": [],
-    "recordNoteCrewWaitsForUpdateOn": ["computer"],
-    "recordNoteCrewWarmCopyReused": [],
-    "recordNoteCrewWarmCopyReusedOn": ["computer"],
-    "recordNoteCrewWhyFirstmateFinishedTurn": [],
-    "recordNoteCrewWhyFirstmateRequestLost": [],
-    "recordNoteCrewWhyFirstmateTurnBroke": [],
-    "recordNoteCrewWhyFirstmateTurnFailed": [],
-    "recordNoteCrewWhySubscriptionGone": [],
-    "recordNoteCrewWhyTaskCancelled": [],
-    "recordNoteCrewWhyTaskFailed": [],
-    "recordNoteCrewWhyTaskGone": [],
+    "recordNoteStudioAnotherComputer": [],
+    "recordNoteStudioAnsweredAskAgain": ["tool", "waited"],
+    "recordNoteStudioAnsweringAgain": ["count"],
+    "recordNoteStudioCommittedPersonal": ["sha"],
+    "recordNoteStudioCommittedPersonalTouched": ["files", "sha"],
+    "recordNoteStudioContextRenewed": [],
+    "recordNoteStudioCopyFrom": ["copy", "ref"],
+    "recordNoteStudioCopyFromCurrentCommit": ["copy"],
+    "recordNoteStudioCopyFromLatest": ["copy", "ref"],
+    "recordNoteStudioCopyRefreshFailed": ["copy", "error", "ref"],
+    "recordNoteStudioCopyRefreshFailedUnknown": ["copy", "ref"],
+    "recordNoteStudioCostLimitBacklogged": [],
+    "recordNoteStudioCostLimitFollows": [],
+    "recordNoteStudioCostLimitNone": [],
+    "recordNoteStudioCostLimitNow": ["limit"],
+    "recordNoteStudioCostLimitPassed": ["limit", "spent"],
+    "recordNoteStudioDependenciesFailed": ["error"],
+    "recordNoteStudioDependenciesFetched": ["seconds"],
+    "recordNoteStudioDependenciesInstalled": ["seconds"],
+    "recordNoteStudioEarlierConversationUnopenable": [],
+    "recordNoteStudioGuidanceDropped": ["messages"],
+    "recordNoteStudioGuidanceNeverDelivered": ["guidance", "why"],
+    "recordNoteStudioLintAtCommit": ["count", "summary"],
+    "recordNoteStudioMoveNotReopened": ["message"],
+    "recordNoteStudioMovedConversation": ["computer"],
+    "recordNoteStudioMovedNotReopened": ["error"],
+    "recordNoteStudioNewConversationFailed": ["message"],
+    "recordNoteStudioNewCopyMade": [],
+    "recordNoteStudioNewCopyMadeOn": ["computer"],
+    "recordNoteStudioPausedForRestartOn": ["computer"],
+    "recordNoteStudioPausedForUpdate": [],
+    "recordNoteStudioPausedForUpdateOn": ["computer"],
+    "recordNoteStudioPersonalCommitFailed": ["reason"],
+    "recordNoteStudioPersonalRead": ["computer", "version"],
+    "recordNoteStudioPlacedOnRail": ["placed"],
+    "recordNoteStudioProgramStartedWhileWorking": ["key", "title"],
+    "recordNoteStudioQueuedGuidanceDelivered": [],
+    "recordNoteStudioQuietFor": ["minutes"],
+    "recordNoteStudioQuietInsideCall": ["tool", "waited"],
+    "recordNoteStudioQuietMayBeStuck": ["minutes"],
+    "recordNoteStudioQuietMayBeStuckOn": ["minutes", "waits"],
+    "recordNoteStudioQuietSteersUnread": ["count"],
+    "recordNoteStudioRequestLimited": ["step", "tool", "waited"],
+    "recordNoteStudioRestartedAfterCrashes": [],
+    "recordNoteStudioRestartedAfterRefusals": [],
+    "recordNoteStudioRuleNotesDropped": [],
+    "recordNoteStudioRuleNotesSaved": ["rule", "version"],
+    "recordNoteStudioRunWatchStarted": ["name", "run"],
+    "recordNoteStudioRunWatchStartedUnnamed": ["run"],
+    "recordNoteStudioRunWatchStopped": ["name", "run"],
+    "recordNoteStudioRunWatchStoppedRead": ["name", "run"],
+    "recordNoteStudioSpeedConfirmed": ["confirmed", "lead"],
+    "recordNoteStudioSpeedRequested": ["speed"],
+    "recordNoteStudioSpeedRequestedOn": ["model", "speed"],
+    "recordNoteStudioSpeedSent": ["lead", "sent"],
+    "recordNoteStudioSpeedStandard": ["lead", "reason"],
+    "recordNoteStudioSpeedStandardConfirmed": ["confirmed", "lead", "reason"],
+    "recordNoteStudioSpeedUnnamed": ["lead", "provider"],
+    "recordNoteStudioStartedAsIs": ["why"],
+    "recordNoteStudioTurnEndUnheard": [],
+    "recordNoteStudioWaitsForUpdateOn": ["computer"],
+    "recordNoteStudioWarmCopyReused": [],
+    "recordNoteStudioWarmCopyReusedOn": ["computer"],
+    "recordNoteStudioWhyGmFinishedTurn": [],
+    "recordNoteStudioWhyGmRequestLost": [],
+    "recordNoteStudioWhyGmTurnBroke": [],
+    "recordNoteStudioWhyGmTurnFailed": [],
+    "recordNoteStudioWhySubscriptionGone": [],
+    "recordNoteStudioWhyTaskCancelled": [],
+    "recordNoteStudioWhyTaskFailed": [],
+    "recordNoteStudioWhyTaskGone": [],
     "recordNoteHighRiskReviewStarted": ["at", "key"],
     "recordNoteHighRiskReviewUndone": ["reason"],
     "recordNoteHostBrowserControlReturned": [],
@@ -433620,8 +433620,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteHostProgramBound": ["bound"],
     "recordNoteMergeApprovedApp": ["change", "head"],
     "recordNoteMergeApprovedAppBeside": ["change", "head", "other"],
-    "recordNoteMergeApprovedCaptain": ["change", "head"],
-    "recordNoteMergeApprovedCaptainBeside": ["change", "head", "other"],
+    "recordNoteMergeApprovedPerson": ["change", "head"],
+    "recordNoteMergeApprovedPersonBeside": ["change", "head", "other"],
     "recordNoteMergeApprovedDirection": ["head", "source"],
     "recordNoteMergeApprovedDirectionBeside": ["head", "other", "source"],
     "recordNoteMergeBatchClashLeft": [],
@@ -433680,13 +433680,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteMergeGuidanceStranded": ["mark"],
     "recordNoteMergeItsPushedBranch": [],
     "recordNoteMergeKeptCoversAssessedApp": ["head"],
-    "recordNoteMergeKeptCoversAssessedCaptain": ["head"],
+    "recordNoteMergeKeptCoversAssessedPerson": ["head"],
     "recordNoteMergeKeptCoversAssessedDirection": ["head"],
     "recordNoteMergeKeptCoversDeclaredApp": ["head"],
-    "recordNoteMergeKeptCoversDeclaredCaptain": ["head"],
+    "recordNoteMergeKeptCoversDeclaredPerson": ["head"],
     "recordNoteMergeKeptCoversDeclaredDirection": ["head"],
     "recordNoteMergeKeptEndedApp": ["why"],
-    "recordNoteMergeKeptEndedCaptain": ["why"],
+    "recordNoteMergeKeptEndedPerson": ["why"],
     "recordNoteMergeKeptEndedDirection": ["why"],
     "recordNoteMergeKeptNotRunYet": ["words"],
     "recordNoteMergeLandedInto": ["into", "title"],
@@ -433717,9 +433717,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteMergeTookNotIn": ["words"],
     "recordNoteMergeTookNotInPeriod": ["words"],
     "recordNoteMergeTookUnread": [],
-    "recordNoteMergeWhyCaptainInterrupted": [],
-    "recordNoteMergeWhyCaptainWithdrew": [],
-    "recordNoteMergeWhyFirstMateInterrupted": [],
+    "recordNoteMergeWhyPersonInterrupted": [],
+    "recordNoteMergeWhyPersonWithdrew": [],
+    "recordNoteMergeWhyGmInterrupted": [],
     "recordNoteMergeWhyGuidanceChangedWork": [],
     "recordNoteMergeWhyMergedOther": [],
     "recordNoteMergeWhyNoPullDelivery": [],
@@ -433754,15 +433754,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteReviewRepairAssessmentStarted": ["head", "title"],
     "recordNoteReviewReturnWaitsForComputer": ["computer"],
     "recordNoteReviewSameChange": ["head", "reviewed"],
-    "recordNoteTaskBacklogFirstmate": [],
-    "recordNoteTaskBacklogFirstmateWhy": ["why"],
+    "recordNoteTaskBacklogGm": [],
+    "recordNoteTaskBacklogGmWhy": ["why"],
     "recordNoteTaskBacklogYou": [],
     "recordNoteTaskBacklogYouWhy": ["why"],
-    "recordNoteTaskCaptainStop": [],
+    "recordNoteTaskPersonStop": [],
     "recordNoteTaskConfirmationCorrected": [],
     "recordNoteTaskConversationFolded": [],
-    "recordNoteTaskFiledAfterCrewmateReport": [],
-    "recordNoteTaskFiledAfterCrewmateReportWords": [],
+    "recordNoteTaskFiledAfterHelperReport": [],
+    "recordNoteTaskFiledAfterHelperReportWords": [],
     "recordNoteTaskFiledAfterReport": ["reporter"],
     "recordNoteTaskFiledAfterReportWords": ["reporter"],
     "recordNoteTaskFiledForAnAutomation": [],
@@ -433776,7 +433776,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteTaskHeavyRunLeftLine": ["how"],
     "recordNoteTaskHeavyRunRefused": [],
     "recordNoteTaskHeavyRunReleased": [],
-    "recordNoteTaskLeftBacklogFirstmate": [],
+    "recordNoteTaskLeftBacklogGm": [],
     "recordNoteTaskLeftBacklogYou": [],
     "recordNoteTaskLeftoverFoldersUnread": [],
     "recordNoteTaskLeftoverJobKept": ["label"],
@@ -433809,7 +433809,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteTaskMergeFiled": ["key", "title", "why"],
     "recordNoteTaskMergeSetToStart": ["key", "title"],
     "recordNoteTaskMergeSetToStartWhy": ["key", "title", "why"],
-    "recordNoteTaskPinnedFirstmate": [],
+    "recordNoteTaskPinnedGm": [],
     "recordNoteTaskPinnedYou": [],
     "recordNoteTaskQueued": [],
     "recordNoteTaskReportHeld": ["summary"],
@@ -433822,7 +433822,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteTaskStartedFromReply": [],
     "recordNoteTaskTempPending": ["reason"],
     "recordNoteTaskTempRemoved": ["size"],
-    "recordNoteTaskUnpinnedFirstmate": [],
+    "recordNoteTaskUnpinnedGm": [],
     "recordNoteTaskUnpinnedYou": [],
     "recordNoteTaskUnqueued": [],
     "recordNoteTaskUpdated": ["changes"],
@@ -433888,8 +433888,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordStart": [],
     "recordStartAgain": [],
     "recordStarted": ["who"],
-    "recordStartedCrewmateNamed": ["helper"],
-    "recordStartedCrewmateOnNamed": ["helper", "model"],
+    "recordStartedHelperNamed": ["helper"],
+    "recordStartedHelperOnNamed": ["helper", "model"],
     "recordStartedOn": ["model", "who"],
     "recordStarting": [],
     "recordStatusCardWaitLifted": ["event"],
@@ -433909,10 +433909,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordTagsEdit": [],
     "recordTagsFailed": [],
     "recordTagsNone": [],
-    "recordToldCrewmate": ["words"],
-    "recordToldCrewmateNamed": ["helper", "words"],
-    "recordToldCrewmateSomething": [],
-    "recordToldCrewmateSomethingNamed": ["helper"],
+    "recordToldHelper": ["words"],
+    "recordToldHelperNamed": ["helper", "words"],
+    "recordToldHelperSomething": [],
+    "recordToldHelperSomethingNamed": ["helper"],
     "recordTryAgain": [],
     "recordUndated": ["summary"],
     "recordUnlinkedBlockedBy": ["title"],
@@ -433942,8 +433942,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseDevicesOn": ["home"],
     "refuseEachNewCardWasAlreadyShown": [],
     "refuseEveryProjectIsShown": [],
-    "refuseFirstMateCannotControl": [],
-    "refuseFirstMateShownNow": [],
+    "refuseGmCannotControl": [],
+    "refuseGmShownNow": [],
     "refuseHeyGMCouldNotConfirmHowThisCopy": [],
     "refuseNoAdvancedInformation": [],
     "refuseNoCallIsOn": [],
@@ -433960,7 +433960,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoUpdateIsAvailable": [],
     "refuseNoUpdateIsSavingWorkNow": [],
     "refuseNothingIsBeingFound": [],
-    "refuseOnlyOneFirstMate": [],
+    "refuseOnlyOneGm": [],
     "refuseRunbooksFolderOn": ["computer"],
     "refuseSecretsIsNotInThisBuild": [],
     "refuseSecretsTab": [],
@@ -434082,7 +434082,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "remoteLoginNothingChangedThere": [],
     "remoteLoginNothingChangedThereAskAgain": [],
     "remoteLoginNothingThere": ["device"],
-    "remoteLoginOtherFirstMateNext": [],
+    "remoteLoginOtherGmNext": [],
     "remoteLoginOtherSystem": ["address"],
     "remoteLoginOtherSystemNext": [],
     "remoteLoginOutOfReach": ["computer", "name"],
@@ -434239,7 +434239,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsApprovalPromptOpen": [],
     "secretsApprovalRead": ["uses"],
     "secretsApprovalReason": [],
-    "secretsApprovalReasonCrewmate": [],
+    "secretsApprovalReasonHelper": [],
     "secretsApprovalRequest": [],
     "secretsApprovalRuns": [],
     "secretsApprovalSecret": [],
@@ -434257,10 +434257,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsArchiveOpenTitle": [],
     "secretsArchiveSaveMessage": [],
     "secretsArchiveSaveTitle": [],
-    "secretsAskAskedFirstMate": [],
+    "secretsAskAskedGm": [],
     "secretsAskAskedTask": ["task"],
-    "secretsAskByCrewmate": [],
-    "secretsAskByFirstMate": [],
+    "secretsAskByHelper": [],
+    "secretsAskByGm": [],
     "secretsAskCheckAgain": [],
     "secretsAskClosed": [],
     "secretsAskDontSave": [],
@@ -434483,20 +434483,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCardWide": [],
     "settingsAppearanceCardsList": [],
     "settingsAppearanceCardsStack": [],
-    "settingsAppearanceCrewGroupedByComputer": [],
-    "settingsAppearanceCrewGroupedByProject": [],
-    "settingsAppearanceCrewGrouping": [],
-    "settingsAppearanceCrewGroupingComputer": [],
-    "settingsAppearanceCrewGroupingDescription": [],
-    "settingsAppearanceCrewGroupingNone": [],
-    "settingsAppearanceCrewGroupingProject": [],
-    "settingsAppearanceCrewLabels": [],
-    "settingsAppearanceCrewLabelsDescription": [],
-    "settingsAppearanceCrewLabelsKey": [],
-    "settingsAppearanceCrewLabelsModel": [],
-    "settingsAppearanceCrewLabelsOff": [],
-    "settingsAppearanceCrewLabelsShort": [],
-    "settingsAppearanceCrewNotGrouped": [],
+    "settingsAppearanceStudioGroupedByComputer": [],
+    "settingsAppearanceStudioGroupedByProject": [],
+    "settingsAppearanceStudioGrouping": [],
+    "settingsAppearanceStudioGroupingComputer": [],
+    "settingsAppearanceStudioGroupingDescription": [],
+    "settingsAppearanceStudioGroupingNone": [],
+    "settingsAppearanceStudioGroupingProject": [],
+    "settingsAppearanceStudioLabels": [],
+    "settingsAppearanceStudioLabelsDescription": [],
+    "settingsAppearanceStudioLabelsKey": [],
+    "settingsAppearanceStudioLabelsModel": [],
+    "settingsAppearanceStudioLabelsOff": [],
+    "settingsAppearanceStudioLabelsShort": [],
+    "settingsAppearanceStudioNotGrouped": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
     "settingsAppearanceOwnLook": ["computer", "place"],
@@ -434591,7 +434591,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationFilterWatchRead": [],
     "settingsAutomationFilterWatchTell": [],
     "settingsAutomationFilterXFrom": [],
-    "settingsAutomationFirstMateGets": [],
+    "settingsAutomationGmGets": [],
     "settingsAutomationFri": [],
     "settingsAutomationFriday": [],
     "settingsAutomationGoOn": [],
@@ -434653,7 +434653,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationNoteRetrying": [],
     "settingsAutomationNoteWaiting": [],
     "settingsAutomationNotes": [],
-    "settingsAutomationNotesByCrew": ["date", "version"],
+    "settingsAutomationNotesByStudio": ["date", "version"],
     "settingsAutomationNotesByYou": ["date", "version"],
     "settingsAutomationNotesClear": [],
     "settingsAutomationNotesCount": ["count", "max"],
@@ -434696,7 +434696,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationSave": [],
     "settingsAutomationSaveDraft": [],
     "settingsAutomationSearch": [],
-    "settingsAutomationSetUpByFirstMate": [],
+    "settingsAutomationSetUpByGm": [],
     "settingsAutomationSetup": [],
     "settingsAutomationStoppedNote": [],
     "settingsAutomationStoppedWhen": [],
@@ -434768,11 +434768,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsBudgetWindow": [],
     "settingsClaudePolicyAskFirstMode": [],
     "settingsClaudePolicyAutoMode": [],
-    "settingsClaudePolicyCrew": [],
-    "settingsClaudePolicyCrewAskFirst": [],
-    "settingsClaudePolicyCrewAuto": [],
-    "settingsClaudePolicyFirstMate": [],
-    "settingsClaudePolicyFirstMateStopped": [],
+    "settingsClaudePolicyStudio": [],
+    "settingsClaudePolicyStudioAskFirst": [],
+    "settingsClaudePolicyStudioAuto": [],
+    "settingsClaudePolicyGm": [],
+    "settingsClaudePolicyGmStopped": [],
     "settingsClaudePolicyHeading": [],
     "settingsClaudePolicyIntro": [],
     "settingsClaudePolicyStopped": [],
@@ -434827,15 +434827,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsCostLimitDescriptionUnread": [],
     "settingsCostLimitSwitchLabel": [],
     "settingsCostLimitTitle": [],
-    "settingsCrewActions": [],
-    "settingsCrewActionsAsk": [],
-    "settingsCrewActionsAskDoes": [],
-    "settingsCrewActionsAuto": [],
-    "settingsCrewActionsAutoDoes": [],
-    "settingsCrewActionsDescription": [],
-    "settingsCrewActionsFull": [],
-    "settingsCrewActionsFullDoes": [],
-    "settingsCrewActionsRunsAs": ["mode"],
+    "settingsStudioActions": [],
+    "settingsStudioActionsAsk": [],
+    "settingsStudioActionsAskDoes": [],
+    "settingsStudioActionsAuto": [],
+    "settingsStudioActionsAutoDoes": [],
+    "settingsStudioActionsDescription": [],
+    "settingsStudioActionsFull": [],
+    "settingsStudioActionsFullDoes": [],
+    "settingsStudioActionsRunsAs": ["mode"],
     "settingsDecisionUseActionReviewDoes": [],
     "settingsDecisionUseActionReviewName": [],
     "settingsDecisionUseActionReviewReads": [],
@@ -435007,12 +435007,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesAbilityFixedAnotherUser": ["device"],
     "settingsDevicesAbilityFixedJoinedBefore": [],
     "settingsDevicesAbilityFixedNoOtherComputer": [],
-    "settingsDevicesAbilityFixedOwnFirstMate": [],
+    "settingsDevicesAbilityFixedOwnGm": [],
     "settingsDevicesAbilityFixedPhone": [],
     "settingsDevicesAbilityFixedPolicy": [],
     "settingsDevicesAbilityFixedRemoving": [],
     "settingsDevicesAbilityFixedRunnerWork": [],
-    "settingsDevicesAbilityFixedRunsFirstMate": [],
+    "settingsDevicesAbilityFixedRunsGm": [],
     "settingsDevicesAbilityFixedSameComputer": [],
     "settingsDevicesAbilityFixedSettling": [],
     "settingsDevicesAbilityKeepOn": [],
@@ -435261,7 +435261,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesRemoveNoNewWork": ["device"],
     "settingsDevicesRemoveNow": [],
     "settingsDevicesRemoveOnceUpdated": [],
-    "settingsDevicesRemoveOtherFirstmate": ["device"],
+    "settingsDevicesRemoveOtherGm": ["device"],
     "settingsDevicesRemoveRunsAfter": ["count", "projects"],
     "settingsDevicesRemoveStaysThere": [],
     "settingsDevicesRemoveStaysThereOn": ["projects"],
@@ -435466,13 +435466,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWorkRemovalUnfinished": ["device"],
     "settingsDevicesWorkStarting": ["device"],
     "settingsDevicesWorksOnce": ["left"],
-    "settingsFirstMatesLabel": [],
-    "settingsFirstMatesListedAsWork": ["name"],
-    "settingsFirstMatesRunsWork": [],
-    "settingsFirstMatesSay": [],
-    "settingsFirstMatesSwitch": [],
-    "settingsFirstMatesSwitchNamed": ["name"],
-    "settingsFirstMatesTakeOverNamed": ["name"],
+    "settingsGmsLabel": [],
+    "settingsGmsListedAsWork": ["name"],
+    "settingsGmsRunsWork": [],
+    "settingsGmsSay": [],
+    "settingsGmsSwitch": [],
+    "settingsGmsSwitchNamed": ["name"],
+    "settingsGmsTakeOverNamed": ["name"],
     "settingsFontApp": [],
     "settingsFontAppDescription": [],
     "settingsFontCode": [],
@@ -435549,8 +435549,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralDictationPickingKey": [],
     "settingsGeneralDictationRight": [],
     "settingsGeneralDictationShiftWindows": [],
-    "settingsGeneralFirstMateModel": [],
-    "settingsGeneralFirstMateModelAccount": [],
+    "settingsGeneralGmModel": [],
+    "settingsGeneralGmModelAccount": [],
     "settingsGeneralHeading": [],
     "settingsGeneralKeptFiles": [],
     "settingsGeneralKeptFiles30Days": [],
@@ -435633,7 +435633,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsHomeUpdateCheckFailed": ["name"],
     "settingsHomeUpdateChecksLater": ["name"],
     "settingsHomeUpdateConfirmFollowers": ["count", "names"],
-    "settingsHomeUpdateFirstMate": [],
+    "settingsHomeUpdateGm": [],
     "settingsHomeUpdateFollowers": ["name"],
     "settingsHomeUpdateFollowersHere": [],
     "settingsHomeUpdateOutOfReach": ["name"],
@@ -435780,7 +435780,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsAs": ["account"],
     "settingsIntegrationsAskerLine": ["asker"],
     "settingsIntegrationsCheckNow": [],
-    "settingsIntegrationsCliCrewReach": [],
+    "settingsIntegrationsCliStudioReach": [],
     "settingsIntegrationsCommandIntro": ["computer"],
     "settingsIntegrationsCommandOffKept": [],
     "settingsIntegrationsCommandReach": [],
@@ -436301,7 +436301,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPhoneAutomationPaused": ["active", "count"],
     "settingsPhoneAutomationUnreadable": ["summary"],
     "settingsPhoneAutomationsThere": ["home"],
-    "settingsPhoneByFirstMate": [],
+    "settingsPhoneByGm": [],
     "settingsPhoneLastRan": [],
     "settingsPhoneNextRun": [],
     "settingsPhoneNoAccounts": [],
@@ -436326,7 +436326,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPlaceWordsCommunityGitHub": [],
     "settingsPlaceWordsCommunityX": [],
     "settingsPlaceWordsCostLimit": [],
-    "settingsPlaceWordsCrewLabels": [],
+    "settingsPlaceWordsStudioLabels": [],
     "settingsPlaceWordsDiagnostics": [],
     "settingsPlaceWordsDictation": [],
     "settingsPlaceWordsInbox": [],
@@ -436868,19 +436868,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsCopyValue": [],
     "settingsSecretsCountedEnded": ["state", "uses"],
     "settingsSecretsCountedUses": ["count", "day"],
-    "settingsSecretsCrewElsewhere": ["devices"],
-    "settingsSecretsCrewOffAppImage": [],
-    "settingsSecretsCrewOffApprover": [],
-    "settingsSecretsCrewOffBody": [],
-    "settingsSecretsCrewOffNix": [],
-    "settingsSecretsCrewOffNoDesktop": [],
-    "settingsSecretsCrewOffNoPassword": [],
-    "settingsSecretsCrewOffNote": [],
-    "settingsSecretsCrewOffNoteThere": ["mac"],
-    "settingsSecretsCrewOffOther": [],
-    "settingsSecretsCrewOffPackage": [],
-    "settingsSecretsCrewOffRemote": [],
-    "settingsSecretsCrewOffTitle": [],
+    "settingsSecretsStudioElsewhere": ["devices"],
+    "settingsSecretsStudioOffAppImage": [],
+    "settingsSecretsStudioOffApprover": [],
+    "settingsSecretsStudioOffBody": [],
+    "settingsSecretsStudioOffNix": [],
+    "settingsSecretsStudioOffNoDesktop": [],
+    "settingsSecretsStudioOffNoPassword": [],
+    "settingsSecretsStudioOffNote": [],
+    "settingsSecretsStudioOffNoteThere": ["mac"],
+    "settingsSecretsStudioOffOther": [],
+    "settingsSecretsStudioOffPackage": [],
+    "settingsSecretsStudioOffRemote": [],
+    "settingsSecretsStudioOffTitle": [],
     "settingsSecretsCustodyLinux": [],
     "settingsSecretsCustodyMac": [],
     "settingsSecretsCustodySignIns": [],
@@ -437049,7 +437049,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSoundVolumeDescription": [],
     "settingsSpeedCostCodex": [],
     "settingsSpeedCostGrok": [],
-    "settingsSpeedCrewSpeed": [],
+    "settingsSpeedStudioSpeed": [],
     "settingsSpeedLabel": ["model"],
     "settingsSpeedLastServed": ["provider", "speed"],
     "settingsSpeedRepliesUnknown": ["provider"],
@@ -437107,7 +437107,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSubscriptionsCreditsRefusedHoldLabel": [],
     "settingsSubscriptionsCreditsRefusedHoldText": [],
     "settingsSubscriptionsCreditsWhere": ["site"],
-    "settingsSubscriptionsCrewPreferredMarkTitle": [],
+    "settingsSubscriptionsStudioPreferredMarkTitle": [],
     "settingsSubscriptionsDotNoReading": ["signedIn"],
     "settingsSubscriptionsDotNotSignedInYet": [],
     "settingsSubscriptionsDotReading": ["signedIn"],
@@ -437119,9 +437119,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSubscriptionsEmptySignInAgain": [],
     "settingsSubscriptionsEmptySlowDown": [],
     "settingsSubscriptionsEmptyUnread": [],
-    "settingsSubscriptionsFirstmateAccountLabel": [],
-    "settingsSubscriptionsFirstmateAccountTag": [],
-    "settingsSubscriptionsFirstmateAccountTagTitle": [],
+    "settingsSubscriptionsGmAccountLabel": [],
+    "settingsSubscriptionsGmAccountTag": [],
+    "settingsSubscriptionsGmAccountTagTitle": [],
     "settingsSubscriptionsHeading": [],
     "settingsSubscriptionsKindSubscription": [],
     "settingsSubscriptionsMenuCheckModels": [],
@@ -437234,7 +437234,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsTakeOverCopy": ["home", "name", "when"],
     "settingsTakeOverCopyNone": ["name"],
     "settingsTakeOverFailed": [],
-    "settingsTakeOverFirstMateHere": [],
+    "settingsTakeOverGmHere": [],
     "settingsTakeOverLabel": [],
     "settingsTakeOverLost": ["name"],
     "settingsTakeOverNeverTold": ["name"],
@@ -437480,7 +437480,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageRoundsRound": [],
     "settingsUsageRoundsYou": [],
     "settingsUsageScopeAll": [],
-    "settingsUsageScopeFirstmate": [],
+    "settingsUsageScopeGm": [],
     "settingsUsageScopeOther": [],
     "settingsUsageScopeTask": [],
     "settingsUsageSeeLess": [],
@@ -437537,8 +437537,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageWeekAbout": [],
     "settingsUsageWeekBefore": ["before"],
     "settingsUsageWeekNone": [],
-    "settingsUsageWhereFirstmate": [],
-    "settingsUsageWhereFirstmateNote": [],
+    "settingsUsageWhereGm": [],
+    "settingsUsageWhereGmNote": [],
     "settingsUsageWhereHeading": [],
     "settingsUsageWhereLegend": [],
     "settingsUsageWhereOther": [],
@@ -437736,8 +437736,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleHoldClosed": [],
     "settleHoldCommitAfterCard": [],
     "settleHoldContribution": [],
-    "settleHoldCrewmateWaiting": [],
-    "settleHoldCrewmateWorking": [],
+    "settleHoldHelperWaiting": [],
+    "settleHoldHelperWorking": [],
     "settleHoldDecision": [],
     "settleHoldEarlierMerge": [],
     "settleHoldFromCard": [],
@@ -437942,7 +437942,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellCallTryAgain": [],
     "shellCallUnavailable": [],
     "shellCardFoldPanels": [],
-    "shellCardMateAnswering": [],
+    "shellCardGmAnswering": [],
     "shellCardNotesFirst": [],
     "shellCardResize": [],
     "shellCardSearchAside": [],
@@ -437958,8 +437958,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellCardSearchWaiting": [],
     "shellCardSearchWaitsForAnswer": [],
     "shellCardSearchWaitsForAuthor": [],
-    "shellCardSearchWaitsForCrewmate": [],
-    "shellCardSearchWaitsForFirstMate": [],
+    "shellCardSearchWaitsForHelper": [],
+    "shellCardSearchWaitsForGm": [],
     "shellCardSearchWaitsForMerge": [],
     "shellCardShowPanels": [],
     "shellCardTaskRecord": [],
@@ -437971,7 +437971,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellConversationAnswered": [],
     "shellConversationCards": [],
     "shellConversationChose": ["label"],
-    "shellConversationCrewmate": [],
+    "shellConversationHelper": [],
     "shellConversationEdited": [],
     "shellConversationEmpty": [],
     "shellConversationEverything": [],
@@ -438077,7 +438077,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellPromptFirstTask": [],
     "shellPromptFirstTaskVoice": ["key"],
     "shellPromptFirstTaskVoiceShort": ["key"],
-    "shellPromptMessageFirstMate": [],
+    "shellPromptMessageGm": [],
     "shellPromptOnCall": [],
     "shellPromptReturnToMessage": ["key"],
     "shellPromptReturnToMessageShort": ["key"],
@@ -438091,14 +438091,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellReducedMotionChangeMac": [],
     "shellReducedMotionChangeMacDisplay": [],
     "shellReducedMotionChangeMacPreferences": [],
-    "shellReducedMotionCrewSubject": [],
-    "shellReducedMotionCrewText": [],
+    "shellReducedMotionStudioSubject": [],
+    "shellReducedMotionStudioText": [],
     "shellReducedMotionHeadline": [],
     "shellReducedMotionInterfaceSubject": [],
     "shellReducedMotionInterfaceText": [],
     "shellReducedMotionLabel": [],
-    "shellReducedMotionMateSubject": [],
-    "shellReducedMotionMateText": [],
+    "shellReducedMotionGmSubject": [],
+    "shellReducedMotionGmText": [],
     "shellReducedMotionWaveformSubject": [],
     "shellReducedMotionWaveformText": [],
     "shellSettingSearchGroup": [],
@@ -438585,26 +438585,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyWriterSaveFailed": [],
     "storyWriterTitle": [],
     "storyYes": [],
-    "taskBacklogCrewStopped": ["until", "why"],
+    "taskBacklogStudioStopped": ["until", "why"],
     "taskBacklogReviewStopped": ["review", "until", "why"],
     "taskBacklogStartedOnReason": ["reason"],
     "taskBacklogStartedOnReasonHeld": ["reason"],
     "taskBacklogStartedOnWords": ["words"],
     "taskBacklogStartedOnWordsHeld": ["words"],
-    "taskBrowserDriverCaptain": [],
-    "taskBrowserDriverCrewmate": [],
+    "taskBrowserDriverPerson": [],
+    "taskBrowserDriverHelper": [],
     "taskBrowserDriverNamed": ["helper"],
     "taskBrowserDriverNobody": [],
     "taskBrowserDriverTaking": [],
     "taskBrowserDriverWaiting": [],
     "taskBrowserStaleAttachment": [],
-    "taskBrowserStoppedCaptain": [],
-    "taskBrowserStoppedCrewmate": [],
+    "taskBrowserStoppedPerson": [],
+    "taskBrowserStoppedHelper": [],
     "taskBrowserStoppedGone": [],
     "taskBrowserStoppedIdle": [],
     "taskBrowserStoppedQuit": [],
     "taskBrowserStoppedTaskClosed": [],
-    "taskCaptainPartActivity": [],
+    "taskPersonPartActivity": [],
     "taskChecksAllowedToFail": [],
     "taskChecksAllowedToFailCount": ["count"],
     "taskChecksCancelled": [],
@@ -438656,7 +438656,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskGroupWaiting": [],
     "taskGroupWaitingOnOthers": [],
     "taskGroupWorking": [],
-    "taskHandedToFirstmate": ["task"],
+    "taskHandedToGm": ["task"],
     "taskHoldAsksFirst": [],
     "taskHoldChecks": [],
     "taskHoldCostLimit": [],
@@ -438685,9 +438685,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskMarkersAdded": ["markers"],
     "taskMarkersRemoved": ["markers"],
     "taskMoveCrashHeld": [],
-    "taskMoveWithFirstmate": [],
-    "taskNextMoveCrewStopped": ["ago", "until", "why"],
-    "taskNextMoveFirstmateSilent": [],
+    "taskMoveWithGm": [],
+    "taskNextMoveStudioStopped": ["ago", "until", "why"],
+    "taskNextMoveGmSilent": [],
     "taskNextMoveReviewStopped": ["ago", "review", "until", "why"],
     "taskNoteReworkHeld": ["title"],
     "taskNoteSameFiles": ["head", "reviewed"],
@@ -438725,9 +438725,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskQueueWaitTagApartIn": ["project", "tasks"],
     "taskRecordCrashHeldGuidance": [],
     "taskRecordCrashHeldNote": [],
-    "taskRecordCrewRefusedNote": ["provider"],
+    "taskRecordStudioRefusedNote": ["provider"],
     "taskRecordHoldEnded": ["tasks"],
-    "taskRecordLeftBacklogHeldFirstmate": [],
+    "taskRecordLeftBacklogHeldGm": [],
     "taskRecordLeftBacklogHeldYou": [],
     "taskRecordRenewedBoth": [],
     "taskRecordRenewedInstructions": [],
@@ -438736,34 +438736,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskRecordRenewedUpdate": [],
     "taskRecordStartAgainRoom": [],
     "taskStartWaitsTag": ["task"],
-    "taskStartWithFirstmate": ["task"],
+    "taskStartWithGm": ["task"],
     "taskStatusComputerCatchingUp": ["computer", "time"],
     "taskStatusComputerConnecting": ["computer"],
     "taskStatusComputerNoNewWork": ["computer"],
     "taskStatusComputerOutOfReach": ["computer"],
     "taskStatusComputerRestarting": ["computer"],
     "taskStatusComputerUpdating": ["computer"],
-    "taskStatusFirstmateOnStart": [],
+    "taskStatusGmOnStart": [],
     "taskStatusStepBackOnAnyTag": [],
     "taskStatusStepBackOnEvent": ["event"],
     "taskStatusStepBackOnTag": ["tag"],
     "taskStatusStepBackOnWork": ["tasks"],
     "taskStatusStepPutOff": [],
-    "taskStatusStoppedByCrewmate": ["why"],
+    "taskStatusStoppedByHelper": ["why"],
     "taskStatusStoppedByReview": ["review", "why"],
     "taskStatusSwitchingModel": [],
-    "taskStatusWithFirstmate": [],
+    "taskStatusWithGm": [],
     "taskTabActivity": [],
     "taskTabCards": [],
-    "taskTabCrewmate": [],
+    "taskTabHelper": [],
     "taskTabFiles": [],
     "taskTabInfo": [],
     "taskTabTimeline": [],
     "taskTagsAddedByDecision": ["tags"],
-    "taskTagsAddedByFirstMate": ["tags"],
+    "taskTagsAddedByGm": ["tags"],
     "taskTagsAddedByYou": ["tags"],
     "taskTagsRemovedByDecision": ["tags"],
-    "taskTagsRemovedByFirstMate": ["tags"],
+    "taskTagsRemovedByGm": ["tags"],
     "taskTagsRemovedByYou": ["tags"],
     "taskTagsTagRemoved": ["tag"],
     "taskTimeDaysHours": ["days", "hours"],
@@ -438804,10 +438804,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "terminalStepPress": [],
     "terminalStepVersion": ["version"],
     "timelineActorApp": [],
-    "timelineActorCaptain": [],
+    "timelineActorPerson": [],
     "timelineActorCardScript": [],
-    "timelineActorCrewmate": [],
-    "timelineActorFirstmate": [],
+    "timelineActorHelper": [],
+    "timelineActorGm": [],
     "timelineActorUnknown": [],
     "timelineBriefRevised": [],
     "timelineCardChoiceRecommended": ["label"],
@@ -439843,9 +439843,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandCancelWords());
       }
     },
-    "crew.browse": {
+    "studio.browse": {
       get label() {
-        return commandCrewBrowse();
+        return commandStudioBrowse();
       },
       scope: "window",
       runs: "shell",
@@ -439901,10 +439901,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandProjectFocusClearWords());
       }
     },
-    // The top line's switcher between kept first mates (docs/view.md, "Several first mates").
-    "first-mates.open": {
+    // The top line's switcher between kept GMs (docs/view.md, "Several GMs").
+    "gms.open": {
       get label() {
-        return commandFirstMatesOpen();
+        return commandGmsOpen();
       },
       scope: "window",
       runs: "shell",
@@ -439912,7 +439912,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "navigate",
       keys: [{ key: "i", meta: true }],
       get searchWords() {
-        return searchWords(commandFirstMatesOpenWords());
+        return searchWords(commandGmsOpenWords());
       }
     },
     // ⇧⌘[ as a Mac reports it while ⌘ is down (`[` with Shift), and as the
@@ -440286,7 +440286,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandCardsThreadWords());
       }
     },
-    // The shown card's jump down in its thread, while the captain reads above
+    // The shown card's jump down in its thread, while the person reads above
     // its foot (docs/card-threads.md, "Keeping your place"): chosen by name.
     "cards.thread-new": {
       get label() {
@@ -440317,7 +440317,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       }
     },
     // The shown task card's tabs (docs/task-card-tabs.md): Info, Cards,
-    // Activity (INF-2261), the crewmate's session and the browser's pages,
+    // Activity (INF-2261), the helper's session and the browser's pages,
     // and on a card about a task its way to them (INF-358). No key of their
     // own yet: chosen by name.
     "cards.advanced": ADVANCED_COMMAND,
@@ -440386,9 +440386,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandCardsShowActivityWords());
       }
     },
-    "cards.show-crewmate": {
+    "cards.show-helper": {
       get label() {
-        return commandCardsShowCrewmate();
+        return commandCardsShowHelper();
       },
       scope: "window",
       runs: "shell",
@@ -440396,7 +440396,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "navigate",
       keys: [],
       get searchWords() {
-        return searchWords(commandCardsShowCrewmateWords());
+        return searchWords(commandCardsShowHelperWords());
       }
     },
     "browser.control": {
@@ -440412,7 +440412,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandBrowserControlWords());
       }
     },
-    // The shown browser's address field while the captain holds its page
+    // The shown browser's address field while the person holds its page
     // (docs/task-browser.md, "Typing an address"): ⌘L stays the way to the
     // main message, so a browser's ⌘L, ⌘V, Enter never sends a link there.
     "browser.address": {
@@ -440460,7 +440460,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandBrowserCardWords());
       }
     },
-    // The shown task record's Move to a computer (docs/helper.md, "Moving a
+    // The shown task record's Move to a computer (docs/work-mode.md, "Moving a
     // started task"): opens its picker, which saves nothing until Move.
     "task.move-computer": {
       get label() {
@@ -440679,7 +440679,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       }
     },
     // INF-2245: the update notice's Update later, chosen by name while an
-    // update saves the crew's work; a person may give it a key.
+    // update saves the studio's work; a person may give it a key.
     "updates.later": {
       get label() {
         return commandUpdatesLater();
@@ -440708,7 +440708,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       }
     },
     // INF-4012 direction 1: on a Mac that controls another, Settings → General's
-    // row for the first mate's computer's update, chosen by name; it asks before
+    // row for the GM's computer's update, chosen by name; it asks before
     // anything installs.
     "updates.home": {
       get label() {
@@ -440757,10 +440757,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // The conversation at the front, at its newest round (docs/composer.md
     // "The conversation"): chosen by name, so it opens after the line above
     // the input has faded too. Its id is the one the reply note had, so a key
-    // the captain bound to it keeps working.
-    "firstmate.reply": {
+    // the person bound to it keeps working.
+    "gm.reply": {
       get label() {
-        return commandFirstmateReply();
+        return commandGmReply();
       },
       scope: "window",
       runs: "shell",
@@ -440768,10 +440768,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "navigate",
       keys: [],
       get searchWords() {
-        return searchWords(commandFirstmateReplyWords());
+        return searchWords(commandGmReplyWords());
       }
     },
-    // A call with the first mate (docs/live-voice.md): the same key starts
+    // A call with the GM (docs/live-voice.md): the same key starts
     // one and ends the one on.
     "call.toggle": {
       get label() {
@@ -440915,7 +440915,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       section: "secretsTab"
     },
     // INF-4718's plan, piece 2: starts the ask to move secrets from another tool
-    // in the message box, for the captain to name the tool; no default key.
+    // in the message box, for the person to name the tool; no default key.
     "secrets.move": {
       get label() {
         return commandSecretsMove();
@@ -440991,11 +440991,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandPrivateToggleWords());
       }
     },
-    // Settings → Appearance's Group crew animation, one command for each of its
-    // three choices (docs/crew-stage.md, "Grouping the crew"). No default keys.
-    "crew-grouping.computer": {
+    // Settings → Appearance's Group studio animation, one command for each of its
+    // three choices (docs/studio-stage.md, "Grouping the studio"). No default keys.
+    "studio-grouping.computer": {
       get label() {
-        return commandCrewGroupingComputer();
+        return commandStudioGroupingComputer();
       },
       scope: "window",
       runs: "shell",
@@ -441003,12 +441003,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "view",
       keys: [],
       get searchWords() {
-        return searchWords(commandCrewGroupingComputerWords());
+        return searchWords(commandStudioGroupingComputerWords());
       }
     },
-    "crew-grouping.project": {
+    "studio-grouping.project": {
       get label() {
-        return commandCrewGroupingProject();
+        return commandStudioGroupingProject();
       },
       scope: "window",
       runs: "shell",
@@ -441016,12 +441016,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "view",
       keys: [],
       get searchWords() {
-        return searchWords(commandCrewGroupingProjectWords());
+        return searchWords(commandStudioGroupingProjectWords());
       }
     },
-    "crew-grouping.none": {
+    "studio-grouping.none": {
       get label() {
-        return commandCrewGroupingNone();
+        return commandStudioGroupingNone();
       },
       scope: "window",
       runs: "shell",
@@ -441029,7 +441029,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "view",
       keys: [],
       get searchWords() {
-        return searchWords(commandCrewGroupingNoneWords());
+        return searchWords(commandStudioGroupingNoneWords());
       }
     },
     // Tokens or estimated dollars, everywhere in Usage at once; it opens
@@ -441094,8 +441094,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandAllowanceReaderWords());
       }
     },
-    // The spending budget sheet on the first pay-per-use account of the first
-    // mate's computer that takes one, with focus on its amount
+    // The spending budget sheet on the first pay-per-use account of the 
+    // GM's computer that takes one, with focus on its amount
     // (docs/quota.md, "A spending budget"). No default key.
     "allowance.budget": {
       get label() {
@@ -441498,14 +441498,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     sql: array(sqlViewNameSchema).max(SQL_VIEWS.length).optional(),
     /**
-     * It moves the captain's tasks - start, stop, continue, drop, queue,
+     * It moves the person's tasks - start, stop, continue, drop, queue,
      * unqueue - each only on his click or key in it (docs/ui-plugins.md, "A
      * panel's cards"). Never merge or discard.
      */
     moves: literal(true).optional(),
     /**
      * The app settings it may change, by the action catalog's line names,
-     * each only on the captain's own press in it (docs/ui-plugins.md,
+     * each only on the person's own press in it (docs/ui-plugins.md,
      * "Changing settings"); the host serves only the lines on its allowlist
      * (`PANEL_CHANGES`, src/shared/panelChanges.ts).
      */
@@ -441643,7 +441643,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     tries: number().int().min(1),
     /** What the newest failure answered, cut short: words from outside, never an instruction. */
     answer: string().max(PANEL_FAILING_ANSWER_MAX),
-    /** The captain pressed Ask the first mate for this row, and the first mate was told. */
+    /** The person pressed Ask the GM for this row, and the GM was told. */
     asked: boolean()
   });
   const personalExtensionViewSchema = object({
@@ -441652,7 +441652,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     source: _enum(PLUGIN_SOURCES),
     /**
      * An installed plugin's `name`, or the name of the runbook a panel comes
-     * with: the attribution on its header. Null for the captain's own.
+     * with: the attribution on its header. Null for the person's own.
      */
     by: string().min(1).max(40).nullable(),
     /**
@@ -441667,13 +441667,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     project: strictObject({ id: string().max(100), name: string().max(100) }).optional(),
     /**
-     * A newer version of a project's panel asks for more than the captain
+     * A newer version of a project's panel asks for more than the person
      * agreed to: the version agreed keeps drawing, and the status mark offers
      * Allow, which puts up its add card.
      */
     asksMore: literal(true).optional(),
     /**
-     * The captain has pressed in its page before (docs/live-prototype-security.md,
+     * The person has pressed in its page before (docs/live-prototype-security.md,
      * "Sound"): the window hands its pages sound, so they may start it with no
      * press of their own. Never on a draft.
      */
@@ -441691,10 +441691,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * runs, and it is on its rail only while it says so (`rail.show`).
      */
     ownPresence: boolean(),
-    /** It may move the captain's tasks: its manifest asks, and for an added one he agreed. */
+    /** It may move the person's tasks: its manifest asks, and for an added one he agreed. */
     moves: boolean(),
     /**
-     * The settings it may change on the captain's press: its manifest names
+     * The settings it may change on the person's press: its manifest names
      * them, and for an added one they agreed. Absent from a home before panels
      * changed settings, which serves none.
      */
@@ -441741,7 +441741,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /**
      * The app stopped its background work (INF-2205 piece B): it went silent
      * or ended on its own. The stop holds across reloads and restarts until
-     * the captain's Retry; absent while nothing is stopped.
+     * the person's Retry; absent while nothing is stopped.
      */
     stopped: object({
       reason: _enum(["unresponsive", "exited"]),
@@ -441760,11 +441760,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       api: number().int().min(1),
       /** The panel APIs this version serves a `server.ts`. */
       serves: array(number().int().min(1)),
-      /** The captain pressed Update panel and the first mate was told, for this code. */
+      /** The person pressed Update panel and the GM was told, for this code. */
       asked: boolean()
     }).optional(),
     /**
-     * Its integration calls waiting on the captain or turned down
+     * Its integration calls waiting on the person or turned down
      * (docs/integrations.md, "Panels"): one line each, which the window draws
      * with Ask again. Absent while none is.
      */
@@ -441777,7 +441777,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         action: string().min(1).max(200),
         /** The action's few words, such as "Read from GitHub". */
         label: string().min(1).max(200),
-        /** Its approval card is up, or the captain chose Not now. */
+        /** Its approval card is up, or the person chose Not now. */
         state: _enum(["asking", "declined"])
       })
     ).optional(),
@@ -441793,7 +441793,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   object({
     extensions: array(personalExtensionViewSchema),
     /**
-     * The captain's own panels as the crewmates building them have them now
+     * The person's own panels as the helpers building them have them now
      * (docs/personal-panels.md, "Built apart"): the working files, run apart
      * from the rails, which keep each panel's last commit until the build's
      * report. Absent while nothing is being built.
@@ -441874,17 +441874,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     object({ ok: literal(true), result: unknown() }),
     object({ ok: literal(false), error: string() })
   ]);
-  const BUILTIN_PLUGIN_ID = "firstmate";
-  const GATED_PLUGIN_ID = "firstmate-gated";
+  const BUILTIN_PLUGIN_ID = "gm";
+  const GATED_PLUGIN_ID = "gm-gated";
   function isAppPlugin(pluginId) {
     return pluginId === BUILTIN_PLUGIN_ID || pluginId.startsWith(`${GATED_PLUGIN_ID}-`);
   }
   const AFTER_MERGE_TITLE_PREFIX = "Continue: ";
   const AFTER_MERGE_TITLE_ROOM = 64 - AFTER_MERGE_TITLE_PREFIX.length;
   const taskRef = string().trim().min(1).max(64);
-  const AFTER_MERGE_DOERS = ["crewmate", "firstmate"];
+  const AFTER_MERGE_DOERS = ["helper", "gm"];
   object({
-    /** Who does it: a crewmate (the default) or the first mate, for a change in the app itself. */
+    /** Who does it: a helper (the default) or the GM, for a change in the app itself. */
     doer: _enum(AFTER_MERGE_DOERS).optional(),
     /** An existing open task the merge starts, in place of a new one (title, goal, why). */
     task: taskRef.optional(),
@@ -441908,10 +441908,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     holds: array(taskRef).optional(),
     /**
-     * What the step will use that needs the captain's yes - the resource, the
-     * check and its possible cost or change (INF-4574, the captain's yes to
+     * What the step will use that needs the person's yes - the resource, the
+     * check and its possible cost or change (INF-4574, the person's yes to
      * merge_click_allows_listed_step): drawn under the step on its merge card,
-     * and the captain's own merge click records it as already allowed on the
+     * and the person's own merge click records it as already allowed on the
      * task the step starts. A merge the app makes on its own records nothing.
      */
     uses: string().trim().min(1).max(1e3).optional()
@@ -442004,7 +442004,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       bytes: number().int().positive().max(REFERENCED_FILE_MAX_BYTES),
       sha256: string().length(64)
     }),
-    /** A non-picture file over 1 GB: too large for a crewmate to copy. */
+    /** A non-picture file over 1 GB: too large for a helper to copy. */
     object({ kind: literal("over-limit"), name: string().max(120) }),
     /** Legacy unsupported path fallback. */
     object({
@@ -442072,9 +442072,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // The Something else field holds itself to CARD_WRITTEN_MAX; the words
     // the card's field sends with a choice are the longest written there is.
     written: string().min(1).max(ANYTHING_ELSE_MAX_CHARS).optional(),
-    // A question the captain may skip and left untouched (INF-4425,
+    // A question the person may skip and left untouched (INF-4425,
     // `card-answer-skipped.md`): `values` and `labels` hold the Default the
-    // skip sent, as the card proposed it, never a pick of the captain's.
+    // skip sent, as the card proposed it, never a pick of the person's.
     skipped: literal(true).optional()
   });
   const cardAnswersSchema = array(cardAnswerSchema).max(CARD_MAX_ANSWERS);
@@ -442136,7 +442136,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     complete: boolean(),
     /**
      * The question also offered a Something else row (`data-inf-write-in`,
-     * FI3-1002), which `options` leaves out: the captain could write an
+     * FI3-1002), which `options` leaves out: the person could write an
      * answer of their own. Absent when it offered none.
      */
     writeIn: literal(true).optional()
@@ -442176,10 +442176,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const abilityFixedSchema = _enum([
     "phone",
     "another-user",
-    "own-first-mate",
+    "own-gm",
     "same-computer",
     "joined-before",
-    "runs-first-mate",
+    "runs-gm",
     "runner-work",
     "policy"
   ]);
@@ -442351,7 +442351,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "move-flagship",
     "decline-move-back",
     "decline-offer",
-    "retry-firstmate",
+    "retry-gm",
     "try-again",
     "keep-going-on-credits",
     "use-saved-reset",
@@ -442418,9 +442418,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     pick: string().min(1).max(256).optional(),
     /**
-     * The project direction's words the click also asks the first mate to
+     * The project direction's words the click also asks the GM to
      * keep, heard from this card: only the host's Yes, and make it standing
-     * beside a crewmate's kept write carries it (docs/forge.md, "A yes that
+     * beside a helper's kept write carries it (docs/forge.md, "A yes that
      * still stands").
      */
     standing: string().min(1).optional()
@@ -442452,15 +442452,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // The address, as the line's own value schema read it (`remoteLoginAddressSchema`);
     // `inf:devices:add` reads it again before anything is reached.
     add: string().min(1).max(255).optional(),
-    // + A computer's address form, for a computer the captain names there
-    // (docs/devices.md, "Asking the first mate").
+    // + A computer's address form, for a computer the person names there
+    // (docs/devices.md, "Asking the GM").
     addressForm: literal(true).optional(),
-    // + A computer's form with only this switch on, for a computer the captain
+    // + A computer's form with only this switch on, for a computer the person
     // asked to only take work or only control (docs/devices.md, "Choosing what it
     // can do"). Its own field, so a view without the change opens Devices and makes nothing.
     addFormCan: deviceAbilitySchema.optional(),
     update: string().min(1).max(64).optional(),
-    // A computer's switch the first mate offered to turn (docs/devices.md, "What
+    // A computer's switch the GM offered to turn (docs/devices.md, "What
     // a computer can do"): Devices opens that row, and turning off asks there
     // first. A view without the `device-abilities` change opens Devices only.
     ability: strictObject({
@@ -442543,7 +442543,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const CARD_FILE_ID = /^([A-Za-z0-9_-]{1,64})-([0-9a-f]{32})$/;
   const cardFileSchema = strictObject({
     id: string().regex(CARD_FILE_ID),
-    /** The file's own name, as the captain's Downloads gets it. */
+    /** The file's own name, as the person's Downloads gets it. */
     name: string().min(1).max(255),
     bytes: number().int().positive(),
     sha256: string().regex(/^[0-9a-f]{64}$/),
@@ -442705,8 +442705,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     repoId: string()
   });
   const cardEndedSchema = object({
-    by: _enum(["crewmate", "firstmate"]),
-    /** The author's reason, written for the captain; absent when it gave none. */
+    by: _enum(["helper", "gm"]),
+    /** The author's reason, written for the person; absent when it gave none. */
     reason: string().optional(),
     at: number(),
     /** The thread's app line, whole, in English for a view that words nothing itself. */
@@ -442720,7 +442720,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const pastCarriedSchema = strictObject({
     notes: cardNotesSchema.optional(),
     pictures: array(string().max(120)).optional(),
-    /** The same pictures, each read with `inf:pictures:sent`, when the captain made the choice. */
+    /** The same pictures, each read with `inf:pictures:sent`, when the person made the choice. */
     sent: sentPicturesSchema.optional(),
     /** The text files it sent, by name and size, never their previews (docs/composer.md, "Files you sent"). */
     files: sentFilesSchema.optional()
@@ -442761,7 +442761,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     at: number().int().nonnegative(),
     rule: string().min(1).optional(),
     /**
-     * The task it belongs to, kept when the captain clicked: the card's own
+     * The task it belongs to, kept when the person clicked: the card's own
      * task, else the decision or host-card row the click left open. Absent
      * for a card with neither.
      */
@@ -442774,14 +442774,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * longer holds the task.
      */
     moved: number().int().nonnegative().optional(),
-    /** What the captain left on the card, absent when it held nothing (`keptCardDraftSchema`). */
+    /** What the person left on the card, absent when it held nothing (`keptCardDraftSchema`). */
     draft: keptCardDraftSchema.optional()
   });
   const reasoningSchema = object({
     level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
     lower: _enum(["quick", "capped"]).optional(),
     /**
-     * The session runs OpenAI's Persistent level: opened at Max, its crew
+     * The session runs OpenAI's Persistent level: opened at Max, its studio
      * requests sent as Persistent (docs/model-lists.md, "Persistent"). Only
      * with `level` max, so a reader that knows no Persistent names Max.
      */
@@ -442841,7 +442841,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     waits_for: planEventSchema.optional(),
     /**
-     * The exact command the captain reviews before running locally or over SSH
+     * The exact command the person reviews before running locally or over SSH
      * (docs/required-actions.md, "A step that runs in your terminal").
      */
     terminal: requiredActionTerminalSchema.optional(),
@@ -442868,8 +442868,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const requiredActionTextSchema = requiredActionSchema.pick({ title: true, consequence: true, instructions: true, criterion: true }).partial();
   const requiredActionCorrectionSchema = object({
     operationId: string().min(1).max(128),
-    actor: _enum(["crewmate", "firstmate"]),
-    /** The contributing crewmate's task; absent for the first mate. */
+    actor: _enum(["helper", "gm"]),
+    /** The contributing helper's task; absent for the GM. */
     taskId: string().optional(),
     /** The host's words for who made it, as every view shows them. */
     label: string().min(1).max(160),
@@ -442893,7 +442893,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     computer: string(),
     ssh: literal(true).optional()
   });
-  const captainActionSchema = object({
+  const personActionSchema = object({
     requirements: array(
       object({
         source: string(),
@@ -442922,7 +442922,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * "A step's waits").
      */
     tag: object({ name: string(), inputs: string() }).optional(),
-    /** A terminal step the captain ran: which run exited 0, and on which computer. */
+    /** A terminal step the person ran: which run exited 0, and on which computer. */
     ran: stepReceipt.optional(),
     /**
      * A local or SSH run whose result the home still waits for. One left at a
@@ -442959,7 +442959,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** Absent from an older home and on a closed step. */
     wayBack: stepWayBackSchema.optional()
   });
-  function stepAsksCaptain(step) {
+  function stepAsksPerson(step) {
     return step.state !== "blocked";
   }
   const rigorSchema = _enum(["quick", "standard", "reviewed"]);
@@ -442987,7 +442987,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function mergeHeldOn(card) {
     return card.body?.includes(MERGE_HELD_MARK) === true;
   }
-  const cardAuthorSchema = _enum(["crewmate", "firstmate", "host"]);
+  const cardAuthorSchema = _enum(["helper", "gm", "host"]);
   const cardActionSchema = object({
     id: string(),
     label: string(),
@@ -443009,7 +443009,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** A destructive choice: rendered in the danger variant. */
     danger: boolean().optional(),
     /**
-     * The care the captain's click sets on the card's task before the choice
+     * The care the person's click sets on the card's task before the choice
      * returns to its author like any reply (INF-562, docs/delivery-rigor.md
      * "Raising care from a merge card"). Only the host adds it, to the merge
      * card it words; no agent declares it, and a body's script cannot press it.
@@ -443018,7 +443018,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The press asks inline before it is sent. The host marks every discard (`discardsAsk`); no agent declares it. */
     confirmDiscard: literal(true).optional(),
     /**
-     * The soft hold the captain's click passes at the card's version before
+     * The soft hold the person's click passes at the card's version before
      * its merge runs (INF-1137 friction 6, docs/delivery-rigor.md "Its
      * words"): Merge anyway on failed checks. Only the host adds it, beside
      * the merge it words; no agent declares it, and a body's script cannot
@@ -443043,7 +443043,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The copy's minted id, `<taskId>-<32 hex>`; its file is `<id>.<kind>`. */
     id: string(),
     /**
-     * An MP4, or the single-play GIF a crewmate made when no MP4 could be:
+     * An MP4, or the single-play GIF a helper made when no MP4 could be:
      * `CARD_MEDIA_KINDS` (`./cardPictures`), written out because that module's
      * imports reach this one; `cardPictures.test.ts` holds the two equal.
      */
@@ -443111,7 +443111,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const cardChangesSchema = strictObject({
     /** When the version on the stage was written. */
     at: number(),
-    /** Its parts the captain has not seen. */
+    /** Its parts the person has not seen. */
     added: number().int().nonnegative(),
     /** Parts of the version last seen that it no longer has: counted, never drawn. */
     removed: number().int().nonnegative(),
@@ -443160,10 +443160,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     model: string().optional(),
     modelEffort: reasoningSchema.shape.level.optional(),
     /**
-     * Where its task runs, for a crewmate's card from a task on a computer
+     * Where its task runs, for a helper's card from a task on a computer
      * that runs work, as the words after a verb ("on Mac mini", "as Builder";
      * `signInPlace`). The chrome paints it right after the meta line, which
-     * gives way to it (docs/helper.md, "A card from there"). Absent on a card
+     * gives way to it (docs/work-mode.md, "A card from there"). Absent on a card
      * from a task that runs here and on every card written before it.
      */
     place: string().optional(),
@@ -443175,7 +443175,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** Every live note's one button, Done or Got it (INF-2794). */
     noteDone: noteDoneSchema.optional(),
     requiredActions: requiredActionsSchema.optional(),
-    /** The crew's after-merge steps its saved story declared (INF-2796), drawn beside the merge. */
+    /** The studio's after-merge steps its saved story declared (INF-2796), drawn beside the merge. */
     afterMerge: afterMergeShownListSchema.optional(),
     actions: array(cardActionSchema),
     status: _enum(["streaming", "ready"]),
@@ -443186,7 +443186,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * card that names none.
      */
     pictures: array(cardPictureSchema).optional(),
-    /** Files for the captain (`cards.files_json`, docs/card-authoring.md): references, never bytes. */
+    /** Files for the person (`cards.files_json`, docs/card-authoring.md): references, never bytes. */
     files: array(cardFileSchema).optional(),
     /**
      * The width the host decided at emit (`cards.width`): the body's facts,
@@ -443195,22 +443195,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     width: cardWidthSchema.optional(),
     /**
      * The one live thing the card points at, which the chrome draws between
-     * the body and the buttons (`cards.attachment_json`): a crewmate's
+     * the body and the buttons (`cards.attachment_json`): a helper's
      * labeled door to its task's browser. Absent on every other card.
      */
     attachment: liveAttachmentSchema.optional(),
-    /** The live reads its crewmate declared (`cards.live_reads_json`; cardReads.ts). */
+    /** The live reads its helper declared (`cards.live_reads_json`; cardReads.ts). */
     ...cardLiveReadsShape,
     /**
      * A merge card's risk assessment (`cards.risk_json`; docs/card-authoring.md
-     * "The risk chart"): the levels and lines its crewmate declared, which the chrome draws as a
+     * "The risk chart"): the levels and lines its helper declared, which the chrome draws as a
      * radar at the card's top right. Absent on every other card.
      */
     risk: riskAssessmentSchema.optional(),
     /**
      * False on a card that takes no reply (docs/card-threads.md "Who answers
      * a card"): the chrome draws no reply row and the core refuses one
-     * (`cardTakesReplies`). The host sets it on the welcome, the first mate's
+     * (`cardTakesReplies`). The host sets it on the welcome, the GM's
      * own note (`cards.replies`); no host card carries it, and one saved with
      * it by an earlier version loses it on restore (`withHostAnswerer`).
      */
@@ -443218,7 +443218,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /**
      * True on a note HeyGM wrote from its own copy rather than about the
      * person's work (`cards.app_note`): the startup note and the first
-     * crewmate's note, which `CardService.addRecordedFirstmateNote` alone
+     * helper's note, which `CardService.addRecordedGmNote` alone
      * marks. Its arrival makes no notification on any surface, though an answer
      * to a reply under it does (`CardNotifier`, #656). A note put off until
      * later comes back without the mark, so its return notifies
@@ -443228,16 +443228,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     appNote: literal(true).optional(),
     /**
      * Who answers a reply under a card whose author cannot (`cards.answered_by`,
-     * read through `cardAnswerer`): "crewmate" on the app's own card for a
-     * crewmate's ask (a secret to keep or use, secrets to move in, an
-     * integration call, an unsafe data reader's held calls), so the crewmate
-     * that asked answers in the thread while its ask stays open; "firstmate"
+     * read through `cardAnswerer`): "helper" on the app's own card for a
+     * helper's ask (a secret to keep or use, secrets to move in, an
+     * integration call, an unsafe data reader's held calls), so the helper
+     * that asked answers in the thread while its ask stays open; "gm"
      * on every other host card, named by its builder or filled in as the
-     * card goes up and as it is restored (`withHostAnswerer`), so the first
-     * mate answers in the thread, never the task's crewmate. Absent on a
-     * crewmate's or the first mate's own card, which its author answers.
+     * card goes up and as it is restored (`withHostAnswerer`), so the 
+     * GM answers in the thread, never the task's helper. Absent on a
+     * helper's or the GM's own card, which its author answers.
      */
-    answeredBy: _enum(["firstmate", "crewmate"]).optional(),
+    answeredBy: _enum(["gm", "helper"]).optional(),
     /** Declared by the author: replies stay shown; each arrival comes forward. Choices still close. */
     holdsPlace: literal(true).optional(),
     /**
@@ -443251,31 +443251,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     designOnly: literal(true).optional(),
     /**
-     * Its crewmate declared that the captain's choice on it is not its answer
+     * Its helper declared that the person's choice on it is not its answer
      * but something it goes on from, such as a consent before it uses
      * something sensitive (INF-1226): on a task that only answers, the choice
-     * reaches the crewmate and the task stays open. Absent means it did not;
+     * reaches the helper and the task stays open. Absent means it did not;
      * the host does not infer it. Kept in `cards.continues`.
      */
     continues: literal(true).optional(),
     /**
-     * Its author declared that the card answers the captain's message it is
-     * about (INF-1610): the outcome of the work they asked for, or the first
-     * mate's own note answering it. Absent means it did not; the host never
+     * Its author declared that the card answers the person's message it is
+     * about (INF-1610): the outcome of the work they asked for, or the 
+     * GM's own note answering it. Absent means it did not; the host never
      * infers it from the card's words. Kept in `cards.answering`.
      */
     answering: literal(true).optional(),
     /**
      * Off the stage until its author closes out (docs/card-threads.md "When
-     * a card reaches the stage"; the captain's Q1, Q4 and Q5 A of
-     * 2026-09-27): `answer` while the captain's reply is the newest line on
+     * a card reaches the stage"; the person's Q1, Q4 and Q5 A of
+     * 2026-09-27): `answer` while the person's reply is the newest line on
      * the thread, `close-out` while its author has written on it - a new
      * card, a revision, a thread answer - and has not yet closed out (a
-     * crewmate's next report or its idle, the Firstmate's turn end). Absent
+     * helper's next report or its idle, the GM's turn end). Absent
      * on a card the stage shows. `CardService` is its one writer.
      */
     awaiting: cardAwaitingSchema.optional(),
-    /** Captain-only saved stack visibility, independent of author holds and task gates. */
+    /** Person-only saved stack visibility, independent of author holds and task gates. */
     minimized: literal(true).optional(),
     /**
      * A reply kept shown at send time (docs/card-threads.md), or a legacy reply:
@@ -443290,19 +443290,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * stamps, never an author's. A reopen starts a new lifecycle and a change
      * to anything the card shows mints a new offer; a status or stage change
      * does not. The shell echoes the offer it mounted with a click, so the
-     * record names the version the captain chose from. Absent on a card no
+     * record names the version the person chose from. Absent on a card no
      * capture has stamped.
      */
     lifecycleId: string().max(64).optional(),
     offerId: string().max(64).optional(),
     /**
-     * What changed since the captain last saw the card: the host's revised
+     * What changed since the person last saw the card: the host's revised
      * line and change bars. Host-computed on the stage's snapshot, never
      * stored on the row and never an author's.
      */
     changes: cardChangesSchema.optional(),
     /**
-     * The captain's message the card is about, as they sent it, which the
+     * The person's message the card is about, as they sent it, which the
      * chrome draws as the "You asked" line (INF-1610): read from the saved
      * message through the card's task, never from the card's words. Host-
      * computed on the stage's snapshot, never stored on the row and never an
@@ -443310,8 +443310,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     asked: cardAskedSchema.optional(),
     /**
-     * The app's Quick answer mark (INF-4344, the captain's direction C of
-     * INF-4341): a crewmate's card from a task sorted as a quick answer
+     * The app's Quick answer mark (INF-4344, the person's direction C of
+     * INF-4341): a helper's card from a task sorted as a quick answer
      * (`isQuickAnswer`), which the chrome draws as a quiet chip after the kind
      * chip. Host-computed on the stage's snapshot from the task's recorded
      * kind, never stored on the row and never an author's.
@@ -443323,7 +443323,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * on and whether the host calls it a merge request (GitLab), which the
      * chrome draws as one quiet chip after the Quick mark's place. `careful`
      * says the author's HeyGM Careful record covers the version on offer,
-     * so the chrome asks the captain to confirm a press of Review first
+     * so the chrome asks the person to confirm a press of Review first
      * before it runs (the button's `care`). Host-computed
      * on the stage's snapshot from the task's merge review and the app's
      * sign-ins (`pullIsTheirs`), never stored on the row and never an author's.
@@ -443335,7 +443335,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       careful: literal(true).optional()
     }).optional(),
     /**
-     * A crewmate's card from an unsafe data reader (docs/agents-reach.md, "An
+     * A helper's card from an unsafe data reader (docs/agents-reach.md, "An
      * unsafe data reader"), which the chrome draws as one line saying it read
      * words anyone can write, so a link on it may be a stranger's.
      * Host-computed on the stage's snapshot from the task's recorded shape,
@@ -443343,30 +443343,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     unsafeData: literal(true).optional(),
     /**
-     * The projects a first mate card is about (#311), which its head draws as
-     * project parts before "first mate": the project of the task its buttons
+     * The projects a GM card is about (#311), which its head draws as
+     * project parts before "GM": the project of the task its buttons
      * act on, then those of the tasks its newest emit named as related, in
      * that order, one each, with the task that brought each project in.
-     * Host-computed on the stage's snapshot (`firstmateCardProjects`), never
+     * Host-computed on the stage's snapshot (`gmCardProjects`), never
      * stored on the row and never an author's; absent on every other card and
      * on one about no task.
      */
     projects: array(strictObject({ projectId: string(), key: string(), taskId: string() })).optional(),
-    /** Snapshot-only: the captain has seen an offer in this lifecycle, from card observations. */
+    /** Snapshot-only: the person has seen an offer in this lifecycle, from card observations. */
     seen: boolean().optional(),
     /** Snapshot-only: the exact released update, distinct from its historical offer. */
     currentUpdateId: string().max(64).optional(),
     /** An accepted sighting of that exact update, shared by every updated view. */
     currentUpdateSeen: boolean().optional(),
     /**
-     * Its author ended it while the captain had seen it (INF-3071): the record
+     * Its author ended it while the person had seen it (INF-3071): the record
      * has closed it, and the stack keeps drawing it with no actions, one Close
-     * and this app line until the captain closes it. Host stamp, never an
+     * and this app line until the person closes it. Host stamp, never an
      * author's; absent on every live card.
      */
     ended: cardEndedSchema.optional()
   });
-  const cardMessageWhoSchema = _enum(["captain", "crewmate", "firstmate", "host"]);
+  const cardMessageWhoSchema = _enum(["person", "helper", "gm", "host"]);
   const REVISION_TARGETS_MAX = 512;
   const revisionTargetSchema = strictObject({
     id: number().int().nonnegative().max(REVISION_TARGETS_MAX + 1),
@@ -443396,7 +443396,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     targets: array(revisionTargetSchema).max(REVISION_TARGETS_MAX + 2)
   });
   const cardContributorSchema = strictObject({
-    actor: _enum(["crewmate", "firstmate"]),
+    actor: _enum(["helper", "gm"]),
     taskId: string().min(1).max(64).optional(),
     label: string().min(1).max(160)
   });
@@ -443417,10 +443417,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** A required action's generation after the write. */
     generation: number().int().optional(),
     contributor: cardContributorSchema,
-    /** The thread line it wrote, and the captain message that line ended. */
+    /** The thread line it wrote, and the person message that line ended. */
     replyId: number().int().optional(),
     answered: number().int().optional(),
-    /** A captain message someone had already answered: the line is a comment. */
+    /** A person message someone had already answered: the line is a comment. */
     alreadyAnswered: object({ messageId: number().int(), by: string(), text: string() }).optional(),
     /** A closed card's dated note. */
     clarification: literal(true).optional(),
@@ -443437,7 +443437,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     revisionShown: revisionShownSchema.optional(),
     /** Who wrote a line on a card that is not theirs (major 15). */
     contributor: cardContributorSchema.optional(),
-    /** The captain's message this line answers and ends, by its row id. */
+    /** The person's message this line answers and ends, by its row id. */
     answersMessage: number().int().positive().optional(),
     /** A dated note added after the card closed; it reopens and changes nothing. */
     clarification: literal(true).optional(),
@@ -443445,7 +443445,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     id: number(),
     cardId: string(),
     who: cardMessageWhoSchema,
-    /** Prose only - no actions, no script, no figure (captain's Q4 B). */
+    /** Prose only - no actions, no script, no figure (person's Q4 B). */
     text: string(),
     /**
      * The fact the host's line was worded from, its `text` the fact's English
@@ -443455,15 +443455,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     said: saidSchema.optional(),
     at: number(),
     /**
-     * On a captain's reply: the settings and answers the card sent with his
+     * On a person's reply: the settings and answers the card sent with his
      * words, kept beside them rather than in `text`, so the thread shows what
      * he typed and his settings apart (FI3-617). The author still reads both
      * together (`replyWithSettings`).
      */
     answers: cardAnswersSchema.optional(),
-    /** On a captain's line: sent from his own command, `heygm-axi`, or by a call's voice, not the window. */
+    /** On a person's line: sent from his own command, `heygm-axi`, or by a call's voice, not the window. */
     through: markedThroughSchema.optional(),
-    /** On a captain's line: the pictures it sent, each read with `inf:pictures:sent`. */
+    /** On a person's line: the pictures it sent, each read with `inf:pictures:sent`. */
     sent: sentPicturesSchema.optional(),
     ...sentLineFields
   });
@@ -443486,7 +443486,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskId: string().optional(),
     /**
      * The key of `taskId`'s task, for the PAST strip (`past-card-task-key`):
-     * a window joined to another computer's first mate would otherwise read
+     * a window joined to another computer's GM would otherwise read
      * the task's whole detail just for it (INF-7602).
      */
     taskKey: string().optional(),
@@ -443499,20 +443499,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     actions: array(cardActionSchema.omit({ effect: true })),
     width: cardWidthSchema.optional(),
     requiredActions: requiredActionsSchema.optional(),
-    /** The crew's after-merge steps its saved story declared (INF-2796), drawn beside the merge. */
+    /** The studio's after-merge steps its saved story declared (INF-2796), drawn beside the merge. */
     afterMerge: afterMergeShownListSchema.optional(),
     /** The risk assessment of the version shown, which a past card draws as its live one did. */
     risk: riskAssessmentSchema.optional(),
-    /** The card's latest version's files for the captain (`past-card-files`), matching `inf:cards:file`. */
+    /** The card's latest version's files for the person (`past-card-files`), matching `inf:cards:file`. */
     files: array(cardFileSchema).min(1).optional(),
     ending: strictObject({
       how: _enum(PAST_ENDINGS),
       at: number(),
-      /** The action the captain (or a script) chose; set when `how` is `chose`. */
+      /** The action the person (or a script) chose; set when `how` is `chose`. */
       actionId: string().optional(),
       label: string().optional(),
       labelSaid: saidPartSchema.optional(),
-      by: _enum(["captain", "firstmate", "crewmate", "host", "frame"]).optional()
+      by: _enum(["person", "gm", "helper", "host", "frame"]).optional()
     }),
     answers: cardAnswersSchema,
     /** What went with the closing choice besides its words; absent when it sent nothing else. */
@@ -443566,7 +443566,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     addressForm: literal(true).optional(),
     /** Settings -> Devices opens + A computer with only this switch on, on arrival. */
     addFormCan: deviceAbilitySchema.optional(),
-    /** Settings -> Devices updates Firstmate on this computer, added by its address, on arrival. */
+    /** Settings -> Devices updates GM on this computer, added by its address, on arrival. */
     update: string().optional(),
     /** Settings -> Devices opens this computer's row to turn one of its switches on arrival. */
     ability: strictObject({ deviceId: string(), ability: deviceAbilitySchema, on: boolean() }).optional(),
@@ -443615,7 +443615,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }).nullable(),
     /** The tasks this one waits on, with their status then. */
     blockers: array(strictObject({ id: string(), status: string() })),
-    /** The captain's asks this task carries. */
+    /** The person's asks this task carries. */
     asks: array(string())
   });
   const CARD_OBSERVATION_NOTE_MAX = 500;
@@ -443632,7 +443632,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     place: string().optional(),
     body: string(),
     requiredActions: requiredActionsSchema.optional(),
-    /** The crew's after-merge steps its saved story declared (INF-2796), drawn beside the merge. */
+    /** The studio's after-merge steps its saved story declared (INF-2796), drawn beside the merge. */
     afterMerge: afterMergeShownListSchema.optional(),
     actions: array(cardActionSchema),
     pictures: array(cardPictureSchema).optional(),
@@ -443752,7 +443752,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     differing: boolean()
   });
   const knowledgeCollectionSchema = object({
-    /** `captain` for the private collection, else the project's id. */
+    /** `person` for the private collection, else the project's id. */
     scope: scopeSchema,
     /** The project's name; empty for the private collection, which the browser names itself. */
     name: string(),
@@ -443879,11 +443879,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     unavailableSchema$1
   ]);
   const knowledgeDirectionHeardSchema = strictObject({
-    from: _enum(["turn", "card", "crewmate-tab", "standing", "window"]),
+    from: _enum(["turn", "card", "helper-tab", "standing", "window"]),
     /** The card's id and its title when it was heard, for `card`. */
     card: string().min(1).max(200).optional(),
     title: string().max(400).optional(),
-    /** The task's key, for `crewmate-tab` and `standing`. */
+    /** The task's key, for `helper-tab` and `standing`. */
     task: string().min(1).max(64).optional()
   });
   const knowledgeDirectionUntilSchema = object({
@@ -443900,7 +443900,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     authority: _enum(["instruction", "advice"]),
     revision: number().int().positive(),
     updatedAt: number(),
-    /** Where the captain's words for the current revision were heard; absent when they were not. */
+    /** Where the person's words for the current revision were heard; absent when they were not. */
     heard: knowledgeDirectionHeardSchema.optional(),
     /** The task whose finish retires the direction; absent when nothing but a change retires it. */
     until: knowledgeDirectionUntilSchema.optional()
@@ -443955,9 +443955,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       id: directionChangeIdSchema.optional(),
       text: directionChangeTextSchema,
       /**
-       * `captain` for First mate only, read by the first mate alone;
-       * `everywhere`, read by every crewmate in every project too; or one
-       * project's id, read by its crewmates too.
+       * `person` for GM only, read by the GM alone;
+       * `everywhere`, read by every helper in every project too; or one
+       * project's id, read by its helpers too.
        */
       scope: scopeSchema.optional(),
       until: directionChangeUntilSchema,
@@ -443986,7 +443986,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   object({
     op: _enum(["add", "revise", "retire"]),
     direction: knowledgeDirectionRowSchema,
-    /** Whether the direction's previous revision was heard from the captain; absent on add. */
+    /** Whether the direction's previous revision was heard from the person; absent on add. */
     wasHeard: boolean().optional()
   });
   const knowledgeEntryArgsSchema = strictObject({
@@ -444034,7 +444034,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     verdict: _enum(["supports", "contradicts", "inconclusive"]),
     method: string(),
     conditions: string(),
-    /** Who checked it: Firstmate, or a crewmate by its task. */
+    /** Who checked it: GM, or a helper by its task. */
     by: string(),
     at: number(),
     sources: array(knowledgeSourceSchema)
@@ -444420,7 +444420,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     of: answerCount,
     changed: answerCount,
     picked: answerCount,
-    /** The questions the captain may skip and has left untouched, each sending its Default (INF-4425). */
+    /** The questions the person may skip and has left untouched, each sending its Default (INF-4425). */
     defaults: answerCount.optional(),
     /** Named questions with a control the frame can step to. */
     steps: answerCount.optional(),
@@ -445818,13 +445818,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     event.preventDefault();
     options[(from + moves[event.key] + options.length) % options.length].focus();
   });`;
-  const FRAME_TAG_SCRIPT = `  // A question the captain may skip (INF-4425): not required, with an option
+  const FRAME_TAG_SCRIPT = `  // A question the person may skip (INF-4425): not required, with an option
   // its author marked, on every card whatever its shape (INF-8777). A skip
   // sends that option, so the app tags it Default rather than Recommended.
   function skippable(group) {
     return !group.required && !group.staged && tagged(group);
   }
-  // Nothing picked or written in it, and never changed by the captain: a
+  // Nothing picked or written in it, and never changed by the person: a
   // checkbox question emptied by hand is touched, and sends none.
   function untouched(group) {
     if (form.touched[group.name] || pickedWriteIn(group)) return false;
@@ -445838,9 +445838,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function skipped(group) {
     return skippable(group) && untouched(group);
   }
-  // The captain's first tick in a checkbox question they may skip adds to
+  // The person's first tick in a checkbox question they may skip adds to
   // its Default rather than replacing it: a skip would have sent every
-  // Default row, so the first tick ticks them too, where the captain sees
+  // Default row, so the first tick ticks them too, where the person sees
   // them and can untick any, so no tick silently drops a Default row.
   function keepDefaults(target) {
     if (kindOf(target) !== "checkbox" || !target.checked || form.touched[target.name]) return;
@@ -445876,7 +445876,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   // Recommended is the author's pick; As built (data-inf-current) is what the
   // code does now. Both only tag: neither picks an option nor joins the
-  // answer. On a question the captain may skip, the author's pick is its
+  // answer. On a question the person may skip, the author's pick is its
   // Default (INF-4425): what a skip sends, drawn as a hollow ring while the
   // question is untouched. A past card shows the ring nowhere, and keeps its
   // tags when it is dressed again after its controls are locked.
@@ -446048,7 +446048,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return field && rowPicked(row) ? field.value.trim() : "";
   }
   // Words past WRITTEN_MAX stay whole in the field (#1505), and the
-  // question waits on it until the captain shortens them. A footer click's
+  // question waits on it until the person shortens them. A footer click's
   // reading leaves them out, so no button sends them cut; the draft keeps
   // their first WRITTEN_MAX, so a redrawn body loses no more than before.
   function writtenOf(row, sending) {
@@ -446065,7 +446065,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var row = pickedWriteIn(group);
     return overLimit(group) || (!!row && typedOf(row) === "" && answerOf(group).values.length === 0);
   }
-  // A skip's Default is what the card proposed, never the captain's answer.
+  // A skip's Default is what the card proposed, never the person's answer.
   function hasAnswer(answer) {
     return !answer.skipped && (answer.values.length > 0 || answer.written !== undefined);
   }
@@ -446082,7 +446082,7 @@ ${FRAME_QUESTION_SCRIPT}
 ${FRAME_PAGES_SCRIPT}
 ${FRAME_PARTS_SCRIPT}
   // A question that recommends rather than pre-picks: nothing is chosen
-  // until the captain chooses, so any answer it has is the captain's pick.
+  // until the person chooses, so any answer it has is the person's pick.
   function tagged(group) {
     return group.controls.some(function (control) { return control.hasAttribute("data-inf-recommended") || (kindOf(control) === "select" && control.querySelector("option[data-inf-recommended]")); });
   }
@@ -446127,11 +446127,11 @@ ${FRAME_PARTS_SCRIPT}
         if (initial) proposed.push(initial);
       }
     });
-    // The captain's own words are never what the author proposed.
+    // The person's own words are never what the author proposed.
     var written = writtenOf(pickedWriteIn(group), sending);
     var changed = written !== "" || overLimit(group) || ((!tagged(group) || values.length > 0 || (form.touched[group.name] === true && group.controls.some(function (control) { return kindOf(control) === "checkbox"; }))) && JSON.stringify(values.slice().sort()) !== JSON.stringify(proposed.slice().sort()));
     var answer = { name: group.name, values: values, changed: changed };
-    // A question the captain may skip and left untouched sends its Default
+    // A question the person may skip and left untouched sends its Default
     // (INF-4425), marked as a skip: every reader words it from this fact.
     if (skipped(group)) {
       answer = { name: group.name, values: proposed.slice(), changed: false, skipped: true };
@@ -446294,10 +446294,10 @@ ${FRAME_PARTS_SCRIPT}
       answers.push(answer);
       if (answer.skipped) defaults += 1;
       // A Something else past its limit holds the default even on a
-      // question the captain may skip, so no button sends a cut answer.
+      // question the person may skip, so no button sends a cut answer.
       if ((!group.required || hasAnswer(answer)) && !waitsOnField(group)) answered += 1;
       if (answer.changed) changed += 1;
-      // The captain's own answers, which a close would lose: a change from
+      // The person's own answers, which a close would lose: a change from
       // the author's proposal, a pick where the author only recommended, or
       // words written under Something else. An untouched prefilled field or
       // authored default is not one.
@@ -446331,14 +446331,14 @@ ${FRAME_PARTS_SCRIPT}
       readForm();
     }
   }
-  // The question the captain is typing in now: a text field of it, or its
+  // The question the person is typing in now: a text field of it, or its
   // Something else field, holds focus in a document that has it. A pick
   // under focus is no typing, and takes another window's change at once.
   function typingIn(group) {
     var focused = document.activeElement;
     if (!focused || !document.hasFocus()) return false;
     // A preview's setting has no control of its own: any field the preview
-    // takes words in holds it while the captain types there.
+    // takes words in holds it while the person types there.
     if (group.staged) return takesWords(focused);
     if (group.controls.indexOf(focused) >= 0) return kindOf(focused) === "text";
     return writeInRows(group).some(function (row) { return form.fields.get(row) === focused; });
@@ -446348,7 +446348,7 @@ ${FRAME_PARTS_SCRIPT}
   }
   // Another window's change to a question being typed in waits, with the
   // question's answer it arrived over, until typing there stops; the
-  // captain's own words since then keep it from showing.
+  // person's own words since then keep it from showing.
   function settleWaiting() {
     var names = Object.keys(form.waiting);
     if (names.length === 0 || form.locked) return;
@@ -446378,13 +446378,13 @@ ${FRAME_PARTS_SCRIPT}
       var group = byName[answer.name];
       if (answer.json) {
         // A preview's setting goes through the preview's own controls, by
-        // the function it staged the setting with, as if the captain set
+        // the function it staged the setting with, as if the person set
         // them; a preview that gave none keeps what it shows and sends.
         var apply = form.appliers[answer.name];
         if (!apply || typeof answer.values[0] !== "string") return;
         if (live) delete form.waiting[answer.name];
         if (live && group && typingIn(group)) {
-          // Words the captain types in the preview after this arrived are
+          // Words the person types in the preview after this arrived are
           // theirs, even where the preview stages them only later.
           form.waiting[answer.name] = { answer: answer, over: JSON.stringify(answerOf(group)), staged: true };
           return;
@@ -446409,7 +446409,7 @@ ${FRAME_PARTS_SCRIPT}
       if (answer.skipped && !form.locked) return;
       if (!live && !answer.changed && group.controls.every(function (control) { var kind = kindOf(control); return kind === "text" || kind === "hidden"; })) return;
       var values = answer.values.map(String);
-      // A restored change the captain made is still the captain's: an
+      // A restored change the person made is still the person's: an
       // emptied checkbox question stays touched, so its default comes back
       // neither as a ring nor as what a skip sends.
       if (!answer.skipped && (answer.changed || values.length > 0)) form.touched[answer.name] = true;
@@ -446430,7 +446430,7 @@ ${FRAME_PARTS_SCRIPT}
       if (values.length > 0 && !offered) {
         // Another window's or the app's answer this body cannot show, such as
         // a revised card's new option reaching the earlier body still on
-        // screen: its readings carry that answer until the captain touches
+        // screen: its readings carry that answer until the person touches
         // the question, so they never send the earlier pick back as theirs.
         if (live) {
           form.unshown[answer.name] = answer;
@@ -446552,7 +446552,7 @@ ${FRAME_TAG_SCRIPT}
       showCount(field);
     });
   }
-  // Picking Something else puts the captain in its field, ready to write. A
+  // Picking Something else puts the person in its field, ready to write. A
   // pick the bridge restored (a revision's draft) moves no focus.
   function focusWriteIn(event) {
     var target = event.target;
@@ -446564,7 +446564,7 @@ ${FRAME_TAG_SCRIPT}
     if (field && !field.hidden) field.focus();
   }
   // A locked card answers nothing more, but its demo still plays, its
-  // starters still start the captain's message and its Copy still copies: a
+  // starters still start the person's message and its Copy still copies: a
   // Play button is a viewer, a starter and a copy send nothing, so none is an
   // answer.
   function lockForm() {
@@ -446610,7 +446610,7 @@ ${FRAME_TAG_SCRIPT}
     dressForm();
     if (form.fill) fillForm(form.fill);
     form.fill = null;
-    // A draft filled into a new document shows as the captain's own picks
+    // A draft filled into a new document shows as the person's own picks
     // do - its rows' fields, its chart marks, no Default ring on a question
     // it answers - since no watch heard that fill. A mark left unpicked
     // over a picked radio drops every press on it.
@@ -446619,7 +446619,7 @@ ${FRAME_TAG_SCRIPT}
     if (!form.on) {
       form.on = true;
       var watch = function () { dressForm(); if (form.locked) lockForm(); readForm(); };
-      // Whatever the captain changes in a question is theirs from then on.
+      // Whatever the person changes in a question is theirs from then on.
       var touch = function (event) {
         var target = event.target;
         if (form.filling || form.locked || !target || !target.name || !kindOf(target)) return;
@@ -446629,7 +446629,7 @@ ${FRAME_TAG_SCRIPT}
       };
       document.addEventListener("input", checkAll, true);
       document.addEventListener("input", touch, true);
-      // The captain's words in a preview's field outrank a setting waiting on them.
+      // The person's words in a preview's field outrank a setting waiting on them.
       document.addEventListener("input", function (event) {
         if (form.filling || form.applying || !event.target || !takesWords(event.target)) return;
         Object.keys(form.waiting).forEach(function (name) {
@@ -448964,7 +448964,7 @@ ${FRAME_PRIVATE_FINDER}
   var caps = { pictures: false, escape: false, expand: false, sound: false };
   var held = { element: null, start: null, end: null, direction: null };
   var listen = EventTarget.prototype.addEventListener;
-  // A hook in another spelling of the app's code names - Firstmate 3000's
+  // A hook in another spelling of the app's code names - GM 3000's
   // data-fm-action, fm-mono - reads as this build's own too, so a card
   // written before the HeyGM rename works here (src/shared/codeNames.ts). Every
   // element is read as it arrives and again as such an attribute changes; the
@@ -449651,7 +449651,7 @@ ${FRAME_FORM_SCRIPT}
   // them, so the window can tell whether every fact fits beside the buttons.
   // Laid out at that width for the moment of the reading: a state cut by an
   // ellipsis or wrapped to a second line reads whole. None for facts that say
-  // why something needs the captain, which take lines of their own.
+  // why something needs the person, which take lines of their own.
   function factsLine() {
     var strip = document.querySelector("body > .inf-facts:only-child");
     if (!strip || !strip.querySelector(".inf-foot-line")) return undefined;
@@ -449984,11 +449984,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     }),
     strictObject({
       /**
-       * One of the captain's own panels (INF-2205 piece C): drawn here like
+       * One of the person's own panels (INF-2205 piece C): drawn here like
        * any other, never in the app's own window. The shell reads its compiled
        * graph out of the personal compile cache, asked of the core for exactly
        * this version - the panel on its rail, or its draft (`draft`) while a
-       * crewmate builds it.
+       * helper builds it.
        */
       source: literal("personal"),
       id: personalIdSchema,
@@ -450008,19 +450008,19 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     card: strictObject({ id: panelCardIdSchema }).optional(),
     /**
-     * The captain agreed it may move his tasks: the runtime hands it
+     * The person agreed it may move his tasks: the runtime hands it
      * `tasks`, whose one action the host declared for this mount alone.
      */
     moves: boolean().optional(),
     /**
-     * The captain agreed it may change named settings (`actions`): the
+     * The person agreed it may change named settings (`actions`): the
      * runtime hands it `settings`, whose one action the host declared for this
      * mount alone; the window and the core check each change.
      */
     settings: boolean().optional(),
     /**
      * The panel may have background work of its own (`server.ts`, the
-     * captain's own panels only): the runtime hands it an `invoke` that asks
+     * person's own panels only): the runtime hands it an `invoke` that asks
      * the host's `server.invoke` action, which the host declared for this
      * mount alone. Absent, `invoke` rejects at once.
      */
@@ -450048,7 +450048,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const PANEL_MOUNT_REFUSALS = [
     "other-version",
-    "first-mate-out-of-reach",
+    "gm-out-of-reach",
     "not-served-now",
     "too-large",
     "no-entry",
@@ -450134,7 +450134,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     integrations: "Games and tools",
     secrets: "Keys and sign-ins",
     devices: "Devices",
-    // i18n-exempt: the section's name in the first mate's own words, which stay English; the window words its tab from the catalog
+    // i18n-exempt: the section's name in the GM's own words, which stay English; the window words its tab from the catalog
     community: "Community",
     observe: "Observe"
   };
@@ -450185,7 +450185,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     items: array(taskPlanItemSchema),
     at: number()
   });
-  const crewPictureRefSchema = object({
+  const studioPictureRefSchema = object({
     ref: string(),
     mimeType: string()
   });
@@ -450198,37 +450198,37 @@ ${FRAME_KEYBOARD_SCRIPT}
     mimeType: string(),
     data: string()
   });
-  const crewResultSchema = object({
-    /** Where the result sits in the crewmate's sessions, to read its whole text. */
+  const studioResultSchema = object({
+    /** Where the result sits in the helper's sessions, to read its whole text. */
     ref: string(),
     /** How many lines the whole result held. */
     lines: number().int().nonnegative(),
-    /** Its first line, cut at `CREW_CALL_TEXT_MAX`. */
+    /** Its first line, cut at `STUDIO_CALL_TEXT_MAX`. */
     preview: string(),
     error: boolean(),
-    pictures: array(crewPictureRefSchema)
+    pictures: array(studioPictureRefSchema)
   });
-  const crewDiffLineSchema = object({
+  const studioDiffLineSchema = object({
     kind: _enum(["context", "removed", "added", "gap"]),
     text: string()
   });
-  const crewDiffSchema = object({
+  const studioDiffSchema = object({
     added: number().int().nonnegative(),
     removed: number().int().nonnegative(),
-    lines: array(crewDiffLineSchema),
-    /** Lines past `CREW_DIFF_LINES_MAX`, left out. */
+    lines: array(studioDiffLineSchema),
+    /** Lines past `STUDIO_DIFF_LINES_MAX`, left out. */
     more: number().int().nonnegative()
   });
-  const crewSenderSchema = _enum(["captain", "firstmate", "app"]);
+  const studioSenderSchema = _enum(["person", "gm", "app"]);
   const line$1 = { id: string(), at: number() };
-  const crewLineSchema = discriminatedUnion("kind", [
-    /** The brief the crewmate ran from, folded to one line. */
+  const studioLineSchema = discriminatedUnion("kind", [
+    /** The brief the helper ran from, folded to one line. */
     object({ kind: literal("brief"), ...line$1, text: string() }),
-    /** The crewmate's own words. */
+    /** The helper's own words. */
     object({ kind: literal("said"), ...line$1, text: string() }),
     /**
      * A call to a tool, in two lines: the tool, its target and the line the
-     * crewmate wrote to say what it does; then its result, folded. Null
+     * helper wrote to say what it does; then its result, folded. Null
      * while the call has not answered.
      */
     object({
@@ -450237,26 +450237,26 @@ ${FRAME_KEYBOARD_SCRIPT}
       name: string(),
       /** The call's main argument in one line: a path in the working copy, a command, a page. */
       target: string(),
-      /** The one line the crewmate wrote with the call, or a plain reading when it wrote none. */
+      /** The one line the helper wrote with the call, or a plain reading when it wrote none. */
       reading: string(),
-      result: crewResultSchema.nullable(),
-      diff: crewDiffSchema.optional()
+      result: studioResultSchema.nullable(),
+      diff: studioDiffSchema.optional()
     }),
-    /** A line the crewmate was told, and by whom; queued until its session holds it. */
+    /** A line the helper was told, and by whom; queued until its session holds it. */
     object({
       kind: literal("sent"),
       ...line$1,
-      from: crewSenderSchema,
+      from: studioSenderSchema,
       text: string(),
       queued: boolean(),
-      /** A queued line the task closed before any turn took it: it never reached the crewmate. */
+      /** A queued line the task closed before any turn took it: it never reached the helper. */
       undelivered: literal(true).optional(),
-      /** How the captain sent it: typed here, or replied under a card. */
-      via: _enum(["crewmate-tab", "thread", "other"]).optional(),
-      /** The pictures the captain sent with it, each read with `inf:pictures:sent`. */
+      /** How the person sent it: typed here, or replied under a card. */
+      via: _enum(["helper-tab", "thread", "other"]).optional(),
+      /** The pictures the person sent with it, each read with `inf:pictures:sent`. */
       sent: sentPicturesSchema.optional(),
       /**
-       * The text files the captain sent with it, by name and size, and their
+       * The text files the person sent with it, by name and size, and their
        * words alone (`words`), which a view draws in place of `text`; `text`
        * then names the files after those words, never their previews.
        */
@@ -450279,36 +450279,36 @@ ${FRAME_KEYBOARD_SCRIPT}
     }),
     /** The pull request it opened. */
     object({ kind: literal("change"), ...line$1, title: string() }),
-    object({ kind: literal("stopped"), ...line$1, by: crewSenderSchema }),
+    object({ kind: literal("stopped"), ...line$1, by: studioSenderSchema }),
     object({ kind: literal("compacted"), ...line$1 }),
     /** A turn the model could not finish, in its error's words. */
     object({ kind: literal("failed"), ...line$1, text: string() })
   ]);
-  const crewTranscriptSchema = object({
+  const studioTranscriptSchema = object({
     taskId: string(),
-    /** Lines before the first one carried, left out past `CREW_TRANSCRIPT_LINES_MAX`. */
+    /** Lines before the first one carried, left out past `STUDIO_TRANSCRIPT_LINES_MAX`. */
     earlier: number().int().nonnegative(),
-    lines: array(crewLineSchema),
+    lines: array(studioLineSchema),
     /** Moves whenever the lines do, so a re-read that says the same thing is not delivered again. */
     revision: string()
   });
-  const crewTranscriptHeldSchema = object({
+  const studioTranscriptHeldSchema = object({
     taskId: string(),
     revision: string(),
     unchanged: literal(true)
   });
-  const crewTranscriptTailSchema = object({
+  const studioTranscriptTailSchema = object({
     taskId: string(),
     base: string(),
     earlier: number().int().nonnegative(),
     from: number().int().nonnegative(),
-    lines: array(crewLineSchema),
+    lines: array(studioLineSchema),
     revision: string()
   });
   union([
-    crewTranscriptTailSchema,
-    crewTranscriptSchema,
-    crewTranscriptHeldSchema
+    studioTranscriptTailSchema,
+    studioTranscriptSchema,
+    studioTranscriptHeldSchema
   ]);
   const transcriptHeld = (read) => typeof read === "object" && read !== null && read.unchanged === true;
   const transcriptTail = (read) => typeof read === "object" && read !== null && typeof read.from === "number";
@@ -450631,7 +450631,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * channels"). Absent before a first answer, and from an older core.
      */
     checkedAt: number().optional(),
-    /** The crew's work around this update, while there is any to save or resume. */
+    /** The studio's work around this update, while there is any to save or resume. */
     work: updateWorkSchema.optional(),
     /** Sent only by an older core (`updateLetGoSchema`). */
     letGo: updateLetGoSchema.optional(),
@@ -450781,9 +450781,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     "devices",
     "personal-workspace",
     "task-channel",
-    "crew-plugins",
+    "studio-plugins",
     "local-orchestrator",
-    "firstmate-wiring",
+    "gm-wiring",
     "door",
     "connected"
   ];
@@ -450815,7 +450815,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * Set when this window started the program itself (docs/run.md, "The
      * window starts it"): the person never ran a command, so the line speaks
-     * of their first mate, and Start it here starts that program again.
+     * of their GM, and Start it here starts that program again.
      */
     byWindow: literal(true).optional(),
     /**
@@ -450877,11 +450877,11 @@ ${FRAME_KEYBOARD_SCRIPT}
       }).nullable(),
       /**
        * The times the window here read everything again after a gap in what
-       * its first mate told it over the local door; absent until the first.
+       * its GM told it over the local door; absent until the first.
        */
       caughtUp: number().int().positive().optional(),
       /**
-       * The times the window's link to its first mate over the local door came
+       * The times the window's link to its GM over the local door came
        * back after a drop, replayed or not; absent until the first. The window
        * asks its one-time reads again on each.
        */
@@ -450889,12 +450889,12 @@ ${FRAME_KEYBOARD_SCRIPT}
       /**
        * The window was opened beside HeyGM started by a command, which no
        * longer runs (`./commandNotice.ts`): absent while it runs, and in a
-       * window whose own program runs the first mate.
+       * window whose own program runs the GM.
        */
       command: commandNoticeSchema.optional(),
       /**
-       * This computer's work takes work for the first mate on `name`, which
-       * turned off its Can control your first mate (docs/view.md, "A computer
+       * This computer's work takes work for the GM on `name`, which
+       * turned off its Can control your GM (docs/view.md, "A computer
        * that cannot control"): with `control` false the window says so; once
        * it is turned back on while this window runs, `control` is true and the
        * window offers Control it from here, with no new link.
@@ -450902,7 +450902,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       workFor: strictObject({ name: string().min(1).max(256), control: boolean() }).optional(),
       /**
        * The window stands beside HeyGM started by a command, which runs
-       * the first mate in a program of its own (docs/run.md, "Quit and Stop"):
+       * the GM in a program of its own (docs/run.md, "Quit and Stop"):
        * quitting closes only the window, and Settings → General offers Stop.
        */
       byCommand: literal(true).optional()
@@ -450916,116 +450916,116 @@ ${FRAME_KEYBOARD_SCRIPT}
       contact: viewContactSchema,
       readOnly: _enum(["newer-there", "older-there"]).nullable(),
       /**
-       * The first mate there refused this computer's window because its Can
-       * control your first mate is off (docs/devices.md, "What a computer can
+       * The GM there refused this computer's window because its Can
+       * control your GM is off (docs/devices.md, "What a computer can
        * do"): the window says so, and is let in again once it is on.
        */
       controlOff: literal(true).optional(),
       /**
-       * While `readOnly`, the first mate there still hears this Mac's
+       * While `readOnly`, the GM there still hears this Mac's
        * plain-text messages (the `messages-while-reading` contract change), so
        * the message box stays on (docs/view.md, "Two versions apart").
        */
       messagesWhileReading: literal(true).optional(),
       /**
-       * The first mate there answers its own update's requests
+       * The GM there answers its own update's requests
        * (`inf:home-update:*`, the `home-update` contract change), so Settings
-       * → General offers its Update row (docs/view.md, "Updating the first
-       * mate's computer").
+       * → General offers its Update row (docs/view.md, "Updating the 
+       * GM's computer").
        */
       homeUpdates: literal(true).optional(),
       /**
-       * The first mate there also checks for updates and changes its update
+       * The GM there also checks for updates and changes its update
        * channel when this Mac asks (`inf:home-update:check` and `:channel`,
        * the `home-update-check` contract change), so its update row offers
        * Check for updates and the Update channel row sets that computer's channel.
        */
       homeUpdateChecks: literal(true).optional(),
       /**
-       * The first mate's computer resets itself when this Mac's Reset
+       * The GM's computer resets itself when this Mac's Reset
        * HeyGM row asks (`inf:home-reset:start`, the `home-reset` contract
        * change), so Settings → General offers that row (docs/reset.md).
        */
       homeResets: literal(true).optional(),
-      /** Login, panel recovery and runbook files on the first mate's computer. */
+      /** Login, panel recovery and runbook files on the GM's computer. */
       homeSettings: literal(true).optional(),
       /** The home checks the steps this computer can run over its own SSH. */
       adminSteps: literal(true).optional(),
       /**
-       * The first mate takes a whole set of pictures in one message (the
+       * The GM takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may
        * carry more than four (docs/composer.md, "Paste and limits").
        */
       pictureSets: literal(true).optional(),
       /**
-       * The first mate takes any attached file up to 25 MB together in one
+       * The GM takes any attached file up to 25 MB together in one
        * message (the `message-any-files` contract change), so a view turns
        * non-text or >5 MB files into chips instead of refusing them
        * (docs/composer.md, "Files").
        */
       anyFiles: literal(true).optional(),
       /**
-       * The first mate's computer takes a panel's setting change from this
+       * The GM's computer takes a panel's setting change from this
        * window (the `panel-settings-from-a-view` contract change), so its
        * panels get the settings they were granted (docs/ui-plugins.md,
        * "Changing settings").
        */
       panelSettings: literal(true).optional(),
-      /** The first mate targets this window for a panel's dictation changes (`window-dictation`). */
+      /** The GM targets this window for a panel's dictation changes (`window-dictation`). */
       windowDictation: literal(true).optional(),
       /**
-       * The first mate takes >25 MB file references in one message (the
+       * The GM takes >25 MB file references in one message (the
        * `message-file-references` contract change), so a computer that runs work
        * may attach files up to 1 GB by reference without copying them at send
        * (docs/composer.md, "Files").
        */
       fileReferences: literal(true).optional(),
       /**
-       * The first mate's computer names each browser sign-in's attempt (the
+       * The GM's computer names each browser sign-in's attempt (the
        * `integration-sign-in-attempts` contract change), so Settings →
        * Integrations may cancel or reopen one attempt alone (docs/integrations.md).
        */
       signInAttempts: literal(true).optional(),
       /**
-       * The first mate's computer takes the person's own app for an MCP
+       * The GM's computer takes the person's own app for an MCP
        * server's sign-in (the `mcp-own-app` contract change), so Settings →
        * Integrations offers its fields (docs/integrations.md, "An app of your own").
        */
       mcpOwnApps: literal(true).optional(),
       /**
-       * The first mate's computer takes a key for an MCP server at an address
+       * The GM's computer takes a key for an MCP server at an address
        * (the `mcp-web-key` contract change), so Settings → Integrations offers
        * the game tools that need one (docs/integrations.md, "Game tools").
        */
       mcpWebKeys: literal(true).optional(),
       /**
-       * The first mate's computer knows X's row (the `x-integration` contract
+       * The GM's computer knows X's row (the `x-integration` contract
        * change), so Settings → Integrations offers X's setup and a kept app
        * (docs/integrations.md, "X").
        */
       xIntegration: literal(true).optional(),
       homeUsageTaskSort: literal(true).optional(),
       /**
-       * What this Mac's cards ask of the first mate there, read from its latest
+       * What this Mac's cards ask of the GM there, read from its latest
        * welcome so showing, seeing or answering a card asks nothing more
        * (docs/view.md, "What the cards there read"): notes on a card
        * (`card-annotations`), a note's place (`card-note-places`), a button
-       * that carries the field (`choice-attachments`), the Crewmate tab's
-       * files (`crewmate-tab-files`), the exact update seen
+       * that carries the field (`choice-attachments`), the Helper tab's
+       * files (`helper-tab-files`), the exact update seen
        * (`card-current-update-seen`), shared card drafts (`card-drafts`) and
        * the model menu on a card's review buttons (`review-model-menu`).
        */
       cardAnnotations: literal(true).optional(),
       notePlaces: literal(true).optional(),
       choiceAttachments: literal(true).optional(),
-      crewmateFiles: literal(true).optional(),
+      helperFiles: literal(true).optional(),
       seenUpdates: literal(true).optional(),
       cardDrafts: literal(true).optional(),
       reviewModelMenu: literal(true).optional(),
       heardAt: number().int().nonnegative().nullable(),
       caughtUp: number().int().nonnegative(),
       /**
-       * The times this Mac's link to the first mate there came back after a
+       * The times this Mac's link to the GM there came back after a
        * drop, replayed or not; absent until the first. The window asks its
        * one-time reads again on each.
        */
@@ -451038,22 +451038,22 @@ ${FRAME_KEYBOARD_SCRIPT}
       replaying: literal(true).optional(),
       runsWork: boolean().optional(),
       /**
-       * The first mate there is too old to answer what every view now asks
+       * The GM there is too old to answer what every view now asks
        * (the `every-view-asks` contract change), so its settings and sign-ins
-       * wait for an update there (docs/view.md, "A first mate on an older version").
+       * wait for an update there (docs/view.md, "A GM on an older version").
        */
       needsUpdateThere: literal(true).optional(),
       /**
-       * The first mate there is too old to show a task's browser here (the
+       * The GM there is too old to show a task's browser here (the
        * `browser-from-any-view` contract change), so its view says to update
        * HeyGM there (docs/view.md, "A task's browser on a view").
        */
       browserNeedsUpdateThere: literal(true).optional(),
       /**
-       * The first mate there cannot take a sign-in's return from this computer
+       * The GM there cannot take a sign-in's return from this computer
        * (the `sign-in-return` contract change), so a sign-in whose page comes
        * back to that computer waits for an update there (docs/view.md, "A
-       * sign-in that returns to the first mate's computer").
+       * sign-in that returns to the GM's computer").
        */
       returnsNeedUpdateThere: literal(true).optional(),
       /**
@@ -451063,55 +451063,55 @@ ${FRAME_KEYBOARD_SCRIPT}
        */
       signInReturn: strictObject({ id: string().min(1).max(64), caught: boolean() }).optional(),
       /**
-       * The first mate there does not answer a view its computers, phones
+       * The GM there does not answer a view its computers, phones
        * and Knowledge (the `devices-from-a-view` contract change), so Devices
-       * waits for an update there (docs/view.md, "A first mate on an older version").
+       * waits for an update there (docs/view.md, "A GM on an older version").
        */
       devicesNeedUpdateThere: literal(true).optional(),
       /** The home lists `move-from-a-view`: this window can offer the move, copy and keep-one controls. */
       moveFromView: literal(true).optional(),
       /**
-       * This computer dials the first mate at addresses it keeps, rather than
+       * This computer dials the GM at addresses it keeps, rather than
        * only through that computer's own SSH, so while it is out of reach
        * Settings -> Devices offers Reach it at another address (docs/view.md,
-       * "Out of reach: another address"). Absent when Can control your first
-       * mate is off: the home refuses this window's hello at every address.
+       * "Out of reach: another address"). Absent when Can control your 
+       * GM is off: the home refuses this window's hello at every address.
        */
       reachesAnother: literal(true).optional(),
       /**
-       * The first mate there does not answer Settings -> Secrets from a view
+       * The GM there does not answer Settings -> Secrets from a view
        * (the `secrets-from-a-view` contract change), so Secrets says to update
        * HeyGM there (docs/view.md, "Settings on a view").
        */
       secretsNeedUpdateThere: literal(true).optional(),
       /**
-       * This Mac keeps a copy of the first mate's record and the first mate
+       * This Mac keeps a copy of the GM's record and the GM
        * is out of reach: Take over, with what it is based on (docs/devices.md,
        * "Taking over"). Absent while that Mac is in reach, or this Mac keeps
        * no whole copy.
        */
       takeOver: takeOverOfferSchema.optional(),
       /**
-       * This Mac's own work half is not running, or has not reached the first
-       * mate's computer, and why (docs/view.md, "A Mac that runs work"): the
+       * This Mac's own work half is not running, or has not reached the 
+       * GM's computer, and why (docs/view.md, "A Mac that runs work"): the
        * window's notice says so with Try again. Absent while it runs and is
        * in reach, or is still being set up.
        */
       workSetup: deviceWorkSetupSchema.optional(),
       /**
-       * A second first mate answered with the same home number but another
+       * A second GM answered with the same home number but another
        * takeover (docs/devices.md, "Two homes with one number"): this Mac
        * refused it and stays with the one it knew; its name when it said one.
        */
       twoHomes: strictObject({ name: string().max(200).nullable() }).optional(),
       /**
-       * This Mac was the first mate's home until a computer that kept a copy
+       * This Mac was the GM's home until a computer that kept a copy
        * took over (docs/devices.md, "An old home that returns"): what it saved
        * after that copy, which never reached it. Absent otherwise.
        */
       steppedDown: steppedDownSchema.optional(),
       /**
-       * The first mate's computer removed the entry this window held while this
+       * The GM's computer removed the entry this window held while this
        * Mac's work still runs for it as another, so the window carries on as
        * that one (docs/view.md, "A Mac that runs work"): when it did. Absent
        * otherwise.
@@ -451252,8 +451252,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** When it joined, in milliseconds since the epoch. */
     pairedAt: number().int().nonnegative(),
     /**
-     * What the captain allows it (docs/devices.md, "What a computer can do"):
-     * Can control your first mate and Can take work. A view that does not
+     * What the person allows it (docs/devices.md, "What a computer can do"):
+     * Can control your GM and Can take work. A view that does not
      * list `device-abilities` is sent the row without it, with the narrower
      * kind the saved list keeps.
      */
@@ -451279,20 +451279,20 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * Retired: an older home's mark on its own computer's work service, which
      * a home that lists `work-joins-home` takes over at its start instead
-     * (docs/devices.md, "Work a move left beside the first mate") and never sends.
+     * (docs/devices.md, "Work a move left beside the GM") and never sends.
      */
     homeWork: literal(true).optional(),
     /**
-     * This computer's own work service, whose work could not join the first
-     * mate at its start and was put back: it runs as before, and the first
-     * mate tries again after its next update. A view that does not list
+     * This computer's own work service, whose work could not join the 
+     * GM at its start and was put back: it runs as before, and the 
+     * GM tries again after its next update. A view that does not list
      * `work-joins-home` is sent the list without it.
      */
     joinFailed: literal(true).optional(),
     /**
      * The address its person added it at over Remote Login, such as
      * `sam@mini.local` (docs/devices.md, "Adding a computer by its address"): the
-     * home updates Firstmate there, and removes what it set up there, the same
+     * home updates GM there, and removes what it set up there, the same
      * way. Absent on a device added by a link or a command.
      */
     remoteLogin: string().min(1).max(255).optional(),
@@ -451307,10 +451307,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     chip: deviceChipSchema.optional(),
     // What the home reads of each device right now, for Settings -> Devices
     // (docs/devices.md, "Your devices"); never saved in the list.
-    /** It is in reach: a computer that runs work takes work, a Mac that controls this Firstmate is connected. */
+    /** It is in reach: a computer that runs work takes work, a Mac that controls this GM is connected. */
     inReach: boolean().optional(),
     /**
-     * Connected now on another version of Firstmate than this Mac's, whether
+     * Connected now on another version of GM than this Mac's, whether
      * or not it takes work; absent while it runs this Mac's version, and while
      * it is out of reach, when the home cannot tell.
      */
@@ -451334,12 +451334,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * line goes when this is newer than the line (protocol 8.17).
      */
     connectedAt: number().int().nonnegative().optional(),
-    /** Firstmate is open on it, controlling this Firstmate now. */
+    /** GM is open on it, controlling this GM now. */
     controlling: boolean().optional(),
     /** Another user on this Mac, out of reach since this Mac restarted: nobody has logged in as it since. */
     restartedSince: boolean().optional(),
     /**
-     * What its crew's work is doing around its update (docs/devices.md,
+     * What its studio's work is doing around its update (docs/devices.md,
      * "Saving work before an update"): `saving` before anything there stops,
      * naming the tasks it waits for, while Update later can let the update
      * go; `resuming` after it, until each turn it stopped has started again.
@@ -451349,7 +451349,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     updateLetGo: updateLetGoSchema.optional(),
     /**
      * The home follows its update now (docs/devices.md, "Updating"): from its
-     * crew's pause until the update ends, while it was heard from in the last
+     * studio's pause until the update ends, while it was heard from in the last
      * `UPDATE_RETURN_MS`. Every place that names it says updating rather than
      * out of reach. A view that does not list `computer-updating` is sent the
      * list without it.
@@ -451358,7 +451358,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * The update the home follows (`updating`) is a restart (docs/devices.md,
      * "Restarting"): every place that names it says restarting, except the
-     * center crew animation, which says updating. A view that does not list
+     * center studio animation, which says updating. A view that does not list
      * `computer-restarting` is sent the list without it, and reads this
      * computer updating.
      */
@@ -451445,14 +451445,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * Where its removal stands: waiting until it is back, bringing its
      * unmerged work here, then taking it off the list so it removes what
-     * Firstmate set up there.
+     * GM set up there.
      */
     removal: deviceRemovalStageSchema.optional(),
     /**
      * A computer that runs work, joined again under a new key (docs/devices.md,
      * "Joined again"): the ids of earlier entries that run work, are out of
      * reach, have its name and user, joined before it, and still hold tasks
-     * or projects. A fact the home states; only the captain's click acts on it.
+     * or projects. A fact the home states; only the person's click acts on it.
      */
     earlier: array(string().min(1).max(64)).max(16).optional(),
     /**
@@ -451556,7 +451556,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * For a computer that runs work: whether it runs on its home's own Mac, as
      * the home found where it joined from (`onThisMac` on the home's list) and
-     * says in each welcome (docs/helper.md, "In the background"). Absent until
+     * says in each welcome (docs/work-mode.md, "In the background"). Absent until
      * the home has said it.
      */
     onHomeMac: boolean().optional()
@@ -451564,19 +451564,19 @@ ${FRAME_KEYBOARD_SCRIPT}
   strictObject({
     name: string().min(1).max(256),
     chosen: deviceNameSchema.optional(),
-    /** Whether this computer stays awake while its crew works (`computer-awake.md`). */
+    /** Whether this computer stays awake while its studio works (`computer-awake.md`). */
     awake: awakeLineSchema.optional(),
-    /** Whether the first mate's computer's System resource scheduler is on (`load-scheduler.md`). */
+    /** Whether the GM's computer's System resource scheduler is on (`load-scheduler.md`). */
     scheduler: boolean().optional(),
     /** The hours this computer takes work the app places on its own (`computer-work-hours.md`); absent is any time. */
     workHours: workHoursSchema.optional()
   });
   const USE_ON_MAX = 200;
   const useOnSchema = array(string().min(1).max(128)).min(1).max(USE_ON_MAX);
-  const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
+  const studioSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
   object({
-    requested: crewSpeedSchema,
-    sent: crewSpeedSchema,
+    requested: studioSpeedSchema,
+    sent: studioSpeedSchema,
     /** Only a provider reply can confirm service. */
     confirmed: string().optional(),
     reason: string().optional()
@@ -451806,7 +451806,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * cut-offs"): its class, when it was seen, and a spent allowance's reset
      * (epoch ms). A computer that runs work tells its home this with its
      * sign-ins, so a task there waits as one on the home's own accounts does
-     * (docs/helper.md, "Its own sign-ins"). Absent when none stands.
+     * (docs/work-mode.md, "Its own sign-ins"). Absent when none stands.
      * `credits` marks a refusal for want of usage credits (`CutOff.credits`).
      */
     cutOff: object({
@@ -451836,7 +451836,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const machineLoginOutcomeSchema = _enum(["signed-out", "kept", "not-signed-out"]);
   const REPLY_EMOTES = ["nod", "salute", "tick", "tuck", "aww"];
-  const FIRSTMATE_EMOTES = [
+  const GM_EMOTES = [
     "greet",
     "celebrate",
     "ponder",
@@ -451859,7 +451859,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Typed, never inferred from the words. Absent is unknown, and the line stays. */
     eligibility: lastTurnEligibilitySchema.optional(),
     /**
-     * The captain took the message back before any turn read it, so nothing
+     * The person took the message back before any turn read it, so nothing
      * answered it (docs/task-capture.md, "Taking back a message"). The window
      * words the line from this in its own language when it shows it; `text`
      * keeps the same catalog words in English for a reader that words nothing
@@ -451867,14 +451867,14 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     withdrawn: literal(true).optional(),
     /**
-     * The Firstmate's closing words as it wrote them, line breaks kept, when
+     * The GM's closing words as it wrote them, line breaks kept, when
      * they differ from the one-line `text`: the conversation shows them
      * (docs/composer.md "The conversation"). Absent, it shows `text`.
      */
     words: string().optional()
   });
   const lastRoundSchema = object({
-    /** The captain's words; empty for a message that was only pictures. */
+    /** The person's words; empty for a message that was only pictures. */
     you: string(),
     /**
      * The text files the message sent, by name and size (docs/composer.md,
@@ -451882,15 +451882,15 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     files: sentFilesSchema.optional(),
     /**
-     * With `files`: what the captain typed, without the previews `you` holds
-     * for the Firstmate's reading. A view shows these words and the files.
+     * With `files`: what the person typed, without the previews `you` holds
+     * for the GM's reading. A view shows these words and the files.
      */
     words: string().optional(),
-    /** The Firstmate's reply line, or null while none has been given. */
+    /** The GM's reply line, or null while none has been given. */
     reply: lastTurnReplySchema.nullable(),
-    /** The message came from the captain's own command, `heygm-axi`, not the window. */
+    /** The message came from the person's own command, `heygm-axi`, not the window. */
     through: throughSchema.optional(),
-    /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+    /** Spoken on a call with the GM (docs/live-voice.md), not typed. */
     spoken: literal(true).optional(),
     /** The call's turn it was spoken in (docs/live-voice.md, "Turns"); absent from an older core. */
     callTurn: string().optional(),
@@ -451901,7 +451901,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * window runs from it (`TAKE_BACK_WINDOW_MS`). Absent from an older core.
      */
     sentAt: number().optional(),
-    /** The captain took the message back (docs/task-capture.md, "Taking back a message"). */
+    /** The person took the message back (docs/task-capture.md, "Taking back a message"). */
     takenBack: literal(true).optional()
   });
   lastRoundSchema.extend({
@@ -451934,7 +451934,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Choices survive membership changes; absent means inherit. */
     reasoning: reasoningOverridesSchema.optional(),
     /** Per offering, shared by every account; absent means Standard. */
-    speed: record(string(), crewSpeedSchema).optional(),
+    speed: record(string(), studioSpeedSchema).optional(),
     /**
      * offering → the levels whose reasoning choice is Persistent. Each such
      * level's `reasoning` choice is Max, so a version that knows no Persistent
@@ -451969,15 +451969,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** empty = off (in no slot); may carry more than one. */
     slots: array(slotSchema),
     reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
-    speed: crewSpeedSchema.optional(),
+    speed: studioSpeedSchema.optional(),
     /** Union of fresh account capabilities, not a promise about a routed account. */
-    speeds: array(crewSpeedSchema).optional(),
+    speeds: array(studioSpeedSchema).optional(),
     /**
-     * The speed this model's newest reply to a faster crew request served, on
+     * The speed this model's newest reply to a faster studio request served, on
      * any account, within the last 24 hours, for a provider whose replies are
      * its speed availability (Grok). Absent: no such reply is fresh.
      */
-    servedSpeed: crewSpeedSchema.optional(),
+    servedSpeed: studioSpeedSchema.optional(),
     reasoning: partialRecord(
       slotSchema,
       object({
@@ -452072,12 +452072,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     "unavailable",
     "unknown"
   ]);
-  discriminatedUnion("firstmate", [
+  discriminatedUnion("gm", [
     strictObject({
-      firstmate: literal("joined"),
+      gm: literal("joined"),
       background: backgroundStateSchema,
       /**
-       * It left another Firstmate first, as the home's captain agreed (`leave`):
+       * It left another GM first, as the home's person agreed (`leave`):
        * how many working copies it kept for their unmerged work, and how many
        * things it could not remove.
        */
@@ -452086,36 +452086,36 @@ ${FRAME_KEYBOARD_SCRIPT}
         unremoved: number().int().nonnegative().max(64)
       }).optional()
     }),
-    strictObject({ firstmate: literal("updated"), background: backgroundStateSchema }),
+    strictObject({ gm: literal("updated"), background: backgroundStateSchema }),
     /**
      * The person here allows the update the home asked about before it installs
      * anything (`work update --from-home --ask`); nothing changed yet.
      */
-    strictObject({ firstmate: literal("allowed") }),
+    strictObject({ gm: literal("allowed") }),
     /** Its background's run stopped and started again, with nothing changed (`work restart`). */
-    strictObject({ firstmate: literal("restarted") }),
+    strictObject({ gm: literal("restarted") }),
     strictObject({
-      firstmate: literal("removed"),
+      gm: literal("removed"),
       kept: array(string().max(4096)).max(64),
       /** Kept because its work history could not be read, not known to be empty. */
       unreadable: array(string().max(4096)).max(64).optional(),
       /** What it meant to remove and could not yet. */
       unremoved: array(string().max(4096)).max(64).optional()
     }),
-    strictObject({ firstmate: literal("refused"), reason: string().min(1).max(64) })
+    strictObject({ gm: literal("refused"), reason: string().min(1).max(64) })
   ]);
   strictObject({
-    /** The captain agreed to leave the other Firstmate that user runs work for. */
+    /** The person agreed to leave the other GM that user runs work for. */
     leave: literal(true).optional(),
     /**
-     * The check line the captain said was that Mac. Absent, a Mac this Mac has
+     * The check line the person said was that Mac. Absent, a Mac this Mac has
      * not checked answers the question instead of signing in.
      */
     confirm: string().min(1).max(160).optional(),
     /**
-     * That user's password there, typed once by the captain after the Mac did
-     * not let the captain's key in (docs/devices.md, "The password, once").
-     * Firstmate types it only to let its own key in, after the check line, and
+     * That user's password there, typed once by the person after the Mac did
+     * not let the person's key in (docs/devices.md, "The password, once").
+     * GM types it only to let its own key in, after the check line, and
      * keeps none of it.
      */
     password: string().min(1).max(1024).optional(),
@@ -452225,7 +452225,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     admitted: number().optional(),
     /**
-     * This version came back after the task's crewmate was told to rebuild an earlier one, so it
+     * This version came back after the task's helper was told to rebuild an earlier one, so it
      * goes behind the changes already waiting (docs/forge.md, "A change rebuilt while it waits").
      * An older app ignores it and orders it by `at`.
      */
@@ -452285,7 +452285,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * the other changes among them, carried as its own difference from `head`,
      * never whole; once any of those is neither ahead of it at that version nor
      * merged at it, that difference still goes while it combines, and the
-     * change is left out for its crewmate to rebuild when it clashes. This
+     * change is left out for its helper to rebuild when it clashes. This
      * change's own earlier version may be among them: it never waits for that
      * one, whose files in `head` go with it (`ownWork`,
      * `src/core/batches/ownEarlier.ts`).
@@ -452459,7 +452459,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     holds: number().int().positive().optional(),
     /**
      * The task repairing its hold, by id (docs/forge.md, "A held batch"): the
-     * one task the first mate started with the `repairs_batch` mark, or the
+     * one task the GM started with the `repairs_batch` mark, or the
      * last task whose `check_change` batch declaration answered the hold. Kept
      * while that task is open and the batch is, through a combine on the same
      * pull request, so a later hold names it; the app judges nothing from it.
@@ -452475,9 +452475,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Legacy read-only field mapped into `BatchRecord.repairSet.fixes[].trial` on read. */
     trial: batchTrialSchema.optional(),
     /**
-     * Its members whose crewmates had not yet answered the captain's newer words when the batch
+     * Its members whose helpers had not yet answered the person's newer words when the batch
      * was ready to merge at this version, each since the first pass that found it so (docs/forge.md,
-     * "Words to a change's crewmate"): nothing is sent while one stands, and one still standing
+     * "Words to a change's helper"): nothing is sent while one stands, and one still standing
      * `WORDS_WAIT_MS` later leaves the batch. A combine starts without it.
      */
     waits: array(object({ taskId: string(), since: number() })).optional(),
@@ -452558,7 +452558,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     ahead: string().optional(),
     /**
-     * The open batch's version its crewmate was told to rebuild it on, and
+     * The open batch's version its helper was told to rebuild it on, and
      * that batch's branch: while that batch is open nothing else is asked,
      * since the rebuilt version goes in line behind it.
      */
@@ -452594,7 +452594,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     ended: number(),
     outcome: _enum(["merged", "closed"]),
     /**
-     * Closed by the captain's Stop (docs/forge.md, "Batch controls"). Optional, so an
+     * Closed by the person's Stop (docs/forge.md, "Batch controls"). Optional, so an
      * older app reads the batch as closed.
      */
     stopped: literal(true).optional(),
@@ -452636,8 +452636,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Only this kept approval, not a later click at the same version, declined its old rebuild. */
     restoredApproval: string().optional(),
     /**
-     * Each version the crewmate was told before `on` for this task, with the
-     * changes it carried, oldest first: a version the crewmate rebuilt on one
+     * Each version the helper was told before `on` for this task, with the
+     * changes it carried, oldest first: a version the helper rebuilt on one
      * of them before the newer tell reached it still goes behind those changes.
      * Kept until the task closes.
      */
@@ -452753,7 +452753,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     formed: number().optional(),
     /**
-     * New batches are paused by the captain since `at` (epoch ms; docs/forge.md, "Batch
+     * New batches are paused by the person since `at` (epoch ms; docs/forge.md, "Batch
      * controls"): no batch forms from the line, whatever the gap, until Resume or Start now.
      * A held batch's repair never reads it. An older app ignores it and forms as before.
      */
@@ -452772,10 +452772,10 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     endedVersions: array(object({ head: string(), at: number(), tasks: array(string()) })).optional(),
     /**
-     * The last open batch version each task's crewmate was told to rebuild
+     * The last open batch version each task's helper was told to rebuild
      * its change on (docs/forge.md, "A change rebuilt on an open batch"), at
      * the version that clashed, with the changes that batch version carries:
-     * the crewmate hears once per clashing version and set of changes, and a
+     * the helper hears once per clashing version and set of changes, and a
      * repair declared on that version goes in line as built on them. Kept
      * until the task closes.
      */
@@ -452795,7 +452795,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     workflows: array(object({ workflow: number(), event: string(), name: string() })).optional(),
     /**
      * The refs, outside the project's branches, where the app published a
-     * practice version for a crewmate to rebuild on, until it deletes each
+     * practice version for a helper to rebuild on, until it deletes each
      * once no told rebuild names it.
      */
     practiced: array(string()).optional(),
@@ -452827,7 +452827,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     control: _enum(["start-now", "pause", "resume"]),
     /** When it was asked (epoch ms): a pause counts from it. */
     at: number(),
-    /** The first mate asked, so it hears of a start that fails. */
+    /** The GM asked, so it hears of a start that fails. */
     wake: literal(true).optional()
   });
   const batchAsksSchema = object({
@@ -452838,7 +452838,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       at: number(),
       /** Why, in English, or as the host or git said it. */
       reason: string(),
-      /** The app's own words for why, which a view says in the captain's language. */
+      /** The app's own words for why, which a view says in the person's language. */
       said: saidSchema.optional()
     }).optional()
   });
@@ -452891,7 +452891,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         /** When the next batch may form under the gap (epoch ms), or null for at once. */
         nextBatchAt: number().nullable(),
         /**
-         * When the captain paused new batches (epoch ms), or null while they form. Optional,
+         * When the person paused new batches (epoch ms), or null while they form. Optional,
          * as `head` and `stopped` below: a home from before batch controls sends none.
          */
         paused: number().nullable().optional(),
@@ -452962,8 +452962,8 @@ ${FRAME_KEYBOARD_SCRIPT}
           /** The declared fixes for its hold, by key. */
           fixKeys: array(string()),
           /**
-           * The members it waits for, ready to merge, whose crewmates have not yet answered the
-           * captain's newer words (`OpenBatch.waits`); absent with none, and from an older home.
+           * The members it waits for, ready to merge, whose helpers have not yet answered the
+           * person's newer words (`OpenBatch.waits`); absent with none, and from an older home.
            */
           waits: array(batchTaskSchema.extend({ since: number() })).optional(),
           /**
@@ -452980,8 +452980,8 @@ ${FRAME_KEYBOARD_SCRIPT}
           checks: batchChecksReadingSchema.nullable(),
           /**
            * The task repairing its hold (`OpenBatch.repair`), or a held batch of
-           * one's own change, whose crewmate repairs it; null with neither.
-           * `own` marks that change's own crewmate, `fixing` a repair that
+           * one's own change, whose helper repairs it; null with neither.
+           * `own` marks that change's own helper, `fixing` a repair that
            * declared its change the hold's fix.
            */
           repair: batchTaskSchema.extend({
@@ -453025,7 +453025,7 @@ ${FRAME_KEYBOARD_SCRIPT}
             /** The open review, or repair assessment, of its task; null with none. */
             review: batchTaskSchema.nullable(),
             /**
-             * The captain's approval of its task stands at a version newer than
+             * The person's approval of its task stands at a version newer than
              * the one left out, and its newest run waits on that version's
              * checks: it goes in line again once they pass.
              */
@@ -453037,7 +453037,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         finished: array(
           finishedBatchSchema.omit({ members: true, url: true, stopped: true }).extend({
             url: string().nullable(),
-            /** Closed by the captain's Stop. */
+            /** Closed by the person's Stop. */
             stopped: boolean().optional(),
             members: array(batchTaskSchema)
           })
@@ -453149,8 +453149,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Absent while the run is inside its ask, and from an older computer (`heavy-run-over-ask.md`). */
     overAsk: loadOverAskSchema.optional()
   });
-  const crewBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-  const crewMemoryEventSchema = object({
+  const studioBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+  const studioMemoryEventSchema = object({
     /** Unique to this event on the computer that saw it, across its restarts. */
     id: string().min(1).max(64),
     taskId: string().min(1),
@@ -453163,10 +453163,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The command or program the app started for the task, capped; absent when none could be named. */
     program: string().max(200).optional(),
     /** The stopped program's last measured memory, or the held task's programs' memory together. */
-    memoryBytes: crewBytesSchema,
-    ceilingBytes: crewBytesSchema,
+    memoryBytes: studioBytesSchema,
+    ceilingBytes: studioBytesSchema,
     /** Milliseconds since that computer saw it, on its own clock. */
-    agoMs: crewBytesSchema
+    agoMs: studioBytesSchema
   });
   const captureStopSchema = object({
     /** Unique to this stop on the computer that made it, across its restarts. */
@@ -453178,17 +453178,17 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The program's file name, without its folder. */
     program: string().max(200),
     /** Milliseconds since that computer stopped it, on its own clock. */
-    agoMs: crewBytesSchema
+    agoMs: studioBytesSchema
   });
   const LOAD_STOP_CAUSES = ["disk-full", "not-writable", "unreadable", "other"];
   const loadSnapshotSchema = object({
     runs: array(loadRunSchema),
     /**
-     * Where the computer holds task programs under the crew's memory ceiling:
+     * Where the computer holds task programs under the studio's memory ceiling:
      * the ceiling and what its kernel did there in the last ten minutes. Absent
      * elsewhere and from an older computer.
      */
-    crew: object({ ceilingBytes: crewBytesSchema, events: array(crewMemoryEventSchema).max(200) }).optional(),
+    studio: object({ ceilingBytes: studioBytesSchema, events: array(studioMemoryEventSchema).max(200) }).optional(),
     /** The programs this Mac's app stopped for opening a device in the last ten minutes; absent when none, and from an older computer. */
     captureStops: array(captureStopSchema).max(50).optional(),
     /**
@@ -453430,7 +453430,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     id: string().regex(/^s[1-9][0-9]*$/),
     label: stopLabelSchema,
     command: stopCommandSchema,
-    /** The folder the crewmate's shell was in when it registered the stop. */
+    /** The folder the helper's shell was in when it registered the stop. */
     cwd: string().max(4096).optional(),
     /** When it was registered, in ms since the epoch. */
     at: number().int().nonnegative()
@@ -453441,7 +453441,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     check: stopCommandSchema,
     remove: stopCommandSchema,
     folder: string().min(1).max(4096),
-    /** The system account the job runs as: the one the crewmate's shell runs as there. */
+    /** The system account the job runs as: the one the helper's shell runs as there. */
     account: string().max(256),
     cwd: string().max(4096).optional(),
     at: number().int().nonnegative()
@@ -454325,7 +454325,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     file: string().min(1).max(256).optional(),
     /**
-     * The first mate's computer's connection this one was approved from on a
+     * The GM's computer's connection this one was approved from on a
      * computer that runs work (its account id there), so that connection's
      * later edits reach it. A connection follows the file or the home, never both.
      */
@@ -454333,8 +454333,8 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const customApiConnectInputSchema = customApiInputSchema.omit({ mode: true }).extend({
     /**
-     * On a computer that runs work, Use or Approve again from one of the first
-     * mate's computer's connections: each model line whose check counts there,
+     * On a computer that runs work, Use or Approve again from one of the 
+     * GM's computer's connections: each model line whose check counts there,
      * as that computer holds it, with what its check found. Never a key, a
      * secret or a fingerprint. Once the first of them passes its own check
      * here, each other one that this computer's model list names and whose
@@ -454414,7 +454414,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     file: object({ name: string(), state: _enum(["current", "changed", "missing"]) }).optional(),
     /**
-     * A connection approved from the first mate's computer's own, on a computer
+     * A connection approved from the GM's computer's own, on a computer
      * that runs work: its account id there, and whether what that computer
      * last sent still says what was approved here, as `file` says.
      */
@@ -454426,7 +454426,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         readsPictures: boolean().optional(),
         /** Its check saw it reason with no reasoning level sent. */
         reasonsOnItsOwn: boolean().optional(),
-        /** Its check that counts here is the first mate's computer's, taken on Use or Approve again. */
+        /** Its check that counts here is the GM's computer's, taken on Use or Approve again. */
         checkedOnHome: boolean().optional(),
         /**
          * Neither the person nor the catalog prices its input or output, so its
@@ -454824,14 +454824,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     githubCli: boolean().optional()
   });
   const computerServedModelSchema = object({
-    speeds: array(crewSpeedSchema).optional(),
+    speeds: array(studioSpeedSchema).optional(),
     speedsUntil: number().int().nonnegative().optional(),
     /**
-     * The speed a reply to a faster crew request last served on this account
+     * The speed a reply to a faster studio request last served on this account
      * and model, and when, for a provider whose replies are its speed
-     * availability (Grok, `grok-crew-speed.md`). An older computer sends none.
+     * availability (Grok, `grok-studio-speed.md`). An older computer sends none.
      */
-    servedSpeed: crewSpeedSchema.optional(),
+    servedSpeed: studioSpeedSchema.optional(),
     servedSpeedAt: number().int().nonnegative().optional(),
     /**
      * Until when the account's own list, as that computer read it, names
@@ -454853,7 +454853,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * The ids a Codex or Grok account's own model list named in its last
      * successful read there; `models` is Pi's catalog for it, unnarrowed. The
      * home narrows `models` by it behind its own rail, which protects the
-     * models the captain kept (`narrowServedThere`). Absent before a read,
+     * models the person kept (`narrowServedThere`). Absent before a read,
      * after a failed one, and from a computer older than protocol 8.7.
      */
     accountList: array(string().min(1).max(ACCOUNT_LIST_ID_MAX)).max(SERVED_MODELS_MAX).optional(),
@@ -454901,7 +454901,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * Each of its accounts a turn there was refused for its limit on while
      * that computer's run lasts, with when (`OwnAllowance.refusedForLimit`),
-     * for the first mate's allowance line. Absent from a computer older than
+     * for the GM's allowance line. Absent from a computer older than
      * `reported-limit-refusals`, and when none was refused.
      */
     limitRefused: array(limitRefusalSchema).max(LIMIT_REFUSALS_MAX).optional(),
@@ -454914,7 +454914,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     antigravityMoved: antigravityMovedSchema.optional()
   });
   const signInStepSchema = discriminatedUnion("kind", [
-    /** It waits for the captain: a choice, a code to paste back, or a key. */
+    /** It waits for the person: a choice, a code to paste back, or a key. */
     object({ kind: literal("prompt"), prompt: authPromptSchema }),
     /** Where it is: a link to open, a code to read, progress. */
     object({ kind: literal("notice"), notice: authNoticeSchema }),
@@ -454968,7 +454968,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         })
       ])
     },
-    /** What the captain typed or chose for one prompt, sent once; `null` stops the sign-in. */
+    /** What the person typed or chose for one prompt, sent once; `null` stops the sign-in. */
     "inf:sign-ins:answer": {
       request: tuple([
         object({
@@ -454984,7 +454984,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * Signs that computer out of one account: its store there is deleted.
      * For a Claude account it answers what became of that computer's own
-     * Claude login (`login`): signed out when Firstmate made it there from a
+     * Claude login (`login`): signed out when GM made it there from a
      * pasted code, kept when it did not. A computer older than this answers
      * without it.
      */
@@ -455127,14 +455127,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * Records that the provider refused one of that computer's own accounts
      * (`AccountVault.noteCutOff` with `refused`), saved only there, from the
-     * contract change `computer-account-refusal`: the first mate read a
-     * crewmate's report as its provider's refusal. Its rows reach the home as
-     * that computer's sign-ins, whole, so the home routes no crew work there.
+     * contract change `computer-account-refusal`: the GM read a
+     * helper's report as its provider's refusal. Its rows reach the home as
+     * that computer's sign-ins, whole, so the home routes no studio work there.
      */
     "inf:sign-ins:hold-refused": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
-    /** Ends a refusal on one of that computer's own accounts on the captain's word (`AccountVault.tryAgain`). */
+    /** Ends a refusal on one of that computer's own accounts on the person's word (`AccountVault.tryAgain`). */
     "inf:sign-ins:try-again": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
@@ -455183,7 +455183,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "inf:sign-ins:set-enabled": {
       request: tuple([object({ accountId: string().min(1).max(256), enabled: boolean() })])
     },
-    /** One account per provider crew work prefers there; null clears it. */
+    /** One account per provider studio work prefers there; null clears it. */
     "inf:sign-ins:pin": {
       request: tuple([
         object({
@@ -455363,7 +455363,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const placementRejectionSchema = _enum([
     "requirements-invalid",
     "out-of-reach",
-    "older-firstmate",
+    "older-gm",
     "work-disabled",
     "outside-hours",
     "bound-elsewhere",
@@ -455520,7 +455520,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const computerMoveSchema = object({
     from: string().min(1),
     to: string().min(1),
-    by: _enum(["captain", "firstmate"]),
+    by: _enum(["person", "gm"]),
     at: number(),
     phase: _enum(["waiting", "moving", "retiring", "undoing"]),
     fromDir: string().optional(),
@@ -455541,7 +455541,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const hoursWatchSchema = object({
     watched: literal(true).optional(),
-    /** The captain's Start now placed it, or a move for the hours was cancelled: its computer's own hours never keep it off until it closes or the app moves it. */
+    /** The person's Start now placed it, or a move for the hours was cancelled: its computer's own hours never keep it off until it closes or the app moves it. */
     startNow: literal(true).optional(),
     moved: number().optional(),
     paused: object({
@@ -455756,7 +455756,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       )
     ),
     Try: strictObject({
-      // i18n-exempt: the parts page and its refusals, served to a crewmate in English
+      // i18n-exempt: the parts page and its refusals, served to a helper in English
       run: string().regex(/^[\w-]{1,60}\.[jt]s$/, "a file beside the editor, such as drops.js"),
       button: words$3,
       label: words$3,
@@ -455861,7 +455861,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         context.addIssue({
           code: "custom",
           path: ["checks", index, "id"],
-          // i18n-exempt: served to the crewmate as a tool answer
+          // i18n-exempt: served to the helper as a tool answer
           message: `the id ${check.id} is used twice`
         });
       known.add(check.id);
@@ -455872,7 +455872,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           context.addIssue({
             code: "custom",
             path: ["actions", index, "checks"],
-            // i18n-exempt: served to the crewmate as a tool answer
+            // i18n-exempt: served to the helper as a tool answer
             message: `no check has the id ${check}`
           });
     });
@@ -455924,7 +455924,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const order = number().int().min(0).max(1e3);
   const SECTION_DATA_MAX = 2e4;
   const sectionData = json().refine((data) => JSON.stringify(data).length <= SECTION_DATA_MAX, {
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     message: "A section's data is at most 20,000 characters of JSON."
   });
   const cardSectionDeclarationSchema = strictObject({
@@ -455932,9 +455932,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     title: sectionTitle,
     place: _enum(CARD_SECTION_PLACES),
     order: order.optional(),
-    /** The host record the data comes from, in place of the crewmate (`CARD_SECTION_RECORDS`). */
+    /** The host record the data comes from, in place of the helper (`CARD_SECTION_RECORDS`). */
     from: _enum(CARD_SECTION_RECORDS).optional(),
-    /** A JSON Schema file the data must match: the crewmate's, or the host's for a section drawn from a record. */
+    /** A JSON Schema file the data must match: the helper's, or the host's for a section drawn from a record. */
     schema: string().min(1),
     /** The card template, filled with each value escaped as HTML text. */
     card: string().min(1),
@@ -455991,26 +455991,26 @@ ${FRAME_KEYBOARD_SCRIPT}
     if (declared.length && free.length)
       context.addIssue({
         code: "custom",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: `A section is {id, data} or your own {title, place, order?, body, text}, never both; this one gives ${[...declared, ...free].join(", ")}.`
       });
     else if (declared.length && declared.length !== DECLARED_FIELDS.length)
       context.addIssue({
         code: "custom",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: "A declared section gives both id and data."
       });
     else if (!declared.length && given(FREE_FIELDS).length !== FREE_FIELDS.length)
       context.addIssue({
         code: "custom",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: "Your own section gives title, place, body and text."
       });
     else if (section.data !== void 0 && JSON.stringify(section.data).length > SECTION_DATA_MAX)
       context.addIssue({
         code: "custom",
         path: ["data"],
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         message: "A section's data is at most 20,000 characters of JSON."
       });
   });
@@ -456025,7 +456025,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   union([declaredSectionSchema, stagedFreeSectionSchema]);
   const languageWords = record(string().max(16), string().max(200)).refine((words2) => typeof words2.en === "string", { message: "English words are required." });
   strictObject({
-    /** The declared section's id; absent for the crewmate's own. */
+    /** The declared section's id; absent for the helper's own. */
     id: sectionId.optional(),
     title: sectionTitle,
     place: _enum(CARD_SECTION_PLACES),
@@ -456054,7 +456054,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     label: messageKey,
     help: messageKey,
     effect: string(),
-    /** The captain's From now on may keep this choice as an automation's standing answer. */
+    /** The person's From now on may keep this choice as an automation's standing answer. */
     stands: literal(true).optional(),
     /** The choice a row comes picked with; exactly one per offer. */
     picked: literal(true).optional()
@@ -456104,7 +456104,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     file: string(),
     when: runbookMatchSchema.optional(),
     /**
-     * The card sections every story of a crewmate served this section gives
+     * The card sections every story of a helper served this section gives
      * (docs/runbooks.md, "Card sections"): once a conversation was served it,
      * the host refuses a story without one, so the ask is kept as a fact and
      * never parsed from the section's words.
@@ -456128,14 +456128,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     author: string().min(1).optional(),
     version: string().min(1).optional(),
     panels: array(string()).optional(),
-    firstmate: string().optional(),
+    gm: string().optional(),
     /**
-     * The moment the first mate reads its first-mate guide, as the one line
+     * The moment the GM reads its gm guide, as the one line
      * the guide index serves in its place (docs/runbooks.md, "Serving and
      * switches"); absent, the description stands in.
      */
-    firstmateWhen: string().min(1).optional(),
-    crew: union([runbookSectionSchema, array(runbookSectionSchema)]).optional(),
+    gmWhen: string().min(1).optional(),
+    studio: union([runbookSectionSchema, array(runbookSectionSchema)]).optional(),
     skills: string().optional(),
     parts: string().optional(),
     /**
@@ -456146,7 +456146,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     tools: array(runbookToolSchema).max(RUNBOOK_TOOLS_MAX).optional(),
     projects: array(string()).optional(),
     /**
-     * Patterns of file names: the crew sections and skills reach only a task
+     * Patterns of file names: the studio sections and skills reach only a task
      * whose project tracks a match, or is new (`projectHoldsFile`,
      * docs/runbooks.md, "Reach by file names").
      */
@@ -456172,7 +456172,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     cardSections: array(cardSectionDeclarationSchema).max(8).optional(),
     /**
      * The kinds of task an unsafe data reader may propose from an open issue,
-     * with the choices its row gives the captain (docs/runbooks.md, "Reader offers").
+     * with the choices its row gives the person (docs/runbooks.md, "Reader offers").
      */
     readerOffers: array(readerOfferDeclarationSchema).max(8).optional()
   });
@@ -456188,7 +456188,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       folder: string(),
       /** The commit it serves, once added, or the one its folder was last read at. */
       commit: string().optional(),
-      /** Its add card is up, waiting for the captain's Add it. */
+      /** Its add card is up, waiting for the person's Add it. */
       asking: literal(true).optional(),
       /**
        * An administrator's `disableRepositorySkills` keeps it from serving
@@ -456200,7 +456200,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       /** The panel folders its manifest lists, each shown while it is on (docs/project-files.md, "Panels"). */
       panels: array(string()).optional(),
       /**
-       * A change to its folder the captain did not merge, or one that asks a
+       * A change to its folder the person did not merge, or one that asks a
        * panel for more, waiting while the version added keeps serving.
        */
       waiting: projectFolderWaitingSchema().optional()
@@ -456261,7 +456261,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * A runbook from a repository's own `.heygm/runbooks/` folder
      * (docs/project-files.md, "Runbooks"), which carries no `source`, so a
      * side from before lists it with yours: the project it serves, the
-     * repository and commit it comes from, and what waits on the captain.
+     * repository and commit it comes from, and what waits on the person.
      */
     project: projectRunbookViewSchema().optional()
   });
@@ -456452,8 +456452,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     autonomy: boolean().optional(),
     /**
      * Settings → Projects' Decision cards (docs/fleet.md, "Decision cards"):
-     * who answers a crewmate's decision card in this repository. Only
-     * Settings and the first mate on the captain's exact words write it;
+     * who answers a helper's decision card in this repository. Only
+     * Settings and the GM on the person's exact words write it;
      * a repository's own settings file never does (`PROJECT_FILE_GRANTS`).
      */
     decisionCards: decisionCardsSchema.optional(),
@@ -456477,14 +456477,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     batchGap: batchGapSchema.nullable().optional(),
     /**
      * Settings → Projects' Disclose AI assistance (docs/forge.md, "Disclosing AI
-     * assistance"): the line that opens what the crew posts to an
+     * assistance"): the line that opens what the studio posts to an
      * outside contributor, an empty string to post none, or null for the
      * default line.
      */
     contributorDisclosure: contributorDisclosureSchema.nullable().optional(),
     /**
      * Settings → Projects' Merges need a review (docs/forge.md, "A project
-     * whose merges need a review"): true opens the crew's pull requests as
+     * whose merges need a review"): true opens the studio's pull requests as
      * drafts that the merge click sends for review; false opens them ready,
      * and the app records nothing more on its own.
      */
@@ -456505,7 +456505,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     forgeAccount: string().min(1).max(100).nullable().optional()
   }).strict().refine((patch) => Object.values(patch).some((value) => value !== void 0), {
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     message: "pass delivery, autonomy, decisionCards, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, forgeAccount, or several"
   });
   const noChecksRecordSchema = object({
@@ -456525,7 +456525,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     id: string(),
     /** The fleet name (unique; names the fleet-root entry), shown in surfaces. */
     name: string(),
-    /** What work belongs here, in the captain's words; personal takes no scope. */
+    /** What work belongs here, in the person's words; personal takes no scope. */
     scope: string().nullable().optional(),
     /** The repo's real working directory (external for adopted repos). */
     path: string(),
@@ -456553,7 +456553,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** On = the agent may land green finished work on this repo by itself. */
     autonomy: boolean(),
     /**
-     * Who answers a crewmate's decision card here (docs/fleet.md, "Decision
+     * Who answers a helper's decision card here (docs/fleet.md, "Decision
      * cards"). A home with the setting always sends it; its absence means an
      * older home, which reads `ask` and gets no Decision cards row, so no
      * window sends it a patch it would refuse.
@@ -456569,7 +456569,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     costLimit: costLimitSchema.nullable().optional(),
     /**
      * Where the project's next task starts (multi-machine piece 11,
-     * docs/helper.md "Runs on"): the id of a paired computer that runs work,
+     * docs/work-mode.md "Runs on"): the id of a paired computer that runs work,
      * or null for this Mac.
      */
     runsOn: string().nullable(),
@@ -456597,7 +456597,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     batchGap: batchGapSchema.optional(),
     /**
-     * The project's own line opening what the crew posts to an outside
+     * The project's own line opening what the studio posts to an outside
      * contributor, or an empty string for none (docs/forge.md, "Disclosing AI
      * assistance"); absent, the default line.
      */
@@ -456621,7 +456621,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * The settings its own `.heygm/settings.json` sets, which `scope`,
      * `rigor` and `noChecks` above already read, and a change to it waiting
-     * for the captain's Apply (docs/project-files.md, "Settings"); absent
+     * for the person's Apply (docs/project-files.md, "Settings"); absent
      * while the file sets nothing and nothing waits.
      */
     fileSettings: repoFileSettingsSchema.optional()
@@ -456702,7 +456702,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       "guidance",
       "settlement",
       "timed-wait",
-      "captain",
+      "person",
       "inactive",
       "access",
       "dependency",
@@ -456711,7 +456711,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Present on `access` while a typed cut-off stands on the task's account. */
     hold: accountHoldSchema.optional(),
     /**
-     * A crewmate failing at its provider (docs/inbox.md): `retrying` on the
+     * A helper failing at its provider (docs/inbox.md): `retrying` on the
      * guidance posture while the app retries on its own, `stuck` once the same
      * refusal stopped the retry. Older views ignore it and keep the reason's words.
      */
@@ -456737,14 +456737,14 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     maintainers: boolean().optional(),
     /**
-     * What a card of it the captain put off waits for, when nothing nearer
-     * moves it (`PutOffUntil`'s kind): `date`, `event` or the captain's `word`.
+     * What a card of it the person put off waits for, when nothing nearer
+     * moves it (`PutOffUntil`'s kind): `date`, `event` or the person's `word`.
      * A put-off until another task's close reads as that task's wait instead.
      */
     putOff: _enum(["date", "event", "word"]).optional(),
     /**
-     * Who outside the captain and crew holds its next move, in their own words:
-     * an event put-off's integration, or the owner its crewmate declared outside.
+     * Who outside the person and studio holds its next move, in their own words:
+     * an event put-off's integration, or the owner its helper declared outside.
      */
     outside: string().optional(),
     /**
@@ -456785,7 +456785,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       settlement: "Finishing the task",
       "timed-wait": "Waiting to continue automatically",
       // A supervision hold need not have a ready card; taskStatusOf owns that choice.
-      captain: "Work is paused",
+      person: "Work is paused",
       inactive: "No continuing work",
       access: "Paused for access",
       dependency: "Blocked by another task",
@@ -456921,7 +456921,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     serverReason: string().optional(),
     /**
      * A Claude Code policy left the client in neither permission bypass nor
-     * auto mode, so a crewmate's commands and edits would each wait for a yes
+     * auto mode, so a helper's commands and edits would each wait for a yes
      * nobody can give: the turn stopped before its work (docs/claude-client.md, "A
      * policy that turns bypass off"). Absent on an older side.
      */
@@ -456941,12 +456941,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     unexpected: literal(true).optional(),
     /**
-     * The Firstmate's seat paused on this cut-off: its pause line and card
+     * The GM's seat paused on this cut-off: its pause line and card
      * speak for the failure. Absent when the cut-off paused nothing (a
      * spent allowance with no known reset), which is an ordinary failure.
      */
     paused: boolean().optional(),
-    crewmate: string().optional(),
+    helper: string().optional(),
     title: string().optional()
   });
   discriminatedUnion("type", [
@@ -456955,7 +456955,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       taskId: string(),
       title: string(),
       machineId: string(),
-      crewmate: string()
+      helper: string()
     }),
     object({ type: literal("assistant_delta"), taskId: string(), text: string() }),
     object({ type: literal("thinking_delta"), taskId: string(), text: string() }),
@@ -456986,7 +456986,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * A turn that ended in a provider error (Pi resolves these instead of
      * throwing, so without this event the failure would be invisible). The
-     * supervisor enriches crewmate ones with the crewmate name and task title.
+     * supervisor enriches helper ones with the helper name and task title.
      */
     turnFailedSchema,
     object({
@@ -457000,7 +457000,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       type: literal("task_report"),
       taskId: string(),
       title: string(),
-      crewmate: string(),
+      helper: string(),
       /** First sentence of the report, capped, for the feed line. */
       summary: string().optional()
     }),
@@ -457015,7 +457015,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The fleet changed (agent-operated); display surfaces refresh on these. */
     object({
       type: literal("repo_setup"),
-      actor: _enum(["captain", "firstmate"]).optional(),
+      actor: _enum(["person", "gm"]).optional(),
       repoId: string(),
       name: string(),
       path: string(),
@@ -457033,8 +457033,8 @@ ${FRAME_KEYBOARD_SCRIPT}
        * English (docs/i18n.md, "Saved facts").
        */
       said: saidSchema.optional(),
-      actor: _enum(["captain", "firstmate"]).optional(),
-      /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
+      actor: _enum(["person", "gm"]).optional(),
+      /** The panel the person changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
       /**
        * That title as a saved fact, for one of the app's own panels, so the line names
@@ -457050,7 +457050,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     }),
     object({
       type: literal("repo_unregistered"),
-      actor: _enum(["captain", "firstmate"]).optional(),
+      actor: _enum(["person", "gm"]).optional(),
       repoId: string(),
       name: string()
     }),
@@ -457094,14 +457094,14 @@ ${FRAME_KEYBOARD_SCRIPT}
       type: literal("runbooks_changed")
     }),
     /**
-     * A project's Runs on changed (docs/helper.md, "Runs on"): where its next
+     * A project's Runs on changed (docs/work-mode.md, "Runs on"): where its next
      * task starts, a computer that runs work by its id or null for this Mac.
      * `text` is the whole feed line, in the design skill's words.
      */
     object({
       type: literal("repo_runs_on"),
-      actor: _enum(["captain", "firstmate"]).optional(),
-      /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
+      actor: _enum(["person", "gm"]).optional(),
+      /** The panel the person changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
       /**
        * That title as a saved fact, for one of the app's own panels, so the line names
@@ -457143,8 +457143,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       can: deviceAbilitySchema.optional()
     }),
     /**
-     * A step of adding a Mac by its address, updating Firstmate there, or
-     * removing what Firstmate set up there, over Remote Login (docs/devices.md,
+     * A step of adding a Mac by its address, updating GM there, or
+     * removing what GM set up there, over Remote Login (docs/devices.md,
      * "Adding a computer by its address"). `text` is the whole feed line, in the
      * design skill's words; a refusal is two of them, each `warn`. `stage`
      * and `deviceId` are typed facts Settings -> Devices follows; nothing of a
@@ -457162,7 +457162,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       tone: _enum(["info", "warn"]),
       /** The line as a saved fact, worded in each reader's language (docs/i18n.md, "Saved facts"); `text` is its English. */
       said: saidSchema.optional(),
-      /** How far the copy of Firstmate has gone there, while it is set up or found again. */
+      /** How far the copy of GM has gone there, while it is set up or found again. */
       copy: remoteLoginCopySchema.optional(),
       /**
        * The run of lines this one belongs to (`feedRunSchema`): each later
@@ -457186,7 +457186,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       tone: _enum(["info", "warn"])
     }),
     /**
-     * One step of updating Firstmate on a computer that runs work over the
+     * One step of updating GM on a computer that runs work over the
      * connection (docs/devices.md, "Updating over the connection"): what the
      * feed says, and each refusal's two `warn` lines. Nothing secret rides it.
      */
@@ -457200,7 +457200,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       /** The line as a saved fact, worded in each reader's language (docs/i18n.md, "Saved facts"); `text` is its English. */
       said: saidSchema.optional(),
       /**
-       * How far Firstmate has gone there (docs/devices.md, "Downloading over
+       * How far GM has gone there (docs/devices.md, "Downloading over
        * the connection"): its download's count, this computer's send's, or
        * starting it again.
        */
@@ -457219,10 +457219,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       kind: deviceKindSchema
     }),
     /**
-     * The captain turned one of a computer's switches (docs/devices.md, "What a
-     * computer can do"): Can control your first mate or Can take work.
+     * The person turned one of a computer's switches (docs/devices.md, "What a
+     * computer can do"): Can control your GM or Can take work.
      * `changedOn` names the computer whose window turned it, when that is not
-     * the first mate's own.
+     * the GM's own.
      */
     object({
       type: literal("device_ability"),
@@ -457233,10 +457233,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       changedOn: string().optional()
     }),
     /**
-     * The captain turned a computer's System resource scheduler on or off
+     * The person turned a computer's System resource scheduler on or off
      * (docs/heavy-runs.md, "When the scheduler is off"). `deviceId` is absent
-     * for the first mate's own computer; `changedOn` names the computer whose
-     * window turned it, when that is not the first mate's own.
+     * for the GM's own computer; `changedOn` names the computer whose
+     * window turned it, when that is not the GM's own.
      */
     object({
       type: literal("device_scheduler"),
@@ -457249,7 +457249,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * A server the system had paused was woken by its guard, or ended by it
      * and started again (docs/run.md, "When the system pauses it"), after
      * `silentMs` without a sign of life. `deviceId` and `name` are absent for
-     * the first mate's own computer.
+     * the GM's own computer.
      */
     object({
       type: literal("server_silent"),
@@ -457262,7 +457262,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * A paired computer out of reach when HeyGM was reset came back and
      * heard it was removed, or stayed out of reach for the 30 days the reset
      * waits (docs/reset.md, "Computers out of reach"). `name` is how the old
-     * first mate's list named it.
+     * GM's list named it.
      */
     object({
       type: literal("device_reset_removal"),
@@ -457272,9 +457272,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     }),
     /**
      * A computer that runs work signed in to one of its own subscriptions
-     * (docs/helper.md, "Its own sign-ins"). `who` is how the home names it -
+     * (docs/work-mode.md, "Its own sign-ins"). `who` is how the home names it -
      * its own name, or the macOS user it runs as here - and `provider` the
-     * subscription's name; nothing the captain typed rides it.
+     * subscription's name; nothing the person typed rides it.
      */
     object({
       type: literal("device_signed_in"),
@@ -457283,9 +457283,9 @@ ${FRAME_KEYBOARD_SCRIPT}
       provider: string()
     }),
     /**
-     * The captain signed a computer that runs work out of one of its own
+     * The person signed a computer that runs work out of one of its own
      * subscriptions (Disconnect). For Claude, `login` is what became of that
-     * computer's own Claude login: signed out when Firstmate made it there
+     * computer's own Claude login: signed out when GM made it there
      * from a pasted code, kept when it did not; absent when the computer did
      * not say.
      */
@@ -457297,13 +457297,13 @@ ${FRAME_KEYBOARD_SCRIPT}
       login: machineLoginOutcomeSchema.optional()
     }),
     /**
-     * A short FYI line from the Firstmate agent for the activity feed. One
+     * A short FYI line from the GM agent for the activity feed. One
      * that names its task is a row on that task's record, which the feed
      * reads back (docs/task-record.md, "What Activity holds"), so it never
      * reaches a client as itself.
      */
     object({
-      type: literal("firstmate_note"),
+      type: literal("gm_note"),
       text: string(),
       taskId: string().optional(),
       /** A task-less host notice may carry a physical warning; older views still receive its text. */
@@ -457313,17 +457313,17 @@ ${FRAME_KEYBOARD_SCRIPT}
     }),
     /**
      * A character reaction, drained by the character renderer: one the
-     * Firstmate wrote as an emote mark in its words, or a reply emote the host
-     * fired for a captain turn's steer (nod), note (tuck) or personalize
+     * GM wrote as an emote mark in its words, or a reply emote the host
+     * fired for a person turn's steer (nod), note (tuck) or personalize
      * (tick). A mark carries no words; `text` is only on a reply the host
      * fired, the app's own words (`AUTOMATIC_EMOTE_WORDS`) already clean by
      * the shared rule (`emoteWords`), marked `automatic`. The
      * window shows them only as the turn's reply line, which the core chooses
-     * and sends as `firstmate_reply`.
+     * and sends as `gm_reply`.
      */
     object({
-      type: literal("firstmate_emote"),
-      emote: _enum(FIRSTMATE_EMOTES),
+      type: literal("gm_emote"),
+      emote: _enum(GM_EMOTES),
       text: string().refine((text) => {
         const words2 = emoteWords(text);
         return words2.kind === "words" && words2.text === text;
@@ -457336,17 +457336,17 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     object({ type: literal("memory_noted"), text: string() }),
     /**
-     * The Firstmate applied a preference on the captain's word (talk-to-
+     * The GM applied a preference on the person's word (talk-to-
      * personalize Step 1: theme, a panel's rail or visibility, a surface
      * removed). One feed line, never a card; the
      * text is the whole line. Catalog actions stamp their actor; older events
-     * without one retain the Firstmate personalization wording.
+     * without one retain the GM personalization wording.
      */
     object({
       type: literal("personalized"),
       text: string(),
-      actor: _enum(["captain", "firstmate"]).optional(),
-      /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
+      actor: _enum(["person", "gm"]).optional(),
+      /** The panel the person changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
       /**
        * That title as a saved fact, for one of the app's own panels, so the line names
@@ -457360,7 +457360,7 @@ ${FRAME_KEYBOARD_SCRIPT}
        */
       said: saidSchema.optional(),
       /**
-       * The captain's settled run this line belongs to (docs/orchestrator-contract.md,
+       * The person's settled run this line belongs to (docs/orchestrator-contract.md,
        * "Settled runs"): a later step of the same run rewrites the run's line
        * in place while it is still Activity's newest, and `withdrawn` takes
        * the line away because the run came back where it started.
@@ -457379,13 +457379,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     object({ type: literal("open_card_shown"), cardId: string() }),
     /**
-     * The first mate opened a task's record in the captain's window
+     * The GM opened a task's record in the person's window
      * (`show-task`, `inf:tasks:show`). The shell opens it; nothing is stored.
      * A window from before ignores a type it does not know.
      */
     object({ type: literal("task_record_shown"), taskId: string() }),
     /**
-     * The first mate opened Settings in the captain's window on a section and
+     * The GM opened Settings in the person's window on a section and
      * what it shows (`show-settings`, `inf:settings:show`), as a panel's
      * `point.openSettings` does. Nothing is stored.
      */
@@ -457395,7 +457395,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       item: string().optional()
     }),
     /**
-     * A task's own browser changed for the captain (docs/task-browser.md, "The
+     * A task's own browser changed for the person (docs/task-browser.md, "The
      * view"): it opened, moved, acted or stopped. Per-task invalidation for
      * `tasks.detail`, which carries its fact; nothing is stored or shown.
      */
@@ -457406,13 +457406,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * stored or shown, and only an alpha or development build sends it.
      */
     object({ type: literal("knowledge_changed") }),
-    /** The captain submitted a home-input turn (text and/or images). */
+    /** The person submitted a home-input turn (text and/or images). */
     object({
       type: literal("user_turn"),
       text: string(),
-      /** Sent from the captain's own command, `heygm-axi`, not the window. */
+      /** Sent from the person's own command, `heygm-axi`, not the window. */
       through: throughSchema.optional(),
-      /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+      /** Spoken on a call with the GM (docs/live-voice.md), not typed. */
       spoken: literal(true).optional(),
       /** The call's turn it was spoken in (docs/live-voice.md, "Turns"). Absent from an older core. */
       callTurn: string().optional(),
@@ -457421,20 +457421,20 @@ ${FRAME_KEYBOARD_SCRIPT}
       /** When the core accepted the message, in ms since the epoch. Absent from an older core. */
       sentAt: number().optional(),
       /**
-       * The text files it sent and the captain's own words, as the last turn
+       * The text files it sent and the person's own words, as the last turn
        * reads them back (`LastTurn`'s `files` and `words`); `text` names the
        * files for a view that draws no row. Absent from an older core.
        */
       ...sentLineFields
     }),
     /**
-     * The Firstmate's reply line to the captain's last message, sent as the
+     * The GM's reply line to the person's last message, sent as the
      * turn that read it ends and before its busy signal falls (src/shared/
      * lastTurn.ts, docs/composer.md "The last turn"); the same line is kept
      * beside the message for the next launch.
      */
     object({
-      type: literal("firstmate_reply"),
+      type: literal("gm_reply"),
       text: string(),
       problem: boolean().optional(),
       /** Typed completion: absent is unknown, and the line stays. */
@@ -457444,22 +457444,22 @@ ${FRAME_KEYBOARD_SCRIPT}
       /** Taken back before any turn read it (src/shared/lastTurn.ts). */
       withdrawn: literal(true).optional(),
       /**
-       * The message the line stands beside: the newest, or one the captain
+       * The message the line stands beside: the newest, or one the person
        * took back, whose undo the turn did or no turn read (docs/task-capture.md,
        * "Taking back a message"). Absent from an older core, and the line is the newest's.
        */
       askId: string().optional()
     }),
     /**
-     * The Firstmate's words so far in the running model request of the turn
-     * that read the captain's newest message, emote marks taken out, each
+     * The GM's words so far in the running model request of the turn
+     * that read the person's newest message, emote marks taken out, each
      * time more arrive (docs/composer.md "The last turn"). `text` is the
      * whole of them, so a view that missed one draws the next whole. The
-     * reply line (`firstmate_reply`) replaces them when the turn ends; a view
+     * reply line (`gm_reply`) replaces them when the turn ends; a view
      * draws them only beside the message `askId` names, and never keeps them.
      */
     object({
-      type: literal("firstmate_writing"),
+      type: literal("gm_writing"),
       askId: string(),
       text: string()
     }),
@@ -457487,7 +457487,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       workPosture: workPostureSchema.optional(),
       /**
        * A work task's served slot as the board reads it (`TaskView.tier`),
-       * for the crew's own model of who is out; null when it never
+       * for the studio's own model of who is out; null when it never
        * routed. Absent on a non-work row.
        */
       tier: slotSchema.nullable().optional(),
@@ -457496,8 +457496,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       /** Actual task placement, not the project's current Runs on. */
       executionDeviceId: string().nullable().optional(),
       /**
-       * A work task's project, so the crew stage grouped by project seats a
-       * starting crewmate before the board, pushed later, names it. Absent from
+       * A work task's project, so the studio stage grouped by project seats a
+       * starting helper before the board, pushed later, names it. Absent from
        * an older core, and on a non-work row.
        */
       projectId: string().optional(),
@@ -457519,7 +457519,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * A timeline event landed on a task (task-system P3): the feed's source.
      * `text` is the feed-ready line the core authored from the event and its
      * record (src/core/tasks/taskFeed.ts), `feed` whether it belongs in the
-     * global feed (a crewmate's own progress notes do not).
+     * global feed (a helper's own progress notes do not).
      */
     object({
       type: literal("task_event"),
@@ -457530,7 +457530,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       at: number(),
       feed: boolean(),
       /**
-       * Something sent reached the crewmate: words entered its turn, its turn
+       * Something sent reached the helper: words entered its turn, its turn
        * was stopped, its task closed under it or was edited (INF-759). The
        * center draws one spark out to it then. An announcement of its own,
        * never on a recorded event: `kind` is `reached`, `text` is empty and
@@ -457541,18 +457541,18 @@ ${FRAME_KEYBOARD_SCRIPT}
       said: saidSchema.optional()
     }),
     /**
-     * The Firstmate agent's own busy state (drives the thinking phase), and
+     * The GM agent's own busy state (drives the thinking phase), and
      * whether it is shortening its conversation now (the character's thinking face);
      * absent means not.
      */
     object({
-      type: literal("firstmate_state"),
+      type: literal("gm_state"),
       busy: boolean(),
       folding: boolean().optional()
     }),
-    /** Live crew strip counts: runtimes plus queued work. */
+    /** Live studio strip counts: runtimes plus queued work. */
     object({
-      type: literal("crew_counts"),
+      type: literal("studio_counts"),
       working: number(),
       idle: number(),
       queued: number()
@@ -457563,8 +457563,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     idle: number(),
     queued: number()
   });
-  const FIRSTMATE_SESSION_ID = "firstmate";
-  const observeSessionKindSchema = _enum(["orchestrator", "crewmate"]);
+  const GM_SESSION_ID = "gm";
+  const observeSessionKindSchema = _enum(["orchestrator", "helper"]);
   const observeSessionStatusSchema = _enum([
     "streaming",
     "idle",
@@ -457622,7 +457622,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     rigor: string().nullable(),
     /**
      * What the host derived the task DELIVERS - `answer` or `change`
-     * (crew-posture rationalization Task B); null on a row shaped before the
+     * (studio-posture rationalization Task B); null on a row shaped before the
      * axis existed.
      */
     deliverable: string().nullable(),
@@ -457650,9 +457650,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     authFailure: boolean(),
     /**
      * The dialect this session's transcript is written in. The main session's
-     * is the seat that wrote its file (Pi, or Claude since W1); a crewmate's
+     * is the seat that wrote its file (Pi, or Claude since W1); a helper's
      * is its account's backend's, or null when that account is no longer
-     * registered. An Antigravity crewmate's record is written in the Pi
+     * registered. An Antigravity helper's record is written in the Pi
      * dialect (docs/antigravity-client.md, "The record"), so it reads as Pi.
      */
     backend: transcriptDialectSchema.nullable(),
@@ -457663,9 +457663,9 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     transcriptNote: string().nullable(),
     /**
-     * The routing facts (S5), on a crewmate whose row carries a work shape.
+     * The routing facts (S5), on a helper whose row carries a work shape.
      * Null on the main session - it is not routed by the policy -
-     * and on a crewmate commissioned before the shape existed.
+     * and on a helper commissioned before the shape existed.
      */
     routing: observeRoutingSchema.nullable()
   });
@@ -457737,28 +457737,28 @@ ${FRAME_KEYBOARD_SCRIPT}
   const HOLDS = {
     "asks-first": {
       appliesWhen: ["merge"],
-      endedBy: ["captain"],
+      endedBy: ["person"],
       level: "soft",
       restsOn: "consent",
       name: "asking first"
     },
     decisions: {
       appliesWhen: ["close", "merge"],
-      endedBy: ["captain", "outside"],
+      endedBy: ["person", "outside"],
       level: "soft",
       restsOn: "record",
       name: "the open decisions"
     },
     waits: {
       appliesWhen: ["close", "merge"],
-      endedBy: ["crewmate", "outside", "firstmate"],
+      endedBy: ["helper", "outside", "gm"],
       level: "soft",
       restsOn: "record",
       name: "the waits"
     },
     parts: {
       appliesWhen: ["close", "merge"],
-      endedBy: ["crewmate"],
+      endedBy: ["helper"],
       level: "soft",
       restsOn: "record",
       name: "the open parts"
@@ -457772,14 +457772,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     },
     proof: {
       appliesWhen: ["close", "merge"],
-      endedBy: ["crewmate"],
+      endedBy: ["helper"],
       level: "soft",
       restsOn: "record",
       name: "the delivery proof"
     },
     "game-check": {
       appliesWhen: ["merge"],
-      endedBy: ["crewmate"],
+      endedBy: ["helper"],
       level: "soft",
       restsOn: "record",
       // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
@@ -457787,14 +457787,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     },
     story: {
       appliesWhen: ["publish", "merge"],
-      endedBy: ["crewmate"],
+      endedBy: ["helper"],
       level: "soft",
       restsOn: "consent",
       name: "the saved story"
     },
     escalation: {
       appliesWhen: ["escalate"],
-      endedBy: ["captain"],
+      endedBy: ["person"],
       level: "soft",
       restsOn: "made-up number",
       name: "the stronger-model limit",
@@ -457802,7 +457802,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     },
     "program-bound": {
       appliesWhen: ["file"],
-      endedBy: ["firstmate", "crewmate"],
+      endedBy: ["gm", "helper"],
       level: "soft",
       restsOn: "consent",
       name: "the program's bound",
@@ -457810,7 +457810,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     },
     "start-waits": {
       appliesWhen: ["start", "move"],
-      endedBy: ["firstmate", "crewmate", "outside", "captain"],
+      endedBy: ["gm", "helper", "outside", "person"],
       level: "soft",
       restsOn: "record",
       name: "a start's waits",
@@ -457819,7 +457819,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
     "card-question": {
       appliesWhen: ["start"],
-      endedBy: ["captain", "firstmate"],
+      endedBy: ["person", "gm"],
       level: "soft",
       restsOn: "consent",
       name: "the open question card",
@@ -457834,7 +457834,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     },
     "cost-limit": {
       appliesWhen: ["run"],
-      endedBy: ["captain"],
+      endedBy: ["person"],
       level: "soft",
       restsOn: "consent",
       name: "the cost limit"
@@ -457842,7 +457842,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
     "model-levels": {
       appliesWhen: ["start", "move"],
-      endedBy: ["captain"],
+      endedBy: ["person"],
       level: "soft",
       restsOn: "record",
       name: "the model levels",
@@ -457851,7 +457851,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
     "kept-write": {
       appliesWhen: ["write"],
-      endedBy: ["captain"],
+      endedBy: ["person"],
       level: "soft",
       restsOn: "consent",
       name: "the kept write",
@@ -457860,7 +457860,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     // i18n-exempt: the merge refusal is served to agents in English
     "draft-review-only": {
       appliesWhen: ["merge"],
-      endedBy: ["captain"],
+      endedBy: ["person"],
       level: "soft",
       restsOn: "consent",
       name: "the review-only merge hold",
@@ -457882,7 +457882,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     },
     "sign-in": {
       appliesWhen: ["run"],
-      endedBy: ["captain"],
+      endedBy: ["person"],
       level: "fixed",
       restsOn: "outside fact",
       name: "the sign-in"
@@ -458020,7 +458020,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     }
   ];
   const MERGE_HOLD_REFUSAL = {
-    captainWait: (reason) => `the helper is waiting on the user: ${reason}`,
+    personWait: (reason) => `the helper is waiting on the user: ${reason}`,
     openQuestion: (title) => `the open question "${title}" needs an answer`,
     storyNotReady: "the newest story is not ready at this version.",
     commitAfterCard: "another commit came after the merge card.",
@@ -458031,10 +458031,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     closed: "the task closed",
     settingsChanged: "its policies changed; recheck the current requirements before trying again",
     destinationChanged: "the requested destination does not match its current delivery policy",
-    crewmateWorking: "its helper is still working",
-    crewmateWorkingWait: "the helper is still working; wait for its report or interrupt it first.",
+    helperWorking: "its helper is still working",
+    helperWorkingWait: "the helper is still working; wait for its report or interrupt it first.",
     offerChecking: "The current merge offer is being checked.",
-    /** After whose approval it was, such as "the captain's". */
+    /** After whose approval it was, such as "the person's". */
     approvalEnded: "merge approval ended",
     otherVersion: "the pull request is not at the version the approval covers",
     /** After the name of where the project lives. */
@@ -458051,8 +458051,8 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const MERGE_HOLD_RULES = [
     {
-      test: opensWith(MERGE_HOLD_REFUSAL.captainWait("")),
-      line: /* @__PURE__ */ saidPart("settleHoldCrewmateWaiting")
+      test: opensWith(MERGE_HOLD_REFUSAL.personWait("")),
+      line: /* @__PURE__ */ saidPart("settleHoldHelperWaiting")
     },
     {
       test: (error2) => /^the open question "[\s\S]*" needs an answer\./.test(error2),
@@ -458077,8 +458077,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       line: /* @__PURE__ */ saidPart("settleHoldSettingsChanged")
     },
     {
-      test: opensWith(MERGE_HOLD_REFUSAL.crewmateWorking, MERGE_HOLD_REFUSAL.crewmateWorkingWait),
-      line: /* @__PURE__ */ saidPart("settleHoldCrewmateWorking")
+      test: opensWith(MERGE_HOLD_REFUSAL.helperWorking, MERGE_HOLD_REFUSAL.helperWorkingWait),
+      line: /* @__PURE__ */ saidPart("settleHoldHelperWorking")
     },
     { test: opensWith(MERGE_HOLD_REFUSAL.offerChecking), line: /* @__PURE__ */ saidPart("settleHoldOfferChecking") },
     {
@@ -458128,7 +458128,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     },
     {
       test: (error2) => commandWaitedOn(error2) !== void 0,
-      line: (error2) => /* @__PURE__ */ saidPart("feedFirstmateWaitedOnCommand", { command: commandWaitedOn(error2) ?? "" })
+      line: (error2) => /* @__PURE__ */ saidPart("feedGmWaitedOnCommand", { command: commandWaitedOn(error2) ?? "" })
     },
     { test: isRunawayProviderError, line: "the model ran out of time on its answer - try again" },
     {
@@ -458216,7 +458216,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     at: number(),
     items: array(object({ name: string(), state: checkStateSchema }))
   });
-  const CREW_STOP_OWNERS = ["task", "firstmate", "outside", "captain"];
+  const STUDIO_STOP_OWNERS = ["task", "gm", "outside", "person"];
   const recordDeliveryFactSchema = object({
     basis: _enum(["checked", "stated", "unread"]),
     text: string().min(1),
@@ -458240,7 +458240,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The actual product, service or device the claim requires. */
     boundary: words$1,
     /**
-     * INF-1824: what a run uses or reaches that needs the captain's consent, in
+     * INF-1824: what a run uses or reaches that needs the person's consent, in
      * the check's own words. Declared, a run of this check needs its approval.
      */
     resources: words$1.optional(),
@@ -458249,7 +458249,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * The test, journey or manual step that observes this scenario, named at
      * plan time. Absent when no check the task can run reaches it: its gap
-     * goes to the captain with the plan, before code (a planned gap).
+     * goes to the person with the plan, before code (a planned gap).
      */
     observedBy: words$1.optional()
   });
@@ -458349,7 +458349,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     action: words$1,
     destination: words$1,
     audience: words$1,
-    visibility: _enum(["captain-only", "others", "uncertain"]),
+    visibility: _enum(["person-only", "others", "uncertain"]),
     persistent: boolean(),
     purpose: words$1,
     lastingEffects: words$1,
@@ -458393,9 +458393,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     head,
     scenario: id,
     /**
-     * INF-4446: the yes on the task's Already allowed list that the crewmate
+     * INF-4446: the yes on the task's Already allowed list that the helper
      * judged covers the check's declared resources and cost per run: a kept
-     * yes's card, `standing` for the captain's standing override, or a `d:` direction id. The
+     * yes's card, `standing` for the person's standing override, or a `d:` direction id. The
      * approval rests on that yes, with no new card, while it stands.
      */
     allowance: string().min(1).max(200).optional()
@@ -458468,7 +458468,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * run of a check it started is observed there.
      */
     startHead: head.optional(),
-    /** Source of the approval, once granted: a kept card, standing override, or a direction the task's crew is served. */
+    /** Source of the approval, once granted: a kept card, standing override, or a direction the task's studio is served. */
     yes: string().min(1).max(200).optional(),
     /** The named source as of the request, never rebound to later words under the same id. */
     allowanceSnapshot: object({ at: number(), revision: number().int().positive().optional() }).optional()
@@ -458520,8 +458520,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       })
     )
   });
-  const crewBandSchema = _enum(["room", "conserve", "near_floor", "unknown"]);
-  const crewDecidedBySchema = _enum([
+  const studioBandSchema = _enum(["room", "conserve", "near_floor", "unknown"]);
+  const studioDecidedBySchema = _enum([
     "named",
     "pinned",
     "band",
@@ -458545,7 +458545,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The model as `provider/id`, named through the one model-name lookup. */
     model: string(),
     picked: boolean(),
-    band: crewBandSchema.optional(),
+    band: studioBandSchema.optional(),
     /**
      * Its allowance was used up and it keeps going on the account's credits
      * (routing's `credits` band); its `band` then reads `near_floor`.
@@ -458576,7 +458576,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     levels: array(slotSchema).optional()
   });
   const modelChoiceSchema = object({
-    decidedBy: crewDecidedBySchema,
+    decidedBy: studioDecidedBySchema,
     floorPercent: number(),
     /** Ranked as the router ranked them: the picked one and those eligible beside it. */
     candidates: array(modelChoiceCandidateSchema),
@@ -458593,7 +458593,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * The models weighed at a level the ladder tried that could not take the
      * work - used up, or unable to serve this turn - each with its outcome
-     * (INF-11730, the captain's "show them dimmed, with why"); on a decision
+     * (INF-11730, the person's "show them dimmed, with why"); on a decision
      * saved before it, those its saved status marks; absent when there are none.
      */
     dropped: array(modelChoiceCandidateSchema).optional(),
@@ -458632,7 +458632,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const modelSwitchSchema = object({
     at: number(),
-    by: _enum(["captain", "firstmate"]),
+    by: _enum(["person", "gm"]),
     model: string().min(1).optional(),
     level: slotSchema.optional(),
     to: string().min(1).optional(),
@@ -458658,7 +458658,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const effortSwitchSchema = object({
     at: number(),
-    by: _enum(["captain", "firstmate"]),
+    by: _enum(["person", "gm"]),
     running: reasoningSchema.shape.level.optional(),
     before: reasoningChoiceSchema.optional(),
     /** `before` was Persistent (Max with its mark), with its time budget's start when one began. */
@@ -458714,12 +458714,12 @@ ${FRAME_KEYBOARD_SCRIPT}
   const taskPolicyEditsSchema = object({
     delivery: repoDeliverySchema.nullable().optional(),
     autonomy: boolean().nullable().optional(),
-    /** With `autonomy` true: the direction that set it at start; absent for the captain's own words. */
+    /** With `autonomy` true: the direction that set it at start; absent for the person's own words. */
     autonomyDirection: startDirectionSchema.nullable().optional(),
     rigor: rigorSchema.nullable().optional(),
     /**
      * The task's own Decision cards (docs/fleet.md, "Decision cards"), on the
-     * captain's words; null follows the repository again. It is no merge
+     * person's words; null follows the repository again. It is no merge
      * policy: it moves no revision and holds on an answer task too.
      */
     decisionCards: decisionCardsSchema.nullable().optional()
@@ -458772,7 +458772,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   ]);
   const deliverableSchema = _enum(["answer", "change", "operation"]);
   const escalationSchema = object({
-    /** The task key whose result the captain rejected. */
+    /** The task key whose result the person rejected. */
     from: string(),
     /** 1-based position in the lineage; bounded by `maxEscalations`. */
     attempt: number().int().positive(),
@@ -458785,9 +458785,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     kind: workKindSchema,
     /** Work persists across turns until explicitly finished. */
     ongoing: boolean().optional(),
-    /** The area of a game's work it belongs to, as the first mate named it (`./workAreas.ts`). */
+    /** The area of a game's work it belongs to, as the GM named it (`./workAreas.ts`). */
     area: savedWorkAreaSchema.optional(),
-    /** The first mate's requested intelligence; premium still needs the captain's ask. */
+    /** The GM's requested intelligence; premium still needs the person's ask. */
     intelligence: intelligenceBucketSchema.optional(),
     /** The task whose report is the spec or the reproduction, when one exists. */
     basis: string().optional(),
@@ -458799,9 +458799,9 @@ ${FRAME_KEYBOARD_SCRIPT}
      * shape; the task record never stores it.
      */
     basis_verified: boolean().optional(),
-    /** The captain asked for premium in words. */
+    /** The person asked for premium in words. */
     premium_ask: boolean().optional(),
-    /** The captain named a specific model (bare id or provider-qualified key). */
+    /** The person named a specific model (bare id or provider-qualified key). */
     override_model_id: string().optional(),
     /**
      * The Difficulty level a switch of the started task chose, with the app's
@@ -458818,16 +458818,16 @@ ${FRAME_KEYBOARD_SCRIPT}
      * why; nothing ever waits for it.
      */
     review_model: string().optional(),
-    /** Only the captain requests a faster speed; absent inherits the model default. */
-    override_speed: crewSpeedSchema.optional(),
+    /** Only the person requests a faster speed; absent inherits the model default. */
+    override_speed: studioSpeedSchema.optional(),
     /**
-     * The captain named this task's reasoning effort. It wins over the
+     * The person named this task's reasoning effort. It wins over the
      * Settings → Models choice and the level's default for this task alone,
      * capped to what the serving model offers; absent inherits them.
      */
     override_reasoning: reasoningChoiceSchema.optional(),
     /**
-     * The captain named OpenAI's Persistent level for this task: only beside
+     * The person named OpenAI's Persistent level for this task: only beside
      * `override_reasoning` max, so a version that knows no Persistent runs Max
      * (docs/task-record.md, "Requested reasoning").
      */
@@ -458838,29 +458838,29 @@ ${FRAME_KEYBOARD_SCRIPT}
      * again clears it, so a new budget starts.
      */
     persistent_since: number().int().nonnegative().optional(),
-    /** The task the captain rejected; the Firstmate's escalation ask (S4). */
+    /** The task the person rejected; the GM's escalation ask (S4). */
     escalate_from: string().optional(),
     /** The host's stamp for that ask (S4). */
     escalation: escalationSchema.optional(),
     /** How the kind was established, for the audit row (e.g. `classifier:xai/grok-4.6`). */
     kind_source: string().optional(),
     /**
-     * The captain said in words how carefully this work should ship
-     * (delivery rigor phase 2). The Firstmate passes it only then, the way it
+     * The person said in words how carefully this work should ship
+     * (delivery rigor phase 2). The GM passes it only then, the way it
      * passes `premium_ask`; the host derives the rigor from it and the other
      * facts (`src/shared/rigor.ts`).
      */
     rigor_ask: rigorSchema.optional(),
     /**
-     * The captain asked in words for this task to ship at a different
-     * posture than the repository's default. The Firstmate passes it only
+     * The person asked in words for this task to ship at a different
+     * posture than the repository's default. The GM passes it only
      * then, the way it passes `rigor_ask`; the host uses it for this task
      * alone (`deliveryFor` in `./repos.ts`) and the repo is unchanged.
      */
     delivery_ask: repoDeliverySchema.optional(),
     /**
-     * The captain said in words whether this task's green work may be merged
-     * by the fleet itself or should be brought to him first. The Firstmate
+     * The person said in words whether this task's green work may be merged
+     * by the fleet itself or should be brought to him first. The GM
      * passes it only then, the way it passes `rigor_ask`; the host uses it
      * for this task alone (`autonomyFor` in `./repos.ts`) and the
      * repository's default is unchanged. `false` is an ask too - "ask me
@@ -458869,15 +458869,15 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     autonomy_ask: boolean().optional(),
     /**
-     * The captain's heard standing direction, with its item, that the first
-     * mate cited for `autonomy_ask` true at the start (`startDirectionSchema`);
+     * The person's heard standing direction, with its item, that the 
+     * GM cited for `autonomy_ask` true at the start (`startDirectionSchema`);
      * the host sets it only after checking the direction, never from the ask.
      */
     autonomy_direction: startDirectionSchema.optional(),
     /**
-     * The captain said in words where this task runs (docs/helper.md, "A
+     * The person said in words where this task runs (docs/work-mode.md, "A
      * task's own Runs on"): a computer that runs work by its device id, or
-     * `this-mac` (`RUNS_ON_THIS_MAC`). The Firstmate passes it only then, at
+     * `this-mac` (`RUNS_ON_THIS_MAC`). The GM passes it only then, at
      * spawn or with update_task before the task starts; it wins over the
      * project's Runs on for this task and for each part of it with none of
      * its own. Absent follows the parent's, else the project's.
@@ -458900,15 +458900,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     }).optional(),
     /** A started task's move to another computer, written only by the host (`computerMoveSchema`). */
     computer_move: computerMoveSchema.optional(),
-    /** The captain's keep of the task in its computer's heavy-run line, written only by the host (`lineKeepSchema`). */
+    /** The person's keep of the task in its computer's heavy-run line, written only by the host (`lineKeepSchema`). */
     line_kept: lineKeepSchema.optional(),
     /** What the app keeps of a started Automatic task for its computer's own work hours, written only by the host (`hoursWatchSchema`). */
     hours_watch: hoursWatchSchema.optional(),
     /** What the app's own moves of its waiting heavy runs read, written only by the host (`waitMoveSchema`). */
     wait_move: waitMoveSchema.optional(),
-    /** A switch to another model waiting for its crewmate's turn to end, written only by the host (`modelSwitchSchema`). */
+    /** A switch to another model waiting for its helper's turn to end, written only by the host (`modelSwitchSchema`). */
     model_switch: modelSwitchSchema.optional(),
-    /** A change of effort waiting for its crewmate's turn to end, written only by the host (`effortSwitchSchema`). */
+    /** A change of effort waiting for its helper's turn to end, written only by the host (`effortSwitchSchema`). */
     effort_switch: effortSwitchSchema.optional(),
     /** A cancelled move the computer it waited on has not confirmed yet, written only by the host (`moveCancelSchema`). */
     move_cancel: moveCancelSchema.optional(),
@@ -458919,42 +458919,42 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** What it left on computers it moved off while they were out of reach, written only by the host (`awayCopySchema`). */
     away_copies: array(awayCopySchema).max(16).optional(),
     /**
-     * The Firstmate's own declaration, made when it creates the task: this is
+     * The GM's own declaration, made when it creates the task: this is
      * an internal step of a sequence it is running for an ask, whose answer is
      * handed to the next step (docs/sequences.md). Its judgment, taught by its
      * instructions - never inferred by the host, which only stores it and
      * honours it: `settle_task` done, why answered, closes an answer task only when it
      * was declared this way, and the brief tells such a step that its report
      * is the answer handed on. Absent - the default, and every row from
-     * before it - is the captain's own ask, his to close.
+     * before it - is the person's own ask, his to close.
      */
     internal_step: boolean().optional(),
     /**
-     * Who does the task: the first mate itself, for work only it can do with
+     * Who does the task: the GM itself, for work only it can do with
      * its own tools, such as a change in the app (docs/task-graph.md, "A task
-     * assigned to the first mate"); a crewmate when absent. A start on such a
-     * task - the captain's Start, start_now or the ready sweep once its
-     * `blocks` waits clear - hands it to the first mate and opens no crewmate.
-     * A typed fact the first mate or the host declares when filing it; the
+     * assigned to the GM"); a helper when absent. A start on such a
+     * task - the person's Start, start_now or the ready sweep once its
+     * `blocks` waits clear - hands it to the GM and opens no helper.
+     * A typed fact the GM or the host declares when filing it; the
      * host never infers it from words.
      */
-    doer: _enum(["firstmate"]).optional(),
+    doer: _enum(["gm"]).optional(),
     /**
-     * The first mate's declaration that this answer task reads words from
+     * The GM's declaration that this answer task reads words from
      * outside its project's own people, such as issues and pull requests
      * strangers open (docs/agents-reach.md, "An unsafe data reader"): its session
      * gets no shell, no browser and no subagent, its file reads stay in its
      * working copy, its reads where the project lives stay in its own project
      * and arrive fenced, its web is public pages only, a new address waiting
-     * once it holds something of the captain's, and every write it makes there
-     * waits for the captain's click on one host card. The host refuses it on a task that is
+     * once it holds something of the person's, and every write it makes there
+     * waits for the person's click on one host card. The host refuses it on a task that is
      * not an answer, and the task runs only on the computer keeping the record.
      */
     unsafe_data_reader: boolean().optional(),
     /**
      * The shape this task's report must carry as its typed result (INF-799
      * piece 1): a JSON Schema object with an object at its root, declared by
-     * the first mate when it plans or spawns the task. The host prints it in
+     * the GM when it plans or spawns the task. The host prints it in
      * the brief and checks each report's `result` against it, refusing a
      * mismatch by naming the first failing field (`src/core/tasks/taskResult.ts`).
      */
@@ -458962,7 +458962,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * The task, by key, whose last commit this task's working copy starts at
      * (INF-799 piece 1): its branch head while its working copy is present,
-     * else its kept ref. Declared by the first mate; the host checks it holds
+     * else its kept ref. Declared by the GM; the host checks it holds
      * when it is named and again when the task starts.
      */
     branch_from: string().optional(),
@@ -458970,7 +458970,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * The tasks, by key in the order listed, whose saved work this task
      * brings in, each as one commit of its own (docs/programs.md, "Parts that
      * combine"): written by the program runner when a task() call's `from`
-     * lists two or more parts, or declared by the first mate. Never beside
+     * lists two or more parts, or declared by the GM. Never beside
      * `branch_from`: the task starts at the branch work goes into, and its
      * brief names each listed task's saved commit.
      */
@@ -458978,7 +458978,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * The earlier part of a plan, by key, whose approved merge starts this
      * task (docs/task-graph.md, "A part that starts at approval"): one of its
-     * `blocks` prerequisites, declared by the first mate to name which wait
+     * `blocks` prerequisites, declared by the GM to name which wait
      * the start follows. On batched pull requests a wait starts the task at
      * its approval without the mark too, unless `needs_merge` names it.
      */
@@ -458986,20 +458986,20 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * The `blocks` prerequisites, by key, whose merge this task needs, not
      * only their code (docs/task-graph.md, "A part that starts at approval"):
-     * declared by the first mate, such as for a release. Each one waits for
+     * declared by the GM, such as for a release. Each one waits for
      * its merge on batched pull requests too.
      */
     needs_merge: array(string()).optional(),
     /**
-     * The first mate's mark on a task whose only job is an outside action
+     * The GM's mark on a task whose only job is an outside action
      * that waits on work, such as closing a work item (docs/task-graph.md,
      * "A side-effect task"): every one of its waits needs the merge, the ones
      * added later too, so no approval starts or releases it.
      */
     side_effect: boolean().optional(),
     /**
-     * When a side-effect task's outside action may happen, set by the first
-     * mate from how the project ships (docs/task-graph.md, "A side-effect
+     * When a side-effect task's outside action may happen, set by the 
+     * GM from how the project ships (docs/task-graph.md, "A side-effect
      * task"): `tag` keeps it unstarted until one tag, matching
      * `side_effect_tag` when set, holds all the merged work it waits on, a
      * merged wait or a finished wait's merged part; `merge`, or none, starts
@@ -459028,7 +459028,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     branch: string().optional(),
     /**
      * The branch this task starts from and its change goes into, written by
-     * the first mate from the captain's words for this one piece of work
+     * the GM from the person's words for this one piece of work
      * (docs/forge.md, "A task's own branch"). It wins over the project's
      * working branch and the host's default branch (`branchWorkGoesInto`),
      * and a change going into a branch other than the project's working
@@ -459037,9 +459037,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     into: string().optional(),
     /**
      * The program this task runs (INF-799 piece 2, docs/programs.md): a plain
-     * JavaScript script the first mate declared, the args it reads, and the
+     * JavaScript script the GM declared, the args it reads, and the
      * upper bound it proposed on the script's task() calls. A task with a
-     * program has no crewmate and no working copy: the host's runner
+     * program has no helper and no working copy: the host's runner
      * evaluates the script in its own process and files each task() call as
      * a part, a child task. The host checks that the script compiles and
      * imports nothing, and reads nothing of what it means.
@@ -459063,14 +459063,14 @@ ${FRAME_KEYBOARD_SCRIPT}
       label: string(),
       /** The script's choice, not a model pin or permission to use premium. */
       intelligence: intelligenceBucketSchema.optional(),
-      /** The model the captain named for the part; the pin itself is `override_model_id`. */
+      /** The model the person named for the part; the pin itself is `override_model_id`. */
       model: string().optional()
     }).optional(),
-    /** Firstmate's stated reason for skipping a plan; the host does not judge it. */
+    /** GM's stated reason for skipping a plan; the host does not judge it. */
     skipped_plan_because: string().optional(),
     /**
      * The rigor the host derived at dispatch and stamped here, so a queued
-     * row and the record both carry what the crewmate was told. Absent on a
+     * row and the record both carry what the helper was told. Absent on a
      * row dispatched before phase 2, and on a `review` task, which ships
      * nothing.
      */
@@ -459085,7 +459085,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * The autonomy the host derived at dispatch and stamped here, beside the
      * rigor, so the record carries what the task was commissioned under.
-     * Provenance only: every reader - the settle refusal, `crew_status`, the
+     * Provenance only: every reader - the settle refusal, `studio_status`, the
      * fact strip - derives the EFFECTIVE value live from the ask and the
      * repository, so flipping a repository's default reaches the work
      * already in flight.
@@ -459097,7 +459097,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * the adapter answered in its place (S7b). One reason line on the routing
      * decision; absent on an ordinary answer. It replaced `kind_confidence`,
      * which nothing ever filled - the decision interface carries no
-     * confidence, on the captain's call.
+     * confidence, on the person's call.
      */
     kind_detail: string().optional(),
     /**
@@ -459117,9 +459117,9 @@ ${FRAME_KEYBOARD_SCRIPT}
      *
      * The host renders the brief from each at each start.
      *
-     * Work the first mate declared works in the project's folder
+     * Work the GM declared works in the project's folder
      * (`in_folder` on its ask, INF-567) carries `folder: true`: its brief is
-     * the first mate's intent, it runs on the computer keeping the folder
+     * the GM's intent, it runs on the computer keeping the folder
      * whatever the project's Runs on says, and it closes as any task does.
      */
     in_place: union([
@@ -459138,7 +459138,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         /** What found the folder so (INF-572); absent on a repair a merge filed before it. */
         noticed: folderNoticedSchema.optional(),
         /**
-         * Where the repair's crewmate works when the folder was missing as it
+         * Where the repair's helper works when the folder was missing as it
          * started: the nearest folder above it that exists (INF-572). A resume
          * opens there again, even once the folder is back; a new start reads
          * the project's folder again and opens in it when it is there (INF-757).
@@ -459205,7 +459205,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     review_of: string().optional(),
     /**
-     * The first mate's declaration that this task works in its project's
+     * The GM's declaration that this task works in its project's
      * own folder, not a working copy (INF-567): the host stamps
      * `in_place: { folder: true }` from it.
      */
@@ -459274,7 +459274,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     kind: _enum(["plan", "research", "reproduce", "review"]).optional(),
     /** R4, R6: the key of the verified basis. */
     basis: string().optional(),
-    /** R1b: the key of the attempt the captain rejected. */
+    /** R1b: the key of the attempt the person rejected. */
     escalatedFrom: string().optional(),
     /** A review: the key of the builder whose change it reads. */
     reviewOf: string().optional(),
@@ -459286,7 +459286,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * credits (INF-9161).
      */
     kept: boolean().optional(),
-    /** R0: the served model is the one the captain named. */
+    /** R0: the served model is the one the person named. */
     named: boolean().optional(),
     /** The served model is pinned in Settings, which outranks every slot. */
     pinned: boolean().optional(),
@@ -459327,7 +459327,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Tasks carrying it now, at any state. */
     tasks: number()
   });
-  const tagSetterSchema = _enum(["decision", "captain", "firstmate"]);
+  const tagSetterSchema = _enum(["decision", "person", "gm"]);
   const taskTagViewSchema = object({
     id: string(),
     name: string(),
@@ -459476,7 +459476,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * The person's Take over, confirmed on the phone: `id` names the ask, so
      * one asked again after a dropped link is the same takeover. Answered once
-     * the work there started the first mate or refused; while it still runs
+     * the work there started the GM or refused; while it still runs
      * the answer says so.
      */
     [STANDBY_PHONE_TAKE_OVER]: {
@@ -459504,9 +459504,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The code of the link a command carries; absent from a computer already on the list. */
     code: string().regex(KEY_TEXT_PATTERN).optional(),
     /**
-     * The system and chip the asking computer runs (docs/devices.md, "Firstmate
+     * The system and chip the asking computer runs (docs/devices.md, "GM
      * for another system"), from protocol `FETCH_APP_SYSTEM_SINCE` on: the home
-     * answers the Firstmate published for them at its own version, or its own
+     * answers the GM published for them at its own version, or its own
      * when it is that system's. A computer that names neither gets the home's
      * own, as before; one that names a system the home cannot send is `none`.
      */
@@ -459523,7 +459523,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * Asks only whether the code is still open, and sends nothing (from
      * protocol 8.15): the home answers 204, or the same refusal. A command
-     * asks it before it downloads Firstmate from its published release
+     * asks it before it downloads GM from its published release
      * (docs/devices.md, "Joining by a command"), and only this home's own
      * command does, so no older home is ever asked it.
      */
@@ -459556,7 +459556,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     system: deviceSystemSchema.optional(),
     /**
-     * A computer that already hosts its own first mate, or runs work for
+     * A computer that already hosts its own GM, or runs work for
      * another, joins as one that only controls, whatever the link was made for
      * (docs/devices.md, "A computer that only controls"). An older home refuses
      * the field as malformed before spending the link, and the computer then
@@ -459639,7 +459639,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         /** The contract version the device speaks (`PROTOCOL_VERSION`); the version rule reads its major. */
         protocolVersion: versionSchema,
         /**
-         * The version of Firstmate the device runs, the app's own, which the
+         * The version of GM the device runs, the app's own, which the
          * home says in Settings -> Devices when it is not its own
          * (docs/devices.md, "Another version"). Absent from a device too old
          * to say it.
@@ -459647,7 +459647,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         appVersion: string().min(1).max(64).optional(),
         /**
          * A computer that runs work went back to the copy it kept, because the
-         * one an update brought did not reach the home (docs/helper.md, "A copy
+         * one an update brought did not reach the home (docs/work-mode.md, "A copy
          * that does not start"), which is the home's own version, the one it
          * sent. Said until the home has heard it.
          */
@@ -459678,7 +459678,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         cursor: connectionCursorSchema.optional(),
         /**
          * A computer's join dials once only to hear the home's name
-         * (docs/helper.md, "Joining"): the home welcomes it, and counts
+         * (docs/work-mode.md, "Joining"): the home welcomes it, and counts
          * nothing of it as that computer in reach, so Devices can tell a
          * computer whose work never reached the home since it joined.
          */
@@ -459686,7 +459686,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         automaticStartup: automaticStartupSchema.optional(),
         /**
          * What this connection of the device does (docs/connection.md,
-         * "Hello"): `view`, Firstmate open there controlling this one, or
+         * "Hello"): `view`, GM open there controlling this one, or
          * `work`, its work. A Mac that does both says it on each; absent, a
          * device does what its kind does, and a Mac its work.
          */
@@ -459753,9 +459753,9 @@ ${FRAME_KEYBOARD_SCRIPT}
       /** Authenticated routing alternatives; absent on an older home. */
       addresses: array(dialAddressSchema).optional(),
       /**
-       * Which home of its record this is: 1 until the first mate moves to
+       * Which home of its record this is: 1 until the GM moves to
        * another computer, then one more at each move (`home-move`,
-       * docs/devices.md "Moving the first mate"). A device that heard a higher
+       * docs/devices.md "Moving the GM"). A device that heard a higher
        * number refuses this home. Absent on a home from before, read as 1.
        */
       homeNumber: number().int().positive().optional(),
@@ -459776,7 +459776,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       /**
        * For a computer that runs work alone: whether its version may take new
        * work from this home, which needs the same major (`takesWork`,
-       * docs/helper.md). Absent for a view.
+       * docs/work-mode.md). Absent for a view.
        */
       takesWork: boolean().optional(),
       /**
@@ -459788,7 +459788,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       /**
        * For a computer that runs work: whether it runs on the home's own Mac,
        * as the home found where it joined from (`onThisMac` on its list), which
-       * decides the priority its work runs at (docs/helper.md, "In the
+       * decides the priority its work runs at (docs/work-mode.md, "In the
        * background"). Absent for a view, and while the home's list does not
        * say (protocol 9.1).
        */
@@ -459851,7 +459851,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     object({ t: literal("unpaired") }),
     /**
      * To a window whose hello listed `device-abilities`, once its computer's
-     * Can control your first mate went off (docs/devices.md, "What a computer
+     * Can control your GM went off (docs/devices.md, "What a computer
      * can do"): the last frame it is sent, before the `controlOff` close. It
      * stays on the list and stops dialing as a window until told control is on.
      */
@@ -459866,20 +459866,20 @@ ${FRAME_KEYBOARD_SCRIPT}
     height: number().int().min(TASK_BROWSER_PAGE_MIN.height).max(TASK_BROWSER_PAGE_MAX.height)
   });
   const TASK_BROWSER_PAGES_MAX = 2;
-  const TASK_BROWSER_STOPS = ["captain", "crewmate", "idle", "gone", "task-closed"];
+  const TASK_BROWSER_STOPS = ["person", "helper", "idle", "gone", "task-closed"];
   const browserIdentity = {
     session: string().optional(),
     generation: number().int().positive().optional()
   };
-  const TASK_BROWSER_CONTROLS = ["waiting", "taking", "captain"];
+  const TASK_BROWSER_CONTROLS = ["waiting", "taking", "person"];
   const TASK_BROWSER_PASTE_MAX = Math.floor(CONNECTION_MAX_FRAME_BYTES / 8);
   const TASK_BROWSER_REQUEST_MAX = 200;
   const taskBrowserRequestSchema = object({
     reason: string().min(1).max(TASK_BROWSER_REQUEST_MAX),
     after: string().min(1).max(TASK_BROWSER_REQUEST_MAX),
     /**
-     * The crewmate declared it asks the captain to sign in
-     * (docs/task-browser.md, "Signed-in sites"): the captain's Take control opens the
+     * The helper declared it asks the person to sign in
+     * (docs/task-browser.md, "Signed-in sites"): the person's Take control opens the
      * site in the computer's kept profile. The host never guesses it.
      */
     signIn: literal(true).optional()
@@ -459903,7 +459903,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     id: number().int().positive(),
     kind: _enum(TASK_BROWSER_ASK_KINDS),
     site: string(),
-    /** A passkey the captain let run with Use passkey: Chrome's own prompt answers it now. */
+    /** A passkey the person let run with Use passkey: Chrome's own prompt answers it now. */
     allowed: literal(true).optional()
   });
   const TASK_BROWSER_DIALOG_KINDS = ["alert", "confirm", "prompt"];
@@ -459943,74 +459943,74 @@ ${FRAME_KEYBOARD_SCRIPT}
        */
       pages: array(taskBrowserPageSchema).max(TASK_BROWSER_PAGES_MAX).optional(),
       page: number().int().min(1).max(TASK_BROWSER_PAGES_MAX).optional(),
-      /** What the crewmate did last, in a few words; never what it typed. */
+      /** What the helper did last, in a few words; never what it typed. */
       did: string().optional(),
-      /** Who holds it besides the crewmate; absent while it is the crewmate's. */
+      /** Who holds it besides the helper; absent while it is the helper's. */
       control: _enum(TASK_BROWSER_CONTROLS).optional(),
       request: taskBrowserRequestSchema.optional(),
-      /** The captain has handed it back: it may hold what he signed in to, until it stops. */
+      /** The person has handed it back: it may hold what he signed in to, until it stops. */
       returned: literal(true).optional(),
       /**
-       * Started by the captain's own click on a page from the task's project
+       * Started by the person's own click on a page from the task's project
        * (docs/task-browser.md, "A page from the project"): his alone, so the
-       * view closes it rather than handing it to a crewmate.
+       * view closes it rather than handing it to a helper.
        */
       own: literal(true).optional(),
       /**
-       * While the captain holds it, the computer it runs on can hide the page
-       * from the crewmate at Return control (`return-hides-page`,
+       * While the person holds it, the computer it runs on can hide the page
+       * from the helper at Return control (`return-hides-page`,
        * docs/task-browser.md, "Hiding the page"); a view offers the tick only
        * then, so an older computer is never asked for what it would drop.
        */
       canHide: literal(true).optional(),
       /**
        * The signed-in sites this browser may use (docs/task-browser.md,
-       * "Signed-in sites"): one the captain let it use on its request card,
-       * one whose rule lets tasks use it without asking, or one the captain
+       * "Signed-in sites"): one the person let it use on its request card,
+       * one whose rule lets tasks use it without asking, or one the person
        * signed in to as he held it. Absent while it may use none.
        */
       saved: array(string()).min(1).max(SAVED_SIGN_INS_PER_TASK).optional(),
       /**
-       * Its pages run in the computer's kept profile, where the captain's
+       * Its pages run in the computer's kept profile, where the person's
        * sign-ins stay (docs/task-browser.md, "Signed-in sites"); absent while
        * they run in its own empty context.
        */
       kept: literal(true).optional(),
       /**
        * The computer that runs work it runs on, by the name the home gives it,
-       * whose kept profile holds what the captain signs in to there; the home
-       * adds it, and it is absent for a browser on the first mate's computer.
+       * whose kept profile holds what the person signs in to there; the home
+       * adds it, and it is absent for a browser on the GM's computer.
        */
       computer: string().min(1).max(256).optional(),
       /**
-       * While the captain holds it in the kept profile, the captain's rule for
+       * While the person holds it in the kept profile, the person's rule for
        * the page's site on the computer it runs on (docs/task-browser.md, "The
        * rule"): the Return control question starts from it. Absent while that
        * computer lists no sign-in for the site.
        */
       rule: _enum(["ask", "automatic"]).optional(),
       /**
-       * While the captain holds it in the kept profile, the wider site the
+       * While the person holds it in the kept profile, the wider site the
        * page's sign-in would be kept under when its cookies cover a name above
        * the page's (docs/task-browser.md, "The rule"): the Return control
        * question names it. Absent while that is the page's own site.
        */
       keepAs: string().min(1).optional(),
       /**
-       * While the captain does not hold it, the signed-in site the computer it
+       * While the person does not hold it, the signed-in site the computer it
        * runs on keeps for the page's site, which a request card offers;
        * absent when it keeps none the browser does not already use.
        */
       offer: offeredSignInSchema.optional(),
-      /** While the captain holds it, what its page asks the captain now (docs/task-browser.md, "A site's asks"). */
+      /** While the person holds it, what its page asks the person now (docs/task-browser.md, "A site's asks"). */
       ask: taskBrowserAskSchema.optional(),
-      /** While the captain holds it, the dialog its page waits on the captain to answer (docs/task-browser.md, "A page's dialog"). */
+      /** While the person holds it, the dialog its page waits on the person to answer (docs/task-browser.md, "A page's dialog"). */
       dialog: taskBrowserDialogSchema.optional(),
-      /** While the captain holds it, the passkey request it last told the site no to. */
+      /** While the person holds it, the passkey request it last told the site no to. */
       told: taskBrowserToldSchema.optional(),
-      /** While the captain holds it, a move to another app it last refused, when no passkey was told since. */
+      /** While the person holds it, a move to another app it last refused, when no passkey was told since. */
       toldApp: taskBrowserToldAppSchema.optional(),
-      /** While the captain holds it, a refused call to a program on its computer that Allow once can let through. */
+      /** While the person holds it, a refused call to a program on its computer that Allow once can let through. */
       reach: taskBrowserReachSchema.optional(),
       /**
        * Nothing answers at the loopback address its page is on: a connection
@@ -460020,7 +460020,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       unanswered: literal(true).optional(),
       /**
        * While nothing answers there, HeyGM runs the start command its
-       * crewmate saved for the page and waits for it to answer
+       * helper saved for the page and waits for it to answer
        * (docs/task-browser.md, "Starting a page again").
        */
       starting: literal(true).optional(),
@@ -460111,21 +460111,21 @@ ${FRAME_KEYBOARD_SCRIPT}
       command: _enum(["selectAll", "undo", "redo", "cut", "copy", "paste"]).optional(),
       /**
        * With paste, the words on the clipboard of the computer whose window
-       * the captain pressed it in, which need not be the page's own. Without
+       * the person pressed it in, which need not be the page's own. Without
        * it, the page pastes from its own computer's clipboard.
        */
       clipboard: string().max(TASK_BROWSER_PASTE_MAX).optional()
     }),
     object({ kind: literal("go"), go: _enum(["back", "forward", "reload"]) }),
-    /** The captain's pick in the page selector: the page his input and the crewmate's next look go to. */
+    /** The person's pick in the page selector: the page his input and the helper's next look go to. */
     object({ kind: literal("page"), page: number().int().min(1).max(TASK_BROWSER_PAGES_MAX) }),
     /**
-     * What the captain typed or pasted in the address field, as typed: the
+     * What the person typed or pasted in the address field, as typed: the
      * page's computer reads it. Like a paste, it fits one connection frame.
      */
     object({ kind: literal("open"), url: string().min(1).max(TASK_BROWSER_PASTE_MAX) }),
     /**
-     * The captain's Open over http on the line under the row
+     * The person's Open over http on the line under the row
      * (docs/task-browser.md, "Open over http"): what they typed whose https did
      * not answer, or the plain-http address the page rests on. The page's
      * computer reads it again and allows its origin over http until Return
@@ -460133,7 +460133,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     object({ kind: literal("http"), url: string().min(1).max(TASK_BROWSER_PASTE_MAX) }),
     /**
-     * The captain's OK (`accept`) or Cancel on the page's dialog numbered `id`
+     * The person's OK (`accept`) or Cancel on the page's dialog numbered `id`
      * (docs/task-browser.md, "A page's dialog"); with OK on a prompt, `text` is
      * the answer the page gets.
      */
@@ -460261,7 +460261,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     durationMs: number().int().positive()
   });
   const taskCardHoldsShape = {
-    /** Its latest version's files for the captain, a merge card's from its saved story included. */
+    /** Its latest version's files for the person, a merge card's from its saved story included. */
     files: array(cardFileSchema).min(1).optional(),
     /** Its latest version's pictures in body order, demo posters with their recording. */
     pictures: array(taskCardPictureSchema).min(1).optional(),
@@ -460340,7 +460340,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         task.requiredAction?.result ?? (task.closedReason === "failed" ? "Failed" : "")
       );
     }
-    if (task.requiredAction && stepAsksCaptain(task.requiredAction))
+    if (task.requiredAction && stepAsksPerson(task.requiredAction))
       return reading("waiting", stepStatusWords(task.requiredAction));
     if (task.answerNoteId)
       return {
@@ -460364,15 +460364,15 @@ ${FRAME_KEYBOARD_SCRIPT}
       return reading("working", taskStatusSwitchingModel());
     if (task.status === "active" && task.backlogSince !== void 0) {
       const stop = task.backlogStop;
-      const reason2 = !stop ? STARTED_BACKLOG_REASON : stop.by === "review" ? taskStatusStoppedByReview({ review: stop.review ?? "", why: stop.why }) : taskStatusStoppedByCrewmate({ why: stop.why });
+      const reason2 = !stop ? STARTED_BACKLOG_REASON : stop.by === "review" ? taskStatusStoppedByReview({ review: stop.review ?? "", why: stop.why }) : taskStatusStoppedByHelper({ why: stop.why });
       return { ...reading("backlog", reason2), since: task.backlogSince };
     }
     if (task.startNotice && (task.status === "open" || task.status === "active")) {
       const mark = task.startPolicy === "on-request" ? "backlog" : "queued";
       return reading(mark, "Could not start");
     }
-    if (task.status === "open" && task.firstmate === "handed")
-      return reading("working", taskStatusWithFirstmate());
+    if (task.status === "open" && task.gm === "handed")
+      return reading("working", taskStatusWithGm());
     if (task.status === "open") {
       const mark = task.partsStatus ?? (task.startPolicy === "on-request" ? "backlog" : "queued");
       if (task.queueWait) return reading(mark, task.queueWait.line);
@@ -460381,7 +460381,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       if (away) return awayReading(mark, holds);
       return reading(
         mark,
-        holds ?? (mark === "backlog" ? task.firstmate === "assigned" ? taskStatusFirstmateOnStart() : "Starts when you press Start" : "Starts by itself when ready")
+        holds ?? (mark === "backlog" ? task.gm === "assigned" ? taskStatusGmOnStart() : "Starts when you press Start" : "Starts by itself when ready")
       );
     }
     const waits = task.blockedBy ?? [];
@@ -460438,9 +460438,9 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const TIMELINE_SCHEMA_VERSION = 1;
   const TIMELINE_ACTORS = [
-    "captain",
-    "firstmate",
-    "crewmate",
+    "person",
+    "gm",
+    "helper",
     "supervisor",
     "host",
     "frame"
@@ -460512,7 +460512,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "card-exit",
     "effect-result",
     "card-seen",
-    // A crewmate's kept session.
+    // A helper's kept session.
     "session-action",
     "session-observation"
   ];
@@ -460540,7 +460540,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     links: array(timelineLinkSchema),
     /**
      * Bookkeeping or evidence a view may fold (Activity's folded and
-     * evidence places, a card's availability or seen mark, a crewmate's
+     * evidence places, a card's availability or seen mark, a helper's
      * actions); it stays on the timeline either way.
      */
     quiet: boolean(),
@@ -460605,9 +460605,9 @@ ${FRAME_KEYBOARD_SCRIPT}
   ]);
   const taskLinkTypeSchema = _enum(["blocks", "related", "discovered-from", "replaced-by"]);
   const taskEventActorSchema = _enum([
-    "captain",
-    "firstmate",
-    "crewmate",
+    "person",
+    "gm",
+    "helper",
     "supervisor",
     "host"
   ]);
@@ -460665,7 +460665,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     proof: boolean()
   });
   const taskDeliveryViewSchema = object({
-    captainAction: captainActionSchema.optional(),
+    personAction: personActionSchema.optional(),
     mode: taskDeliveryModeSchema,
     /** `prUrl`, `prNumber` and `changeLabel` name the task's current pull request. */
     prUrl: string().optional(),
@@ -460682,7 +460682,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     headSha: string().optional(),
     ci: _enum(["green", "red", "pending", "no-pr", "merged"]).optional(),
     ciAt: number().optional(),
-    /** Reported checks; a merge offer itself expresses the crew's judgment. */
+    /** Reported checks; a merge offer itself expresses the studio's judgment. */
     checks: checkSnapshotSchema.optional(),
     /**
      * When the host says the first check on that head started (INF-587):
@@ -460741,12 +460741,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The head the last COUNTED findings round read: a round is one per head. */
     reviewRoundSha: string().optional(),
     reviewCapAt: number().optional(),
-    reviewCapOwner: _enum(["firstmate", "captain"]).optional(),
-    /** The captain answered a Firstmate decision card on the task since the cap. */
+    reviewCapOwner: _enum(["gm", "person"]).optional(),
+    /** The person answered a GM decision card on the task since the cap. */
     capAnsweredAt: number().optional(),
     /**
      * The risk assessment on the task's newest completion card: the levels and
-     * lines its crewmate declared
+     * lines its helper declared
      * (docs/card-authoring.md "The risk chart"). No overall level exists.
      */
     risk: riskAssessmentSchema.optional()
@@ -460754,9 +460754,9 @@ ${FRAME_KEYBOARD_SCRIPT}
   const taskFlagsSchema = object({
     /** An uncleared `blocks` edge points at it. */
     blocked: boolean(),
-    /** A gate (quota-reset, at-time, captain) holds it. */
+    /** A gate (quota-reset, at-time, person) holds it. */
     held: boolean(),
-    /** An open decision card on it, a captain hold, or a dead blocker. */
+    /** An open decision card on it, a person hold, or a dead blocker. */
     needsYou: boolean(),
     /** Open, unblocked, unheld work: dispatches when its start policy is when-ready. */
     ready: boolean()
@@ -460859,21 +460859,21 @@ ${FRAME_KEYBOARD_SCRIPT}
     }),
     object({ ok: literal(false), text: string().min(1) })
   ]);
-  const crewStopViewSchema = strictObject({
-    by: _enum(["crewmate", "review"]),
+  const studioStopViewSchema = strictObject({
+    by: _enum(["helper", "review"]),
     /** The review's key, when the review stopped the change it reads. */
     review: string().optional(),
     why: string(),
     until: string()
   });
-  const CAPTAIN_GIVES = ["choice", "consent", "sign-in", "money", "device"];
+  const PERSON_GIVES = ["choice", "consent", "sign-in", "money", "device"];
   strictObject({
-    gives: _enum(CAPTAIN_GIVES),
+    gives: _enum(PERSON_GIVES),
     card: string()
   });
-  crewStopViewSchema.extend({
+  studioStopViewSchema.extend({
     /** A stop saved before owners were typed has none. */
-    owner: _enum(CREW_STOP_OWNERS).optional()
+    owner: _enum(STUDIO_STOP_OWNERS).optional()
   });
   const taskViewShape = {
     id: string(),
@@ -460892,12 +460892,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     program: literal(true).optional(),
     /**
-     * The task is assigned to the first mate (`WorkShape.doer`): `handed` once
+     * The task is assigned to the GM (`WorkShape.doer`): `handed` once
      * a start or its filing handed it over (docs/task-graph.md, "A task
-     * assigned to the first mate"), `assigned` before. Absent on every other
+     * assigned to the GM"), `assigned` before. Absent on every other
      * task, and on an older home, so the board draws such a task as any other.
      */
-    firstmate: _enum(["assigned", "handed"]).optional(),
+    gm: _enum(["assigned", "handed"]).optional(),
     /** Where it runs, in words, when another computer runs it; absent on this Mac. */
     place: taskPlaceSchema.optional(),
     /**
@@ -460908,7 +460908,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     computerMove: computerMoveViewSchema.optional(),
     /**
      * A switch of started work to another model that waits for its
-     * crewmate's turn to end or runs now (docs/task-record.md, "Switching a
+     * helper's turn to end or runs now (docs/task-record.md, "Switching a
      * started task to another model"). Absent otherwise, and on an older home.
      */
     modelSwitch: modelSwitchViewSchema.optional(),
@@ -460919,7 +460919,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     modelSwitchable: literal(true).optional(),
     /**
      * A change of started work's reasoning effort that waits for its
-     * crewmate's turn to end or reopens the conversation now
+     * helper's turn to end or reopens the conversation now
      * (docs/task-record.md, "Changing a started task's effort"). Absent
      * otherwise, and on an older home.
      */
@@ -460955,7 +460955,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * When each wait in `blockedBy` was recorded, by blocker key (INF-38): a
      * key with no known time is absent, and so is the whole field on an older
-     * home. A recorded wait's time, never when the crewmate stopped working.
+     * home. A recorded wait's time, never when the helper stopped working.
      */
     blockedSince: record(string(), number()).optional(),
     /**
@@ -460979,7 +460979,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * order they closed, oldest first. `closedIds` is absent on an older home.
      * `tree` counts every task under it at any depth the same way, on a board
      * row one of whose parts has parts of its own (the Tasks panel's count and
-     * bar, INF-13436's plan, the captain's choice "Count and bar read the
+     * bar, INF-13436's plan, the person's choice "Count and bar read the
      * whole tree"); absent on every other row, and from an older home.
      */
     children: object({
@@ -460998,18 +460998,18 @@ ${FRAME_KEYBOARD_SCRIPT}
     assignee: string().nullable(),
     model: string().nullable(),
     /**
-     * The intelligence slot the task's crewmate is served on: its newest
+     * The intelligence slot the task's helper is served on: its newest
      * routing decision's served slot - the weaker one when the ladder fell
      * back - or, on a row routed before `served` was recorded, the slot it
-     * asked for. Null when the task never routed. The crew stage paints it
-     * as the crewmate's solid.
+     * asked for. Null when the task never routed. The studio stage paints it
+     * as the helper's solid.
      */
     tier: slotSchema.nullable(),
     /**
-     * The reasoning the crewmate's session opened at on that model, as its
+     * The reasoning the helper's session opened at on that model, as its
      * newest dispatch recorded it (FI3-439); absent when the record cannot say
-     * or the crewmate has since moved to another model.
-     * The crew stage paints it as the plus signs on the cartridge.
+     * or the helper has since moved to another model.
+     * The studio stage paints it as the plus signs on the cartridge.
      */
     reasoning: reasoningSchema.optional(),
     repo: object({
@@ -461029,7 +461029,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     delivery: taskDeliveryViewSchema.nullable(),
     /**
-     * The latest report's one-line headline: the summary its crewmate gave,
+     * The latest report's one-line headline: the summary its helper gave,
      * else its first sentence past any Intent section.
      */
     outcomeSummary: string().nullable(),
@@ -461037,11 +461037,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     waitingCardId: string().nullable(),
     /**
      * Its plan card away for its critique (docs/delivery-rigor.md, "Critiquing
-     * a plan"): off the stack and not the captain's turn, though opening it
+     * a plan"): off the stack and not the person's turn, though opening it
      * brings it forward now (`inf:cards:show`). Absent otherwise.
      */
     awayCardId: string().optional(),
-    /** A saved answer note ready for the captain’s explicit Done, even after reading it. */
+    /** A saved answer note ready for the person’s explicit Done, even after reading it. */
     answerNoteId: string().optional(),
     answerSince: number().optional(),
     /** Desktop presentation only; not a decision, gate or task status. */
@@ -461066,29 +461066,29 @@ ${FRAME_KEYBOARD_SCRIPT}
       "dismiss-question": taskMoveAllowanceSchema.optional()
     }).optional(),
     /**
-     * Its crewmate's last report declared that it waits on the captain
+     * Its helper's last report declared that it waits on the person
      * (FI3-435), with or without a card up. Present only while that stands.
      */
-    captainWait: boolean().optional(),
+    personWait: boolean().optional(),
     requiredAction: requiredActionStatusSchema.optional(),
     /** Replacement key, including a stronger-model retry; absent when none replaced it. */
     replacedBy: string().optional(),
-    /** Origin key when a crewmate filed this row. Absent otherwise. */
+    /** Origin key when a helper filed this row. Absent otherwise. */
     foundOn: string().optional(),
-    /** Crew-filed, and the captain has not opened the record yet. */
+    /** Studio-filed, and the person has not opened the record yet. */
     filingNew: boolean().optional(),
     /**
-     * A crew filing waiting in the backlog (docs/task-graph.md, "The quiet
-     * ledger"), derived at read: `unread` before the first mate's verdict,
+     * A studio filing waiting in the backlog (docs/task-graph.md, "The quiet
+     * ledger"), derived at read: `unread` before the GM's verdict,
      * `yours` after it, with that verdict. Absent on any other row, and from
      * an older home.
      */
-    crewFiling: object({ state: _enum(["unread", "yours"]), verdict: string().optional() }).optional(),
-    /** Accepted start, not yet a running crewmate. Absent otherwise. */
+    studioFiling: object({ state: _enum(["unread", "yours"]), verdict: string().optional() }).optional(),
+    /** Accepted start, not yet a running helper. Absent otherwise. */
     startAttempt: startAttemptSchema.optional(),
     /** Confirmed manual start failure. Absent once cleared. */
     startNotice: startNoticeSchema.optional(),
-    /** One dated start wait, shared with the first mate. Absent after starting. */
+    /** One dated start wait, shared with the GM. Absent after starting. */
     queueWait: object({
       line: string(),
       since: number().optional(),
@@ -461101,14 +461101,14 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     backlogSince: number().optional(),
     /**
-     * Who stopped it, when the crew did (INF-10347's plan, part crew-stop):
-     * its crewmate, or the review of its change, with why and what it waits
-     * until, as they wrote them. Absent when the captain or the first mate
+     * Who stopped it, when the studio did (INF-10347's plan, part studio-stop):
+     * its helper, or the review of its change, with why and what it waits
+     * until, as they wrote them. Absent when the person or the GM
      * moved it, and on an older home.
      */
-    backlogStop: crewStopViewSchema.optional(),
+    backlogStop: studioStopViewSchema.optional(),
     /**
-     * When the captain pinned it to the top of Tasks (INF-3127): it lists in
+     * When the person pinned it to the top of Tasks (INF-3127): it lists in
      * Pinned whatever its state. Absent while it is not pinned, and on an older home.
      */
     pinnedAt: number().optional(),
@@ -461213,7 +461213,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     at: number(),
     actor: taskEventActorSchema,
     kind: taskEventKindSchema,
-    /** The captain-facing event line; the saved event remains the exact source record. */
+    /** The person-facing event line; the saved event remains the exact source record. */
     text: string(),
     data: record(string(), unknown()).nullable(),
     ref: string().nullable(),
@@ -461239,10 +461239,10 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     change: object({ url: string(), from: number(), to: number() }).optional(),
     /**
-     * The line is in the first mate's computer's own words (what the host, its
-     * own steering or the first mate wrote), so a computer that controls the
-     * first mate names that computer where it says this computer (docs/view.md,
-     * "The first mate's own words"). Absent on the captain's and a crewmate's
+     * The line is in the GM's computer's own words (what the host, its
+     * own steering or the GM wrote), so a computer that controls the
+     * GM names that computer where it says this computer (docs/view.md,
+     * "The GM's own words"). Absent on the person's and a helper's
      * words, and from an older home.
      */
     saidHere: literal(true).optional(),
@@ -461297,7 +461297,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     kind: _enum(["decision", "note"]),
     title: string(),
     state: _enum(["open", "closed"]),
-    /** Open but taken off the Mac stack by the captain. */
+    /** Open but taken off the Mac stack by the person. */
     minimized: literal(true).optional(),
     /** How a closed card ended, in English (`endingSaid`'s); absent while it is open. */
     ending: string().optional(),
@@ -461335,7 +461335,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Current policies, separate from dispatch and published delivery history. */
     policies: effectiveTaskPoliciesSchema.nullable().optional(),
     /**
-     * Who answers its crewmate's decision cards, when it is not Ask me
+     * Who answers its helper's decision cards, when it is not Ask me
      * (docs/fleet.md, "Decision cards"), and whether the task or its project
      * set it. Absent on Ask me, and from an older home.
      */
@@ -461357,7 +461357,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Dispatch-time care; current care lives in policies. */
     rigor: rigorSchema.nullable(),
     /**
-     * What the host derived this task DELIVERS (Task B of the crew-posture
+     * What the host derived this task DELIVERS (Task B of the studio-posture
      * rationalization); null on a row shaped before the axis existed, which
      * shipped as a change.
      */
@@ -461368,23 +461368,23 @@ ${FRAME_KEYBOARD_SCRIPT}
      * stored. Null when no basis was named.
      */
     basis: object({ ref: string(), verified: boolean() }).nullable(),
-    /** Firstmate's declared reason for building without a plan, if any. */
+    /** GM's declared reason for building without a plan, if any. */
     skippedPlanBecause: string().nullable(),
-    /** The rendered brief the crewmate ran from. */
+    /** The rendered brief the helper ran from. */
     brief: string(),
     /** The latest complete report; an answer given on a card reads as the card's words. */
     outcome: string().nullable(),
-    /** The assigned model as the captain knows it ("GPT-6 Sol"); null when none. */
+    /** The assigned model as the person knows it ("GPT-6 Sol"); null when none. */
     modelLabel: string().nullable(),
     /**
-     * Why the crewmate runs on that model, off its routing decision's typed
+     * Why the helper runs on that model, off its routing decision's typed
      * columns; absent when the task never routed or the record cannot say.
      */
     modelReason: modelReasonSchema.optional(),
     /**
      * How the routing decision behind that model compared it with the others
      * (INF-1714), as saved when it was made; absent before INF-1714 or when the
-     * crewmate runs on another model than the decision chose.
+     * helper runs on another model than the decision chose.
      */
     modelChoice: modelChoiceSchema.optional(),
     /** Every card the task showed, open and past, newest first. */
@@ -461402,13 +461402,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     time: taskTimeSchema.optional(),
     /**
-     * The last sentence the crewmate wrote in its session, with its time
-     * (`CrewActions.said`): its Now line between its notes (INF-557). Absent
+     * The last sentence the helper wrote in its session, with its time
+     * (`StudioActions.said`): its Now line between its notes (INF-557). Absent
      * or null when it wrote none, or nothing reads its sessions.
      */
     said: taskActionLineSchema.nullable().optional(),
     /**
-     * The latest plan the crewmate reported with a progress note (FI3-734):
+     * The latest plan the helper reported with a progress note (FI3-734):
      * the whole list as declared, with its time; null when it never sent one.
      */
     plan: taskPlanSchema.nullable(),
@@ -461416,7 +461416,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * How a closed row closed: when, and the words recorded with the close
      * (a drop's reason) when there were any beyond the reason's own word.
      * A close as done adds the delivery facts it recorded (`facts`), and
-     * `onWord` when the captain's own word asked it (INF-3169's plan, piece
+     * `onWord` when the person's own word asked it (INF-3169's plan, piece
      * 3); both are absent on any other close, and from an older home.
      */
     closing: object({
@@ -461432,13 +461432,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     problem: string().nullable(),
     /**
-     * Why a gate holds open work and what ends the wait, in the captain's
+     * Why a gate holds open work and what ends the wait, in the person's
      * words (`taskHoldWords`, src/shared/taskHold.ts), read from its gate and
-     * its own ask; absent when no gate holds it, or the captain's own does.
+     * its own ask; absent when no gate holds it, or the person's own does.
      */
     hold: object({ title: string(), text: string() }).optional(),
     asks: array(taskAskViewSchema),
-    /** The filing, in the open on the record. Absent when this row was not crew-filed. */
+    /** The filing, in the open on the record. Absent when this row was not studio-filed. */
     filing: object({
       why: string(),
       originKey: string(),
@@ -461453,7 +461453,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Present only while Drop task applies. The footer confirms these lists. */
     dropEffects: dropEffectsSchema.optional(),
     /**
-     * The task's own browser on this Mac, as the captain reads it
+     * The task's own browser on this Mac, as the person reads it
      * (docs/task-browser.md, "The view"); absent while it never had one, and
      * on another computer.
      */
@@ -461557,23 +461557,23 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     event: taskEventKindSchema.optional(),
     /**
-     * The line is the first mate's computer's own words, so its "this
+     * The line is the GM's computer's own words, so its "this
      * computer" (`HERE`) is that computer: a computer that controls it shows
      * the line naming that computer instead (`hereAs`; docs/view.md, "The
-     * first mate's own words"). A line of the captain's or a crewmate's
+     * GM's own words"). A line of the person's or a helper's
      * words has none, and neither does one from a home built before it.
      */
     saidHere: literal(true).optional(),
     /**
      * The line as a fact, worded where it is shown (docs/i18n.md, "Saved
      * facts"); `text` is its English, for a reader that words nothing itself.
-     * A line said as it was written, such as a crewmate's, has none.
+     * A line said as it was written, such as a helper's, has none.
      */
     said: saidSchema.optional()
   });
   const FEED_EVENT_TYPES = [
     "task_event",
-    "firstmate_note",
+    "gm_note",
     "memory_noted",
     "personalized",
     "user_turn",
@@ -461605,7 +461605,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       case "personalized":
         return !event.run?.withdrawn;
       case "turn_failed":
-        return event.taskId === FIRSTMATE_SESSION_ID && !event.paused;
+        return event.taskId === GM_SESSION_ID && !event.paused;
       default:
         return true;
     }
@@ -461621,8 +461621,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     "font",
     "window-wash",
     "window-size",
-    "crew-model-names",
-    "crew-labels",
+    "studio-model-names",
+    "studio-labels",
     "ambient-music",
     "notifications",
     "cost-limit",
@@ -461634,7 +461634,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const panelSettingNamesSchema = array(panelSettingNameSchema).min(1).max(PANEL_SETTING_NAMES.length);
   const USAGE_PERIODS = ["7d", "30d", "all"];
   const usagePeriodSchema = _enum(USAGE_PERIODS);
-  const USAGE_SCOPES = ["all", "task", "firstmate", "other"];
+  const USAGE_SCOPES = ["all", "task", "gm", "other"];
   const usageScopeSchema = _enum(USAGE_SCOPES);
   const usageQuerySchema = strictObject({
     period: usagePeriodSchema,
@@ -461658,8 +461658,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     split: number()
   });
   const usagePlaceSchema = object({
-    kind: _enum(["task", "firstmate", "other"]),
-    /** The task's key, title and project; null for the Firstmate and other work. */
+    kind: _enum(["task", "gm", "other"]),
+    /** The task's key, title and project; null for the GM and other work. */
     task: object({ key: string(), title: string(), project: string().nullable() }).nullable(),
     amount: usageAmountSchema
   });
@@ -461683,7 +461683,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     kinds: array(object({ kind: usageWorkKindSchema.nullable(), amount: usageAmountSchema }))
   });
   const usageWhereSchema = object({
-    firstmate: usageAmountSchema,
+    gm: usageAmountSchema,
     projects: array(usageProjectSchema),
     other: usageAmountSchema
   });
@@ -461700,7 +461700,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     attribution: usageAttributionSchema,
     priceSources: array(usagePriceSourceSchema),
     amount: usageAmountSchema,
-    /** The work it served: the Firstmate, other work, and its largest tasks. */
+    /** The work it served: the GM, other work, and its largest tasks. */
     places: array(usagePlaceSchema),
     /** Its work, by project and kind, over this model's records alone. */
     where: usageWhereSchema
@@ -461721,7 +461721,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     days: array(usageDaySchema),
     models: array(usageModelSchema),
     /**
-     * The Firstmate, other work, and the largest tasks by tokens and by
+     * The GM, other work, and the largest tasks by tokens and by
      * estimate, so either unit can name its own three largest.
      */
     places: array(usagePlaceSchema),
@@ -461832,7 +461832,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     model: string(),
     /** The model by the name every surface gives it, or its id. */
     name: string(),
-    /** Its whole percent of crew time; the models' shares add up to 100. */
+    /** Its whole percent of studio time; the models' shares add up to 100. */
     share: number().int().min(0).max(100)
   });
   object({
@@ -461853,7 +461853,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Changes whose receipt says they merged in the period. */
     merged: number().int().positive().optional(),
     /**
-     * Cards the captain answered with one of the choices they offered, where
+     * Cards the person answered with one of the choices they offered, where
      * one choice was recommended: `kept` took the recommendation as offered,
      * `changed` chose another or changed an answer to one of its questions.
      */
@@ -461864,16 +461864,16 @@ ${FRAME_KEYBOARD_SCRIPT}
     }).optional(),
     /** The weekday with the most finished tasks, 0 for Sunday through 6 for Saturday. */
     bestDay: number().int().min(0).max(6).optional(),
-    /** Every model with recorded crew time, most first. */
+    /** Every model with recorded studio time, most first. */
     models: array(usageWrappedModelSchema),
     /** Tokens across every category any record reported. */
     tokens: number().nonnegative().optional(),
     /** Usage's own known estimate in US dollars over the priced records; never repriced. */
     cost: number().nonnegative().optional(),
-    /** Estimated crew time in milliseconds (`CREW_GAP_MS`). */
-    crewMs: number().positive().optional(),
-    /** The most tasks with a model response in one `PEAK_CREW_WINDOW_MS` window. */
-    peakCrew: number().int().positive().optional(),
+    /** Estimated studio time in milliseconds (`STUDIO_GAP_MS`). */
+    studioMs: number().positive().optional(),
+    /** The most tasks with a model response in one `PEAK_STUDIO_WINDOW_MS` window. */
+    peakStudio: number().int().positive().optional(),
     /** The most days in a row with a finished task. */
     longestRunDays: number().int().positive().optional(),
     /** Every local day of the period, oldest first, with how many tasks finished on it. */
@@ -461897,10 +461897,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     "task_started",
     "task_finished",
     "task_report",
-    "firstmate_state",
+    "gm_state",
     "auth_reconnect_required"
   ]);
-  const CREWMATE_EVENTS = /* @__PURE__ */ new Set([
+  const HELPER_EVENTS = /* @__PURE__ */ new Set([
     "tool_start",
     "tool_end",
     "turn_end",
@@ -461909,7 +461909,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "task_changed",
     "task_event"
   ]);
-  const CREWMATE_LIVE_EVENTS = /* @__PURE__ */ new Set([
+  const HELPER_LIVE_EVENTS = /* @__PURE__ */ new Set([
     "assistant_delta",
     "tool_start",
     "tool_end",
@@ -461974,7 +461974,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       args: noArgs,
       toRequest: () => [],
       invalidate: {
-        events: (event) => event.type === "firstmate_note" || event.type === "personalized",
+        events: (event) => event.type === "gm_note" || event.type === "personalized",
         pollMs: 3e4
       },
       description: "Every automation rule: its name, state, schedule, prompt and next run."
@@ -461986,7 +461986,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       args: noArgs,
       toRequest: () => [],
       invalidate: {
-        events: (event) => event.type === "firstmate_note" || event.type === "task_event" || event.type === "task_finished" || event.type === "task_landed",
+        events: (event) => event.type === "gm_note" || event.type === "task_event" || event.type === "task_finished" || event.type === "task_landed",
         pollMs: 3e4
       },
       description: "The jobs kept running past their task's close: each one's label, computer, account, task and last check."
@@ -462008,22 +462008,22 @@ ${FRAME_KEYBOARD_SCRIPT}
         // Most task changes move nothing the panel shows.
         sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next)
       },
-      // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+      // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
       description: "Each project on batched pull requests: the approved changes in line, the open batch with its checks, the changes left out and the batches that ended in the last day."
     }),
-    // A delivery is handled when a Firstmate turn ends, which no feed line says.
+    // A delivery is handled when a GM turn ends, which no feed line says.
     "automation.history": entry({
       channel: "inf:automation:history",
       args: strictObject({ id: string().min(1) }),
       toRequest: (args) => [args.id],
       invalidate: {
-        events: (event) => event.type === "firstmate_note" || event.type === "personalized" || event.type === "firstmate_state",
+        events: (event) => event.type === "gm_note" || event.type === "personalized" || event.type === "gm_state",
         pollMs: 3e4
       },
       description: "One automation rule's recent runs, newest first, each with where its delivery stands."
     }),
-    // A rule's notes change by the captain's save, whose catalog trail is
-    // read at once, or by a crewmate's report, which the poll reads.
+    // A rule's notes change by the person's save, whose catalog trail is
+    // read at once, or by a helper's report, which the poll reads.
     "automation.notes": entry({
       channel: "inf:automation:notes",
       // Every version unless only the newest is asked for.
@@ -462033,7 +462033,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       }),
       toRequest: (args) => [args.id, args.versions ?? "all"],
       invalidate: {
-        events: (event) => event.type === "personalized" || event.type === "firstmate_note",
+        events: (event) => event.type === "personalized" || event.type === "gm_note",
         pollMs: 3e4
       },
       description: "One automation rule's notes, what its runs learned: the newest version, or every version newest first."
@@ -462056,7 +462056,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       args: noArgs,
       toRequest: () => [],
       invalidate: { pollMs: 6e4 },
-      // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+      // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
       description: "The host the usage report sends every model's work to, from a company's Claude Code reporting setup; claudeOnly, set only by older builds, when only Claude's own records go there; null when no host is known, which includes Claude's own client reporting straight to a company setup this app cannot read; connection is the host of the reporting connection the person added in Settings → AI and spending, which gets the same work too; connectionRefusal is why that connection's last send did not get through (unreachable, secure-connection or refused), until a send does or the person saves it again."
     }),
     "usage.tasks": entry({
@@ -462077,7 +462077,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         events: (event) => event.type === "turn_end" || event.type === "tool_end" && event.usage !== void 0,
         pushes: ["inf:tasks", "inf:tasks:delta"]
       },
-      // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+      // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
       description: "Each task finished in a period, and in the week before it, with what it and its reviews spent in tokens and estimated dollars."
     }),
     "usage.tools": entry({
@@ -462088,7 +462088,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         events: (event) => event.type === "turn_end",
         pushes: ["inf:tasks", "inf:tasks:delta"]
       },
-      // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+      // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
       description: "Each tool and skill used in a period, for all work, one project (its id) or one task (its key): calls, failed calls, and estimated tokens and dollars. No provider bills a tool call, so both are estimates."
     }),
     // Usage's Wrapped numbers also count answered cards and merged changes,
@@ -462102,10 +462102,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       // much to repeat after every response, and a picture to post needs no
       // up-to-the-minute count.
       invalidate: { pollMs: WRAPPED_POLL_MS },
-      // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+      // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
       description: "What the helpers did over a period (this year, the last 30 days or all time), counts and measures only: tasks finished, changes merged, decisions the user made and how many kept or changed the recommended choice, the weekday with most tasks finished, each model's whole-percent share of helper time, tokens, the estimated dollars Usage shows, estimated helper time, the most tasks working at once, the longest run of days with a finished task, and tasks finished each day. A number with nothing recorded is absent."
     }),
-    // The captain's own panels, as the app has them mounted right now
+    // The person's own panels, as the app has them mounted right now
     // (talk-to-personalize Step 5). Observe's Panels group: not a session -
     // a mount has no transcript - but the one place a dev can see what
     // compiled, what is on a rail, what a server module exported, and which
@@ -462132,12 +462132,12 @@ ${FRAME_KEYBOARD_SCRIPT}
       invalidate: { events: changesFeed },
       description: "The persisted activity feed, oldest first."
     }),
-    "crew.counts": entry({
-      channel: "inf:crew:counts",
+    "studio.counts": entry({
+      channel: "inf:studio:counts",
       args: noArgs,
       toRequest: () => [],
-      invalidate: { events: (event) => event.type === "crew_counts" },
-      description: "Live crew strip counts."
+      invalidate: { events: (event) => event.type === "studio_counts" },
+      description: "Live studio strip counts."
     }),
     "repos.list": entry({
       channel: "inf:repos:list",
@@ -462210,26 +462210,26 @@ ${FRAME_KEYBOARD_SCRIPT}
             moves: (delta, args, held) => boardDeltaMovesRecord(delta, args.id, held)
           }
         ],
-        // Its own browser's fact moves on every command the crewmate runs,
+        // Its own browser's fact moves on every command the helper runs,
         // and so does its Now line, which a card's thread shows while the
-        // crewmate works on the captain's reply (INF-990 friction 3). Its
+        // helper works on the person's reply (INF-990 friction 3). Its
         // family spend moves on a model response of a task under it, and
-        // every crewmate's model request ends a turn (`responseMovesRecord`).
+        // every helper's model request ends a turn (`responseMovesRecord`).
         events: (event, args, held) => event.type === "personalized" || event.type === "repo_configured" || (event.type === "turn_end" || event.type === "tool_end" && event.usage !== void 0) && responseMovesRecord(event.taskId, args.id, held) || (event.type === "task_changed" || event.type === "task_event" || event.type === "task_browser" || event.type === "tool_start" || event.type === "tool_end") && event.taskId === args.id
       },
       description: "One task in full: goal, the user's words, graph, report, timeline, delivery."
     }),
-    // The task card's Crewmate tab (docs/task-card-tabs.md, "The Crewmate
-    // tab"): the crewmate's sessions as a transcript, re-read when the task
-    // or its crewmate's calls move, and each second while it shows, since a
+    // The task card's Helper tab (docs/task-card-tabs.md, "The Helper
+    // tab"): the helper's sessions as a transcript, re-read when the task
+    // or its helper's calls move, and each second while it shows, since a
     // call's result lands in the session after the call's own event. A
     // re-read names the revision it holds, so an answer whose sessions and
     // record did not move carries no lines and is not delivered again, and
     // one that moved carries only the lines from the first that differs; a
     // home without those answers sends the whole transcript, which
     // `sameValue` drops when it did not move.
-    "tasks.crewmate": entry({
-      channel: "inf:tasks:crewmate",
+    "tasks.helper": entry({
+      channel: "inf:tasks:helper",
       args: taskArgs,
       toRequest: (args, _grant, held) => held === void 0 ? [args.id] : [args.id, held],
       held: {
@@ -462237,19 +462237,19 @@ ${FRAME_KEYBOARD_SCRIPT}
         after: (current, answer) => transcriptAfter(current, answer)
       },
       invalidate: {
-        events: (event, args) => CREWMATE_EVENTS.has(event.type) && taskIdOf(event) === args.id,
+        events: (event, args) => HELPER_EVENTS.has(event.type) && taskIdOf(event) === args.id,
         pollMs: 1e3,
         sameValue: (current, next) => current.revision === next.revision
       },
       description: "One task's helper session as a transcript: its words, calls, blocks and what it was told."
     }),
-    // What the crewmate is writing in its running turn, before its session holds it.
-    "tasks.crewmate.live": entry({
-      channel: "inf:tasks:crewmate:live",
+    // What the helper is writing in its running turn, before its session holds it.
+    "tasks.helper.live": entry({
+      channel: "inf:tasks:helper:live",
       args: taskArgs,
       toRequest: (args) => [args.id],
       invalidate: {
-        events: (event, args) => CREWMATE_LIVE_EVENTS.has(event.type) && taskIdOf(event) === args.id,
+        events: (event, args) => HELPER_LIVE_EVENTS.has(event.type) && taskIdOf(event) === args.id,
         sameValue: (current, next) => current.text === next.text && current.since === next.since
       },
       description: "What one task's helper is writing in its running turn, and since when."
@@ -462277,7 +462277,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         events: (event) => event.type === "task_asks",
         sameValue: (current, next) => current.seq === next.seq
       },
-      // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+      // i18n-exempt: served only to the GM, as the read's description (src/core/pi/appReads.ts).
       description: "Your asks: each followed message of yours whose own work holds a task the board lists, newest first, with its work's ids and where merged work stands in a release."
     }),
     // The tasks the window's words name by exact key, live or closed at any
@@ -462316,7 +462316,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     // Knowledge (docs/knowledge.md, "The browser"), in alpha and development
     // builds only: the collections and their counts, a bounded graph of one
     // collection's concepts, its Concepts and Findings a page at a time, and
-    // one entry whole. Scoped as Firstmate's reads are; a stable build refuses
+    // one entry whole. Scoped as GM's reads are; a stable build refuses
     // each before it opens the collection. Re-read after a write and when a
     // project comes or goes; a finding's sources are checked again then.
     "knowledge.collections": entry({
@@ -462391,9 +462391,9 @@ ${FRAME_KEYBOARD_SCRIPT}
       invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
       description: "What one task's work declared it used: each revision it relied on beside the current one."
     }),
-    // The captain's preferences (talk-to-personalize Step 1): the theme and
+    // The person's preferences (talk-to-personalize Step 1): the theme and
     // the rail layout the host applies to the window. Written by the window's
-    // own controls and by the Firstmate's `personalize` tool alike; every
+    // own controls and by the GM's `personalize` tool alike; every
     // write pushes the whole value, so the read takes the push as its own.
     "shell.preferences": entry({
       channel: "inf:shell:preferences",
@@ -462415,13 +462415,13 @@ ${FRAME_KEYBOARD_SCRIPT}
         events: (event) => event.type === "personalized",
         sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next)
       },
-      // i18n-exempt: told to a panel's author and the crew, never shown in the window
+      // i18n-exempt: told to a panel's author and the studio, never shown in the window
       description: "The current value of each named app setting a panel may read: look, sound and a few switches."
     }),
     // The record, through SQL (plugin data surface, Phase B; src/shared/sql.ts):
     // a read-only query over the published views the plugin's grant names -
     // the host adds the grant, so a subscriber passes the query alone and a
-    // plugin with no grant reaches nothing. Live the way the captain's B3
+    // plugin with no grant reaches nothing. Live the way the person's B3
     // decided: after any app event (and a quota reading, which is not one)
     // the host re-runs it on the 40 ms coalescing tick, the query process
     // answers from what it has unless the database's `data_version` moved,
@@ -464501,7 +464501,7 @@ details[open]::details-content {
   --fg-1: #f6f0ea; /* primary text */
   --fg-2: #c8bfc9; /* secondary text */
   --fg-3: #a297a6; /* tertiary / placeholder, lifted for the material */
-  /* accent — ice cyan, the Firstmate's light */
+  /* accent — ice cyan, the GM's light */
   --accent: #7fd8b5;
   --accent-strong: #5cc49c;
   --accent-hover: #9be3c7; /* an accent-filled control under the pointer; --on-accent reads at least 4.5:1 on it */
@@ -464521,9 +464521,9 @@ details[open]::details-content {
   --warn-dim: rgba(255, 200, 61, 0.14);
   --danger: #ffb0a3; /* lava — errors, exhausted quota (hot family, redder) */
   --danger-dim: rgba(255, 176, 163, 0.14);
-  --captain: #e0b8f0; /* violet — the captain's own activity */
-  --captain-dim: rgba(224, 184, 240, 0.14);
-  --idle: #8d8494; /* dormant crewmates, inactive */
+  --person: #e0b8f0; /* violet — the person's own activity */
+  --person-dim: rgba(224, 184, 240, 0.14);
+  --idle: #8d8494; /* dormant helpers, inactive */
   /* intelligence slots - celestial: supernova (lava) / sun / earth / moon.
      supernova sits above the sun and is the one slot the app never reaches
      for on its own. --bucket-* aliases keep older mocks working. */
@@ -464540,7 +464540,7 @@ details[open]::details-content {
   --wire-hot: #a3c2ff;
   --wire-dim: #5f5668; /* far side — same cyan family, darker */
   --wire-boost: 1; /* @kind other */ /* alpha multiplier — raised in light theme where thin lines wash out */
-  --halo-boost: 1.2; /* @kind other */ /* the Firstmate's halo, lifted so it reads over the material */
+  --halo-boost: 1.2; /* @kind other */ /* the GM's halo, lifted so it reads over the material */
   color-scheme: dark;
 }
 [data-theme="light"] {
@@ -464572,8 +464572,8 @@ details[open]::details-content {
   --warn-dim: rgba(138, 90, 0, 0.12);
   --danger: #b3261a;
   --danger-dim: rgba(179, 38, 26, 0.1);
-  --captain: #7a3f96;
-  --captain-dim: rgba(122, 63, 150, 0.1);
+  --person: #7a3f96;
+  --person-dim: rgba(122, 63, 150, 0.1);
   --idle: #8f8492;
   --slot-premium: #b83a56;
   --slot-high: #9a6500;
@@ -464687,9 +464687,9 @@ details[open]::details-content {
   const spacingCss = "/* HeyGM — spacing scale (4px base). Generous whitespace is the default; density is the exception. */\n:root {\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --space-7: 48px;\n  --space-8: 64px;\n  --space-9: 96px;\n  /* layout - dock rails are at least one fifth of the window, not resizable */\n  --rail-width: max(300px, 20vw);\n  /* layout - the voice input: one line's height, and one corner at every height */\n  --prompt-height: calc(var(--space-7) + var(--space-1));\n  --prompt-radius: var(--radius-l);\n  /* layout - a card's reply field: one line of --text-sm (2px is its hairline), and one corner at every height */\n  --reply-height: calc(var(--text-sm) * var(--leading-body) + 2 * var(--space-2) + 2px);\n  --reply-radius: var(--radius-m);\n}\n";
   const typographyCss = `/* HeyGM — typography. Space Grotesk for UI and display, JetBrains Mono for data, keybinds, code. */
 /* Each stack is the chosen face, then the faces for other scripts, then the
-   computer's own. The faces are HeyGM's until the captain chooses a font
+   computer's own. The faces are HeyGM's until the person chooses a font
    in Settings → Appearance, which sets them on the document (docs/fonts.md).
-   --font-text is what the crew writes on cards, and follows the app's face
+   --font-text is what the studio writes on cards, and follows the app's face
    unless a reading font is chosen. */
 :root {
   --font-ui-face: "Onest";
@@ -464870,7 +464870,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
   const runForReal = (taskId2, op, review, from) => window.heygm.task.run(taskId2, op, review, from);
   function panelTasks(panel, gate, run = runForReal, pin = pinForReal) {
     return {
-      // A pin is checked and gated as a move is (INF-3127): only the captain's
+      // A pin is checked and gated as a move is (INF-3127): only the person's
       // own click or key in this page writes it, naming the panel.
       pin: async (taskId2, pinned) => {
         const parsed = pinSchema.safeParse({ taskId: taskId2, pinned });
@@ -464937,7 +464937,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       ...changesSettings(panel) ? [PANEL_SETTINGS_ACTION] : [],
       ...card ? [] : ["rail.summarize", "rail.show"],
       ...panel.server ? [PANEL_SERVER_ACTION] : [],
-      // Only the captain's own panel keeps files, as on the desktop (`FramedPanelBody`).
+      // Only the person's own panel keeps files, as on the desktop (`FramedPanelBody`).
       ...panel.server && panel.source === "yours" ? [PANEL_FILES_SHOW_ACTION] : [],
       // The app's own panels call no integrations, as on the desktop (`FramedPanelBody`).
       ...panel.source === "app" ? [] : [PANEL_INTEGRATIONS_ACTION]
@@ -464966,11 +464966,11 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
   function pageScheme(theme) {
     document.documentElement.style.colorScheme = theme;
   }
-  function waitsOnCaptain(task) {
+  function waitsOnPerson(task) {
     if (task.answerNoteId || task.minimizedCardId) return true;
     if (task.status !== "open" && task.status !== "active") return false;
     return Boolean(
-      task.waitingCardId || task.requiredAction && stepAsksCaptain(task.requiredAction)
+      task.waitingCardId || task.requiredAction && stepAsksPerson(task.requiredAction)
     );
   }
   function recordBarOf(task) {
@@ -464985,13 +464985,13 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     const parent = task.status === "open" && task.children.total > 0;
     const backlog = task.status === "active" && task.backlogSince !== void 0;
     const blocked = !backlog && (task.blockedBy.length > 0 || task.flags.blocked);
-    const startable = backlog || task.status === "open" && !parent && task.firstmate !== "handed" && (task.startPolicy === "on-request" || blocked);
+    const startable = backlog || task.status === "open" && !parent && task.gm !== "handed" && (task.startPolicy === "on-request" || blocked);
     const next = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : (
       // A plan card away for its critique comes forward early from its record
       // (docs/delivery-rigor.md, "Critiquing a plan").
       task.awayCardId ? "show-card" : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
         // A held turn crashed the app twice: Continue would replay it, and the
-        // first mate chooses the way on (docs/inbox.md, "A turn the app stops under twice").
+        // GM chooses the way on (docs/inbox.md, "A turn the app stops under twice").
         mark === "interrupted" && !task.workPosture?.crashHeld ? "continue" : null
       )
     );
@@ -465010,17 +465010,17 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
   }
   function taskMovesOf(task) {
     if (task.requiredAction && task.status === "open") {
-      const captainOwns = no("This action waits for you, not a helper.");
+      const personOwns = no("This action waits for you, not a helper.");
       return {
         "answer-done": no("This is not an answer task."),
         "dismiss-question": no("This is not a question."),
-        "start-task": captainOwns,
-        "start-again": captainOwns,
-        "stop-task": captainOwns,
-        "continue-task": captainOwns,
+        "start-task": personOwns,
+        "start-again": personOwns,
+        "stop-task": personOwns,
+        "continue-task": personOwns,
         "drop-task": no("Ask your GM to cancel this action with a reason."),
-        "queue-task": captainOwns,
-        "unqueue-task": captainOwns,
+        "queue-task": personOwns,
+        "unqueue-task": personOwns,
         "show-card": task.requiredAction.state === "blocked" ? no("Its prerequisites have not finished.") : OK
       };
     }
@@ -465042,14 +465042,14 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     const started = no("It has already started.");
     const starting = bar?.next === "starting";
     const heldStart = no("It is starting.");
-    const withFirstmate = task.status === "open" && task.firstmate === "handed" ? no(taskMoveWithFirstmate()) : null;
-    const start = starting ? heldStart : withFirstmate ? withFirstmate : bar?.next === "start" || bar?.next === "try-again" ? bar.blocked ? no(`${keyList(task.blockedBy)} must finish first.`) : OK : task.status === "active" ? started : parts ? no("Its parts are the work. Start a part instead.") : bar?.next === "show-card" || task.waitingCardId ? no("It waits for your answer on its card.") : task.startPolicy === "when-ready" ? no("It is queued. It starts by itself once nothing holds it.") : no("It cannot start from here.");
+    const withGm = task.status === "open" && task.gm === "handed" ? no(taskMoveWithGm()) : null;
+    const start = starting ? heldStart : withGm ? withGm : bar?.next === "start" || bar?.next === "try-again" ? bar.blocked ? no(`${keyList(task.blockedBy)} must finish first.`) : OK : task.status === "active" ? started : parts ? no("Its parts are the work. Start a part instead.") : bar?.next === "show-card" || task.waitingCardId ? no("It waits for your answer on its card.") : task.startPolicy === "when-ready" ? no("It is queued. It starts by itself once nothing holds it.") : no("It cannot start from here.");
     const stop = bar?.end === "stop-task" ? OK : unstarted ? no("It has not started. Drop task drops it.") : no("It cannot be stopped from here.");
     const resume = bar?.next === "continue" ? OK : no("Only interrupted work continues.");
     const drop = bar?.end === "drop-task" ? OK : task.status === "active" ? no("It has started. Stopping it drops it and keeps a copy of its work.") : no("It cannot be dropped from here.");
     const underway = task.status === "active";
     const inBacklog = underway && task.backlogSince !== void 0;
-    const queueGuard = starting ? heldStart : withFirstmate ? withFirstmate : underway ? null : !unstarted ? started : parts ? no("Its parts do the work. Move a part instead.") : null;
+    const queueGuard = starting ? heldStart : withGm ? withGm : underway ? null : !unstarted ? started : parts ? no("Its parts do the work. Move a part instead.") : null;
     const queue = queueGuard ?? (underway ? no("It has already started. Start picks it up from the backlog.") : task.startPolicy === "when-ready" ? no("It is already queued.") : OK);
     const waitsForWord = underway ? inBacklog : task.startPolicy === "on-request";
     const unqueue = queueGuard ?? (waitsForWord ? no("It already waits for your word.") : OK);
@@ -465110,7 +465110,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
   function presentProjects(projects, tasks) {
     const counts = /* @__PURE__ */ new Map();
     for (const task of tasks) {
-      if (waitsOnCaptain(task)) {
+      if (waitsOnPerson(task)) {
         counts.set(task.projectId, (counts.get(task.projectId) ?? 0) + 1);
       }
     }
@@ -465319,8 +465319,8 @@ svg { ${pinned} }
     { name: "--warn-dim", dark: "rgba(255, 200, 61, 0.14)", light: "rgba(138, 90, 0, 0.12)" },
     { name: "--danger", dark: "#ffb0a3", light: "#b3261a" },
     { name: "--danger-dim", dark: "rgba(255, 176, 163, 0.14)", light: "rgba(179, 38, 26, 0.1)" },
-    { name: "--captain", dark: "#e0b8f0", light: "#7a3f96" },
-    { name: "--captain-dim", dark: "rgba(224, 184, 240, 0.14)", light: "rgba(122, 63, 150, 0.1)" },
+    { name: "--person", dark: "#e0b8f0", light: "#7a3f96" },
+    { name: "--person-dim", dark: "rgba(224, 184, 240, 0.14)", light: "rgba(122, 63, 150, 0.1)" },
     { name: "--idle", dark: "#8d8494", light: "#8f8492" },
     { name: "--slot-premium", dark: "#ff9dab", light: "#b83a56" },
     { name: "--slot-high", dark: "#ffc83d", light: "#9a6500" },
@@ -465340,7 +465340,7 @@ svg { ${pinned} }
         accent: "#9ccfd8",
         hot: "#f6c177",
         danger: "#eb6f92",
-        captain: "#c4a7e7"
+        person: "#c4a7e7"
       }
     },
     "rose-pine-moon": {
@@ -465352,7 +465352,7 @@ svg { ${pinned} }
         accent: "#9ccfd8",
         hot: "#f6c177",
         danger: "#eb6f92",
-        captain: "#c4a7e7"
+        person: "#c4a7e7"
       }
     },
     "rose-pine-dawn": {
@@ -465364,7 +465364,7 @@ svg { ${pinned} }
         accent: "#56949f",
         hot: "#ea9d34",
         danger: "#b4637a",
-        captain: "#907aa9"
+        person: "#907aa9"
       }
     },
     "catppuccin-latte": {
@@ -465376,7 +465376,7 @@ svg { ${pinned} }
         accent: "#8839ef",
         hot: "#fe640b",
         danger: "#d20f39",
-        captain: "#1e66f5"
+        person: "#1e66f5"
       }
     },
     "catppuccin-frappe": {
@@ -465388,7 +465388,7 @@ svg { ${pinned} }
         accent: "#ca9ee6",
         hot: "#ef9f76",
         danger: "#e78284",
-        captain: "#8caaee"
+        person: "#8caaee"
       }
     },
     "catppuccin-macchiato": {
@@ -465400,7 +465400,7 @@ svg { ${pinned} }
         accent: "#c6a0f6",
         hot: "#f5a97f",
         danger: "#ed8796",
-        captain: "#8aadf4"
+        person: "#8aadf4"
       }
     },
     "catppuccin-mocha": {
@@ -465412,7 +465412,7 @@ svg { ${pinned} }
         accent: "#cba6f7",
         hot: "#fab387",
         danger: "#f38ba8",
-        captain: "#89b4fa"
+        person: "#89b4fa"
       }
     },
     "one-dark": {
@@ -465424,7 +465424,7 @@ svg { ${pinned} }
         accent: "#61afef",
         hot: "#d19a66",
         danger: "#e06c75",
-        captain: "#c678dd"
+        person: "#c678dd"
       }
     },
     "one-light": {
@@ -465436,7 +465436,7 @@ svg { ${pinned} }
         accent: "#4078f2",
         hot: "#c18401",
         danger: "#e45649",
-        captain: "#a626a4"
+        person: "#a626a4"
       }
     },
     dracula: {
@@ -465448,7 +465448,7 @@ svg { ${pinned} }
         accent: "#bd93f9",
         hot: "#ffb86c",
         danger: "#ff5555",
-        captain: "#ff79c6"
+        person: "#ff79c6"
       }
     },
     "night-owl": {
@@ -465460,7 +465460,7 @@ svg { ${pinned} }
         accent: "#82aaff",
         hot: "#ffcb8b",
         danger: "#ef5350",
-        captain: "#c792ea"
+        person: "#c792ea"
       }
     },
     "night-owl-light": {
@@ -465472,7 +465472,7 @@ svg { ${pinned} }
         accent: "#2aa298",
         hot: "#daaa01",
         danger: "#de3d3b",
-        captain: "#994cc3"
+        person: "#994cc3"
       }
     },
     "tokyo-night": {
@@ -465484,7 +465484,7 @@ svg { ${pinned} }
         accent: "#7aa2f7",
         hot: "#e0af68",
         danger: "#f7768e",
-        captain: "#bb9af7"
+        person: "#bb9af7"
       }
     }
   };
@@ -465496,7 +465496,7 @@ svg { ${pinned} }
     text: 7,
     quietText: 4.5,
     faintText: 3,
-    /** Accent, hot, danger and captain, on the card surface. */
+    /** Accent, hot, danger and person, on the card surface. */
     state: 3,
     onAccent: 4.5
   };
@@ -465634,7 +465634,7 @@ svg { ${pinned} }
     const accent = hold("accent", seed.accent, FLOORS.state, bg2);
     const hot = hold("hot", seed.hot, FLOORS.state, bg2);
     const danger = hold("danger", seed.danger, FLOORS.state, bg2);
-    const captain = hold("captain", seed.captain, FLOORS.state, bg2);
+    const person = hold("person", seed.person, FLOORS.state, bg2);
     const a = toLch(accent);
     const accentStrong = fromLch({
       L: a.L - (dark ? 0.148 : 0.093),
@@ -465699,8 +465699,8 @@ svg { ${pinned} }
       "--warn-dim": rgba(hot, dark ? 0.14 : 0.12),
       "--danger": danger,
       "--danger-dim": rgba(danger, dark ? 0.12 : 0.1),
-      "--captain": captain,
-      "--captain-dim": rgba(captain, dark ? 0.14 : 0.12),
+      "--person": person,
+      "--person-dim": rgba(person, dark ? 0.14 : 0.12),
       "--idle": idle,
       "--slot-premium": danger,
       "--slot-high": hot,

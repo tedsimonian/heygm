@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { logicalCssProblems } from "../scripts/logical-css";
 
-// The approved plan (INF-3674): a right-to-left language ships in the first
+// The approved plan: a right-to-left language ships in the first
 // round, so the window lays out from the start of a line and mirrors.
 
 it("accepts logical sides, a stated physical one, and words about sides in a comment", () => {
@@ -41,7 +41,7 @@ it("refuses a physical side in a stylesheet and an inline style, outside the win
   ]);
 });
 
-// INF-6735: card frames take the language's direction, so card markup the
+// Card frames take the language's direction, so card markup the
 // app's core and shared code build in strings, and the card sections'
 // templates, name their sides logically too.
 
@@ -140,12 +140,12 @@ it("refuses a physical side in a string or an HTML file under the window, its pa
 it("passes logical sides, a stated physical one and a placed coordinate in the window's strings and HTML", () => {
   const sheet = [
     "export const INSET = `",
-    "  [data-inf-inset] {",
+    "  [data-gm-inset] {",
     "    /* physical: it keeps clear of a box measured from the frame's right edge */",
     "    float: right; clear: right;",
     "  }",
     "  .wide { position: relative; inset-inline-start: 50%; translate: -50% 0; }",
-    "  [data-inf-bar] { position: absolute; left: calc(var(--space-1) - 2px); }",
+    "  [data-gm-bar] { position: absolute; left: calc(var(--space-1) - 2px); }",
     "  ul { padding-inline-start: var(--space-4); }",
     "`;",
   ].join("\n");

@@ -5,10 +5,10 @@ import { afterEach, expect, it } from "vitest";
 import { LanguageRow } from "./AppearanceTab";
 
 /**
- * The captain's third answer on the language plan's review: on a view of
+ * The person's third answer on the language plan's review: on a view of
  * another computer the Language row says it sets only this window's words,
- * since the crew follows the first mate's computer; on that computer it says
- * it sets the crew's words too.
+ * since the studio follows the GM's computer; on that computer it says
+ * it sets the studio's words too.
  */
 
 afterEach(() => setCurrentLanguage("en"));

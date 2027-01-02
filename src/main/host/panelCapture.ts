@@ -139,7 +139,7 @@ const CSS_COLLECTOR = `
       return out;
     };
     const collectCss = async () => {
-      if (window.__fmPanelCaptureCss) return window.__fmPanelCaptureCss;
+      if (window.__gmPanelCaptureCss) return window.__gmPanelCaptureCss;
       const sheets = [...document.styleSheets, ...(document.adoptedStyleSheets || [])];
       const chunks = [];
       for (const sheet of sheets) {
@@ -152,8 +152,8 @@ const CSS_COLLECTOR = `
         }
         chunks.push(await inlineFonts(text, sheet.href || document.baseURI));
       }
-      window.__fmPanelCaptureCss = chunks.join("\\n");
-      return window.__fmPanelCaptureCss;
+      window.__gmPanelCaptureCss = chunks.join("\\n");
+      return window.__gmPanelCaptureCss;
     };
 `;
 

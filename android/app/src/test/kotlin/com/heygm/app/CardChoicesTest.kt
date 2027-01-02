@@ -62,13 +62,13 @@ class CardChoicesTest {
 
     /** The phone test home's survey card (`draft-card`): two required questions, and Decline, which the computer adds. */
     private val survey = PhoneCard.read(PhoneJson.obj(
-        "id" to JsonPrimitive("card-fm-phone-draft-card"), "title" to JsonPrimitive("Book the harbour survey"),
-        "author" to JsonPrimitive("firstmate"),
-        "body" to JsonPrimitive("""<p>The harbour survey needs two answers before the crew books the boat.</p>
-            <fieldset data-inf-options-only><legend>Which day should the survey run?</legend>
+        "id" to JsonPrimitive("card-gm-phone-draft-card"), "title" to JsonPrimitive("Book the harbour survey"),
+        "author" to JsonPrimitive("gm"),
+        "body" to JsonPrimitive("""<p>The harbour survey needs two answers before the studio books the boat.</p>
+            <fieldset data-gm-options-only><legend>Which day should the survey run?</legend>
             <label><input type="radio" name="day" required value="tuesday"> Tuesday</label>
             <label><input type="radio" name="day" required value="thursday"> Thursday</label></fieldset>
-            <fieldset data-inf-options-only><legend>Which boat goes out?</legend>
+            <fieldset data-gm-options-only><legend>Which boat goes out?</legend>
             <label><input type="radio" name="boat" required value="pilot"> The pilot boat</label>
             <label><input type="radio" name="boat" required value="launch"> The survey launch</label></fieldset>"""),
         "actions" to JsonArray(listOf(
@@ -123,7 +123,7 @@ class CardChoicesTest {
     }
 
     /**
-     * The iPhone's answers line (`answersCount` in `PhoneCardFoot.swift`, INF-11846): beside the
+     * The iPhone's answers line (`answersCount` in `PhoneCardFoot.swift`): beside the
      * survey's choices the count reads 2 to answer, then 1 to answer, then 2 of 2 once both questions have a pick. Each
      * reads whole on one line between its arrows, the choices going on to the next line when it leaves them no room, as
      * the iPhone's `PhoneChoiceRow` places them.
@@ -209,7 +209,7 @@ class CardChoicesTest {
 
     /** #426, "Critique on plan cards": the core lists Critique after the plan's other non-default choices. */
     private val plan = PhoneCard.read(PhoneJson.obj(
-        "id" to JsonPrimitive("card-plan"), "title" to JsonPrimitive("Plan"), "author" to JsonPrimitive("firstmate"),
+        "id" to JsonPrimitive("card-plan"), "title" to JsonPrimitive("Plan"), "author" to JsonPrimitive("gm"),
         "body" to JsonPrimitive("<p>The plan.</p>"),
         "actions" to JsonArray(listOf(
             PhoneJson.obj("id" to JsonPrimitive("abandon"), "label" to JsonPrimitive("Abandon"), "declines" to JsonPrimitive(true)),
@@ -251,7 +251,7 @@ class CardChoicesTest {
      */
     private val move = PhoneCard.read(PhoneJson.obj(
         "id" to JsonPrimitive("card-project-change-project-move-p1"), "title" to JsonPrimitive("Move harbour-tides into harbour-charts?"),
-        "author" to JsonPrimitive("firstmate"),
+        "author" to JsonPrimitive("gm"),
         "body" to JsonPrimitive("<template ${PhoneContract.cardWordsMark}=\"[{&quot;text&quot;:&quot;Move harbour-tides into harbour-charts?&quot;," +
             "&quot;said&quot;:{&quot;m&quot;:&quot;projectsMoveTitleInto&quot;,&quot;a&quot;:{&quot;repositories&quot;:&quot;harbour-tides&quot;," +
             "&quot;project&quot;:&quot;harbour-charts&quot;}}},{&quot;text&quot;:&quot;Apply move&quot;,&quot;said&quot;:{&quot;m&quot;:&quot;projectsMoveApply&quot;}}," +
@@ -263,7 +263,7 @@ class CardChoicesTest {
         )),
     ))
 
-    /** INF-11882: with the app in Arabic, the move card's buttons read the app's words for their facts, not the saved English. */
+    /** With the app in Arabic, the move card's buttons read the app's words for their facts, not the saved English. */
     @Test @Config(qualifiers = "+ar") fun aCardSavedWithItsWordsFactsLabelsItsButtonsInTheAppsLanguage() {
         compose.setContent { PhoneLook(dark = false) { CardChoices(move, null, enabled = true, onChoose = {}, onNoteDone = {}) } }
 

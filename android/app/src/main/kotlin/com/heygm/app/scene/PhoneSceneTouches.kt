@@ -3,16 +3,16 @@ package com.heygm.app.scene
 import com.heygm.kit.PhoneMessages
 
 /**
- * The crew answer touch, the keyboard and accessibility from the frame the render thread drew, read only when a touch, a
- * key or an accessibility query arrives, so nothing lays out a control per crewmate every frame. Each crewmate and
+ * The studio answer touch, the keyboard and accessibility from the frame the render thread drew, read only when a touch, a
+ * key or an accessibility query arrives, so nothing lays out a control per helper every frame. Each helper and
  * program keeps its 44-point square, nearer centers winning where squares overlap ([cell]).
  */
 object PhoneSceneTouches {
-    /** A crewmate or program as touch and accessibility read it, its point in the scroller's content. */
+    /** A helper or program as touch and accessibility read it, its point in the scroller's content. */
     data class Target(val id: String, val task: SceneTask, val computer: String, val point: Pt, val label: String, val words: String)
 
     /**
-     * Every crewmate and program `frame` drew, in content coordinates (`offset` and `scale` are the viewport's), in the
+     * Every helper and program `frame` drew, in content coordinates (`offset` and `scale` are the viewport's), in the
      * roster's order.
      */
     fun targets(frame: PhoneSceneMotion.Frame, roster: PhoneSceneRoster, offset: PenSize, scale: Double): List<Target> {
@@ -41,8 +41,8 @@ object PhoneSceneTouches {
     fun square(point: Pt): Rect = Rect(point.x - 22, point.y - 22, 44.0, 44.0)
 
     /**
-     * The part of `rect` that answers touch for the crewmate at `center`: the square, cut wherever another crewmate's
-     * center is nearer, so overlapping squares never let a neighbor take a tap aimed at a crewmate's own center.
+     * The part of `rect` that answers touch for the helper at `center`: the square, cut wherever another helper's
+     * center is nearer, so overlapping squares never let a neighbor take a tap aimed at a helper's own center.
      */
     fun cell(center: Pt, neighbors: List<Pt>, rect: Rect): List<Pt> {
         var polygon = listOf(Pt(rect.minX, rect.minY), Pt(rect.maxX, rect.minY), Pt(rect.maxX, rect.maxY), Pt(rect.minX, rect.maxY))
@@ -80,10 +80,10 @@ object PhoneSceneTouches {
         return inside
     }
 
-    /** A crewmate or program keyboard browsing can select, its point in the scene's own coordinates. */
+    /** A helper or program keyboard browsing can select, its point in the scene's own coordinates. */
     data class KeyboardTarget(val id: String, val task: SceneTask, val computer: String, val point: Pt)
 
-    /** What keyboard browsing steps through on `frame`, in the roster's order: its crew and the program marks it still holds. */
+    /** What keyboard browsing steps through on `frame`, in the roster's order: its studio and the program marks it still holds. */
     fun keyboardTargets(frame: PhoneSceneMotion.Frame, roster: PhoneSceneRoster): List<KeyboardTarget> {
         val glyphs = frame.glyphs.filter { roster.order[it.taskId] != null }.map { KeyboardTarget(it.taskId, it.task, it.group, it.point) }
         val marks = frame.marks.filter { mark ->

@@ -11,7 +11,7 @@ import { WorkDevices } from "./workDevices";
 
 /**
  * A work computer's contact reads its roster against the record with
- * narrow reads (INF-3040): one composed task per roster entry and then
+ * narrow reads: one composed task per roster entry and then
  * every task held the main thread a third of a second on a long record.
  * The narrow reads must still decide what the composed ones did.
  */
@@ -30,7 +30,7 @@ function contactWith(
     ask: async (_deviceId, channel, args) => {
       const task = (args as [{ task?: string }?])[0]?.task;
       asked.push(task ? `${channel} ${task}` : channel);
-      if (channel !== "inf:session:roster") return new Promise(() => {});
+      if (channel !== "gm:session:roster") return new Promise(() => {});
       return {
         tasksDir: join(paths.userData, "there", "tasks"),
         worktreesDir: join(paths.userData, "there", "worktrees"),
@@ -135,9 +135,9 @@ describe("a work computer's contact", () => {
     ]);
     await roster.reach();
     expect(roster.asked.toSorted()).toEqual([
-      "inf:session:close t-closing",
-      "inf:session:close t-elsewhere",
-      "inf:session:roster",
+      "gm:session:close t-closing",
+      "gm:session:close t-elsewhere",
+      "gm:session:roster",
     ]);
   });
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cameThrough, listenChange } from "./listenChange";
 
-// The captain's ask: when this Mac gains or loses an address, close only the
+// The person's ask: when this Mac gains or loses an address, close only the
 // links that used an address that went away; a new pairing key still closes
 // every link. The addresses are a Mac's on a home network: loopback, Wi-Fi,
 // and the bridge a virtual machine's start adds.

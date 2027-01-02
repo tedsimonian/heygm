@@ -8,7 +8,7 @@ import {
 
 /**
  * A saved placement keeps its rejection and the core reach reading, so
- * its words distinguish connecting from out of reach (INF-49; INF-416 L).
+ * its words distinguish connecting from out of reach (an earlier task L).
  */
 describe("a candidate's saved verdict", () => {
   const candidate = (over: Record<string, unknown>) => ({
@@ -45,7 +45,7 @@ describe("a candidate's saved verdict", () => {
   });
 });
 
-/** INF-1870: the record explains locality without inventing it on older snapshots. */
+/** The record explains locality without inventing it on older snapshots. */
 describe("a basis-influenced placement explanation", () => {
   it("uses the recorded basis only, and leaves historical explanations unchanged", async () => {
     const { placementReason } = await import("./placement");
@@ -56,16 +56,16 @@ describe("a basis-influenced placement explanation", () => {
     expect(
       placementReason({
         ...old,
-        basis: { taskId: "plan", taskKey: "INF-1870", computerId: "mini" },
+        basis: { taskId: "plan", taskKey: "HGM-1870", computerId: "mini" },
       }),
     ).toBe(
-      `${placementReason(old)} This kept the task beside its basis, INF-1870, without changing model preference.`,
+      `${placementReason(old)} This kept the task beside its basis, HGM-1870, without changing model preference.`,
     );
   });
 });
 
 /**
- * INF-14679's review: the direction behind this work runs to a paragraph, and
+ * A review: the direction behind this work runs to a paragraph, and
  * a Devices row, a wait or an Activity line that quoted it whole was crowded.
  */
 describe("a standing direction as a line quotes it", () => {
@@ -91,7 +91,7 @@ describe("a standing direction as a line quotes it", () => {
   });
 });
 
-// Intent: INF-16685's review: a wait for hours that open days away, such as
+// Intent: A review: a wait for hours that open days away, such as
 // weekday hours seen on a Saturday, names the day, so it never reads as today.
 describe("the wait for a computer's hours", () => {
   // Review finding wait-names-no-day: an opening on a later date names its weekday.

@@ -10,7 +10,7 @@ import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 
 /**
- * The captain, on the desktop call: "let's gate this to alpha builds for
+ * The person, on the desktop call: "let's gate this to alpha builds for
  * now". A stable build shows no Live voice group; with a Gemini key kept on
  * an alpha it shows one that can only remove the key, since Secrets names
  * this row as the place to do it (docs/live-voice.md, "Where calls are
@@ -35,8 +35,8 @@ const KEPT: LiveVoiceView = {
 
 test("a build without calls offers only Remove for a Gemini key kept on an alpha, then no group", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:settings:live-voice", KEPT);
-  bridge.answer("inf:live-voice:key:remove", REMOVED);
+  bridge.answer("gm:settings:live-voice", KEPT);
+  bridge.answer("gm:live-voice:key:remove", REMOVED);
   Object.defineProperty(window, "heygm", { value: bridge.api, configurable: true });
   const mount = document.createElement("div");
   document.body.append(mount);

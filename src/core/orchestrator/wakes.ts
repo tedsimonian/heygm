@@ -2,24 +2,24 @@
  * The typed wake envelope (the primitives review's P3; docs/inbox.md, "The
  * wake envelope"). A wake the host sends names the facts it is about and the
  * ways out, and is rendered to prose once, by `renderWake`, where it is
- * served: the Firstmate's drain, a crewmate's lane, and the ledger row the
+ * served: the GM's drain, a helper's lane, and the ledger row the
  * replay scorer matches the served text against. Nothing an emitter holds
  * as a typed fact is spelled into a sentence at the call site, so the inbox
  * can dedupe a wake by what it says rather than by its wording.
  *
  * Every wake the host composes carries typed facts: the idle ladder, the
  * honest retry's outage wakes, the cut-off wakes and the job bound, and
- * the rest - a crewmate's report and a reviewer's verdict, a failed turn or
+ * the rest - a helper's report and a reviewer's verdict, a failed turn or
  * task, a settle's outcome, a card choice, a queued start, the quiet
  * watchdog, a job's exit, a schedule firing, the welcome, and the
- * host-worded steers on a crewmate's lane - and the captain's own turn,
- * framed as his. Prose (`text`) is what an agent wrote - the Firstmate's
+ * host-worded steers on a helper's lane - and the person's own turn,
+ * framed as his. Prose (`text`) is what an agent wrote - the GM's
  * guidance, a brief - and a row an older build queued; it renders as
  * itself.
  *
  * Each family of wakes keeps its facts, builders and words in a file of its
  * own (idleWakes.ts, outageWakes.ts, jobWakes.ts, reportWakes.ts,
- * deliveryWakes.ts, captainWakes.ts, turnWakes.ts, startWakes.ts,
+ * deliveryWakes.ts, personWakes.ts, turnWakes.ts, startWakes.ts,
  * noticeWakes.ts and namedTaskWakes.ts); this file keeps the envelope, the carriers, the drain
  * and `WAKE_WORDS`, the one map of every kind's words.
  */
@@ -31,18 +31,10 @@ import { ridingAndMore } from "@shared/pictureSets";
 import { SERVED_WORDS_MARK, type ServedOrigin, typedWords } from "@shared/servedFrame";
 import type { Through } from "@shared/through";
 import { type AppToolWordsMode, appTool, seatTool } from "../axi/appToolWords";
-import type { CaptainInputPlace } from "../devices/captainPlaces";
+import type { PersonInputPlace } from "../devices/personPlaces";
 import { FROM_THE_COMMAND } from "../integrations/commandWords";
 import type { MessageFile } from "../overflow";
 import type { InboxRow, WAKE_ENVELOPE_VERSION } from "../storage/inboxStore";
-import {
-  CAPTAIN_WORDS,
-  type CaptainFacts,
-  CREWMATE_TAB_STEER_LEAD,
-  crewmateTabLine,
-  type ReplyFilesCrossing,
-  threadReplyLead,
-} from "./captainWakes";
 import { COMMAND_WORDS, type CommandAnsweredFacts } from "./commandWakes";
 import { DELIVERY_WORDS, type DeliveryFacts } from "./deliveryWakes";
 import {
@@ -53,7 +45,7 @@ import {
   handedFilesLines,
   handedPicturesLines,
   type MissingFile,
-  morePicturesFirstmateHint,
+  morePicturesGmHint,
   pendingFilesLine,
   pendingPicturesLine,
   type ReferencedFile,
@@ -66,6 +58,14 @@ import { approvalOwner, type MergeIssuer } from "./mergeIssuerWords";
 import { NAMED_TASK_WORDS, type NamedTaskFacts } from "./namedTaskWakes";
 import { NOTICE_WORDS, type NoticeFacts } from "./noticeWakes";
 import { OUTAGE_WORDS, type OutageFacts } from "./outageWakes";
+import {
+  HELPER_TAB_STEER_LEAD,
+  helperTabLine,
+  PERSON_WORDS,
+  type PersonFacts,
+  type ReplyFilesCrossing,
+  threadReplyLead,
+} from "./personWakes";
 import { PRIORITY_NOTICE_WORDS, type PriorityNoticeFacts } from "./priorityNotice";
 import { QUIET_LOOK_WORDS, type QuietLookFactsKind } from "./quietLook";
 import { REPORT_WORDS, type ReportFacts } from "./reportWakes";
@@ -74,40 +74,40 @@ import { type TagSuggestionFacts, tagSuggestionNote } from "./tagSuggestionNote"
 import { TURN_WORDS, type TurnFacts } from "./turnWakes";
 
 /**
- * The words that name a guidance mark on the captain's steer while his kept
- * merge approval stands (FI3-662), followed by the mark; a scripted stand-in
+ * The words that name a guidance mark on the person's steer while his kept
+ * merge approval stands, followed by the mark; a scripted stand-in
  * reads the mark after them.
  */
 export function guidanceMarkWords(mode?: AppToolWordsMode): string {
-  return `${appTool("check_change", mode)} captainGuidance with mark`;
+  return `${appTool("check_change", mode)} personGuidance with mark`;
 }
 
 export const GUIDANCE_MARK_WORDS = guidanceMarkWords("tools");
 
-/** The line under the captain's words his own command sent (INF-3898 piece 2). */
-export const CAPTAIN_WORDS_FROM_THE_COMMAND = `Sent ${FROM_THE_COMMAND}.`;
+/** The line under the person's words his own command sent. */
+export const PERSON_WORDS_FROM_THE_COMMAND = `Sent ${FROM_THE_COMMAND}.`;
 
 /**
- * The line under words the captain spoke on a call (docs/live-voice.md):
- * the call's voice speaks the reply aloud as the first mate, the first mate
+ * The line under words the person spoke on a call (docs/live-voice.md):
+ * the call's voice speaks the reply aloud as the GM, the GM
  * answers before other work and may say it mid-turn (`say_on_call`), and an
- * action the core keeps for the captain's own typed words still needs them.
+ * action the core keeps for the person's own typed words still needs them.
  */
 export function spokenOnACallNote(): string {
   return `Spoken on a call with the user, as a transcript of their speech: your reply's words are spoken aloud to them in your voice. Act on these words as the user's message, except an action that needs their own typed words, which you ask for on a card. Answer them before any other work in this turn: once you have the answer, say it with ${seatTool("say_on_call")}, then do the rest; without it, only your closing words are spoken, after the whole turn. Answer every spoken message since your last reply in one or two short sentences for the ear, with no list, link or markup; anything longer, or a choice, goes on a card the user can see.`;
 }
 
 /**
- * The line under the captain's words when their first word is `/feedback`
+ * The line under the person's words when their first word is `/feedback`
  * (docs/feedback.md): a typed feedback request, whichever field it came
- * from, which the Feedback runbook tells the first mate how to carry out.
+ * from, which the Feedback runbook tells the GM how to carry out.
  */
 export const FEEDBACK_REQUEST_NOTE =
   "[feedback request] The user's message starts with /feedback: a report of a problem or an idea for HeyGM's maker, to become an issue on HeyGM's own public project after the user reviews it. Follow the Feedback runbook now. Where they typed it is the visible card or open task in your context; with neither, it came from the message box.";
 
 function guidanceMarkNote(mark: number, issuer: MergeIssuer | undefined): string {
-  // i18n-exempt: guidance attached to a crewmate’s wake
-  return `[kept merge] ${approvalOwner(issuer, true)} merge approval on this task stands, so ${issuer === "captain" ? "these words of theirs" : "the user's words"} hold its merge until you declare their impact: ${guidanceMarkWords()} ${mark} - none if they leave the approved work as it was, changed-work if they change it (then put up a new merge card when the work is ready).`;
+  // i18n-exempt: guidance attached to a helper’s wake
+  return `[kept merge] ${approvalOwner(issuer, true)} merge approval on this task stands, so ${issuer === "person" ? "these words of theirs" : "the user's words"} hold its merge until you declare their impact: ${guidanceMarkWords()} ${mark} - none if they leave the approved work as it was, changed-work if they change it (then put up a new merge card when the work is ready).`;
 }
 
 /** The task a hold-shaped wake is about, as its ways block names it. */
@@ -122,10 +122,10 @@ export type WakeTask = {
 export type WakeKeyedTask = WakeTask & { key: string };
 
 /** Which lane a wake that goes to either is worded for. */
-export type WakeLane = "firstmate" | "crewmate";
+export type WakeLane = "gm" | "helper";
 
 /**
- * The wakes that carry words of any kind into a lane: the captain's own
+ * The wakes that carry words of any kind into a lane: the person's own
  * turn, guidance whose pictures or kept merge ride beside it, and a
  * response request or its cancelling.
  */
@@ -134,10 +134,10 @@ type CarrierFacts =
   | { kind: "response-request"; requestId: string; guidance: string | WakeFacts }
   | {
       /**
-       * The captain's words as the Firstmate is served them: live, or parked
+       * The person's words as the GM is served them: live, or parked
        * on its lane (benched, or a steer the session refused).
        */
-      kind: "captain-turn";
+      kind: "person-turn";
       words: string;
       /** A legacy row whose pictures were not kept; the parked copy says they are gone. */
       imagesDropped: boolean;
@@ -149,13 +149,13 @@ type CarrierFacts =
        * on rows older builds queued and on words with no saved message.
        */
       askId?: string;
-      /** The message came from the captain's own command, `heygm-axi` (INF-3898 piece 2). */
+      /** The message came from the person's own command, `heygm-axi`. */
       through?: Through;
-      /** The captain pressed Suggest tags, which sent these words (docs/task-tags.md, "Suggesting tags"). */
+      /** The person pressed Suggest tags, which sent these words (docs/task-tags.md, "Suggesting tags"). */
       tagSuggestion?: TagSuggestionFacts;
-      /** Where the captain wrote from (docs/devices.md, "Where the captain is"); absent with one computer. */
-      place?: CaptainInputPlace;
-      /** Spoken on a call with the first mate (docs/live-voice.md). */
+      /** Where the person wrote from (docs/devices.md, "Where the person is"); absent with one computer. */
+      place?: PersonInputPlace;
+      /** Spoken on a call with the GM (docs/live-voice.md). */
       spoken?: true;
     }
   | {
@@ -185,7 +185,7 @@ type CarrierFacts =
       /**
        * What was still to cross into the task's hand-over folder when the row was recorded, kept
        * until its copies arrive (`withHandedNamed`), so a launch after a quit copies them again
-       * (`CrewSteer.resumeCrossing`).
+       * (`StudioSteer.resumeCrossing`).
        */
       crossing?: Crossing;
       /** >25 MB files staying on their computer, referenced by path and sha256. */
@@ -195,8 +195,8 @@ type CarrierFacts =
     }
   | {
       /**
-       * The captain's guidance while his kept merge approval stands
-       * (FI3-662), with the mark that holds the merge until its crewmate
+       * The person's guidance while his kept merge approval stands,
+       * with the mark that holds the merge until its helper
        * declares the guidance's impact.
        */
       kind: "kept-merge-guidance";
@@ -206,16 +206,16 @@ type CarrierFacts =
       /** The approval scope the mark was numbered under (`MergeAuthorization.guidance.scope`). */
       scope?: string;
       /**
-       * The lane rows of the first mate's messages that put this row back on the lane
+       * The lane rows of the GM's messages that put this row back on the lane
        * (`KeptApproval.resendStranded`), one per time it went back: each waits until the
-       * crewmate reads this row, even while the lane sets it aside again.
+       * helper reads this row, even while the lane sets it aside again.
        */
       leads?: number[];
       /**
        * Its computer's link refused an order carrying this row alone, with whatever context its
-       * prompt held, as `bytes` long (`CrewWatch.releaseTooLong`). It goes back to a framed link
+       * prompt held, as `bytes` long (`StudioWatch.releaseTooLong`). It goes back to a framed link
        * only once the whole order a prompt would carry it in now fits one frame
-       * (`CrewFacts.guidanceUnfit`).
+       * (`StudioFacts.guidanceUnfit`).
        */
       refused?: GuidanceRefusal;
     };
@@ -237,7 +237,7 @@ export type WakeFacts =
   | CommandAnsweredFacts
   | ReportFacts
   | DeliveryFacts
-  | CaptainFacts
+  | PersonFacts
   | TurnFacts
   | StartFacts
   | NoticeFacts
@@ -253,7 +253,7 @@ export type WakeFacts =
  */
 export type TypedWake = { facts: WakeFacts; ways?: HoldWay[]; once?: string };
 
-/** What the inbox holds: prose an agent wrote (the Firstmate's steer, a brief), or a typed wake. */
+/** What the inbox holds: prose an agent wrote (the GM's steer, a brief), or a typed wake. */
 export type WakeBody = string | TypedWake;
 
 /**
@@ -288,37 +288,37 @@ export type KindWords<F extends { kind: string }> = {
 };
 
 /**
- * The inbox ref of a captain turn parked on the firstmate lane (benched, or
+ * The inbox ref of a person turn parked on the gm lane (benched, or
  * a mid-turn steer the session refused). Its row is stamped origin
- * `captain`, which is what the drain frames as the captain's `user` segment
+ * `person`, which is what the drain frames as the person's `user` segment
  * (R2 framing); the ref names the row for offline readers.
  */
-export const CAPTAIN_TURN_REF = "captain-turn";
+export const PERSON_TURN_REF = "person-turn";
 
-export function captainTurnRef(aboutCardId?: string): string {
-  return aboutCardId ? `${CAPTAIN_TURN_REF}:card:${aboutCardId}` : CAPTAIN_TURN_REF;
+export function personTurnRef(aboutCardId?: string): string {
+  return aboutCardId ? `${PERSON_TURN_REF}:card:${aboutCardId}` : PERSON_TURN_REF;
 }
 
 export function aboutCardIdFromRef(ref: string | null | undefined): string | undefined {
-  const prefix = `${CAPTAIN_TURN_REF}:card:`;
+  const prefix = `${PERSON_TURN_REF}:card:`;
   if (!ref?.startsWith(prefix)) return undefined;
   return ref.slice(prefix.length) || undefined;
 }
 
-/** The captain's words, framed as his turn (`[user]`), and whether their pictures were dropped. */
-export function captainTurn(
+/** The person's words, framed as his turn (`[user]`), and whether their pictures were dropped. */
+export function personTurn(
   words: string,
   imagesDropped: boolean,
   attachments?: readonly AttachmentRef[],
   askId?: string,
   through?: Through,
   tagSuggestion?: TagSuggestionFacts,
-  place?: CaptainInputPlace,
+  place?: PersonInputPlace,
   spoken?: true,
 ): TypedWake {
   return {
     facts: {
-      kind: "captain-turn",
+      kind: "person-turn",
       words,
       imagesDropped,
       ...(attachments?.length ? { attachments: [...attachments] } : {}),
@@ -332,8 +332,8 @@ export function captainTurn(
 }
 
 /**
- * Where the captain's own words sit in a thread reply's steer, or a line he
- * typed in the Crewmate tab, as `renderWake` words it
+ * Where the person's own words sit in a thread reply's steer, or a line he
+ * typed in the Helper tab, as `renderWake` words it
  * (`SteerEventData.words`), so the record reads them without a copy;
  * undefined for any other wake, or one not worded that way.
  */
@@ -342,13 +342,13 @@ export function replyWordsSpan(wake: WakeBody): { from: number; to: number } | u
   const lead =
     wake.facts.kind === "thread-reply"
       ? threadReplyLead(wake.facts)
-      : wake.facts.kind === "crewmate-tab-line"
-        ? CREWMATE_TAB_STEER_LEAD
+      : wake.facts.kind === "helper-tab-line"
+        ? HELPER_TAB_STEER_LEAD
         : undefined;
   if (lead === undefined || !("words" in wake.facts)) return undefined;
-  // A line from the Crewmate tab's box is the captain's whole: its notes on the page ride it.
+  // A line from the Helper tab's box is the person's whole: its notes on the page ride it.
   const words =
-    wake.facts.kind === "crewmate-tab-line" ? crewmateTabLine(wake.facts) : wake.facts.words;
+    wake.facts.kind === "helper-tab-line" ? helperTabLine(wake.facts) : wake.facts.words;
   if (words === undefined) return undefined;
   // The words sit between their marks (`typedWords`), after the lead's line.
   const from = lead.length + 1 + SERVED_WORDS_MARK.length;
@@ -382,14 +382,14 @@ const CARRIER_WORDS: KindWords<CarrierFacts> = {
     `${typeof facts.guidance === "string" ? facts.guidance : renderWake({ facts: facts.guidance, ways: wake.ways }, options)}\n\nThe GM cancelled response requests ${facts.requests.join(", ")}. Their history remains; do not submit new answers for those requests.`,
   "response-request": (facts, wake, options) =>
     `${typeof facts.guidance === "string" ? facts.guidance : renderWake({ facts: facts.guidance, ways: wake.ways }, options)}\n\nResponse requested: ${facts.requestId}. In ${appTool("report")}.responses name request_id, a stable response_id, and status answered or not-yet-answered. The report text is your exact response. Submission saves it and queues the GM immediately, even while work continues. Ordinary reports do not answer this request. When the answer belongs in your card's thread, write it there with ${appTool("reply")} and response instead: that line is your response and the user's answer, which the GM does not repeat; an interim line is neither.`,
-  "captain-turn": (facts) =>
+  "person-turn": (facts) =>
     `[user]\n${typedWords(facts.words)}${facts.imagesDropped ? `\n\n${ATTACHMENTS_DROPPED_NOTE}` : ""}${
-      facts.through ? `\n\n(${CAPTAIN_WORDS_FROM_THE_COMMAND})` : ""
+      facts.through ? `\n\n(${PERSON_WORDS_FROM_THE_COMMAND})` : ""
     }${facts.spoken ? `\n\n(${spokenOnACallNote()})` : ""}${isFeedbackRequest(facts.words) ? `\n\n${FEEDBACK_REQUEST_NOTE}` : ""}${
       facts.tagSuggestion ? `\n\n${tagSuggestionNote(facts.tagSuggestion)}` : ""
     }${
       (facts.attachments?.length ?? 0) > TURN_IMAGES_MAX
-        ? `\n\n${morePicturesFirstmateHint((facts.attachments?.length ?? 0) - TURN_IMAGES_MAX)}`
+        ? `\n\n${morePicturesGmHint((facts.attachments?.length ?? 0) - TURN_IMAGES_MAX)}`
         : ""
     }`,
   "attachments-kept": (facts, wake, options) =>
@@ -436,7 +436,7 @@ const WAKE_WORDS: KindWords<WakeFacts> = {
   ...COMMAND_WORDS,
   ...REPORT_WORDS,
   ...DELIVERY_WORDS,
-  ...CAPTAIN_WORDS,
+  ...PERSON_WORDS,
   ...TURN_WORDS,
   ...START_WORDS,
   ...NOTICE_WORDS,
@@ -473,8 +473,8 @@ export type DrainedWake = {
 
 /**
  * The one drain (the primitives review's P4): a lane's rows as they are
- * served, each rendered once by `renderWake`, oldest first. The Firstmate
- * frames each as a segment of its turn; a crewmate's lane joins them into
+ * served, each rendered once by `renderWake`, oldest first. The GM
+ * frames each as a segment of its turn; a helper's lane joins them into
  * one turn (`laneTurnText`) or quotes them (`laneText`).
  */
 export function drainWakes(rows: readonly InboxRow[]): DrainedWake[] {
@@ -487,7 +487,7 @@ export function drainWakes(rows: readonly InboxRow[]): DrainedWake[] {
 }
 
 /**
- * How a crewmate's message opens when a quit or crash cut short the turn
+ * How a helper's message opens when a quit or crash cut short the turn
  * that was serving it and the next launch delivers it again (docs/inbox.md,
  * "A turn a quit or crash cut"); a scripted stand-in recognizes it by it.
  */
@@ -495,20 +495,20 @@ export const RESTART_REPLAY_NOTE =
   "Delivered again after a restart: the app closed - a quit or a crash - while your turn on the message below was running, so that turn may already have done part of it. Before you repeat a step, check what already took effect - your working copy and branch, a push, a pull request, a job or workflow you started, a card you showed - and carry on from there rather than doing it twice.";
 
 /**
- * What a crewmate's retry says in place of the words its conversation
+ * What a helper's retry says in place of the words its conversation
  * already holds from the turn its provider failed (docs/inbox.md, "The
  * honest retry", `HeldWords`): sending them again would only add a second
  * copy to the conversation on every retry.
  */
-// i18n-exempt: served to the crewmate's model
+// i18n-exempt: served to the helper's model
 export const PROVIDER_FAILED_RETRY_LINE =
   "Your provider failed an earlier turn before it finished, so the app is sending its message again. That message is already above in this conversation and is not repeated here: carry on from it. Before you repeat a step, check what already took effect.";
 
 /**
- * How a crewmate's turn opens when its last turn called report and then
+ * How a helper's turn opens when its last turn called report and then
  * stopped before it ended clean - the provider failed it, or a quit or a
  * crash cut it (docs/inbox.md, "A report a failed turn kept"): the report
- * is kept on the record but did not count, so the crewmate checks what took
+ * is kept on the record but did not count, so the helper checks what took
  * effect and reports again instead of redoing the work.
  */
 export function keptReportNote(summary: string): string {
@@ -516,7 +516,7 @@ export function keptReportNote(summary: string): string {
 }
 
 /**
- * A crewmate lane's rows as the words they carry, joined by a space: the
+ * A helper lane's rows as the words they carry, joined by a space: the
  * guidance a feed line or a wake quotes. The turn that serves them is
  * `laneTurnText`.
  */
@@ -541,11 +541,11 @@ export function leadingFirst<Row extends Pick<InboxRow, "facts">>(rows: readonly
 }
 
 /**
- * A crewmate lane's rows as the turn that serves them: a renewed
+ * A helper lane's rows as the turn that serves them: a renewed
  * conversation's reason comes first, so it rides the message that brought
- * the crewmate back, then why the app stopped its last turn part way, and
+ * the helper back, then why the app stopped its last turn part way, and
  * each row a quit or crash cut a turn on opens with `RESTART_REPLAY_NOTE`,
- * so the crewmate reads a replay as one, never as new work.
+ * so the helper reads a replay as one, never as new work.
  */
 export function laneTurnText(rows: readonly InboxRow[]): string {
   return leadingFirst(rows)
@@ -644,8 +644,8 @@ export function withHandedNamed(
 }
 
 /**
- * The captain's guidance with the mark that holds his kept merge (FI3-662):
- * the mark rides the message itself, so its crewmate can declare only
+ * The person's guidance with the mark that holds his kept merge:
+ * the mark rides the message itself, so its helper can declare only
  * guidance it read. Pictures wrap outside it (`withAttachmentsKept`).
  */
 export function withGuidanceMark(
@@ -703,7 +703,7 @@ export function innerFactsOf(facts: WakeFacts | undefined): WakeFacts | undefine
 /**
  * The message one wrapper a send puts on a lane row carries - its guidance mark, its pictures, a
  * tracked answer's request or cancellation - if it carries one; `guidanceOf` and `innerKindOf`
- * both unwrap through it, so a crew stop's hold (#357) and the mark order read the same rows.
+ * both unwrap through it, so a studio stop's hold (#357) and the mark order read the same rows.
  */
 function wrappedOf(facts: WakeFacts | undefined): WakeFacts | undefined {
   if (
@@ -739,7 +739,7 @@ export function remarkGuidance(
 /**
  * The frame bytes its computer's link found in an order carrying one lane row alone: a record of
  * that refusal, never a limit, since whether the row fits is weighed against the link as it frames
- * orders when it would go (`candidateFrameBytes`). `tried` marks a row the first mate's message put
+ * orders when it would go (`candidateFrameBytes`). `tried` marks a row the GM's message put
  * back since, and `again` the attempts it had made when its link refused it after that, which spent
  * the rest of its ladder at once.
  */
@@ -800,37 +800,37 @@ export function mapGuidance(facts: WakeFacts, map: (inner: WakeFacts) => WakeFac
   return map(facts);
 }
 
-/** Where a captain's reply carries its files while they cross, as it reads if they never arrive. */
-export const CAPTAIN_FILES_MISSING =
-  // i18n-exempt: served to the crewmate, never shown to a person
+/** Where a person's reply carries its files while they cross, as it reads if they never arrive. */
+export const PERSON_FILES_MISSING =
+  // i18n-exempt: served to the helper, never shown to a person
   "The user sent text files with this message, but they did not arrive on this computer. If you need them, say so in your report.";
 
-/** What stands in for the captain's text files where a lane row is quoted outside its lane. */
-// i18n-exempt: served to the first mate and kept in an English-only timeline note
+/** What stands in for the person's text files where a lane row is quoted outside its lane. */
+// i18n-exempt: served to the GM and kept in an English-only timeline note
 export const FILES_LEFT_OUT =
   "[The user attached text files here; only the helper's own copy holds them.]";
 
 /** What stands in for a reply's files that never crossed, where its row is quoted outside its lane. */
-// i18n-exempt: served to the first mate and kept in an English-only timeline note
+// i18n-exempt: served to the GM and kept in an English-only timeline note
 export const FILES_NOT_ARRIVED =
   "[The user attached text files here; they did not reach the helper's computer.]";
 
 /**
- * A lane row as it is quoted outside its lane - on the task's record, or to the first mate: the
- * captain's message saying it carried text files, without their start or full-copy path, which
- * stay on the row for its crewmate alone.
+ * A lane row as it is quoted outside its lane - on the task's record, or to the GM: the
+ * person's message saying it carried text files, without their start or full-copy path, which
+ * stay on the row for its helper alone.
  */
 export function withoutFiles(row: InboxRow): InboxRow {
   if (!row.facts) return row;
   return {
     ...row,
     facts: mapGuidance(row.facts, (inner) => {
-      // A reply whose files never crossed holds the crewmate's own line saying so, quoted as the
-      // failure it records, never as a copy the crewmate has.
-      if ((inner.kind === "crewmate-tab-line" || inner.kind === "thread-reply") && inner.files)
+      // A reply whose files never crossed holds the helper's own line saying so, quoted as the
+      // failure it records, never as a copy the helper has.
+      if ((inner.kind === "helper-tab-line" || inner.kind === "thread-reply") && inner.files)
         return {
           ...inner,
-          files: inner.files === CAPTAIN_FILES_MISSING ? FILES_NOT_ARRIVED : FILES_LEFT_OUT,
+          files: inner.files === PERSON_FILES_MISSING ? FILES_NOT_ARRIVED : FILES_LEFT_OUT,
         };
       if (inner.kind === "card-choice" && inner.choice.carried?.files)
         return {
@@ -864,7 +864,7 @@ export function crossingOf(
   };
 }
 
-/** A captain's reply that keeps the files still crossing to its task's folder (`replyCrossingOf`). */
+/** A person's reply that keeps the files still crossing to its task's folder (`replyCrossingOf`). */
 export function withFilesCrossing(body: WakeBody, crossing: ReplyFilesCrossing): WakeBody {
   if (typeof body === "string") return body;
   return {
@@ -876,7 +876,7 @@ export function withFilesCrossing(body: WakeBody, crossing: ReplyFilesCrossing):
 }
 
 /**
- * The files a captain's reply on a lane row still has crossing to its task's folder, beneath every
+ * The files a person's reply on a lane row still has crossing to its task's folder, beneath every
  * wrapper a send put on it, with the title of the card it answers.
  */
 export function replyCrossingOf(
@@ -897,13 +897,13 @@ export function rowAttachments(rows: readonly InboxRow[]): AttachmentRef[] {
       typeof facts.guidance !== "string"
     )
       facts = facts.guidance;
-    // A steer's wrapper holds only the pictures that ride (`pictureHandover.ts`); the first
-    // mate's copies keep every picture for the crewmates it starts, and only the first ride.
+    // A steer's wrapper holds only the pictures that ride (`pictureHandover.ts`); the
+    // GM's copies keep every picture for the helpers it starts, and only the first ride.
     if (facts?.kind === "attachments-kept") return facts.attachments;
-    if (facts?.kind === "captain-turn") return ridingAndMore(facts.attachments ?? []).riding;
-    // A choice's own pictures ride the first mate's turn (`choice-attachments.md`); a
-    // crewmate's steer keeps its copies on the `attachments-kept` wrapper above.
-    if (facts?.kind === "card-choice" && facts.to === "firstmate")
+    if (facts?.kind === "person-turn") return ridingAndMore(facts.attachments ?? []).riding;
+    // A choice's own pictures ride the GM's turn (`choice-attachments.md`); a
+    // helper's steer keeps its copies on the `attachments-kept` wrapper above.
+    if (facts?.kind === "card-choice" && facts.to === "gm")
       return ridingAndMore(facts.choice.carried?.pictures ?? []).riding;
     if (facts?.kind === "answer-closed") return ridingAndMore(facts.carried?.pictures ?? []).riding;
     return [];
@@ -932,7 +932,7 @@ export function oneRequestOfRows(rows: readonly InboxRow[]): InboxRow[] {
  * the one whose arrival made the lane due: the typed kind under any carrier
  * that only brings pictures, a kept merge or a response request along, else
  * the origin its sender stamped, else the actor of the steer that rode it
- * (`sender`, a crewmate lane's prose), else `guidance`, prose an agent wrote.
+ * (`sender`, a helper lane's prose), else `guidance`, prose an agent wrote.
  * The kind only labels the ledger row; nothing routes by it.
  */
 export function wakeKindOf(
@@ -985,7 +985,7 @@ export function withAttachmentsDropped(body: WakeBody): TypedWake {
 }
 
 function unknownWake(facts: unknown, ways: HoldWay[] | undefined): string {
-  return `[fm-op] a wake this version cannot word:\n\`\`\`json\n${JSON.stringify({ facts, ...(ways ? { ways } : {}) }, null, 2)}\n\`\`\``;
+  return `[gm-op] a wake this version cannot word:\n\`\`\`json\n${JSON.stringify({ facts, ...(ways ? { ways } : {}) }, null, 2)}\n\`\`\``;
 }
 
 export { SECRETS_USE_ENDED_LEAD, SECRETS_USE_RESTARTED } from "./deliveryWakes";

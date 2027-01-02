@@ -6,11 +6,11 @@ export type WorkFamily = (typeof WORK_FAMILIES)[number];
 
 /**
  * The areas of a game's work, in the order the home stage stands them
- * (docs/crew-stage.md, "The cartridge table"), each with its family and the
+ * (docs/studio-stage.md, "The cartridge table"), each with its family and the
  * words that tell the GM which work belongs there. This list is their one
  * owner: the tools the GM files work with and the home stage both read it.
  */
-// i18n-exempt: read by the first mate in its tools; the home stage names the areas from the catalog
+// i18n-exempt: read by the GM in its tools; the home stage names the areas from the catalog
 export const WORK_AREAS = {
   design: { family: "design", holds: "rules, goals, balance, rewards" },
   story: { family: "design", holds: "plot, characters, dialogue" },
@@ -57,5 +57,5 @@ export function workAreaOfTask(task: AreaSource | undefined): WorkArea | undefin
 }
 
 /** What the GM reads where it names a task's area. */
-// i18n-exempt: served to the first mate in English
+// i18n-exempt: served to the GM in English
 export const WORK_AREA_RULE = `Required on every task of a game: the area most of its work belongs to, one of ${WORK_AREA_IDS.map((area) => `${area} (${WORK_AREAS[area].holds})`).join(", ")}. It only places the work on the home screen.`;

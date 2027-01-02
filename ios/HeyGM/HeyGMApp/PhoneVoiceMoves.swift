@@ -2,7 +2,7 @@ import HeyGMKit
 import SwiftUI
 
 /// A call's voice moving through this phone's cards (docs/live-voice.md, "From a phone"): each move runs as the
-/// captain's own chevron, "N new", minus, card turn, scroll or record tab does here, and says what it came to, with the
+/// person's own chevron, "N new", minus, card turn, scroll or record tab does here, and says what it came to, with the
 /// card in front once the move landed. A move this phone has no view for is refused in English words the voice hears.
 extension PhoneCards {
     /// How long a move's answer waits for its card to come forward, as the Mac's window waits for a go-to's.

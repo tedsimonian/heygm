@@ -3,8 +3,8 @@ import type { DeviceView } from "./devices";
 import { homeFollowersOf } from "./homeFollowers";
 
 /**
- * INF-14651's plan, the captain's pick "A row for every computer, with its
- * version and progress": the first mate's computer's update names every
+ * A plan, the person's pick "A row for every computer, with its
+ * version and progress": the GM's computer's update names every
  * computer that follows its version, from the Devices list, and never a phone.
  */
 
@@ -60,7 +60,7 @@ const iphone: DeviceView = {
   appVersion: { app: "0.8.20-alpha.205", than: "older" },
 };
 
-describe("the computers that follow the first mate's computer", () => {
+describe("the computers that follow the GM's computer", () => {
   it("names each computer's version and step, marks the one asking and leaves out phones", () => {
     expect(homeFollowersOf([air, studio, ubuntu, iphone], "air")).toEqual([
       {

@@ -2,16 +2,16 @@ import * as m from "@shared/i18n/messages.generated";
 import type { PanelFeedLine } from "@shared/personal/contracts";
 import { waitRecordedTime } from "@shared/taskPresentation";
 import type { TaskView } from "@shared/tasks";
-import { useProjectName } from "../../character/crew/useCrewBoard";
-import "../../character/crew/summary.css";
+import { useProjectName } from "../../character/studio/useStudioBoard";
+import "../../character/studio/summary.css";
 import "../../design/core/taskFacts.css";
 import "./lineSummary.css";
 
-/** The approved Activity line summary (INF-1761): recorded words, not a second task summary. */
+/** The approved Activity line summary: recorded words, not a second task summary. */
 export function LineSummary({ line, task }: { line: PanelFeedLine; task: TaskView | undefined }) {
   const project = useProjectName(task?.projectId);
   return (
-    <div className="fm-crew-summary fm-line-summary" role="status">
+    <div className="gm-studio-summary gm-line-summary" role="status">
       <div className="head">
         {line.taskKey && <span className="key">{line.taskKey}</span>}
         <i className="line-dot" data-line-kind={line.kind} aria-hidden="true" />
@@ -23,7 +23,7 @@ export function LineSummary({ line, task }: { line: PanelFeedLine; task: TaskVie
         {line.text}
       </div>
       {task && (
-        <div className="fm-task-facts line-facts">
+        <div className="gm-task-facts line-facts">
           <div className="row">
             <span className="label">{m.panelLineTask()}</span>
             <span className="title" data-task-fact="task">

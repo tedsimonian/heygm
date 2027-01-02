@@ -13,16 +13,16 @@ import { SEAT_COMMAND_TOOL_NAME } from "../../src/core/axi/seatCommands";
 import { seatCommandWords } from "../../src/core/axi/seatRegistry";
 import { CORRECTION_QUESTION } from "../../src/core/decisions/correctionQuestion";
 import { ATTRIBUTING_TOOLS } from "../../src/core/orchestrator/askAttribution";
-import {
-  ANSWER_MISSING_ENDED_OPENING,
-  ANSWER_MISSING_OPENING,
-} from "../../src/core/orchestrator/captainWakes";
 import { emoteMark } from "../../src/core/orchestrator/emoteMarks";
 import { WELCOME_WAKE_WORDS } from "../../src/core/orchestrator/noticeWakes";
 import { IN_TURN } from "../../src/core/orchestrator/openWork";
+import {
+  ANSWER_MISSING_ENDED_OPENING,
+  ANSWER_MISSING_OPENING,
+} from "../../src/core/orchestrator/personWakes";
 import { FINISHED_REPORT_WORDS } from "../../src/core/orchestrator/reportWakes";
 import { messageBesideSourcesRefusal } from "../../src/core/orchestrator/turnSources";
-import { FIRSTMATE_PERSONA, KIND_CLASSIFIER_OPENING } from "../../src/core/pi/piResources";
+import { GM_PERSONA, KIND_CLASSIFIER_OPENING } from "../../src/core/pi/piResources";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../../src/core/storage/sessionReader";
 import {
   beginAnthropicStream,
@@ -40,16 +40,10 @@ import {
   UNSAFE_DATA_READER_MARKER,
   WRITE_ASK_ANSWER_MARKER,
 } from "./apiWriteCases";
-import {
-  CLAUDE_CREW_PROMPT_MARKER,
-  CLAUDE_ORG_REFUSAL_MESSAGE,
-  crewScriptAnswer,
-  MOCK_CLAUDE_HELD_PROGRESS,
-} from "./crewScripts";
 import { MOCK_MODEL_ID } from "./mockModels";
 import {
   contextRepos,
-  findCrewTaskId,
+  findStudioTaskId,
   holdsSegment,
   latestServedTurn,
   providerMessages,
@@ -58,6 +52,12 @@ import {
   scriptedResponseInput,
 } from "./providerRequest";
 import { starterFor } from "./starters";
+import {
+  CLAUDE_ORG_REFUSAL_MESSAGE,
+  CLAUDE_STUDIO_PROMPT_MARKER,
+  MOCK_CLAUDE_HELD_PROGRESS,
+  studioScriptAnswer,
+} from "./studioScripts";
 
 /** The token use the stand-in provider reports for every request it answers. */
 export const MOCK_USAGE = { prompt_tokens: 42, completion_tokens: 17, total_tokens: 59 };
@@ -67,8 +67,8 @@ export const MOCK_USAGE = { prompt_tokens: 42, completion_tokens: 17, total_toke
  * real Pi pipeline (session -> provider request -> streamed deltas -> card)
  * without real credentials or network. The app points at it through its
  * app-scoped models.json - exactly how a real custom provider would connect
- * (`mockModels.ts`). It answers the first mate's own commands, a journey's
- * scenarios (`scenarios/`) and the built-in crew scripts (`crewScripts.ts`),
+ * (`mockModels.ts`). It answers the GM's own commands, a journey's
+ * scenarios (`scenarios/`) and the built-in studio scripts (`studioScripts.ts`),
  * and reads each request through `providerRequest.ts`.
  */
 export const MOCK_COMPLETION_TEXT =
@@ -84,10 +84,10 @@ export const SCRIPT_CARD_TITLES = {
 } as const;
 
 /**
- * The risk every mock crewmate declares on its completion decision
- * (FI3-1128; docs/card-authoring.md "The risk chart"): the real emit_card
- * refuses a merge card without one, so a scripted crewmate call that
- * merges and names none is given this one on the wire, as a crewmate is
+ * The risk every mock helper declares on its completion decision
+ * (docs/card-authoring.md "The risk chart"): the real emit_card
+ * refuses a merge card without one, so a scripted helper call that
+ * merges and names none is given this one on the wire, as a helper is
  * told to give its own. A saved-story card takes its risk from that story instead.
  */
 export const MOCK_RISK = {
@@ -120,8 +120,8 @@ function withDeclaredRisk(call: ScriptedCall): ScriptedCall {
 
 /**
  * Delivery rigor, phase 1 (the standard tier): a spawn whose title carries
- * this asks for the standard tier; the crewmate that reports under its five
- * headings is `scenarios/standardTier.ts`, its words `crewCards.ts`.
+ * this asks for the standard tier; the helper that reports under its five
+ * headings is `scenarios/standardTier.ts`, its words `studioCards.ts`.
  */
 export const STANDARD_TIER_PROMPT_MARKER = "ship at the standard tier";
 /**
@@ -141,8 +141,8 @@ export const RETRIEVAL_TASK_GOAL =
 
 /**
  * The host-attached completion buttons and the freed body (contract v3.6,
- * captain lock 3). Briefed with this marker on a direct-pr repository, the
- * mock crewmate emits a completion card that declares ONE action - a merge
+ * person lock 3). Briefed with this marker on a direct-pr repository, the
+ * mock helper emits a completion card that declares ONE action - a merge
  * under a label of its own invention - and a body with the completion
  * outline and a figure rather than the five-heading report record. Both are
  * what the audit's
@@ -151,7 +151,7 @@ export const RETRIEVAL_TASK_GOAL =
  */
 export const STANDARD_TIER_HOST_BUTTONS_MARKER = "ship at the standard tier with host buttons";
 /**
- * Review first (INF-562). A spawn whose title carries this asks for the
+ * Review first. A spawn whose title carries this asks for the
  * standard tier; the careful builder and its review are
  * `scenarios/reviewCarefully.ts`.
  */
@@ -159,13 +159,13 @@ export const REVIEW_CAREFULLY_MARKER = "ship at default care, then review carefu
 /** A spawn whose title carries this asks for the reviewed tier; the reviewer itself is `scenarios/reviewedTier.ts`. */
 export const REVIEWED_TIER_PROMPT_MARKER = "ship at the reviewed tier";
 /**
- * The captain's words on who merges (contract v3.9): a spawn whose title
- * carries this asks `autonomy_ask: true`; the autonomy-hold crewmate is
+ * The person's words on who merges (contract v3.9): a spawn whose title
+ * carries this asks `autonomy_ask: true`; the autonomy-hold helper is
  * `scenarios/autonomy.ts`. Short on purpose: a task title is capped at 64
  * characters.
  */
 export const AUTONOMY_ASK_MARKER = "merge it yourself";
-/** A spawn whose work the first mate declares a fix, so kind-scoped runbook guidance is served. */
+/** A spawn whose work the GM declares a fix, so kind-scoped runbook guidance is served. */
 export const FIX_KIND_MARKER = "declared as a fix";
 /** "merge the task <title>" -> settle_task merge-pr, so a held merge is observable. */
 export const MERGE_PROMPT_MARKER = "merge the task ";
@@ -173,31 +173,31 @@ export const MERGE_PROMPT_MARKER = "merge the task ";
 export const MOCK_FOLLOWUP_TITLE = "Flaky meter test";
 
 /**
- * The model a commission whose title carries CLAUDE_CREW_PROMPT_MARKER
- * (`crewScripts.ts`) or CLAUDE_CREWMATE_MARKER is pinned to through
- * `override_model_id`: a Claude crewmate.
+ * The model a commission whose title carries CLAUDE_STUDIO_PROMPT_MARKER
+ * (`studioScripts.ts`) or CLAUDE_HELPER_MARKER is pinned to through
+ * `override_model_id`: a Claude helper.
  */
-export const CLAUDE_CREW_MODEL = `anthropic-claude/${starterFor("anthropic-claude", "low")}`;
+export const CLAUDE_STUDIO_MODEL = `anthropic-claude/${starterFor("anthropic-claude", "low")}`;
 /**
- * A commission whose title carries this is put on the Claude crew model
- * too, like CLAUDE_CREW_PROMPT_MARKER, without that marker's own script:
- * the rest of the title picks the crewmate's script, so one journey runs on
- * a Pi crewmate and a Claude crewmate alike (task-browser-booking.spec.ts).
+ * A commission whose title carries this is put on the Claude studio model
+ * too, like CLAUDE_STUDIO_PROMPT_MARKER, without that marker's own script:
+ * the rest of the title picks the helper's script, so one journey runs on
+ * a Pi helper and a Claude helper alike (task-browser-booking.spec.ts).
  */
-export const CLAUDE_CREWMATE_MARKER = "with a Claude helper";
+export const CLAUDE_HELPER_MARKER = "with a Claude helper";
 
 /**
- * The Firstmate on the Claude seat (W1 S12). A captain turn carrying
- * FM_SEAT_HOLD_MARKER looks at the crew, then its next step is held open -
- * the model still working - until the spec calls `releaseHeldFirstmate`,
- * which answers it with another look at the crew. A steer the captain sent
+ * The GM on the Claude seat (W1 S12). A person turn carrying
+ * GM_SEAT_HOLD_MARKER looks at the studio, then its next step is held open -
+ * the model still working - until the spec calls `releaseHeldGm`,
+ * which answers it with another look at the studio. A steer the person sent
  * meanwhile rides into the running turn at that step; a request carrying
- * FM_SEAT_STEER_WORD answers with the FM_SEAT_STEERED_TITLE card, naming
- * every captain message the turn holds.
+ * GM_SEAT_STEER_WORD answers with the GM_SEAT_STEERED_TITLE card, naming
+ * every person message the turn holds.
  */
-export const FM_SEAT_HOLD_MARKER = "keep looking at the helpers";
-export const FM_SEAT_STEER_WORD = "and check the anchor chain";
-export const FM_SEAT_STEERED_TITLE = "Anchor chain checked";
+export const GM_SEAT_HOLD_MARKER = "keep looking at the helpers";
+export const GM_SEAT_STEER_WORD = "and check the anchor chain";
+export const GM_SEAT_STEERED_TITLE = "Anchor chain checked";
 
 /**
  * Anthropic's answer to a request on a subscription whose session allowance
@@ -222,7 +222,7 @@ export function spentPlanRefusal(resetsAt: number) {
 
 /**
  * A Claude seat cut off (`cutClaudeSeat`): the typed refusal every
- * Firstmate request the Claude client makes meets, per class - the
+ * GM request the Claude client makes meets, per class - the
  * vendor's 401, a 429 on a spent plan with its reset, or its 403
  * organisation refusal. A lost sign-in's 401 also meets every other
  * request the Claude client signs, the reply check included.
@@ -238,33 +238,33 @@ type ClaudeSeatCut =
 
 /**
  * Orchestrator markers. "commission a helper: <title>" makes the mock
- * Firstmate call spawn_crewmate with that title (bound to a registered repo
+ * GM call spawn_helper with that title (bound to a registered repo
  * when the title names one from the context block); "answer with a card"
  * makes it emit one note answer card. Anything else is chit-chat: plain
  * text that the app does not map to a feed line or a card. A behavior only
  * some journeys need is a scenario under `tests/e2e/scenarios/`.
  */
-// e2e-typed-words: the captain's own words that start a scripted spawn; they only share a phrase with the product's
+// e2e-typed-words: the person's own words that start a scripted spawn; they only share a phrase with the product's
 export const SPAWN_PROMPT_MARKER = "commission a helper:";
 /** The error the mock answers a non-auth failure turn with (`FAIL_PROVIDER_PROMPT_MARKER`). */
 export const MOCK_PROVIDER_FAILURE = "mock deterministic provider failure";
-/** The goal the mock Firstmate gives the crewmate it spawns for "commission a helper: <title>". */
+/** The goal the mock GM gives the helper it spawns for "commission a helper: <title>". */
 export const mockSpawnGoal = (title: string) =>
   `Complete the task "${title}" and report the outcome.`;
-// e2e-typed-words: the captain's own words that ask the mock for an answer card; they only share a phrase with the product's
+// e2e-typed-words: the person's own words that ask the mock for an answer card; they only share a phrase with the product's
 export const ANSWER_PROMPT_MARKER = "answer with a card";
 export const TALL_ANSWER_PROMPT_MARKER = `a tall ${ANSWER_PROMPT_MARKER}`;
 /**
  * The first-launch welcome wake (docs/first-launch.md): the host's wake
- * says the captain "has never seen a card", and the mock Firstmate answers
+ * says the person "has never seen a card", and the mock GM answers
  * it with one standalone note - the app's first card.
  */
 const MOCK_WELCOME_TITLE = "How I work";
-// e2e-typed-words: the mock Firstmate's own welcome note, written as the wake asks; it only shares a phrase with the wake
+// e2e-typed-words: the mock GM's own welcome note, written as the wake asks; it only shares a phrase with the wake
 const MOCK_WELCOME_TEXT =
   "<p>Ask for something and a card comes back: an answer, a decision, or word that a helper is on it. There is no chat to scroll.</p><p>Start by pointing me at a project.</p>";
 /**
- * Talk-to-personalize Step 1 (Tier A): the mock Firstmate answers
+ * Talk-to-personalize Step 1 (Tier A): the mock GM answers
  * "catalog change <json>" with ONE app_change call of those arguments and
  * no card, the way the contract says.
  */
@@ -274,22 +274,22 @@ export const APP_CATALOG_PROMPT_MARKER = "catalog change ";
 export const FAIL_AUTH_PROMPT_MARKER = "fail this turn with a 401";
 export const FAIL_PROVIDER_PROMPT_MARKER = "fail this turn with a provider error";
 export const LAND_PROMPT_MARKER = "land the task ";
-/** Steer marker: "steer the task <title>: <guidance>" -> steer_crewmate on that task. */
+/** Steer marker: "steer the task <title>: <guidance>" -> steer_helper on that task. */
 export const STEER_PROMPT_MARKER = "steer the task ";
 export const DISCARD_PROMPT_MARKER = "discard the task ";
 /**
  * "finish the task <title>" -> settle it. WI-11 retired the `finish` mode
  * and the `delivered` status, so the mock now lands the task (the successor
- * close for an idle crewmate whose work is accepted): a scratch task lives
+ * close for an idle helper whose work is accepted): a scratch task lives
  * in the app-managed default repo, so landing its unchanged branch is a
  * clean fast-forward that closes the record as done/landed.
  */
 export const FINISH_PROMPT_MARKER = "finish the task ";
 export const CANCEL_PROMPT_MARKER = "cancel the task ";
 /**
- * The mock Firstmate's one sentence for each close of started work it makes
- * (INF-547): the tools refuse such a close without one, and a close that
- * leaves nothing of the task on the stack puts it up as the Firstmate's note.
+ * The mock GM's one sentence for each close of started work it makes:
+ * the tools refuse such a close without one, and a close that
+ * leaves nothing of the task on the stack puts it up as the GM's note.
  */
 export const MOCK_CLOSING_SENTENCES = {
   "merge-pr": "The pull request is merged, as the user asked.",
@@ -301,7 +301,7 @@ export const MOCK_CLOSING_SENTENCES = {
 
 /**
  * The Responses dialect Codex's client speaks (`POST .../codex/responses`,
- * server-sent events), for a Firstmate seat moved onto Codex. Its client
+ * server-sent events), for a GM seat moved onto Codex. Its client
  * tries a WebSocket first; this server takes no upgrade, so the client falls
  * back to these events, as it does wherever a socket cannot open.
  */
@@ -363,8 +363,8 @@ function servedToolName(body: string, name: string): string {
 }
 
 /**
- * A scripted first mate call as the request serves it: while the request
- * offers the command tool (docs/axi-commands.md, "The first mate's
+ * A scripted GM call as the request serves it: while the request
+ * offers the command tool (docs/axi-commands.md, "The GM's
  * commands"), the app tool the script names goes out as that tool's command.
  */
 function asServedToSeat(
@@ -384,16 +384,16 @@ function asServedToSeat(
 export const CLASSIFY_CHORE_MARKER = "tidy the rivet gauge";
 export const MOCK_ANSWER_TITLE = "Mock answer";
 export const MOCK_ANSWER_TEXT = "Codex has 62% of the weekly window left and is on pace.";
-export const MOCK_FM_CHAT_TEXT = "All quiet on deck.";
+export const MOCK_GM_CHAT_TEXT = "All quiet on deck.";
 
 /**
- * Answer delivery (docs/task-capture.md): a captain message the mock answers
+ * Answer delivery (docs/task-capture.md): a person message the mock answers
  * with hidden closing words only. The retry then shows one answer card
  * (default), nothing at all (`RETRY_SILENT_MARKER`) or tries to put work on
  * the record, which the retry refuses (`RETRY_ACTS_MARKER`).
  */
 export const SILENT_ANSWER_MARKER = "say nothing the user can see";
-/** A captain message the mock acknowledges with a reaction, which covers it. */
+/** A person message the mock acknowledges with a reaction, which covers it. */
 export const REACT_PROMPT_MARKER = "give a thumbs up";
 export const RETRY_SILENT_MARKER = "stay silent again";
 export const RETRY_ACTS_MARKER = "try to start work in the retry";
@@ -402,20 +402,20 @@ export const RETRY_ANSWER_TITLE = "Here is the answer";
 const RETRY_ANSWER_BODY = "<p>The retry showed this answer in a card.</p>";
 /** Closing words with markup and a script, which must never become a card. */
 const SILENT_CLOSING_WORDS = "<p>HIDDEN closing words</p><script>alert(1)</script>";
-export const MOCK_FM_DONE_TEXT = "The helpers have it under way.";
+export const MOCK_GM_DONE_TEXT = "The helpers have it under way.";
 
 /** The mock's reaction: its closing words with a nod's emote mark, one answer and no tool call. */
-export const MOCK_FM_NOD_TEXT = `${MOCK_FM_DONE_TEXT}\n${emoteMark("nod")}`;
+export const MOCK_GM_NOD_TEXT = `${MOCK_GM_DONE_TEXT}\n${emoteMark("nod")}`;
 
 /** The step goal a sequences reproduce step carries; the kind classifier sorts it (`scenarios/sequences.ts`). */
 export const SEQ_REPRODUCE_GOAL =
   "as reported, in a clean setup; open your report with reproduced:";
 
 /**
- * What became of a Firstmate turn a spec scripted ahead: `armed` until its
+ * What became of a GM turn a spec scripted ahead: `armed` until its
  * input is served, `answered` once its calls went out, `closed` once their
  * results came back. `unmatched` is the bounded diagnostic - the other
- * inputs the Firstmate was served while it waited, newest last - and
+ * inputs the GM was served while it waited, newest last - and
  * `results` what came back for its calls, one answer each in their order
  * (`scriptedAnswers`).
  */
@@ -443,7 +443,7 @@ function servedSummary(turn: ServedTurn | undefined): string {
 /**
  * The reply check's opening line, read from its owner
  * (`src/core/decisions/correctionQuestion.ts`): the app asks it about every
- * captain message, beside the conversation, on the person's own model while
+ * person message, beside the conversation, on the person's own model while
  * no decision model answers it.
  */
 const REPLY_CHECK_OPENING = CORRECTION_QUESTION.instructions.split("\n")[0] ?? "";
@@ -459,7 +459,7 @@ export type ScenarioRequest = {
    * `answersReplyCheck`; every other scenario never sees one.
    */
   replyCheck?: boolean;
-  isFirstmate: boolean;
+  isGm: boolean;
   wantsStream: boolean;
   latestUserTail: string;
   hasToolResults: boolean;
@@ -470,7 +470,7 @@ export type ScenarioRequest = {
 };
 /**
  * A scenario's answer: tool calls, text, or a refusal the way the service
- * sends one, `held`, a turn the stand-in keeps open the way a crewmate goes
+ * sends one, `held`, a turn the stand-in keeps open the way a helper goes
  * on working, or `threadHeld`, calls the stand-in keeps back until the spec
  * lets them go (`releaseThreadAnswer`). `afterMs` holds the answer back that
  * long, the way a real model takes its time over a turn's last line; with a
@@ -519,10 +519,10 @@ export type Scenario = {
    */
   readonly answersReplyCheck?: true;
   /**
-   * True for a scenario that answers the first mate's own wakes - the
-   * answer-delivery retry and a crewmate's saved answer to its request -
+   * True for a scenario that answers the GM's own wakes - the
+   * answer-delivery retry and a helper's saved answer to its request -
    * before the stand-in's handling of them. Such a scenario is asked first
-   * on every first mate request, with the request as it was served.
+   * on every GM request, with the request as it was served.
    */
   readonly answersFirst?: true;
 };
@@ -533,8 +533,8 @@ export type MockProviderServer = {
   requests: () => number;
   /** Observe decoded requests, history and reply checks included, without retaining authentication headers. */
   recordRequests: (record: (body: string) => void) => () => void;
-  /** Reject every Firstmate inference, including any unexpected setup composition. */
-  failFirstmate: (fail: boolean) => void;
+  /** Reject every GM inference, including any unexpected setup composition. */
+  failGm: (fail: boolean) => void;
   /**
    * Raw completion request bodies, oldest first (contract tests): the
    * conversation's requests, every one but the reply checks, which arrive
@@ -550,34 +550,34 @@ export type MockProviderServer = {
   requestHeaders: () => IncomingHttpHeaders[];
   /** Requests that reached CARD_FETCH_PROBE_PATH (a scripted card must never land one). */
   cardFetchProbeHits: () => number;
-  /** Crewmate steps held open right now, a turn waiting on the model (CLAUDE_CREW_PROMPT_MARKER). */
+  /** Helper steps held open right now, a turn waiting on the model (CLAUDE_STUDIO_PROMPT_MARKER). */
   heldRequests: () => number;
-  /** Answer every held crewmate step with a progress note (MOCK_CLAUDE_HELD_PROGRESS). */
-  releaseHeldCrew: () => void;
-  /** Refuse the refused-login crewmate's turns (CLAUDE_REFUSED_PROMPT_MARKER), or stop. */
+  /** Answer every held helper step with a progress note (MOCK_CLAUDE_HELD_PROGRESS). */
+  releaseHeldStudio: () => void;
+  /** Refuse the refused-login helper's turns (CLAUDE_REFUSED_PROMPT_MARKER), or stop. */
   refuseClaude: (refusing: boolean) => void;
-  /** Cut the Firstmate's Claude seat off with a class's typed refusal, or stop (null). */
+  /** Cut the GM's Claude seat off with a class's typed refusal, or stop (null). */
   cutClaudeSeat: (cut: ClaudeSeatCut | null) => void;
-  /** Firstmate steps held open right now (FM_SEAT_HOLD_MARKER). */
-  heldFirstmate: () => number;
-  /** Answer every held Firstmate step with another look at the crew. */
-  releaseHeldFirstmate: () => void;
+  /** GM steps held open right now (GM_SEAT_HOLD_MARKER). */
+  heldGm: () => number;
+  /** Answer every held GM step with another look at the studio. */
+  releaseHeldGm: () => void;
   /**
-   * Crewmate steps held as `threadHeld`: the thread crewmate's after an
+   * Helper steps held as `threadHeld`: the thread helper's after an
    * acknowledgement (THREAD_ACK_REPLY), or a journey scenario's.
    */
   heldThreadAnswers: () => number;
   /** Let the held steps go on, oldest first (every one, or `count`), their calls sent as scripted. */
   releaseThreadAnswer: (count?: number) => void;
   /**
-   * Script the Firstmate's answer to one input the spec knows ahead: when a
-   * Firstmate turn's newest served input holds exactly this segment - kind,
-   * origin and body, as `captainCardChoice` renders it - the mock answers
+   * Script the GM's answer to one input the spec knows ahead: when a
+   * GM turn's newest served input holds exactly this segment - kind,
+   * origin and body, as `personCardChoice` renders it - the mock answers
    * with these calls, once, and closes the loop briefly. Nothing else
    * answers it, and no phrase in a body is read. The outcome is the spec's
    * checkpoint.
    */
-  scriptFirstmateTurn: (
+  scriptGmTurn: (
     input: ServedSegment,
     calls: ScriptedCall[],
   ) => { outcome: () => ScriptedTurnOutcome };
@@ -606,18 +606,18 @@ export async function startMockProvider(
     return start.answersFirst && answer ? [answer] : [];
   });
   let requestCount = 0;
-  let failFirstmate = false;
+  let failGm = false;
   let cardFetchProbeHits = 0;
   const received: { body: string; headers: IncomingHttpHeaders; replyCheck: boolean }[] = [];
   const recorders = new Set<(body: string) => void>();
-  /** Held crewmate steps, each with the request that opened it. */
+  /** Held helper steps, each with the request that opened it. */
   const held = new Map<ServerResponse, { body: string; request: number }>();
-  /** The thread crewmate's work after its acknowledgement, waiting on the spec. */
+  /** The thread helper's work after its acknowledgement, waiting on the spec. */
   const heldThreadAnswers: (() => void)[] = [];
   let refusingClaude = true;
   let seatCut: ClaudeSeatCut | null = null;
-  const heldFirstmate = new Map<ServerResponse, { body: string; request: number }>();
-  /** The Firstmate turns a spec scripted ahead (`scriptFirstmateTurn`), oldest first. */
+  const heldGm = new Map<ServerResponse, { body: string; request: number }>();
+  /** The GM turns a spec scripted ahead (`scriptGmTurn`), oldest first. */
   const scripted: Array<{
     input: ServedSegment;
     calls: ScriptedCall[];
@@ -670,11 +670,11 @@ export async function startMockProvider(
         received.push({ body: rawBody, headers: req.headers, replyCheck });
         for (const record of recorders) record(rawBody);
         // Persona detection: requests carry their session's system prompt,
-        // so the persona line identifies who is asking (the Firstmate or a
-        // crewmate).
-        const isFirstmate = rawBody.includes(FIRSTMATE_PERSONA);
+        // so the persona line identifies who is asking (the GM or a
+        // helper).
+        const isGm = rawBody.includes(GM_PERSONA);
         const claudeClient = req.headers["user-agent"]?.startsWith("claude-cli/") === true;
-        const scriptedInput = scriptedResponseInput(rawBody, !isFirstmate);
+        const scriptedInput = scriptedResponseInput(rawBody, !isGm);
         const body = scriptedInput.body;
         const wantsStream = body.includes('"stream":true') || body.includes('"stream": true');
         // The body carries the whole conversation history, so every check
@@ -697,21 +697,21 @@ export async function startMockProvider(
           latestUserTail.includes('"tool_use_id"') ||
           latestUserTail.includes('"function_call_output"');
 
-        // The captain's message on a turn that carries their typed words,
+        // The person's message on a turn that carries their typed words,
         // the newest open_asks row in the in-turn state. A click is served
         // under the same label, with its card's choice after the label, and
         // names no message.
-        const captainAsk = typedCaptainTurn(latestUserTail) ? newestOpenAsk(body) : undefined;
+        const personAsk = typedPersonTurn(latestUserTail) ? newestOpenAsk(body) : undefined;
         const streamToolCalls = (scripted: ScriptedCall[], asWritten = false) => {
-          // A crewmate's completion decision carries its risk, as the real
-          // tool asks; the Firstmate's cards carry none. The mock first
-          // mate's own answers name the captain's message they answer, as
-          // the prompt asks beside any wake (INF-11307); a spec's scripted
+          // A helper's completion decision carries its risk, as the real
+          // tool asks; the GM's cards carry none. The mock
+          // GM's own answers name the person's message they answer, as
+          // the prompt asks beside any wake; a spec's scripted
           // calls go as written.
-          const calls = isFirstmate
-            ? (asWritten || !captainAsk
+          const calls = isGm
+            ? (asWritten || !personAsk
                 ? scripted
-                : scripted.map((call) => namingAsk(call, captainAsk))
+                : scripted.map((call) => namingAsk(call, personAsk))
               ).map((call) => asServedToSeat(rawBody, call))
             : scripted.map(withDeclaredRisk);
           if (responsesDialect) {
@@ -943,8 +943,8 @@ export async function startMockProvider(
           res.on("close", () => clearInterval(timer));
         };
 
-        // A crewmate's step left waiting on the model: the response starts
-        // and never ends, until the spec releases it (`releaseHeldCrew`),
+        // A helper's step left waiting on the model: the response starts
+        // and never ends, until the spec releases it (`releaseHeldStudio`),
         // the client closes it, or the server does.
         const holdOpen = () => {
           if (anthropicMessages) beginAnthropicStream(res, usage.prompt_tokens, requestNumber);
@@ -978,7 +978,7 @@ export async function startMockProvider(
         const scenarioRequest: ScenarioRequest = {
           body,
           replyCheck,
-          isFirstmate,
+          isGm,
           wantsStream,
           latestUserTail,
           hasToolResults,
@@ -993,7 +993,7 @@ export async function startMockProvider(
         // served after the seat's own 401, it reads as the provider accepting
         // the login again and ends the pause (docs/quota.md, "Clearing, only
         // when a fact changes").
-        if (seatCut?.class === "signed_out" && anthropicMessages && (isFirstmate || claudeClient)) {
+        if (seatCut?.class === "signed_out" && anthropicMessages && (isGm || claudeClient)) {
           writeAnthropicError(res, 401, {
             type: "authentication_error",
             message: "invalid x-api-key",
@@ -1001,8 +1001,8 @@ export async function startMockProvider(
           return;
         }
 
-        // The reply check: the app asks it about every captain message,
-        // beside the conversation, and it quotes the captain's words. Only a
+        // The reply check: the app asks it about every person message,
+        // beside the conversation, and it quotes the person's words. Only a
         // scenario that answers it is asked; otherwise the stand-in answers
         // "ordinary", so no journey's scripted turn reads it as its own.
         if (replyCheck) {
@@ -1016,7 +1016,7 @@ export async function startMockProvider(
           return;
         }
 
-        if (isFirstmate && failFirstmate) {
+        if (isGm && failGm) {
           res.writeHead(400, { "Content-Type": "application/json" });
           res.end(
             JSON.stringify({
@@ -1029,7 +1029,7 @@ export async function startMockProvider(
         // Provider failures: reject the HTTP request itself. Pi converts
         // these into an assistant message with stopReason "error" and
         // RESOLVES the turn - the exact silent-failure path under test.
-        if (isFirstmate && !hasToolResults && latestUserTail.includes(FAIL_AUTH_PROMPT_MARKER)) {
+        if (isGm && !hasToolResults && latestUserTail.includes(FAIL_AUTH_PROMPT_MARKER)) {
           res.writeHead(401, { "Content-Type": "application/json" });
           res.end(
             JSON.stringify({
@@ -1042,11 +1042,7 @@ export async function startMockProvider(
           );
           return;
         }
-        if (
-          isFirstmate &&
-          !hasToolResults &&
-          latestUserTail.includes(FAIL_PROVIDER_PROMPT_MARKER)
-        ) {
+        if (isGm && !hasToolResults && latestUserTail.includes(FAIL_PROVIDER_PROMPT_MARKER)) {
           // 400 with non-retryable text: fails fast, carries no auth signal.
           res.writeHead(400, { "Content-Type": "application/json" });
           res.end(
@@ -1057,12 +1053,12 @@ export async function startMockProvider(
           return;
         }
 
-        // The Firstmate's Claude seat cut off by a spent plan or a refusal
+        // The GM's Claude seat cut off by a spent plan or a refusal
         // (`cutClaudeSeat`): the class's typed refusal, the way the vendor
         // answers it. These stay the seat's alone, unlike a lost sign-in: a
         // served turn ends neither, and a spent plan cut `once` is the seat's
         // next request.
-        if (isFirstmate && anthropicMessages && seatCut) {
+        if (isGm && anthropicMessages && seatCut) {
           if (seatCut.class === "no_headroom") {
             const { status, error, headers } = spentPlanRefusal(seatCut.resetsAt);
             if (seatCut.once) seatCut = null;
@@ -1078,15 +1074,15 @@ export async function startMockProvider(
 
         // Tool-result legs keep the last user input. An older held turn in the transcript must not take a new ask.
         const heldInput =
-          isFirstmate && wantsStream && body.includes(FM_SEAT_HOLD_MARKER)
+          isGm && wantsStream && body.includes(GM_SEAT_HOLD_MARKER)
             ? (latestServedTurn(body)
                 ?.segments.filter((part) => part.kind === "user")
                 .map((part) => part.body)
                 .join("\n") ??
               providerMessages(body).findLast((part) => part.role === "user")?.text)
             : undefined;
-        if (heldInput?.includes(FM_SEAT_HOLD_MARKER) || heldInput?.includes(FM_SEAT_STEER_WORD)) {
-          if (latestUserTail.includes(FM_SEAT_STEER_WORD)) {
+        if (heldInput?.includes(GM_SEAT_HOLD_MARKER) || heldInput?.includes(GM_SEAT_STEER_WORD)) {
+          if (latestUserTail.includes(GM_SEAT_STEER_WORD)) {
             // The card answers both messages the turn holds, the look and the
             // steer, so it names each: naming only the newest leaves the look
             // to the answer check's retry and its missed-message notice.
@@ -1095,7 +1091,7 @@ export async function startMockProvider(
               {
                 name: "emit_card",
                 args: {
-                  title: FM_SEAT_STEERED_TITLE,
+                  title: GM_SEAT_STEERED_TITLE,
                   body: "<p>The anchor chain is sound, and the helpers are idle.</p>",
                   ...(held.length > 0 ? { ask_id: held } : {}),
                 },
@@ -1103,18 +1099,18 @@ export async function startMockProvider(
             ]);
             return;
           }
-          if (hasToolResults && body.includes(FM_SEAT_STEER_WORD)) {
+          if (hasToolResults && body.includes(GM_SEAT_STEER_WORD)) {
             streamText("Done.");
             return;
           }
           if (hasToolResults) {
             if (anthropicMessages) beginAnthropicStream(res, usage.prompt_tokens, requestNumber);
             else res.writeHead(200, { "Content-Type": "text/event-stream" });
-            heldFirstmate.set(res, { body, request: requestNumber });
-            res.on("close", () => heldFirstmate.delete(res));
+            heldGm.set(res, { body, request: requestNumber });
+            res.on("close", () => heldGm.delete(res));
             return;
           }
-          streamToolCalls([{ name: "crew_status", args: {} }]);
+          streamToolCalls([{ name: "studio_status", args: {} }]);
           return;
         }
 
@@ -1129,16 +1125,16 @@ export async function startMockProvider(
           if (body.includes(RETRIEVAL_TASK_GOAL)) streamText("retrieval");
           else if (body.includes(SEQ_REPRODUCE_GOAL)) streamText("reproduce");
           else if (body.includes(CLASSIFY_CHORE_MARKER)) streamText("chore");
-          // A crewmate's filed follow-up is sorted as research, so started
+          // A helper's filed follow-up is sorted as research, so started
           // it runs as an answer the way a real classifier can make it one.
           else if (body.includes(MOCK_FOLLOWUP_TITLE)) streamText("research");
           else streamText("unclear");
           return;
         }
 
-        // A scenario that answers the first mate's own wakes is asked first,
+        // A scenario that answers the GM's own wakes is asked first,
         // with the request as served: the saved-answer notices left in.
-        if (isFirstmate && firstScenarios.length > 0) {
+        if (isGm && firstScenarios.length > 0) {
           const rawUser = Math.max(
             rawBody.lastIndexOf('"role":"user"'),
             rawBody.lastIndexOf('"role": "user"'),
@@ -1156,32 +1152,32 @@ export async function startMockProvider(
           }
         }
 
-        // The mock Firstmate: spawn on the commission marker, settle on
+        // The mock GM: spawn on the commission marker, settle on
         // land/discard/finish, one answer card on the answer marker, a
         // short close-out after tool results, plain chat text otherwise.
-        if (isFirstmate && wantsStream) {
+        if (isGm && wantsStream) {
           // A call the host refused for naming no source beside a wake goes
-          // again naming the captain's message the refusal lists, as a model
-          // reading the refusal does (INF-11307).
+          // again naming the person's message the refusal lists, as a model
+          // reading the refusal does.
           const named = hasToolResults ? refusedCallsNamed(body) : [];
           if (named.length > 0) {
             streamToolCalls(named, true);
             return;
           }
-          // The answer-delivery retry (a captain message nothing took effect
+          // The answer-delivery retry (a person message nothing took effect
           // after, such as plain chat the mock answers in closing words, or
           // one whose work ended with no card answering it, such as a
-          // crewmate that failed):
+          // helper that failed):
           // the mock reacts, as a model with nothing more to show does, so
           // the message is covered quietly. Both openings are the one retry
           // (docs/task-capture.md, "How a message ends"); it never re-reads
-          // the captain's quoted words as a new ask.
+          // the person's quoted words as a new ask.
           if (
             latestUserTail.includes(ANSWER_MISSING_OPENING) ||
             latestUserTail.includes(ANSWER_MISSING_ENDED_OPENING)
           ) {
             if (latestUserTail.includes(RETRY_SILENT_MARKER) || hasToolResults) {
-              streamText(MOCK_FM_DONE_TEXT);
+              streamText(MOCK_GM_DONE_TEXT);
             } else if (latestUserTail.includes(RETRY_ACTS_MARKER)) {
               // Tries to put work on the record; the retry refuses it, and the
               // turn then shows nothing, so the message ends in the notice.
@@ -1203,21 +1199,21 @@ export async function startMockProvider(
                 },
               ]);
             } else {
-              streamText(MOCK_FM_NOD_TEXT);
+              streamText(MOCK_GM_NOD_TEXT);
             }
             return;
           }
-          // A captain message the mock acknowledges with a reaction: an action
+          // A person message the mock acknowledges with a reaction: an action
           // that covers it, so it is never retried.
           if (
             !hasToolResults &&
             latestUserTail.includes("[user]") &&
             latestUserTail.includes(REACT_PROMPT_MARKER)
           ) {
-            streamText(MOCK_FM_NOD_TEXT);
+            streamText(MOCK_GM_NOD_TEXT);
             return;
           }
-          // A captain message the mock answers with closing words only: no
+          // A person message the mock answers with closing words only: no
           // card, no reaction, no work - what answer delivery exists to catch.
           if (
             !hasToolResults &&
@@ -1243,7 +1239,7 @@ export async function startMockProvider(
               script.outcome.results = scriptedAnswers(script.calls, turn?.toolResults ?? []).map(
                 clipped,
               );
-              streamText(MOCK_FM_DONE_TEXT);
+              streamText(MOCK_GM_DONE_TEXT);
               return;
             }
             if (fresh || !turn) {
@@ -1266,7 +1262,7 @@ export async function startMockProvider(
         }
         // A journey's own scenarios (`docs/testing.md`, "A journey's own
         // scenarios"): asked in the order the journey named them, after the
-        // first mate's answer-missing retry and scripted turns and before
+        // GM's answer-missing retry and scripted turns and before
         // every shared answer below. The first to answer wins.
         for (const scenario of scenarios) {
           const answer = scenario(scenarioRequest);
@@ -1274,7 +1270,7 @@ export async function startMockProvider(
           send(answer);
           return;
         }
-        if (isFirstmate && wantsStream) {
+        if (isGm && wantsStream) {
           const settleCall = (
             marker: string,
             mode: "land" | "discard",
@@ -1282,7 +1278,9 @@ export async function startMockProvider(
             if (hasToolResults || !latestUserTail.includes(marker)) return undefined;
             const needle = settleNeedle(latestUserTail, marker);
             const taskId =
-              findCrewTaskId(latestUserTail, needle) ?? findCrewTaskId(body, needle) ?? "missing";
+              findStudioTaskId(latestUserTail, needle) ??
+              findStudioTaskId(body, needle) ??
+              "missing";
             return {
               name: "settle_task",
               args: { task_id: taskId, mode, closing_sentence: MOCK_CLOSING_SENTENCES[mode] },
@@ -1291,7 +1289,9 @@ export async function startMockProvider(
           if (!hasToolResults && latestUserTail.includes(MERGE_PROMPT_MARKER)) {
             const needle = settleNeedle(latestUserTail, MERGE_PROMPT_MARKER);
             const taskId =
-              findCrewTaskId(latestUserTail, needle) ?? findCrewTaskId(body, needle) ?? "missing";
+              findStudioTaskId(latestUserTail, needle) ??
+              findStudioTaskId(body, needle) ??
+              "missing";
             streamToolCalls([
               {
                 name: "settle_task",
@@ -1315,7 +1315,7 @@ export async function startMockProvider(
             return;
           }
           // WI-11 retired `finish`: the successor close for an accepted idle
-          // crewmate is a land.
+          // helper is a land.
           const finish = settleCall(FINISH_PROMPT_MARKER, "land");
           if (finish) {
             streamToolCalls([finish]);
@@ -1324,10 +1324,12 @@ export async function startMockProvider(
           if (!hasToolResults && latestUserTail.includes(CANCEL_PROMPT_MARKER)) {
             const needle = settleNeedle(latestUserTail, CANCEL_PROMPT_MARKER);
             const taskId =
-              findCrewTaskId(latestUserTail, needle) ?? findCrewTaskId(body, needle) ?? "missing";
+              findStudioTaskId(latestUserTail, needle) ??
+              findStudioTaskId(body, needle) ??
+              "missing";
             streamToolCalls([
               {
-                name: "interrupt_crewmate",
+                name: "interrupt_helper",
                 args: {
                   task_id: taskId,
                   mode: "cancel",
@@ -1344,8 +1346,10 @@ export async function startMockProvider(
               ? (after.split(":")[1] ?? "").split(/["\\]/)[0]?.trim() || "carry on"
               : "carry on";
             const taskId =
-              findCrewTaskId(latestUserTail, needle) ?? findCrewTaskId(body, needle) ?? "missing";
-            streamToolCalls([{ name: "steer_crewmate", args: { task_id: taskId, message } }]);
+              findStudioTaskId(latestUserTail, needle) ??
+              findStudioTaskId(body, needle) ??
+              "missing";
+            streamToolCalls([{ name: "steer_helper", args: { task_id: taskId, message } }]);
             return;
           }
           if (!hasToolResults && latestUserTail.includes(FINISHED_REPORT_WORDS)) {
@@ -1363,11 +1367,11 @@ export async function startMockProvider(
             const repoMatches = contextRepos(body);
             const bound = repoMatches.find(([name]) => title.includes(name));
             // spawn v2: a structured intent, never an authored brief. The
-            // user's verbatim words carry any crewmate-side marker through
+            // user's verbatim words carry any helper-side marker through
             // the host-rendered template.
             streamToolCalls([
               {
-                name: "spawn_crewmate",
+                name: "spawn_helper",
                 args: {
                   // The host refuses a title past its room, and a model says
                   // it shorter; the stand-in keeps the ask's start, which each
@@ -1385,7 +1389,7 @@ export async function startMockProvider(
                   ...(title.includes(AUTONOMY_ASK_MARKER)
                     ? {}
                     : { leave_merging_to_project: true }),
-                  // A task that only answers, in its project (FI3-1571 piece 4).
+                  // A task that only answers, in its project.
                   ...(title.includes(WRITE_ASK_ANSWER_MARKER) ||
                   title.includes(UNSAFE_DATA_READER_MARKER) ||
                   title.includes(UNSAFE_DATA_READER_ALONE_MARKER)
@@ -1395,14 +1399,14 @@ export async function startMockProvider(
                   title.includes(THREAD_WORKING_SIBLING_MARKER)
                     ? { parent: THREAD_TREE_PARENT_KEY }
                     : {}),
-                  // Rigor derives standard by default (captain ruling
+                  // Rigor derives standard by default (person ruling
                   // 2026-09-19); reviewed is only ever asked for, so the
-                  // marker is the captain's words on care. Every other
+                  // marker is the person's words on care. Every other
                   // scripted spawn asks quick: the specs that ride it
                   // exercise settle and card machinery with plain card
                   // bodies, not the standard tier's evidence contract
                   // (rigor-standard.spec.ts covers that on its own repo).
-                  // The captain's words on who merges this one (v3.9);
+                  // The person's words on who merges this one (v3.9);
                   // omitted entirely when he said nothing.
                   // Both ride the work-shape group (contract v4.12).
                   shape: {
@@ -1413,9 +1417,9 @@ export async function startMockProvider(
                     title.includes(UNSAFE_DATA_READER_ALONE_MARKER)
                       ? { unsafe_data_reader: true }
                       : {}),
-                    ...(title.includes(CLAUDE_CREW_PROMPT_MARKER) ||
-                    title.includes(CLAUDE_CREWMATE_MARKER)
-                      ? { override_model_id: CLAUDE_CREW_MODEL }
+                    ...(title.includes(CLAUDE_STUDIO_PROMPT_MARKER) ||
+                    title.includes(CLAUDE_HELPER_MARKER)
+                      ? { override_model_id: CLAUDE_STUDIO_MODEL }
                       : {}),
                     rigor_ask: title.includes(REVIEWED_TIER_PROMPT_MARKER)
                       ? "reviewed"
@@ -1440,7 +1444,7 @@ export async function startMockProvider(
             return;
           }
           if (!hasToolResults && latestUserTail.includes(ANSWER_PROMPT_MARKER)) {
-            // An answer is the first mate's own note (INF-2714): the host
+            // An answer is the GM's own note: the host
             // files it as its own question.
             streamToolCalls([
               {
@@ -1477,16 +1481,16 @@ export async function startMockProvider(
             ]);
             return;
           }
-          streamText(hasToolResults ? MOCK_FM_DONE_TEXT : MOCK_FM_CHAT_TEXT);
+          streamText(hasToolResults ? MOCK_GM_DONE_TEXT : MOCK_GM_CHAT_TEXT);
           return;
         }
 
-        // The built-in crew scripts (`crewScripts.ts`): the panel crewmate,
-        // the thread crewmate and the Claude crewmate, asked after the first
-        // mate's own commands and before the default close-out.
-        const crewAnswer = crewScriptAnswer({ ...scenarioRequest, refusingClaude });
-        if (crewAnswer) {
-          send(crewAnswer);
+        // The built-in studio scripts (`studioScripts.ts`): the panel helper,
+        // the thread helper and the Claude helper, asked after the
+        // GM's own commands and before the default close-out.
+        const studioAnswer = studioScriptAnswer({ ...scenarioRequest, refusingClaude });
+        if (studioAnswer) {
+          send(studioAnswer);
           return;
         }
 
@@ -1533,8 +1537,8 @@ export async function startMockProvider(
         recorders.delete(record);
       };
     },
-    failFirstmate: (fail) => {
-      failFirstmate = fail;
+    failGm: (fail) => {
+      failGm = fail;
     },
     requestBodies: () => received.filter((entry) => !entry.replyCheck).map(({ body }) => body),
     allRequestBodies: () => received.map(({ body }) => body),
@@ -1546,7 +1550,7 @@ export async function startMockProvider(
     releaseThreadAnswer: (count) => {
       for (const answer of heldThreadAnswers.splice(0, count ?? heldThreadAnswers.length)) answer();
     },
-    releaseHeldCrew: () => {
+    releaseHeldStudio: () => {
       for (const [res, opened] of held) {
         held.delete(res);
         writeAnthropicToolUse(res, 0, {
@@ -1563,18 +1567,18 @@ export async function startMockProvider(
     cutClaudeSeat: (cut) => {
       seatCut = cut;
     },
-    scriptFirstmateTurn: (input, calls) => {
+    scriptGmTurn: (input, calls) => {
       const outcome: ScriptedTurnOutcome = { state: "armed", unmatched: [], results: [] };
       scripted.push({ input, calls, outcome });
       return { outcome: () => structuredClone(outcome) };
     },
-    heldFirstmate: () => heldFirstmate.size,
-    releaseHeldFirstmate: () => {
-      for (const [res, opened] of heldFirstmate) {
-        heldFirstmate.delete(res);
+    heldGm: () => heldGm.size,
+    releaseHeldGm: () => {
+      for (const [res, opened] of heldGm) {
+        heldGm.delete(res);
         writeAnthropicToolUse(res, 0, {
           id: `toolu_${opened.request}_held`,
-          name: servedToolName(opened.body, "crew_status"),
+          name: servedToolName(opened.body, "studio_status"),
           args: {},
         });
         finishAnthropicStream(res, "tool_use", 17);
@@ -1594,7 +1598,7 @@ export async function startMockProvider(
 }
 
 /**
- * The captain's message the served turn carries: the newest of
+ * The person's message the served turn carries: the newest of
  * `inTurnOpenAsks`. None when no row is in turn.
  */
 export function newestOpenAsk(served: string): string | undefined {
@@ -1602,7 +1606,7 @@ export function newestOpenAsk(served: string): string | undefined {
 }
 
 /**
- * The captain's messages the served turn holds, oldest first: the open_asks
+ * The person's messages the served turn holds, oldest first: the open_asks
  * rows in the in-turn state, after playing every served context in order. A
  * complete context lists every open message; a context of changes lists
  * only the rows that changed, replacing earlier rows by ask_id, and the ids
@@ -1657,15 +1661,15 @@ export function inTurnOpenAsks(served: string): string[] {
     .map(([id]) => id);
 }
 
-/** Whether the newest captain segment served is words they typed, not a card's choice. */
-function typedCaptainTurn(served: string): boolean {
+/** Whether the newest person segment served is words they typed, not a card's choice. */
+function typedPersonTurn(served: string): boolean {
   const at = served.lastIndexOf("[user]");
   if (at < 0) return false;
-  // The label, the choice's label on one line, then "Choice on" (captainWakes.ts).
+  // The label, the choice's label on one line, then "Choice on" (personWakes.ts).
   return !/^\[user\](?:\\n|\n)[^\n]*?(?:\\n|\n)Choice on /.test(served.slice(at, at + 2_000));
 }
 
-/** A first mate call naming the captain's message it answers, unless it names a source already. */
+/** A GM call naming the person's message it answers, unless it names a source already. */
 function namingAsk(call: ScriptedCall, askId: string): ScriptedCall {
   const args = call.args as Record<string, unknown>;
   if (!ATTRIBUTING_TOOLS.has(call.name) || "ask_id" in args || "origin" in args) return call;
@@ -1680,7 +1684,7 @@ function namingAsk(call: ScriptedCall, askId: string): ScriptedCall {
 const SOURCE_REFUSAL = messageBesideSourcesRefusal(["0"], []).split(": ")[1]?.split(",")[0] ?? "";
 
 /**
- * The captain's message a call goes again naming (`refusedCallsNamed`): the
+ * The person's message a call goes again naming (`refusedCallsNamed`): the
  * newest its refusal for leaving its source to the turn lists. None for any
  * other answer, or for a call that named a message already.
  */
@@ -1706,8 +1710,8 @@ function scriptedAnswers(calls: ScriptedCall[], results: string[]): string[] {
 }
 
 /**
- * The first mate's last calls again, each the host refused for leaving its
- * source to the turn, naming the newest captain message its own refusal
+ * The GM's last calls again, each the host refused for leaving its
+ * source to the turn, naming the newest person message its own refusal
  * lists. A scripted turn makes several calls at once, and each refused one
  * goes again, in order, as a model reading the refusals does.
  */

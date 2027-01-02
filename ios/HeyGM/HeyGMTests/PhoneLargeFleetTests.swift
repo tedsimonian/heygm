@@ -2,7 +2,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-10492's pick C, the large fleet's galaxy: past 48 crew each formation's orbits become two spiral arms, on the
+/// An earlier task's pick C, the large fleet's galaxy: past 48 studio each formation's orbits become two spiral arms, on the
 /// iPhone and iPad as on the desktop. The desktop's own readings, recorded by scripts/generate-phone-scene.ts, are read
 /// back through the phone's twin.
 @MainActor final class PhoneLargeFleetTests: XCTestCase {
@@ -10,7 +10,7 @@ import XCTest
         struct Arm: Decodable { let length: Double; let turnAt: [[Double]] }
         let arm: Arm
         let dust: [[Double]]
-        /// Each crew count's drawn glyph on the first and second arm, before the depth cue.
+        /// Each studio count's drawn glyph on the first and second arm, before the depth cue.
         let home: [String: [Double]]
         let cluster: [String: [Double]]
         /// count, landing (1 or 0), ms, blend, shimmer.
@@ -21,10 +21,10 @@ import XCTest
         return try JSONDecoder().decode(Readings.self, from: Data(contentsOf: url))
     }
 
-    /// `count` working crew on one computer, home or `device`.
+    /// `count` working studio on one computer, home or `device`.
     private func roster(_ count: Int, device: String?, inReach: Bool = true) throws -> PhoneSceneRoster {
         let tasks: [[String: Any]] = (0..<count).map { i in
-            var task: [String: Any] = ["id": "crew-\(i)", "key": "crew-\(i)", "projectId": "p", "kind": "work", "title": "crew-\(i)",
+            var task: [String: Any] = ["id": "studio-\(i)", "key": "studio-\(i)", "projectId": "p", "kind": "work", "title": "studio-\(i)",
                                        "status": "active", "createdAt": Double(i), "blockedBy": [String](), "activity": "running"]
             if let device { task["executionDeviceId"] = device }
             return task
@@ -46,7 +46,7 @@ import XCTest
         }
     }
 
-    /// The glide in waits for the crewmate over 48 to land and lights softly; the way back is quicker, with no light.
+    /// The glide in waits for the helper over 48 to land and lights softly; the way back is quicker, with no light.
     func testSwitchGlidesAsTheDesktops() throws {
         var fleet = PhoneLargeFleet.Switch()
         fleet.step(count: 48, landing: false, now: 0, settled: true)
@@ -57,7 +57,7 @@ import XCTest
         }
     }
 
-    /// Crew keep their glyph until the arms fill, then shrink to no less than 44% of it, at home and in a cluster.
+    /// Studio keep their glyph until the arms fill, then shrink to no less than 44% of it, at home and in a cluster.
     func testGlyphsShrinkAsTheDesktops() throws {
         let r = try readings()
         for (device, table) in [(nil, r.home), ("studio", r.cluster)] as [(String?, [String: [Double]])] {
@@ -66,9 +66,9 @@ import XCTest
                 let computer = try XCTUnwrap(roster.computers.first { $0.id == (device ?? "home") })
                 let frame = PhoneSceneMotion().frame(roster: roster, now: 0, settled: true)
                 for (plane, px) in sizes.enumerated() {
-                    let glyphs = frame.glyphs.filter { computer.book.crew[$0.task.id]?.plane == plane }
-                    XCTAssertFalse(glyphs.isEmpty, "\(count) crew on \(device ?? "home")'s orbit \(plane)")
-                    for glyph in glyphs { XCTAssertEqual(glyph.px, px, accuracy: 1e-6, "\(count) crew on \(device ?? "home")") }
+                    let glyphs = frame.glyphs.filter { computer.book.studio[$0.task.id]?.plane == plane }
+                    XCTAssertFalse(glyphs.isEmpty, "\(count) studio on \(device ?? "home")'s orbit \(plane)")
+                    for glyph in glyphs { XCTAssertEqual(glyph.px, px, accuracy: 1e-6, "\(count) studio on \(device ?? "home")") }
                 }
             }
         }
@@ -82,7 +82,7 @@ import XCTest
         let home = try XCTUnwrap(at49.computers.first { $0.id == "home" })
         XCTAssertEqual(home.radius, PhoneLargeFleet.tuning.outerRadiusPx * PhoneSceneRoster.ringScale, accuracy: 1e-9)
     }
-    /// Later arrivals never postpone the moment the 49th crewmate has earned.
+    /// Later arrivals never postpone the moment the 49th helper has earned.
     func testGlideStartsWithTheNextSparkStillInFlight() throws {
         let motion = PhoneSceneMotion(), start = try roster(48, device: nil), first = try roster(49, device: nil), both = try roster(50, device: nil)
         let duration = CharacterCatalog.shared.orbit["spawnMs"]! / 1000
@@ -91,8 +91,8 @@ import XCTest
         _ = motion.frame(roster: both, now: 1 + duration / 2, settled: false)
         _ = motion.frame(roster: both, now: 1 + duration + 0.01, settled: false)
         let frame = motion.frame(roster: both, now: 1 + duration + 0.05, settled: false)
-        XCTAssertLessThan(try XCTUnwrap(frame.glyphs.first { $0.task.id == "crew-49" }).unfold, 1)
-        XCTAssertGreaterThan(try XCTUnwrap(frame.glyphs.first { $0.task.id == "crew-48" }?.orbit).galaxy, 0)
+        XCTAssertLessThan(try XCTUnwrap(frame.glyphs.first { $0.task.id == "studio-49" }).unfold, 1)
+        XCTAssertGreaterThan(try XCTUnwrap(frame.glyphs.first { $0.task.id == "studio-48" }?.orbit).galaxy, 0)
     }
 
     /// Out of reach holds the last scene, including a partly formed galaxy; removing a group forgets it.
@@ -123,7 +123,7 @@ import XCTest
             let pose = CharacterPose(mode: .fidget, progress: 0.14, variant: variant, milliseconds: 1000)
             let warp = try XCTUnwrap(CharacterWarp.frame(pose, coreR: 280 * 0.27))
             let frame = motion.frame(roster: stage, now: 0.016, settled: false, warp: warp)
-            let rider = try XCTUnwrap(frame.glyphs.first { $0.task.id == "crew-0" })
+            let rider = try XCTUnwrap(frame.glyphs.first { $0.task.id == "studio-0" })
             let projected = PhoneSceneRoster.projected(try XCTUnwrap(rider.orbit), flatten: variant == .tunnel ? warp.k : 0)
             let scale = 1 - drawIn * warp.k
             var expected = rider

@@ -11,27 +11,27 @@
 #   boot         root, after WSL starts the distribution again: waits for
 #                systemd, keeps the user's services running after logout,
 #                points apt at the runner's cloud's mirror, and with
-#                INF_WSL_NAMESPACES=blocked stops every user namespace
-#   install      root: the Ubuntu package from INF_WSL_PACKAGES, checked
+#                HEYGM_WSL_NAMESPACES=blocked stops every user namespace
+#   install      root: the Ubuntu package from HEYGM_WSL_PACKAGES, checked
 #                against that folder's SHA256SUMS, installed with apt
 #   join         worker: the package's own program joins the home in
-#                INF_WSL_LINK, or in the file INF_WSL_LINK_FILE names,
+#                HEYGM_WSL_LINK, or in the file HEYGM_WSL_LINK_FILE names,
 #                answering its question with yes
 #   home         root, for a check: Node, pnpm and the run's own source from
-#                the checkout in INF_WSL_SOURCE, with its packages installed,
+#                the checkout in HEYGM_WSL_SOURCE, with its packages installed,
 #                in /opt/heygm-home, apart from anything the worker runs
-#   check        root: the check INF_WSL_CHECK names under tests/wsl, which
-#                plays the home on this computer, for at most INF_WSL_MINUTES
+#   check        root: the check HEYGM_WSL_CHECK names under tests/wsl, which
+#                plays the home on this computer, for at most HEYGM_WSL_MINUTES
 #   sample       worker: one look at the work, kept in the evidence; exits 3
 #                once the home removed this computer
 #   record-user  worker, then record-root as root: everything the evidence
 #                keeps about this computer at the end
 #   seal         root: the evidence as one archive, sealed for the RSA public
-#                key in INF_WSL_KEY (base64 of its PEM file), in INF_WSL_SEALED
-#   keep         root: the evidence as it is, into INF_WSL_KEPT, for a check
+#                key in HEYGM_WSL_KEY (base64 of its PEM file), in HEYGM_WSL_SEALED
+#   keep         root: the evidence as it is, into HEYGM_WSL_KEPT, for a check
 #                whose home stood on this computer and so names nothing else
 #
-# The evidence gathers in INF_WSL_EVIDENCE, /var/tmp/heygm-wsl unless set.
+# The evidence gathers in HEYGM_WSL_EVIDENCE, /var/tmp/heygm-wsl unless set.
 #
 # Joined by a link, the evidence names the home - its name and addresses in
 # the journal and the join's words - so it stays inside the distribution
@@ -45,7 +45,7 @@ PHASE="${1:-}"
 WORKER=worker
 # Where the evidence waits for `seal`: inside the distribution, never on the
 # Windows side.
-EVIDENCE="${INF_WSL_EVIDENCE:-/var/tmp/heygm-wsl}"
+EVIDENCE="${HEYGM_WSL_EVIDENCE:-/var/tmp/heygm-wsl}"
 # The package's program, as the home's command for another computer starts it
 # (UBUNTU_PACKAGE_BIN, src/core/devices/ubuntuPackage.ts).
 PROGRAM=/opt/heygm/heygm
@@ -66,7 +66,7 @@ user_session() {
 }
 
 # installed.json in the work's data folder: the background service and the
-# copy of the app the work runs, when it keeps one (src/core/helper/background.ts).
+# copy of the app the work runs, when it keeps one (src/core/workMode/background.ts).
 installed_file() {
   find "$HOME/.config" -maxdepth 5 -path '*/work/installed.json' 2>/dev/null | head -n 1
 }
@@ -124,7 +124,7 @@ case "$PHASE" in
     # WSL's kernel runs no AppArmor, so Ubuntu's restriction on user
     # namespaces is not there to turn on; no namespace at all is what a
     # restricted computer's unconfined program meets.
-    if [[ "${INF_WSL_NAMESPACES:-open}" == blocked ]]; then
+    if [[ "${HEYGM_WSL_NAMESPACES:-open}" == blocked ]]; then
       printf 'user.max_user_namespaces = 0\n' > /etc/sysctl.d/60-heygm-wsl.conf
       sysctl --quiet --load /etc/sysctl.d/60-heygm-wsl.conf
     fi
@@ -134,7 +134,7 @@ case "$PHASE" in
 
   install)
     set -e
-    packages="${INF_WSL_PACKAGES:?}"
+    packages="${HEYGM_WSL_PACKAGES:?}"
     debs=("$packages"/*.deb)
     [[ ${#debs[@]} -eq 1 && -f "${debs[0]}" ]] || fail "Expected one Ubuntu package in the packages run's artifact."
     (cd "$packages" && sha256sum --check --strict --ignore-missing --quiet SHA256SUMS) ||
@@ -155,9 +155,9 @@ case "$PHASE" in
 
   join)
     user_session
-    link="${INF_WSL_LINK:-}"
-    [[ -n "$link" || -z "${INF_WSL_LINK_FILE:-}" ]] || read -r link < "$INF_WSL_LINK_FILE" || true
-    [[ -n "$link" ]] || fail "No link: set INF_WSL_LINK, or INF_WSL_LINK_FILE to a file holding it."
+    link="${HEYGM_WSL_LINK:-}"
+    [[ -n "$link" || -z "${HEYGM_WSL_LINK_FILE:-}" ]] || read -r link < "$HEYGM_WSL_LINK_FILE" || true
+    [[ -n "$link" ]] || fail "No link: set HEYGM_WSL_LINK, or HEYGM_WSL_LINK_FILE to a file holding it."
     printf 'yes\n' | "$PROGRAM" work join --background "$EVIDENCE/background.txt" "$link" > "$EVIDENCE/join.txt" 2>&1
     code=$?
     say "join: exit $code; in the background: $(cat "$EVIDENCE/background.txt" 2> /dev/null || echo unknown)"
@@ -166,7 +166,7 @@ case "$PHASE" in
 
   home)
     set -e
-    source="${INF_WSL_SOURCE:?}"
+    source="${HEYGM_WSL_SOURCE:?}"
     mkdir -p "$STAND_IN"
     # A clone made here has Linux line ends whatever the Windows checkout has.
     # The checkout's files belong to Windows' user, which git refuses to read
@@ -177,8 +177,8 @@ case "$PHASE" in
     GIT_CONFIG_GLOBAL="$STAND_IN/clone.gitconfig" git clone --quiet --depth 1 "file://$source" "$STAND_IN/source"
     cd "$STAND_IN/source"
     export FETCH_PATIENCE_SECONDS=600
-    bash scripts/fetch-without-credential.sh "${INF_WSL_NODE_URL:?}" "$STAND_IN/node.tar.xz"
-    printf '%s  %s\n' "${INF_WSL_NODE_SHA256:?}" "$STAND_IN/node.tar.xz" | sha256sum --check --strict --quiet ||
+    bash scripts/fetch-without-credential.sh "${HEYGM_WSL_NODE_URL:?}" "$STAND_IN/node.tar.xz"
+    printf '%s  %s\n' "${HEYGM_WSL_NODE_SHA256:?}" "$STAND_IN/node.tar.xz" | sha256sum --check --strict --quiet ||
       fail "Node's archive differs from the SHA-256 wsl.yml pins."
     mkdir -p "$STAND_IN/node"
     tar -xJf "$STAND_IN/node.tar.xz" -C "$STAND_IN/node" --strip-components 1
@@ -215,13 +215,13 @@ case "$PHASE" in
     ;;
 
   check)
-    name="${INF_WSL_CHECK:?}"
-    minutes="${INF_WSL_MINUTES:-30}"
+    name="${HEYGM_WSL_CHECK:?}"
+    minutes="${HEYGM_WSL_MINUTES:-30}"
     cd "$STAND_IN/source"
     spec="tests/wsl/$name.spec.ts"
     [[ -f "$spec" ]] || fail "This run's source has no check $spec."
     export PATH="$STAND_IN/node/bin:$PATH"
-    export INF_WSL_EVIDENCE="$EVIDENCE" INF_WSL_SCRIPT="$STAND_IN/source/scripts/wsl-computer.sh"
+    export HEYGM_WSL_EVIDENCE="$EVIDENCE" HEYGM_WSL_SCRIPT="$STAND_IN/source/scripts/wsl-computer.sh"
     node node_modules/@playwright/test/cli.js test --config playwright.wsl.config.ts \
       --timeout "$((minutes * 60000))" "$spec"
     code=$?
@@ -284,7 +284,7 @@ case "$PHASE" in
     echo "$seen $absent $count" > "$state"
     say "$now · service ${active:-none} · runs ${runs} · AppImage mounted ${mounted} · --no-sandbox ${sandbox_off} · package $(dpkg-query -W -f '${Version}' heygm 2> /dev/null || echo none)"
     # Three looks in a row with nothing set up, after one that had it: the
-    # home removed this computer (docs/helper.md, "Leaving").
+    # home removed this computer (docs/work-mode.md, "Leaving").
     if ((seen == 1 && absent >= 3)); then
       say "The work is gone from this computer: its home removed it."
       exit 3
@@ -339,8 +339,8 @@ case "$PHASE" in
 
   seal)
     set -e
-    sealed="${INF_WSL_SEALED:?}"
-    key="${INF_WSL_KEY:?}"
+    sealed="${HEYGM_WSL_SEALED:?}"
+    key="${HEYGM_WSL_KEY:?}"
     work="$(mktemp -d)"
     trap 'rm -rf "$work"' EXIT
     printf '%s\n' "$key" | openssl base64 -d -A > "$work/key.pem"
@@ -358,7 +358,7 @@ case "$PHASE" in
 
   keep)
     set -e
-    kept="${INF_WSL_KEPT:?}"
+    kept="${HEYGM_WSL_KEPT:?}"
     stage="$(mktemp -d)"
     trap 'rm -rf "$stage"' EXIT
     cp -r "$EVIDENCE/." "$stage/"

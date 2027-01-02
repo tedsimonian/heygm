@@ -1,5 +1,5 @@
 /**
- * The journey stand-in's server, through HTTP (INF-2625's plan, the journey
+ * The journey stand-in's server, through HTTP (a plan, the journey
  * stand-ins piece). Every journey talks to `startMockProvider` over the three
  * wires the app's model clients speak; before that file is split along its
  * owners, these tests hold what each wire carries and how each built-in
@@ -13,50 +13,20 @@ import { encode } from "@toon-format/toon";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CORRECTION_QUESTION } from "../src/core/decisions/correctionQuestion";
 import { renderAdapterInstruction, renderAdapterState } from "../src/core/decisions/decisionModel";
-import {
-  ANSWER_MISSING_ENDED_OPENING,
-  ANSWER_MISSING_OPENING,
-} from "../src/core/orchestrator/captainWakes";
 import { DELIVERY_CHANGES, DELIVERY_COMPLETE } from "../src/core/orchestrator/contextDelivery";
 import { BUILD_IN_PLACE_OPENING } from "../src/core/orchestrator/intentBrief";
 import { WELCOME_WAKE_WORDS } from "../src/core/orchestrator/noticeWakes";
 import { IN_TURN } from "../src/core/orchestrator/openWork";
+import {
+  ANSWER_MISSING_ENDED_OPENING,
+  ANSWER_MISSING_OPENING,
+} from "../src/core/orchestrator/personWakes";
 import { FINISHED_REPORT_WORDS } from "../src/core/orchestrator/reportWakes";
 import { renderWake } from "../src/core/orchestrator/wakes";
 import { EMIT_CARD_TOOL_NAME, SAVED_STORY_RULE } from "../src/core/pi/cardTool";
-import { FIRSTMATE_PERSONA, KIND_CLASSIFIER_OPENING } from "../src/core/pi/piResources";
+import { GM_PERSONA, KIND_CLASSIFIER_OPENING } from "../src/core/pi/piResources";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../src/core/storage/sessionReader";
 import { WRITE_ASK_ANSWER_MARKER } from "./e2e/apiWriteCases";
-import {
-  CLAUDE_CARD_RETIRE_MARKER,
-  CLAUDE_CREW_PROMPT_MARKER,
-  CLAUDE_HELD_CARD_MARKER,
-  CLAUDE_HELD_REPLY,
-  CLAUDE_REFUSAL_OVER_MARKER,
-  CLAUDE_REFUSED_PROMPT_MARKER,
-  CLAUDE_STEER_MARKER,
-  MOCK_CLAUDE_CARD_TITLE,
-  MOCK_CLAUDE_HELD_ANSWER,
-  MOCK_CLAUDE_HELD_CARD_TITLE,
-  MOCK_CLAUDE_HELD_PROGRESS,
-  MOCK_CLAUDE_REFUSAL_OVER_REPORT,
-  MOCK_CLAUDE_STEERED_REPORT,
-  MOCK_PANEL_ID,
-  MOCK_PANEL_NOTE_TITLE,
-  MOCK_PANEL_REPORT,
-  MOCK_PANEL_REVISED_REPORT,
-  THREAD_ACK_ANSWER,
-  THREAD_ACK_REPLY,
-  THREAD_ACK_REVISED_TITLE,
-  THREAD_ACK_TEXT,
-  THREAD_CARD_REVISED_TITLE,
-  THREAD_CARD_TITLE,
-  THREAD_PROMPT_MARKER,
-  THREAD_PROSE_ANSWER,
-  THREAD_PROSE_REPLY,
-  THREAD_REVISE_ANSWER,
-  THREAD_REVISE_REPLY,
-} from "./e2e/crewScripts";
 import { MOCK_MODEL_ID } from "./e2e/mockModels";
 import {
   ANSWER_PROMPT_MARKER,
@@ -65,13 +35,13 @@ import {
   CANCEL_PROMPT_MARKER,
   CARD_FETCH_PROBE_PATH,
   CLASSIFY_CHORE_MARKER,
-  CLAUDE_CREW_MODEL,
+  CLAUDE_STUDIO_MODEL,
   DISCARD_PROMPT_MARKER,
   FAIL_AUTH_PROMPT_MARKER,
   FAIL_PROVIDER_PROMPT_MARKER,
-  FM_SEAT_HOLD_MARKER,
-  FM_SEAT_STEER_WORD,
-  FM_SEAT_STEERED_TITLE,
+  GM_SEAT_HOLD_MARKER,
+  GM_SEAT_STEER_WORD,
+  GM_SEAT_STEERED_TITLE,
   isReplyCheck,
   LAND_PROMPT_MARKER,
   MERGE_PROMPT_MARKER,
@@ -79,10 +49,10 @@ import {
   MOCK_ANSWER_TITLE,
   MOCK_CLOSING_SENTENCES,
   MOCK_COMPLETION_TEXT,
-  MOCK_FM_CHAT_TEXT,
-  MOCK_FM_DONE_TEXT,
-  MOCK_FM_NOD_TEXT,
   MOCK_FOLLOWUP_TITLE,
+  MOCK_GM_CHAT_TEXT,
+  MOCK_GM_DONE_TEXT,
+  MOCK_GM_NOD_TEXT,
   MOCK_RISK,
   type MockProviderServer,
   REACT_PROMPT_MARKER,
@@ -113,6 +83,36 @@ import {
   THREAD_SETTLE_REPLY,
   threadSettle,
 } from "./e2e/scenarios/threadSettle";
+import {
+  CLAUDE_CARD_RETIRE_MARKER,
+  CLAUDE_HELD_CARD_MARKER,
+  CLAUDE_HELD_REPLY,
+  CLAUDE_REFUSAL_OVER_MARKER,
+  CLAUDE_REFUSED_PROMPT_MARKER,
+  CLAUDE_STEER_MARKER,
+  CLAUDE_STUDIO_PROMPT_MARKER,
+  MOCK_CLAUDE_CARD_TITLE,
+  MOCK_CLAUDE_HELD_ANSWER,
+  MOCK_CLAUDE_HELD_CARD_TITLE,
+  MOCK_CLAUDE_HELD_PROGRESS,
+  MOCK_CLAUDE_REFUSAL_OVER_REPORT,
+  MOCK_CLAUDE_STEERED_REPORT,
+  MOCK_PANEL_ID,
+  MOCK_PANEL_NOTE_TITLE,
+  MOCK_PANEL_REPORT,
+  MOCK_PANEL_REVISED_REPORT,
+  THREAD_ACK_ANSWER,
+  THREAD_ACK_REPLY,
+  THREAD_ACK_REVISED_TITLE,
+  THREAD_ACK_TEXT,
+  THREAD_CARD_REVISED_TITLE,
+  THREAD_CARD_TITLE,
+  THREAD_PROMPT_MARKER,
+  THREAD_PROSE_ANSWER,
+  THREAD_PROSE_REPLY,
+  THREAD_REVISE_ANSWER,
+  THREAD_REVISE_REPLY,
+} from "./e2e/studioScripts";
 import type { ScriptedCall } from "./helpers/scriptedCalls";
 import { WAKE_TASK } from "./helpers/wakeWords";
 
@@ -253,11 +253,11 @@ function user(dialect: Dialect, text: string) {
 /** The User-Agent the SDK's co-released Claude client sends with each request. */
 const CLAUDE_CLIENT_AGENT = "claude-cli/2.1.234 (external, sdk-ts)";
 
-/** The reply check the app asks about the captain's `words`, as its decision model sends it. */
+/** The reply check the app asks about the person's `words`, as its decision model sends it. */
 function check(dialect: Dialect, words: string): Sent {
   return {
     system: renderAdapterInstruction(CORRECTION_QUESTION),
-    messages: [user(dialect, renderAdapterState({ facts: { latest_captain_reply: words } }))],
+    messages: [user(dialect, renderAdapterState({ facts: { latest_person_reply: words } }))],
   };
 }
 
@@ -306,26 +306,26 @@ function loop(dialect: Dialect, calls: SentCall[], result = "ok") {
   ];
 }
 
-/** A served first mate input: the board, then the captain's words. */
-function turn(ask: string, crew: unknown[] = [], repos: unknown[] = []): string {
+/** A served GM input: the board, then the person's words. */
+function turn(ask: string, studio: unknown[] = [], repos: unknown[] = []): string {
   return frameServedInput([
     {
       kind: "context",
-      body: `[fm-op] context (not the user)\n${encode({ delivery: DELIVERY_COMPLETE, repos, crew })}`,
+      body: `[gm-op] context (not the user)\n${encode({ delivery: DELIVERY_COMPLETE, repos, studio })}`,
     },
-    { kind: "user", origin: "captain", body: `[user]\n${ask}` },
+    { kind: "user", origin: "person", body: `[user]\n${ask}` },
   ]).text;
 }
 
-const firstmate = (
+const gm = (
   words: string,
   history: unknown[] = [],
-  crew: unknown[] = [],
+  studio: unknown[] = [],
   repos: unknown[] = [],
 ) =>
   ask("chat", {
-    system: FIRSTMATE_PERSONA,
-    messages: [...history, user("chat", turn(words, crew, repos))],
+    system: GM_PERSONA,
+    messages: [...history, user("chat", turn(words, studio, repos))],
   });
 
 /** Resolves once the stand-in has read its next request, so a held answer's count is current. */
@@ -633,8 +633,8 @@ describe("each wire carries a text turn and a tool turn the way its client reads
   });
 });
 
-// A crewmate's completion decision carries its risk, as the real emit_card asks; the first mate's never does.
-describe("a crewmate's merge card goes out with the risk it must declare", () => {
+// A helper's completion decision carries its risk, as the real emit_card asks; the GM's never does.
+describe("a helper's merge card goes out with the risk it must declare", () => {
   const merge = { id: "merge", default: true, effect: { kind: "merge", after: "close" } };
   const card = (extra: Record<string, unknown> = {}): ScriptedCall =>
     ({
@@ -667,7 +667,7 @@ describe("a crewmate's merge card goes out with the risk it must declare", () =>
     expect(await sent("named")).toEqual(cards.named?.args);
     expect(await sent("story")).toEqual(cards.story?.args);
     expect(await sent("note")).toEqual(cards.note?.args);
-    expect(await sent("plain", FIRSTMATE_PERSONA)).toEqual(cards.plain?.args);
+    expect(await sent("plain", GM_PERSONA)).toEqual(cards.plain?.args);
   });
 });
 
@@ -694,7 +694,7 @@ describe("what a scenario reads of a request", () => {
       expect(request.latestUserTail).toContain("newest words");
       expect(request.latestUserTail).not.toContain("older words");
       expect(request.hasToolResults).toBe(false);
-      expect(request.isFirstmate).toBe(false);
+      expect(request.isGm).toBe(false);
       expect(request.wantsStream).toBe(true);
       expect(request.anthropicMessages).toBe(dialect === "anthropic");
       expect(request.port).toBe(server?.port);
@@ -707,7 +707,7 @@ describe("what a scenario reads of a request", () => {
     async (dialect) => {
       const call: ScriptedCall = { name: "report", args: { text: "Done." } };
       const request = await seen(dialect, {
-        system: FIRSTMATE_PERSONA,
+        system: GM_PERSONA,
         messages: [
           user(dialect, "older words"),
           user(dialect, "newest words"),
@@ -715,7 +715,7 @@ describe("what a scenario reads of a request", () => {
         ],
       });
       expect(request.hasToolResults).toBe(true);
-      expect(request.isFirstmate).toBe(true);
+      expect(request.isGm).toBe(true);
       expect(request.latestUserTail).not.toContain("older words");
       // Claude's client sends a tool result in a user message of its own, so the
       // newest user message is that result, not the words before it.
@@ -741,14 +741,14 @@ describe("a scenario's answer", () => {
     expect((await answer).text).toBe("later");
   });
 
-  it("can hold a crewmate's step open until the spec releases it", async () => {
+  it("can hold a helper's step open until the spec releases it", async () => {
     const provider = await start([() => () => ({ held: true })]);
     const response = await post("anthropic", {
       messages: [user("anthropic", "work on")],
       tools: ["note_progress"],
     });
     expect(provider.heldRequests()).toBe(1);
-    provider.releaseHeldCrew();
+    provider.releaseHeldStudio();
     const answer = answerOf("anthropic", sse(await response.text()));
     expect(answer.calls).toEqual([
       { name: "note_progress", args: { text: MOCK_CLAUDE_HELD_PROGRESS } },
@@ -771,51 +771,51 @@ describe("a scenario's answer", () => {
   });
 });
 
-describe("the first mate's failures", () => {
-  it("refuses a turn with a 401 or a provider error on the captain's words, but not on a tool loop's leg", async () => {
+describe("the GM's failures", () => {
+  it("refuses a turn with a 401 or a provider error on the person's words, but not on a tool loop's leg", async () => {
     await start();
-    const auth = await firstmate(FAIL_AUTH_PROMPT_MARKER);
+    const auth = await gm(FAIL_AUTH_PROMPT_MARKER);
     expect(auth.status).toBe(401);
     expect(JSON.parse(auth.raw).error).toMatchObject({
       code: "invalid_api_key",
       type: "invalid_request_error",
     });
-    const provider = await firstmate(FAIL_PROVIDER_PROMPT_MARKER);
+    const provider = await gm(FAIL_PROVIDER_PROMPT_MARKER);
     expect(provider.status).toBe(400);
     expect(JSON.parse(provider.raw).error.message).toBe("mock deterministic provider failure");
     const leg = await ask("chat", {
-      system: FIRSTMATE_PERSONA,
+      system: GM_PERSONA,
       messages: [
         user("chat", turn(FAIL_AUTH_PROMPT_MARKER)),
-        ...loop("chat", [{ name: "crew_status", args: {} }]),
+        ...loop("chat", [{ name: "studio_status", args: {} }]),
       ],
     });
     expect(leg.status).toBe(200);
   });
 
-  it("refuses every first mate turn while failFirstmate is on, and no crewmate's", async () => {
+  it("refuses every GM turn while failGm is on, and no helper's", async () => {
     const provider = await start();
-    provider.failFirstmate(true);
-    const refused = await firstmate("hello");
+    provider.failGm(true);
+    const refused = await gm("hello");
     expect(refused.status).toBe(400);
     expect(JSON.parse(refused.raw).error.message).toBe("mock deterministic inference failure");
     expect((await ask("chat", { messages: [user("chat", "hello")] })).status).toBe(200);
-    provider.failFirstmate(false);
-    expect((await firstmate("hello")).text).toBe(MOCK_FM_CHAT_TEXT);
+    provider.failGm(false);
+    expect((await gm("hello")).text).toBe(MOCK_GM_CHAT_TEXT);
   });
 
-  it("cuts the first mate's Claude seat with each class's typed refusal, a lost sign-in on every request the Claude client signs, and nothing else", async () => {
+  it("cuts the GM's Claude seat with each class's typed refusal, a lost sign-in on every request the Claude client signs, and nothing else", async () => {
     const provider = await start();
     const claudeTurn = () =>
       post("anthropic", {
-        system: FIRSTMATE_PERSONA,
+        system: GM_PERSONA,
         messages: [user("anthropic", turn("hello"))],
       });
     provider.cutClaudeSeat({ class: "signed_out" });
     const signedOut = await claudeTurn();
     expect(signedOut.status).toBe(401);
     expect((await signedOut.json()).error.type).toBe("authentication_error");
-    // INF-11953: the reply check the Claude client asks on the same login was
+    // The reply check the Claude client asks on the same login was
     // served, and the app read it as the login accepted again: the seat's
     // pause ended and paused once more. A lost sign-in refuses it too.
     const checkOnLogin = await post("anthropic", {
@@ -838,57 +838,57 @@ describe("the first mate's failures", () => {
     const refused = await claudeTurn();
     expect(refused.status).toBe(403);
     expect((await refused.json()).error.type).toBe("permission_error");
-    // A seat on another wire, and any crewmate, still answer.
-    expect((await firstmate("hello")).text).toBe(MOCK_FM_CHAT_TEXT);
+    // A seat on another wire, and any helper, still answer.
+    expect((await gm("hello")).text).toBe(MOCK_GM_CHAT_TEXT);
     expect((await ask("anthropic", { messages: [user("anthropic", "hello")] })).status).toBe(200);
     provider.cutClaudeSeat(null);
     expect((await claudeTurn()).status).toBe(200);
   });
 });
 
-describe("the first mate holding its turn open for a steer", () => {
+describe("the GM holding its turn open for a steer", () => {
   const sent = (...messages: unknown[]): Sent => ({
-    system: FIRSTMATE_PERSONA,
-    tools: [`${CLAUDE_SEAT_TOOL_PREFIX}crew_status`, `${CLAUDE_SEAT_TOOL_PREFIX}emit_card`],
+    system: GM_PERSONA,
+    tools: [`${CLAUDE_SEAT_TOOL_PREFIX}studio_status`, `${CLAUDE_SEAT_TOOL_PREFIX}emit_card`],
     messages,
   });
-  /** The captain's words as the app serves them into the held turn, after their context. */
+  /** The person's words as the app serves them into the held turn, after their context. */
   const served = (words: string, context: Record<string, unknown>) =>
     user(
       "anthropic",
       frameServedInput([
-        { kind: "context", body: `[fm-op] context (not the user)\n${encode(context)}` },
-        { kind: "user", origin: "captain", body: `[user]\n${words}` },
+        { kind: "context", body: `[gm-op] context (not the user)\n${encode(context)}` },
+        { kind: "user", origin: "person", body: `[user]\n${words}` },
       ]).text,
     );
   // The two messages' rows as a seat journey served them: the look in its
   // turn's whole context, the steer in a context of the one row it changed.
   const lookRow = { ask_id: "da4ba1ad", sent: "2026-12-11T09:00:42.331Z", state: IN_TURN };
   const steerRow = { ask_id: "f0e1612c", sent: "2026-12-11T09:00:42.394Z", state: IN_TURN };
-  const look = served(FM_SEAT_HOLD_MARKER, { delivery: DELIVERY_COMPLETE, open_asks: [lookRow] });
-  const status: SentCall = { name: `${CLAUDE_SEAT_TOOL_PREFIX}crew_status`, args: {} };
+  const look = served(GM_SEAT_HOLD_MARKER, { delivery: DELIVERY_COMPLETE, open_asks: [lookRow] });
+  const status: SentCall = { name: `${CLAUDE_SEAT_TOOL_PREFIX}studio_status`, args: {} };
 
-  it("looks at the crew, holds the next leg open, and looks again once released", async () => {
+  it("looks at the studio, holds the next leg open, and looks again once released", async () => {
     const provider = await start();
     expect(names(await ask("anthropic", sent(look)))).toEqual([
-      `${CLAUDE_SEAT_TOOL_PREFIX}crew_status`,
+      `${CLAUDE_SEAT_TOOL_PREFIX}studio_status`,
     ]);
     const response = await post("anthropic", sent(look, ...loop("anthropic", [status])));
-    expect(provider.heldFirstmate()).toBe(1);
+    expect(provider.heldGm()).toBe(1);
     expect(provider.heldRequests()).toBe(0);
-    provider.releaseHeldFirstmate();
+    provider.releaseHeldGm();
     expect(answerOf("anthropic", sse(await response.text())).calls).toEqual([
-      { name: `${CLAUDE_SEAT_TOOL_PREFIX}crew_status`, args: {} },
+      { name: `${CLAUDE_SEAT_TOOL_PREFIX}studio_status`, args: {} },
     ]);
-    expect(provider.heldFirstmate()).toBe(0);
+    expect(provider.heldGm()).toBe(0);
   });
 
   // The phone's rest part: a card naming only the steer left the look to the
-  // answer check's retry, whose missed-message notice took the crew's place on
+  // answer check's retry, whose missed-message notice took the studio's place on
   // Home (testCharacterAndPastChoices).
   it("answers the steer with its card naming both held messages, then closes the loop", async () => {
     await start();
-    const steer = served(FM_SEAT_STEER_WORD, {
+    const steer = served(GM_SEAT_STEER_WORD, {
       delivery: DELIVERY_CHANGES,
       open_asks: { changed: [steerRow] },
     });
@@ -897,7 +897,7 @@ describe("the first mate holding its turn open for a steer", () => {
       {
         name: `${CLAUDE_SEAT_TOOL_PREFIX}emit_card`,
         args: {
-          title: FM_SEAT_STEERED_TITLE,
+          title: GM_SEAT_STEERED_TITLE,
           body: expect.any(String),
           ask_id: ["da4ba1ad", "f0e1612c"],
         },
@@ -913,7 +913,7 @@ describe("the first mate holding its turn open for a steer", () => {
   // The phone's past-card message follows the held character turn in the same conversation.
   it("emits the requested answer card after an earlier held turn", async () => {
     await start();
-    const steer = served(FM_SEAT_STEER_WORD, { delivery: DELIVERY_COMPLETE });
+    const steer = served(GM_SEAT_STEER_WORD, { delivery: DELIVERY_COMPLETE });
     const message = served(`Keep this reference and ${ANSWER_PROMPT_MARKER}`, {
       delivery: DELIVERY_COMPLETE,
     });
@@ -952,7 +952,7 @@ describe("the kind classifier", () => {
 
 describe("the reply check", () => {
   // Intent: the queue sent back a version whose reply check, asked about every
-  // captain message on the person's own model, reached the journeys' scripted
+  // person message on the person's own model, reached the journeys' scripted
   // turns; they answered it with tools that session lacks, and it shifted the
   // requests they read by position. The stand-in answers it on its own.
   const replyCheckAnswer = (text: string | undefined, asked: string[], name: string): Scenario =>
@@ -999,7 +999,7 @@ describe("the reply check", () => {
   });
 });
 
-describe("the first mate's answer-delivery retry", () => {
+describe("the GM's answer-delivery retry", () => {
   it.each([
     [ANSWER_MISSING_OPENING, RETRY_SILENT_MARKER, []],
     [ANSWER_MISSING_OPENING, RETRY_ACTS_MARKER, ["create_task"]],
@@ -1008,13 +1008,13 @@ describe("the first mate's answer-delivery retry", () => {
   ])("after %j quoting %j answers with %j", async (opening, words, calls) => {
     await start();
     const answer = await ask("chat", {
-      system: FIRSTMATE_PERSONA,
+      system: GM_PERSONA,
       messages: [user("chat", `${opening}: "${words}"`)],
     });
     expect(names(answer)).toEqual(calls);
     if (calls.length === 0)
       expect(answer.text).toBe(
-        words === RETRY_SILENT_MARKER ? MOCK_FM_DONE_TEXT : MOCK_FM_NOD_TEXT,
+        words === RETRY_SILENT_MARKER ? MOCK_GM_DONE_TEXT : MOCK_GM_NOD_TEXT,
       );
     if (calls[0] === "create_task")
       expect(answer.calls[0]?.args).toMatchObject({ user_words: RETRY_ACTS_MARKER });
@@ -1025,29 +1025,29 @@ describe("the first mate's answer-delivery retry", () => {
   it("closes the retry's tool loop briefly", async () => {
     await start();
     const answer = await ask("chat", {
-      system: FIRSTMATE_PERSONA,
+      system: GM_PERSONA,
       messages: [
         user("chat", `${ANSWER_MISSING_OPENING}: "${SILENT_ANSWER_MARKER}"`),
         ...loop("chat", [{ name: "emit_card", args: { title: RETRY_ANSWER_TITLE } }]),
       ],
     });
-    expect(answer).toMatchObject({ calls: [], text: MOCK_FM_DONE_TEXT });
+    expect(answer).toMatchObject({ calls: [], text: MOCK_GM_DONE_TEXT });
   });
 
-  it("reacts to the captain's words, or answers them with closing words only", async () => {
+  it("reacts to the person's words, or answers them with closing words only", async () => {
     await start();
-    const react = await firstmate(REACT_PROMPT_MARKER);
-    // INF-10096: the reaction is a mark in the closing words, one answer and no tool call.
-    expect(react).toMatchObject({ calls: [], text: MOCK_FM_NOD_TEXT });
-    const silent = await firstmate(SILENT_ANSWER_MARKER);
+    const react = await gm(REACT_PROMPT_MARKER);
+    // The reaction is a mark in the closing words, one answer and no tool call.
+    expect(react).toMatchObject({ calls: [], text: MOCK_GM_NOD_TEXT });
+    const silent = await gm(SILENT_ANSWER_MARKER);
     expect(silent.calls).toEqual([]);
     expect(silent.text).not.toBe("");
-    expect(silent.text).not.toBe(MOCK_FM_CHAT_TEXT);
+    expect(silent.text).not.toBe(MOCK_GM_CHAT_TEXT);
   });
 });
 
-describe("the first mate's shared commands", () => {
-  const crew = [
+describe("the GM's shared commands", () => {
+  const studio = [
     { task_id: "task-old", title: "meter fix", status: "idle" },
     { task_id: "task-gauge", title: "gauge fix", status: "idle" },
   ];
@@ -1089,7 +1089,7 @@ describe("the first mate's shared commands", () => {
     [
       `${CANCEL_PROMPT_MARKER}gauge fix`,
       {
-        name: "interrupt_crewmate",
+        name: "interrupt_helper",
         args: {
           task_id: "task-gauge",
           mode: "cancel",
@@ -1099,11 +1099,11 @@ describe("the first mate's shared commands", () => {
     ],
     [
       `${STEER_PROMPT_MARKER}gauge fix: read the flush first`,
-      { name: "steer_crewmate", args: { task_id: "task-gauge", message: "read the flush first" } },
+      { name: "steer_helper", args: { task_id: "task-gauge", message: "read the flush first" } },
     ],
     [
       `${STEER_PROMPT_MARKER}gauge fix`,
-      { name: "steer_crewmate", args: { task_id: "task-gauge", message: "carry on" } },
+      { name: "steer_helper", args: { task_id: "task-gauge", message: "carry on" } },
     ],
     [
       `${LAND_PROMPT_MARKER}hull fix`,
@@ -1114,7 +1114,7 @@ describe("the first mate's shared commands", () => {
     ],
   ])("%j", async (words, call) => {
     await start();
-    expect((await firstmate(words, [], crew)).calls).toEqual([call]);
+    expect((await gm(words, [], studio)).calls).toEqual([call]);
   });
 
   it("settles a finished answer task by the id its report names", async () => {
@@ -1122,39 +1122,39 @@ describe("the first mate's shared commands", () => {
     const wake = frameServedInput([
       {
         kind: "wake",
-        origin: "crewmate-report",
-        body: `[fm-op] helper 1 reported on task task-gauge. ${FINISHED_REPORT_WORDS}.`,
+        origin: "helper-report",
+        body: `[gm-op] helper 1 reported on task task-gauge. ${FINISHED_REPORT_WORDS}.`,
       },
     ]).text;
-    const answer = await ask("chat", { system: FIRSTMATE_PERSONA, messages: [user("chat", wake)] });
+    const answer = await ask("chat", { system: GM_PERSONA, messages: [user("chat", wake)] });
     expect(answer.calls).toEqual([
       { name: "settle_task", args: { task_id: "task-gauge", mode: "done", why: "answered" } },
     ]);
   });
 
-  it("does not re-run the captain's words on a tool loop's leg: it closes the loop", async () => {
+  it("does not re-run the person's words on a tool loop's leg: it closes the loop", async () => {
     await start();
     const words = `${LAND_PROMPT_MARKER}gauge fix`;
     const answer = await ask("chat", {
-      system: FIRSTMATE_PERSONA,
+      system: GM_PERSONA,
       messages: [
-        user("chat", turn(words, crew)),
+        user("chat", turn(words, studio)),
         ...loop("chat", [{ name: "settle_task", args: {} }]),
       ],
     });
-    expect(answer).toMatchObject({ calls: [], text: MOCK_FM_DONE_TEXT });
-    expect(await firstmate("hello", [], crew)).toMatchObject({
+    expect(answer).toMatchObject({ calls: [], text: MOCK_GM_DONE_TEXT });
+    expect(await gm("hello", [], studio)).toMatchObject({
       calls: [],
-      text: MOCK_FM_CHAT_TEXT,
+      text: MOCK_GM_CHAT_TEXT,
     });
   });
 
-  it("welcomes a captain new to cards with one standalone note", async () => {
+  it("welcomes a person new to cards with one standalone note", async () => {
     await start();
     const wake = frameServedInput([
       { kind: "wake", origin: "agent", body: `The user ${WELCOME_WAKE_WORDS}.` },
     ]).text;
-    const answer = await ask("chat", { system: FIRSTMATE_PERSONA, messages: [user("chat", wake)] });
+    const answer = await ask("chat", { system: GM_PERSONA, messages: [user("chat", wake)] });
     expect(answer.calls).toEqual([
       {
         name: "emit_card",
@@ -1165,23 +1165,21 @@ describe("the first mate's shared commands", () => {
 
   it("answers with a card, a tall one on the tall words", async () => {
     await start();
-    expect((await firstmate(ANSWER_PROMPT_MARKER)).calls).toEqual([
+    expect((await gm(ANSWER_PROMPT_MARKER)).calls).toEqual([
       {
         name: "emit_card",
         args: { title: MOCK_ANSWER_TITLE, body: MOCK_ANSWER_TEXT },
       },
     ]);
-    expect((await firstmate(TALL_ANSWER_PROMPT_MARKER)).calls[0]?.args).toMatchObject({
+    expect((await gm(TALL_ANSWER_PROMPT_MARKER)).calls[0]?.args).toMatchObject({
       body: MOCK_ANSWER_TEXT.repeat(100),
     });
   });
 
-  it("changes the catalog the captain's words name", async () => {
+  it("changes the catalog the person's words name", async () => {
     await start();
     const change = { action: "use", catalog: "integrations", name: "github" };
-    expect(
-      (await firstmate(`${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(change)}`)).calls,
-    ).toEqual([
+    expect((await gm(`${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(change)}`)).calls).toEqual([
       {
         name: "app_change",
         args: { ...change, on_words: true, evidence: "user requested catalog change" },
@@ -1190,16 +1188,16 @@ describe("the first mate's shared commands", () => {
   });
 });
 
-describe("the first mate's spawn", () => {
+describe("the GM's spawn", () => {
   const repos = [{ name: "meterlab", repo_id: "repo-meter" }];
   const spawned = async (title: string) => {
     await start();
-    const answer = await firstmate(`${SPAWN_PROMPT_MARKER} ${title}`, [], [], repos);
-    expect(names(answer)).toEqual(["spawn_crewmate"]);
+    const answer = await gm(`${SPAWN_PROMPT_MARKER} ${title}`, [], [], repos);
+    expect(names(answer)).toEqual(["spawn_helper"]);
     return answer.calls[0]?.args as Record<string, unknown>;
   };
 
-  it("asks for a quick crewmate on the words' title, bound to the project they name", async () => {
+  it("asks for a quick helper on the words' title, bound to the project they name", async () => {
     expect(await spawned("fix the meterlab gauge")).toEqual({
       title: "fix the meterlab gauge",
       goal: 'Complete the task "fix the meterlab gauge" and report the outcome.',
@@ -1225,8 +1223,8 @@ describe("the first mate's spawn", () => {
     [REVIEW_CAREFULLY_MARKER, { shape: { rigor_ask: "standard" } }],
     [AUTONOMY_ASK_MARKER, { shape: { autonomy_ask: true, rigor_ask: "quick" } }],
     [
-      CLAUDE_CREW_PROMPT_MARKER,
-      { shape: { override_model_id: CLAUDE_CREW_MODEL, rigor_ask: "quick" } },
+      CLAUDE_STUDIO_PROMPT_MARKER,
+      { shape: { override_model_id: CLAUDE_STUDIO_MODEL, rigor_ask: "quick" } },
     ],
     [WRITE_ASK_ANSWER_MARKER, { constraints: [{ kind: "read-only" }] }],
     [THREAD_TREE_PROMPT_MARKER, { parent: THREAD_TREE_PARENT_KEY }],
@@ -1235,7 +1233,7 @@ describe("the first mate's spawn", () => {
   });
 });
 
-describe("the panel-building crewmate", () => {
+describe("the panel-building helper", () => {
   const BRIEF = `${BUILD_IN_PLACE_OPENING}: a Tokyo clock panel on the rail.`;
 
   async function build(brief: string) {
@@ -1370,7 +1368,7 @@ describe("the panel-building crewmate", () => {
   });
 });
 
-describe("the crewmate that keeps a thread", () => {
+describe("the helper that keeps a thread", () => {
   const BRIEF = user("chat", `Fix the flaky test and ${THREAD_PROMPT_MARKER}.`);
   const SHOWN = loop(
     "chat",
@@ -1380,7 +1378,7 @@ describe("the crewmate that keeps a thread", () => {
   const reply = (words: string, message = 7) =>
     user("chat", `This is the user's message ${message} about the card: ${words}`);
 
-  it("shows its decision card, then holds for the captain", async () => {
+  it("shows its decision card, then holds for the person", async () => {
     await start();
     const card = await ask("chat", { messages: [BRIEF] });
     expect(card.calls).toEqual([
@@ -1462,7 +1460,7 @@ describe("the crewmate that keeps a thread", () => {
   });
 });
 
-describe("the Claude crewmate on a refused login", () => {
+describe("the Claude helper on a refused login", () => {
   const brief = (more = "") =>
     user("anthropic", `Count the rivets ${CLAUDE_REFUSED_PROMPT_MARKER}. ${more}`);
 
@@ -1489,7 +1487,7 @@ describe("the Claude crewmate on a refused login", () => {
     expect(leg).toMatchObject({ calls: [], text: "done" });
   });
 
-  it("shows its chart card, then answers the captain's reply in the card's thread", async () => {
+  it("shows its chart card, then answers the person's reply in the card's thread", async () => {
     const provider = await start();
     provider.refuseClaude(false);
     const chart = await ask("anthropic", { messages: [brief(CLAUDE_HELD_CARD_MARKER)] });
@@ -1515,9 +1513,9 @@ describe("the Claude crewmate on a refused login", () => {
   });
 });
 
-describe("the Claude crewmate", () => {
+describe("the Claude helper", () => {
   const brief = (more = "") =>
-    user("anthropic", `Count the rivets ${CLAUDE_CREW_PROMPT_MARKER}. ${more}`);
+    user("anthropic", `Count the rivets ${CLAUDE_STUDIO_PROMPT_MARKER}. ${more}`);
   const tools = [
     `${CLAUDE_SEAT_TOOL_PREFIX}emit_card`,
     `${CLAUDE_SEAT_TOOL_PREFIX}report`,
@@ -1536,7 +1534,7 @@ describe("the Claude crewmate", () => {
     const shown = [brief(), ...loop("anthropic", [{ name: "emit_card", args: {} }])];
     const response = await post("anthropic", { messages: shown, tools });
     expect(provider.heldRequests()).toBe(1);
-    provider.releaseHeldCrew();
+    provider.releaseHeldStudio();
     expect(answerOf("anthropic", sse(await response.text())).calls).toEqual([
       {
         name: `${CLAUDE_SEAT_TOOL_PREFIX}note_progress`,
@@ -1581,17 +1579,17 @@ describe("the Claude crewmate", () => {
   });
 });
 
-// Regression: contribution guidance in emit_card is not a captain reply or a settle handoff.
+// Regression: contribution guidance in emit_card is not a person reply or a settle handoff.
 // Read real client wires with the product's tool prose and wake renderers, not copied trigger text.
 describe.each(["chat", "responses", "anthropic"] as const)(
   "thread settle reads served messages (%s)",
   (dialect) => {
-    async function askThread(messages: unknown[], firstmate = false) {
+    async function askThread(messages: unknown[], gm = false) {
       await start([threadSettle]);
       const request = JSON.parse(
         bodyOf(dialect, {
           messages,
-          ...(firstmate ? { system: FIRSTMATE_PERSONA } : {}),
+          ...(gm ? { system: GM_PERSONA } : {}),
         }),
       );
       const definition = {
@@ -1641,7 +1639,7 @@ describe.each(["chat", "responses", "anthropic"] as const)(
               facts: {
                 kind: "report",
                 task: WAKE_TASK,
-                crewmate: "helper 1",
+                helper: "helper 1",
                 excerpt: MOCK_THREAD_HANDOFF_REPORT,
                 filed: [],
                 cards: [],
@@ -1651,18 +1649,18 @@ describe.each(["chat", "responses", "anthropic"] as const)(
         ]).text,
       );
 
-    it("offers the completion card before any actual captain reply", async () => {
+    it("offers the completion card before any actual person reply", async () => {
       const answer = await askThread([brief()]);
       expect(names(answer)).toEqual([EMIT_CARD_TOOL_NAME]);
       expect(answer.calls[0]?.args).toMatchObject({ title: THREAD_SETTLE_CARD_TITLE });
     });
-    it("hands off the current captain reply after showing the card", async () => {
+    it("hands off the current person reply after showing the card", async () => {
       const answer = await askThread([brief(), ...shown(), reply()]);
       expect(names(answer)).toEqual(["close_card", "report"]);
       expect(answer.calls[0]?.args).toEqual({ card_id: card.id });
       expect(answer.calls[1]?.args).toEqual({ text: MOCK_THREAD_HANDOFF_REPORT });
     });
-    it("does not replay a historical captain reply on a later turn", async () => {
+    it("does not replay a historical person reply on a later turn", async () => {
       const answer = await askThread([
         brief(),
         ...shown(),
@@ -1671,12 +1669,12 @@ describe.each(["chat", "responses", "anthropic"] as const)(
       ]);
       expect(answer).toMatchObject({ calls: [], text: "Holding for the user's decision." });
     });
-    it("keeps the first mate's current report handoff on its reported task", async () => {
+    it("keeps the GM's current report handoff on its reported task", async () => {
       const answer = await askThread([report()], true);
       expect(names(answer)).toEqual(["settle_task"]);
       expect(answer.calls[0]?.args.task_id).toBe(WAKE_TASK.id);
     });
-    it("does not replay an older report handoff on a later captain turn", async () => {
+    it("does not replay an older report handoff on a later person turn", async () => {
       const answer = await askThread([report(), user(dialect, "What happened?")], true);
       expect(names(answer)).not.toContain("settle_task");
     });

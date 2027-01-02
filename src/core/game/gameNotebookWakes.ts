@@ -9,6 +9,6 @@ export type GameNotebookChangedFacts = {
 };
 
 export function renderGameNotebookChanged(facts: GameNotebookChangedFacts): string {
-  // i18n-exempt: a wake served to the crewmate, never shown to a person
+  // i18n-exempt: a wake served to the helper, never shown to a person
   return `The game's notebook changed under "${facts.area}", which your work touches (written by ${facts.by}):\n${facts.lines.map((line) => `- ${line}`).join("\n")}\nThis is the newest word: keep your work in line with it. If nothing you do is affected, carry on.`;
 }

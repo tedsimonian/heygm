@@ -2,9 +2,9 @@ import XCTest
 
 /// The cards-diagram part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-3881, the captain: "the diagram part needs the ability to full screen like picture views. don't let scroll
+    /// The person: "the diagram part needs the ability to full screen like picture views. don't let scroll
     /// zoom it because that breaks the card scroll flow ... also take care of the same on phone", built as the approved
-    /// plan's piece 3. Data: a first mate card holding the Advanced architecture map part filled with this project's own
+    /// plan's piece 3. Data: a GM card holding the Advanced architecture map part filled with this project's own
     /// map files, with words under it so the card is taller than the screen.
     /// Completion: one finger dragged up from the map in the card scrolls the card and opens nothing; a tap on the map
     /// opens the Card diagram cover with the live map, where a pinch enlarges a box, a drag moves it, Fit fits it again,
@@ -26,12 +26,12 @@ extension PhoneJourney {
 
         let before = box.frame
         let start = box.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        // INF-6501: the card scrolls only for the movement its main thread reads while the finger is still down, and
+        // The card scrolls only for the movement its main thread reads while the finger is still down, and
         // XCTest moves and lifts the finger on its own clock whatever that thread is doing. In phone run 45338955599 the
         // thread stopped from touch-down until after a one-second drag had lifted, and read its first touch 1.5 s after
         // touch-down, so the card never moved. At 50 points a second the finger moves for almost five seconds and rests a
         // second before the lift, so a thread stopped for over two seconds still reads more than 80 points of it, as a task
-        // row's long press outlasts the same stop (INF-6075).
+        // row's long press outlasts the same stop.
         start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -240)),
                     withVelocity: XCUIGestureVelocity(rawValue: 50), thenHoldForDuration: 1)
         waitForSteadyTarget(box)
@@ -111,9 +111,9 @@ extension PhoneJourney {
         try await verifyCompareDrag()
     }
 
-    /// INF-16998's approved plan: a finger dragged sideways on a Before and After pair moves its line, and the card's
+    /// An approved plan: a finger dragged sideways on a Before and After pair moves its line, and the card's
     /// stage claims `pan-y` so a finger dragged up from the pair scrolls the card and leaves the line where it was.
-    /// Data: a first mate card holding one pair with words under it, whose own script writes where the line stands.
+    /// Data: a GM card holding one pair with words under it, whose own script writes where the line stands.
     /// Completion: the sideways drag moves the line toward where the finger rests; the drag up moves the pair up the
     /// screen, the words still say where the sideways drag left the line, and no picture viewer opened; a finger then held
     /// still on the pair for 1.5 s opens the picture viewer.
@@ -156,7 +156,7 @@ extension PhoneJourney {
         XCTAssertFalse(app.webViews["card-picture"].exists, "A drag on the pair opens no picture viewer\n\(app.debugDescription)")
         picture("9-compare-scrolled")
 
-        // INF-1337 on the pair: a finger held 1.5 s, past WebKit's long press, opens the viewer, as a held picture does.
+        // An earlier task on the pair: a finger held 1.5 s, past WebKit's long press, opens the viewer, as a held picture does.
         reveal(stage)
         waitForSteadyTarget(stage)
         stage.press(forDuration: 1.5)

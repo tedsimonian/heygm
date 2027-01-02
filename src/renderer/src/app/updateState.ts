@@ -42,7 +42,7 @@ export function setUpdateNoticeOpen(next: boolean | ((open: boolean) => boolean)
     noticeOpen: typeof next === "function" ? next(state.noticeOpen) : next,
   }));
 }
-/** An update is saving the crew's work before it replaces the copy, so it can still wait. */
+/** An update is saving the studio's work before it replaces the copy, so it can still wait. */
 export const savingForUpdate = (status: UpdateStatus | null): boolean =>
   status?.work?.state === "saving";
 
@@ -75,7 +75,7 @@ export async function refreshUpdateStatus(): Promise<void> {
     const before = useUpdateState.getState().status;
     useUpdateState.setState({ status });
     // A view's update can start before this window listens for its push, as when a
-    // command-started first mate opens it to install: the first reading naming who asked opens the notice.
+    // command-started GM opens it to install: the first reading naming who asked opens the notice.
     if (status.askedFrom && !before?.askedFrom) followAskedUpdate();
   } catch {
     /* An unanswered check never invents an offer. */
@@ -175,7 +175,7 @@ export async function installOfferedUpdate(): Promise<void> {
 
 /**
  * Update later (docs/alpha.md, "Saving work before an update"): lets an
- * update go while it saves the crew's work. The pressed install answers
+ * update go while it saves the studio's work. The pressed install answers
  * that it waits, and the work carries on.
  */
 export async function updateLater(): Promise<void> {
@@ -191,8 +191,8 @@ export async function updateLater(): Promise<void> {
 let following: ReturnType<typeof setInterval> | null = null;
 
 /**
- * A paired phone or Mac started this computer's update (`inf:update:asked`,
- * docs/view.md, "Updating the first mate's computer"): the notice opens and
+ * A paired phone or Mac started this computer's update (`gm:update:asked`,
+ * docs/view.md, "Updating the GM's computer"): the notice opens and
  * follows it, saying who asked, so someone here can still choose Update
  * later. It reads until the update under way no longer names that view.
  */

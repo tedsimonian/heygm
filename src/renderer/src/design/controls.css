@@ -361,7 +361,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 /* ---------- a view that zooms and drags ---------- */
-.fm-view-controls {
+.gm-view-controls {
   display: inline-flex;
   align-items: center;
   gap: 2px;

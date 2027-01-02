@@ -6,10 +6,10 @@ import { WORK_SAVE_ORDER } from "@shared/workUpdate";
 import { expect, it, vi } from "vitest";
 import type { AgyScenario } from "../../../tests/helpers/agyStandIn";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { startComputerAccounts } from "../helper/accounts";
-import { bindHere, ownAccounts } from "../helper/conversations";
-import { PlacedTasks } from "../helper/placedTasks";
-import { SessionHost } from "../helper/sessionHost";
+import { startComputerAccounts } from "../workMode/accounts";
+import { bindHere, ownAccounts } from "../workMode/conversations";
+import { PlacedTasks } from "../workMode/placedTasks";
+import { SessionHost } from "../workMode/sessionHost";
 import { antigravityAvailableModels } from "./antigravityModels";
 import { ANTIGRAVITY_ON_COMPUTERS } from "./placedContract";
 
@@ -75,8 +75,8 @@ it("admits a new Antigravity session only with a compatible home and serving own
       () => {},
     ),
     ask: async (channel, args) => {
-      if (channel !== "inf:work:events") throw new Error(`Unexpected helper request: ${channel}`);
-      const [{ events: batch }] = workRequests["inf:work:events"].request.parse(args);
+      if (channel !== "gm:work:events") throw new Error(`Unexpected helper request: ${channel}`);
+      const [{ events: batch }] = workRequests["gm:work:events"].request.parse(args);
       if (!compatible) {
         const unknown = batch.filter(
           ({ event }) => event.type === "turn_ended" && event.state?.backend === "antigravity",
@@ -99,7 +99,7 @@ it("admits a new Antigravity session only with a compatible home and serving own
     tools: [],
   };
   const open = (orderId: string, reattach = false) =>
-    host.answer("inf:session:open", [
+    host.answer("gm:session:open", [
       { orderId, task, spec: { ...spec, ...(reattach ? { reattach } : {}) } },
     ]);
   try {
@@ -146,7 +146,7 @@ it("admits a new Antigravity session only with a compatible home and serving own
         tokenLink: join(geminiDir, "antigravity-cli", "antigravity-oauth-token"),
       }),
     );
-    await host.answer("inf:session:prompt", [
+    await host.answer("gm:session:prompt", [
       { orderId: "prompt", task, text: "Check the footer alignment." },
     ]);
     await expect
@@ -160,7 +160,7 @@ it("admits a new Antigravity session only with a compatible home and serving own
     compatible = false;
     expect(await open("older-reattach", true)).toEqual({ needsOpen: true });
     await expect(host.answer(WORK_SAVE_ORDER, [])).rejects.toThrow(/update the GM/i);
-    await host.answer("inf:session:abort", [{ orderId: "stop", task }]);
+    await host.answer("gm:session:abort", [{ orderId: "stop", task }]);
     await expect
       .poll(() => tasks.outbox(task, 0).find(({ event }) => event.type === "turn_ended")?.seq)
       .toEqual(expect.any(Number));
@@ -174,7 +174,7 @@ it("admits a new Antigravity session only with a compatible home and serving own
       .toHaveLength(1);
     expect(events.map(({ seq }) => seq)).toEqual(events.map((_, index) => index + 1));
     await expect(
-      host.answer("inf:session:open", [{ orderId: "signed-out", task: "next-print-proof", spec }]),
+      host.answer("gm:session:open", [{ orderId: "signed-out", task: "next-print-proof", spec }]),
     ).rejects.toThrow(/not signed in/i);
   } finally {
     await host.close();

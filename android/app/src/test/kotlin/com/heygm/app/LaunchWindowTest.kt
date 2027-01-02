@@ -13,7 +13,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * INF-13707: Android draws the launch window from the app's theme before any Kotlin runs, and that theme was Android's
+ * Android draws the launch window from the app's theme before any Kotlin runs, and that theme was Android's
  * dark Material one, so a light phone opened the app on dark gray for seconds. The launch window is the app's own void
  * in the phone's appearance (the design skill's PhoneView page), behind the icon on Android 12's splash screen too, with
  * bar icons that read on it. The theme is read from the installed package, as Android reads it.

@@ -23,7 +23,7 @@ import {
 
 /**
  * The files a saved conversation is kept in, and replacing what is due in
- * them (INF-952, INF-1094; docs/task-retention.md, "Words from outside"):
+ * them (docs/task-retention.md, "Words from outside"):
  * the pass on the home (`SavedOutsideData`) and a computer that runs work,
  * for the conversations it holds (`SessionHost`), read and write them the
  * same way.
@@ -79,7 +79,7 @@ export async function removeSavedFiles(
 }
 
 /**
- * A crewmate's saved conversation: its record folder, the record its
+ * A helper's saved conversation: its record folder, the record its
  * session names when that lies outside it, and the Claude client's own
  * files for each Claude session the folder holds a copy of, where that
  * computer keeps a Claude client's files.
@@ -106,7 +106,7 @@ export function conversationFiles(
  * so every folder is searched and every copy found. A pass lists the
  * client's folders once, a folder at a time with the main thread let go
  * between reads, rather than searching them for each session: they run to
- * thousands of project folders, and a first mate keeps a hundred sessions.
+ * thousands of project folders, and a GM keeps a hundred sessions.
  */
 export class ClaudeFiles {
   private constructor(private readonly index: ReadonlyMap<string, readonly string[]>) {}
@@ -187,7 +187,7 @@ export function sessionIdsIn(dir: string): string[] {
 }
 
 /**
- * How much of a saved file is read at a time. A first mate keeps gigabytes
+ * How much of a saved file is read at a time. A GM keeps gigabytes
  * of conversations, and what a read holds lies outside the JavaScript heap,
  * where it is let go only at a full collection: files read whole added
  * gigabytes to the app's memory within one pass.
@@ -412,7 +412,7 @@ export function dueAmong(
  * The files one visit to a conversation read and found nothing due in, kept
  * until a visit finishes it: a visit that could not, because a turn came
  * meanwhile, is tried again within a minute, and each try would read a
- * first mate's gigabytes again. The next try opens a file only when it
+ * GM's gigabytes again. The next try opens a file only when it
  * changed since or something left in it has come due. It holds no words,
  * only each file's size and change time, and when the earliest words left
  * in it were read. A file that could not be read is never one of them.

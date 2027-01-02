@@ -8,7 +8,7 @@ import type { PanelIntegrationsReach } from "../integrations";
 import { PanelEvents } from "./panelEvents";
 
 /**
- * INF-2334 piece 1, the captain's "events in this build": for each event a
+ * The person's "events in this build": for each event a
  * panel's manifest names, the app looks on the event's own cadence, writes
  * what arrived to the panel's store key and hands it to its background code.
  * The first look only marks where listening starts.

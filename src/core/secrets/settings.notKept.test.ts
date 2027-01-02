@@ -13,7 +13,7 @@ import type { Authority } from "./authority";
 import type { ProtectedSecrets } from "./protected";
 
 // Intent: Always allow starts its run before it saves the decision (since
-// INF-15946's plan, part 1, the secrets set to Always allowed). When the
+// a plan, part 1, the secrets set to Always allowed). When the
 // save then failed, Settings blamed the person ("your decisions changed while
 // it ran") for a store that answered locked, and said "No access was granted"
 // for a write that threw, though the program had already run with the secret.

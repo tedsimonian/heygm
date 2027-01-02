@@ -82,7 +82,7 @@ ${FRAME_PRIVATE_FINDER}
   }
   function privateMarkField(field) {
     var dotted = privacy.on && field !== document.activeElement && privateDetails(field.value || "").length > 0;
-    if (field.hasAttribute("data-inf-private-field") !== dotted) field.toggleAttribute("data-inf-private-field", dotted);
+    if (field.hasAttribute("data-gm-private-field") !== dotted) field.toggleAttribute("data-gm-private-field", dotted);
   }
   function privateMarkFields(root) {
     if (!root.querySelectorAll) return;
@@ -111,18 +111,18 @@ ${FRAME_PRIVATE_FINDER}
   }
   // The root says whether Esc here would hide a shown detail, as a reader outside the page can see.
   function privateMarkShown() {
-    document.documentElement.toggleAttribute("data-inf-private-shown", privacy.showing || privacy.elsewhere);
+    document.documentElement.toggleAttribute("data-gm-private-shown", privacy.showing || privacy.elsewhere);
   }
   // A figure's text draws its fill whatever a highlight's color says, so the bar alone leaves its words readable: a
   // figure's text element (a <text> or its <tspan>) holding a hidden detail draws no words while its bar covers the detail.
   function privateMarkFigures(lines) {
-    privacy.figures.forEach(function (line) { if (!lines.has(line)) line.removeAttribute("data-inf-private-figure"); });
-    lines.forEach(function (line) { if (!line.hasAttribute("data-inf-private-figure")) line.setAttribute("data-inf-private-figure", ""); });
+    privacy.figures.forEach(function (line) { if (!lines.has(line)) line.removeAttribute("data-gm-private-figure"); });
+    lines.forEach(function (line) { if (!line.hasAttribute("data-gm-private-figure")) line.setAttribute("data-gm-private-figure", ""); });
     privacy.figures = lines;
   }
   function privatePaint() {
     if (!globalThis.CSS || !CSS.highlights) return;
-    if (!privacy.on) { CSS.highlights.delete("inf-private"); privateMarkFigures(new Set()); privateShowing(false); return; }
+    if (!privacy.on) { CSS.highlights.delete("gm-private"); privateMarkFigures(new Set()); privateShowing(false); return; }
     var bars = new Highlight();
     var lines = new Set();
     var showing = false;
@@ -137,7 +137,7 @@ ${FRAME_PRIVATE_FINDER}
     });
     // Above Find's own highlights, whose current match would otherwise draw the words in its color.
     bars.priority = 2;
-    CSS.highlights.set("inf-private", bars);
+    CSS.highlights.set("gm-private", bars);
     privateMarkFigures(lines);
     privateShowing(showing);
   }
@@ -182,7 +182,7 @@ ${FRAME_PRIVATE_FINDER}
   function privateLabel(words, box) {
     if (!privacy.label || !privacy.label.isConnected) {
       var label = document.createElement("div");
-      label.setAttribute("data-inf-private-label", "");
+      label.setAttribute("data-gm-private-label", "");
       label.setAttribute("aria-hidden", "true");
       label.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;padding:2px 8px;border-radius:var(--radius-s);border:1px solid var(--line-2);background:var(--bg-3);color:var(--fg-1);font-family:var(--font-ui);font-size:var(--text-sm);line-height:1.4;max-width:360px;white-space:normal";
       (document.body || document.documentElement).appendChild(label);
@@ -202,7 +202,7 @@ ${FRAME_PRIVATE_FINDER}
     var detail = hit ? hit.detail : null;
     if (detail === privacy.pointing) return;
     privacy.pointing = detail;
-    document.documentElement.toggleAttribute("data-inf-private-pointing", !!detail);
+    document.documentElement.toggleAttribute("data-gm-private-pointing", !!detail);
     if (!detail || !privacy.words) { privateUnlabel(); return; }
     privateLabel(privacy.words.point[detail.kind], hit.box);
   }
@@ -303,6 +303,6 @@ ${FRAME_PRIVATE_FINDER}
     if (target && target.nodeType === 1 && target.matches(PRIVATE_FIELDS)) privateMarkField(target);
   }, true);
   var privateStyle = document.createElement("style");
-  privateStyle.textContent = "::highlight(inf-private){background-color:var(--fg-3);color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}[data-inf-private-field]{-webkit-text-security:disc}[data-inf-private-figure]{fill:transparent!important;stroke:transparent!important}:root[data-inf-private-pointing],:root[data-inf-private-pointing] *{cursor:pointer}";
+  privateStyle.textContent = "::highlight(gm-private){background-color:var(--fg-3);color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}[data-gm-private-field]{-webkit-text-security:disc}[data-gm-private-figure]{fill:transparent!important;stroke:transparent!important}:root[data-gm-private-pointing],:root[data-gm-private-pointing] *{cursor:pointer}";
   document.head.appendChild(privateStyle);
 `;

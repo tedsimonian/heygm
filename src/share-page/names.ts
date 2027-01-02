@@ -3,7 +3,7 @@
  * (docs/card-links.md, "Votes"): without Unicode's direction controls (the Bidi_Control property: embeddings,
  * overrides, isolates and marks), and with control characters and line and paragraph separators as spaces.
  * A stray isolate end or a paragraph separator would end the isolate the page draws a name in, and an override after
- * it would turn the words beside the name around (INF-15133). Undefined when nothing else is left.
+ * it would turn the words beside the name around. Undefined when nothing else is left.
  */
 export function typedName(name: string | undefined): string | undefined {
   const kept = name

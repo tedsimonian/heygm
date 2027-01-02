@@ -6,14 +6,11 @@ import { openDatabase } from "../../src/core/storage/db";
 import { DecisionStore } from "../../src/core/storage/decisionStore";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import {
   CAP_INTELLIGENCE,
   CAP_PROMPT,
-  CREW_REPORT,
-  CREW_TITLE,
   capped,
   FILES,
   FIND_INTELLIGENCE,
@@ -21,18 +18,21 @@ import {
   PROGRAM_RUN_PROMPT,
   PROGRAM_TITLE,
   programRun,
+  STUDIO_REPORT,
+  STUDIO_TITLE,
 } from "./scenarios/programRun";
+import { waitForGmIdle } from "./studio";
 
 /**
- * A program runs to its result in the launched app (INF-799 piece 2; the
- * captain chose "Keep it held for a journey" on INF-812's missing in-app
- * proof; INF-3022, only a crewmate starts one). The first mate spawns one
- * crewmate in a project, nudged to use start_program; that crewmate starts
+ * A program runs to its result in the launched app (the
+ * person chose "Keep it held for a journey" on an earlier task's missing in-app
+ * proof; an earlier task, only a helper starts one). The GM spawns one
+ * helper in a project, nudged to use start_program; that helper starts
  * the program, found on its task, which waits on it; the app runs its
  * script in the program process it bundles, files each task() call as a
  * child task, hands the finder's typed result to the two parts after it,
  * closes the program done with the script's returned value, and steers the
- * crewmate, which reports. The served words are the unit tests' to own.
+ * helper, which reports. The served words are the unit tests' to own.
  */
 
 function project(): string {
@@ -45,7 +45,7 @@ function project(): string {
   return dir;
 }
 
-test("a crewmate's program files its parts as child tasks, hands each result on, closes done with its result and steers the crewmate", async () => {
+test("a helper's program files its parts as child tasks, hands each result on, closes done with its result and steers the helper", async () => {
   const userDataDir = scratchDir("heygm-program-run-");
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor, so construct it
@@ -58,9 +58,9 @@ test("a crewmate's program files its parts as child tasks, hands each result on,
   const app = await launchApp({ withMockProvider: true, userDataDir, scenarios: [programRun] });
   const { page } = app;
   let programId = "";
-  let crewId = "";
+  let studioId = "";
   try {
-    // Section 1: the captain asks, the first mate spawns a crewmate, and it starts the program in the captain's project.
+    // Section 1: the person asks, the GM spawns a helper, and it starts the program in the person's project.
     const path = project();
     const { repo } = await page.evaluate(
       (path) => window.heygm.repos.setup({ kind: "adopt", path, name: "meterlab" }),
@@ -78,21 +78,21 @@ test("a crewmate's program files its parts as child tasks, hands each result on,
         { timeout: 30_000 },
       )
       .not.toBe("");
-    crewId = tasks.list().find((task) => task.title === CREW_TITLE)?.id ?? "";
-    expect(tasks.crewFilingOrigin(programId)?.id).toBe(crewId);
+    studioId = tasks.list().find((task) => task.title === STUDIO_TITLE)?.id ?? "";
+    expect(tasks.studioFilingOrigin(programId)?.id).toBe(studioId);
     expect(tasks.get(programId)?.parentId).toBeNull();
-    expect(tasks.graph.blockers(crewId).map((row) => row.id)).toEqual([programId]);
+    expect(tasks.graph.blockers(studioId).map((row) => row.id)).toEqual([programId]);
 
     // Section 2: the script's three task() calls run as child tasks, the
     // finder first and both parts after it on its result.
     await expect.poll(() => tasks.get(programId)?.status, { timeout: 90_000 }).toBe("done");
     const parts = tasks.graph.children(programId);
     const finder = parts.find((part) => part.shape?.program_part?.label === "find");
-    // Captain's program naming fix: the label names the saved task; instructions stay its goal.
+    // Person's program naming fix: the label names the saved task; instructions stay its goal.
     expect(finder?.title).toBe(finder?.shape?.program_part?.label);
     expect(finder?.intent?.goal).toBe(FIND_PROMPT);
     expect(finder?.shape).toMatchObject({ internal_step: true, program_part: { call: 0 } });
-    // INF-974: the running app persists the script's choice and routes with it.
+    // The running app persists the script's choice and routes with it.
     expect(finder?.shape?.program_part?.intelligence).toBe(FIND_INTELLIGENCE);
     expect(decisions.routing({ taskIds: [finder?.id ?? ""] }).at(-1)).toMatchObject({
       rule: "R11",
@@ -137,11 +137,11 @@ test("a crewmate's program files its parts as child tasks, hands each result on,
         })),
       }),
     );
-    // Section 4: the program's end steers the crewmate that started it, which reports.
+    // Section 4: the program's end steers the helper that started it, which reports.
     await expect
-      .poll(() => tasks.reportEntries(crewId).map((entry) => entry.text), { timeout: 30_000 })
-      .toContain(CREW_REPORT);
-    // INF-1137 friction 8: live part updates occupy one program row,
+      .poll(() => tasks.reportEntries(studioId).map((entry) => entry.text), { timeout: 30_000 })
+      .toContain(STUDIO_REPORT);
+    // Live part updates occupy one program row,
     // while the parts and their full timelines still exist above.
     const feed = await page.evaluate(() => window.heygm.feed.recent());
     const programKey = tasks.get(programId)?.key;
@@ -151,14 +151,14 @@ test("a crewmate's program files its parts as child tasks, hands each result on,
     expect(feed.find((line) => line.taskKey === programKey)?.text).toContain(
       `${parts.length}/${parts.length} parts done`,
     );
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
   } finally {
     writeFileSync(
       evidence("program-run-record.json"),
       JSON.stringify(
         {
-          crewmate: crewId ? tasks.get(crewId) : null,
-          crewmateTimeline: crewId ? tasks.timeline(crewId) : [],
+          helper: studioId ? tasks.get(studioId) : null,
+          helperTimeline: studioId ? tasks.timeline(studioId) : [],
           program: programId ? tasks.get(programId) : null,
           timeline: programId ? tasks.timeline(programId) : [],
           parts: programId ? tasks.graph.children(programId) : [],

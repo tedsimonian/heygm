@@ -8,9 +8,9 @@ import { TASK_BROWSER_IDLE_MS } from "./taskBrowsers";
 import { WebSignIns } from "./webSignIns";
 
 /**
- * A sign-in the captain made once, found by later tasks and kept by the same
+ * A sign-in the person made once, found by later tasks and kept by the same
  * task across its browser's stops (docs/task-browser.md, "Signed-in sites"):
- * the four gaps a task on a developer site met, where it asked the captain to
+ * the four gaps a task on a developer site met, where it asked the person to
  * sign in three times in one night - the kept list looked up only by the
  * page's exact name, a sibling page counted as another site, a task's
  * allowance ended with each browser, and the stand-in host's sign-in page sits
@@ -41,7 +41,7 @@ const request = {
   signIn: true as const,
 };
 
-/** A project folder the captain opens a page from, served on a loopback address of its own. */
+/** A project folder the person opens a page from, served on a loopback address of its own. */
 function serve(folder: string) {
   return Promise.resolve({ folder, origin: "http://127.0.0.1:41000", close: () => undefined });
 }
@@ -63,7 +63,7 @@ function onThisComputer(
 }
 
 /**
- * The captain takes t1's browser, signs in on the sign-in page, which sends
+ * The person takes t1's browser, signs in on the sign-in page, which sends
  * him back to the developer page signed in, and hands it back with the
  * site the Return control question named.
  */
@@ -87,7 +87,7 @@ async function signInOnce(h: ReturnType<typeof onThisComputer>, automatic: boole
   });
 }
 
-/** A later task whose browser lands on `url` and asks the captain for help there. */
+/** A later task whose browser lands on `url` and asks the person for help there. */
 async function askingAt(h: ReturnType<typeof onThisComputer>, taskId: string, url: string) {
   const browser = h.browsers.forTask(taskId);
   await browser.navigate({ url });
@@ -211,7 +211,7 @@ describe("a kept sign-in covers the whole site its cookies cover", () => {
   });
 });
 
-describe("a task keeps the sign-ins it may use until the captain stops its browser or it closes", () => {
+describe("a task keeps the sign-ins it may use until the person stops its browser or it closes", () => {
   async function allowedOnT2(h: ReturnType<typeof onThisComputer>) {
     await signInOnce(h, false);
     const { browser, handle } = await askingAt(h, "t2", DEVELOPER);
@@ -219,7 +219,7 @@ describe("a task keeps the sign-ins it may use until the captain stops its brows
     return browser;
   }
 
-  it("opens the site signed in again after its crewmate's stop, and after the idle stop", async () => {
+  it("opens the site signed in again after its helper's stop, and after the idle stop", async () => {
     const h = onThisComputer();
     const browser = await allowedOnT2(h);
     await browser.close({});
@@ -243,7 +243,7 @@ describe("a task keeps the sign-ins it may use until the captain stops its brows
     expect(after.browsers.fact("t2")).toMatchObject({ kept: true, saved: ["apple.example"] });
   });
 
-  it("keeps it when the captain closes a page they opened from the project with Return control", async () => {
+  it("keeps it when the person closes a page they opened from the project with Return control", async () => {
     const h = onThisComputer();
     const browser = await allowedOnT2(h);
     await browser.close({});
@@ -255,7 +255,7 @@ describe("a task keeps the sign-ins it may use until the captain stops its brows
     expect(h.browsers.fact("t2")).toMatchObject({ kept: true, saved: ["apple.example"] });
   });
 
-  it("keeps it across a quit while the captain's page from the project is open", async () => {
+  it("keeps it across a quit while the person's page from the project is open", async () => {
     const folders = scratchDir("heygm-task-folders-");
     const keptPages = keptPagesIn((taskId) => join(folders, taskId));
     const before = onThisComputer({ keptPages, session: "run-1" });
@@ -269,10 +269,10 @@ describe("a task keeps the sign-ins it may use until the captain stops its brows
     expect(after.browsers.fact("t2")).toMatchObject({ kept: true, saved: ["apple.example"] });
   });
 
-  it("forgets it on the captain's Stop browser, on the task's close, and once the captain removed the site", async () => {
+  it("forgets it on the person's Stop browser, on the task's close, and once the person removed the site", async () => {
     const h = onThisComputer();
     const browser = await allowedOnT2(h);
-    h.browsers.stopByCaptain("t2");
+    h.browsers.stopByPerson("t2");
     await browser.navigate({ url: DEVELOPER });
     expect(h.browsers.fact("t2")).not.toHaveProperty("saved");
     expect((h.pages.at(-1) as FakePage).opened.kept).toBeUndefined();

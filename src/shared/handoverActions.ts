@@ -11,16 +11,16 @@ import * as m from "./i18n/messages.generated.ts";
 import type { KeptJobsView } from "./keptJobs";
 import { SECRET_COPY_SECONDS, SECRET_ROW_ITEM, SECRETS_AREAS, SECRETS_WORDS } from "./secrets";
 import { type DeviceSignIns, signInPlace } from "./signIns";
-import { runsForAnotherFirstmate } from "./sshConnection";
+import { runsForAnotherGm } from "./sshConnection";
 import type { StandbyViews } from "./standby";
 import { workSetupWordsInEnglish } from "./workSetupWords";
 
 /**
- * The acts in Settings that stay the captain's own click, each with the card
- * the first mate offers for it (docs/primitives/app-actions.md, "Hand over"): the
+ * The acts in Settings that stay the person's own click, each with the card
+ * the GM offers for it (docs/primitives/app-actions.md, "Hand over"): the
  * host writes the card from the line's current value, and its one button
- * opens the exact place in Settings where the captain does it. The lines
- * marked `proposes` are the exception: the captain's press on their card runs
+ * opens the exact place in Settings where the person does it. The lines
+ * marked `proposes` are the exception: the person's press on their card runs
  * the change itself ("A card whose press changes the setting").
  */
 
@@ -55,7 +55,7 @@ function workComputer(current: unknown, deviceId: unknown): { device: DeviceView
   if (!deviceRunsWork(device.kind))
     throw new Error(`${label} controls the GM and runs no work, so this does not apply.`);
   if (device.removal) throw new Error(`${label} is being removed.`);
-  if (runsForAnotherFirstmate(device.ssh))
+  if (runsForAnotherGm(device.ssh))
     throw new Error(`${label} runs work for another GM now, so only Remove applies.`);
   return { device, label };
 }
@@ -111,7 +111,7 @@ export const handoverLines = {
     tier: "hands",
     handover: "devices",
     change: null,
-    current: "inf:devices:list",
+    current: "gm:devices:list",
     value: deviceIdSchema,
     line: `Offer to change the address ${HERE.this} reaches a ${COMPUTER.one} at, for one added by its address, when the user asks: app_change offers the user one card whose button opens that ${COMPUTER.one} in Settings → Devices, where they type the new address and Change address looks there first. Name it by its id from app_state.`,
     alwaysTrail: true,
@@ -135,7 +135,7 @@ export const handoverLines = {
     tier: "hands",
     handover: "devices",
     change: null,
-    current: "inf:devices:list",
+    current: "gm:devices:list",
     value: deviceIdSchema,
     line: `Offer to move you, the GM, with your whole record, to a ${COMPUTER.one} that runs work when the user asks: app_change offers one card whose button opens that ${COMPUTER.one} in Settings → Devices, where turning on its Runs your GM shows what differs after the move, and only their Move now starts it. It must be in reach, on ${HERE.this}'s version, and not being removed. Name it by its id from app_state.`,
     alwaysTrail: true,
@@ -166,8 +166,8 @@ export const handoverLines = {
     tier: "hands",
     proposes: "when-asked",
     multiMachine: true,
-    change: "inf:standby:name",
-    current: "inf:devices:list",
+    change: "gm:standby:name",
+    current: "gm:devices:list",
     value: deviceIdSchema,
     line: `Offer to keep a live copy of your record on a ${COMPUTER.one} that runs work, so it can take over if ${HERE.this} is lost, when the user asks: app_change puts up one card, and only the user's press on it, or on that ${COMPUTER.one}'s Can run your GM in Settings → Devices, starts it. copy-stop stops one. Name it by its id from app_state.`,
     toRequest: (v) => [v.deviceId, true],
@@ -185,7 +185,7 @@ export const handoverLines = {
     handover: "projects",
     multiMachine: true,
     change: null,
-    current: "inf:devices:sign-ins",
+    current: "gm:devices:sign-ins",
     value: deviceIdSchema,
     line: `Sign a ${COMPUTER.one} that runs work in to GitHub with a sign-in of its own when the user asks: app_change offers one card whose button opens Settings → Games and tools with that ${COMPUTER.one}'s GitHub sign-in started under its row. Name it by its deviceId from app_state. Nothing from ${HERE.this}'s sign-in goes there, and you never see the code.`,
     alwaysTrail: true,
@@ -240,7 +240,7 @@ export const handoverLines = {
     tier: "hands",
     handover: "devices",
     change: null,
-    current: "inf:standby:list",
+    current: "gm:standby:list",
     value: z.strictObject({}),
     line: `When two GMs answer with one number, as after a takeover whose old home came back, offer the user the card that keeps one: app_change opens Settings → Devices, where only their Keep this one or Keep the other chooses. Until then, acts that cannot be undone wait. app_state says twoHomes when it happens.`,
     alwaysTrail: true,
@@ -270,8 +270,8 @@ export const handoverLines = {
     area: "automation",
     tier: "hands",
     proposes: "when-asked",
-    change: "inf:automation:kept-forget",
-    current: "inf:automation:kept",
+    change: "gm:automation:kept-forget",
+    current: "gm:automation:kept",
     value: z.strictObject({ id: z.string().trim().min(1).max(256) }),
     line: "Offer to forget a job kept running past its task's close whose remove did not finish, by id, when the user asks: app_change puts up one card, and only the user's press on it takes the job off the list. Forget runs nothing, so the job may still run on its computer; try kept-job-remove first.",
     toRequest: (v) => [v.id],

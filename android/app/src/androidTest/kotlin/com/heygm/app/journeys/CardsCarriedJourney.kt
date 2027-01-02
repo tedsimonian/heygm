@@ -8,12 +8,12 @@ import org.junit.runner.RunWith
 /**
  * The `cards-carried` part (scripts/android-test-plan.ts), what the iPhone's `testCardChoiceCarries` checks: a note
  * queued on a card's paragraph with a comment, and a library photo in the card's field, go with whichever choice is
- * pressed, which the footer names in the Mac's words; one tap on a choice takes the card away; the first mate's turn
+ * pressed, which the footer names in the Mac's words; one tap on a choice takes the card away; the GM's turn
  * reads the choice with the note's comment and the photo, carried as an image; the card's record keeps both; the card
  * opened again as a past card shows the note and the photo above its buttons; and a computer whose welcome leaves
  * `choice-attachments` out holds every choice while a photo waits, in the Mac's words.
  *
- * Data: a first mate card on the disposable test home with a paragraph and two choices, a note with a comment, and a
+ * Data: a GM card on the disposable test home with a paragraph and two choices, a note with a comment, and a
  * library photo. Completion: the home's record of the choice carries the note and the photo.
  */
 @RunWith(AndroidJUnit4::class)
@@ -52,7 +52,7 @@ class CardsCarriedJourney : TalkJourney() {
         val heard = home("carried-heard")
         requireThat(heard.optString("chosen") == "hold", "The Mac heard the choice ${heard.optString("chosen")}")
         val turn = heard.optString("turn")
-        requireThat(turn.isNotEmpty(), "No first mate turn read the choice: $heard")
+        requireThat(turn.isNotEmpty(), "No GM turn read the choice: $heard")
         fact("The turn reads the note's comment") { requireThat(turn.contains(said), "The turn does not read the note's comment: ${turn.take(TURN_SHOWN)}") }
         fact("The turn names the photo and carries it as an image") {
             requireThat(turn.contains("[attached: 1 picture"), "The turn does not name the photo: ${turn.take(TURN_SHOWN)}")

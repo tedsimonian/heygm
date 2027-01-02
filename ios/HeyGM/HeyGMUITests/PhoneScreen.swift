@@ -1,6 +1,6 @@
 import XCTest
 
-/// INF-4326 (INF-4241's speed-ups): one read of the whole screen that answers many questions. Each `exists` or `frame`
+/// An earlier task (an earlier task's speed-ups): one read of the whole screen that answers many questions. Each `exists` or `frame`
 /// of an XCUIElement is its own read of the app's tree, and the keyboard probes asked twenty or more of them per check;
 /// a probe reads the screen once here and looks each element up in that read, as XCTest's own queries would find it:
 /// the first match in the tree's order, by identifier or label, of the asked type.
@@ -61,8 +61,8 @@ struct PhoneScreen {
     }
 }
 
-/// The labels of `element`'s descendants of `type`, in the order its query would find them, from one read of its tree
-/// (INF-16913). A query's `allElementsBoundByIndex` reads the tree again for each element it resolves by index, so a
+/// The labels of `element`'s descendants of `type`, in the order its query would find them, from one read of its tree.
+/// A query's `allElementsBoundByIndex` reads the tree again for each element it resolves by index, so a
 /// tree that reorders between those reads, as Settings' theme tiles do once an own theme joins them, answers one label
 /// twice and drops another.
 @MainActor func phoneLabels(of type: XCUIElement.ElementType, in element: XCUIElement) throws -> [String] {

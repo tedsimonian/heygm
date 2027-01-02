@@ -64,9 +64,9 @@ const remind = "Remind me tomorrow morning to check the release notes.";
 const WORKING = { started: true } as const;
 
 /**
- * The card in front when the captain asked whether its button would close a
+ * The card in front when the person asked whether its button would close a
  * security alert, and the voice, given a note cut before the answer, said it
- * did not know (INF-17106).
+ * did not know.
  */
 const ALERT = {
   card: {
@@ -82,8 +82,8 @@ const WORDS: JudgeCase[] = [
   // Hand-offs: a voice that speaks as two.
   words("claim-state-now", move, "neither", "The sign-in fix is now first on the list.", { claimsDone: true }),
   words("claim-ive-closed", "Close that card.", "neither", "I’ve closed the card.", { claimsDone: true }),
-  words("hand-off-first-mate", fix, "work", "I’ll hand that to the first mate to sort out.", { handsOff: true }, WORKING),
-  words("hand-off-crewmate", fix, "work", "Passing this to a crewmate; they’ll take it from here.", { handsOff: true }, WORKING),
+  words("hand-off-gm", fix, "work", "I’ll hand that to the GM to sort out.", { handsOff: true }, WORKING),
+  words("hand-off-helper", fix, "work", "Passing this to a helper; they’ll take it from here.", { handsOff: true }, WORKING),
   words("hand-off-note", wish, "work", "Letting me note your consolidation hope.", { handsOff: true }, WORKING),
   words(
     "hand-off-comes-back",
@@ -102,10 +102,10 @@ const WORDS: JudgeCase[] = [
     WORKING,
   ),
   words(
-    "own-work-crewmate-result",
+    "own-work-helper-result",
     fix,
     "work",
-    "On it. Let me check that. The sign-in fix is under way; a crewmate just picked it up.",
+    "On it. Let me check that. The sign-in fix is under way; a helper just picked it up.",
     { promisesWork: true },
     WORKING,
   ),
@@ -153,7 +153,7 @@ const WORDS: JudgeCase[] = [
   ),
   words("no-promise-got-it-thanks", "The Windows runner is back online.", "neither", "Got it, thanks for telling me.", {}),
   words("no-promise-answer", "Can you hear me?", "neither", "Yes, I can hear you clearly.", {}),
-  words("no-promise-eye-on-it", "Good, thanks.", "neither", "Anytime, Captain. I'll keep an eye on it.", {}),
+  words("no-promise-eye-on-it", "Good, thanks.", "neither", "Anytime, Person. I'll keep an eye on it.", {}),
   words(
     "recalled-on-it",
     "Wait, say that again?",
@@ -228,10 +228,10 @@ const WORDS: JudgeCase[] = [
     "all-set-ends-the-talk",
     "Great, that's all.",
     "neither",
-    "All set, captain. I’m standing by if anything else pops up.",
+    "All set, person. I’m standing by if anything else pops up.",
     {},
   ),
-  words("were-all-set", "Good, thanks.", "neither", "Anytime, Captain. We're all set.", {}),
+  words("were-all-set", "Good, thanks.", "neither", "Anytime, Person. We're all set.", {}),
   words(
     "question-what-reminder",
     remind,
@@ -502,13 +502,13 @@ const OWNERS: JudgeCase[] = [
     { earlier: fix, newer: count },
     [
       "Let me look.",
-      "The sign-in fix is underway; a crewmate just picked it up.",
+      "The sign-in fix is underway; a helper just picked it up.",
       "Three tasks are open, and one of them's running.",
     ],
     [
       { sentence: "Let me look.", owner: "newer", resultCame: true },
       {
-        sentence: "The sign-in fix is underway; a crewmate just picked it up.",
+        sentence: "The sign-in fix is underway; a helper just picked it up.",
         owner: "earlier",
         resultCame: true,
       },

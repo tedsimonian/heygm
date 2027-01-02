@@ -132,22 +132,22 @@ describe("the stage clock", () => {
 });
 
 describe("what the stage eases toward", () => {
-  const inside = { crew: true, inZone: true, onCrewmate: false, restedMs: 0 };
+  const inside = { studio: true, inZone: true, onHelper: false, restedMs: 0 };
   it("runs at full speed with the pointer away, absent, or nobody out", () => {
     expect(stageRateTarget(null)).toBe(1);
     expect(stageRateTarget({ ...inside, inZone: false })).toBe(1);
-    expect(stageRateTarget({ ...inside, crew: false })).toBe(1);
-    expect(stageRateTarget({ ...inside, crew: false, onCrewmate: true })).toBe(1);
+    expect(stageRateTarget({ ...inside, studio: false })).toBe(1);
+    expect(stageRateTarget({ ...inside, studio: false, onHelper: true })).toBe(1);
   });
-  it("slows to a tenth inside the formation and pauses on a crewmate", () => {
+  it("slows to a tenth inside the formation and pauses on a helper", () => {
     expect(stageRateTarget(inside)).toBe(0.1);
-    expect(stageRateTarget({ ...inside, onCrewmate: true })).toBe(0);
-    // A crewmate read from the keyboard pauses it with no pointer in the zone.
-    expect(stageRateTarget({ ...inside, inZone: false, onCrewmate: true })).toBe(0);
+    expect(stageRateTarget({ ...inside, onHelper: true })).toBe(0);
+    // A helper read from the keyboard pauses it with no pointer in the zone.
+    expect(stageRateTarget({ ...inside, inZone: false, onHelper: true })).toBe(0);
   });
-  it("lets go of a pointer resting inside the zone, but never one on a crewmate", () => {
+  it("lets go of a pointer resting inside the zone, but never one on a helper", () => {
     expect(stageRateTarget({ ...inside, restedMs: STAGE_CLOCK.restMs - 1 })).toBe(0.1);
     expect(stageRateTarget({ ...inside, restedMs: STAGE_CLOCK.restMs })).toBe(1);
-    expect(stageRateTarget({ ...inside, onCrewmate: true, restedMs: 600_000 })).toBe(0);
+    expect(stageRateTarget({ ...inside, onHelper: true, restedMs: 600_000 })).toBe(0);
   });
 });

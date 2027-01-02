@@ -11,7 +11,7 @@ stopEachTest();
 
 describe("dictation in a view of another computer", () => {
   // A named window answers locally, before a large download can outlast the answer wait (docs/view.md).
-  it("answers the first mate’s dictation requests on this computer without awaiting the weights", async () => {
+  it("answers the GM’s dictation requests on this computer without awaiting the weights", async () => {
     const pro = await otherMac();
     const release = deferred<void>();
     const started = vi.fn(async () => {
@@ -33,17 +33,17 @@ describe("dictation in a view of another computer", () => {
       return pro.windowAnswers.at(-1)?.answer;
     };
     const off = { enabled: false, key: "ControlRight" };
-    expect(await ask("inf:settings:dictation:set", [off])).toEqual({ ok: true, result: off });
+    expect(await ask("gm:settings:dictation:set", [off])).toEqual({ ok: true, result: off });
     expect(air.shell.dictationEnabled()).toBe(false);
     // The broadcast that ends a stuck voice helper hears a change no window asked for (#1686).
-    expect(
-      air.pushes.filter((p) => p.channel === "inf:settings:dictation").at(-1)?.payload,
-    ).toEqual(off);
-    expect(await ask("inf:settings:dictation:get")).toEqual({ ok: true, result: off });
+    expect(air.pushes.filter((p) => p.channel === "gm:settings:dictation").at(-1)?.payload).toEqual(
+      off,
+    );
+    expect(await ask("gm:settings:dictation:get")).toEqual({ ok: true, result: off });
     try {
-      expect(await ask("inf:voice:ensure-model")).toEqual({ ok: true, result: { ok: true } });
+      expect(await ask("gm:voice:ensure-model")).toEqual({ ok: true, result: { ok: true } });
       await air.until(() => started.mock.calls.length > 0);
-      expect(await ask("inf:voice:status")).toMatchObject({
+      expect(await ask("gm:voice:status")).toMatchObject({
         ok: true,
         result: { modelReady: false },
       });
@@ -53,12 +53,12 @@ describe("dictation in a view of another computer", () => {
     await air.until(() =>
       air.pushes.some(
         (p) =>
-          p.channel === "inf:voice:progress" && (p.payload as { fraction: number }).fraction === 1,
+          p.channel === "gm:voice:progress" && (p.payload as { fraction: number }).fraction === 1,
       ),
     );
-    expect(await ask("inf:voice:status")).toMatchObject({ ok: true, result: { modelReady: true } });
+    expect(await ask("gm:voice:status")).toMatchObject({ ok: true, result: { modelReady: true } });
     expect(
-      pro.asked.some((c) => c.startsWith("inf:voice:") || c.startsWith("inf:settings:dictation:")),
+      pro.asked.some((c) => c.startsWith("gm:voice:") || c.startsWith("gm:settings:dictation:")),
     ).toBe(false);
   });
 
@@ -81,46 +81,40 @@ describe("dictation in a view of another computer", () => {
     for (const enabled of [false, true]) {
       for (const key of dictationKeySchema.options) {
         const choice = { enabled, key };
-        await air.shell.dispatch("inf:settings:dictation:set", [choice]);
+        await air.shell.dispatch("gm:settings:dictation:set", [choice]);
         expect(air.shell.dictationEnabled()).toBe(enabled);
-        expect(await air.shell.dispatch("inf:settings:dictation:get", [])).toEqual(choice);
+        expect(await air.shell.dispatch("gm:settings:dictation:get", [])).toEqual(choice);
         expect(
-          air.pushes.filter((p) => p.channel === "inf:settings:dictation").at(-1)?.payload,
+          air.pushes.filter((p) => p.channel === "gm:settings:dictation").at(-1)?.payload,
         ).toEqual(choice);
-        await air.shell.dispatch("inf:voice:primed", []);
-        expect(await air.shell.dispatch("inf:voice:status", [])).toEqual({
+        await air.shell.dispatch("gm:voice:primed", []);
+        expect(await air.shell.dispatch("gm:voice:status", [])).toEqual({
           modelReady: false,
           firstUse: !enabled,
         });
       }
     }
-    await air.shell.dispatch("inf:voice:ensure-model", []);
+    await air.shell.dispatch("gm:voice:ensure-model", []);
     expect(await model.modelReady()).toBe(true);
     expect(
-      air.pushes.filter((p) => p.channel === "inf:voice:progress").at(-1)?.payload,
+      air.pushes.filter((p) => p.channel === "gm:voice:progress").at(-1)?.payload,
     ).toMatchObject({ fraction: 1 });
     await air.shell.dispose();
     const reopened = shell(air.joined.folder(), undefined, { speech });
     await reopened.shell.start();
-    expect(await reopened.shell.dispatch("inf:voice:status", [])).toEqual({
+    expect(await reopened.shell.dispatch("gm:voice:status", [])).toEqual({
       modelReady: true,
       firstUse: false,
     });
-    expect(await reopened.shell.dispatch("inf:settings:dictation:get", [])).toEqual({
+    expect(await reopened.shell.dispatch("gm:settings:dictation:get", [])).toEqual({
       enabled: true,
       key: dictationKeySchema.options.at(-1),
     });
     expect(
-      pro.asked.filter(
-        (c) => c.startsWith("inf:voice:") || c.startsWith("inf:settings:dictation:"),
-      ),
+      pro.asked.filter((c) => c.startsWith("gm:voice:") || c.startsWith("gm:settings:dictation:")),
     ).toEqual([]);
     // The recording itself has no connection dispatch, not even through the local door.
-    for (const name of [
-      "inf:voice:recognizer",
-      "inf:voice:warm-up",
-      "inf:voice:transcribe",
-    ] as const)
+    for (const name of ["gm:voice:recognizer", "gm:voice:warm-up", "gm:voice:transcribe"] as const)
       expect(invokeContract[name].surface, name).toBe("host");
   });
 });

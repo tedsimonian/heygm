@@ -9,7 +9,7 @@ import {
   passedNothingWords,
   sentOnYesLine,
 } from "../../src/core/orchestrator/keptWriteYes";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
 import { MODE_WORDS } from "../../src/core/yeses/outsideYeses";
@@ -32,15 +32,15 @@ import { readSavedData } from "./savedData";
 import {
   ELSEWHERE_OUTCOME,
   ELSEWHERE_REASON,
-  elsewhereCrew,
+  elsewhereStudio,
   INTAKE_DIRECTION,
   KEPT_REPLY,
   KEPT_REPLY_CARD_TITLE,
   KEPT_REPLY_OUTCOME,
   KEPT_REPLY_REASON,
   KEPT_REPLY_WRITE,
-  keptWriteCrew,
-  keptWriteFirstmate,
+  keptWriteGm,
+  keptWriteStudio,
   NEXT_REPLY,
   SEND_AS_READER,
   SEND_ELSEWHERE,
@@ -58,35 +58,35 @@ import { showCard, shownCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * A kept write passed by a yes that still stands (INF-6987's approved plan,
+ * A kept write passed by a yes that still stands (an approved plan,
  * piece A1; docs/forge.md, "A write that asks").
  *
  * - Promised result: a side-effect task's reply on its own project, which
- *   the app keeps for the captain's click, goes to GitHub once with no card
- *   when its crewmate names a project direction heard from the captain, and
+ *   the app keeps for the person's click, goes to GitHub once with no card
+ *   when its helper names a project direction heard from the person, and
  *   the task's Activity quotes the words it rested on; a reply that names no
  *   yes asks on the app's approval card for the GitHub sign-in (the one
- *   consent model's part 3) and sends nothing until the captain's click,
+ *   consent model's part 3) and sends nothing until the person's click,
  *   which sends it once; one
- *   that names a direction never heard from the captain is refused with
+ *   that names a direction never heard from the person is refused with
  *   nothing kept or sent; and an unsafe data reader's reply that names the
  *   heard direction waits on the reader's approval card, sending nothing.
- *   After the captain's one-time click sends a reply and makes nothing
+ *   After the person's one-time click sends a reply and makes nothing
  *   standing, the next reply's approval card offers Yes, and make it
- *   standing (INF-7712's approved plan, part 3), from the words the
- *   crewmate's write offered, which a card sending no kept write cannot
- *   carry; that click sends it once, the first mate hears the send's
+ *   standing (an approved plan, part 3), from the words the
+ *   helper's write offered, which a card sending no kept write cannot
+ *   carry; that click sends it once, the GM hears the send's
  *   answer and the card's words for meterlab and keeps them as meterlab's
  *   direction heard from that card, and the next reply that names it goes
  *   with no card.
  * - Data: meterlab on GitHub over a bare repository here, the GitHub stand-in
  *   signed in with its one open issue, and for the first journey the
- *   captain's intake direction for meterlab, heard in their own words, or
- *   saved on the first mate's own judgment.
+ *   person's intake direction for meterlab, heard in their own words, or
+ *   saved on the GM's own judgment.
  * - Completion signal: GitHub's requests and the issue's comments, the
  *   task's kept ask, its Activity and its outcome.
  * - Not proven here: whether a real model judges that a reply plainly
- *   follows the direction's words; the first mate and crew are scripted.
+ *   follows the direction's words; the GM and studio are scripted.
  * - Shared resources: none; the app, its folder and the stand-in are this
  *   test's own.
  */
@@ -109,7 +109,7 @@ test.afterEach(async () => {
 
 /**
  * A fresh folder holding meterlab on GitHub, and the intake direction when
- * asked: heard in the captain's own words, or saved on the first mate's own
+ * asked: heard in the person's own words, or saved on the GM's own
  * judgment with no heard mark.
  */
 function arrange(prefix: string, direction?: "heard" | "unheard"): string {
@@ -170,7 +170,7 @@ async function launch(userDataDir: string, env: Record<string, string> = {}): Pr
   ]);
   launched = await launchApp({
     withMockProvider: true,
-    scenarios: [keptWriteFirstmate, keptWriteCrew, elsewhereCrew],
+    scenarios: [keptWriteGm, keptWriteStudio, elsewhereStudio],
     userDataDir,
     env: { ...github.env, ...env },
   });
@@ -231,7 +231,7 @@ async function approvalCard(page: Page) {
   return shownCard(page, APPROVAL_TITLE);
 }
 
-/** The captain's ask in their own words: a project direction lets plain replies go (INF-6987, A1). */
+/** The person's ask in their own words: a project direction lets plain replies go (A1). */
 test("a side-effect task's reply that names a heard direction goes to GitHub once, with no card, and its Activity quotes the direction", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = arrange("heygm-kept-write-yes-", "heard");
@@ -271,7 +271,7 @@ test("a side-effect task's reply that names a heard direction goes to GitHub onc
     },
     INTAKE_DIRECTION.text,
   );
-  // The line is the crewmate's turn's, so it folds under that turn's report.
+  // The line is the helper's turn's, so it folds under that turn's report.
   const report = recordFrame(page)
     .locator('[data-record-event="report"]')
     .filter({ hasText: line });
@@ -289,8 +289,8 @@ test("a side-effect task's reply that names a heard direction goes to GitHub onc
   }
 });
 
-/** The soft hold's other way: the captain's click on the ask's card (INF-6987, A1). */
-test("a side-effect task's reply that names no yes waits on the app's approval card for the captain's click, which sends it once", async () => {
+/** The soft hold's other way: the person's click on the ask's card (A1). */
+test("a side-effect task's reply that names no yes waits on the app's approval card for the person's click, which sends it once", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = arrange("heygm-kept-write-click-");
   const { page } = await launch(userDataDir);
@@ -328,18 +328,18 @@ test("a side-effect task's reply that names no yes waits on the app's approval c
 });
 
 /**
- * The crew's mode inside the one consent check (INF-8232's plan, part 6; the
- * captain's pick: "the mode works inside the one check; one card per
+ * The studio's mode inside the one consent check (a plan, part 6; the
+ * person's pick: "the mode works inside the one check; one card per
  * write"): under Ask first no yes in words lets a write go, so the reply that
  * names the heard direction asks once on the app's approval card; under
  * Automatic review the reviewer reads it before the direction lets it go,
- * once, and its block asks the captain.
+ * once, and its block asks the person.
  */
 async function sendUnderMode(mode: ApprovalMode, env: Record<string, string> = {}) {
   const userDataDir = arrange(`heygm-kept-write-${mode}-`, "heard");
   const { page } = await launch(userDataDir, env);
   if (env.HEYGM_JEV_URL) await answerDecisionsWithJev(page);
-  await page.evaluate((picked) => window.heygm.settings.setCrewActions(picked), mode);
+  await page.evaluate((picked) => window.heygm.settings.setStudioActions(picked), mode);
   await send(page, SEND_ON_DIRECTION.ask);
   const row = await rowTitled(page, SEND_ON_DIRECTION.title);
   const detail = () => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), row.id);
@@ -355,7 +355,7 @@ test("under Ask first a side-effect task's reply that names a heard direction as
     .toContain(MODE_WORDS.passedNothing(SEND_ON_DIRECTION.allowance, { once: true }));
   expect(github?.requests()).not.toContain(REPLY_CALL);
   const rest = await openCardRest(page);
-  await expect(rest.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
+  await expect(rest.locator("[data-gm-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
   await expect(card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task })).toHaveCount(0);
 
   await pressKey(
@@ -392,11 +392,11 @@ test("under Automatic review the reviewer reads a side-effect task's reply that 
   await expect(
     card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task, exact: true }),
   ).toHaveCount(1);
-  await expect(cardBody(page, APPROVAL_TITLE).locator("[data-inf-ask-first]")).toHaveCount(0);
+  await expect(cardBody(page, APPROVAL_TITLE).locator("[data-gm-ask-first]")).toHaveCount(0);
 });
 
-/** An unheard direction is no yes (INF-6987, A1 tests; piece P: a direction saved on the first mate's own judgment). */
-test("a side-effect task's reply that names a direction never heard from the captain is refused, with nothing kept or sent", async () => {
+/** An unheard direction is no yes (A1 tests; piece P: a direction saved on the GM's own judgment). */
+test("a side-effect task's reply that names a direction never heard from the person is refused, with nothing kept or sent", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = arrange("heygm-kept-write-unheard-", "unheard");
   const { page } = await launch(userDataDir);
@@ -414,7 +414,7 @@ test("a side-effect task's reply that names a direction never heard from the cap
   expect(cards.map((card) => card.title)).not.toContain(KEPT_REPLY_CARD_TITLE);
 });
 
-/** The captain's pick on INF-6987's reader question: route A, a reader's writes keep the click. */
+/** The person's pick on an earlier task's reader question: route A, a reader's writes keep the click. */
 test("an unsafe data reader's reply that names a heard direction waits on the reader's approval card and sends nothing", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = arrange("heygm-kept-write-reader-", "heard");
@@ -435,7 +435,7 @@ test("an unsafe data reader's reply that names a heard direction waits on the re
     )
     .toBe(true);
   await showCard(page, title);
-  const rows = cardBody(page, title).locator("[data-inf-ask-row]");
+  const rows = cardBody(page, title).locator("[data-gm-ask-row]");
   await expect(rows).toHaveCount(1, { timeout: 45_000 });
   await expect(rows.nth(0)).toContainText(REPLY_CALL);
   expect(github?.requests()).not.toContain(REPLY_CALL);
@@ -449,8 +449,8 @@ test("an unsafe data reader's reply that names a heard direction waits on the re
   if (evidence) await page.screenshot({ path: join(evidence, "kept-write-reader-card.png") });
 });
 
-/** INF-7712's approved plan, part 3: the yes on a reply's card could have been made standing. */
-test("after the captain's click sends one reply, the next reply's approval card's Yes, and make it standing sends it once, keeps the card's words as meterlab's heard direction, and the reply after goes with no card", async () => {
+/** An approved plan, part 3: the yes on a reply's card could have been made standing. */
+test("after the person's click sends one reply, the next reply's approval card's Yes, and make it standing sends it once, keeps the card's words as meterlab's heard direction, and the reply after goes with no card", async () => {
   test.setTimeout(5 * 60_000);
   const userDataDir = arrange("heygm-kept-write-standing-");
   const { page } = await launch(userDataDir);
@@ -461,12 +461,12 @@ test("after the captain's click sends one reply, the next reply's approval card'
     );
     return read.state === "ready" ? read.direction : undefined;
   };
-  const firstmateHeard = (words: string) =>
+  const gmHeard = (words: string) =>
     (launched?.mockProvider?.requestBodies() ?? []).some(
-      (raw) => raw.includes(FIRSTMATE_PERSONA) && raw.includes(words),
+      (raw) => raw.includes(GM_PERSONA) && raw.includes(words),
     );
 
-  // The captain's one-time click sends the first reply and makes nothing standing.
+  // The person's one-time click sends the first reply and makes nothing standing.
   await send(page, SEND_ON_CLICK.ask);
   const first = await rowTitled(page, SEND_ON_CLICK.title);
   const firstCard = await approvalCard(page);
@@ -488,20 +488,20 @@ test("after the captain's click sends one reply, the next reply's approval card'
     )
     .toBe(false);
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([KEPT_REPLY]);
-  expect(firstmateHeard("asked to make that yes standing")).toBe(false);
+  expect(gmHeard("asked to make that yes standing")).toBe(false);
   expect(await direction()).toBeUndefined();
 
-  // The next reply's crewmate offers the standing yes; a card that sends no
+  // The next reply's helper offers the standing yes; a card that sends no
   // kept write cannot carry one.
   await send(page, SEND_TO_STAND.ask);
   const row = await rowTitled(page, SEND_TO_STAND.title);
   await approvalCard(page);
-  const strip = cardBody(page, APPROVAL_TITLE).locator('[data-inf-call="standing"]');
+  const strip = cardBody(page, APPROVAL_TITLE).locator('[data-gm-call="standing"]');
   await expect(strip).toContainText(STANDING_DIRECTION.text, { timeout: 60_000 });
   expect(
     (launched?.mockProvider?.requestBodies() ?? []).some(
       (raw) =>
-        !raw.includes(FIRSTMATE_PERSONA) &&
+        !raw.includes(GM_PERSONA) &&
         raw.includes(SEND_TO_STAND.goal) &&
         raw.includes(STANDING_WITHOUT_WRITE_REFUSAL),
     ),
@@ -522,12 +522,12 @@ test("after the captain's click sends one reply, the next reply's approval card'
     .poll(() => keptAsks(userDataDir, row.id), { timeout: 20_000 })
     .toMatchObject([{ kind: "integration", outcome: { kind: "ran" } }]);
 
-  // The first mate hears how the send ended and the card's words for
+  // The GM hears how the send ended and the card's words for
   // meterlab, and keeps them as meterlab's direction, heard from that card.
   await expect
     .poll(
       () =>
-        firstmateHeard(
+        gmHeard(
           // The request body is JSON, so the words' quotes reach it escaped.
           `The user's click sent the task's write and asked to make that yes standing for project ${METERLAB.name} (${METERLAB.id}), in the words the card showed: \\"${STANDING_DIRECTION.text}\\".`,
         ),
@@ -565,9 +565,9 @@ test("after the captain's click sends one reply, the next reply's approval card'
 });
 
 /**
- * The one consent model's part 3 (INF-8232's approved plan): a kept
+ * The one consent model's part 3 (an approved plan): a kept
  * github_write asks on the app's approval card for the GitHub sign-in, the
- * captain's Allow for this task lets the task's next writes there go with no
+ * person's Allow for this task lets the task's next writes there go with no
  * card through github_write and through the integrations command alike, and
  * Settings -> Integrations lists that yes under its task beside the line for
  * meterlab's heard direction.
@@ -582,7 +582,7 @@ test("a write to another repository asks on the app's approval card, and after A
   await send(page, SEND_ELSEWHERE.ask);
   const row = await rowTitled(page, SEND_ELSEWHERE.title);
   const card = await approvalCard(page);
-  const facts = cardBody(page, APPROVAL_TITLE).locator("[data-inf-ask-facts]");
+  const facts = cardBody(page, APPROVAL_TITLE).locator("[data-gm-ask-facts]");
   await expect(facts).toContainText("octo/website");
   await expect(facts).toContainText(ELSEWHERE_REASON);
   expect(issues()).toEqual([]);

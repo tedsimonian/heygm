@@ -5,18 +5,18 @@ import type { HomeRead } from "../browserFreshHome";
 
 type Input = { cardId: string; title: string; body: string; actions: CardAction[] };
 
-export const asked: HomeRead[] = [["inf:cards:thread", ["card-question-end"]]];
+export const asked: HomeRead[] = [["gm:cards:thread", ["card-question-end"]]];
 
-/** One first mate card that takes replies, its body asking one question. */
+/** One GM card that takes replies, its body asking one question. */
 export default function seed(userDataDir: string, { cardId, title, body, actions }: Input): void {
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert({
       id: cardId,
       title,
-      author: "firstmate",
+      author: "gm",
       priority: 50,
-      meta: "firstmate",
+      meta: "gm",
       body,
       status: "ready",
       createdAt: Date.now(),

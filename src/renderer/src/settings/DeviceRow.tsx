@@ -18,14 +18,14 @@ import {
 import * as m from "@shared/i18n/messages.generated";
 import { remoteLoginWords } from "@shared/remoteLogin";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
-import { runsForAnotherFirstmate, sshConnectionWords } from "@shared/sshConnection";
+import { runsForAnotherGm, sshConnectionWords } from "@shared/sshConnection";
 import type { StandbyView } from "@shared/standby";
 import type React from "react";
 import { Fragment, useState } from "react";
 import { Button, GroupedPills, Input, RowMenu, type RowMenuItem } from "../design";
 import { sshMustBeOn } from "../devices/NearbyList";
-import { useFirstMateName, useHereAs } from "../devices/useFirstMatePlace";
-import { abilitiesLead, DeviceAbilities, type FirstMateSwitches } from "./DeviceAbilities";
+import { useGmName, useHereAs } from "../devices/useGmPlace";
+import { abilitiesLead, DeviceAbilities, type GmSwitches } from "./DeviceAbilities";
 import { TailscaleWayRow } from "./DevicesLinks";
 import { DirectedLine } from "./DirectedLine";
 import type { CarryAsk, DevicesTabViewProps } from "./devicesState";
@@ -52,7 +52,7 @@ import { StandbyLine } from "./Standby";
 import { WhileItWorks } from "./WhileItWorks";
 import { WorkHoursLine } from "./WorkHoursLine";
 
-/** One thing on a row that needs the captain: its sentence, and the one button that answers it. */
+/** One thing on a row that needs the person: its sentence, and the one button that answers it. */
 type Notice = {
   id: string;
   text: string;
@@ -67,7 +67,7 @@ type Notice = {
  * `components/devices/DevicesTab`, "The row"), in three parts that every
  * state fills in the same order: the head, its dot, name, one status and the
  * ⋯ menu; the facts under it; then one strip per thing that needs the
- * captain, its sentence beside its one button. The rarely used actions wait
+ * person, its sentence beside its one button. The rarely used actions wait
  * in the ⋯ menu, Rename first and Remove last. When each is offered is
  * `@shared/deviceActs`'s rule; this row only places it. Rename
  * (`DeviceRename.tsx`), Change address, Remove and Carry its tasks on stand
@@ -95,7 +95,7 @@ export function DeviceRow({
   onRestart,
   onAskChangeAddress,
   standby,
-  firstMate,
+  gm,
   onAskRename,
   selfDeviceId,
   deviceTailscales,
@@ -114,19 +114,19 @@ export function DeviceRow({
   askAbility?: DeviceAbility | undefined;
   /** Opens Rename's question in place of the row; absent where the home cannot rename. */
   onAskRename?: (deviceId: string) => void;
-  /** Where its copy of the first mate stands; undefined while it keeps none. */
+  /** Where its copy of the GM stands; undefined while it keeps none. */
   standby?: StandbyView | undefined;
-  /** Can run and Runs your first mate; an older pairing lacks these controls. */
-  firstMate?: FirstMateSwitches | undefined;
+  /** Can run and Runs your GM; an older pairing lacks these controls. */
+  gm?: GmSwitches | undefined;
 }) {
   const here = useHereAs();
-  const firstMateName = useFirstMateName();
+  const gmName = useGmName();
   const label = wordedDeviceLabel(device);
   const works = deviceRunsWork(device.kind);
   const peerTailscale = deviceTailscales?.[device.id];
   const home = homePlace ?? m.placeThisComputer();
   const own = signIns.find((entry) => entry.deviceId === device.id);
-  // Its crew's work being saved before its update is part of that update, whichever window asked it.
+  // Its studio's work being saved before its update is part of that update, whichever window asked it.
   const saving = works && device.updateWork?.state === "saving";
   const updatingHere = works && (updating.includes(device.id) || saving);
   const copy = updateCopy?.[device.id];
@@ -256,7 +256,7 @@ export function DeviceRow({
           : moved
             ? remoteLoginWords.reachingRow(moved.address)
             : device.carrying
-              ? carryingLine(carryName(devices, device.carrying, firstMateName))
+              ? carryingLine(carryName(devices, device.carrying, gmName))
               : device.restarting
                 ? m.devicesRestartingRow({ device: label })
                 : updatingHere
@@ -278,16 +278,16 @@ export function DeviceRow({
   const shownSummary = lead ? [lead, summary].filter(Boolean).join(" · ") : summary;
   return (
     <div
-      className="fm-devices-row fm-devices-entry"
+      className="gm-devices-row gm-devices-entry"
       data-device-row={device.id}
       data-controlling={device.controlling ? "" : undefined}
       data-removal={device.removal}
       data-other-version={other ? (other.takesWork ? "takes-work" : "no-work") : undefined}
       data-device-acts={acts.join(" ")}
     >
-      <div className="fm-devices-head">
+      <div className="gm-devices-head">
         <span
-          className="fm-devices-dot"
+          className="gm-devices-dot"
           data-device-dot=""
           data-tone={
             !works
@@ -303,51 +303,51 @@ export function DeviceRow({
                   : "warn"
           }
         />
-        <span className="fm-devices-name">{label}</span>
+        <span className="gm-devices-name">{label}</span>
         {!settling && (
-          <span className="fm-devices-state" data-device-status="" data-tone={status.tone}>
+          <span className="gm-devices-state" data-device-status="" data-tone={status.tone}>
             {status.text}
           </span>
         )}
         {items.length > 0 && (
           <RowMenu
-            className="fm-devices-more"
+            className="gm-devices-more"
             label={m.settingsDevicesRowActions({ device: label })}
             items={items}
           />
         )}
       </div>
-      <div className="fm-devices-facts">
-        <span className="fm-devices-detail" data-device-identity="">
+      <div className="gm-devices-facts">
+        <span className="gm-devices-detail" data-device-identity="">
           <DetailParts text={here(deviceIdentity(device, now))} />
         </span>
         {shownSummary && (
-          <span className="fm-devices-summary" role={settling ? "status" : undefined}>
+          <span className="gm-devices-summary" role={settling ? "status" : undefined}>
             {shownSummary}
           </span>
         )}
         {!saving && workLine && (
-          <span className="fm-devices-summary" role="status" data-device-update-resuming="">
+          <span className="gm-devices-summary" role="status" data-device-update-resuming="">
             {here(workLine)}
           </span>
         )}
         {versions && !behind && !updatingHere && (
-          <span className="fm-devices-version" data-device-copy-versions="">
+          <span className="gm-devices-version" data-device-copy-versions="">
             {here(versions)}
           </span>
         )}
         {works && <DirectedLine directions={directions} computerId={device.id} />}
-        {standby && !firstMate && <StandbyLine view={standby} now={now} />}
+        {standby && !gm && <StandbyLine view={standby} now={now} />}
         {approvesSecretUses(device) && <PhoneApprovals paired={device.id} name={label} />}
       </div>
       {device.abilities && (
         <DeviceAbilities
           device={device}
           abilities={device.abilities}
-          firstMate={
-            firstMate && (device.removal !== undefined || settling)
-              ? { ...firstMate, held: device.removal !== undefined ? "removing" : "settling" }
-              : firstMate
+          gm={
+            gm && (device.removal !== undefined || settling)
+              ? { ...gm, held: device.removal !== undefined ? "removing" : "settling" }
+              : gm
           }
           keepsCopy={standby !== undefined}
           askFirst={askAbility}
@@ -363,7 +363,7 @@ export function DeviceRow({
         scheduler={device.scheduler}
       />
       {works && onRestart && offersRestart(device, settling) && (
-        <div className="fm-devices-row-acts">
+        <div className="gm-devices-row-acts">
           <Button
             variant="secondary"
             size="sm"
@@ -380,7 +380,7 @@ export function DeviceRow({
         (device.inReach || device.controlling) &&
         peerTailscale &&
         onToggleDeviceTailscale && (
-          <div className="fm-devices-tailscale-peer" data-device-tailscale={device.id}>
+          <div className="gm-devices-tailscale-peer" data-device-tailscale={device.id}>
             <TailscaleWayRow
               tailscale={peerTailscale.status}
               busy={Boolean(deviceTailscaleBusy?.[device.id])}
@@ -417,16 +417,16 @@ export function DeviceRow({
         />
       )}
       {notices.length > 0 && (
-        <div className="fm-devices-notices">
+        <div className="gm-devices-notices">
           {notices.map((notice) => (
             <div
               key={notice.id}
-              className="fm-devices-notice"
+              className="gm-devices-notice"
               data-notice={notice.id}
               data-tone={notice.tone}
               {...notice.hook}
             >
-              <span className="fm-devices-notice-text" data-notice-text="">
+              <span className="gm-devices-notice-text" data-notice-text="">
                 {notice.text}
               </span>
               {notice.act}
@@ -442,7 +442,7 @@ export function DeviceRow({
  * The ⋯ menu's actions for a device: Rename on every row, then Change
  * address under `@shared/deviceActs`'s own rule for when it is offered,
  * then Remove, which waits while a removal waits or the row is settling.
- * Moving the first mate and keeping a copy are the row's own switches
+ * Moving the GM and keeping a copy are the row's own switches
  * (`DeviceAbilities`), never menu items. A phone or a Mac that only
  * controls offers Rename and Remove alone.
  */
@@ -509,8 +509,8 @@ function computerNotices({
   const fix = !settling && onFixWork !== undefined && offersFixWork(device);
   const back = settling ? null : wayBack(device);
   const stopped = settling ? null : sshStoppedLine(device);
-  // A Mac that left for another Firstmate is not coming back: Remove only.
-  const left = runsForAnotherFirstmate(device.ssh);
+  // A Mac that left for another GM is not coming back: Remove only.
+  const left = runsForAnotherGm(device.ssh);
   // Joined again under a new key: the earlier entry out of reach, and what it holds.
   const earlier =
     settling || !device.inReach
@@ -528,8 +528,8 @@ function computerNotices({
   );
   const notices: Notice[] = [];
   // This computer's own work service, put back after its work could not
-  // join the first mate (docs/devices.md, "Work a move left beside the first
-  // mate"): nothing for the captain to do, since the next update tries again.
+  // join the GM (docs/devices.md, "Work a move left beside the
+  // GM"): nothing for the person to do, since the next update tries again.
   if (device.joinFailed)
     notices.push({
       id: "join-failed",
@@ -649,10 +649,10 @@ function computerNotices({
 /**
  * Change address's one question, in place of the row (design skill
  * `components/devices/DevicesTab`, "Reached over your SSH"): the address
- * the captain reaches that Mac at with SSH now, which this Mac checks is the
+ * the person reaches that Mac at with SSH now, which this Mac checks is the
  * same computer before it uses it. For a Mac a command added that macOS
  * holds on the local network it is Add it by its address ("Held on the local
- * network"): the address the captain reaches it at with SSH, as the user it
+ * network"): the address the person reaches it at with SSH, as the user it
  * runs work as, where this Mac finds it again as the same computer and
  * reaches it over its own SSH connection from then on.
  */
@@ -670,7 +670,7 @@ export function AddressChange({
   const id = `device-address-${device.id}`;
   return (
     <form
-      className="fm-devices-aside"
+      className="gm-devices-aside"
       data-device-address-change={device.id}
       data-adding={adding ? "" : undefined}
       onSubmit={(event) => {
@@ -680,17 +680,17 @@ export function AddressChange({
         else onChangeAddress(device.id, typed);
       }}
     >
-      <label className="fm-devices-question" htmlFor={id}>
+      <label className="gm-devices-question" htmlFor={id}>
         {here(sshConnectionWords.changeAddress(device))}
       </label>
-      <div className="fm-devices-aside-say">
+      <div className="gm-devices-aside-say">
         {!adding
           ? here(m.settingsDevicesAddressChangeSay())
           : device.user
             ? m.settingsDevicesAddressAddSayAs({ user: device.user, sshOn: sshMustBeOn() })
             : m.settingsDevicesAddressAddSay({ sshOn: sshMustBeOn() })}
       </div>
-      <div className="fm-devices-aside-actions">
+      <div className="gm-devices-aside-actions">
         <Input
           id={id}
           mono
@@ -717,10 +717,10 @@ export function AddressChange({
 function carryName(
   devices: readonly DeviceView[],
   id: string,
-  firstMateName: string | null,
+  gmName: string | null,
 ): string | null {
   const device = devices.find((each) => each.id === id);
-  return device ? wordedDeviceLabel(device) : firstMateName;
+  return device ? wordedDeviceLabel(device) : gmName;
 }
 
 function carryingLine(to: string | null): string {
@@ -734,7 +734,7 @@ function carryingLine(to: string | null): string {
  * continue, from what this computer holds, what stays behind on it, and
  * that it then comes off the list. Asked from the computer that joined
  * again, the destination is that one; asked from the computer out of
- * reach, the captain picks one in reach, or this computer.
+ * reach, the person picks one in reach, or this computer.
  */
 export function CarryQuestion({
   ask,
@@ -744,7 +744,7 @@ export function CarryQuestion({
   onCarry,
 }: DevicesTabViewProps & { ask: CarryAsk }) {
   const here = useHereAs();
-  const firstMateName = useFirstMateName();
+  const gmName = useGmName();
   const [picked, setPicked] = useState(ask.to ?? "");
   const from = devices.find((each) => each.id === ask.from);
   if (!from) return null;
@@ -761,23 +761,23 @@ export function CarryQuestion({
               each.carrying === undefined,
           )
           .map((each) => ({ value: each.id, label: wordedDeviceLabel(each) })),
-        { value: RUNS_ON_THIS_MAC, label: firstMateName ?? m.settingsDevicesThisComputerAlone() },
+        { value: RUNS_ON_THIS_MAC, label: gmName ?? m.settingsDevicesThisComputerAlone() },
       ];
-  const to = carryName(devices, picked, firstMateName);
+  const to = carryName(devices, picked, gmName);
   const fromName = wordedDeviceLabel(from);
   // Only tasks that move: a review follows its builder, and Remove now stops it.
   const count = from.carriesOn ?? 0;
   return (
-    <div className="fm-devices-row" data-device-carrying={ask.row}>
-      <span className="fm-devices-dot" />
-      <span className="fm-devices-text">
+    <div className="gm-devices-row" data-device-carrying={ask.row}>
+      <span className="gm-devices-dot" />
+      <span className="gm-devices-text">
         {!ask.to && (
-          <span className="fm-devices-question" id={`carry-pick-${from.id}`}>
+          <span className="gm-devices-question" id={`carry-pick-${from.id}`}>
             {m.settingsDevicesCarryPick({ device: fromName })}
           </span>
         )}
         {!ask.to && (
-          <span className="fm-devices-aside-actions" data-device-carry-pick="">
+          <span className="gm-devices-aside-actions" data-device-carry-pick="">
             <GroupedPills
               name={m.settingsDevicesCarryPick({ device: fromName })}
               htmlName={`carry-${from.id}`}
@@ -788,7 +788,7 @@ export function CarryQuestion({
           </span>
         )}
         {picked && (
-          <span className="fm-devices-question" data-device-carry-ask="">
+          <span className="gm-devices-question" data-device-carry-ask="">
             {count > 0
               ? to === null
                 ? m.settingsDevicesCarryAskOnThis({ count })
@@ -797,12 +797,12 @@ export function CarryQuestion({
           </span>
         )}
         {picked && count > 0 && (
-          <span className="fm-devices-question">
+          <span className="gm-devices-question">
             {m.settingsDevicesCarryLeft({ from: fromName })}
           </span>
         )}
         {picked && (
-          <span className="fm-devices-question">
+          <span className="gm-devices-question">
             {to === null
               ? m.settingsDevicesCarryThenOnThis({ from: fromName })
               : m.settingsDevicesCarryThen({ from: fromName, to })}
@@ -832,7 +832,7 @@ export function CarryQuestion({
 
 /**
  * Remove's one question, in place, with Keep it focused so Enter never
- * removes: a Mac that controls this Firstmate is cut off at once; a
+ * removes: a Mac that controls this GM is cut off at once; a
  * computer that runs work brings its unmerged work here first; one out of
  * reach asks whether to wait for it or remove it now.
  */
@@ -856,11 +856,11 @@ export function RemoveQuestion({
   );
   const lines = removeLines(device).map(here);
   return (
-    <div className="fm-devices-row" data-device-removing={device.id}>
-      <span className="fm-devices-dot" />
-      <span className="fm-devices-text">
+    <div className="gm-devices-row" data-device-removing={device.id}>
+      <span className="gm-devices-dot" />
+      <span className="gm-devices-text">
         {lines.map((line) => (
-          <span key={line} className="fm-devices-question">
+          <span key={line} className="gm-devices-question">
             {line}
           </span>
         ))}
@@ -868,8 +868,8 @@ export function RemoveQuestion({
       {keep}
       {deviceRunsWork(device.kind) && !device.inReach ? (
         <>
-          {/* One that runs work for another Firstmate now is not coming back. */}
-          {!runsForAnotherFirstmate(device.ssh) && (
+          {/* One that runs work for another GM now is not coming back. */}
+          {!runsForAnotherGm(device.ssh) && (
             <Button
               variant="secondary"
               size="sm"
@@ -919,7 +919,7 @@ function DetailParts({ text }: { text: string }) {
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: the parts of one line, in their order.
           <Fragment key={index}>
-            <span className="fm-devices-detail-part">{last ? part : `${part} ·`}</span>
+            <span className="gm-devices-detail-part">{last ? part : `${part} ·`}</span>
             {last ? "" : " "}
           </Fragment>
         );

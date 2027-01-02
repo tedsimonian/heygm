@@ -43,7 +43,7 @@ export function mergeHandoff(
 }
 
 export function draftMergeHoldWords(): string {
-  return `${englishOf(said("draftOnlyMergeHold"))} ${softHoldWords("draft-review-only", "firstmate")}`;
+  return `${englishOf(said("draftOnlyMergeHold"))} ${softHoldWords("draft-review-only", "gm")}`;
 }
 
 function earlierSends(h: Handoff | undefined): Handoff["earlierSends"] {

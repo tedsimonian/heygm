@@ -94,7 +94,7 @@
           {
             "id": "card-1",
             "task": "t-1",
-            "key": "INF-1",
+            "key": "HGM-1",
             "title": "Answer the harbour master",
             "ask": "note",
             "project": "HeyGM"
@@ -108,8 +108,8 @@
             "project": "Harbour"
           },
           {
-            "id": "card-fm",
-            "title": "First mate's note",
+            "id": "card-gm",
+            "title": "GM's note",
             "ask": "note"
           },
           {
@@ -124,12 +124,12 @@
         "tasks": [
           {
             "id": "t-2",
-            "key": "INF-2",
+            "key": "HGM-2",
             "title": "Port the row's word"
           },
           {
             "id": "t-4",
-            "key": "INF-4",
+            "key": "HGM-4",
             "title": "Sink the piles"
           },
           {
@@ -163,7 +163,7 @@
           {
             "id": "card-1",
             "task": "t-1",
-            "key": "INF-1",
+            "key": "HGM-1",
             "title": "Answer the harbour master",
             "ask": "note",
             "project": "HeyGM"
@@ -177,8 +177,8 @@
             "project": "Harbour"
           },
           {
-            "id": "card-fm",
-            "title": "First mate's note",
+            "id": "card-gm",
+            "title": "GM's note",
             "ask": "note"
           },
           {
@@ -193,12 +193,12 @@
         "tasks": [
           {
             "id": "t-2",
-            "key": "INF-2",
+            "key": "HGM-2",
             "title": "Port the row's word"
           },
           {
             "id": "t-4",
-            "key": "INF-4",
+            "key": "HGM-4",
             "title": "Sink the piles"
           },
           {

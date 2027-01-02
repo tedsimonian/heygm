@@ -13,7 +13,7 @@ const CARD_ID = "card-wide-cards";
 const TASK_ID = "task-wide-cards";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 type Words = { title: string; risk: RiskAssessment; before: string; after: string };
 
@@ -24,7 +24,7 @@ function view(shade: number, alt: string): string {
 }
 
 /**
- * A merge card as the host stores it, its crewmate's risk already declared,
+ * A merge card as the host stores it, its helper's risk already declared,
  * on a finished task whose checks passed: the declaration's own refusals and
  * persistence are the card tool's and the supervisor's tests.
  */
@@ -37,8 +37,8 @@ export default function seed(userDataDir: string, { title, risk, before, after }
     new CardStore(db).upsert({
       id: CARD_ID,
       taskId: TASK_ID,
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 30,
       title,
       body: `${completionCardBody(

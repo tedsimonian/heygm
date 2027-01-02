@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { runsOnDoneSaid } from "./actions";
-import type { FmEvent } from "./events";
+import type { GmEvent } from "./events";
 import { changesFeed, FEED_EVENT_TYPES, feedLineFrom, feedRelativeAge, feedRunOf } from "./feed";
 import { setCurrentLanguage } from "./i18n/current";
 import { englishOf, said } from "./i18n/said";
-import { FIRSTMATE_SESSION_ID } from "./observe";
+import { GM_SESSION_ID } from "./observe";
 import type { RepoView } from "./repos";
 
 /**
  * A line's English as Activity saved it, without the fact it keeps beside
- * it (docs/i18n.md, "Saved facts"; INF-3674's piece 3): the fact is
+ * it (docs/i18n.md, "Saved facts"): the fact is
  * `src/shared/i18n/said.test.ts`'s, the words are this test's.
  */
 const english = (line: ReturnType<typeof feedLineFrom>) => {
@@ -51,12 +51,12 @@ describe("feedRelativeAge", () => {
 
 describe("authored Activity text", () => {
   it.each([
-    "fm/task-42 is the branch to keep.",
+    "heygm/task-42 is the branch to keep.",
     "src/index.ts contains the fix.",
     "pnpm test passed.",
     "iOS is the target.",
   ])("keeps deliberate lowercase names rather than applying a display transform: %s", (text) => {
-    expect(english(feedLineFrom({ type: "firstmate_note", text }))?.text).toBe(text);
+    expect(english(feedLineFrom({ type: "gm_note", text }))?.text).toBe(text);
   });
 
   it("preserves a device's lowercase name", () => {
@@ -68,12 +68,12 @@ describe("authored Activity text", () => {
 });
 
 describe("catalog action actor trail", () => {
-  it("names whoever made the change, without claiming a captain click was Firstmate's", () => {
+  it("names whoever made the change, without claiming a person click was GM's", () => {
     expect(
-      english(feedLineFrom({ type: "personalized", actor: "captain", text: "notifications off" })),
+      english(feedLineFrom({ type: "personalized", actor: "person", text: "notifications off" })),
     ).toEqual({ kind: "info", text: "You · notifications off" });
     expect(
-      english(feedLineFrom({ type: "personalized", actor: "firstmate", text: "notifications on" })),
+      english(feedLineFrom({ type: "personalized", actor: "gm", text: "notifications on" })),
     ).toEqual({ kind: "info", text: "GM · notifications on" });
     expect(
       english(feedLineFrom({ type: "personalized", text: "switched to the light theme" }))?.text,
@@ -83,7 +83,7 @@ describe("catalog action actor trail", () => {
   it("writes a settled run's step as a line and its withdrawal as none, and both change the feed", () => {
     const step = {
       type: "personalized" as const,
-      actor: "captain" as const,
+      actor: "person" as const,
       text: "window wash 48% → 76%",
       run: { id: "run-1" },
     };
@@ -99,13 +99,13 @@ describe("catalog action actor trail", () => {
   });
 });
 
-// Intent: the approved plan's "run as the captain with the panel named on
+// Intent: the approved plan's "run as the person with the panel named on
 // the feed" (docs/ui-plugins.md, "Changing settings"): a project's change
 // made in a panel leads with who and the panel, even where the line is the
 // change's own words.
 describe("a project's change made in a panel", () => {
   const inPanel = (text: string) =>
-    englishOf(said("feedCaptainSetInPanel", { text, panel: "Look" }));
+    englishOf(said("feedPersonSetInPanel", { text, panel: "Look" }));
 
   it("names the panel before a project setting's own description", () => {
     const event = {
@@ -115,7 +115,7 @@ describe("a project's change made in a panel", () => {
       delivery: "direct-pr" as const,
       autonomy: false,
       rigor: null,
-      actor: "captain" as const,
+      actor: "person" as const,
       description: "site · cost limit $5",
     };
     expect(feedLineFrom({ ...event, panel: "Look" })?.text).toBe(inPanel(event.description));
@@ -134,11 +134,11 @@ describe("a project's change made in a panel", () => {
       runsOn: "mini",
       text: englishOf(fact),
       said: fact,
-      actor: "captain" as const,
+      actor: "person" as const,
     };
     const line = feedLineFrom({ ...event, panel: "Look" });
     expect(line?.text).toBe(inPanel(englishOf(fact)));
-    expect(line?.said).toMatchObject({ m: "feedCaptainSetInPanel", a: { panel: "Look" } });
+    expect(line?.said).toMatchObject({ m: "feedPersonSetInPanel", a: { panel: "Look" } });
     expect(feedLineFrom(event)?.text).toBe(englishOf(fact));
   });
 });
@@ -152,10 +152,10 @@ describe("project setup actor trail", () => {
       path: "/site",
       kind: "adopt" as const,
     };
-    expect(english(feedLineFrom({ ...event, actor: "captain" }))?.text).toBe(
+    expect(english(feedLineFrom({ ...event, actor: "person" }))?.text).toBe(
       "You · Project site · linked",
     );
-    expect(english(feedLineFrom({ ...event, actor: "firstmate", kind: "clone" }))?.text).toBe(
+    expect(english(feedLineFrom({ ...event, actor: "gm", kind: "clone" }))?.text).toBe(
       "GM · Project site · cloned",
     );
     expect(english(feedLineFrom(event))?.text).toBe("Project site · linked");
@@ -165,7 +165,7 @@ describe("project setup actor trail", () => {
 describe("a computer signed out of one of its own subscriptions", () => {
   const signedOut = { type: "device_signed_out", deviceId: "d1", who: "Mac mini" } as const;
 
-  it("says so, and for Claude whether Firstmate signed out the login it made there", () => {
+  it("says so, and for Claude whether GM signed out the login it made there", () => {
     expect(english(feedLineFrom({ ...signedOut, provider: "Codex" }))).toEqual({
       kind: "info",
       text: "Mac mini is signed out of Codex.",
@@ -197,22 +197,22 @@ describe("a computer signed out of one of its own subscriptions", () => {
 // own answer, and holds `changesFeed` to `feedLineFrom` so the two cannot drift.
 describe("whether an event changes Activity", () => {
   // Each writes or rewrites an Activity line, a withdrawn run included.
-  const writesLine: FmEvent[] = [
+  const writesLine: GmEvent[] = [
     {
       type: "task_event",
       taskId: "t1",
-      key: "INF-12",
+      key: "HGM-12",
       kind: "report",
       text: "Fixed the footer.",
       at: 1,
       feed: true,
     },
-    { type: "firstmate_note", text: "Started INF-12." },
+    { type: "gm_note", text: "Started HGM-12." },
     { type: "memory_noted", text: "prefers short replies" },
-    { type: "personalized", actor: "captain", text: "window wash 48% → 76%", run: { id: "run-1" } },
+    { type: "personalized", actor: "person", text: "window wash 48% → 76%", run: { id: "run-1" } },
     {
       type: "personalized",
-      actor: "captain",
+      actor: "person",
       text: "window wash 48%",
       run: { id: "run-1", withdrawn: true },
     },
@@ -273,15 +273,15 @@ describe("whether an event changes Activity", () => {
       deviceId: "air",
       name: "MacBook Air",
     },
-    { type: "turn_failed", taskId: FIRSTMATE_SESSION_ID, error: "overloaded" },
+    { type: "turn_failed", taskId: GM_SESSION_ID, error: "overloaded" },
   ];
-  // The task event kept off Activity, the first mate's paused failure, a
-  // crewmate's failure (its line comes from its timeline) and a past card.
-  const writesNoLine: FmEvent[] = [
+  // The task event kept off Activity, the GM's paused failure, a
+  // helper's failure (its line comes from its timeline) and a past card.
+  const writesNoLine: GmEvent[] = [
     {
       type: "task_event",
       taskId: "t1",
-      key: "INF-12",
+      key: "HGM-12",
       kind: "progress",
       text: "Reading the footer.",
       at: 1,
@@ -289,7 +289,7 @@ describe("whether an event changes Activity", () => {
     },
     {
       type: "turn_failed",
-      taskId: FIRSTMATE_SESSION_ID,
+      taskId: GM_SESSION_ID,
       error: "usage limit reached",
       paused: true,
     },

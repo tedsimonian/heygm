@@ -24,20 +24,20 @@ import {
 } from "./workComputerSecrets";
 
 /**
- * Intent: INF-10598's approved plan, part 1, for the outside request #532
+ * Intent: An approved plan, part 1, for the outside request #532
  * (asked again and again for the same secret while one task runs on a Mac and
- * a Linux computer that run work): Allow for this task, pressed in the first
- * mate's computer's window, covers that task's later run with the same secret
+ * a Linux computer that run work): Allow for this task, pressed in the
+ * GM's computer's window, covers that task's later run with the same secret
  * on the computer that runs work, with no second card, in place so the file
- * beside the script loads; since INF-15946's approved plan, part 2, which the
- * captain asked for, that later run is another program. The card line, the
+ * beside the script loads; since an approved plan, part 2, which the
+ * person asked for, that later run is another program. The card line, the
  * secret's End access row and the use history name that computer, and
  * neither names a program.
  *
  * The home is the built app with disposable Secrets custody and a
  * confirmation stand-in (`launchSecrets`); the computer that runs work is the
  * helper as the work mode composes it, in this test's own process, joined as
- * another macOS user of this Mac. The crewmate's choices are scripted; its
+ * another macOS user of this Mac. The helper's choices are scripted; its
  * command, the home's card, the allowance and the runs are the app's own.
  * No real account, Keychain or sign-in is touched.
  */
@@ -81,7 +81,7 @@ test("Allow for this task on a computer that runs work covers the task's later r
   const evidence =
     test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
   await resizeWindow(app, page, { width: 1280, height: 860 });
-  // Trusted fixture entry only; the crewmate's command, the card and the runs stay real.
+  // Trusted fixture entry only; the helper's command, the card and the runs stay real.
   const put = await app.evaluate(
     async (_electron, input) => {
       const saved = await (
@@ -101,10 +101,10 @@ test("Allow for this task on a computer that runs work covers the task's later r
     { path: projectWithOrigin(), device: deviceId },
   );
 
-  // e2e-typed-words: the captain asks for a task in the project that runs on the Mac mini
+  // e2e-typed-words: the person asks for a task in the project that runs on the Mac mini
   await ask(launched, "Upload the release from website.", [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: TASK_TITLE,
         goal: TASK_YES_GOAL,
@@ -131,7 +131,7 @@ test("Allow for this task on a computer that runs work covers the task's later r
   }
   await pressKey(allow, "Enter");
 
-  // The second run went without a card: the crewmate reports after both ran,
+  // The second run went without a card: the helper reports after both ran,
   // and the one confirmation is the card's.
   await expect
     .poll(

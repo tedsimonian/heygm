@@ -34,7 +34,7 @@ import {
  * models wherever it is signed in: a Claude account its client's own list,
  * else the shipped one, and a Codex or Grok account Pi's catalog narrowed by
  * the account's own list behind the safety rail, judged where the models
- * the captain kept are (`rail`). When each list is read stays the caller's.
+ * the person kept are (`rail`). When each list is read stays the caller's.
  */
 export type AccountStoreOptions = Omit<
   AccountVaultOptions,
@@ -55,7 +55,7 @@ export type AccountStoreOptions = Omit<
   http?: QuotaHttp;
   /**
    * Where a Codex or Grok account's own list is judged by the safety rail
-   * (`railVerdict`), which needs the models the captain kept. This Mac holds
+   * (`railVerdict`), which needs the models the person kept. This Mac holds
    * that record, so it narrows its accounts here, given the ids of one
    * provider a read may never be trusted to take away. A computer that runs
    * work holds none, so with `"home"` it narrows nothing and reports each
@@ -250,7 +250,7 @@ export function createAccountStore(
         .list()
         .filter((account) => account.enabled)
         .map((account) => ({ accountId: account.id, providerId: account.providerId })),
-    // The Pi filters' safety rail (captain's decision A): an answer that
+    // The Pi filters' safety rail (person's decision A): an answer that
     // leaves out a starter or kept id Pi can serve is not trusted to remove
     // it - it is an unrecognised answer, so no filter at all.
     ...(rail === "home"

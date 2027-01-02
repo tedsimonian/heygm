@@ -151,7 +151,7 @@ Give each SVG a `viewBox`, 750 units wide with `width="100%"` when it takes the 
 Use `--accent` for the one most current or lit element in each figure, other tokens for the rest, and `--ok`, `--warn` or `--danger` only for real state.
 A picture never reaches past the body's width and shows whole, letterboxed on `--bg-1`: the window's height sets how tall it may stand, from 160 to 560 px.
 Finished work opens with its first picture, centered with `--radius-m`.
-Several in a `figure.inf-pictures` are a group: the first leads, the rest are 88 x 60 thumbnails cropped to their top, five shown and a mono `+N` tile for the rest, with the `figcaption` under them.
+Several in a `figure.gm-pictures` are a group: the first leads, the rest are 88 x 60 thumbnails cropped to their top, five shown and a mono `+N` tile for the rest, with the `figcaption` under them.
 A click on a picture, a drawing or the `+N` tile opens the picture viewer over the window (`PictureViewer.prompt.md`).
 
 **A Before and After pair.**
@@ -162,7 +162,7 @@ A header row holds Before at the start, After at the end and a pill switch betwe
 Side by side draws the two in columns split by a `--line-1` rule, with the switch where it was.
 
 **A demo.**
-A `figure[data-inf-demo]` is a recording of the app or the game in use, and the body shows only its poster, sized like any picture, with its caption under it.
+A `figure[data-gm-demo]` is a recording of the app or the game in use, and the body shows only its poster, sized like any picture, with its caption under it.
 Between the two stands one Play button, `Play · 12 s` with a small triangle before it, on `--bg-2` at its content's width.
 A demo that keeps its sound says so before the press: `Play · 12 s · sound`.
 Nothing in the body moves: the recording plays only in the viewer, and only on that press.
@@ -175,14 +175,14 @@ The question is worded in its `fieldset`'s `legend` or its field's `<label>`.
 They arrive unpicked, and a pick never sends anything.
 
 - A plain `fieldset` is a 2 px `--control-line` box at `--radius-m`, its `legend` in `--fg-1` weight 500, and each option a row whose wrapped words start under the first word.
-- An option marked `data-inf-recommended` gets the app's "Recommended" tag: `--accent` on `--accent-dim`, `--radius-pill`, mono `--text-xs`.
+- An option marked `data-gm-recommended` gets the app's "Recommended" tag: `--accent` on `--accent-dim`, `--radius-pill`, mono `--text-xs`.
 - On a question the person may skip, the same tag reads "Suggested", the option a skip sends, and while the question is untouched that option's control is a hollow 2 px `--accent` ring.
-- An option marked `data-inf-current` gets an "As built" tag before it: outline only, `--fg-2` words and a 1 px `--line-2` border.
+- An option marked `data-gm-current` gets an "As built" tag before it: outline only, `--fg-2` words and a 1 px `--line-2` border.
 - A select shows these words as a label under it, such as "Recommended: …".
 - Every radio group, select and group of checkboxes ends with a "Something else" row, unless its options are the only answers.
   Picking it opens a focused field of one to three lines, indented to the row's words, with the placeholder "Say what you want instead".
   Its words are sent only with the row, and an empty field is no answer.
-- A question picked by looking takes `fieldset.inf-picture-options`: each option a tile with a `--line-1` border at `--radius-m`, its drawing edge to edge above its words, `--line-2` on hover and an `--accent` border once picked, up to three across.
+- A question picked by looking takes `fieldset.gm-picture-options`: each option a tile with a `--line-1` border at `--radius-m`, its drawing edge to edge above its words, `--line-2` on hover and an `--accent` border once picked, up to three across.
 
 **One at a time.**
 A card with two or more picture questions asks them one at a time.
@@ -191,14 +191,14 @@ Under it stand a box for the person's own words, a primary button that takes the
 The card's own buttons wait on the last page, "Your answers", where a press on an answer opens its question (`docs/card-authoring.md`, "One question at a time").
 
 **The tradeoff chart.**
-A `<table data-inf-tradeoff>` under a question's options is drawn as a chart where each option appears once, as a mark the person presses to pick it.
+A `<table data-gm-tradeoff>` under a question's options is drawn as a chart where each option appears once, as a mark the person presses to pick it.
 Two headings draw one plane, the first up and the second across: 1.5 px `--fg-3` axes, a 3 by 3 field of dashed `--line-1` cells, and each option a `--bg-1` mark with a `--line-1` border and `--radius-m`.
 Three or more draw a small radar on each option, in tiles at least 210 px wide: three `--line-1` rings and the option's shape in `--fg-1` over a 20% `--fg-3` fill.
 The recommended option takes the accent, and a pick fills the mark's 11 px ring and turns its border `--accent`.
 The table folds under the chart as "The tradeoff as a table".
 
 **Old and new wording.**
-A `<figure data-inf-wording>` sets "Current wording" and "Proposed wording" side by side in columns of at least 20rem, stacked below that.
+A `<figure data-gm-wording>` sets "Current wording" and "Proposed wording" side by side in columns of at least 20rem, stacked below that.
 Removed words are struck through on `--danger-dim` and added words sit on `--ok-dim`, both in `--fg-1`.
 
 ### What the host adds to a body
@@ -206,24 +206,24 @@ Removed words are struck through on `--danger-dim` and added words sit on `--ok-
 The host draws these panels itself, so they always look the same and an author never repeats them.
 Each is a `--line-1` box at `--radius-m`, headed by the micro label (`--text-xs`, `--fg-3`, uppercase) unless this page says otherwise.
 
-- **What the click sends** (`.inf-call`): where it goes, the exact call in mono, and one quiet line.
+- **What the click sends** (`.gm-call`): where it goes, the exact call in mono, and one quiet line.
   A merge past the branch rules lists each rule it skips and each failed check in `--warn`.
   The button names the act, such as "Merge, skipping the rules", "Merge with failed checks", "Send it to GitHub" or "Submit feedback", with "Not now" beside it.
   A check that cannot run names what goes ahead without live proof, with "The recorded gap" folded under it.
-- **Filed while working on this** (`.inf-followups`, no box): one row per open follow-up, its key in mono, its title cut with an ellipsis and one word at the end, such as "must close first" in `--warn`, "starts once this merges", "queued" or "backlog".
+- **Filed while working on this** (`.gm-followups`, no box): one row per open follow-up, its key in mono, its title cut with an ellipsis and one word at the end, such as "must close first" in `--warn`, "starts once this merges", "queued" or "backlog".
   The full sentence shows on rest, and the word moves under the title when less than 8em is left for it.
-- **When each part and step starts** (`.inf-plan-parts`): on a plan with parts, a chart whose rows hold the part's number, or "You" in `--captain`, then its title and its start in words, then a track.
+- **When each part and step starts** (`.gm-plan-parts`): on a plan with parts, a chart whose rows hold the part's number, or "You" in `--person`, then its title and its start in words, then a track.
   The track has a 1 px `--accent` line labeled "You approve", 10 px bars of one length, a dashed outline for a part with a condition, a diamond for an outside wait and dashed `--fg-3` lines for what each part waits for.
   Under it a key names only the marks the chart draws, and one line says that every bar is drawn the same length.
   When everything starts at the approval, the rows are a plain list with no track.
-- **Steps only you can do** (`.inf-plan-steps`): its lead in `--warn`, then each step's title and target in `--fg-1`, what follows from it in `--fg-2`, its "Why only you" line and when it asks.
-- **Asks to use a connection** (`dl.inf-grants`, `.inf-ask`): Project, Request and Helper’s reason in a label grid, with the exact call folded under "The whole request".
+- **Steps only you can do** (`.gm-plan-steps`): its lead in `--warn`, then each step's title and target in `--fg-1`, what follows from it in `--fg-2`, its "Why only you" line and when it asks.
+- **Asks to use a connection** (`dl.gm-grants`, `.gm-ask`): Project, Request and Helper’s reason in a label grid, with the exact call folded under "The whole request".
   A two-column legend says how far each yes reaches: "Only this time", "Allow for this task", "Always allow here".
   Several asks are numbered rows with a ticked Allow box and a 3 px `--ok` edge; an unticked row loses its edge and is struck through, and a row that removes something takes a `--warn` edge.
 
 ### After merging
 
-A merge card's strip ends its body as an `inf-panel`, inside the body's scroller, after the change's own account.
+A merge card's strip ends its body as an `gm-panel`, inside the body's scroller, after the change's own account.
 The person's own steps come first under "After merging, you need to…" in `--warn`, the only tinted words in the strip.
 Each names its action, its target and what follows, with its "Why only you" line, and none is ever cut.
 Under "After merging, helpers start" in `--fg-1` stand the steps the helpers take, each with its goal, who does it and what it waits for, "Starts once MOTH-12 merges too".
@@ -259,7 +259,7 @@ A click brings the browser view to the front, and the card stays behind it, unan
 A past card does not draw the strip.
 
 A card that asks the person to take over the browser (`TaskBrowser.prompt.md`, "Asking for help") is an ordinary decision whose own button opens the view, so its strip has no button.
-While it waits the strip is `--warn-dim` with `--radius-m`, `--space-2` inside it, and reads "paused for your help"; while the person drives it is `--captain-dim` and reads "you have control".
+While it waits the strip is `--warn-dim` with `--radius-m`, `--space-2` inside it, and reads "paused for your help"; while the person drives it is `--person-dim` and reads "you have control".
 When a saved sign-in fits the site, it is the default, last in the row, with "Sign in myself" beside it.
 A final payment names the step and the amount in its title, `Ready to pay €312.00 on aurora.example`, then lists in a two-column table what the person commits to.
 
@@ -475,7 +475,7 @@ An id that names nothing stays text.
 
 ### Pull request numbers in a body
 
-A pull request's number is a link only when the author gives its page: `<a class="inf-mono" href="its page">PR #42</a>`.
+A pull request's number is a link only when the author gives its page: `<a class="gm-mono" href="its page">PR #42</a>`.
 It is mono in `--accent`, underlined only under the pointer, and opens in the browser.
 
 ## Past card

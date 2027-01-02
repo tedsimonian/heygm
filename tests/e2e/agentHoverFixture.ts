@@ -29,8 +29,8 @@ const DEPENDENCIES = [
 /** Real paired work-computer identities and real task placement, owned by
  * clusterFixture. Taller summaries use ordinary dependency facts, not a
  * changed card size or an intercepted bridge response.
- * @journey-area src/renderer/src/character/crew/
- * @journey-area src/renderer/src/app/HomeMate.tsx
+ * @journey-area src/renderer/src/character/studio/
+ * @journey-area src/renderer/src/app/HomeGm.tsx
  */
 export function agentHoverFixture(
   title: string,
@@ -44,16 +44,16 @@ export function agentHoverFixture(
         for (const [index, finished] of DEPENDENCIES.slice(0, 3).entries()) {
           const id = `finished-${index}`;
           seedTask(tasks, { id, title: finished, status: "completed" });
-          tasks.close(id, { status: "done", reason: "merged", actor: "captain" });
+          tasks.close(id, { status: "done", reason: "merged", actor: "person" });
         }
       }
       if (options.tall) {
-        const crew = tasks.list().filter((task) => task.status === "active");
-        for (const task of crew) tasks.noteProgress(task.id, HOVER_NOTE, "crewmate", HOVER_PLAN);
+        const studio = tasks.list().filter((task) => task.status === "active");
+        for (const task of studio) tasks.noteProgress(task.id, HOVER_NOTE, "helper", HOVER_PLAN);
         for (const [index, dependency] of DEPENDENCIES.entries()) {
           const id = `dependency-${index}`;
           seedTask(tasks, { id, title: dependency, status: "queued", startPolicy: "on-request" });
-          for (const task of crew) tasks.graph.link(id, task.id, "blocks", "host");
+          for (const task of studio) tasks.graph.link(id, task.id, "blocks", "host");
         }
       }
     },

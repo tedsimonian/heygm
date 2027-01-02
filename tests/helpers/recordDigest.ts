@@ -6,7 +6,7 @@ import { listRecord } from "../../src/core/homeMove/record.ts";
 import { scratchDir } from "./scratchDirs.ts";
 
 /**
- * A first mate's record by its content (docs/devices.md, "Keeping a copy on
+ * A GM's record by its content (docs/devices.md, "Keeping a copy on
  * another computer"): each database by its rows, table by table, and every
  * other file by its bytes, keyed by its place in the record. A home's live
  * record and a copy compare equal when the copy holds every change.

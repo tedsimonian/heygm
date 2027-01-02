@@ -1,8 +1,8 @@
 # A long task read pages by field and offset
 
-INF-416 piece K, from the captain's Approve and build on the audit plan.
+From the person's Approve and build on the audit plan.
 The by-key `tasks` read compressed a long record with `$ref` pointers and `$text` blocks, a format only that read used.
-The first mate has no file read, so a result the client saves to a file is a result it cannot finish.
+The GM has no file read, so a result the client saves to a file is a result it cannot finish.
 Workflow logs already continue from an offset, and a GitHub read already continues from the next page.
 This read now does the same.
 

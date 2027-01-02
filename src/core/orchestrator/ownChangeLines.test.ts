@@ -12,9 +12,9 @@ import { git } from "../workspace/git";
 import { seedProject } from "../workspace/seedProject";
 import type { ApprovedVersion } from "../workspace/stackedBase";
 import { WorkspaceService } from "../workspace/workspaceService";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { ownChangeLines } from "./ownChangeLines";
 import { SettleFacts } from "./settleCardFacts";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -69,7 +69,7 @@ async function stackedChange() {
   });
   seedDelivery(tasks, "totals", { mode: "queue-pr", headSha: offered });
   const facts = new SettleFacts(
-    { tasks, workspace, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+    { tasks, workspace, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
     {
       now: () => 3_000,
       taskDelivery: () => "queue-pr",
@@ -79,9 +79,9 @@ async function stackedChange() {
   return { workspace, repoDir, tasks, facts, approval, repaired, offered };
 }
 
-// INF-17151, the captain under a merge card that showed the 46,749 lines of the approved work
+// The person under a merge card that showed the 46,749 lines of the approved work
 // under a change of 133: "so many lines??". The change named no part it started on: its
-// crewmate had built it on another task's approved version by hand.
+// helper had built it on another task's approved version by hand.
 it("a merge card shows only the lines a change adds to another task's approved version", async () => {
   const { tasks, facts, approval } = await stackedChange();
   // Each drawing starts a reading; the next one shows it, as the app's own refresh does.
@@ -92,7 +92,7 @@ it("a merge card shows only the lines a change adds to another task's approved v
   await expect.poll(() => linesCell(facts.strip("totals"))).toBe("+467 −0");
 });
 
-// INF-17160, the same card after the change takes in newer main. Once main holds the work under
+// The same card after the change takes in newer main. Once main holds the work under
 // the change, main may move on from it, and what main removed since is no line of the change.
 it("a merge card shows only a change's own lines once main holds the work under it and removed part of it", async () => {
   const { repoDir, tasks, facts, approval, repaired } = await stackedChange();
@@ -117,7 +117,7 @@ it("a merge card shows only a change's own lines once main holds the work under 
   await expect.poll(() => linesCell(facts.strip("totals"))).toBe("+7 −0");
 });
 
-// INF-17160: a computer from before replayed-line-count.md would try each version it is named by
+// A computer from before replayed-line-count.md would try each version it is named by
 // itself, so it hears only of those it said are under the change.
 it("a computer that finds no replayed work is asked only about versions it named", async () => {
   const { workspace, tasks, repaired, offered } = await stackedChange();

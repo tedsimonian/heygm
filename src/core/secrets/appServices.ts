@@ -172,7 +172,7 @@ export class SecretAppServices {
 
   /**
    * A host consumer's own credential (docs/secrets.md, "App services"),
-   * kept hidden from the crew's catalog and shown in Settings by its label.
+   * kept hidden from the studio's catalog and shown in Settings by its label.
    * Without a reference, the controller makes a fresh one no entry, rule,
    * history or other unwritten fresh reference names, and writes it only
    * where no entry stands. Answers the reference, or undefined when
@@ -190,7 +190,7 @@ export class SecretAppServices {
       };
       if (input.ref) {
         const current = (await owner.protected.metadata()).find((entry) => entry.ref === input.ref);
-        // A consumer replaces only its own hidden entry, never one the captain added.
+        // A consumer replaces only its own hidden entry, never one the person added.
         if (current?.discoverable) return undefined;
         const written = await owner.protected.putSecret(
           input.ref,
@@ -211,7 +211,7 @@ export class SecretAppServices {
           })
           .finally(() => this.unwritten.delete(ref));
         if (written) return written.ref;
-        // Refused because another writer, such as the captain saving a secret,
+        // Refused because another writer, such as the person saving a secret,
         // took the reference after it was picked: the next pick passes it.
         if (!(await owner.protected.metadata()).some((entry) => entry.ref === ref))
           return undefined;
@@ -249,7 +249,7 @@ export class SecretAppServices {
     }
   }
 
-  /** Forget a host consumer's hidden entry; the captain's own entries are never touched. */
+  /** Forget a host consumer's hidden entry; the person's own entries are never touched. */
   async forgetHidden(ref: string): Promise<boolean> {
     try {
       const owner = await this.host.ready();

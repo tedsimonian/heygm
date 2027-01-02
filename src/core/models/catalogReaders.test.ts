@@ -29,7 +29,7 @@ afterEach(() => resetStoreLeasesForTest());
 describe("the Claude read", () => {
   const claude = { accountId: "acct-claude", providerId: "anthropic-claude" };
 
-  // INF-16348's approved plan, part 2: a check names the Claude Code version
+  // An approved plan, part 2: a check names the Claude Code version
   // whose list it read.
   it("reads the client's catalog as one row per model, with the version it was asked as", async () => {
     const reader = claudeListReader({
@@ -83,7 +83,7 @@ describe("the Claude read", () => {
     // Claude Code 2.1.322 answered the app's startup read with its built-in
     // picker before the account's own list had loaded: four aliases, its
     // Fable alias still on 5.1. Served, it hid the Fable 5.2 starter from the
-    // catalog and the premium level for the rest of the day (INF-4110).
+    // catalog and the premium level for the rest of the day.
     const reader = claudeListReader({
       configDir: () => "/claude-home",
       clientVersion: async () => "2.1.322",
@@ -101,8 +101,8 @@ describe("the Claude read", () => {
     expect(await reader(claude)).toMatchObject({ status: "failed", reason: "unrecognised" });
   });
 
-  // INF-16348's approved plan, part 1: the read runs beside the first mate's
-  // and crewmates' clients, and defers only while a store task rewrites it.
+  // An approved plan, part 1: the read runs beside the GM's
+  // and helpers' clients, and defers only while a store task rewrites it.
   it("reads beside a live session, and defers, never reads, while a sign-in rewrites the store", async () => {
     let reads = 0;
     const reader = claudeListReader({
@@ -251,7 +251,7 @@ describe("the Codex and Grok account lists", () => {
     });
   });
 
-  // Intent: INF-12506's finding 1 - a check names each model the account
+  // Intent: A check names each model the account
   // offers that HeyGM cannot run. Codex's own rows (openai/codex
   // models.json, 2026-12-14) include models its picker hides, which no
   // person is offered, so the read marks them.
@@ -281,7 +281,7 @@ describe("the Codex and Grok account lists", () => {
 
   // A ChatGPT account's own Codex list row for GPT-6.3 Astra on 2026-12-23
   // (asked as 0.177.3), trimmed to what the reader keeps; its levels name
-  // OpenAI's Persistent (INF-16713's approved plan, part persistent-level,
+  // OpenAI's Persistent (an approved plan, part persistent-level,
   // item 1: "a model whose list names persistent offers it").
   const PERSISTENT_ROW = JSON.parse(
     readFileSync(join(__dirname, "fixtures", "codexListPersistent.json"), "utf8"),

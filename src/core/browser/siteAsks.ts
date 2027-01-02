@@ -25,27 +25,27 @@ const REACH_QUEUE_MAX = 16;
 /**
  * A site's asks of a task's pages (docs/task-browser.md, "A site's asks"):
  * a passkey, a device check, the camera, the microphone, notifications or
- * the clipboard. While the crewmate drives every ask is no; while the
- * captain holds the browser one waits at a time for the captain's answer,
+ * the clipboard. While the helper drives every ask is no; while the
+ * person holds the browser one waits at a time for the person's answer,
  * and every permission allowed goes at Return control.
  */
 export class SiteAsks {
   constructor(private readonly core: BrowsersCore) {}
 
   /**
-   * Where the captain sits when taking, drives or answers the task's
+   * Where the person sits when taking, drives or answers the task's
    * browser (docs/task-browser.md, "A site's asks"): at the computer it runs
-   * on, or away from it. Only there can Chrome show the captain a passkey's prompt.
+   * on, or away from it. Only there can Chrome show the person a passkey's prompt.
    */
-  captainAt(taskId: string, here: boolean): void {
+  personAt(taskId: string, here: boolean): void {
     const browser = this.core.browsers.get(taskId);
     if (browser) browser.here = here;
   }
 
   /**
-   * The captain's answer to what the page asks the captain now (docs/task-browser.md,
+   * The person's answer to what the page asks the person now (docs/task-browser.md,
    * "A site's asks"): Allow once lets the page's call run, its permission
-   * granted for that site until the captain returns control; Not now ends it as not
+   * granted for that site until the person returns control; Not now ends it as not
    * allowed. A passkey waits for Use passkey, which lets it run in Chrome and
    * brings Chrome's window forward for the system's prompt, or Not now; once
    * let run, Show Chrome window brings that window forward again. Refused in
@@ -61,7 +61,7 @@ export class SiteAsks {
     if (!browser || !this.core.isHandled(browser, handle)) {
       return { ok: false, text: "This browser is no longer running." };
     }
-    if (browser.control !== "captain") {
+    if (browser.control !== "person") {
       return { ok: false, text: "You do not have control of this browser." };
     }
     const reach = browser.reach;
@@ -94,7 +94,7 @@ export class SiteAsks {
   }
 
   /**
-   * The captain's answer to a page's refused call to a program on the
+   * The person's answer to a page's refused call to a program on the
    * browser's computer (docs/task-browser.md, "A program on the browser's
    * computer"). Allow once lets the page's origin reach that loopback port
    * until Return control, and the page has to call again; for an app link it
@@ -136,20 +136,20 @@ export class SiteAsks {
   /**
    * A page's call the browser refused because it went to another server on
    * the browser's computer (docs/task-browser.md, "A program on the
-   * browser's computer"). While the captain holds the browser, the port it
+   * browser's computer"). While the person holds the browser, the port it
    * called is tried once per page origin, as this computer, one port at a
    * time with at most `REACH_QUEUE_MAX` waiting, so a page calling
    * thousands of ports never opens thousands of connections; a call past
    * that is not kept and is tried when the page calls again. Only a port
-   * where a program listens waits for the captain's Allow once, one at a
+   * where a program listens waits for the person's Allow once, one at a
    * time per site; one that answered while another call of its site waits
    * is tried again on the page's next call. Nothing is tried while the
-   * crewmate drives, nor for a call another site's document made, such as
+   * helper drives, nor for a call another site's document made, such as
    * a frame's: the view asks only for the page's site, and that call's ask
    * would take the place of the page's own.
    */
   pageCalled(taskId: string, browser: Browser, request: PageRequest): void {
-    if (browser.control !== "captain" || request.topLevel || request.frame || !request.page) return;
+    if (browser.control !== "person" || request.topLevel || request.frame || !request.page) return;
     if (siteOf(request.page) !== siteOf(addressOf(browser, browser.current))) return;
     const page = URL.parse(request.page);
     const target = answerTarget(request.url);
@@ -186,11 +186,11 @@ export class SiteAsks {
 
   /**
    * One ask of a page (docs/task-browser.md, "A site's asks"). While the
-   * crewmate drives, every ask is no, and a passkey's is told to it. While
-   * the captain holds the browser, a permission waits for the captain's Allow once or
-   * Not now, one ask at a time; a passkey is asked only in Chrome with the captain at
+   * helper drives, every ask is no, and a passkey's is told to it. While
+   * the person holds the browser, a permission waits for the person's Allow once or
+   * Not now, one ask at a time; a passkey is asked only in Chrome with the person at
    * its computer, where Use passkey lets Chrome ask in its own window, and is otherwise told
-   * no at once and told to the captain, so the site offers its other ways.
+   * no at once and told to the person, so the site offers its other ways.
    * Chrome's window goes back to the Dock when the request ends, whatever
    * brought it out.
    */
@@ -201,7 +201,7 @@ export class SiteAsks {
     ask: HostBrowserAsk,
   ): Promise<boolean> {
     if (this.core.browsers.get(taskId) !== browser) return false;
-    const holds = browser.control === "captain";
+    const holds = browser.control === "person";
     const chrome = entry.page.showWindow !== undefined;
     if (ask.kind === "platform") return holds && chrome && browser.here === true;
     if (!holds) {
@@ -255,7 +255,7 @@ export class SiteAsks {
   }
 
   /**
-   * The captain lets the browser go: an ask still waiting is no, every
+   * The person lets the browser go: an ask still waiting is no, every
    * Chrome window of its pages goes back to the Dock - a passkey's, or one
    * Chrome brought out by itself - and every permission a site was let use,
    * every port Allow once let a page reach included, is taken back.

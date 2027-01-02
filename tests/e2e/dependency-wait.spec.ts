@@ -6,7 +6,6 @@ import { DecisionStore } from "../../src/core/storage/decisionStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import {
@@ -26,15 +25,16 @@ import {
   DEPENDENCY_WAIT_TITLE,
   dependencyWait,
 } from "./scenarios/dependencyWait";
+import { waitForGmIdle } from "./studio";
 
 /**
- * A wait on separately owned work that is underway (FI3-250), from the
- * captain's chair. Firstmate starts a crewmate behind work another crewmate
- * holds and links that work as its blocker; the crewmate reports the wait.
- * The app closes, and when it opens again the waiting crewmate's clock is
+ * A wait on separately owned work that is underway, from the
+ * person's chair. GM starts a helper behind work another helper
+ * holds and links that work as its blocker; the helper reports the wait.
+ * The app closes, and when it opens again the waiting helper's clock is
  * as overdue as the idle ladder's stuck task (`idle-ladder.spec.ts`), yet
- * no stall card goes up: it reads as waiting on that work. When the captain
- * drops that work from its record, the host resumes the waiting crewmate,
+ * no stall card goes up: it reads as waiting on that work. When the person
+ * drops that work from its record, the host resumes the waiting helper,
  * once, and it carries on. The served words are the unit tests' to own.
  */
 
@@ -74,7 +74,7 @@ test("a task waiting on work underway stays waiting past every idle rung and res
   const requests: string[] = [];
   let waitingId = "";
   try {
-    // Section 1: Firstmate starts the crewmate behind the owner's work.
+    // Section 1: GM starts the helper behind the owner's work.
     const input = promptInput(app.page);
     await input.fill(`${DEPENDENCY_WAIT_PROMPT} ${owner.key}`);
     await input.press("Enter");
@@ -101,7 +101,7 @@ test("a task waiting on work underway stays waiting past every idle rung and res
     await app.close();
 
     // Section 2: the app was closed for an hour and a half. The ladder had
-    // nudged the crewmate and told Firstmate twice, the second time 35
+    // nudged the helper and told GM twice, the second time 35
     // minutes ago - the clock that puts a stuck task on the app's own card.
     const now = Date.now();
     // The app is stopped; only the offline recovery setup may write here.
@@ -138,13 +138,13 @@ test("a task waiting on work underway stays waiting past every idle rung and res
     await expandDock(page, "now");
     await openRecord(page, tasks.get(waitingId)?.key ?? "", waitingId);
     await expect(recordCard(page).locator("[data-record-attention]")).toContainText(owner.key);
-    // The picture waits for Firstmate's turn to end: a busy character dims the stack.
-    await waitForFirstmateIdle(page);
+    // The picture waits for GM's turn to end: a busy character dims the stack.
+    await waitForGmIdle(page);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: evidence("dependency-wait-waiting.png") });
     await closeRecord(page);
 
-    // Section 3: the captain drops the work it waits on, from its record.
+    // Section 3: the person drops the work it waits on, from its record.
     await openRecord(page, owner.key, owner.id);
     await recordBarButton(page, "end").click();
     await expect(recordBar(page)).toHaveAttribute("data-record-footer", "confirm");
@@ -173,7 +173,7 @@ test("a task waiting on work underway stays waiting past every idle rung and res
     ).toEqual([]);
     await openRecord(page, tasks.get(waitingId)?.key ?? "", waitingId);
     await expect(recordCard(page).locator("[data-record-attention]")).toBeHidden();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: evidence("dependency-wait-resumed.png") });
     writeFileSync(

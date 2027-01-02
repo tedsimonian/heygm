@@ -3,12 +3,12 @@ import SwiftUI
 import XCTest
 @testable import HeyGM
 
-/// INF-1066: the captain asked for smooth native motion and CI before/after frame timing.
+/// The person asked for smooth native motion and CI before/after frame timing.
 /// Observe the actual PhoneCharacter in a visible host window on each disposable simulator.
 /// Timing is evidence, not a wall-clock pass/fail budget on a shared CI computer: each sample's
-/// callbacks are due on the load clock, which counts the app's own progress (INF-1506).
+/// callbacks are due on the load clock, which counts the app's own progress.
 @MainActor final class PhoneSceneEvidenceTests: XCTestCase {
-    /// INF-1066: photographs of every approved native form, using the same painter as the running scene.
+    /// Photographs of every approved native form, using the same painter as the running scene.
     func testEveryNativeFormHasAVisibleDrawing() throws {
         let modes = CharacterMachine.Mode.allCases.filter { $0 != .fidget }
         let forms: [(CharacterMachine.Mode, CharacterMachine.Fidget?)] = modes.map { ($0, nil) }
@@ -34,7 +34,7 @@ import XCTest
         }
     }
 
-    /// INF-1066: a full-scene timing sample must not count its nested first-mate draw twice.
+    /// A full-scene timing sample must not count its nested gm draw twice.
     func testFrameSamplesKeepTheirDrawingScopeAndSource() {
         let metrics = CharacterFrameMetrics()
         let pose = CharacterPose.still(.idle, at: 0)
@@ -47,10 +47,10 @@ import XCTest
         XCTAssertEqual(metrics.finish().count, 1, "Only the complete drawing from the selected scene enters its sample")
         metrics.start(source: "visible-scene")
         record(.scene); record(.character)
-        XCTAssertEqual(metrics.finish().count, 1, "The isolated first-mate sample still selects its own painter")
+        XCTAssertEqual(metrics.finish().count, 1, "The isolated gm sample still selects its own painter")
     }
 
-    /// INF-1143 asks for evidence of main-thread progress, not an assumption from missing display ticks.
+    /// An earlier task asks for evidence of main-thread progress, not an assumption from missing display ticks.
     func testWarmupTraceRecordsActualMainRunLoopProgress() async {
         let trace = NativeSceneRunLoopTrace()
         let serviced = XCTestExpectation(description: "The main run loop reaches its source phase")
@@ -73,12 +73,12 @@ import XCTest
         XCTAssertEqual(entries.map(\.uptime), entries.map(\.uptime).sorted())
     }
 
-    /// INF-1378: a missing display callback must name the phase and actual progress, not an enum mismatch.
+    /// A missing display callback must name the phase and actual progress, not an enum mismatch.
     func testStoppedDisplaySampleNamesMissingCallbacks() async {
         let trace = NativeSceneRunLoopTrace(phase: "sample")
         let sample = DisplaySample(ticks: 2)
         sample.stop() // The display link cannot deliver any callbacks, independent of host load.
-        // INF-1506: the load clock still ends a wait whose callbacks never come, by its wall cap at most.
+        // The load clock still ends a wait whose callbacks never come, by its wall cap at most.
         let budget: TimeInterval = 0.05, started = ProcessInfo.processInfo.systemUptime
         let result = await sample.complete(within: budget, graded: false)
         let elapsed = ProcessInfo.processInfo.systemUptime - started
@@ -96,7 +96,7 @@ import XCTest
         print("NATIVE_SCENE_DIAGNOSTIC_CONTROL \(diagnostic)")
     }
 
-    /// INF-1506: run 40423926011's iPhone idle sample timed out with a 2.37-second gap between
+    /// Run 40423926011's iPhone idle sample timed out with a 2.37-second gap between
     /// callbacks and a 2.36-second main-run-loop gap on a busy Mac mini, while the same code passed
     /// on main 20 minutes later. A stall of the app's own main thread is the host's load, not a
     /// missing screen update, so it must not spend the callbacks' budget.
@@ -114,7 +114,7 @@ import XCTest
         print("NATIVE_SCENE_DIAGNOSTIC_CONTROL \(diagnostic)")
     }
 
-    /// INF-1378: replay the elapsed time in run 942's idle sample through the real motion owner.
+    /// Replay the elapsed time in run 942's idle sample through the real motion owner.
     /// Its warmup ran from 3206.08689925 to 3212.570454041667; its sample reached 19.86 seconds.
     /// A long idle sample can reach an automatic fidget without any other window contaminating it.
     func testLongIdleSampleNamesTheActualUnexpectedMode() {
@@ -142,7 +142,7 @@ import XCTest
         XCTAssertTrue(diagnostic.contains("first_unexpected=fidget"), diagnostic)
         print("NATIVE_SCENE_DIAGNOSTIC_CONTROL \(diagnostic)")
 
-        // INF-1378, captain-approved: accept automatic fidgets only in idle samples.
+        // Person-approved: accept automatic fidgets only in idle samples.
         let idleModes = nativeSceneExpectedModes(state: .idle)
         XCTAssertTrue(frames.allSatisfy { idleModes.contains($0.mode) })
         XCTAssertEqual(idleModes, Set([CharacterMachine.Mode.idle.rawValue, CharacterMachine.Mode.fidget.rawValue]))
@@ -180,7 +180,7 @@ import XCTest
 }
 
 @MainActor extension XCTestCase {
-    /// The same display-tick sample observes the isolated first mate and the production crowded scene.
+    /// The same display-tick sample observes the isolated GM and the production crowded scene.
     func recordNativeSceneCadence(window: UIWindow, state: PhoneCharacter.State, source: String,
                                   drawing: CharacterFrameMetrics.Drawing = .character,
                                   reaction: (CharacterMotion, CharacterMachine.Emote)? = nil) async throws -> Data {
@@ -280,7 +280,7 @@ import XCTest
     }
     func stop() { link?.invalidate(); link = nil }
 
-    /// INF-1506: the requested callbacks are due within `budget` on the load clock, read on the
+    /// The requested callbacks are due within `budget` on the load clock, read on the
     /// main thread that receives them. A stalled or starved app counts at most two ticks per
     /// stall, so a busy host does not spend the budget; a display link that stops delivering
     /// while the app runs still fails within it, and every wait still ends by its wall cap.
@@ -315,7 +315,7 @@ import XCTest
     }
 }
 
-/// INF-1378, captain-approved: a slow idle sample may reach the character's automatic fidget.
+/// Person-approved: a slow idle sample may reach the character's automatic fidget.
 /// Requested reactions remain explicit; working and listening gain no automatic mode exception.
 private func nativeSceneExpectedModes(state: PhoneCharacter.State, reaction: CharacterMachine.Emote? = nil) -> Set<String> {
     var modes: Set<String> = [state.rawValue]

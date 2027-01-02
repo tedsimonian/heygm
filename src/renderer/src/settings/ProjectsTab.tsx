@@ -25,11 +25,11 @@ import { useSettingSave } from "./useSettingSave";
 /**
  * The Projects settings tab: the managed fleet (decision D-8, fleet-root
  * revision). Setup, settings and removal share the `app_change` catalog with
- * Firstmate. One list box holds every project, one line each, Add project
- * and, on one line under it, where new projects go (INF-1495, direction A).
+ * GM. One list box holds every project, one line each, Add project
+ * and, on one line under it, where new projects go.
  * A line says only how the project differs from a new one
  * (`projectRowWords`); pressing it replaces the list with that project's own
- * page (`ProjectPage`, INF-4408), whose rows write the same policy
+ * page (`ProjectPage`), whose rows write the same policy
  * `app_change project-settings` already writes. Every sign-in where projects
  * live, this computer's and each other computer's own, is in Settings ->
  * Integrations, so this tab holds none.
@@ -143,7 +143,7 @@ function lineId(entry: ProjectEntry): string {
 export function ProjectsTab() {
   const [repos, setRepos] = useState<RepoView[]>([]);
   const [listed, setListed] = useState(false);
-  // The projects the repositories belong to (INF-4220), so a project of several is one line.
+  // The projects the repositories belong to, so a project of several is one line.
   const [projects, setProjects] = useState<ProjectView[]>([]);
   const [page, setPage] = useState<OpenPage | null>(null);
   const [adding, setAdding] = useState(false);
@@ -614,7 +614,7 @@ function ProjectLine({
 
 /**
  * Where new projects go (design skill `components/projects/ProjectsFolder`):
- * one line under Add project naming the folder Firstmate clones into and
+ * one line under Add project naming the folder GM clones into and
  * starts new projects in, picked with the system's folder picker. Choosing
  * writes nothing until the core accepts the folder; a refusal is shown under
  * the line and the line reads the saved folder again. Projects already set
@@ -625,7 +625,7 @@ function ProjectsFolderLine({ folder }: { folder: ReturnType<typeof useProjectsF
   const [choosing, setChoosing] = useState(false);
   const [pickError, setPickError] = useState<string | null>(null);
   const pathCut = useCutWords(folder.value?.path);
-  // A view takes the folder's path on the first mate's computer, since a
+  // A view takes the folder's path on the GM's computer, since a
   // folder picker here shows only this computer's folders (docs/run.md).
   const there = useShellStore((s) => (isView(s.thisMac) ? s.thisMac.name : null));
   const [typed, setTyped] = useState<string | null>(null);

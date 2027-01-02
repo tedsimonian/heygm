@@ -123,7 +123,7 @@ import {
   unpreparable,
   type ViewFacts,
 } from "./entryView";
-import { entryCrewmateWorking, entryWorking } from "./entryWorking";
+import { entryHelperWorking, entryWorking } from "./entryWorking";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
 import {
@@ -205,7 +205,7 @@ function useWindowShown(): boolean {
 
 /**
  * The only subscriber to `cards` / `cardIndex`. Body
- * updates reconcile this layer and leave the Firstmate / voice input
+ * updates reconcile this layer and leave the GM / voice input
  * unmounted from that traffic. A card's chrome is derived, never declared
  * (cards/tasks/agents P1): `cardPresentation` reads it off the actions and
  * the author, and how that presentation is dressed is the `card-kind`
@@ -213,9 +213,9 @@ function useWindowShown(): boolean {
  * record joins as a shell-held entry, with its own chrome and lifecycle
  * footer on the same ResponseCard surface, never a persisted card row.
  *
- * The stage keeps up to two entries mounted (`stageSlots.ts`, FI3-596): the
+ * The stage keeps up to two entries mounted (`stageSlots.ts`): the
  * shown one, and either the successor a close would bring up, prepared
- * while the captain reads, or the drawing that is leaving. A prepared
+ * while the person reads, or the drawing that is leaving. A prepared
  * successor is promoted in place - the same document, never rebuilt - and a
  * replacement that is not ready yet keeps the previous drawing, inert, until
  * it is; then one move (../../cards/stageMoves: a slide for the arrows, a drop
@@ -232,7 +232,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const minimizeAllKeys = useCommandKeys("cards.minimize-all");
   const findKeys = useCommandKeys("cards.find");
   const viewKeys = useCommandKeys("cards.view");
-  const conversationKeys = useCommandKeys("firstmate.reply");
+  const conversationKeys = useCommandKeys("gm.reply");
   const finding = useCardFind((s) => s.open);
   const putEveryCardAside = useShellStore((s) => s.putEveryCardAside);
   const cards = useShellStore((s) => s.cards);
@@ -252,8 +252,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const threadsLoaded = useShellStore((s) => s.threadsLoaded);
   const closedThreadIds = useShellStore((s) => s.closedThreadIds);
   const openedThreadIds = useShellStore((s) => s.openedThreadIds);
-  const crewActivity = useShellStore((s) => s.crewActivity);
-  const firstmateBusy = useShellStore((s) => s.firstmateBusy);
+  const studioActivity = useShellStore((s) => s.studioActivity);
+  const gmBusy = useShellStore((s) => s.gmBusy);
   const loadThread = useShellStore((s) => s.loadThread);
   const closeThread = useShellStore((s) => s.closeThread);
   const openThread = useShellStore((s) => s.openThread);
@@ -283,7 +283,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // Side by side (docs/renderer.md, "Side-by-side views"): from the room a
   // full-size card leaves on the stage, the list and the conversation stand
   // in columns of their own beside the card's. An empty stack shows the
-  // first mate alone.
+  // GM alone.
   const sideBySideViews = useShellStore((s) => s.sideBySideViews);
   const quiet = useQuietStudio();
   const band: ColumnBand =
@@ -334,7 +334,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // How the pager's last move went, for the page number's slide; it counts
   // only for the entry that move brought up.
   const turned = useRef<PagerTurn | null>(null);
-  // A past card (FI3-579) is read once when its entry comes to the front.
+  // A past card is read once when its entry comes to the front.
   const pastRead = usePastCard(card?.pastCardId);
   // The shown card's thread is read once, here, and so is the prepared
   // successor's (below): its history decides the width it is drawn at.
@@ -466,7 +466,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         return;
       if (givesRoom?.advanced) setAdvancedOpen(advancedPlace, false);
       if (givesRoom?.thread) {
-        if (view?.request || view?.crewColumn)
+        if (view?.request || view?.studioColumn)
           setRequestColumn(view.request?.cardId ?? panelAskOver, "folded");
         else closeThread(panelAskOver);
       }
@@ -552,7 +552,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   noteMotionRef.current = noteMotion;
   const allowWarm = settledSelection === cardId && cardId !== null;
 
-  // The entries on the stage. A new selection keeps the drawing the captain
+  // The entries on the stage. A new selection keeps the drawing the person
   // sees, measured now, until the shown entry is ready.
   const shellRef = useRef<HTMLDivElement>(null);
   const lastShown = useRef<{ entry: StackEntry; view: EntryView } | null>(null);
@@ -585,7 +585,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       (slots.outgoing.key === departedKey.current && slots.outgoing.id === selection))
       ? retireSlot(slots, slots.outgoing.key)
       : slots;
-  const selectedTask = card?.recordTaskId ?? card?.crewmateTaskId ?? card?.browserTaskId;
+  const selectedTask = card?.recordTaskId ?? card?.helperTaskId ?? card?.browserTaskId;
   let stage = selectSlots(
     base,
     selection,
@@ -612,7 +612,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     if (key !== stage.outgoing?.key) moves.current.delete(key);
   const outgoingEntry = stage.outgoing?.view.entry;
   const previousTask =
-    outgoingEntry?.recordTaskId ?? outgoingEntry?.crewmateTaskId ?? outgoingEntry?.browserTaskId;
+    outgoingEntry?.recordTaskId ?? outgoingEntry?.helperTaskId ?? outgoingEntry?.browserTaskId;
   const pendingMove = useRef<StageMove>({ kind: "swap" });
   pendingMove.current = outgoingEntry
     ? (viewStageMove(viewTurn, outgoingEntry, card) ??
@@ -628,7 +628,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // Which document each mounted slot last drew, at which width: the shown
   // entry is ready when that is its current one. A prepared page that drew
   // held - its scripts not started - is not ready until it is shown, its
-  // scripts ran and it drew again (FI3-871); it is kept apart, and so is a
+  // scripts ran and it drew again; it is kept apart, and so is a
   // prepared page that was refused or stopped.
   const drawn = useRef(new Map<string, string>());
   const held = useRef(new Map<string, string>());
@@ -994,7 +994,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   }, [cardId]);
 
   // The card pointed at takes focus once it appears (`focusCard`), unless
-  // the captain began a press since he pointed, which decides where focus
+  // the person began a press since he pointed, which decides where focus
   // goes (app/presses.ts): heard once every frame the pointing came from has
   // answered, while the card stays the one shown for that request, and again
   // from the frame the card takes focus from (`takeFocusFromFrame`). A
@@ -1059,7 +1059,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const lentStage = useRef<CardStage | null>(null);
   useLayoutEffect(() => lendCardStage(() => lentStage.current), []);
   useLayoutEffect(notifyCardStage);
-  // Where focus goes once the thread has collapsed or opened (FI3-1130): the
+  // Where focus goes once the thread has collapsed or opened: the
   // control that undoes it, ringed when a key did it. Taken in the commit
   // that draws the control, and only once.
   const threadFocus = useRef<{ cardId: string; to: "cue" | "collapse"; byKey: boolean } | null>(
@@ -1149,7 +1149,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     minimize: { run: closeConversation },
   };
   // Share in the card's own menu (docs/card-links.md, "The Share panel"): an open card a person could share, or a past
-  // card, which the first mate's computer judges from its kept card as the menu opens since a past card's buttons
+  // card, which the GM's computer judges from its kept card as the menu opens since a past card's buttons
   // reach the window without their effects; never another held view, and never while the administrator turned
   // sharing off. What came in from a card's links counts beside the menu even while sharing is off, since it came
   // in before (docs/card-links.md, "What came in from the link").
@@ -1180,7 +1180,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         ...maximizeKeys,
         minimize: { run: putAside, ...minimizeKeys },
         minimizeAll: {
-          // A click with right ⌥ held is not dictation (INF-4002).
+          // A click with right ⌥ held is not dictation.
           run: () => {
             dictationKeyTakenByPointer();
             putEveryCardAside();
@@ -1192,7 +1192,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
 
   // Finding words in the shown entry (docs/keyboard.md, "Finding in the
   // shown card"): a card, a past card, the conversation or a task's record
-  // or Crewmate tab; never a panel's card or a task's browser.
+  // or Helper tab; never a panel's card or a task's browser.
   const findable = card !== undefined && cardFindable(card);
   const cardFind: CardFind | null = findable
     ? { open: finding, start: () => openCardFind(true), field: <CardFindField />, ...findKeys }
@@ -1270,7 +1270,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       setViewer({ cardId, title: title ?? "", ...set, noteCardId, opener });
       return;
     }
-    // A diagram takes the card's typefaces inside it before it opens (INF-3107).
+    // A diagram takes the card's typefaces inside it before it opens.
     void Promise.all(
       set.pictures.map(async (picture) => ({
         ...picture,
@@ -1281,7 +1281,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     );
   };
   // Paging remembers which way the arrow went, for the slide (../../cards/stageMoves),
-  // and the page number slides the same way, going round included (INF-4541).
+  // and the page number slides the same way, going round included.
   const page = (dir: 1 | -1) => {
     // The resting list's arrows light the next row, and open nothing.
     if (listing) return lightListRow(pagedIndex(index, shown.length, dir));
@@ -1317,7 +1317,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     // undoes the move, unless the page holds the keyboard, which it keeps.
     const request = view?.request;
     const focused = document.activeElement;
-    const browserColumn = request || view?.crewColumn;
+    const browserColumn = request || view?.studioColumn;
     const typing = browserColumn
       ? focused instanceof HTMLElement && focused.closest("[data-browser-page]") !== null
       : focused instanceof HTMLTextAreaElement &&
@@ -1334,7 +1334,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // A Chat-first card's thread opens by the same key before any message.
   const foldsThread =
     view?.request !== undefined ||
-    view?.crewColumn === true ||
+    view?.studioColumn === true ||
     (view?.replyable === true &&
       (view.collapsed || view.home === "beside" || view.chatFirst === true));
   const scrollBody = (id: string, dir: 1 | -1) => {
@@ -1353,7 +1353,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           !listing &&
           !card.panelCard &&
           !card.browserTaskId &&
-          !card.crewmateTaskId
+          !card.helperTaskId
             ? { scroll: (dir: 1 | -1) => scrollBody(cardId, dir) }
             : {}),
           showNew,
@@ -1372,7 +1372,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
             : {}),
         }
       : null;
-  const working = (entry: StackEntry) => entryWorking(entry, firstmateBusy, crewActivity);
+  const working = (entry: StackEntry) => entryWorking(entry, gmBusy, studioActivity);
 
   const beside = layerView.home === "beside";
   const lone = layerView.home === "none";
@@ -1413,7 +1413,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       : null;
   const workingIds = lines
     ? [...lines.entries, ...lines.aside]
-        .filter((entry) => entryCrewmateWorking(entry, crewActivity))
+        .filter((entry) => entryHelperWorking(entry, studioActivity))
         .map((entry) => entry.id)
     : [];
   // The switch beside the pager (design skill CardStack, "The view

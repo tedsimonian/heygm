@@ -8,13 +8,13 @@ import { fencedPiReadTools } from "./fencedTools";
 const VIEWABLE = join(__dirname, "../../../tests/fixtures/viewable");
 
 describe("an unsafe data reader's fenced read", () => {
-  // INF-7203: the fenced read gave Pi no image detection, so a picture in the
+  // The fenced read gave Pi no image detection, so a picture in the
   // working copy reached the reader as its raw bytes in text.
   it.each([
     { file: "moving-box.png", mimeType: "image/png" },
     { file: "moving-box.jpg", mimeType: "image/jpeg" },
   ])("reads $file in its working copy as an image", async ({ file, mimeType }) => {
-    const cwd = scratchDir("fm-fenced-image-");
+    const cwd = scratchDir("gm-fenced-image-");
     copyFileSync(join(VIEWABLE, file), join(cwd, file));
     const read = fencedPiReadTools(cwd).find((tool) => tool.name === "read") as ToolDefinition;
 

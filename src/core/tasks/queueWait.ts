@@ -4,13 +4,18 @@ import * as m from "@shared/i18n/messages.generated";
 import { saidPart, wordSaid } from "@shared/i18n/said";
 import { levelModel } from "@shared/levelWords";
 import { providerLabel } from "@shared/modelSlots";
-import { assignedToFirstmate } from "@shared/routingPolicy";
+import { assignedToGm } from "@shared/routingPolicy";
 import type { TaskView } from "@shared/tasks";
 import type { TaskRecord } from "../storage/taskRecords";
 import { failedStartOf, type SavedStartNotice } from "./roomRetry";
 import type { ProjectShares } from "./tagProjects";
 import { blockerCleared, gateFacts, liveGate, liveGates } from "./taskHolds";
-import { type CrewFilingState, crewFilingWaitWords, gateLevel, waitedTaskWords } from "./taskWaits";
+import {
+  gateLevel,
+  type StudioFilingState,
+  studioFilingWaitWords,
+  waitedTaskWords,
+} from "./taskWaits";
 
 /**
  * What an unstarted part's start waits for when it waits for an outside
@@ -23,11 +28,11 @@ export function eventStartWait(record: Pick<TaskRecord, "status" | "gate">): str
   return gate && gate.until === undefined && gate.reason ? gate.reason : undefined;
 }
 
-/** A step for the captain whose card still waits: shown, put off or waiting on work. */
+/** A step for the person whose card still waits: shown, put off or waiting on work. */
 export function waitingStep(
   record: Pick<TaskRecord, "status" | "kind" | "delivery"> | undefined,
 ): boolean {
-  const state = record?.delivery?.captainAction?.state;
+  const state = record?.delivery?.personAction?.state;
   return (
     record?.status === "open" &&
     record.kind === "operation" &&
@@ -37,32 +42,32 @@ export function waitingStep(
 
 /**
  * The gate an outside event's wait leaves behind once it lifts: a step for
- * the captain goes back to waiting on its own card (docs/required-actions.md,
+ * the person goes back to waiting on its own card (docs/required-actions.md,
  * "A step's waits"), and any other task to no gate.
  */
 export function gateAfterEventWait(
   record: Pick<TaskRecord, "kind" | "delivery"> | undefined,
 ): TaskRecord["gate"] {
-  const action = record?.kind === "operation" ? record.delivery?.captainAction : undefined;
-  return action ? { kind: "captain", ref: action.cardId } : null;
+  const action = record?.kind === "operation" ? record.delivery?.personAction : undefined;
+  return action ? { kind: "person", ref: action.cardId } : null;
 }
 
 /**
- * A crew filing's state: open, unstarted work on request that a crewmate
- * filed (`TaskService.crewFilingOrigin`), which the
- * captain did not stop, the first mate was not assigned and no merge waits
+ * A studio filing's state: open, unstarted work on request that a helper
+ * filed (`TaskService.studioFilingOrigin`), which the
+ * person did not stop, the GM was not assigned and no merge waits
  * on as a side-effect task. Any other row has none and keeps its own wait.
- * `stoppedByCaptain` reads the timeline, so it runs only once the record's
+ * `stoppedByPerson` reads the timeline, so it runs only once the record's
  * own fields qualify.
  */
-export function crewFilingStateOf(
+export function studioFilingStateOf(
   record: Pick<TaskRecord, "status" | "kind" | "startPolicy" | "shape" | "verdict">,
-  crewFiled: boolean,
-  stoppedByCaptain: () => boolean,
-): CrewFilingState | undefined {
-  if (!crewFiled || record.status !== "open" || record.kind !== "work") return undefined;
-  if (record.startPolicy !== "on-request" || assignedToFirstmate(record)) return undefined;
-  if (record.shape?.side_effect || stoppedByCaptain()) return undefined;
+  studioFiled: boolean,
+  stoppedByPerson: () => boolean,
+): StudioFilingState | undefined {
+  if (!studioFiled || record.status !== "open" || record.kind !== "work") return undefined;
+  if (record.startPolicy !== "on-request" || assignedToGm(record)) return undefined;
+  if (record.shape?.side_effect || stoppedByPerson()) return undefined;
   return record.verdict?.trim() ? "yours" : "unread";
 }
 
@@ -77,7 +82,7 @@ export function hasStartQueueWait(
  * The clock words of a wait's start, in this computer's language and time
  * zone. `toLocaleString` with options builds a new formatter on every call,
  * about half a millisecond each, and a board build reads one for every
- * unstarted row (INF-3453), so the formatter is kept for the zone and
+ * unstarted row, so the formatter is kept for the zone and
  * language it was built in and built again once either moves.
  */
 const SINCE_FORMAT = {
@@ -106,12 +111,12 @@ function sinceWords(since: number): string {
 }
 
 /**
- * Why only the first mate begins open work though nothing it waits on is
- * unfinished (`TaskGraph.awaitsFirstmateGo`): a side-effect task's waits closed
+ * Why only the GM begins open work though nothing it waits on is
+ * unfinished (`TaskGraph.awaitsGmGo`): a side-effect task's waits closed
  * with nothing merged, an answered plan's parts have not taken its wait, or its
  * tag-moment waits merged in more than one project, each project's share.
  */
-export type FirstmateGo = "nothing-merged" | "plan-parts" | { projects: ProjectShares };
+export type GmGo = "nothing-merged" | "plan-parts" | { projects: ProjectShares };
 
 /** A start wait reads typed sources only. No scheduler decision or cached readiness. */
 export function queueWaitOf(
@@ -119,20 +124,20 @@ export function queueWaitOf(
   blockers: readonly Pick<TaskRecord, "id" | "key" | "status" | "activity" | "closedAt">[],
   links: readonly { fromId: string; toId: string; type: string; createdAt: number }[],
   parts: readonly Pick<TaskRecord, "createdAt" | "status" | "closedAt">[] = [],
-  /** The ready sweep leaves it for a start of the first mate's own (`FirstmateGo`). */
-  awaitsGo: boolean | FirstmateGo = false,
+  /** The ready sweep leaves it for a start of the GM's own (`GmGo`). */
+  awaitsGo: boolean | GmGo = false,
   /**
    * The merged work a tag-moment side-effect task still waits on a tag to
    * hold (`TaskGraph.awaitingTag`).
    */
   untagged: readonly TaskRecord[] = [],
-  /** Its crew filing state (`crewFilingStateOf`), which words an on-request wait. */
-  filing?: CrewFilingState,
+  /** Its studio filing state (`studioFilingStateOf`), which words an on-request wait. */
+  filing?: StudioFilingState,
 ): TaskView["queueWait"] {
   if (!hasStartQueueWait(record)) return undefined;
   // A failed start leads whatever else the task waits on: those waits
   // clearing starts nothing, so a line naming only them reads as work that
-  // starts by itself (INF-16076). Dated from the failure, the newer event.
+  // starts by itself. Dated from the failure, the newer event.
   const failed = failedStartOf(record);
   // Saved with its fact, so the phone words it in its own language (`PhoneTask.QueueWait`).
   const failedLine = (
@@ -256,7 +261,7 @@ export function queueWaitOf(
   if (filing) {
     // Saved with its fact, so the phone words it in its own language (`PhoneTask.QueueWait`).
     return {
-      line: m.taskQueueWaitSince({ wait: crewFilingWaitWords(filing), since: sinceWords(since) }),
+      line: m.taskQueueWaitSince({ wait: studioFilingWaitWords(filing), since: sinceWords(since) }),
       said: { m: filing === "unread" ? "taskQueueWaitFilingUnread" : "taskQueueWaitFilingYours" },
       since,
     };

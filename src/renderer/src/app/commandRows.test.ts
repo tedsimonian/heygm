@@ -42,10 +42,10 @@ describe("command search's list", () => {
     );
   });
 
-  // INF-6955's approved plan: the crew's page commands say projects while
-  // the crew animation is grouped by project.
+  // An approved plan: the studio's page commands say projects while
+  // the studio animation is grouped by project.
   it("shows and finds a command by the label the window gives it", () => {
-    const labels = { "computers.next": m.crewNextProjects() };
+    const labels = { "computers.next": m.studioNextProjects() };
     const rows = commandRows("next projects", () => null, DEFAULT_BINDINGS, {}, [], "mac", labels);
     expect(rows.map((row) => [row.id, row.label])).toEqual([["computers.next", "Next projects"]]);
   });
@@ -54,19 +54,19 @@ describe("command search's list", () => {
     expect(commandRows("collapse", () => null, DEFAULT_BINDINGS).map((row) => row.id)).toEqual([
       "cards.thread",
     ]);
-    // INF-6337: the conversation is the place for a person who thinks in a chat thread.
+    // The conversation is the place for a person who thinks in a chat thread.
     expect(commandRows("chat", () => null, DEFAULT_BINDINGS).map((row) => row.id)).toEqual([
       "cards.thread",
-      "firstmate.reply",
+      "gm.reply",
     ]);
-    // "thread" also names the thread's jump down (INF-3124), after the thread itself.
+    // "thread" also names the thread's jump down, after the thread itself.
     expect(commandRows("thread", () => null, DEFAULT_BINDINGS).map((row) => row.id)).toEqual([
       "cards.thread",
       "cards.thread-new",
     ]);
   });
 
-  // The captain, on the desktop call: "let's gate this to alpha builds for now".
+  // The person, on the desktop call: "let's gate this to alpha builds for now".
   it("lists the call's commands only where this build offers calls", () => {
     const ids = (calls: boolean) =>
       commandRows("call", () => null, DEFAULT_BINDINGS, { calls })
@@ -76,7 +76,7 @@ describe("command search's list", () => {
     expect(ids(false)).toEqual([]);
   });
 
-  // INF-15602's plan, the captain's pick "A Secrets tab holding only Signed-in sites": Open
+  // A plan, the person's pick "A Secrets tab holding only Signed-in sites": Open
   // Secrets follows the tab, which a computer without protected storage offers for its sites.
   it("lists Open Secrets only where this window offers the Secrets tab", () => {
     const ids = (sections: { secrets: boolean; secretsTab: boolean }) =>
@@ -104,7 +104,7 @@ describe("command search's list", () => {
     );
   });
 
-  // INF-7877 part 3: the new alias cannot move an existing command out of first place.
+  // The new alias cannot move an existing command out of first place.
   it("keeps Next new card first for jump while finding Go to a card", () => {
     const ids = commandRows("jump", () => null, DEFAULT_BINDINGS).map((row) => row.id);
     expect(ids[0]).toBe("cards.next-new");
@@ -131,7 +131,7 @@ describe("command search's list", () => {
       );
   });
 
-  // INF-3674's approved plan: command search also matches a command's English words.
+  // An approved plan: command search also matches a command's English words.
   it("finds a command by its English words in another language, and lists it in that language", () => {
     setCurrentLanguage("en-XA");
     try {
@@ -180,7 +180,7 @@ describe("command search's list", () => {
       },
       { id: "cards.next", label: "Show the next card", keys: "⇧⌘]", refusal: null },
       { id: "cards.next-new", label: "Show the next new card", keys: "⌥⇧⌘]", refusal: null },
-      // INF-8704's approved plan: one command switches the card stack to its list and back.
+      // An approved plan: one command switches the card stack to its list and back.
       {
         id: "cards.view",
         label: "Switch between the card stack and the card list",
@@ -188,7 +188,7 @@ describe("command search's list", () => {
         refusal: null,
       },
       { id: "cards.minimize", label: "Put card aside", keys: "⇧⌘M", refusal: null },
-      // INF-4002: put every card aside, or bring them back, with ⌥ beside ⇧⌘M.
+      // Put every card aside, or bring them back, with ⌥ beside ⇧⌘M.
       {
         id: "cards.minimize-all",
         label: "Put every card aside or bring them back",
@@ -208,24 +208,24 @@ describe("command search's list", () => {
         refusal: null,
       },
       { id: "cards.maximize", label: "Maximize or restore card", keys: undefined, refusal: null },
-      // INF-14427's plan: the card menu's Share is a command too; INF-15064 gives it ⇧⌘S.
+      // A plan: the card menu's Share is a command too; an earlier task gives it ⇧⌘S.
       { id: "cards.share", label: "Share card as a link", keys: "⇧⌘S", refusal: null },
       { id: "cards.find", label: "Find in this card", keys: "⌘F", refusal: null },
-      // INF-8998's plan: Vim's / is a command of its own, with no key in Legacy.
+      // A plan: Vim's / is a command of its own, with no key in Legacy.
       {
         id: "cards.find-or-task",
         label: "Find in this card or a task",
         keys: undefined,
         refusal: null,
       },
-      // INF-9440's plan: moving a cursor in the card, with no key in Legacy.
+      // A plan: moving a cursor in the card, with no key in Legacy.
       {
         id: "cards.cursor",
         label: "Move a cursor in the card",
         keys: undefined,
         refusal: null,
       },
-      // INF-9001's plan: picking words by keys, with no key in Legacy.
+      // A plan: picking words by keys, with no key in Legacy.
       {
         id: "cards.select-words",
         label: "Select words in the card",
@@ -245,19 +245,19 @@ describe("command search's list", () => {
         keys: "⌘\\",
         refusal: null,
       },
-      // INF-4543: the card's sound strip has its command, so a clip plays from the keyboard.
+      // The card's sound strip has its command, so a clip plays from the keyboard.
       {
         id: "cards.sound",
         label: "Play or pause the card's sound",
         keys: undefined,
         refusal: null,
       },
-      // INF-2261: a task card's Cards tab is a command too ("tab_order: Info, Cards, ...").
+      // A task card's Cards tab is a command too ("tab_order: Info, Cards, ...").
       { id: "cards.show-cards", label: "Show Cards", keys: undefined, refusal: null },
-      // INF-4578's direction A: a card docked beside its browser page goes back to the card.
+      // A card docked beside its browser page goes back to the card.
       { id: "browser.card", label: "Back to the card", keys: undefined, refusal: null },
-      // INF-6337: the conversation is where a person finds their recent cards.
-      { id: "firstmate.reply", label: "Open the conversation", keys: undefined, refusal: null },
+      // The conversation is where a person finds their recent cards.
+      { id: "gm.reply", label: "Open the conversation", keys: undefined, refusal: null },
       { id: "cards.go-to", label: "Go to a card", keys: undefined, refusal: null },
     ]);
   });
@@ -295,7 +295,7 @@ describe("command search's list", () => {
       ["cards.sound", undefined],
       ["cards.show-cards", undefined],
       ["browser.card", undefined],
-      ["firstmate.reply", undefined],
+      ["gm.reply", undefined],
       ["cards.go-to", undefined],
     ]);
     expect(commandRows("keyboard", () => null, bindings).map((row) => row.label)).toEqual([
@@ -397,7 +397,7 @@ describe("a panel's commands in command search (docs/keyboard.md, \"A panel's co
     expect(found("tasks")).not.toContain(board.id);
   });
 
-  // INF-5299, the captain's "Translate the names in both the app and docs".
+  // The person's "Translate the names in both the app and docs".
   it("lists the app's own panels' commands in the window's language, found by their English too", () => {
     const board = {
       id: panelCommandId("now", "board"),
@@ -430,7 +430,7 @@ describe("a panel's commands in command search (docs/keyboard.md, \"A panel's co
   });
 });
 
-// INF-7877 part 3: Enter acts on the selected row across live result updates.
+// Enter acts on the selected row across live result updates.
 it("looks up the same selected row ID or no row after list changes", () => {
   let seed = 7877;
   const draw = (size: number) => {
@@ -454,7 +454,7 @@ it("looks up the same selected row ID or no row after list changes", () => {
   }
 });
 
-// INF-9684 part decline-words: command search finds Decline under dismiss, close, settled and no longer needed.
+// An earlier task part decline-words: command search finds Decline under dismiss, close, settled and no longer needed.
 it("finds cards.decline under dismiss, close, settled and no longer needed", () => {
   for (const query of ["dismiss", "close", "settled", "no longer needed"]) {
     const matched = commandRows(query, () => null, DEFAULT_BINDINGS).map((row) => row.id);

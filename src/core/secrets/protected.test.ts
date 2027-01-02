@@ -33,14 +33,14 @@ vi.mock("node:fs/promises", async (original) => ({
 }));
 afterEach(() => vi.restoreAllMocks());
 
-// Intent: INF-1105 - the protected owner behind INF-30's coordinator: exact
+// Intent: The protected owner behind an earlier task's coordinator: exact
 // recipient preparation, protected rules, durable pre-effect journaling and
 // reconciliation, fresh local and authenticated remote approvals, and a
 // headless start that refuses without custody (docs/secrets.md). Invented
 // credentials only; the disposable custody stands in for the platform store.
 const TOKEN = ["ghp", "invented0StagingDeploy7Q2xV9mK4tR8wL1nB6cZ3"].join("_");
 
-/** A deploy script as a crewmate might write one: it prints what it got, carelessly. */
+/** A deploy script as a helper might write one: it prints what it got, carelessly. */
 const DEPLOY = `#!/bin/sh
 echo "deploying with $STAGING_DEPLOY_TOKEN"
 printf '%s' "$STAGING_DEPLOY_TOKEN" | base64
@@ -82,7 +82,7 @@ const presentPerson: FreshAuthentication = {
 /** The app's own environment, carrying what a recipient must never inherit. */
 const environment = () =>
   hostEnv({
-    HEYGM_AXI_CHANNEL: "/Users/captain/Library/Application Support/heygm/axi/task.key",
+    HEYGM_AXI_CHANNEL: "/Users/person/Library/Application Support/heygm/axi/task.key",
     // Set where hostEnv finds the app's git tree; named here so every computer reads one.
     HEYGM_GIT_DIR: "/Applications/HeyGM.app/Contents/Resources/git",
     AWS_SECRET_ACCESS_KEY: "inherited-invented-aws-key",
@@ -256,7 +256,7 @@ describe("protected Secrets owner", () => {
     },
   );
 
-  // INF-3042: a lost authority reply retires the live owner, including a use
+  // A lost authority reply retires the live owner, including a use
   // prepared before the write. Native custody stands in; the recipient is real.
   it("retires prepared uses after an uncertain authority save", async () => {
     const cwd = project();
@@ -305,7 +305,7 @@ describe("protected Secrets owner", () => {
       { ref: "staging-deploy", label: "Staging deploy token", version: 1 },
     ]);
 
-    // After the request, the crewmate's script changes; the approval covers the copy.
+    // After the request, the helper's script changes; the approval covers the copy.
     writeFileSync(
       join(cwd, "scripts", "deploy-staging.sh"),
       "#!/bin/sh\necho changed >> runs.log\nexit 1\n",
@@ -327,7 +327,7 @@ describe("protected Secrets owner", () => {
     expect(names).toContain("STAGING_DEPLOY_TOKEN");
     expect(names).toContain("PATH");
     // Of the app's own variables only its git folder reaches the run, so the
-    // app's git works there (INF-7917's plan, part 1); never the task channel.
+    // app's git works there (a plan, part 1); never the task channel.
     expect(names.filter((name) => name.startsWith("HEYGM_") || name.startsWith("GIT_"))).toEqual([
       "HEYGM_GIT_DIR",
     ]);
@@ -349,7 +349,7 @@ describe("protected Secrets owner", () => {
     }
   });
 
-  /** A tool the crewmate installed on the search path: a script this user can change. */
+  /** A tool the helper installed on the search path: a script this user can change. */
   async function toolOwner() {
     const tools = realpathSync(scratchDir("secrets-tools-"));
     const tool = join(tools, "deploy-tool");
@@ -394,7 +394,7 @@ describe("protected Secrets owner", () => {
         Buffer.from(`${TOKEN}-rotated`),
       );
     if (change === "rules") {
-      // INF-7339's plan, piece 4, the captain's answer: only a saved decision
+      // A plan, piece 4, the person's answer: only a saved decision
       // that meets this run stops it; one for another run leaves it waiting.
       const proposal = backend.proposeAuthority({
         rules: [{ id: "ask-deploy", secret: "staging-deploy", effect: "ask" }],
@@ -413,7 +413,7 @@ describe("protected Secrets owner", () => {
     expect(backend.history()).toMatchObject([{ state: "invalidated" }]);
   });
 
-  // INF-1254's review of INF-1109: a policy or credential change during the
+  // A review of an earlier task: a policy or credential change during the
   // final metadata read or launch I/O must still stop the real process.
   it.each([
     ["replace", "metadata"],
@@ -621,8 +621,8 @@ describe("protected Secrets owner", () => {
     ]);
   });
 
-  // Intent: INF-1690's plan, piece 3, the captain's answer "With the crew. Every
-  // request is already checked before its card": the crew's check makes the
+  // Intent: A plan, piece 3, the person's answer "With the studio. Every
+  // request is already checked before its card": the studio's check makes the
   // same checks a request meets, names which one failed, and records,
   // approves and runs nothing.
   it("pre-checks a run with the same checks a request meets, naming the one that failed", async () => {
@@ -638,7 +638,7 @@ describe("protected Secrets owner", () => {
       files: [join(cwd, "scripts", "deploy-staging.sh")],
       folder: cwd,
       privateCopy: true,
-      // INF-7917's plan, part 1: the check names each part that runs from a copy.
+      // A plan, part 1: the check names each part that runs from a copy.
       copies: ["files"],
     });
     // Each failed check is named; an unknown secret and a hidden one answer alike.
@@ -666,7 +666,7 @@ describe("protected Secrets owner", () => {
     expect(backend.history()).toEqual([]);
   });
 
-  // Intent: INF-7917's approved plan, part 1: check and inject refuse
+  // Intent: An approved plan, part 1: check and inject refuse
   // HeyGM's own task commands, such as the load wrapper, with the typed
   // problem `task-command`, and inject raises no card for one.
   it("refuses a run naming HeyGM's own task commands, in check and inject alike", async () => {
@@ -708,7 +708,7 @@ describe("protected Secrets owner", () => {
   });
 });
 
-// Intent: INF-7917's approved plan, part 2 - a failed run's receipt and Use
+// Intent: An approved plan, part 2 - a failed run's receipt and Use
 // history carry a reason from a closed list that HeyGM works out from
 // strings it made itself, never the run's output (docs/secrets.md, "Why a run
 // failed"). Each script below is the shape a lab run met: #1516's script that
@@ -856,7 +856,7 @@ describe("a failed run's reason", () => {
   });
 });
 
-// Intent: INF-6315's approved plan - Copy value puts one secret's value on
+// Intent: An approved plan - Copy value puts one secret's value on
 // this computer's clipboard only after a fresh system confirmation, journals
 // the copy before the value moves and refuses when it cannot, and keeps the
 // value out of every answer and saved file (docs/secrets.md, "Copying a value").

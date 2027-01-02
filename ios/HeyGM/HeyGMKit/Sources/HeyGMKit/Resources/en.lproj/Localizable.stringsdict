@@ -1379,7 +1379,7 @@
       <string>Change %2$@, and it touches %1$ld other things.</string>
     </dict>
   </dict>
-  <key>crewAreaHelpers</key>
+  <key>studioAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1395,7 +1395,7 @@
       <string>%2$@, %1$ld helpers</string>
     </dict>
   </dict>
-  <key>crewShowAll</key>
+  <key>studioShowAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1411,7 +1411,7 @@
       <string>Show all %1$ld</string>
     </dict>
   </dict>
-  <key>crewmateCut</key>
+  <key>helperCut</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1427,7 +1427,7 @@
       <string>%1$ld more characters are not shown.</string>
     </dict>
   </dict>
-  <key>crewmateEarlier</key>
+  <key>helperEarlier</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1443,7 +1443,7 @@
       <string>%1$ld earlier lines are not shown.</string>
     </dict>
   </dict>
-  <key>crewmateMoreLines</key>
+  <key>helperMoreLines</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1459,7 +1459,7 @@
       <string>+%1$ld lines</string>
     </dict>
   </dict>
-  <key>crewmatePicturesMissing</key>
+  <key>helperPicturesMissing</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2531,7 +2531,7 @@
       <string>%2$@ of %1$ld</string>
     </dict>
   </dict>
-  <key>phoneRecordCrewEarlier</key>
+  <key>phoneRecordStudioEarlier</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3459,7 +3459,7 @@
       <string>%1$ld minutes ago</string>
     </dict>
   </dict>
-  <key>recordNoteCrewAnsweringAgain</key>
+  <key>recordNoteStudioAnsweringAgain</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3475,7 +3475,7 @@
       <string>Answering again after %1$ld failed tries at its provider</string>
     </dict>
   </dict>
-  <key>recordNoteCrewLintAtCommit</key>
+  <key>recordNoteStudioLintAtCommit</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3491,7 +3491,7 @@
       <string>lint at commit: %1$ld findings - %2$@</string>
     </dict>
   </dict>
-  <key>recordNoteCrewQuietSteersUnread</key>
+  <key>recordNoteStudioQuietSteersUnread</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>

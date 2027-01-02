@@ -10,10 +10,10 @@ const LIFECYCLE_ID = "thread-settings-caret-1";
 type Input = { title: string; reply: string; answer: string; settings: CardAnswer[] };
 
 /** The card's thread, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /**
- * A decision the captain answered in its thread, their reply carrying the
+ * A decision the person answered in its thread, their reply carrying the
  * settings the card held, saved as a reply through the card saves it (their
  * words, then the settings, with the answers recorded beside the line): the
  * thread opens beside the card in a wide window.
@@ -25,8 +25,8 @@ export default function seed(userDataDir: string, { title, reply, answer, settin
     cards.upsert({
       id: CARD_ID,
       lifecycleId: LIFECYCLE_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title,
       body:
@@ -42,7 +42,7 @@ export default function seed(userDataDir: string, { title, reply, answer, settin
     });
     const sent = cards.appendMessage({
       cardId: CARD_ID,
-      who: "captain",
+      who: "person",
       text: replyWithSettings(reply, settings),
     });
     cards.observe({
@@ -51,12 +51,12 @@ export default function seed(userDataDir: string, { title, reply, answer, settin
       cardId: CARD_ID,
       lifecycleId: LIFECYCLE_ID,
       at: sent.at,
-      actor: "captain",
+      actor: "person",
       source: "thread",
       messageId: sent.id,
-      payload: { messageId: sent.id, who: "captain", answers: settings, questionsGap: "absent" },
+      payload: { messageId: sent.id, who: "person", answers: settings, questionsGap: "absent" },
     });
-    cards.appendMessage({ cardId: CARD_ID, who: "firstmate", text: answer });
+    cards.appendMessage({ cardId: CARD_ID, who: "gm", text: answer });
   } finally {
     db.close();
   }

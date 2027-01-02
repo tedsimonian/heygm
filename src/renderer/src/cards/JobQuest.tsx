@@ -66,7 +66,7 @@ export function JobQuest({
   const helper = helperOf(detail);
   const page = detail.browser ? browserLineOf(detail.browser, detail) : null;
   return (
-    <div className="fm-quest" data-job-quest="">
+    <div className="gm-quest" data-job-quest="">
       {word && (
         <p className="now" data-task-fact="now" dir="auto">
           <NowWords
@@ -177,7 +177,7 @@ export function JobQuest({
           <Button
             variant="secondary"
             data-quest-tell=""
-            onClick={() => useShellStore.getState().openCrewmateView(detail.id)}
+            onClick={() => useShellStore.getState().openHelperView(detail.id)}
           >
             {helper ? m.jobTellNamed({ helper }) : m.jobTell()}
           </Button>

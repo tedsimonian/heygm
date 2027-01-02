@@ -21,7 +21,7 @@ import {
   triads,
 } from "./kit";
 
-/** No drums: slow wide chords, a few high pings with long echoes, a gliding voice when the crew is busy. */
+/** No drums: slow wide chords, a few high pings with long echoes, a gliding voice when the studio is busy. */
 export const DEEP_DRIFT: Style = {
   bpm: 52,
   beats: 4,

@@ -4,10 +4,10 @@ import com.heygm.kit.PhoneBoard
 import com.heygm.kit.PhoneMessages
 import com.heygm.kit.PhoneTaskList
 import com.heygm.kit.PhoneTaskGroup
-import com.heygm.kit.stepAsksCaptain
+import com.heygm.kit.stepAsksPerson
 
 /**
- * One task of the board as the crew scene reads it: only the facts the iPhone's `PhoneTask` hands its scene, taken from
+ * One task of the board as the studio scene reads it: only the facts the iPhone's `PhoneTask` hands its scene, taken from
  * the kit's board that Tasks and Activity read (`SceneBoard.of`).
  */
 data class SceneTask(
@@ -34,10 +34,10 @@ data class SceneTask(
     val startAttemptPhase: String? = null,
     val startPolicy: String? = null,
     val requiredAction: Boolean = false,
-    /** Its step's card is still held on its waits (`stepAsksCaptain`), so it lists under Queued. */
+    /** Its step's card is still held on its waits (`stepAsksPerson`), so it lists under Queued. */
     val stepHeld: Boolean = false,
     val backlogSince: Double? = null,
-    val firstmate: String? = null,
+    val gm: String? = null,
 ) {
     data class WorkPosture(val state: String, val reason: String, val batch: String? = null, val maintainers: Boolean? = null)
     data class Place(val key: String, val name: String? = null)
@@ -52,7 +52,7 @@ data class SceneTask(
             waiting = waitingCardId != null,
             starting = startAttemptPhase == "preparing" || startAttemptPhase == "checking" || (status == "active" && activity == "starting"),
             onRequest = startPolicy == "on-request", minimized = answerNoteId != null,
-            backlog = backlogSince != null, handed = firstmate == "handed", held = stepHeld,
+            backlog = backlogSince != null, handed = gm == "handed", held = stepHeld,
         )
 
     /** The words the Tasks list gives the task's state, as the iPhone's `PhoneTask.state`. */
@@ -63,7 +63,7 @@ data class SceneTask(
             if (waitingCardId != null || answerNoteId != null) return PhoneMessages.`phoneWorkStateWaitingOnYou`()
             if (startAttemptPhase == "preparing" || startAttemptPhase == "checking") return PhoneMessages.`phoneWorkStateStarting`()
             if (blockedBy.isNotEmpty()) return PhoneMessages.`phoneWorkStateWaitingOnTask`()
-            if (status == "open" && firstmate == "handed") return "${PhoneMessages.`phoneWorkStateWorking`()} · ${PhoneMessages.`taskStatusWithFirstmate`()}"
+            if (status == "open" && gm == "handed") return "${PhoneMessages.`phoneWorkStateWorking`()} · ${PhoneMessages.`taskStatusWithGm`()}"
             if (status == "open") return if (startPolicy == "on-request") PhoneMessages.`phoneWorkStateBacklog`() else PhoneMessages.`phoneWorkStateQueued`()
             return when (activity) {
                 "running" -> PhoneMessages.`phoneWorkStateWorking`()
@@ -76,7 +76,7 @@ data class SceneTask(
         }
 }
 
-/** The board as the crew scene reads it: its tasks, projects and links, and the Tasks list's Pinned order. */
+/** The board as the studio scene reads it: its tasks, projects and links, and the Tasks list's Pinned order. */
 class SceneBoard(
     val seq: Int,
     val tasks: List<SceneTask>,
@@ -135,8 +135,8 @@ class SceneBoard(
                     place = t.place?.let { SceneTask.Place(it.key, it.name) },
                     blockedBy = t.blockedBy, pinnedAt = t.pinnedAt, priority = t.priority, waitingCardId = t.waitingCardId,
                     answerNoteId = t.answerNoteId, startAttemptPhase = t.startAttempt?.phase, startPolicy = t.startPolicy,
-                    requiredAction = t.requiredAction != null, stepHeld = t.requiredAction?.let { !stepAsksCaptain(it) } == true,
-                    backlogSince = t.backlogSince, firstmate = t.firstmate,
+                    requiredAction = t.requiredAction != null, stepHeld = t.requiredAction?.let { !stepAsksPerson(it) } == true,
+                    backlogSince = t.backlogSince, gm = t.gm,
                 )
             }
             val projects = board.projects.map { Project(it.id, it.name, it.repo != null, it.repo?.kind) }

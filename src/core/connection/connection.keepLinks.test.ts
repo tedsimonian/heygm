@@ -5,7 +5,7 @@ import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 
-// The captain's ask: when this Mac gains or loses an address, keep the links
+// The person's ask: when this Mac gains or loses an address, keep the links
 // that came in on an address that stays. A virtual machine's start adds a
 // bridge address, as macOS's bridge100 does (192.168.64.1 is its first).
 // No test computer holds that address, so listening there fails, and a device
@@ -45,7 +45,7 @@ it("keeps a device that came in on loopback while an address comes and goes", as
   at.link();
   await at.connection.settled();
   expect(problems.some((problem) => problem.startsWith("could not listen"))).toBe(true);
-  expect(await device.invoke("inf:app:healthcheck", [])).toMatchObject({
+  expect(await device.invoke("gm:app:healthcheck", [])).toMatchObject({
     protocolVersion: PROTOCOL_VERSION,
   });
 
@@ -53,7 +53,7 @@ it("keeps a device that came in on loopback while an address comes and goes", as
   at.link();
   await at.connection.settled();
   expect(at.connection.listening()).toEqual([`127.0.0.1:${at.port}`]);
-  expect(await device.invoke("inf:app:healthcheck", [])).toMatchObject({
+  expect(await device.invoke("gm:app:healthcheck", [])).toMatchObject({
     protocolVersion: PROTOCOL_VERSION,
   });
   expect(closed).toBe(false);

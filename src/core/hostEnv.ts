@@ -10,7 +10,7 @@ import { readWindowsSavedPath } from "./windowsSavedPath";
  * The environment every child the core starts runs with.
  *
  * An app macOS opened from the Dock or Finder inherits launchd's search
- * path - on a stock Mac only /usr/bin:/bin:/usr/sbin:/sbin - so a crewmate's
+ * path - on a stock Mac only /usr/bin:/bin:/usr/sbin:/sbin - so a helper's
  * shell, a dependency install, git, and Claude's client (and every shell
  * that client runs) could not see node, pnpm, gh, or anything
  * else the person installed. The person's own shell knows where those live,
@@ -233,8 +233,8 @@ function settingsSearchPath(
 
 /**
  * Git that never prompts, and reaches a code host the app signs in to only
- * through the app's git endpoint (`docs/forge.md`, "Crew git through the
- * app"). Every child the core starts - host git, a crewmate's shell,
+ * through the app's git endpoint (`docs/forge.md`, "Studio git through the
+ * app"). Every child the core starts - host git, a helper's shell,
  * Claude's client and whatever it runs - carries:
  *
  * - `GIT_TERMINAL_PROMPT=0`: no child ever waits on a terminal nobody sees.
@@ -336,7 +336,7 @@ export function gitRouteParameters(): string[] {
 
 /**
  * The settings the app was started with, less another app's route: an app
- * started from a crewmate's shell (a test run) would otherwise send its
+ * started from a helper's shell (a test run) would otherwise send its
  * children's git to that app's endpoint, since git keeps the first of two
  * equal `insteadOf` matches.
  */
@@ -350,7 +350,7 @@ function inheritedParameters(): string[] {
 
 /**
  * A task's shell with its key for the app's git endpoint laid in: every
- * crewmate's shell, whatever its client, takes its environment through
+ * helper's shell, whatever its client, takes its environment through
  * `withTaskShell`, so the key reaches each command the task runs. Unchanged
  * before the endpoint opens.
  */
@@ -437,7 +437,7 @@ function gitRouteVariables(): NodeJS.ProcessEnv {
  * The app's own git (git integration phase 2, `workspace/bundledGit.ts`):
  * the binary every host git runs, the environment that git is told where
  * its parts are with, and the directory whose one file is the `git` a
- * crewmate's shell finds first. Unset until the composition root resolves
+ * helper's shell finds first. Unset until the composition root resolves
  * it, and unset for good when this build carries none - then every git is
  * the one the search path finds.
  */
@@ -463,7 +463,7 @@ export function bundledGit(): BundledGit | undefined {
  * The search path every child runs with (see `mergeSearchPath`, or
  * `settingsSearchPath` when a settings file named the folders), with the
  * app's git directory ahead of everything when there is one: `git` in a
- * crewmate's shell is the app's, and every other program the Mac has stays
+ * helper's shell is the app's, and every other program the Mac has stays
  * visible behind it. On Windows, Windows' saved `Path` stands where a Mac's
  * shell answer does (`windowsSavedEntries`), and the Git for Windows the app
  * chose (`windowsGit.ts`) adds its `cmd` folder after the rest when the path
@@ -547,7 +547,7 @@ export function withTaskShell(
  * A `git bisect run` step, a hook or a `rebase --exec` in a linked working
  * copy runs with `GIT_DIR` set. An app started there must not hand it on:
  * its own git would then commit into that repository and write its identity
- * into the settings every working copy of it reads, and a crewmate's git
+ * into the settings every working copy of it reads, and a helper's git
  * would answer for that repository instead of its own working copy.
  */
 export const REPOSITORY_GIT_VARIABLES = [
@@ -587,7 +587,7 @@ export function hostEnv(extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
   delete inherited[SHELL_ID_ENV];
   delete inherited.FM3000_SHELL_CAP_MS; // the older name still reads as this limit
   // `pnpm dev`'s starter folder names this app's own starter: an app a child
-  // starts, such as a crewmate's test run, never reads its session or asks it to update.
+  // starts, such as a helper's test run, never reads its session or asks it to update.
   for (const prefix of SETTING_PREFIXES) delete inherited[`${prefix}${DEV_STARTER_SETTING}`];
   for (const name of REPOSITORY_GIT_VARIABLES) delete inherited[name];
   for (const name of INHERITED_GIT_ROUTE) delete inherited[name];

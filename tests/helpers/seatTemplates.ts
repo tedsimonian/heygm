@@ -1,8 +1,8 @@
 import type { TemplateDrop } from "../../src/core/axi/appToolCommands";
 import { appCommandLines, splitAppCommands } from "../../src/core/axi/appToolSwitch";
 import { seatCommandsNote } from "../../src/core/axi/seatCommands";
-import { crewmateToolsFor } from "../../src/core/pi/crewmateTaskTools";
-import { firstmateTools } from "./firstmateTools";
+import { helperToolsFor } from "../../src/core/pi/helperTaskTools";
+import { gmTools } from "./gmTools";
 
 /** The file the list is written to, from the repository's root. */
 export const SEAT_TEMPLATES_FILE = "src/core/axi/seatTemplates.generated.txt";
@@ -10,19 +10,19 @@ export const SEAT_TEMPLATES_FILE = "src/core/axi/seatTemplates.generated.txt";
 /**
  * Every call template a seat is served on commands, and each template field whose description
  * became its bare name. The templates are built from the tools' own text by the app's own code,
- * and the same words reach every runtime: neither the crewmate's tools nor the first mate's note
- * take a runtime, so a seat's template is one reading. A crewmate's shell carries the file forms;
+ * and the same words reach every runtime: neither the helper's tools nor the GM's note
+ * take a runtime, so a seat's template is one reading. A helper's shell carries the file forms;
  * a fenced reader's command tool carries none (`files`).
  */
 export async function seatTemplates(): Promise<{ text: string; drops: TemplateDrop[] }> {
   const drops: TemplateDrop[] = [];
-  const crew = splitAppCommands(crewmateToolsFor("commands")).commands;
+  const studio = splitAppCommands(helperToolsFor("commands")).commands;
   const sections = [
-    ["helper, every runtime, commands in its shell", appCommandLines(crew, true, drops)],
-    ["helper reader, every runtime, commands through a tool", appCommandLines(crew, false, [])],
+    ["helper, every runtime, commands in its shell", appCommandLines(studio, true, drops)],
+    ["helper reader, every runtime, commands through a tool", appCommandLines(studio, false, [])],
     [
       "GM, every runtime, commands through its command tool",
-      seatCommandsNote(await firstmateTools(), drops).split("\n"),
+      seatCommandsNote(await gmTools(), drops).split("\n"),
     ],
   ] as const;
   const text = [

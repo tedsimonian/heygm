@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { BATCH_STORIES_MARKER } from "../../presentationText";
 import { GitHubForge } from "./githubForge";
 
-// Intent: the captain's approved plan for batches of their own, piece 1: a batch merges
+// Intent: the person's approved plan for batches of their own, piece 1: a batch merges
 // "keeping one commit per change: GitHub's rebase merge where allowed, else a merge
 // commit", the merge way is chosen "from host facts", the batch branch is deleted after
 // the merge, and a change that had its own pull request has it closed with a link.
@@ -169,7 +169,7 @@ describe("merging a batch's pull request on GitHub", () => {
     expect(await forge.putIn(batch, head, "rebase")).toEqual({
       sha: "4d6f8a0c1e3a5c7e9b1d3f5a7c9e1b3d5f7a9c2b",
     });
-    // The read after it looks for where main stood before the rebase (INF-15112); unanswered here.
+    // The read after it looks for where main stood before the rebase; unanswered here.
     expect(calls).toEqual([
       {
         method: "PUT",
@@ -274,7 +274,7 @@ describe("the checks of a batch's pull request on GitHub", () => {
       complete: true,
     });
     // A change's own pull request keeps its rule: only the runs the pull request started.
-    const own = { ...batch, branch: "fm/task-94c93b40" };
+    const own = { ...batch, branch: "heygm/task-94c93b40" };
     expect(await atTheVersion().checks(own)).toMatchObject({ items: [], complete: true });
   });
 });
@@ -320,7 +320,7 @@ describe("clearing up after a batch on GitHub", () => {
       {
         number: 27,
         url: null,
-        branch: "fm/task-parser",
+        branch: "heygm/task-parser",
         headSha: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
       },
       note,
@@ -332,7 +332,7 @@ describe("clearing up after a batch on GitHub", () => {
   });
 });
 
-// Intent: the captain's choice "Your approval" on the plan for outside pull requests joining
+// Intent: the person's choice "Your approval" on the plan for outside pull requests joining
 // the merge batch: the click sends one approving review at the approved version, with no words.
 describe("approving an outside pull request on GitHub", () => {
   it("sends one approving review at the approved version and nothing else", async () => {
@@ -351,7 +351,7 @@ describe("approving an outside pull request on GitHub", () => {
 // Intent: a bug being fixed, in the words of its task: a batch's pull request opens "with
 // complete, accessible change information when their combined stories exceed the host's
 // description limit". The stories past the description are the app's own comments, read,
-// written and deleted by id with the captain's sign-in, and never a person's.
+// written and deleted by id with the person's sign-in, and never a person's.
 describe("the comments that carry a batch's stories on GitHub", () => {
   const stories = `${BATCH_STORIES_MARKER}\n\nStories of this batch's changes that did not fit in its description.`;
 

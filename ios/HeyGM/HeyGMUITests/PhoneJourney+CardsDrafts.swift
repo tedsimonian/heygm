@@ -2,14 +2,14 @@ import XCTest
 
 /// The cards-drafts part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-5445 piece 2: the phone reads and writes the same card drafts as every other screen (docs/ios.md, "Unsent
-    /// picks on the phone"), and the captain: "make sure the words are not literally resending on every keystroke".
+    /// The phone reads and writes the same card drafts as every other screen (docs/ios.md, "Unsent
+    /// picks on the phone"), and the person: "make sure the words are not literally resending on every keystroke".
     /// Data: the phone home's `draft-card`, a decision with two required questions, on the test home's real core, whose
     /// `draft-elsewhere` changes the card's draft as a window on a Mac would. Completion: a pick on the phone reaches the
     /// computer's draft; words typed key by key reach it in at most two changes; a note queued on the phone reaches it;
     /// another screen's pick shows in the body, its words in the card's field and its comment on the note, and all three
     /// show again after the app starts again; a pick made out of reach reaches the draft once the computer is back; and the
-    /// captain's choice takes the draft away. It fails when the phone keeps a draft to itself, sends one change a key,
+    /// person's choice takes the draft away. It fails when the phone keeps a draft to itself, sends one change a key,
     /// keeps its notes to itself, forgets a draft at a restart, or drops a pick made out of reach.
     func testCardDrafts() async throws {
         try await launchJoined()
@@ -27,7 +27,7 @@ extension PhoneJourney {
         let picked = try await waitForDraft(["answers": ["day": ["tuesday"]]])
         let before = try XCTUnwrap((picked["draft"] as? [String: Any])?["revision"] as? Int)
 
-        // Words typed key by key go once the captain pauses, never one change a key.
+        // Words typed key by key go once the person pauses, never one change a key.
         let typed = "Book the launch for Tuesday"
         let reply = keyboardInput("card-reply")
         revealForProbe(reply, in: app.scrollViews["card-scroll"].firstMatch)
@@ -36,7 +36,7 @@ extension PhoneJourney {
         let typedIn = try await waitForDraft(["words": typed])
         let worded = (typedIn["changes"] as? [[String: Any]] ?? []).filter { $0["words"] != nil }
         let after = try XCTUnwrap((typedIn["draft"] as? [String: Any])?["revision"] as? Int)
-        print("INF-5453 \(typed.count) keys sent \(worded.count) changes; the draft's revision moved \(before) to \(after)")
+        print("HGM-5453 \(typed.count) keys sent \(worded.count) changes; the draft's revision moved \(before) to \(after)")
         XCTAssertGreaterThan(worded.count, 0)
         XCTAssertLessThanOrEqual(worded.count, 2, "\(typed.count) keys sent \(worded.count) changes: \(worded)")
         XCTAssertEqual(after - before, worded.count, "Each change the phone sent moved the draft's revision once")

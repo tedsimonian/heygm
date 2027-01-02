@@ -1,19 +1,19 @@
 /**
- * A kept merge held by a review the host requires (INF-8759 piece 1,
+ * A kept merge held by a review the host requires (an earlier task,
  * docs/forge.md, "A review the host requires"), as the settle owners hold
  * it: the merge card's words while the review is still owed, the click
  * waiting on that review, the task resting on its reviewers, and the timed
  * read merging the approved version once the host reads it clean.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts); the kept merge fixture
- * (tests/helpers/crewHarnessGit.ts) is a real project folder.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts); the kept merge fixture
+ * (tests/helpers/studioHarnessGit.ts) is a real project folder.
  */
 
 import { MERGE_WORDS } from "@shared/vocabulary";
 import { workPostureLabel } from "@shared/workPosture";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
-import { APPROVED, approved } from "../../../tests/helpers/crewHarnessGit";
+import { fakeStudioTimersEachTest, tick } from "../../../tests/helpers/studioHarness";
+import { APPROVED, approved } from "../../../tests/helpers/studioHarnessGit";
 import { ForgeError } from "../forge";
 import type { TaskRecord } from "../storage/taskRecords";
 import { Ticker } from "./ticker";
@@ -28,10 +28,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("a kept merge held by a review the host requires (INF-8759)", () => {
-  // INF-8759's approved plan, piece 1: "At green, the merge button reads
+describe("a kept merge held by a review the host requires", () => {
+  // An approved plan, piece 1: "At green, the merge button reads
   // Merge once approved while the fact is required", "a kept merge held by
   // a review waits on a new review wait, read every 5 minutes. It merges at
   // the approved version once the host reads it clean", and "that task
@@ -77,7 +77,7 @@ describe("a kept merge held by a review the host requires (INF-8759)", () => {
     expect(retryAt - Date.now()).toBeGreaterThan(4 * 60_000);
     expect(retryAt - Date.now()).toBeLessThanOrEqual(5 * 60_000);
     // A read GitHub cannot answer says nothing new: the wait stays the
-    // review's, never another hold and back (INF-8780 review, f3).
+    // review's, never another hold and back (an earlier task review, f3).
     h.forge.review = { state: "unknown" };
     vi.setSystemTime(retryAt + 1);
     ticker.tick();
@@ -92,12 +92,12 @@ describe("a kept merge held by a review the host requires (INF-8759)", () => {
     vi.setSystemTime((h.authorization()?.retryAt ?? 0) + 1);
     ticker.tick();
     await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
-    // The quiet was the review's: the idle crewmate was never nudged.
-    expect(h.crewmate.promptCalls).toHaveLength(1);
+    // The quiet was the review's: the idle helper was never nudged.
+    expect(h.helper.promptCalls).toHaveLength(1);
     await h.supervisor.disposeAll();
   });
 
-  // INF-8780 f1, the captain's answer: "Show Merge the pull request for such
+  // An earlier task f1, the person's answer: "Show Merge the pull request for such
   // sign-ins; still merges at once."
   it("offers Merge the pull request to a sign-in the host lets skip the review, and the click merges at once", async () => {
     const h = await approved();
@@ -114,7 +114,7 @@ describe("a kept merge held by a review the host requires (INF-8759)", () => {
     await h.supervisor.disposeAll();
   });
 
-  // The rule the captain's merge card rests on (INF-8759): a merge goes only
+  // The rule the person's merge card rests on: a merge goes only
   // after the click and the host's approval, at the approved version.
   it("never merges a version pushed while the review is owed", async () => {
     const h = await approved();
@@ -138,7 +138,7 @@ describe("a kept merge held by a review the host requires (INF-8759)", () => {
     h.forge.review = undefined;
     vi.setSystemTime((h.authorization()?.retryAt ?? 0) + 1);
     ticker.tick();
-    // The pushed version is not the approved one: it waits for the crewmate
+    // The pushed version is not the approved one: it waits for the helper
     // to declare it, and nothing merges.
     await vi.waitFor(() =>
       expect(h.authorization()).toMatchObject({
@@ -166,13 +166,13 @@ function mergesApproved(events: readonly HostEvent[]): boolean {
   return approve >= 0 && (push < 0 || approve < push);
 }
 
-// INF-8759, the rule the captain's merge click rests on: "a merge goes only
+// The rule the person's merge click rests on: "a merge goes only
 // after your click and the host's approval, at the approved version", for a
-// sign-in the host does not let skip the review (INF-8780 f1, the captain's
+// sign-in the host does not let skip the review (an earlier task f1, the person's
 // answer: such a sign-in is offered a plain merge that merges at once).
 // Bounded check: every sequence of two host events after the click, each
 // followed by the kept approval's own run, on the real supervisor.
-describe("for a sign-in that cannot skip the review, a merge goes only after the click and the host's approval, at the approved version (INF-8759)", () => {
+describe("for a sign-in that cannot skip the review, a merge goes only after the click and the host's approval, at the approved version", () => {
   const sequences = HOST_EVENTS.flatMap((first) =>
     HOST_EVENTS.map((second) => [first, second] as const),
   );

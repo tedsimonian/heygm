@@ -17,7 +17,7 @@ export const taskReferenceSchema = z.object({
   /** The task the name resolved to when it was recorded; null when it named none. */
   targetId: z.string().nullable(),
   /** Who recorded it; null on a reference saved before relationships were recorded. */
-  actor: z.enum(["captain", "firstmate", "crewmate", "supervisor", "host"]).nullable(),
+  actor: z.enum(["person", "gm", "helper", "supervisor", "host"]).nullable(),
   /** When it was recorded; null on a reference saved before relationships were recorded. */
   recordedAt: z.number().nullable(),
 });
@@ -143,7 +143,7 @@ export class TaskReferenceStore {
    * its key, as `TaskService.resolve` reads a name: an id exactly, a key in
    * any case. The answer-delivery sweep reads it for every task a message
    * covers, so it seeks the name through `task_references_name`
-   * (queryIndexes.ts) instead of walking every reference (INF-2971's first
+   * (queryIndexes.ts) instead of walking every reference (an earlier task's first
    * finding); the exact id comparison then runs on the rows it found.
    */
   taskIdsNaming(kind: TaskReferenceKind, id: string, key: string | null): string[] {

@@ -13,7 +13,7 @@ import {
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-17172, the captain's pick to split the shared files most changes clash
+ * The person's pick to split the shared files most changes clash
  * on: a new migration is a file of its own, and "migrations keep their exact
  * order and numbers". A saved database knows a step by its place alone, so a
  * step on main keeps its place whatever a change or a batch brings.

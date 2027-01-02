@@ -5,7 +5,7 @@ import { seededHome, subscribed } from "./freshHome";
 import { answerStack, cardLeave, shownEntry } from "./stack";
 import { openSize, openWindow } from "./window";
 
-// INF-624, from the stage-reveals journey: the card after the next one is
+// From the stage-reveals journey: the card after the next one is
 // prepared once the next card's height easing has finished
 // (docs/renderer.md). On a MacBook the easing's animation clock started
 // 1.85 ms ahead of the page clock its deadline was read on, so it finished
@@ -17,7 +17,7 @@ const SHORT_NOTE = "A short harbour note";
 const TALL_NOTE = "A tall harbour note";
 const LATER_NOTE = "A later harbour note";
 
-/** The prepared entry's frame, the next card's page the stage draws while the captain reads. */
+/** The prepared entry's frame, the next card's page the stage draws while the person reads. */
 const warmFrame = () =>
   document.querySelector<HTMLIFrameElement>('[data-card-layer] [data-stage-entry="warm"] iframe');
 

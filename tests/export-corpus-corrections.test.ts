@@ -1,8 +1,8 @@
 import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { KnowledgeService } from "@core/knowledge/knowledgeService";
-import { CaptainOverrides, type CaptainOverridesHost } from "@core/orchestrator/captainOverrides";
-import { FIRSTMATE_CONTRACT_VERSION } from "@core/pi/piResources";
+import { PersonOverrides, type PersonOverridesHost } from "@core/orchestrator/personOverrides";
+import { GM_CONTRACT_VERSION } from "@core/pi/piResources";
 import { openDatabase } from "@core/storage/db";
 import { InboxStore } from "@core/storage/inboxStore";
 import { seedTask } from "@core/tasks/seedTask";
@@ -33,21 +33,21 @@ import { scratchDir } from "./helpers/scratchDirs";
 import { seedDelivery } from "./helpers/taskDelivery";
 
 /**
- * The corrected offline export, proven the way the captain's own evidence
+ * The corrected offline export, proven the way the person's own evidence
  * would exercise it: a fixture userData built with the app's OWN migrations
- * and stores, session transcripts in the shapes `FirstmateAgent` actually
+ * and stores, session transcripts in the shapes `GmAgent` actually
  * writes today, and the REAL export CLI invoked over them. Every assertion
  * reads the exported files - the corpus a training run would consume - not
  * the exporter's source.
  *
  * What the pre-correction exporter got wrong, and what is pinned here:
  *
- *  - an operational drain wears the same context block as a captain turn,
- *    and was exported as a captain turn with no words;
- *  - a captain turn carrying pending wakes (the wake diet) lost them into
+ *  - an operational drain wears the same context block as a person turn,
+ *    and was exported as a person turn with no words;
+ *  - a person turn carrying pending wakes (the wake diet) lost them into
  *    the context blob;
  *  - a card was read through pre-P1 reserved action ids, so a settle button
- *    counted as a steer and a host withdrawal as a captain dismissal;
+ *    counted as a steer and a host withdrawal as a person dismissal;
  *  - a card's shape was exported as gold intent;
  *  - a decision never joined the work it was about;
  *  - backup copies of the sessions directory double-counted every turn;
@@ -123,7 +123,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     cpSync(template, dir, { recursive: true });
     // Fork headers contain an absolute parent path. Rebase that link too, so
     // a mutation of the copied parent cannot reach the shared template.
-    const forkPath = join(dir, "firstmate", "sessions", "2026-09-11T10-00-00-000Z_sess-fork.jsonl");
+    const forkPath = join(dir, "gm", "sessions", "2026-09-11T10-00-00-000Z_sess-fork.jsonl");
     const [header, ...entries] = readFileSync(forkPath, "utf8").split("\n");
     const fork = JSON.parse(header ?? "") as { parentSession: string };
     fork.parentSession = join(dir, relative(template, fork.parentSession));
@@ -181,14 +181,14 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     // The wake is carried verbatim, not folded into the context blob.
     expect(drain?.ops).toEqual([FAILED_WAKE]);
     expect(drain?.user).toBeNull();
-    expect(drain?.context).toContain("[fm-op] context (not the user)");
+    expect(drain?.context).toContain("[gm-op] context (not the user)");
     expect(drain?.context).not.toContain("failed: provider timeout");
     expect(drain?.observed_class).toBe("steer");
-    // No captain turn may claim the drain's words.
+    // No person turn may claim the drain's words.
     expect(dispatch.some((record) => record.kind === "user" && record.user === "")).toBe(false);
   });
 
-  it("does not invent captain input from a user marker quoted by a wake", () => {
+  it("does not invent person input from a user marker quoted by a wake", () => {
     const row = dispatch.find((record) => record.ops.includes(QUOTED_USER_MARKER_WAKE));
     expect(row).toBeDefined();
     expect(row?.kind).toBe("op");
@@ -203,7 +203,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     );
   });
 
-  it("reads a captain turn that carried pending wakes as mixed, keeping both halves", () => {
+  it("reads a person turn that carried pending wakes as mixed, keeping both halves", () => {
     const mixed = turnSaying("What is going on with the rollout?");
     expect(mixed.kind).toBe("mixed");
     expect(mixed.ops).toEqual([GATE_WAKE]);
@@ -214,21 +214,21 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     expect(mixed.observed_class).toBe("answer");
   });
 
-  it("preserves an fm-op paragraph inside the captain's words", () => {
+  it("preserves a gm-op paragraph inside the person's words", () => {
     const row = turnSaying("Analyze this:");
     expect(row.kind).toBe("user");
     expect(row.ops).toEqual([]);
-    expect(row.user).toBe("Analyze this:\n\n[fm-op] sample log from the user.");
+    expect(row.user).toBe("Analyze this:\n\n[gm-op] sample log from the user.");
     expect(row.kind_unknown).toBe(false);
   });
 
-  it("keeps an ambiguous fm-op paragraph inside context", () => {
+  it("keeps an ambiguous gm-op paragraph inside context", () => {
     const row = turnSaying("What did the note say?");
     expect(row.kind).toBe("user");
     expect(row.ops).toEqual([]);
-    expect(row.context).toContain("[fm-op] pasted note text\nstill context");
+    expect(row.context).toContain("[gm-op] pasted note text\nstill context");
     expect(row.ambiguous_wakes).toEqual([
-      expect.stringContaining("[fm-op] pasted note text\nstill context"),
+      expect.stringContaining("[gm-op] pasted note text\nstill context"),
     ]);
     expect(row.kind_basis).toBe("ambiguous-context");
     expect(row.kind_unknown).toBe(true);
@@ -238,15 +238,15 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     const row = turnSaying("What title is open?");
     expect(row.kind).toBe("user");
     expect(row.ops).toEqual([]);
-    expect(row.context).toContain('[fm-op] text embedded after self-source"');
+    expect(row.context).toContain('[gm-op] text embedded after self-source"');
     expect(row.ambiguous_wakes).toEqual([
-      expect.stringContaining('[fm-op] text embedded after self-source"'),
+      expect.stringContaining('[gm-op] text embedded after self-source"'),
     ]);
     expect(row.kind_basis).toBe("ambiguous-context");
     expect(row.kind_unknown).toBe(true);
   });
 
-  it("preserves captain whitespace after the user boundary", () => {
+  it("preserves person whitespace after the user boundary", () => {
     const row = dispatch.find((record) => record.user === "  pasted sample  ");
     expect(row).toBeDefined();
     expect(row?.kind).toBe("mixed");
@@ -263,7 +263,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       task_id: "t-work",
       task_via: "task-event",
       resolution: "acted",
-      resolved_by: "captain",
+      resolved_by: "person",
     });
     // The work rides the record too, not just the card id.
     expect(asked.outcome.tasks.map((task) => task.task_id)).toContain("t-work");
@@ -327,7 +327,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       revisions: 1,
       actions: [{ id: "merge-credential", effect: { kind: "merge", after: "close" } }],
       resolution: "acted",
-      captain_contact: "settle",
+      person_contact: "settle",
     });
 
     const byTitle = exportCardCase(
@@ -348,7 +348,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
 
     const resultCredential = exportCardCase(
       "Recover the id after a credential-bearing result.",
-      "card-fm-result-credential",
+      "card-gm-result-credential",
       "Credential result card",
       {
         task_id: "t-work",
@@ -364,19 +364,19 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
         ],
       },
       true,
-      `Card shown: Authorization: Bearer ${PLANTED.lineageResult} (card-fm-result-credential)`,
+      `Card shown: Authorization: Bearer ${PLANTED.lineageResult} (card-gm-result-credential)`,
     );
     expect(resultCredential.outcome.cards[0]).toMatchObject({
-      card_id: "card-fm-result-credential",
+      card_id: "card-gm-result-credential",
       found: true,
       joined_via: "tool-result-id",
       task_id: "t-work",
       actions: [{ id: "open-result", effect: { kind: "open", target: "settings" } }],
       resolution: "acted",
-      captain_contact: "open",
+      person_contact: "open",
     });
 
-    for (const cardId of ["card-t-work-credential-title", "card-fm-result-credential"]) {
+    for (const cardId of ["card-t-work-credential-title", "card-gm-result-credential"]) {
       const exported = readFileSync(join(dir, `corpus-${cardId}`, "dispatch.jsonl"), "utf8");
       expect(exported).not.toContain(PLANTED.lineageTitle);
       expect(exported).not.toContain(PLANTED.lineageResult);
@@ -388,14 +388,14 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     const [card] = turnSaying("Is it ready?").outcome.cards;
     expect(card?.chosen_action).toBe("merge-pr");
     expect(card?.chosen_effect).toMatchObject({ kind: "merge", after: "close" });
-    expect(card?.captain_contact).toBe("settle");
-    expect(raw.dispatch).not.toContain('"captain_contact":"steer"');
+    expect(card?.person_contact).toBe("settle");
+    expect(raw.dispatch).not.toContain('"person_contact":"steer"');
     // The supervision half reads the same card the same way.
     const escalations = raw.supervision
       .trim()
       .split("\n")
-      .map((line) => JSON.parse(line) as { card: { captain_contact?: string } | null });
-    expect(escalations[0]?.card?.captain_contact).toBe("settle");
+      .map((line) => JSON.parse(line) as { card: { person_contact?: string } | null });
+    expect(escalations[0]?.card?.person_contact).toBe("settle");
   });
 
   it("separates the escalation shape from the resolution-time action shape", () => {
@@ -427,7 +427,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
                 basis: string;
               };
               chosen_effect?: { kind?: string; mode?: string } | null;
-              captain_contact?: string;
+              person_contact?: string;
               resolution?: string;
             } | null;
             label: {
@@ -480,14 +480,14 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       resolution: "open",
       resolution_version: { requested_at: null, selected_at: null, basis: "open" },
       chosen_effect: null,
-      captain_contact: "none",
+      person_contact: "none",
     });
     expect(open?.card?.resolution_actions).toBeUndefined();
   });
 
-  it("never reads an emitter's withdrawal as the captain's dismissal", () => {
+  it("never reads an emitter's withdrawal as the person's dismissal", () => {
     const [card] = turnSaying("Anything else?").outcome.cards;
-    expect(card).toMatchObject({ resolution: "retired", resolved_by: "firstmate" });
+    expect(card).toMatchObject({ resolution: "retired", resolved_by: "gm" });
     const escalations = raw.supervision
       .trim()
       .split("\n")
@@ -513,11 +513,11 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "open-settings",
       chosen_effect: null,
       effect_source: null,
-      author: "firstmate",
-      captain_contact: "none",
+      author: "gm",
+      person_contact: "none",
     });
 
-    const crewRow = exportCardCase(
+    const studioRow = exportCardCase(
       "Use the helper action.",
       "card-t-work-6",
       "Helper free-form action",
@@ -528,12 +528,12 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
         actions: [{ id: "use-postgres", label: "Use Postgres", default: true }],
       },
     );
-    expect(crewRow.outcome.cards[0]).toMatchObject({
+    expect(studioRow.outcome.cards[0]).toMatchObject({
       chosen_action: "use-postgres",
       chosen_effect: null,
       effect_source: null,
-      author: "crewmate",
-      captain_contact: "steer",
+      author: "helper",
+      person_contact: "steer",
     });
   });
 
@@ -551,7 +551,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       body: "<p>Original choice.</p>",
       actions: [{ id: "choose-a" }],
       resolution: "retired",
-      captain_contact: "withdrawn",
+      person_contact: "withdrawn",
     });
     expect(current.outcome.cards[0]).toMatchObject({
       joined_via: "tool-result-id",
@@ -560,7 +560,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       actions: [{ id: "merge-current", effect: { kind: "merge", after: "close" } }],
       resolution: "acted",
       chosen_effect: { kind: "merge", after: "close" },
-      captain_contact: "settle",
+      person_contact: "settle",
     });
   });
 
@@ -587,7 +587,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "close",
       resolution: "acted",
       chosen_effect: { kind: "open", target: "settings" },
-      captain_contact: "open",
+      person_contact: "open",
     });
   });
 
@@ -614,13 +614,13 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "close",
       resolution: "dismissed",
       chosen_effect: null,
-      captain_contact: "dismissed",
+      person_contact: "dismissed",
     });
     expect(dismissed.label.confidence).toBe("contradicted");
 
     const acted = exportCardCase(
       "Use the taskless close action.",
-      "card-fm-close-acted",
+      "card-gm-close-acted",
       "Taskless close action",
       {
         standalone: true,
@@ -639,14 +639,14 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     expect(acted.outcome.cards[0]).toMatchObject({
       chosen_action: "close",
       resolution: "acted",
-      resolved_by: "captain",
+      resolved_by: "person",
       chosen_effect: { kind: "open", target: "settings" },
-      captain_contact: "open",
+      person_contact: "open",
     });
 
     const tasklessDismissed = exportCardCase(
       "Dismiss the taskless close action.",
-      "card-fm-close-dismissed",
+      "card-gm-close-dismissed",
       "Taskless dismissed close",
       {
         standalone: true,
@@ -665,9 +665,9 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     expect(tasklessDismissed.outcome.cards[0]).toMatchObject({
       chosen_action: "close",
       resolution: "dismissed",
-      resolved_by: "captain",
+      resolved_by: "person",
       chosen_effect: null,
-      captain_contact: "dismissed",
+      person_contact: "dismissed",
     });
   });
 
@@ -694,7 +694,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "dismissed",
       resolution: "acted",
       chosen_effect: { kind: "open", target: "subscriptions" },
-      captain_contact: "open",
+      person_contact: "open",
     });
 
     const chromeDismissed = exportCardCase(
@@ -719,12 +719,12 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "close",
       resolution: "dismissed",
       chosen_effect: null,
-      captain_contact: "dismissed",
+      person_contact: "dismissed",
     });
 
     const withdrawnAction = exportCardCase(
       "Use the declared withdrawn action.",
-      "card-fm-withdrawn-acted",
+      "card-gm-withdrawn-acted",
       "Declared withdrawn action",
       {
         standalone: true,
@@ -744,12 +744,12 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "withdrawn",
       resolution: "acted",
       chosen_effect: { kind: "open", target: "settings" },
-      captain_contact: "open",
+      person_contact: "open",
     });
 
     const retiredWithdrawn = exportCardCase(
       "Withdraw the declared withdrawn action.",
-      "card-fm-withdrawn-retired",
+      "card-gm-withdrawn-retired",
       "Retired withdrawn action",
       {
         standalone: true,
@@ -769,12 +769,12 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "withdrawn",
       resolution: "retired",
       chosen_effect: null,
-      captain_contact: "withdrawn",
+      person_contact: "withdrawn",
     });
 
     const closedAction = exportCardCase(
       "Use the taskless declared closed action.",
-      "card-fm-closed-acted",
+      "card-gm-closed-acted",
       "Declared closed action",
       {
         standalone: true,
@@ -793,14 +793,14 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     expect(closedAction.outcome.cards[0]).toMatchObject({
       chosen_action: "closed",
       resolution: "acted",
-      resolved_by: "captain",
+      resolved_by: "person",
       chosen_effect: { kind: "open", target: "subscriptions" },
-      captain_contact: "open",
+      person_contact: "open",
     });
 
     const retiredClosed = exportCardCase(
       "Withdraw the taskless declared closed action.",
-      "card-fm-closed-retired",
+      "card-gm-closed-retired",
       "Retired closed action",
       {
         standalone: true,
@@ -819,9 +819,9 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     expect(retiredClosed.outcome.cards[0]).toMatchObject({
       chosen_action: "closed",
       resolution: "retired",
-      resolved_by: "firstmate",
+      resolved_by: "gm",
       chosen_effect: null,
-      captain_contact: "withdrawn",
+      person_contact: "withdrawn",
     });
   });
 
@@ -848,7 +848,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "landed",
       resolution: "acted",
       chosen_effect: { kind: "merge", after: "close" },
-      captain_contact: "settle",
+      person_contact: "settle",
     });
 
     const closed = exportCardCase(
@@ -866,8 +866,8 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "closed",
       resolution: "acted",
       chosen_effect: null,
-      author: "crewmate",
-      captain_contact: "steer",
+      author: "helper",
+      person_contact: "steer",
     });
 
     const bare = exportCardCase(
@@ -884,7 +884,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "landed",
       resolution: "retired",
       chosen_effect: null,
-      captain_contact: "withdrawn",
+      person_contact: "withdrawn",
     });
   });
 
@@ -905,7 +905,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "keep",
       resolution: "dismissed",
       chosen_effect: null,
-      captain_contact: "dismissed",
+      person_contact: "dismissed",
     });
   });
 
@@ -927,11 +927,11 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       chosen_action: "open-settings",
       chosen_effect: { kind: "open", target: "settings" },
       effect_source: "legacy-id",
-      captain_contact: "open",
+      person_contact: "open",
     });
   });
 
-  it("keeps a captain-confirmed duplicate closure as a withdrawal", () => {
+  it("keeps a person-confirmed duplicate closure as a withdrawal", () => {
     const row = exportCardCase("Show the repeated note.", "card-t-work-5", "Repeated note", {
       task_id: "t-work",
       title: "Repeated note",
@@ -941,15 +941,15 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     expect(card).toMatchObject({
       chosen_action: "duplicate",
       resolution: "retired",
-      resolved_by: "captain",
-      captain_contact: "withdrawn",
+      resolved_by: "person",
+      person_contact: "withdrawn",
     });
   });
 
   it("uses a taskless card's linked decision actor", () => {
     const row = exportCardCase(
       "Show the withdrawn proposal.",
-      "card-fm-withdrawn",
+      "card-gm-withdrawn",
       "Withdrawn proposal",
       {
         standalone: true,
@@ -961,8 +961,8 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     expect(row.outcome.cards[0]).toMatchObject({
       chosen_action: "proceed",
       resolution: "retired",
-      resolved_by: "firstmate",
-      captain_contact: "withdrawn",
+      resolved_by: "gm",
+      person_contact: "withdrawn",
     });
   });
 
@@ -1024,11 +1024,11 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     expect(unstamped.contract).toBeNull();
     // The version this checkout serves is reported once, as the exporter's
     // own, and is never stamped onto a historical turn.
-    expect(manifest.exporter_contract_version).toBe(FIRSTMATE_CONTRACT_VERSION);
+    expect(manifest.exporter_contract_version).toBe(GM_CONTRACT_VERSION);
     expect(manifest.dispatch.by_contract_version.unstamped).toBeGreaterThan(0);
     expect(manifest.dispatch.by_contract_version["1.1"]).toBeGreaterThan(0);
-    expect(manifest.dispatch.by_contract_version[FIRSTMATE_CONTRACT_VERSION]).toBeUndefined();
-    expect(raw.dispatch).not.toContain(`"version":"${FIRSTMATE_CONTRACT_VERSION}"`);
+    expect(manifest.dispatch.by_contract_version[GM_CONTRACT_VERSION]).toBeUndefined();
+    expect(raw.dispatch).not.toContain(`"version":"${GM_CONTRACT_VERSION}"`);
   });
 
   it("rolls up how carefully the fleet shipped, scored by the one home (phase 4)", () => {
@@ -1044,8 +1044,8 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     expect(rigor.by_risk).toEqual({ medium: 1 });
     expect(rigor.reviewed_changes).toBe(1);
     expect(rigor.cap_hits).toBe(0);
-    // Each override the captain's words declared, per hold kind it passed:
-    // two declared, one taken back between them (INF-484 move 8).
+    // Each override the person's words declared, per hold kind it passed:
+    // two declared, one taken back between them (an earlier task move 8).
     expect(rigor.overrides_by_hold).toEqual({ checks: 2, waits: 1 });
     // The numbers are the metric module's, not a second implementation: the
     // findings are counted off the reviewer's own report, and the CI rounds
@@ -1069,12 +1069,12 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
   });
 
   it("lists each override with its task, time, holds, span, route and the one it replaced", () => {
-    // One shipped change on which the captain's words passed the checks both
-    // ways: the first mate relayed them through update_task override and
-    // widened them on the same version, the captain clicked Merge anyway on
-    // a later version, the first mate took that back, and a merge click was
+    // One shipped change on which the person's words passed the checks both
+    // ways: the GM relayed them through update_task override and
+    // widened them on the same version, the person clicked Merge anyway on
+    // a later version, the GM took that back, and a merge click was
     // then recorded as an override, as the app did before it refused them.
-    // Last, the first mate cited a heard direction of the project (INF-7021),
+    // Last, the GM cited a heard direction of the project,
     // a third route the audit reads apart from words given on the task.
     let clock = Date.parse("2026-11-02T17:00:00.000Z");
     const db = openDatabase(dir);
@@ -1094,9 +1094,9 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     const first = "4f9c2d7e1b8a6c3d5e0f7a9b2c4d6e8f0a1b3c5d";
     const second = "9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d";
     seedDelivery(tasks, "t-ship", { mode: "direct-pr", prNumber: 12, prUrl, headSha: first });
-    // The first mate's own writer, so its rows and its take-back carry the
+    // The GM's own writer, so its rows and its take-back carry the
     // actor and the shape the app writes.
-    // The project's own direction, heard from the captain, that the last
+    // The project's own direction, heard from the person, that the last
     // override cites; the collection lives in memory beside the record.
     const nimbus = { id: "repo-nimbus", name: "nimbus-api", path: dir };
     const knowledge = new KnowledgeService({
@@ -1111,14 +1111,14 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       reason: "The user said so.",
       heard: { from: "turn" },
     });
-    const overrides = new CaptainOverrides(
+    const overrides = new PersonOverrides(
       { tasks, inbox: new InboxStore(db, { now: () => clock }), knowledge },
       {
         now: () => clock,
         settling: { kept: { runMergeAuthorization: async () => undefined } },
         runtime: () => undefined,
-        syncCaptainGate: () => undefined,
-      } as unknown as CaptainOverridesHost,
+        syncPersonGate: () => undefined,
+      } as unknown as PersonOverridesHost,
     );
     const words = "Ship this version; the lint failure is a known one.";
     const relayed = clock;
@@ -1136,7 +1136,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     ).toBe(true);
     clock += 3_600_000;
     seedDelivery(tasks, "t-ship", { headSha: second });
-    // The captain's Merge anyway click, as `passChecksFromCard` records it.
+    // The person's Merge anyway click, as `passChecksFromCard` records it.
     const anyway: HoldOverride = {
       words: choiceWords(MERGE_ANYWAY_WORDS, "Ready to merge"),
       holds: ["checks"],
@@ -1151,7 +1151,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       { override: anyway },
       {
         kind: "note",
-        actor: "captain",
+        actor: "person",
         feed: true,
         text: overrideWords(anyway),
         data: { news: true },
@@ -1172,7 +1172,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       { override: clicked },
       {
         kind: "note",
-        actor: "firstmate",
+        actor: "gm",
         feed: true,
         text: overrideWords(clicked),
         data: { news: true },
@@ -1270,7 +1270,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     expect(perHold).toEqual(rigor.overrides_by_hold);
   });
 
-  // INF-6987's approved plan: the export counts sends on a named yes for each
+  // An approved plan: the export counts sends on a named yes for each
   // hold, so the weekly audit sees them beside the overrides.
   it("counts each kept write sent on a named yes under the hold it passed", () => {
     expect(manifest.rigor.named_yes_sends_by_hold).toEqual({});
@@ -1291,7 +1291,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     });
     // How each ask ended: sent on a heard direction and answered, sent on a
     // card yes with no answer heard, refused on a standing yes before it was
-    // sent, and sent on the captain's click with no yes named.
+    // sent, and sent on the person's click with no yes named.
     const sends: { task: string; yes?: string; outcome: WriteAskOutcome }[] = [
       {
         task: "t-reply-direction",

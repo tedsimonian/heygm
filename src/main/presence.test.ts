@@ -89,7 +89,7 @@ it("reads only its own session: another user's locked session leaves this one pr
   expect(watch.presence()).toEqual({ away: false, watched: true });
 });
 
-// INF-13038: a screen saver's stop or a screen's wake that never arrived kept
+// A screen saver's stop or a screen's wake that never arrived kept
 // the computer away for good, so no card counted as seen and the music and
 // the figures stayed paused while the person was there.
 it("ends a screen saver whose stop never came at the unlock", async () => {

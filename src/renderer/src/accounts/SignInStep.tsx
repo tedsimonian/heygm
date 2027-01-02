@@ -9,13 +9,13 @@ import { returnsToLoopback, type SignInPlace } from "@shared/signIns";
 import type React from "react";
 import { useId, useState } from "react";
 import { Button, Input } from "../design";
-import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useGmPlace } from "../devices/useGmPlace";
 import { AuthPromptPanel } from "./ConnectChips";
 import { CopyCodeButton, useCopyCode } from "./CopyCode";
 import type { SignInView } from "./signInFlow";
 
 /**
- * One sign-in's step, wherever it runs (INF-8661's plan, part 5; design
+ * One sign-in's step, wherever it runs (a plan, part 5; design
  * skill `components/core/ConnectChips` and `components/devices/SignInOnAMac`):
  * the code to read with Copy code and the button that copies it and opens
  * the page, a choice, what to type or paste back, then how it ended - the
@@ -80,22 +80,22 @@ export function SignInStep({
   );
   const titled = place ? (
     <div
-      className="fm-connect-aside fm-sign-in-step"
+      className="gm-connect-aside gm-sign-in-step"
       data-sign-in-step={flow.providerId}
       data-sign-in-there=""
     >
-      <div className="fm-sign-in-step-title">
+      <div className="gm-sign-in-step-title">
         {m.settingsDevicesSignInsTitle({ provider: providerName, where: place.where })}
       </div>
       {body}
     </div>
   ) : (
-    <div className="fm-connect-aside fm-sign-in-step" data-sign-in-step={flow.providerId}>
+    <div className="gm-connect-aside gm-sign-in-step" data-sign-in-step={flow.providerId}>
       {body}
     </div>
   );
   return framed ? (
-    <div className="fm-connect-aside-frame" data-connect-aside="">
+    <div className="gm-connect-aside-frame" data-connect-aside="">
       {titled}
     </div>
   ) : (
@@ -129,7 +129,7 @@ function StepBody({
   children?: React.ReactNode;
 }) {
   const { notice, prompt, ended } = flow;
-  const here = useFirstMatePlace().This;
+  const here = useGmPlace().This;
   const close = onClose ? (
     <Button variant="ghost" size="sm" data-step-back="" onClick={onClose}>
       {ended?.expired ? m.accountsConnectCancel() : m.settingsDevicesDone()}
@@ -138,18 +138,18 @@ function StepBody({
   if (ended?.outcome === "signs-in-there" && place) {
     return (
       <>
-        <div className="fm-sign-in-step-line">
+        <div className="gm-sign-in-step-line">
           {m.settingsDevicesSignInsClaudeCode({ where: place.where })}
         </div>
-        <div className="fm-code-step-actions">{close}</div>
+        <div className="gm-code-step-actions">{close}</div>
       </>
     );
   }
   if (ended?.expired) {
     return (
-      <div className="fm-code-step" data-code-expired={flow.providerId}>
-        <div className="fm-code-step-line">{m.settingsForgeCodeExpired()}</div>
-        <div className="fm-code-step-actions">
+      <div className="gm-code-step" data-code-expired={flow.providerId}>
+        <div className="gm-code-step-line">{m.settingsForgeCodeExpired()}</div>
+        <div className="gm-code-step-actions">
           {onNewCode && (
             <Button variant="secondary" size="sm" autoFocus onClick={onNewCode}>
               {m.settingsForgeNewCode()}
@@ -162,8 +162,8 @@ function StepBody({
   }
   if (ended) {
     return (
-      <div className="fm-code-step" data-sign-in-ended="">
-        <p role="alert" className="fm-code-step-error" data-settings-error="sign-in">
+      <div className="gm-code-step" data-sign-in-ended="">
+        <p role="alert" className="gm-code-step-error" data-settings-error="sign-in">
           {ended.error ??
             m.settingsDevicesSignInsFailed({
               who: place?.who ?? here,
@@ -171,7 +171,7 @@ function StepBody({
             })}
         </p>
         {(onRetry || close) && (
-          <div className="fm-code-step-actions">
+          <div className="gm-code-step-actions">
             {onRetry && (
               <Button variant="secondary" size="sm" onClick={onRetry}>
                 {m.settingsForgeTryAgain()}
@@ -233,13 +233,13 @@ function StepBody({
   if (place || !notice) {
     return (
       <>
-        <div className="fm-sign-in-step-line">
+        <div className="gm-sign-in-step-line">
           {m.settingsDevicesSignInsSigningIn({
             who: place?.who ?? here,
             provider: providerName,
           })}
         </div>
-        <div className="fm-code-step-actions">
+        <div className="gm-code-step-actions">
           {flow.link && <OpenLink link={flow.link} />}
           <Button variant="ghost" size="sm" data-step-back="" onClick={onCancel}>
             {m.settingsDevicesCancel()}
@@ -277,7 +277,7 @@ function NoticeLine({
   const openFailed =
     Boolean(notice.openFailed) || (Boolean(notice.url) && openErrorUrl === notice.url);
   return (
-    <div className="fm-sign-in-step-line" data-sign-in-notice={notice.kind}>
+    <div className="gm-sign-in-step-line" data-sign-in-notice={notice.kind}>
       {notice.message}
       {notice.providerId === CLAUDE_PROVIDER_ID && notice.kind !== "info" && (
         <div data-claude-own-subscription="" style={{ marginTop: 6 }}>
@@ -287,7 +287,7 @@ function NoticeLine({
       {openFailed && (
         <p
           role="alert"
-          className="fm-code-step-error"
+          className="gm-code-step-error"
           data-sign-in-open-failed=""
           style={{ marginTop: 8 }}
         >
@@ -297,12 +297,12 @@ function NoticeLine({
         </p>
       )}
       {notice.url && (
-        <div className="fm-sign-in-url" data-sign-in-url="">
+        <div className="gm-sign-in-url" data-sign-in-url="">
           {notice.url}
         </div>
       )}
       {(notice.url || waiting) && (
-        <div className="fm-code-step-actions" style={{ marginTop: 8 }}>
+        <div className="gm-code-step-actions" style={{ marginTop: 8 }}>
           {notice.url && (
             <Button
               variant="secondary"
@@ -327,7 +327,7 @@ function NoticeLine({
           )}
         </div>
       )}
-      {notice.userCode && <span className="fm-code-step-code">{notice.userCode}</span>}
+      {notice.userCode && <span className="gm-code-step-code">{notice.userCode}</span>}
     </div>
   );
 }
@@ -415,14 +415,14 @@ function PasteBack({
   onAnswer: (value: string | null) => void;
   onCancel: () => void;
 }) {
-  const home = useFirstMatePlace();
+  const home = useGmPlace();
   const { prompt, link } = flow;
   const [typed, setTyped] = useState(prompt?.kind === "text" ? (prompt.value ?? "") : "");
   const code = prompt?.kind === "manual_code" || (prompt?.kind !== "secret" && Boolean(link));
   const asked = !code ? "key" : returnsToLoopback(link) ? "address" : "code";
   return (
     <>
-      <div className="fm-sign-in-step-line">
+      <div className="gm-sign-in-step-line">
         {asked === "key"
           ? /^[aeiou]/i.test(providerName)
             ? m.settingsDevicesSignInsPasteKeyAn({ provider: providerName, who: place.who })
@@ -434,7 +434,7 @@ function PasteBack({
               : m.settingsDevicesSignInsPasteBackAddress()}
       </div>
       <form
-        className="fm-code-step-actions"
+        className="gm-code-step-actions"
         onSubmit={(event: React.FormEvent) => {
           event.preventDefault();
           if (typed) onAnswer(typed);
@@ -471,7 +471,7 @@ function PasteBack({
           {m.settingsDevicesCancel()}
         </Button>
       </form>
-      <div className="fm-sign-in-step-note">
+      <div className="gm-sign-in-step-note">
         {m.settingsDevicesSignInsGoesOnce({ who: place.who, home: home.This })}
       </div>
     </>
@@ -487,7 +487,7 @@ export type EnterpriseChoice = {
 };
 
 /**
- * A code step (INF-838): the code, Copy code, the full address it is entered
+ * A code step: the code, Copy code, the full address it is entered
  * at with Copy address, one button that copies the code and opens that
  * page, Cancel, and a line that says the app is waiting - or, on a computer
  * that runs work, that it finishes the sign-in itself. A computer with no
@@ -530,7 +530,7 @@ function CodeStep({
   if (enterprise && enterpriseOpen) {
     return (
       <form
-        className="fm-code-step"
+        className="gm-code-step"
         data-code-step={providerId}
         data-enterprise-step=""
         onSubmit={(event: React.FormEvent) => {
@@ -543,10 +543,10 @@ function CodeStep({
           enterprise.onUse(chosen);
         }}
       >
-        <label htmlFor={fieldId} className="fm-code-step-line">
+        <label htmlFor={fieldId} className="gm-code-step-line">
           {CODE_STEP_WORDS.enterpriseLabel}
         </label>
-        <div className="fm-code-step-actions">
+        <div className="gm-code-step-actions">
           <div style={{ flex: 1, minWidth: 220 }}>
             <Input
               id={fieldId}
@@ -570,7 +570,7 @@ function CodeStep({
           </Button>
         </div>
         {hostError && (
-          <p id={`${fieldId}-error`} role="alert" className="fm-code-step-error">
+          <p id={`${fieldId}-error`} role="alert" className="gm-code-step-error">
             {hostError}
           </p>
         )}
@@ -578,26 +578,26 @@ function CodeStep({
     );
   }
   return (
-    <div className="fm-code-step" data-code-step={providerId}>
-      <div className="fm-code-step-line" data-code-step-line="">
+    <div className="gm-code-step" data-code-step={providerId}>
+      <div className="gm-code-step-line" data-code-step-line="">
         {m.accountsCodeStepEnter({ site: page })}
-        <span className="fm-code-step-code" data-code-step-code="">
+        <span className="gm-code-step-code" data-code-step-code="">
           {code}
         </span>
         <CopyCodeButton state={state} onCopy={() => void copy()} />
         {status}
       </div>
       {url && openError && (
-        <p role="alert" className="fm-code-step-error" data-sign-in-open-failed="">
+        <p role="alert" className="gm-code-step-error" data-sign-in-open-failed="">
           {m.accountsConnectNoBrowser()}
         </p>
       )}
       {url && (
-        <div className="fm-sign-in-url" data-sign-in-url="" style={{ marginTop: 0 }}>
+        <div className="gm-sign-in-url" data-sign-in-url="" style={{ marginTop: 0 }}>
           {url}
         </div>
       )}
-      <div className="fm-code-step-actions">
+      <div className="gm-code-step-actions">
         {url && (
           <Button
             variant="primary"
@@ -629,7 +629,7 @@ function CodeStep({
           </Button>
         )}
       </div>
-      <p className="fm-code-step-waiting" data-code-step-waiting="">
+      <p className="gm-code-step-waiting" data-code-step-waiting="">
         {finishes
           ? m.settingsDevicesSignInsEnterCode({ who: finishes })
           : `${m.accountsCodeStepWaiting({ site: page })}${copilot ? ` ${CODE_STEP_WORDS.approve}` : ""}`}

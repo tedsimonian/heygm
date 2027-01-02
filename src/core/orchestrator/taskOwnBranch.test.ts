@@ -67,9 +67,9 @@ describe("a task's own branch", () => {
     git(folder, "checkout", "-b", "hotfix");
     commit("teammate wrote this on hotfix");
     git(folder, "push", "origin", "HEAD:refs/heads/hotfix");
-    git(folder, "checkout", "-b", "fm/task-range");
+    git(folder, "checkout", "-b", "heygm/task-range");
     commit("fix: the work");
-    git(folder, "push", "origin", "HEAD:refs/heads/fm/task-range");
+    git(folder, "push", "origin", "HEAD:refs/heads/heygm/task-range");
 
     const own = new FakeForge();
     const there = new FakeForge();
@@ -87,12 +87,12 @@ describe("a task's own branch", () => {
     if (!record?.repoId) throw new Error("the task has no project");
     repos.configure(record.repoId, { origin: bare, workingBranch: "staging" });
     git(record.repoDir, "remote", "add", "origin", bare);
-    git(record.repoDir, "fetch", "origin", "fm/task-range:fm/task-range");
+    git(record.repoDir, "fetch", "origin", "heygm/task-range:heygm/task-range");
 
     const opened = await service.publication.open("ab12cd34", {
       title: "fix: the work",
       body: "why",
-      branch: "fm/task-range",
+      branch: "heygm/task-range",
     });
     expect(opened).toContain("Opened");
     expect(opened).not.toContain("teammate wrote this on hotfix");
@@ -119,7 +119,7 @@ describe("merging a change that goes into its task's own branch", () => {
     insertTask(tasks, {
       id: "task01",
       repoId: "repo-meter",
-      branch: "fm/task-task01",
+      branch: "heygm/task-task01",
       ...(into ? { shape: { kind: "implement", into } } : {}),
     });
     const enqueued: { base?: string }[] = [];
@@ -150,7 +150,7 @@ describe("merging a change that goes into its task's own branch", () => {
       now: () => 1,
       validateRange: async () => {},
     } as unknown as ChangeDeliveryOptions);
-    const change = { branch: "fm/task-task01", headSha: HEAD, number: 7, title: "fix: ship it" };
+    const change = { branch: "heygm/task-task01", headSha: HEAD, number: 7, title: "fix: ship it" };
     const checks = {
       run: async () => ({ checked: { change, forge }, recorded: true, text: "" }),
       reading: () => ({ overall: "green" }),
@@ -180,7 +180,7 @@ describe("merging a change that goes into its task's own branch", () => {
   });
 });
 
-// Review INF-10247, F2 and C1: a change going into its own branch is
+// Review an earlier task, F2 and C1: a change going into its own branch is
 // measured from that branch, not from the project's, wherever a review,
 // its counted lines, its change reading, the pre-change effect check or
 // Done's merged-commit read looks.
@@ -199,7 +199,7 @@ describe("the review of work that goes into its own branch", () => {
       run("commit", "-q", "-m", `chore: ${branch}'s own work`);
     }
     const hotfixWork = run("rev-parse", "hotfix");
-    run("checkout", "-q", "-b", "fm/task-task01", "hotfix");
+    run("checkout", "-q", "-b", "heygm/task-task01", "hotfix");
     write("meter.ts", "export const a = 1;\nexport const b = 2;\n");
     run("add", "meter.ts");
     run("commit", "-q", "-m", "fix: read the meter");
@@ -238,7 +238,7 @@ describe("the review of work that goes into its own branch", () => {
     write("later.txt", "later on hotfix\n");
     run("add", "later.txt");
     run("commit", "-q", "-m", "chore: later work on hotfix");
-    run("checkout", "-q", "-b", "fm/task-task01-updated");
+    run("checkout", "-q", "-b", "heygm/task-task01-updated");
     run("cherry-pick", head);
     const updated = run("rev-parse", "HEAD");
     run("checkout", "-q", "main");

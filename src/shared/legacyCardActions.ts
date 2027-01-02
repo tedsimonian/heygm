@@ -9,7 +9,7 @@ import { type CardAction, type CardEffect, oneMergeEffect } from "./cards.ts";
  * database, and the replay harness over the cards its recorded sessions
  * emit, so a card minted under the old contract still does what its
  * button says. `undefined` is an ordinary reply, untouched, the old close
- * controls included (`LEGACY_CLOSE_CONTROL_IDS`, INF-3108).
+ * controls included (`LEGACY_CLOSE_CONTROL_IDS`).
  */
 export function legacyActionEffect(id: string): CardEffect | undefined {
   switch (id) {
@@ -22,8 +22,8 @@ export function legacyActionEffect(id: string): CardEffect | undefined {
       return { kind: "settle", mode: "discard", confirm: true };
     case "open-settings":
       return { kind: "open", target: "settings" };
-    case "retry-firstmate":
-      return { kind: "host", op: "retry-firstmate" };
+    case "retry-gm":
+      return { kind: "host", op: "retry-gm" };
     default:
       break;
   }
@@ -40,7 +40,7 @@ export function legacyActionEffect(id: string): CardEffect | undefined {
  * become effects (a discard is danger), and every other action is the
  * reply it always was, the old close controls included. A settle merge or
  * a `request_merge` from before the one merge effect becomes that effect
- * (INF-2744, `mergeEffectOf`). Any other action that already carries an
+ * (`mergeEffectOf`). Any other action that already carries an
  * effect is left alone, so the mapping is idempotent.
  */
 export function migrateLegacyActions(actions: CardAction[]): CardAction[] {

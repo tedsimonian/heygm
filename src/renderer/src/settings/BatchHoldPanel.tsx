@@ -6,16 +6,16 @@ import {
   batchHoldFactsOf,
   batchHoldState,
   batchRepairOf,
-  crewHolds,
   type OpenBatch,
   repairRefusalsOf,
+  studioHolds,
 } from "@shared/batches";
 import { changeNumberLabel, forgePlace } from "@shared/forge";
 import { formatTime } from "@shared/i18n/format";
 import type { RepoView } from "@shared/repos";
 import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
-import { useBoardRows } from "../character/crew/useCrewBoard";
+import { useBoardRows } from "../character/studio/useStudioBoard";
 import { Button, Input } from "../design";
 import { openTask } from "../plugins/point/openTask";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
@@ -23,15 +23,15 @@ import { BATCH_HOLD_WORDS, BATCH_WAIT_WORDS, type BatchFixRunPhase } from "./pro
 import { SettingError } from "./settingRows";
 
 /**
- * A held batch of the captain's own approved changes under "Where changes
+ * A held batch of the person's own approved changes under "Where changes
  * go" (docs/forge.md, "A held batch"): who has its next step - its repair,
- * a rule, the captain, no one, or nothing moving it (`batchHoldState`) -
+ * a rule, the person, no one, or nothing moving it (`batchHoldState`) -
  * with the repair's latest report, since when and why, its pull request,
  * and the by-hand answers - Try again, or Send back the chosen changes,
- * each with the reason its crewmate reads. The answers lead only while
+ * each with the reason its helper reads. The answers lead only while
  * nothing moves it or a setting refuses the merge; otherwise they fold
  * under Step in yourself, and the box takes a plain background while the
- * crew has the hold, a warning tint for the captain's step, and danger
+ * studio has the hold, a warning tint for the person's step, and danger
  * while nothing moves it.
  * Every control is reached with Tab and pressed with Space or Enter.
  */
@@ -107,7 +107,7 @@ export function BatchHoldPanel({
   });
   const who = BATCH_HOLD_WORDS.who(state, key, trialPhase);
   const report =
-    row?.outcomeSummary && crewHolds(state) && state !== "passed" ? row.outcomeSummary : null;
+    row?.outcomeSummary && studioHolds(state) && state !== "passed" ? row.outcomeSummary : null;
   const since = formatTime(hold.at, { hour: "numeric", minute: "2-digit" });
   const summary = BATCH_HOLD_WORDS.summary(hold, since, batch.members.length);
   const answer = async (made: BatchAnswer, words: string) => {
@@ -131,7 +131,7 @@ export function BatchHoldPanel({
     );
   };
   const url = batch.url;
-  // Try again and Send back lead only while the next step is the captain's here.
+  // Try again and Send back lead only while the next step is the person's here.
   const leads = state === "setting" || state === "none" || state === "stalled";
   const repairCardId =
     state === "approve" || state === "card" ? (row?.waitingCardId ?? null) : null;
@@ -225,7 +225,7 @@ export function BatchHoldPanel({
       data-batch-hold={repo.id}
       data-batch-hold-state={state}
       style={panelStyle(
-        crewHolds(state)
+        studioHolds(state)
           ? "var(--bg-2)"
           : state === "none" || state === "stalled"
             ? "var(--danger-dim)"

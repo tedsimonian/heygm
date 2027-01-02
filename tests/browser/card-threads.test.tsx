@@ -9,12 +9,12 @@ import { inShown, SHOWN_ENTRY } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * Cards as threads (captain-approved 2026-09-20; R4 of
- * `fm3000-card-close-decision-model-s1`): the captain answers a card in
+ * Cards as threads (person-approved 2026-09-20; R4 of
+ * `fm3000-card-close-decision-model-s1`): the person answers a card in
  * the reply row under it, with the main message's own limits. A reply
  * refuses pictures past the shared count and size and says so with the
  * shared notice, and it takes a second line without hiding the first. One
- * window with the first mate's own card: the pictures first, then the lines.
+ * window with the GM's own card: the pictures first, then the lines.
  */
 
 const TITLE = "Two ways to phrase the welcome";
@@ -35,13 +35,13 @@ const replyNotice = (kind: ComposerNotice) =>
 
 test("a card reply takes a whole set of pictures, refuses one past the shared size with the shared notice, and takes multiple lines", async () => {
   const bridge = fakeBridge(subscribed(await seededHome({ title: TITLE, actions: ACTIONS })));
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
   const png = await picturePng();
 
-  // Section: a card reply takes a whole set where the first mate lives (docs/composer.md, "Paste and
+  // Section: a card reply takes a whole set where the GM lives (docs/composer.md, "Paste and
   // limits"), and refuses a picture past the shared size with the shared notice.
   const SET = 9;
   pastePictures(
@@ -76,6 +76,6 @@ test("a card reply takes a whole set of pictures, refuses one past the shared si
       message: "both lines show",
     })
     .toBe(true);
-  expect(bridge.requests("inf:cards:reply")).toEqual([]);
+  expect(bridge.requests("gm:cards:reply")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

@@ -14,8 +14,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Port the crew scene's painters and replay the desktop traces from generate-phone-scene.ts. The iPhone's own intent
- * (PhoneLargeFleetTests): the large fleet's galaxy, the captain's pick - past 48 crew each formation's orbits become two
+ * Port the studio scene's painters and replay the desktop traces from generate-phone-scene.ts. The iPhone's own intent
+ * (PhoneLargeFleetTests): the large fleet's galaxy, the person's pick - past 48 studio each formation's orbits become two
  * spiral arms, on the phone as on the desktop. The desktop's own readings are read back through the phone's twin.
  */
 class PhoneLargeFleetTest {
@@ -23,10 +23,10 @@ class PhoneLargeFleetTest {
 
     private val readings = SceneFixtures.readings("PhoneLargeFleet")
 
-    /** `count` working crew on one computer, home or `device`. */
+    /** `count` working studio on one computer, home or `device`. */
     private fun roster(count: Int, device: String?, inReach: Boolean = true): PhoneSceneRoster {
         val tasks = (0 until count).map { i ->
-            SceneBoards.task("crew-$i", createdAt = i.toDouble()).apply { device?.let { put("executionDeviceId", it) } }
+            SceneBoards.task("studio-$i", createdAt = i.toDouble()).apply { device?.let { put("executionDeviceId", it) } }
         }
         return PhoneSceneRoster(SceneBoards.board(1, tasks), listOf(PhoneComputerPresence("studio", "Studio", true)), "Mac", inReach, 1)
     }
@@ -47,7 +47,7 @@ class PhoneLargeFleetTest {
         }
     }
 
-    /** The glide in waits for the crewmate over 48 to land and lights softly; the way back is quicker, with no light. */
+    /** The glide in waits for the helper over 48 to land and lights softly; the way back is quicker, with no light. */
     @Test
     fun switchGlidesAsTheDesktops() {
         val fleet = PhoneLargeFleet.Switch()
@@ -62,7 +62,7 @@ class PhoneLargeFleetTest {
         }
     }
 
-    /** Crew keep their glyph until the arms fill, then shrink to no less than 44% of it, at home and in a cluster. */
+    /** Studio keep their glyph until the arms fill, then shrink to no less than 44% of it, at home and in a cluster. */
     @Test
     fun glyphsShrinkAsTheDesktops() {
         for ((device, key) in listOf(null to "home", "studio" to "cluster")) {
@@ -73,9 +73,9 @@ class PhoneLargeFleetTest {
                 val computer = roster.computers.first { it.id == (device ?: "home") }
                 val frame = PhoneSceneMotion().frame(roster, 0.0, true)
                 for ((plane, px) in sizes.list.map { it.numeric!! }.withIndex()) {
-                    val glyphs = frame.glyphs.filter { computer.book.crew[it.taskId]?.plane == plane }
-                    assertFalse("$count crew on ${device ?: "home"}'s orbit $plane", glyphs.isEmpty())
-                    for (glyph in glyphs) assertEquals("$count crew on ${device ?: "home"}", px, glyph.px, 1e-6)
+                    val glyphs = frame.glyphs.filter { computer.book.studio[it.taskId]?.plane == plane }
+                    assertFalse("$count studio on ${device ?: "home"}'s orbit $plane", glyphs.isEmpty())
+                    for (glyph in glyphs) assertEquals("$count studio on ${device ?: "home"}", px, glyph.px, 1e-6)
                 }
             }
         }
@@ -91,7 +91,7 @@ class PhoneLargeFleetTest {
         assertEquals(PhoneLargeFleet.tuning.outerRadiusPx * PhoneSceneRoster.ringScale, home.radius, 1e-9)
     }
 
-    /** Later arrivals never postpone the moment the 49th crewmate has earned. */
+    /** Later arrivals never postpone the moment the 49th helper has earned. */
     @Test
     fun glideStartsWithTheNextSparkStillInFlight() {
         val motion = PhoneSceneMotion(); val start = roster(48, null); val first = roster(49, null); val both = roster(50, null)
@@ -101,8 +101,8 @@ class PhoneLargeFleetTest {
         motion.frame(both, 1 + duration / 2, false)
         motion.frame(both, 1 + duration + 0.01, false)
         val frame = motion.frame(both, 1 + duration + 0.05, false)
-        assertTrue(frame.glyphs.first { it.taskId == "crew-49" }.unfold < 1)
-        assertTrue(frame.glyphs.first { it.taskId == "crew-48" }.orbit!!.galaxy > 0)
+        assertTrue(frame.glyphs.first { it.taskId == "studio-49" }.unfold < 1)
+        assertTrue(frame.glyphs.first { it.taskId == "studio-48" }.orbit!!.galaxy > 0)
     }
 
     /** Out of reach holds the last scene, including a partly formed galaxy; removing a group forgets it. */
@@ -135,7 +135,7 @@ class PhoneLargeFleetTest {
             val pose = CharacterPose(mode = Mode.FIDGET, progress = 0.14, variant = variant, milliseconds = 1000.0)
             val warp = CharacterWarp.frame(pose, 280 * 0.27)!!
             val frame = motion.frame(stage, 0.016, false, warp = warp)
-            val rider = frame.glyphs.first { it.taskId == "crew-0" }
+            val rider = frame.glyphs.first { it.taskId == "studio-0" }
             val projected = PhoneSceneRoster.projected(rider.orbit!!, if (variant == Fidget.TUNNEL) warp.k else 0.0)
             val scale = 1 - drawIn * warp.k
             val expected = rider.copy()

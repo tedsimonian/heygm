@@ -8,7 +8,7 @@ import { openSize, openWindow } from "./window";
 /**
  * A card takes the stage from the first-launch gate, so the held message box
  * stays and its line says why nobody can type (docs/first-launch.md); with no
- * card up the gate's own words say it and the box waits hidden (INF-17677).
+ * card up the gate's own words say it and the box waits hidden.
  */
 
 test("a card up at first launch keeps the held message box and its line in view", async () => {

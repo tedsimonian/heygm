@@ -101,7 +101,7 @@ export function UseOnPanel({
   useOn: readonly string[] | undefined;
   offer: UseOnOffer;
   onClose: () => void;
-  /** Its row's frame draws its box and indent (`.fm-subs-panel`), so it draws none of its own. */
+  /** Its row's frame draws its box and indent (`.gm-subs-panel`), so it draws none of its own. */
   framed?: boolean;
 }) {
   const save = (projects: string[] | null) => {

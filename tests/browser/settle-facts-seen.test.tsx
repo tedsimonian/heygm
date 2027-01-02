@@ -8,7 +8,7 @@ import { openSize, openWindow } from "./window";
 
 /**
  * A merge card counts as seen though the host rewrote its fact strip after
- * its body drew (INF-3429). The host fills the strip in as its facts come in
+ * its body drew. The host fills the strip in as its facts come in
  * - the lines the change adds and deletes, read from git a moment after the
  * card goes up, and the checks' ages on every tick - while the body frame,
  * which draws the body without the strip, has nothing new to draw. A Mac
@@ -22,13 +22,13 @@ const MERGE = "Merge";
 const LINES = { added: 12, deleted: 3 };
 
 function listedCard(home: Awaited<ReturnType<typeof seededHome>>): Card {
-  const listed = home["inf:cards:list"];
+  const listed = home["gm:cards:list"];
   if (!Array.isArray(listed) || listed.length !== 1)
     throw new Error("The seeded home lists no single card");
   return listed[0] as Card;
 }
 
-/** The window is in front of the captain, or behind another one. */
+/** The window is in front of the person, or behind another one. */
 const present = (value: boolean) => {
   Object.defineProperty(document, "hasFocus", { configurable: true, value: () => value });
   window.dispatchEvent(new Event(value ? "focus" : "blur"));
@@ -56,17 +56,17 @@ test("a merge card counts as seen once shown, though its facts came in after its
 
     // Section: the host's strip gains the Lines fact, as it does once it has
     // read the change; Advanced information shows it.
-    bridge.push("inf:cards", [{ ...card, body: refreshed.body }]);
+    bridge.push("gm:cards", [{ ...card, body: refreshed.body }]);
     await expect
       .poll(() => inFrameTitled(`${TITLE} facts`, () => document.body.textContent ?? ""))
       .toContain(changeLinesShortWords(LINES.added, LINES.deleted));
-    expect(bridge.requests("inf:cards:seen-update")).toEqual([]);
+    expect(bridge.requests("gm:cards:seen-update")).toEqual([]);
 
-    // Section: the captain comes back to the window; the card on screen is
+    // Section: the person comes back to the window; the card on screen is
     // the update the core released, and the window reports it seen once.
     present(true);
     await expect
-      .poll(() => bridge.requests("inf:cards:seen-update"))
+      .poll(() => bridge.requests("gm:cards:seen-update"))
       .toEqual([[card.id, card.lifecycleId, card.currentUpdateId]]);
   } finally {
     Reflect.deleteProperty(document, "hasFocus");

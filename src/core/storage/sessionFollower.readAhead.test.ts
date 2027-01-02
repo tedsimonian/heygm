@@ -1,7 +1,7 @@
 /**
- * A long session read ahead of the read that needs it (INF-17250): a task's
+ * A long session read ahead of the read that needs it: a task's
  * close keeps where its time went inside its own write, and reading its
- * crewmate's sessions whole there held the main thread for as long as they
+ * helper's sessions whole there held the main thread for as long as they
  * are. The read ahead takes the same lines in a slice at a time.
  */
 import { appendFileSync, readFileSync, renameSync, writeFileSync } from "node:fs";

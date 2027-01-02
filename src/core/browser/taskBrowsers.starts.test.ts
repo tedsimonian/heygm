@@ -7,8 +7,8 @@ import type { TaskBrowsersOptions } from "./taskBrowsers";
 
 /**
  * A page's saved start (docs/task-browser.md, "Starting a page again"):
- * the crewmate's `open --start` keeps it, and the host runs it when nothing
- * answers at the page the captain waits at, waking the crewmate only when
+ * the helper's `open --start` keeps it, and the host runs it when nothing
+ * answers at the page the person waits at, waking the helper only when
  * it fails. The start's own process is `PageStarts`'s
  * (pageStarts.integration.test.ts); here it is a stand-in whose outcome
  * each test settles.
@@ -81,7 +81,7 @@ function startsStandIn(): StartsStandIn {
 const START = { command: "pnpm dev --port 5173", withinSeconds: 60, cwd: "/work/copy" };
 const LOG = "/tasks/t1/temp/page-start.log";
 
-describe("a crewmate's open with --start", () => {
+describe("a helper's open with --start", () => {
   it("keeps the start and, with nothing answering, runs it and opens the page once it answers", async () => {
     const starts = startsStandIn();
     const { browsers, pages } = harness({ starts, probe: async () => "refused" });
@@ -105,17 +105,17 @@ describe("a crewmate's open with --start", () => {
     expect(done.next?.[0]).toContain(LOG);
   });
 
-  it("waits for its build outside the task's queue, so the captain's press is not held behind it", async () => {
+  it("waits for its build outside the task's queue, so the person's press is not held behind it", async () => {
     let reading: AnswerReading = "answered";
     const starts = startsStandIn();
     const { browsers } = harness({ starts, probe: async () => reading });
     await browsers.forTask("t1").navigate({ url: "http://localhost:5173/" });
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     reading = "refused";
     const open = browsers.forTask("t1").navigate({ url: "http://localhost:5173/", start: START });
     await flush();
     expect(starts.runs).toHaveLength(1);
-    // The captain's Open again answers while the crewmate's build still starts.
+    // The person's Open again answers while the helper's build still starts.
     await expect(browsers.reopen("t1")).resolves.toMatchObject({ ok: true });
     reading = "answered";
     starts.runs[0]?.settle({ kind: "answered", log: LOG });
@@ -190,7 +190,7 @@ describe("emit_card's line for a served page with no saved start", () => {
   });
 });
 
-describe("the captain's press on a page with a saved start", () => {
+describe("the person's press on a page with a saved start", () => {
   async function stoppedBuild() {
     let reading: AnswerReading = "answered";
     const starts = startsStandIn();
@@ -198,13 +198,13 @@ describe("the captain's press on a page with a saved start", () => {
     await h.browsers
       .forTask("t1")
       .navigate({ url: "http://localhost:5173/settings", start: START });
-    h.browsers.stopByCaptain("t1");
+    h.browsers.stopByPerson("t1");
     // The build stopped while the browser was stopped.
     reading = "refused";
     return { ...h, starts, answers: (next: AnswerReading) => (reading = next) };
   }
 
-  it("runs the saved start instead of waking the crewmate, and loads the page once it answers", async () => {
+  it("runs the saved start instead of waking the helper, and loads the page once it answers", async () => {
     const { browsers, starts, unanswered, pages, answers } = await stoppedBuild();
     expect(starts.calls).toContain("stop t1");
     await browsers.reopen("t1");
@@ -228,12 +228,12 @@ describe("the captain's press on a page with a saved start", () => {
   it("loads the page again once, from the press that started it, and never over a page that moved on", async () => {
     const { browsers, starts, pages, answers } = await stoppedBuild();
     await browsers.reopen("t1");
-    // The captain looks again while it starts: the same run, no second load.
+    // The person looks again while it starts: the same run, no second load.
     const unwatch = browsers.watch("t1", () => undefined);
     await flush();
     unwatch();
     expect(starts.runs).toHaveLength(1);
-    // The crewmate moves the page elsewhere before the build answers.
+    // The helper moves the page elsewhere before the build answers.
     answers("answered");
     await browsers.forTask("t1").navigate({ url: "http://127.0.0.1:8080/docs" });
     starts.runs[0]?.settle({ kind: "answered", log: LOG });
@@ -246,7 +246,7 @@ describe("the captain's press on a page with a saved start", () => {
     ]);
   });
 
-  it("wakes the crewmate once with how the start failed, and runs it no more in that outage", async () => {
+  it("wakes the helper once with how the start failed, and runs it no more in that outage", async () => {
     const { browsers, starts, unanswered } = await stoppedBuild();
     await browsers.reopen("t1");
     starts.runs[0]?.settle({ kind: "failed", ranOut: true, log: LOG });
@@ -264,7 +264,7 @@ describe("the captain's press on a page with a saved start", () => {
     ]);
     expect(browsers.fact("t1")).toMatchObject({ unanswered: true });
     expect(browsers.fact("t1")).not.toHaveProperty("starting");
-    // The captain looks again while it is still down: the same outage's wake, no new start.
+    // The person looks again while it is still down: the same outage's wake, no new start.
     const unwatch = browsers.watch("t1", () => undefined);
     await flush();
     unwatch();
@@ -291,7 +291,7 @@ describe("the captain's press on a page with a saved start", () => {
   it("stops the build it started with the browser, forgets the start at the close, and stops all at the quit", async () => {
     const { browsers, starts } = await stoppedBuild();
     await browsers.reopen("t1");
-    browsers.stopByCaptain("t1");
+    browsers.stopByPerson("t1");
     expect(starts.calls.filter((call) => call === "stop t1")).toHaveLength(2);
     browsers.closeTask("t1");
     expect(starts.calls).toContain("forget t1");

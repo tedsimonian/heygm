@@ -3,7 +3,7 @@ import { MOVING_BOX, movingBoxBytes } from "../helpers/mp4Fixture";
 import { encodePng, type PictureFixture } from "./pictureFixtures";
 
 /**
- * The files a crewmate attaches as a demo in the card-demo specs: a real
+ * The files a helper attaches as a demo in the card-demo specs: a real
  * H.264 recording of a box sliding right (`tests/fixtures/demo/moving-box.mp4`,
  * made by the pinned encoder), the single-play GIF the pinned encoder makes
  * of it (`moving-box.gif`), and their poster, the recording's first picture

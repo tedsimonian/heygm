@@ -4,7 +4,7 @@
  * decoded once and handed to all of them.
  *
  * The task board is pushed on every task change - several times per
- * crewmate spawn or dispose - and the page runs on the renderer's main
+ * helper spawn or dispose - and the page runs on the renderer's main
  * thread, the thread that draws the character. A copy or parse per read
  * subscription was frame time spent once per subscriber; shared, it is
  * spent once per push (character-jank scout, fm3000-character-anim-jank-s1).

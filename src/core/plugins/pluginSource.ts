@@ -17,7 +17,7 @@ const execFileAsync = promisify(execFile);
 
 /**
  * Where an installed plugin's files come from (one plugin vehicle, Phase A
- * item 3; captain's A2a: npm, a git address, or a folder, pinned). Every
+ * item 3; person's A2a: npm, a git address, or a folder, pinned). Every
  * source ends the same way: its files are COPIED as plain files into a
  * directory the installer owns - a link, a device or a tree past the caps
  * is refused - and the copy is pinned to exactly what was fetched.

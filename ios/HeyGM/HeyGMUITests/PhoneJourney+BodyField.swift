@@ -1,14 +1,14 @@
 import XCTest
 
-/// INF-3427, the captain's report: "when i tap on a textbox inside of a card body, the keyboard pops up, and the textbox
+/// The person's report: "when i tap on a textbox inside of a card body, the keyboard pops up, and the textbox
 /// would no longer be in the viewport.. it gets scrolled away. so i can't see what i type". Data: the cards fixture's choice
 /// card, whose body holds a labelled text input ("A note", value "Morning tide"), and the phone home's `field-card`, a
 /// decision whose text box sits at the end of a longer body. Completion: with the keyboard up on the input, the input lies
 /// wholly inside the card's visible scroller, below the bar and above the keyboard's drawn top and the message box, and
 /// keeps the keyboard's focus; typed words show in it. On an iPhone on its side, where the room left is shorter than the
-/// box, the box fills that room with its middle, where its line types, inside it; INF-13746: the card reaches the keyboard
+/// box, the box fills that room with its middle, where its line types, inside it; an earlier task: the card reaches the keyboard
 /// there and the box's middle sits in the room's middle, which failed when the card stopped 8 points short of the
-/// keyboard and cut that line at its foot. INF-3468: with the keyboard up the box
+/// keyboard and cut that line at its foot. With the keyboard up the box
 /// keeps 16 points above the visible card's foot where the room holds it, and the pager and message box step aside, back
 /// once the keyboard closes. It fails when the body's page slides inside its own web view or
 /// when the card's scroller leaves the field under its foot, as both did before. A marked (`holdsPlace`) card arriving
@@ -67,16 +67,16 @@ extension PhoneJourney {
         let fieldCard = try await home("field-card")
         XCTAssertTrue(cardHeading(try XCTUnwrap(fieldCard["title"] as? String)).waitForPresence(timeout: 10), app.debugDescription)
         waitForShownBodyRevealed()
-        let crew = app.webViews.textFields["Anything the crew should know"].firstMatch
-        XCTAssertTrue(crew.waitForPresence(timeout: 10), app.debugDescription)
-        reveal(crew)
-        let resting2 = bodyFieldProbe("C long card, before the tap", crew, keyboardExpected: false, into: &failures)
-        focusForPhoneTyping(crew, in: app)
-        bodyFieldProbe("C long card, focused", crew, since: resting2, into: &failures)
-        crew.typeText("Watch the first hour")
-        bodyFieldProbe("C long card, typed", crew, since: resting2, into: &failures)
-        print("BODY FIELD C value after typing: \(String(describing: crew.value))")
-        // The captain passed on a person's report: a marked card arrived while they typed in a card's text box, closed the
+        let studio = app.webViews.textFields["Anything the studio should know"].firstMatch
+        XCTAssertTrue(studio.waitForPresence(timeout: 10), app.debugDescription)
+        reveal(studio)
+        let resting2 = bodyFieldProbe("C long card, before the tap", studio, keyboardExpected: false, into: &failures)
+        focusForPhoneTyping(studio, in: app)
+        bodyFieldProbe("C long card, focused", studio, since: resting2, into: &failures)
+        studio.typeText("Watch the first hour")
+        bodyFieldProbe("C long card, typed", studio, since: resting2, into: &failures)
+        print("BODY FIELD C value after typing: \(String(describing: studio.value))")
+        // The person passed on a person's report: a marked card arrived while they typed in a card's text box, closed the
         // keyboard and took the stage. The field card's thread gains a line in the same update; once the field card's face
         // shows its thread row, the phone holds the marked card too. The field card stays, the box keeps the keyboard.
         let arrival = try await home("marked-card")
@@ -88,16 +88,16 @@ extension PhoneJourney {
                        "The field card's new line never showed: the marked card took the stage\n\(app.debugDescription)")
         XCTAssertEqual(app.staticTexts.matching(identifier: "card-title").firstMatch.label, fieldCard["title"] as? String,
                        "A marked arrival took the stage from the card being typed in")
-        XCTAssertTrue((crew.value(forKey: "hasKeyboardFocus") as? Bool) ?? false, "A marked arrival took the box's keyboard")
-        crew.typeText(" and the berth")
-        XCTAssertEqual(crew.value as? String, "Watch the first hour and the berth")
+        XCTAssertTrue((studio.value(forKey: "hasKeyboardFocus") as? Bool) ?? false, "A marked arrival took the box's keyboard")
+        studio.typeText(" and the berth")
+        XCTAssertEqual(studio.value as? String, "Watch the first hour and the berth")
         try await dismissKeyboardForProbe()
         turnForProbe(.landscapeLeft)
-        reveal(crew)
-        let resting3 = bodyFieldProbe("D long card on its side, before the tap", crew, keyboardExpected: false, into: &failures)
-        if crew.isHittable {
-            focusForPhoneTyping(crew, in: app)
-            bodyFieldProbe("D long card on its side, focused", crew, since: resting3, into: &failures)
+        reveal(studio)
+        let resting3 = bodyFieldProbe("D long card on its side, before the tap", studio, keyboardExpected: false, into: &failures)
+        if studio.isHittable {
+            focusForPhoneTyping(studio, in: app)
+            bodyFieldProbe("D long card on its side, focused", studio, since: resting3, into: &failures)
             try await dismissKeyboardForProbe()
         } else {
             print("BODY FIELD D skipped: the text box is not hittable on its side")
@@ -115,13 +115,13 @@ extension PhoneJourney {
     func bodyFieldProbe(_ situation: String, _ field: XCUIElement, keyboardExpected: Bool = true,
                         since: BodyFieldReading? = nil, into failures: inout [String]) -> BodyFieldReading {
         let leadWords = situation.hasPrefix("C") || situation.hasPrefix("D")
-            ? "Choose when the next release goes out. Each window trades speed against how closely the crew can watch it."
+            ? "Choose when the next release goes out. Each window trades speed against how closely the studio can watch it."
             : "Your answer stays on your Mac."
         let keyboard = app.keyboards.firstMatch
         if keyboardExpected {
             XCTAssertTrue(keyboard.waitForPresence(timeout: 10), "\(situation): no keyboard")
         }
-        // INF-4326 (INF-4241's speed-ups): each look reads the field and the screen once, and every check below answers
+        // An earlier task (an earlier task's speed-ups): each look reads the field and the screen once, and every check below answers
         // from the last, steady look rather than reading each element again.
         var steady = PhoneSteadyReading<[CGRect]>()
         var look: (field: CGRect, screen: PhoneScreen)?
@@ -153,7 +153,7 @@ extension PhoneJourney {
             if f.minY > top + 0.5 || f.maxY < foot - 0.5 || f.midY < top || f.midY > foot {
                 problems.append(String(format: "the room is %.0f pt, shorter than the box, and the box does not fill it with its middle inside", foot - top))
             }
-            // INF-13746: the keyboard and WebKit's form bar leave about 23 points under the bar there, so the card reaches
+            // The keyboard and WebKit's form bar leave about 23 points under the bar there, so the card reaches
             // the keyboard rather than stopping 8 points above it, and the box's middle, where its words type, sits in the
             // room's middle; stopping short left 15 points and cut that line at the card's foot.
             if keyboardExpected {
@@ -167,13 +167,13 @@ extension PhoneJourney {
         } else {
             if f.minY < top - 0.5 { problems.append(String(format: "its top is %.0f pt above the visible card's top", top - f.minY)) }
             if f.maxY > foot + 0.5 { problems.append(String(format: "its foot is %.0f pt below the visible card's foot", f.maxY - foot)) }
-            // INF-3468, the captain: "have a little margin between the focused textbox and the bottom edge of the card":
+            // The person: "have a little margin between the focused textbox and the bottom edge of the card":
             // 16 points under the box, where the room holds the box and that margin.
             if keyboardExpected && f.height + 16 <= foot - top && f.maxY > foot - 16 + 0.5 {
                 problems.append(String(format: "its foot is %.0f pt above the visible card's foot, under the 16 pt margin", foot - f.maxY))
             }
         }
-        // INF-3468, the captain: "hide pager and everything below the card (the main chat input etc) to make more space.
+        // The person: "hide pager and everything below the card (the main chat input etc) to make more space.
         // they come back when the keyboard gets collapsed".
         let aside = screen.first("phone-composer-aside") != nil, pager = screen.first("card-pager") != nil
         if keyboardExpected {

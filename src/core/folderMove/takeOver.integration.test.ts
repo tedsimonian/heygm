@@ -4,11 +4,11 @@ import { basename, join } from "node:path";
 import { workLabelOf } from "@shared/codeNames";
 import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { pauseInBackground, readInstalled, writeInstalled } from "../helper/background";
-import { handBackgroundOver, moveWork } from "../helper/moveWork";
-import { helperPlace } from "../helper/place";
-import { SESSION_AGENT_FILE } from "../helper/runAgent";
 import { isProfileRetired } from "../storage/retiredProfile";
+import { pauseInBackground, readInstalled, writeInstalled } from "../workMode/background";
+import { handBackgroundOver, moveWork } from "../workMode/moveWork";
+import { workModePlace } from "../workMode/place";
+import { SESSION_AGENT_FILE } from "../workMode/runAgent";
 import { runMove } from "./move";
 import {
   olderRunAgent,
@@ -19,9 +19,9 @@ import {
 } from "./takeOver";
 
 /**
- * Taking over from the older copy that holds the saved work (INF-5468's
+ * Taking over from the older copy that holds the saved work (an earlier task's
  * plan, piece 3). The intent is the second user's report: his legacy
- * Firstmate 3000, started from a terminal, held the folder until he found
+ * GM 3000, started from a terminal, held the folder until he found
  * and killed its process by hand, and only then could the update go
  * through. Each case starts a real process that holds a scratch older
  * folder the way an older copy does - background work by
@@ -31,7 +31,7 @@ import {
  * launchctl is a stand-in that writes down what it was asked.
  */
 
-const OLDER_LABEL = workLabelOf("fm", "release");
+const OLDER_LABEL = workLabelOf("gm", "release");
 const HOSTNAME = "builder-mac";
 /** The stand-in older copy runs as Node, named as one of our programs here. */
 const PROGRAMS = [basename(process.execPath)];
@@ -96,7 +96,7 @@ function stillRunning(holder: Holder): boolean {
 function olderFolder() {
   const appData = scratchDir("heygm-take-over-");
   const homeDir = scratchDir("heygm-take-over-home-");
-  const from = join(appData, "firstmate-3000");
+  const from = join(appData, "gm-3000");
   const work = join(from, "work");
   mkdirSync(work, { recursive: true });
   const file = join(homeDir, "Library", "LaunchAgents", `${OLDER_LABEL}.plist`);
@@ -113,7 +113,7 @@ function olderFolder() {
     runsUnder: () => false,
     unloadAgent: (service) =>
       pauseInBackground(
-        { flavor: "release", dataDir: work, spelling: "fm", homeDir, uid: 502, launchctl },
+        { flavor: "release", dataDir: work, spelling: "gm", homeDir, uid: 502, launchctl },
         service,
       ),
     waitMs: 5000,
@@ -211,7 +211,7 @@ describe("taking over from the older copy that holds the saved work", () => {
     const session = join(at.from, SESSION_AGENT_FILE);
     writeFileSync(session, "<plist/>\n");
     const runAgent = olderRunAgent({
-      spelling: "fm",
+      spelling: "gm",
       flavor: "release",
       platform: "darwin",
       homeDir: at.homeDir,
@@ -237,19 +237,19 @@ describe("taking over from the older copy that holds the saved work", () => {
     const group = `0::/user.slice/user-1000.slice/user@1000.service/app.slice/${OLDER_LABEL}.service\n`;
     expect(runsUnderAgent(`${OLDER_LABEL}.service`, {}, () => group)).toBe(true);
     expect(runsUnderAgent(OLDER_LABEL, {}, () => group)).toBe(true);
-    expect(runsUnderAgent(`${workLabelOf("inf", "release")}.service`, {}, () => group)).toBe(false);
+    expect(runsUnderAgent(`${workLabelOf("gm", "release")}.service`, {}, () => group)).toBe(false);
   });
 
   it("starts the older work's agent again when its run does not stop for the work run's move", async () => {
     const at = olderFolder();
     writeFileSync(join(at.work, "home.json"), '{"grant":"the home it joined"}\n', { mode: 0o600 });
     const holder = await started(at.from, ["work", "run"], { stubborn: true });
-    const place = helperPlace({
+    const place = workModePlace({
       packaged: true,
       flavor: "release",
       appData: at.appData,
       env: {},
-      spelling: "inf",
+      spelling: "gm",
     });
     const moved = await moveWork({
       place,
@@ -292,12 +292,12 @@ describe("taking over from the older copy that holds the saved work", () => {
     const at = olderFolder();
     writeFileSync(join(at.work, "home.json"), '{"grant":"the home it joined"}\n', { mode: 0o600 });
     const holder = await started(at.from, ["work", "run"]);
-    const place = helperPlace({
+    const place = workModePlace({
       packaged: true,
       flavor: "release",
       appData: at.appData,
       env: {},
-      spelling: "inf",
+      spelling: "gm",
     });
     expect(place.dataDir).toBe(at.work);
     const notes: string[] = [];
@@ -331,17 +331,17 @@ describe("taking over from the older copy that holds the saved work", () => {
     expect(existsSync(join(at.appData, "heygm", "work", "home.json"))).toBe(true);
     expect(notes[0]).toContain(`after letting its agent ${OLDER_LABEL} go`);
   });
-  // The captain's choice on the review: background work, which nobody watches, stops only an older work run.
+  // The person's choice on the review: background work, which nobody watches, stops only an older work run.
   it("leaves a run a command started to the person when the work run moves", async () => {
     const at = olderFolder();
     writeFileSync(join(at.work, "home.json"), '{"grant":"the home it joined"}\n', { mode: 0o600 });
     const holder = await started(at.from, ["run"]);
-    const place = helperPlace({
+    const place = workModePlace({
       packaged: true,
       flavor: "release",
       appData: at.appData,
       env: {},
-      spelling: "inf",
+      spelling: "gm",
     });
     const moved = await moveWork({
       place,
@@ -373,19 +373,19 @@ describe("taking over from the older copy that holds the saved work", () => {
     expect(isProfileRetired(at.from)).toBe(false);
   });
 
-  // The captain's choice on the review: after the window's move the background goes to the new label, as the work run's does.
+  // The person's choice on the review: after the window's move the background goes to the new label, as the work run's does.
   it("hands the older background to HeyGM's label after the window's take-over and move", async () => {
     const at = olderFolder();
     writeFileSync(join(at.work, "home.json"), '{"grant":"the home it joined"}\n', { mode: 0o600 });
     mkdirSync(join(at.homeDir, "Library", "LaunchAgents"), { recursive: true });
     writeFileSync(at.service.file, "<plist/>\n");
     const holder = await started(at.from, ["work", "run"]);
-    const place = helperPlace({
+    const place = workModePlace({
       packaged: true,
       flavor: "release",
       appData: at.appData,
       env: {},
-      spelling: "inf",
+      spelling: "gm",
     });
     const move = place.move;
     if (!move) throw new Error("The scratch older folder should be due to move.");
@@ -398,9 +398,9 @@ describe("taking over from the older copy that holds the saved work", () => {
     };
     expect((await runMove(move, deps)).kind).toBe("moved");
     const dataDir = join(move.to, "work");
-    const label = workLabelOf("inf", "release");
+    const label = workLabelOf("gm", "release");
     const handed = await handBackgroundOver(dataDir, {
-      spelling: "inf",
+      spelling: "gm",
       flavor: "release",
       background: (dir, spelling) => ({
         flavor: "release",

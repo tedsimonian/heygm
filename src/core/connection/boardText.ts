@@ -18,11 +18,10 @@ function keptText(part: object): string {
 }
 
 /**
- * `JSON.stringify` of an answer to `inf:tasks:board`, byte for byte, writing
+ * `JSON.stringify` of an answer to `gm:tasks:board`, byte for byte, writing
  * only the rows that changed since a board was last answered. Written whole, a
- * board the captain's size held the main thread about 47 ms on hosted Linux at
- * every read of it, in the busiest turn of nine crewmates starting together
- * (INF-17207).
+ * board the person's size held the main thread about 47 ms on hosted Linux at
+ * every read of it, in the busiest turn of nine helpers starting together.
  */
 export function boardText(answer: unknown): string | undefined {
   const board = answer as Partial<TaskBoard> | null | undefined;

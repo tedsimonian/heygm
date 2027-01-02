@@ -97,7 +97,7 @@ export class SecretUsesElsewhere {
               input.checkedAgain,
             )
           : ({ problem: "unavailable" } as const);
-        // Where no allow can be carried out, a run only the captain's card could
+        // Where no allow can be carried out, a run only the person's card could
         // allow is refused before any card (`forOlderComputer` keeps it
         // `unavailable` for a computer that reads no `confirmation`).
         return {

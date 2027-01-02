@@ -1,6 +1,6 @@
 /**
- * The CI job names' one reader (INF-2413, piece 2 of INF-2410's approved
- * plan; the captain: "i want to distinguish what triggered the job and what
+ * The CI job names' one reader (piece 2 of an earlier task's approved
+ * plan; the person: "i want to distinguish what triggered the job and what
  * they check", scheme "A. Trigger first"). Every job is named
  * `Trigger · Purpose (platform or device; group or round)`, and a job a
  * reusable workflow runs carries its caller's trigger on every level of
@@ -58,8 +58,8 @@ export function splitLevel(level) {
 
 // The purposes whose jobs a reader judges, each with the name it had before.
 // A job added since keeps its purpose as its name: verify.yml's Linux code
-// checks and build and its test groups (INF-2646), which together check what
-// its one `linux-checks` job did, and its three Mac lanes (INF-2779), which
+// checks and build and its test groups, which together check what
+// its one `linux-checks` job did, and its three Mac lanes, which
 // together check what its one `mac` job did, so no new name reads as that one.
 const LEGACY = new Map([
   ["Desktop checks", "verify"],
@@ -76,7 +76,7 @@ const LEGACY = new Map([
   ["Check release notes", "Check the release notes"],
   ["Phone checks (iPhone and iPad)", "native-phone"],
   ["Wait-clock tests (iPhone and iPad)", "native-phone"],
-  // INF-2970's fix 1: a request's iPad and iPhone run as two jobs of native-phone.
+  // A request's iPad and iPhone run as two jobs of native-phone.
   ["Phone checks (iPad)", "native-phone"],
   ["Phone checks (iPhone)", "native-phone"],
   ["Wait-clock tests (iPad)", "native-phone"],

@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import type { BrowserViewer } from "../browser/browserViews";
-import { createUpdateHold, crewWorkHeldThere, HOLD_NOT_SAVED } from "./updateHold";
-import { type CrewWorkForUpdate, createUpdateSaving, type UpdateSaveEnd } from "./updateWork";
+import { createUpdateHold, HOLD_NOT_SAVED, studioWorkHeldThere } from "./updateHold";
+import { createUpdateSaving, type StudioWorkForUpdate, type UpdateSaveEnd } from "./updateWork";
 
-// INF-3660's plan, the captain's answer update=window-installs: "This window installs it for
-// the run, while the run holds the crew's saved work" (docs/alpha.md, "Saving work before an
+// A plan, the person's answer update=window-installs: "This window installs it for
+// the run, while the run holds the studio's saved work" (docs/alpha.md, "Saving work before an
 // update"). The hold ends if the window's connection drops.
-describe("the crew's saved work, held for the window that installs an update", () => {
+describe("the studio's saved work, held for the window that installs an update", () => {
   function window() {
     const gone: (() => void)[] = [];
     const viewer: BrowserViewer = { show: () => {}, onGone: (listener) => gone.push(listener) };
@@ -18,10 +18,10 @@ describe("the crew's saved work, held for the window that installs an update", (
     };
   }
 
-  function crew() {
+  function studio() {
     let finish: (outcome: UpdateSaveEnd) => void = () => {};
     const released = vi.fn();
-    const work: CrewWorkForUpdate = {
+    const work: StudioWorkForUpdate = {
       save: ({ signal, waiting }) =>
         new Promise((resolve) => {
           waiting(["Fix the flaky test"]);
@@ -34,8 +34,8 @@ describe("the crew's saved work, held for the window that installs an update", (
     return { work, released, saved: () => finish("saved") };
   }
 
-  it("saves the crew's work for the window, and ends the first mate once the copy is replaced", async () => {
-    const { work, released, saved } = crew();
+  it("saves the studio's work for the window, and ends the GM once the copy is replaced", async () => {
+    const { work, released, saved } = studio();
     const replaced = vi.fn();
     const hold = createUpdateHold(work, replaced);
     const asker = window();
@@ -53,8 +53,8 @@ describe("the crew's saved work, held for the window that installs an update", (
     expect(released).not.toHaveBeenCalled();
   });
 
-  it("refuses to end the first mate when no work was saved", async () => {
-    const { work } = crew();
+  it("refuses to end the GM when no work was saved", async () => {
+    const { work } = studio();
     const replaced = vi.fn();
     const hold = createUpdateHold(work, replaced);
     await expect(hold(window().viewer, "replaced")).rejects.toThrow(HOLD_NOT_SAVED);
@@ -62,7 +62,7 @@ describe("the crew's saved work, held for the window that installs an update", (
   });
 
   it("lets the save go on Update later, and the work carries on", async () => {
-    const { work, released } = crew();
+    const { work, released } = studio();
     const hold = createUpdateHold(work, vi.fn());
     const asker = window();
     const saving = hold(asker.viewer, "save");
@@ -72,7 +72,7 @@ describe("the crew's saved work, held for the window that installs an update", (
   });
 
   it("carries the work on when the window is killed while it saves", async () => {
-    const { work, released, saved } = crew();
+    const { work, released, saved } = studio();
     const hold = createUpdateHold(work, vi.fn());
     const asker = window();
     const saving = hold(asker.viewer, "save");
@@ -88,7 +88,7 @@ describe("the crew's saved work, held for the window that installs an update", (
   });
 
   it("releases work the window saved and then did not replace", async () => {
-    const { work, released, saved } = crew();
+    const { work, released, saved } = studio();
     const hold = createUpdateHold(work, vi.fn());
     const asker = window();
     const saving = hold(asker.viewer, "save");
@@ -100,10 +100,10 @@ describe("the crew's saved work, held for the window that installs an update", (
 });
 
 describe("the same hold, as the window's own update checker asks for it", () => {
-  it("saves through the first mate, reading which tasks it waits for", async () => {
+  it("saves through the GM, reading which tasks it waits for", async () => {
     let answer: (hold: { saved: boolean }) => void = () => {};
     const steps: string[] = [];
-    const work = crewWorkHeldThere(async (step) => {
+    const work = studioWorkHeldThere(async (step) => {
       steps.push(step);
       if (step === "save") return new Promise((resolve) => (answer = resolve));
       return { saved: false, work: { state: "saving", tasks: ["Fix the flaky test"] } };
@@ -118,10 +118,10 @@ describe("the same hold, as the window's own update checker asks for it", () => 
     expect(work.resuming()).toEqual([]);
   });
 
-  it("tells the first mate Update later, and releases a save that finished meanwhile", async () => {
+  it("tells the GM Update later, and releases a save that finished meanwhile", async () => {
     let answer: (hold: { saved: boolean }) => void = () => {};
     const steps: string[] = [];
-    const work = crewWorkHeldThere(async (step) => {
+    const work = studioWorkHeldThere(async (step) => {
       steps.push(step);
       if (step === "save") return new Promise((resolve) => (answer = resolve));
       return { saved: false };
@@ -135,14 +135,14 @@ describe("the same hold, as the window's own update checker asks for it", () => 
     expect(steps).toEqual(["save", "later", "release"]);
   });
 
-  // Review INF-8024: the window's panel names the deadline its first mate
-  // keeps, and none while that first mate names none, as one from before does.
-  it("names the deadline the first mate keeps for its save, and none before it names one", async () => {
+  // Review an earlier task: the window's panel names the deadline its GM
+  // keeps, and none while that GM names none, as one from before does.
+  it("names the deadline the GM keeps for its save, and none before it names one", async () => {
     const until = Date.now() + 30 * 60_000;
     let named = false;
     let answer: (hold: { saved: boolean }) => void = () => {};
     const saving = createUpdateSaving(
-      crewWorkHeldThere(async (step) => {
+      studioWorkHeldThere(async (step) => {
         if (step === "save") return new Promise((resolve) => (answer = resolve));
         return {
           saved: false,

@@ -18,7 +18,7 @@ import { createApi } from "./api";
 
 /**
  * The one frozen `window.heygm` API (docs/architecture.md section 4), also
- * `window.firstmate`, its name before the HeyGM rename, built over
+ * `window.gm`, its name before the HeyGM rename, built over
  * Electron's IPC (./api.ts).
  * Responses and pushed payloads from main are zod-validated before the
  * renderer sees them, completing the both-directions validation the
@@ -50,18 +50,18 @@ function deepFreeze<T extends object>(value: T): T {
 // (REQUIRED_WEB_PREFERENCES), so the page is given a press here, before its
 // first script runs; Chromium keeps it for the page's life and a reload
 // gives it again. The press is spent at once, the way the shell spends the
-// captain's own (frameActivation.ts), so `windowGesture` never takes it for
-// the captain's. Only a frame on FRAME_ALLOW_WITH_SOUND counts it, the file
-// viewer's and a panel's the captain has pressed in; FRAME_ALLOW refuses
+// person's own (frameActivation.ts), so `windowGesture` never takes it for
+// the person's. Only a frame on FRAME_ALLOW_WITH_SOUND counts it, the file
+// viewer's and a panel's the person has pressed in; FRAME_ALLOW refuses
 // every other frame its ancestors' presses.
 void webFrame.executeJavaScript("navigator.share({}).catch(() => {})", true).catch(() => {});
 
-// The one API under HeyGM's name, and under Firstmate 3000's beside it
+// The one API under HeyGM's name, and under GM 3000's beside it
 // (the HeyGM rename keeps the old names readable): the same frozen
 // surface twice, never a second one.
 const frozen = deepFreeze(api);
 contextBridge.exposeInMainWorld("heygm", frozen);
-contextBridge.exposeInMainWorld("firstmate", frozen);
+contextBridge.exposeInMainWorld("gm", frozen);
 
 // What the page knows of its window, on the document before the app's
 // first render.

@@ -9,7 +9,7 @@ const WORDS_ROOM = { flex: `1 1 ${WORDS_BESIDE}px`, minWidth: 0 } as const;
 
 /**
  * The line under a card's title saying where its work came from, with its
- * own label and time (INF-1610, INF-1963, INF-2326): the captain's words in
+ * own label and time: the person's words in
  * the grey bubble, or an automation's name or a task's title without it.
  * When the line names a source card (`replied` or `chose` with `cardId`),
  * the label opens that card on click or keyboard activation.

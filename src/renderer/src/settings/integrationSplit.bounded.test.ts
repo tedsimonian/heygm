@@ -6,8 +6,8 @@ import { splitIntegrations } from "./integrationSplit";
  * The rule (the approved Settings -> Integrations redesign: "each sign-in
  * draws once"; docs/integrations.md, "Settings -> Integrations"): every
  * connection Settings lists draws in exactly one place - a code host's
- * sign-in (GitHub, or a server sign-in that names its host) in the first
- * mate's computer's group, any other connection in Connections, and the
+ * sign-in (GitHub, or a server sign-in that names its host) in the
+ * GM's computer's group, any other connection in Connections, and the
  * first inbox in its own box - and each place keeps the list's order.
  *
  * A bounded check: every list of up to four rows over the shapes below,

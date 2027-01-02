@@ -1,6 +1,6 @@
 /**
  * The host's fact strip on a settle card (`cards.ts` re-exports it): the
- * facts it may name, how much each needs the captain, and how a reader
+ * facts it may name, how much each needs the person, and how a reader
  * finds and cuts the strip out of a body.
  */
 import { SPELLINGS } from "./codeNames.ts";
@@ -9,7 +9,7 @@ import { SPELLINGS } from "./codeNames.ts";
  * The facts the host writes on a settle card's fact strip (`SettleFacts.strip`);
  * each carries its fact in `data-fact`, present only when the host holds that fact.
  * The first nine are the task's states, one item each on the strip's status
- * line, sorted there by what needs the captain first; the last five are its
+ * line, sorted there by what needs the person first; the last five are its
  * reference, at the line's far end in this order. `into` names the branch the
  * change goes into only when it is not the project's own.
  */
@@ -32,7 +32,7 @@ export const SETTLE_FACTS = [
 export type SettleFact = (typeof SETTLE_FACTS)[number];
 
 /**
- * How much a state on the status line needs the captain, in the order the
+ * How much a state on the status line needs the person, in the order the
  * line sorts by: failing, a warning, running or waiting, passed. Each state
  * carries its level in `data-level`.
  */
@@ -44,10 +44,10 @@ export type SettleLevel = (typeof SETTLE_LEVELS)[number];
  * host writes the strip: a reader takes a fact's value by it, never by the
  * label beside it. The frame stylesheet gives it its look.
  */
-export const SETTLE_FACT_VALUE_CLASS = "inf-foot-v";
+export const SETTLE_FACT_VALUE_CLASS = "gm-foot-v";
 
 /** How the host opens a settle card's fact strip; its cells hold no `div`, so the next `</div>` closes it. */
-export const SETTLE_FACTS_OPEN = '<div class="inf-facts" data-facts>';
+export const SETTLE_FACTS_OPEN = '<div class="gm-facts" data-facts>';
 
 /**
  * A settle card's body without the host's fact strip, and the strip itself,

@@ -2,8 +2,8 @@ import HeyGMKit
 import SwiftUI
 import WidgetKit
 
-/// The widget's three sizes, drawn as INF-7404's approved preview draws them. While cards wait each size lists them;
-/// with none waiting it shows the first mate with its working crew; a phone that shows no computer says to open
+/// The widget's three sizes, drawn as an earlier task's approved preview draws them. While cards wait each size lists them;
+/// with none waiting it shows the GM with its working studio; a phone that shows no computer says to open
 /// HeyGM. Every size names the time its facts were true.
 struct GlanceView: View {
     let glance: PhoneGlance?
@@ -43,7 +43,7 @@ struct GlanceFacts {
     var when: String { PhoneFormats.since(Date(timeIntervalSince1970: glance.at), now: now) }
     /// The large widget's corner: the computer's name and the time.
     var place: String { computer.name.isEmpty ? when : "\(computer.name) · \(when)" }
-    /// Cards are listed while any task waits or any card is open, such as a first mate's note that waits with no task.
+    /// Cards are listed while any task waits or any card is open, such as a GM's note that waits with no task.
     var waiting: Bool { glance.waiting > 0 || !glance.cards.isEmpty }
     /// The headline is the Filter's total of tasks waiting on you, never the cards listed: one task can wait with
     /// several cards.
@@ -74,7 +74,7 @@ struct GlanceSmall: View {
                     GlanceTitle(card: card, lines: 3).padding(.top, 8)
                 }
             } else {
-                GlanceFirstMate(working: facts.glance.working).frame(maxWidth: .infinity).frame(height: 72)
+                GlanceGm(working: facts.glance.working).frame(maxWidth: .infinity).frame(height: 72)
                 Text(PhoneMessages.cardOverlayNothing()).font(GlanceFont.caption).foregroundStyle(colors.secondary)
                     .frame(maxWidth: .infinity).padding(.top, 6)
             }
@@ -89,7 +89,7 @@ struct GlanceSmall: View {
     }
 }
 
-/// Medium: the count on the left, up to two waiting cards on the right; with none waiting, the first mate beside the
+/// Medium: the count on the left, up to two waiting cards on the right; with none waiting, the GM beside the
 /// working tasks.
 struct GlanceMedium: View {
     let facts: GlanceFacts
@@ -99,7 +99,7 @@ struct GlanceMedium: View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 0) {
                 if facts.waiting { GlanceCount(count: facts.waitingCount) }
-                else { GlanceFirstMate(working: facts.glance.working).frame(maxWidth: .infinity, maxHeight: .infinity) }
+                else { GlanceGm(working: facts.glance.working).frame(maxWidth: .infinity, maxHeight: .infinity) }
                 Spacer(minLength: 4)
                 if facts.waiting { GlanceWorking(count: facts.glance.working).padding(.bottom, 4) }
                 Text(facts.when).font(GlanceFont.micro).foregroundStyle(colors.muted).lineLimit(1)
@@ -157,7 +157,7 @@ struct GlanceLarge: View {
                     Text(PhoneMessages.phoneWidgetMore(count: more)).font(GlanceFont.micro).foregroundStyle(colors.muted)
                 }
             } else {
-                GlanceFirstMate(working: facts.glance.working).frame(maxWidth: .infinity).frame(height: 96)
+                GlanceGm(working: facts.glance.working).frame(maxWidth: .infinity).frame(height: 96)
             }
             Rectangle().fill(colors.line).frame(height: 1)
             GlanceWorking(count: facts.glance.working)
@@ -165,7 +165,7 @@ struct GlanceLarge: View {
                 GlanceLink(url: facts.link(task)) { GlanceTaskRow(task: task) }
             }
             Spacer(minLength: 0)
-            // The captain's pick on INF-7404's preview, {"v":1,"largeMessageBox":true}: the large widget carries the
+            // The person's pick on an earlier task's preview, {"v":1,"largeMessageBox":true}: the large widget carries the
             // message box, which only opens Home ready to type.
             GlanceLink(url: PhoneGlanceLink.message.url) { GlanceMessageBox() }
         }
@@ -173,14 +173,14 @@ struct GlanceLarge: View {
     }
 }
 
-/// No computer shown: the first mate and a line saying to open HeyGM.
+/// No computer shown: the GM and a line saying to open HeyGM.
 struct GlanceJoin: View {
     @Environment(\.glanceColors) private var colors
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
         VStack(spacing: 8) {
-            GlanceFirstMate(working: 0).frame(height: family == .systemLarge ? 140 : 72)
+            GlanceGm(working: 0).frame(height: family == .systemLarge ? 140 : 72)
             Text(PhoneMessages.phoneWidgetJoin()).font(GlanceFont.caption).foregroundStyle(colors.secondary)
                 .multilineTextAlignment(.center)
         }
@@ -203,7 +203,7 @@ struct GlanceCount: View {
     }
 }
 
-/// The working count beside the crew's ember dot, as Home's crew summary marks working.
+/// The working count beside the studio's ember dot, as Home's studio summary marks working.
 struct GlanceWorking: View {
     let count: Int
     @Environment(\.glanceColors) private var colors

@@ -11,7 +11,7 @@ import { PERSONAL_ENTRY_FILES } from "./compiler";
  * The personal workspace as a LIVE build site (talk-to-personalize Step 4,
  * the personal workspace's own kind; docs/personal-panels.md "The build
  * loop").
- * A crewmate on a live task edits `userData/fleet/personal/` in place: no
+ * A helper on a live task edits `userData/fleet/personal/` in place: no
  * worktree, no branch, no PR. The host does the bookkeeping git would
  * otherwise get from a settle, and this module is that bookkeeping:
  *
@@ -19,18 +19,18 @@ import { PERSONAL_ENTRY_FILES } from "./compiler";
  *   `PersonalExtensions` calls;
  * - which panels a turn touched (`changedExtensionIds`): the uncommitted
  *   paths, by their first segment, kept when that folder is a panel now or
- *   in the last commit, so a stamp or a lint knows what the crewmate is
- *   working on without the crewmate saying so;
+ *   in the last commit, so a stamp or a lint knows what the helper is
+ *   working on without the helper saying so;
  * - the provenance stamp (`stampOrigin`, whose task `panelHolder` picks):
  *   `manifest.json` `origin.taskId` names the task that built (or last
  *   revised) the extension, which is what lights the running dot while
  *   that task is active and what the record links back from;
  * - the commit at the end of a turn (`commitWorkspace`), under the app's
- *   identity with the crewmate's report as the message, only when the
- *   tree changed - the crewmate never has to commit and a turn that changed
+ *   identity with the helper's report as the message, only when the
+ *   tree changed - the helper never has to commit and a turn that changed
  *   nothing leaves no empty commit;
  * - the extensions as the last commit holds them (`committedTrees`,
- *   `writeCommittedTree`), which is what the rails draw while a crewmate
+ *   `writeCommittedTree`), which is what the rails draw while a helper
  *   builds (docs/personal-panels.md, "Built apart"), and the tree its
  *   working files make (`workingTree`), which `place_panel` puts there;
  * A removal is Step 1's `PersonalExtensions.remove`: one commit, so "put it
@@ -123,7 +123,7 @@ export async function changedExtensionIds(workspaceDir: string): Promise<string[
  * Writes `origin.taskId` into the extension's `manifest.json`, creating the
  * file when there is none. A manifest that is not JSON is left alone - the
  * compiler already reports it against the extension with the path named,
- * and a stamp must never paper over a crewmate's broken file. Answers
+ * and a stamp must never paper over a helper's broken file. Answers
  * whether anything was written.
  */
 export async function stampOrigin(
@@ -180,7 +180,7 @@ export async function stampOrigin(
  * already committed holds nothing, so a second task revising a panel an
  * open task built takes it. A folder nobody holds goes to the turn now
  * ending, else to the only live task, else to the only one whose turn is
- * underway, since a crewmate writes during its own turn; with several
+ * underway, since a helper writes during its own turn; with several
  * underway it stays unclaimed (null) for a turn's end to take.
  */
 export function panelHolder(
@@ -377,7 +377,7 @@ export async function commitWorkspace(
 /**
  * The subject line git shows: the first sentence or line, bounded to 72
  * characters. A subject that had to be cut carries the WHOLE report as the
- * body, so nothing the crewmate said is lost to the bound.
+ * body, so nothing the helper said is lost to the bound.
  */
 export function splitMessage(message: string): { subject: string; body: string } {
   const text = message.replace(/\r\n/g, "\n").trim();

@@ -22,12 +22,12 @@ import { atUtilityQos } from "../utilityQos";
 import { type AnswerProbe, type AnswerTarget, probeLoopback } from "./pageAnswers";
 
 /**
- * The command that starts a task's page, as its crewmate saved it with
+ * The command that starts a task's page, as its helper saved it with
  * `open <url> --start '<command>' --within <seconds>` (docs/task-browser.md,
  * "Starting a page again"): kept owner-only in the task's own folder on the
  * computer that runs its browser, beside its kept page, one for each task,
  * the newest replacing the last. When nothing answers at its address and
- * the captain waits there, the host runs it itself, and wakes the crewmate
+ * the person waits there, the host runs it itself, and wakes the helper
  * only when it fails. Never part of a card or of a fact a view reads.
  */
 
@@ -37,13 +37,13 @@ export const PAGE_START_FILE_NAME = "page-start.json";
 export const PAGE_START_LOG = join("temp", "page-start.log");
 
 const pageStartSchema = z.object({
-  /** The command, run by a shell exactly as the crewmate wrote it. */
+  /** The command, run by a shell exactly as the helper wrote it. */
   command: z.string().min(1),
-  /** The shell's folder when the crewmate saved it. */
+  /** The shell's folder when the helper saved it. */
   folder: z.string().min(1),
   /** The page's origin, the only address it starts. */
   origin: z.string().min(1),
-  /** How long the crewmate said the build may take to answer. */
+  /** How long the helper said the build may take to answer. */
   withinMs: z.number().int().positive(),
 });
 
@@ -83,7 +83,7 @@ export type PageStartsOptions = {
 
 export class PageStarts {
   private readonly running = new Map<string, Running>();
-  /** Tasks whose crewmate's turn runs now: a build started for them is left alone. */
+  /** Tasks whose helper's turn runs now: a build started for them is left alone. */
   private readonly turns = new Set<string>();
   /** Tasks whose browser stopped during that turn: the build stops at its end. */
   private readonly afterTurn = new Set<string>();
@@ -102,7 +102,7 @@ export class PageStarts {
       chmodSync(next, 0o600);
       renameSync(next, path);
     } catch (error) {
-      // A start not kept leaves the crewmate's wake as the way back, as before.
+      // A start not kept leaves the helper's wake as the way back, as before.
       console.warn(
         `[task-browser] could not keep a page's start: ${error instanceof Error ? error.message : String(error)}`,
       );
@@ -154,7 +154,7 @@ export class PageStarts {
       const fd = openSync(log, "a", 0o600);
       // Below the window's priority, first for the system's out-of-memory
       // killer on Linux, in a process group of its own, with the person's
-      // environment and the folder the crewmate saved it in.
+      // environment and the folder the helper saved it in.
       const qos = atUtilityQos(sh, ["-c", start.command]);
       const command = asTaskProgram(qos.file, qos.args, platform, {
         owner: taskId,
@@ -234,7 +234,7 @@ export class PageStarts {
 
   /**
    * The task's browser stopped: the build stops with it, unless its
-   * crewmate's turn runs now, when it stops at that turn's end instead.
+   * helper's turn runs now, when it stops at that turn's end instead.
    */
   stopWithBrowser(taskId: string): void {
     if (this.turns.has(taskId) && this.running.has(taskId)) this.afterTurn.add(taskId);
@@ -242,7 +242,7 @@ export class PageStarts {
   }
 
   /**
-   * A turn of the task's crewmate began or ended. At its end, a build whose
+   * A turn of the task's helper began or ended. At its end, a build whose
    * browser stopped during it stops, unless the browser is open again.
    */
   turn(taskId: string, running: boolean, browserOpen: boolean): void {

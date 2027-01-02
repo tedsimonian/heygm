@@ -8,14 +8,14 @@ import {
   serializeAppToolCall,
 } from "../../../tests/helpers/generatedCalls";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../pi/helperTaskTools";
 import { validateToolArgs } from "../session/toolArgs";
 import type { BoundTool } from "../session/tools";
 import type { BridgeToolSpec, JsonSchema } from "./appToolCommands";
 import { APP_TOOL_COMMANDS, appCommandForTool, isBridgedAppTool } from "./appToolRegistry";
-import { heldCommandTool } from "./crewCommandTool";
+import { heldCommandTool } from "./studioCommandTool";
 
-// Formal verification (bounded check), intent: INF-15538's approved plan, part 6 (`shell-less`):
+// Formal verification (bounded check), intent: An approved plan, part 6 (`shell-less`):
 // "a reader on commands reaches nothing a reader on tools cannot".
 // Rule: an unsafe data reader's command tool runs only the reader's own tools, each exactly when
 // its typed call would run and with the arguments that call would carry, and a line naming
@@ -43,9 +43,9 @@ const CASES_PER_VERB = 8;
 
 type Call = { tool: string; params: unknown };
 
-/** Each bridged tool as the crew is served it, whose run records its call. */
+/** Each bridged tool as the studio is served it, whose run records its call. */
 function recording(calls: Call[]): BoundTool[] {
-  return CREWMATE_TOOLS.filter((tool) => isBridgedAppTool(tool.name)).map((tool) => ({
+  return HELPER_TOOLS.filter((tool) => isBridgedAppTool(tool.name)).map((tool) => ({
     name: tool.name,
     label: tool.name,
     description: tool.description,
@@ -59,7 +59,7 @@ function recording(calls: Call[]): BoundTool[] {
 
 function readerTool(calls: Call[]): BoundTool {
   const tools = recording(calls).filter((tool) => READER_HOLDS.includes(tool.name));
-  return heldCommandTool({ tools, files: false, shell: false }, scratchDir("inf-reader-"));
+  return heldCommandTool({ tools, files: false, shell: false }, scratchDir("gm-reader-"));
 }
 
 async function run(tool: BoundTool, command: string): Promise<string> {
@@ -140,7 +140,7 @@ describe("an unsafe data reader's command tool", () => {
   it("reads no file a line names, in any form", async () => {
     const calls: Call[] = [];
     const tool = readerTool(calls);
-    const dir = scratchDir("inf-reader-file-");
+    const dir = scratchDir("gm-reader-file-");
     const file = join(dir, "secret.json");
     writeFileSync(file, JSON.stringify({ text: "read from a file", summary: "file" }));
     let checked = 0;

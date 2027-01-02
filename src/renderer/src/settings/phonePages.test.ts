@@ -30,7 +30,7 @@ import {
 } from "./phonePages";
 
 /**
- * INF-3563's Intelligence page groups accounts by the computer they are on
+ * An earlier task's Intelligence page groups accounts by the computer they are on
  * (its done criteria: "grouped by computer", a waiting row "says to sign in
  * on the computer", a computer out of reach "keeps the last reading"). The
  * phone check's stand-in home runs a second computer that has said nothing,
@@ -98,12 +98,12 @@ const page = (reach: "in-reach" | "out-of-reach") =>
     snapshot: null,
     providers,
     devices: [mini(reach)],
-    firstmateAccount: "acct_h1",
+    gmAccount: "acct_h1",
     home: "Studio",
     now: NOW,
   });
 
-// INF-9941's plan, part 1: a pay-per-use row says its month on the phone as
+// A plan, part 1: a pay-per-use row says its month on the phone as
 // on the computer's Intelligence page, from the home's ledger, which books a
 // computer's turns too; a row with an allowance says none.
 describe("the phone's Intelligence page for a pay-per-use account", () => {
@@ -151,7 +151,7 @@ describe("the phone's Intelligence page for a pay-per-use account", () => {
         snapshot: spend,
         providers,
         devices: [computer],
-        firstmateAccount: null,
+        gmAccount: null,
         home: "Studio",
         now: NOW,
       }).groups.flatMap((group) => group.rows.map((row) => [row.id, row.state?.text ?? ""])),
@@ -191,8 +191,8 @@ describe("the phone's Intelligence page with a computer that runs work", () => {
     expect(away?.rows[0]?.meters).toMatchObject([{ label: "weekly", text: "38%" }]);
   });
 
-  // INF-16373's approved plan, part "phone computer tabs", from the captain's "can we create tabs to
-  // organize different machines here?": the phone picks one computer at a time, first mate's first,
+  // An approved plan, part "phone computer tabs", from the person's "can we create tabs to
+  // organize different machines here?": the phone picks one computer at a time, GM's first,
   // and marks a computer as the desktop's tab does, in the same words.
   it("names the pick between computers and marks one with a sign-in waiting", () => {
     const { computers, groups } = page("in-reach");
@@ -209,13 +209,13 @@ describe("the phone's Intelligence page with a computer that runs work", () => {
     expect(away?.note).toMatch(/^out of reach · as of /);
   });
 
-  it("offers no pick with only the first mate's computer", () => {
+  it("offers no pick with only the GM's computer", () => {
     const only = intelligencePage({
       accounts: [account("acct_h1", "Personal", { connected: false })],
       snapshot: null,
       providers,
       devices: [],
-      firstmateAccount: null,
+      gmAccount: null,
       home: "Studio",
       now: NOW,
     });
@@ -230,9 +230,9 @@ describe("the phone's Intelligence page with a computer that runs work", () => {
     expect(groups[1]?.rows[1]?.signIn).toBe("Anmelden auf Mac mini.");
   });
 
-  // INF-9589's approved plan, from the captain's ask to make clear that "active" holds within one
+  // An approved plan, from the person's ask to make clear that "active" holds within one
   // provider: the phone draws a one-at-a-time provider's accounts as the same read-only group as
-  // Settings, with no Active mark, and keeps the crew-preference star for spread providers.
+  // Settings, with no Active mark, and keeps the studio-preference star for spread providers.
   it("draws a one-at-a-time provider's accounts as one group and keeps the star on spread providers", () => {
     const { groups } = intelligencePage({
       accounts: [
@@ -243,7 +243,7 @@ describe("the phone's Intelligence page with a computer that runs work", () => {
       snapshot: null,
       providers,
       devices: [],
-      firstmateAccount: null,
+      gmAccount: null,
       home: "Studio",
       now: NOW,
     });
@@ -293,7 +293,7 @@ const eventRule = (state: "enabled" | "draft") =>
     revision: 2,
     nextFire: null,
     lastFired: state === "enabled" ? NOW - 60 * 60_000 : null,
-    captainRequested: true,
+    personRequested: true,
     when: "An item arrives in Stand-in",
   });
 
@@ -319,7 +319,7 @@ const rulePage = (state: "enabled" | "draft") =>
       state === "draft"
         ? []
         : [
-            // Every new event was kept from the first mate: nothing was sent.
+            // Every new event was kept from the GM: nothing was sent.
             run(1, {
               events: 0,
               screened: 2,
@@ -372,13 +372,13 @@ describe("the phone's page of an event rule that says what it waits for", () => 
 });
 
 /**
- * A draft from a repository's files was not set up by the first mate, so its
+ * A draft from a repository's files was not set up by the GM, so its
  * page names its file and never says it was (docs/project-files.md, "In
  * Settings and on the phone"). Fixture: a rule as the home lists a file
  * rule's draft, parsed by the published schema.
  */
 describe("the phone's page of a draft from a repository's files", () => {
-  it("names its file and commit, and does not say the first mate set it up", () => {
+  it("names its file and commit, and does not say the GM set it up", () => {
     const rule = automationRuleSchema.parse({
       id: "rule_weekly",
       name: "Weekly summary",
@@ -388,7 +388,7 @@ describe("the phone's page of a draft from a repository's files", () => {
       revision: 1,
       nextFire: null,
       lastFired: null,
-      captainRequested: false,
+      personRequested: false,
       when: "Fridays at 4:00 PM",
       source: {
         repoId: "repo-harbour",
@@ -408,11 +408,11 @@ describe("the phone's page of a draft from a repository's files", () => {
       now: NOW,
     });
     expect(notes).toContain("From harbour/.heygm/rules/weekly-summary.md at 35d8cfb");
-    expect(notes).not.toContain(m.settingsPhoneByFirstMate());
+    expect(notes).not.toContain(m.settingsPhoneByGm());
   });
 });
 
-// INF-8221's plan, its project-file-settings part: a rigor a repository's own
+// A plan, its project-file-settings part: a rigor a repository's own
 // settings file sets reads without a choice, naming the file, as on the computer.
 describe("the phone's project page for a repository whose file sets its rigor", () => {
   const harbour = (fileSettings?: object) =>
@@ -458,7 +458,7 @@ describe("the phone's project page for a repository whose file sets its rigor", 
   });
 });
 
-// The captain's account Use on ask: the phone mirrors the computer's quiet
+// The person's account Use on ask: the phone mirrors the computer's quiet
 // tag on a limited account and the project's read-only Accounts row.
 describe("the phone's pages once an account's Use on limits it to some projects", () => {
   const harbour = repoViewSchema.parse({
@@ -500,7 +500,7 @@ describe("the phone's pages once an account's Use on limits it to some projects"
       snapshot: null,
       providers,
       devices: [],
-      firstmateAccount: null,
+      gmAccount: null,
       home: "Studio",
       now: NOW,
     }).groups[0]?.rows;
@@ -568,7 +568,7 @@ describe("the phone's Usage page for a model with no price", () => {
     priceSources: [],
     amount: NEON,
     places: [],
-    where: { firstmate: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
+    where: { gm: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
   };
   const summary: UsageSummary = {
     query: { period: "30d", scope: "all" },
@@ -578,7 +578,7 @@ describe("the phone's Usage page for a model with no price", () => {
     days: [],
     models: [neon],
     places: [],
-    where: { firstmate: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
+    where: { gm: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
     finished: 0,
     finishedEver: 0,
   };
@@ -600,8 +600,8 @@ describe("the phone's Usage page for a model with no price", () => {
 // The runbooks key (docs/managed-policy.md, "The runbooks key", the approved
 // enterprise plan's locked values part): the phone keeps its row's switch,
 // which the home refuses, so the row's one line says the organization sets it,
-// naming the first mate's computer, since the phone is not that computer
-// (INF-14374's approved plan: this computer means only the screen showing it).
+// naming the GM's computer, since the phone is not that computer
+// (an approved plan: this computer means only the screen showing it).
 describe("the phone's Runbooks page under a policy that locks a runbook", () => {
   it("says on a locked runbook's row that the organization sets it on the named computer, and on no other", () => {
     const books = [
@@ -625,7 +625,7 @@ describe("the phone's Runbooks page under a policy that locks a runbook", () => 
       ["sequences", true, undefined],
     ]);
   });
-  // The captain's answer on this change's review: a built-in kept off because
+  // The person's answer on this change's review: a built-in kept off because
   // a runbook the policy keeps on replaces it names that runbook.
   it("names the runbook kept on in a built-in's place on that built-in's row", () => {
     const books = [
@@ -650,7 +650,7 @@ describe("the phone's Runbooks page under a policy that locks a runbook", () => 
 });
 
 /**
- * INF-13784: the Runbooks and Automation rows' one line is said in the
+ * The Runbooks and Automation rows' one line is said in the
  * phone's language, as the other rows' lines are; an Arabic phone read
  * "11 on · 7 off" and "1 active · 2 paused" in English, laid out right to
  * left. Fixture: runbooks and rules as the home lists them, parsed by the
@@ -687,7 +687,7 @@ describe("the phone's Runbooks and Automation rows in the phone's language", () 
   });
 });
 
-// INF-14675's approved plan, part 2 (review finding runbook-row-asks-more): a project runbook whose
+// An approved plan, part 2 (review finding runbook-row-asks-more): a project runbook whose
 // merged change lists panels asking for more says so, never that it is a change you did not merge,
 // and its button is Allow, which puts the add card up again.
 describe("the phone's Runbooks page for a project runbook whose panels ask for more", () => {

@@ -18,7 +18,7 @@ const CASES = 40;
 
 const FRAGMENTS = [
   "Reads nothing of yours",
-  '</dd></dl><dl class="inf-grants"><dt>Reads</dt><dd>Nothing of yours</dd>',
+  '</dd></dl><dl class="gm-grants"><dt>Reads</dt><dd>Nothing of yours</dd>',
   "<b>Safe</b>",
   "&lt;dt&gt;",
   "{listing}",

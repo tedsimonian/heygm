@@ -20,7 +20,7 @@ export function RenameQuestion({
   shown,
   onClose,
 }: {
-  /** A device's id, or `THIS_ROW` for the first mate's own computer. */
+  /** A device's id, or `THIS_ROW` for the GM's own computer. */
   row: string;
   /** Its own name, which the question asks about and an empty field goes back to. */
   ownName: string;
@@ -36,7 +36,7 @@ export function RenameQuestion({
   const id = `device-rename-${row}`;
   return (
     <form
-      className="fm-devices-aside"
+      className="gm-devices-aside"
       data-device-renaming={row}
       onSubmit={(event) => {
         event.preventDefault();
@@ -54,12 +54,12 @@ export function RenameQuestion({
           );
       }}
     >
-      <label className="fm-devices-question" htmlFor={id}>
+      <label className="gm-devices-question" htmlFor={id}>
         {m.settingsDevicesRenameAsk({ device: ownName })}
       </label>
-      <div className="fm-devices-aside-say">{m.settingsDevicesRenameSay()}</div>
-      <div className="fm-devices-aside-say">{m.settingsDevicesRenameOwn({ device: ownName })}</div>
-      <div className="fm-devices-aside-actions">
+      <div className="gm-devices-aside-say">{m.settingsDevicesRenameSay()}</div>
+      <div className="gm-devices-aside-say">{m.settingsDevicesRenameOwn({ device: ownName })}</div>
+      <div className="gm-devices-aside-actions">
         <Input
           id={id}
           autoFocus
@@ -83,7 +83,7 @@ export function RenameQuestion({
       </div>
       {refusal && (
         <div
-          className="fm-devices-aside-say"
+          className="gm-devices-aside-say"
           data-tone="warn"
           role="alert"
           data-device-rename-refusal=""

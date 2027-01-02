@@ -3,17 +3,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useShellStore } from "./store";
 import { resetShell, settle } from "./storeTestKit";
 
-// Intent: INF-17508, "fix the cause so an accepted line always appears": a teacher's answer that the
-// first mate's computer had accepted never showed under its lesson card. The answer to a reply holds
+// Intent: "fix the cause so an accepted line always appears": a teacher's answer that the
+// GM's computer had accepted never showed under its lesson card. The answer to a reply holds
 // the thread as it was before the author's line, and on a busy computer it can land after that
 // line's push.
 //
 // Rule: whatever order the requests for a card's thread, their answers and its pushes land in, no
 // answer takes away a line the window has shown, and once everything has landed the window shows
-// every line the first mate's computer accepted.
+// every line the GM's computer accepted.
 //
 // Bounded check: every order of the steps below on the window's real store, with one open, one
-// reply, one line from the author and at most one gap, whose pushes are lost. The first mate's
+// reply, one line from the author and at most one gap, whose pushes are lost. The GM's
 // computer and the link between are a stand-in that keeps what the real ones promise
 // (docs/connection.md, "Pacing and liveness"): pushes land in the order they were sent, an answer
 // lands before or after any of them, and a drop refuses every request under way. Not reached: two
@@ -39,10 +39,10 @@ type Asker = "open" | "reply" | "gap";
 const state = () => useShellStore.getState();
 const shown = () => (state().threads[CARD] ?? []).map((line) => line.text);
 
-/** The first mate's computer and its link: one append-only thread, its pushes and its answers under way. */
+/** The GM's computer and its link: one append-only thread, its pushes and its answers under way. */
 class Home {
   readonly lines: CardMessage[] = [
-    { id: 1, cardId: CARD, who: "crewmate", text: OPENING, at: 1_001 },
+    { id: 1, cardId: CARD, who: "helper", text: OPENING, at: 1_001 },
   ];
   /** Requests on their way there, oldest first. */
   private asked: { serve: () => void; refuse: () => void }[] = [];
@@ -77,7 +77,7 @@ class Home {
       });
     });
   }
-  /** What the link and the first mate's computer can do next. */
+  /** What the link and the GM's computer can do next. */
   steps(): Step[] {
     return [
       ...(this.asked.length > 0 ? ["serve" as const] : []),
@@ -106,7 +106,7 @@ class Home {
   }
 }
 
-/** A fresh window linked to a fresh first mate's computer. */
+/** A fresh window linked to a fresh GM's computer. */
 function connect(): Home {
   resetShell();
   const home = new Home();
@@ -114,7 +114,7 @@ function connect(): Home {
     heygm: {
       cards: {
         thread: () => home.request(() => {}),
-        reply: (_card: string, text: string) => home.request(() => home.accept("captain", text)),
+        reply: (_card: string, text: string) => home.request(() => home.accept("person", text)),
         list: async () => [],
       },
       app: { firstRun: async () => null },
@@ -137,7 +137,7 @@ async function run(path: readonly Step[]) {
     else if (step === "reply") {
       state().setReplyDraft(CARD, REPLY);
       void state().sendReply(CARD);
-    } else if (step === "author writes") home.accept("crewmate", ANSWER);
+    } else if (step === "author writes") home.accept("helper", ANSWER);
     else if (step === "serve") home.serve();
     else if (step === "push lands") home.landPush();
     else if (step === "gap") {

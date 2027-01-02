@@ -5,7 +5,7 @@
  * opening Auto, naming the app's pick, then each model placed there, the
  * running one tagged Running and one that cannot take the task dimmed with
  * why; the arrows walk it and Esc goes back to the trigger. A pick asks the
- * switch as the captain: while it waits the Model value and the Difficulty
+ * switch as the person: while it waits the Model value and the Difficulty
  * badge read running → pick, with the footer's waiting line, and Auto asks
  * for its level. Review findings: a pick of the checked item changes
  * nothing; a choice that lands on the running model is kept with no switch;
@@ -17,13 +17,12 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { switchAskedLine } from "../../src/core/orchestrator/taskMoves";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import * as m from "../../src/shared/i18n/messages.generated";
 import type { TaskView } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { nextFrame, waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow, settled } from "./layout";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
@@ -43,6 +42,7 @@ import {
 import { HELD_MOVE_TURN_MARKER, heldMoveTurn } from "./scenarios/heldMoveTurn";
 import { settingsPanel } from "./settingsPlaces";
 import { starterFor } from "./starters";
+import { nextFrame, waitForGmIdle } from "./studio";
 import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 const GROK = starterFor("xai", "medium");
@@ -77,14 +77,14 @@ function project(): string {
 async function launch(): Promise<LaunchedApp> {
   process.env.PI_OFFLINE = "1";
   const dir = scratchDir("heygm-e2e-model-menu-home-");
-  seedAccountStore(dir, "xai", "acct_crew");
-  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountStore(dir, "xai", "acct_studio");
+  seedAccountAuth(dir, "xai", "acct_studio", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
     {
-      id: "acct_crew",
+      id: "acct_studio",
       providerId: "xai",
       kind: "api_key",
-      label: "Crew",
+      label: "Studio",
       enabled: true,
       createdAt: 1,
     },
@@ -123,13 +123,13 @@ async function launch(): Promise<LaunchedApp> {
   });
 }
 
-/** The captain's words to the first mate, whose turn makes `calls`. */
+/** The person's words to the GM, whose turn makes `calls`. */
 async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
   const mock = launched.mockProvider;
   if (!mock) throw new Error("The stand-in provider did not start.");
-  await waitForFirstmateIdle(launched.page);
-  const answer = mock.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(launched.page);
+  const answer = mock.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(launched.page);
@@ -174,11 +174,11 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     await window.heygm.devices.runsOn(result.repo.id, null);
     return result;
   }, project());
-  // The crewmate's first step is held open, so its turn is mid-way.
+  // The helper's first step is held open, so its turn is mid-way.
   const words = `Fix the header in website ${HELD_MOVE_TURN_MARKER}.`;
   await ask(launched, words, [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Fix the header",
         goal: `The header is fixed ${HELD_MOVE_TURN_MARKER}.`,
@@ -378,19 +378,19 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     await resizeWindow(launched.app, page, original);
   });
 
-  await test.step("the Activity tab names the captain's asks and the choice that kept the model", async () => {
+  await test.step("the Activity tab names the person's asks and the choice that kept the model", async () => {
     await pressKey(recordTab(page, "activity"), "Enter");
     const activity = recordFrame(page).locator('[data-record][data-view="activity"]');
-    await expect(activity).toContainText(switchAskedLine("captain", PICK).text);
+    await expect(activity).toContainText(switchAskedLine("person", PICK).text);
     await expect(activity).toContainText(
-      m.crewmateModelChoiceKeptEndedCaptain({
+      m.helperModelChoiceKeptEndedPerson({
         choice: m.uiSlotMedium(),
         running: RUNNING,
         to: PICK,
       }),
     );
     await expect(activity).toContainText(
-      m.crewmateModelChoiceKeptCaptain({ choice: RUNNING, running: RUNNING }),
+      m.helperModelChoiceKeptPerson({ choice: RUNNING, running: RUNNING }),
     );
   });
 

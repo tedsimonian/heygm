@@ -1,7 +1,7 @@
 import {
   ANSWER_MISSING_ENDED_OPENING,
   ANSWER_MISSING_OPENING,
-} from "../../../src/core/orchestrator/captainWakes";
+} from "../../../src/core/orchestrator/personWakes";
 import {
   REQUESTED_RESPONSE_OPENING,
   RESPONSE_MISSING_OPENING,
@@ -16,13 +16,13 @@ import {
 import { calledTool, latestServedTurn, spawnedTaskOf } from "../providerRequest";
 
 /**
- * A question the first mate asks a crewmate for a captain's message ties
+ * A question the GM asks a helper for a person's message ties
  * the message to that question (docs/task-capture.md, "Tied, not its
  * work" and "Waiting for an answer"). Hermetic replay, not a claim that a
- * live model obeys: the captain's words have the stand-in first mate start
+ * live model obeys: the person's words have the stand-in GM start
  * a reader, ask it questions and try changes on it; the stand-in reader
  * answers each question it is asked to, saving its answer to the request.
- * Each question carries how the first mate treats its answer, in brackets:
+ * Each question carries how the GM treats its answer, in brackets:
  *
  * - `quiet`: the turn that reads the answer ends with closing words only;
  * - `card`: that turn shows an answer card;
@@ -32,7 +32,7 @@ import { calledTool, latestServedTurn, spawnedTaskOf } from "../providerRequest"
  *   the spec lets them go (`releaseThreadAnswer`);
  * - `hold`: the reader reports without answering it.
  *
- * The scenario answers the first mate's own wakes (`answersFirst`): its
+ * The scenario answers the GM's own wakes (`answersFirst`): its
  * one retry shows a card, and every request's answer is read as above.
  */
 export const ASKED_ANSWER_MARKER = "meter journey";
@@ -46,7 +46,7 @@ export const REFUSED_CHANGE = `${ASKED_ANSWER_MARKER}: take back the reader's me
 export const REFUSED_CHANGE_HELD = `${ASKED_ANSWER_MARKER}: take back the reader's merge, held`;
 export const SHOW_THE_METER = `${ASKED_ANSWER_MARKER}: show me the meter`;
 export type AnswerMode = "quiet" | "card" | "follow" | "carry" | "hold";
-/** A captain's message whose turn asks the reader `question`, its answer read as `mode` says. */
+/** A person's message whose turn asks the reader `question`, its answer read as `mode` says. */
 export const askWords = (mode: AnswerMode, question: string) =>
   `${ASKED_ANSWER_MARKER} ask [${mode}]: ${question}`;
 export const READER_TITLE = "Read the gas meter";
@@ -75,9 +75,9 @@ export const askedAnswer: Scenario = Object.assign(
   (): ((request: ScenarioRequest) => ScenarioAnswer | undefined) => {
     /** The reader's task, from its spawn. */
     let reader = "missing";
-    return ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+    return ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
       if (!wantsStream) return undefined;
-      if (!isFirstmate) return readerStep(body, latestUserTail, hasToolResults);
+      if (!isGm) return readerStep(body, latestUserTail, hasToolResults);
       const turn = latestServedTurn(body);
       if (!turn) return undefined;
       const words = turn.segments
@@ -101,7 +101,7 @@ export const askedAnswer: Scenario = Object.assign(
           return {
             calls: [
               {
-                name: "steer_crewmate",
+                name: "steer_helper",
                 args: { task_id: task, message: `${QUESTION} [quiet]: ${FOLLOW_UP}` },
               },
             ],
@@ -110,7 +110,7 @@ export const askedAnswer: Scenario = Object.assign(
           return {
             threadHeld: [
               {
-                name: "steer_crewmate",
+                name: "steer_helper",
                 args: {
                   task_id: task,
                   message: "Carry on with the reading.",
@@ -124,7 +124,7 @@ export const askedAnswer: Scenario = Object.assign(
       if (words.startsWith(RESPONSE_MISSING_OPENING) && words.includes(`${QUESTION} [`))
         return said("Waiting for the reader's answer.");
       if (!words.includes(ASKED_ANSWER_MARKER)) return undefined;
-      // The captain's own words, newest first where one names another.
+      // The person's own words, newest first where one names another.
       if (words.includes(START_READER_WITH_CARD) || words.includes(START_READER)) {
         if (results.length > 0) {
           reader = spawnedTaskOf(results[0]) ?? reader;
@@ -133,7 +133,7 @@ export const askedAnswer: Scenario = Object.assign(
         return {
           calls: [
             {
-              name: "spawn_crewmate",
+              name: "spawn_helper",
               args: {
                 title: READER_TITLE,
                 goal: words.includes(START_READER_WITH_CARD) ? READER_CARD_GOAL : READER_GOAL,
@@ -173,16 +173,16 @@ export const askedAnswer: Scenario = Object.assign(
         return results.length === 0 ? card(METER_CARD_TITLE) : said("Shown.");
       const asked = words.match(/meter journey ask \[(\w+)\]: ([^\n"]+)/);
       if (asked) {
-        // A `carry` question's asking turn looks at the crew once more, that
+        // A `carry` question's asking turn looks at the studio once more, that
         // step held until the spec lets it go: the reader's answer and its
         // report then both wait on the lane when the turn ends.
         if (asked[1] === "carry" && results.length === 1)
-          return { threadHeld: [{ name: "crew_status", args: {} }] };
+          return { threadHeld: [{ name: "studio_status", args: {} }] };
         if (results.length > 0) return said("Asked the reader.");
         return {
           calls: [
             {
-              name: "steer_crewmate",
+              name: "steer_helper",
               args: { task_id: reader, message: `${QUESTION} [${asked[1]}]: ${asked[2]}` },
             },
           ],

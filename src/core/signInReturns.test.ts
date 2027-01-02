@@ -10,8 +10,8 @@ import { type GoogleIssued, signInOnLoopback } from "./integrations/providers/go
 import { returnPath, SIGN_IN_RETURN_WORDS, SignInReturns } from "./signInReturns";
 
 /**
- * INF-3454's plan, the captain's answer direction=catch-here: a Google
- * sign-in waiting on the first mate's computer takes the browser's return
+ * A plan, the person's answer direction=catch-here: a Google
+ * sign-in waiting on the GM's computer takes the browser's return
  * from another computer, handed only to the port it listens on, once, and
  * only while it waits. The waiting sign-in is the real one, against the
  * test-only stand-in Google; the browser on the other computer is the test.

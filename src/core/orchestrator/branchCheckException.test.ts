@@ -2,8 +2,8 @@ import { BATCH_CHECK } from "@shared/batches";
 import { SETTLE_FACTS_OPEN } from "@shared/cards";
 import { type BranchCheckTarget, overridePasses } from "@shared/holds";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fakeCrewmate, reboot } from "../../../tests/helpers/crewHarness";
 import { BRANCH, HEAD, home, REPO, STORY, TASK } from "../../../tests/helpers/ownBatchChangeHome";
+import { fakeHelper, reboot } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { appPathsFor } from "../paths";
 import { CardStore } from "../storage/cardStore";
@@ -27,7 +27,7 @@ async function restored() {
   at.forge.names = [CHECK];
   at.forge.states = ["failure"];
   await at.service.checks.run(TASK);
-  await at.service.checkTool.checkForCrew(TASK, {
+  await at.service.checkTool.checkForStudio(TASK, {
     diagnosis: {
       headSha: HEAD,
       check: CHECK,
@@ -54,7 +54,7 @@ async function restored() {
     taskId: TASK,
     offerId: OFFER,
     lifecycleId: "meter-card",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: STORY.title,
     meta: "meter",
@@ -73,7 +73,7 @@ async function restored() {
   const paths = appPathsFor(at.paths);
   const supervisor = reboot(
     { ...at, paths, workspace: new WorkspaceService(paths, { pool: false }), cardStore },
-    async () => fakeCrewmate(),
+    async () => fakeHelper(),
     {
       mergePullRequest: (id, guard, boundary) => at.service.merges.merge(id, guard, boundary),
       readPull: (id, n, task, place) => at.service.merges.pullState(id, n, task, place),
@@ -125,7 +125,7 @@ describe("the checks exception on a batch branch", () => {
     expect(h.at.open()?.hold).toMatchObject({ reason: "checks", checks: [CHECK] });
   });
 
-  // The captain's pick "treat it like a pull request's click" on the review of this change.
+  // The person's pick "treat it like a pull request's click" on the review of this change.
   it("serves and cites the branch click as standing at its version only, like a pull request's", async () => {
     const h = await restored();
     h.supervisor.cardActions.act(CARD, h.exception());
@@ -140,7 +140,7 @@ describe("the checks exception on a batch branch", () => {
     expect(keptYeses(h.at.tasks, record, HEAD)).toContainEqual(
       expect.objectContaining({ card: "standing", words }),
     );
-    expect(h.supervisor.overrides.citedCaptainWords(TASK, "standing")).toEqual({ ok: true, words });
+    expect(h.supervisor.overrides.citedPersonWords(TASK, "standing")).toEqual({ ok: true, words });
     expect(alreadyAllowed(h.at.tasks, record, MOVED).override).toBeUndefined();
     expect(keptYeses(h.at.tasks, record, MOVED).some((yes) => yes.card === "standing")).toBe(false);
   });
@@ -148,7 +148,7 @@ describe("the checks exception on a batch branch", () => {
   it("keeps a plain click as approval, not permission to pass a failed branch check", async () => {
     const h = await restored();
     h.supervisor.cardActions.act(CARD, "merge");
-    expect(h.delivery()?.mergeAuthorization?.issuer).toBe("captain");
+    expect(h.delivery()?.mergeAuthorization?.issuer).toBe("person");
     expect(h.delivery()?.override).toBeUndefined();
     expect(await h.at.service.merges.merge(TASK, h.at.guard())).toMatchObject({
       ok: false,
@@ -206,7 +206,7 @@ describe("the checks exception on a batch branch", () => {
     h.at.forge.names = [CHECK, "typecheck"];
     h.at.forge.states = ["failure", "failure"];
     await h.at.service.checks.run(TASK);
-    await h.at.service.checkTool.checkForCrew(TASK, {
+    await h.at.service.checkTool.checkForStudio(TASK, {
       diagnosis: {
         headSha: HEAD,
         check: "typecheck",

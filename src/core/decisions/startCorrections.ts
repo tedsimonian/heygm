@@ -1,5 +1,5 @@
 import type { KnowledgeService } from "../knowledge/knowledgeService";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { WakeFacts } from "../orchestrator/wakes";
 import type { CardStore } from "../storage/cardStore";
@@ -15,9 +15,9 @@ import { CorrectionConsumer } from "./correctionConsumer";
 import { CorrectionSources } from "./correctionSources";
 import type { DecisionModels } from "./decisionModel";
 
-function tabInput(facts: WakeFacts | undefined): { captainText?: string } | undefined {
+function tabInput(facts: WakeFacts | undefined): { personText?: string } | undefined {
   if (!facts) return undefined;
-  if (facts.kind === "crewmate-tab-line") return facts;
+  if (facts.kind === "helper-tab-line") return facts;
   if ("guidance" in facts && typeof facts.guidance === "object" && facts.guidance !== null)
     return tabInput(facts.guidance as WakeFacts);
   return undefined;
@@ -30,7 +30,7 @@ export function startCorrections(options: {
   tasks: TaskService;
   models: DecisionModels;
   settings: SettingsStore;
-  supervisor: CrewSupervisor;
+  supervisor: StudioSupervisor;
   knowledge: KnowledgeService;
   repos: Pick<RepoRegistry, "get">;
   ticker: Ticker;
@@ -43,9 +43,9 @@ export function startCorrections(options: {
     now: ticker.now,
     exists: (source) =>
       source.kind === "card"
-        ? Boolean(source.observationId && cards.captainInput(source.observationId))
+        ? Boolean(source.observationId && cards.personInput(source.observationId))
         : source.kind === "composer"
-          ? tasks.capture.captainAskText(source.askId ?? "") !== undefined
+          ? tasks.capture.personAskText(source.askId ?? "") !== undefined
           : Boolean(source.taskId && tasks.get(source.taskId)),
   });
   const project = (id: string) => {
@@ -69,7 +69,7 @@ export function startCorrections(options: {
       try {
         return projectId
           ? knowledge.directions.applying(projectId)
-          : knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false });
+          : knowledge.directions.standing({ kind: "gm", origin: "agent", canCreate: false });
       } catch (error) {
         // The collection failing to open leaves inspect's other facts readable.
         return {
@@ -85,17 +85,17 @@ export function startCorrections(options: {
     allowed: () => models.allowsUse("reply-checks"),
     offerCard: (id) => cases.offering(id),
     task: (id) => tasks.get(id),
-    taskExchange: (id) => new TaskEventStore(options.db).originalCaptainExchange(id),
+    taskExchange: (id) => new TaskEventStore(options.db).originalPersonExchange(id),
     project,
   });
   supervisor.cards.setDirectionRetention((...args) => cases.retains(...args));
   supervisor.cards.setKeepReach((cardId, actionId) => cases.keepReach(cardId, actionId));
   const stops = [
-    cards.onCaptainInteraction((id) => {
-      const input = cards.captainInput(id);
+    cards.onPersonInteraction((id) => {
+      const input = cards.personInput(id);
       if (input) sources.card(input);
     }),
-    tasks.capture.onCaptainInput((ask, text) =>
+    tasks.capture.onPersonInput((ask, text) =>
       sources.composer(
         {
           key: `ask:${ask.id}`,
@@ -110,16 +110,16 @@ export function startCorrections(options: {
     ),
     inbox.onEnqueue((row) => {
       const input = tabInput(row.facts);
-      if (input?.captainText !== undefined && tasks.get(row.recipient))
-        sources.crewmate(
+      if (input?.personText !== undefined && tasks.get(row.recipient))
+        sources.helper(
           {
-            key: `crew-input:${row.id}`,
-            kind: "crewmate-tab",
+            key: `studio-input:${row.id}`,
+            kind: "helper-tab",
             taskId: row.recipient,
             inboxId: row.id,
             at: row.createdAt,
           },
-          input.captainText,
+          input.personText,
         );
     }),
     settings.onDecisionsChanged(() => {

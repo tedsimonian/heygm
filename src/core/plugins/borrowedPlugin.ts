@@ -172,7 +172,7 @@ export async function borrowPlugin(
   return { dir: to, leftOut };
 }
 
-// i18n-exempt: an install refusal the first mate words for the person
+// i18n-exempt: an install refusal the GM words for the person
 const ONE_FOLDER =
   "Name one folder inside it instead, such as https://github.com/owner/repository/tree/main/skills/one-skill.";
 

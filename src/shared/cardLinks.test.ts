@@ -5,7 +5,7 @@ import { cardShareable } from "./cardLinks";
 import { type Card, cardSchema } from "./cards";
 
 /**
- * Which cards offer Share (INF-14427's plan, part 3): never a card the app raised, and never one whose button signs
+ * Which cards offer Share (a plan, part 3): never a card the app raised, and never one whose button signs
  * in, pays, opens a secret or grants a consent.
  */
 
@@ -18,10 +18,10 @@ function card(overrides: Partial<Card> = {}): Card {
   return cardSchema.parse({
     id: "card-webkit-packets",
     status: "ready",
-    author: "crewmate",
+    author: "helper",
     priority: 10,
     title: "WebKit lets a shared card's script send packets out",
-    meta: "crewmate",
+    meta: "helper",
     body: DECISION,
     actions: [
       { id: "warning", label: "Keep the warning page" },
@@ -34,7 +34,7 @@ function card(overrides: Partial<Card> = {}): Card {
 }
 
 describe("which cards offer Share", () => {
-  it("offers it on a crewmate's decision whose buttons only answer", () => {
+  it("offers it on a helper's decision whose buttons only answer", () => {
     expect(cardShareable(card(), false)).toBe(true);
   });
 

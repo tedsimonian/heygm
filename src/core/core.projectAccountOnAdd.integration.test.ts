@@ -70,10 +70,10 @@ test("an adopted folder and a moved address take the account the person chose wh
     await git(folder, ["init", "--quiet", "--initial-branch=main"]);
     await git(folder, ["remote", "add", "origin", `https://${HOST}/field-team/field-notes.git`]);
     await expect(
-      core.dispatch("inf:repos:setup", [{ kind: "adopt", path: folder }, undefined]),
+      core.dispatch("gm:repos:setup", [{ kind: "adopt", path: folder }, undefined]),
     ).rejects.toThrow(asked);
     expect(core.services.repos.list().map((repo) => repo.path)).not.toContain(folder);
-    const adopted = await core.dispatch("inf:repos:setup", [
+    const adopted = await core.dispatch("gm:repos:setup", [
       { kind: "adopt", path: folder, accountChoice: second },
       undefined,
     ]);
@@ -81,7 +81,7 @@ test("an adopted folder and a moved address take the account the person chose wh
     expect(core.services.repos.get(adopted.repo.id)?.forgeAccount).toBe(second);
 
     // A project kept on this computer moves its address onto the same host.
-    const notes = await core.dispatch("inf:repos:setup", [
+    const notes = await core.dispatch("gm:repos:setup", [
       { kind: "init", name: "handbook" },
       undefined,
     ]);
@@ -89,10 +89,10 @@ test("an adopted folder and a moved address take the account the person chose wh
     // The configure step accepts only the address the folder's git already names.
     await git(notes.repo.path, ["remote", "add", "origin", moved]);
     await expect(
-      core.dispatch("inf:repos:configure", [notes.repo.id, { origin: moved }]),
+      core.dispatch("gm:repos:configure", [notes.repo.id, { origin: moved }]),
     ).rejects.toThrow(asked);
     expect(core.services.repos.get(notes.repo.id)?.origin).toBeNull();
-    await core.dispatch("inf:repos:configure", [
+    await core.dispatch("gm:repos:configure", [
       notes.repo.id,
       { origin: moved, forgeAccount: first },
     ]);

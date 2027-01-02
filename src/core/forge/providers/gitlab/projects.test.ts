@@ -74,7 +74,7 @@ describe("GitLab projects and key sign-in", () => {
       const fetcher = responder(() =>
         status === 200 ? Response.json({ username: "octo" }) : new Response(null, { status }),
       );
-      const store = new ForgeSignInStore(join(scratchDir("fm-gitlab-key-"), "forges"));
+      const store = new ForgeSignInStore(join(scratchDir("gm-gitlab-key-"), "forges"));
       const options = {
         store,
         providers: [],
@@ -134,7 +134,7 @@ describe("GitLab projects and key sign-in", () => {
   // The reading is GitLab's documented /user example; the address is
   // GitLab's documented <id>-<username>@users.noreply.<host> form.
   it("keeps the account's private commit address with a key sign-in", async () => {
-    const store = new ForgeSignInStore(join(scratchDir("fm-gitlab-address-"), "forges"));
+    const store = new ForgeSignInStore(join(scratchDir("gm-gitlab-address-"), "forges"));
     const fetcher = responder(() =>
       Response.json({ id: 1, username: "john_smith", name: "John Smith", state: "active" }),
     );

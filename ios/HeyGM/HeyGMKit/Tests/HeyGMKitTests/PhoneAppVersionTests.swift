@@ -1,7 +1,7 @@
 import Testing
 @testable import HeyGMKit
 
-/// INF-5373: the phone tells its computer its real version, the one its Settings shows, instead of a fixed one, so
+/// The phone tells its computer its real version, the one its Settings shows, instead of a fixed one, so
 /// the computer's Devices lists what the phone runs.
 struct PhoneAppVersionTests {
     /// The keys a TestFlight build's Info.plist carries, as the project's build settings fill them.

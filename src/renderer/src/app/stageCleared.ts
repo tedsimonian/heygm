@@ -1,18 +1,18 @@
 import { isHeldEntry, type StackState, stackOf } from "./stack";
 
-// The last-card fidget: when the captain's own press in this window takes the
-// last card off the stage, the first mate plays one fidget
-// (FirstmateMachine.stageCleared). A card its author or the app withdraws, one
+// The last-card fidget: when the person's own press in this window takes the
+// last card off the stage, the GM plays one fidget
+// (GmMachine.stageCleared). A card its author or the app withdraws, one
 // closed on another computer, a project focus switch and a view hidden last
 // leave the stage still (docs/renderer.md, "The last-card fidget").
 
-/** A card that leaves this long after the captain's press on it still counts as theirs (Keep on a secret card). */
+/** A card that leaves this long after the person's press on it still counts as theirs (Keep on a secret card). */
 export const PRESS_COUNTS_MS = 15_000;
 
 /** This window's own presses on cards, by card id: when each was pressed. */
 const pressedAt = new Map<string, number>();
 
-/** The captain pressed something on these cards in this window: a choice, Done, Got it or Put aside. */
+/** The person pressed something on these cards in this window: a choice, Done, Got it or Put aside. */
 export function noteCardPress(cardIds: readonly string[], now = Date.now()): void {
   for (const [id, at] of pressedAt) if (now - at > PRESS_COUNTS_MS) pressedAt.delete(id);
   for (const id of cardIds) pressedAt.set(id, now);

@@ -116,7 +116,7 @@ export function homeSetAsideWords(
   work: Pick<WorkDevices, "ask" | "inReach" | "version">,
   devices: { list(): readonly Pick<DeviceView, "id" | "kind">[] },
   now: () => number,
-  client: Omit<ClaudeClient, "cleansHere" | "firstMateHere">,
+  client: Omit<ClaudeClient, "cleansHere" | "gmHere">,
   task: (taskId: string) => Pick<TaskRecord, "deviceId"> | undefined,
 ): SetAsideOutside {
   const log = (line: string) => console.warn(`[heygm] ${line}`);

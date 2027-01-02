@@ -49,7 +49,7 @@ import { KEY_COMMAND_ATTRIBUTE } from "../app/keyClick";
  * - `store` is the bridge's `store` verb, whose slice the HOST binds to the
  *   mount - the panel names a key, never whose slice.
  * - `invoke` asks the host's `server.invoke` action for a panel with
- *   background work of its own (`config.server`, the captain's own panels):
+ *   background work of its own (`config.server`, the person's own panels):
  *   the host runs it there, in the panel's own process, and answers what it
  *   returned or why it failed. Any other panel's `invoke` rejects (A1a, no
  *   installed `server.ts`).
@@ -199,7 +199,7 @@ function framePoint(
       if (config.card === undefined) throw new Error("point.aim: only a card view aims the turn");
       return answer("point.aim", { taskId });
     },
-    // Any panel may start the captain's next message: it names nothing of the app's.
+    // Any panel may start the person's next message: it names nothing of the app's.
     draft: async (text) => answer("point.draft", { text }),
     // And open a Settings section, handing it an item to show.
     openSettings: async (section, item) =>
@@ -232,7 +232,7 @@ function frameSettings(bridge: FrameBridgeApi): PanelSettingChanges {
   };
 }
 
-/** What the captain has open, as the host last pushed it (`view`); empty before it does. */
+/** What the person has open, as the host last pushed it (`view`); empty before it does. */
 export function frameView(state: unknown): PanelView {
   const view = (
     state as {

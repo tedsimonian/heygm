@@ -16,7 +16,7 @@ import {
 } from "../scripts/evals/refusalReplay";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// Intent: INF-8918's approved plan measures fix 1 by forking real Sonnet builder sessions at the
+// Intent: An approved plan measures fix 1 by forking real Sonnet builder sessions at the
 // story the host refused and answering with each wording. The fixture is a hand-built transcript in
 // the client's own row shapes (one entry a line, an assistant message split one block an entry,
 // request records beside the conversation), never a real session's content.
@@ -169,7 +169,7 @@ const transcript: Entry[] = [
         type: "tool_use",
         id: "call-task",
         name: "mcp__heygm__tasks",
-        input: { key: "INF-1" },
+        input: { key: "HGM-1" },
       },
     ]),
     "a5b",
@@ -177,7 +177,7 @@ const transcript: Entry[] = [
   at(
     user([
       result("call-guide", "1\t## Capturing pictures of a change"),
-      result("call-task", "INF-1 open"),
+      result("call-task", "HGM-1 open"),
     ]),
     "u5b",
   ),
@@ -377,7 +377,7 @@ describe("the refusal replay's guard", () => {
   });
 
   it("lets a recorded app call go on and ends the case at a recorded story", () => {
-    expect(guardCall(fork, "mcp__heygm__tasks", { key: "INF-1" }, scratch(), 0)).toEqual({
+    expect(guardCall(fork, "mcp__heygm__tasks", { key: "HGM-1" }, scratch(), 0)).toEqual({
       allow: true,
     });
     expect(

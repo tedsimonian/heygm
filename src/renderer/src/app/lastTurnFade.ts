@@ -6,7 +6,7 @@ import type { LastTurn } from "@shared/lastTurn";
  * Settings unmounts the pair and only pauses this clock.
  */
 
-/** Visible reading time after a round becomes second-to-last. The captain's choice. */
+/** Visible reading time after a round becomes second-to-last. The person's choice. */
 export const READING_MS = 15_000;
 
 export type FadePhase = "shown" | "fading" | "hidden";

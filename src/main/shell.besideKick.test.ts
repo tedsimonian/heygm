@@ -6,9 +6,9 @@ import { stopEachTest } from "../../tests/helpers/shellStandIns";
 
 /**
  * The window's one direct start of a run that ended and was not started again in its wait
- * (INF-7402's fix sketch, step 8, the captain's Start the fix now): on a Mac whose launchd holds
+ * (a fix sketch, step 8, the person's Start the fix now): on a Mac whose launchd holds
  * the start it owes the job, as in its on-demand-only mode, the window asks it once before it says
- * the first mate stopped, and says so when macOS ran nothing.
+ * the GM stopped, and says so when macOS ran nothing.
  */
 
 stopEachTest();
@@ -30,7 +30,7 @@ describe("the window beside the command it started, when no start follows its en
     expect(at.relaunch).not.toHaveBeenCalled();
   });
 
-  it("says macOS never ran the first mate when the direct start runs nothing, and asks once", async () => {
+  it("says macOS never ran the GM when the direct start runs nothing, and asks once", async () => {
     const command = commandRun();
     await command.open().settled();
     const kick = vi.fn(async () => "never-ran" as const);

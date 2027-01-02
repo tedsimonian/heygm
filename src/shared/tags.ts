@@ -23,11 +23,11 @@ export const projectTagViewSchema = z.object({
 export type ProjectTagView = z.infer<typeof projectTagViewSchema>;
 
 /**
- * Who set a tag on a task: the decision model, a person (`captain`), or the
- * first mate. A tag a person or the first mate set or removed is theirs for
+ * Who set a tag on a task: the decision model, a person (`person`), or the
+ * GM. A tag a person or the GM set or removed is theirs for
  * good: the decision model never changes it.
  */
-export const tagSetterSchema = z.enum(["decision", "captain", "firstmate"]);
+export const tagSetterSchema = z.enum(["decision", "person", "gm"]);
 export type TagSetter = z.infer<typeof tagSetterSchema>;
 
 /** A tag a task carries, as its view lists it, alphabetical. */
@@ -39,8 +39,8 @@ export const taskTagViewSchema = z.object({
 export type TaskTagView = z.infer<typeof taskTagViewSchema>;
 
 /**
- * One change to a project's tags (`inf:projects:tags`), Settings' and the
- * first mate's alike: add a tag, edit its name or description (a rename
+ * One change to a project's tags (`gm:projects:tags`), Settings' and the
+ * GM's alike: add a tag, edit its name or description (a rename
  * keeps it on its tasks), or remove it, which takes it off every task.
  */
 export const projectTagChangeSchema = z.discriminatedUnion("op", [

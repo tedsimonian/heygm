@@ -1,30 +1,30 @@
-import type { CrewApproval } from "@shared/approvalMode";
+import type { StudioApproval } from "@shared/approvalMode";
 import type { ShellAuditBody } from "@shared/auditEvents";
 import type { CutOff } from "@shared/authFailure";
-import type { CrewSpeed, SpeedSelection } from "@shared/crewSpeed";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { PersistentSelection, persistentAskSchema, Reasoning } from "@shared/reasoning";
 import type { SourceIdentity } from "@shared/selfSource";
+import type { SpeedSelection, StudioSpeed } from "@shared/studioSpeed";
 import type { ToolObservation } from "@shared/toolCompletion";
 import type { z } from "zod";
 import type { RunbookSkillFiles, ServedRunbook } from "../../shared/runbooks";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import type { ModelRuntime } from "../pi/types";
-import type { BoundTool, CrewmateToolDelegate } from "./tools";
+import type { BoundTool, HelperToolDelegate } from "./tools";
 
 /**
  * One model session for three roles: the backend-neutral contract the
- * crewmate, the Firstmate seat and the classifier each open a session
+ * helper, the GM seat and the classifier each open a session
  * through, the role being nothing but the options it passes (its preset:
- * `crewmateSessionSpec`, `seatSessionSpec`, `questionSessionSpec`). Pi,
+ * `helperSessionSpec`, `seatSessionSpec`, `questionSessionSpec`). Pi,
  * Claude and Antigravity are its implementations, each behind its own seam
  * (`src/core/pi/`, `src/core/claude/`, `src/core/antigravity/`, which so far
- * serves crewmates only); nothing here imports a backend's
+ * serves helpers only); nothing here imports a backend's
  * runtime. An account becomes a binding in one place (`binding.ts`).
  *
  * Every session is opened on a machine (decision D-11): `machine` rides
  * every spec and every factory refuses a machine it cannot reach. This Mac
- * is `LOCAL_MACHINE_ID`; a crewmate's conversation held on a computer that
+ * is `LOCAL_MACHINE_ID`; a helper's conversation held on a computer that
  * runs work opens on that computer's factories (src/core/placed/).
  */
 
@@ -35,8 +35,8 @@ export type SessionBackend = "pi" | "claude" | "antigravity";
 
 /**
  * What a backend can honestly deliver on the control plane. Steer is the
- * axis that splits the field: the Firstmate role requires native mid-turn
- * steer (steer-only turns, captain rev-5); crewmates tolerate an explicit
+ * axis that splits the field: the GM role requires native mid-turn
+ * steer (steer-only turns, person rev-5); helpers tolerate an explicit
  * followup-queue emulation (deliver as the next turn, surfaced honestly).
  * `steer: "none"` is deliberately not representable - it is never built.
  * A role states what it needs on its spec (`needs`), and a factory refuses
@@ -49,7 +49,7 @@ export type ControlProfile = {
   quotaEvents: boolean;
   /**
    * Where this backend's background work runs, and so whether the host can
-   * ever prove a crewmate has STOPPED (S7c, R4.8 question 2). `host`: the
+   * ever prove a helper has STOPPED (S7c, R4.8 question 2). `host`: the
    * backend's shell is the host's own tool, so a background job sits in the
    * job registry and its exit arrives as a lane row - with the registry,
    * the lane, the runtime state and a pending settle all empty, nothing
@@ -69,11 +69,11 @@ export type ControlProfile = {
    */
   failureSignals: "typed" | "text";
   /**
-   * The longest first mate tool answer this client hands its model whole,
+   * The longest GM tool answer this client hands its model whole,
    * in characters and in UTF-8 bytes; absent when it hands over any answer
-   * whole. The first mate's tools page a longer answer inside it
+   * whole. The GM's tools page a longer answer inside it
    * (`pageToolAnswers`, src/core/session/answerPages.ts), since a client
-   * that cuts or files one on its own leaves the first mate, which has no
+   * that cuts or files one on its own leaves the GM, which has no
    * file tool, reading part of it.
    */
   toolAnswerWhole?: number;
@@ -107,7 +107,7 @@ export function quickThinkingLevel<T extends string>(served: T, offered: readonl
  * The level a coding session opens at, out of `offered` (weakest first, in
  * `order`'s terms): the requested level, or the nearest below it the model
  * offers (its weakest when none is), then one offered rung lower for Quick
- * care. `lower` says which of the two put it below the request (FI3-439);
+ * care. `lower` says which of the two put it below the request;
  * undefined when the model offers no level at all.
  */
 export function openingReasoning<T extends string>(
@@ -136,7 +136,7 @@ export type SessionResume =
 /**
  * How an Antigravity conversation's resume token starts: the program names
  * its own conversations, so the prefix keeps one from reading as a Claude
- * session (`crewmateResume`, src/core/orchestrator/crewSession.ts).
+ * session (`helperResume`, src/core/orchestrator/studioSession.ts).
  */
 export const ANTIGRAVITY_TOKEN = "antigravity:";
 
@@ -205,9 +205,9 @@ export type SessionShape =
         dir: string;
         resume?: SessionResume;
         stamp?: ContractStamp;
-        /** Only reattach to the conversation held on a computer that runs work (`CrewmateSpec.reattach`). */
+        /** Only reattach to the conversation held on a computer that runs work (`HelperSpec.reattach`). */
         reattach?: boolean;
-        /** A new conversation, never the one held on a computer that runs work (`CrewmateSpec.fresh`). */
+        /** A new conversation, never the one held on a computer that runs work (`HelperSpec.fresh`). */
         fresh?: boolean;
       };
     }
@@ -258,11 +258,11 @@ export type SessionSpec = {
    * factories serve.
    */
   machine: string;
-  /** The id events carry (a task id, or "firstmate"), and host bash's owner. */
+  /** The id events carry (a task id, or "gm"), and host bash's owner. */
   owner: string;
   cwd: string;
   /**
-   * Where a crewmate's client keeps its own scratch: its task's temporary
+   * Where a helper's client keeps its own scratch: its task's temporary
    * folder, which the task's close removes (docs/task-retention.md). Claude's
    * client otherwise keeps it in a shared folder it never empties.
    */
@@ -272,11 +272,11 @@ export type SessionSpec = {
   model?: { provider: string; id: string };
   /** Opt-in request policy. Missing means Standard, including supporting calls. */
   speed?: {
-    requested: (model: { provider: string; id: string }) => CrewSpeed | Promise<CrewSpeed>;
+    requested: (model: { provider: string; id: string }) => StudioSpeed | Promise<StudioSpeed>;
     record: (model: { provider: string; id: string }, selection: SpeedSelection) => void;
   };
   /**
-   * OpenAI's Persistent reasoning level for a crew session (docs/model-lists.md,
+   * OpenAI's Persistent reasoning level for a studio session (docs/model-lists.md,
    * "Persistent"): asked before each request, so a change reaches the open
    * conversation at its next request. Absent sends every request as Pi built it.
    */
@@ -290,7 +290,7 @@ export type SessionSpec = {
     opens?: true;
   };
   thinking: { level: ThinkingLevel | "off"; perTurn?: boolean; quick?: boolean };
-  /** The base prompt the role built, and the captain-owned text served after it. */
+  /** The base prompt the role built, and the person-owned text served after it. */
   instructions: { base: string; served?: ServedInstructions };
   /** Beyond the app's tools: nothing, or the backend's own coding set. */
   builtins: "none" | "coding";
@@ -313,7 +313,7 @@ export type SessionSpec = {
   providerSearch?: false | (() => boolean | Promise<boolean>);
   /**
    * A one-shot Claude session that searches for the app (docs/web-search.md,
-   * "Claude for other crewmates"): its only tool is the client's WebSearch,
+   * "Claude for other helpers"): its only tool is the client's WebSearch,
    * and each search's output is handed to `onResult`.
    */
   clientSearch?: { onResult(output: unknown): void };
@@ -390,12 +390,12 @@ export type SessionSpec = {
    */
   onRequestTokens?: (tokens: number) => void;
   /**
-   * How much a crewmate does without a person's yes, read at each client
-   * start (docs/managed-policy.md, "Approval modes"): the person's Crew
+   * How much a helper does without a person's yes, read at each client
+   * start (docs/managed-policy.md, "Approval modes"): the person's Studio
    * actions pick within the task's policy, and the administrator's review
    * rules. Absent, Full access.
    */
-  approval?: () => CrewApproval;
+  approval?: () => StudioApproval;
   /**
    * The home's action gate (docs/action-gate.md), which every runtime asks
    * through `gateCall` before a call that is not its first-step pass runs
@@ -407,7 +407,7 @@ export type SessionSpec = {
    * runtime runs at its gate before and after each call; absent while Hooks
    * is off. A runtime fills the session's own id and record.
    */
-  hooks?: Omit<import("../hooks/hookStep").CrewHooks, "sessionId" | "transcriptPath">;
+  hooks?: Omit<import("../hooks/hookStep").StudioHooks, "sessionId" | "transcriptPath">;
   /**
    * Told each file one of the runtime's own write or edit tools is about to
    * write inside the working copy, relative to it, once the gate lets the
@@ -419,7 +419,7 @@ export type SessionSpec = {
   needs?: Partial<Pick<ControlProfile, "steer">>;
   /**
    * What the session's shell carries beyond the host's environment: a
-   * task's commands (docs/axi-commands.md) and a crewmate's commit name
+   * task's commands (docs/axi-commands.md) and a helper's commit name
    * (`workspace/commitName.ts`). Every command the session runs -
    * Pi's own shell, the Claude client and whatever it runs - gets it.
    */
@@ -431,12 +431,12 @@ export type SessionSpec = {
   /** The role's shell keeps its task's stops on its execution computer (docs/leftover-programs.md). */
   stops?: boolean;
   /**
-   * The host's callbacks the role's crewmate tools were bound to. A factory
+   * The host's callbacks the role's helper tools were bound to. A factory
    * whose conversation runs on another computer (src/core/placed/) binds the
    * same tools there and answers each callback they ask back with these; a
    * factory here serves `tools` as bound and never reads them.
    */
-  callbacks?: CrewmateToolDelegate;
+  callbacks?: HelperToolDelegate;
 };
 
 /** A background task a backend's own client runs (`background_work_changed`). */
@@ -446,7 +446,7 @@ export type ClientBackgroundTask = { id: string; description: string };
 export type BackgroundJobName = { id: string; command: string };
 
 /**
- * What a session tells its owner. Only the `FmEvent`s are ever broadcast;
+ * What a session tells its owner. Only the `GmEvent`s are ever broadcast;
  * the rest stay with the owner.
  */
 export type SessionEvent =
@@ -464,7 +464,7 @@ export type SessionEvent =
       /**
        * Pi's overflow recovery: it folded to send the refused request again.
        * Pi sends it again once per input it reads, so a line steered into the
-       * turn now would earn it another fold (`CrewSessions.hearFold`).
+       * turn now would earn it another fold (`StudioSessions.hearFold`).
        */
       retry?: true;
     }
@@ -475,8 +475,8 @@ export type SessionEvent =
        * The background tasks the backend's own client runs now and ends
        * with it, when it names them (a Claude session's): each by the id
        * its model was given and what the model said it is. Whoever holds
-       * the client keeps them, so the crewmate is told of each the client's
-       * end or a stop cuts off (`CrewSupervisor`, `SessionHost`).
+       * the client keeps them, so the helper is told of each the client's
+       * end or a stop cuts off (`StudioSupervisor`, `SessionHost`).
        */
       tasks?: readonly ClientBackgroundTask[];
       /**
@@ -486,7 +486,7 @@ export type SessionEvent =
        */
       job?: BackgroundJobName;
     }
-  | FmEvent
+  | GmEvent
   | ToolObservation
   /** One model turn closed, with its closing words when it said any. */
   | { type: "turn_closed"; text?: string }
@@ -509,8 +509,7 @@ export type SessionEvent =
   | { type: "continuation_started"; order?: string }
   /**
    * That work ended. `unheard`: its end never arrived, and the live session
-   * that ran it says it no longer works, so its owner ends it as interrupted
-   * (INF-2332).
+   * that ran it says it no longer works, so its owner ends it as interrupted.
    */
   | {
       type: "continuation_ended";
@@ -587,7 +586,7 @@ export type ModelSession = {
   promptOverflow?(text: string, images?: SessionImage[], order?: string): number;
   /** Cancellation can finish before the prompt promise settles. */
   hasUnreadPrompt?(): boolean;
-  /** A crewmate prompt that may join a client-started turn; returns unread when it did not read the prompt. */
+  /** A helper prompt that may join a client-started turn; returns unread when it did not read the prompt. */
   promptOrJoin?(
     text: string,
     images?: SessionImage[],
@@ -597,7 +596,7 @@ export type ModelSession = {
   steer(text: string, images?: SessionImage[], order?: string): Promise<void>;
   /**
    * The app's own input that must reach the turn's next request, ahead of
-   * the steers still queued, which keep their order: the first mate's
+   * the steers still queued, which keep their order: the GM's
    * recovery after a fold. A session without it takes a steer.
    */
   steerFirst?(text: string, images?: SessionImage[]): Promise<void>;
@@ -622,7 +621,7 @@ export type ModelSession = {
   setThinkingLevel(level: ThinkingLevel): void;
   /**
    * The reasoning a coding session opened at on the spec's model, as the
-   * backend served it (FI3-439); undefined for a one-shot and for a session
+   * backend served it; undefined for a one-shot and for a session
    * that named no model, which keeps whatever its record names.
    */
   reasoning(): Reasoning | undefined;
@@ -663,7 +662,7 @@ export type ModelSession = {
    * its client's own background work included, deciding that where the
    * client runs; answers whether it let go. A session whose client runs
    * here leaves this out, and its owner checks that work itself before it
-   * detaches (`CrewSessions.letGoIdleClients`).
+   * detaches (`StudioSessions.letGoIdleClients`).
    */
   letGoIdle?(): Promise<boolean>;
   dispose(): void;

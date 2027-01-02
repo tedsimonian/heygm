@@ -12,7 +12,7 @@ import java.net.URLEncoder
 /**
  * What the home screen widget draws (docs/android.md, "The home screen widget"; the iPhone's `PhoneGlance`): only what
  * Home already shows of the computer shown - the computer, when its facts were true, the two totals the project filter
- * gives for All projects, how many cards Home holds open, up to four of them, up to three tasks of crew working now, and
+ * gives for All projects, how many cards Home holds open, up to four of them, up to three tasks of studio working now, and
  * the app's colors in each base.
  */
 @OptIn(ExperimentalSerializationApi::class)
@@ -29,12 +29,12 @@ data class PhoneGlance(
     val working: Int,
     /**
      * How many cards Home holds open, minimized ones left out: the widget's "+N more" counts from it, since a task can
-     * wait with more than one card and the first mate's notes wait with no task.
+     * wait with more than one card and the GM's notes wait with no task.
      */
     val open: Int,
     /** The open stack's cards in Home's order, at most `CARD_LIMIT`. */
     val cards: List<Card>,
-    /** Tasks of crew working now, the most recently written first, at most `TASK_LIMIT`. */
+    /** Tasks of studio working now, the most recently written first, at most `TASK_LIMIT`. */
     val tasks: List<Task>,
     /** The app's colors in each base, so the widget wears the app's look; null draws the built-in one. */
     val colors: Colors? = null,
@@ -126,7 +126,7 @@ data class PhoneGlance(
          * `PhoneProjectFocus.pills(board)`'s totals, every project whatever the phone's project focus, so they match the
          * Filter's All projects. The cards are Home's open stack in its order - minimized ones and ones waiting on their
          * author's first close-out left out as Home leaves them out - and of those only the ones that still wait on the
-         * captain: Home keeps an answered card, or one its author ended, until it is put aside, but it waits on nothing of
+         * person: Home keeps an answered card, or one its author ended, until it is put aside, but it waits on nothing of
          * theirs. The working tasks are the ones the working total counts (`PhoneProjectFocus.light`), the most recently
          * written first, so an idle one and one resting at Working's end take no row.
          */

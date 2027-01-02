@@ -1,7 +1,7 @@
 import Foundation
 
 /// A report of a model's words (docs/sharing.md, "A report of a model's words"; the computer's contract change
-/// `output-report`): Report on a card the first mate or a crewmate wrote, or on the first mate's reply, sends HeyGM
+/// `output-report`): Report on a card the GM or a helper wrote, or on the GM's reply, sends HeyGM
 /// Labs a few typed facts through the computer, never the words themselves. The phone names what is reported, the
 /// reason and its own kind; the computer adds who wrote it and the kind of model, and alone sends it.
 public enum PhoneReportReason: String, CaseIterable, Sendable {
@@ -10,22 +10,22 @@ public enum PhoneReportReason: String, CaseIterable, Sendable {
 
 /// Who wrote the reported words.
 public enum PhoneReportWriter: String, Decodable, Sendable {
-    case firstmate, crewmate
+    case gm, helper
 
-    /// Who wrote a card a model wrote, the first mate's or a crewmate's, past ones too; nil for the app's own cards and a
+    /// Who wrote a card a model wrote, the GM's or a helper's, past ones too; nil for the app's own cards and a
     /// panel's, which hold no model's words.
     public init?(card: PhoneCard) {
         self.init(rawValue: card.author)
     }
 
-    /// The first mate's reply holds words a model wrote: not the app's own problem line, nor a message withdrawn unread.
+    /// The GM's reply holds words a model wrote: not the app's own problem line, nor a message withdrawn unread.
     public static func wrote(_ reply: PhoneConversationRound.Reply?) -> Bool {
         guard let reply else { return false }
         return reply.problem != true && reply.withdrawn != true
     }
 }
 
-/// What is reported: a card, by its id, or the first mate's reply to the newest message.
+/// What is reported: a card, by its id, or the GM's reply to the newest message.
 public enum PhoneReportTarget: Hashable, Sendable {
     case card(String)
     case reply

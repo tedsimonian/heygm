@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { placedSecretsSchema, workRequests } from "./work";
 
 describe("what a computer that runs work tells its home", () => {
-  const events = workRequests["inf:work:events"].request;
+  const events = workRequests["gm:work:events"].request;
   const told = (event: unknown) =>
     events.safeParse([{ task: "t1", events: [{ seq: 1, at: 1, event }] }]);
 
   it("carries the optional card continuity declaration without adding it to ordinary cards", () => {
-    const request = workRequests["inf:work:card"].request;
+    const request = workRequests["gm:work:card"].request;
     const ordinary = { title: "A round", body: "<p>Choose.</p>", actions: [] };
     const read = (card: unknown) => request.safeParse([{ task: "t1", callId: "c1", card }]);
     expect(read({ ...ordinary, holdsPlace: true }).data?.[0].card).toEqual({
@@ -19,7 +19,7 @@ describe("what a computer that runs work tells its home", () => {
   });
 
   it("carries a browser handoff's sign-in mark to the home", () => {
-    const request = workRequests["inf:work:card"].request;
+    const request = workRequests["gm:work:card"].request;
     const handoff = {
       site: "app.notion.example",
       reason: "The settings open only with your sign-in.",
@@ -39,7 +39,7 @@ describe("what a computer that runs work tells its home", () => {
     expect(told({ type: "input_read" }).success).toBe(false);
   });
 
-  it("carries the model now answering, with the fallback that moved it (FI3-967)", () => {
+  it("carries the model now answering, with the fallback that moved it", () => {
     const moved = {
       type: "model_served",
       model: { provider: "anthropic-claude", id: "claude-opus-4-8" },
@@ -56,9 +56,9 @@ describe("what a computer that runs work tells its home", () => {
     expect(told({ type: "model_served" }).success).toBe(false);
   });
 
-  // Source: R6 of INF-1644: a same-major work computer may run a build whose hold registry differs.
+  // Source: R6 of an earlier task: a same-major work computer may run a build whose hold registry differs.
   it("carries a recovery way whose hold the home's build does not know", () => {
-    const report = workRequests["inf:work:report"].request;
+    const report = workRequests["gm:work:report"].request;
     const way = {
       action: "Push one more repair",
       approach: "workaround",
@@ -88,7 +88,7 @@ describe("what a computer that runs work tells its home", () => {
   });
 });
 
-// INF-3042: home answers are open; later additive metadata must not hide the catalog.
+// Home answers are open; later additive metadata must not hide the catalog.
 it("reads known Secrets metadata while ignoring later answer fields", () => {
   const secret = { ref: "planning", label: "Planning calendar", version: "2", environment: "Work" };
   expect(

@@ -1,22 +1,21 @@
 import { expect, type Page, test } from "@playwright/test";
 import type { UiSize } from "../../src/shared/preferences";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
-
 import { promptInput } from "./prompt";
 import { PERSONALIZE_THEME_PROMPT_MARKER, personalizeTheme } from "./scenarios/personalizeTheme";
+import { waitForGmIdle } from "./studio";
 
 /**
  * The still character follows the theme and the size (docs/renderer.md, the
- * character): under reduced motion the Firstmate is one still picture, and a
+ * character): under reduced motion the GM is one still picture, and a
  * theme switch or a size change draws that same picture again - in the new
  * theme's colors, or at the new size's sharpness. The theme is driven
- * through the real Firstmate session and the mock provider: the captain asks
- * for light, and the Firstmate switches the theme mid-turn with the
+ * through the real GM session and the mock provider: the person asks
+ * for light, and the GM switches the theme mid-turn with the
  * character on screen - the switch that left the dark picture on a light
- * window (FI3-652). The size goes through the appearance row the size
+ * window. The size goes through the appearance row the size
  * shortcuts, menu and picker all write (tests/e2e/window-size.spec.ts owns
- * that they do): a zoom that left the old picture stretched (FI3-698).
+ * that they do): a zoom that left the old picture stretched.
  *
  * The pictures are compared with each other, never with a stored image or a
  * color: the switch changes the picture, nothing changes it again through
@@ -26,8 +25,8 @@ import { PERSONALIZE_THEME_PROMPT_MARKER, personalizeTheme } from "./scenarios/p
 
 declare global {
   interface Window {
-    __fmBusyLog?: boolean[];
-    __fmStill?: Promise<void>;
+    __gmBusyLog?: boolean[];
+    __gmStill?: Promise<void>;
   }
 }
 
@@ -52,7 +51,7 @@ function theme(page: Page): Promise<string> {
 /** Reduced motion on, then the one still frame it repaints: no sleep. */
 async function holdStill(page: Page): Promise<void> {
   await page.evaluate(() => {
-    window.__fmStill = new Promise<void>((resolve) => {
+    window.__gmStill = new Promise<void>((resolve) => {
       const query = matchMedia("(prefers-reduced-motion: reduce)");
       // The motion loop schedules its still on the change event; two drawing
       // frames put this witness after that paint.
@@ -62,29 +61,29 @@ async function holdStill(page: Page): Promise<void> {
     });
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.evaluate(() => window.__fmStill);
+  await page.evaluate(() => window.__gmStill);
 }
 
 async function recordBusy(page: Page): Promise<void> {
   await page.evaluate(() => {
     const log: boolean[] = [];
-    window.__fmBusyLog = log;
+    window.__gmBusyLog = log;
     window.heygm.events.on((event) => {
-      if (event.type === "firstmate_state") log.push(event.busy);
+      if (event.type === "gm_state") log.push(event.busy);
     });
   });
 }
 
 const turnEnded = (page: Page) =>
   page.evaluate(() => {
-    const log = window.__fmBusyLog ?? [];
+    const log = window.__gmBusyLog ?? [];
     return log.includes(true) && log.at(-1) === false;
   });
 
 test("under reduced motion the still GM keeps its own colors through a theme switch and shows its rest again after the turn", async () => {
   launched = await launchApp({ scenarios: [personalizeTheme], withMockProvider: true });
   const { page } = launched;
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   await holdStill(page);
   expect(await theme(page)).toBe("dark");
   const dark = await picture(page);
@@ -100,7 +99,7 @@ test("under reduced motion the still GM keeps its own colors through a theme swi
   // The console is a picture, the same in every theme: once the turn is over
   // it shows the very picture it started with.
   await expect.poll(() => turnEnded(page), { timeout: 30_000 }).toBe(true);
-  await waitForFirstmateIdle(page, 5_000);
+  await waitForGmIdle(page, 5_000);
   await expect.poll(() => picture(page)).toBe(dark);
 
   // Back to dark through the same preference push: the picture it started with.
@@ -150,10 +149,10 @@ function drawn(page: Page): Promise<boolean> {
   });
 }
 
-test("under reduced motion a size change redraws the still Firstmate sharp", async () => {
+test("under reduced motion a size change redraws the still GM sharp", async () => {
   launched = await launchApp();
   const { page } = launched;
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   await holdStill(page);
   expect(await blur(page)).toBe(0);
 
@@ -173,5 +172,5 @@ test("under reduced motion a size change redraws the still Firstmate sharp", asy
   // anti-aliases a few hundred edge pixels of the same pose differently.)
   await setSize(launched, 125);
   await expect.poll(() => picture(page)).toBe(bigger);
-  await waitForFirstmateIdle(page, 5_000);
+  await waitForGmIdle(page, 5_000);
 });

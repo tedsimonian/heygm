@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { pickFrom, seededRandom } from "../../tests/helpers/seededRandom";
 import { type LinkVerdict, linkVerdict } from "./links";
 
-// INF-15032, from INF-14511's page rule "a stranger's card on a public page opens only https addresses, never one on
+// From an earlier task's page rule "a stranger's card on a public page opens only https addresses, never one on
 // the viewer's own computer": a card's link is offered Open only when it is https and its host is not the viewer's
 // own computer or phone - localhost or a name under .localhost, or an IPv4 address in 127.0.0.0/8 or 0.0.0.0/8
 // written alone or inside IPv6 - however the address is written.

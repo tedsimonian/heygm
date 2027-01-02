@@ -1,14 +1,14 @@
 import { z } from "zod";
 
-/** The app's own point, which Automatic names (the captain's INF-447 ruling). */
+/** The app's own point, which Automatic names (the person's an earlier task ruling). */
 export const AUTOMATIC_SUMMARY_TOKENS = 300_000;
 
 /**
- * Where long conversations summarize, the captain's Settings choice
- * (INF-6693's plan, piece 2): `automatic` is the app's own rule (300,000
- * tokens, later for a first mate whose context is large, or before the
+ * Where long conversations summarize, the person's Settings choice
+ * (a plan, piece 2): `automatic` is the app's own rule (300,000
+ * tokens, later for a GM whose context is large, or before the
  * model's first usable price step when that comes sooner); a number is the person's own point, which wins over price steps
- * (the captain's answer on that plan); `model` leaves each model's own
+ * (the person's answer on that plan); `model` leaves each model's own
  * limit.
  */
 export const SUMMARY_POINT_TOKENS = [150_000, 200_000, 300_000, 500_000] as const;
@@ -50,7 +50,7 @@ export function stepsPassed(point: SummaryPoint, steps: readonly PriceStep[]): P
 }
 
 /**
- * The rule a crewmate's open carries to a computer that runs work
+ * The rule a helper's open carries to a computer that runs work
  * (`summary-point.md`): a token ceiling, summarizing before the model's
  * first price step, both, or neither for each model's own limit.
  */

@@ -49,11 +49,11 @@ export { GOOGLE_SIGN_IN_PROBE_WAIT_MS, type GoogleOwnClient } from "./googleAcco
  * Google as an integration (docs/integrations.md, "Google"): one row for
  * each Google account the person connects, each signing in once, in the
  * person's own browser, for every permission Gmail, Calendar and Drive need
- * (Drive's also reaches Docs and Sheets) (the captain's q8 on INF-775), as
+ * (Drive's also reaches Docs and Sheets) (the person's q8 on an earlier task), as
  * that account's own Google client, kept from the file Google gives for it
- * (INF-5549's plan, pieces 2 and 3). Each account repeats the client setup,
+ * (a plan, pieces 2 and 3). Each account repeats the client setup,
  * since a client in Google's Personal mode serves only the account that
- * made it (the plan for several accounts, INF-14501). A new sign-in takes
+ * made it (the plan for several accounts). A new sign-in takes
  * only an own client, unless the run names a client of its own for
  * development or tests (`googleSetup`); a sign-in made with HeyGM's
  * retired client has no client to renew it, so it reads as needing a
@@ -64,8 +64,8 @@ export { GOOGLE_SIGN_IN_PROBE_WAIT_MS, type GoogleOwnClient } from "./googleAcco
  * beside them (`googleAccountFolders`). An own client's secret is a hidden
  * Secrets entry the one renewal broker below adds to the code exchange and
  * every renewal, so it never reaches this code either. Each lasting key
- * lives in Secrets as a hidden entry used only through that broker
- * (INF-785): each renewal is a brokered use, and the captain's one saved
+ * lives in Secrets as a hidden entry used only through that broker:
+ * each renewal is a brokered use, and the person's one saved
  * decision on the first covers every later one. The broker renews a key
  * only as the account whose sign-in names it, with that account's own
  * client. The row has no key fields, since nothing about it is pasted.
@@ -398,7 +398,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
       await first?.moveKeys();
     },
     kind: "google",
-    // The first account keeps the fixed id and name every earlier build gave the one row (INF-946).
+    // The first account keeps the fixed id and name every earlier build gave the one row.
     identity: { id: GOOGLE_FIRST_ID, name: INTEGRATION_KIND_NAMES.google, several: true },
     fence: GOOGLE_DATA_FENCE,
     kept: GOOGLE_DATA_KEPT,

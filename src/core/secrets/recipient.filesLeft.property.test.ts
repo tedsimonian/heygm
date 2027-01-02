@@ -5,10 +5,10 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { prepareRecipient } from "./recipient";
 
 /**
- * Intent: INF-13729's finding 3, which the captain chose to build: "The
+ * Intent: Which the person chose to build: "The
  * receipt says how many files the run left in its private folder, and that
  * they were removed." The rule, over seeded random runs of a real /bin/sh
- * script that saves files as a crewmate's might (beside itself, in folders it
+ * script that saves files as a helper's might (beside itself, in folders it
  * makes, beside its output, through links, over its own copy or a file
  * argument's):
  *
@@ -108,7 +108,7 @@ describe("the count of files a Secrets run leaves to be removed", () => {
       );
       const count = run.left.size > 0 ? { filesRemoved: run.left.size } : {};
       expect(ended, script).toEqual(
-        // A signal's end also carries its reason (INF-7917's plan, part 2).
+        // A signal's end also carries its reason (a plan, part 2).
         run.ends === "signal"
           ? { signal: "SIGKILL", failure: { reason: "signal", signal: "SIGKILL" }, ...count }
           : { exitCode: 3, ...count },

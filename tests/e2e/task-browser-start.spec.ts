@@ -28,11 +28,11 @@ import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * A page's saved start (docs/task-browser.md, "Starting a page again";
- * INF-5474's plan, piece 2, the captain's pick that HeyGM starts the
- * build). The crewmate opens its build's page with `--start` while nothing
- * answers there, so HeyGM starts it and opens the page; the captain's
- * Stop browser stops that build with it; and the captain's Try it press
- * starts it again and shows the page, with no turn of the crewmate's.
+ * a plan, piece 2, the person's pick that HeyGM starts the
+ * build). The helper opens its build's page with `--start` while nothing
+ * answers there, so HeyGM starts it and opens the page; the person's
+ * Stop browser stops that build with it; and the person's Try it press
+ * starts it again and shows the page, with no turn of the helper's.
  *
  * The build is a real program on this computer (`buildPageCommand`): a
  * server that listens on its port only once the journey opens its gate,
@@ -69,7 +69,7 @@ async function answers(url: string): Promise<boolean> {
   }
 }
 
-test("a saved start brings a card's build back on Try it, with no turn of its crewmate's", async () => {
+test("a saved start brings a card's build back on Try it, with no turn of its helper's", async () => {
   test.setTimeout(180_000);
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const { app, page } = launched;
@@ -95,7 +95,7 @@ test("a saved start brings a card's build back on Try it, with no turn of its cr
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });
     const task =
-      await test.step("the crewmate opens its page with --start while nothing answers, and HeyGM starts it", async () => {
+      await test.step("the helper opens its page with --start while nothing answers, and HeyGM starts it", async () => {
         expect(await answers(url)).toBe(false);
         await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
         await promptInput(page).press("Enter");
@@ -110,7 +110,7 @@ test("a saved start brings a card's build back on Try it, with no turn of its cr
       });
 
     const strip = page.locator(`${SHOWN_ENTRY} [data-card-attachment="browser"]`);
-    await test.step("the captain's Stop browser stops the build HeyGM started with it", async () => {
+    await test.step("the person's Stop browser stops the build HeyGM started with it", async () => {
       await showCard(page, MOCK_START_CARD_TITLE);
       await strip.getByRole("button", { name: MOCK_BROWSER_BUTTON }).click();
       await view(page, task.id).locator('[aria-haspopup="menu"]').click();
@@ -156,7 +156,7 @@ test("a saved start brings a card's build back on Try it, with no turn of its cr
       if (evidence) {
         await view(page, task.id).screenshot({ path: join(evidence, "view-started-dark.png") });
       }
-      // No model was asked: the crewmate was never woken for this outage.
+      // No model was asked: the helper was never woken for this outage.
       expect(wakes()).toBe(0);
       expect((await detail())?.outcome).not.toContain(MOCK_START_WOKEN_REPORT);
     });

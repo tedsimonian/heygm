@@ -42,7 +42,7 @@ export type SourceAnswerSeams = {
  * Answers `/heygm-source` (docs/devices.md, "Matching the home's
  * build"): the committed tree of the commit this home runs from source, as
  * one gzipped tar, to a computer that runs work already on the list, proven
- * by its key in TLS as `/firstmate` admits it.
+ * by its key in TLS as `/gm` admits it.
  */
 export async function answerSource(
   request: IncomingMessage,

@@ -1,7 +1,7 @@
 import CoreImage
 import XCTest
 
-/// INF-64 piece 2's requested journey. Real TLS/core, disposable home and simulator; never a provider account.
+/// An earlier task's requested journey. Real TLS/core, disposable home and simulator; never a provider account.
 /// Result: the same phone identity rejoins after launch, reads cards/feed, catches up and leaves/removes.
 /// Prerequisites: iOS 18+ simulator, scripts/phone-test-home.ts; no camera, local network or signing material.
 /// Each part (scripts/phone-test-plan.ts) has its own file, PhoneJourney+<Part>.swift, with its test and the steps only
@@ -9,7 +9,7 @@ import XCTest
 @MainActor final class PhoneJourney: XCTestCase {
     let app = XCUIApplication()
     var control: String { ProcessInfo.processInfo.environment["PHONE_TEST_HOME"]! }
-    /// INF-1786: a display request waits for SpringBoard's own line, up to its 10-minute cap; a 60-second load budget
+    /// A display request waits for SpringBoard's own line, up to its 10-minute cap; a 60-second load budget
     /// ended it first. PHONE_DISPLAY_REQUEST_BUDGET_MS in tests/helpers/phoneKeyboard.ts mirrors it.
     let displayBudget: TimeInterval = 600
 
@@ -22,7 +22,7 @@ import XCTest
         return try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
     }
 
-    /// INF-5183: the test home presses `key` once, as an attached keyboard does and naming no display
+    /// The test home presses `key` once, as an attached keyboard does and naming no display
     /// (scripts/phone-hinge.ts), and answers where BackBoard sent it; the key must reach HeyGM before the journey
     /// reads what the app did with it. On the open Duo, typeKey's key reaches no app, and on any device XCTest's typist
     /// sends no event at all for Escape. Only the Duo's parts and a part marked `keys` (scripts/phone-test-plan.ts)
@@ -49,7 +49,7 @@ import XCTest
         image.name = name; image.lifetime = .keepAlways; add(image)
     }
 
-    /// INF-1537: a successful simulator command or an idle app is not a drawn appearance.
+    /// A successful simulator command or an idle app is not a drawn appearance.
     /// These fixtures have broad light/dark surfaces, including the sheets. Observe every quadrant,
     /// so a dark card alone cannot pass for a dark screen, and retain the exact frame we observed.
     /// This is a fixture check, not a theme detector for arbitrary pictures or other apps.
@@ -96,8 +96,8 @@ import XCTest
         return try XCTUnwrap(observed, "The app never drew \(dark ? "dark" : "light") for \(name); quadrant brightness \(brightness)")
     }
 
-    /// INF-1541 piece 1: XCTest no longer waits out the display's change, so each picture waits until `shown`, a part
-    /// of the screen that holds still, draws differently than it did before the change, and settles; INF-1537 then
+    /// XCTest no longer waits out the display's change, so each picture waits until `shown`, a part
+    /// of the screen that holds still, draws differently than it did before the change, and settles; an earlier task then
     /// confirms the whole screen draws the requested appearance before the picture is kept. Its first match is read,
     /// since a line such as Activity's can repeat.
     ///
@@ -135,7 +135,7 @@ import XCTest
     /// Settings → Appearance → Theme, the group of tiles holding one button per choice.
     var phoneThemeTiles: XCUIElement { app.descendants(matching: .any)["phone-theme"].firstMatch }
 
-    /// INF-14041, the captain's picks: Settings shows one side at a time under a switch, First mate (the computer's
+    /// The person's picks: Settings shows one side at a time under a switch, GM (the computer's
     /// rows) as it opens and This phone or This iPad (this device's own Notifications, Appearance, Secrets approvals
     /// and About).
     var phoneSettingsSides: XCUIElement { app.segmentedControls["phone-settings-sides"] }
@@ -154,7 +154,7 @@ import XCTest
         XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)
     }
 
-    /// INF-2820 piece 1: the computer's page is Settings' first row, titled with the computer shown (INF-14041), which
+    /// The computer's page is Settings' first row, titled with the computer shown, which
     /// the Settings button's value names before its reach; piece 2 takes the top bar's computer button away, so a step
     /// reaches the page through Settings.
     func computerDetails(repeatDiscarded: Bool = true) {
@@ -185,30 +185,30 @@ import XCTest
     }
 
     func tab(_ name: String, repeatDiscarded: Bool = true) {
-        // INF-1062: the tabs are words in the top bar's strip, the same on iPhone and an upright iPad; the pressed one lights.
+        // The tabs are words in the top bar's strip, the same on iPhone and an upright iPad; the pressed one lights.
         chromeBackOnPhone(in: app)
         let tab = app.buttons["tab-" + name.lowercased()]
         XCTAssertTrue(tab.waitForPresence(timeout: 10), app.debugDescription); tapOnPhone(tab, repeatDiscarded: repeatDiscarded)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: tab, timeout: 10), .completed, "\(name) is the lit tab after its press")
     }
 
-    /// INF-1062: in reach the bar says nothing; Settings' value carries the reach for VoiceOver,
+    /// In reach the bar says nothing; Settings' value carries the reach for VoiceOver,
     /// and a line under the bar says it only while the computer is not in reach.
-    /// INF-2668: the line says Out of reach once the computer has been quiet for the captain's 20 s, counted from the
+    /// The line says Out of reach once the computer has been quiet for the person's 20 s, counted from the
     /// last thing it sent, which a ping every 10 s keeps at most that old; a gone computer is named within 31 s.
     func outOfReach(_ message: @autoclosure () -> String = "") {
         XCTAssertTrue(app.staticTexts["Out of reach"].waitForPresence(timeout: 35), message())
     }
 
-    /// INF-4326 (INF-4241's speed-ups): a step that needs only the computer gone, not the Out of reach words, waits for
+    /// An earlier task (an earlier task's speed-ups): a step that needs only the computer gone, not the Out of reach words, waits for
     /// `shown`, a control the lost connection changes at once, such as a button it disables; `outOfReach` waits out the
-    /// captain's 20 s first, which only the steps that read those words need.
+    /// person's 20 s first, which only the steps that read those words need.
     func offline(_ shown: XCUIElement, enabled: Bool = false, _ message: @autoclosure () -> String = "") {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "exists == true AND enabled == %@", NSNumber(value: enabled)), object: shown, timeout: 10),
                        .completed, message())
     }
 
-    /// INF-2820 piece 2: Settings at the bar's left says the computer shown and its reach, "<computer> · <reach>", since
+    /// Settings at the bar's left says the computer shown and its reach, "<computer> · <reach>", since
     /// Filter took the computer button's place.
     var settingsButton: XCUIElement { app.buttons["phone-settings"] }
 
@@ -238,7 +238,7 @@ import XCTest
         _ = try await home("disconnected", budget: 90)
     }
 
-    /// Proposes a join link from the home. INF-4326 (INF-4241's speed-ups): typing a 200-character link took about 6.5 s
+    /// Proposes a join link from the home. An earlier task (an earlier task's speed-ups): typing a 200-character link took about 6.5 s
     /// a join, 33 times a run, so only `typed` joins go through the paste field (the join-read part's, which pictures it);
     /// every other join opens the link, as a tapped link does, and reaches the same confirmation. The system opens it
     /// into the running app; `XCUIApplication.open` would force-quit the app and launch it again without its test setup.
@@ -251,7 +251,7 @@ import XCTest
             // A fresh iOS keyboard presents its own typing guide before accepting other taps; the focus owner waits it out.
             focusForPhoneTyping(field, in: app)
             field.typeText(link)
-            // INF-1312: Paste and Continue share one row; pictured once, on the first link.
+            // Paste and Continue share one row; pictured once, on the first link.
             if command == "wrong-link" { picture("paste-link") }
             tapOnPhone(app.buttons["read-link"])
         } else {
@@ -260,7 +260,7 @@ import XCTest
         // iOS 26 exposes a dialog's native button and its SwiftUI label as nested buttons.
         let confirm = app.buttons["confirm-join"].firstMatch
         XCTAssertTrue(confirm.waitForPresence(timeout: 10))
-        // INF-589 item 4: the cancel choice stays in view beside Join, where a popover would hide it.
+        // The cancel choice stays in view beside Join, where a popover would hide it.
         waitUntilHittable(app.alerts.buttons["Cancel"].firstMatch)
         tapOnPhone(confirm)
     }
@@ -270,19 +270,19 @@ import XCTest
         reach("Live", timeout: 20)
     }
 
-    // INF-662 piece 2 (the captain's "Both at once, journey in parts"): the journey's parts are tests, each run from
-    // its own fresh home and a clean app (scripts/phone-test-plan.ts). INF-2125 direction C (the captain's "Shared fixes,
+    // An earlier task (the person's "Both at once, journey in parts"): the journey's parts are tests, each run from
+    // its own fresh home and a clean app (scripts/phone-test-plan.ts). An earlier task (the person's "Shared fixes,
     // then short parts", so each pull request's phone check finishes quickly): the join, cards, talk and relaunch parts
     // are each split into shorter tests. Every check the single journey made stays, in the test it belongs to; each test
     // first reaches, from its own fresh home, the state its checks read.
     func launchFresh() async throws {
         continueAfterFailure = false
         PhoneFailures.watch()
-        // INF-1541 piece 1: before the first action, so no wait in the part asks for the app's animation reply.
+        // Before the first action, so no wait in the part asks for the app's animation reply.
         try skipPhoneAnimationWait()
         app.launchEnvironment["HEYGM_ISOLATED_PHONE_TEST"] = "1"
-        // INF-1528: the simulator never ends the app's background time, so the app ends it after this long.
-        // INF-4326 (INF-4241's speed-ups): 10 s, down from 15, still holds join-away's short trip (home, one change,
+        // The simulator never ends the app's background time, so the app ends it after this long.
+        // An earlier task (an earlier task's speed-ups): 10 s, down from 15, still holds join-away's short trip (home, one change,
         // reopen: a few seconds) whole, and every longer trip waits it out, six a run.
         app.launchEnvironment["HEYGM_TEST_BACKGROUND_TIME"] = "10"
         XCUIDevice.shared.orientation = .portrait
@@ -296,12 +296,12 @@ import XCTest
         XCTAssertTrue(cardHeading("Your phone is reading your Mac").waitForPresence(timeout: 10), app.debugDescription)
     }
 
-    /// INF-2568's KeyboardViewportProbe, for the captain's report: "both the main chat input and a card's reply input don't
+    /// An earlier task's KeyboardViewportProbe, for the person's report: "both the main chat input and a card's reply input don't
     /// always stay in viewport when ios keyboard is up. that makes typing very difficult". With the keyboard up on one
     /// field, it records each way that field is not wholly between the top bar's foot and the keyboard's drawn top: a
     /// card's scroller clipping it, the message box or the pager covering it, or the message box itself behind the
     /// keyboard. Every situation is checked before the test fails, so one run reports each one that leaves the room.
-    /// Platform: the gate's pinned simulators (scripts/phone-pin.json), whose keyboard INF-2568 measured.
+    /// Platform: the gate's pinned simulators (scripts/phone-pin.json), whose keyboard an earlier task measured.
     func keyboardViewportProbe(_ situation: String, _ field: XCUIElement, into failures: inout [String]) {
         let keyboard = app.keyboards.firstMatch
         XCTAssertTrue(keyboard.waitForPresence(timeout: 10), "\(situation): no keyboard")
@@ -309,7 +309,7 @@ import XCTest
                        .completed, "\(situation): the field lost the keyboard's focus")
         let identifier = field.identifier
         // The keyboard and the layout animate in: read once the keyboard, the field and the message box each hold still.
-        // INF-4326 (INF-4241's speed-ups): each look reads the field and the screen once, and every check below answers
+        // An earlier task (an earlier task's speed-ups): each look reads the field and the screen once, and every check below answers
         // from the last, steady look rather than reading each element again.
         var steady = PhoneSteadyReading<[CGRect]>()
         var look: (field: CGRect, screen: PhoneScreen)?
@@ -328,14 +328,14 @@ import XCTest
         let f = look.field, screen = look.screen
         let any = { (id: String) in screen.first(id) }
         let composer = any("phone-composer")
-        // XCUITest's keyboard frame leaves out the suggestion row drawn above the keys. INF-2568's screenshots on the pinned
+        // XCUITest's keyboard frame leaves out the suggestion row drawn above the keys. An earlier task's screenshots on the pinned
         // iOS 27.0 simulators put the drawn top 44 pt above that frame on the iPhone 16 and 55 pt above it on the iPad Pro
         // 11-inch (M4), upright and on its side.
         let suggestionRow: CGFloat = UIDevice.current.userInterfaceIdiom == .pad ? 55 : 44
         let keyTop = keys.frame.minY - suggestionRow
         let barFoot = screen.first(.navigationBar)?.frame.maxY ?? screen.first(.window)?.frame.minY ?? 0
         var problems: [String] = []
-        // INF-3746: a note's comment is a card text box too, under the same keyboard rules as the card's reply.
+        // A note's comment is a card text box too, under the same keyboard rules as the card's reply.
         let inCard = ["card-reply", "note-comment"].contains(identifier)
         if f.maxY > keyTop + 0.5 { problems.append(String(format: "its foot is %.0f pt behind the keyboard", f.maxY - keyTop)) }
         if f.minY < barFoot - 0.5 { problems.append(String(format: "its top is %.0f pt above the bar's foot", barFoot - f.minY)) }
@@ -354,7 +354,7 @@ import XCTest
                 problems.append("\(cover.identifier) covers it at \(cover.frame)")
             }
         }
-        // INF-3468, the captain: "hide pager and everything below the card (the main chat input etc) to make more space".
+        // The person: "hide pager and everything below the card (the main chat input etc) to make more space".
         // On an iPhone or an iPad, upright or on its side, while a card's reply holds the keyboard the message box steps
         // aside, undrawn and under its own name, and the pager leaves; while the message box holds it, it stays in view.
         let aside = any("phone-composer-aside") != nil
@@ -365,7 +365,7 @@ import XCTest
         } else if aside {
             problems.append("the message box stepped aside")
         }
-        // The captain named both fields: whichever one holds the keyboard, the message box stays above it too.
+        // The person named both fields: whichever one holds the keyboard, the message box stays above it too.
         if let composer, composer.frame.maxY > keyTop + 0.5 {
             problems.append(String(format: "the message box is %.0f pt behind the keyboard", composer.frame.maxY - keyTop))
         }
@@ -379,8 +379,8 @@ import XCTest
         if !problems.isEmpty { failures.append(line) }
     }
 
-    /// INF-3468, the captain: "have a little margin between the focused textbox and the bottom edge of the card", and the
-    /// captain's pick of where a card's reply comes to rest: with the card's choices showing under it where they fit,
+    /// The person: "have a little margin between the focused textbox and the bottom edge of the card", and the
+    /// person's pick of where a card's reply comes to rest: with the card's choices showing under it where they fit,
     /// otherwise with 16 points, the box's inset from the card's sides, between it and the card's visible foot. Where the
     /// card shows less room than the box and that margin, as on an iPhone on its side, the caret's line is the rule
     /// (the field's foot above the keyboard, checked by the caller).
@@ -432,7 +432,7 @@ import XCTest
     }
 
     /// Data shared by the talk, tasks and relaunch tests: the hero card on the stage after a relaunch, the on-request
-    /// harbour task and a sent captain ask, so each launch restores a last turn. Answers the talk fixture.
+    /// harbour task and a sent person ask, so each launch restores a last turn. Answers the talk fixture.
     func launchWithLastTurn() async throws -> [String: Any] {
         try await launchJoined()
         _ = try await home("empty-cards")
@@ -461,14 +461,14 @@ import XCTest
         return true
     }
 
-    /// INF-1735: reach and the restored last turn can precede the requested appearance's drawn chrome.
+    /// Reach and the restored last turn can precede the requested appearance's drawn chrome.
     /// Use the same observed-appearance owner as appearances(), not a raw hero screenshot followed by a press.
     /// Each round is a fresh dark/light relaunch pair with exactly one Tasks press; a miss fails immediately.
-    /// Tasks stays shown after the last round. `pictured` keeps the first round's hero pictures. INF-4241 removed
-    /// INF-1735's twenty-pair soak; talk-tasks runs the one pair that guards the fix.
+    /// Tasks stays shown after the last round. `pictured` keeps the first round's hero pictures. An earlier task removed
+    /// An earlier task's twenty-pair soak; talk-tasks runs the one pair that guards the fix.
     func relaunchPairs(_ rounds: Int, pictured: Bool = false) async throws {
         for round in 1...rounds {
-            print("INF-1735 relaunch pair \(round)")
+            print("HGM-1735 relaunch pair \(round)")
             for (command, dark) in [("appearance-dark", true), ("appearance-light", false)] {
                 _ = try await home(command, budget: displayBudget)
                 app.terminate(); try await launchPhoneApp(app)
@@ -487,19 +487,19 @@ import XCTest
         }
     }
 
-    /// INF-64 piece 4: a phone answers at the real home, not a local stand-in; opaque scripts cannot gain native effects.
+    /// A phone answers at the real home, not a local stand-in; opaque scripts cannot gain native effects.
     /// The cards part owns its simulator/home, no shared account or signed build.
     func cardHeading(_ title: String) -> XCUIElement {
-        // INF-64 piece 4: departure means leaving the stage, not erasing INF-82's foreground notice.
+        // Departure means leaving the stage, not erasing an earlier task's foreground notice.
         app.staticTexts.matching(identifier: "card-title").matching(NSPredicate(format: "label == %@", title)).firstMatch
     }
 
-    /// INF-12059: a swipe left on the card row is a press near the title's far end, a fast drag across 55% of it, past the
+    /// A swipe left on the card row is a press near the title's far end, a fast drag across 55% of it, past the
     /// row's 35% slide-on point, and a hold before the lift. UIKit sends the row's pan no action until SpringBoard has
     /// decided the touch is no system gesture, which a busy simulator did 0.65 seconds after the press; a swipe lifted
     /// before then, as one lifted while still moving is a third of a second in, does nothing. Held 1.2 seconds, the finger
     /// is still down when SpringBoard decides, and the row slides on by the distance it reads from the finger's own
-    /// samples, which also keeps a swipe the busy app hears all at once from reading as a rest (INF-5408).
+    /// samples, which also keeps a swipe the busy app hears all at once from reading as a rest.
     func swipeRowLeft(from title: XCUIElement) {
         title.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5))
             .press(forDuration: 0.05, thenDragTo: title.coordinate(withNormalizedOffset: CGVector(dx: 0.40, dy: 0.5)),
@@ -508,7 +508,7 @@ import XCTest
 
     func showCard(_ title: String) {
         if app.staticTexts["card-title"].label == title { return }
-        // INF-1651: a pick made while the shown card finishes drawing is lost with the menu still open, so the pager
+        // A pick made while the shown card finishes drawing is lost with the menu still open, so the pager
         // opens once the shown body is revealed: until then it is one closed element with nothing inside.
         waitForShownBodyRevealed()
         chromeBackOnPhone(in: app)
@@ -530,14 +530,14 @@ import XCTest
     func reveal(_ element: XCUIElement) {
         let scroll = app.scrollViews["card-scroll"]
         let body = app.webViews.matching(identifier: "card-body").firstMatch
-        // INF-3468: a drag that moved the element is progress, not a try, so a long card is read down to its element however
+        // A drag that moved the element is progress, not a try, so a long card is read down to its element however
         // far the card starts from it; the card's scroll ends, so the drags do too. A try is a drag that moved nothing, or a swipe.
         var tries = 0
         while tries < 8 {
             let stale = readsStale(element, in: body)
             // A body element reads hittable even where the card's scroller clips it, as under the pinned footer, whose reply
             // field a press there focused on iPhone. So a body element is first moved inside the scroller.
-            // INF-4607: the scroller runs under the top bar, which takes a press there, so only the part below the bar's foot
+            // The scroller runs under the top bar, which takes a press there, so only the part below the bar's foot
             // counts. On an iPhone on its side the drags could leave a paragraph's middle under the bar, and its tap missed.
             // The element comes wholly inside, with no allowance past either edge: a text box left under a point past the
             // foot showed its border clipped there and failed the body field's check, which allows half a point. The card's
@@ -567,7 +567,7 @@ import XCTest
             // Use the card's actual viewport: a whole-screen swipe hits the keyboard while replying.
             let down = stale || (element.exists && !view.isNull && element.frame.maxY < view.minY)
             if view.isNull { if down { scroll.swipeDown() } else { scroll.swipeUp() }; continue }
-            // INF-5591: XCTest's own swipe starts 100 points from the scroller's middle. On an iPhone on its side the scroller
+            // XCTest's own swipe starts 100 points from the scroller's middle. On an iPhone on its side the scroller
             // runs under the top bar to the screen's top edge, so a swipe down began 26 points from that edge, where the
             // system took it as a pull on its notification sheet: the sheet covered the app, the app went to the background
             // and the body's text left the accessibility tree. This swipe starts and ends inside what shows below the bar, at
@@ -583,7 +583,7 @@ import XCTest
         XCTAssertTrue(element.isHittable, app.debugDescription)
     }
 
-    /// INF-1651, INF-6677: iOS 27.0 reads every element of the card body's page through one screen transform that it does
+    /// iOS 27.0 reads every element of the card body's page through one screen transform that it does
     /// not take again as the card moves, until something such as a scroll of the card refreshes it. After the card turned
     /// to its face and the reach line pushed it down, the page still read through a transform taken mid-turn, narrower
     /// than the card and above it, so a control's frame lay wholly inside the body yet away from the control: the tap on
@@ -605,11 +605,11 @@ import XCTest
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: element, timeout: 10), .completed, app.debugDescription)
     }
 
-    /// INF-1541 piece 1: XCTest no longer waits out a dialog's entrance, so its button is read once it takes a touch.
+    /// XCTest no longer waits out a dialog's entrance, so its button is read once it takes a touch.
     func waitUntilHittable(_ element: XCUIElement) {
         XCTAssertTrue(waitForPhonePress(element), app.debugDescription)
     }
-    /// INF-1109's phone approvals (docs/secrets.md, "Remote decisions"), built by INF-1202. Result: this phone offers its
+    /// An earlier task's phone approvals (docs/secrets.md, "Remote decisions"), built by an earlier task. Result: this phone offers its
     /// own approval key from Settings, the computer's card shows the same code and only a click there enrolls it, one
     /// Allow here, confirmed by Face ID, runs exactly the use waiting on the computer, and Deny needs no key. Before it
     /// is set up, the phone keeps every choice the computer's card carries and says where each allow is made. Data: the
@@ -619,7 +619,7 @@ import XCTest
     /// installs its own native wait and failure hooks, and joins only when the phone has not.
     func testSecretsApprovals() async throws {
         continueAfterFailure = false
-        // INF-1109 / INF-2092: this test must run alone, without launchFresh installing its prerequisites first.
+        // This test must run alone, without launchFresh installing its prerequisites first.
         PhoneFailures.watch()
         try skipPhoneAnimationWait()
         app.launchEnvironment["HEYGM_ISOLATED_PHONE_TEST"] = "1"
@@ -634,19 +634,19 @@ import XCTest
         XCTAssertEqual(ready["availability"] as? String, "available")
         let confirmWords = try XCTUnwrap(ready["confirm"] as? String)
 
-        // INF-1109: after the old sheet disappears, UIKit can still ignore a press on the Settings control.
+        // After the old sheet disappears, UIKit can still ignore a press on the Settings control.
         // The touch owner waits for the drawn target and records delivery, without repeating the press.
         func openSettings() {
             let settings = app.buttons["phone-settings"]
             tapOnPhone(settings, repeatDiscarded: false)
-            // INF-14041 gives the same approvals their own page, Secrets approvals, under This phone.
+            // An earlier task gives the same approvals their own page, Secrets approvals, under This phone.
             showThisPhoneSide()
             let approvals = app.buttons["phone-settings-approvals"]
             XCTAssertTrue(approvals.waitForPresence(timeout: 10), app.debugDescription)
             tapOnPhone(approvals, repeatDiscarded: false)
         }
 
-        // INF-1109: an enrolled label can appear before Settings finishes entering, while UIKit still ignores
+        // An enrolled label can appear before Settings finishes entering, while UIKit still ignores
         // interaction. Every close waits for its own drawn target, sends one press and keeps the absence check.
         func closeSettings() {
             let close = app.buttons["close-phone-settings"]
@@ -654,7 +654,7 @@ import XCTest
             XCTAssertTrue(close.waitForAbsence(timeout: 10))
         }
 
-        // INF-6221: a phone not set up keeps every choice the computer's card carries. Only this time says where to
+        // A phone not set up keeps every choice the computer's card carries. Only this time says where to
         // set up and the computer's short allowance says to do it on the computer; neither sends anything, and Not now
         // still refuses here.
         let unset = try await home("secrets-request")
@@ -686,7 +686,7 @@ import XCTest
         reveal(denyHere); tapOnPhone(denyHere, repeatDiscarded: false)
         XCTAssertTrue(cardHeading(unsetTitle).waitForAbsence(timeout: 20), app.debugDescription)
 
-        // INF-7282's approved plan, part 2 (option B, the captain: "Also on the phone, with Face ID, as its Allow once
+        // An approved plan, part 2 (option B, the person: "Also on the phone, with Face ID, as its Allow once
         // works"). A bring whose program needs a kept key says, before this phone is set up, where to turn approvals
         // on; its Bring runs nothing and asks nothing of the computer, and Don't bring still ends it here.
         let unsetKey = try await home("secrets-bring-key")
@@ -715,7 +715,7 @@ import XCTest
         reveal(unsetDontBring); tapOnPhone(unsetDontBring, repeatDiscarded: false)
         XCTAssertTrue(cardHeading(keyTitle).waitForAbsence(timeout: 20), app.debugDescription)
 
-        // INF-9917, grown from outside report #347 ("on the phone without naming which device"): while the computer
+        // Grown from outside report #347 ("on the phone without naming which device"): while the computer
         // cannot confirm the person, the line under a use and under a key bring, and a press of Only this time or Bring,
         // name the device set up to approve there and never send the person to that computer.
         _ = try await home("secrets-cannot-confirm")
@@ -754,13 +754,13 @@ import XCTest
         let confirming = try await home("secrets-can-confirm")
         XCTAssertEqual(confirming["devices"] as? Int, 0, "Only this phone approves in the rest of the part")
 
-        // Settings offers this phone's key when its Approves secret uses switch is turned on (INF-1690 piece 4); the
+        // Settings offers this phone's key when its Approves secret uses switch is turned on; the
         // computer raises its card with the code this phone shows.
         openSettings()
         let setUp = app.switches["approval-switch"]
         XCTAssertTrue(setUp.waitForPresence(timeout: 20), app.debugDescription)
         XCTAssertEqual(setUp.value as? String, "0", "The switch starts off")
-        // INF-1109: UIKit dropped the setup press while Settings was still sliding in, so it is pressed once Settings
+        // UIKit dropped the setup press while Settings was still sliding in, so it is pressed once Settings
         // holds still. The touch owner records delivery but is forbidden to repeat this press.
         waitForSteadyTarget(setUp)
         picture("secrets-settings")
@@ -779,7 +779,7 @@ import XCTest
         showCard(enrollment)
         let confirmHere = app.buttons.matching(NSPredicate(format: "label == %@", confirmWords)).firstMatch
         XCTAssertTrue(confirmHere.waitForPresence(timeout: 10), app.debugDescription)
-        // Like every card's choices (INF-1083), Confirm takes a press only once the body reports drawn; a press
+        // Like every card's choices, Confirm takes a press only once the body reports drawn; a press
         // before then is refused and the phone never says where to confirm.
         waitUntilEnabled(confirmHere)
         picture("secrets-enrollment-card")
@@ -808,21 +808,21 @@ import XCTest
         XCTAssertTrue(allow.waitForPresence(timeout: 20), app.debugDescription)
         XCTAssertEqual(allow.label, "Only this time")
         XCTAssertTrue(app.staticTexts["approval-note"].label.hasPrefix("Each Allow here asks for Face ID"), app.staticTexts["approval-note"].label)
-        // The computer's own approval body (INF-1690's plan) says who asks and why, in the open.
+        // The computer's own approval body (a plan) says who asks and why, in the open.
         func body(_ words: String) -> XCUIElement {
             app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
         }
-        for words in ["Crewmate's reason", "Read my next planning meeting"] {
+        for words in ["Helper's reason", "Read my next planning meeting"] {
             XCTAssertTrue(body(words).waitForPresence(timeout: 20), app.debugDescription)
         }
-        // INF-1109: the shared body says confirmation comes before sharing without naming a device, and that
+        // The shared body says confirmation comes before sharing without naming a device, and that
         // temporary access is only the computer's; no Allow here offers it.
         XCTAssertTrue(body("Each yes asks for your fingerprint or password").exists, app.debugDescription)
         XCTAssertFalse(body("Your computer asks you to confirm").exists, app.debugDescription)
-        // INF-4087: the line beside the computer's Allow for 10 minutes says the read is only the computer's.
+        // The line beside the computer's Allow for 10 minutes says the read is only the computer's.
         let temporary = body("On your computer, repeats only this exact read")
         XCTAssertTrue(temporary.exists, app.debugDescription)
-        // INF-1109 and INF-1690: the card names the requested secret as the computer's Settings names it - this
+        // The card names the requested secret as the computer's Settings names it - this
         // lone saved secret by its name alone, with no place, reference or version - and the task that asked; the
         // title names this one secret, so the foot does not repeat it.
         let cardTitle = app.staticTexts["card-title"]
@@ -869,7 +869,7 @@ import XCTest
                 "The phone did not confirm the use: \(confirmationProblem ?? "No confirmation result")"])
         }
         reveal(allow); tapOnPhone(allow, repeatDiscarded: false)
-        // INF-1109: the system can fail to start Face ID. That is a terminal refusal, not an optional permission
+        // The system can fail to start Face ID. That is a terminal refusal, not an optional permission
         // alert still to come. Observe the card's error too, keep the no-send proof, and never retry Allow.
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let permitted = springboard.alerts.buttons["OK"]
@@ -914,7 +914,7 @@ import XCTest
         XCTAssertEqual(state["sent"] as? [Bool], [true], "A refusal sends nothing")
         XCTAssertEqual((state["cards"] as? [Any])?.count, 0)
 
-        // INF-10968's plan, part 2, for outside request #901 (a series of secret uses asked for the system password once
+        // A plan, part 2, for outside request #901 (a series of secret uses asked for the system password once
         // per use): three tasks' uses share one Secrets card, and this phone's one Only this time asks for Face ID once
         // and signs one list of every ticked row; each runs, approved by this phone, and the computer asks nothing.
         let shared = try await home("secrets-request-rows")
@@ -951,7 +951,7 @@ import XCTest
         XCTAssertEqual(state["confirmed"] as? Int, asked, "A shared card allowed on this phone asks for no confirmation on the computer")
         XCTAssertEqual((state["cards"] as? [Any])?.count, 0)
 
-        // INF-10968's plan, part 3, for outside request #901 (a series of secret uses asked for the Windows password
+        // A plan, part 3, for outside request #901 (a series of secret uses asked for the Windows password
         // seven times in a row): this phone's Allow for this task on a task's first run asks for Face ID once, and the
         // task's six later runs of the same script run with no card and no confirmation anywhere.
         let series = try await home("secrets-request-series")
@@ -981,7 +981,7 @@ import XCTest
         XCTAssertEqual((state["cards"] as? [Any])?.count, 0)
         picture("secrets-task-allowed")
 
-        // INF-7282's approved plan, part 2: once this phone approves, its Bring of a bring that gives a kept key to its
+        // An approved plan, part 2: once this phone approves, its Bring of a bring that gives a kept key to its
         // program asks for Face ID, as Allow once does, and the computer runs it on that signed Allow with no
         // confirmation of its own. Completion: Secrets keeps the vault's login, the vault ran once with the key, the
         // key's use reads as this phone's approval, and no frame the phone received held a value.
@@ -1018,7 +1018,7 @@ import XCTest
         XCTAssertTrue(remote.allSatisfy { $0["device"] as? String == enrolled }, "\(remote)")
         XCTAssertEqual(state["confirmed"] as? Int, asked, "A Bring approved on this phone asks for no confirmation on the computer")
 
-        // INF-17632: a card that gives a kept secret to a connection carries one Allow, which asks for Face ID once; the
+        // A card that gives a kept secret to a connection carries one Allow, which asks for Face ID once; the
         // computer starts the connection's program with the secret on that signed Allow.
         let give = try await home("secrets-give")
         let giveTitle = try XCTUnwrap(give["title"] as? String)
@@ -1050,7 +1050,7 @@ import XCTest
         XCTAssertEqual(giveEnd["device"] as? String, enrolled)
         XCTAssertEqual(state["confirmed"] as? Int, asked, "A give allowed on this phone asks for no confirmation on the computer")
 
-        // INF-4241 removed the damaged-record relaunch and the computer stopping approvals from this journey: the phone's
+        // An earlier task removed the damaged-record relaunch and the computer stopping approvals from this journey: the phone's
         // side is PhoneSecretsTests' and ApprovalStorageTests', and the damaged key ApprovalKeyTests', on the same rules.
     }
 

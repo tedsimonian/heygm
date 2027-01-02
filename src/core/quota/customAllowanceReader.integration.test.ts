@@ -122,7 +122,7 @@ describe("an allowance reader on a custom connection", () => {
     expect(run.row(account.id)).toBeUndefined();
     expect(run.catalogRow(account.providerId)).toBeUndefined();
     expect(run.runs()).toBe(0);
-    // INF-9086: still listed on the first mate's allowance line so it can offer a reader.
+    // Still listed on the GM's allowance line so it can offer a reader.
     expect(run.homeQuota.contextLine()).toContain(
       `${account.providerId}/Team hub not measured (account ${account.id}: custom connection with a token command and no allowance reader, reader offer none;`,
     );

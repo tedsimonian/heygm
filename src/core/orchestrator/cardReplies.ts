@@ -23,9 +23,9 @@ import { keepFiles, keepImages } from "../attachments";
 import { type MessageFile, withKeptFiles, withPastedFiles } from "../overflow";
 import { TaskService } from "../tasks/taskService";
 import { chromeValue, type NotePress, placedNotes } from "./cardSubmissionValue";
-import type { CrewCore } from "./crewCore";
 import { pictureSetRefusal, filesRefusal as taskFilesRefusal } from "./messageHandover";
 import type { ProjectFilter } from "./projectFilter";
+import type { StudioCore } from "./studioCore";
 import { askedUnderCardLine } from "./threadWords";
 import type { TypedWake } from "./wakes";
 
@@ -36,18 +36,18 @@ import type { TypedWake } from "./wakes";
  */
 export class CardReplies {
   constructor(
-    private readonly core: CrewCore,
+    private readonly core: StudioCore,
     private readonly around: {
-      captainFrom: () => { from?: string };
+      personFrom: () => { from?: string };
       browserHeldFor: (card: Card) => boolean;
     },
   ) {}
 
   /**
-   * The captain's reply, typed under a card. A crewmate card's reply is a
-   * captain steer to that crewmate - the same control-plane path a card
-   * click takes, stamped `via: "thread"`. A Firstmate card's reply is a
-   * captain turn about that card. It resolves nothing: the card's buttons
+   * The person's reply, typed under a card. A helper card's reply is a
+   * person steer to that helper - the same control-plane path a card
+   * click takes, stamped `via: "thread"`. A GM card's reply is a
+   * person turn about that card. It resolves nothing: the card's buttons
    * stay pinned and the decision is still his to make.
    *
    * Delivery is not awaited, exactly as a card click's round-trip is not:
@@ -65,17 +65,17 @@ export class CardReplies {
     sentNotes?: CardNote[],
     /**
      * The note whose own button these words rode, which that press just
-     * closed (`replyWithNotePress`); the first mate takes them when the press
+     * closed (`replyWithNotePress`); the GM takes them when the press
      * closed its task.
      */
     pressed?: { card: Card; closesTask: boolean },
-    /** The project filter the captain's window or phone sent with it; absent keeps the last one. */
+    /** The project filter the person's window or phone sent with it; absent keeps the last one. */
     projectFilter?: ProjectFilter | null,
     attachedFiles?: readonly TurnFile[],
   ): CardThread {
     const id = cardId.trim();
-    // An ended card keeps its reply field (INF-3071): the words reach its
-    // author, or the first mate once its task has closed, as on an open card.
+    // An ended card keeps its reply field: the words reach its
+    // author, or the GM once its task has closed, as on an open card.
     const card = pressed?.card ?? this.core.cards.get(id) ?? this.core.cards.ended.get(id);
     if (!card) {
       if (this.core.cards.stored(id)) {
@@ -111,7 +111,7 @@ export class CardReplies {
       }
     }
     const feedback = isFeedbackRequest(typed);
-    const toFirstmate = this.replyToFirstmate(card, typed, pressed?.closesTask === true);
+    const toGm = this.replyToGm(card, typed, pressed?.closesTask === true);
     // Files a task's computer cannot take refuse the reply before its thread records it.
     const keptTurnFiles = (attachedFiles ?? []).filter((file) => !isTurnReferencedFile(file));
     const cannotCross = this.filesRefusal(
@@ -122,42 +122,32 @@ export class CardReplies {
     );
     if (cannotCross) throw cannotCross;
     const messageFiles: MessageFile[] = [];
-    const textAttached = withPastedFiles(
-      "",
-      files,
-      messageFiles,
-      toFirstmate ? "firstmate" : "crewmate",
-    );
+    const textAttached = withPastedFiles("", files, messageFiles, toGm ? "gm" : "helper");
     const keptBinary = attachedFiles?.length
-      ? keepFiles(randomUUID(), attachedFiles, this.core.options.captainPlaces?.sourceComputer?.())
+      ? keepFiles(randomUUID(), attachedFiles, this.core.options.personPlaces?.sourceComputer?.())
       : [];
     if (keptBinary.length) messageFiles.push(...keptBinary);
-    const attached = toFirstmate
-      ? withKeptFiles(textAttached, keptBinary, "firstmate")
-      : textAttached;
-    const text = [
-      typed,
-      toFirstmate ? attached : withKeptFiles(textAttached, keptBinary, "crewmate"),
-    ]
+    const attached = toGm ? withKeptFiles(textAttached, keptBinary, "gm") : textAttached;
+    const text = [typed, toGm ? attached : withKeptFiles(textAttached, keptBinary, "helper")]
       .filter(Boolean)
       .join("\n\n");
     const context = cardReplyText(text, notes, answers);
     // The thread names what rode along: a picture is a line, never markup.
     // The row keeps the text as the author read it; the thread reads the
-    // settings back apart from his words (`CardStore.messages`, FI3-617).
+    // settings back apart from his words (`CardStore.messages`).
     const shown = hasImages
       ? `${replyWithSettings(text, answers)}${text ? "\n" : ""}[attached ${attachmentWords(
           (images ?? []).map((image) => ({ name: image.name || image.mimeType.slice(6) })),
         )}]`
       : replyWithSettings(text, answers);
-    this.refusePictureSet(toFirstmate ? undefined : card.taskId, images?.length ?? 0);
+    this.refusePictureSet(toGm ? undefined : card.taskId, images?.length ?? 0);
     // An accepted reply owns copies of its pictures before the thread, the
-    // lane or the first mate's message records it: one copy per send, which
+    // lane or the GM's message records it: one copy per send, which
     // the thread line and whatever delivers it both name.
     const kept = hasImages ? keepImages(randomUUID(), images ?? []) : undefined;
     const asked = this.core.cards.addMessage(
       id,
-      "captain",
+      "person",
       shown || (notes?.length ? "" : "sent a picture"),
       submission,
       answers,
@@ -165,22 +155,22 @@ export class CardReplies {
       false,
       {
         notes,
-        captainText: typed,
+        personText: typed,
         ...(kept ? { attachments: kept } : {}),
         ...(messageFiles.length ? { files: messageFiles } : {}),
         ...(feedback ? { owesNoAnswer: true as const } : {}),
       },
     );
-    if (toFirstmate) {
-      // The message keeps the line it was typed as (INF-6115 piece 3), and
-      // its receipt the captain's own words whenever the text the first mate
+    if (toGm) {
+      // The message keeps the line it was typed as, and
+      // its receipt the person's own words whenever the text the GM
       // reads carries notes or a cut file's preview.
       const pasted = messageFiles.length ? messageFiles : undefined;
       const receipt =
         notes?.length || pasted
           ? [typed, ...noteTexts(notes ?? [])].filter(Boolean).join("\n")
           : undefined;
-      const place = this.core.options.captainPlaces?.place();
+      const place = this.core.options.personPlaces?.place();
       this.core
         .hooks()
         .converseAboutCard?.(
@@ -199,11 +189,11 @@ export class CardReplies {
     const taskId = card.taskId;
     if (taskId) {
       // The card stays shown with its thread while its author answers;
-      // this one line is the send's record in the feed (the captain's Q2 A).
-      const crewmate = this.core.tasks.get(taskId)?.crewmate ?? "the helper";
+      // this one line is the send's record in the feed (the person's Q2 A).
+      const helper = this.core.tasks.get(taskId)?.helper ?? "the helper";
       this.core.options.broadcastEvent({
-        type: "firstmate_note",
-        text: askedUnderCardLine(crewmate, card.title),
+        type: "gm_note",
+        text: askedUnderCardLine(helper, card.title),
       });
       const reply = (given?: string): TypedWake => ({
         facts: {
@@ -217,11 +207,11 @@ export class CardReplies {
           words: typed,
           answers,
           notes,
-          ...this.around.captainFrom(),
+          ...this.around.personFrom(),
           ...(this.around.browserHeldFor(card) ? { browserHeld: true as const } : {}),
           ...(card.author === "host" ? { appCard: true as const } : {}),
           ...(this.core.cards.get(id) ? {} : { ended: true as const }),
-          // A reply's files reach its crewmate apart from the captain's words.
+          // A reply's files reach its helper apart from the person's words.
           ...(given ? { files: given } : {}),
         },
       });
@@ -237,7 +227,7 @@ export class CardReplies {
             cardId: id,
             images: hasImages ? images : undefined,
             attachments: kept,
-            // The Crewmate tab draws each file as a row beside their words, never its preview.
+            // The Helper tab draws each file as a row beside their words, never its preview.
             ...(messageFiles.length ? { files: messageFiles } : {}),
           },
           failed,
@@ -249,36 +239,36 @@ export class CardReplies {
     return this.core.cards.thread(id);
   }
 
-  /** The feed's one line for a reply under the card titled `title` that did not reach its crewmate whole. */
+  /** The feed's one line for a reply under the card titled `title` that did not reach its helper whole. */
   replyNotDelivered(taskId: string, title: string, why: string): void {
     this.core.options.broadcastEvent({
-      type: "firstmate_note",
+      type: "gm_note",
       text: `Could not deliver the reply on "${title}": ${why}`,
       taskId,
     });
   }
 
   /**
-   * Whether a reply under `card` goes to the first mate rather than its author:
+   * Whether a reply under `card` goes to the GM rather than its author:
    * a /feedback reply is a feedback request about the card (docs/feedback.md),
-   * a host card the first mate answers names it (`Card.answeredBy`), and a
-   * card whose task closed, or a press that closes it, has no crewmate left.
+   * a host card the GM answers names it (`Card.answeredBy`), and a
+   * card whose task closed, or a press that closes it, has no helper left.
    */
-  replyToFirstmate(card: Card, typed: string, closesTask: boolean): boolean {
+  replyToGm(card: Card, typed: string, closesTask: boolean): boolean {
     const task = card.taskId ? this.core.options.tasks.get(card.taskId) : undefined;
     return (
       isFeedbackRequest(typed) ||
       closesTask ||
-      cardAnswerer(card) === "firstmate" ||
+      cardAnswerer(card) === "gm" ||
       (task !== undefined && TaskService.isClosed(task))
     );
   }
 
   /**
-   * Refuses a send whose pictures the computer of `taskId`, the crewmate they reach,
+   * Refuses a send whose pictures the computer of `taskId`, the helper they reach,
    * cannot take past those that ride, before the send is recorded or its offer
    * resolved, so the field and the offer stay as they were (`docs/task-capture.md`,
-   * "Pictures stay with the task"). Pictures that reach only the first mate, or a
+   * "Pictures stay with the task"). Pictures that reach only the GM, or a
    * closed task, are never refused here.
    */
   refusePictureSet(taskId: string | undefined, count: number): void {
@@ -292,14 +282,14 @@ export class CardReplies {
   refuseNotePictures(card: Card, press: NotePress | undefined): void {
     const closes =
       card.taskId !== undefined && this.core.cards.answerNoteForTask(card.taskId)?.id === card.id;
-    if (!press || this.replyToFirstmate(card, press.words, closes)) return;
+    if (!press || this.replyToGm(card, press.words, closes)) return;
     this.refusePictureSet(card.taskId, press.carried?.images?.length ?? 0);
   }
 
   /**
-   * The words left in a note's field when the captain presses its own button
+   * The words left in a note's field when the person presses its own button
    * (Done or Got it) go to its author as their reply once the press has
-   * closed the note, as they ride any other button (INF-924): the first mate
+   * closed the note, as they ride any other button: the GM
    * takes them when Done closed the note's task. They are read off the
    * press's value as the `anything_else` answer, before the press, so a value
    * that does not parse refuses the press rather than drop them.
@@ -338,13 +328,13 @@ export class CardReplies {
     closesTask: boolean,
   ): Error | undefined {
     if (!files?.length || !card.taskId) return undefined;
-    if (this.replyToFirstmate(card, words.trim(), closesTask)) return undefined;
+    if (this.replyToGm(card, words.trim(), closesTask)) return undefined;
     return taskFilesRefusal(this.core, card.taskId);
   }
 
   /** Why what a note's press carries cannot follow it, asked before the press closes the note. */
   notePressRefusal(card: Card, press: NotePress): Error | undefined {
-    // Done on a saved answer closes its task, so the first mate takes its words (`pressNote`).
+    // Done on a saved answer closes its task, so the GM takes its words (`pressNote`).
     const done = Boolean(
       card.taskId && this.core.cards.answerNoteForTask(card.taskId)?.id === card.id,
     );

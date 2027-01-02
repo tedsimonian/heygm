@@ -13,8 +13,8 @@ import { ProjectSetups } from "./projectSetups";
  * Issue #1546: on a Mac nobody sits at, macOS's privacy question about
  * ~/Documents held locate_project's synchronous read, and with it the app's
  * main thread and every paired device's connection, until someone answered.
- * The read now waits off the main thread for a limited time and the first
- * mate is told which folder macOS holds.
+ * The read now waits off the main thread for a limited time and the
+ * GM is told which folder macOS holds.
  *
  * The stand-in holds the one read macOS would hold - the listing or stat of
  * a protected folder - until the test lets it go; every other read is real,
@@ -130,7 +130,7 @@ describe("locate_project while macOS holds ~/Documents", () => {
     ]);
   });
 
-  it("tells the first mate on a Mac that macOS is asking on that Mac's own screen", () => {
+  it("tells the GM on a Mac that macOS is asking on that Mac's own screen", () => {
     expect(heldFoldersWords(["/Users/sam/Documents"], 4_000, "darwin")).toBe(
       "Reading /Users/sam/Documents did not finish within 4 seconds. macOS is most likely asking on this Mac's own screen whether HeyGM may open it, and the read waits until someone answers there. Someone at this Mac, or on Screen Sharing to it, can answer; giving HeyGM Full Disk Access in System Settings, Privacy & Security answers it for every folder. Ask again once it is answered.",
     );

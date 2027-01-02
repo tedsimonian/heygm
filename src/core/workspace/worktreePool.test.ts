@@ -34,7 +34,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 /**
- * The warm worktree pool (captain's board answer 2026-09-23: "Hybrid -
+ * The warm worktree pool (person's board answer 2026-09-23: "Hybrid -
  * HeyGM code, treehouse design / fetch the default branch at dispatch /
  * after the always-clean work"), exercised end to end through the public
  * WorkspaceService surface the supervisor uses - dispatch
@@ -106,7 +106,7 @@ async function commitFile(dir: string, file: string, text: string): Promise<stri
   return git(dir, ["rev-parse", "HEAD"]);
 }
 
-/** What a crewmate leaves behind: every kind of dirt, plus a dependency tree. */
+/** What a helper leaves behind: every kind of dirt, plus a dependency tree. */
 function dirty(cwd: string): void {
   writeFileSync(join(cwd, "README.md"), "# edited by the task\n");
   writeFileSync(join(cwd, "notes.txt"), "untracked\n");
@@ -141,7 +141,7 @@ describe("warm worktree pool: a closed task's tree is reused, never dirty", () =
     expect(second.acquired?.source).toBe("pool");
     expect(second.cwd).toBe(join(paths.worktreesDir, "bbbb2222"));
     expect(workspace.pooledTrees()).toHaveLength(0);
-    expect(await git(second.cwd, ["symbolic-ref", "--short", "HEAD"])).toBe("fm/task-bbbb2222");
+    expect(await git(second.cwd, ["symbolic-ref", "--short", "HEAD"])).toBe("heygm/task-bbbb2222");
     expect(await git(second.cwd, ["rev-parse", "HEAD"])).toBe(
       await git(repo, ["rev-parse", "HEAD"]),
     );
@@ -245,7 +245,7 @@ describe("warm worktree pool: a closed task's tree is reused, never dirty", () =
   });
 });
 
-// INF-15335 and INF-15370: the next start must recognize both the detached slot and its new, unmarked branch.
+// The next start must recognize both the detached slot and its new, unmarked branch.
 describe("a start interrupted before a working copy write", () => {
   const warm = gitStops({
     "pin slot": ([op, ref]) => op === "update-ref" && ref?.startsWith("refs/worktree/") === true,
@@ -295,8 +295,8 @@ describe("a start interrupted before a working copy write", () => {
     const first = await workspace.createTaskWorktree("adad1111", repo);
     const parked = await commitFile(first.cwd, "work.txt", "the last task's commit\n");
     await closeTask(workspace, first);
-    // The folder without the closed task's kept ref, as a move of the first
-    // mate that carried only branches and tags leaves it (`savedWorkRefs.ts`).
+    // The folder without the closed task's kept ref, as a move of the
+    // GM that carried only branches and tags leaves it (`savedWorkRefs.ts`).
     await git(repo, ["update-ref", "-d", keptRefFor("adad1111")]);
     expect(await git(repo, ["for-each-ref", "--contains", parked])).toBe("");
     const pool = new WorktreePool(paths.worktreePoolDir, (dir) =>
@@ -306,7 +306,7 @@ describe("a start interrupted before a working copy write", () => {
 
     const next = await new WorkspaceService(paths).createTaskWorktree("adad2222", repo);
     expect(next.acquired?.source).toBe("pool");
-    expect(await git(next.cwd, ["symbolic-ref", "--short", "HEAD"])).toBe("fm/task-adad2222");
+    expect(await git(next.cwd, ["symbolic-ref", "--short", "HEAD"])).toBe("heygm/task-adad2222");
     expect(existsSync(join(next.cwd, "work.txt"))).toBe(false);
   });
 });
@@ -347,7 +347,7 @@ describe("a slot is handed out only when it is pristine", () => {
   });
 });
 
-describe("dispatch base: fetch the default branch at dispatch (captain's board answer)", () => {
+describe("dispatch base: fetch the default branch at dispatch (person's board answer)", () => {
   /** The three repositories under one root, so a copy of the root is a copy of all three. */
   const originTemplate = once(async () => {
     const root = tmp("heygm-pool-origin-template-");
@@ -416,7 +416,7 @@ describe("dispatch base: fetch the default branch at dispatch (captain's board a
     expect(await git(ws.cwd, ["rev-parse", "HEAD"])).toBe(lastSeen);
   });
 
-  // INF-7250's finding 4: with no origin a task starts from the default
+  // With no origin a task starts from the default
   // branch, whichever branch the folder is on.
   it("uses the local default branch when it has no origin, whatever is checked out", async () => {
     const repo = await project();
@@ -449,7 +449,7 @@ describe("dispatch base: fetch the default branch at dispatch (captain's board a
  * resolves locally, so no network is involved. The numbers are printed,
  * never asserted: CI hosts vary too much for a timing gate. Point
  * HEYGM_POOL_MEASURE_REPO at a real checkout (this repository, say) to
- * measure what a real project saves; the scout's numbers for firstmate-3000
+ * measure what a real project saves; the scout's numbers for gm-3000
  * were 4.7 s cold vs 0.7 s warm.
  */
 // Real pnpm installs: 4.992 s at its fastest of three eight-worker Mac runs.

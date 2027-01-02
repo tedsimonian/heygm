@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Core } from "@core/index";
-import { crewmateCardPicturesDir } from "@core/paths";
+import { helperCardPicturesDir } from "@core/paths";
 import { type MediaProbe, verifyCardImages } from "@core/pi/cardImages";
 import { readSoundClip } from "@core/soundFormat";
 import { seedTask } from "@core/tasks/seedTask";
@@ -16,7 +16,7 @@ const TASK_ID = "phone-task-files";
 export const TASK_FILES_OLDER_TITLE = "The first draft of the letter";
 export const TASK_FILES_NEWER_TITLE = "The letter and the repair form are ready";
 
-/** A tenant's papers for a broken boiler, as a crewmate hands them to send to the landlord. */
+/** A tenant's papers for a broken boiler, as a helper hands them to send to the landlord. */
 const LETTER = [
   "landlord-letter.txt",
   "Dear Ms. Alvarez,\n\nThe heating in flat 4 has been off since Monday morning.\nCould someone look at the boiler this week?\n\nKind regards,\nSam Okafor\n",
@@ -58,8 +58,8 @@ const figure = (picture: { path: string; alt: string }) =>
   `<figure><img src="${picture.path}" alt="${picture.alt}"><figcaption>${picture.alt}</figcaption></figure>`;
 
 /**
- * INF-9315's plan, part files-place-phone (ios/HeyGM/HeyGMUITests/PhoneJourney+TaskFiles.swift): one task
- * whose two cards hold what a task's Files tab gathers, kept and verified as the host keeps a crewmate's card. The
+ * A plan, part files-place-phone (ios/HeyGM/HeyGMUITests/PhoneJourney+TaskFiles.swift): one task
+ * whose two cards hold what a task's Files tab gathers, kept and verified as the host keeps a helper's card. The
  * older card, a past card, holds the letter, the gauge note and two pictures; the newer, open one holds the same
  * letter, the repair form, the gauge picture again, a picture of its own, a demo recording and a sound clip. Answers
  * the titles, the task's key and what the list holds in its order. `clear` puts every card away
@@ -75,7 +75,7 @@ export async function raiseTaskFiles(core: Core, clear: (core: Core) => Promise<
   });
   const worktree = join(core.paths.userData, "task-files-worktree");
   mkdirSync(join(worktree, "shots"), { recursive: true });
-  const dir = crewmateCardPicturesDir(core.paths, task.id);
+  const dir = helperCardPicturesDir(core.paths, task.id);
   mkdirSync(dir, { recursive: true });
   const keep = ([name, text]: readonly [string, string]): CardFile => {
     const bytes = Buffer.from(text);
@@ -109,7 +109,7 @@ export async function raiseTaskFiles(core: Core, clear: (core: Core) => Promise<
     root,
   );
   const olderFiles = [keep(LETTER), keep(GAUGE)];
-  const olderId = cards.emitCrewmateCard(
+  const olderId = cards.emitHelperCard(
     task.id,
     {
       id: "task-files-first",
@@ -118,7 +118,7 @@ export async function raiseTaskFiles(core: Core, clear: (core: Core) => Promise<
       files: olderFiles,
       ...older,
     },
-    "crew",
+    "studio",
   );
   await clear(core);
 
@@ -127,13 +127,13 @@ export async function raiseTaskFiles(core: Core, clear: (core: Core) => Promise<
       "<p>The letter and the repair form, with the pictures, the boiler starting and the knock it made.</p>",
       figure(PICTURES.gauge),
       figure(PICTURES.label),
-      `<figure data-inf-demo="shots/start.mp4"><img src="shots/start.png" alt="The boiler starting"><figcaption>${DEMO_CAPTION}</figcaption></figure>`,
-      `<figure data-inf-sound="shots/knock.m4a"><figcaption>${SOUND_CAPTION}</figcaption></figure>`,
+      `<figure data-gm-demo="shots/start.mp4"><img src="shots/start.png" alt="The boiler starting"><figcaption>${DEMO_CAPTION}</figcaption></figure>`,
+      `<figure data-gm-sound="shots/knock.m4a"><figcaption>${SOUND_CAPTION}</figcaption></figure>`,
     ].join(""),
     root,
   );
   const newerFiles = [keep(LETTER), keep(FORM)];
-  const newerId = cards.emitCrewmateCard(
+  const newerId = cards.emitHelperCard(
     task.id,
     {
       id: "task-files-second",
@@ -142,9 +142,9 @@ export async function raiseTaskFiles(core: Core, clear: (core: Core) => Promise<
       files: newerFiles,
       ...newer,
     },
-    "crew",
+    "studio",
   );
-  cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
+  cards.closeOut({ kind: "helper", taskId: task.id }, "idle");
   const line = (file: CardFile) => `${file.name} · ${fileSizeWords(file.bytes)}`;
   return {
     taskId: task.id,

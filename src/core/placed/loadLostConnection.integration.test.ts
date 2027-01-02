@@ -13,11 +13,11 @@ import { hostEnv } from "../hostEnv";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { LoadLine, type LoadReceipt } from "./loadLine";
 
-// INF-17304: 13 of one task's 15 waiting runs ended, one after 79 minutes in line, each the first
+// 13 Of one task's 15 waiting runs ended, one after 79 minutes in line, each the first
 // time curl could not reach the app (exits 7, 55 and 56) while the app went on answering others.
 // Intent, its goal: a run waiting in line keeps waiting through a brief loss of its connection,
 // and ends only when its task's key is refused or the app stays away.
-// INF-17308's goal, for a run that started: its launch receipt asks again after such a loss, so
+// An earlier task's goal, for a run that started: its launch receipt asks again after such a loss, so
 // its declared processors stop counting against the line once its real use is measured.
 vi.setConfig({ testTimeout: 40_000 });
 

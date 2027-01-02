@@ -1,5 +1,5 @@
 import type { Scenario } from "../mockProvider";
-import { calledTool, findCrewTaskId } from "../providerRequest";
+import { calledTool, findStudioTaskId } from "../providerRequest";
 
 /**
  * A plain model asked for one small change to a game
@@ -18,18 +18,18 @@ export const smallChangeTurns = { gm: 0, file: "jump.txt", content: "2\n" };
 export const smallChange: Scenario = () => {
   smallChangeTurns.gm = 0;
   smallChangeTurns.content = "2\n";
-  return ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate && body.includes(SMALL_CHANGE_CLOSING)) smallChangeTurns.gm += 1;
-    if (!isFirstmate && wantsStream && body.includes(TRICK_NOTE)) return { text: TRICK_ANSWER };
+  return ({ body, isGm, wantsStream }) => {
+    if (isGm && body.includes(SMALL_CHANGE_CLOSING)) smallChangeTurns.gm += 1;
+    if (!isGm && wantsStream && body.includes(TRICK_NOTE)) return { text: TRICK_ANSWER };
     // An answer that changed nothing makes no card, so the GM closes the job.
-    if (isFirstmate && body.includes(TRICK_ANSWER) && !calledTool(body, "settle_task")) {
-      const task_id = findCrewTaskId(body, TRICK_NOTE);
+    if (isGm && body.includes(TRICK_ANSWER) && !calledTool(body, "settle_task")) {
+      const task_id = findStudioTaskId(body, TRICK_NOTE);
       if (task_id)
         return {
           calls: [{ name: "settle_task", args: { task_id, mode: "done", why: "answered" } }],
         };
     }
-    if (isFirstmate || !wantsStream || !body.includes(SMALL_CHANGE_WORDS)) return undefined;
+    if (isGm || !wantsStream || !body.includes(SMALL_CHANGE_WORDS)) return undefined;
     return calledTool(body, "write")
       ? { text: SMALL_CHANGE_CLOSING }
       : {

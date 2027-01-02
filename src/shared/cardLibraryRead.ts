@@ -3,7 +3,7 @@ import { CARD_MEDIA_PIECE_BYTES, MAX_CARD_LIBRARY_BYTES } from "./cardPictures";
 /** One piece of a kept library or binary file, and the whole file's size. */
 export type CardLibraryPiece = { size: number; data: Uint8Array };
 
-/** A piece as `inf:cards:library` answers it. */
+/** A piece as `gm:cards:library` answers it. */
 export function decodedPiece(answer: { size: number; data: string }): CardLibraryPiece {
   return { size: answer.size, data: Uint8Array.from(atob(answer.data), (c) => c.charCodeAt(0)) };
 }

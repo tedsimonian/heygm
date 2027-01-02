@@ -10,7 +10,7 @@ import {
 } from "./macMemoryNative";
 
 /**
- * INF-16346: one HOST_VM_INFO64 answer (38 `natural_t`s, page size 16384)
+ * One HOST_VM_INFO64 answer (38 `natural_t`s, page size 16384)
  * and one vm.swapusage answer on the Mac mini, read just before `vm_stat`
  * printed "Pages inactive: 1052990." and "Pages speculative: 786." and
  * `sysctl -n vm.swapusage` printed "total = 7168.00M  used = 5589.50M".
@@ -24,7 +24,7 @@ const SWAP_USAGE = Buffer.from(
   "hex",
 );
 
-describe("the Mac's memory facts from the kernel's own answers (INF-16346)", () => {
+describe("the Mac's memory facts from the kernel's own answers", () => {
   it("reads the inactive and speculative pages vm_stat prints, in bytes", () => {
     expect(macPagesFromVmStatistics(STATISTICS, 38, 16_384)).toEqual({
       inactiveBytes: 1_052_950 * 16_384,
@@ -149,9 +149,9 @@ const READ = {
   swap: 5_861_015_552,
 };
 
-// INF-16346: the native layer's own rules, the goal's "validate return codes
+// The native layer's own rules, the goal's "validate return codes
 // ... and architecture, release Mach rights", over libSystem's calls.
-describe("the native reader's calls into libSystem (INF-16346)", () => {
+describe("the native reader's calls into libSystem", () => {
   afterEach(() => {
     vi.useRealTimers();
   });

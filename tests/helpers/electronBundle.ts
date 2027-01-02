@@ -50,8 +50,8 @@ export async function bundleForElectron(
     // Baked in as electron.vite.config.ts does: the bundle has no source
     // folder beside it to list.
     define: {
-      __FM_CONTRACT_REVISIONS__: JSON.stringify(contractRevisionFiles()),
-      __INF_CONTRACT_CHANGES__: JSON.stringify(contractChangeFiles()),
+      __GM_CONTRACT_REVISIONS__: JSON.stringify(contractRevisionFiles()),
+      __HEYGM_CONTRACT_CHANGES__: JSON.stringify(contractChangeFiles()),
     },
     resolve: {
       alias: { "@core": resolve(root, "src/core"), "@shared": resolve(root, "src/shared") },

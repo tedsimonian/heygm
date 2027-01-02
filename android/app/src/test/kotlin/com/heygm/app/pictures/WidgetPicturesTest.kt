@@ -129,9 +129,9 @@ class WidgetPicturesTest(private val size: WidgetSize, private val state: Widget
     }
 
     enum class WidgetState(val label: String) {
-        /** The iPhone kit's Home fixture: cards wait and crew works. */
+        /** The iPhone kit's Home fixture: cards wait and studio works. */
         Waiting("waiting"),
-        /** The same computer with every card answered: the first mate at rest beside the working crew. */
+        /** The same computer with every card answered: the GM at rest beside the working studio. */
         Resting("resting"),
         /** No computer shown. */
         Join("join"),
@@ -140,7 +140,7 @@ class WidgetPicturesTest(private val size: WidgetSize, private val state: Widget
 
         /**
          * The words this state's record puts on `size`: the first waiting card's title, the first working task's title
-         * beside the resting first mate (the small size says nothing waits instead), the join line, and the sample's first
+         * beside the resting GM (the small size says nothing waits instead), the join line, and the sample's first
          * card in the preview. The small size's words while cards wait are the count's label, drawn at every text size.
          */
         fun words(size: WidgetSize): String = when (this) {

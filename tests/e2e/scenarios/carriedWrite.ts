@@ -22,26 +22,26 @@ import {
 } from "../providerRequest";
 
 /**
- * INF-16179's goal: "A validation write's reviewer clearance and the
- * captain's approval survive a new commit or scenario revision that leaves
- * the write's request, body and scenario unchanged, so the captain is not
- * asked again." On INF-16040 the captain approved the same GitHub writes
+ * An earlier task's goal: "A validation write's reviewer clearance and the
+ * person's approval survive a new commit or scenario revision that leaves
+ * the write's request, body and scenario unchanged, so the person is not
+ * asked again." On an earlier task the person approved the same GitHub writes
  * four times, because an unrelated commit and then a rewording of another
  * check each voided the clearance and the click.
  *
  * A Careful builder plans two checks, commits, and asks for one exact
- * GitHub write that opens a test issue; the first mate starts the review the
+ * GitHub write that opens a test issue; the GM starts the review the
  * app asks for, and the reviewer clears the code and the write. On the proof
- * handoff the builder asks the captain on its own card, then, while the card
+ * handoff the builder asks the person on its own card, then, while the card
  * waits, either commits a fix and rewords the other check (`KEEP_MARKER`) or
- * rewords the write's own check (`REWORD_MARKER`). After the captain's
+ * rewords the write's own check (`REWORD_MARKER`). After the person's
  * approval the builder sends the write, which the app refuses until a review
  * at the new version clears its code, then sends it there and records it.
  */
 export const KEEP_MARKER = "carried write through a fix";
 export const REWORD_MARKER = "carried write own check";
 /**
- * The builders' tasks: the reviewed marker has the stand-in first mate ask for Careful care.
+ * The builders' tasks: the reviewed marker has the stand-in GM ask for Careful care.
  * Each stays within the task title limit (`TASK_TITLE_MAX`, 64), since the journey finds its
  * task by the marker in the title and a longer one is cut before its marker ends.
  */
@@ -143,11 +143,11 @@ const OPENED = "/issues/12";
 
 export const carriedWrite: Scenario = () => (request) => {
   if (!request.wantsStream) return undefined;
-  return request.isFirstmate ? firstmateMove(request) : crewmateMove(request);
+  return request.isGm ? gmMove(request) : helperMove(request);
 };
 
-/** The first mate starts the review the app's wake asks for, as the care guide says. */
-function firstmateMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswer | undefined {
+/** The GM starts the review the app's wake asks for, as the care guide says. */
+function gmMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswer | undefined {
   if (hasToolResults) return undefined;
   // The wake names the committed version, or the write waiting there. One
   // turn can carry another builder's report beside it, as when the first
@@ -171,7 +171,7 @@ function firstmateMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswe
   return {
     calls: [
       {
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title: "Review the intake issue change",
           goal: "The intake issue change is reviewed.",
@@ -184,7 +184,7 @@ function firstmateMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswe
   };
 }
 
-function crewmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
+function helperMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
   // Its brief carries the builder's words too, so the reviewer is read first.
   if (body.includes(REVIEW_BRIEF_OPENING)) return reviewerMove(body);
   const marker = [KEEP_MARKER, REWORD_MARKER].find((item) => body.includes(item));
@@ -229,7 +229,7 @@ function builderMove(body: string, marker: string): ScenarioAnswer {
     ).length > turn.results.filter((result) => result.includes(OPENED)).length;
   // Its brief: plan before anything is committed, so no review is owed yet;
   // then the commit, and the write's request at it, which the app's wake
-  // hands the first mate to start the review.
+  // hands the GM to start the review.
   const clicked = providerMessages(body).some(
     (message) => message.role === "user" && message.text.includes(`chose "${APPROVE.label}"`),
   );
@@ -255,7 +255,7 @@ function builderMove(body: string, marker: string): ScenarioAnswer {
       };
     return { text: "The intake issue write waits for review." };
   }
-  // After the captain's approval: send the write. At a version no review has
+  // After the person's approval: send the write. At a version no review has
   // cleared, the app refuses it, and the report hands that version to review.
   if (clicked && !sent) {
     if (step === 0) return { calls: [write(marker)] };
@@ -280,9 +280,9 @@ function builderMove(body: string, marker: string): ScenarioAnswer {
         }
       : { text: "The issue write waits for review of the fix." };
   }
-  // The proof handoff before the captain answered: ask on its own card, then,
+  // The proof handoff before the person answered: ask on its own card, then,
   // while the card waits, change something and report with a check-back, so
-  // the change goes to no reviewer before the captain's click and the first
+  // the change goes to no reviewer before the person's click and the first
   // send meets an unreviewed version. The check-back rides a report of its
   // own: a plan record is facts, and the turn's closing words would hand the
   // fix to review instead, racing the click. A later handoff asks nothing new.

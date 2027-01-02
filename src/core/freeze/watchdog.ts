@@ -8,7 +8,7 @@ import { SYSTEM_READER_SOURCE } from "./systemReader";
 
 /**
  * The freeze recorder's watchdog (docs/freeze-recorder.md), kept apart from
- * the record's shape and the first mate's wake so the app's main entry can
+ * the record's shape and the GM's wake so the app's main entry can
  * arm it before the app's own code loads: this module loads nothing a
  * script of any size comes from.
  */
@@ -20,7 +20,7 @@ const SYSTEM_READING_MS = 5_000;
 /**
  * How long a stall lasts with no JavaScript frame read before the main
  * thread's native stack is sampled. The stacks are all taken one and a half to
- * three seconds later, and several of the long waits INF-17252 counted ended
+ * three seconds later, and several of the long waits an earlier task counted ended
  * within three to four, so a later start would miss them.
  */
 const NATIVE_SAMPLE_AFTER_MS = 1_000;
@@ -34,7 +34,7 @@ const ARMING_WAIT_MS = 2_000;
 
 /**
  * Whether this build runs the recorder: an alpha build, and nothing else
- * (the captain's answer on INF-2061, "activate it only in alpha builds"). A
+ * (the person's answer on an earlier task, "activate it only in alpha builds"). A
  * run that sets HEYGM_FREEZE_RECORDER=1 turns it on too, for an
  * end-to-end journey that reads the record of an unpackaged build.
  */
@@ -64,7 +64,7 @@ export function isFreezeRecorderEnabled(build: {
  * its call path. The main thread answers
  * where it is running, reading its stack frames and nothing else: a
  * debugger pause, which this used, read every frame's scopes on the main
- * thread and added tens of milliseconds to the stall it named (INF-4535).
+ * thread and added tens of milliseconds to the stall it named.
  * The incident start goes to the record right after asking for names, in the
  * same turn, and completion adds the
  * processor time when the next heartbeat arrives, and the stall's length as

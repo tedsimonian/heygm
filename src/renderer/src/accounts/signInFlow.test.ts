@@ -2,7 +2,7 @@ import type { AccountView } from "@shared/accounts";
 import { describe, expect, it } from "vitest";
 import { orderedAccounts } from "./signInFlow";
 
-// INF-8661's plan, disagreement 45: a computer that runs work lists its
+// A plan, disagreement 45: a computer that runs work lists its
 // accounts in the order this computer does - its providers' order, then age.
 
 const account = (id: string, providerId: string, createdAt: number): AccountView => ({

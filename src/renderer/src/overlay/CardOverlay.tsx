@@ -37,7 +37,7 @@ type Phase = "starting" | "cards" | "nothing";
 
 /**
  * The card overlay's page (docs/card-overlay.md): the card stack and the
- * first mate's message box, in a panel over the app in front. It shows the
+ * GM's message box, in a panel over the app in front. It shows the
  * card the newest notification was about, or the box alone when no card
  * waits; stays while cards wait or the box holds words; gives the keys back
  * once the last card closes or Escape leaves; and sends its unsent words,
@@ -87,7 +87,7 @@ export function CardOverlay() {
       mounted = false;
     };
   }, [revealed]);
-  // No card on the stack: the message box stands alone (the captain's pick on INF-7222's plan).
+  // No card on the stack: the message box stands alone (the person's pick on a plan).
   const alone = useShellStore((s) => stackOf(s).length === 0);
   const leaving = useRef(false);
   // On Windows the panel takes clicks only inside the boxes the page draws; it tells them before
@@ -107,7 +107,7 @@ export function CardOverlay() {
   }, []);
 
   // A call this page started ends as the overlay hides, however it hides (the
-  // captain, INF-15581); the main process also hangs it up as the panel leaves.
+  // person); the main process also hangs it up as the panel leaves.
   const leave = useCallback(() => {
     if (leaving.current) return;
     leaving.current = true;
@@ -170,7 +170,7 @@ export function CardOverlay() {
   }, [phase]);
 
   // Only a stack with nothing left gives the keys back: a card that closes
-  // here brings up the next by the stack's own rule (the captain, INF-7222).
+  // here brings up the next by the stack's own rule (the person).
   // The last card closing leaves only while the box holds nothing unsent, so
   // the overlay never goes while words wait; it then stays as the box alone,
   // as when the key opened it with no card.

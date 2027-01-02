@@ -1,4 +1,4 @@
-import { type CrewApproval, FULL_ACCESS } from "@shared/approvalMode";
+import { FULL_ACCESS, type StudioApproval } from "@shared/approvalMode";
 import { expect, it, vi } from "vitest";
 import { placedWorldHooks, stops, world } from "../../../tests/helpers/placedWorld";
 import {
@@ -8,10 +8,10 @@ import {
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 
 /**
- * A computer that runs work, built before `crew-approval.md`, under a crew
+ * A computer that runs work, built before `studio-approval.md`, under a studio
  * approval it cannot carry (docs/managed-policy.md, "Approval modes"; review
- * INF-11094's R3 and its older-computer-refused scenario): it would run its
- * crewmate with full access and no review rules, so its conversation opens
+ * an earlier task and its older-computer-refused scenario): it would run its
+ * helper with full access and no review rules, so its conversation opens
  * there with no approval and no message is sent there; the task waits,
  * started, and goes on once the approval returns to Full access or the
  * computer updates.
@@ -26,11 +26,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 placedWorldHooks({ now: () => Date.now(), reset: () => {} });
 
-const AUTOMATIC_REVIEW: CrewApproval = {
+const AUTOMATIC_REVIEW: StudioApproval = {
   mode: "auto",
   autoReview: { environment: [], allow: [], soft_deny: ["Never push to main"], hard_deny: [] },
 };
-const WITHOUT_APPROVAL = CONTRACT_CHANGES.names.filter((name) => name !== "crew-approval");
+const WITHOUT_APPROVAL = CONTRACT_CHANGES.names.filter((name) => name !== "studio-approval");
 
 async function olderComputerUnderReview(taskId: string) {
   const claude = await scriptedClaudeWorld();
@@ -39,7 +39,7 @@ async function olderComputerUnderReview(taskId: string) {
   const at = await world(undefined, {
     claude,
     changes: WITHOUT_APPROVAL,
-    crewApproval: () => approval,
+    studioApproval: () => approval,
   });
   const home = at.home();
   claude.answer({ text: "The footer is fixed." });
@@ -57,7 +57,7 @@ async function olderComputerUnderReview(taskId: string) {
   };
 }
 
-it("holds a task on an older computer under Automatic review, and carries it on once the crew returns to Full access", async () => {
+it("holds a task on an older computer under Automatic review, and carries it on once the studio returns to Full access", async () => {
   const taskId = "t-older-approval-full";
   const { home, claude, fullAccess } = await olderComputerUnderReview(taskId);
   fullAccess();

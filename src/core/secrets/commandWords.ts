@@ -7,9 +7,9 @@ export const SECRETS_COMMAND = "heygm-secrets-axi";
 const SECRETS_USE_START = `Your task can request protected secret access: run \`${SECRETS_COMMAND}\` to list the secrets the user added, and its help for exact requests, status and cancellation. Before asking, \`check\` the exact run: it says which check fails, or whether asking raises the user's card. Values and raw recipient output never return to you. HeyGM raises its own approval card; never ask for a value in a card or conversation. `;
 /**
  * What a protected run leaves out (docs/secrets.md, "The recipient"), said
- * before the crew writes one: it is not the crewmate's shell, so a task
+ * before the studio writes one: it is not the helper's shell, so a task
  * command inside it never reaches its task, and the load line cannot admit it.
- * Where the computer's System resource scheduler is off the crewmate is never
+ * Where the computer's System resource scheduler is off the helper is never
  * told to declare runs, so the words name no load wrapper (docs/heavy-runs.md,
  * "When the scheduler is off").
  */
@@ -22,27 +22,27 @@ function secretsUseRun(loadWords: boolean): string {
 const SECRETS_USE_END = `A waiting request releases your shell: end the turn, and its result resumes this task through its inbox. After an app restart, read its status before continuing; never repeat an unknown outcome. Listing or naming a reference grants no access, and approval to use a secret authorizes no external action; only the user's Allow on a use's card also covers the check its request's reason named.`;
 
 /** Served only with the closed command facade, never because a task names a project or secret. */
-export function crewmateSecretsLine(loadWords = true): string {
+export function helperSecretsLine(loadWords = true): string {
   return `${SECRETS_USE_START}${secretsUseRun(loadWords)}When the work needs a secret the user has not kept, or one that stopped working, run \`${SECRETS_COMMAND} ask --help\`. ${SECRETS_USE_END}`;
 }
-export const CREWMATE_SECRETS_LINE = crewmateSecretsLine();
+export const HELPER_SECRETS_LINE = helperSecretsLine();
 
 /**
  * Served instead to a task on a computer that runs work whose app takes uses
  * but not asks (docs/secrets.md, "On a computer that runs work"): the same
  * uses, and no ask to keep a secret, which that computer's command does not
- * offer. One whose app takes asks too reads `CREWMATE_SECRETS_LINE`.
+ * offer. One whose app takes asks too reads `HELPER_SECRETS_LINE`.
  */
-export function crewmateSecretsThereLine(loadWords = true): string {
+export function helperSecretsThereLine(loadWords = true): string {
   return `${SECRETS_USE_START}${secretsUseRun(loadWords)}This task runs on another computer, where asking the user to keep a new secret is not offered: when the work needs one the user has not kept, name it and its place in your report so the GM can ask for it. ${SECRETS_USE_END}`;
 }
-export const CREWMATE_SECRETS_THERE_LINE = crewmateSecretsThereLine();
+export const HELPER_SECRETS_THERE_LINE = helperSecretsThereLine();
 
 /**
  * Served instead to a task on another computer, whose command lists the
  * home's catalog and has no use (docs/secrets.md, "Current command seam").
  */
-export const CREWMATE_SECRETS_CATALOG_LINE = `Your task can list the secrets the user added: run \`${SECRETS_COMMAND}\` to list them, or its \`show <reference>\` for one, by name, environment, reference and version, never a value. This task runs on another computer, so it cannot request a use; when the work needs one, say so in your report. Never ask for a value in a card or conversation, and listing or naming a reference grants no access.`;
+export const HELPER_SECRETS_CATALOG_LINE = `Your task can list the secrets the user added: run \`${SECRETS_COMMAND}\` to list them, or its \`show <reference>\` for one, by name, environment, reference and version, never a value. This task runs on another computer, so it cannot request a use; when the work needs one, say so in your report. Never ask for a value in a card or conversation, and listing or naming a reference grants no access.`;
 
 /** What a use asked from a task on another computer answers beside `unavailable`. */
 export const SECRETS_ELSEWHERE_HELP =
@@ -50,7 +50,7 @@ export const SECRETS_ELSEWHERE_HELP =
 
 /**
  * Why no use can be allowed: the computer that keeps Secrets cannot confirm
- * the captain and no phone, Mac or Windows PC approves secret uses (`secretAllowsWhere`
+ * the person and no phone, Mac or Windows PC approves secret uses (`secretAllowsWhere`
  * answers `nowhere`).
  */
 // i18n-exempt: served to the asking agent, which reads English
@@ -61,8 +61,8 @@ const REPORT_IT =
   "Say in your report that the work needs it and that this computer cannot allow its use.";
 
 /**
- * What the crew's pre-check answers beside its typed result (docs/secrets.md,
- * "The crew's pre-check"): host words for each failed check and each saved
+ * What the studio's pre-check answers beside its typed result (docs/secrets.md,
+ * "The studio's pre-check"): host words for each failed check and each saved
  * decision a checked run meets, never a backend's text.
  */
 export const SECRETS_CHECK_WORDS = {
@@ -119,7 +119,7 @@ export const SECRETS_CHECK_WORDS = {
     "Nothing was asked: this request did not pass its checks when it was asked, but the same run passes them now. Inject it again with a new --id.",
   /**
    * Beside an inject that answered `denied` because its --id names a use the
-   * captain refused, such as with Not now, while the same run's check would
+   * person refused, such as with Not now, while the same run's check would
    * ask (#505): that --id stays spent, so only a new one raises a card.
    */
   // i18n-exempt: served to the asking agent, which reads English
@@ -129,7 +129,7 @@ export const SECRETS_CHECK_WORDS = {
 
 /**
  * Beside an inject that answered unavailable, the check that failed as the
- * same run's check names it (docs/secrets.md, "The crew's pre-check").
+ * same run's check names it (docs/secrets.md, "The studio's pre-check").
  */
 export function refusedWords(problem: UseCheckProblem): string {
   const words = SECRETS_CHECK_WORDS.problem[problem];
@@ -160,9 +160,9 @@ export const SECRETS_FILES_WORDS = {
 
 /**
  * What each part that starts from a private copy leaves out, and what the
- * run's short environment does (docs/secrets.md, "The crew's pre-check"):
+ * run's short environment does (docs/secrets.md, "The studio's pre-check"):
  * typed facts about where each file runs, never a guess at whether this
- * program needs what is left out, which the crewmate judges.
+ * program needs what is left out, which the helper judges.
  */
 export const SECRETS_COPY_WORDS = {
   // i18n-exempt: served to the asking agent, which reads English
@@ -205,7 +205,7 @@ export function checkWords(check: UseCheck): string {
  * Why a run failed, from its typed reason (docs/secrets.md, "Why a run
  * failed"): host words for each value of the closed list, never the run's
  * output. Exit codes 126 and 127 with no reason get words on what they
- * usually mean, which the crewmate judges.
+ * usually mean, which the helper judges.
  */
 export const SECRETS_FAILURE_WORDS = {
   // i18n-exempt: served to the asking agent, which reads English
@@ -309,7 +309,7 @@ export const SECRET_ASK_WORDS = {
   kept: "Already kept under that name and place: use its reference. Nothing was asked.",
   notOffered:
     "Secrets is not offered on this computer, so nothing was asked. Say so in your report.",
-  /** No crewmate could use a secret kept here (docs/secrets.md, "On a computer that cannot confirm you"). */
+  /** No helper could use a secret kept here (docs/secrets.md, "On a computer that cannot confirm you"). */
   // i18n-exempt: served to the asking agent, which reads English
   cannotConfirm: `Nothing was asked: ${CANNOT_CONFIRM}, so no helper could use a secret kept there. ${REPORT_IT}`,
   /** A task on a computer that runs work whose command takes uses but no ask (no `secret-asks-elsewhere`). */
@@ -328,7 +328,7 @@ export const SECRET_GIVE_COMMAND_WORDS = {
   waiting:
     "HeyGM's own card asks the user to allow it. End the turn: whether the connection got it reaches this task once through its inbox. You never receive the value.",
   // i18n-exempt: served to the asking agent, which reads English
-  waitingFirstMate:
+  waitingGm:
     "HeyGM's own card asks the user to allow it; emit none. You hear once whether the connection got it, never the value.",
   /** A computer that runs work whose app or home carries no give (no `secret-gives-elsewhere`). */
   // i18n-exempt: served to the asking agent, which reads English
@@ -374,9 +374,9 @@ export const SECRETS_STATUS_WORDS = {
 } as const;
 
 /**
- * A bring's flags, read alike by its command and by the crewmate's command
+ * A bring's flags, read alike by its command and by the helper's command
  * tool under a sandbox policy, which refuses a bring whose source runs a
- * program (`crewCommandTool`).
+ * program (`studioCommandTool`).
  */
 export const SECRET_BRING_FLAGS = {
   "--from": "value",
@@ -393,7 +393,7 @@ export const SECRET_BRING_WORDS = {
     "HeyGM's own card asks the user to bring them. End the turn: what was kept, by name and reference, reaches this task once through its inbox. You never receive a value.",
   notOffered:
     "Secrets is not offered on this computer, so nothing was asked. Say so in your report.",
-  /** No crewmate could use what a bring keeps (docs/secrets.md, "On a computer that cannot confirm you"). */
+  /** No helper could use what a bring keeps (docs/secrets.md, "On a computer that cannot confirm you"). */
   // i18n-exempt: served to the asking agent, which reads English
   cannotConfirm: `Nothing was asked: ${CANNOT_CONFIRM}, so no helper could use what a bring keeps. ${REPORT_IT}`,
   /** A task on a computer that runs work whose app or home cannot carry a bring (no `secret-brings-elsewhere`). */

@@ -76,7 +76,7 @@ export async function setLevelInPanel(panel: Locator, label: string, level: Leve
   if ((await box.getAttribute("aria-checked")) !== String(on)) await box.click();
 }
 
-/** The switch that sends all crew work to the panel's model. */
+/** The switch that sends all studio work to the panel's model. */
 export function alwaysUseSwitch(panel: Locator, label: string): Locator {
   return panel.getByRole("switch", {
     name: m.settingsLevelsAlwaysUseLabel({ model: label }),

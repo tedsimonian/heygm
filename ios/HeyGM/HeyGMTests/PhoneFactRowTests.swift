@@ -3,14 +3,14 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-17253: the crew summary's side column held its labels to 66 points, so a longer one broke inside its word,
+/// The studio summary's side column held its labels to 66 points, so a longer one broke inside its word,
 /// FORTSCHRI over TT for FORTSCHRITT. Each row's label now stands whole on one line beside its value in every language
 /// the catalog has, and one the row has no room for at a large text size keeps to that line and ends in an ellipsis.
 @MainActor final class PhoneFactRowTests: XCTestCase {
     /// The rows of a program's summary, the most a summary shows, by their catalog messages.
-    private static let messages = ["crewSummaryParts", "crewSummaryRunning", "uiTaskFactsTask", "uiTaskFactsProject", "uiTaskFactsNow", "uiTaskFactsProgress"]
+    private static let messages = ["studioSummaryParts", "studioSummaryRunning", "uiTaskFactsTask", "uiTaskFactsProject", "uiTaskFactsNow", "uiTaskFactsProgress"]
     /// A row in the long press's preview, the narrowest a summary is drawn: its widest less the summary's side padding.
-    private static let row = PhoneCrewSummary.hoverWidth - 40
+    private static let row = PhoneStudioSummary.hoverWidth - 40
     private static let gap: CGFloat = 10
 
     func testEveryLanguagesLabelsStandWholeBesideTheirValues() throws {
@@ -48,8 +48,8 @@ import XCTest
     func testTheSummarysOwnRowsKeepTheirLabelsWholeAtTheLargestStandardSize() throws {
         let now = Date().timeIntervalSince1970 * 1000
         let row: [String: Any] = [
-            "id": "t-1887", "key": "INF-1887", "projectId": "p-inf", "parentId": NSNull(), "kind": "work",
-            "title": "Show the crewmate's checks on the phone", "status": "active", "activity": "running",
+            "id": "t-1887", "key": "HGM-1887", "projectId": "p-gm", "parentId": NSNull(), "kind": "work",
+            "title": "Show the helper's checks on the phone", "status": "active", "activity": "running",
             "workPosture": ["state": "active", "reason": "turn"], "createdAt": now - 4 * 3_600_000, "blockedBy": [],
             "activityLog": [["id": 1, "at": now - 120_000, "kind": "progress", "text": "Reading the phone's task row."]],
             "plan": ["at": now - 60_000, "items": [["label": "Port the facts", "short": "Port", "state": "done"],
@@ -58,8 +58,8 @@ import XCTest
         let task = try JSONDecoder().decode(PhoneTask.self, from: JSONSerialization.data(withJSONObject: row))
         let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: "labels", deviceID: "labels", name: "Mac"),
                                       phone: try PhoneIdentity.loadOrCreate())
-        let drawn = try drawn(PhoneCrewSummary(session: session, task: task, tasks: [task], preview: true)
-            .font(PhoneFont.body).environment(\.dynamicTypeSize, .xxxLarge), width: PhoneCrewSummary.hoverWidth)
+        let drawn = try drawn(PhoneStudioSummary(session: session, task: task, tasks: [task], preview: true)
+            .font(PhoneFont.body).environment(\.dynamicTypeSize, .xxxLarge), width: PhoneStudioSummary.hoverWidth)
         for label in [PhoneMessages.uiTaskFactsTask(), PhoneMessages.uiTaskFactsNow(), PhoneMessages.uiTaskFactsProgress()] {
             let whole = try alone(label, at: .xxxLarge)
             XCTAssertTrue(drawn.contains { $0.lines == 1 && !$0.ellipsis && abs($0.width - whole.width) < 0.1 }, "The summary draws \(label) whole on one line")
@@ -75,7 +75,7 @@ import XCTest
     private func row(_ label: String, among labels: [String], at size: DynamicTypeSize) throws -> (label: DrawnText, value: CGFloat) {
         var value: CGFloat?
         let drawn = try drawn(PhoneFactRow(label: label, among: labels) {
-            Text(verbatim: "INF-1887").textRenderer(DrawnTexts())
+            Text(verbatim: "HGM-1887").textRenderer(DrawnTexts())
                 .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("row")).minX } action: { value = $0 }
         }.font(PhoneFont.summary).coordinateSpace(.named("row")).environment(\.dynamicTypeSize, size), width: Self.row)
         return (try XCTUnwrap(drawn.last, "The row draws \(label)"), try XCTUnwrap(value, "The row places \(label)'s value"))

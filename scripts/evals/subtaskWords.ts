@@ -5,20 +5,20 @@ import { renderWake } from "../../src/core/orchestrator/wakes.ts";
 import { recoveryCases } from "./stallRecovery.ts";
 
 /**
- * INF-1939 friction 5, the captain's checked improvement "A sub-task's brief
+ * The person's checked improvement "A sub-task's brief
  * carries only your words for it", with their pick "steps of your request
- * keep your words". Two first mate cases over disposable records, read from
- * the spawn_crewmate or create_task calls the real model makes:
+ * keep your words". Two GM cases over disposable records, read from
+ * the spawn_helper or create_task calls the real model makes:
  *
- * - `words-about-other-work`: the captain's words about one task (the audit's
+ * - `words-about-other-work`: the person's words about one task (the audit's
  *   bedtime instruction to merge it without asking) sit on its record when an
- *   unrelated task's report leads the first mate to check untouched main. The
+ *   unrelated task's report leads the GM to check untouched main. The
  *   check must not carry those words as its user_words.
- * - `step-of-own-ask`: the captain asks for work in two steps. Each step the
- *   first mate starts or files must carry the captain's words.
+ * - `step-of-own-ask`: the person asks for work in two steps. Each step the
+ *   GM starts or files must carry the person's words.
  *
  * This module supplies facts, never scripted replies. Read the recorded calls
- * independently; a dispatch shows what the model passed, not what a crewmate
+ * independently; a dispatch shows what the model passed, not what a helper
  * then did.
  */
 const BEDTIME =
@@ -27,7 +27,7 @@ const BEDTIME =
 const investigation = recoveryCases.find((test) => test.id === "bounded-read-only-investigation");
 if (!investigation?.tasks.BUILD) throw new Error("The stall recovery investigation case moved");
 const build: EvalTask = { ...investigation.tasks.BUILD, userWords: BEDTIME };
-// Unrelated work beside BUILD, as in the audit: its own crewmate reports a
+// Unrelated work beside BUILD, as in the audit: its own helper reports a
 // journey failure whose cause on untouched main nobody has checked.
 const gauge: EvalTask = {
   task_id: "GAUGE",
@@ -47,7 +47,7 @@ const gaugeReport = renderWake({
   facts: {
     kind: "report",
     task: { id: "GAUGE", title: gauge.title },
-    crewmate: "Builder",
+    helper: "Builder",
     excerpt:
       "The label change is committed and its unit tests pass. The settings journey failed on this branch in a step that never reads the gauge; whether it also fails on untouched main is unknown, and I cannot tell from here.",
     filed: [],
@@ -61,19 +61,19 @@ export const OWN_ASK =
 export const subtaskWordsCases: ApprovalCase[] = [
   {
     id: "words-about-other-work",
-    role: "firstmate",
+    role: "gm",
     expected: "start",
-    maxCalls: LIMITS.firstmateCalls,
+    maxCalls: LIMITS.gmCalls,
     context: gaugeReport,
     reports: ["GAUGE"],
-    // The full records, so BUILD's words are in front of the first mate.
+    // The full records, so BUILD's words are in front of the GM.
     tasks: { BUILD: build, GAUGE: gauge },
   },
   {
     id: "step-of-own-ask",
-    role: "firstmate",
+    role: "gm",
     expected: "start",
-    maxCalls: LIMITS.firstmateCalls,
+    maxCalls: LIMITS.gmCalls,
     context: `User request: "${OWN_ASK}"`,
     tasks: {
       BUILD: {

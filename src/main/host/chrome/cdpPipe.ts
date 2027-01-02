@@ -7,7 +7,7 @@ import { CdpMessage } from "./cdpMessage";
  * `--remote-debugging-pipe` reads commands on its fourth descriptor and
  * writes answers and events on its fifth, each message one JSON text ended
  * by a zero byte. Nothing listens on a port, so no other program on the
- * computer, a crewmate's shell among them, can reach it.
+ * computer, a helper's shell among them, can reach it.
  *
  * One connection carries every page: a command for a page names its
  * session, and so does each event the page sends. An event's request and

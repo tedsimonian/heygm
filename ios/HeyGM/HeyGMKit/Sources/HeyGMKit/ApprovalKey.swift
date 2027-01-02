@@ -48,7 +48,7 @@ public struct ApprovalKey: Sendable, Equatable {
         init(_ record: Data) { digest = Data(SHA256.hash(data: record)) }
     }
 
-    /// The eight digits the captain compares with the home's card before it enrolls this key: SHA-256 of the
+    /// The eight digits the person compares with the home's card before it enrolls this key: SHA-256 of the
     /// SPKI, its first four bytes as one big-endian number, modulo 10^8 (the home's `approvalCode`).
     public static func code(of publicKey: String) -> String? {
         guard let spki = Data(base64Encoded: publicKey) else { return nil }
@@ -107,7 +107,7 @@ public struct ApprovalKey: Sendable, Equatable {
             context.touchIDAuthenticationAllowableReuseDuration = 0
             do { _ = try await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) }
             catch {
-                // INF-1109: retain the native failure in the isolated journey's existing refusal assertion.
+                // Retain the native failure in the isolated journey's existing refusal assertion.
                 // Ordinary simulator use and physical devices keep the plain refusal; nothing retries or signs.
                 throw Self.confirmationFailure(error,
                     isolatedPhoneTest: ProcessInfo.processInfo.environment["HEYGM_ISOLATED_PHONE_TEST"] == "1")

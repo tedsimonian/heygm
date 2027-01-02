@@ -14,7 +14,7 @@
 # apart, as the steps always did, and then fails. A server error (HTTP 5xx,
 # 408 or 429), a lost or stalled connection, or a host that cannot be reached
 # says nothing about the file: during its own incident GitHub answered most
-# keyless downloads 504 for over twenty minutes (INF-3224), and an alpha failed
+# keyless downloads 504 for over twenty minutes, and an alpha failed
 # twice although every copy was right. Those are waited out, 30 seconds apart,
 # for up to FETCH_PATIENCE_SECONDS for each file (1,800 by default, which
 # leaves the publication job's 90 minutes room for the checks after it), each

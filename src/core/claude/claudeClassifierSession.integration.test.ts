@@ -37,7 +37,7 @@ import { createClaudeSessionFactory } from "./session";
  * What it settles that no scripted test can: a cold client spawn plus one
  * turn returns the scripted kind, the served request carries the question's
  * instruction and no tools, that hidden thinking has room before the
- * one-word answer (INF-1451),
+ * one-word answer,
  * that an answer the cap cut short is read and the client's own re-asking
  * stopped, and that the call leaves no transcript; and, for issue #2123,
  * that the action reviewer's request marks its prompt cache for five
@@ -52,7 +52,7 @@ import { createClaudeSessionFactory } from "./session";
 // cut-short answer ending with the SDK's roughly 2 s close of a stopped
 // client, took 2.5 s at its fastest; five times, rounded up to a whole 5 s.
 // A cold classifier call - the client's spawn plus one turn - took 0.4 to
-// 1.5 s. The kind scorer's case carries a budget of its own. INF-1614:
+// 1.5 s. The kind scorer's case carries a budget of its own. An earlier task:
 // ordinary runs count the existing load clock in both the adapter and scorer
 // deadlines; only performance runs grade those 15 seconds on the wall clock.
 // Pi SDK imports stay refused in the scorer.
@@ -176,7 +176,7 @@ function box(): Box {
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
   });
-  const cwd = join(home, "firstmate", "home");
+  const cwd = join(home, "gm", "home");
   mkdirSync(cwd, { recursive: true });
   return {
     home,
@@ -201,7 +201,7 @@ function decisionsOn(b: Box, model = MODEL, maxOutputTokens?: number) {
   const open = claude.open;
   if (maxOutputTokens !== undefined) {
     // Explicit bounds still belong to the session contract; the classifier
-    // preset no longer supplies one to Claude (INF-1451).
+    // preset no longer supplies one to Claude.
     claude.open = (spec) =>
       open({
         ...spec,
@@ -304,7 +304,7 @@ describe("the kind classifier on the real Claude client", () => {
       tool: "Bash",
       input: JSON.stringify({ command: "pnpm vitest run src/core/decisions/actionReview.test.ts" }),
       goal: "Make the action reviewer's Claude session write its prompt cache for five minutes.",
-      captain: "Build part 1 with a careful review",
+      person: "Build part 1 with a careful review",
       transcript: "Ran the options test; it passed.",
       trusted: ["github.com/tedsimonian/heygm"],
       rules: { environment: [], allow: [], soft_deny: [], hard_deny: [] },
@@ -318,7 +318,7 @@ describe("the kind classifier on the real Claude client", () => {
     await vi.waitFor(() => expect(hasActiveSession(b.configDir)).toBe(false));
   });
 
-  // Explicit session caps remain supported; INF-1451 removes only the
+  // Explicit session caps remain supported; an earlier task removes only the
   // question preset's cap on Claude, not the factory's request-bound seam.
   it.each([MODEL, "claude-sonnet-5", "claude-opus-5-5"])(
     "honors an explicit output cap on %s",
@@ -356,10 +356,10 @@ describe("the kind classifier on the real Claude client", () => {
     expect(served[0]?.body.thinking).toBeUndefined();
   });
 
-  it("lets Sonnet finish hidden thinking before reading its one-word kind (INF-1451)", async () => {
+  it("lets Sonnet finish hidden thinking before reading its one-word kind", async () => {
     const b = box();
     const first = api.requests.length;
-    // Captured Sonnet reply, INF-1451: 121 hidden thinking tokens and the
+    // Captured Sonnet reply, an earlier task: 121 hidden thinking tokens and the
     // one-word answer used 124 output tokens. With max_tokens 64, the same
     // request ended with 64 thinking tokens and no text. No thinking text
     // or signature from the live account is kept in this boxed fixture.
@@ -392,7 +392,7 @@ describe("the kind classifier on the real Claude client", () => {
       .split("\n")
       .filter((line) => line.trim() && !line.startsWith("//"))
       .map((line) => JSON.parse(line))
-      .find((row) => row.title === "Research: crewmate refused to run gh on the user's request");
+      .find((row) => row.title === "Research: helper refused to run gh on the user's request");
     expect(capturedWork).toBeDefined();
     // The session transport owns this fact. The adapter's existing cold
     // classifier case above owns its wall clock; this regression does not
@@ -481,7 +481,7 @@ describe("the kind scorer with a Claude binding", () => {
     const b = box();
     api.answer((request, res) => answerText(request, res, "fix"));
     const fixtures = join(b.home, "fixtures");
-    const sessions = join(fixtures, "evening-real", "firstmate", "sessions");
+    const sessions = join(fixtures, "evening-real", "gm", "sessions");
     mkdirSync(sessions, { recursive: true });
     writeFileSync(
       join(sessions, "s.jsonl"),
@@ -493,7 +493,7 @@ describe("the kind scorer with a Claude binding", () => {
             {
               type: "toolCall",
               id: "c1",
-              name: "spawn_crewmate",
+              name: "spawn_helper",
               arguments: {
                 title: "Fix the meter",
                 goal: "The meter test passes again",

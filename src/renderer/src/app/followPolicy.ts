@@ -2,7 +2,7 @@ import type { ManagedPolicy } from "@shared/managedPolicy";
 import { ReadRound, windowReads } from "../plugins/reads/oneTime";
 
 /**
- * The window's one way to follow the first mate's computer's policy
+ * The window's one way to follow the GM's computer's policy
  * (docs/managed-policy.md, "In Settings"): read now, on every push, and each
  * time the link comes back, since a change missed while it was down is never
  * pushed again (docs/view.md, "A drop"). An answer can land after a push, or
@@ -26,7 +26,7 @@ export function followPolicy(
   const read = (round = new ReadRound()): Promise<void> => {
     const asked = ++moments;
     return round
-      .ask("inf:policy:get", [], () => window.heygm.policy.get())
+      .ask("gm:policy:get", [], () => window.heygm.policy.get())
       .then(
         (policy) => hear(policy, asked),
         () => {

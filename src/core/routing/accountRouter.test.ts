@@ -59,7 +59,7 @@ function pool(
 }
 
 describe("AccountSelector", () => {
-  // INF-5438 round 6 finding 9: a wait for a model compares what a pick reads
+  // An earlier task round 6 finding 9: a wait for a model compares what a pick reads
   // of each account - here one account's window for one model, spent and
   // then recovered - so the wait ends when that account can serve again.
   it("reads one account's window for one model recovering as a change, as the pick does", async () => {
@@ -87,7 +87,7 @@ describe("AccountSelector", () => {
     expect(selector.servingState()).not.toBe(spent);
   });
 
-  // INF-5438 round 8 finding 9: an account whose allowance is spent does not
+  // An earlier task round 8 finding 9: an account whose allowance is spent does not
   // serve a model now, as a pick reads it, and serves it again once it recovers.
   it("reads an account with spent allowance as serving nothing now", () => {
     let percent = 0;
@@ -236,7 +236,7 @@ describe("AccountSelector", () => {
     );
   });
 
-  // INF-443 piece 2: the record shows each account's reading and fate.
+  // The record shows each account's reading and fate.
   it("saves every account's reading and what became of it", async () => {
     const db = openInMemoryDatabase();
     const selector = new AccountSelector({
@@ -275,7 +275,7 @@ describe("AccountSelector", () => {
     expect(await selector.selectForSpawn("task-1", "openai-codex")).toBeUndefined();
   });
 
-  it("protects the flagship account from crewmate selection", async () => {
+  it("protects the flagship account from helper selection", async () => {
     const selector = new AccountSelector({
       pool: pool([{ id: "acct_flag" }, { id: "acct_b" }]),
       quota: {
@@ -445,7 +445,7 @@ describe("selecting an account of a provider with no quota reading at all", () =
   });
 });
 
-// The captain's ask: an account serves All projects or only Selected
+// The person's ask: an account serves All projects or only Selected
 // projects, and no plan's kind keeps work apart (docs/subscriptions-tab.md,
 // "Use on").
 describe("AccountSelector keeps to each account's Use on", () => {
@@ -513,7 +513,7 @@ describe("AccountSelector keeps to each account's Use on", () => {
         { accountId: "pro", percent: 95 },
       ]).providers,
     };
-    expect(accounts.crewAccount("openai-codex", "gpt-5.5", placed, "task-other")).toBe("max");
+    expect(accounts.studioAccount("openai-codex", "gpt-5.5", placed, "task-other")).toBe("max");
   });
 
   it("offers a provider to a task only while an account on it may serve the task's project", () => {
@@ -566,7 +566,7 @@ describe("AccountSelector keeps to each account's Use on", () => {
         "project-other",
       ),
     ).toBeUndefined();
-    // An account with no reading still takes it (INF-8296's plan).
+    // An account with no reading still takes it (a plan).
     expect(
       selector(limited(), null, [95, 0, undefined]).runOutTarget(
         "openai-codex",
@@ -586,7 +586,7 @@ describe("AccountSelector keeps to each account's Use on", () => {
     ).toBeUndefined();
   });
 
-  it("offers the captain room only on an account the waiting work's project may use", () => {
+  it("offers the person room only on an account the waiting work's project may use", () => {
     expect(
       selector(limited(), null, [95, 0, 40]).roomElsewhere("openai-codex", "max", "project-home"),
     ).toBe("pro");

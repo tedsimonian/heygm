@@ -107,7 +107,7 @@ function idOf(value: unknown): string | undefined {
 
 function exactly(input: unknown, what: string): IntegrationScope {
   const exact = JSON.stringify(input ?? null);
-  // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+  // i18n-exempt: a scope's key, only compared, and its English words, served to the studio
   return { key: `exact ${exact}`, words: `exactly this call, ${what}` };
 }
 
@@ -115,7 +115,7 @@ function exactly(input: unknown, what: string): IntegrationScope {
  * What one yes to an X send covers (the X plan): a reply covers replies to
  * the post it answers, and a new post or an edit only that exact call. A call naming its target
  * in two ways, anywhere `fieldsOf` does not read, or in a shape the table
- * does not know, is covered only as exactly that call, so a yes never stretches past what the captain read.
+ * does not know, is covered only as exactly that call, so a yes never stretches past what the person read.
  */
 export function xSendScope(tool: string, input: unknown): IntegrationScope {
   const fields =
@@ -134,11 +134,11 @@ export function xSendScope(tool: string, input: unknown): IntegrationScope {
       );
       const edited =
         namedTimes(input, "previous_post_id") === edits.length ? oneId(edits) : undefined;
-      // i18n-exempt: words of a scope, served to the crew, which stay English
+      // i18n-exempt: words of a scope, served to the studio, which stay English
       return exactly(input, edited ? `which edits the X post ${edited}` : "which edits a post");
     }
     const replies = fieldsOf(fields, "reply");
-    // i18n-exempt: words of a scope, served to the crew, which stay English
+    // i18n-exempt: words of a scope, served to the studio, which stay English
     if (replies.length === 0) return exactly(input, "a new post");
     const targets = replies.flatMap((reply) =>
       reply && typeof reply === "object" && !Array.isArray(reply) && "in_reply_to_tweet_id" in reply
@@ -147,22 +147,22 @@ export function xSendScope(tool: string, input: unknown): IntegrationScope {
     );
     const read = targets.filter((target) => target !== undefined).length;
     const post = namedTimes(input, "in_reply_to_tweet_id") === read ? oneId(targets) : undefined;
-    // i18n-exempt: words of a scope, served to the crew, which stay English
+    // i18n-exempt: words of a scope, served to the studio, which stay English
     if (!post) return exactly(input, "which names no post it replies to");
-    // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+    // i18n-exempt: a scope's key, only compared, and its English words, served to the studio
     return { key: `reply ${post}`, words: `replies to the X post ${post}` };
   }
-  // i18n-exempt: words of a scope, served to the crew, which stay English
+  // i18n-exempt: words of a scope, served to the studio, which stay English
   return exactly(input, "which the X table does not scope");
 }
 
 /**
- * What the crew reads about an X row before its actions: how an X link
+ * What the studio reads about an X row before its actions: how an X link
  * names a post, how to read a thread and mentions, X's own rules on
  * replies, and that every action is the person's own
  * and costs their X credits.
  */
-// i18n-exempt: words served to the crew, which stay English
+// i18n-exempt: words served to the studio, which stay English
 export const X_ABOUT =
   "X, through the person's own X app: every action acts on X as the person who signed in, and every call spends their X credits. " +
   "A post link, https://x.com/<handle>/status/<id>, names the post's id. " +

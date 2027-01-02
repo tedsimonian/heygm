@@ -23,8 +23,8 @@ describe("migration 73 retires saved keep-open choices", () => {
       cards.upsert({
         id,
         title: "Choose a route",
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 30,
         createdAt: 1,
         status,
@@ -45,7 +45,7 @@ describe("migration 73 retires saved keep-open choices", () => {
       cardId: "open",
       lifecycleId: "life",
       at: 1,
-      actor: "captain",
+      actor: "person",
       source: "chrome",
       payload: {
         actionId: "revise",
@@ -91,8 +91,8 @@ describe("migration 73 retires saved keep-open choices", () => {
       .prepare("SELECT * FROM cards WHERE id IN ('closed', 'unchanged') ORDER BY id")
       .all();
     const expected: string[] = [];
-    for (const to of ["firstmate", "crewmate"] as const) {
-      const source = to === "firstmate" ? "frame" : "chrome";
+    for (const to of ["gm", "helper"] as const) {
+      const source = to === "gm" ? "frame" : "chrome";
       const payload = JSON.stringify({
         v: 1,
         facts: {
@@ -118,15 +118,13 @@ describe("migration 73 retires saved keep-open choices", () => {
           },
         },
       });
-      const text = `${to === "firstmate" ? "[fm-op] " : "Card choice: "}${source === "frame" ? "a script" : "the user"} chose "Revise" (revise) on card "Choose a route" (open). The card stays open: revise it with emit_card under the same id, keeping its decision and default.\nCard action value (JSON): {"size":2}\n${source === "frame" ? "The script submitted answers" : "The user's answers"} to the card's questions:\n- route: "Quiet route" (quiet), written in: "Avoid tolls", changed\n- settings: {"speed":2} (JSON), as proposed\n- empty: no answer, as proposed`;
+      const text = `${to === "gm" ? "[gm-op] " : "Card choice: "}${source === "frame" ? "a script" : "the user"} chose "Revise" (revise) on card "Choose a route" (open). The card stays open: revise it with emit_card under the same id, keeping its decision and default.\nCard action value (JSON): {"size":2}\n${source === "frame" ? "The script submitted answers" : "The user's answers"} to the card's questions:\n- route: "Quiet route" (quiet), written in: "Avoid tolls", changed\n- settings: {"speed":2} (JSON), as proposed\n- empty: no answer, as proposed`;
       expected.push(text);
       before
         .prepare("INSERT INTO inbox (recipient, payload, created_at) VALUES (?, ?, 1)")
-        .run(to === "firstmate" ? to : "task:crew", payload);
+        .run(to === "gm" ? to : "task:studio", payload);
     }
-    before
-      .prepare("UPDATE inbox SET delivered_at = 2, attempts = 1 WHERE recipient = 'firstmate'")
-      .run();
+    before.prepare("UPDATE inbox SET delivered_at = 2, attempts = 1 WHERE recipient = 'gm'").run();
     const originals = before.prepare("SELECT id, payload FROM inbox ORDER BY id").all();
     before.close();
     const after = openDatabase(dir);
@@ -157,7 +155,7 @@ describe("migration 73 retires saved keep-open choices", () => {
     expect(new CardStore(after).observations("open")).toEqual(observations);
     const queue = new InboxStore(after);
     queue.resetInFlight();
-    expect([...queue.pending("firstmate"), ...queue.pending("task:crew")].map(renderWake)).toEqual(
+    expect([...queue.pending("gm"), ...queue.pending("task:studio")].map(renderWake)).toEqual(
       expected,
     );
     const converted = after.prepare("SELECT payload FROM inbox ORDER BY id").all() as {

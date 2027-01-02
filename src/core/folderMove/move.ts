@@ -11,7 +11,6 @@ import {
 } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative } from "node:path";
 import { isWordState } from "@shared/wordProfiles";
-import { folderHolder, processAlive } from "../helper/lock";
 import { removeTreeSync } from "../removeWhole";
 import { assertSavedDataCompatible } from "../storage/db";
 import {
@@ -22,6 +21,7 @@ import {
 } from "../storage/moveLock";
 import { isProfileRetired } from "../storage/retiredProfile";
 import { readStartAtLogin } from "../storage/startAtLoginRecord";
+import { folderHolder, processAlive } from "../workMode/lock";
 import { mapClaudeSessions } from "./claudeSessions";
 import { type CopyOptions, copyClones, copyTree, freeBytes } from "./copy";
 import {
@@ -59,15 +59,15 @@ import {
 
 /**
  * The one-time move of a data folder into an app's own (the HeyGM
- * rename, FI3-1780 step 3; docs/saved-data-compatibility.md, "The one-time
+ * rename, an earlier task; docs/saved-data-compatibility.md, "The one-time
  * move"). An app whose spelling has older spellings before it - HeyGM,
- * after Firstmate 3000 - finds an older folder of its flavor holding saved
+ * after GM 3000 - finds an older folder of its flavor holding saved
  * work and brings it over before anything opens it: it checks, locks both
  * folders, copies the older one into a staged folder beside its own, checks
  * the copy file by file - a clone by its size and time, a file written
  * byte by byte by its hash - rewrites the app's own paths in the copy, retires
  * the older folder - which stays as it was, the recovery copy - and renames
- * the staged folder into place. Firstmate 3000's own folders have no older
+ * the staged folder into place. GM 3000's own folders have no older
  * spelling, so in this build the move never wakes.
  *
  * Every step is written to the move's record before the step that depends
@@ -197,7 +197,7 @@ export function marginFor(bytes: number): number {
 }
 
 function lastOpened(dir: string): number | undefined {
-  for (const name of ["firstmate.db-wal", "firstmate.db"]) {
+  for (const name of ["gm.db-wal", "gm.db"]) {
     try {
       return statSync(join(dir, name)).mtimeMs;
     } catch {}
@@ -227,8 +227,8 @@ function realOf(path: string): string {
 }
 
 /**
- * What runs from inside this app's folder, which Bring would set aside whole
- * (INF-5226): this app's own program - the copy a computer that runs work
+ * What runs from inside this app's folder, which Bring would set aside whole:
+ * this app's own program - the copy a computer that runs work
  * keeps in `work/app` - which loses its helper programs mid-run and freezes,
  * or the background work holding `work`, whose program is kept there too.
  */
@@ -517,7 +517,7 @@ function setAsidePrefix(to: string): string {
 
 /**
  * Puts back the app's own work a launch set aside and was stopped hard
- * before its copy was checked (INF-3307): only that copy's record would have
+ * before its copy was checked: only that copy's record would have
  * named the folder, so nothing else points at it. Run before the question,
  * with no move under way, no checked copy waiting and the older folder not
  * yet retired, so the newest set-aside folder is the stopped launch's.

@@ -15,12 +15,12 @@ import { windowShot } from "./pictures";
 import { CONTEXT_OVERFLOW_PROMPT_MARKER, contextOverflow } from "./scenarios/contextOverflow";
 import { closeOpenCards, shownCard } from "./stack";
 
-/** INF-447: hello must answer after a service length refusal, even with the person's compaction switches off.
+/** Hello must answer after a service length refusal, even with the person's compaction switches off.
  * Fixture: real boxed Claude client, dummy subscription, isolated HOME/userData and loopback provider.
  * Completion: an answer card arrives without Retry, then the next hello answers too.
  * Prerequisites: Electron and the SDK's client on macOS/Linux; no shared resources or real sign-in.
  */
-test("Claude answers after a context refusal without asking the captain to Retry", async () => {
+test("Claude answers after a context refusal without asking the person to Retry", async () => {
   const mockProvider = await startMockProvider({ scenarios: [contextOverflow] });
   let launched: LaunchedApp | undefined;
   try {

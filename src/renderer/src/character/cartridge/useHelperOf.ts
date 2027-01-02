@@ -1,4 +1,4 @@
-import { useBoardTasks } from "../crew/useCrewBoard";
+import { useBoardTasks } from "../studio/useStudioBoard";
 import { helperOf } from "./helperOf";
 
 /** What the helper on this task is called, such as "art guy" (`helperOf`); undefined while the board holds no such task. */

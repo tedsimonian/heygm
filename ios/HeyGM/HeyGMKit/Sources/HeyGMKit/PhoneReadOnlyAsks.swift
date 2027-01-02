@@ -1,7 +1,7 @@
 import Foundation
 
 extension ReadOnlySession {
-    /// The one change a reading-only phone still sends: a message to the first mate as one plain string, the shape
+    /// The one change a reading-only phone still sends: a message to the GM as one plain string, the shape
     /// the computer's `READ_ONLY_ASKS` lets through (src/shared/contractFeatures.ts).
     static func plainWords(_ channel: String, _ args: [Any]) -> Bool {
         guard channel == PhoneRequest.converse.rawValue, args.count == 1, let words = args[0] as? String else { return false }

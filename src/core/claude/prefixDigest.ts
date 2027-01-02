@@ -35,7 +35,7 @@ export function chainTo(
  * A rolling session's chain only grows between its prompts, so the digest
  * keeps the hash of the chain it last read and serializes only the entries
  * added since. Re-serializing the whole chain at every turn's close held the
- * app's main thread 551 ms on the captain's seat (INF-2408). The bytes hashed
+ * app's main thread 551 ms on the person's seat. The bytes hashed
  * are exactly `JSON.stringify(chain)`'s - `[`, each entry's JSON with `,`
  * between, `]` - so the fingerprint is the one the record kept before.
  *
@@ -92,7 +92,7 @@ export class PrefixDigest {
     );
   }
 
-  /** Let go of the chain read: its session ended or moved to a new id (INF-2392), or an entry changed in place. */
+  /** Let go of the chain read: its session ended or moved to a new id, or an entry changed in place. */
   release(): void {
     this.reset();
   }

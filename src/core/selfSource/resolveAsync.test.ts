@@ -10,7 +10,7 @@ vi.mock("node:fs", { spy: true });
 vi.mock("node:fs/promises", { spy: true });
 const actual = await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
 
-// INF-2186, captain's start-of-task sample: keep fresh source checks, but
+// Person's start-of-task sample: keep fresh source checks, but
 // do not synchronously walk every indexed file while opening a conversation.
 it("validates fresh installed source without synchronous filesystem calls", async () => {
   const installed = sourceInstall(scratchDir("source-async-"));
@@ -65,7 +65,7 @@ function largerInstall(prefix: string, count: number) {
 }
 
 // The answer check's retry outlasted a journey's deadline on a loaded Linux
-// runner because every first-mate turn first walked the installed source one
+// runner because every gm turn first walked the installed source one
 // file after another, about three seconds a turn there.
 it("checks a bounded number of indexed files at once", async () => {
   const installed = largerInstall("source-at-once-", 40);

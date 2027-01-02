@@ -11,7 +11,7 @@ import { regionShot } from "./pictures";
 import { setThemeViaSettings } from "./theme";
 
 /**
- * INF-16603's plan, part 1, item 3: every computer that runs work says its
+ * A plan, part 1, item 3: every computer that runs work says its
  * hours on its Settings -> Devices row, a joined one as well as this one.
  * The Mac mini joined earlier and holds weeknight hours, saved as the home
  * keeps them; its row says them under Can take work beside its details.

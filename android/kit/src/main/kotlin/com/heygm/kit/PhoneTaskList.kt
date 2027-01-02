@@ -3,14 +3,14 @@ package com.heygm.kit
 import kotlin.math.min
 
 /**
- * INF-2928 piece 1, the captain's direction A: the phone's Tasks list is the Mac's Tasks panel (src/panels/now/rows.ts),
- * read from one board in one pass. Pinned tasks list first, each with its parts under it (INF-3127, INF-3512). Only
+ * The person's direction A: the phone's Tasks list is the Mac's Tasks panel (src/panels/now/rows.ts),
+ * read from one board in one pass. Pinned tasks list first, each with its parts under it. Only
  * groups with rows show, each in the Mac's order: priority, then oldest first, Backlog's tasks that could not start
- * first (INF-8181), and Done newest closed first, with a part under its parent in the same group. A search keeps the
+ * first, and Done newest closed first, with a part under its parent in the same group. A search keeps the
  * groups, narrows them by title or key as the Mac's does, and adds the computer's older matches as Earlier. A pressed tag
  * chip narrows every group the same way (the Mac's `tagChipsOf` and `carriesTag`, docs/task-tags.md). The phone's
  * project focus (`PhoneProjectFocus`) narrows every group, Pinned and Earlier to its project, as the Mac's
- * `NowFilter.projectId` does. INF-2764: it is built only while the list shows, and sorts positions in the board rather
+ * `NowFilter.projectId` does. It is built only while the list shows, and sorts positions in the board rather
  * than copies of every task.
  */
 class PhoneTaskList(
@@ -53,7 +53,7 @@ class PhoneTaskList(
 
     /**
      * Where a started task rests at the end of Working (the Mac's `WorkingRest`, src/shared/nowPanel.ts): `others` while
-     * only someone outside the captain and crew can move it, `you` while a card of it waits for the captain's own word.
+     * only someone outside the person and studio can move it, `you` while a card of it waits for the person's own word.
      * Each lists under its own sub-line, in this order, and leaves the Working count.
      */
     enum class Rest(val raw: String) {
@@ -100,12 +100,12 @@ class PhoneTaskList(
         val aside: List<PhoneCard>,
         /** Where each row in Pinned would list otherwise (the Mac's `home`): its wait line follows it. */
         internal val homes: Map<String, PhoneTaskGroup> = emptyMap(),
-        /** INF-3764: the Done rows a board read without its closed rows left out, counted until they are read. */
+        /** The Done rows a board read without its closed rows left out, counted until they are read. */
         internal val leftOut: Int = 0,
     ) {
         val id: String get() = section.id
         val count: Int get() = rows.size + aside.size + leftOut
-        /** Crew filings here not opened yet, and starts that failed (`newFilingCount`, `failedStartCount`). */
+        /** Studio filings here not opened yet, and starts that failed (`newFilingCount`, `failedStartCount`). */
         val new: Int get() = rows.count { it.task.filingNew == true }
         val failed: Int get() = rows.count { it.task.startNotice != null }
 
@@ -143,7 +143,7 @@ class PhoneTaskList(
         val handle: String get() = id ?: "all"
     }
 
-    /** The board as the Mac's Tasks presents it, with each card put aside under Waiting on you (INF-1517). */
+    /** The board as the Mac's Tasks presents it, with each card put aside under Waiting on you. */
     val board: PhoneBoard? = raw?.presenting(cards)
     val parts: List<Part>
     /** The tag row: empty while no project's tags apply, as the Mac's row does not show then. */
@@ -181,8 +181,8 @@ class PhoneTaskList(
         this.tag = tag
         fun asideMatches(title: String): Boolean = wordsMatch(title) && (tag == null || tag == noTag)
         fun matches(task: PhoneTask): Boolean = inFocus(task) && wordsMatch(task.title, task.key) && carries(task, tag)
-        // INF-3127: a pinned task lists in Pinned at the top, whatever its state or age, by priority, then in the order
-        // it was pinned, newest last (INF-11097's question 2). INF-3512: its parts, and theirs, move there with it, under
+        // A pinned task lists in Pinned at the top, whatever its state or age, by priority, then in the order
+        // it was pinned, newest last (an earlier task's question 2). Its parts, and theirs, move there with it, under
         // it, by priority then age, each still unpinned; only parts some group would list come along, and each task lists
         // once (the Mac's `pinnedRowsOf`). A finished part stays in Done unless pinned itself, and its own parts move up
         // in its place.
@@ -252,7 +252,7 @@ class PhoneTaskList(
                         val p = x.closedAt ?: 0.0; val q = y.closedAt ?: 0.0
                         return@sortWith if (p != q) q.compareTo(p) else a.compareTo(b)
                     }
-                    // INF-8181: Backlog leads with the tasks that could not start, as the Mac's `backlogOrder` does.
+                    // Backlog leads with the tasks that could not start, as the Mac's `backlogOrder` does.
                     if (group == PhoneTaskGroup.backlog && (x.startNotice != null) != (y.startNotice != null)) {
                         return@sortWith if (x.startNotice != null) -1 else 1
                     }
@@ -397,8 +397,8 @@ class PhoneTaskList(
             if (task.status != "open") return ""
             if (task.flags?.blocked == true) return PhoneTaskRowWords.blocked
             if (task.flags?.held == true) return PhoneTaskRowWords.held
-            // The Mac's `wordOf`: a task assigned to the first mate, handed or not, says whose it is; a wait says itself first.
-            if (task.firstmate != null) return PhoneTaskRowWords.firstmate
+            // The Mac's `wordOf`: a task assigned to the GM, handed or not, says whose it is; a wait says itself first.
+            if (task.gm != null) return PhoneTaskRowWords.gm
             task.foundOn?.let { return PhoneTaskRowWords.foundOn(it) }
             return ""
         }

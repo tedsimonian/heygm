@@ -32,12 +32,12 @@ describe("a provider turned off for now", () => {
     expect(isComingSoonProvider(ANTIGRAVITY_PROVIDER_ID)).toBe(true);
     expect(isProviderOff(ANTIGRAVITY_PROVIDER_ID)).toBe(true);
     expect(isOfferedProvider(ANTIGRAVITY_PROVIDER_ID)).toBe(false);
-    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "firstmate")).toBe(false);
-    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "crewmate")).toBe(false);
+    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "gm")).toBe(false);
+    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "helper")).toBe(false);
   });
 
   it("keeps its chip in its catalog group", () => {
-    expect(catalogServesRole(ANTIGRAVITY_PROVIDER_ID, "crewmate")).toBe(true);
+    expect(catalogServesRole(ANTIGRAVITY_PROVIDER_ID, "helper")).toBe(true);
     // Not retired: a retired provider loses its chip as well.
     expect(isRetiredProvider(ANTIGRAVITY_PROVIDER_ID)).toBe(false);
   });
@@ -47,33 +47,33 @@ describe("a provider turned off for now", () => {
       if (entry.id === ANTIGRAVITY_PROVIDER_ID) continue;
       expect(isOfferedProvider(entry.id), entry.id).toBe(true);
       expect(isProviderOff(entry.id), entry.id).toBe(false);
-      for (const role of ["firstmate", "crewmate"] as const)
+      for (const role of ["gm", "helper"] as const)
         expect(providerServesRole(entry.id, role), `${entry.id} ${role}`).toBe(
           entry.roles.includes(role),
         );
     }
-    expect(providerServesRole(CLAUDE_PROVIDER_ID, "firstmate")).toBe(true);
+    expect(providerServesRole(CLAUDE_PROVIDER_ID, "gm")).toBe(true);
   });
 
   it("runs again, as every test file runs it, once turned on", () => {
     runComingSoonProviders(true);
     expect(isComingSoonProvider(ANTIGRAVITY_PROVIDER_ID)).toBe(false);
     expect(isOfferedProvider(ANTIGRAVITY_PROVIDER_ID)).toBe(true);
-    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "crewmate")).toBe(true);
+    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "helper")).toBe(true);
   });
 });
 
-// The ask: Antigravity comes back for crewmates only, on its program as Google
-// ships it; the first mate never runs on it.
+// The ask: Antigravity comes back for helpers only, on its program as Google
+// ships it; the GM never runs on it.
 describe("Antigravity as this build ships it", () => {
   beforeEach(() => runComingSoonProviders(false));
   afterEach(() => runComingSoonProviders(true));
 
-  it("is on, and serves crewmates but never the first mate", () => {
+  it("is on, and serves helpers but never the GM", () => {
     expect(isComingSoonProvider(ANTIGRAVITY_PROVIDER_ID)).toBe(false);
     expect(isOfferedProvider(ANTIGRAVITY_PROVIDER_ID)).toBe(true);
-    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "crewmate")).toBe(true);
-    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "firstmate")).toBe(false);
-    expect(catalogServesRole(ANTIGRAVITY_PROVIDER_ID, "firstmate")).toBe(false);
+    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "helper")).toBe(true);
+    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "gm")).toBe(false);
+    expect(catalogServesRole(ANTIGRAVITY_PROVIDER_ID, "gm")).toBe(false);
   });
 });

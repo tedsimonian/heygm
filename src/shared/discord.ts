@@ -3,7 +3,7 @@
  * "Discord"): Discord's terms forbid automating a person's own account, and
  * a bot shared by everyone would hold one token for every person's servers,
  * so each person makes an application in Discord's Developer Portal, pastes
- * its bot token once, and the crew reads and posts as that bot in the
+ * its bot token once, and the studio reads and posts as that bot in the
  * servers the person adds it to.
  */
 

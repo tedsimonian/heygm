@@ -13,8 +13,8 @@ import {
 } from "./insideJob";
 
 /**
- * The integrations service's side of a request inside a job (INF-7339 piece
- * 6, docs/integrations.md "Inside a job you allowed"): which crewmate calls
+ * The integrations service's side of a request inside a job (an earlier task piece
+ * 6, docs/integrations.md "Inside a job you allowed"): which helper calls
  * are screened, whether the yes a call was placed under still holds when the
  * answer comes, and the timeline line naming how it ended. The service
  * itself checks the connection and action again before it sends.
@@ -31,9 +31,9 @@ export type ScreenHost = {
 export type PlacedCall = { yes: IntegrationAllowance; request: InsideJobInput["request"] };
 
 /**
- * Screen a crewmate's uncovered call: asked only with the use on, for a call
+ * Screen a helper's uncovered call: asked only with the use on, for a call
  * `keepAsk` would accept (it refuses one with no reason), an ordinary add or
- * change inside a project, on a connection and action the captain has not
+ * change inside a project, on a connection and action the person has not
  * turned down on this task. The answer counts only while the switch is on
  * and untouched since the screening began.
  */
@@ -64,7 +64,7 @@ export async function screenCall(
 /**
  * Whether the very yes a call was placed under is still held by the open
  * task under the action's current rule, with no Not now since: read again
- * once the model answered, as the captain's click reads its own ask.
+ * once the model answered, as the person's click reads its own ask.
  */
 export function stillHeld(
   host: ScreenHost,
@@ -79,7 +79,7 @@ export function stillHeld(
     .some((kept) => kept.card === yes.card && kept.at === yes.at && kept.scope === yes.scope);
 }
 
-/** The captain said Not now to, or left unticked, an ask of this connection and action on the task. */
+/** The person said Not now to, or left unticked, an ask of this connection and action on the task. */
 function declined(
   asks: IntegrationAskStore | undefined,
   taskId: string,

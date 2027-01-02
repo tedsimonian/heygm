@@ -52,9 +52,9 @@ export function PlayerMail({
   useMailOf(repoId);
   const { mail, error, setup } = usePlayerMail();
   return (
-    <div className="fm-game-mail" data-game-mail={mail?.setup ? (mail.on ? "on" : "off") : "new"}>
+    <div className="gm-game-mail" data-game-mail={mail?.setup ? (mail.on ? "on" : "off") : "new"}>
       {error && (
-        <p role="alert" className="fm-game-error">
+        <p role="alert" className="gm-game-error">
           {error}
         </p>
       )}
@@ -63,9 +63,9 @@ export function PlayerMail({
       ) : mail?.setup ? (
         <Gathered mail={mail} notes={notes} />
       ) : (
-        <div className="fm-game-mail-new">
+        <div className="gm-game-mail-new">
           <b>{m.gameMailNewTitle()}</b>
-          <p className="fm-game-small">{m.gameMailNewText()}</p>
+          <p className="gm-game-small">{m.gameMailNewText()}</p>
           <Button
             variant="primary"
             disabled={!mail}
@@ -87,14 +87,14 @@ function Gathered({ mail, notes }: { mail: PlayerMailView; notes: readonly Playe
   const count = (kind: PlayerKind) => open.filter((note) => note.kind === kind).length;
   return (
     <>
-      <ul className="fm-game-mail-places" aria-label={m.gameMailPlaces()}>
+      <ul className="gm-game-mail-places" aria-label={m.gameMailPlaces()}>
         {mail.places.map((place) => (
           <PlaceRow key={place.id} place={place} repoId={mail.repoId} />
         ))}
       </ul>
       {open.length > 0 && (
         <ul
-          className="fm-game-mail-counts"
+          className="gm-game-mail-counts"
           aria-label={m.gameMailCounts()}
           data-game-mail-counts=""
         >
@@ -106,16 +106,16 @@ function Gathered({ mail, notes }: { mail: PlayerMailView; notes: readonly Playe
         </ul>
       )}
       {open.length === 0 && !gathering && (
-        <p className="fm-game-small" data-game-mail-empty="">
+        <p className="gm-game-small" data-game-mail-empty="">
           {mail.gatheredAt ? m.gameMailEmpty() : m.gameMailNotYet()}
         </p>
       )}
       {mail.problem && !gathering && (
-        <p role="alert" className="fm-game-error">
+        <p role="alert" className="gm-game-error">
           {m.gameMailProblem({ problem: mail.problem })}
         </p>
       )}
-      <div className="fm-game-mail-foot">
+      <div className="gm-game-mail-foot">
         <Button
           variant="secondary"
           pending={gathering}
@@ -132,7 +132,7 @@ function Gathered({ mail, notes }: { mail: PlayerMailView; notes: readonly Playe
         >
           {m.gameMailChange()}
         </Button>
-        <span className="fm-game-small" role="status">
+        <span className="gm-game-small" role="status">
           {gathering
             ? m.gameMailGathering()
             : [
@@ -156,7 +156,7 @@ function PlaceRow({ place, repoId }: { place: PlayerPlaceView; repoId: string })
   const settings = place.state === "sign-in" || place.state === "paused";
   return (
     <li data-game-mail-place={place.kind} data-state={place.state}>
-      <span className="fm-game-mail-name">{place.name}</span>
+      <span className="gm-game-mail-name">{place.name}</span>
       <Mark tone={tone}>{words()}</Mark>
       {settings && (
         <Button
@@ -169,10 +169,10 @@ function PlaceRow({ place, repoId }: { place: PlayerPlaceView; repoId: string })
           {m.gameMailOpenSettings()}
         </Button>
       )}
-      {place.problem && <small className="fm-game-small">{place.problem}</small>}
+      {place.problem && <small className="gm-game-small">{place.problem}</small>}
       {place.asks && (
-        <fieldset className="fm-game-mail-asks" aria-label={place.name}>
-          <p className="fm-game-small">{m.gameMailAsks()}</p>
+        <fieldset className="gm-game-mail-asks" aria-label={place.name}>
+          <p className="gm-game-small">{m.gameMailAsks()}</p>
           <p>{place.asks.message}</p>
           <div>
             {place.asks.options.map(({ value, label }) => (

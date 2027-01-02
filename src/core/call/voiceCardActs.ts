@@ -21,7 +21,7 @@ import type { VoicePressArgs } from "./voiceSession";
 
 /**
  * A call's voice answering the card in front (docs/live-voice.md, "Answering
- * the card in front"), the way the captain's own hand would: a pick or typed
+ * the card in front"), the way the person's own hand would: a pick or typed
  * words go into the card's draft, the one writer every window's picks go
  * through, so every Mac and phone shows them; a press takes the core path
  * `heygm-axi card act` takes, with the card's version as its offer and
@@ -29,9 +29,9 @@ import type { VoicePressArgs } from "./voiceSession";
  * `anything_else`; a reply goes into the card's thread. Every act runs only
  * on the card in front of the window holding the call, and a press only at
  * the version the voice was told and on a button that version shows. A
- * button held for the captain's click arms instead of pressing, and presses
+ * button held for the person's click arms instead of pressing, and presses
  * only once the call confirms it after the voice's read-back and the
- * captain's next words (`Calls`, docs/live-voice.md, "Buttons held for the
+ * person's next words (`Calls`, docs/live-voice.md, "Buttons held for the
  * click"); a click-only one is never pressed by voice.
  */
 
@@ -41,7 +41,7 @@ export type VoiceCardHost = {
   card(cardId: string): Card | undefined;
   draft(cardId: string): CardDraft;
   changeDraft(cardId: string, change: CardDraftChange): CardDraftChanged;
-  /** What the card's task holds on it for the captain's click, kept outside its buttons (`cardClickHolds`). */
+  /** What the card's task holds on it for the person's click, kept outside its buttons (`cardClickHolds`). */
   holds(card: Card): CardClickHolds;
   /** The card's choice; a refusal says why it did not go, and `effect` is what a window would open for it. */
   press(
@@ -75,7 +75,7 @@ export type VoiceCardActResult =
 const CHOICE_KINDS = new Set(["radio", "checkbox", "select"]);
 
 /**
- * A button only the captain's own click presses: one with an effect the host
+ * A button only the person's own click presses: one with an effect the host
  * runs, a care, a soft hold it passes, a critique, a put-off or a draft-bound
  * send. Each is the host's own, so no author or script makes one pressable.
  */
@@ -91,10 +91,10 @@ export function heldForClick(action: CardAction): boolean {
 }
 
 /**
- * A button held for the captain's click, the one rule the press and the card
+ * A button held for the person's click, the one rule the press and the card
  * note share: one held by its own fields, one a marked yes rides on, any
  * button on a card a live validation question waits on, and the app's
- * Decline on a step only the captain can do, which drops the step.
+ * Decline on a step only the person can do, which drops the step.
  */
 export function heldForVoice(action: CardAction, holds: CardClickHolds): boolean {
   return (
@@ -107,7 +107,7 @@ export function heldForVoice(action: CardAction, holds: CardClickHolds): boolean
 
 /**
  * How a call's voice may press a button: `yes`, only after its read-back and
- * the captain's next words (a button held for the click); `click`, never
+ * the person's next words (a button held for the click); `click`, never
  * (`clickOnlyForVoice`); undefined, at once.
  */
 export type VoiceHold = "yes" | "click";
@@ -124,10 +124,10 @@ export function voiceHoldOf(
 }
 
 /**
- * A button a phone's own tap leaves to the first mate's computer, so a call
+ * A button a phone's own tap leaves to the GM's computer, so a call
  * from a phone leaves it there too (docs/live-voice.md, "From a phone"):
  * Settings and the other doors that open on the computer, a task's browser
- * the captain takes over there, and a Secrets decision, which asks for the
+ * the person takes over there, and a Secrets decision, which asks for the
  * computer's own confirmation. A phone's tap sends a few Secrets choices
  * that hand nothing out, such as a bring's Don't bring; the voice leaves
  * those to the tap as well.
@@ -149,7 +149,7 @@ function refused(refusal: string): VoiceCardActResult {
  * The answer to a press or confirm that named no version of a card that has
  * one. A voice that sends no version, as Gemini 2.5 native audio did on
  * every press in the call replay, would otherwise hear that the card changed,
- * tell the captain so and have nothing to press again with; this names the
+ * tell the person so and have nothing to press again with; this names the
  * version and the button ids the card note gives.
  */
 export function unversionedPress(card: Card): { refused: string; pressAgain: true } {
@@ -289,7 +289,7 @@ function type(
   );
 }
 
-/** The captain's own answer to a question: a pick or words, never a skip's Default. */
+/** The person's own answer to a question: a pick or words, never a skip's Default. */
 function hasAnswer(answers: readonly FrameAnswer[], name: string): boolean {
   const answer = answers.find((one) => one.name === name);
   return Boolean(
@@ -300,12 +300,12 @@ function hasAnswer(answers: readonly FrameAnswer[], name: string): boolean {
 }
 
 /**
- * What a press sends for each question the captain left untouched, as the
+ * What a press sends for each question the person left untouched, as the
  * card's frame sends it on a click (`frameFormScript.ts`, `answerOf`): the
  * answer the body opens with (a checked option, a select's opening value, a
- * field's prefilled words), unchanged; else, for a question the captain may
+ * field's prefilled words), unchanged; else, for a question the person may
  * skip (not required, with options its author marked), those options as its
- * Default, marked skipped (INF-4425). The draft holds only the captain's own
+ * Default, marked skipped. The draft holds only the person's own
  * changes, so a question absent from it is untouched.
  */
 function untouchedAnswers(forms: readonly QuestionForm[], draft: CardDraft): FrameAnswer[] {
@@ -405,7 +405,7 @@ function press(
  * Runs one act of a call's voice on the card in front (`front`, the card
  * the window holding the call shows), or says why nothing happened.
  * `confirmed` is the call's own word that this press of a held button
- * follows its arm, its read-back and the captain's next words (`Calls`);
+ * follows its arm, its read-back and the person's next words (`Calls`);
  * `fromPhone`, that the call is a phone's, which leaves to the computer what
  * its own tap leaves there (`leftToTheComputer`).
  */

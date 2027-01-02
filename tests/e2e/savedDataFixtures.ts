@@ -4,7 +4,7 @@ import { UPDATE_CHANNEL_MARKER } from "../../src/core/update/updateChannels";
 import type { UpdateChannel } from "../../src/shared/update";
 
 /**
- * INF-2394 measure 4: predecessor/installer filesystem formats stay beside their declared readers.
+ * An earlier task measure 4: predecessor/installer filesystem formats stay beside their declared readers.
  * These deliberately older or newer bytes are the compatibility journey's input, not current state writers.
  * @journey-area src/core/storage/savedDataCompatibility.ts
  * @journey-area src/core/update/
@@ -16,8 +16,8 @@ export function seedProtectedProfile(userDataDir: string, futureFormat: boolean)
     writeFileSync(join(userDataDir, "saved-data-format.json"), '{"schemaVersion":1,"revision":2}');
   mkdirSync(join(userDataDir, "accounts"));
   writeFileSync(join(userDataDir, "accounts", "sentinel.json"), '{"fake":"do not change"}');
-  mkdirSync(join(userDataDir, "firstmate"));
-  writeFileSync(join(userDataDir, "firstmate", "conversation.jsonl"), "saved conversation\n");
+  mkdirSync(join(userDataDir, "gm"));
+  writeFileSync(join(userDataDir, "gm", "conversation.jsonl"), "saved conversation\n");
 }
 
 export function writeInstallerMarker(userDataDir: string, channel: UpdateChannel): void {
@@ -33,7 +33,7 @@ export function seedRetiredTranscripts(userDataDir: string): {
   supervisionDir: string;
   supervisionHome: string;
 } {
-  const claudeDir = join(userDataDir, "firstmate", "claude");
+  const claudeDir = join(userDataDir, "gm", "claude");
   const supervisionDir = join(userDataDir, "supervision", "sessions");
   mkdirSync(claudeDir, { recursive: true });
   writeFileSync(join(claudeDir, "seat.jsonl"), "{}\n");

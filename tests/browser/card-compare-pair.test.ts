@@ -7,7 +7,7 @@ import { commands, userEvent } from "vitest/browser";
 import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 /**
- * INF-16998's approved plan: every marked Before and After pair opens as one
+ * An approved plan: every marked Before and After pair opens as one
  * picture split by a line, a still tap opens the viewer on After, and a
  * shorter picture's "ends here" words show only where they fit. The line
  * follows a hover and stays where the pointer left it, and moves by the keys
@@ -30,14 +30,14 @@ const picture = (alt: string, w: number, h: number, fill: string) =>
 const PAUSE = "window.paused = (window.paused || 0) + 1;";
 
 const BODY = `
-  <figure id="split" data-inf-compare>${picture("Split before", 400, 200, "2a8fbd")}<script>${PAUSE}</script>${picture("Split after", 400, 200, "bd8f2a")}</figure>
-  <table id="rows" data-inf-compare><thead><tr><th>Before</th><th>After</th></tr></thead><tbody>
+  <figure id="split" data-gm-compare>${picture("Split before", 400, 200, "2a8fbd")}<script>${PAUSE}</script>${picture("Split after", 400, 200, "bd8f2a")}</figure>
+  <table id="rows" data-gm-compare><thead><tr><th>Before</th><th>After</th></tr></thead><tbody>
     <tr><td>${picture("Row one before", 400, 200, "2a8fbd")}</td><td>${picture("Row one after", 400, 200, "bd8f2a")}</td></tr>
     <script>${PAUSE}</script>
     <tr><td>${picture("Row two before", 400, 200, "2a8fbd")}</td><td>${picture("Row two after", 400, 200, "bd8f2a")}</td></tr>
   </tbody></table>
-  <figure id="thin" data-inf-compare>${picture("Thin before", 400, 200, "2a8fbd")}${picture("Thin after", 400, 190, "bd8f2a")}</figure>
-  <figure id="wide" data-inf-compare>${picture("Wide before", 400, 200, "2a8fbd")}${picture("Wide after", 400, 100, "bd8f2a")}</figure>`;
+  <figure id="thin" data-gm-compare>${picture("Thin before", 400, 200, "2a8fbd")}${picture("Thin after", 400, 190, "bd8f2a")}</figure>
+  <figure id="wide" data-gm-compare>${picture("Wide before", 400, 200, "2a8fbd")}${picture("Wide after", 400, 100, "bd8f2a")}</figure>`;
 
 /**
  * The card's own script swallows every click the browser sends, as an
@@ -72,7 +72,7 @@ async function mounted(script = SCRIPT): Promise<Heard[]> {
     heard.push(data);
     if (data.type === "ready") {
       const post = (message: object) =>
-        frame.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
+        frame.contentWindow?.postMessage({ gm: FRAME_BRIDGE_VERSION, ...message }, "*");
       post({ type: "keys", pictures: true, escape: false });
       post({ type: "initialize", document: data.document });
     }
@@ -86,13 +86,13 @@ async function mounted(script = SCRIPT): Promise<Heard[]> {
   });
   document.body.replaceChildren(frame);
   await expect
-    .poll(() => inFrame(() => document.querySelectorAll(".inf-compare").length, null))
+    .poll(() => inFrame(() => document.querySelectorAll(".gm-compare").length, null))
     .toBe(5);
   return heard;
 }
 
-const SPLIT = "#split .inf-compare-stage";
-const WIDE = "#wide .inf-compare-stage";
+const SPLIT = "#split .gm-compare-stage";
+const WIDE = "#wide .gm-compare-stage";
 
 /** Where the line of the pair `stage` finds stands, as a screen reader hears it. */
 const lineAt = (stage: string) =>
@@ -119,8 +119,8 @@ test("a pair the parser stopped inside still opens as one picture, and its table
   const read = await inFrame(
     () => ({
       paused: (window as unknown as { paused: number }).paused,
-      split: document.querySelectorAll("#split .inf-compare-stage").length,
-      rows: document.querySelectorAll("#rows [data-inf-compare-cell] .inf-compare-stage").length,
+      split: document.querySelectorAll("#split .gm-compare-stage").length,
+      rows: document.querySelectorAll("#rows [data-gm-compare-cell] .gm-compare-stage").length,
       head: (document.querySelector("#rows thead") as HTMLElement).hidden,
     }),
     null,
@@ -133,9 +133,9 @@ test("a shorter picture's end words show only where the gap holds them whole", a
   const ends = await inFrame(
     () =>
       ["thin", "wide"].map((id) => {
-        const stage = document.querySelector(`#${id} .inf-compare-stage`) as HTMLElement;
+        const stage = document.querySelector(`#${id} .gm-compare-stage`) as HTMLElement;
         const note = document.querySelector(
-          `#${id} [data-inf-compare-side="after"] .inf-compare-ends`,
+          `#${id} [data-gm-compare-side="after"] .gm-compare-ends`,
         ) as HTMLElement;
         const box = note.getBoundingClientRect();
         const room = stage.getBoundingClientRect();
@@ -155,7 +155,7 @@ test("a finger held still on a pair past WebKit's press moment opens the viewer 
   const heard = await mounted();
   await commands.holdTouchInFrame(
     FRAME,
-    "#split .inf-compare-stage",
+    "#split .gm-compare-stage",
     WEBKIT_HIGHLIGHT_DELAY_MS + 180,
   );
   await expect.poll(() => viewed(heard)).toEqual(["Split after"]);

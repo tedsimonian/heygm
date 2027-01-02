@@ -75,7 +75,7 @@
   "mergeRuleWorkflows": "flujos de trabajo obligatorios",
   "mergeSentForReview": "Se envió {change} a revisión; {place} pidió revisión a {who}.",
   "mergeSentForReviewUnnamed": "Se envió {change} a revisión en {place}.",
-  "mergeSetByFirstMate": "Lo configuró tu GM para esta tarea.",
+  "mergeSetByGm": "Lo configuró tu GM para esta tarea.",
   "mergeSetInProject": "Se configura en los ajustes de este proyecto.",
   "mergeStartHoldChanged": "Tu directriz {id} cambió o se retiró después de empezar esta tarea, así que esta fusión te pregunta.",
   "mergeStartHoldRisk": "Las calificaciones de riesgo de este cambio no cumplen la regla de riesgo de tu directriz {id}, así que esta fusión te pregunta.",

@@ -29,7 +29,7 @@ export type DiagnosticsList =
       show: "console";
       total: number;
       counts: Record<string, number>;
-      /** Absent once the page may show the captain's account: only counts are passed on then. */
+      /** Absent once the page may show the person's account: only counts are passed on then. */
       rows?: { level: string; text: string }[];
     }
   | {

@@ -83,7 +83,7 @@ export function loadOrCreateHomeIdentity(dir: string): KeyIdentity {
     chmodSync(keyPath, 0o600);
     const key = readFileSync(keyPath, "utf8");
     if (!existsSync(certPath)) {
-      const rebuilt = identityOf(createPrivateKey(key), "Firstmate home");
+      const rebuilt = identityOf(createPrivateKey(key), "GM home");
       writePrivate(certPath, rebuilt.cert);
       return { ...rebuilt, key };
     }
@@ -94,7 +94,7 @@ export function loadOrCreateHomeIdentity(dir: string): KeyIdentity {
       throw new Error("The home's saved key does not match its certificate.");
     return { key, cert, pin: keyPin(parsed.publicKey) };
   }
-  const made = createKeyIdentity("Firstmate home");
+  const made = createKeyIdentity("GM home");
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   chmodSync(dir, 0o700);
   writePrivate(certPath, made.cert);

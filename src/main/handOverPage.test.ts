@@ -2,7 +2,7 @@ import { DomUtils, parseDocument } from "htmlparser2";
 import { describe, expect, it } from "vitest";
 import { actionOf, HAND_OVER_ADDRESS, type HandOverView, handOverBody } from "./handOverPage";
 
-const names = { from: "Firstmate 3000", to: "HeyGM" };
+const names = { from: "GM 3000", to: "HeyGM" };
 
 function read(view: HandOverView) {
   const document = parseDocument(handOverBody(view, names));
@@ -31,7 +31,7 @@ describe("the hand-over window's page", () => {
     });
     expect(page.heading).toBe("HeyGM found saved work in two places");
     expect(page.buttons).toEqual([
-      { label: "Bring Firstmate 3000's work", asks: "bring" },
+      { label: "Bring GM 3000's work", asks: "bring" },
       { label: "Keep HeyGM's work", asks: "keep" },
       { label: "Decide later", asks: "later" },
     ]);
@@ -48,21 +48,21 @@ describe("the hand-over window's page", () => {
     expect(room.buttons.map((button) => button.asks)).toEqual(["again", "quit"]);
     const newer = read({ kind: "refused", refusal: { reason: "unsupported" } });
     expect(newer.buttons.map((button) => button.asks)).toEqual(["quit"]);
-    // INF-5226: trying again cannot move the app out of the folder it runs from.
+    // Trying again cannot move the app out of the folder it runs from.
     const inside = read({ kind: "refused", refusal: { reason: "app-runs-inside" } });
     expect(inside.buttons.map((button) => button.asks)).toEqual(["quit"]);
     const working = read({ kind: "refused", refusal: { reason: "own-work-running" } });
     expect(working.buttons.map((button) => button.asks)).toEqual(["again", "quit"]);
   });
 
-  // INF-5468's plan, piece 3: an older copy running with no window is asked
+  // A plan, piece 3: an older copy running with no window is asked
   // to stop, and only the person's click ends one that did not.
   it("says it is stopping the older copy, then asks before ending one that did not stop", () => {
     const stopping = read({ kind: "stopping" });
-    expect(stopping.heading).toBe("Stopping Firstmate 3000's background work");
+    expect(stopping.heading).toBe("Stopping GM 3000's background work");
     expect(stopping.buttons).toEqual([]);
     const wontStop = read({ kind: "wont-stop" });
-    expect(wontStop.heading).toBe("Firstmate 3000 has not stopped");
+    expect(wontStop.heading).toBe("GM 3000 has not stopped");
     expect(wontStop.buttons).toEqual([
       { label: "Stop it now", asks: "force" },
       { label: "Quit", asks: "quit" },
@@ -77,7 +77,7 @@ describe("the hand-over window's page", () => {
     expect(actionOf("not a url")).toBeUndefined();
   });
 
-  // INF-967, as the captain approved it: the four steps with the current one lit, the item
+  // As the person approved it: the four steps with the current one lit, the item
   // being copied by kind and count with the task's short name, files done of the total,
   // elapsed time and an estimate, why it takes this long, and a safe quit.
   it("says which step the move is on, what it copies, how far and how long, and offers a safe quit", () => {

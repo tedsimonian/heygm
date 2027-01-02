@@ -12,7 +12,7 @@ function telemetry() {
     computer: "work",
     lastRunEndedUnexpectedly: false,
     policy: () => ({ sources: [], effective: {} }) as never,
-    roleOf: () => "crewmate",
+    roleOf: () => "helper",
     workKindOf: () => null,
     taskKeyOf: () => null,
     names: { name: "build-pc-7", account: "runner" },

@@ -40,7 +40,7 @@ import { shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-1246: the task follows another task's PR and a single keyboard merge
+ * The task follows another task's PR and a single keyboard merge
  * survives a conflict. Real git supplies the original and unchanged repair;
  * a disposable GitHub serves checks and the accepted merge receipt.
  * Completion is one squash at the repaired commit and a still-open task.
@@ -58,7 +58,7 @@ test("a continued pull request shows its checks and merges an unchanged conflict
   writeFileSync(join(repoDir, "reading.txt"), "The task reads its own branch.\n");
   run("add", ".");
   run("commit", "-m", "chore: initial reading");
-  const branch = "fm/task-earlier";
+  const branch = "heygm/task-earlier";
   run("checkout", "-b", branch);
   // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
   writeFileSync(join(repoDir, "reading.txt"), "The task reads the selected pull request.\n");
@@ -133,7 +133,7 @@ test("a continued pull request shows its checks and merges an unchanged conflict
       .poll(saved)
       .toMatchObject({ delivery: { prNumber: CONTINUED_PULL, ci: "green", headSha: approved } });
     expect(github.merges()).toEqual([]);
-    // INF-2744: a merge that continues the task gets the app's Not now beside
+    // A merge that continues the task gets the app's Not now beside
     // it, never Discard, which would drop the task's own working copy.
     await expect(
       card.getByRole("button", { name: MERGE_NOT_NOW_WORDS, exact: true }),
@@ -150,7 +150,7 @@ test("a continued pull request shows its checks and merges an unchanged conflict
       .toEqual([
         { number: CONTINUED_PULL, sha: repaired, method: "squash", title: pull.title, message: "" },
       ]);
-    // INF-1478: the stand-in records the merge before replying; the app saves
+    // The stand-in records the merge before replying; the app saves
     // the receipt and consumes the approval only after it receives that reply.
     await expect.poll(saved).toMatchObject({
       status: "active",
@@ -182,16 +182,16 @@ test("a continued pull request shows its checks and merges an unchanged conflict
 });
 
 /**
- * INF-2546 (R2, R9), under the captain's "a new list of every pull request
+ * An earlier task (R2, R9), under the person's "a new list of every pull request
  * on the task": the task's own pull request and a second one it opens from
  * an existing branch each keep their own saved story, so publishing the
- * second leaves the first's description as it was; and the captain's one
+ * second leaves the first's description as it was; and the person's one
  * click on the second, kept through a conflict and an unchanged repair,
  * republishes its story at the repaired version before the merge. Real git supplies both branches and
  * the repair; a disposable GitHub serves the descriptions, checks and merge.
  * Requires desktop Electron and local git; no real sign-in or shared PR.
  */
-test("each pull request keeps its own saved story, and a kept approval republishes the second one's at its unchanged repair before merging it (INF-2546)", async () => {
+test("each pull request keeps its own saved story, and a kept approval republishes the second one's at its unchanged repair before merging it", async () => {
   const userDataDir = scratchDir("heygm-storied-changes-");
   const repoDir = join(userDataDir, "shipyard");
   const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString().trim();
@@ -215,7 +215,7 @@ test("each pull request keeps its own saved story, and a kept approval republish
   run("add", ".");
   run("commit", "-m", "docs: describe the merge choice");
   const base = run("rev-parse", "HEAD");
-  // The same change on main's newer version, kept aside until the crewmate
+  // The same change on main's newer version, kept aside until the helper
   // moves the branch to it. A cherry-pick leaves the branch where it is,
   // whatever this computer's git does to other branches on a rebase.
   run("checkout", "-b", "repaired", "main");
@@ -290,7 +290,7 @@ test("each pull request keeps its own saved story, and a kept approval republish
     expect(descriptionWrites(secondNumber)).toBe(0);
     expect(github.merges()).toEqual([]);
     await regionShot(card, test.info().outputPath("storied-review.png"));
-    // INF-7476, the user: "My pull requests need to read as plain, clean work". A person
+    // The user: "My pull requests need to read as plain, clean work". A person
     // writes around the story on GitHub; the republish finds the story with no hidden
     // line, replaces it alone, and the squash keeps the person's footer.
     const above = "Reviewed with the meter team.";
@@ -301,7 +301,7 @@ test("each pull request keeps its own saved story, and a kept approval republish
       page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true }),
       "Enter",
     );
-    // GitHub refused the approved version; the crewmate's unchanged repair
+    // GitHub refused the approved version; the helper's unchanged repair
     // kept the click, the story went up again at the repair, then it merged.
     await expect
       .poll(() => github.merges(), { timeout: 60_000 })
@@ -358,15 +358,15 @@ test("each pull request keeps its own saved story, and a kept approval republish
 });
 
 /**
- * INF-17445, seen on an outside pull request approved on its saved-story card: the kept approval
- * covered the crew's declared update, yet every merge was refused as "The contributor's source or
- * version changed". One keyboard click, a conflict once main moved and the crew's merge of main
+ * Seen on an outside pull request approved on its saved-story card: the kept approval
+ * covered the studio's declared update, yet every merge was refused as "The contributor's source or
+ * version changed". One keyboard click, a conflict once main moved and the studio's merge of main
  * pushed to the contributor's branch end in one squash at that update, its story's one comment
  * kept, and no second card. Real git holds main's newer commit and the update only where the
  * project lives; a disposable GitHub serves the pull request, its checks and the merge.
  * Requires desktop Electron and local git; no real sign-in or shared PR.
  */
-test("an outside pull request approved on its saved-story card merges at the crew's declared update on the original click", async () => {
+test("an outside pull request approved on its saved-story card merges at the studio's declared update on the original click", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = scratchDir("heygm-outside-update-");
   const repoDir = join(userDataDir, "meterlab");

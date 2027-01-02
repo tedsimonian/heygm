@@ -11,7 +11,7 @@ import { fencedSpans } from "../../src/shared/outsideData";
 import { NOTES_ADD_TOOL, SAMPLE_NOTES } from "../helpers/mcpStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { savedWriteAsks } from "./apiWriteCases";
-import { launchClaudeCrew } from "./claudeCrew";
+import { launchClaudeStudio } from "./claudeStudio";
 import { cardBody } from "./frames";
 import { seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -37,18 +37,18 @@ import { shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
- * An unsafe data reader reaches the captain's integrations (docs/integrations.md,
- * "A reader's integrations"; the captain's approved reader plan, piece 2), on a
- * Pi crewmate and on Claude's own client.
+ * An unsafe data reader reaches the person's integrations (docs/integrations.md,
+ * "A reader's integrations"; the person's approved reader plan, piece 2), on a
+ * Pi helper and on Claude's own client.
  *
  * - Promised result: the reader lists the integrations through its typed tool.
- *   Its read of the stand-in integration, which the captain set to Always
+ *   Its read of the stand-in integration, which the person set to Always
  *   allow, runs with no card and reaches it marked whole as data from outside,
- *   and the host records that the reader holds something of the captain's.
+ *   and the host records that the reader holds something of the person's.
  *   The MCP notes server's read, though set to Always allow too, its change on
  *   that server and its issue where its project lives all wait as ticked rows
  *   on its one approval card, which offers only Not now and Only this time.
- *   The captain unticks both changes by keys and chooses Only this time: the
+ *   The person unticks both changes by keys and chooses Only this time: the
  *   notes read runs once and reaches the reader marked, the note is never
  *   added and GitHub is never asked to open the issue.
  * - Data: a project on GitHub, the GitHub stand-in signed in, the stand-in
@@ -74,7 +74,7 @@ test.afterEach(async () => {
   stopGitHub = undefined;
 });
 
-/** The host's saved record that the reader first held something of the captain's. */
+/** The host's saved record that the reader first held something of the person's. */
 function readerHolds(
   userDataDir: string,
   taskId: string,
@@ -140,14 +140,14 @@ for (const runtime of READER_RUNTIMES) {
     const env = { ...github.env, HEYGM_STAND_IN_INTEGRATION: items };
     const scenarios = [readerIntegrations];
     launched = runtime.claude
-      ? await launchClaudeCrew({ scenarios, userDataDir, env })
+      ? await launchClaudeStudio({ scenarios, userDataDir, env })
       : await launchApp({ withMockProvider: true, scenarios, userDataDir, env });
     const { app, page } = launched;
     await page.evaluate((server) => window.heygm.integrations.addMcp(server), {
       name: "Notes",
       runs: `'${process.execPath}' '${NOTES_STAND_IN}' stdio modern '${notes}'`,
     });
-    // The captain sets the stand-in's count and the notes server's list to Always allow.
+    // The person sets the stand-in's count and the notes server's list to Always allow.
     const connected = await page.evaluate(async () =>
       (await window.heygm.integrations.list()).integrations.map((one) => [one.id, one.name]),
     );
@@ -179,7 +179,7 @@ for (const runtime of READER_RUNTIMES) {
     const title = cardReaderCallsTitle();
     const card = shownCard(page, title);
     await expect(card).toBeVisible({ timeout: 60_000 });
-    const rows = cardBody(page, title).locator("[data-inf-ask-row]");
+    const rows = cardBody(page, title).locator("[data-gm-ask-row]");
     // The allowed count ran with no row; the notes read, the note and the issue wait.
     await expect(rows).toHaveCount(3, { timeout: 45_000 });
     await expect(rows.nth(0)).toContainText(READER_LIST_REASON);

@@ -5,10 +5,10 @@ import { afterEach, expect, it } from "vitest";
 import { customChatCall, customChatText } from "../../../tests/helpers/customApiDialect";
 import { vault } from "./customApiAccountsFixture";
 
-// INF-8364's plan, part 4, as the captain answered its question 2 ("Yes,
+// A plan, part 4, as the person answered its question 2 ("Yes,
 // after one model checks there and its key lists the others"): on Use or
-// Approve again, a computer that runs work checks the first model the first
-// mate's computer checked with its own key, and once that passes, each other
+// Approve again, a computer that runs work checks the first model the
+// GM's computer checked with its own key, and once that passes, each other
 // model whose home check counts, whose line there is the home's and that its
 // own model list names takes the home's check. Every other model is checked
 // there, as before.
@@ -16,7 +16,7 @@ import { vault } from "./customApiAccountsFixture";
 type Model = CustomApiConnectInput["models"][number];
 const HOME_KEY = "home-synthetic-secret";
 const THERE_KEY = "there-synthetic-secret";
-const TOKEN = "FIRSTMATE_CUSTOM_API_OK";
+const TOKEN = "GM_CUSTOM_API_OK";
 const line = (id: string, context = 65536): Model => ({ id, context, output: 1024 });
 
 /**
@@ -67,7 +67,7 @@ async function gateway(options: {
         res.end(
           raw.includes('"role":"tool"')
             ? customChatText(TOKEN)
-            : customChatCall("firstmate_echo", JSON.stringify({ text: TOKEN })),
+            : customChatCall("gm_echo", JSON.stringify({ text: TOKEN })),
         );
     });
   });
@@ -119,7 +119,7 @@ function connection(baseUrl: string, key: string, models: Model[]) {
   };
 }
 
-/** The first mate's computer saves `models`, checking each that its server does not refuse, and sends its definition. */
+/** The GM's computer saves `models`, checking each that its server does not refuse, and sends its definition. */
 async function homeSaves(baseUrl: string, models: Model[]): Promise<CustomHomeConnection> {
   const home = vault();
   const draft = home.vault.customPrepare({
@@ -209,7 +209,7 @@ it("checks only the first model the home checked there, and the others its list 
   expect(
     there.vault
       .availableModels()
-      .filter((model) => model.provider.startsWith("fm-custom-"))
+      .filter((model) => model.provider.startsWith("gm-custom-"))
       .map((model) => model.id)
       .sort(),
   ).toEqual(["alpha", "beta", "gamma"]);
@@ -249,7 +249,7 @@ it("checks there a model its list does not name, a line that differs there, and 
 });
 
 it("leaves a model whose own check is still running there to that check when the first model passes, so one refused there never counts", async () => {
-  // INF-8364's plan, parts 2 and 4 together: Save there checks several models
+  // A plan, parts 2 and 4 together: Save there checks several models
   // at once, so the home's first model can pass while another model's own
   // check is still waiting for its answer.
   const home = await gateway({ listed: ["alpha", "beta", "gamma"] });

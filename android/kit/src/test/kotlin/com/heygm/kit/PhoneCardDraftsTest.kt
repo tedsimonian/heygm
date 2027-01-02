@@ -51,7 +51,7 @@ class PhoneCardDraftsTest {
     private class Kept(var draft: PhoneCardDraft) {
         private val revisions = mutableMapOf<String, Int>()
 
-        /** The computer's answer to the phone's `inf:cards:draft` request. */
+        /** The computer's answer to the phone's `gm:cards:draft` request. */
         fun change(asked: JsonElement): JsonElement {
             val since = asked["since"].numeric?.toInt() ?: 0
             fun current(part: String) = (revisions[part] ?: 0) <= since
@@ -84,7 +84,7 @@ class PhoneCardDraftsTest {
 
     /**
      * A card's body on screen as the bridge keeps it (src/shared/plugins/frameFormScript.ts), asking for a harbour and
-     * taking a note for the crew in a text field that holds the keyboard until it lets go. Another screen's answer to the
+     * taking a note for the studio in a text field that holds the keyboard until it lets go. Another screen's answer to the
      * note waits, with the words it arrived over, until the field lets go, and shows then only if nothing was typed there
      * since. The body reads its answers on its own turn, after the phone's write, and never posts one reading twice in a row.
      */
@@ -96,7 +96,7 @@ class PhoneCardDraftsTest {
         fun fill(answers: JsonElement): Boolean {
             for (answer in answers.list) {
                 if (answer["name"].text == "harbour") harbour = answer
-                if (answer["name"].text != "crew_note") continue
+                if (answer["name"].text != "studio_note") continue
                 val given = answer["values"].list.firstOrNull().text ?: ""
                 if (focused) waiting = given to words else { waiting = null; words = given }
             }
@@ -105,7 +105,7 @@ class PhoneCardDraftsTest {
         }
 
         fun post() {
-            val reading = JsonArray(listOf(harbour, crewNote(words)))
+            val reading = JsonArray(listOf(harbour, studioNote(words)))
             if (reading == posted) return
             posted = reading
             drafts.read(CARD, reading)
@@ -123,10 +123,10 @@ class PhoneCardDraftsTest {
 
     /** A phone holding one open card whose draft holds a harbour and the note's words the person typed in its body. */
     private fun TestScope.typedIn(words: String): Pair<Home, Kept> {
-        val kept = Kept(PhoneCardDraft(CARD, "open-1", 1, listOf(SOUTH, crewNote(words))))
+        val kept = Kept(PhoneCardDraft(CARD, "open-1", 1, listOf(SOUTH, studioNote(words))))
         val home = Home(this, kept)
         home.drafts.cards(listOf(PhoneCard.read(json(mapOf(
-            "id" to CARD, "lifecycleId" to "open-1", "title" to "Pick one", "author" to "firstmate",
+            "id" to CARD, "lifecycleId" to "open-1", "title" to "Pick one", "author" to "gm",
             "body" to "<p>Pick one</p>", "actions" to emptyList<Any>(),
         )))))
         home.drafts.welcome(listOf(kept.draft))
@@ -143,17 +143,17 @@ class PhoneCardDraftsTest {
     @Test fun wordsTheBodyHoldsOverAnotherScreensChangeNeverGoBack() = runTest {
         val (home, kept) = typedIn("Bring the chart")
         val detach = home.drafts.attach(CARD) { true }
-        home.drafts.read(CARD, JsonArray(listOf(SOUTH, crewNote("Bring the chart"))))
-        home.drafts.heard(kept.elsewhere(listOf(NORTH, crewNote("From the other window"))))
+        home.drafts.read(CARD, JsonArray(listOf(SOUTH, studioNote("Bring the chart"))))
+        home.drafts.heard(kept.elsewhere(listOf(NORTH, studioNote("From the other window"))))
         // The body shows the other screen's harbour, and holds its note back while the note is typed in.
-        home.drafts.read(CARD, JsonArray(listOf(NORTH, crewNote("Bring the chart"))))
+        home.drafts.read(CARD, JsonArray(listOf(NORTH, studioNote("Bring the chart"))))
         home.quiet()
         assertEquals(emptyList<JsonElement>(), home.sent)
         // Words the person types there after the change arrived are theirs, and go.
-        home.drafts.read(CARD, JsonArray(listOf(NORTH, crewNote("Bring the chart and the tide table"))))
+        home.drafts.read(CARD, JsonArray(listOf(NORTH, studioNote("Bring the chart and the tide table"))))
         home.quiet()
         assertEquals(
-            listOf(json(mapOf("since" to 2, "lifecycle" to "open-1", "answers" to listOf(crewNote("Bring the chart and the tide table"))))),
+            listOf(json(mapOf("since" to 2, "lifecycle" to "open-1", "answers" to listOf(studioNote("Bring the chart and the tide table"))))),
             home.sent,
         )
         detach()
@@ -166,16 +166,16 @@ class PhoneCardDraftsTest {
     @Test fun wordsTypedInTheCardsFieldLeaveTheHeldNoteUnsent() = runTest {
         val (home, kept) = typedIn("Bring the chart")
         val detach = home.drafts.attach(CARD) { true }
-        home.drafts.read(CARD, JsonArray(listOf(SOUTH, crewNote("Bring the chart"))))
+        home.drafts.read(CARD, JsonArray(listOf(SOUTH, studioNote("Bring the chart"))))
         // Only the note changed, so the body holds it back and reads nothing.
-        home.drafts.heard(kept.elsewhere(listOf(crewNote("From the other window"))))
+        home.drafts.heard(kept.elsewhere(listOf(studioNote("From the other window"))))
         home.drafts.type(CARD, "Ship it")
         home.drafts.heard(kept.elsewhere(listOf(NORTH)))
-        home.drafts.read(CARD, JsonArray(listOf(NORTH, crewNote("Bring the chart"))))
+        home.drafts.read(CARD, JsonArray(listOf(NORTH, studioNote("Bring the chart"))))
         home.quiet()
         assertEquals(listOf<JsonElement?>(null), home.sent.map { it["answers"] })
         assertEquals("Ship it", kept.draft.words)
-        assertEquals("From the other window", kept.words("crew_note"))
+        assertEquals("From the other window", kept.words("studio_note"))
         detach()
     }
 
@@ -186,13 +186,13 @@ class PhoneCardDraftsTest {
     @Test fun wordsTypedBackAfterTheBodyTookAnotherScreensChangeGo() = runTest {
         val (home, kept) = typedIn("Bring the chart")
         val detach = home.drafts.attach(CARD) { true }
-        home.drafts.read(CARD, JsonArray(listOf(SOUTH, crewNote("Bring the chart"))))
-        home.drafts.heard(kept.elsewhere(listOf(crewNote("From the other window"))))
+        home.drafts.read(CARD, JsonArray(listOf(SOUTH, studioNote("Bring the chart"))))
+        home.drafts.heard(kept.elsewhere(listOf(studioNote("From the other window"))))
         // The note's field did not hold the keyboard, so the body shows the change at once and reads it.
-        home.drafts.read(CARD, JsonArray(listOf(SOUTH, crewNote("From the other window"))))
-        home.drafts.read(CARD, JsonArray(listOf(SOUTH, crewNote("Bring the chart"))))
+        home.drafts.read(CARD, JsonArray(listOf(SOUTH, studioNote("From the other window"))))
+        home.drafts.read(CARD, JsonArray(listOf(SOUTH, studioNote("Bring the chart"))))
         home.quiet()
-        assertEquals("Bring the chart", kept.words("crew_note"))
+        assertEquals("Bring the chart", kept.words("studio_note"))
         detach()
     }
 
@@ -246,17 +246,17 @@ class PhoneCardDraftsTest {
             for ((at, step) in order.withIndex()) {
                 if (paused[at]) home.quiet()
                 when (step) {
-                    Step.Change -> home.drafts.heard(kept.elsewhere(listOf(NORTH, crewNote(other))))
+                    Step.Change -> home.drafts.heard(kept.elsewhere(listOf(NORTH, studioNote(other))))
                     Step.Type -> body.type(typed)
                     Step.Leave -> body.leave()
                 }
                 home.settle()
             }
             home.quiet()
-            val sent = home.sent.flatMap { it["answers"].list }.filter { it["name"].text == "crew_note" }
+            val sent = home.sent.flatMap { it["answers"].list }.filter { it["name"].text == "studio_note" }
             val got = Outcome(
                 sent.mapNotNull { it["values"].list.firstOrNull().text }, body.words,
-                if (Step.Leave in order) kept.words("crew_note") else null,
+                if (Step.Leave in order) kept.words("studio_note") else null,
             )
             val want = expected(order, paused)
             if (got != want) {
@@ -279,7 +279,7 @@ class PhoneCardDraftsTest {
         fun answer(name: String, value: String, label: String): JsonElement =
             json(mapOf("name" to name, "values" to listOf(value), "labels" to listOf(label), "changed" to true))
 
-        /** The words in the body's own text field for a note to the crew, as the body reads them. */
-        fun crewNote(words: String): JsonElement = json(mapOf("name" to "crew_note", "values" to listOf(words), "changed" to true))
+        /** The words in the body's own text field for a note to the studio, as the body reads them. */
+        fun studioNote(words: String): JsonElement = json(mapOf("name" to "studio_note", "values" to listOf(words), "changed" to true))
     }
 }

@@ -8,7 +8,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, pressWindowKey } from "./windowKeys";
 
 /**
- * INF-5005's plan, part 2, with the captain's rule that every feature works
+ * A plan, part 2, with the person's rule that every feature works
  * from the keyboard: a repository's page in Settings -> Projects carries a
  * Move line above Remove, and a person moves harbour-charts out of the
  * harbour project into wallet by keys alone. Shift-Tab from Remove reaches
@@ -105,7 +105,7 @@ test("a repository moves to another project from its Move line in Settings, by k
       expect(feed.map((entry) => entry.text)).toContain(
         feedLineFrom({
           type: "personalized",
-          actor: "captain",
+          actor: "person",
           text: ACTIONS["project-move"].done({
             repos: [{ id: charts.id, name: charts.name }],
             project: { name: "wallet" },

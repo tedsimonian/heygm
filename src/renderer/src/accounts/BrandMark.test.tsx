@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { ChipLead } from "./BrandMark";
 
 /**
- * INF-17677, candidate 20: a service's logo takes the plus sign's place, except
+ * Candidate 20: a service's logo takes the plus sign's place, except
  * where its owner's rules do not allow it (docs/integrations.md, "Logos on the
  * connect chips").
  */

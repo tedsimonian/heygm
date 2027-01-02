@@ -11,7 +11,7 @@ import {
 import { dirname, join } from "node:path";
 import type { GateAction, GateVerdict } from "@shared/actionGate";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import type { CrewApproval } from "@shared/approvalMode";
+import type { StudioApproval } from "@shared/approvalMode";
 import type { CutOff } from "@shared/authFailure";
 import { PolicyLocked } from "@shared/managedPolicy";
 import { runAntigravityMultiAccount } from "@shared/providers";
@@ -20,9 +20,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { AgyScenario } from "../../../tests/helpers/agyStandIn";
 import { belowTaskScore } from "../../../tests/helpers/belowTaskScore";
 import { codingSpec } from "../../../tests/helpers/codingSession";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../pi/helperTaskTools";
 import { processRoots } from "../placed/processRoots";
 import { actionKey } from "../policy/actionOrder";
 import type { ActionGateAsk } from "../policy/gateCall";
@@ -35,11 +35,11 @@ import { ANTIGRAVITY_WINDOWS_SHELL, ANTIGRAVITY_WORDS } from "./antigravitySessi
 import { createAntigravitySessionFactory } from "./session";
 
 /**
- * Intent: INF-3776's approved plan, its first pull request - "Crewmates:
+ * Intent: An approved plan, its first pull request - "Helpers:
  * find the installed program, talk to it, serve HeyGM's tools, keep
  * the transcript, and test against a scripted stand-in" - under the
- * captain's constraints: HeyGM names itself as itself, offers every
- * model but Orchestrator pairings (INF-9508, #982), and never reads the
+ * person's constraints: HeyGM names itself as itself, offers every
+ * model but Orchestrator pairings (#982), and never reads the
  * program's sign-in. The stand-in
  * (`tests/helpers/agyStandIn.ts`) speaks the program's protocol over a
  * real child process; no Google sign-in or network service is used.
@@ -48,7 +48,7 @@ import { createAntigravitySessionFactory } from "./session";
 const STAND_IN = join(import.meta.dirname, "../../../tests/helpers/agyStandIn.ts");
 const GEMINI = { id: "gemini-3-pro", name: "Gemini 3 Pro" };
 const OTHER = { id: "claude-sonnet-4-5", name: "Claude Sonnet 4.5" };
-/** A pairing the app never runs (INF-9508): Antigravity's own settings choose its parts. */
+/** A pairing the app never runs: Antigravity's own settings choose its parts. */
 const ORCH = { id: "gemini-pro-orchestrator-neon", name: "Orchestrator (Neon)" };
 const ORCH_REFUSED =
   "Orchestrator (Neon) pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and HeyGM can neither choose nor show them, so it does not run it.";
@@ -62,7 +62,7 @@ afterEach(async () => {
   }
 });
 
-/** A crewmate's tool, as the app binds one: it answers with what it was given. */
+/** A helper's tool, as the app binds one: it answers with what it was given. */
 const noteTool = boundTool({
   name: "note_progress",
   label: "Note progress",
@@ -81,7 +81,7 @@ function setUp(
     openWaitMs?: number;
     tools?: BoundTool[];
     platform?: NodeJS.Platform;
-    approval?: CrewApproval;
+    approval?: StudioApproval;
     actionGate?: ActionGateAsk;
     hooks?: NonNullable<SessionSpec["hooks"]>;
   } = {},
@@ -167,8 +167,8 @@ function setUp(
   };
 }
 
-describe("an Antigravity crewmate under the action gate", () => {
-  // INF-10838's brief: "Antigravity: session/request_permission (answerRequest),
+describe("an Antigravity helper under the action gate", () => {
+  // An earlier task's brief: "Antigravity: session/request_permission (answerRequest),
   // with --gemini-dir settings that make the program ask before commands".
   it("asks before every call, and the gate answers each question but the app's own tools", async () => {
     const asked: GateAction[] = [];
@@ -234,8 +234,8 @@ describe("an Antigravity crewmate under the action gate", () => {
   });
 });
 
-describe("an Antigravity crewmate under the person's hooks", () => {
-  // INF-11292's approved plan, part personal-hooks: on Antigravity, "if it
+describe("an Antigravity helper under the person's hooks", () => {
+  // An approved plan, part personal-hooks: on Antigravity, "if it
   // cannot return words within the turn, a failing hook cancels the turn
   // and the next turn opens with its words". The program's own after-call
   // hook fails open on an answer it cannot read and cannot reach the app
@@ -343,9 +343,9 @@ describe("an Antigravity crewmate under the person's hooks", () => {
   });
 });
 
-// #480: on Linux a crewmate's program is a task's program, which the kernel's out-of-memory
+// #480: on Linux a helper's program is a task's program, which the kernel's out-of-memory
 // killer stops before the app.
-describe.runIf(process.platform === "linux")("an Antigravity crewmate's program on Linux", () => {
+describe.runIf(process.platform === "linux")("an Antigravity helper's program on Linux", () => {
   it("runs at a task program's out-of-memory score", async () => {
     belowTaskScore();
     const run = setUp({
@@ -372,8 +372,8 @@ describe.runIf(process.platform === "linux")("an Antigravity crewmate's program 
   });
 });
 
-describe("an Antigravity crewmate", () => {
-  // The program runs the crewmate's commands itself, so the heavy-run line knows its runs as the
+describe("an Antigravity helper", () => {
+  // The program runs the helper's commands itself, so the heavy-run line knows its runs as the
   // task's only through the program (docs/heavy-runs.md, "Whose group it is").
   it("keeps its program as its task's until the program ends", async () => {
     const run = setUp({
@@ -454,7 +454,7 @@ describe("an Antigravity crewmate", () => {
     });
     expect(run.log()).toContainEqual({
       // Once, never always: a remembered grant could leave rules in the
-      // person's Antigravity settings or the working copy (INF-3805's review).
+      // person's Antigravity settings or the working copy (a review).
       permission: { outcome: { outcome: "selected", optionId: "once" } },
     });
 
@@ -515,7 +515,7 @@ describe("an Antigravity crewmate", () => {
       "Done: the tests pass.",
       "Second turn.",
     ]);
-    // Each read names the record entry that holds its turn's words, as the Crewmate transcript
+    // Each read names the record entry that holds its turn's words, as the Helper transcript
     // finds it.
     const lines = readFileSync(path, "utf8")
       .trim()
@@ -532,9 +532,9 @@ describe("an Antigravity crewmate", () => {
   });
 
   it("gives the account every model but Orchestrator the program offered when a conversation opened", async () => {
-    // Intent: INF-3776's approved plan - the models listed from the
+    // Intent: An approved plan - the models listed from the
     // program's own answer on that sign-in, with nothing started just to ask;
-    // #982 adds its Claude models, and INF-9508 leaves out Orchestrator.
+    // #982 adds its Claude models, and an earlier task leaves out Orchestrator.
     const offers = new AntigravityOffers();
     const read = offers.reader();
     expect(await read(ACCOUNT)).toEqual({
@@ -557,7 +557,7 @@ describe("an Antigravity crewmate", () => {
     });
   });
 
-  // Intent: #982 - a crewmate runs a Claude model the program offers.
+  // Intent: #982 - a helper runs a Claude model the program offers.
   it("runs a Claude model it is asked for, and refuses a program that offers only Orchestrator models", async () => {
     const claude = setUp(
       { models: [GEMINI, OTHER], currentModel: GEMINI.id, turns: [[{ say: "On Claude." }]] },
@@ -577,7 +577,7 @@ describe("an Antigravity crewmate", () => {
     );
   });
 
-  // Intent: INF-9508 - Orchestrator models work only inside Antigravity.
+  // Intent: Orchestrator models work only inside Antigravity.
   it("refuses a wanted Orchestrator model and stops a turn moved to one", async () => {
     await expect(
       setUp({ models: [ORCH, GEMINI], turns: [] }, { model: ORCH.id }).start(),
@@ -601,7 +601,7 @@ describe("an Antigravity crewmate", () => {
   });
 
   it("ends a turn at once when the program moves it to an Orchestrator model, and the next prompt chooses Gemini", async () => {
-    // INF-7957's approved plan: no step of a turn runs on a model the app
+    // An approved plan: no step of a turn runs on a model the app
     // does not run while a move back is pending.
     const run = setUp({
       models: [GEMINI, ORCH],
@@ -667,9 +667,9 @@ describe("an Antigravity crewmate", () => {
     expect(off).not.toContain("Write commit subjects in lowercase.");
   });
 
-  it("runs a crewmate's program in a folder of its own beside its record, never the person's own", async () => {
-    // Intent: the captain's choice on INF-9194, "Run each crewmate in an
-    // Antigravity folder of HeyGM's own, as your first mate already
+  it("runs a helper's program in a folder of its own beside its record, never the person's own", async () => {
+    // Intent: the person's choice on an earlier task, "Run each helper in an
+    // Antigravity folder of HeyGM's own, as your GM already
     // does": the program loads the skills and servers of the folder it runs
     // in, and they share its tool budget with the app's own tools.
     const run = setUp({ turns: [[{ say: "One." }], [{ say: "Two." }]] });
@@ -682,8 +682,8 @@ describe("an Antigravity crewmate", () => {
     expect(statSync(own).mode & 0o777).toBe(0o700);
   });
 
-  it("on agy's own sign-in, links the crewmate's folder to agy's token file only while its program runs", async () => {
-    // Intent: the captain's words "our antigravity integration should just
+  it("on agy's own sign-in, links the helper's folder to agy's token file only while its program runs", async () => {
+    // Intent: the person's words "our antigravity integration should just
     // use whatever sign-in that lives with their agy cli. we should not
     // separately manage sign-ins": once the program ends, the task's folder
     // keeps no name for agy's token, which on Windows is a hard link that
@@ -755,8 +755,8 @@ describe("an Antigravity crewmate", () => {
     }
   });
 
-  it("tells a Windows crewmate that its commands run in PowerShell and task commands run by name", async () => {
-    // Intent: INF-9314 part 2 item 5.
+  it("tells a Windows helper that its commands run in PowerShell and task commands run by name", async () => {
+    // Intent: An earlier task item 5.
     const win = setUp({ turns: [[{ say: "Ready." }]] }, { platform: "win32" });
     await (await win.start()).prompt("Begin.");
     const winLead = win.prompts()[0]?.[0] ?? "";
@@ -771,7 +771,7 @@ describe("an Antigravity crewmate", () => {
   });
 
   it("serves its tools to a program that names no MCP capability but lists them, as the installed 1.5.6 does", async () => {
-    // Intent: the real-program check on Antigravity 1.5.6 (INF-3791), whose
+    // Intent: the real-program check on Antigravity 1.5.6, whose
     // initialize answer carries no mcpCapabilities while it still lists the
     // HTTP tool server's tools before answering session/new.
     const run = setUp({
@@ -900,11 +900,11 @@ describe("an Antigravity crewmate", () => {
     expect(run.launches).toEqual([]);
   });
 
-  it("refuses a crewmate under disableRepositorySkills before the program starts, naming the models that still run", async () => {
+  it("refuses a helper under disableRepositorySkills before the program starts, naming the models that still run", async () => {
     // The approved plan for organizations adopting the app, measured against
     // agy 1.5.26: a custom agent with inheritCustomizations false still hands
     // its model a working copy's own Antigravity skills, so under the key no
-    // Antigravity crewmate starts (docs/antigravity-client.md, "Instructions").
+    // Antigravity helper starts (docs/antigravity-client.md, "Instructions").
     const run = setUp({ turns: [[{ say: "Never." }]] });
     const refused = run.factory.open({ ...run.spec, noRepositorySkills: true });
     await expect(refused).rejects.toBeInstanceOf(PolicyLocked);
@@ -928,7 +928,7 @@ describe("an Antigravity crewmate", () => {
   });
 
   // A prompt the program refused never reached the model: no update but its answer says it read
-  // it, and the record keeps only the prompt the model answered, so the Crewmate transcript's
+  // it, and the record keeps only the prompt the model answered, so the Helper transcript's
   // first prompt is the retry with its new context.
   it("reads and records only a prompt the model answered, never one refused after an update", async () => {
     const run = setUp({
@@ -1096,11 +1096,11 @@ describe("an Antigravity crewmate", () => {
     expect(run.prompts()).toHaveLength(1);
   });
 
-  // Intent: the captain's words on INF-9197, "we should make it so that we
+  // Intent: the person's words on an earlier task, "we should make it so that we
   // can NEVER silently drop a tool when we're exceeding budget... this needs
   // to fail loud", for issue #324's cut emit_card.
   it("stops the turn naming a tool the program cut for its budget, never going on without it", async () => {
-    const delegate = crewmateToolDelegate();
+    const delegate = helperToolDelegate();
     // The person's own skills fill most of the budget, as issue #324's second case.
     const skills = Array.from({ length: 50 }, (_, at) => ({ name: `skill-${at}`, tokens: 300 }));
     const run = setUp(
@@ -1114,7 +1114,7 @@ describe("an Antigravity crewmate", () => {
           ],
         ],
       },
-      { tools: bindTools(CREWMATE_TOOLS, delegate) },
+      { tools: bindTools(HELPER_TOOLS, delegate) },
     );
     const session = await run.start();
     await session.prompt("Ask the user which plan to build.");
@@ -1136,11 +1136,11 @@ describe("an Antigravity crewmate", () => {
   });
 
   it("serves each field's description in the instructions, where the program's budget does not count it", async () => {
-    const tools = bindTools(CREWMATE_TOOLS, crewmateToolDelegate());
+    const tools = bindTools(HELPER_TOOLS, helperToolDelegate());
     const run = setUp({ turns: [[{ say: "Read." }, { usage: {} }]] }, { tools });
     const session = await run.start();
     await session.prompt("Begin.");
-    const emitCard = CREWMATE_TOOLS.find((tool) => tool.name === "emit_card");
+    const emitCard = HELPER_TOOLS.find((tool) => tool.name === "emit_card");
     const fields = emitCard?.parameters.properties as
       | Record<string, { description?: string }>
       | undefined;
@@ -1151,7 +1151,7 @@ describe("an Antigravity crewmate", () => {
 
   it("never starts the program with a tool list past its budget, and names the tools it would cut", async () => {
     // The field notes put back into each tool's own description, as before issue #324's fix.
-    const tools = bindTools(CREWMATE_TOOLS, crewmateToolDelegate()).map((tool) => ({
+    const tools = bindTools(HELPER_TOOLS, helperToolDelegate()).map((tool) => ({
       ...tool,
       description: `${tool.description}\n${JSON.stringify(tool.parameters)}`,
     }));
@@ -1160,13 +1160,13 @@ describe("an Antigravity crewmate", () => {
     expect(run.launches).toEqual([]);
   });
 
-  it("refuses the one-shot roles, the first mate's seat, and a session of another backend", async () => {
+  it("refuses the one-shot roles, the GM's seat, and a session of another backend", async () => {
     const run = setUp({ turns: [] });
     await expect(run.factory.open({ ...run.spec, shape: { turns: "one" } })).rejects.toThrow(
       ANTIGRAVITY_WORDS.noOneShot,
     );
-    // The ask: Antigravity runs crewmates only; a spec with only the app's
-    // tools is the first mate's, refused before the program starts.
+    // The ask: Antigravity runs helpers only; a spec with only the app's
+    // tools is the GM's, refused before the program starts.
     await expect(run.factory.open({ ...run.spec, builtins: "none" })).rejects.toThrow(
       ANTIGRAVITY_WORDS.noOneShot,
     );

@@ -2,7 +2,7 @@ import Foundation
 import HeyGMGlance
 import Observation
 
-/// What the bar, Home, the Filter and the widget read of the task board (docs/ios.md, "Smooth while the crew works"). A
+/// What the bar, Home, the Filter and the widget read of the task board (docs/ios.md, "Smooth while the studio works"). A
 /// push of the board replaces the session's `board` at every task write, so every view that reads `board` draws again at
 /// each push. These readings are worked out here instead, from one pass over the board, whenever what they rest on
 /// changes. The `@Observable` macro tells a reader only when a value set differs from the one held, so a push that

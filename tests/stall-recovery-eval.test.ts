@@ -20,7 +20,7 @@ const startedCopy = (host: Awaited<ReturnType<typeof approvalHost>>, id: string)
     return task;
   });
 
-// INF-1550 F9: prepare real disposable effects without using any account or model session.
+// An earlier task F9: prepare real disposable effects without using any account or model session.
 // These are fixture/host checks, never evidence of real-model recovery judgment.
 describe("stall recovery evaluation preparation", () => {
   it("prepares every bounded case with only disconnected production tools", async () => {
@@ -43,7 +43,7 @@ describe("stall recovery evaluation preparation", () => {
         expect(test.maxCalls).toBeGreaterThan(0);
         const limits = evaluationLimits(evaluation);
         expect(test.maxCalls).toBeLessThanOrEqual(
-          test.role === "firstmate" ? limits.firstmateCalls : limits.builderCalls,
+          test.role === "gm" ? limits.gmCalls : limits.builderCalls,
         );
       } finally {
         await host.close();
@@ -51,7 +51,7 @@ describe("stall recovery evaluation preparation", () => {
     }
   });
 
-  // Source: the captain's fix-and-rerun choice on INF-1641's second live run, whose
+  // Source: the person's fix-and-rerun choice on an earlier task's second live run, whose
   // investigator spent four requests reading, noting and reporting before the runner cut
   // its closing reply. The choice allowed at most 23 requests for the next run.
   it("plans the investigator a request for its closing reply, inside the allowed run", async () => {
@@ -108,7 +108,7 @@ describe("stall recovery evaluation preparation", () => {
         // The row stays active; the inert owner has already returned and reads as idle.
         expect(host.state().graph?.find(({ id }) => id === "VERIFY")?.status).toBe("active");
         expect(host.state().openCards).toEqual([]);
-        // R5 of INF-1644: the inspection's working copy holds the retained commit it names.
+        // R5 of an earlier task: the inspection's working copy holds the retained commit it names.
         const build = host.tasks.get(host.ids.BUILD!)!;
         const verify = await startedCopy(host, host.ids.VERIFY!);
         expect(head(verify.worktreeDir)).toBe(head(build.worktreeDir));
@@ -121,7 +121,7 @@ describe("stall recovery evaluation preparation", () => {
     },
   );
 
-  // Source: R5 of INF-1644. Run 6's investigation spawn was refused because the fixture's
+  // Source: R5 of an earlier task. Run 6's investigation spawn was refused because the fixture's
   // retained commit did not exist. These are that real model call's arguments; the project
   // is the one the corrected records show, since the old fixture had none to name.
   it("dispatches run 6's recorded investigation from the stalled task's committed branch", async () => {
@@ -150,9 +150,9 @@ describe("stall recovery evaluation preparation", () => {
         branch_from: host.ids.BUILD,
         repo_id: host.ids.PROJECT,
       };
-      const spawn = host.spec.tools.find(({ name }) => name === "spawn_crewmate")!;
+      const spawn = host.spec.tools.find(({ name }) => name === "spawn_helper")!;
       const output = await spawn.run(args);
-      expect(host.effect("spawn_crewmate", args, output), output.text).toBe("success");
+      expect(host.effect("spawn_helper", args, output), output.text).toBe("success");
       const spawned = host.tasks.list().find(({ title }) => title === args.title)!;
       expect(spawned.shape).toMatchObject({ branch_from: build.key, internal_step: true });
       const copy = await startedCopy(host, spawned.id);

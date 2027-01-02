@@ -6,7 +6,7 @@ import { TaskService } from "../tasks/taskService";
 import { openDatabase } from "./db";
 import { TaskEventStore } from "./taskEventStore";
 
-// INF-2238: a turn-end steer spent 270 ms of main-thread CPU in history
+// A turn-end steer spent 270 ms of main-thread CPU in history
 // trimming, sampled in better-sqlite3's rowFactory. It compiles a row
 // constructor for each newly prepared statement. Count that repeated work
 // at the compaction readers, not elapsed time, and read actual changed rows
@@ -67,7 +67,7 @@ it("reuses compaction statements while reading fresh history and parameters", ()
   }
 });
 
-// INF-2238's scaling reproduction: recompilation was not the whole cost.
+// An earlier task's scaling reproduction: recompilation was not the whole cost.
 // Trimming revisited protected payloads on every over-cap write. Exercise
 // the installed index on saved data, and ask SQLite for each actual plan.
 it("seeks compactable candidates after reopening saved data and keeps every exemption", () => {

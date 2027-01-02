@@ -13,14 +13,14 @@ import type { ForgeSignIns } from "../forge";
 import type { HostCapabilities } from "../host";
 import { hostEnv } from "../hostEnv";
 import { isAllowedOpenExternalUrl } from "../openExternal";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { GithubGatewayService } from "../orchestrator/githubGateway";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { AppPaths } from "../paths";
 import type { PanelOutsideData } from "../personal/panelOutsideData";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import type { SignInReturnTo } from "../signInReturns";
 import type { StandIns } from "../standIns";
-import { FIRSTMATE_USAGE_TASK_ID } from "../storage/usageStore";
+import { GM_USAGE_TASK_ID } from "../storage/usageStore";
 import { sameWorkAllowances } from "../tasks/alreadyAllowed";
 import type { TaskService } from "../tasks/taskService";
 import { atUtilityQos } from "../utilityQos";
@@ -42,7 +42,7 @@ import { mcpIntegration } from "./providers/mcp/mcpIntegration";
 import { standInIntegration } from "./providers/standIn";
 import type { IntegrationKeys } from "./secrets";
 import { IntegrationsService } from "./service";
-import type { CrewModeReach, IntegrationCallAudit } from "./serviceTypes";
+import type { IntegrationCallAudit, StudioModeReach } from "./serviceTypes";
 import { IntegrationSettingsStore } from "./store";
 
 /**
@@ -68,8 +68,8 @@ export type HomeIntegrations = {
   outsideReads: OutsideReads;
 };
 
-/** What an integration's ask and a saved attachment reach of the crew. */
-export type IntegrationsCrew = Pick<CrewSupervisor, "integrationAsks" | "sessions">;
+/** What an integration's ask and a saved attachment reach of the studio. */
+export type IntegrationsStudio = Pick<StudioSupervisor, "integrationAsks" | "sessions">;
 
 /** A kept github_write asks on the app's approval card with a reason (`github-write-reason.md`). */
 const GITHUB_WRITE_REASON = contractChange("github-write-reason");
@@ -90,12 +90,12 @@ export function startHomeIntegrations(options: {
     TaskService,
     "delivery" | "get" | "byKey" | "graph" | "capture" | "listLive" | "note"
   >;
-  /** The decision models, built after the integrations and read only once a call would ask (INF-7339 piece 6). */
+  /** The decision models, built after the integrations and read only once a call would ask. */
   decisions: () => InsideJobModels;
   /** A panel holds words from outside no longer than their kind does. */
   panelOutside: Pick<PanelOutsideData, "noted">;
-  /** The crew, built after the integrations and read only once an ask comes. */
-  crew: () => IntegrationsCrew;
+  /** The studio, built after the integrations and read only once an ask comes. */
+  studio: () => IntegrationsStudio;
   /** The delete of words from outside, built after the integrations (`IntegrationsServiceOptions.deleteOutside`). */
   deleteOutside: (label: string) => Promise<unknown>;
   /** This computer's administrator policy (docs/managed-policy.md): MCP servers run here, on the home. */
@@ -118,8 +118,8 @@ export function startHomeIntegrations(options: {
   port: () => ComputerPort;
   /** The home's sender of the organization's audit events (`OrgTelemetry.audit`, docs/audit-stream.md). */
   audit?: (owner: string, call: IntegrationCallAudit) => void;
-  /** The crew's mode and the action gate's reviewer, which the one consent check reads. */
-  crewMode?: CrewModeReach;
+  /** The studio's mode and the action gate's reviewer, which the one consent check reads. */
+  studioMode?: StudioModeReach;
 }): HomeIntegrations {
   const { host, paths, standIns, forgeSignIns, gateway: githubGateway, tasks, now } = options;
   // The administrator's MCP limits (docs/managed-policy.md, "MCP servers"):
@@ -212,7 +212,7 @@ export function startHomeIntegrations(options: {
     integrationsChanged();
   });
   const integrationSettings = new IntegrationSettingsStore(paths.integrationsDir);
-  // The inbox's switch is its connection's pause (INF-1567): off, its door refuses.
+  // The inbox's switch is its connection's pause: off, its door refuses.
   integrationInbox.pausedThrough(() => integrationSettings.read()[INBOX_ID]?.paused === true);
   const panelAsks = new PanelAsks(paths.integrationsDir);
   const integrations = new IntegrationsService({
@@ -238,15 +238,15 @@ export function startHomeIntegrations(options: {
     paidJobLimit: options.paidJobLimit,
     ...(options.keysReady ? { keysReady: options.keysReady } : {}),
     mcpPolicy,
-    // The first mate's calls are its own, a task's its task's, and a panel's by the panel's key.
+    // The GM's calls are its own, a task's its task's, and a panel's by the panel's key.
     ...(options.audit
       ? {
           audit: (caller: IntegrationCaller, call: IntegrationCallAudit) =>
             options.audit?.(
               caller.kind === "task"
                 ? caller.taskId
-                : caller.kind === "firstmate"
-                  ? FIRSTMATE_USAGE_TASK_ID
+                : caller.kind === "gm"
+                  ? GM_USAGE_TASK_ID
                   : `panel:${caller.panel.key}`,
               call,
             ),
@@ -254,24 +254,24 @@ export function startHomeIntegrations(options: {
       : {}),
     asks: {
       keep: (taskId, ask) => tasks.delivery.keepWriteAsk(taskId, ask),
-      present: (taskId, ask) => options.crew().integrationAsks.askIntegration(taskId, ask),
-      keepForFirstmate: (ask) => options.crew().integrationAsks.askIntegrationForFirstmate(ask),
+      present: (taskId, ask) => options.studio().integrationAsks.askIntegration(taskId, ask),
+      keepForGm: (ask) => options.studio().integrationAsks.askIntegrationForGm(ask),
       // One ask per panel and action at a time (docs/integrations.md, "Panels").
       keepForPanel: (ask) => {
         const held = ask.panel
           ? panelAsks.held(ask.panel.key, ask.integration, ask.action)
           : undefined;
         if (held) return { held: held.state };
-        const card = options.crew().integrationAsks.askIntegrationForPanel(ask);
+        const card = options.studio().integrationAsks.askIntegrationForPanel(ask);
         panelAsks.asking(ask, card);
         return { card };
       },
       take: (taskId, askId) => tasks.delivery.takeWriteAsk(taskId, askId),
       record: (taskId, askId, outcome) =>
         tasks.delivery.recordWriteAskOutcome(taskId, askId, outcome),
-      // Allow for the rest of this task lives on the task's record (INF-2993).
+      // Allow for the rest of this task lives on the task's record.
       allow: (taskId, allowance) => tasks.delivery.allowIntegration(taskId, allowance),
-      // Read across the tasks doing the same work (INF-8232 part 3).
+      // Read across the tasks doing the same work.
       allowances: (taskId) => sameWorkAllowances(tasks, taskId),
       // A close drops them, as it drops the task's yeses.
       declines: (taskId) => tasks.get(taskId)?.delivery?.integrationDeclines ?? [],
@@ -281,8 +281,8 @@ export function startHomeIntegrations(options: {
     panelReads: (panel, label, at) => options.panelOutside.noted(panel, label, at),
     // A file a call saves (a Gmail attachment, an MCP tool's picture) lands in the calling task's hand-over folder, wherever it runs.
     files: {
-      refusal: (taskId) => options.crew().sessions.outsideFileRefusal(taskId),
-      save: (taskId, name, bytes) => options.crew().sessions.saveOutsideFile(taskId, name, bytes),
+      refusal: (taskId) => options.studio().sessions.outsideFileRefusal(taskId),
+      save: (taskId, name, bytes) => options.studio().sessions.saveOutsideFile(taskId, name, bytes),
     },
     // Use on reads a task's project (docs/integrations.md, "Use on").
     projectOf: (taskId) => tasks.get(taskId)?.projectId ?? null,
@@ -294,12 +294,12 @@ export function startHomeIntegrations(options: {
     // A task that only answers asks before each change (docs/integrations.md, "The rules").
     onlyAnswers: (taskId) => tasks.get(taskId)?.shape?.deliverable === "answer",
     deleteOutside: (label) => options.deleteOutside(label),
-    // A decision model may place a call inside a job the captain allowed (INF-7339 piece 6).
+    // A decision model may place a call inside a job the person allowed.
     jobs: {
       models: () => options.decisions(),
       note: (taskId, text) => tasks.note(taskId, text, { news: false, feed: true, actor: "host" }),
     },
-    // Settings lists each open task's yeses by task (INF-7339 piece 2).
+    // Settings lists each open task's yeses by task.
     openAllowances: () =>
       tasks.listLive().flatMap((record) => {
         const allowances = sameWorkAllowances(tasks, record.id);
@@ -315,10 +315,10 @@ export function startHomeIntegrations(options: {
           : [];
       }),
     ...(options.directionYeses ? { directionYeses: options.directionYeses } : {}),
-    ...(options.crewMode ? { crew: options.crewMode } : {}),
+    ...(options.studioMode ? { studio: options.studioMode } : {}),
     now,
-    push: (view) => options.emit("inf:integrations", view),
-    ruleChanged: () => options.crew().integrationAsks.redrawQuestions(),
+    push: (view) => options.emit("gm:integrations", view),
+    ruleChanged: () => options.studio().integrationAsks.redrawQuestions(),
   });
   integrationsChanged = () => integrations.changed();
   githubGateway.handKeptWritesTo(

@@ -5,8 +5,8 @@ import { ProtectedAuthority, type Rule } from "./authority";
 import { RootKeys, sha256 } from "./custody";
 
 /**
- * Intent: part 1 of INF-15946's approved plan (secret-always-allowed), from
- * the captain's ask for "a setting that makes a secret never ask the user for
+ * Intent: part 1 of an approved plan (secret-always-allowed), from
+ * the person's ask for "a setting that makes a secret never ask the user for
  * approval (always allow for any usage from within heygm)". The rule,
  * checked over every case up to its bound on the real saved record:
  *

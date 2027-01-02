@@ -10,10 +10,10 @@ import { scratchDir } from "./helpers/scratchDirs";
  * The headless attempt driver's exit check (benchmark plan S1): one full
  * attempt on the e2e mock provider yields a scored row with usage. The CLI
  * runs as its user runs it, in its own process: the whole core boots
- * against the attempt's own state directory, the mock Firstmate commissions
- * the fixture task's crewmate, the crewmate writes its one file, and the
+ * against the attempt's own state directory, the mock GM commissions
+ * the fixture task's helper, the helper writes its one file, and the
  * stub verifier grades the patch the driver read out of the working copy.
- * INF-1733: bundled guidance must come from the app checkout, not the
+ * Bundled guidance must come from the app checkout, not the
  * attempt's empty state directory or the caller's working directory.
  */
 
@@ -52,7 +52,7 @@ describe("a dry-run attempt", () => {
     });
     expect(readFileSync(row.patch.path, "utf8")).toContain("+forty-two");
     const tasks = new Set(row.usage.rows.map((usage) => usage.task_id));
-    expect(tasks).toContain("firstmate");
+    expect(tasks).toContain("gm");
     expect(tasks).toContain(row.graded?.task_id);
     expect(row.usage.rows.every((usage) => usage.model === "mock-1")).toBe(true);
     expect(row.usage.totals.turns).toBe(row.usage.rows.length);

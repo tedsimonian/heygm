@@ -7,7 +7,7 @@ const card = (id: string, extra: { held?: boolean } = {}) => ({
   ...extra,
 });
 
-describe("a selection's outcome (FI3-871)", () => {
+describe("a selection's outcome", () => {
   const prepared = { successor: { id: "b", unprepared: null }, warm: "b" };
 
   it("is a hit when the prepared page of the selected card drew its current document", () => {

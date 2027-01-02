@@ -8,7 +8,7 @@ type JsonRecord = Record<string, unknown>;
 /**
  * A session's turns, worked out from its entries as they are given, in
  * order and in any pieces (docs/task-record.md, "Where a task's time
- * went"): each runs from a message the crewmate was sent to the last line of
+ * went"): each runs from a message the helper was sent to the last line of
  * the conversation before the next one. The client's interrupt notice is
  * nobody's message, so it starts no turn. A line with no time of its own
  * takes the newest time read before it. No entry is kept.
@@ -82,7 +82,7 @@ const PLACES_MAX = 64;
  * Reads session files' turns a bounded step at a time, keeping each file's
  * place, so a file that grew costs only its new lines. The record process
  * reads with one off the main thread (`../recordReads/`), and the core with
- * another where it has no such process (`CrewTurnSpans.ahead`).
+ * another where it has no such process (`StudioTurnSpans.ahead`).
  */
 export class SessionTurnsReader {
   private readonly places = new SessionPlaces(() => new SessionTurnFold(), PLACES_MAX);

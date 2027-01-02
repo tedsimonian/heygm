@@ -83,7 +83,7 @@
   "remoteLoginNothingChangedThere": "Nothing changed there.",
   "remoteLoginNothingChangedThereAskAgain": "Nothing changed there. Ask again.",
   "remoteLoginNothingThere": "{device} had nothing of your GM's to remove.",
-  "remoteLoginOtherFirstMateNext": "Remove it from that GM, then ask again.",
+  "remoteLoginOtherGmNext": "Remove it from that GM, then ask again.",
   "remoteLoginOtherSystem": "HeyGM cannot run on {address}'s system.",
   "remoteLoginOtherSystemNext": "It runs work on Macs, and on Linux computers with an x64 or ARM64 chip. Nothing changed there.",
   "remoteLoginOutOfReach": "{name} is out of reach, so {computer} cannot update it now.",

@@ -85,7 +85,7 @@ test("a fast page back prepares the successor after interrupting the shown card'
 });
 
 /**
- * INF-1154 (card-reveal-interruption.spec.ts:15 in the first run of journeys
+ * An earlier task (card-reveal-interruption.spec.ts:15 in the first run of journeys
  * run 40106791569: the successor was never prepared): the drawing a page
  * replaces can be gone while the incoming card is still coming in, and the
  * next selection must cut that reveal short too. Here the reveal is held and

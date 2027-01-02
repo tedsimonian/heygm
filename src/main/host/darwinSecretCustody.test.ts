@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createDarwinSecretCustody, type DarwinCustodyApi } from "./darwinSecretCustody";
 
-// Intent: INF-1105 - native custody with no plaintext or unprotected fallback:
+// Intent: Native custody with no plaintext or unprotected fallback:
 // what the Keychain answers is what the owner hears, and a locked store is
 // never opened with a dialog the person did not ask for (docs/secrets.md,
 // "Native custody"). The real Keychain is the opt-in scratch probe's.
@@ -56,8 +56,8 @@ describe("macOS Keychain custody", () => {
     expect(asking.interaction).toEqual([true]);
   });
 
-  // Intent: INF-6556 - Unlock's read with the Keychain's dialog allowed waits
-  // off the main thread (INF-6543 measured 15.6 s stopped while it waited),
+  // Intent: Unlock's read with the Keychain's dialog allowed waits
+  // off the main thread (an earlier task measured 15.6 s stopped while it waited),
   // and silent reads keep their synchronous call.
   it("reads off the main thread only when the dialog is allowed", async () => {
     const { api, offThread } = keychain();
@@ -71,7 +71,7 @@ describe("macOS Keychain custody", () => {
     expect(offThread).toEqual(["root", "authority-head"]);
   });
 
-  // Intent: INF-6556 - the dialog switch is one for the whole process, so no
+  // Intent: The dialog switch is one for the whole process, so no
   // other custody call may flip it while an interactive read waits on its dialog.
   it("holds every other custody call until a waiting interactive read settles", async () => {
     const { api, interaction } = keychain();
@@ -113,7 +113,7 @@ describe("macOS Keychain custody", () => {
     expect(await custody.write("root", Buffer.alloc(32))).toBe(kind);
   });
 
-  // INF-1109 recovery must retain a staged generation after a lost native write reply.
+  // An earlier task recovery must retain a staged generation after a lost native write reply.
   it("does not turn a lost native write reply into a definite refusal", async () => {
     const { api } = keychain();
     const write = api.write;

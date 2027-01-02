@@ -6,7 +6,7 @@ import type { IntegrationEventFilter } from "../binding";
  * A forge's watch (docs/integrations.md, "A watch"): the rule names one GET
  * path of the host's REST API and, optionally, the fields each answer
  * keeps, and the host reads it through the sign-in's own look
- * (`readForLook`), which spends no task's or the first mate's calls. On
+ * (`readForLook`), which spends no task's or the GM's calls. On
  * GitHub an unchanged answer is a conditional read GitHub does not count
  * (`conditionalGets`).
  */
@@ -30,9 +30,9 @@ export function forgeWatchRead(
   filter: Record<string, string> | undefined,
 ): ForgeWatchRead | string {
   const path = filter?.path?.trim() ?? "";
-  // i18n-exempt: served to the first mate in English
+  // i18n-exempt: served to the GM in English
   if (!path) return "Name the path to read, such as /repos/owner/name/issues?state=open.";
-  // i18n-exempt: served to the first mate in English
+  // i18n-exempt: served to the GM in English
   if (path.length > 2048) return "path is at most 2,048 characters.";
   const named = filter?.fields?.trim();
   const fields = named
@@ -42,7 +42,7 @@ export function forgeWatchRead(
         .filter((field) => field !== "")
     : undefined;
   const refused = fields && fieldsRefusal(fields);
-  // i18n-exempt: strips a sentence from the first mate's English refusal
+  // i18n-exempt: strips a sentence from the GM's English refusal
   if (refused) return refused.replace(" Nothing was read.", "");
   return { action: "read", input: { path }, fields: fields ? { fields } : {} };
 }

@@ -1,8 +1,8 @@
 import type { FolderMove } from "@core/folderMove/due";
 import type { MoveChoice, MoveDeps, MoveProgress } from "@core/folderMove/move";
 import { stopOlderCopyNow, type TakeOverDeps, takeOverOlderCopy } from "@core/folderMove/takeOver";
-import type { Service } from "@core/helper/background";
 import { isProfileRetired } from "@core/storage/retiredProfile";
+import type { Service } from "@core/workMode/background";
 import { nativeTheme } from "electron";
 import {
   actionOf,

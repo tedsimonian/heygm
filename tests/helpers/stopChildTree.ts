@@ -33,7 +33,7 @@ const POLL_MS = 100;
  *
  * A descendant in a session of its own whose parent already ended on its
  * own was adopted before any snapshot: the work app's update leaves its
- * watcher (src/core/helper/updateTrial.ts) that way as its run ends. Every
+ * watcher (src/core/workMode/updateTrial.ts) that way as its run ends. Every
  * program inherits its parent's working folder, so with `folder`, the one
  * the child was started in, a program still working there belongs to the
  * tree too. Programs keep starting while others end - the watcher starts a

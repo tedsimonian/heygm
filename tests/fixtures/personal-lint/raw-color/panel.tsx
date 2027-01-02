@@ -1,4 +1,4 @@
-import { Empty, Row } from "@firstmate/ui";
+import { Empty, Row } from "@gm/ui";
 
 export default function Panel({ store }: { store: { names?: string[] } }) {
   const names = store.names ?? [];

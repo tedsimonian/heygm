@@ -17,9 +17,9 @@ import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 
 /**
- * Reset HeyGM from a computer that controls a first mate started by a
- * command, with no window of its own (docs/reset.md, "A first mate with no
- * window"; the captain's ask that a reset "should make the app go back to the
+ * Reset HeyGM from a computer that controls a GM started by a
+ * command, with no window of its own (docs/reset.md, "A GM with no
+ * window"; the person's ask that a reset "should make the app go back to the
  * initial installed state no matter what", and their answer on its review,
  * command_home=finish). Promised result: once the person confirms on the
  * controlling computer, the run takes the reset as a window would, then ends
@@ -38,7 +38,7 @@ const HOME = "Mac mini";
 
 test.afterEach(endCommands);
 
-/** The link another computer joins with, from the running first mate's own command. */
+/** The link another computer joins with, from the running GM's own command. */
 function linkOf(env: Record<string, string>): string {
   const asked = spawnSync(electronPath as unknown as string, [builtAppDir(), "link", "--json"], {
     env,
@@ -49,7 +49,7 @@ function linkOf(env: Record<string, string>): string {
   return String((JSON.parse(asked.stdout) as { link: string }).link);
 }
 
-test("a computer that controls a first mate started by a command resets it, and the window beside it starts again as newly installed", async () => {
+test("a computer that controls a GM started by a command resets it, and the window beside it starts again as newly installed", async () => {
   test.setTimeout(4 * 60_000);
   const provider: MockProviderServer = await startMockProvider();
   const relaunchNote = join(scratchDir("reset-command-home-relaunch-"), "relaunch.json");

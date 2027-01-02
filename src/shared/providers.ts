@@ -1,23 +1,23 @@
 import { z } from "zod";
 import { ANTIGRAVITY_PROVIDER_ID, ANTIGRAVITY_SIGN_IN_WARNING } from "./antigravity.ts";
-import { type CrewSpeed, SPEED_NAMES } from "./crewSpeed.ts";
+import { SPEED_NAMES, type StudioSpeed } from "./studioSpeed.ts";
 
 /**
  * The offered provider catalog: Codex, xAI, Claude, Kimi Code, GitHub
  * Copilot and OpenCode Go are subscriptions; OpenRouter connects with an API key. API-key
  * providers are allowed (D-6) with UI emphasis on subscriptions. A supported
  * subscription is one that runs through Pi; Claude and Antigravity are the
- * two exceptions (captain, 2026-09-24 and 2026-11-11). Cursor was removed; stored accounts for its id are
+ * two exceptions (person, 2026-09-24 and 2026-11-11). Cursor was removed; stored accounts for its id are
  * ignored on load (`isRetiredProvider`), not deleted. Kimi Code and GitHub
- * Copilot came back through Pi on 2026-10-19 (INF-560): an account stored
+ * Copilot came back through Pi on 2026-10-19: an account stored
  * under either id before then loads again, and a sign-in that lapsed
  * meanwhile asks to sign in again from the quota rules' own proof.
  *
  * Every entry names the backend that serves it and the roles it may serve.
  * Claude rides its own first-party client because Anthropic refuses
  * subscription OAuth from third-party clients. Since W1 (2026-09-26) it
- * serves both roles: a Claude login may seat the Firstmate too. The
- * single-vendor risk that once kept it crew-only - the always-on
+ * serves both roles: a Claude login may seat the GM too. The
+ * single-vendor risk that once kept it studio-only - the always-on
  * orchestrator stopping when that one vendor cuts it off - is answered by
  * the cut-off contract (a typed cut-off pauses the seat and asks by card
  * before any move; docs/architecture.md §16), not by the catalog.
@@ -118,19 +118,19 @@ export type AuthNotice = z.infer<typeof authNoticeSchema>;
 /**
  * Which backend serves a provider's accounts. `pi` is the default; `claude`
  * and `antigravity` are the two subscriptions Pi cannot reach. Pi and Claude
- * each have a Firstmate seat of their own (`src/core/orchestrator/seat.ts`);
- * Antigravity runs crewmates only (docs/antigravity-client.md).
+ * each have a GM seat of their own (`src/core/orchestrator/seat.ts`);
+ * Antigravity runs helpers only (docs/antigravity-client.md).
  */
 export const backendIdSchema = z.enum(["pi", "claude", "antigravity"]);
 export type BackendId = z.infer<typeof backendIdSchema>;
 
-export type ProviderRole = "firstmate" | "crewmate";
+export type ProviderRole = "gm" | "helper";
 
 /**
  * How a provider's accounts serve work: `spread` (default) lets routing and
  * run-out moves spread work across every signed-in account; `one_active` runs
  * only the provider's one active account (its pin in `registry.pins`), and
- * another account becomes active only on the captain's click.
+ * another account becomes active only on the person's click.
  */
 export type AccountMode = "spread" | "one_active";
 
@@ -144,7 +144,7 @@ export type ProviderCatalogEntry = {
   /**
    * The provider signs in with a code the person types on its page, and the
    * app offers no key for it: its chip starts that sign-in at once, with no
-   * browser-or-key question (INF-838). `site` names the page in the step's
+   * browser-or-key question. `site` names the page in the step's
    * words; `enterprise` offers the Use GitHub Enterprise row.
    */
   codeSignIn?: { site: string; enterprise?: true };
@@ -155,36 +155,36 @@ export type ProviderCatalogEntry = {
   keySignIn?: { site: string };
   /**
    * What the person reads before the provider's sign-in starts, when its
-   * terms need saying first (Antigravity, INF-3776): a title, its
+   * terms need saying first (Antigravity): a title, its
    * sentences, two links and the go and not-now buttons, each read when
    * shown, so they speak the current language. Nothing starts until the go
    * button.
    */
   signInWarning?: SignInWarning;
   /**
-   * The web search a crewmate session on this provider has, or null for none
-   * (INF-10079's approved plan, part 1). The crewmate's served words name it
-   * (`crewmateSearchLine`, src/core/pi/piResources.ts), so it finds pages with
+   * The web search a helper session on this provider has, or null for none
+   * (an approved plan, part 1). The helper's served words name it
+   * (`helperSearchLine`, src/core/pi/piResources.ts), so it finds pages with
    * it instead of opening the task's browser.
    */
-  crewSearch: CrewSearch | null;
+  studioSearch: StudioSearch | null;
   /**
-   * The faster crew speeds the provider sells on the same model and account
-   * (docs/model-lists.md, "Crew speed"); absent, its models run Standard only.
+   * The faster studio speeds the provider sells on the same model and account
+   * (docs/model-lists.md, "Studio speed"); absent, its models run Standard only.
    */
   speedOffer?: SpeedOffer;
 };
 
 /**
- * What one provider sells as crew speed. Every place that offers, saves,
+ * What one provider sells as studio speed. Every place that offers, saves,
  * sends or explains a speed reads this, so a provider is a row here, never
  * a branch of its own.
  */
 export type SpeedOffer = {
   /** The faster speeds, in menu order; Standard is always there and never listed. */
-  speeds: readonly Exclude<CrewSpeed, "standard">[];
+  speeds: readonly Exclude<StudioSpeed, "standard">[];
   /** The request's `service_tier` value for each speed the provider has. */
-  tiers: Partial<Record<CrewSpeed, string>> & { standard: string };
+  tiers: Partial<Record<StudioSpeed, string>> & { standard: string };
   /**
    * Where an account's speeds come from: `list`, the speeds its model list
    * advertises (fresh for 24 hours); `replies`, every model offers them and
@@ -195,7 +195,7 @@ export type SpeedOffer = {
    * Whether a reply naming the Standard tier (`default`) says Standard is
    * the speed it ran at. OpenAI's Codex backend ends every reply with
    * `default`, Fast and Ultrafast ones that ran measurably quicker included
-   * (docs/model-lists.md, "Crew speed"), so there it confirms nothing.
+   * (docs/model-lists.md, "Studio speed"), so there it confirms nothing.
    */
   defaultNamesSpeed: boolean;
   /**
@@ -211,7 +211,7 @@ export type SpeedOffer = {
    * as Pi's estimate does.
    */
   keepsCostEstimate: boolean;
-  /** The cost line served to the first mate, in English; the window reads `costMessage`. */
+  /** The cost line served to the GM, in English; the window reads `costMessage`. */
   costLine: string;
   /** The same cost in a few words, for a tool parameter's description. */
   costBrief: string;
@@ -220,18 +220,18 @@ export type SpeedOffer = {
   /**
    * The contract change a computer that runs work must list before it sends
    * this provider's speed (`src/shared/contract-changes/`); absent, the
-   * crew speed settings change of 5.2 is enough.
+   * studio speed settings change of 5.2 is enough.
    */
-  since?: "grok-crew-speed";
+  since?: "grok-studio-speed";
 };
 
 /**
- * A crewmate session's web search: `tool` is the name its tool list gives
+ * A helper session's web search: `tool` is the name its tool list gives
  * it; `loadsBy` names the tool that loads it when the list holds it by name
  * only, as Claude's client does with every tool off its kept list
  * (docs/claude-client.md).
  */
-export type CrewSearch = { tool: string; loadsBy?: "ToolSearch" };
+export type StudioSearch = { tool: string; loadsBy?: "ToolSearch" };
 
 export type SignInWarning = {
   title: string;
@@ -263,11 +263,11 @@ export const PROVIDER_CATALOG: ReadonlyArray<ProviderCatalogEntry> = [
     name: "Codex",
     tier: "subscription",
     backend: "pi",
-    roles: ["firstmate", "crewmate"],
+    roles: ["gm", "helper"],
     accountMode: "spread",
     // The app's own tool on the Codex backend's search (`createWebSearchTool`,
-    // src/core/pi/codexSearch.ts; INF-10079's plan, part 2).
-    crewSearch: { tool: "web_search" }, // i18n-exempt: a tool's own name
+    // src/core/pi/codexSearch.ts; a plan, part 2).
+    studioSearch: { tool: "web_search" }, // i18n-exempt: a tool's own name
     speedOffer: {
       speeds: ["fast", "ultrafast"],
       tiers: { standard: "default", fast: "priority", ultrafast: "ultrafast" },
@@ -275,10 +275,10 @@ export const PROVIDER_CATALOG: ReadonlyArray<ProviderCatalogEntry> = [
       defaultNamesSpeed: false,
       refusal: "stream-code",
       keepsCostEstimate: false,
-      // i18n-exempt: served to the first mate; the window reads settingsSpeedCostCodex.
+      // i18n-exempt: served to the GM; the window reads settingsSpeedCostCodex.
       costLine:
         "Codex Fast uses 2× purchased credits, and 2× plan allowance on GPT-6.3 Astra and GPT-6.2 or 2.5× on older models; Ultrafast uses 6× allowance on GPT-6.2 or 8× on older models, and 6× credits, or 3× on GPT-6.2 through February 28, 2027.",
-      // i18n-exempt: served to the first mate
+      // i18n-exempt: served to the GM
       costBrief:
         "Fast 2× credits, 2× allowance or 2.5× on models before GPT-6.2; Ultrafast 6× allowance on GPT-6.2, 8× on older, 6× credits or 3× on GPT-6.2 through Feb 28, 2027",
       costMessage: "codex",
@@ -289,11 +289,11 @@ export const PROVIDER_CATALOG: ReadonlyArray<ProviderCatalogEntry> = [
     name: "Grok",
     tier: "subscription",
     backend: "pi",
-    roles: ["firstmate", "crewmate"],
+    roles: ["gm", "helper"],
     accountMode: "spread",
-    crewSearch: null,
-    // xAI priority processing on the same model (INF-13274's plan; measured
-    // on a Grok subscription in INF-13278): every listed model served it,
+    studioSearch: null,
+    // xAI priority processing on the same model (a plan; measured
+    // on a Grok subscription in an earlier task): every listed model served it,
     // the model list names no tiers, and each reply names the tier served.
     speedOffer: {
       speeds: ["fast"],
@@ -302,12 +302,12 @@ export const PROVIDER_CATALOG: ReadonlyArray<ProviderCatalogEntry> = [
       defaultNamesSpeed: true,
       refusal: "http-body",
       keepsCostEstimate: true,
-      // i18n-exempt: served to the first mate; the window reads settingsSpeedCostGrok.
+      // i18n-exempt: served to the GM; the window reads settingsSpeedCostGrok.
       costLine:
         "Grok Fast costs 2× the token rate; on a Grok subscription it can draw about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.",
-      costBrief: "2× token rate, about 6× subscription credits on Grok 4.5-4.7", // i18n-exempt: served to the first mate
+      costBrief: "2× token rate, about 6× subscription credits on Grok 4.5-4.7", // i18n-exempt: served to the GM
       costMessage: "grok",
-      since: "grok-crew-speed",
+      since: "grok-studio-speed",
     },
   },
   {
@@ -315,83 +315,83 @@ export const PROVIDER_CATALOG: ReadonlyArray<ProviderCatalogEntry> = [
     name: "Claude",
     tier: "subscription",
     backend: "claude",
-    roles: ["firstmate", "crewmate"],
+    roles: ["gm", "helper"],
     accountMode: "spread",
-    crewSearch: { tool: "WebSearch", loadsBy: "ToolSearch" }, // i18n-exempt: the client's tool names
+    studioSearch: { tool: "WebSearch", loadsBy: "ToolSearch" }, // i18n-exempt: the client's tool names
   },
   {
     // Pi offers a device code or a pasted Kimi Code key; the chip starts
-    // the code (INF-838).
+    // the code.
     id: "kimi-coding",
     name: "Kimi Code",
     tier: "subscription",
     backend: "pi",
-    roles: ["firstmate", "crewmate"],
+    roles: ["gm", "helper"],
     accountMode: "spread",
     codeSignIn: { site: "Kimi" },
-    crewSearch: null,
+    studioSearch: null,
   },
   {
     // Pi's Copilot sign-in presents itself to GitHub as VS Code's Copilot
     // Chat: the client id and editor headers are fixed inside Pi's provider,
-    // outside its login options. The captain chose to proceed through Pi
-    // knowing this (INF-560, 2026-10-19), and later chose a chip with no
+    // outside its login options. The person chose to proceed through Pi
+    // knowing this (2026-10-19), and later chose a chip with no
     // note and a code step that says GitHub asks to approve a Copilot app
-    // (INF-838, 2026-10-22).
+    // (2026-10-22).
     id: "github-copilot",
     name: "Copilot",
     tier: "subscription",
     backend: "pi",
-    roles: ["firstmate", "crewmate"],
+    roles: ["gm", "helper"],
     accountMode: "spread",
     codeSignIn: { site: "GitHub", enterprise: true },
-    crewSearch: null,
+    studioSearch: null,
   },
   {
-    // Pi's own provider: a pasted OpenCode key, the only way in (INF-6873).
+    // Pi's own provider: a pasted OpenCode key, the only way in.
     id: OPENCODE_GO_PROVIDER_ID,
     name: "OpenCode Go", // i18n-exempt: a product's own name
     tier: "subscription",
     backend: "pi",
-    roles: ["firstmate", "crewmate"],
+    roles: ["gm", "helper"],
     accountMode: "spread",
     keySignIn: { site: "OpenCode Console" }, // i18n-exempt: a product's own page name
-    crewSearch: null,
+    studioSearch: null,
   },
   {
     // Google's own installed Antigravity program, in its mode for other
-    // apps, on the person's own sign-in (INF-3776): crewmates only, each
+    // apps, on the person's own sign-in: helpers only, each
     // handed a whole task on the program as Google ships it, the use Google's
-    // terms and its reply on agy issue #2065 allow. The first mate never
+    // terms and its reply on agy issue #2065 allow. The GM never
     // runs on it: as the orchestrator it would be the external agent loop
     // the terms forbid (docs/antigravity-client.md, "Google's terms").
     id: ANTIGRAVITY_PROVIDER_ID,
     name: "Antigravity", // i18n-exempt: a product's own name
     tier: "subscription",
     backend: "antigravity",
-    roles: ["crewmate"],
+    roles: ["helper"],
     accountMode: "one_active",
     signInWarning: ANTIGRAVITY_SIGN_IN_WARNING,
-    // The program's own search tool (INF-10079).
-    crewSearch: { tool: "search_web" }, // i18n-exempt: a tool's own name
+    // The program's own search tool.
+    studioSearch: { tool: "search_web" }, // i18n-exempt: a tool's own name
   },
   {
     id: "openrouter",
     name: "OpenRouter",
     tier: "key",
     backend: "pi",
-    roles: ["firstmate", "crewmate"],
+    roles: ["gm", "helper"],
     accountMode: "spread",
-    crewSearch: null,
+    studioSearch: null,
   },
   {
     id: BEDROCK_PROVIDER_ID,
     name: "Amazon Bedrock",
     tier: "key",
     backend: "pi",
-    roles: ["firstmate", "crewmate"],
+    roles: ["gm", "helper"],
     accountMode: "spread",
-    crewSearch: null,
+    studioSearch: null,
   },
 ];
 
@@ -415,7 +415,7 @@ export function isRetiredProvider(id: string): boolean {
  * nothing runs for it - no sign-in, no session, no allowance read, no
  * routing - and a saved sign-in stays on disk, unused, exactly as a retired
  * provider's does. Taking an id off this list turns it back on. None is off
- * now: Antigravity came back for crewmates only.
+ * now: Antigravity came back for helpers only.
  */
 let comingSoonIds: readonly string[] = [];
 
@@ -496,7 +496,7 @@ export const GROK_PROVIDER_ID = "xai";
 export const COPILOT_PROVIDER_ID = "github-copilot";
 
 /**
- * The code step's words (INF-838), shared by the first screen and Settings,
+ * The code step's words, shared by the first screen and Settings,
  * after the GitHub sign-in in Settings -> Integrations.
  */
 export const CODE_STEP_WORDS = {
@@ -540,22 +540,22 @@ export function catalogEntry(id: string): ProviderCatalogEntry | undefined {
 }
 
 /**
- * The web search a crewmate session has: its provider's catalog fact. Claude
+ * The web search a helper session has: its provider's catalog fact. Claude
  * and Antigravity each serve one provider, read by the backend, since a
  * resumed session names no model; a Pi session reads its routed provider, and
  * one off the catalog or naming none has no search.
  */
-export function crewSearchFor(
+export function studioSearchFor(
   providerId: string | undefined,
   backend: BackendId,
-): CrewSearch | null {
+): StudioSearch | null {
   const entry =
     backend === "pi"
       ? providerId
         ? catalogEntry(providerId)
         : undefined
       : PROVIDER_CATALOG.find((candidate) => candidate.backend === backend);
-  return entry?.crewSearch ?? null;
+  return entry?.studioSearch ?? null;
 }
 
 /**
@@ -575,7 +575,7 @@ export function speedOffersLine(brief = false): string {
   }).join(brief ? "; " : " ");
 }
 
-/** The provider's crew speed offer, or undefined when its models run Standard only. */
+/** The provider's studio speed offer, or undefined when its models run Standard only. */
 export function speedOfferFor(providerId: string): SpeedOffer | undefined {
   return catalogEntry(providerId)?.speedOffer;
 }

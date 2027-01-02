@@ -67,7 +67,7 @@ export class SecretUseOffers {
   /** Uses whose approval card is up: a phone draws its own Allow and Deny on that card. */
   readonly cards = new UseCards();
   /**
-   * The card each waiting crew use was last drawn on, by request, and its
+   * The card each waiting studio use was last drawn on, by request, and its
    * title: a started use's consent names that card, even once the card has
    * left (`withdrawUseCard` may run before its program's start is heard).
    */
@@ -178,9 +178,9 @@ export class SecretUseOffers {
   }
 
   /**
-   * A use's approval card (INF-1690's plan, piece 2; INF-7339's plan, piece 4):
+   * A use's approval card (a plan, piece 2; a plan, piece 4):
    * the card of its own, the row it revises in place (`revises`), or a row on
-   * the card of crew uses already waiting, which it joins (docs/secrets.md,
+   * the card of studio uses already waiting, which it joins (docs/secrets.md,
    * "Uses that wait together"). A use already up draws its card again.
    */
   async offerUse(owner: Owner, request: string, notice?: string, revises?: string): Promise<void> {
@@ -192,28 +192,28 @@ export class SecretUseOffers {
       ...(joins ? { joins } : {}),
     });
     await this.drawCard(owner, card, notice, joins ? request : undefined);
-    // The earlier ask ends once its row shows this one; its crewmate hears it cancelled.
+    // The earlier ask ends once its row shows this one; its helper hears it cancelled.
     if (revises) await owner.requests.cancel(revises);
     // A phone reads which card is this use's once the card is up.
     this.host.options.changed();
   }
 
   /**
-   * A crew use: a program run a task asked for, which may share a card with
-   * other crew uses; a service's use and a use no task asked for keep their own.
+   * A studio use: a program run a task asked for, which may share a card with
+   * other studio uses; a service's use and a use no task asked for keep their own.
    */
-  private crewUse(owner: Owner, request: string): boolean {
+  private studioUse(owner: Owner, request: string): boolean {
     return (
       this.host.requesters.first(request) !== undefined &&
       owner.protected.describe(request) !== undefined
     );
   }
 
-  /** The card a new crew use joins (`UseCards.joinable`), or undefined for a card of its own. */
+  /** The card a new studio use joins (`UseCards.joinable`), or undefined for a card of its own. */
   private joinable(owner: Owner, request: string): string | undefined {
-    if (!this.crewUse(owner, request)) return undefined;
+    if (!this.studioUse(owner, request)) return undefined;
     return this.cards.joinable(
-      (one) => this.crewUse(owner, one) && owner.requests.pending(one) !== undefined,
+      (one) => this.studioUse(owner, one) && owner.requests.pending(one) !== undefined,
       (card) => this.host.offers.deciding.has(cardGroupOf(card)),
     );
   }
@@ -423,8 +423,8 @@ export class SecretUseOffers {
   }
 
   /**
-   * What a started crew program's approval gives its task beside the key: the
-   * card it was allowed on and the crewmate's reason. Only a use that waited
+   * What a started studio program's approval gives its task beside the key: the
+   * card it was allowed on and the helper's reason. Only a use that waited
    * on a card starts the `began` path for a task (`UseRequesters.began`), so
    * a run a saved decision or the task's allowance started gives none.
    */

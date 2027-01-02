@@ -4,10 +4,10 @@ import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
-// INF-14990, the captain's choice "every step with a command also gets 'I ran
+// The person's choice "every step with a command also gets 'I ran
 // it myself' ... With the button, the app takes their word instead of the
 // command's result" (docs/required-actions.md, "Confirmation and deferral"):
-// the captain's own word finishes any step done by hand or by a command, for
+// the person's own word finishes any step done by hand or by a command, for
 // the version their card shows, and never one a device's version confirms; a
 // run's exit 0 finishes only a step every part of which a command completes,
 // and a device's version only one every part of which it confirms.
@@ -73,14 +73,14 @@ describe("who may finish a step (bounded check)", () => {
         true,
       );
     });
-    const step = tasks.listOpen().find((task) => task.delivery?.captainAction);
+    const step = tasks.listOpen().find((task) => task.delivery?.personAction);
     if (!step) throw new Error("the step filed no task");
-    expect(step.delivery?.captainAction?.requirements).toHaveLength(kinds.length);
-    if (shown) tasks.delivery.presentCaptainAction(step.id);
-    const generation = step.delivery?.captainAction?.generation ?? 0;
+    expect(step.delivery?.personAction?.requirements).toHaveLength(kinds.length);
+    if (shown) tasks.delivery.presentPersonAction(step.id);
+    const generation = step.delivery?.personAction?.generation ?? 0;
     const run = { runId: "run-1", computer: "this-mac" };
 
-    const done = tasks.delivery.completeCaptainAction(
+    const done = tasks.delivery.completePersonAction(
       step.id,
       generation,
       mode,
@@ -92,7 +92,7 @@ describe("who may finish a step (bounded check)", () => {
     const row = tasks.get(step.id);
     expect(row?.status).toBe(expected ? "done" : "open");
     if (!expected) return;
-    const action = row?.delivery?.captainAction;
+    const action = row?.delivery?.personAction;
     expect(action?.state).toBe(mode === "checked" ? "checked" : "confirmed");
     expect(action?.ran).toEqual(mode === "ran" ? run : undefined);
     // The record's line saying how the step finished, as Tasks shows it.

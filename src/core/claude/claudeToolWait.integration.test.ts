@@ -16,9 +16,9 @@ import {
 } from "../../../tests/helpers/anthropicDialect";
 import { manualClock } from "../../../tests/helpers/manualClock";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PLACED_CLAUDE_ENV } from "../helper/conversations";
 import { LOCAL_MACHINE_ID, type SessionSpec } from "../session/session";
 import { boundTool } from "../session/tools";
+import { PLACED_CLAUDE_ENV } from "../workMode/conversations";
 import { CLAUDE_MODEL_PROVIDER } from "./claudeQueryCore";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
 import { claudeToolOf } from "./claudeTaskTools";
@@ -28,9 +28,9 @@ import { createClaudeSessionFactory } from "./session";
  * How long the Claude client lets one of the app's own tools wait, on the
  * SDK's own client, boxed (`tests/e2e/mockClaudeClient.ts` turn mode)
  * against a local stub API: the check piece 8 of multi-machine support
- * starts with. A crewmate whose conversation runs on a computer that runs
+ * starts with. A helper whose conversation runs on a computer that runs
  * work waits in a tool for its home, which may be out of reach for a long
- * time (docs/helper.md, "Holding a conversation").
+ * time (docs/work-mode.md, "Holding a conversation").
  *
  * The client gives a tool its server's own timeout when one is set, then
  * `MCP_TOOL_TIMEOUT`, then its default of 1e8 ms (about 28 hours, read from
@@ -58,7 +58,7 @@ const ANSWERED = "The home answered.";
  * client's input, waits at most 2 s for it to exit and only then stops it,
  * and on its way out the client still sends its tool's empty result. On a
  * stub shared by every case, that late request landed in the next case,
- * which read it as its own tool's answer (INF-3499). A case's own stub
+ * which read it as its own tool's answer. A case's own stub
  * hears only its own client, however late a client before it runs.
  */
 const stubs: StubApi[] = [];
@@ -161,7 +161,7 @@ async function waitInATool(
 }
 
 describe("how long the Claude client lets an app tool wait", () => {
-  // Intent: docs/helper.md, "Holding a conversation": the variable a computer that runs work sets must govern the app's own tools.
+  // Intent: docs/work-mode.md, "Holding a conversation": the variable a computer that runs work sets must govern the app's own tools.
   it("cuts a tool that outlasts a short MCP_TOOL_TIMEOUT: the variable governs the app's own tools", async () => {
     const result = await waitInATool({ MCP_TOOL_TIMEOUT: "1000" });
     expect(result).not.toContain(ANSWERED);
@@ -169,12 +169,12 @@ describe("how long the Claude client lets an app tool wait", () => {
     expect(result).toMatch(/"is_error":\s*true/);
   });
 
-  // Intent: the captain's F2 backstop must hear Claude give up, including when our timer cannot run during sleep.
-  it("passes Claude's give-up signal to the bound tool (INF-312 F2)", async () => {
+  // Intent: the person's F2 backstop must hear Claude give up, including when our timer cannot run during sleep.
+  it("passes Claude's give-up signal to the bound tool (HGM-312 F2)", async () => {
     let received: AbortSignal | undefined;
     // Claude answers the tool's error only once the bound tool has heard it
     // give up, so the turn cannot end, and the session cannot close, before
-    // the cancel arrives (INF-821). A lost cancel holds the answer until the
+    // the cancel arrives. A lost cancel holds the answer until the
     // test times out.
     let gaveUp!: () => void;
     const heard = new Promise<void>((resolve) => {
@@ -194,12 +194,12 @@ describe("how long the Claude client lets an app tool wait", () => {
     expect(received?.aborted).toBe(true);
   });
 
-  // Intent: the captain narrowed F3 to Claude giving up, excluding an ordinary home stop.
+  // Intent: the person narrowed F3 to Claude giving up, excluding an ordinary home stop.
   it.each([
     new Error("The home stopped the turn"),
     String(new McpError(ErrorCode.ConnectionClosed, "The turn was stopped")),
   ])(
-    "keeps the real answer on non-timeout Claude cancellation: %s (INF-312 scope)",
+    "keeps the real answer on non-timeout Claude cancellation: %s (HGM-312 scope)",
     async (reason) => {
       const stop = new AbortController();
       let finish!: () => void;
@@ -231,7 +231,7 @@ describe("how long the Claude client lets an app tool wait", () => {
   );
 
   // Intent: the same F3 scope on the real client: the home stopping a turn is not Claude giving up.
-  it("does not withdraw a request when the home interrupts the real Claude client (INF-312 scope)", async () => {
+  it("does not withdraw a request when the home interrupts the real Claude client (HGM-312 scope)", async () => {
     let received: AbortSignal | undefined;
     await waitInATool(
       PLACED_CLAUDE_ENV,
@@ -244,7 +244,7 @@ describe("how long the Claude client lets an app tool wait", () => {
     expect(received?.aborted).toBe(false);
   });
 
-  // Intent: docs/helper.md, "Holding a conversation": a conversation there waits in an app tool past the client's 28-hour default.
+  // Intent: docs/work-mode.md, "Holding a conversation": a conversation there waits in an app tool past the client's 28-hour default.
   it("waits for the tool under the wait a computer that runs work sets", async () => {
     expect(Number(PLACED_CLAUDE_ENV.MCP_TOOL_TIMEOUT)).toBeGreaterThan(1e8);
     const result = await waitInATool(PLACED_CLAUDE_ENV);

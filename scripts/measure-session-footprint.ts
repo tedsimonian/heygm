@@ -1,6 +1,6 @@
 /**
  * The session JSONL footprint measurement (task-system P5, design section 5
- * and the captain's D2 note: "the sessions are very valuable. i think later
+ * and the person's D2 note: "the sessions are very valuable. i think later
  * we would explore some scrubbing / pruning process that reduces the
  * storage need, but we shouldn't remove the entire session JSONL
  * altogether").
@@ -8,10 +8,10 @@
  * Session JSONL is the one unbounded store by choice. This is the
  * measurement half of the retention story (`docs/task-retention.md` holds
  * the proposal): an OFFLINE, read-only walk of every session file the app
- * keeps - each crewmate's `crewmates/<taskId>/sessions/`, the Firstmate's
- * `firstmate/sessions/` and `firstmate/claude/` (copies and served sidecars),
+ * keeps - each helper's `helpers/<taskId>/sessions/`, the GM's
+ * `gm/sessions/` and `gm/claude/` (copies and served sidecars),
  * and the supervision session's rolling dir - joined to the `tasks` table
- * (status, close time) and broken down by what each byte IS: a captain or
+ * (status, close time) and broken down by what each byte IS: a person or
  * brief turn, assistant text, thinking, a tool call, a tool result, the
  * Claude client's copy of a tool result, an image, an attachment the client
  * added to a turn, framing. Pi's lines and the Claude client's are both
@@ -38,12 +38,12 @@ import { defaultUserDataDir } from "./dispatch-corpus/userData.ts";
 
 /**
  * Where a session file's bytes go. `turns` is what the D2 note keeps
- * (captain words, briefs, steers, assistant text: the conversation);
+ * (person words, briefs, steers, assistant text: the conversation);
  * `toolResults`, `toolResultCopies`, `images` and `thinking` are what a
  * pass would weigh.
  */
 export const BYTE_CLASSES = [
-  /** User-role text: the brief, steers, the captain's words, [fm-op] wakes. */
+  /** User-role text: the brief, steers, the person's words, [gm-op] wakes. */
   "userText",
   /** Assistant text: reports, answers, narration. */
   "assistantText",
@@ -286,7 +286,7 @@ export function readTaskRows(dbPath: string): Map<string, TaskRowLite> {
   return rows;
 }
 
-export type CrewmateFootprint = {
+export type HelperFootprint = {
   taskId: string;
   key: string | null;
   /** The record's status, or "unknown" when no row exists for the directory. */
@@ -313,11 +313,11 @@ export type FootprintReport = {
   /** Whether a database was found to join against. */
   database: boolean;
   totals: FootprintTotals;
-  singletons: { firstmate: FootprintTotals; supervision: FootprintTotals };
-  crewmates: CrewmateFootprint[];
+  singletons: { gm: FootprintTotals; supervision: FootprintTotals };
+  helpers: HelperFootprint[];
   byStatus: Record<string, { tasks: number; bytes: number }>;
   /**
-   * What the D2 note's pass would weigh: closed crewmate sessions older
+   * What the D2 note's pass would weigh: closed helper sessions older
    * than the window, their bytes, and the share that is tool results,
    * their copies, images and thinking (the drop candidates) versus turns
    * (kept).
@@ -362,32 +362,32 @@ export function measureSessionFootprint(options: MeasureOptions): FootprintRepor
   const now = options.now ?? Date.now();
   const olderThanDays = options.olderThanDays ?? 30;
   const userData = resolve(options.userDataDir);
-  const dbPath = join(userData, "firstmate.db");
+  const dbPath = join(userData, "gm.db");
   const tasks = readTaskRows(dbPath);
 
-  const firstmate = totalsOf(
+  const gm = totalsOf(
     ["sessions", "claude"].flatMap((dir) =>
-      jsonlFilesIn(join(userData, "firstmate", dir)).map(measureFile),
+      jsonlFilesIn(join(userData, "gm", dir)).map(measureFile),
     ),
   );
   const supervision = totalsOf(
     jsonlFilesIn(join(userData, "supervision", "sessions")).map(measureFile),
   );
 
-  const crewmatesDir = join(userData, "crewmates");
-  const crewmates: CrewmateFootprint[] = [];
-  const dirs = existsSync(crewmatesDir)
-    ? readdirSync(crewmatesDir, { withFileTypes: true })
+  const helpersDir = join(userData, "helpers");
+  const helpers: HelperFootprint[] = [];
+  const dirs = existsSync(helpersDir)
+    ? readdirSync(helpersDir, { withFileTypes: true })
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name)
         .sort()
     : [];
   for (const taskId of dirs) {
-    const files = jsonlFilesIn(join(crewmatesDir, taskId, "sessions")).map(measureFile);
+    const files = jsonlFilesIn(join(helpersDir, taskId, "sessions")).map(measureFile);
     const totals = totalsOf(files);
     const row = tasks.get(taskId);
     const closedAt = row?.closed_at ?? null;
-    crewmates.push({
+    helpers.push({
       taskId,
       key: row?.key ?? null,
       status: row?.status ?? "unknown",
@@ -401,36 +401,36 @@ export function measureSessionFootprint(options: MeasureOptions): FootprintRepor
   }
 
   const byStatus: FootprintReport["byStatus"] = {};
-  for (const crewmate of crewmates) {
-    const entry = byStatus[crewmate.status] ?? { tasks: 0, bytes: 0 };
+  for (const helper of helpers) {
+    const entry = byStatus[helper.status] ?? { tasks: 0, bytes: 0 };
     entry.tasks += 1;
-    entry.bytes += crewmate.bytes;
-    byStatus[crewmate.status] = entry;
+    entry.bytes += helper.bytes;
+    byStatus[helper.status] = entry;
   }
 
-  const candidates = crewmates.filter(
-    (crewmate) => crewmate.closedDays !== null && crewmate.closedDays >= olderThanDays,
+  const candidates = helpers.filter(
+    (helper) => helper.closedDays !== null && helper.closedDays >= olderThanDays,
   );
   const candidateClasses = emptyBreakdown();
-  for (const crewmate of candidates) addBreakdown(candidateClasses, crewmate.classes);
+  for (const helper of candidates) addBreakdown(candidateClasses, helper.classes);
 
   const allClasses = emptyBreakdown();
-  addBreakdown(allClasses, firstmate.classes);
+  addBreakdown(allClasses, gm.classes);
   addBreakdown(allClasses, supervision.classes);
-  for (const crewmate of crewmates) addBreakdown(allClasses, crewmate.classes);
+  for (const helper of helpers) addBreakdown(allClasses, helper.classes);
 
   return {
     measuredAt: now,
     userData,
     database: tasks.size > 0 || existsSync(dbPath),
     totals: {
-      files: firstmate.files + supervision.files + crewmates.reduce((n, c) => n + c.files, 0),
-      bytes: firstmate.bytes + supervision.bytes + crewmates.reduce((n, c) => n + c.bytes, 0),
-      lines: firstmate.lines + supervision.lines + crewmates.reduce((n, c) => n + c.lines, 0),
+      files: gm.files + supervision.files + helpers.reduce((n, c) => n + c.files, 0),
+      bytes: gm.bytes + supervision.bytes + helpers.reduce((n, c) => n + c.bytes, 0),
+      lines: gm.lines + supervision.lines + helpers.reduce((n, c) => n + c.lines, 0),
       classes: allClasses,
     },
-    singletons: { firstmate, supervision },
-    crewmates,
+    singletons: { gm, supervision },
+    helpers,
     byStatus,
     candidates: {
       olderThanDays,
@@ -486,7 +486,7 @@ const USAGE = `measure-session-footprint: size and classify every session JSONL 
 
   --user-data <dir>        the app's userData (default: this machine's)
   --out <file>             write the JSON report here
-  --older-than-days <n>    the candidate window for closed crewmate sessions (default 30)
+  --older-than-days <n>    the candidate window for closed helper sessions (default 30)
 `;
 
 function human(bytes: number): string {
@@ -505,12 +505,12 @@ export function summarize(report: FootprintReport): string {
   const lines = [
     `sessions under ${report.userData}${report.database ? "" : " (no database found; statuses unknown)"}`,
     `  ${totals.files} files, ${totals.lines} lines, ${human(totals.bytes)}`,
-    `  firstmate ${human(report.singletons.firstmate.bytes)} · supervision ${human(report.singletons.supervision.bytes)} · crewmates ${human(report.crewmates.reduce((n, c) => n + c.bytes, 0))} across ${report.crewmates.length} tasks`,
+    `  gm ${human(report.singletons.gm.bytes)} · supervision ${human(report.singletons.supervision.bytes)} · helpers ${human(report.helpers.reduce((n, c) => n + c.bytes, 0))} across ${report.helpers.length} tasks`,
     "  by class:",
     ...BYTE_CLASSES.map(
       (key) => `    ${key.padEnd(16)} ${human(totals.classes[key]).padStart(10)}  ${share(totals.classes[key], totals.bytes)}`,
     ),
-    "  crewmates by status:",
+    "  helpers by status:",
     ...Object.entries(report.byStatus)
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([status, entry]) => `    ${status.padEnd(10)} ${String(entry.tasks).padStart(5)} tasks  ${human(entry.bytes).padStart(10)}`),

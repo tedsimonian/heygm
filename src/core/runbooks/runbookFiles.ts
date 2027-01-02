@@ -5,7 +5,11 @@ import {
   type RunbookRule,
   readRunbookRules,
 } from "../../shared/runbookRules";
-import { crewSectionsOf, type RunbookManifest, runbookManifestSchema } from "../../shared/runbooks";
+import {
+  type RunbookManifest,
+  runbookManifestSchema,
+  studioSectionsOf,
+} from "../../shared/runbooks";
 import { findUnknownAppToolPlaceholders } from "../axi/appToolWords";
 import { readCardSections } from "./cardSections";
 import { readReaderOffers } from "./readerOffers";
@@ -278,11 +282,8 @@ export function checkRunbookFiles(
     };
     walkSkills(reference(manifest.skills));
   }
-  const crewFiles = new Set(crewSectionsOf(manifest).map((section) => section.file));
-  for (const file of [
-    manifest.firstmate,
-    ...crewSectionsOf(manifest).map((section) => section.file),
-  ]) {
+  const studioFiles = new Set(studioSectionsOf(manifest).map((section) => section.file));
+  for (const file of [manifest.gm, ...studioSectionsOf(manifest).map((section) => section.file)]) {
     if (!file) continue;
     const path = reference(file);
     if (!lstatSync(path).isFile())
@@ -304,7 +305,7 @@ export function checkRunbookFiles(
         file,
         "Make the JSON file hold one string.",
       );
-    if (crewFiles.has(file) && typeof body === "string") checkPlaceholders(body, path);
+    if (studioFiles.has(file) && typeof body === "string") checkPlaceholders(body, path);
   }
   readCardSections(root, manifest);
   readReaderOffers(root, manifest);

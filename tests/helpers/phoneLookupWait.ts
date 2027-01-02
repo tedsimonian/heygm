@@ -1,7 +1,7 @@
 import type { ChildProcess } from "node:child_process";
 import { phoneWebLaunchObservationMs } from "./phoneWebStacks.ts";
 
-// INF-1936: retain the approved bounded proxy-sample duration and cadence.
+// Retain the approved bounded proxy-sample duration and cadence.
 export const phoneDiagnosticSampleSeconds = 5;
 export const phoneDiagnosticSampleIntervalMs = 100;
 

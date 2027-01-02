@@ -13,7 +13,7 @@ import { GUIDED_MERGE_MARKER, GUIDED_MERGE_STEER, guidedMerge } from "./guidedMe
 import { KEPT_MERGE_MARKER, KEPT_MERGE_REPAIR, keptMerge } from "./keptMerge";
 
 /**
- * INF-1342: the alpha's loaded Mac run must not turn a git job receipt into
+ * The alpha's loaded Mac run must not turn a git job receipt into
  * a repair with missing heads. Replay both shell completion orders using
  * real disposable git output and the bash tool's receipt/exit protocol.
  * The Electron journey owns the merge; this test owns the scripted model's
@@ -26,7 +26,7 @@ function conversation(scenario: Scenario, user: string) {
     const body = JSON.stringify({ messages });
     return answer({
       body,
-      isFirstmate: false,
+      isGm: false,
       wantsStream: true,
       latestUserTail: body,
       hasToolResults: messages.length > 1,
@@ -142,13 +142,13 @@ for (const { scenario, marker, repair } of CASES) {
                   jobExitWake(
                     {
                       jobId,
-                      ownerId: "crewmate",
+                      ownerId: "helper",
                       command: String(call.args.command),
                       exitCode: 0,
                       durationMs: SYNC_CAP_MS + 1,
                       tail: output,
                     },
-                    "crewmate",
+                    "helper",
                   ),
                 ),
               },

@@ -16,7 +16,7 @@ function edges(height: number, shell: number) {
 }
 
 describe("promptShellMax", () => {
-  it("lets the shell grow exactly to the Firstmate's frame and no further", () => {
+  it("lets the shell grow exactly to the GM's frame and no further", () => {
     for (const height of [640, 800, 1080]) {
       const max = promptShellMax(height);
       const at = edges(height, max);

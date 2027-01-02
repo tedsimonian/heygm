@@ -8,12 +8,12 @@ import {
 
 /**
  * The line the host puts at the top of a merge card behind its change
- * (INF-4031, `settleCardFacts`). It keeps the merge it took off, so the
+ * (`settleCardFacts`). It keeps the merge it took off, so the
  * card current again gets it back and every reader of "the open merge
  * card" still finds the card while its Merge is held.
  */
 export const HELD_LINE = new RegExp(
-  `<p class="inf-panel" ${MERGE_HELD_MARK}="([^"]*)">[\\s\\S]*?</p>`,
+  `<p class="gm-panel" ${MERGE_HELD_MARK}="([^"]*)">[\\s\\S]*?</p>`,
 );
 
 const unescaped = (text: string): string =>
@@ -56,12 +56,12 @@ export function mergeActionsOf(card: Pick<Card, "actions"> & { body?: string }):
 }
 
 /**
- * An authored body without the host's held mark (INF-4031): only the host
+ * An authored body without the host's held mark: only the host
  * writes the line, so a body an agent sends never carries one.
  */
 export function withoutHeldMark(body: string): string {
   if (!body.includes(MERGE_HELD_MARK)) return body;
   return body
     .replace(new RegExp(HELD_LINE.source, "g"), "")
-    .replaceAll(MERGE_HELD_MARK, "data-inf-quoted");
+    .replaceAll(MERGE_HELD_MARK, "data-gm-quoted");
 }

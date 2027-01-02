@@ -187,11 +187,11 @@ function dialWhy(caught: unknown): HomeDialWhy {
 
 /**
  * A device's side of your devices' check (`home-move-reach-devices`): a
- * computer that runs work answering `inf:home:dial`, or a window answering
- * `inf:devices:reach`, dials every address it was asked at once, pinned to
+ * computer that runs work answering `gm:home:dial`, or a window answering
+ * `gm:devices:reach`, dials every address it was asked at once, pinned to
  * the pin the home sent, and answers each with why where that key did not
  * answer. A Tailscale address is dialed through `throughTailscale` too, the
- * device's own built-in Tailscale while it runs, as it reaches the first mate
+ * device's own built-in Tailscale while it runs, as it reaches the GM
  * there after the move.
  */
 export async function answerDial(
@@ -262,14 +262,14 @@ function dialEitherWay(
   });
 }
 
-/** A window's answer to `inf:devices:reach`, asked by the home over `inf:view:ask`. */
+/** A window's answer to `gm:devices:reach`, asked by the home over `gm:view:ask`. */
 export async function answerReachAsk(
   args: readonly unknown[],
   dial: ReachDial = pinnedReach,
   throughTailscale?: ReachDial | null,
   signal?: AbortSignal,
 ): Promise<HomeDialAnswer> {
-  const [ask] = parseInvokeRequest("inf:devices:reach", args);
+  const [ask] = parseInvokeRequest("gm:devices:reach", args);
   return answerDial(ask, dial, REACH_DIAL_MS, throughTailscale, signal);
 }
 
@@ -308,8 +308,8 @@ export type ReachListenerOptions = {
   addresses: () => string[];
   /**
    * Listens on its built-in Tailscale device while it is on
-   * (`ClientTailscaleDialer.listen`), at `CONNECTION_PORT`, where the first
-   * mate started here listens over Tailscale; absent where it has none.
+   * (`ClientTailscaleDialer.listen`), at `CONNECTION_PORT`, where the
+   * GM started here listens over Tailscale; absent where it has none.
    */
   tailnet?: TailnetListen;
   /** Its built-in Tailscale addresses while the device runs, as its status reads them; absent where it has none. */
@@ -327,8 +327,8 @@ export type ReachListenerOptions = {
  * is read or written on it. With built-in Tailscale on, it listens there
  * too, through whichever process holds its Tailscale device, and offers its
  * Tailscale addresses after its own. It listens `HOME_REACH_LISTEN_MS` from
- * the last ask, and stops at `close`, which an arrive calls before the first
- * mate starts here and listens at the same addresses.
+ * the last ask, and stops at `close`, which an arrive calls before the
+ * GM starts here and listens at the same addresses.
  */
 export class ReachListener {
   private readonly servers = new Map<
@@ -349,7 +349,7 @@ export class ReachListener {
   constructor(private readonly options: ReachListenerOptions) {}
 
   /**
-   * The addresses a move offers (`inf:home:ready`, `inf:home:arrive`): its
+   * The addresses a move offers (`gm:home:ready`, `gm:home:arrive`): its
    * own, then its built-in Tailscale ones as its status reads them, or, where
    * another process holds its Tailscale device, as its last listen there
    * heard them.

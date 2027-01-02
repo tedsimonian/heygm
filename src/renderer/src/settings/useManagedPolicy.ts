@@ -2,7 +2,7 @@ import type { ManagedPolicy } from "@shared/managedPolicy";
 import { useEffect, useState } from "react";
 import { followPolicy } from "../app/followPolicy";
 
-/** The first mate's computer's policy as the window last heard it (`followPolicy`); null before the first read. */
+/** The GM's computer's policy as the window last heard it (`followPolicy`); null before the first read. */
 export function useManagedPolicy(): ManagedPolicy | null {
   return useManagedPolicyRead().policy;
 }

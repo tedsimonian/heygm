@@ -20,7 +20,7 @@ object PhoneContract {
     const val secretsBring = "secrets-bring"
     const val secretBringCardPrefix = "card-secrets-bring-"
     const val cardAnswerSkipped = "card-answer-skipped"
-    const val cardAnsweredByCrewmate = "card-answered-by-crewmate"
+    const val cardAnsweredByHelper = "card-answered-by-helper"
     const val settingsCurrent = "settings-current"
     const val cardDrafts = "card-drafts"
     const val feedPushStamp = "feed-push-stamp"
@@ -52,13 +52,13 @@ object PhoneContract {
     const val callOutput = "call-output"
     const val callVoiceCardIds = "call-voice-card-ids"
     const val callBetweenParts = "call-between-parts"
-    const val callLive = "inf:call:live"
+    const val callLive = "gm:call:live"
     const val callAudioInRate = 16000
     const val callAudioOutRate = 24000
     const val takeBackMessage = "take-back-message"
     const val ownThemesWorked = "own-themes-worked"
-    const val crewGrouping = "crew-grouping"
-    const val crewGroupingNone = "crew-grouping-none"
+    const val studioGrouping = "studio-grouping"
+    const val studioGroupingNone = "studio-grouping-none"
     const val automationSeveralTimes = "automation-several-times"
     const val automationPreviewRule = "automation-preview-rule"
     const val projectFileRules = "project-file-rules"
@@ -66,9 +66,9 @@ object PhoneContract {
     const val sentPictures = "sent-pictures"
     const val sentFiles = "sent-files"
     const val pictureSets = "message-picture-sets"
-    const val crewmateTabFiles = "crewmate-tab-files"
-    const val crewmateTranscriptHeld = "crewmate-transcript-held"
-    const val crewmateTranscriptTails = "crewmate-transcript-tails"
+    const val helperTabFiles = "helper-tab-files"
+    const val helperTranscriptHeld = "helper-transcript-held"
+    const val helperTranscriptTails = "helper-transcript-tails"
     const val cardLabelFacts = "card-label-facts"
     const val pastCardFiles = "past-card-files"
     const val planStepsInBody = "plan-steps-in-body"
@@ -83,40 +83,40 @@ object PhoneContract {
     const val shareHiddenWord = 200
     const val shareName = 60
     const val takeBackWindowMs: Double = 60000.0
-    const val cards = "inf:cards:list"
-    const val feed = "inf:feed:recent"
+    const val cards = "gm:cards:list"
+    const val feed = "gm:feed:recent"
     val hereWords = listOf("This computer", "this computer")
     const val placeThis = "placeThisComputer"
     const val placeHere = "placeHere"
-    const val welcomeBodyMark = "data-inf-app-body=\"welcome\""
-    const val mergeHeldMark = "data-inf-merge-held"
+    const val welcomeBodyMark = "data-gm-app-body=\"welcome\""
+    const val mergeHeldMark = "data-gm-merge-held"
     const val welcomeTitle = "How we work"
-    const val cardWordsMark = "data-inf-card-words"
+    const val cardWordsMark = "data-gm-card-words"
     const val saidList = "[list]"
     const val saidTally = "[tally]"
     const val placeOn = "placeOn"
 }
 
 enum class PhoneCardRequest(val raw: String) {
-    `act`("inf:cards:act"),
-    `close`("inf:cards:close"),
-    `seen`("inf:cards:seen"),
-    `seenUpdate`("inf:cards:seen-update"),
-    `thread`("inf:cards:thread"),
-    `past`("inf:cards:past"),
-    `reply`("inf:cards:reply"),
-    `picture`("inf:cards:picture"),
-    `typeface`("inf:cards:typeface"),
-    `media`("inf:cards:media"),
-    `data`("inf:cards:data"),
-    `library`("inf:cards:library"),
-    `log`("inf:cards:log"),
-    `minimize`("inf:cards:minimize"),
-    `noteDone`("inf:cards:note-done"),
-    `drafts`("inf:cards:drafts"),
-    `draft`("inf:cards:draft"),
-    `file`("inf:cards:file"),
-    `show`("inf:cards:show"),
+    `act`("gm:cards:act"),
+    `close`("gm:cards:close"),
+    `seen`("gm:cards:seen"),
+    `seenUpdate`("gm:cards:seen-update"),
+    `thread`("gm:cards:thread"),
+    `past`("gm:cards:past"),
+    `reply`("gm:cards:reply"),
+    `picture`("gm:cards:picture"),
+    `typeface`("gm:cards:typeface"),
+    `media`("gm:cards:media"),
+    `data`("gm:cards:data"),
+    `library`("gm:cards:library"),
+    `log`("gm:cards:log"),
+    `minimize`("gm:cards:minimize"),
+    `noteDone`("gm:cards:note-done"),
+    `drafts`("gm:cards:drafts"),
+    `draft`("gm:cards:draft"),
+    `file`("gm:cards:file"),
+    `show`("gm:cards:show"),
     ;
 
     val changes: Boolean
@@ -131,89 +131,89 @@ enum class PhoneCardRequest(val raw: String) {
 }
 
 enum class PhoneRequest(val raw: String) {
-    `converse`("inf:converse"),
-    `lastTurn`("inf:conversation:last-turn"),
-    `board`("inf:tasks:board"),
-    `conversation`("inf:conversation:thread"),
-    `detail`("inf:tasks:detail"),
-    `search`("inf:tasks:search"),
-    `crew`("inf:tasks:crewmate"),
-    `live`("inf:tasks:crewmate:live"),
-    `result`("inf:tasks:crewmate:result"),
-    `run`("inf:task:run"),
-    `pin`("inf:task:pin"),
-    `steer`("inf:task:steer"),
-    `interrupt`("inf:task:interrupt"),
-    `notifications`("inf:settings:notifications:get"),
-    `conversationState`("inf:conversation:state"),
-    `computers`("inf:computers:presence"),
-    `secretApprovals`("inf:secrets:approvals"),
-    `secretEnroll`("inf:secrets:enroll"),
-    `secretDecide`("inf:secrets:decide"),
-    `secretKeep`("inf:secrets:keep"),
-    `secretBring`("inf:secrets:bring"),
-    `integrations`("inf:integrations:list"),
-    `signIn`("inf:integrations:sign-in"),
-    `signInReturn`("inf:integrations:sign-in-return"),
-    `signInCancel`("inf:integrations:sign-in-cancel"),
-    `integrationRemove`("inf:integrations:remove"),
-    `keepClient`("inf:integrations:client"),
-    `integrationCheck`("inf:integrations:check"),
-    `otherAccount`("inf:integrations:other-account"),
-    `accounts`("inf:accounts:list"),
-    `quota`("inf:quota:snapshot"),
-    `providers`("inf:auth:providers"),
-    `devicesShown`("inf:devices:shown"),
-    `deviceSignIns`("inf:devices:sign-ins"),
-    `firstmateAccount`("inf:settings:firstmate-account:get"),
-    `automations`("inf:automation:list"),
-    `automationHistory`("inf:automation:history"),
-    `automationPreview`("inf:automation:preview"),
-    `automationProjects`("inf:projects:list"),
-    `automationApply`("inf:automation:apply"),
-    `automationState`("inf:automation:state"),
-    `automationPauseAll`("inf:automation:pause-all"),
-    `automationSave`("inf:automation:save"),
-    `usageSummary`("inf:usage:summary"),
-    `projects`("inf:repos:list"),
-    `projectsFolder`("inf:repos:folder"),
-    `projectConfigure`("inf:repos:configure"),
-    `runbooks`("inf:settings:runbooks:get"),
-    `runbookSet`("inf:settings:runbooks:set"),
-    `runbookApply`("inf:settings:runbooks:apply"),
-    `homeUpdate`("inf:home-update:status"),
-    `homeUpdateInstall`("inf:home-update:install"),
-    `homeUpdateLater`("inf:home-update:later"),
-    `homeUpdateCheck`("inf:home-update:check"),
-    `devicesPush`("inf:devices:push"),
-    `devicesPhoneTailscale`("inf:devices:phone-tailscale"),
-    `takeBack`("inf:conversation:take-back"),
-    `liveVoice`("inf:settings:live-voice"),
-    `callShown`("inf:call:shown"),
-    `callStart`("inf:call:start"),
-    `callAudio`("inf:call:audio"),
-    `callCard`("inf:call:card"),
-    `callEnd`("inf:call:end"),
-    `callMoved`("inf:call:moved"),
-    `callOutput`("inf:call:output"),
-    `crewGrouping`("inf:settings:crew-grouping:get"),
-    `ownThemes`("inf:settings:own-themes:get"),
-    `sentPicture`("inf:pictures:sent"),
-    `firstRun`("inf:app:first-run"),
-    `viewAnswer`("inf:view:answer"),
-    `devicesAddedAddressAdd`("inf:devices:added-address:add"),
-    `reportPreview`("inf:settings:sharing:report-preview"),
-    `report`("inf:settings:sharing:report"),
-    `cardLinks`("inf:card-links:get"),
-    `cardLinkCard`("inf:card-links:card"),
-    `cardLinkPreview`("inf:card-links:preview"),
-    `cardLinkCreate`("inf:card-links:create"),
-    `cardLinkUpdate`("inf:card-links:update"),
-    `cardLinkEnd`("inf:card-links:end"),
-    `cardLinkDecision`("inf:card-links:show-decision"),
-    `cardLinkCounts`("inf:card-link-input:counts"),
-    `cardLinkInput`("inf:card-link-input:card"),
-    `cardLinkRemove`("inf:card-link-input:remove"),
+    `converse`("gm:converse"),
+    `lastTurn`("gm:conversation:last-turn"),
+    `board`("gm:tasks:board"),
+    `conversation`("gm:conversation:thread"),
+    `detail`("gm:tasks:detail"),
+    `search`("gm:tasks:search"),
+    `studio`("gm:tasks:helper"),
+    `live`("gm:tasks:helper:live"),
+    `result`("gm:tasks:helper:result"),
+    `run`("gm:task:run"),
+    `pin`("gm:task:pin"),
+    `steer`("gm:task:steer"),
+    `interrupt`("gm:task:interrupt"),
+    `notifications`("gm:settings:notifications:get"),
+    `conversationState`("gm:conversation:state"),
+    `computers`("gm:computers:presence"),
+    `secretApprovals`("gm:secrets:approvals"),
+    `secretEnroll`("gm:secrets:enroll"),
+    `secretDecide`("gm:secrets:decide"),
+    `secretKeep`("gm:secrets:keep"),
+    `secretBring`("gm:secrets:bring"),
+    `integrations`("gm:integrations:list"),
+    `signIn`("gm:integrations:sign-in"),
+    `signInReturn`("gm:integrations:sign-in-return"),
+    `signInCancel`("gm:integrations:sign-in-cancel"),
+    `integrationRemove`("gm:integrations:remove"),
+    `keepClient`("gm:integrations:client"),
+    `integrationCheck`("gm:integrations:check"),
+    `otherAccount`("gm:integrations:other-account"),
+    `accounts`("gm:accounts:list"),
+    `quota`("gm:quota:snapshot"),
+    `providers`("gm:auth:providers"),
+    `devicesShown`("gm:devices:shown"),
+    `deviceSignIns`("gm:devices:sign-ins"),
+    `gmAccount`("gm:settings:gm-account:get"),
+    `automations`("gm:automation:list"),
+    `automationHistory`("gm:automation:history"),
+    `automationPreview`("gm:automation:preview"),
+    `automationProjects`("gm:projects:list"),
+    `automationApply`("gm:automation:apply"),
+    `automationState`("gm:automation:state"),
+    `automationPauseAll`("gm:automation:pause-all"),
+    `automationSave`("gm:automation:save"),
+    `usageSummary`("gm:usage:summary"),
+    `projects`("gm:repos:list"),
+    `projectsFolder`("gm:repos:folder"),
+    `projectConfigure`("gm:repos:configure"),
+    `runbooks`("gm:settings:runbooks:get"),
+    `runbookSet`("gm:settings:runbooks:set"),
+    `runbookApply`("gm:settings:runbooks:apply"),
+    `homeUpdate`("gm:home-update:status"),
+    `homeUpdateInstall`("gm:home-update:install"),
+    `homeUpdateLater`("gm:home-update:later"),
+    `homeUpdateCheck`("gm:home-update:check"),
+    `devicesPush`("gm:devices:push"),
+    `devicesPhoneTailscale`("gm:devices:phone-tailscale"),
+    `takeBack`("gm:conversation:take-back"),
+    `liveVoice`("gm:settings:live-voice"),
+    `callShown`("gm:call:shown"),
+    `callStart`("gm:call:start"),
+    `callAudio`("gm:call:audio"),
+    `callCard`("gm:call:card"),
+    `callEnd`("gm:call:end"),
+    `callMoved`("gm:call:moved"),
+    `callOutput`("gm:call:output"),
+    `studioGrouping`("gm:settings:studio-grouping:get"),
+    `ownThemes`("gm:settings:own-themes:get"),
+    `sentPicture`("gm:pictures:sent"),
+    `firstRun`("gm:app:first-run"),
+    `viewAnswer`("gm:view:answer"),
+    `devicesAddedAddressAdd`("gm:devices:added-address:add"),
+    `reportPreview`("gm:settings:sharing:report-preview"),
+    `report`("gm:settings:sharing:report"),
+    `cardLinks`("gm:card-links:get"),
+    `cardLinkCard`("gm:card-links:card"),
+    `cardLinkPreview`("gm:card-links:preview"),
+    `cardLinkCreate`("gm:card-links:create"),
+    `cardLinkUpdate`("gm:card-links:update"),
+    `cardLinkEnd`("gm:card-links:end"),
+    `cardLinkDecision`("gm:card-links:show-decision"),
+    `cardLinkCounts`("gm:card-link-input:counts"),
+    `cardLinkInput`("gm:card-link-input:card"),
+    `cardLinkRemove`("gm:card-link-input:remove"),
     ;
 
     val changes: Boolean
@@ -565,8 +565,8 @@ object PhoneTaskRowWords {
         get() = PhoneMessages.`nowPanelRowMaintainers`()
     val putOff: String
         get() = PhoneMessages.`nowPanelRowPutOff`()
-    val firstmate: String
-        get() = PhoneMessages.`nowPanelRowFirstmate`()
+    val gm: String
+        get() = PhoneMessages.`nowPanelRowGm`()
     val reachConnecting: String
         get() = PhoneMessages.`nowPanelRowConnecting`()
     val reachUpdating: String
@@ -618,8 +618,8 @@ object PhoneRecordWords {
         get() = PhoneMessages.`taskTabCards`()
     val activity: String
         get() = PhoneMessages.`taskTabActivity`()
-    val crewmate: String
-        get() = PhoneMessages.`taskTabCrewmate`()
+    val helper: String
+        get() = PhoneMessages.`taskTabHelper`()
     val next: Map<String, String>
         get() = mapOf("start" to PhoneMessages.`recordStart`(), "try-again" to PhoneMessages.`recordTryAgain`(), "starting" to PhoneMessages.`recordStarting`(), "start-again" to PhoneMessages.`recordStartAgain`(), "continue" to PhoneMessages.`recordContinue`(), "show-card" to PhoneMessages.`recordShowCard`(), "answer-done" to PhoneMessages.`cardAnswerDone`())
     val dropTask: String
@@ -628,36 +628,36 @@ object PhoneRecordWords {
         get() = PhoneMessages.`recordDropCancel`()
     val dropReviewStale: String
         get() = PhoneMessages.`recordDropReviewStale`()
-    val crewWorking: String
-        get() = PhoneMessages.`crewmateWorking`()
-    val crewStop: String
-        get() = PhoneMessages.`crewmateStop`()
-    val crewStopping: String
-        get() = PhoneMessages.`crewmateStopping`()
-    val crewIdle: String
-        get() = PhoneMessages.`crewmateIdle`()
-    val crewWaiting: String
-        get() = PhoneMessages.`crewmateWaiting`()
-    val crewPaused: String
-        get() = PhoneMessages.`crewmatePaused`()
-    val crewClosed: String
-        get() = PhoneMessages.`crewmateClosed`()
-    val crewField: String
-        get() = PhoneMessages.`crewmateField`()
-    val crewPlaceholderWorking: String
-        get() = PhoneMessages.`crewmatePlaceholderWorking`()
-    val crewPlaceholderIdle: String
-        get() = PhoneMessages.`crewmatePlaceholderIdle`()
-    val crewEmpty: String
-        get() = PhoneMessages.`crewmateEmpty`()
-    val crewUnreadable: String
-        get() = PhoneMessages.`crewmateUnreadable`()
-    val crewBrief: String
-        get() = PhoneMessages.`crewmateBrief`()
-    val crewFirstmate: String
-        get() = PhoneMessages.`crewmateFirstmate`()
-    val crewApp: String
-        get() = PhoneMessages.`crewmateApp`()
+    val studioWorking: String
+        get() = PhoneMessages.`helperWorking`()
+    val studioStop: String
+        get() = PhoneMessages.`helperStop`()
+    val studioStopping: String
+        get() = PhoneMessages.`helperStopping`()
+    val studioIdle: String
+        get() = PhoneMessages.`helperIdle`()
+    val studioWaiting: String
+        get() = PhoneMessages.`helperWaiting`()
+    val studioPaused: String
+        get() = PhoneMessages.`helperPaused`()
+    val studioClosed: String
+        get() = PhoneMessages.`helperClosed`()
+    val studioField: String
+        get() = PhoneMessages.`helperField`()
+    val studioPlaceholderWorking: String
+        get() = PhoneMessages.`helperPlaceholderWorking`()
+    val studioPlaceholderIdle: String
+        get() = PhoneMessages.`helperPlaceholderIdle`()
+    val studioEmpty: String
+        get() = PhoneMessages.`helperEmpty`()
+    val studioUnreadable: String
+        get() = PhoneMessages.`helperUnreadable`()
+    val studioBrief: String
+        get() = PhoneMessages.`helperBrief`()
+    val studioGm: String
+        get() = PhoneMessages.`helperGm`()
+    val studioApp: String
+        get() = PhoneMessages.`helperApp`()
     val care: Map<String, String>
         get() = mapOf("quick" to PhoneMessages.`feedCareQuick`(), "standard" to PhoneMessages.`feedCareStandard`(), "reviewed" to PhoneMessages.`feedCareReviewed`())
     val policyDelivery: Map<String, String>
@@ -679,12 +679,12 @@ object PhonePastEnding {
     fun words(ended: String?, endedBy: String?, label: String?, actionId: String?): String {
         val shown = label ?: PhoneMessages.`pastEndingAnOption`()
         val how = ended ?: "unknown"
-        val by = endedBy ?: "captain"
+        val by = endedBy ?: "person"
         return when {
             how == "chose" && actionId == "settled-by-reply" -> PhoneMessages.`pastEndingSettledByReply`()
             how == "chose" && actionId == "put-off-by-reply" -> PhoneMessages.`pastEndingPutOffByReply`()
-            how == "chose" && (by == "firstmate") -> PhoneMessages.`pastEndingFirstmateChose`(`label` = shown)
-            how == "chose" && (by == "crewmate") -> PhoneMessages.`pastEndingCrewmateChose`(`label` = shown)
+            how == "chose" && (by == "gm") -> PhoneMessages.`pastEndingGmChose`(`label` = shown)
+            how == "chose" && (by == "helper") -> PhoneMessages.`pastEndingHelperChose`(`label` = shown)
             how == "chose" && (by == "host") -> PhoneMessages.`pastEndingChosenAutomatically`(`label` = shown)
             how == "chose" -> PhoneMessages.`pastEndingYouChose`(`label` = shown)
             how == "dismissed" -> PhoneMessages.`pastEndingDismissed`()
@@ -701,7 +701,7 @@ object PhonePastEnding {
 object PhoneSSHCommand {
     const val header = "heygm-phone-link"
     const val version = "1"
-    const val link = "/bin/sh -c 'h=heygm-phone-link; set -- \"\$HEYGM_USER_DATA_DIR\" \"\$HOME/Library/Application Support/heygm\" \"\${XDG_CONFIG_HOME:-\$HOME/.config}/heygm\" \"\$HOME/.config/heygm\" \"\$HOME/Library/Application Support/heygm-dev\" \"\${XDG_CONFIG_HOME:-\$HOME/.config}/heygm-dev\"; d=; for c do if [ -n \"\$c\" ] && [ -r \"\$c/phone-door/key\" ] && [ -r \"\$c/phone-door/address\" ]; then d=\$c; break; fi; done; if [ -z \"\$d\" ]; then for c in \"\$@\" \"\$HOME/Library/Application Support/firstmate-3000\" \"\$HOME/.config/firstmate-3000\"; do l=\$(readlink \"\$c/SingletonLock\" 2>/dev/null) && [ -n \"\$c\" ] && kill -0 \"\${l##*-}\" 2>/dev/null && { echo \"\$h 1 none too-old\"; exit 0; }; done; echo \"\$h 1 none not-open\"; exit 0; fi; read -r a < \"\$d/phone-door/address\"; case \$a in 127.0.0.1:*) ;; *) echo \"\$h 1 none not-open\"; exit 0 ;; esac; u=/usr/bin/curl; [ -x \"\$u\" ] || u=\$(command -v curl) || { echo \"\$h 1 none no-curl\"; exit 0; }; r=\$(\"\$u\" -q -s --noproxy \"*\" --max-time 30 -X POST -H \"@\$d/phone-door/key\" \"http://\$a/phone-link\") || { echo \"\$h 1 none not-open\"; exit 0; }; echo \"\$r\"'"
+    const val link = "/bin/sh -c 'h=heygm-phone-link; set -- \"\$HEYGM_USER_DATA_DIR\" \"\$HOME/Library/Application Support/heygm\" \"\${XDG_CONFIG_HOME:-\$HOME/.config}/heygm\" \"\$HOME/.config/heygm\" \"\$HOME/Library/Application Support/heygm-dev\" \"\${XDG_CONFIG_HOME:-\$HOME/.config}/heygm-dev\"; d=; for c do if [ -n \"\$c\" ] && [ -r \"\$c/phone-door/key\" ] && [ -r \"\$c/phone-door/address\" ]; then d=\$c; break; fi; done; if [ -z \"\$d\" ]; then for c in \"\$@\" \"\$HOME/Library/Application Support/gm-3000\" \"\$HOME/.config/gm-3000\"; do l=\$(readlink \"\$c/SingletonLock\" 2>/dev/null) && [ -n \"\$c\" ] && kill -0 \"\${l##*-}\" 2>/dev/null && { echo \"\$h 1 none too-old\"; exit 0; }; done; echo \"\$h 1 none not-open\"; exit 0; fi; read -r a < \"\$d/phone-door/address\"; case \$a in 127.0.0.1:*) ;; *) echo \"\$h 1 none not-open\"; exit 0 ;; esac; u=/usr/bin/curl; [ -x \"\$u\" ] || u=\$(command -v curl) || { echo \"\$h 1 none no-curl\"; exit 0; }; r=\$(\"\$u\" -q -s --noproxy \"*\" --max-time 30 -X POST -H \"@\$d/phone-door/key\" \"http://\$a/phone-link\") || { echo \"\$h 1 none not-open\"; exit 0; }; echo \"\$r\"'"
     const val placeKey = "/bin/sh -c 'h=heygm-phone-link; umask 077; S=\"\$HOME/.ssh\"; F=\"\$S/authorized_keys\"; mkdir -p \"\$S\" || exit 3; chmod go-w \"\$S\" 2>/dev/null; touch \"\$F\" || exit 3; chmod go-w \"\$F\" 2>/dev/null; grep -qxF -- \"\$1\" \"\$F\" || { if [ -s \"\$F\" ] && [ -n \"\$(tail -c 1 \"\$F\")\" ]; then echo >> \"\$F\" || exit 3; fi; echo \"\$1\" >> \"\$F\" || exit 3; }; echo \"\$h 1 placed\"' heygm-phone-link"
     const val placed = "heygm-phone-link 1 placed"
     const val notOpen = "not-open"
@@ -729,7 +729,7 @@ enum class PhoneDiagnosticEvent(val raw: String) {
     ;
 
     companion object {
-        const val request = "inf:settings:sharing:phone"
+        const val request = "gm:settings:sharing:phone"
         const val change = "phone-diagnostics"
         fun of(raw: String): PhoneDiagnosticEvent? = entries.firstOrNull { it.raw == raw }
     }
@@ -760,7 +760,7 @@ object PhoneDecision {
         listOf(format, "home:${home}", "device:${device}", "generation:${generation}", "request:${request}", "digest:${digest}", "nonce:${nonce}", "expires:${expires}", allow).joinToString("\n")
 
     /** A shared Secrets card's row box: its answer name is this prefix and the use's request, ticked when it holds `rowValue`. */
-    const val rowField = "inf-secret-allow-"
+    const val rowField = "gm-secret-allow-"
     const val rowValue = "allow"
     /** The first line of one signature over a shared card's ticked rows. */
     const val rowsFormat = "heygm-secrets-decision/2"
@@ -822,87 +822,87 @@ object PhoneGoogleWords {
 }
 
 enum class PhonePanelRequest(val raw: String) {
-    `automationHistory`("inf:automation:history"),
-    `automationKept`("inf:automation:kept"),
-    `automationList`("inf:automation:list"),
-    `automationNotes`("inf:automation:notes"),
-    `batchesList`("inf:batches:list"),
-    `cardsList`("inf:cards:list"),
-    `computersResources`("inf:computers:resources"),
-    `crewCounts`("inf:crew:counts"),
-    `feedRecent`("inf:feed:recent"),
-    `forgesChanges`("inf:forges:changes"),
-    `knowledgeCollections`("inf:knowledge:collections"),
-    `knowledgeConcepts`("inf:knowledge:concepts"),
-    `knowledgeDirection`("inf:knowledge:direction"),
-    `knowledgeDirections`("inf:knowledge:directions"),
-    `knowledgeEntry`("inf:knowledge:entry"),
-    `knowledgeFindings`("inf:knowledge:findings"),
-    `knowledgeGraph`("inf:knowledge:graph"),
-    `knowledgeRefs`("inf:knowledge:refs"),
-    `knowledgeUses`("inf:knowledge:uses"),
-    `pluginsAllow`("inf:plugins:allow"),
-    `pluginsAppPanelFiles`("inf:plugins:app-panel-files"),
-    `pluginsAppPanels`("inf:plugins:app-panels"),
-    `pluginsAskAgain`("inf:plugins:ask-again"),
-    `pluginsAskFirstmate`("inf:plugins:ask-firstmate"),
-    `pluginsDb`("inf:plugins:db"),
-    `pluginsFetch`("inf:plugins:fetch"),
-    `pluginsFiles`("inf:plugins:files"),
-    `pluginsIntegrations`("inf:plugins:integrations"),
-    `pluginsInvoke`("inf:plugins:invoke"),
-    `pluginsKeptFile`("inf:plugins:kept-file"),
-    `pluginsLibrary`("inf:plugins:library"),
-    `pluginsPersonalList`("inf:plugins:personal:list"),
-    `pluginsPressed`("inf:plugins:pressed"),
-    `pluginsRetry`("inf:plugins:retry"),
-    `pluginsSettingsChange`("inf:plugins:settings:change"),
-    `pluginsUpdate`("inf:plugins:update"),
-    `projectsList`("inf:projects:list"),
-    `quotaSnapshot`("inf:quota:snapshot"),
-    `reposList`("inf:repos:list"),
-    `settingsCurrent`("inf:settings:current"),
-    `shellPreferences`("inf:shell:preferences"),
-    `sqlQuery`("inf:sql:query"),
-    `taskPin`("inf:task:pin"),
-    `taskRun`("inf:task:run"),
-    `tasksAsks`("inf:tasks:asks"),
-    `tasksBoard`("inf:tasks:board"),
-    `tasksCrewmate`("inf:tasks:crewmate"),
-    `tasksCrewmateLive`("inf:tasks:crewmate:live"),
-    `tasksDetail`("inf:tasks:detail"),
-    `tasksKeys`("inf:tasks:keys"),
-    `tasksSearch`("inf:tasks:search"),
-    `usageReporting`("inf:usage:reporting"),
-    `usageSummary`("inf:usage:summary"),
-    `usageTaskCosts`("inf:usage:task-costs"),
-    `usageTasks`("inf:usage:tasks"),
-    `usageTools`("inf:usage:tools"),
-    `usageWrapped`("inf:usage:wrapped"),
+    `automationHistory`("gm:automation:history"),
+    `automationKept`("gm:automation:kept"),
+    `automationList`("gm:automation:list"),
+    `automationNotes`("gm:automation:notes"),
+    `batchesList`("gm:batches:list"),
+    `cardsList`("gm:cards:list"),
+    `computersResources`("gm:computers:resources"),
+    `studioCounts`("gm:studio:counts"),
+    `feedRecent`("gm:feed:recent"),
+    `forgesChanges`("gm:forges:changes"),
+    `knowledgeCollections`("gm:knowledge:collections"),
+    `knowledgeConcepts`("gm:knowledge:concepts"),
+    `knowledgeDirection`("gm:knowledge:direction"),
+    `knowledgeDirections`("gm:knowledge:directions"),
+    `knowledgeEntry`("gm:knowledge:entry"),
+    `knowledgeFindings`("gm:knowledge:findings"),
+    `knowledgeGraph`("gm:knowledge:graph"),
+    `knowledgeRefs`("gm:knowledge:refs"),
+    `knowledgeUses`("gm:knowledge:uses"),
+    `pluginsAllow`("gm:plugins:allow"),
+    `pluginsAppPanelFiles`("gm:plugins:app-panel-files"),
+    `pluginsAppPanels`("gm:plugins:app-panels"),
+    `pluginsAskAgain`("gm:plugins:ask-again"),
+    `pluginsAskGm`("gm:plugins:ask-gm"),
+    `pluginsDb`("gm:plugins:db"),
+    `pluginsFetch`("gm:plugins:fetch"),
+    `pluginsFiles`("gm:plugins:files"),
+    `pluginsIntegrations`("gm:plugins:integrations"),
+    `pluginsInvoke`("gm:plugins:invoke"),
+    `pluginsKeptFile`("gm:plugins:kept-file"),
+    `pluginsLibrary`("gm:plugins:library"),
+    `pluginsPersonalList`("gm:plugins:personal:list"),
+    `pluginsPressed`("gm:plugins:pressed"),
+    `pluginsRetry`("gm:plugins:retry"),
+    `pluginsSettingsChange`("gm:plugins:settings:change"),
+    `pluginsUpdate`("gm:plugins:update"),
+    `projectsList`("gm:projects:list"),
+    `quotaSnapshot`("gm:quota:snapshot"),
+    `reposList`("gm:repos:list"),
+    `settingsCurrent`("gm:settings:current"),
+    `shellPreferences`("gm:shell:preferences"),
+    `sqlQuery`("gm:sql:query"),
+    `taskPin`("gm:task:pin"),
+    `taskRun`("gm:task:run"),
+    `tasksAsks`("gm:tasks:asks"),
+    `tasksBoard`("gm:tasks:board"),
+    `tasksHelper`("gm:tasks:helper"),
+    `tasksHelperLive`("gm:tasks:helper:live"),
+    `tasksDetail`("gm:tasks:detail"),
+    `tasksKeys`("gm:tasks:keys"),
+    `tasksSearch`("gm:tasks:search"),
+    `usageReporting`("gm:usage:reporting"),
+    `usageSummary`("gm:usage:summary"),
+    `usageTaskCosts`("gm:usage:task-costs"),
+    `usageTasks`("gm:usage:tasks"),
+    `usageTools`("gm:usage:tools"),
+    `usageWrapped`("gm:usage:wrapped"),
     ;
 
     val changes: Boolean
         get() = when (this) {
-            `pluginsAllow`, `pluginsAskAgain`, `pluginsAskFirstmate`, `pluginsDb`, `pluginsFetch`, `pluginsIntegrations`, `pluginsInvoke`, `pluginsPressed`, `pluginsRetry`, `pluginsSettingsChange`, `pluginsUpdate`, `taskPin`, `taskRun` -> true
+            `pluginsAllow`, `pluginsAskAgain`, `pluginsAskGm`, `pluginsDb`, `pluginsFetch`, `pluginsIntegrations`, `pluginsInvoke`, `pluginsPressed`, `pluginsRetry`, `pluginsSettingsChange`, `pluginsUpdate`, `taskPin`, `taskRun` -> true
             else -> false
         }
 
     companion object {
         /** The pushes the phone hears for its panels: what a page hears, and the panel list's own. */
-        val pushes: Set<String> = setOf("inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
+        val pushes: Set<String> = setOf("gm:cards", "gm:computers:resources", "gm:event", "gm:forges", "gm:plugins:app-panels", "gm:plugins:db", "gm:plugins:personal", "gm:quota", "gm:shell:preferences", "gm:tasks", "gm:tasks:delta")
 
         /** The pushes a panel's or card's page hears: what the reads it may declare re-read on, and its store's, cards' and feed's. */
-        val pagePushes: Set<String> = setOf("inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:db", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
+        val pagePushes: Set<String> = setOf("gm:cards", "gm:computers:resources", "gm:event", "gm:forges", "gm:plugins:db", "gm:quota", "gm:shell:preferences", "gm:tasks", "gm:tasks:delta")
 
-        /** The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work. */
+        /** The asks a helper card's page may make for its live reads: only reads, never a panel's store, files or work. */
         val cardReads: Set<PhonePanelRequest> by lazy { setOf(`automationKept`, `automationList`, `batchesList`, `cardsList`, `computersResources`, `feedRecent`, `forgesChanges`, `knowledgeCollections`, `knowledgeConcepts`, `knowledgeDirection`, `knowledgeDirections`, `knowledgeEntry`, `knowledgeFindings`, `knowledgeGraph`, `quotaSnapshot`, `settingsCurrent`, `sqlQuery`, `tasksAsks`, `tasksBoard`, `tasksDetail`, `tasksSearch`) }
 
         const val change = "panels-on-the-phone"
         const val appPanelsChange = "app-panels-on-the-phone"
         const val settingsChange = "panel-settings-from-a-view"
         const val pressedChange = "panel-pressed-once"
-        /** The settings a panel may be granted that a phone may change: those that live with the first mate. */
-        val sharedChanges: Set<String> = setOf("account-pause", "account-prefer", "account-rename", "account-use-on", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "crew-reasoning", "crew-slots", "crew-slots-reset", "crew-speed", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-hours", "device-keep", "device-rename", "device-try-again", "firstmate-account", "firstmate-model", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "live-voice-style", "model-pins", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point")
+        /** The settings a panel may be granted that a phone may change: those that live with the GM. */
+        val sharedChanges: Set<String> = setOf("account-pause", "account-prefer", "account-rename", "account-use-on", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "studio-reasoning", "studio-slots", "studio-slots-reset", "studio-speed", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-hours", "device-keep", "device-rename", "device-try-again", "gm-account", "gm-model", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "live-voice-style", "model-pins", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point")
 
         fun of(raw: String): PhonePanelRequest? = entries.firstOrNull { it.raw == raw }
     }
@@ -950,7 +950,7 @@ object PhoneStandbyContract {
     const val change = "standby-phone"
     const val path = "/phone"
     const val maxFrameBytes = 65536
-    const val offer = "inf:standby:offer"
-    const val takeOver = "inf:standby:take-over"
-    const val routes = "inf:home:routes"
+    const val offer = "gm:standby:offer"
+    const val takeOver = "gm:standby:take-over"
+    const val routes = "gm:home:routes"
 }

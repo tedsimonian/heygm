@@ -11,7 +11,7 @@ const REPO_ROOT = resolve(__dirname, "..");
 const long =
   "This repository's batch runs the phone's generators, the app parts list's, the published contract's, the seats' call templates' and the migration order's this way (`docs/testing.md`, \"The swept batch\"); a change built on an older compiler carries only its files.";
 
-// INF-17330: a changed line over 200 characters is asked to break; "It never asks for lines the change did not touch,
+// A changed line over 200 characters is asked to break; "It never asks for lines the change did not touch,
 // and a merge batch is not checked."
 it("asks only for what a change touched, and nothing of a merge batch", () => {
   const root = scratchDir("heygm-long-lines-");
@@ -50,7 +50,7 @@ it("asks only for what a change touched, and nothing of a merge batch", () => {
   expect(run({ GITHUB_HEAD_REF: "heygm-batch/06100716" }).status).toBe(0);
 });
 
-// INF-17330: "It never asks for lines the change did not touch". A branch rebuilt on a merge batch's version holds the
+// "It never asks for lines the change did not touch". A branch rebuilt on a merge batch's version holds the
 // batch's other changes, and a local --write there broke their lines too, a clash with each of them.
 it("leaves the lines of the batch a branch is built on", () => {
   const root = scratchDir("heygm-long-lines-");
@@ -75,25 +75,25 @@ it("leaves the lines of the batch a branch is built on", () => {
       env: { ...process.env, CHANGE_BASE: "", GITHUB_HEAD_REF: "", GITHUB_ACTIONS: "" },
     });
   git("init", "-q", "-b", "main");
-  write("docs/helper.md", "# Helper\n\nA move waits for the turn.\n");
-  write("docs/helper/README.md", "# Helper notes\n");
+  write("docs/work-mode.md", "# Helper\n\nA move waits for the turn.\n");
+  write("docs/work-mode/README.md", "# Helper notes\n");
   write("docs/primitives/README.md", "# Primitives\n");
   write(".claude/skills/heygm-design/readme.md", "# Design\n");
   commit("docs(move): say what a move waits for");
 
   git("checkout", "-q", "-b", "change");
   const theirs = `# Helper\n\nA move waits for the turn.\n${long}\n`;
-  write("docs/helper.md", theirs);
+  write("docs/work-mode.md", theirs);
   commit("docs(batches): say what the batch runs");
   git("update-ref", "refs/remotes/origin/heygm-batch/06100716", "HEAD");
-  write("docs/helper/own.md", `# Own\n\n${long}\n`);
+  write("docs/work-mode/own.md", `# Own\n\n${long}\n`);
   commit("docs(move): add a note");
 
   expect(run("page-notes.ts").status).toBe(0);
   expect(run("reflow-docs.ts").stderr).toContain(
-    "docs/helper/own.md: line 3 is over 200 characters",
+    "docs/work-mode/own.md: line 3 is over 200 characters",
   );
   expect(run("reflow-docs.ts", "--write").status).toBe(0);
-  expect(readFileSync(join(root, "docs/helper.md"), "utf8")).toBe(theirs);
-  expect(readFileSync(join(root, "docs/helper/own.md"), "utf8")).not.toContain(long);
+  expect(readFileSync(join(root, "docs/work-mode.md"), "utf8")).toBe(theirs);
+  expect(readFileSync(join(root, "docs/work-mode/own.md"), "utf8")).not.toContain(long);
 });

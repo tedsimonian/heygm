@@ -41,7 +41,7 @@ function rendered(props: {
           ? { mark: "idle", word: "Idle", reason: "Waiting for checks" }
           : props.reading
       }
-      taskKey={props.taskKey === undefined ? "FI3-84" : props.taskKey}
+      taskKey={props.taskKey === undefined ? "PI3-84" : props.taskKey}
       title={props.title ?? "Prototype translucent app window variants"}
     />,
   );
@@ -88,8 +88,8 @@ describe("task record chrome", () => {
     expect(textOf(title)).toBe("Prototype translucent app window variants");
     // Its number waits in Details, with the model and the cost.
     expect(contains(root, "data-record-key")).toBe(false);
-    expect(textOf(chrome)).not.toContain("FI3-84");
-    // The model is a fact in the body's readout (FI3-565 piece 2), named once.
+    expect(textOf(chrome)).not.toContain("PI3-84");
+    // The model is a fact in the body's readout, named once.
     expect(contains(root, "data-model-chip")).toBe(false);
     const facts: string[] = [];
     walk(root, (node) => {
@@ -111,7 +111,7 @@ describe("task record chrome", () => {
   });
 
   it("draws a start in flight's reason plain in every language, and any other reason quiet", () => {
-    // INF-6912: the tone reads recordStartOf's typed fact, never the reason's words.
+    // The tone reads recordStartOf's typed fact, never the reason's words.
     const slow = { activity: "starting" as const, startedAt: 0 };
     for (const language of ["en", "de", "ja"]) {
       const start = inLanguage(language, () => recordStartOf(slow, 20_000));
@@ -154,7 +154,7 @@ function bar(
       bar={state}
       effects={extra.effects === undefined ? emptyEffects : extra.effects}
       taskId="task-84"
-      taskKey="FI3-84"
+      taskKey="PI3-84"
       revision={0}
       {...(extra.notice !== undefined ? { notice: extra.notice } : {})}
       onRun={() => Promise.resolve()}
@@ -233,7 +233,7 @@ const open = (patch: Partial<RecordBar>): RecordBar => ({
 });
 
 describe("task record action bar", () => {
-  it("INF-1879: keeps the explicit way out, Decline since INF-3108, beside Show the card, and Done beside Drop task", () => {
+  it("keeps the explicit way out, Decline since HGM-3108, beside Show the card, and Done beside Drop task", () => {
     expect(slots(bar({ end: "dismiss-question", next: "show-card", blocked: false }))).toEqual({
       end: DECLINE_LABEL,
       next: "Show the card",
@@ -243,13 +243,13 @@ describe("task record action bar", () => {
       next: "Done",
     });
   });
-  // The captain, on the task record: "showing the could not start message in the title is really odd. it should be closer to the try again button".
+  // The person, on the task record: "showing the could not start message in the title is really odd. it should be closer to the try again button".
   it("says why the last start did not happen between Drop task and Try again", () => {
     const root = bar(open({ next: "try-again" }), {
-      notice: "Could not start. a branch named 'fm/task-x' already exists",
+      notice: "Could not start. a branch named 'heygm/task-x' already exists",
     });
     expect(slots(root)).toEqual({ end: DROP_TASK_LABEL, next: "Try again" });
-    expect(words(root)).toBe("Could not start. a branch named 'fm/task-x' already exists");
+    expect(words(root)).toBe("Could not start. a branch named 'heygm/task-x' already exists");
   });
   it("renders Start again alone in the next slot without confirmation", () => {
     const root = bar({ end: null, next: "start-again", blocked: false });
@@ -272,7 +272,7 @@ describe("task record action bar", () => {
       end: DROP_TASK_LABEL,
       next: "Show the card",
     });
-    // An empty next slot: nothing needs the captain.
+    // An empty next slot: nothing needs the person.
     expect(slots(bar(open({ end: "stop-task", next: null })))).toEqual({
       end: DROP_TASK_LABEL,
       next: "",
@@ -310,7 +310,7 @@ describe("task record action bar", () => {
     expect(order).toEqual(["end", "", "next"]);
   });
 
-  // INF-3169's plan, piece 3: "a Close as done button on a started task's
+  // A plan, piece 3: "a Close as done button on a started task's
   // record" - in its own slot just left of the next step, so Tab reaches
   // Drop task, then Close as done, then the next step.
   it("puts Close as done in its own slot just left of the next step, only when it is offered", () => {
@@ -324,7 +324,7 @@ describe("task record action bar", () => {
     const order = (row?.children ?? []).map((child) => child.attribs?.["data-record-slot"] ?? "");
     expect(order).toEqual(["end", "", "done", "next"]);
     expect(buttons(bar(started, { closeDone: false }))).toEqual([DROP_TASK_LABEL, "Continue"]);
-    // An idle started task with nothing for the captain still offers it.
+    // An idle started task with nothing for the person still offers it.
     expect(buttons(bar(open({ end: "stop-task", next: null }), { closeDone: true }))).toEqual([
       DROP_TASK_LABEL,
       CLOSE_DONE_LABEL,
@@ -358,7 +358,7 @@ describe("task record action bar", () => {
     expect(recordOffersCloseDone(view({ status: "done", activity: null }))).toBe(false);
   });
 
-  // INF-17464: "The record's Move to a computer, ..., Cancel move and Move without it buttons, and
+  // "The record's Move to a computer, ..., Cancel move and Move without it buttons, and
   // the lines beside them (out of reach, how long ago, what stays behind), read in the person's
   // language from the catalog". The facts are what `ComputerMoveEligibility` sends for such a move.
   it("words a task's move in the window's language, from the facts beside its English", () => {
@@ -376,8 +376,8 @@ describe("task record action bar", () => {
             state: "waiting",
             waitingFor: ["its helper's current turn ends", "Mac mini is in reach"],
             waitingForSaid: [
-              { m: "crewmateMoveTurnEnds" },
-              { m: "crewmateMoveComputerInReach", a: { computer: "Mac mini" } },
+              { m: "helperMoveTurnEnds" },
+              { m: "helperMoveComputerInReach", a: { computer: "Mac mini" } },
             ],
             toId: "this-mac",
             leftBehind: "It continues from commit 9f3c2ab.",

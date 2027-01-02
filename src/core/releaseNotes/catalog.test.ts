@@ -154,7 +154,7 @@ describe("note files", () => {
     ).toContain("not both");
   });
 
-  // The captain's INF-6704 plan: a note names the docs site pages its change edited, or says why none.
+  // The person's an earlier task plan: a note names the docs site pages its change edited, or says why none.
   it("accepts docs site pages or a reason, and refuses both, an empty list, a malformed name and a generated page", () => {
     const parse = (extra: Record<string, unknown>) =>
       parseNoteFile(
@@ -314,7 +314,7 @@ describe("what a change declares", () => {
 });
 
 /**
- * The captain's INF-6704 plan: a feature, improvement or removal note from a
+ * The person's an earlier task plan: a feature, improvement or removal note from a
  * change names the docs site pages that same change edited, or says why none.
  */
 describe("the docs site declaration", () => {
@@ -598,7 +598,7 @@ describe("membership and the catalog", () => {
 });
 
 /**
- * A stable promotion's highlights are the captain's picks (docs/alpha.md
+ * A stable promotion's highlights are the person's picks (docs/alpha.md
  * "Promoting an alpha"): exactly those, in his order, chosen from the
  * changes since the last stable, with a pictured lead.
  */

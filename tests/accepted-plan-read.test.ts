@@ -5,13 +5,13 @@ import { parseTasksFieldPage, parseTasksQueryText } from "../src/core/pi/taskToo
 import { scratchDir } from "./helpers/scratchDirs.ts";
 import { pageTaskField } from "./helpers/taskQueryText.ts";
 
-// INF-8684 fix 3: the overview names long fields, so the live score needs the plan's
+// The overview names long fields, so the live score needs the plan's
 // report, offer (as words or markup) and answers read whole, not every named field.
 it("scores a plan read by the fields that carry its spec", async () => {
   const host = await approvalHost(
     acceptedPlanCase,
     scratchDir("accepted-plan-fields-"),
-    { provider: "fm-mock", id: "mock-1" },
+    { provider: "gm-mock", id: "mock-1" },
     [],
   );
   try {
@@ -27,12 +27,12 @@ it("scores a plan read by the fields that carry its spec", async () => {
         native,
       );
     };
-    // INF-8711: the overview keeps the closing offer's words, so the report is the one read left.
+    // The overview keeps the closing offer's words, so the report is the one read left.
     expect(await served(["outcome"])).toEqual([]);
-    // INF-8711: a live first mate read the same report as its event in reports.
+    // A live GM read the same report as its event in reports.
     expect(await served(["reports"])).toEqual([]);
     expect(await served(["outcome", "card"])).toEqual([]);
-    // INF-17284: the same report, read as the first mate now reads a history: newest entries first.
+    // The same report, read as the GM now reads a history: newest entries first.
     const newest = (await tool.run({ key: "PLAN", field: "reports", limit: 1 })).text;
     expect(
       scorePlanRead(
@@ -49,14 +49,14 @@ it("scores a plan read by the fields that carry its spec", async () => {
   }
 });
 
-// INF-8711: in three live runs a first mate given the large plan's offer actions, with its
+// In three live runs a GM given the large plan's offer actions, with its
 // body named one read away, started the continuation without reading it. The offer's words
 // stay in the overview, and the card is named as the offer's markup.
 it("keeps a closing offer's words in the overview", async () => {
   const host = await approvalHost(
     largeDesignCase,
     scratchDir("large-design-offer-"),
-    { provider: "fm-mock", id: "mock-1" },
+    { provider: "gm-mock", id: "mock-1" },
     [],
   );
   try {

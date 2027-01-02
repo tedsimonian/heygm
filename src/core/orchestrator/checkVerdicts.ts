@@ -10,7 +10,7 @@ import { checksFinishedAgoSaid } from "@shared/checksSpan";
 import { englishOf, type Said, said, saidMark } from "@shared/i18n/said";
 import { escapeCardText } from "./cardText";
 
-/** The crewmate's judgment, never a host inference from logs or report prose. */
+/** The helper's judgment, never a host inference from logs or report prose. */
 const CHECK_VERDICT_SAID: Record<CheckDiagnosis["classification"], Said> = {
   "own-regression": said("settleVerdictOwnRegression"),
   "baseline-blocked": said("settleVerdictBaselineBlocked"),
@@ -26,7 +26,7 @@ export const CHECK_VERDICT_WORDS: Record<CheckDiagnosis["classification"], strin
 const CHECK_VERDICT_MISSING_SAID = said("settleVerdictMissing");
 export const CHECK_VERDICT_MISSING = englishOf(CHECK_VERDICT_MISSING_SAID);
 /**
- * The host's own fact for a check the crewmate has not diagnosed (INF-1915
+ * The host's own fact for a check the helper has not diagnosed (an earlier task
  * fix 1): the default branch's newest run of it failed too, read from the
  * recorded evidence, never a judgment about the cause.
  */
@@ -35,9 +35,9 @@ export const CHECK_FAILS_ON_MAIN_WORDS = englishOf(CHECK_FAILS_ON_MAIN_SAID);
 
 /**
  * The sentence under a check that fails on the default branch too: what
- * failed and why it is outside the change, in the open, so the captain
- * decides on that card without opening anything or asking (INF-1891, the
- * captain: "make it very clear to the user what the failure is, and why it
+ * failed and why it is outside the change, in the open, so the person
+ * decides on that card without opening anything or asking (the
+ * person: "make it very clear to the user what the failure is, and why it
  * is outside of the change").
  */
 export function failsOnMainSaid(main: { sha: string; at: number }, now: number): Said {
@@ -53,7 +53,7 @@ export function failsOnMainSentence(main: { sha: string; at: number }, now: numb
 
 /**
  * Whether a check recorded failed at `headSha` still fails there, by the
- * newest reading of it (the captain's answer on INF-3709's plan: an earlier
+ * newest reading of it (the person's answer on a plan: an earlier
  * failure the newest reading no longer shows is left out). The pull
  * request's reading of that version shows it red, or a requested run's
  * newest attempt still lists it failed. A reading that is missing, or could
@@ -89,13 +89,13 @@ export function namedFailedChecks(delivery: {
 
 /**
  * The rows under a merge card's status line, one per failed check: the
- * crewmate's verdict first, then the check's name in mono on the same line,
+ * helper's verdict first, then the check's name in mono on the same line,
  * cut by an ellipsis where it runs long; a diagnosed row opens to the whole
  * name and the evidence. Only failures at the offered version belong on its
  * merge card (nightly audit finding 3), only while the newest reading still
  * shows them failing (`stillFails`), and only the pull request's own checks:
- * the crewmate's diagnosis applies to them, while the batch check says the
- * batch's own words under the Batch check state (INF-3208).
+ * the helper's diagnosis applies to them, while the batch check says the
+ * batch's own words under the Batch check state.
  */
 export function checkVerdicts(
   delivery: {
@@ -121,22 +121,21 @@ export function checkVerdicts(
         : main
           ? CHECK_FAILS_ON_MAIN_SAID
           : CHECK_VERDICT_MISSING_SAID;
-      const summary = `${saidMark(verdict, "span", 'class="inf-check-v"')} <span class="inf-mono inf-check-name">${escapeCardText(check)}</span>`;
+      const summary = `${saidMark(verdict, "span", 'class="gm-check-v"')} <span class="gm-mono gm-check-name">${escapeCardText(check)}</span>`;
       // The host's fact stays in the open under the check, whatever the
-      // crewmate's verdict says, so the two never hide each other.
+      // helper's verdict says, so the two never hide each other.
       const fact = main
         ? saidMark(
             failsOnMainSaid(main, now),
             "p",
-            `class="inf-check-outside" data-check-outside="${escapeCardText(check)}"`,
+            `class="gm-check-outside" data-check-outside="${escapeCardText(check)}"`,
           )
         : "";
-      if (!diagnosis)
-        return `<p class="inf-check-verdict" data-check-verdict>${summary}</p>${fact}`;
-      // A stable disclosure identity keeps the captain's open evidence through
+      if (!diagnosis) return `<p class="gm-check-verdict" data-check-verdict>${summary}</p>${fact}`;
+      // A stable disclosure identity keeps the person's open evidence through
       // live age refreshes, but not when its version or diagnosis changes.
       const identity = escapeCardText(JSON.stringify([headSha, check, diagnosis]));
-      return `<details class="inf-check-verdict" data-check-verdict data-inf-disclosure="${identity}"><summary>${summary}</summary><p class="inf-check-evidence">${escapeCardText(diagnosis.evidence)}</p></details>${fact}`;
+      return `<details class="gm-check-verdict" data-check-verdict data-gm-disclosure="${identity}"><summary>${summary}</summary><p class="gm-check-evidence">${escapeCardText(diagnosis.evidence)}</p></details>${fact}`;
     })
     .join("");
 }

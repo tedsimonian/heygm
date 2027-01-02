@@ -19,7 +19,7 @@ export const ADD_PROJECT_WORDS = {
   },
 } as const;
 
-/** Where a new project starts, and where its changes merge: this computer, or the first mate's by its name. */
+/** Where a new project starts, and where its changes merge: this computer, or the GM's by its name. */
 export function newProjectWords(folder: string, place: { this: string } = HERE): string {
   return m.settingsAddProjectNewProject({ folder, place: place.this });
 }

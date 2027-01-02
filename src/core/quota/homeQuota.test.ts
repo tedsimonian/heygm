@@ -54,7 +54,7 @@ const ROWS: ClaudeModelRow[] = [
 
 /**
  * A sign-in still rewriting the store, which it lets go of when called: since
- * INF-16348's approved plan, part 1, only a store task defers a list read,
+ * an approved plan, part 1, only a store task defers a list read,
  * never a session.
  */
 function holdBySignIn(configDir: string): () => void {
@@ -169,7 +169,7 @@ async function settle() {
   for (let turn = 0; turn < 50; turn += 1) await new Promise((resolve) => setImmediate(resolve));
 }
 
-// INF-8671 review: a deferred read's settle pushes the snapshot again, so a
+// An earlier task review: a deferred read's settle pushes the snapshot again, so a
 // retry started from the push started itself, and two held stores read in
 // turn froze the core.
 describe("a list read a sign-in deferred", () => {
@@ -197,7 +197,7 @@ describe("a list read a sign-in deferred", () => {
   });
 });
 
-// INF-8664's approved plan, part 2: an allowance reading naming another plan
+// An approved plan, part 2: an allowance reading naming another plan
 // than the account's previous reading reads that account's list once.
 describe("a Claude account's plan", () => {
   it("reads the account's list once when a reading names a new plan, and not for the first or an unchanged one", async () => {
@@ -228,7 +228,7 @@ describe("a Claude account's plan", () => {
   });
 });
 
-// Outside request #657: a crewmate is refused before the next allowance reading shows it, and
+// Outside request #657: a helper is refused before the next allowance reading shows it, and
 // the wake that names where its work can go is routed in that gap.
 describe("a spent allowance this Mac's own reading does not show yet", () => {
   it("leaves the held accounts' models out of the next route at once", async () => {
@@ -271,7 +271,7 @@ describe("a spent allowance this Mac's own reading does not show yet", () => {
   });
 });
 
-// INF-11511: a panel reading v_feed_v1 never receives a Claude account's
+// A panel reading v_feed_v1 never receives a Claude account's
 // sign-in email in a feed line, while the line still says which account it
 // means - an account removed before the app restarted included.
 describe("the names a Claude sign-in goes by in the published views", () => {
@@ -420,8 +420,8 @@ it("serves an absolute local reset only for spent accounts with a future reset (
   expect(served()).toBe(beforeMidnight);
 });
 
-it("moves the allowance line's state when an account runs out, never when only its room moves (INF-16819)", () => {
-  // Part 3 of INF-16813's plan: the first mate's quota goes again only when this state moves.
+it("moves the allowance line's state when an account runs out, never when only its room moves", () => {
+  // Part 3 of a plan: the GM's quota goes again only when this state moves.
   const at = (percentRemaining: number): QuotaSnapshotView => ({
     fetchedAt: READ_AT,
     generatedAt: new Date(READ_AT).toISOString(),
@@ -448,7 +448,7 @@ it("moves the allowance line's state when an account runs out, never when only i
   expect(spent.state).toEqual([{ subject: "claude/Work", out: true, credits: false, held: false }]);
 });
 
-it("serves each model group's room for an account whose every limit names its models (INF-11388 review)", () => {
+it("serves each model group's room for an account whose every limit names its models (HGM-11388 review)", () => {
   const snapshot: QuotaSnapshotView = {
     fetchedAt: READ_AT,
     generatedAt: new Date(READ_AT).toISOString(),
@@ -527,10 +527,10 @@ it("bounded check: no exhausted scope announces a reset before a later exhausted
   }
 });
 
-// INF-11366's plan, part 2 (gap 10): the line served to the first mate
+// A plan, part 2 (gap 10): the line served to the GM
 // follows the home's own accounts with each computer that runs work's, as
 // the computer port says them.
-it("serves the first mate's allowance line with each computer that runs work's accounts after the home's", async () => {
+it("serves the GM's allowance line with each computer that runs work's accounts after the home's", async () => {
   const refusedAt = Date.parse("2026-12-04T17:40:00.000Z");
   const miniAccess = {
     provider: "claude",

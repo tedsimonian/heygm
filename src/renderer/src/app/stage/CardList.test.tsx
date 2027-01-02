@@ -10,8 +10,8 @@ const sampleCard = (id: string, title: string): Card => ({
   id,
   title,
   body: `<p>${title}</p>`,
-  author: "crewmate",
-  meta: "crewmate",
+  author: "helper",
+  meta: "helper",
   taskId: `task-${id}`,
   priority: 20,
   status: "ready",
@@ -19,8 +19,8 @@ const sampleCard = (id: string, title: string): Card => ({
   createdAt: Date.UTC(2026, 11, 5, 12, 0),
 });
 
-// INF-9455, the captain's ask and choice A ("One dot, working wins"): one dot
-// on the left of each list row, orange while its crewmate works, else blue
+// The person's ask and choice A ("One dot, working wins"): one dot
+// on the left of each list row, orange while its helper works, else blue
 // while unread, keeping the unread title bright and bold either way.
 describe("CardList working and unread dot", () => {
   it("picks working over unread for a row's left dot", () => {
@@ -88,7 +88,7 @@ describe("CardList working and unread dot", () => {
   });
 });
 
-// The captain's ask (INF-9496): add a title bar ("Waiting on you") to the
+// The person's ask: add a title bar ("Waiting on you") to the
 // resting card list with a top-right put-aside button that minimizes all cards.
 describe("CardList title bar", () => {
   it("renders the Waiting on you title and Put every card aside button before the rows", () => {

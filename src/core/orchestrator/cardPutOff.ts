@@ -1,15 +1,15 @@
 import { type Card, mergeEffectOf } from "@shared/cards";
 import type { TaskRecord } from "../storage/taskRecords";
-import { cardEmitter, FIRSTMATE_CARD_PREFIX } from "./cardEmit";
+import { cardEmitter, GM_CARD_PREFIX } from "./cardEmit";
 import { standingAuthorization } from "./mergeAuthorization";
 
 /** Who writes the line that would put a card off: the host passes the caller it authenticated. */
-export type PutOffCaller = { actor: "firstmate" } | { actor: "crewmate"; taskId: string };
+export type PutOffCaller = { actor: "gm" } | { actor: "helper"; taskId: string };
 
 /**
  * What the host reads before an author's line may carry `puts_off`
- * (INF-13176 part put-off-by-reply): the card the line names while it is on
- * the stack, the record of the card's task, the captain's message the card
+ * (an earlier task part put-off-by-reply): the card the line names while it is on
+ * the stack, the record of the card's task, the person's message the card
  * waits on, and the line's other marks.
  */
 export type PutOffFacts = {
@@ -18,7 +18,7 @@ export type PutOffFacts = {
   /** The card's own task, when it has one. */
   record: TaskRecord | undefined;
   answersMessage: number | undefined;
-  /** The captain's message the card waits on for its author's answer, if any. */
+  /** The person's message the card waits on for its author's answer, if any. */
   waitingOn: number | undefined;
   interim: boolean;
   settles: boolean;
@@ -27,18 +27,18 @@ export type PutOffFacts = {
 
 /** Whether the caller is the card's own author, the one who answers its thread. */
 function ownCard(caller: PutOffCaller, card: Card): boolean {
-  if (caller.actor === "firstmate") return card.id.startsWith(FIRSTMATE_CARD_PREFIX);
-  return card.taskId === caller.taskId && cardEmitter(card.id, caller.taskId) === "crewmate";
+  if (caller.actor === "gm") return card.id.startsWith(GM_CARD_PREFIX);
+  return card.taskId === caller.taskId && cardEmitter(card.id, caller.taskId) === "helper";
 }
 
 /**
  * Why an author's line may not put its card off, or undefined when it may.
- * Typed facts only: whether the captain's words ask to see the card later,
+ * Typed facts only: whether the person's words ask to see the card later,
  * and when, is the author's judgment, never the host's (docs/principles.md,
  * "Put ambiguous judgments in agent instructions"). A put-off answers
  * nothing, so a merge or a consent may be put off and comes back with its
  * choices; what never is: someone else's card, the app's own step with its
- * own Not now, and a merge the app is already making under the captain's
+ * own Not now, and a merge the app is already making under the person's
  * approval, which the card would hide while it runs.
  */
 export function putOffRefusal(facts: PutOffFacts): string | undefined {
@@ -55,12 +55,12 @@ export function putOffRefusal(facts: PutOffFacts): string | undefined {
   if (!card || !ownCard(facts.caller, card))
     // i18n-exempt: a refusal served only to the author's model
     return "puts_off goes only on your own card while it is on the stack.";
-  if (facts.caller.actor === "crewmate" && (record?.status !== "active" || record.kind !== "work"))
+  if (facts.caller.actor === "helper" && (record?.status !== "active" || record.kind !== "work"))
     // i18n-exempt: a refusal served only to the author's model
     return "puts_off goes only on a card of a task that is still open.";
   if (
     card.author === "host" ||
-    record?.delivery?.captainAction ||
+    record?.delivery?.personAction ||
     card.actions.some((action) => action.effect?.kind === "host")
   )
     // i18n-exempt: a refusal served only to the author's model

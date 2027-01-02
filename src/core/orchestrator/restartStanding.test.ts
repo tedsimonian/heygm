@@ -1,34 +1,34 @@
 /**
  * Outside request #1523's rule, as the restart's words render it over every
- * way a task's conversation is replaced (`CrewmateRestart`): given the task's
+ * way a task's conversation is replaced (`HelperRestart`): given the task's
  * standing now, the first turn of the conversation that replaces the earlier
  * one carries its current Already allowed list after the brief its first turn
  * read, with its current policies, and never a list the brief carried as if
- * it stood now (docs/delivery-rigor.md, "What the captain already allowed").
+ * it stood now (docs/delivery-rigor.md, "What the person already allowed").
  * A bounded check: every restart kind, crossed with every shape of list,
  * brief and policies below, rendered by the real restart row and renderer.
  * That the turns serving a restart read the standing now is the core tests'
  * part (`taskMoves.restartYeses.test.ts`, the waited restart in
- * `crewSessions.leftModel.test.ts`).
+ * `studioSessions.leftModel.test.ts`).
  */
 import {
   type AlreadyAllowed,
   alreadyAllowedWords,
   NOTHING_ALREADY_ALLOWED,
-} from "@shared/captainAllowances";
+} from "@shared/personAllowances";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
 import { describe, expect, it } from "vitest";
 import type { InboxRow } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { CrewmateRestart } from "./crewSession";
 import { foldStandingWords, restartStanding, rowsWithStanding } from "./restartStanding";
+import type { HelperRestart } from "./studioSession";
 import { conversationRestartWake } from "./turnWakes";
 import { laneTurnText } from "./wakes";
 
 const FROM = "0f3a2c1e-5b6d-4e7f-8a9b-0c1d2e3f4a5b";
 
-/** One of each `CrewmateRestart` kind, the computer move's three ways included. */
-const KINDS: readonly CrewmateRestart[] = [
+/** One of each `HelperRestart` kind, the computer move's three ways included. */
+const KINDS: readonly HelperRestart[] = [
   { from: FROM, changed: "moved", to: "Codex (gpt-6.1-sol)" },
   { from: FROM, changed: ["prompt"], parts: { update: true } },
   { from: FROM, changed: ["instructions"] },
@@ -85,20 +85,20 @@ const GOAL = "Change the meter's export so old readers still open it.";
 const BRIEFS: readonly (string | undefined)[] = [
   undefined,
   `${GOAL}\n\nCurrent task policies: {"delivery":{"value":"direct-pr","source":"project"}}.`,
-  `${GOAL}\n\n${alreadyAllowedWords({ allowances: [TAKEN] }, "crewmate", "github_write")}`,
+  `${GOAL}\n\n${alreadyAllowedWords({ allowances: [TAKEN] }, "helper", "github_write")}`,
 ];
 
 function firstTurn(
-  restart: CrewmateRestart,
+  restart: HelperRestart,
   brief: string | undefined,
   now: AlreadyAllowed,
   policies?: EffectiveTaskPolicies,
 ): string {
   const wake = conversationRestartWake({
     restart,
-    taskKey: "INF-1523",
+    taskKey: "HGM-1523",
     ...(brief ? { brief } : {}),
-    earlier: "/work/crewmates/s-old.jsonl",
+    earlier: "/work/helpers/s-old.jsonl",
   });
   const row = { id: 1, cuts: 0, facts: wake.facts } as unknown as InboxRow;
   return laneTurnText(rowsWithStanding([row], { allowed: now, ...(policies ? { policies } : {}) }));
@@ -160,8 +160,8 @@ describe("#1523: every replacing conversation reads the task's current list", ()
     expect(now).toBeUndefined();
     const brief = BRIEFS[2] as string;
     const restart = conversationRestartWake({
-      restart: KINDS[0] as CrewmateRestart,
-      taskKey: "INF-1523",
+      restart: KINDS[0] as HelperRestart,
+      taskKey: "HGM-1523",
       brief,
       reviewRest: true,
     });

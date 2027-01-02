@@ -12,7 +12,7 @@ import {
 import { releaseSignOptions } from "../scripts/sign-release-mac.mjs";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// The captain's approved INF-17614 plan, part 2: the installer check packages
+// The person's approved in an earlier task plan, part 2: the installer check packages
 // its app once and sets each version in that app's files.
 const require = createRequire(import.meta.url);
 const { createPackageWithOptions, getRawHeader, uncache } = require(
@@ -51,7 +51,7 @@ async function packaged(folder: string, version: string): Promise<string> {
 }
 
 it("stamps every fixture version onto every other as the archive packaging it writes", async () => {
-  const folder = scratchDir("inf-installer-copies-");
+  const folder = scratchDir("gm-installer-copies-");
   const archives = new Map<string, string>();
   for (const version of versions) archives.set(version, await packaged(folder, version));
   const copy = join(folder, "copy.asar");
@@ -72,7 +72,7 @@ it("stamps every fixture version onto every other as the archive packaging it wr
 });
 
 it("names the version and the archive's new digest in every Info.plist packaging writes them to", async () => {
-  const folder = scratchDir("inf-installer-copies-");
+  const folder = scratchDir("gm-installer-copies-");
   const app = join(folder, "HeyGM.app");
   const helpers = ["", " (GPU)", " (Plugin)", " (Renderer)"].map(
     (helper) => `Contents/Frameworks/HeyGM Helper${helper}.app/Contents/Info.plist`,
@@ -145,7 +145,7 @@ it("signs a copy's files with the options electron-builder chose for the package
   expect(ignore(`${copy}/Contents/MacOS/HeyGM`)).toBe(false);
 });
 
-// The captain's Dec 24 choice, "Start uploads sooner": the disk image copies go
+// The person's Dec 24 choice, "Start uploads sooner": the disk image copies go
 // to Apple while the others are still being signed.
 const installerCopies = [
   { version: "0.5.0-alpha.9", app: "/build/a", installedFrom: "image" as const },

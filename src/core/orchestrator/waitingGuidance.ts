@@ -1,11 +1,11 @@
 /**
- * Guidance still waiting for a task's crewmate (INF-4072, finding 4): the
- * messages its lane holds that no turn finished with, named so the first
- * mate can tell which one holds a close and drop one the crewmate no
+ * Guidance still waiting for a task's helper: the
+ * messages its lane holds that no turn finished with, named so the
+ * GM can tell which one holds a close and drop one the helper no
  * longer needs (`settle_task` done, `drop_waiting`).
  *
- * A message set aside after its refusals (`escalatedAt`) went to the first
- * mate instead and is never delivered, so it is not waiting (INF-3307).
+ * A message set aside after its refusals (`escalatedAt`) went to the
+ * GM instead and is never delivered, so it is not waiting.
  */
 
 import type { InboxRow, InboxStore } from "../storage/inboxStore";
@@ -15,8 +15,8 @@ import { renderWake, replyWordsSpan, type WakeBody } from "./wakes";
 
 /**
  * The message's own words, on one line and clipped at a character boundary:
- * a carrier's guidance unwrapped, and the captain's verbatim words alone
- * where a thread reply or a Crewmate tab line puts the host's lead before
+ * a carrier's guidance unwrapped, and the person's verbatim words alone
+ * where a thread reply or a Helper tab line puts the host's lead before
  * them (`replyWordsSpan`); any other message as it is served.
  */
 function excerptOf(row: InboxRow): string {

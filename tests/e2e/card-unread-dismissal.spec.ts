@@ -13,7 +13,7 @@ const titles = [
   "Keep Friday for the launch",
 ] as const;
 
-/** INF-1404, captain: a later close must select unread, not the first already-read card.
+/** Person: a later close must select unread, not the first already-read card.
  * Real saved notes and the real stage/Close control; isolated Electron, no accounts or shared resources.
  * Completion is the unread title on stage, followed by the read-card fallback once none remain.
  */
@@ -29,8 +29,8 @@ for (const reload of [false, true]) {
           id: `launch-${index + 1}`,
           title,
           body: `<p>${["The review is ready to read.", "Keep the launch and its review together.", "Friday leaves room for the review."][index]}</p>`,
-          author: "firstmate",
-          meta: "firstmate",
+          author: "gm",
+          meta: "gm",
           priority: 20,
           status: "ready",
           actions: [],
@@ -44,7 +44,7 @@ for (const reload of [false, true]) {
     try {
       const { page } = launched;
       await expect(shownCard(page, titles[0])).toBeVisible();
-      // INF-2304: visibility alone does not establish the already-read premise.
+      // Visibility alone does not establish the already-read premise.
       // Focus the hidden window and await the owner's drawn-update sighting before paging away.
       await shownCard(page, titles[0]).locator("[data-card-title]").click();
       await expectUpdateSeen(page, "launch-1");

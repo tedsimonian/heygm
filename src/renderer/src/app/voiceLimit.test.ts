@@ -6,8 +6,8 @@ import { useShellStore } from "./store";
 import { resetShell, settle } from "./storeTestKit";
 
 /**
- * A long talk through the real dictation key and store (INF-12338's answer,
- * the captain's "can the built-in transcription in heygm support very
+ * A long talk through the real dictation key and store (an answer,
+ * the person's "can the built-in transcription in heygm support very
  * very long prompts?"): each finished piece's words land while listening
  * goes on, and the recording guard's stop keeps every word in tap and hold
  * modes (docs/composer.md, "Talking for a long time").

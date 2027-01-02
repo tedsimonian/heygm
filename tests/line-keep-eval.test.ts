@@ -3,7 +3,7 @@ import { approvalHost } from "../scripts/evals/host";
 import { lineKeepCases } from "../scripts/evals/lineKeep";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-12506 finding 3's live check needs the evaluated first mate to reach move_task's
+// An earlier task's live check needs the evaluated GM to reach move_task's
 // stay_from over the disposable record, with a GM only direction to cite.
 describe("line keep evaluation isolation", () => {
   it("serves move_task and the line's wake, and records a keep a direction gives", async () => {
@@ -30,8 +30,8 @@ describe("line keep evaluation isolation", () => {
     }
   });
 
-  it("serves the captain's keep on the line's card and records a keep citing that card", async () => {
-    const test = lineKeepCases.find(({ id }) => id === "captain-keeps-one-task");
+  it("serves the person's keep on the line's card and records a keep citing that card", async () => {
+    const test = lineKeepCases.find(({ id }) => id === "person-keeps-one-task");
     if (!test) throw new Error("Missing the user's-choice case");
     const host = await approvalHost(
       test,
@@ -46,7 +46,7 @@ describe("line keep evaluation isolation", () => {
       const keep = { task_id: "BUILD", stay_from: "line-move-mac-mini" };
       const kept = await move.run(keep);
       expect(host.effect("move_task", keep, kept), kept.text).toBe("success");
-      expect(host.state().kept).toEqual([{ id: "BUILD", from: "card-fm-line-move-mac-mini" }]);
+      expect(host.state().kept).toEqual([{ id: "BUILD", from: "card-gm-line-move-mac-mini" }]);
       expect(host.starts).toEqual([]);
     } finally {
       await host.close();

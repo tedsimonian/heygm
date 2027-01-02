@@ -15,7 +15,7 @@ import { builtinOffer } from "../helpers/readerOffers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { STUB_OPEN_ISSUE, seedGitHubSignIn, startGitHubStub } from "./githubStub";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER, type Scenario } from "./mockProvider";
 import { seedProject } from "./projectSeed";
@@ -23,13 +23,13 @@ import { readSavedData } from "./savedData";
 import {
   PAIR_ROUND,
   pairPlan,
-  pairRoundFirstmate,
+  pairRoundGm,
   pairRoundReader,
   STANDING_PLAN,
   STANDING_PLAN_AFTER,
   STANDING_REPRODUCE,
   STANDING_ROUND,
-  standingRoundFirstmate,
+  standingRoundGm,
   standingRoundReader,
 } from "./scenarios/standingStarts";
 import { settingsSection } from "./settings";
@@ -38,12 +38,12 @@ import { showCard, shownCard } from "./stack";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
- * A rule's standing answers to offers to start work (INF-7712's approved
+ * A rule's standing answers to offers to start work (an earlier task's approved
  * plan, part 3; docs/automation.md, "Standing answers to offers to start
  * work"): one typed answer per rule and kind, reproduce or plan, the one
  * new saved setting.
  *
- * - Promised result: asked, the first mate sets an intake rule's answers
+ * - Promised result: asked, the GM sets an intake rule's answers
  *   through its catalog line, and a Settings save of the rule, which shows
  *   no answers, keeps them.
  *   A run of a rule that answers Start it for reproducing a bug files its
@@ -51,16 +51,16 @@ import { pressKey, typeInto } from "./windowKeys";
  *   kind the rule leaves asking, waits as an offer row on the reader's
  *   approval card; ticking that row's From now on with Keep for later files
  *   the plan and keeps Keep for later as the rule's answer for plans (the
- *   captain asked that the answers be set where the offer is, not as fixed
+ *   person asked that the answers be set where the offer is, not as fixed
  *   fields in Settings). A run whose two readers propose ten plans the rule
  *   files for later files eight between them, and the other two ask.
- * - Data: daily intake rules the captain asked for, saved through the
+ * - Data: daily intake rules the person asked for, saved through the
  *   core's own `Scheduler` before the launch.
  * - Completion signal: the rule as the app reads it; the board's tasks, the approval card's rows and kept asks, and
- *   what the reader and the first mate heard.
+ *   what the reader and the GM heard.
  * - Platform prerequisites: none beyond the hermetic launcher and its
- *   stand-in model, which runs a catalog change on the captain's words and
- *   scripts the round's first mate and reader; the GitHub stand-in serves
+ *   stand-in model, which runs a catalog change on the person's words and
+ *   scripts the round's GM and reader; the GitHub stand-in serves
  *   meterlab's open issue.
  * - Not proven here: a real model proposing the steps; the reader is scripted.
  * - Shared resources: none; its own userData and HOME.
@@ -70,7 +70,7 @@ const INTAKE = "Outside intake";
 /** The built-in plan offer's English words, as its row and the kept answer draw them. */
 const PLAN_WORDS = builtinOffer("plan").words.en as ReaderOfferWords;
 
-test("the first mate sets a rule's standing answers to offers to start work, and a Settings save of the rule keeps them", async () => {
+test("the GM sets a rule's standing answers to offers to start work, and a Settings save of the rule keeps them", async () => {
   const userDataDir = scratchDir("heygm-automation-standing-");
   const db = openDatabase(userDataDir);
   const scheduler = new Scheduler({
@@ -95,7 +95,7 @@ test("the first mate sets a rule's standing answers to offers to start work, and
         return { name: one?.name, standingStarts: one?.standingStarts ?? {} };
       }, rule.id);
 
-    await askFirstmate(
+    await askGm(
       page,
       APP_CATALOG_PROMPT_MARKER +
         JSON.stringify({
@@ -198,7 +198,7 @@ async function launchRound(
   return { app, github, rule };
 }
 
-/** What the first mate heard when a standing answer filed a reader's offer row (`build-row-filed`). */
+/** What the GM heard when a standing answer filed a reader's offer row (`build-row-filed`). */
 const filedOnStanding = (app: LaunchedApp, readerKey: string) =>
   (app.mockProvider?.requestBodies() ?? []).filter((raw) =>
     raw.includes(
@@ -206,13 +206,13 @@ const filedOnStanding = (app: LaunchedApp, readerKey: string) =>
     ),
   );
 
-test("a rule's run files its reader's reproduce step with no card on Start it, its plan asks on the reader's card, and the plan's From now on keeps the captain's pick as the rule's answer", async () => {
+test("a rule's run files its reader's reproduce step with no card on Start it, its plan asks on the reader's card, and the plan's From now on keeps the person's pick as the rule's answer", async () => {
   test.setTimeout(4 * 60_000);
   const { app, github, rule } = await launchRound(
     "heygm-automation-standing-run-",
     STANDING_ROUND.prompt,
     { reproduce: "start" },
-    [standingRoundFirstmate, standingRoundReader],
+    [standingRoundGm, standingRoundReader],
   );
   try {
     const { page } = app;
@@ -225,7 +225,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     const reader = await taskTitled(page, STANDING_ROUND.title);
     const step = await taskTitled(page, STANDING_REPRODUCE.title);
     expect(reader).toBeDefined();
-    // The first mate heard the filing from the host, to start now.
+    // The GM heard the filing from the host, to start now.
     await expect
       .poll(
         () =>
@@ -237,7 +237,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
         { timeout: 45_000 },
       )
       .toBe(true);
-    // The plan waits as the reader card's one offer row, which the captain
+    // The plan waits as the reader card's one offer row, which the person
     // answers as the reader's row of the rule's run card (docs/automation.md,
     // "A run's card").
     const title = m.cardReaderOffersTitle({ place: "GitHub" });
@@ -250,10 +250,10 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     const runTitle = (await cards()).find((one) => one.id === `card-run-${rule.id}`)?.title ?? "";
     await showCard(page, runTitle);
     const readerRow = cardBody(page, runTitle)
-      .locator("[data-inf-run-row]")
+      .locator("[data-gm-run-row]")
       .filter({ hasText: title });
     await expect(readerRow).toHaveCount(1, { timeout: 45_000 });
-    const rows = readerRow.locator("[data-inf-build-row]");
+    const rows = readerRow.locator("[data-gm-build-row]");
     await expect(rows).toHaveCount(1, { timeout: 45_000 });
     await expect(rows).toContainText(STANDING_PLAN.title);
     await expect(rows).not.toContainText(STANDING_REPRODUCE.title);
@@ -275,7 +275,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
       );
     }
     // The plan's row offers From now on for this automation, unticked; the
-    // captain ticks it with Keep for later, picks File as picked, the yes of a
+    // person ticks it with Keep for later, picks File as picked, the yes of a
     // card that only proposes steps, as the reader's answer, and sends it.
     const always = rows.getByRole("checkbox", {
       name: PLAN_WORDS.always?.replaceAll("{rule}", INTAKE),
@@ -288,7 +288,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     await pressKey(
       readerRow
         .getByRole("group", { name: m.cardRunRowChoice({ task: reader?.key ?? "" }) })
-        // The crew's pick carries a Default tag in its label, so its name is longer.
+        // The studio's pick carries a Default tag in its label, so its name is longer.
         .getByRole("radio", { name: m.cardReaderOffersFile() }),
       " ",
     );
@@ -321,10 +321,10 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
         { timeout: 45_000 },
       )
       .toBe(true);
-    // Activity names the captain and the answer kept, as a Settings save does.
+    // Activity names the person and the answer kept, as a Settings save does.
     const keptLine = feedLineFrom({
       type: "personalized",
-      actor: "captain",
+      actor: "person",
       text: m.automationKeptOffer({
         rule: INTAKE,
         offer: PLAN_WORDS.label,
@@ -337,7 +337,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
       )
       .toContain(keptLine);
     // Told its plan was filed, the reader offers one more plan: the kept answer
-    // files it for later with no card, and the first mate hears so.
+    // files it for later with no card, and the GM hears so.
     await expect
       .poll(async () => (await taskTitled(page, STANDING_PLAN_AFTER.title))?.status, {
         timeout: 60_000,
@@ -353,7 +353,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
         { timeout: 45_000 },
       )
       .toBe(true);
-    // No Build offer waits for the captain any more: none kept on the reader,
+    // No Build offer waits for the person any more: none kept on the reader,
     // and no card, standalone or the run card's row, shows one.
     const pendingRows = readSavedData(app.userDataDir, (db) =>
       (new TaskStore(db).get(reader?.id ?? "")?.delivery?.writeAsks ?? []).filter(
@@ -362,7 +362,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     ).length;
     expect(pendingRows).toBe(0);
     const shownRows = (await cards()).filter((one) =>
-      one.body.includes("data-inf-build-row"),
+      one.body.includes("data-gm-build-row"),
     ).length;
     expect(shownRows).toBe(0);
     if (evidence) {
@@ -396,7 +396,7 @@ test("a round's two readers file a card's worth of plans on the rule's standing 
     "heygm-automation-standing-pair-",
     PAIR_ROUND.prompt,
     { plan: "later" },
-    [pairRoundFirstmate, pairRoundReader],
+    [pairRoundGm, pairRoundReader],
   );
   try {
     const { page } = app;
@@ -409,7 +409,7 @@ test("a round's two readers file a card's worth of plans on the rule's standing 
       (await board()).filter((task) =>
         PAIR_ROUND.readers.some((reader) => reader.title === task.title),
       );
-    // The two offers past the card's worth wait as offer rows for the captain.
+    // The two offers past the card's worth wait as offer rows for the person.
     const kept = async () => {
       const ids = (await readers()).map((reader) => reader.id);
       return readSavedData(app.userDataDir, (db) =>
@@ -443,12 +443,12 @@ test("a round's two readers file a card's worth of plans on the rule's standing 
     const runTitle = (await runCard())?.title ?? "";
     await showCard(page, runTitle);
     const asking = cardBody(page, runTitle)
-      .locator("[data-inf-run-row]")
+      .locator("[data-gm-run-row]")
       .filter({ hasText: title })
-      .locator("[data-inf-build-row]");
+      .locator("[data-gm-build-row]");
     await expect(asking).toHaveCount(left.length, { timeout: 45_000 });
     for (const ask of left) await expect(asking.filter({ hasText: ask.title })).toHaveCount(1);
-    // The first mate hears each filing from the host, kept for later.
+    // The GM hears each filing from the host, kept for later.
     const pair = await readers();
     const heard = () =>
       [

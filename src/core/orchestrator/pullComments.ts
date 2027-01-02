@@ -18,7 +18,7 @@ import { observePullReview } from "./pullReviews";
  * while a runbook that asks for the comment wake is on, the quiet refresh
  * reads new comments on each live task's pull request, and each pass of a
  * batch reads its batch's, only when the host's last-changed time moved.
- * New comments by others reach the crewmate as one wake per reading,
+ * New comments by others reach the helper as one wake per reading,
  * naming each one's id, kind, author, the author's relation and place,
  * never its words. Every judgment about them is the runbook's.
  */
@@ -185,7 +185,7 @@ export class PullComments {
   }
 }
 
-/** Whether the guidance the task's crewmate was served asks for the comment wake. */
+/** Whether the guidance the task's helper was served asks for the comment wake. */
 export function told(record: TaskRecord): boolean {
   return record.delivery?.servedWakes?.includes(PULL_REQUEST_COMMENTS_WAKE) === true;
 }

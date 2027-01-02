@@ -13,10 +13,10 @@ import { openChipWindows, pushWindows } from "./windows";
 export const callShare = new CallShare<WebContents>({
   pages: () => [...pushWindows(), ...openChipWindows()].map((win) => win.webContents),
   show: (page, call) => {
-    if (!page.isDestroyed()) page.send("inf:call:shared", call);
+    if (!page.isDestroyed()) page.send("gm:call:shared", call);
   },
   ask: (page, ask) => {
-    if (!page.isDestroyed()) page.send("inf:call:asked", ask);
+    if (!page.isDestroyed()) page.send("gm:call:asked", ask);
   },
 });
 

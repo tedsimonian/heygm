@@ -51,15 +51,15 @@ function sameList(a: OwnList | null, b: OwnList): boolean {
   return a !== null && JSON.stringify(a) === JSON.stringify(b);
 }
 
-/** No word yet from the first mate on its panels switch: none are drawn. */
+/** No word yet from the GM on its panels switch: none are drawn. */
 const PANELS_UNHEARD: PersonalPanels = { enabled: false, offReason: null };
 
 /**
- * This Mac's own look while it controls Firstmate on another Mac
- * (captain's pick on FI3-681, docs/view.md): size, theme, wash, crew model
+ * This Mac's own look while it controls GM on another Mac
+ * (person's pick on an earlier task, docs/view.md): size, theme, wash, studio model
  * names and how the panels sit are set here, starting from the other Mac's
- * when it joins, and the other Mac keeps its own. Whether the captain's
- * panels run at all is the first mate's switch, heard from it and never
+ * when it joins, and the other Mac keeps its own. Whether the person's
+ * panels run at all is the GM's switch, heard from it and never
  * kept here (docs/view.md, "Panels in every window"). The keys a person changes here
  * are this Mac's too (docs/keyboard.md): they start on a new profile's
  * preset, and the other Mac never hears of them. A look kept from a version
@@ -67,7 +67,7 @@ const PANELS_UNHEARD: PersonalPanels = { enabled: false, offReason: null };
  */
 export class ViewLook implements PreferenceSource {
   private look: OwnLook | null;
-  /** The first mate's panels switch as last heard; off until it is. */
+  /** The GM's panels switch as last heard; off until it is. */
   private panels: PersonalPanels = PANELS_UNHEARD;
   private readonly listeners = new Set<(value: ShellPreferences) => void>();
 
@@ -75,8 +75,8 @@ export class ViewLook implements PreferenceSource {
    * `shared` says this computer's own styles and themes joined the one list
    * its home keeps (docs/view.md, "Your own styles and themes"): the look's
    * lists are then only a copy of the home's, which `keepList` alone writes.
-   * `listStore` is the shown first mate's own folder, which keeps its list as
-   * last heard apart from the look every kept first mate shares.
+   * `listStore` is the shown GM's own folder, which keeps its list as
+   * last heard apart from the look every kept GM shares.
    */
   constructor(
     private readonly store: JoinedHome,
@@ -88,9 +88,9 @@ export class ViewLook implements PreferenceSource {
   }
 
   /**
-   * Reads the saved look again and tells it: every kept first mate's link
+   * Reads the saved look again and tells it: every kept GM's link
    * holds a copy of this computer's one look, and the link shown last may
-   * have changed it since this one read it (docs/view.md, "Several first mates").
+   * have changed it since this one read it (docs/view.md, "Several GMs").
    */
   reread(): void {
     this.look = this.store.look();
@@ -118,7 +118,7 @@ export class ViewLook implements PreferenceSource {
   }
 
   /**
-   * The first mate's panels switch, which is the first mate's alone
+   * The GM's panels switch, which is the GM's alone
    * (docs/view.md, "Panels in every window"): heard at each welcome and
    * whenever it changes there, never kept, and off until it is heard.
    */
@@ -130,11 +130,11 @@ export class ViewLook implements PreferenceSource {
   }
 
   /**
-   * Takes the first mate's look whole, and its keys when given: the window
-   * opened beside a first mate a command started follows that first mate's
+   * Takes the GM's look whole, and its keys when given: the window
+   * opened beside a GM a command started follows that GM's
    * look and keys, on its computer only (docs/run.md, "The window opened
    * beside it"). The copy kept here is what the window draws with before
-   * that first mate answers and while it is down.
+   * that GM answers and while it is down.
    */
   follow(theirs: ShellPreferences, keys?: SavedKeymap): void {
     this.panels = theirs.panels;
@@ -158,7 +158,7 @@ export class ViewLook implements PreferenceSource {
    * throws and leaves the saved look in place, so Settings says why and
    * shows the saved look again. While the list is shared, a save carrying
    * an older copy of it keeps the copy this computer holds, and every pick
-   * it carries: one from another first mate's list is still the person's.
+   * it carries: one from another GM's list is still the person's.
    */
   setAppearance(appearance: Appearance): Appearance {
     const folded = foldAmbientPause(appearance);
@@ -174,14 +174,14 @@ export class ViewLook implements PreferenceSource {
   }
 
   /**
-   * The shown first mate's list as last heard, kept as this computer's copy
+   * The shown GM's list as last heard, kept as this computer's copy
    * for when it is out of reach. What this computer plays and wears gives way
-   * only when that first mate's own copy held it and its list now lacks it,
-   * so a switch to a first mate whose list lacks it keeps it for the switch
+   * only when that GM's own copy held it and its list now lacks it,
+   * so a switch to a GM whose list lacks it keeps it for the switch
    * back (docs/view.md, "Your own styles and themes").
    */
   keepList(list: OwnList): void {
-    // Before each first mate kept its own copy, the look's lists were the copy of the one a computer kept.
+    // Before each GM kept its own copy, the look's lists were the copy of the one a computer kept.
     const held = this.listStore.ownListCopy() ?? this.ownList();
     this.takeList(this.get().appearance, list, held);
   }
@@ -191,7 +191,7 @@ export class ViewLook implements PreferenceSource {
     const { ambientStyle, colorTheme, ...rest } = this.get().appearance;
     const style = renamedPick(ambientStyle, renamed.styles);
     const theme = renamedPick(colorTheme, renamed.themes);
-    // The join drops nothing this computer sent, and a pick from another first mate's list stays the person's.
+    // The join drops nothing this computer sent, and a pick from another GM's list stays the person's.
     this.takeList(
       {
         ...rest,
@@ -205,7 +205,7 @@ export class ViewLook implements PreferenceSource {
 
   /**
    * Shows `list` with `appearance`'s picks, less each one `held` had and the
-   * list lacks, then keeps the list as the shown first mate's copy. The copy
+   * list lacks, then keeps the list as the shown GM's copy. The copy
    * goes after the look: kept first, a stop between the two writes would
    * leave a pick that list dropped with no copy left that held it.
    */
@@ -221,7 +221,7 @@ export class ViewLook implements PreferenceSource {
     try {
       this.listStore.keepOwnListCopy(list);
     } catch {
-      // The next word from that first mate keeps it again.
+      // The next word from that GM keeps it again.
     }
   }
 
@@ -242,7 +242,7 @@ export class ViewLook implements PreferenceSource {
     return kept;
   }
 
-  /** The beside window's copy of a look its first mate just kept, which a failed write leaves in place. */
+  /** The beside window's copy of a look its GM just kept, which a failed write leaves in place. */
   followAppearance(appearance: Appearance): Appearance {
     const folded = foldAmbientPause(appearance);
     this.save({ ...this.own(), appearance: folded });
@@ -320,18 +320,18 @@ export function answerOwnLook(
   rawArgs: unknown[],
 ): unknown {
   switch (channel) {
-    case "inf:shell:preferences":
+    case "gm:shell:preferences":
       return look.get();
-    case "inf:settings:appearance:get":
+    case "gm:settings:appearance:get":
       return look.get().appearance;
-    case "inf:settings:layout:get":
+    case "gm:settings:layout:get":
       return look.get().layout;
-    case "inf:settings:appearance:set": {
-      const [appearance] = parseInvokeRequest("inf:settings:appearance:set", rawArgs);
+    case "gm:settings:appearance:set": {
+      const [appearance] = parseInvokeRequest("gm:settings:appearance:set", rawArgs);
       return look.setAppearance(appearance);
     }
-    case "inf:settings:layout:set": {
-      const [layout] = parseInvokeRequest("inf:settings:layout:set", rawArgs);
+    case "gm:settings:layout:set": {
+      const [layout] = parseInvokeRequest("gm:settings:layout:set", rawArgs);
       return look.setLayout(layout);
     }
     default:
@@ -340,9 +340,9 @@ export function answerOwnLook(
 }
 
 /**
- * What this window's own look follows of the first mate on another computer
+ * What this window's own look follows of the GM on another computer
  * (docs/view.md): it starts from that look once, hears its panels switch, and
- * keeps the one list of own styles and themes that first mate holds
+ * keeps the one list of own styles and themes that GM holds
  * ("Your own styles and themes").
  */
 export class FollowedLook {
@@ -361,7 +361,7 @@ export class FollowedLook {
       name: () => string;
     },
     private readonly view: {
-      /** The window shows another first mate, whose look this one must not write. */
+      /** The window shows another GM, whose look this one must not write. */
       background: () => boolean;
       disposed: () => boolean;
     },
@@ -378,7 +378,7 @@ export class FollowedLook {
    * The look's two reads after a welcome, or on being shown while in reach:
    * the other Mac's look once, when this Mac has none, and the list there.
    * A link in the background writes no look, since the look it would write
-   * is the one the shown first mate draws with.
+   * is the one the shown GM draws with.
    */
   followLook(): void {
     if (this.view.background()) return;
@@ -387,8 +387,8 @@ export class FollowedLook {
   }
 
   /**
-   * The first mate's panels switch, read at every welcome (docs/view.md,
-   * "Panels in every window"): a first mate that sends no panel's files
+   * The GM's panels switch, read at every welcome (docs/view.md,
+   * "Panels in every window"): a GM that sends no panel's files
    * yet leaves them off here, as before.
    */
   async readPanels(): Promise<void> {
@@ -397,7 +397,7 @@ export class FollowedLook {
       return;
     }
     try {
-      this.heardPanels(await this.home.invoke("inf:shell:preferences", []));
+      this.heardPanels(await this.home.invoke("gm:shell:preferences", []));
     } catch {
       // Out of reach: the next welcome reads it.
     }
@@ -423,7 +423,7 @@ export class FollowedLook {
       });
   }
 
-  /** A first mate there known, from its welcome, to keep no list of its own. */
+  /** A GM there known, from its welcome, to keep no list of its own. */
   private homeLacksList(): boolean {
     const changes = this.home.changes();
     return changes !== null && !listsChange(changes, SHARED_OWN_LIST);
@@ -435,7 +435,7 @@ export class FollowedLook {
   }
 
   /**
-   * The first mate's look, heard after each change there, carries the list:
+   * The GM's look, heard after each change there, carries the list:
    * this Mac's copy follows it, once its own has joined.
    */
   heardOwnList(payload: unknown): void {
@@ -447,7 +447,7 @@ export class FollowedLook {
   }
 
   /**
-   * After each welcome, from a first mate that keeps the list: the first one
+   * After each welcome, from a GM that keeps the list: the first one
    * joins this Mac's own styles and themes to it, once; each later one reads
    * it again, for what changed while out of reach. Out of reach, the next
    * welcome asks again.
@@ -464,12 +464,12 @@ export class FollowedLook {
       if (!this.look.seeded()) await this.seedLook();
       if (this.joined.ownListJoined()) {
         this.look.keepList(
-          ownListSchema.parse(await this.home.invoke("inf:settings:own-list:get", [])),
+          ownListSchema.parse(await this.home.invoke("gm:settings:own-list:get", [])),
         );
         return;
       }
       const joined = ownListJoinedSchema.parse(
-        await this.home.invoke("inf:settings:own-list:join", [this.look.ownList()]),
+        await this.home.invoke("gm:settings:own-list:join", [this.look.ownList()]),
       );
       this.joined.markOwnListJoined();
       this.look.joinedList(joined.list, joined.renamed);
@@ -485,17 +485,17 @@ export class FollowedLook {
 
   /**
    * Remove in Settings: from the list there, and so from every computer;
-   * facing a first mate from before the list, from this Mac's own alone.
+   * facing a GM from before the list, from this Mac's own alone.
    */
   async removeOwn(rawArgs: unknown[]): Promise<OwnList> {
-    const [removal] = parseInvokeRequest("inf:settings:own-list:remove", rawArgs);
+    const [removal] = parseInvokeRequest("gm:settings:own-list:remove", rawArgs);
     if (this.homeLacksList()) return this.look.removeOwn(removal);
     if (!this.joined.ownListJoined()) await this.followOwnList();
     // Unjoined, the list there lacks this Mac's own, which taking its answer would drop.
     if (!this.joined.ownListJoined())
       throw new Error(m.viewOwnListOutOfReach({ mac: this.home.name() }));
     const list = ownListSchema.parse(
-      await this.home.invoke("inf:settings:own-list:remove", [removal]),
+      await this.home.invoke("gm:settings:own-list:remove", [removal]),
     );
     this.look.keepList(list);
     return list;
@@ -504,7 +504,7 @@ export class FollowedLook {
   /** Takes the other Mac's look once, when this Mac has none of its own yet. */
   private seedLook(): Promise<void> {
     this.seeding ??= this.home
-      .invoke("inf:shell:preferences", [])
+      .invoke("gm:shell:preferences", [])
       .then((value) => {
         const parsed: ShellPreferences = shellPreferencesSchema.parse(value);
         this.look.seed({ appearance: parsed.appearance, layout: parsed.layout });

@@ -14,7 +14,7 @@ import {
 import * as m from "@shared/i18n/messages.generated";
 import { type FormEvent, Fragment, type ReactNode, useId, useState } from "react";
 import { Button, Input } from "../design";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 
 /** One public application per GitLab host; reuse the shared code aside once it starts. */
 export function ForgeBrowserAside({
@@ -72,16 +72,16 @@ export function ForgeBrowserAside({
   };
   return (
     <form
-      className="fm-connect-aside fm-forges-aside"
+      className="gm-connect-aside gm-forges-aside"
       data-forge-browser-form=""
       aria-label={m.settingsForgeBrowserLabel({ host: host ?? server.name })}
       onSubmit={(event) => void submit(event)}
     >
-      <div className="fm-forges-browser-intro">
+      <div className="gm-forges-browser-intro">
         {m.settingsForgeBrowserIntro({ host: host ?? server.name })}{" "}
         {here(m.settingsForgeBrowserStays())}
       </div>
-      <div className="fm-forges-field">
+      <div className="gm-forges-field">
         <label htmlFor={`${ids}-address`}>{FORGE_SECTION_WORDS.address}</label>
         <Input
           mono
@@ -100,7 +100,7 @@ export function ForgeBrowserAside({
         />
       </div>
       <details
-        className="fm-forges-registration"
+        className="gm-forges-registration"
         open={!savedApplicationId || host !== hostOfAddress(initialAddress) || undefined}
       >
         <summary>{FORGE_BROWSER_WORDS.register}</summary>
@@ -154,7 +154,7 @@ export function ForgeBrowserAside({
           {m.settingsForgeBrowserOpenApplications({ host: host ?? server.name })}
         </Button>
       </details>
-      <div className="fm-forges-field">
+      <div className="gm-forges-field">
         <label htmlFor={`${ids}-application`}>{FORGE_BROWSER_WORDS.applicationId}</label>
         <Input
           mono
@@ -167,16 +167,16 @@ export function ForgeBrowserAside({
           onChange={(event) => setApplicationId(event.target.value)}
         />
       </div>
-      <div className="fm-forges-browser-help">{FORGE_BROWSER_WORDS.requires}</div>
+      <div className="gm-forges-browser-help">{FORGE_BROWSER_WORDS.requires}</div>
       <span
         role="status"
         aria-live="polite"
         aria-atomic="true"
-        className="fm-forges-browser-problem"
+        className="gm-forges-browser-problem"
       >
         {problem}
       </span>
-      <div className="fm-forges-aside-actions">
+      <div className="gm-forges-aside-actions">
         <Button
           type="submit"
           variant="primary"

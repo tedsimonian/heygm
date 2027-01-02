@@ -28,7 +28,7 @@ const rule = (
     revision: 1,
     nextFire: null,
     lastFired: null,
-    captainRequested: true,
+    personRequested: true,
     ...fields,
   });
 
@@ -69,17 +69,17 @@ const chipsFor = (ids: readonly string[]) =>
 test("Settings → GM and helpers says a rule's schedule and the prompt's insert chips in the app's language", async () => {
   await openSize();
   const home = freshHome();
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const bridge = fakeBridge({
     ...home,
-    "inf:shell:preferences": {
+    "gm:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, language: LANGUAGE },
     },
-    "inf:automation:list": { state: "ready", rules: RULES },
-    "inf:automation:history": () => [],
-    "inf:automation:preview": () => ({ dates: [] }),
-    "inf:automation:notes": () => [],
+    "gm:automation:list": { state: "ready", rules: RULES },
+    "gm:automation:history": () => [],
+    "gm:automation:preview": () => ({ dates: [] }),
+    "gm:automation:notes": () => [],
   });
   await openWindow(bridge);
   await userEvent.click(

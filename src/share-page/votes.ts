@@ -186,7 +186,7 @@ export function voteState(
       ...questionLine(count, closed, counter, true),
     };
   }
-  return { infVotes: 1, type: "state", readOnly: false, closed, questions };
+  return { gmVotes: 1, type: "state", readOnly: false, closed, questions };
 }
 
 /** "What would you do?": each button's count when shown, whether it is this browser's pick, and the line under it. */

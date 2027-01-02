@@ -7,16 +7,16 @@ import { keptMergeRestsNow } from "./mergeAuthorization";
 import { idleTurn, type Witnesses } from "./reportSort";
 
 /**
- * The rule (INF-9867 part 2; docs/report-sort.md, the idle ladder's moving
- * witnesses): the captain's kept approval waiting in a
+ * The rule (docs/report-sort.md, the idle ladder's moving
+ * witnesses): the person's kept approval waiting in a
  * line, or on the review its host requires, marks the task resting only while
  * the approval's version is the task's current version. A version the
  * approval covered before an accepted repair is older, so it names nothing newer.
  *
  * A bounded check: every combination below - the versions the approval
  * covered (its approved head and an accepted repair), what it waits on and at
- * which version, the pushed version and whether that change already merged
- * (INF-18094), the builder's checked-out commit, and a review of the change's
+ * which version, the pushed version and whether that change already merged,
+ * the builder's checked-out commit, and a review of the change's
  * state, assignment and last verdict - runs through the host's
  * own `keptMergeRestsNow` and the idle ladder's `idleTurn`. The expected
  * answer is worked out from the rule, never from the code's own reading: an
@@ -61,7 +61,7 @@ const PUSHED: Pushed[] = [
 const QUIET: Witnesses = {
   threadAwaitingAuthor: false,
   decisionCardOpen: false,
-  captainGateOwed: false,
+  personGateOwed: false,
   deliverable: false,
   jobsRunning: false,
   pendingSettle: false,

@@ -11,7 +11,7 @@ import {
 import type { KeySystem } from "./platform";
 
 /**
- * Keyboard presets (docs/keyboard.md, "Presets"; INF-3547's accepted plan,
+ * Keyboard presets (docs/keyboard.md, "Presets"; an accepted plan,
  * piece 4, and tmux, piece 6): each is a whole table of keys, so a person
  * coming from Vim, Emacs, VS Code or tmux finds the moves they already
  * know. `legacy`, which a person reads as Standard, is the catalog's own keys:
@@ -195,7 +195,7 @@ const VSCODE: PresetTable = {
   "settings.keyboard": [cmdK(cmd("s"))],
   "cards.maximize": [cmdK({ key: "z" })],
   "cards.minimize": [cmdK({ key: "w" }), cmd("m", true)],
-  "cards.show-crewmate": [ctrl("`")],
+  "cards.show-helper": [ctrl("`")],
   "project-focus.open": [ctrl("r")],
   "focus.main-message": [{ key: "i", meta: true, ctrl: true }, cmd("l")],
   "regions.left": [cmdK(cmd("ArrowLeft"))],
@@ -210,7 +210,7 @@ const VSCODE: PresetTable = {
 };
 
 /**
- * Emacs on a Ctrl system (INF-3547's later piece 5, the captain's approved
+ * Emacs on a Ctrl system (an earlier task's later piece 5, the person's approved
  * Linux keys), written as Linux presses them, since a Mac's Control keys have
  * no place there (`systemChord`). Ctrl+X and Ctrl+V cut and paste while
  * typing, as in every Linux app, and outside a text field Ctrl+X starts
@@ -371,7 +371,7 @@ function sameKeys(a: KeyBinding, b: KeyBinding): boolean {
  * (⌃B pages up in Vim, so with tmux's own prefix it does not), with the
  * prefix layer's listed after Vim's own and before the catalog's keys, or a
  * panel's suggested key, that Vim keeps, so a hint names a key of tmux's own
- * (the captain's pick "Show each preset's own keys first"). The prefix is
+ * (the person's pick "Show each preset's own keys first"). The prefix is
  * pressed as it is, on every system.
  */
 function tmuxKeys(id: AnyCommandId, system: KeySystem, prefix: KeyChord): readonly KeyBinding[] {

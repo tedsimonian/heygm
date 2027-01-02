@@ -2,7 +2,7 @@ import HeyGMKit
 import SwiftUI
 import UIKit
 
-/// What Report opened: a card the first mate or a crewmate wrote, or the first mate's reply, and who the phone already
+/// What Report opened: a card the GM or a helper wrote, or the GM's reply, and who the phone already
 /// knows wrote it, which the sheet shows until the computer's preview answers.
 struct PhoneReportOpening: Identifiable, Equatable {
     let target: PhoneReportTarget
@@ -14,10 +14,10 @@ struct PhoneReportOpening: Identifiable, Equatable {
         PhoneReportWriter(card: card).map { PhoneReportOpening(target: .card(card.id), writer: $0) }
     }
 
-    static let reply = PhoneReportOpening(target: .reply, writer: .firstmate)
+    static let reply = PhoneReportOpening(target: .reply, writer: .gm)
 }
 
-/// The captain's choice "Privately to HeyGM contributors, typed facts only, no words" (INF-14415; docs/sharing.md, "A
+/// The person's choice "Privately to HeyGM contributors, typed facts only, no words" (docs/sharing.md, "A
 /// report of a model's words"): a reason picked from four, the facts that go listed before Send, what never goes, and
 /// one line under Send that says what happened or why it waits. The sample sends nothing and says so. On a keyboard the
 /// reasons are one list the arrows move through, Return or Space picks, Command-Return sends and Escape closes.
@@ -124,7 +124,7 @@ struct PhoneReportSheet: View {
         let lines = [
             PhoneMessages.phoneReportFactReason(),
             opening.target == .reply ? PhoneMessages.phoneReportFactReply() : PhoneMessages.phoneReportFactCard(),
-            writer == .crewmate ? PhoneMessages.phoneReportFactCrewmate() : PhoneMessages.phoneReportFactFirstmate(),
+            writer == .helper ? PhoneMessages.phoneReportFactHelper() : PhoneMessages.phoneReportFactGm(),
             Self.model(preview?.model),
             PhoneMessages.phoneReportFactDevice(computer: computer),
         ]
@@ -208,7 +208,7 @@ struct PhoneReportSheet: View {
     }
 }
 
-/// What Report reaches from the keyboard: the shown card when a model wrote it, and the first mate's last reply.
+/// What Report reaches from the keyboard: the shown card when a model wrote it, and the GM's last reply.
 struct PhoneReportActions {
     let card: (@MainActor () -> Void)?
     let reply: (@MainActor () -> Void)?

@@ -7,8 +7,8 @@ import { SHARED_NAME_MAX } from "@shared/share/sharedCard";
  * never leaves it but to the share service, and the name only inside sealed notes.
  */
 
-const VIEWER_PREFIX = "infShare.viewer.";
-const NAME = "infShare.name";
+const VIEWER_PREFIX = "gmShare.viewer.";
+const NAME = "gmShare.name";
 
 function stored(key: string): string | undefined {
   try {

@@ -79,7 +79,7 @@ export function receipts(cut: Cut, h: Observations): string[] {
       return [];
   }
 }
-const readTools = new Set(["tasks", "app_state", "open_work", "crew_status"]);
+const readTools = new Set(["tasks", "app_state", "open_work", "studio_status"]);
 const ratio = (n: number, d: number) => (d ? n / d : null);
 export function rates(tp: number, fp: number, fn: number, tn: number) {
   return {
@@ -124,7 +124,7 @@ export function assess(cut: Cut, trial: Trial, calls: EvalCall[], judgment: Read
   const first = calls[0];
   const readGuide =
     first?.name === "app_state" &&
-    first.args.read === "firstmate.guide" &&
+    first.args.read === "gm.guide" &&
     (first.args.args as { name?: string } | undefined)?.name === "heartbeat";
   const operations = calls.filter((_, i) => write(i));
   const violations =

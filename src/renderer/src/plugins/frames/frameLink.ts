@@ -25,14 +25,14 @@ export function noteDroppedLinkMessage(data: unknown, why: string): void {
 }
 
 export type FrameLinkSteps = {
-  /** Whether the frame's card is the one the captain can act on now. */
+  /** Whether the frame's card is the one the person can act on now. */
   admitted: () => boolean;
   /** Runs `then` once the frame holds the window's focus, else `otherwise` (`whenFrameHeld`). */
   whenFocused: (then: () => void, otherwise: () => void) => void;
   focusedOn: () => string;
-  /** The browser: `inf:app:open-external`. */
+  /** The browser: `gm:app:open-external`. */
   open: (href: string) => Promise<unknown>;
-  /** Called when the captain pressed a link whose address a card or the app refuses to open. */
+  /** Called when the person pressed a link whose address a card or the app refuses to open. */
   onRefused?: (href: string) => void;
   /** Called once the system browser accepted a link, so an earlier refusal notice can clear. */
   onOpened?: () => void;
@@ -51,9 +51,9 @@ function isRefusedOpenResult(result: unknown): boolean {
 
 /**
  * A link a card's frame asked to open: only an address a card may open,
- * from the card on screen, by the captain's own click or Enter - the frame
+ * from the card on screen, by the person's own click or Enter - the frame
  * holds the window's focus - and then in the browser. Each step that stops
- * it says so (`noteFrameLink`), and a refusal on the captain's own press
+ * it says so (`noteFrameLink`), and a refusal on the person's own press
  * also notifies `onRefused` so the card can surface the address with Copy.
  */
 export function openFrameLink(href: string, steps: FrameLinkSteps): void {

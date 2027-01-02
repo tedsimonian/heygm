@@ -1,6 +1,6 @@
 /**
  * The GM's console as a mark on a 16 by 16 grid of blocks: HeyGM's own sign
- * wherever it is too small for the picture. The first mate's reply line
+ * wherever it is too small for the picture. The GM's reply line
  * (`LastTurn.tsx`), Wrapped's doors and Wrapped's picture draw it from here.
  */
 export const CONSOLE_GRID = 16;

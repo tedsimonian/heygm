@@ -208,7 +208,7 @@ export class KeepBuilding {
     const { tasks, cards } = this.deps;
     return [...cards()].find((card) => {
       if (!card.actions.length || isStoryNote(card)) return false;
-      if (!card.taskId) return card.author === "firstmate";
+      if (!card.taskId) return card.author === "gm";
       if (card.taskId === merging && card.actions.some((action) => mergeEffectOf(action)))
         return false;
       return tasks.get(card.taskId)?.repoId === repoId;

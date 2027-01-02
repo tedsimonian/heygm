@@ -21,11 +21,11 @@ import { MOVED_AWAY_DIR } from "../homeMove/record";
 import { seedTask } from "../tasks/seedTask";
 import { taskStopsCommand } from "../tasks/taskStops";
 
-// Intent: INF-15290, from INF-15289's assessment: "when a started task moves off a computer
-// that runs work, a job the captain asked to keep running stays running and stays listed
+// Intent: From an earlier task's assessment: "when a started task moves off a computer
+// that runs work, a job the person asked to keep running stays running and stays listed
 // under Kept running, and the task's registered stops are either handed on or their run is
-// told to its crewmate". On main a move home ran the job's remove there and deleted its kept
-// folder, and nothing told the crewmate its stop ran. Both sides are real here: the home, the
+// told to its helper". On main a move home ran the job's remove there and deleted its kept
+// folder, and nothing told the helper its stop ran. Both sides are real here: the home, the
 // computer, its close order, the stops file and the commands in it, and Kept running's remove
 // order at the task's discard.
 
@@ -43,9 +43,9 @@ placedWorldHooks({ now: () => Date.now(), reset: () => {} });
 const TASK = "t-keeps";
 
 /**
- * A task started on Mac mini whose crewmate registered a stop for its dev
+ * A task started on Mac mini whose helper registered a stop for its dev
  * server and kept a nightly backup there, as `heygm-stops-axi add` and
- * `keep` record them in its folder, then moved home by the captain.
+ * `keep` record them in its folder, then moved home by the person.
  * `losing` loses that computer's first answer to the move's close on the
  * way, as a dropped link does, once the computer has run it.
  */
@@ -83,7 +83,7 @@ async function movedHome({ losing = false } = {}) {
   const ask = home.devices.ask.bind(home.devices);
   const asked = vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
     const answer = await ask(device, channel, args);
-    if (losing && channel === "inf:session:close") {
+    if (losing && channel === "gm:session:close") {
       losing = false;
       throw new Error("The link to Mac mini dropped before its answer arrived.");
     }
@@ -91,12 +91,12 @@ async function movedHome({ losing = false } = {}) {
   });
   const closes = () =>
     asked.mock.calls
-      .filter(([, channel]) => channel === "inf:session:close")
+      .filter(([, channel]) => channel === "gm:session:close")
       .map(([, , request]) => (request as [{ orderId: string }])[0].orderId);
 
   const before = api.requests.length;
   expect(
-    await home.supervisor.moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "captain"),
+    await home.supervisor.moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "person"),
   ).toMatchObject({ ok: true });
   return { at, home, server, entry, check, remove, job, before, closes };
 }
@@ -109,7 +109,7 @@ async function retired(home: Awaited<ReturnType<typeof movedHome>>["home"]) {
 }
 
 describe("a started task moving off a computer that runs work", () => {
-  it("keeps the job the captain asked to keep running there, lists it, and tells the crewmate what its stop did", async () => {
+  it("keeps the job the person asked to keep running there, lists it, and tells the helper what its stop did", async () => {
     const { at, home, server, entry, check, remove, job, before } = await movedHome();
     await retired(home);
 
@@ -141,9 +141,9 @@ describe("a started task moving off a computer that runs work", () => {
       'Leftovers at close: job "the nightly backup" keeps running; stop "the dev server" ran.',
     ]);
 
-    // The crewmate hears it on its next turn where it runs now.
+    // The helper hears it on its next turn where it runs now.
     model([{ text: "Noted." }]);
-    await home.supervisor.steer.steerCrewmate(TASK, "How is the backup?", "captain");
+    await home.supervisor.steer.steerHelper(TASK, "How is the backup?", "person");
     await expect.poll(() => home.tasks.get(TASK)?.activity).toBe("idle");
     const heard = api.requests.slice(before).map((request) => said(request));
     expect(heard.at(-1)).toContain(
@@ -160,7 +160,7 @@ describe("a started task moving off a computer that runs work", () => {
     await retired(home);
 
     const dropped = await home.supervisor.settling.drops.drop(TASK, {
-      actor: "captain",
+      actor: "person",
       reason: "discarded",
     });
     expect(dropped.ok).toBe(true);
@@ -174,7 +174,7 @@ describe("a started task moving off a computer that runs work", () => {
         .map((event) => event.text),
     ).toEqual(['Removed the kept job "the nightly backup" on Mac mini.']);
   });
-  // Review INF-16058: the move's next try sent a new close order, which that
+  // Review an earlier task: the move's next try sent a new close order, which that
   // computer answered with nothing since its conversation was already closed,
   // and the task's folder there went with the job's keep in it.
   it("keeps and lists the job when that computer's answer to the move's close never arrived", async () => {
@@ -209,12 +209,12 @@ describe("a started task moving off a computer that runs work", () => {
   });
 });
 
-// Outside request #2057: after the first mate moves to another computer, each task's
+// Outside request #2057: after the GM moves to another computer, each task's
 // registered stops and keeps are still run or decided on the computer that holds them.
 // The computer it left keeps them (`takeStopsLeftHere`, at its first start after the move,
 // before its work runs); the new home's close order for the task runs them there.
-describe("the stops and keeps a first mate's move left on the computer it moved from", () => {
-  it("run there once its work is back, and the job the captain asked to keep keeps running, listed there", async () => {
+describe("the stops and keeps a GM's move left on the computer it moved from", () => {
+  it("run there once its work is back, and the job the person asked to keep keeps running, listed there", async () => {
     const at = await world(undefined, { leftovers: true });
     const home = at.home();
     // A started task the move carried to the new home, still open there.
@@ -222,7 +222,7 @@ describe("the stops and keeps a first mate's move left on the computer it moved 
 
     // The old home's record, set aside by the move, with the task's stops registered there.
     const aside = join(scratchDir("heygm-moved-from-"), MOVED_AWAY_DIR, "move-1");
-    const registered = join(aside, "crewmates", TASK);
+    const registered = join(aside, "helpers", TASK);
     const server = join(aside, "dev-server.pid");
     mkdirSync(aside, { recursive: true });
     writeFileSync(server, "4242\n");

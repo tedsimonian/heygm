@@ -32,7 +32,7 @@ describe("findMatches", () => {
     expect(found("")).toEqual([]);
   });
 
-  // INF-8431: a page draws a run of spaces in its source as one space, so
+  // A page draws a run of spaces in its source as one space, so
   // the phrase a person reads there is found, and its match covers the run.
   it("reads a run of spaces as the one space a page draws", () => {
     const paragraph = "Save    changes";
@@ -42,7 +42,7 @@ describe("findMatches", () => {
     expect(findMatches(paragraph, "changes")).toEqual([{ start: 8, end: 15 }]);
   });
 
-  // INF-8635: a Greek word's last sigma is the final ς when written in
+  // A Greek word's last sigma is the final ς when written in
   // lowercase and Σ in capitals, so a word typed either way finds it.
   it("reads Greek final sigma as sigma, in the words and in what was typed", () => {
     const greek = "Ο ΛΟΓΟΣ και ο λόγος.";

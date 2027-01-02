@@ -1,8 +1,8 @@
-/* The app while it controls Firstmate on another Mac (design skill
+/* The app while it controls GM on another Mac (design skill
    components/devices/RemoteControl): the top line at the top bar's left,
    and the one pill centred under the top bar. */
 
-.fm-remote-line {
+.gm-remote-line {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -10,12 +10,12 @@
   white-space: nowrap;
 }
 
-.fm-remote-lead {
+.gm-remote-lead {
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
 
-.fm-remote-name {
+.gm-remote-name {
   font-size: var(--text-base);
   font-weight: 500;
   color: var(--fg-1);
@@ -23,13 +23,13 @@
   text-overflow: ellipsis;
 }
 
-.fm-remote-time {
+.gm-remote-time {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--fg-1);
 }
 
-.fm-remote-pill {
+.gm-remote-pill {
   position: absolute;
   top: 56px;
   left: 50%; /* physical: centred with translateX(-50%), which mirrors to itself */
@@ -50,19 +50,19 @@
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
-.fm-remote-pill[data-fading="true"] {
+.gm-remote-pill[data-fading="true"] {
   opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fm-remote-pill {
+  .gm-remote-pill {
     transition: none;
   }
 }
 
-/* The top line as the switcher between kept first mates (design skill
+/* The top line as the switcher between kept GMs (design skill
    components/devices/RemoteControl, "Several GMs"). */
-.fm-first-mate-switcher {
+.gm-gm-switcher {
   -webkit-app-region: no-drag;
   display: flex;
   align-items: center;
@@ -78,12 +78,12 @@
   cursor: pointer;
 }
 
-.fm-first-mate-switcher:hover,
-.fm-first-mate-switcher[aria-expanded="true"] {
+.gm-gm-switcher:hover,
+.gm-gm-switcher[aria-expanded="true"] {
   background: var(--bg-2);
 }
 
-.fm-first-mate-chevron {
+.gm-gm-chevron {
   flex-shrink: 0;
   color: var(--fg-2);
 }

@@ -17,7 +17,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 vi.setConfig({ testTimeout: 10_000 });
 
 describe("which changes one practice of the waiting line holds back", () => {
-  // Intent: INF-17168's ask, from INF-17152's lab copy of a real line: a clashing change waits
+  // Intent: An earlier task's ask, from an earlier task's lab copy of a real line: a clashing change waits
   // for an earlier rebuild only when their own edits clash, generated files left out. The
   // rebuilt change carries the open batch's parser, which the slow one clashes with, and both
   // edit one generated file, a clash of their own only where batches do not write it again.
@@ -85,7 +85,7 @@ describe("which changes one practice of the waiting line holds back", () => {
     },
   );
 
-  // Intent: INF-17168's ask: a change joining the line during a check no longer discards the
+  // Intent: An earlier task's ask: a change joining the line during a check no longer discards the
   // check, and the next one practices the change that joined. The app's own joins wait for the
   // check (`Batches.write`); this holds for the practice alone.
   it("tells a clash found while another change joined the line, and practices that change next", async () => {
@@ -116,7 +116,7 @@ describe("which changes one practice of the waiting line holds back", () => {
     });
   });
 
-  // Intent: INF-17168's ask: an unapproved change skips only itself.
+  // Intent: An earlier task's ask: an unapproved change skips only itself.
   it("practices the line without a change that is not approved, and with it once it is", async () => {
     const at = host();
     const checking = report(at, "task-checking", "'device'", 500);
@@ -138,8 +138,8 @@ describe("which changes one practice of the waiting line holds back", () => {
     ]);
   });
 
-  // Intent: INF-17168's ask, from the captain's words that late rebuilds cause "a lot of rework":
-  // a crewmate already asked to rebuild is not asked again because the approval of a change its new
+  // Intent: An earlier task's ask, from the person's words that late rebuilds cause "a lot of rework":
+  // a helper already asked to rebuild is not asked again because the approval of a change its new
   // version carries is read again for a while.
   it("tells a change once while the approval of one its new version carries is checked again", async () => {
     const at = host();
@@ -171,7 +171,7 @@ describe("which changes one practice of the waiting line holds back", () => {
     ]);
   });
 
-  // Intent: INF-17122's goal, that one pass of the merge question over the approved changes holds
+  // Intent: An earlier task's goal, that one pass of the merge question over the approved changes holds
   // the main thread under 50 ms: on a long line a pass takes most of that, so no turn of the event
   // loop may ask any change's question a second time.
   it("asks each change's approval at most once in a turn, while it tells a clash and when it repeats", async () => {
@@ -204,13 +204,13 @@ describe("which changes one practice of the waiting line holds back", () => {
     expect(turns.filter((asked) => new Set(asked).size < asked.length)).toEqual([]);
   });
 
-  // Intent: INF-17168's ask that an unapproved change skips only itself, for what is stacked on it:
+  // Intent: An earlier task's ask that an unapproved change skips only itself, for what is stacked on it:
   // an approved change two steps above it waits, rather than being told to recover its branch.
   it("answers wait for a change stacked on one that waits for a change not approved", async () => {
     const id = (digit: string) => digit.repeat(40);
     const stacked = (taskId: string, head: string, on?: BatchChange): BatchChange => ({
       taskId,
-      branch: `fm/${taskId}`,
+      branch: `heygm/${taskId}`,
       head: id(head),
       title: `feat: ${taskId}`,
       body: "",

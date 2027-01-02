@@ -6,7 +6,7 @@ import type { HomeRead } from "../browserFreshHome";
 const TASK_ID = "record-activity-ages";
 
 /** The reads with arguments the record sends. */
-export const asked: HomeRead[] = [["inf:tasks:detail", [TASK_ID]]];
+export const asked: HomeRead[] = [["gm:tasks:detail", [TASK_ID]]];
 
 /** When each of the record's lines was written, in milliseconds since the epoch. */
 export type Times = { filed: number; checked: number; reported: number; noted: number };

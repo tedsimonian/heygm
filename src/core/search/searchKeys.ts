@@ -51,7 +51,7 @@ export type SearchKeys = {
 /**
  * The keys of the search services a person adds (docs/web-search.md,
  * "Services you add"): each kept in Secrets as a hidden entry of the
- * `web-search` consumer, which the crew's catalog never lists, and spent
+ * `web-search` consumer, which the studio's catalog never lists, and spent
  * only through this broker, which sends it to that service's own address
  * alone. Adding the service with its key is the person's consent to that
  * use, as signing in is to a sign-in's, so a search asks nothing; Secrets'
@@ -89,7 +89,7 @@ export function searchKeys(deps: SearchKeysDeps): SearchKeys {
     },
     async search(service, query, signal) {
       const ref = deps.settings.getWebSearchKeys().find((each) => each.service === service)?.ref;
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       if (!ref) return { searched: false, sources: [], failure: "it is not added" };
       const used = await deps.keys.use({
         id: randomUUID(),
@@ -99,7 +99,7 @@ export function searchKeys(deps: SearchKeysDeps): SearchKeys {
       });
       if (signal?.aborted) return { searched: false, sources: [] };
       if (used.state !== "completed" || !isOutcome(used.result))
-        // i18n-exempt: served to a crewmate model
+        // i18n-exempt: served to a helper model
         return { searched: false, sources: [], failure: "its key could not be read from Secrets" };
       const outcome = used.result;
       // Only an answer about the key changes the row: a limit or a failure says nothing of it.

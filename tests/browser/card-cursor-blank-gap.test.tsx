@@ -9,7 +9,7 @@ import { bodyDrawn, inCardBody, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * The captain's report on a merge card: under Vim keys, k from the Checked
+ * The person's report on a merge card: under Vim keys, k from the Checked
  * heading made the cursor vanish. Above that heading sat a Before and After
  * table holding only pictures, and k landed on the line break between the
  * table's section and the heading, which lays out at no size. k now lands on
@@ -21,7 +21,7 @@ const TITLE = "Repair merges on its own";
 /** The cursor's box and the element under its first character. */
 const cursorAt = () =>
   inCardBody(TITLE, () => {
-    const el = document.querySelector<HTMLElement>("[data-inf-cursor]");
+    const el = document.querySelector<HTMLElement>("[data-gm-cursor]");
     if (!el) return null;
     const top = Number.parseFloat(el.style.top);
     const height = Number.parseFloat(el.style.height);
@@ -37,10 +37,8 @@ const cursorAt = () =>
 test("k from a heading under a table of pictures lands on the words above, never on a blank", async () => {
   const bridge = fakeBridge(await seededHome());
   const vim = { saved: presetKeymap("vim"), unreadable: false };
-  bridge.answer("inf:keyboard:keymap", keymapSnapshot(vim, 1));
-  bridge.answer("inf:keyboard:panels", (panels) =>
-    keymapSnapshot(vim, 1, panels as PanelCommand[]),
-  );
+  bridge.answer("gm:keyboard:keymap", keymapSnapshot(vim, 1));
+  bridge.answer("gm:keyboard:panels", (panels) => keymapSnapshot(vim, 1, panels as PanelCommand[]));
   await openSize();
   await openWindow(bridge);
   await bodyDrawn(TITLE);

@@ -3,8 +3,8 @@
 #   prepare <in folder>: unpack the committed version phone.sh shared there
 #     and install its packages.
 #   gate <out folder> <device>...: run scripts/test-phone.ts for the device,
-#     or with --both for one build run on both at once when it names two
-#     (INF-662), copy each one's results to <out folder>/<device>, and fail
+#     or with --both for one build run on both at once when it names two,
+# copy each one's results to <out folder>/<device>, and fail
 #     when any device failed.
 set -uo pipefail
 export PATH="$HOME/node/bin:/opt/homebrew/bin:/usr/local/bin:$PATH" CI=true
@@ -35,7 +35,7 @@ device() {
 both() {
   local out="$1" code
   echo "== iphone and ipad began ($(stamp))"
-  # INF-662 piece 2: the clone has 6 cores and 16 GB, room for two simulators at a time.
+  # The clone has 6 cores and 16 GB, room for two simulators at a time.
   node scripts/test-phone.ts --both --simulators 2 --evidence "$RESULTS/both"
   code="$?"
   mkdir -p "$out"

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { lintedFiles } from "../scripts/check-changed.ts";
 import { checkChangedNeeds, FEW_LINT_FILES } from "../scripts/heavy-run-place.ts";
 
-// Intent: INF-11058 fix 2 - check:changed's 40-file bound counts only the files Biome and the adherence lint read.
+// Intent: Check:changed's 40-file bound counts only the files Biome and the adherence lint read.
 const includes = JSON.parse(readFileSync("biome.json", "utf8")).files.includes as string[];
 
 describe("lintedFiles", () => {

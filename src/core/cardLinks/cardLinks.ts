@@ -33,7 +33,7 @@ import type { ShareServiceClient } from "./shareService";
 
 /**
  * Cards shared as links (docs/card-links.md, "Sharing from the app"): the one place a card's copy is built, sealed
- * and sent, on the first mate's computer, whichever window asked. A copy leaves only on `create` and `update`, the
+ * and sent, on the GM's computer, whichever window asked. A copy leaves only on `create` and `update`, the
  * Share panel's Create link and Update link; every other door reads, ends a link or closes its voting, and sends no
  * part of a card.
  */
@@ -56,7 +56,7 @@ export type CardLinksDeps = {
   disabled: () => boolean;
   /** The home's identity key, PKCS#8 PEM, made when there is none (`loadOrCreateHomeIdentity`). */
   homeKey: () => string;
-  /** The names of the first mate's computers, which the panel finds as private details. */
+  /** The names of the GM's computers, which the panel finds as private details. */
   computerNames: () => string[];
   readFile: CardFileReader;
   now: () => number;

@@ -2,8 +2,8 @@ import { z } from "zod";
 import type { CardAnswer } from "./cards";
 
 /**
- * Usage's Wrapped numbers (docs/usage.md, "Wrapped"; INF-8916's plan): what a
- * person's crew did over a period, for a picture they may post. The read
+ * Usage's Wrapped numbers (docs/usage.md, "Wrapped"; a plan): what a
+ * person's studio did over a period, for a picture they may post. The read
  * answers counts and measures only: never a project name, a task title or a
  * card's words. A number nothing in the record feeds is absent, never 0.
  */
@@ -20,15 +20,15 @@ export const DEFAULT_USAGE_WRAPPED_QUERY: UsageWrappedQuery = { period: "year" }
 /**
  * The longest gap between two of a task's model responses that still counts
  * as work: a longer one counts this much, since the record keeps when a
- * response arrived, never how long the crew worked before it.
+ * response arrived, never how long the studio worked before it.
  */
-export const CREW_GAP_MS = 5 * 60_000;
+export const STUDIO_GAP_MS = 5 * 60_000;
 
 /** How often an open Wrapped reads its numbers again. */
 export const WRAPPED_POLL_MS = 10 * 60_000;
 
-/** The window Peak crew counts the tasks with a model response in. */
-export const PEAK_CREW_WINDOW_MS = 5 * 60_000;
+/** The window Peak studio counts the tasks with a model response in. */
+export const PEAK_STUDIO_WINDOW_MS = 5 * 60_000;
 
 export const usageWrappedModelSchema = z.object({
   provider: z.string().nullable(),
@@ -36,7 +36,7 @@ export const usageWrappedModelSchema = z.object({
   model: z.string(),
   /** The model by the name every surface gives it, or its id. */
   name: z.string(),
-  /** Its whole percent of crew time; the models' shares add up to 100. */
+  /** Its whole percent of studio time; the models' shares add up to 100. */
   share: z.number().int().min(0).max(100),
 });
 export type UsageWrappedModel = z.infer<typeof usageWrappedModelSchema>;
@@ -59,7 +59,7 @@ export const usageWrappedSchema = z.object({
   /** Changes whose receipt says they merged in the period. */
   merged: z.number().int().positive().optional(),
   /**
-   * Cards the captain answered with one of the choices they offered, where
+   * Cards the person answered with one of the choices they offered, where
    * one choice was recommended: `kept` took the recommendation as offered,
    * `changed` chose another or changed an answer to one of its questions.
    */
@@ -72,16 +72,16 @@ export const usageWrappedSchema = z.object({
     .optional(),
   /** The weekday with the most finished tasks, 0 for Sunday through 6 for Saturday. */
   bestDay: z.number().int().min(0).max(6).optional(),
-  /** Every model with recorded crew time, most first. */
+  /** Every model with recorded studio time, most first. */
   models: z.array(usageWrappedModelSchema),
   /** Tokens across every category any record reported. */
   tokens: z.number().nonnegative().optional(),
   /** Usage's own known estimate in US dollars over the priced records; never repriced. */
   cost: z.number().nonnegative().optional(),
-  /** Estimated crew time in milliseconds (`CREW_GAP_MS`). */
-  crewMs: z.number().positive().optional(),
-  /** The most tasks with a model response in one `PEAK_CREW_WINDOW_MS` window. */
-  peakCrew: z.number().int().positive().optional(),
+  /** Estimated studio time in milliseconds (`STUDIO_GAP_MS`). */
+  studioMs: z.number().positive().optional(),
+  /** The most tasks with a model response in one `PEAK_STUDIO_WINDOW_MS` window. */
+  peakStudio: z.number().int().positive().optional(),
   /** The most days in a row with a finished task. */
   longestRunDays: z.number().int().positive().optional(),
   /** Every local day of the period, oldest first, with how many tasks finished on it. */
@@ -111,12 +111,12 @@ export function wholeShares(values: readonly number[]): number[] {
 }
 
 /**
- * Whether the captain's choice kept what the card recommended: true when
+ * Whether the person's choice kept what the card recommended: true when
  * they took its recommended action and changed none of its questions'
  * proposed options, false when they chose another or changed one, and null
  * when the choice is not a decision for this count - not one of the card's
  * own actions, or a card that recommended none. An answer counts as changed
- * when the captain wrote words of their own, or picked away from an option
+ * when the person wrote words of their own, or picked away from an option
  * a question proposed (`proposed`, the body's questions that marked an
  * option recommended or arrived with one picked: `proposedQuestions`); a
  * staged preview's settings, a question left to its default, a typed field

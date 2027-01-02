@@ -15,7 +15,7 @@ import { useSettingSave } from "./useSettingSave";
  * Settings, Panels' From your projects (docs/project-files.md, "Panels"):
  * each panel a repository's own `.heygm/panels/` folder brings,
  * grouped by its project, naming its repository and commit. Its switch
- * puts up the add card the first time; a change the captain did not merge
+ * puts up the add card the first time; a change the person did not merge
  * shows each changed file Before and After with Apply, and one asking to
  * read or do more shows Allow, which puts the add card up again.
  */

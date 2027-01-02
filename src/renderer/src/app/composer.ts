@@ -45,7 +45,7 @@ export function transcribeFailedWords(error: unknown): string {
     : m.shellTranscribeFailed();
 }
 
-/** The main message: what the captain is writing to the Firstmate, and its send (docs/composer.md). */
+/** The main message: what the person is writing to the GM, and its send (docs/composer.md). */
 export type ComposerSlice = {
   inputText: string;
   attachments: ImageAttachment[];
@@ -100,7 +100,7 @@ export type ComposerSlice = {
   sendWaiting: boolean;
   /**
    * Incremented when a card closes, voice text arrives, a turn is sent, or
-   * the captain goes to the main message, so HomePrompt can focus the input.
+   * the person goes to the main message, so HomePrompt can focus the input.
    */
   focusRequest: number;
   /**
@@ -145,8 +145,8 @@ export type ComposerSlice = {
    */
   takeBackLast: () => Promise<void>;
   /**
-   * Puts words at the head of the Firstmate input and focuses it right after
-   * them, for the captain to finish; what was already typed stays after them,
+   * Puts words at the head of the GM input and focuses it right after
+   * them, for the person to finish; what was already typed stays after them,
    * and words the last draft put there give way to these (`draftLead`).
    */
   beginDraft: (text: string) => void;
@@ -215,7 +215,7 @@ export function recordingIntoMain(s: Pick<ShellState, "recording" | "voiceField"
 
 /**
  * Whether this window's messages take a whole set of pictures: always where
- * the first mate lives, and from a view once its home lists the change.
+ * the GM lives, and from a view once its home lists the change.
  */
 export function takesPictureSets(s: Pick<ShellState, "thisMac">): boolean {
   return !isView(s.thisMac) || s.thisMac.pictureSets === true;
@@ -223,7 +223,7 @@ export function takesPictureSets(s: Pick<ShellState, "thisMac">): boolean {
 
 /**
  * Whether this window's messages take non-text or >5 MB files as chips:
- * always where the first mate lives, and from a view once its home lists
+ * always where the GM lives, and from a view once its home lists
  * `message-any-files` (`docs/composer.md`, "Files").
  */
 export function takesAnyFiles(s: Pick<ShellState, "thisMac">): boolean {
@@ -333,7 +333,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
     attachImages: (items: ImageAttachment[]) =>
       set((s) => {
         // The core refuses a turn over the cap whole, words included, so a
-        // picture past it is refused here, where the captain can see it.
+        // picture past it is refused here, where the person can see it.
         const sets = takesPictureSets(s);
         const { taken, refused } = takePictures(s.attachments, items, sets);
         return {
@@ -474,7 +474,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
           set({ inputText: draft, composerNotice: "too-long" });
           return undefined;
         }
-        // Two versions apart, the first mate there still hears plain words,
+        // Two versions apart, the GM there still hears plain words,
         // and nothing else (`messages-while-reading`, docs/view.md "Read only").
         const wordsOnly = messagesWhileReading(get().thisMac);
         if (wordsOnly && (imgs || pastes.length || attachedFiles.length)) {
@@ -497,13 +497,13 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
         const taskId =
           entry?.recordTaskId ??
           entry?.browserTaskId ??
-          entry?.crewmateTaskId ??
+          entry?.helperTaskId ??
           entry?.panelCard?.aim ??
           undefined;
         const pastCardId = entry?.pastCardId;
-        // The window's project filter (docs/project-focus.md, "The first mate").
+        // The window's project filter (docs/project-focus.md, "The GM").
         const filter = messageProjectFilter();
-        // A plain-words send to a first mate two versions apart replaces nothing.
+        // A plain-words send to a GM two versions apart replaces nothing.
         const replaces = wordsOnly ? undefined : (get().replacing ?? undefined);
         const sent = { text: draft, pastes, attachedFiles, attachments };
         const roundsBefore = get().lastTurnSeq;

@@ -7,7 +7,7 @@ import SwiftUI
 /// the button's pass and the ticked rows' ids, and HeyGM runs or reads the source on the computer the card names.
 /// The pane's state stays in PhoneCardPane.swift.
 extension PhoneCardPane {
-    /// The rows ticked now: the offer's own until the captain ticks one. A card raised again, after a read or a press the
+    /// The rows ticked now: the offer's own until the person ticks one. A card raised again, after a read or a press the
     /// home could not finish, carries new passes, so it starts from its own offer; a refused press keeps its pass and ticks.
     func bringTicks(_ bring: PhoneSecretBring) -> Set<String> { bringTicked[bring.pass] ?? bring.ticked }
 

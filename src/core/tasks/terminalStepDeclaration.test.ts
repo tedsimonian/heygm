@@ -5,7 +5,7 @@ import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
 // The #399 plan (docs/required-actions.md, "A step that runs in your
-// terminal"): a step names only computers the first mate's device list
+// terminal"): a step names only computers the GM's device list
 // holds, a correction of its words never changes its command, and a run
 // that exited 0 completes only a step whose completion is terminal.
 
@@ -40,7 +40,7 @@ function setup() {
     );
   };
   const row = () => {
-    const found = tasks.listOpen().find((task) => task.delivery?.captainAction);
+    const found = tasks.listOpen().find((task) => task.delivery?.personAction);
     if (!found) throw new Error("no required action");
     return found;
   };
@@ -80,7 +80,7 @@ describe("a terminal step's declaration and completion", () => {
   it("keeps the command through a correction of the step's words", () => {
     const f = setup();
     f.file("nix1", [rebuild()]);
-    const before = f.row().delivery?.captainAction;
+    const before = f.row().delivery?.personAction;
     f.tasks.delivery.reviseRequiredAction(f.row().id, {
       source: "nix1",
       actionId: "rebuild",
@@ -92,10 +92,10 @@ describe("a terminal step's declaration and completion", () => {
       reason: "Say to read the command first",
       operationId: "op-1",
       sameAction: true,
-      by: { actor: "firstmate", label: "your GM" },
+      by: { actor: "gm", label: "your GM" },
       presented: false,
     });
-    const after = f.row().delivery?.captainAction?.requirements[0]?.action;
+    const after = f.row().delivery?.personAction?.requirements[0]?.action;
     expect(after?.instructions).toEqual([
       "Press Run in Terminal, read the command, then press Return.",
     ]);
@@ -106,27 +106,27 @@ describe("a terminal step's declaration and completion", () => {
     const f = setup();
     f.file("nix1", [rebuild()]);
     const row = f.row();
-    const generation = row.delivery?.captainAction?.generation ?? 0;
+    const generation = row.delivery?.personAction?.generation ?? 0;
     expect(
-      f.tasks.delivery.completeCaptainAction(row.id, generation, "ran", {
+      f.tasks.delivery.completePersonAction(row.id, generation, "ran", {
         runId: "run-1",
         computer: "this-mac",
       }),
     ).toBe(true);
     const done = f.tasks.get(row.id);
     expect(done?.status).toBe("done");
-    expect(done?.delivery?.captainAction?.ran).toEqual({ runId: "run-1", computer: "this-mac" });
-    expect(done?.delivery?.captainAction?.state).toBe("confirmed");
+    expect(done?.delivery?.personAction?.ran).toEqual({ runId: "run-1", computer: "this-mac" });
+    expect(done?.delivery?.personAction?.state).toBe("confirmed");
   });
 
-  it("never completes a step the captain confirms by hand from a run", () => {
+  it("never completes a step the person confirms by hand from a run", () => {
     const f = setup();
     f.file("nix1", [rebuild({ completion: { kind: "manual", label: "I ran it" } })]);
     const row = f.row();
     expect(
-      f.tasks.delivery.completeCaptainAction(
+      f.tasks.delivery.completePersonAction(
         row.id,
-        row.delivery?.captainAction?.generation ?? 0,
+        row.delivery?.personAction?.generation ?? 0,
         "ran",
         {
           runId: "run-1",
@@ -145,14 +145,14 @@ describe("a terminal step's declaration and completion", () => {
     f.file("nix1", [rebuild()]);
     const id = f.row().id;
     const run = { runId: "run-1", computer: "this-mac" };
-    f.tasks.delivery.deferCaptainAction(id, { state: "deferred", opened: run });
-    f.tasks.delivery.deferCaptainAction(id, { state: "blocked" });
-    expect(f.tasks.get(id)?.delivery?.captainAction).toMatchObject({
+    f.tasks.delivery.deferPersonAction(id, { state: "deferred", opened: run });
+    f.tasks.delivery.deferPersonAction(id, { state: "blocked" });
+    expect(f.tasks.get(id)?.delivery?.personAction).toMatchObject({
       state: "blocked",
       opened: run,
     });
     f.tasks.delivery.dropTerminalRun(id);
-    const after = f.tasks.get(id)?.delivery?.captainAction;
+    const after = f.tasks.get(id)?.delivery?.personAction;
     expect(after?.state).toBe("blocked");
     expect(after?.opened).toBeUndefined();
   });
@@ -164,13 +164,13 @@ describe("a terminal step's declaration and completion", () => {
     f.file("nix1", [rebuild()]);
     const id = f.row().id;
     const run = { runId: "run-1", computer: "this-mac" };
-    f.tasks.delivery.deferCaptainAction(id, { state: "deferred", opened: run });
+    f.tasks.delivery.deferPersonAction(id, { state: "deferred", opened: run });
     f.tasks.delivery.declareRequiredActions(
       "nix1",
       { cardId: "card-nix1-2", offerId: "offer-nix1-2", actions: [rebuild()] },
       true,
     );
     expect(f.row().id).toBe(id);
-    expect(f.tasks.get(id)?.delivery?.captainAction?.opened).toEqual(run);
+    expect(f.tasks.get(id)?.delivery?.personAction?.opened).toEqual(run);
   });
 });

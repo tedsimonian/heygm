@@ -13,7 +13,7 @@ import { pressKeyEndingApp } from "./windowKeys";
 
 /**
  * Reset HeyGM from the screens shown when HeyGM cannot open
- * (docs/reset.md, "Where a reset can start"; the captain's ask that a reset
+ * (docs/reset.md, "Where a reset can start"; the person's ask that a reset
  * "should make the app go back to the initial installed state no matter
  * what"): a folder a newer version wrote, and starts that keep stopping
  * before HeyGM started. Keep everything and a declined confirmation
@@ -132,7 +132,7 @@ test("HeyGM could not start offers Try again and Reset HeyGM", async () => {
       await launched.close();
     });
 
-    await test.step("Reset HeyGM asks first, then resets with no first mate running", async () => {
+    await test.step("Reset HeyGM asks first, then resets with no GM running", async () => {
       const launched = await stuck();
       await askAndKeep(launched.page);
       // An isolated folder has no system confirmation, so the question alone confirms.

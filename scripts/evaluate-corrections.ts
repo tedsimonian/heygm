@@ -10,14 +10,14 @@ import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { z } from "zod";
 import { isDevObserveEnabled } from "../src/core/observe/gate.ts";
 import { type DecisionAnswer, type DecisionQuestion, decisionQuestionSchema } from "../src/shared/decisions.ts";
-import type { FmUsage } from "../src/shared/events.ts";
+import type { GmUsage } from "../src/shared/events.ts";
 import { detectPackaged } from "./export-corpus.ts";
 import { ownClaudeClientScratch } from "./claudeClientScratch.ts";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 
 const verdict = z.enum(["review", "ordinary", "unclear"]);
 const identity = z.string().regex(/^[a-f0-9]{64}$/);
-const speaker = z.enum(["captain", "author", "host"]);
+const speaker = z.enum(["person", "author", "host"]);
 const contextSchema = z.object({
   latestReply: z.string().min(1),
   preceding: z.array(z.object({ who: speaker, text: z.string() })),
@@ -270,7 +270,7 @@ async function main(): Promise<void> {
         mkdirSync(home, { recursive: true, mode: 0o700 });
       },
     });
-    let usage: FmUsage[] = [];
+    let usage: GmUsage[] = [];
     const decisions = new DecisionModels({
       settings: {
         // --live requires the operator's separately obtained evaluation

@@ -24,9 +24,9 @@ import { GitEndpoint } from "./gitEndpoint";
 import { type GitRouteHandle, openGitRoute } from "./openGitRoute";
 
 /**
- * The app's git endpoint with real git and Git LFS (`docs/forge.md`, "Crew
+ * The app's git endpoint with real git and Git LFS (`docs/forge.md`, "Studio
  * git through the app"; the approved plan's "Every git operation, for the
- * builder"): each operation crews run, run twice from the same starting
+ * builder"): each operation studios run, run twice from the same starting
  * state, once straight to a local host with the sign-in and once through
  * the endpoint with only the task's key. The host and git must see the same
  * bytes apart from the plan's four edits:
@@ -37,7 +37,7 @@ import { type GitRouteHandle, openGitRoute } from "./openGitRoute";
  *    and the endpoint reads the repository's default branch before a push;
  * 4. Git LFS batch replies' same-host links and headers.
  *
- * Git reaches the host as a crewmate's shell does: by its `https://`
+ * Git reaches the host as a helper's shell does: by its `https://`
  * address, sent to the endpoint by the route `gitRouteParameters` gives
  * every child, with each git on this computer (the one on the search path,
  * and Apple's on a Mac).
@@ -180,22 +180,22 @@ function baseEnv(home: string): NodeJS.ProcessEnv {
     GIT_CONFIG_NOSYSTEM: "1",
     GIT_CONFIG_GLOBAL: join(home, ".gitconfig"),
     GIT_TERMINAL_PROMPT: "0",
-    GIT_AUTHOR_NAME: "Crew",
-    GIT_AUTHOR_EMAIL: "crew@example.test",
-    GIT_COMMITTER_NAME: "Crew",
-    GIT_COMMITTER_EMAIL: "crew@example.test",
+    GIT_AUTHOR_NAME: "Studio",
+    GIT_AUTHOR_EMAIL: "studio@example.test",
+    GIT_COMMITTER_NAME: "Studio",
+    GIT_COMMITTER_EMAIL: "studio@example.test",
     GIT_AUTHOR_DATE: "2026-01-01T00:00:00Z",
     GIT_COMMITTER_DATE: "2026-01-01T00:00:00Z",
   };
 }
 
 /**
- * The crew route with the recorder standing between git and the endpoint:
+ * The studio route with the recorder standing between git and the endpoint:
  * `gitRouteParameters` as every child gets it, its endpoint address
  * replaced by the recorder's for the address git dials, and the endpoint's
  * own entries kept for the Git LFS links the endpoint hands out.
  */
-function crewRoute(): string {
+function studioRoute(): string {
   const routed = gitRouteParameters();
   expect(routed.join(" ")).toContain(`insteadOf=https://${HOST}/`);
   return [
@@ -207,7 +207,7 @@ function crewRoute(): string {
 /**
  * A run's own folder: the host's repositories and git's home and work,
  * copied from the template. Straight to the host, git signs in with the
- * person's own helper; through the endpoint, it has only the crew route and
+ * person's own helper; through the endpoint, it has only the studio route and
  * the task's key.
  */
 function prepare(name: string, through: "direct" | "endpoint", using = PATH_GIT) {
@@ -230,7 +230,7 @@ function prepare(name: string, through: "direct" | "endpoint", using = PATH_GIT)
     ...baseEnv(home),
     ...(using.dir ? { PATH: `${using.dir}${delimiter}${process.env.PATH ?? ""}` } : {}),
     ...(through === "endpoint"
-      ? { HEYGM_GIT_KEY: route.endpoint.taskKey(TASK), GIT_CONFIG_PARAMETERS: crewRoute() }
+      ? { HEYGM_GIT_KEY: route.endpoint.taskKey(TASK), GIT_CONFIG_PARAMETERS: studioRoute() }
       : {}),
   };
   host.setRoot(join(dir, "host"));
@@ -536,7 +536,7 @@ const FETCHES: { name: string; run: (r: ReturnType<typeof prepare>) => Promise<s
 const EACH_GIT = <T extends object>(cases: T[]) =>
   GITS.flatMap((using) => cases.map((entry) => ({ ...entry, using, git: using.name })));
 
-describe("crew fetches through the endpoint", () => {
+describe("studio fetches through the endpoint", () => {
   it.each(EACH_GIT(FETCHES))(
     "$name with $git: the host and git see the same bytes",
     async ({ name, run, using }) => {
@@ -558,7 +558,7 @@ const PUSHES: { name: string; args: string[] }[] = [
   { name: "delete its own branch", args: ["push", "origin", "--delete", OWNED] },
 ];
 
-describe("crew pushes of its own branches through the endpoint", () => {
+describe("studio pushes of its own branches through the endpoint", () => {
   it.each(EACH_GIT(PUSHES))(
     "$name with $git: the host and git see the same bytes",
     async ({ name, args, using }) => {
@@ -959,7 +959,7 @@ describe("redirects from the host", () => {
 });
 
 // The approved plan's set-proxy case: a proxy the person set for git or in
-// the environment must not carry the crew's route to the loopback endpoint.
+// the environment must not carry the studio's route to the loopback endpoint.
 describe("a proxy set in git's settings and the environment", () => {
   it.each(EACH_GIT([{ name: "ls-remote and push" }]))(
     "$name with $git still reach the endpoint, and the proxy hears nothing",
@@ -1036,7 +1036,7 @@ describe("a SHA-256 repository through the endpoint", () => {
   });
 });
 
-describe("what a crew process can read", () => {
+describe("what a studio process can read", () => {
   it("finds only the task's key: git's credential fill for the endpoint gives the key, never the sign-in", async () => {
     const run = prepare("credential fill", "endpoint");
     const fill = await new Promise<string>((resolve) => {

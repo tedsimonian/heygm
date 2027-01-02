@@ -8,10 +8,10 @@ import { expect, it } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 
 /**
- * INF-17717: a Windows PC its home removed kept its Task Scheduler entry for
+ * A Windows PC its home removed kept its Task Scheduler entry for
  * two minutes and more, and failed alpha run 257. The work's run watched its
  * own crash folder, which Windows then refused to delete, and the entry goes
- * only once the folder's own files did (docs/helper.md, "Removed").
+ * only once the folder's own files did (docs/work-mode.md, "Removed").
  *
  * The product's crash files and its delete, in a real Electron; that a
  * removal lets go of them before it deletes is `cli.test.ts`'s.

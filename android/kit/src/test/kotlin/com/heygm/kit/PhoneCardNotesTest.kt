@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * INF-3296, the captain: "then i can queue multiple things before a final send", with the Mac's rule for a note written
+ * The person: "then i can queue multiple things before a final send", with the Mac's rule for a note written
  * again (`queueNote` in src/renderer/src/cards/annotationBridge.ts): it "keeps its place in the queue, so a mark keeps its
  * number". The rule, checked for every queue of up to five distinct targets: queuing a note leaves exactly one note on its
  * target, the one just written; it keeps the place an earlier note on that target held, or joins at the end; every other

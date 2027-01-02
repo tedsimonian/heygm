@@ -19,10 +19,10 @@ import { type ProcessReading, processesFromPs } from "./processResources";
 // The plan for outside request #457, part heavy-runs-kept: when a run ends,
 // the computer that owns the line sends its typed facts (task, joined,
 // admitted, ended, how it ended, declared processors and memory, peak
-// memory) to the first mate's computer, keeping no command, arguments or
+// memory) to the GM's computer, keeping no command, arguments or
 // environment. Checked on the real line with its process table and group
 // signals stood in (docs/heavy-runs.md, "A run that ended").
-// Fixture: recorded Mac ps rows, a crewmate's wrapper (parent 4210) leading
+// Fixture: recorded Mac ps rows, a helper's wrapper (parent 4210) leading
 // each run's group, and a 14-processor, 24 GiB reading with 9.5 idle, so a
 // 4-processor run starts and a 6-processor run waits behind it.
 
@@ -87,24 +87,24 @@ function setup(pids: number[], folder = scratchDir("load-ended-")) {
 describe("a run that ended", () => {
   it("keeps how each run left, its declaration and its times as lengths on the line's own clock", async () => {
     const f = setup([4302, 4403, 4504]);
-    const ran = await f.line.forTask("INF-2413").claim({ pid: 4302, demand: small });
+    const ran = await f.line.forTask("HGM-2413").claim({ pid: 4302, demand: small });
     expect(ran.state).toBe("running");
     f.pass(1_000);
-    const waited = await f.line.forTask("INF-2225").claim({ pid: 4403, demand: large });
+    const waited = await f.line.forTask("HGM-2225").claim({ pid: 4403, demand: large });
     expect(waited.state).toBe("waiting");
-    const cancelled = await f.line.forTask("INF-2226").claim({ pid: 4504, demand: large });
+    const cancelled = await f.line.forTask("HGM-2226").claim({ pid: 4504, demand: large });
     expect(cancelled.state).toBe("waiting");
     // 90 seconds on: the waiting run is cancelled by its task.
     f.pass(90_000);
-    await f.line.forTask("INF-2226").cancel(cancelled.id as string);
+    await f.line.forTask("HGM-2226").cancel(cancelled.id as string);
     // Another minute: the running run's program ends, and with it its group.
     f.pass(60_000);
     f.end(4302);
     f.pass();
     // The waiting run starts once the room is back, runs 2 minutes, and ends.
-    expect(f.line.snapshot().runs).toMatchObject([{ taskId: "INF-2225", state: "running" }]);
+    expect(f.line.snapshot().runs).toMatchObject([{ taskId: "HGM-2225", state: "running" }]);
     // Its wrapper's next claim collects the admission.
-    await f.line.forTask("INF-2225").claim({ pid: 4403, demand: large });
+    await f.line.forTask("HGM-2225").claim({ pid: 4403, demand: large });
     f.pass(120_000);
     f.end(4403);
     f.pass();
@@ -113,7 +113,7 @@ describe("a run that ended", () => {
     expect(f.line.endedRuns()).toEqual([
       {
         id: cancelled.id,
-        taskId: "INF-2226",
+        taskId: "HGM-2226",
         how: "cancelled",
         demand: large,
         readings: 0,
@@ -122,7 +122,7 @@ describe("a run that ended", () => {
       },
       {
         id: ran.id,
-        taskId: "INF-2413",
+        taskId: "HGM-2413",
         how: "released",
         demand: small,
         readings: expect.any(Number),
@@ -133,7 +133,7 @@ describe("a run that ended", () => {
       },
       {
         id: waited.id,
-        taskId: "INF-2225",
+        taskId: "HGM-2225",
         how: "released",
         demand: large,
         readings: expect.any(Number),
@@ -154,7 +154,7 @@ describe("a run that ended", () => {
     expect((await f.line.forTask("front").claim({ pid: 4302, demand: small })).state).toBe(
       "running",
     );
-    const lapsed = await f.line.forTask("INF-2225").claim({ pid: 4403, demand: large });
+    const lapsed = await f.line.forTask("HGM-2225").claim({ pid: 4403, demand: large });
     f.pass(30_000);
     f.end(4302);
     f.pass();
@@ -174,11 +174,11 @@ describe("a run that ended", () => {
     expect((await f.line.forTask("front").claim({ pid: 4302, demand: small })).state).toBe(
       "running",
     );
-    const never = await f.line.forTask("INF-2225").claim({ pid: 4403, demand: large });
+    const never = await f.line.forTask("HGM-2225").claim({ pid: 4403, demand: large });
     f.pass(30_000);
     f.end(4302);
     f.pass();
-    expect(f.line.snapshot().runs).toMatchObject([{ taskId: "INF-2225", state: "running" }]);
+    expect(f.line.snapshot().runs).toMatchObject([{ taskId: "HGM-2225", state: "running" }]);
     // Admitted, and its group ends 20 seconds later, before any claim collects it.
     f.pass(20_000);
     f.end(4403);
@@ -195,7 +195,7 @@ describe("a run that ended", () => {
     expect((await f.line.forTask("front").claim({ pid: 4302, demand: small })).state).toBe(
       "running",
     );
-    const left = await f.line.forTask("INF-2225").claim({ pid: 4403, demand: large });
+    const left = await f.line.forTask("HGM-2225").claim({ pid: 4403, demand: large });
     f.pass(5_000);
     // The wrapper's shell ends: the line's next pass reads its group gone while it waited.
     f.end(4403);
@@ -210,7 +210,7 @@ describe("a run that ended", () => {
       JSON.stringify([
         {
           id,
-          taskId: "INF-6381",
+          taskId: "HGM-6381",
           demand: { cpu: 1, memoryBytes: 22 * gib },
           pid: group.pid,
           started: group.started,
@@ -230,13 +230,13 @@ describe("a run that ended", () => {
   // Its release entry, its record and the home's copy now say a restart cut the count.
   it("says a restart cut a running run's count, and nothing for a run read from its start", async () => {
     const f = setup([4302]);
-    const cut = await f.line.forTask("INF-2413").claim({ pid: 4302, demand: small });
+    const cut = await f.line.forTask("HGM-2413").claim({ pid: 4302, demand: small });
     f.pass(2_000);
     f.pass(2_000);
     f.line.dispose();
     // The app restarts after the run's program ended: the new line reads its group gone.
     const g = setup([4403], f.folder);
-    const fresh = await g.line.forTask("INF-2225").claim({ pid: 4403, demand: small });
+    const fresh = await g.line.forTask("HGM-2225").claim({ pid: 4403, demand: small });
     expect(fresh.state).toBe("running");
     g.pass(2_000);
     g.pass(2_000);
@@ -261,7 +261,7 @@ describe("a run that ended", () => {
 
   it("keeps ended runs across a restart until the home names them kept, through the load order", async () => {
     const f = setup([4302]);
-    const run = await f.line.forTask("INF-2413").claim({ pid: 4302, demand: small });
+    const run = await f.line.forTask("HGM-2413").claim({ pid: 4302, demand: small });
     f.pass(10_000);
     f.end(4302);
     f.pass();
@@ -281,10 +281,10 @@ describe("a run that ended", () => {
   });
 });
 
-describe("the first mate's own line", () => {
+describe("the GM's own line", () => {
   it("hands its ended runs to the same keeper on each pass, and keeps one the keeper failed on", async () => {
     const f = setup([4302]);
-    const run = await f.line.forTask("INF-2413").claim({ pid: 4302, demand: small });
+    const run = await f.line.forTask("HGM-2413").claim({ pid: 4302, demand: small });
     f.pass(10_000);
     f.end(4302);
     f.pass();
@@ -323,7 +323,7 @@ describe("the first mate's own line", () => {
 describe("the ended runs a line keeps for its home", () => {
   const ended = (index: number): LineEnded => ({
     id: `00000000-0000-4000-8000-${String(index).padStart(12, "0")}`,
-    taskId: "INF-7001",
+    taskId: "HGM-7001",
     how: "released",
     demand: small,
     readings: 3,
@@ -357,7 +357,7 @@ describe("the home's clock", () => {
       keptLoadRunOf(
         {
           id: "3f6c1d2e-8a4b-4c5d-9e7f-1a2b3c4d5e6f",
-          taskId: "INF-2225",
+          taskId: "HGM-2225",
           how: "released",
           demand: large,
           peakBytes: 512 * 1024 ** 2,

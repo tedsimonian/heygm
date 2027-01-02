@@ -4,9 +4,8 @@ import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
 import type { PlacedSpec } from "@shared/work";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { conversationImages } from "../helper/besideImages";
-import { crewImages } from "../orchestrator/crewImages";
-import type { CrewmateSpec } from "../orchestrator/crewSession";
+import { studioImages } from "../orchestrator/studioImages";
+import type { HelperSpec } from "../orchestrator/studioSession";
 import {
   LOCAL_MACHINE_ID,
   type ModelSession,
@@ -14,12 +13,13 @@ import {
   type SessionFactory,
   type SessionSpec,
 } from "../session/session";
+import { conversationImages } from "../workMode/besideImages";
 import { HomeImages, type HomeImagesOptions } from "./homeImages";
 import { PlanRefusals } from "./imageService";
 
 /**
- * INF-11689's approved plan, part 1: `generate_image` and its line are served
- * only while the Image generation switch is on and the crewmate's own
+ * An approved plan, part 1: `generate_image` and its line are served
+ * only while the Image generation switch is on and the helper's own
  * computer has a Codex account that is on and not on a Free plan; the
  * Settings row shows while any computer has one; a computer that runs work
  * makes its pictures there and asks the home only the switch, before each
@@ -217,17 +217,17 @@ describe("where Grok pictures are served", () => {
       machineId: MINI,
       cwd: "/work/task-1",
       model: { provider: "anthropic-claude", id: "claude-opus-5-5" },
-    } as CrewmateSpec;
+    } as HelperSpec;
     const images = home({
       computers: () => [{ deviceId: MINI, signIns: { accounts: [GROK_ACCOUNT], quota: null } }],
     });
     const lists = (changes: string[]) =>
       ({ listsChange: (_machine: string, change: string) => changes.includes(change) }) as never;
     expect(
-      crewImages({ images, machines: lists(["image-generation"]) }, "task-1", there, binding),
+      studioImages({ images, machines: lists(["image-generation"]) }, "task-1", there, binding),
     ).toEqual({});
     expect(
-      crewImages(
+      studioImages(
         { images, machines: lists(["image-generation", "grok-pictures"]) },
         "task-1",
         there,
@@ -237,47 +237,47 @@ describe("where Grok pictures are served", () => {
   });
 });
 
-describe("a crewmate session's picture tool", () => {
+describe("a helper session's picture tool", () => {
   const binding = {
     backend: "pi",
     accountId: "acct-codex",
     runtime: {},
   } as unknown as SessionBinding;
-  const crewmate = (over: Partial<CrewmateSpec> = {}) =>
+  const helper = (over: Partial<HelperSpec> = {}) =>
     ({
       machineId: LOCAL_MACHINE_ID,
       cwd: "/work/task-1",
       model: { provider: "openai-codex", id: "gpt-6.1-sol" },
       ...over,
-    }) as CrewmateSpec;
+    }) as HelperSpec;
   const served = home({
     accounts: () => [CODEX_ACCOUNT],
     computers: () => [{ deviceId: MINI, signIns: { accounts: [CODEX_ACCOUNT], quota: null } }],
   });
 
   it("binds generate_image here only while served", () => {
-    expect(crewImages({ images: served }, "task-1", crewmate(), binding)).toMatchObject({
+    expect(studioImages({ images: served }, "task-1", helper(), binding)).toMatchObject({
       images: true,
       onGenerateImage: expect.any(Function),
     });
-    expect(crewImages({ images: home() }, "task-1", crewmate(), binding)).toEqual({});
-    expect(crewImages({}, "task-1", crewmate(), binding)).toEqual({});
+    expect(studioImages({ images: home() }, "task-1", helper(), binding)).toEqual({});
+    expect(studioImages({}, "task-1", helper(), binding)).toEqual({});
   });
 
   it("gives an unsafe data reader no picture tool", () => {
-    expect(crewImages({ images: served }, "task-1", crewmate({ fenced: true }), binding)).toEqual(
+    expect(studioImages({ images: served }, "task-1", helper({ fenced: true }), binding)).toEqual(
       {},
     );
   });
 
   it("serves a computer that runs work only where its contract has the change", () => {
-    const there = crewmate({ machineId: MINI });
+    const there = helper({ machineId: MINI });
     const machines = (lists: boolean) => ({ listsChange: () => lists }) as never;
     expect(
-      crewImages({ images: served, machines: machines(false) }, "task-1", there, binding),
+      studioImages({ images: served, machines: machines(false) }, "task-1", there, binding),
     ).toEqual({});
     expect(
-      crewImages({ images: served, machines: machines(true) }, "task-1", there, binding),
+      studioImages({ images: served, machines: machines(true) }, "task-1", there, binding),
     ).toMatchObject({
       images: true,
       imageChoice: expect.any(Function),
@@ -324,9 +324,9 @@ describe("a picture on a computer that runs work", () => {
     const input = {
       ask: async (channel: string, args: Record<string, unknown>) => {
         asked.push(
-          channel === "inf:work:image-usage" ? `${channel} ${String(args.accountId)}` : channel,
+          channel === "gm:work:image-usage" ? `${channel} ${String(args.accountId)}` : channel,
         );
-        if (channel === "inf:work:image-choice") {
+        if (channel === "gm:work:image-choice") {
           if (answer instanceof Error) throw answer;
           return answer;
         }
@@ -364,7 +364,7 @@ describe("a picture on a computer that runs work", () => {
       const generate = conversationImages(host, spec(["generate_image"]), input);
       const made = await generate?.({ prompt: "A fox", path: "fox.png" });
       expect(bound).toEqual([]);
-      expect(asked[0]).toBe("inf:work:image-choice");
+      expect(asked[0]).toBe("gm:work:image-choice");
       expect(made).toMatchObject({ isError: true });
       expect(made?.text).toContain(words);
     }
@@ -467,6 +467,6 @@ describe("a picture on a computer that runs work", () => {
     expect(bound).toEqual(["acct-codex"]);
     expect(opened.map((each) => each.model)).toEqual([cheapest]);
     // One ask before the one account's request, and the usage booked at the home.
-    expect(asked).toEqual(["inf:work:image-choice", "inf:work:image-usage acct-codex"]);
+    expect(asked).toEqual(["gm:work:image-choice", "gm:work:image-usage acct-codex"]);
   });
 });

@@ -2,7 +2,7 @@
  * The personal workspace's `tsconfig.json`: the editor-facing mirror of
  * what the host compiler does (automatic JSX runtime, ES modules, the
  * generated contracts). The host never reads it; it exists so an editor
- * or a crewmate's `tsc --noEmit` sees the same world the compiler does.
+ * or a helper's `tsc --noEmit` sees the same world the compiler does.
  */
 export const PERSONAL_TSCONFIG_JSON = `${JSON.stringify(
   {

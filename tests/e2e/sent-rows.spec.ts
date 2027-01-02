@@ -6,13 +6,13 @@ import { attachmentsOf } from "../../src/core/storage/cardThreadRows";
 import { openDatabase } from "../../src/core/storage/db";
 import { PICTURE_ONLY_WORDS } from "../../src/renderer/src/app/lastTurnWords";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { crewmateView, sentBy } from "./crewmateTab";
+import { helperView, sentBy } from "./helperTab";
 import {
-  askFirstmate,
+  askGm,
   bubbleWords,
   conversation,
   conversationYou,
-  mateBubble,
+  gmBubble,
   yourBubble,
 } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -31,11 +31,11 @@ import { cardReply, cardThread, noteDone, shownCard, shownEntry } from "./stack"
 import { runFromSearch } from "./windowKeys";
 
 /**
- * What the captain sent, drawn where they sent it (INF-7521's approved plan,
+ * What the person sent, drawn where they sent it (an approved plan,
  * parts 2 and 3; docs/composer.md, "Pictures you sent" and "Files you
  * sent"): each picture small and opened in the viewer, a long paste as a
- * row with its size, never the preview the first mate reads (the captain:
- * "there's no need to show the user what we told first mate behind the
+ * row with its size, never the preview the GM reads (the person:
+ * "there's no need to show the user what we told GM behind the
  * scenes"). Each test drives the real message box or card field and reads
  * the real conversation, thread and past card; pictures of each land in
  * HEYGM_SENT_ROWS_EVIDENCE when it is set.
@@ -99,11 +99,11 @@ test("the conversation draws a sent picture small, a picture alone without the s
 
   const withWords = "the header overlaps the tabs, see this";
   await pastePictures(input, [{ name: "header.png" }]);
-  await askFirstmate(page, withWords);
+  await askGm(page, withWords);
 
   await test.step("a picture sent alone keeps the strip's cue", async () => {
     await pastePictures(input, [{ name: "only.png" }]);
-    await askFirstmate(page, "");
+    await askGm(page, "");
     await expect(bubbleWords(yourBubble(page))).toHaveText(PICTURE_ONLY_WORDS);
     await shoot(page.locator("[data-last-turn]"), "mac-strip-picture-only.png");
   });
@@ -113,16 +113,16 @@ test("the conversation draws a sent picture small, a picture alone without the s
     await input.fill(question);
     await pasteText(input, LOG);
     await expect(page.locator("[data-voice-input-paste]")).toHaveCount(1);
-    await askFirstmate(page, question);
+    await askGm(page, question);
     await expect(bubbleWords(yourBubble(page))).toHaveText(question);
     await expect(page.locator("[data-last-turn]")).not.toContainText(LOG_LINE);
-    // The first mate still reads the paste's preview.
+    // The GM still reads the paste's preview.
     expect(providerHeard(launched as LaunchedApp, LOG_LINE)).toBeGreaterThan(0);
     await shoot(page.locator("[data-last-turn]"), "mac-strip-paste.png");
   });
 
   await test.step("the conversation draws each message's rows", async () => {
-    await mateBubble(page).click();
+    await gmBubble(page).click();
     await expect(conversation(page)).toBeVisible();
     const yours = conversationYou(page);
     await expect(yours).toHaveCount(3);
@@ -179,7 +179,7 @@ test("a reply under a card shows its pictures small, opens and pages them by key
   const { app, page, userDataDir, homeDir } = launched;
   await resizeWindow(app, page, { width: 1280, height: 900 });
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
-  await askFirstmate(page, BACKLOG_ASK);
+  await askGm(page, BACKLOG_ASK);
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   const cardId = (await page.evaluate(() => window.heygm.cards.list())).find(
     (card) => card.title === BACKLOG_CARD_TITLE,
@@ -191,7 +191,7 @@ test("a reply under a card shows its pictures small, opens and pages them by key
   await expect(reply.pictures).toHaveCount(2);
   await reply.send.click();
 
-  const line = () => cardThread(page, cardId).locator('[data-thread-message="captain"]').last();
+  const line = () => cardThread(page, cardId).locator('[data-thread-message="person"]').last();
   await test.step("the thread line shows the words and two thumbnails, not a picture line", async () => {
     await expect(line()).toContainText(words);
     await expect(line()).not.toContainText("attached");
@@ -226,7 +226,7 @@ test("a reply under a card shows its pictures small, opens and pages them by key
   try {
     const row = db
       .prepare(
-        "SELECT attachments_json FROM card_messages WHERE card_id = ? AND who = 'captain' ORDER BY id DESC LIMIT 1",
+        "SELECT attachments_json FROM card_messages WHERE card_id = ? AND who = 'person' ORDER BY id DESC LIMIT 1",
       )
       .get(cardId) as { attachments_json: string | null };
     const second = attachmentsOf({ attachments_json: row.attachments_json })[1];
@@ -246,7 +246,7 @@ test("a reply under a card shows its pictures small, opens and pages them by key
   await resizeWindow(launched.app, again, { width: 1280, height: 900 });
   await expect(shownCard(again, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   await test.step("the first still draws, the second as a dashed tile saying its copy is gone", async () => {
-    const reopened = cardThread(again, cardId).locator('[data-thread-message="captain"]').last();
+    const reopened = cardThread(again, cardId).locator('[data-thread-message="person"]').last();
     await expectDrawn(reopened.locator('[data-sent-picture="1"]'), "red.png");
     const gone = reopened.locator("[data-sent-picture-gone]");
     await expect(gone).toHaveCount(1);
@@ -262,7 +262,7 @@ test("a picture and a paste sent with Got it on a note show on its past card and
   const { app, page } = launched;
   await resizeWindow(app, page, { width: 1280, height: 900 });
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
-  await askFirstmate(page, BACKLOG_ASK);
+  await askGm(page, BACKLOG_ASK);
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   const card = (await page.evaluate(() => window.heygm.cards.list())).find(
     (each) => each.title === BACKLOG_CARD_TITLE,
@@ -291,7 +291,7 @@ test("a picture and a paste sent with Got it on a note show on its past card and
   });
 
   await test.step("the conversation draws the picture and the paste row under the card", async () => {
-    await mateBubble(page).click();
+    await gmBubble(page).click();
     // Got it on a note sends the field's contents as a line under the card, apart from the choice.
     const line = conversation(page).locator('[data-conversation-round][data-kind="reply"]').last();
     await expectDrawn(line.locator('[data-sent-picture="1"]'), "chart.png");
@@ -301,19 +301,18 @@ test("a picture and a paste sent with Got it on a note show on its past card and
   });
 });
 
-/** A crewmate's card the captain replies under, for the Crewmate tab's sent line. */
-const CREW_ASK = "tidy the release notes for the sent rows journey";
-const CREW_CARD_TITLE = "The release notes are tidied";
-const crewCard: Scenario = () => (request) => {
-  if (request.isFirstmate || !request.wantsStream || !request.body.includes(CREW_ASK))
-    return undefined;
+/** A helper's card the person replies under, for the Helper tab's sent line. */
+const STUDIO_ASK = "tidy the release notes for the sent rows journey";
+const STUDIO_CARD_TITLE = "The release notes are tidied";
+const studioCard: Scenario = () => (request) => {
+  if (request.isGm || !request.wantsStream || !request.body.includes(STUDIO_ASK)) return undefined;
   if (request.hasToolResults) return { text: "done" };
   return {
     calls: [
       {
         name: "emit_card",
         args: {
-          title: CREW_CARD_TITLE,
+          title: STUDIO_CARD_TITLE,
           body: "<p>I grouped the notes by area and cut two repeats.</p>",
           actions: [
             { id: "keep", label: "Keep it", default: true },
@@ -326,16 +325,16 @@ const crewCard: Scenario = () => (request) => {
 };
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
-test("a reply under a crewmate's card shows its words, picture and paste row in the thread and the Crewmate tab", async ({}) => {
-  launched = await launchApp({ withMockProvider: true, scenarios: [crewCard] });
+test("a reply under a helper's card shows its words, picture and paste row in the thread and the Helper tab", async ({}) => {
+  launched = await launchApp({ withMockProvider: true, scenarios: [studioCard] });
   const { app, page } = launched;
   await resizeWindow(app, page, { width: 1280, height: 900 });
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
-  await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${CREW_ASK}`);
+  await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${STUDIO_ASK}`);
   await promptInput(page).press("Enter");
-  await expect(shownCard(page, CREW_CARD_TITLE)).toBeVisible({ timeout: 60_000 });
+  await expect(shownCard(page, STUDIO_CARD_TITLE)).toBeVisible({ timeout: 60_000 });
   const card = (await page.evaluate(() => window.heygm.cards.list())).find(
-    (each) => each.title === CREW_CARD_TITLE,
+    (each) => each.title === STUDIO_CARD_TITLE,
   );
   const words = "keep the security notes first";
   const reply = cardReply(page);
@@ -346,30 +345,30 @@ test("a reply under a crewmate's card shows its words, picture and paste row in 
 
   await test.step("the thread line shows the words, the picture and the paste row", async () => {
     const line = cardThread(page, card?.id as string)
-      .locator('[data-thread-message="captain"]')
+      .locator('[data-thread-message="person"]')
       .last();
     await expect(line).toContainText(words);
     await expectDrawn(line.locator('[data-sent-picture="1"]'), "order.png");
     await expect(line.locator('[data-sent-file="1"]')).toBeVisible();
     await expect(line).not.toContainText(LOG_LINE);
-    await shoot(line, "mac-crew-thread-line.png");
+    await shoot(line, "mac-studio-thread-line.png");
   });
 
-  await test.step("the Crewmate tab's sent line shows the same, and its picture opens the viewer", async () => {
-    const key = await taskKey(page, CREW_ASK);
+  await test.step("the Helper tab's sent line shows the same, and its picture opens the viewer", async () => {
+    const key = await taskKey(page, STUDIO_ASK);
     const id = await page.evaluate(
       async (wanted) => (await window.heygm.tasks.board()).tasks.find((t) => t.key === wanted)?.id,
       key,
     );
-    await expect(shownCard(page, CREW_CARD_TITLE)).toBeVisible();
-    await runFromSearch(app, page, "cards.show-crewmate");
-    const view = crewmateView(page, id as string);
-    const sent = sentBy(view, "captain").last();
+    await expect(shownCard(page, STUDIO_CARD_TITLE)).toBeVisible();
+    await runFromSearch(app, page, "cards.show-helper");
+    const view = helperView(page, id as string);
+    const sent = sentBy(view, "person").last();
     await expect(sent).toContainText(words, { timeout: 30_000 });
     await expectDrawn(sent.locator('[data-sent-picture="1"]'), "order.png");
     await expect(sent.locator('[data-sent-file="1"]')).toBeVisible();
     await expect(view).not.toContainText(LOG_LINE);
-    await shoot(sent, "mac-crew-tab-line.png");
+    await shoot(sent, "mac-studio-tab-line.png");
     await sent.locator('[data-sent-picture="1"]').click();
     await expect(viewer(page)).toBeVisible();
     await expect(viewer(page).locator("[data-picture-image]")).toHaveAttribute(

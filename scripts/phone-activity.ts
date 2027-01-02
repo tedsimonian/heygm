@@ -4,7 +4,7 @@ import { chmodSync, lstatSync, mkdirSync, renameSync, rmSync, writeFileSync } fr
 import { userInfo } from "node:os";
 import { join } from "node:path";
 
-/** INF-869 / INF-906: a watchdog activity reading, never admission or a lease.
+/** A watchdog activity reading, never admission or a lease.
  * This is the producer for dotfiles-private's hosts/PHONE_ACTIVITY.md.
  * The account's real home is independent of the native gate's disposable HOME.
  */

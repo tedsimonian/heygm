@@ -9,15 +9,15 @@ import {
   rewriteOutsideData,
 } from "../integrations";
 import type { TaskRecord } from "../storage/taskRecords";
-import { type PlacedHost, REATTACH_ONLY_OPEN } from "./crewMachines";
 import type { PlacedSession } from "./placedSession";
 import { heldSession, type Placed } from "./placedState";
+import { type PlacedHost, REATTACH_ONLY_OPEN } from "./studioMachines";
 import type { WorkDevices } from "./workDevices";
 
 /**
- * The words from outside a crewmate's conversation on a computer that runs
+ * The words from outside a helper's conversation on a computer that runs
  * work holds, cleared there once due, for `PlacedSessions`
- * (docs/task-retention.md, "Words from outside"; docs/helper.md, "Words
+ * (docs/task-retention.md, "Words from outside"; docs/work-mode.md, "Words
  * from outside").
  */
 
@@ -49,7 +49,7 @@ export type OutsideReach = {
 
 /**
  * The words from outside a task's conversation there holds, once due
- * (`inf:session:delete-outside`; docs/task-retention.md, "Words from
+ * (`gm:session:delete-outside`; docs/task-retention.md, "Words from
  * outside"): this Mac's copy of its callbacks' answers first, then that
  * computer's files, and this Mac's copy of each it changed, whole. `files`
  * are files from outside due in its hand-over folder there. A computer out
@@ -88,8 +88,8 @@ export async function deleteOutside(
   if (!reach.devices.takesCurrentWork(deviceId)) return { computer, until: "update" };
   if (files.length > 0 && !reach.takesOutsideFiles(deviceId)) return { computer, until: "update" };
   const ask = async (how: { holdReopen?: true; filesOnly?: true }) =>
-    workOrders["inf:session:delete-outside"].response.parse(
-      await reach.devices.ask(deviceId, "inf:session:delete-outside", [
+    workOrders["gm:session:delete-outside"].response.parse(
+      await reach.devices.ask(deviceId, "gm:session:delete-outside", [
         {
           orderId: `delete-outside:${record.id}:${reach.now()}`,
           task: record.id,
@@ -130,7 +130,7 @@ export async function deleteOutside(
   const before = placed.reopening;
   const held = gate.then(async (open) => open && (await before) !== false);
   placed.reopening = held;
-  let answer: WorkOrderResponse<"inf:session:delete-outside"> | undefined;
+  let answer: WorkOrderResponse<"gm:session:delete-outside"> | undefined;
   let lost: unknown;
   try {
     // The home opens it again after routing it (`reattach-only-open.md`).

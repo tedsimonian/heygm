@@ -17,12 +17,12 @@ import { runKeptCommand, STOP_TIME_MS } from "./leftoverPrograms";
 import { keptRoot } from "./taskStops";
 
 /**
- * Kept running (docs/leftover-programs.md, "Kept running"; INF-4381's
- * approved plan, piece 2): the jobs the captain asked to keep past their
+ * Kept running (docs/leftover-programs.md, "Kept running"; an earlier task's
+ * approved plan, piece 2): the jobs the person asked to keep past their
  * task's close, as the home records them (`KeptJobs`), and each one's own
  * check and remove, run in its kept folder as a close runs its remove
  * (`runKeptCommand`), on the computer the job runs on - here, or there
- * through `inf:computer:kept-job`. A remove that ran cleanly takes the job
+ * through `gm:computer:kept-job`. A remove that ran cleanly takes the job
  * off the record and its kept folder with it; one that did not finish keeps
  * the job listed with how it went.
  */
@@ -197,7 +197,7 @@ export class KeptRunning {
 }
 
 /**
- * A computer that runs work's answer to `inf:computer:kept-job`: the
+ * A computer that runs work's answer to `gm:computer:kept-job`: the
  * command the home sent, run in the job's kept folder, which must be one
  * folder directly in one of this computer's own kept folders (`keptRoots`).
  * A remove that ran cleanly takes the folder with it.
@@ -226,16 +226,16 @@ export async function runKeptJobHere(
 
 /**
  * The kept folders a computer that runs work answers for: its work's own,
- * and, while no first mate lives in the data folder its work sits in, the
- * one a first mate that moved away left its own jobs running in
- * (docs/leftover-programs.md, "A first mate's move").
+ * and, while no GM lives in the data folder its work sits in, the
+ * one a GM that moved away left its own jobs running in
+ * (docs/leftover-programs.md, "A GM's move").
  */
 export async function keptRoots(tasksDir: string): Promise<string[]> {
   const own = keptRoot(tasksDir);
   const data = dirname(dirname(tasksDir));
-  const homeHere = await access(join(data, "firstmate.db")).then(
+  const homeHere = await access(join(data, "gm.db")).then(
     () => true,
     () => false,
   );
-  return homeHere ? [own] : [own, keptRoot(join(data, "crewmates"))];
+  return homeHere ? [own] : [own, keptRoot(join(data, "helpers"))];
 }

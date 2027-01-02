@@ -33,7 +33,7 @@ export const WATCH_FENCE = "answer-data";
 
 /**
  * Whether a look may make its read: `allowed` without asking, `asks` only
- * on the captain's Turn on, `off` never, with words saying why.
+ * on the person's Turn on, `off` never, with words saying why.
  */
 export type WatchConsent = "allowed" | "asks" | { off: string };
 
@@ -50,8 +50,8 @@ const LINE_MAX = 500;
 
 /**
  * How long a watch waits after a run before it looks again, under the
- * default `wait-15` (the captain's pick on the plan, INF-11295): a watch
- * whose answer keeps changing wakes the first mate at most once in this time.
+ * default `wait-15` (the person's pick on the plan): a watch
+ * whose answer keeps changing wakes the GM at most once in this time.
  */
 export const WATCH_REST_MS = 15 * 60 * 1000;
 
@@ -105,7 +105,7 @@ export type HostReading = {
 export function answerChangedEvent(options: {
   every: number;
   shared?: true;
-  /** What the read's filters name, for the first mate. */
+  /** What the read's filters name, for the GM. */
   reads: string;
   filters: readonly IntegrationEventFilter[];
   read: (filter: Record<string, string> | undefined) => WatchedRead | string;
@@ -114,7 +114,7 @@ export function answerChangedEvent(options: {
     name: ANSWER_CHANGED,
     // i18n-exempt: the agents' English label; Settings shows the catalog's words for it
     label: "Its answer changes",
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     description: `The app makes one read on its own tick and tells when its answer changes, listing the lines the answer added and how many went. ${options.reads} tell is any (the default) or new, which tells only an answer that added lines; burst is wait-15 (the default), which waits 15 minutes after a run before looking again, or every. The first look only finds its place. A read that would ask the user saves as a draft for the user to turn on; a read that is off is refused.`,
     every: options.every,
     ...(options.shared ? { shared: true as const } : {}),
@@ -122,11 +122,11 @@ export function answerChangedEvent(options: {
     checkFilter: (filter) => {
       const tell = filter?.tell?.trim();
       if (tell && !WATCH_TELLS.includes(tell as WatchTell))
-        // i18n-exempt: served to the first mate in English; Settings offers the two choices
+        // i18n-exempt: served to the GM in English; Settings offers the two choices
         return `tell is any or new, not "${tell}".`;
       const burst = filter?.burst?.trim();
       if (burst && !WATCH_BURSTS.includes(burst as WatchBurst))
-        // i18n-exempt: served to the first mate in English; Settings offers the two choices
+        // i18n-exempt: served to the GM in English; Settings offers the two choices
         return `burst is wait-15 or every, not "${burst}".`;
       const read = options.read(filter);
       return typeof read === "string" ? read : undefined;
@@ -155,11 +155,11 @@ export function inputFromFilter(text: string | undefined): Record<string, unknow
   try {
     parsed = JSON.parse(trimmed);
   } catch {
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     return "input is a JSON object, such as {}.";
   }
   if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed))
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     return "input is a JSON object, such as {}.";
   return parsed as Record<string, unknown>;
 }
@@ -286,7 +286,7 @@ export function lookAtAnswer(
   if (gone > 0)
     items.push({
       id: `${n}.${answer.slice(0, 8)}.gone`,
-      // i18n-exempt: served to the first mate in English
+      // i18n-exempt: served to the GM in English
       summary: `${gone} ${gone === 1 ? "line" : "lines"} of the earlier answer went${added.length === 0 ? "; nothing was added" : ""}.`,
     });
   return { cursor: place(n), items };
@@ -319,7 +319,7 @@ export function actionWatchEvent(
   return answerChangedEvent({
     every: options.every,
     ...(options.shared ? { shared: true as const } : {}),
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     reads: `read names one of its reads by its action's name (${names.join(", ")}); input is that action's input as JSON, {} by default.`,
     filters: ACTION_WATCH_FILTERS,
     read: (filter) => actionWatchRead(reads, filter),
@@ -333,12 +333,12 @@ function actionWatchRead(
   const name = filter?.read?.trim() ?? "";
   const names = reads.map((action) => action.name).join(", ");
   const spec = reads.find((action) => action.name === name);
-  // i18n-exempt: served to the first mate in English
+  // i18n-exempt: served to the GM in English
   if (!spec) return `A watch reads one of ${names}${name ? `, not "${name}"` : ""}.`;
   const input = inputFromFilter(filter?.input);
   if (typeof input === "string") return input;
   const parsed = spec.input.safeParse(input);
-  // i18n-exempt: served to the first mate in English
+  // i18n-exempt: served to the GM in English
   if (!parsed.success)
     return `That input does not fit ${spec.name}: ${parsed.error.issues[0]?.message ?? "it is not its shape"}.`;
   return { action: spec.name, input: parsed.data };

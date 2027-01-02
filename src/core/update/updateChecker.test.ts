@@ -22,7 +22,7 @@ import type { RootUpdater } from "./rootUpdater";
 import {
   buildDownloadUrl,
   buildUpdateTarget,
-  FIRSTMATE_TAP,
+  GM_TAP,
   HEYGM_TAP,
   targetsUrlOf,
   UPDATE_CHANNEL_MARKER,
@@ -36,7 +36,7 @@ import {
   pickNewestStableRelease,
 } from "./updateChecker";
 import { UpdateInstallProblem } from "./updateDownload";
-import { type CrewWorkForUpdate, createUpdateSaving } from "./updateWork";
+import { createUpdateSaving, type StudioWorkForUpdate } from "./updateWork";
 import type { WindowsInstallPlan } from "./windowsInstall";
 
 // A Windows copy's read of the download server's builds file.
@@ -154,7 +154,7 @@ describe("channel-aware update notices", () => {
       updateAvailable: false,
       releaseUrl: target("0.1.25").releaseUrl,
       upgradeCommand: upgradeCommandFor("stable"),
-      // INF-2073: the Version row in Settings says what a read found.
+      // The Version row in Settings says what a read found.
       notice: UPDATE_NOTICES.latest("stable"),
     });
     // Even running an alpha build, a stable subscription never moves back.
@@ -327,13 +327,13 @@ describe("failures never invent an update", () => {
   });
 });
 
-// INF-2073, the captain's direction A: Check for updates in Settings reads the source now.
+// The person's direction A: Check for updates in Settings reads the source now.
 describe("a pressed check", () => {
   it("reads past the saved answer, replaces it, and says what it found", async () => {
     let time = 0;
     const { fetchImpl, replies } = tap({ targets: targets({ stable: target("0.1.30") }) });
     const updates = checker("0.1.30", "stable", fetchImpl, { now: () => time });
-    // The captain's INF-2670 answer: the up-to-date line says when the source last answered.
+    // The person's an earlier task answer: the up-to-date line says when the source last answered.
     expect(await updates.getStatus()).toMatchObject({
       updateAvailable: false,
       notice: UPDATE_NOTICES.latest("stable"),
@@ -458,7 +458,7 @@ describe("the installed app's checker", () => {
     expect(requests).toEqual([TARGETS_URL]);
   });
 
-  // INF-4258: an installed Windows copy reads the builds file for its
+  // An installed Windows copy reads the builds file for its
   // installer. A window controlling another computer is handed no way to
   // end for the installer, since it also runs that computer's work: it names
   // the version and the downloads page, and installs nothing.
@@ -511,12 +511,12 @@ describe("the installed app's checker", () => {
     });
   });
 
-  // The old-cask switch (FI3-1780's rename, step 10; FI3-1729: "HeyGM
+  // The old-cask switch (an earlier task's rename, step 10; an earlier task: "HeyGM
   // must record that it came in through the old cask, so its own update
   // notice keeps showing the same command"): an installation whose marker
-  // says so reads Firstmate 3000's tap and names that cask's command, so it
+  // says so reads GM 3000's tap and names that cask's command, so it
   // is offered only what the command it uses installs.
-  it("keeps an installation that came through the old cask on Firstmate 3000's tap and command", async () => {
+  it("keeps an installation that came through the old cask on GM 3000's tap and command", async () => {
     const root = scratchDir("heygm-update-root-");
     writeFileSync(
       join(root, UPDATE_CHANNEL_MARKER),
@@ -529,7 +529,7 @@ describe("the installed app's checker", () => {
         sha256: "a".repeat(64),
         sourceCommit: "c".repeat(40),
       },
-      FIRSTMATE_TAP,
+      GM_TAP,
     );
     const requests: string[] = [];
     const fetchImpl = (async (url: string | URL | Request) => {
@@ -549,10 +549,10 @@ describe("the installed app's checker", () => {
       latestVersion: "0.4.2-alpha.3",
       updateAvailable: true,
       releaseUrl:
-        "https://github.com/kunchenguid/homebrew-tap/releases/tag/firstmate-3000-alpha-v0.4.2-alpha.3",
-      upgradeCommand: upgradeCommandFor("alpha", FIRSTMATE_TAP),
+        "https://github.com/kunchenguid/homebrew-tap/releases/tag/gm-3000-alpha-v0.4.2-alpha.3",
+      upgradeCommand: upgradeCommandFor("alpha", GM_TAP),
     });
-    expect(requests).toEqual([targetsUrlOf(FIRSTMATE_TAP)]);
+    expect(requests).toEqual([targetsUrlOf(GM_TAP)]);
     // The same file names nothing HeyGM's own tap would offer.
     expect(requests).not.toContain(TARGETS_URL);
   });
@@ -571,10 +571,10 @@ describe("the installed app's checker", () => {
   });
 });
 
-// INF-2245 (INF-2223's approved stop-and-resume update): an in-app Linux
-// update saves the crew's work before it replaces the copy, and Update
+// An earlier task (an earlier task's approved stop-and-resume update): an in-app Linux
+// update saves the studio's work before it replaces the copy, and Update
 // later lets it go with nothing replaced.
-describe("saving the crew's work before an in-app Linux update", () => {
+describe("saving the studio's work before an in-app Linux update", () => {
   const BUILDS = "https://builds.example.invalid/heygm-builds.json";
   const download = {
     url: buildDownloadUrl("0.6.3", "heygm-0.6.3-linux-amd64.deb"),
@@ -602,15 +602,15 @@ describe("saving the crew's work before an in-app Linux update", () => {
       finish = resolve;
     });
     const work = {
-      save: vi.fn<CrewWorkForUpdate["save"]>(({ signal, waiting }) => {
+      save: vi.fn<StudioWorkForUpdate["save"]>(({ signal, waiting }) => {
         waiting(["Release notes"]);
         return new Promise((resolve) => {
           signal.addEventListener("abort", () => resolve("withdrawn"), { once: true });
           void finished.then(() => resolve("saved"));
         });
       }),
-      release: vi.fn<CrewWorkForUpdate["release"]>(),
-      resuming: vi.fn<CrewWorkForUpdate["resuming"]>(() => []),
+      release: vi.fn<StudioWorkForUpdate["release"]>(),
+      resuming: vi.fn<StudioWorkForUpdate["resuming"]>(() => []),
     };
     const updates = createUpdateChecker({
       currentVersion: "0.6.2",
@@ -670,7 +670,7 @@ describe("saving the crew's work before an in-app Linux update", () => {
   });
 });
 
-// INF-3405, the captain's words: "it could be that there's an even newer version". Install
+// The person's words: "it could be that there's an even newer version". Install
 // reads the builds file first, so it installs the newest version, and installs the version
 // already offered when that read fails.
 describe("Install on Linux reads first", () => {
@@ -736,7 +736,7 @@ describe("Install on Linux reads first", () => {
   });
 });
 
-// INF-12012 (INF-12006's approved allowed-once route, part C): a deb or rpm
+// An earlier task (an earlier task's approved allowed-once route, part C): a deb or rpm
 // whose package ships its own updater says whether its updates ask for a
 // password, offers the one line that allows them with none, and Turn off.
 describe("updates with no password on a deb", () => {
@@ -833,7 +833,7 @@ describe("updates with no password on a deb", () => {
   });
 });
 
-// INF-4956's approved plan, piece 3: an installed copy's first answered feed
+// An approved plan, piece 3: an installed copy's first answered feed
 // read of each Pacific day carries the active mark, so the download server can
 // count copies with no identifier, whatever Diagnostics says. Only a read of
 // the download server carries it: never a Homebrew copy's tap, the Linux
@@ -841,14 +841,14 @@ describe("updates with no password on a deb", () => {
 describe("the update check's active mark", () => {
   type Sent = { url: string; mark: string | null };
   function linuxCopy(packaged: boolean, builds: () => Response | Error) {
-    const resourcesDir = scratchDir("inf-linux-resources-");
+    const resourcesDir = scratchDir("gm-linux-resources-");
     writeFileSync(join(resourcesDir, PACKAGE_TYPE_FILE), "deb");
     const sent: Sent[] = [];
     const updates = createInstalledUpdateChecker({
       app: {
         version: "0.6.2",
         packaged,
-        userDataDir: scratchDir("inf-linux-data-"),
+        userDataDir: scratchDir("gm-linux-data-"),
         platform: "linux",
         resourcesDir,
       },
@@ -898,7 +898,7 @@ describe("the update check's active mark", () => {
     ]);
   });
 
-  // INF-14569's answer, piece 1 ("Start counting Windows"): a packaged
+  // An answer, piece 1 ("Start counting Windows"): a packaged
   // Windows copy reads the same builds file as Linux, so its read names its
   // system and the download server counts it apart.
   it("marks a Windows copy's first answered read of the builds file, named as Windows, and no later one", async () => {
@@ -908,7 +908,7 @@ describe("the update check's active mark", () => {
       app: {
         version: "0.8.20-alpha.1",
         packaged: true,
-        userDataDir: scratchDir("inf-windows-data-"),
+        userDataDir: scratchDir("gm-windows-data-"),
         platform: "win32",
       },
       openExternal: () => {},
@@ -955,7 +955,7 @@ describe("the update check's active mark", () => {
     };
     const sent: string[] = [];
     const updates = createInstalledUpdateChecker({
-      app: { version: "0.6.2", packaged, userDataDir: scratchDir("inf-mac-data-") },
+      app: { version: "0.6.2", packaged, userDataDir: scratchDir("gm-mac-data-") },
       openExternal: () => {},
       countsCopies: true,
       env: {},
@@ -982,14 +982,14 @@ describe("the update check's active mark", () => {
     const dev = macCopy(false, { kind: "direct" });
     await dev.updates.checkNow();
     expect(dev.marks).toEqual([null]);
-    const homebrew = macCopy(true, { kind: "homebrew", channel: "stable", tap: FIRSTMATE_TAP });
+    const homebrew = macCopy(true, { kind: "homebrew", channel: "stable", tap: GM_TAP });
     await homebrew.updates.checkNow();
     expect(homebrew.marks).toEqual([]);
-    expect(homebrew.sent).toEqual([`${targetsUrlOf(FIRSTMATE_TAP)} null`]);
+    expect(homebrew.sent).toEqual([`${targetsUrlOf(GM_TAP)} null`]);
   });
 });
 
-// INF-4258, as INF-5230's plan re-scoped INF-4243's piece 7: Windows takes
+// As a plan re-scoped an earlier task: Windows takes
 // one-click updates on the alpha and stable channels from the builds file,
 // under windows, x64 and exe, each channel its own version's installer.
 describe("updates on Windows", () => {
@@ -1033,9 +1033,9 @@ describe("updates on Windows", () => {
   ) {
     const installed: WindowsInstallPlan[] = [];
     const work = {
-      save: vi.fn<CrewWorkForUpdate["save"]>(async () => "saved"),
-      release: vi.fn<CrewWorkForUpdate["release"]>(),
-      resuming: vi.fn<CrewWorkForUpdate["resuming"]>(() => []),
+      save: vi.fn<StudioWorkForUpdate["save"]>(async () => "saved"),
+      release: vi.fn<StudioWorkForUpdate["release"]>(),
+      resuming: vi.fn<StudioWorkForUpdate["resuming"]>(() => []),
     };
     const order: string[] = [];
     const updates = createUpdateChecker({
@@ -1062,7 +1062,7 @@ describe("updates on Windows", () => {
     return { updates, installed, order, work };
   }
 
-  it("installs alpha's installer in one click, after the crew's work is saved", async () => {
+  it("installs alpha's installer in one click, after the studio's work is saved", async () => {
     const f = windows("alpha", { stable: entry("0.8.2"), alpha: entry("0.8.3-alpha.4") });
     const status = await f.updates.getStatus();
     expect(status).toMatchObject({
@@ -1114,7 +1114,7 @@ describe("updates on Windows", () => {
     expect(f.installed).toEqual([]);
   });
 
-  // The captain's choices on the review: a hand-over that did not finish
+  // The person's choices on the review: a hand-over that did not finish
   // keeps this copy and says so, with Try again, until the next attempt.
   it("says what the hand-over did not finish beside the offer until the next attempt", async () => {
     const problem = WINDOWS_HAND_OVER_WORDS.installFailed;
@@ -1171,7 +1171,7 @@ describe("a Windows copy opened on a data folder of its own", () => {
   });
 });
 
-// INF-8407: a Windows copy installed from the old alpha downloads page reads
+// A Windows copy installed from the old alpha downloads page reads
 // as Alpha and had no way to choose Stable, since only a direct Mac copy
 // offered the choice. A copy that takes its channel's newest from its own
 // window now offers Stable or Alpha too; a package manager's copy does not.
@@ -1423,7 +1423,7 @@ describe("a copy whose organization locks the update channel", () => {
   describe("a Homebrew copy on the alpha cask, kept on Stable", () => {
     const homebrew = (stable: string) =>
       createInstalledUpdateChecker({
-        app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("inf-mac-data-") },
+        app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("gm-mac-data-") },
         openExternal: () => {},
         countsCopies: true,
         env: {},
@@ -1582,7 +1582,7 @@ describe("a copy whose organization locks the update channel", () => {
 
   it("shows the lock on a copy whose installation is unknown", async () => {
     const updates = createInstalledUpdateChecker({
-      app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("inf-mac-data-") },
+      app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("gm-mac-data-") },
       openExternal: () => {},
       countsCopies: true,
       env: {},

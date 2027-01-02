@@ -182,8 +182,8 @@
     "many": "{count} n’ont pas pu démarrer",
     "other": "{count} n’ont pas pu démarrer"
   },
-  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "trouvée sur {key}",
+  "nowPanelRowGm": "GM",
   "nowPanelRowHeld": "retenue",
   "nowPanelRowMaintainers": "mainteneurs",
   "nowPanelRowNewCount": {

@@ -4,7 +4,7 @@ import type { CoreServices } from "../coreServices";
 import { recordStarPageOpened } from "../releaseNotes/starAsk";
 
 type StarHandlers = {
-  [C in Extract<CoreInvokeChannel, `inf:star:${string}`>]: (
+  [C in Extract<CoreInvokeChannel, `gm:star:${string}`>]: (
     ...args: InvokeRequest<C>
   ) => Promise<InvokeResponse<C>> | InvokeResponse<C>;
 };
@@ -14,11 +14,11 @@ export function starHandlers(
   services: Pick<CoreServices, "homeForges" | "settings">,
 ): StarHandlers {
   return {
-    "inf:star:get": async () => {
+    "gm:star:get": async () => {
       await services.homeForges.readStar();
       return { starred: starAskOf(services.settings.getReleaseTracking()).star?.starred === true };
     },
-    "inf:star:opened": () => {
+    "gm:star:opened": () => {
       recordStarPageOpened(services.settings, Date.now());
       return { ok: true as const };
     },

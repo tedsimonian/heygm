@@ -6,9 +6,9 @@ import { CLAIM_HOLD_MS } from "./loadClaims";
 import { LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// INF-17309, its goal: a change in a long heavy-run line no longer makes every waiting run ask the
+// Its goal: a change in a long heavy-run line no longer makes every waiting run ask the
 // app again in the same moment. A lab line of 188 runs asked 187 times within a tenth of a second,
-// and macOS, which holds 128 connections for a busy app, refused other crew commands.
+// and macOS, which holds 128 connections for a busy app, refused other studio commands.
 //
 // The rule: a waiting run's held claim is answered at once when its run starts or leaves the line,
 // and otherwise in turn, never within a tenth of a second of another such answer and never later
@@ -229,7 +229,7 @@ it("tells a start or an exit at once and every other wait in turn, in every sequ
 }, 60_000);
 
 /**
- * Fixture: 188 runs, the longest line INF-17304 counted, and 600, past the 200 a tenth of a second
+ * Fixture: 188 runs, the longest line an earlier task counted, and 600, past the 200 a tenth of a second
  * apart serves in 20 seconds. Failure: a change makes most of the line ask in one moment, or the
  * last run hears of it so late that its claim passes the channel's one-minute bound.
  */

@@ -83,11 +83,11 @@ import {
  *
  * The list is pairing's, with what the home reads of each device right
  * now: whether it is in reach and when it was last; for a Mac that
- * controls this Firstmate, whether it controls it now; and for a computer
+ * controls this GM, whether it controls it now; and for a computer
  * that runs work, whether this Mac's address changed since or macOS there
  * holds its dial on the local network, the projects
  * whose Runs on names it, how many tasks run there, and where its removal
- * stands. It is pushed whole (`inf:devices`) whenever any of that changes.
+ * stands. It is pushed whole (`gm:devices`) whenever any of that changes.
  * Task writes are frequent and few of them move it, so a turn's writes are
  * checked once, against the tasks each computer runs alone (`TaskFacts`);
  * everything else on it is told by its own owner.
@@ -95,15 +95,15 @@ import {
  * Removing a computer that runs work never loses work that never merged:
  * in reach, its projects run on this Mac from then on, each task started
  * there stops, every task's unmerged work comes here as its kept work, and
- * only then is it taken off the list, which has it remove what Firstmate
- * set up there. Out of reach, the captain chooses: remove it once it is
+ * only then is it taken off the list, which has it remove what GM
+ * set up there. Out of reach, the person chooses: remove it once it is
  * back, the same way, or now, which leaves its unmerged work there.
  *
- * A computer connected on another version of Firstmate than this Mac's says
+ * A computer connected on another version of GM than this Mac's says
  * so on the list, whether or not it still takes work, and Update brings it
  * to this Mac's version (docs/devices.md, "Another version" and
  * "Updating"): over Remote Login for one added by its address, otherwise
- * over the connection, where the computer gets this Mac's Firstmate with
+ * over the connection, where the computer gets this Mac's GM with
  * its own key, keeps it, and starts again. One too old to take the update
  * order is updated by a new command run there.
  */
@@ -188,7 +188,7 @@ export class Computers {
   private readonly updates: ComputerConnectionUpdates;
   private readonly workSaves: ComputerWorkSaves;
   /**
-   * Each update whose crew paused, by device id, until it ends: when that
+   * Each update whose studio paused, by device id, until it ends: when that
    * computer or its update was last heard from (`updatingOf`), and how to
    * cancel the read once it would go quiet. Kept only in memory, so a
    * restart here forgets it.
@@ -284,7 +284,7 @@ export class Computers {
     return this.compose(devices, this.taskFacts(devices));
   }
 
-  /** Read only when a computer runs work, and never by composing a task's record (INF-2240). */
+  /** Read only when a computer runs work, and never by composing a task's record. */
   private taskFacts(devices: readonly DeviceView[]): TaskFacts {
     if (!devices.some((device) => deviceRunsWork(device.kind))) return NO_TASKS;
     const { tasks } = this.options;
@@ -317,7 +317,7 @@ export class Computers {
     return devices.map((device) => {
       const app = apps.get(device.id);
       if (!deviceRunsWork(device.kind)) {
-        // A Mac that controls this Firstmate is in reach while Firstmate is open on it.
+        // A Mac that controls this GM is in reach while GM is open on it.
         const controlling = work.controlling(device.id);
         const seenAt = pairing.lastSeen(device.id);
         return {
@@ -390,7 +390,7 @@ export class Computers {
         ...(carrying ? { carrying } : {}),
         ...this.workSaves.workOf(device.id, resuming),
         ...(ssh ? { ssh } : {}),
-        // A Mac that also controls this Firstmate says so while Firstmate is open there.
+        // A Mac that also controls this GM says so while GM is open there.
         ...(deviceControls(device.kind) ? { controlling: work.controlling(device.id) } : {}),
         ...this.workSetupOf(
           device.id,
@@ -406,9 +406,9 @@ export class Computers {
   }
 
   /**
-   * Remove (docs/devices.md, "Remove"): a Mac that controls this Firstmate
+   * Remove (docs/devices.md, "Remove"): a Mac that controls this GM
    * is cut off at once. A computer that runs work in reach has its work
-   * brought here first; out of reach, `when` is the captain's choice, and
+   * brought here first; out of reach, `when` is the person's choice, and
    * with none this refuses, so the question is asked.
    */
   async remove(deviceId: string, when?: DeviceRemoveWhen): Promise<DeviceView> {
@@ -435,7 +435,7 @@ export class Computers {
 
   /**
    * Match (docs/devices.md, "Updating" and "Matching the home's build"):
-   * brings Firstmate on a computer that runs work to this Mac's build. A
+   * brings GM on a computer that runs work to this Mac's build. A
    * home run from source has that computer build its commit over the
    * connection, whichever way it was added, unless the order names an
    * address. Otherwise it goes over Remote Login for one added by its
@@ -500,7 +500,7 @@ export class Computers {
     if (device.remoteLogin || options?.address) {
       const update = this.options.updateOverRemoteLogin;
       if (!update) throw new Error(`${deviceLabel(device)} cannot be reached over Remote Login.`);
-      // Its crew pauses once the update goes ahead, past every refusal and the password
+      // Its studio pauses once the update goes ahead, past every refusal and the password
       // question. A joined computer on this Mac's release, as its return is read, is left
       // alone: its save ends, nothing is installed there.
       const stillNeeded = () => {
@@ -649,7 +649,7 @@ export class Computers {
 
   /**
    * Update later (docs/devices.md, "Saving work before an update"): lets a
-   * computer's update go while its crew's work is being saved, so nothing
+   * computer's update go while its studio's work is being saved, so nothing
    * there is replaced and its work carries on. False when none is being saved.
    */
   updateLater(deviceId: string): boolean {
@@ -658,7 +658,7 @@ export class Computers {
 
   /**
    * Whether this Mac's version is the one that did not start on that
-   * computer, which went back to the copy it kept (docs/helper.md, "A copy
+   * computer, which went back to the copy it kept (docs/work-mode.md, "A copy
    * that does not start"): it is not sent there again.
    */
   failedHere(deviceId: string): boolean {
@@ -667,7 +667,7 @@ export class Computers {
   }
 
   /**
-   * The captain's own Match (docs/devices.md, "Matching the home's build"):
+   * The person's own Match (docs/devices.md, "Matching the home's build"):
    * a computer it builds this Mac's source on may run source from now on,
    * and is matched by itself after (`DeviceUpdateNudge`).
    */
@@ -679,7 +679,7 @@ export class Computers {
     this.options.pairing.noteSourceAllowed(deviceId);
   }
 
-  /** Whether the captain let this computer run this Mac's source. */
+  /** Whether the person let this computer run this Mac's source. */
   sourceAllowed(deviceId: string): boolean {
     return this.options.pairing.sourceAllowed(deviceId);
   }
@@ -710,10 +710,10 @@ export class Computers {
     return map;
   }
 
-  /** `inf:devices:fold` as asked: only a Mac's own window, by its connection's device id, folds its entry. */
+  /** `gm:devices:fold` as asked: only a Mac's own window, by its connection's device id, folds its entry. */
   async foldAsked(rawArgs: unknown, actor: ActionActor | { kind: "device" } | undefined) {
-    const [fold] = parseInvokeRequest("inf:devices:fold", rawArgs);
-    return this.fold(actor?.kind === "captain" ? actor.view : undefined, fold);
+    const [fold] = parseInvokeRequest("gm:devices:fold", rawArgs);
+    return this.fold(actor?.kind === "person" ? actor.view : undefined, fold);
   }
 
   /**
@@ -765,7 +765,7 @@ export class Computers {
    * out of reach, hands its work to `to` - another computer in reach, or
    * this Mac. Each project and unstarted task whose Runs on names it names
    * `to`; each task started there moves without what only `from` holds, as
-   * the captain's own move does; and once every one has moved, `from` is
+   * the person's own move does; and once every one has moved, `from` is
    * removed now (`settleCarries`). A task that cannot move stays there, and
    * so does `from`, with a line saying why.
    */
@@ -892,7 +892,7 @@ export class Computers {
       await this.options.bringHome(device.id);
       this.removing.set(device.id, { stage: "cleaning-up", runs });
       this.changed();
-      // Off the list: cut off at once, it removes what Firstmate set up
+      // Off the list: cut off at once, it removes what GM set up
       // there; one this Mac reaches over its own SSH is also cleaned up over
       // it, in case it never heard. Its farewell keeps the home listening
       // until it heard, since a connection lost as it was removed tells it
@@ -914,7 +914,7 @@ export class Computers {
 
   /**
    * Remove now, out of reach: its tasks stop here, their working copies
-   * stay there with any unmerged work, and it removes what Firstmate set
+   * stay there with any unmerged work, and it removes what GM set
    * up there once it is back and learns it was removed.
    */
   private async removeNow(device: DeviceView): Promise<DeviceView> {
@@ -942,7 +942,7 @@ export class Computers {
         { news: true, data: { device: device.id } },
       );
     }
-    // Added by its address, what Firstmate set up there is removed over
+    // Added by its address, what GM set up there is removed over
     // Remote Login now; when that cannot be done yet, this Mac tries again
     // over SSH later (`DevicePairing.sshCleanups`). Otherwise it hears it was
     // removed the next time it dials, and removes that itself.
@@ -957,12 +957,12 @@ export class Computers {
   }
 
   /**
-   * Whether the computer is connected on an older Firstmate than this Mac's
+   * Whether the computer is connected on an older GM than this Mac's
    * and takes no new work because of it: a task for it waits for an update,
    * which is not being out of reach. A computer whose hello lacks a change a
-   * crewmate turn there may need (`WorkDevices.lacksTurnChange`) takes none
+   * helper turn there may need (`WorkDevices.lacksTurnChange`) takes none
    * either, though it speaks this Mac's major: a task started there would
-   * only wait for its update (docs/helper.md, "Waiting for its update").
+   * only wait for its update (docs/work-mode.md, "Waiting for its update").
    */
   takesNoWorkUntilUpdated(deviceId: string): boolean {
     const version = this.options.work.version(deviceId);
@@ -974,7 +974,7 @@ export class Computers {
 
   /**
    * What a computer said of its version at a welcome, about an update that
-   * did not start there (docs/helper.md, "A copy that does not start"): the
+   * did not start there (docs/work-mode.md, "A copy that does not start"): the
    * copy it went back from is the one this Mac sent, so this Mac's version is
    * kept and said once in the feed; a version it runs now, or one older than
    * it, is forgotten, since it started there.
@@ -1031,8 +1031,8 @@ export class Computers {
    * not finished setting up").
    */
   async workSetupAsked(rawArgs: unknown, actor: ActionActor | { kind: "device" } | undefined) {
-    if (actor?.kind !== "captain" || !actor.view) throw new Error(WORK_SETUP_ONLY);
-    const [report] = parseInvokeRequest("inf:devices:work-setup", rawArgs);
+    if (actor?.kind !== "person" || !actor.view) throw new Error(WORK_SETUP_ONLY);
+    const [report] = parseInvokeRequest("gm:devices:work-setup", rawArgs);
     this.heardWorkSetup(actor.view, report);
     return { ok: true as const };
   }
@@ -1074,8 +1074,8 @@ export class Computers {
    * there").
    */
   async appFollowAsked(rawArgs: unknown, actor: ActionActor | { kind: "device" } | undefined) {
-    if (actor?.kind !== "captain" || !actor.view) throw new Error(APP_FOLLOW_ONLY);
-    const [report] = parseInvokeRequest("inf:devices:app-follow", rawArgs);
+    if (actor?.kind !== "person" || !actor.view) throw new Error(APP_FOLLOW_ONLY);
+    const [report] = parseInvokeRequest("gm:devices:app-follow", rawArgs);
     this.heardAppFollow(actor.view, report);
     return { ok: true as const };
   }
@@ -1133,7 +1133,7 @@ export class Computers {
   }
 
   /**
-   * A Mac that controls this Firstmate connected or went: when it was last
+   * A Mac that controls this GM connected or went: when it was last
    * seen is kept. A Mac that also runs work is seen by its work's contact
    * alone, so its window never hides that its work's dial is held. An entry
    * waiting to be removed once it is back that only its window holds - its
@@ -1194,7 +1194,7 @@ export class Computers {
 
   /**
    * Whether the home follows a computer's update now (docs/devices.md,
-   * "Updating"): from its crew's pause until the update ends, done, refused, let go,
+   * "Updating"): from its studio's pause until the update ends, done, refused, let go,
    * failed or not back, while it is in reach or was heard from - a
    * connection coming or going, a count of its copy or a step said - within
    * `UPDATE_RETURN_MS`, after which it goes back to the copy it ran before.
@@ -1213,7 +1213,7 @@ export class Computers {
     return this.options.updateWaitMs ?? UPDATE_RETURN_MS;
   }
 
-  /** The update's crew pauses to save its work: from here the computer reads updating (`updatingOf`). */
+  /** The update's studio pauses to save its work: from here the computer reads updating (`updatingOf`). */
   private follow(deviceId: string): void {
     if (this.followed.has(deviceId)) return;
     this.followed.set(deviceId, { heard: this.options.now(), cancel: () => {} });

@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { CorePushChannel } from "@shared/ipc";
 import type { FrameError } from "@shared/plugins/bridge";
 import { type ReadEntry, type ReadGrant, type ReadName, readCatalog } from "@shared/reads";
@@ -40,9 +40,9 @@ export type ReadApi = {
     held?: string,
     round?: ReadRound,
   ) => Promise<unknown>;
-  onEvent: (listener: (event: FmEvent) => void) => () => void;
+  onEvent: (listener: (event: GmEvent) => void) => () => void;
   onPush: (
-    channel: Exclude<CorePushChannel, "inf:event">,
+    channel: Exclude<CorePushChannel, "gm:event">,
     listener: (payload: unknown) => void,
   ) => () => void;
   /** Every read runs again: the source of truth could not replay a gap (docs/view.md). */
@@ -115,7 +115,7 @@ export class ReadExecutor {
     // reader takes that value instead of asking the core to rebuild it.
     // The task board is the one this is for: a hover summary that opens
     // per row, and a Tasks panel remounted on the way back from Settings,
-    // each rebuilt the whole board in the core (INF-1860). An entry marked
+    // each rebuilt the whole board in the core. An entry marked
     // `shared` is kept current by its invalidations the same way: a shown
     // task record's card and frame each rebuilt the whole record.
     // Readers that ask for less share the source of those asking for all
@@ -285,7 +285,7 @@ export class ReadExecutor {
           // With nothing held there is nothing to repaint, and the first
           // read still on its way is the only value coming: it lands, and
           // is presented for the stack as it is then. Dropping it left
-          // every reader empty until a push arrived (INF-2526).
+          // every reader empty until a push arrived.
           if (disposed || !hasValue) return;
           // Repaint held raw data in the same local hide/restore transition.
           // Neither seq nor the delta base changes, and late reads cannot

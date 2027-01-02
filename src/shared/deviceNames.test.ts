@@ -8,7 +8,7 @@ import * as m from "./i18n/messages.generated";
 import { platformProfile } from "./platform";
 import { remoteLoginWords } from "./remoteLogin";
 
-describe("what a device is called (the captain's computer everywhere)", () => {
+describe("what a device is called (the person's computer everywhere)", () => {
   it("calls every computer a computer, Macs included, and a phone a phone", () => {
     const named = (system: DeviceSystem | undefined) => deviceNoun({ system });
     expect(named("macos")).toBe("computer");
@@ -42,9 +42,9 @@ describe("what a device is called (the captain's computer everywhere)", () => {
   });
 });
 
-// INF-1352's plan, piece 2: the sentences that still say "this computer" name the first mate's
+// A plan, piece 2: the sentences that still say "this computer" name the GM's
 // computer when another computer shows them.
-describe("the first mate's computer named on a view", () => {
+describe("the GM's computer named on a view", () => {
   it("names it in a sentence its computer says of itself, and leaves it as written there", () => {
     const said = remoteLoginWords.finding({ name: "Mac mini" });
     expect(said).toContain(HERE.this);
@@ -55,9 +55,9 @@ describe("the first mate's computer named on a view", () => {
   });
 });
 
-// INF-14374's approved plan, part 1: the naming works in every catalog language, not only English,
-// so a window in German no longer shows "diesem Computer" for the first mate's computer.
-describe("the first mate's computer named in every catalog language", () => {
+// An approved plan, part 1: the naming works in every catalog language, not only English,
+// so a window in German no longer shows "diesem Computer" for the GM's computer.
+describe("the GM's computer named in every catalog language", () => {
   const languages = readdirSync(join(import.meta.dirname, "i18n", "messages"));
 
   it("knows how each catalog language writes this computer", () => {

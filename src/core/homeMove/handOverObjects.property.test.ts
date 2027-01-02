@@ -13,13 +13,13 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { repairHandedOver } from "./handOverRepair";
 
 /**
- * INF-14072. One rule, bounded by every run of up to `LONGEST` pieces of
+ * One rule, bounded by every run of up to `LONGEST` pieces of
  * work in a working copy, each of six and in any order, repeats included
  * (runs of three take over a minute):
  *
  * once a working copy is re-linked to the project folder, the project holds
  * every object the copy's index and history log name; and where an earlier
- * version re-linked it without them, so it does after the first mate's next
+ * version re-linked it without them, so it does after the GM's next
  * start.
  *
  * Git's own whole check (`git fsck`) says what is missing, never the code

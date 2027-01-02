@@ -1,4 +1,4 @@
-import { windowsWord } from "../helper/windowsTask";
+import { windowsWord } from "../workMode/windowsTask";
 import { shellWord } from "./shellWord";
 
 export { shellWord } from "./shellWord";
@@ -35,7 +35,7 @@ import {
   otherSystem,
   otherVersion,
   sandboxOff,
-} from "../helper/words";
+} from "../workMode/words";
 import { LINUX_APP_FILE, LINUX_TOOL_NEEDS, SANDBOX_PROBE } from "./farSystems";
 import { DOWNLOAD_IDLE_SECONDS, MAC_DOWNLOAD, oneLine } from "./remoteDownload";
 import {
@@ -54,14 +54,13 @@ import {
  *   its work mode with the link (`<app> work join <link>`). The app asks
  *   its yes and joins.
  * - **Another Mac**: one line for Terminal there that checks the home's key,
- *   asks its yes, and only then gets Firstmate: this Mac's published version,
+ *   asks its yes, and only then gets GM: this Mac's published version,
  *   downloaded there and checked, when this Mac's version is published, or
  *   else from this Mac with the same link (`FETCH_APP_PATH`). It unpacks it
  *   and has it join with `--fetched`, so the person is not asked twice. Both
  *   Macs then run the same version and need only the same network. On Linux
  *   it joins with an HeyGM installed there, or installs the Ubuntu
- *   package first on Ubuntu 24.04 and 26.04, before it gets the AppImage
- *   (INF-1181).
+ *   package first on Ubuntu 24.04 and 26.04, before it gets the AppImage.
  *
  * The other Mac's shell runs the second as `/bin/sh -c <script> <values>`:
  * the script is the same every time and names no value, and every value -
@@ -88,7 +87,7 @@ export type JoinCommandInput = {
   download?: UpdateDownload & { expiresAt: number };
   /**
    * This computer's version, which an HeyGM already installed on a
-   * Linux computer must be to join with it (captain's pick on INF-1181).
+   * Linux computer must be to join with it (person's pick on an earlier task).
    */
   version: string;
   /**
@@ -121,7 +120,7 @@ export function powerShellWord(text: string): string {
 }
 
 /**
- * The line another Windows user on this PC runs in PowerShell (docs/helper.md,
+ * The line another Windows user on this PC runs in PowerShell (docs/work-mode.md,
  * "Another user here"). Windows installs HeyGM for each user in their
  * own `%LOCALAPPDATA%\Programs`, which no other user may read, so the line
  * names the program at the same place in the folder of whoever runs it,
@@ -161,8 +160,8 @@ const INSTALL_LINES: Readonly<Record<LinuxInstaller, string>> = {
 };
 
 /**
- * What a command keeps of its link's thirty minutes for getting Firstmate from
- * this Mac instead of its download (INF-369 F2, the captain's choice: time
+ * What a command keeps of its link's thirty minutes for getting GM from
+ * this Mac instead of its download (an earlier task F2, the person's choice: time
  * sized to the copy, so a slow network still finishes): a minute to unpack
  * it and join, plus the time a copy of the download's stated size needs at
  * `SLOW_COPY_BYTES_PER_SECOND` - the copy from here is the same app,
@@ -207,7 +206,7 @@ export function joinCommand(input: JoinCommandInput): string {
     updateArm64,
     ...targets.slice(1),
   ];
-  return ["/bin/sh", "-c", MAC_SCRIPT, "firstmate", ...values].map(shellWord).join(" ");
+  return ["/bin/sh", "-c", MAC_SCRIPT, "gm", ...values].map(shellWord).join(" ");
 }
 
 /** A line of words for `printf` in the script, with `$N` and `$U` standing for this Mac's name and the user. */
@@ -317,10 +316,10 @@ const INSTALL_CASES = Object.entries(INSTALL_LINES)
   .join(" ");
 
 /**
- * The other computer's side, in order: check it runs a system Firstmate runs
+ * The other computer's side, in order: check it runs a system GM runs
  * on - a Mac, or Linux on x64 or ARM64 where the AppImage would keep Chromium's
  * sandbox on - check the home answers with its key, ask, get
- * Firstmate for that system, unpack it, join with it. `$1` is the link, `$2`
+ * GM for that system, unpack it, join with it. `$1` is the link, `$2`
  * this computer's name, `$3` its address, `$4` its host for the words, `$5`
  * curl's pin and `$6` the link's code, which `FETCH_APP_PATH` reads and
  * never spends; `$7`, `$8` and `$9` are where this computer's version is
@@ -349,7 +348,7 @@ const INSTALL_CASES = Object.entries(INSTALL_LINES)
  * needs (`JOIN_SECONDS`); one that could not, or whose
  * download did not match, says so and gets it from this computer. A
  * request to this computer names the system and chip (`W`, `M`), so the
- * home answers the Firstmate for them (docs/devices.md, "Firstmate for
+ * home answers the GM for them (docs/devices.md, "GM for
  * another system"): a Mac unpacks the home's gzipped tar, or the published
  * zip with its own ditto; Linux keeps the AppImage as it came. Nothing is
  * fetched, written or sent before the yes; a refusal says what happened and
@@ -370,7 +369,7 @@ const MAC_SCRIPT = [
   // An HeyGM installed on Linux - the Ubuntu package's program, or one on
   // the search path - joins by itself, asking its own yes, with nothing got
   // from this computer; one of another version stops with the line that
-  // updates it (captain's picks on INF-1181).
+  // updates it (person's picks on an earlier task).
   'I=""; if [ "$W" = linux ]; then if [ -x "$O" ]; then I="$O"; else I="$(command -v heygm 2>/dev/null)"; fi; fi',
   `if [ -n "$I" ]; then v="$("$I" work version 2>/dev/null | head -n 1)"; v="\${v#HeyGM }"; v="\${v%% *}"; if [ "$v" != "$V" ]; then ${say(OTHER_VERSION.slice(0, 1))}; if [ -n "$Q" ] && command -v dpkg-query >/dev/null 2>&1 && dpkg-query -W heygm >/dev/null 2>&1; then Z="$Q"; ${say(OTHER_VERSION.slice(1, -1))}; else ${say(otherVersion(NAME, VERSION, null).slice(1, -1))}; fi; ${say(OTHER_VERSION.slice(-1))}; exit 1; fi; j "$I" work join; exit "$r"; fi`,
   // Ubuntu 24.04 and 26.04 with none get the Ubuntu package, which keeps the
@@ -405,7 +404,7 @@ const MAC_SCRIPT = [
   'printf "%s" "Type yes to agree: "; read -r a || a=""',
   `if [ "$a" != yes ]; then ${say([NOTHING_CHANGED])}; exit 1; fi`,
   // Linux keeps the copy in this user's own cache, never a shared /tmp, which may forbid running it.
-  'if [ "$W" = linux ]; then G="${XDG_CACHE_HOME:-$HOME/.cache}"; mkdir -p "$G" && T="$(mktemp -d "$G/firstmate-XXXXXX")" || exit 1; else T="$(mktemp -d)" || exit 1; fi',
+  'if [ "$W" = linux ]; then G="${XDG_CACHE_HOME:-$HOME/.cache}"; mkdir -p "$G" && T="$(mktemp -d "$G/gm-XXXXXX")" || exit 1; else T="$(mktemp -d)" || exit 1; fi',
   // Stopped part way, as by Control-C, it leaves nothing it fetched.
   `trap 'rm -rf "$T"; exit 1' HUP INT TERM`,
   // What the home answered for a code it would not take, said as words, with nothing kept.
@@ -424,7 +423,7 @@ const MAC_SCRIPT = [
   // Whether linger was on before, and every package's state, so a stop after says what the install left.
   `g="$(lg)"`,
   'x0="$(dpkg -l 2>/dev/null | cksum)"',
-  `if ! sudo /bin/sh -c ${shellWord(UBUNTU_INSTALL)} firstmate "$F" "$U" "$h"; then if [ "$(dpkg -l 2>/dev/null | cksum)" = "$x0" ]; then ${say(commandInstallFailed())}; else ${say(commandInstallFailed("part").slice(0, 1))}; if dpkg -l heygm 2>/dev/null | grep -q "^[a-z][^n]"; then ${say(commandInstallFailed("part").slice(1))}; else ${say(commandInstallFailed("needs").slice(1))}; fi; fi; rm -rf "$T"; exit 1; fi`,
+  `if ! sudo /bin/sh -c ${shellWord(UBUNTU_INSTALL)} gm "$F" "$U" "$h"; then if [ "$(dpkg -l 2>/dev/null | cksum)" = "$x0" ]; then ${say(commandInstallFailed())}; else ${say(commandInstallFailed("part").slice(0, 1))}; if dpkg -l heygm 2>/dev/null | grep -q "^[a-z][^n]"; then ${say(commandInstallFailed("part").slice(1))}; else ${say(commandInstallFailed("needs").slice(1))}; fi; fi; rm -rf "$T"; exit 1; fi`,
   `rm -rf "$T"; j "$O" work join --agreed; if [ "$r" != 0 ] && [ "$g" != yes ] && [ "$(lg)" = yes ]; then ${say(lingerStays(USER))}; fi; exit "$r"`,
   "fi",
   'B=""',

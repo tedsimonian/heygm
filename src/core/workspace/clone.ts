@@ -23,7 +23,7 @@ export async function originAnswers(origin: string, cwd: string, timeoutMs: numb
 
 /**
  * The one clone of a project from where it lives, on every computer
- * (docs/helper.md, "Its working copies"): a repository made at `dir` that
+ * (docs/work-mode.md, "Its working copies"): a repository made at `dir` that
  * knows `origin`, its default branch read as origin declares it and
  * fetched, every remote step bound by `timeoutMs` with no terminal prompt.
  *

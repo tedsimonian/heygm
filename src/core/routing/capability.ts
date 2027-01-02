@@ -10,7 +10,7 @@ import type { PiModelRef } from "./routingEngine";
  * data corrector.
  *
  * Image and context-window checks stay: they are about what the turn
- * sends, not about rank. The high-slot reasoning skip is gone (captain,
+ * sends, not about rank. The high-slot reasoning skip is gone (person,
  * 2026-09-10): trust the placement fully. A def that cannot take a
  * reasoning parameter is still honest underneath - `withHonestReasoning`
  * never sends a parameter the def rejects.

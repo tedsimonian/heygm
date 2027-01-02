@@ -332,7 +332,7 @@ describe("X through the person's own app", () => {
     expect((await world.secrets.entries()).map((entry) => entry.label)).toContain("X sign-in");
     await world.service.remove(world.row("X")?.id ?? "");
     expect(await world.secrets.entries()).toEqual([]);
-    // Only X's own kind goes: the captain's answer on the X review, "Removing a service deletes only that service's words".
+    // Only X's own kind goes: the person's answer on the X review, "Removing a service deletes only that service's words".
     expect(world.deleted).toEqual(["x-data"]);
     expect(world.service.keptShown()).toEqual([]);
   });

@@ -12,7 +12,7 @@ import {
 import { askClaudeUsage, CLAUDE_USAGE_READ, type ClaudeUsageQuery } from "./claudeUsageRead";
 
 /**
- * The idle renewal's rules from the captain's approved plan (INF-8652, piece
+ * The idle renewal's rules from the person's approved plan (piece
  * 2), checked over every case of a small closed space rather than a few
  * examples. Each expected value is worked out from the rule's own sentence,
  * never from the backend:

@@ -16,13 +16,13 @@ import {
 } from "../routing/computerPool";
 import type { ModelSession } from "../session/session";
 import { accountKey, parseAccountKey } from "./accountKeys";
-import type { CrewMachines } from "./crewMachines";
 import { PlacedSession } from "./placedSession";
+import type { StudioMachines } from "./studioMachines";
 
 export { accountKey, accountKeyOn, accountOnKey, parseAccountKey } from "./accountKeys";
 
 /**
- * What the crew reads of a computer's own sign-ins and accounts (docs/helper.md,
+ * What the studio reads of a computer's own sign-ins and accounts (docs/work-mode.md,
  * "Its own sign-ins"), from what that computer last said of them: the models
  * a task there is routed among, the account a conversation there is bound to,
  * and a cut-off standing on it. Never one of this Mac's own accounts.
@@ -61,7 +61,7 @@ export type PlacedAccountsOptions = {
 export class PlacedAccounts
   implements
     Pick<
-      CrewMachines,
+      StudioMachines,
       | "signInsOf"
       | "served"
       | "servingAccount"

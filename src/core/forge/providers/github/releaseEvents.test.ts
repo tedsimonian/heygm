@@ -12,14 +12,14 @@ import { GithubGatewayService } from "../../../orchestrator/githubGateway";
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
 import { ScheduleStore } from "../../../storage/scheduleStore";
 import { TaskService } from "../../../tasks/taskService";
 import { RepoRegistry } from "../../../workspace/repoRegistry";
 import { GitHubForge } from "./githubForge";
 
 /**
- * INF-7341's plan, part 4, which the captain chose to build now ("Build it
+ * A plan, part 4, which the person chose to build now ("Build it
  * now, as a fourth part"): a planned part can wait for an outside event,
  * "such as another project's release". The GitHub integration tells "A
  * release is published" in a repository, so a part can wait for the model
@@ -92,7 +92,7 @@ async function setup(releases: StandInRelease[], at: string) {
     server.closeAllConnections();
     return new Promise<void>((resolve) => server.close(() => resolve()));
   });
-  const root = scratchDir("fm-github-releases-");
+  const root = scratchDir("gm-github-releases-");
   const db = openInMemoryDatabase();
   cleanup.push(() => {
     db.close();
@@ -141,7 +141,7 @@ async function setup(releases: StandInRelease[], at: string) {
   const inbox = new InboxStore(db);
   const scheduler = new Scheduler({
     store: new ScheduleStore(db),
-    notify: (wake, origin) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin),
+    notify: (wake, origin) => inbox.enqueueWake(GM_RECIPIENT, wake, origin),
     inbox,
     broadcastEvent: () => {},
     now: () => now,
@@ -159,7 +159,7 @@ async function setup(releases: StandInRelease[], at: string) {
       await scheduler.settled();
     }
   };
-  const served = () => inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => renderWake(row));
+  const served = () => inbox.allFor(GM_RECIPIENT).map((row) => renderWake(row));
   const rule = (filter: Record<string, string>) =>
     scheduler.create(
       { kind: "event", integration: "GitHub", event: "release_published", filter },
@@ -170,7 +170,7 @@ async function setup(releases: StandInRelease[], at: string) {
   return { github, integrations, scheduler, tick, served, rule };
 }
 
-describe("GitHub's release event (INF-7341 part 4)", () => {
+describe("GitHub's release event", () => {
   it("lists the event with the repository required and an at-least version", async () => {
     const { integrations } = await setup([V1_6_1], "2026-11-26T00:00:00Z");
     const listened = integrations.listenable("github", "release_published");

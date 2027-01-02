@@ -7,20 +7,20 @@ import { FORM_RESEND, type HostLoadOutcome } from "../host";
 import { NOTHING_CHANGED_LINE } from "./changes";
 import { type BrowserNode, REF_FROM_BEFORE_HANDBACK } from "./outline";
 import type { ProjectServer } from "./projectServer";
-import { FORM_RESEND_CAPTAIN_WORDS, TASK_BROWSER_IDLE_MS } from "./taskBrowsers";
+import { FORM_RESEND_PERSON_WORDS, TASK_BROWSER_IDLE_MS } from "./taskBrowsers";
 import { WebSignIns } from "./webSignIns";
 
 /**
  * Each task's own browser, against the stand-in host whose page records every
  * effect it is asked for (tests/helpers/taskBrowserStandIn.ts): the hand-off
- * between crewmate and captain: taking control, a page from the project,
+ * between helper and person: taking control, a page from the project,
  * asking for help and a final submission. The host's real page is the
  * desktop's (src/main/host/taskBrowser.ts), driven end to end by the task
  * browser journeys (tests/e2e/task-browser*.spec.ts).
  */
 
 describe('taking control and handing it back (docs/task-browser.md, "Taking control")', () => {
-  /** A browser on the sign-up page whose outline the crewmate has read, refs and all. */
+  /** A browser on the sign-up page whose outline the helper has read, refs and all. */
   async function opened() {
     const h = harness();
     const browser = h.browsers.forTask("t1");
@@ -29,28 +29,28 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     return { ...h, browser, handle, page: h.pages[0] as FakePage };
   }
 
-  it("never carries a change baseline across the captain's control", async () => {
+  it("never carries a change baseline across the person's control", async () => {
     const { browsers, browser, page, handle } = await opened();
     const field = page.nodeList.find((node) => node.target === 12) as BrowserNode;
     field.value = "old-public-value";
     await browser.inspect({});
     await browsers.takeControl("t1", handle);
-    field.value = "captain-secret";
+    field.value = "person-secret";
     await browsers.returnControl("t1", handle);
     // A key needs no old ref and may be the first read after the return.
     const fresh = await browser.act({ action: "press", key: "Tab" });
     expect(fresh.text).toContain("outline:");
     expect(fresh.text).toContain("(value hidden)");
     expect(fresh.text).not.toContain("old-public-value");
-    expect(fresh.text).not.toContain("captain-secret");
+    expect(fresh.text).not.toContain("person-secret");
     const unchanged = await browser.act({ action: "press", key: "Tab" });
     expect(unchanged.text).toContain(NOTHING_CHANGED_LINE);
-    expect(unchanged.text).not.toContain("captain-secret");
+    expect(unchanged.text).not.toContain("person-secret");
   });
 
-  const CAPTAIN_HAS_IT = "The user has control of this task's browser";
+  const PERSON_HAS_IT = "The user has control of this task's browser";
 
-  it("lets the crewmate's running command finish, refuses the rest, then hands the page over", async () => {
+  it("lets the helper's running command finish, refuses the rest, then hands the page over", async () => {
     const { browsers, browser, page, notes } = await opened();
     const load = deferred<HostLoadOutcome>();
     page.pendingLoad = load.promise;
@@ -58,10 +58,10 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     const queued = browser.inspect({});
     await new Promise((resolve) => setImmediate(resolve));
     const take = browsers.takeControl("t1");
-    // The crewmate's command still runs: the captain waits for it.
+    // The helper's command still runs: the person waits for it.
     expect(browsers.fact("t1")).toMatchObject({ state: "open", control: "taking" });
-    expect(browsers.withCaptain("t1")).toBe(true);
-    expect(await browsers.captainInput("t1", { kind: "go", go: "reload" })).toEqual({
+    expect(browsers.withPerson("t1")).toBe(true);
+    expect(await browsers.personInput("t1", { kind: "go", go: "reload" })).toEqual({
       ok: false,
       text: "You do not have control of this browser.",
     });
@@ -69,13 +69,13 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     load.resolve({ ok: true });
     expect((await running).text).toContain("Opened http://localhost:5173/slow.");
     // Queued behind it before the take, it refuses as it starts.
-    expect((await queued).text).toContain(CAPTAIN_HAS_IT);
+    expect((await queued).text).toContain(PERSON_HAS_IT);
     expect(await take).toEqual({ ok: true });
-    expect(browsers.fact("t1")).toMatchObject({ state: "open", control: "captain" });
+    expect(browsers.fact("t1")).toMatchObject({ state: "open", control: "person" });
     expect(notes).toContain("t1: you took control of its browser");
   });
 
-  it("keeps the crewmate from the page and keeps nothing of the captain's", async () => {
+  it("keeps the helper from the page and keeps nothing of the person's", async () => {
     const { browsers, browser, page, notes, changes, fire, handle, guards } = await opened();
     await browser.act({ action: "type", ref: "g1:e1", text: "Sam" });
     expect(await browsers.takeControl("t1", handle)).toEqual({ ok: true });
@@ -86,7 +86,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
       { kind: "key", type: "down", key: "s", code: "KeyS", keyCode: 83, text: "s", modifiers: 0 },
       { kind: "wheel", x: 10, y: 20, deltaX: 0, deltaY: 120, modifiers: 0 },
     ] as const) {
-      expect(await browsers.captainInput("t1", input)).toEqual({ ok: true });
+      expect(await browsers.personInput("t1", input)).toEqual({ ok: true });
     }
     expect(page.effects.slice(-3)).toEqual(["input pointer down", "input key down", "input wheel"]);
     expect(notes).toHaveLength(before.notes);
@@ -99,7 +99,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
       await browser.navigate({ go: "reload" }),
       await browser.close(),
     ]) {
-      expect(answer.text).toContain(CAPTAIN_HAS_IT);
+      expect(answer.text).toContain(PERSON_HAS_IT);
     }
     expect(page.closed).toBe(false);
     // What the page says while he holds it is his: refused requests and
@@ -132,10 +132,10 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     }
   });
 
-  // INF-5578's audit, finding 2: a sign-in the captain made ended on a
-  // program's address on this computer the crewmate never opened, and
-  // neither the captain nor the crewmate was told why the page was blocked.
-  it("names a page resting on a refused address, to the captain's view and in the crewmate's first look", async () => {
+  // An earlier task's audit, finding 2: a sign-in the person made ended on a
+  // program's address on this computer the helper never opened, and
+  // neither the person nor the helper was told why the page was blocked.
+  it("names a page resting on a refused address, to the person's view and in the helper's first look", async () => {
     const { browsers, browser, page, handle } = await opened();
     expect(browsers.fact("t1")).not.toHaveProperty("blocked");
     expect(await browsers.takeControl("t1", handle)).toEqual({ ok: true });
@@ -150,7 +150,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(browsers.fact("t1")).toMatchObject({
       state: "open",
       site: "localhost:1455",
-      control: "captain",
+      control: "person",
       blocked: "local",
     });
     expect(await browsers.returnControl("t1", handle)).toEqual({ ok: true });
@@ -171,7 +171,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(page.opened.allow({ url: callback, topLevel: true })).toBe(true);
   });
 
-  // The captain's "yeah we should do that" to letting a page's own move open
+  // The person's "yeah we should do that" to letting a page's own move open
   // a local address, while a website's hidden requests to it stay refused.
   it("lets a sign-in's return reach a program on this computer and keeps other pages off it", async () => {
     const { browsers, page, handle } = await opened();
@@ -190,13 +190,13 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(page.opened.allow(hidden)).toBe(false);
   });
 
-  // The captain's approved address bar (docs/task-browser.md, "Typing an
+  // The person's approved address bar (docs/task-browser.md, "Typing an
   // address"): while holding the page they type or paste an address and Enter
-  // opens it, kept nowhere, with the crewmate's own rules.
-  it("opens the address the captain types while holding the page and keeps none of it", async () => {
+  // opens it, kept nowhere, with the helper's own rules.
+  it("opens the address the person types while holding the page and keeps none of it", async () => {
     const { browsers, page, notes, handle } = await opened();
     const callback = "localhost:1455/auth/callback?code=secret-sign-in-code";
-    expect(await browsers.captainInput("t1", { kind: "open", url: callback })).toEqual({
+    expect(await browsers.personInput("t1", { kind: "open", url: callback })).toEqual({
       ok: false,
       text: "You do not have control of this browser.",
     });
@@ -205,7 +205,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     ]);
     expect(await browsers.takeControl("t1", handle)).toEqual({ ok: true });
     const noted = notes.length;
-    expect(await browsers.captainInput("t1", { kind: "open", url: callback })).toEqual({
+    expect(await browsers.personInput("t1", { kind: "open", url: callback })).toEqual({
       ok: true,
     });
     expect(page.effects.at(-1)).toBe(
@@ -224,31 +224,31 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(page.opened.allow(hidden)).toBe(false);
     // A public website's plain http is tried over https.
     expect(
-      await browsers.captainInput("t1", { kind: "open", url: "http://example.com/verify" }),
+      await browsers.personInput("t1", { kind: "open", url: "http://example.com/verify" }),
     ).toEqual({
       ok: true,
     });
     expect(page.effects.at(-1)).toBe("load https://example.com/verify");
     const loads = page.effects.length;
-    expect(await browsers.captainInput("t1", { kind: "open", url: "sign in link" })).toEqual({
+    expect(await browsers.personInput("t1", { kind: "open", url: "sign in link" })).toEqual({
       ok: false,
       text: "Type a web address, such as example.com or localhost:5173.",
     });
-    expect(await browsers.captainInput("t1", { kind: "open", url: "10.0.0.2/admin" })).toEqual({
+    expect(await browsers.personInput("t1", { kind: "open", url: "10.0.0.2/admin" })).toEqual({
       ok: false,
       text: "HeyGM did not open 10.0.0.2, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.",
     });
     expect(page.effects).toHaveLength(loads);
-    // Nothing of what the captain typed reaches the task's record.
+    // Nothing of what the person typed reaches the task's record.
     expect(notes).toHaveLength(noted);
   });
 
-  // The captain's approved plan for Open over http (INF-8676, part 2,
+  // The person's approved plan for Open over http (part 2,
   // docs/task-browser.md, "Open over http"): https first, then their click
   // opens a plain-http site until Return control, recorded nowhere.
   it("offers a typed public address over http when https does not answer, and allows it until Return control", async () => {
     const { browsers, browser, page, notes, handle, guards } = await opened();
-    expect(await browsers.captainInput("t1", { kind: "http", url: "neverssl.com" })).toEqual({
+    expect(await browsers.personInput("t1", { kind: "http", url: "neverssl.com" })).toEqual({
       ok: false,
       text: "You do not have control of this browser.",
     });
@@ -257,7 +257,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     // https does not answer there: the answer offers http for what was typed.
     page.loadOutcome = { ok: false, code: "ERR_TUNNEL_CONNECTION_FAILED" };
     expect(
-      await browsers.captainInput("t1", { kind: "open", url: "http://neverssl.com/online" }),
+      await browsers.personInput("t1", { kind: "open", url: "http://neverssl.com/online" }),
     ).toEqual({
       ok: false,
       text: "neverssl.com did not answer over https. Over plain http, anyone on the network between can read or change the page.",
@@ -266,10 +266,10 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(page.effects.at(-1)).toBe("load https://neverssl.com/online");
     // An https address written out, or a load another move cut short, offers nothing.
     expect(
-      await browsers.captainInput("t1", { kind: "open", url: "https://neverssl.com/" }),
+      await browsers.personInput("t1", { kind: "open", url: "https://neverssl.com/" }),
     ).toEqual({ ok: true });
     page.loadOutcome = { ok: false, code: "ERR_ABORTED" };
-    expect(await browsers.captainInput("t1", { kind: "open", url: "neverssl.com" })).toEqual({
+    expect(await browsers.personInput("t1", { kind: "open", url: "neverssl.com" })).toEqual({
       ok: true,
     });
     page.loadOutcome = { ok: true };
@@ -278,13 +278,13 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(page.opened.allow({ url: "http://neverssl.com/online", topLevel: true })).toBe(false);
     expect(guard?.insecure?.("neverssl.com", 80)).toBe(false);
     expect(
-      await browsers.captainInput("t1", { kind: "http", url: "http://neverssl.com/online" }),
+      await browsers.personInput("t1", { kind: "http", url: "http://neverssl.com/online" }),
     ).toEqual({ ok: true });
     expect(page.effects.at(-1)).toBe("load http://neverssl.com/online");
     expect(page.current).toBe("http://neverssl.com/online");
     expect(guard?.insecure?.("neverssl.com", 80)).toBe(true);
     expect(guard?.insecure?.("neverssl.com", 8080)).toBe(false);
-    // Its own parts load; a crewmate's open of it keeps today's refusal.
+    // Its own parts load; a helper's open of it keeps today's refusal.
     expect(
       page.opened.allow({
         url: "http://neverssl.com/style.css",
@@ -293,7 +293,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
       }),
     ).toBe(true);
     // A private network address is never allowed.
-    expect(await browsers.captainInput("t1", { kind: "http", url: "192.168.1.1" })).toEqual({
+    expect(await browsers.personInput("t1", { kind: "http", url: "192.168.1.1" })).toEqual({
       ok: false,
       text: "HeyGM did not open 192.168.1.1, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.",
     });
@@ -308,7 +308,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(await browser.navigate({ url: "http://neverssl.com/online" })).toMatchObject({
       refused: "refused",
     });
-    // Its first look says the captain opened the site over http, not that nothing loaded from it.
+    // Its first look says the person opened the site over http, not that nothing loaded from it.
     const look = (await browser.inspect({})).text;
     expect(look).toContain("The user opened neverssl.com over plain http while holding this page");
     expect(look).not.toContain("so nothing from it loaded");
@@ -316,7 +316,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
 
   // Review of Open over http: a name whose only answers are on a private network says so, with
   // the private-address words that point to Settings, instead of a blank page or an http offer.
-  it("answers the captain's load of a name the guard refused as private with the private-address words", async () => {
+  it("answers the person's load of a name the guard refused as private with the private-address words", async () => {
     const { browsers, page, handle, guards } = await opened();
     expect(await browsers.takeControl("t1", handle)).toEqual({ ok: true });
     const PRIVATE_WORDS =
@@ -324,7 +324,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     const refusedWhileLoading = async (input: { kind: "open" | "http"; url: string }) => {
       const load = deferred<{ ok: false; code: string }>();
       page.pendingLoad = load.promise;
-      const answer = browsers.captainInput("t1", input);
+      const answer = browsers.personInput("t1", input);
       await Promise.resolve();
       guards[0]?.onRefused({
         host: "intranet.example",
@@ -346,22 +346,22 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     });
     // A refusal from an earlier load is not this one's: a load the guard let through opens.
     page.loadOutcome = { ok: true };
-    expect(await browsers.captainInput("t1", { kind: "open", url: "intranet.example" })).toEqual({
+    expect(await browsers.personInput("t1", { kind: "open", url: "intranet.example" })).toEqual({
       ok: true,
     });
   });
 
-  it("returns once a load he started finishes, forgets every ref and wakes the crewmate once", async () => {
+  it("returns once a load he started finishes, forgets every ref and wakes the helper once", async () => {
     const { browsers, browser, page, notes, returned, handle } = await opened();
     expect(await browsers.takeControl("t1", handle)).toEqual({ ok: true });
-    expect(await browsers.captainInput("t1", { kind: "go", go: "reload" })).toEqual({ ok: true });
+    expect(await browsers.personInput("t1", { kind: "go", go: "reload" })).toEqual({ ok: true });
     expect(page.effects.at(-1)).toBe("reload");
-    // A return during that reload waits for it: the crewmate's first look is the loaded page.
+    // A return during that reload waits for it: the helper's first look is the loaded page.
     const load = deferred<void>();
     page.pendingSettle = load.promise;
     const giving = browsers.returnControl("t1", handle);
     await new Promise((resolve) => setImmediate(resolve));
-    expect(browsers.fact("t1")).toMatchObject({ control: "captain" });
+    expect(browsers.fact("t1")).toMatchObject({ control: "person" });
     expect(returned).toEqual([]);
     load.resolve();
     expect(await giving).toEqual({ ok: true });
@@ -371,7 +371,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
       returned: true,
     });
     expect(browsers.fact("t1")).not.toHaveProperty("control");
-    expect(browsers.withCaptain("t1")).toBe(false);
+    expect(browsers.withPerson("t1")).toBe(false);
     expect(notes).toContain("t1: you returned control of its browser");
     expect(returned).toEqual([
       {
@@ -385,7 +385,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
       `g1:e3 ${REF_FROM_BEFORE_HANDBACK}.`,
     );
     expect(page.effects).toEqual([]);
-    // Its first read is its fresh look, as the captain's row says; the next is a read.
+    // Its first read is its fresh look, as the person's row says; the next is a read.
     expect((await browser.inspect({ waitFor: "Send" })).text).toContain('button "Send" [g2:e3]');
     expect(browsers.fact("t1")).toMatchObject({ did: "fresh look at the page" });
     await browser.inspect({});
@@ -399,7 +399,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     ]);
   });
 
-  it("takes and returns only the browser the captain was shown", async () => {
+  it("takes and returns only the browser the person was shown", async () => {
     const { browsers, handle, returned } = await opened();
     const stale = { session: handle.session, generation: 2 };
     expect(await browsers.takeControl("t1", stale)).toMatchObject({ ok: false });
@@ -409,7 +409,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(await browsers.returnControl("t1", { ...handle, session: "another-run" })).toMatchObject(
       { ok: false },
     );
-    expect(browsers.fact("t1")).toMatchObject({ control: "captain" });
+    expect(browsers.fact("t1")).toMatchObject({ control: "person" });
     expect(returned).toEqual([]);
     expect(await browsers.returnControl("t2", handle)).toMatchObject({ ok: false });
   });
@@ -419,10 +419,10 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     await browsers.takeControl("t1", handle);
     page.opened.onGone("crashed");
     expect(browsers.fact("t1")).toMatchObject({ state: "stopped", stopped: "gone" });
-    expect(browsers.withCaptain("t1")).toBe(false);
+    expect(browsers.withPerson("t1")).toBe(false);
     expect(await browsers.returnControl("t1", handle)).toMatchObject({ ok: false });
     expect((await browser.inspect({})).text).toContain("stopped working (crashed)");
-    // The next one is fresh and the crewmate's.
+    // The next one is fresh and the helper's.
     await browser.navigate({ url: "http://localhost:5173/" });
     await browsers.takeControl("t1", { session: handle.session, generation: 2 });
     browsers.closeAll();
@@ -456,7 +456,7 @@ describe('a page from the project (docs/task-browser.md, "A page from the projec
     return { served, serve };
   }
 
-  it("opens it in a fresh browser that is the captain's own from the start, which only the task's removal stops", async () => {
+  it("opens it in a fresh browser that is the person's own from the start, which only the task's removal stops", async () => {
     const { served, serve } = folderServers();
     const { browsers, pages, notes } = harness({ serve });
     const opened = await browsers.openPage("t1", { folder: FOLDER, path: "play/index.html" });
@@ -470,7 +470,7 @@ describe('a page from the project (docs/task-browser.md, "A page from the projec
       state: "open",
       site: "127.0.0.1:41000",
       url: "http://127.0.0.1:41000/play/index.html",
-      control: "captain",
+      control: "person",
       own: true,
       generation: 1,
     });
@@ -501,7 +501,7 @@ describe('a page from the project (docs/task-browser.md, "A page from the projec
     expect(served[0]?.closed).toBe(true);
     expect(returned).toEqual([]);
     expect(notes).toContain("t1: you closed the page you opened in its browser");
-    expect(browsers.fact("t1")).toMatchObject({ state: "stopped", stopped: "captain" });
+    expect(browsers.fact("t1")).toMatchObject({ state: "stopped", stopped: "person" });
     expect(await browsers.reopen("t1")).toEqual({ ok: true });
     expect(served).toEqual([
       { folder: FOLDER, origin: "http://127.0.0.1:41000", closed: true },
@@ -511,13 +511,13 @@ describe('a page from the project (docs/task-browser.md, "A page from the projec
     expect(browsers.fact("t1")).toMatchObject({
       state: "open",
       url: "http://127.0.0.1:41001/index.html",
-      control: "captain",
+      control: "person",
       own: true,
       generation: 2,
     });
   });
 
-  it("takes the crewmate's open browser first, keeps one server for one folder, and hands it back as usual", async () => {
+  it("takes the helper's open browser first, keeps one server for one folder, and hands it back as usual", async () => {
     const { served, serve } = folderServers();
     const { browsers, pages, notes, returned } = harness({ serve });
     const browser = browsers.forTask("t1");
@@ -529,7 +529,7 @@ describe('a page from the project (docs/task-browser.md, "A page from the projec
     expect(notes).toContain("t1: you took control of its browser");
     expect(page.effects.at(-1)).toBe("load http://127.0.0.1:41000/index.html");
     const fact = browsers.fact("t1");
-    expect(fact).toMatchObject({ state: "open", control: "captain", generation: 1 });
+    expect(fact).toMatchObject({ state: "open", control: "person", generation: 1 });
     expect(fact).not.toHaveProperty("own");
     // The same folder again is served by the same server; another folder replaces it.
     await browsers.openPage("t1", { folder: FOLDER, path: "about.html" });
@@ -575,7 +575,7 @@ describe('a page from the project (docs/task-browser.md, "A page from the projec
     expect(browsers.isOpen("t1")).toBe(false);
   });
 
-  it("leaves the crewmate's browser in the captain's hands when the folder cannot be served", async () => {
+  it("leaves the helper's browser in the person's hands when the folder cannot be served", async () => {
     let refuseServe = false;
     const { serve } = folderServers(() => refuseServe);
     const { browsers, pages } = harness({ serve });
@@ -585,19 +585,19 @@ describe('a page from the project (docs/task-browser.md, "A page from the projec
       ok: false,
       text: `${HERE.This} could not serve this project's files.`,
     });
-    expect(browsers.fact("t1")).toMatchObject({ state: "open", control: "captain" });
+    expect(browsers.fact("t1")).toMatchObject({ state: "open", control: "person" });
     expect(pages[0]?.effects.at(-1)).toBe("load http://localhost:5173/");
   });
 });
 
-describe('a crewmate asks the captain for help (docs/task-browser.md, "Asking for help")', () => {
+describe('a helper asks the person for help (docs/task-browser.md, "Asking for help")', () => {
   const request = {
     site: "localhost:5173",
     reason: "The page needs your account to hold the fare",
     after: "fill in the passenger details",
   };
 
-  it("pauses its browser on the site it names, until the captain takes and returns it", async () => {
+  it("pauses its browser on the site it names, until the person takes and returns it", async () => {
     const { browsers, pages, notes, returned, fire } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/signin" });
@@ -605,7 +605,7 @@ describe('a crewmate asks the captain for help (docs/task-browser.md, "Asking fo
       ok: false,
       text: "browser_handoff names aurora.example, but this task's browser is on localhost:5173. Name the site it is on.",
     });
-    expect(browsers.withCaptain("t1")).toBe(false);
+    expect(browsers.withPerson("t1")).toBe(false);
     expect(
       await browsers.requestHelp("t1", { ...request, site: "http://LOCALHOST:5173/signin" }),
     ).toEqual({ ok: true, handle: { session: browsers.session, generation: 1 } });
@@ -615,7 +615,7 @@ describe('a crewmate asks the captain for help (docs/task-browser.md, "Asking fo
       request: { reason: request.reason, after: request.after },
     });
     expect(notes).toContain("t1: asked you to take over its browser at localhost:5173");
-    expect(browsers.withCaptain("t1")).toBe(true);
+    expect(browsers.withPerson("t1")).toBe(true);
     expect((await browser.inspect({})).text).toContain(
       "You asked the user to take over this task's browser, so it is paused",
     );
@@ -627,7 +627,7 @@ describe('a crewmate asks the captain for help (docs/task-browser.md, "Asking fo
       text: "the user already has control of this task's browser.",
     });
     expect(browsers.fact("t1")).toMatchObject({
-      control: "captain",
+      control: "person",
       request: { after: request.after },
     });
     expect(
@@ -647,7 +647,7 @@ describe('a crewmate asks the captain for help (docs/task-browser.md, "Asking fo
     expect(pages[0]?.closed).toBe(false);
   });
 
-  it("lets the crewmate withdraw a request still waiting by closing, and refuses one with no browser", async () => {
+  it("lets the helper withdraw a request still waiting by closing, and refuses one with no browser", async () => {
     const { browsers, pages } = harness();
     expect(await browsers.requestHelp("t1", request)).toEqual({
       ok: false,
@@ -658,18 +658,18 @@ describe('a crewmate asks the captain for help (docs/task-browser.md, "Asking fo
     await browsers.requestHelp("t1", request);
     expect((await browser.close()).text).toContain("Stopped this task's browser");
     expect(pages[0]?.closed).toBe(true);
-    expect(browsers.withCaptain("t1")).toBe(false);
+    expect(browsers.withPerson("t1")).toBe(false);
   });
 });
 
-describe('the crewmate takes back its request (docs/task-browser.md, "Asking for help")', () => {
+describe('the helper takes back its request (docs/task-browser.md, "Asking for help")', () => {
   const request = {
     site: "localhost:5173",
     reason: "The page needs your account to hold the fare",
     after: "fill in the passenger details",
   };
 
-  it("keeps the browser and its pages, and hands the commands back to the crewmate", async () => {
+  it("keeps the browser and its pages, and hands the commands back to the helper", async () => {
     const { browsers, pages, notes } = harness();
     const browser = browsers.forTask("t1");
     expect((await browser.close({ withdraw: true })).text).toBe(
@@ -690,12 +690,12 @@ describe('the crewmate takes back its request (docs/task-browser.md, "Asking for
     expect(browsers.fact("t1")).toMatchObject({ state: "open" });
     expect(browsers.fact("t1")).not.toHaveProperty("control");
     expect(browsers.fact("t1")).not.toHaveProperty("request");
-    expect(browsers.withCaptain("t1")).toBe(false);
+    expect(browsers.withPerson("t1")).toBe(false);
     expect(pages[0]?.closed).toBe(false);
     expect((await browser.inspect({})).text).toContain('textbox "Name" [g1:e1]');
   });
 
-  it("is refused once the captain holds the browser", async () => {
+  it("is refused once the person holds the browser", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/" });
@@ -704,7 +704,7 @@ describe('the crewmate takes back its request (docs/task-browser.md, "Asking for
     expect((await browser.close({ withdraw: true })).text).toContain(
       "The user has control of this task's browser",
     );
-    expect(browsers.fact("t1")).toMatchObject({ control: "captain" });
+    expect(browsers.fact("t1")).toMatchObject({ control: "person" });
     expect(pages[0]?.closed).toBe(false);
   });
 });
@@ -716,12 +716,12 @@ describe('a final submission is never sent twice (docs/task-browser.md, "A final
     after: "read the confirmation and keep the reference",
   };
 
-  it("refuses to reload a form's answer for the crewmate, and to go back to one the browser did not keep", async () => {
+  it("refuses to reload a form's answer for the helper, and to go back to one the browser did not keep", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/pay" });
     const page = pages[0] as FakePage;
-    // The page now answers the form the captain sent: the host will not load it again.
+    // The page now answers the form the person sent: the host will not load it again.
     page.reloadOutcome = { ok: false, code: FORM_RESEND };
     const reload = await browser.navigate({ go: "reload" });
     expect(reload.text).toContain(
@@ -738,7 +738,7 @@ describe('a final submission is never sent twice (docs/task-browser.md, "A final
     );
   });
 
-  it("refuses the captain's Reload of a form's answer in words, and sends his other moves", async () => {
+  it("refuses the person's Reload of a form's answer in words, and sends his other moves", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/pay" });
@@ -747,13 +747,13 @@ describe('a final submission is never sent twice (docs/task-browser.md, "A final
     await browsers.requestHelp("t1", request);
     expect(await browsers.takeControl("t1", handle)).toEqual({ ok: true });
     page.reloadOutcome = { ok: false, code: FORM_RESEND };
-    expect(await browsers.captainInput("t1", { kind: "go", go: "reload" })).toEqual({
+    expect(await browsers.personInput("t1", { kind: "go", go: "reload" })).toEqual({
       ok: false,
-      text: FORM_RESEND_CAPTAIN_WORDS,
+      text: FORM_RESEND_PERSON_WORDS,
     });
     expect(page.effects).not.toContain("reload");
     page.historyOutcome = { ok: true };
-    expect(await browsers.captainInput("t1", { kind: "go", go: "back" })).toEqual({ ok: true });
+    expect(await browsers.personInput("t1", { kind: "go", go: "back" })).toEqual({ ok: true });
     expect(page.effects.at(-1)).toBe("history back");
   });
 

@@ -2,13 +2,13 @@ import { cutText, cutTextEnd } from "@shared/textCut";
 import { z } from "zod";
 
 /**
- * The bounded digest of the Firstmate's recent turns that a seat move
+ * The bounded digest of the GM's recent turns that a seat move
  * carries across (the owner's Q4 b, W1 S9; docs/architecture.md §16 "A
  * paused seat"). Each backend keeps its own rolling session - the two
  * transcript formats do not carry across - so the first turn after a move
  * that changed sessions is told, as typed facts on its `seat-moved` wake,
  * what the host itself saw of the turns it cannot read back: who each one
- * answered, the captain's words, the tools it called and its closing words.
+ * answered, the person's words, the tools it called and its closing words.
  * Never a copy of the other backend's transcript: every field is what the
  * host observed on its own seam, and every one is capped here.
  *
@@ -27,11 +27,11 @@ export const SEAT_DIGEST_EXCERPT_CHARS = 280;
 export const SEAT_DIGEST_TOOLS = 8;
 export const SEAT_DIGEST_KEPT = 12;
 
-/** One recent Firstmate turn as the host recorded it, capped. */
+/** One recent GM turn as the host recorded it, capped. */
 export type SeatDigestTurn = {
-  /** Who the turn answered: the captain's words, or operational updates alone. */
-  trigger: "captain" | "operation";
-  /** The captain's words it answered, capped. */
+  /** Who the turn answered: the person's words, or operational updates alone. */
+  trigger: "person" | "operation";
+  /** The person's words it answered, capped. */
   asked?: string;
   /** The tools it called, in first-call order, without repeats. */
   tools: string[];
@@ -48,7 +48,7 @@ export type SeatDigestEntry = SeatDigestTurn & {
 };
 
 const seatDigestTurnSchema = z.object({
-  trigger: z.enum(["captain", "operation"]),
+  trigger: z.enum(["person", "operation"]),
   asked: z.string().optional(),
   tools: z.array(z.string()),
   said: z.string().optional(),
@@ -72,7 +72,7 @@ export function seatBackendOf(identity: string): string {
 export function digestEntry(input: {
   seat: string;
   at: number;
-  trigger: "captain" | "operation";
+  trigger: "person" | "operation";
   asked?: readonly string[];
   tools: readonly string[];
   said?: string;
@@ -104,15 +104,15 @@ export function appendDigest(
  */
 export function keepDigest(
   store: {
-    getFirstmateSeatDigest(): readonly SeatDigestEntry[];
-    setFirstmateSeatDigest(entries: readonly SeatDigestEntry[]): void;
+    getGmSeatDigest(): readonly SeatDigestEntry[];
+    setGmSeatDigest(entries: readonly SeatDigestEntry[]): void;
   },
   entry: SeatDigestEntry,
 ): void {
   try {
-    store.setFirstmateSeatDigest(appendDigest(store.getFirstmateSeatDigest(), entry));
+    store.setGmSeatDigest(appendDigest(store.getGmSeatDigest(), entry));
   } catch (caught) {
-    console.warn("[firstmate] seat digest failed at turn end:", caught);
+    console.warn("[gm] seat digest failed at turn end:", caught);
   }
 }
 
@@ -140,7 +140,7 @@ export function digestFor(entries: readonly SeatDigestEntry[], seat: string): Se
  * How much of a long excerpt's start and end it keeps. The end gets the
  * larger share because a turn's closing words carry what the next turn
  * answers - a closing question such as "Should I start the fix now?" is what
- * a captain's "yes" after a move replies to (#1523). Start, ellipsis and end
+ * a person's "yes" after a move replies to (#1523). Start, ellipsis and end
  * together fit `SEAT_DIGEST_EXCERPT_CHARS`.
  */
 const EXCERPT_HEAD_CHARS = 96;

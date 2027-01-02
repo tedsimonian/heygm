@@ -47,7 +47,7 @@ export function askingAhead(options: { reader?: boolean } = {}) {
       keep: (_taskId, ask) => {
         kept.set(ask.id, ask);
       },
-      keepForFirstmate: (ask) => {
+      keepForGm: (ask) => {
         kept.set(ask.id, ask);
         return `integration-ask-${ask.id}`;
       },

@@ -17,7 +17,7 @@ import { MOVED_PLACE_MS } from "./loadLine";
  * Work waiting in a full heavy-run line moves to a computer that may take it
  * now (docs/heavy-runs.md, "Waiting work that moves"). It decides which task
  * is asked to move, where and when; the move path itself takes the run out of
- * the line, waits for the crewmate's turn to end and gives the run its place
+ * the line, waits for the helper's turn to end and gives the run its place
  * back (docs/heavy-runs.md, "A task that moves").
  */
 
@@ -36,9 +36,9 @@ export type WaitMoveFacts = {
   waitedMs: number;
   /** Its place follows Automatic: no computer named for it, its parent or its project. */
   automatic: boolean;
-  /** The captain kept it in this computer's line (`WorkShape.line_kept`). */
+  /** The person kept it in this computer's line (`WorkShape.line_kept`). */
   kept: boolean;
-  /** The captain moved it to this computer, or a move the app asked off it was cancelled (`WaitMove.stays`). */
+  /** The person moved it to this computer, or a move the app asked off it was cancelled (`WaitMove.stays`). */
   stays: boolean;
   /** HeyGM may move it now (no `moveBlocker`). */
   movable: boolean;
@@ -165,7 +165,7 @@ export class WaitingMoves implements WaitingMovesFeed {
 
   /**
    * Whether a move the app asked itself may still land, by the rule that
-   * asked it, once its crewmate's turn is over: hours may have closed, a keep
+   * asked it, once its helper's turn is over: hours may have closed, a keep
    * been recorded or the room gone since. One asked for the hours ignores
    * that computer's line and room, as its ask did. For a wait, its own held
    * room is not counted against it, nor do runs the app moved there before
@@ -401,7 +401,7 @@ export class WaitingMoves implements WaitingMovesFeed {
   }
 }
 
-/** The captain moved it to the computer it is on, or cancelled a move the app asked off it. */
+/** The person moved it to the computer it is on, or cancelled a move the app asked off it. */
 function staysPut(record: TaskRecord): boolean {
   const stays = record.shape?.wait_move?.stays;
   return stays !== undefined && stays === (record.deviceId ?? null);

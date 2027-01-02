@@ -39,7 +39,7 @@ placedWorldHooks({ now: () => Date.now(), reset: () => {} });
 
 describe("a placed task under an administrator's policy", () => {
   // The approved plan for organizations adopting the app: under
-  // disableRepositorySkills no crew session serves a project's own skills, so
+  // disableRepositorySkills no studio session serves a project's own skills, so
   // a computer whose version cannot leave them out runs no turn until updated.
   it("waits for a computer that cannot leave project skills out, then opens there with the switch once it is updated", async () => {
     const project = await gitProject();
@@ -84,7 +84,7 @@ describe("a placed task under an administrator's policy", () => {
     expect(JSON.stringify(api.requests.at(-1)?.body)).toContain("and lists its project skills");
   });
 
-  // INF-11366's approved plan, part 5: the home serves a placed task's
+  // An approved plan, part 5: the home serves a placed task's
   // runbooks under the locks that task's computer said, and names each one
   // it serves in the open, which is how that computer checks its own locks.
   it("serves a placed task's runbooks under its computer's locks and names them in the open", async () => {
@@ -122,7 +122,7 @@ describe("a placed task under an administrator's policy", () => {
     expect(skills()).not.toContain("lessons");
   });
 
-  // INF-14675's approved plan, part 1 (INF-14682), done-when 6: a project's own runbook reaches a
+  // An approved plan, part 1, done-when 6: a project's own runbook reaches a
   // work computer inside the task, named as the project's, and a computer whose app predates
   // project runbooks takes no turn of that task until it is updated.
   it("sends a project's own runbook with the task, and waits for a computer too old to hold one", async () => {
@@ -153,7 +153,7 @@ describe("a placed task under an administrator's policy", () => {
   });
 });
 
-/** A Release runbook read from a real commit and added as the captain's Add it adds it, serving `repoId`. */
+/** A Release runbook read from a real commit and added as the person's Add it adds it, serving `repoId`. */
 async function addedRelease(runbooks: Runbooks, repoId: string): Promise<string> {
   const dir = scratchDir("heygm-placed-runbook-");
   const git = (...args: string[]) =>
@@ -171,10 +171,10 @@ async function addedRelease(runbooks: Runbooks, repoId: string): Promise<string>
       id: "release",
       name: "Release",
       description: "How a release goes out.",
-      crew: { file: "crew.md" },
+      studio: { file: "studio.md" },
     }),
   );
-  writeFileSync(join(folder, "crew.md"), "Tag each release from main.");
+  writeFileSync(join(folder, "studio.md"), "Tag each release from main.");
   git("add", "-A");
   git("commit", "-q", "-m", "Add the release runbook");
   const repository = { id: repoId, name: "website", path: dir };

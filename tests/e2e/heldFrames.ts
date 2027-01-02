@@ -11,7 +11,7 @@ type HeldFrames = {
  * `release` runs them, in the order they were asked for: the order a late
  * frame gives. A window that paints late draws a frame a command or a key
  * asked for after the person has already moved on - a virtual Mac's hidden
- * window (INF-699), hosted Linux under two workers (INF-963) - and a
+ * window, hosted Linux under two workers - and a
  * journey that holds the frames meets that order on every run.
  */
 export async function holdFrames(root: Locator): Promise<{ release: () => Promise<void> }> {

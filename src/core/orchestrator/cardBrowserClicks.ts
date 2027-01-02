@@ -7,16 +7,16 @@ import {
   type TaskBrowserHandle,
 } from "@shared/taskBrowser";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
-import type { WakeChoice } from "./captainWakes";
-import type { CrewCore } from "./crewCore";
-import { SUPERVISOR_STEER } from "./crewRuntime";
+import type { WakeChoice } from "./personWakes";
+import type { StudioCore } from "./studioCore";
+import { SUPERVISOR_STEER } from "./studioRuntime";
 import type { TypedWake } from "./wakes";
 
 /** What a card's browser clicks reach of the card actions that compose them. */
 export type CardBrowserClicksHost = {
   /** A task's title for a feed line (`CardActions.taskTitle`). */
   taskTitle(taskId: string): string;
-  /** The captain's choice on a card, steered to its crewmate (`CardActions`' own steer). */
+  /** The person's choice on a card, steered to its helper (`CardActions`' own steer). */
   steerChoice(
     taskId: string,
     card: Card,
@@ -27,7 +27,7 @@ export type CardBrowserClicksHost = {
 };
 
 /**
- * The captain's side of a request card's browser (docs/task-browser.md,
+ * The person's side of a request card's browser (docs/task-browser.md,
  * "Asking for help" and "Signed-in sites"): his open-browser and saved
  * sign-in clicks, his return of the browser, and nothing answering at the
  * page he opened. `CardActions` composes it, and the browser's events reach
@@ -38,14 +38,14 @@ export class CardBrowserClicks {
   private readonly returnWords = new Map<string, string>();
 
   constructor(
-    private readonly core: CrewCore,
+    private readonly core: StudioCore,
     private readonly host: CardBrowserClicksHost,
   ) {}
 
   /**
-   * Whether the captain holds the browser a request card asked about
+   * Whether the person holds the browser a request card asked about
    * (docs/task-browser.md, "Asking for help"): its reply comes from beside
-   * the page, which its crewmate cannot see until he returns control.
+   * the page, which its helper cannot see until he returns control.
    */
   browserHeldFor(card: Card): boolean {
     const attachment = card.attachment;
@@ -54,7 +54,7 @@ export class CardBrowserClicks {
     return (
       fact?.state === "open" &&
       attachmentStanding(attachment, fact) === "same" &&
-      (fact.control === "captain" || fact.control === "taking")
+      (fact.control === "person" || fact.control === "taking")
     );
   }
 
@@ -73,8 +73,8 @@ export class CardBrowserClicks {
   }
 
   /**
-   * The captain's open-browser click reached no browser: the one his
-   * request card names is gone. The card stays answered, its crewmate hears
+   * The person's open-browser click reached no browser: the one his
+   * request card names is gone. The card stays answered, its helper hears
    * his choice and that its browser was gone, so it can open the site again
    * and ask anew, and the feed says so.
    */
@@ -85,7 +85,7 @@ export class CardBrowserClicks {
     gone: "stopped" | "quit",
   ): void {
     this.core.options.broadcastEvent({
-      type: "firstmate_note",
+      type: "gm_note",
       text: `The card's browser for "${this.host.taskTitle(taskId)}" had stopped${gone === "quit" ? " when HeyGM quit" : ""}, so its helper is told to open the site again and ask you anew.`,
       taskId,
     });
@@ -93,13 +93,13 @@ export class CardBrowserClicks {
   }
 
   /**
-   * The captain's click on a request card's open-browser action
+   * The person's click on a request card's open-browser action
    * (docs/task-browser.md, "Asking for help"): the browser the card's
-   * attachment names passes to him - its crewmate's command finishing first
+   * attachment names passes to him - its helper's command finishing first
    * - and the shell opens its view. A newer or older browser is never taken:
    * the view opens on whatever the task's browser is now, saying so. Only a
    * click on the card's own controls reaches here (`CardActions.act`
-   * refuses an effect from a frame), and the crewmate is told nothing until
+   * refuses an effect from a frame), and the helper is told nothing until
    * he returns it - unless that browser is gone, when it hears his choice
    * (`told`) at once.
    */
@@ -127,12 +127,12 @@ export class CardBrowserClicks {
   }
 
   /**
-   * The captain's open-browser click on a request card whose browser still
+   * The person's open-browser click on a request card whose browser still
    * runs (docs/task-browser.md, "Asking for help"): that browser passes to
    * him and the shell opens its view, as `openBrowserFromCard` does, but the
    * card stays up unanswered, docked beside the page. His Return control
    * takes it down (`takeDownAnsweredRequests`). Should the browser turn out
-   * gone before he holds it, the card leaves and its crewmate hears his
+   * gone before he holds it, the card leaves and its helper hears his
    * choice (`told`) and that the browser was gone.
    */
   openBrowserBesideCard(card: Card, told: WakeChoice): { effect?: ShellEffect } {
@@ -161,13 +161,13 @@ export class CardBrowserClicks {
   }
 
   /**
-   * The captain's click on a request card's saved sign-in
+   * The person's click on a request card's saved sign-in
    * (docs/task-browser.md, "Signed-in sites"): the browser the card's
    * attachment names gets the saved sign-in the button offered and goes back to its
-   * crewmate, and the shell opens its view, where the captain watches it
+   * helper, and the shell opens its view, where the person watches it
    * carry on. When the saved sign-in cannot be used the browser stays paused
-   * for the captain, and the feed says why; when that browser is gone, its
-   * crewmate hears his choice (`told`) at once, as an open-browser click's
+   * for the person, and the feed says why; when that browser is gone, its
+   * helper hears his choice (`told`) at once, as an open-browser click's
    * does.
    */
   grantSavedSignInFromCard(
@@ -186,7 +186,7 @@ export class CardBrowserClicks {
         return;
       }
       this.core.options.broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         text: `Your sign-in was not used for "${this.host.taskTitle(taskId)}": ${text} Its browser is still paused for you.`,
         taskId,
       });
@@ -213,14 +213,14 @@ export class CardBrowserClicks {
   }
 
   /**
-   * The captain handed a task's browser back (docs/task-browser.md, "Taking
-   * control"): its crewmate's one steer, named by the return so the inbox
+   * The person handed a task's browser back (docs/task-browser.md, "Taking
+   * control"): its helper's one steer, named by the return so the inbox
    * queues it once, through the task's durable lane like any other. A
    * request card still up for that browser goes first.
    */
   browserReturned(taskId: string, returned: BrowserReturned): void {
     this.takeDownAnsweredRequests(taskId, returned.cancelled);
-    // Words the captain left in the docked request's field ride this one wake.
+    // Words the person left in the docked request's field ride this one wake.
     const words = returned.cancelled ? undefined : this.returnWords.get(taskId);
     this.returnWords.delete(taskId);
     if (this.core.options.inbox.woken(taskId, returned.once)) return;
@@ -239,7 +239,7 @@ export class CardBrowserClicks {
     };
     void this.core.steer.steerInternal(taskId, wake, SUPERVISOR_STEER).catch((caught: unknown) => {
       // No conversation to resume: the ladder reads the task on its own clock.
-      console.warn("[crew] browser return's steer not delivered:", caught);
+      console.warn("[studio] browser return's steer not delivered:", caught);
     });
   }
 
@@ -261,11 +261,11 @@ export class CardBrowserClicks {
   }
 
   /**
-   * Nothing answers at the page the captain opened in a task's browser
-   * (docs/task-browser.md, "When nothing answers"): its crewmate's one
+   * Nothing answers at the page the person opened in a task's browser
+   * (docs/task-browser.md, "When nothing answers"): its helper's one
    * steer for that outage, through the task's durable lane. While a turn of
-   * its crewmate runs the steer still goes, and the lane hands it to the
-   * crewmate at its next chance, so a view that says it was asked is true.
+   * its helper runs the steer still goes, and the lane hands it to the
+   * helper at its next chance, so a view that says it was asked is true.
    */
   pageUnanswered(taskId: string, unanswered: PageUnanswered): void {
     const tasks = this.core.options.tasks;
@@ -284,14 +284,14 @@ export class CardBrowserClicks {
     };
     void this.core.steer.steerInternal(taskId, wake, SUPERVISOR_STEER).catch((caught: unknown) => {
       // No conversation to resume: the ladder reads the task on its own clock.
-      console.warn("[crew] page-unanswered steer not delivered:", caught);
+      console.warn("[studio] page-unanswered steer not delivered:", caught);
     });
   }
 
   /**
-   * Room came free on the computer that runs a task whose crewmate's open
-   * the limit refused (docs/task-browser.md, "What a crewmate has"): its
-   * crewmate's one steer for that, through the task's durable lane.
+   * Room came free on the computer that runs a task whose helper's open
+   * the limit refused (docs/task-browser.md, "What a helper has"): its
+   * helper's one steer for that, through the task's durable lane.
    */
   browserSlotFree(taskId: string, free: BrowserSlotFree): void {
     const tasks = this.core.options.tasks;
@@ -302,12 +302,12 @@ export class CardBrowserClicks {
     const wake: TypedWake = { facts: { kind: "browser-slot-free" }, once: free.once };
     void this.core.steer.steerInternal(taskId, wake, SUPERVISOR_STEER).catch((caught: unknown) => {
       // No conversation to resume: the ladder reads the task on its own clock.
-      console.warn("[crew] browser-slot-free steer not delivered:", caught);
+      console.warn("[studio] browser-slot-free steer not delivered:", caught);
     });
   }
 
   /**
-   * The words the captain left in a docked request's reply field as he
+   * The words the person left in a docked request's reply field as he
    * pressed Return control (docs/task-browser.md, "Asking for help"): kept
    * for the return's one wake, which may arrive from another computer after
    * the press answers. A refused return lets them go (`null`).
@@ -319,13 +319,13 @@ export class CardBrowserClicks {
   }
 
   /**
-   * A request card whose browser the captain just handed back asked for
+   * A request card whose browser the person just handed back asked for
    * what he has done (docs/task-browser.md, "Asking for help"): his
    * open-browser click left it docked beside the page, or he took that
    * browser from the record. The card leaves on his return, so he comes back
-   * to no card, and its crewmate hears only the return's one wake, which
+   * to no card, and its helper hears only the return's one wake, which
    * carries any words he left in its field. A card naming an older browser
-   * stays, since its click tells its crewmate that browser is gone.
+   * stays, since its click tells its helper that browser is gone.
    */
   private takeDownAnsweredRequests(taskId: string, cancelled?: TaskBrowserHandle): void {
     const fact = this.core.options.browsers?.fact(taskId);

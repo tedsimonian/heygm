@@ -1,19 +1,19 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 
 /**
- * Leftover task branches (INF-3060 finding 6; docs/task-record.md, fleet
+ * Leftover task branches (docs/task-record.md, fleet
  * hygiene): a task branch no live task explains - one marked as a task's,
- * or named `fm/task-*` (`taskBranches.ts`). Boot once wrote
+ * or named `heygm/task-*` (`taskBranches.ts`). Boot once wrote
  * them as a feed line at every start, with nothing to click. Now boot
  * retires them the way a closed task's branch goes: whatever each holds
  * that never landed is saved on its task's hidden kept ref, then the branch
- * is deleted (captain: "we should not bother users with things that the
- * crew can take care of and doesn't really need user judgment"). Nothing is
+ * is deleted (person: "we should not bother users with things that the
+ * studio can take care of and doesn't really need user judgment"). Nothing is
  * said about a branch that went; answers each one that stays, with why.
  */
-export async function retireLeftoverBranches(core: CrewCore): Promise<string[]> {
+export async function retireLeftoverBranches(core: StudioCore): Promise<string[]> {
   const repoDirs = new Map<string, string>();
   if (existsSync(join(core.options.paths.defaultWorkspaceDir, ".git")))
     repoDirs.set(core.options.paths.defaultWorkspaceDir, "default workspace");

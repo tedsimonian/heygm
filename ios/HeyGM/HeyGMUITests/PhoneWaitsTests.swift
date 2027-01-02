@@ -1,6 +1,6 @@
 import XCTest
 
-/// INF-1083's approved phone half: real files exercise the same owner as every UI observation.
+/// An earlier task's approved phone half: real files exercise the same owner as every UI observation.
 /// No app, provider account or external resource. These tests ride with the existing rest part.
 @MainActor final class PhoneWaitsTests: XCTestCase {
     func testDelayedFileSurvivesAStallOnlyWhenNotGrading() throws {
@@ -8,7 +8,7 @@ import XCTest
         XCTAssertTrue(["0", "1"].contains(flag), "The launcher must pass its budget reading")
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: file) }
-        // INF-1396: the writer is its own thread, never a task. While every shared task thread is
+        // The writer is its own thread, never a task. While every shared task thread is
         // busy, a detached task's write waits past the whole wall cap and the reader never sees it.
         let written = DispatchSemaphore(value: 0)
         let writer = Thread {
@@ -59,19 +59,19 @@ import XCTest
     }
 
     func testFormReadinessUsesEveryObservedNamedAnswer() {
-        // INF-1122: actual Cards accessibility readings, including note and staged chart.
+        // Actual Cards accessibility readings, including note and staged chart.
         let complete = NSPredicate(format: "SELF MATCHES %@", phoneAnsweredFormPattern)
         XCTAssertTrue(complete.evaluate(with: "3 of 3 picked"))
         XCTAssertTrue(complete.evaluate(with: "3 of 3 picked · 1 changed"))
-        XCTAssertFalse(complete.evaluate(with: "3 of 3 answered"), "No card counts in \"answered\" since INF-8777")
+        XCTAssertFalse(complete.evaluate(with: "3 of 3 answered"), "No card counts in \"answered\" since HGM-8777")
         XCTAssertFalse(complete.evaluate(with: "2 of 3 picked"))
         XCTAssertFalse(complete.evaluate(with: "2 of 3 answered"))
         XCTAssertFalse(complete.evaluate(with: "0 of 0 picked"))
     }
 
     func testSteadyReadingNeedsTwoEqualReadsOfAFoundTarget() {
-        // INF-1541 piece 1 (the captain's choice "checks each target itself"): a tap waits until its target reads the
-        // same twice. The frame is INF-1399's recorded crewmate target, then that target a point and a half on.
+        // An earlier task (the person's choice "checks each target itself"): a tap waits until its target reads the
+        // same twice. The frame is an earlier task's recorded helper target, then that target a point and a half on.
         let target = CGRect(x: 372.6666666666667, y: 392, width: 44, height: 44)
         var steady = PhoneSteadyReading<CGRect>()
         XCTAssertFalse(steady.read(nil))
@@ -83,7 +83,7 @@ import XCTest
     }
 
     func testSteadyTargetHoldsStillOnOnePictureOrTheSameTwoInTurn() {
-        // INF-4886: phone run 44286497912's readings of the iPad's Pause all confirmation, its frame and the pixels
+        // Phone run 44286497912's readings of the iPad's Pause all confirmation, its frame and the pixels
         // inside it, each picture by the digest of its pixels: its arrival, then the two pictures it drew in turn.
         let frame = CGRect(x: 289, y: 709.5, width: 256, height: 48)
         let arrival = Data("6b2f4d9d7a5f986fc62ce2f36da16dea8caf4d92b6d4c0f42f6e25e7cb4bb5d3".utf8)
@@ -121,7 +121,7 @@ import XCTest
     }
 
     func testImmediatePredicateIsReadDirectly() {
-        // INF-975: a sub-second observation must actually evaluate the predicate.
+        // A sub-second observation must actually evaluate the predicate.
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in true }, object: self, timeout: 0.001), .completed)
     }
 
@@ -135,11 +135,11 @@ import XCTest
     }
 }
 
-/// INF-2101 / INF-2291: pixel proof launches the disposable app; keep it outside the clock-only --waits selection.
+/// Pixel proof launches the disposable app; keep it outside the clock-only --waits selection.
 /// The ordinary rest part still runs every test here, including the exact native references.
 @MainActor final class PhoneTargetPixelsTests: XCTestCase {
     func testCaptureExtentMatchesTheRecordedNativeAllocator() {
-        // INF-2101 / INF-2251: these inputs and outputs were executed through iOS 27's native buffer callback
+        // These inputs and outputs were executed through iOS 27's native buffer callback
         // and allocator. Retaining an even integer-part fraction is not the same as always rounding down to even.
         let readings: [(CGFloat, CGFloat)] = [(235.9999999999999, 234), (236.00000000000023, 236),
                                               (234.25, 234), (234.75, 235), (235, 234), (236, 236), (237, 236)]
@@ -149,13 +149,13 @@ import XCTest
     }
 
     func testRecordedFramesCropInNativeCoordinatesBeforeRotating() {
-        // INF-2101 / INF-2251: actual failing-run frames and byte-exact reference locations, not rounded printouts.
+        // Actual failing-run frames and byte-exact reference locations, not rounded printouts.
         let backing = CGSize(width: 1178, height: 2556)
         let portrait = CGRect(x: 24, y: 539.3333333333333, width: 345, height: 78.66666666666674)
         XCTAssertEqual(phoneTargetCrop(frame: portrait, screen: CGRect(x: 0, y: 0, width: 393, height: 852),
                                        scale: 3, orientation: .up, backing: backing),
                        CGRect(x: 72, y: 1618, width: 1034, height: 236))
-        // INF-8009: main's phone run 46589391624 read this frame once the first screen offered its sample, and XCTest's
+        // Main's phone run 46589391624 read this frame once the first screen offered its sample, and XCTest's
         // own picture of it was 1034 × 236 pixels. Its height alone scales to 235.9999999999999; its edges to 236 apart.
         let lower = CGRect(x: 24, y: 630.6666666666666, width: 345, height: 78.66666666666663)
         XCTAssertEqual(phoneTargetCrop(frame: lower, screen: CGRect(x: 0, y: 0, width: 393, height: 852),
@@ -165,17 +165,17 @@ import XCTest
         XCTAssertEqual(phoneTargetCrop(frame: landscape, screen: CGRect(x: 0, y: 0, width: 852, height: 393),
                                        scale: 3, orientation: .left, backing: backing),
                        CGRect(x: 443, y: 648, width: 234, height: 1260))
-        // INF-8009: phone run 46618802988 read this frame on its left side, and XCTest's own picture of it was 1260 × 234
+        // Phone run 46618802988 read this frame on its left side, and XCTest's own picture of it was 1260 × 234
         // pixels. Its corners scale 236 apart in the screen's orientation, 235.99999999999994 apart turned first.
         let lowered = CGRect(x: 216, y: 216.66666666666669, width: 420, height: 78.66666666666663)
         XCTAssertEqual(phoneTargetCrop(frame: lowered, screen: CGRect(x: 0, y: 0, width: 852, height: 393),
                                        scale: 3, orientation: .left, backing: backing),
                        CGRect(x: 293, y: 648, width: 234, height: 1260))
-        // INF-2251's live transform retained this fractional origin; an integer crop cannot stand in for it.
+        // An earlier task's live transform retained this fractional origin; an integer crop cannot stand in for it.
         let subpixel = CGRect(x: 147.75, y: 216.125, width: 78.66666666666663, height: 420)
         let screen = CGRect(x: 0, y: 0, width: 393, height: 852)
         XCTAssertNil(phoneTargetCrop(frame: subpixel, screen: screen, scale: 3, orientation: .up, backing: backing))
-        // INF-2291: the same recorded unsupported origin must go straight to native capture, not capture twice.
+        // The same recorded unsupported origin must go straight to native capture, not capture twice.
         var displays = 0, natives = 0
         XCTAssertNil(phoneTargetPixels({ displays += 1; return XCUIScreen.main.screenshot().image },
                                       frame: subpixel, screen: screen, scale: 3,
@@ -184,7 +184,7 @@ import XCTest
         XCTAssertEqual(natives, 1)
     }
 
-    /// INF-2101: removing repeated screenshot queries must retain the target's actual pixels in both orientations.
+    /// Removing repeated screenshot queries must retain the target's actual pixels in both orientations.
     /// Real native controls, not drawn stand-ins: XCTest's own element picture is the independent reference.
     func testTargetPixelsMatchXCTestWithoutResolvingTheTargetAgain() async throws {
         continueAfterFailure = false
@@ -196,10 +196,10 @@ import XCTest
         try await launchPhoneApp(app)
         defer { app.terminate(); XCUIDevice.shared.orientation = .portrait }
         let paste = app.buttons["paste-link"]
-        // INF-2101: rest's preceding journey may have joined this disposable app. Launching preserves that join, so this
+        // Rest's preceding journey may have joined this disposable app. Launching preserves that join, so this
         // test establishes its own welcome fixture, without changing test order or data owners.
-        // INF-2756: it never presses anything over the joined screen, since that screen shows whatever the journey left
-        // on the shared home. In run 42091135465 the journey stopped before its scene cleanup and its crew kept orbiting;
+        // It never presses anything over the joined screen, since that screen shows whatever the journey left
+        // on the shared home. In run 42091135465 the journey stopped before its scene cleanup and its studio kept orbiting;
         // on the iPad Settings at Your computer and its Leave alert are glass over that scene, so the Leave confirmation drew
         // differently on every read for 88 seconds and never held still to be tapped. The home removes this phone
         // instead, which ends the join whatever the screen shows, and Join again is pressed on the scene-free Removed
@@ -273,8 +273,8 @@ import XCTest
 
         // On iPhone the welcome page's buttons are below the landscape viewport. Reveal the real target first;
         // an off-screen frame correctly supplies no crop and cannot be a visible-pixel reference.
-        // INF-8009: the page also scrolls under the navigation bar, whose glass alternates between two pictures a few
-        // colour levels apart (INF-4886), so the screen's picture and XCTest's own can catch different ones there. Once
+        // The page also scrolls under the navigation bar, whose glass alternates between two pictures a few
+        // colour levels apart, so the screen's picture and XCTest's own can catch different ones there. Once
         // the sample row came below the buttons, a swipe to the page's end left the paste-link's top 13 points under the
         // bar and its first 40 pixel rows differed. A target already wholly below the bar's foot stays where it is;
         // any other is dragged to the middle of what shows there, away from the screen's foot too, in drags that start

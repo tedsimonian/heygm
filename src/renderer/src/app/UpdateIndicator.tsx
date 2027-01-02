@@ -53,7 +53,7 @@ const MOOD: Record<UpdateStep["state"], UpdateMood> = {
  */
 export function UpdateIndicator() {
   const thisMac = useShellStore((s) => s.thisMac);
-  // A window that controls another shows the first mate's computer's update (INF-14651's plan).
+  // A window that controls another shows the GM's computer's update (a plan).
   if (homeLeads(thisMac)) return <HomeUpdateIndicator mac={thisMac} />;
   return <OwnUpdateIndicator />;
 }
@@ -110,7 +110,7 @@ function offerLead(status: UpdateStatus, later: string | null): string | null {
 /**
  * The open tray's inside: where the update stands, one line, and the step's
  * main button beside Later. The channel, both versions, the release page and
- * Check for updates wait under Details. While the update saves the crew's
+ * Check for updates wait under Details. While the update saves the studio's
  * work it says whose running work it waits for and offers Update later
  * (docs/alpha.md, "Saving work before an update").
  */

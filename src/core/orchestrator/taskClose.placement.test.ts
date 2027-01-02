@@ -12,7 +12,7 @@ import { closingNoteTitle } from "./settleWords";
 import { type TaskClose, TaskClosing } from "./taskClose";
 
 /**
- * Where a closed task's outcome goes (INF-6115, the captain's pick "Its own
+ * Where a closed task's outcome goes (the person's pick "Its own
  * note"): a card speaks only for its own task, so a close line or merge
  * line lands only on a card of the closed task, and otherwise the drop is
  * told on one short note named for that task. Over a real task graph and
@@ -41,7 +41,7 @@ function fixture() {
   const cards = {
     values: () => open.values(),
     drawsMergedLine: () => false,
-    closedByCaptain: (taskId: string) =>
+    closedByPerson: (taskId: string) =>
       [...stored.values()].filter((card) => card.taskId === taskId && !open.has(card.id)),
     reviseBody: (id: string, body: string) => {
       const card = { ...(stored.get(id) as Card), body };
@@ -49,10 +49,10 @@ function fixture() {
       if (open.has(id)) open.set(id, card);
       writes.push({ kind: "revised", card });
     },
-    addFirstmateCard: (input: Omit<Card, "id" | "author" | "priority" | "meta" | "status">) => {
+    addGmCard: (input: Omit<Card, "id" | "author" | "priority" | "meta" | "status">) => {
       const card: Card = {
         id: `card-note-${writes.length}`,
-        author: "firstmate",
+        author: "gm",
         priority: 30,
         meta: "",
         status: "ready",
@@ -71,12 +71,12 @@ function fixture() {
   const message = (id: string, text: string, taskId: string) => {
     later();
     tasks.capture.openAsk({ id, text });
-    tasks.capture.attachAsk(id, taskId, "tool:spawn_crewmate");
+    tasks.capture.attachAsk(id, taskId, "tool:spawn_helper");
     tasks.capture.closeAsk(id, "closed");
   };
   const show = (card: Partial<Card> & Pick<Card, "id" | "title">): Card => {
     const full: Card = {
-      author: "crewmate",
+      author: "helper",
       priority: 30,
       meta: "",
       body: `<p>${card.title}.</p>`,
@@ -90,10 +90,10 @@ function fixture() {
     shown.set(full.id, later());
     return full;
   };
-  /** The captain chooses on a card or closes a note: it leaves the stack. */
+  /** The person chooses on a card or closes a note: it leaves the stack. */
   const respond = (card: Card, response: "choice" | "close", action?: string) => {
     later();
-    ending.captainResponded(card, response, action);
+    ending.personResponded(card, response, action);
     open.delete(card.id);
   };
   const close = (
@@ -120,11 +120,11 @@ const SENTENCE =
   "You chose to drop the checklist page, so I filed its launch steps as tasks instead.";
 
 describe("where a closed task's outcome goes", () => {
-  // The case that raised INF-6114: a build started from a plan card's
+  // The case that raised an earlier task: a build started from a plan card's
   // choice, its review, a chart fix grounded in that review with its own
-  // message, the captain's merge of the fix, then the first mate's discard
+  // message, the person's merge of the fix, then the GM's discard
   // of the build. The fix's merge card used to come back with the drop.
-  it("leaves the fix's merge card as the captain merged it and tells the drop on one note of its own", () => {
+  it("leaves the fix's merge card as the person merged it and tells the drop on one note of its own", () => {
     const f = fixture();
     const plan = seedTask(f.tasks, {
       id: "plan",
@@ -139,7 +139,7 @@ describe("where a closed task's outcome goes", () => {
       actions: [{ id: "build", label: "Approve and build", default: true }],
     });
     f.respond(planCard, "choice", "build");
-    f.close(plan.id, "done", "answered", "captain");
+    f.close(plan.id, "done", "answered", "person");
     const build = seedTask(f.tasks, {
       id: "build",
       title: "Build the checklist page",
@@ -169,10 +169,10 @@ describe("where a closed task's outcome goes", () => {
       actions: [MERGE],
     });
     f.respond(merge, "choice", "merge");
-    f.close(fix.id, "done", "merged", "captain");
+    f.close(fix.id, "done", "merged", "person");
     const merged = f.stored.get(merge.id);
 
-    f.close(build.id, "dropped", "discarded", "firstmate", SENTENCE);
+    f.close(build.id, "dropped", "discarded", "gm", SENTENCE);
 
     // The merge card is unchanged and not raised again.
     expect(f.stored.get(merge.id)).toBe(merged);
@@ -188,7 +188,7 @@ describe("where a closed task's outcome goes", () => {
     expect(naming[0]?.body).toContain("You chose to drop the checklist page");
   });
 
-  // The invariant behind it, for every close the first mate's sentence can
+  // The invariant behind it, for every close the GM's sentence can
   // ride: a card the close writes on belongs to the task it closed.
   const closes: [TaskClose["status"], TaskClose["reason"]][] = [
     ["done", "merged"],
@@ -198,7 +198,7 @@ describe("where a closed task's outcome goes", () => {
     ["dropped", "discarded"],
     ["dropped", "cancelled"],
   ];
-  const actors: TaskClose["actor"][] = ["captain", "firstmate", "host"];
+  const actors: TaskClose["actor"][] = ["person", "gm", "host"];
   const answers = ["accepted", "up"] as const;
   for (const [status, reason] of closes)
     for (const actor of actors)
@@ -217,7 +217,7 @@ describe("where a closed task's outcome goes", () => {
               status: "running",
             });
             f.message("ask", "ship the page and fix the chart", first.id);
-            f.tasks.capture.attachAsk("ask", other.id, "tool:spawn_crewmate");
+            f.tasks.capture.attachAsk("ask", other.id, "tool:spawn_helper");
             const card = f.show({
               id: "card-other",
               taskId: other.id,

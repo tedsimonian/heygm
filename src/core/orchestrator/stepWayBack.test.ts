@@ -1,26 +1,26 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { RequiredAction } from "@shared/requiredActions";
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
+import { fakeHelper, fakeStudioTimersEachTest, setup } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { seedTask } from "../tasks/seedTask";
 import { stepWayBack } from "../tasks/stepWaits";
 import { TaskGraph } from "../tasks/taskGraph";
 
-// INF-14081, part step-way-back, which the captain approved: "a step the
-// captain puts off always has a recorded way back" (docs/required-actions.md,
-// "A step's way back"). The rule, from that plan: the first mate can take an
+// Part step-way-back, which the person approved: "a step the
+// person puts off always has a recorded way back" (docs/required-actions.md,
+// "A step's way back"). The rule, from that plan: the GM can take an
 // open step's card down only while a recorded wait holds it, and then the
 // same card comes back once every wait clears, with no second step; after the
-// captain's Not now, a wait recorded later brings the card back the same way,
+// person's Not now, a wait recorded later brings the card back the same way,
 // and the step's timeline says what brings it back or that nothing is set to.
 //
 // This bounded check runs every case on the real task record and card stack:
 // each subset of the three waits a step takes (linked work, a tag, an outside
-// event), put on the step while its card is up or after the captain's Not
+// event), put on the step while its card is up or after the person's Not
 // now. The app's sweep runs after each event, as its tick would.
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const TELL: RequiredAction = {
   id: "tell-reporter",
@@ -38,14 +38,14 @@ const WAITS: readonly Wait[] = ["linked work", "tag", "outside event"];
 type Put = "while its card is up" | "after Not now";
 
 async function shownStep() {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   seedTask(h.tasks, { id: "fix-source", title: "Fix the negative reading", status: "completed" });
   h.tasks.delivery.declareRequiredActions(
     "fix-source",
     { cardId: "card-fix-1", offerId: "offer-1", actions: [TELL] },
     true,
   );
-  const step = h.tasks.listOpen().find((row) => row.delivery?.captainAction);
+  const step = h.tasks.listOpen().find((row) => row.delivery?.personAction);
   if (!step) throw new Error("the step filed no task");
   const card = () => h.cardStore.listOpen().find((shown) => shown.taskId === step.id);
   const record = () => {
@@ -62,12 +62,12 @@ async function shownStep() {
 
 type Step = Awaited<ReturnType<typeof shownStep>>;
 
-/** How the first mate puts each wait on the step, and what clears it. */
+/** How the GM puts each wait on the step, and what clears it. */
 const PUT: Record<Wait, { put: (f: Step) => void; clear: (f: Step) => Promise<void> | void }> = {
   "linked work": {
     put: (f) => {
       seedTask(f.h.tasks, { id: "docs-fix", title: "Fix the help page", status: "queued" });
-      f.h.tasks.graph.link("docs-fix", f.step.id, "blocks", "firstmate");
+      f.h.tasks.graph.link("docs-fix", f.step.id, "blocks", "gm");
     },
     clear: (f) => f.h.tasks.close("docs-fix", { status: "done", reason: "merged", actor: "host" }),
   },
@@ -76,11 +76,11 @@ const PUT: Record<Wait, { put: (f: Step) => void; clear: (f: Step) => Promise<vo
       seedTask(f.h.tasks, { id: "fix", title: "Fix the negative reading", status: "queued" });
       seedDelivery(f.h.tasks, "fix", { mergedSha: "a".repeat(40) });
       f.h.tasks.close("fix", { status: "done", reason: "merged", actor: "host" });
-      f.h.tasks.graph.link("fix", f.step.id, "blocks", "firstmate");
+      f.h.tasks.graph.link("fix", f.step.id, "blocks", "gm");
       f.h.tasks.updateFields(
         f.step.id,
         { sideEffect: true, moment: "tag", momentTag: "^v[0-9]+\\.[0-9]+\\.[0-9]+$" },
-        "firstmate",
+        "gm",
       );
     },
     // The tag watcher's look: a matching tag now holds exactly the merged work the step waits on.
@@ -112,14 +112,14 @@ const CASES = SUBSETS.flatMap((waits) =>
   })),
 );
 
-describe("a step's way back (bounded check, INF-14081 part step-way-back)", () => {
+describe("a step's way back (bounded check, HGM-14081 part step-way-back)", () => {
   it.each(CASES)("$name, put $put", async ({ waits, put }) => {
     const f = await shownStep();
-    const steps = () => f.h.tasks.listOpen().filter((row) => row.delivery?.captainAction).length;
+    const steps = () => f.h.tasks.listOpen().filter((row) => row.delivery?.personAction).length;
     if (put === "after Not now") {
       f.h.supervisor.cardActions.act(f.cardId, "defer");
       expect(f.card()).toBeUndefined();
-      // Nothing was set when the captain put it off, and the timeline says so.
+      // Nothing was set when the person put it off, and the timeline says so.
       expect(f.h.tasks.timeline(f.step.id).map((event) => event.text)).toContain(
         m.taskNoteStepPutOffNothing(),
       );
@@ -127,7 +127,7 @@ describe("a step's way back (bounded check, INF-14081 part step-way-back)", () =
     for (const wait of waits) PUT[wait].put(f);
 
     if (put === "while its card is up") {
-      const close = () => f.h.supervisor.closeCard(f.cardId, { kind: "firstmate" }, "later");
+      const close = () => f.h.supervisor.closeCard(f.cardId, { kind: "gm" }, "later");
       if (waits.length === 0) {
         expect(close).toThrow("no wait is set to bring it back once it goes down");
         expect(f.card()?.id).toBe(f.cardId);
@@ -140,7 +140,7 @@ describe("a step's way back (bounded check, INF-14081 part step-way-back)", () =
     if (waits.length === 0) {
       // Put off with nothing set: it stays down, and its row says nothing brings it back.
       expect(f.card()).toBeUndefined();
-      expect(f.record().delivery?.captainAction?.state).toBe("deferred");
+      expect(f.record().delivery?.personAction?.state).toBe("deferred");
       expect(stepWayBack(f.h.tasks.graph, f.record())).toEqual({ kind: "none" });
       return;
     }

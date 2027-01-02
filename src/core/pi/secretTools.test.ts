@@ -8,13 +8,13 @@ import { ProtectedSecrets } from "../secrets/protected";
 import { SecretsSettings } from "../secrets/settings";
 import { createSecretTools } from "./secretTools";
 
-// Intent: INF-4239, direction A, for the first mate: it asks by name, place
+// Intent: For the GM: it asks by name, place
 // and reason through its own tool; the ask raises HeyGM's card, which the
 // turn counts as its answer, and an ask that names no secret is refused in
-// words it can act on. INF-5516 with the captain's write-in: the first mate
+// words it can act on. An earlier task with the person's write-in: the GM
 // may lay out how to get it, and a how-to the card cannot take is refused in
 // words saying why, with nothing asked. The Secrets controller is real, over
-// disposable custody. INF-17632: the first mate hands a kept secret to a
+// disposable custody. The GM hands a kept secret to a
 // connection with its own tool, whose card counts as the turn's answer; the
 // connection side is a stand-in with one connection, Notes.
 function tool() {
@@ -58,8 +58,8 @@ function tool() {
     {
       ask: (input) => settings.askToKeep(null, input),
       cancel: (id) => settings.cancelAsk(null, id),
-      give: settings.firstMateAsks().give,
-      cancelGive: settings.firstMateAsks().cancelGive,
+      give: settings.gmAsks().give,
+      cancelGive: settings.gmAsks().cancelGive,
     },
     (id) => raised.push(id),
   );
@@ -67,8 +67,8 @@ function tool() {
   return { ask, give, settings, cards, raised };
 }
 
-describe("the first mate's ask_secret", () => {
-  it("raises HeyGM's card for the first mate and counts it as the turn's answer", async () => {
+describe("the GM's ask_secret", () => {
+  it("raises HeyGM's card for the GM and counts it as the turn's answer", async () => {
     const t = tool();
     const out = await t.ask.run({
       id: "stripe",
@@ -94,7 +94,7 @@ describe("the first mate's ask_secret", () => {
     expect(t.raised).toEqual([]);
   });
 
-  it("draws the first mate's how-to under its words, and refuses one holding a script", async () => {
+  it("draws the GM's how-to under its words, and refuses one holding a script", async () => {
     const t = tool();
     const secrets = [{ name: "Bitbucket API token" }];
     const how =
@@ -117,7 +117,7 @@ describe("the first mate's ask_secret", () => {
   });
 });
 
-describe("the first mate's give_secret", () => {
+describe("the GM's give_secret", () => {
   const GIVE = {
     id: "notes",
     reason: "The notes service needs its key",

@@ -25,8 +25,8 @@ import {
   ANTIGRAVITY_UNIFIED_TOKEN_FILE_NAME,
   applyAntigravityLink,
 } from "../antigravity/antigravityFolder";
-import { antigravityCrewHome } from "../antigravity/antigravityHomes";
-import { PlacedTasks } from "../helper/placedTasks";
+import { antigravityStudioHome } from "../antigravity/antigravityHomes";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { RecordCopy } from "./recordCopy";
 import { WorkDevices } from "./workDevices";
 
@@ -43,18 +43,18 @@ const TASK = "a1b2c3d4";
 const COMPUTER = "work-mini";
 const SIGN_INS = [ANTIGRAVITY_TOKEN_FILE_NAME, ANTIGRAVITY_UNIFIED_TOKEN_FILE_NAME];
 
-type Answer = WorkOrderResponse<"inf:session:copy">;
+type Answer = WorkOrderResponse<"gm:session:copy">;
 
 /** The home's copy of the task's record at `recordDir`, fed by `answer`. */
 function homeCopy(
   recordDir: string,
-  answer: (order: WorkOrderRequest<"inf:session:copy">[0]) => Promise<Answer>,
+  answer: (order: WorkOrderRequest<"gm:session:copy">[0]) => Promise<Answer>,
 ): RecordCopy {
   const devices = new WorkDevices();
   devices.attach({
     ask: async (_device, channel, args) => {
-      if (channel !== "inf:session:copy") throw new Error(`asked ${channel}`);
-      return answer((args as WorkOrderRequest<"inf:session:copy">)[0]);
+      if (channel !== "gm:session:copy") throw new Error(`asked ${channel}`);
+      return answer((args as WorkOrderRequest<"gm:session:copy">)[0]);
     },
     onWorkDevice: () => () => {},
     onViewDevice: () => () => {},
@@ -231,7 +231,7 @@ describe("the Antigravity sign-in on a record's way home", () => {
       mkdirSync(account, { recursive: true });
       writeFileSync(join(account, name), "fake-token-not-a-real-sign-in");
       const { sessions, recordDir, copy, sent } = trip(root);
-      const program = join(await antigravityCrewHome(sessions), "antigravity-cli");
+      const program = join(await antigravityStudioHome(sessions), "antigravity-cli");
       applyAntigravityLink({ from: join(program, name), to: join(account, name) }, platform);
       writeFiles(program, ["conversations/c1.pb"]);
       writeFiles(sessions, ["session-1.jsonl"]);
@@ -254,7 +254,7 @@ describe("the Antigravity sign-in on a record's way home", () => {
     async (name) => {
       const root = scratchDir("record-trip-own-");
       const { sessions, recordDir, copy, sent } = trip(root);
-      const program = join(await antigravityCrewHome(sessions), "antigravity-cli");
+      const program = join(await antigravityStudioHome(sessions), "antigravity-cli");
       mkdirSync(program, { recursive: true });
       writeFileSync(join(program, name), "fake-token");
       writeFiles(sessions, ["session-1.jsonl"]);
@@ -277,7 +277,7 @@ describe("the Antigravity sign-in on a record's way home", () => {
       writeFileSync(account, "fake-token-of-this-home");
       const recordDir = join(root, "home", "sessions");
       const link = join(
-        await antigravityCrewHome(recordDir),
+        await antigravityStudioHome(recordDir),
         "antigravity-cli",
         ANTIGRAVITY_TOKEN_FILE_NAME,
       );

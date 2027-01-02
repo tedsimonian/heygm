@@ -3,10 +3,10 @@ import { browserFileRequest } from "./browserFiles";
 
 /** The window may be asked to manage dictation, never to open or record the microphone. */
 export const WINDOW_DICTATION_CHANNELS = [
-  "inf:settings:dictation:get",
-  "inf:settings:dictation:set",
-  "inf:voice:status",
-  "inf:voice:ensure-model",
+  "gm:settings:dictation:get",
+  "gm:settings:dictation:set",
+  "gm:voice:status",
+  "gm:voice:ensure-model",
 ] as const;
 export type WindowDictationChannel = (typeof WINDOW_DICTATION_CHANNELS)[number];
 
@@ -15,31 +15,31 @@ export function isWindowDictation(channel: string): channel is WindowDictationCh
 }
 
 /**
- * What the first mate asks of a window's own computer (docs/view.md, "What
- * the first mate asks of a window"): the look, the panels' layout,
+ * What the GM asks of a window's own computer (docs/view.md, "What
+ * the GM asks of a window"): the look, the panels' layout,
  * dictation, the update and the key reminder are each computer's own, so a change the
- * captain asks for on a Mac that controls this one, or a key reminder on
+ * person asks for on a Mac that controls this one, or a key reminder on
  * any computer, is asked of that computer's window over its connection, and
  * the window answers it as its own Settings would.
  */
 export const WINDOW_CHANNELS = [
   ...WINDOW_DICTATION_CHANNELS,
-  "inf:settings:appearance:get",
-  "inf:settings:appearance:set",
-  "inf:settings:layout:get",
-  "inf:settings:layout:set",
-  "inf:update:status",
-  "inf:update:check",
-  "inf:update:channel",
-  "inf:keyboard:reminders",
-  "inf:keyboard:reminders:set",
-  "inf:devices:local-tailscale:get",
-  "inf:devices:local-tailscale:set",
-  "inf:devices:local-tailscale:logout",
-  "inf:devices:browser-files",
-  "inf:devices:reach",
-  "inf:devices:confirm-move",
-  "inf:devices:secret-recovery",
+  "gm:settings:appearance:get",
+  "gm:settings:appearance:set",
+  "gm:settings:layout:get",
+  "gm:settings:layout:set",
+  "gm:update:status",
+  "gm:update:check",
+  "gm:update:channel",
+  "gm:keyboard:reminders",
+  "gm:keyboard:reminders:set",
+  "gm:devices:local-tailscale:get",
+  "gm:devices:local-tailscale:set",
+  "gm:devices:local-tailscale:logout",
+  "gm:devices:browser-files",
+  "gm:devices:reach",
+  "gm:devices:confirm-move",
+  "gm:devices:secret-recovery",
 ] as const;
 export type WindowChannel = (typeof WINDOW_CHANNELS)[number];
 
@@ -49,19 +49,19 @@ export function isWindowChannel(channel: string): channel is WindowChannel {
 
 /** Channels that live only in a window's own program, answered directly by that window. */
 export const WINDOW_ONLY_CHANNELS: ReadonlySet<string> = new Set([
-  "inf:keyboard:reminders",
-  "inf:keyboard:reminders:set",
-  "inf:devices:local-tailscale:get",
-  "inf:devices:local-tailscale:set",
-  "inf:devices:local-tailscale:logout",
-  "inf:devices:browser-files",
-  "inf:devices:reach",
-  "inf:devices:confirm-move",
-  "inf:devices:secret-recovery",
+  "gm:keyboard:reminders",
+  "gm:keyboard:reminders:set",
+  "gm:devices:local-tailscale:get",
+  "gm:devices:local-tailscale:set",
+  "gm:devices:local-tailscale:logout",
+  "gm:devices:browser-files",
+  "gm:devices:reach",
+  "gm:devices:confirm-move",
+  "gm:devices:secret-recovery",
 ]);
 
 /** The live frame that carries one ask to the window of one computer. */
-export const WINDOW_ASK_LIVE = "inf:view:ask";
+export const WINDOW_ASK_LIVE = "gm:view:ask";
 
 export const windowAskSchema = z.strictObject({
   id: z.string().min(1).max(64),
@@ -71,7 +71,7 @@ export const windowAskSchema = z.strictObject({
   args: z.array(z.unknown()).max(4),
   /**
    * For a change to a shared value, every field this request sets, each
-   * with its value as the first mate read it: the window sets only those, and
+   * with its value as the GM read it: the window sets only those, and
    * only while each still reads that value there or already the asked one.
    */
   changes: z
@@ -92,21 +92,21 @@ export const windowAnswerSchema = z.discriminatedUnion("ok", [
 ]);
 export type WindowAnswer = z.infer<typeof windowAnswerSchema>;
 
-/** How long the first mate waits for a window's answer before saying it did not come. */
+/** How long the GM waits for a window's answer before saying it did not come. */
 export const WINDOW_ANSWER_WAIT_MS = 30_000;
 
 /** The sender and the connection holding the reply must both give the person time to use the picker. */
 export function windowAnswerWait(payload: unknown): number {
   const ask = windowAskSchema.safeParse(payload).data;
   if (
-    ask?.channel === "inf:devices:browser-files" &&
+    ask?.channel === "gm:devices:browser-files" &&
     browserFileRequest.safeParse(ask.args[0]).data?.kind === "choose"
   )
     return 5 * 60_000;
   return WINDOW_ANSWER_WAIT_MS;
 }
 
-// i18n-exempt: the first mate's tool answers, served to a model, never shown
+// i18n-exempt: the GM's tool answers, served to a model, never shown
 export const WINDOW_ASK_WORDS = {
   noWindow: (name: string) =>
     `HeyGM's window on ${name} is not connected now, or is from before it could be asked this. Open it there, then ask again.`,
@@ -121,7 +121,7 @@ export const WINDOW_ASK_WORDS = {
 
 /** The read that answers a shared value's whole, for a window changing only some of its fields. */
 export const WINDOW_VALUE_OF: Partial<Record<WindowChannel, WindowChannel>> = {
-  "inf:settings:appearance:set": "inf:settings:appearance:get",
-  "inf:settings:layout:set": "inf:settings:layout:get",
-  "inf:settings:dictation:set": "inf:settings:dictation:get",
+  "gm:settings:appearance:set": "gm:settings:appearance:get",
+  "gm:settings:layout:set": "gm:settings:layout:get",
+  "gm:settings:dictation:set": "gm:settings:dictation:get",
 };

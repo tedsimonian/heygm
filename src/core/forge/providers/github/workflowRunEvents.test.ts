@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   SECONDARY_BODY,
@@ -17,7 +17,7 @@ import { GithubGatewayService } from "../../../orchestrator/githubGateway";
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
 import { ScheduleStore } from "../../../storage/scheduleStore";
 import { TaskService } from "../../../tasks/taskService";
 import { RepoRegistry } from "../../../workspace/repoRegistry";
@@ -25,10 +25,10 @@ import { HostCalls } from "../../hostCalls";
 import { GitHubForge } from "./githubForge";
 
 /**
- * INF-2146's plan, the captain's answer to its question 4 ("i don't want to
+ * A plan, the person's answer to its question 4 ("i don't want to
  * hard code this behavior ... as an automation?"): the GitHub integration
  * tells "A workflow run fails" and "A workflow run finishes", and the
- * captain's own Automation rule says what happens. These drive a rule
+ * person's own Automation rule says what happens. These drive a rule
  * through the real Scheduler, integrations service, GitHub binding and
  * gateway against a stand-in GitHub that answers in GitHub's shapes. The
  * runs are this project's verify runs as GitHub listed them on Oct 31
@@ -188,7 +188,7 @@ afterEach(async () => {
  * The project's address before it moved, and the repository's number,
  * which GitHub's redirect from the old address names.
  */
-const OLD_REPO = "tedsimonian/firstmate-3000";
+const OLD_REPO = "tedsimonian/gm-3000";
 const REPO_NUMBER = 1061840823;
 
 async function setup() {
@@ -274,7 +274,7 @@ async function setup() {
     server.closeAllConnections();
     return new Promise<void>((resolve) => server.close(() => resolve()));
   });
-  const root = scratchDir("fm-github-events-");
+  const root = scratchDir("gm-github-events-");
   const db = openInMemoryDatabase();
   cleanup.push(() => {
     db.close();
@@ -329,14 +329,14 @@ async function setup() {
   });
   const store = new ScheduleStore(db);
   const inbox = new InboxStore(db);
-  // The first mate's notices go through the inbox as the app sends them,
+  // The GM's notices go through the inbox as the app sends them,
   // so a notice told once is never queued again.
   const started = () =>
     new Scheduler({
       store,
-      notify: (wake, origin) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin),
+      notify: (wake, origin) => inbox.enqueueWake(GM_RECIPIENT, wake, origin),
       inbox,
-      broadcastEvent: (_event: FmEvent) => {},
+      broadcastEvent: (_event: GmEvent) => {},
       now: () => now,
       events: {
         find: (integration, event) => integrations.listenable(integration, event),
@@ -358,7 +358,7 @@ async function setup() {
     scheduler = started();
     return scheduler;
   };
-  const served = () => inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => renderWake(row));
+  const served = () => inbox.allFor(GM_RECIPIENT).map((row) => renderWake(row));
   const rule = (event: string, filter: Record<string, string>) =>
     scheduler.create(
       { kind: "event", integration: "GitHub", event, filter },
@@ -383,7 +383,7 @@ async function setup() {
 
 const MAIN_VERIFY = { repository: REPO, workflow: "verify.yml", branch: "main" };
 
-describe("GitHub's workflow run events (INF-2146)", () => {
+describe("GitHub's workflow run events", () => {
   it("lists each run event with the repository, workflow and branch as filters", async () => {
     const { integrations } = await setup();
     const listened = integrations.listenable("github", "workflow_run_failed");
@@ -440,7 +440,7 @@ describe("GitHub's workflow run events (INF-2146)", () => {
         name: "ci",
         path: ".github/workflows/ci.yml",
       }),
-      run(2, { head_sha: "b".repeat(40), created_at: at, head_branch: "fm/task-6546d318" }),
+      run(2, { head_sha: "b".repeat(40), created_at: at, head_branch: "heygm/task-6546d318" }),
       run(3, { head_sha: "c".repeat(40), created_at: at, conclusion: "success" }),
       run(4, {
         head_sha: "d".repeat(40),
@@ -549,7 +549,7 @@ describe("GitHub's workflow run events (INF-2146)", () => {
     expect(scheduler.lookingFails(scheduler.rule(record.id))).toBeUndefined();
   });
 
-  it("shows a rule as failing once every look has failed for an hour, and tells the first mate once", async () => {
+  it("shows a rule as failing once every look has failed for an hour, and tells the GM once", async () => {
     const { github, tick, restart, served, rule, scheduler } = await setup();
     const record = rule("workflow_run_failed", MAIN_VERIFY);
     await tick();
@@ -566,7 +566,7 @@ describe("GitHub's workflow run events (INF-2146)", () => {
     expect(failing?.reason).toContain(`GitHub answered 404 for /repos/${REPO}/actions/runs`);
     expect(served()).toHaveLength(1);
     expect(served()[0]).toContain(
-      `[fm-op] the automation "Main's full run" (rule id ${record.id}) gets nothing new: every look at GitHub for "A workflow run fails" has failed since ${new Date(failing?.since ?? 0).toISOString()}, 30 looks in a row.`,
+      `[gm-op] the automation "Main's full run" (rule id ${record.id}) gets nothing new: every look at GitHub for "A workflow run fails" has failed since ${new Date(failing?.since ?? 0).toISOString()}, 30 looks in a row.`,
     );
     // Another hour of failed looks, and a restart that counts them again, tell nothing new.
     for (let look = 0; look < 30; look++) await tick();
@@ -580,7 +580,7 @@ describe("GitHub's workflow run events (INF-2146)", () => {
     expect(again.lookingFails(again.rule(record.id))).toBeUndefined();
   });
 
-  // INF-16087: GitHub asks a caller its secondary rate limit refused to
+  // GitHub asks a caller its secondary rate limit refused to
   // wait at least a minute, longer while it keeps refusing.
   it("waits out GitHub's secondary rate limit for every rule on the sign-in, twice as long each time it repeats, then tells the red run", async () => {
     const { github, sent, tick, served, rule } = await setup();
@@ -614,7 +614,7 @@ describe("GitHub's workflow run events (INF-2146)", () => {
     );
   });
 
-  it("looks in the hour's last tenth, while the first mate's own reads wait", async () => {
+  it("looks in the hour's last tenth, while the GM's own reads wait", async () => {
     const { gateway, github, sent } = await setup();
     const path = `/repos/${REPO}/actions/runs?per_page=1`;
     github.used = 4600;

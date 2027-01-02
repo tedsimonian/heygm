@@ -47,7 +47,7 @@ function directives(csp: string): Map<string, string[]> {
   return map;
 }
 
-// INF-17658's plan, section 3: "add 'wasm-unsafe-eval' only for a card that names such a file;
+// A plan, section 3: "add 'wasm-unsafe-eval' only for a card that names such a file;
 // panels, shared links and other cards keep today's policy; add no network, worker or eval source".
 describe("a card that names a binary file", () => {
   it("may compile WebAssembly, and its policy is otherwise a card's", () => {
@@ -85,12 +85,12 @@ describe("the plugin frame boundary", () => {
     }
   });
 
-  it("lets a frame's policy only take away, and takes away focus without the captain's gesture and sound before a press in the frame", () => {
+  it("lets a frame's policy only take away, and takes away focus without the person's gesture and sound before a press in the frame", () => {
     // `allow` is a permissions policy: `<feature> <allowlist>` per directive.
     // Every directive is 'none', so the attribute grants a frame nothing it
     // would not have. It takes away focus without a gesture, and sound on
     // the strength of a press outside the frame: a card's or panel's script
-    // makes no sound until the captain presses in its own frame.
+    // makes no sound until the person presses in its own frame.
     const policy = FRAME_ALLOW.split(";").map((directive) => directive.trim().split(/\s+/));
     expect(policy.map(([feature]) => feature)).toEqual([
       "focus-without-user-activation",
@@ -114,7 +114,7 @@ describe("the plugin frame boundary", () => {
           expect(frame.get(directive)).toEqual([fonts]);
         } else if (directive === "img-src") {
           // Images the document carries inline (`data:` names no host,
-          // captain decision 2026-09-15) and the host's own scheme, which
+          // person decision 2026-09-15) and the host's own scheme, which
           // serves verified card pictures (card pictures, phase 2). Neither
           // opens a network path; any other source here would.
           expect(frame.get(directive)).toEqual(["data:", "app-frame:"]);
@@ -135,7 +135,7 @@ describe("the plugin frame boundary", () => {
     ]);
   });
 
-  // INF-145's review, decided for the captain's security ask: a project font
+  // A review, decided for the person's security ask: a project font
   // draws only on the mount vehicle, so a srcdoc body's policy admits the
   // design system's typefaces and no kept font, however its address is spelled.
   it("lets a srcdoc card body load the design system's typefaces and no kept project font", () => {
@@ -262,10 +262,10 @@ describe("the structurally impossible ledger", () => {
       // No grant names a channel; the frame's only channel is postMessage
       // to the host, which zod-parses a closed message set.
       expect(() =>
-        parsePluginManifest({ ...base, capabilities: { ipc: ["inf:cards:list"] } }),
+        parsePluginManifest({ ...base, capabilities: { ipc: ["gm:cards:list"] } }),
       ).toThrow("ipc");
       expect(() =>
-        parsePluginManifest({ ...base, capabilities: { channels: ["inf:cards:list"] } }),
+        parsePluginManifest({ ...base, capabilities: { channels: ["gm:cards:list"] } }),
       ).toThrow("channels");
     },
     "a plugin reading another plugin's data": () => {
@@ -292,7 +292,7 @@ describe("the structurally impossible ledger", () => {
       }
     },
     "a plugin reaching an undeclared host": () => {
-      // INF-2334, the captain's "retire hosts and keys": a plugin names no
+      // The person's "retire hosts and keys": a plugin names no
       // host at all, exact or wildcard; it reaches a service outside your
       // projects only through an integration, and the frame CSP itself
       // admits no network source.
@@ -304,7 +304,7 @@ describe("the structurally impossible ledger", () => {
       expect(directives(FRAME_CSP).has("connect-src")).toBe(false);
     },
     "a plugin holding or seeing a credential": () => {
-      // INF-2334: a plugin declares no key of its own; the integration's
+      // A plugin declares no key of its own; the integration's
       // connection holds the sign-in, and the plugin never sees it.
       for (const token of [
         { kind: "bearer", label: "Token" },

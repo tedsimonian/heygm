@@ -14,11 +14,11 @@ import { taskStatusLabel, taskStatusOf } from "../../src/shared/taskPresentation
 import { workPostureLabel } from "../../src/shared/workPosture";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { crewLooks } from "./crew";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { expandDock, nowRow, nowRowGroup, rowSummary } from "./rails";
 import { minimizeForLegacyView } from "./stack";
+import { studioLooks } from "./studio";
 import { focusOn } from "./windowKeys";
 
 const BLOCKER = "The map needs a review before publication.";
@@ -41,7 +41,7 @@ function fixture(): string {
     mkdirSync(worktreeDir, { recursive: true });
     seedTask(tasks, { id, title, status: "idle", worktreeDir });
     tasks.turns.recordReport(id, { text, summary: text, declared: { wait: { reason: text } } });
-    tasks.placement.setGate(id, { kind: "captain" });
+    tasks.placement.setGate(id, { kind: "person" });
   }
   // The durable watch reads a real head; no forge request is due during this journey.
   for (const id of ["checks", "batch-waiting", "batch-running", "batch-paused"]) {
@@ -93,9 +93,9 @@ function fixture(): string {
   const note = {
     id: "past-note",
     taskId: "blocked",
-    author: "firstmate" as const,
+    author: "gm" as const,
     title: "The work is paused",
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>The helper stopped.</p>",
     actions: [],
     priority: 0,
@@ -112,9 +112,9 @@ function fixture(): string {
   cards.upsert({
     id: "real-choice",
     taskId: "choice",
-    author: "firstmate",
+    author: "gm",
     title: "Which map should we use?",
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>Choose the map.</p>",
     priority: 0,
     actions: [
@@ -167,7 +167,7 @@ test("batch waiting, running and paused stay distinct from own checks in the sta
     await expect(nowRow(page, checks.key).locator("[data-now-word]")).toHaveText(
       ` · ${ROW_WORDS.checks}`,
     );
-    expect(Object.values(await crewLooks(page))).not.toContain("working");
+    expect(Object.values(await studioLooks(page))).not.toContain("working");
     await test.info().attach("batch and checks public task readings", {
       body: JSON.stringify(board, null, 2),
       contentType: "application/json",

@@ -6,11 +6,11 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { KEPT_PLACE_MS, LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// Outside request #2120 and its approved plan (INF-15829, "keep its place until its task runs
+// Outside request #2120 and its approved plan ("keep its place until its task runs
 // it again"): a waiting run an app restart ended rejoins ahead of every run that joined after it,
 // with its first join time, when its task asks again with the same processors and memory, however
 // long after; while away it holds nothing in the line. A wrapper that ends while the app runs
-// keeps its place for 2 minutes only (INF-8949).
+// keeps its place for 2 minutes only.
 //
 // Bounded check: every sequence of 4 events, each one of a restart, task A asking again with its
 // first declaration or another one, a newcomer task asking, task A's oldest waiting wrapper
@@ -40,7 +40,7 @@ const roomForOne: typeof reading = {
   sequence: 2,
   cpu: { logicalCpus: 14, idleFraction: 10.5 / 14 },
 };
-// Recorded Mac rows: a crewmate's wrapper (parent 4210) leading each run's group.
+// Recorded Mac rows: a helper's wrapper (parent 4210) leading each run's group.
 const leader = (pid: number): ProcessReading[] =>
   processesFromPs(`  ${pid - 1}  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
 ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026

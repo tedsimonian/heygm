@@ -14,7 +14,7 @@ import { openSize, openWindow } from "./window";
  * other language, beside the panel's translated title: a German window's
  * Tasks header said Search tasks, Group tasks and Open task board, on rest
  * and to a screen reader, and the task board and Knowledge they put up were
- * titled Tasks and Knowledge (INF-16921). Each name and title now reads the
+ * titled Tasks and Knowledge. Each name and title now reads the
  * catalog's words, and a language change re-words them, an open card's
  * title included.
  *
@@ -78,30 +78,30 @@ const shownCardTitle = () =>
 test("the app's own panels' header buttons and the cards they open read in the window's language", async () => {
   await openSize();
   const home = freshHome();
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
-  const runbooks = home["inf:settings:runbooks:get"] as InvokeResponse<"inf:settings:runbooks:get">;
-  const automation = home["inf:automation:list"] as InvokeResponse<"inf:automation:list">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
+  const runbooks = home["gm:settings:runbooks:get"] as InvokeResponse<"gm:settings:runbooks:get">;
+  const automation = home["gm:automation:list"] as InvokeResponse<"gm:automation:list">;
   const language = (tag: Language) => ({
     ...prefs,
     appearance: { ...prefs.appearance, language: tag },
   });
   const bridge = fakeBridge({
     ...home,
-    "inf:shell:preferences": language("de"),
-    "inf:knowledge:enabled": { enabled: true, held: true },
-    "inf:settings:runbooks:get": runbooks.map((book) =>
+    "gm:shell:preferences": language("de"),
+    "gm:knowledge:enabled": { enabled: true, held: true },
+    "gm:settings:runbooks:get": runbooks.map((book) =>
       book.id === "batches" ? { ...book, enabled: true } : book,
     ),
-    "inf:automation:list": {
+    "gm:automation:list": {
       ...automation,
       state: "ready",
       rules: UNREADABLE.rules.filter((rule) => rule.id === "rule_weekly"),
     },
   });
   // The core keeps the layout the window sends, here the panels this test expands.
-  bridge.answer("inf:settings:layout:set", (layout) => layout);
+  bridge.answer("gm:settings:layout:set", (layout) => layout);
   // The cards' panel frames ask whether the main process runs; here it does.
-  bridge.answer("inf:frames:alive", { ok: true });
+  bridge.answer("gm:frames:alive", { ok: true });
   await openWindow(bridge);
   const showAll = async () => {
     for (const id of PANELS) {
@@ -113,7 +113,7 @@ test("the app's own panels' header buttons and the cards they open read in the w
     }
   };
   const speak = async (tag: Language) => {
-    bridge.push("inf:shell:preferences", language(tag));
+    bridge.push("gm:shell:preferences", language(tag));
     await expect.poll(() => document.documentElement.lang).toBe(tag);
     await showAll();
   };

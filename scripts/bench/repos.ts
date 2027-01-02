@@ -5,7 +5,7 @@
  * DeepSWE's image build checks the default branch out AT the base commit and
  * garbage-collects every later commit and tag, so the reference solution
  * cannot leak from history. `exportBundle` packs that repository once into a
- * git bundle under the pool; a checkout (the crewmate's repository for the
+ * git bundle under the pool; a checkout (the helper's repository for the
  * Quick and Default arms) and a mirror (the Careful arm's pull-request
  * target) are both made from it.
  */
@@ -71,7 +71,7 @@ export function defaultBranch(bundle: string): string {
 
 /**
  * Clones the task's repository to `dest`, at the base commit on its default
- * branch, with no remote. This is the host repository a crewmate works in.
+ * branch, with no remote. This is the host repository a helper works in.
  */
 export async function checkoutTask(task: BenchTask, dest: string): Promise<string> {
   const target = resolve(dest);
@@ -89,7 +89,7 @@ export async function checkoutTask(task: BenchTask, dest: string): Promise<strin
 /**
  * The mirror's repository name: the upstream repository's own name and a
  * short hash of the task id, e.g. `tomlkit-5c1f0a`. Neither the name nor
- * the description names the benchmark or the task: the crewmate working in
+ * the description names the benchmark or the task: the helper working in
  * the mirror sees both, and a task id leads straight to the public task
  * repository and its hidden tests.
  */

@@ -52,7 +52,7 @@ export type GameChecksHost = {
   projectDir: (record: TaskRecord) => string;
   /** The task's committed version; it throws while files it tracks are changed. */
   head: (taskId: string) => Promise<string>;
-  /** A wake to the task's crewmate, once per name. */
+  /** A wake to the task's helper, once per name. */
   steer?: (taskId: string, wake: TypedWake) => void;
   /** HeyGM's own playtester, which asks the person before it plays a map's plan (docs/playtest.md). */
   playtests?: Pick<Playtests, "run" | "watch"> | undefined;
@@ -67,9 +67,7 @@ export type GameChecksHost = {
 };
 
 /** What the merge card walk hears: what was done, or what is missing and who supplies it. */
-export type GameCheckStep =
-  | { did?: string }
-  | { missing: string; by: "crewmate" | "checks" | "app" };
+export type GameCheckStep = { did?: string } | { missing: string; by: "helper" | "checks" | "app" };
 
 export type GameCheckAsk = {
   /** A plain job's helper knows of no card (`offerPlainWork`): it hears nothing, and the app waits to the end. */
@@ -79,8 +77,8 @@ export type GameCheckAsk = {
 type Found = Pick<GameCheckRow, "result" | "why" | "output">;
 
 /**
- * Checks a game (docs/game-map.md) on the version a crewmate offers: with
- * its map's checks, or with the basic one when it has no map. HeyGM runs them, not the crewmate, so a result is a fact the app
+ * Checks a game (docs/game-map.md) on the version a helper offers: with
+ * its map's checks, or with the basic one when it has no map. HeyGM runs them, not the helper, so a result is a fact the app
  * saw and never a claim. They run one after another, cheapest kind first,
  * and stop at the first failure; one game is checked at a time, since a
  * check that plays opens a window and presses keys.
@@ -91,7 +89,7 @@ export class GameChecks {
 
   constructor(private readonly host: GameChecksHost) {
     this.runs = new VersionRuns({
-      // i18n-exempt: served to the crewmate in its wake
+      // i18n-exempt: served to the helper in its wake
       name: "HeyGM's check of your game",
       ended: (check) => ({
         failed: gameCheckVerdict(check) === "failed",
@@ -139,17 +137,17 @@ export class GameChecks {
     const record = this.host.tasks.get(taskId);
     const way = record && (await this.wayOf(record));
     if (!record || !way) return {};
-    const checked = gameCheckRefusal(record, head, "crewmate")
+    const checked = gameCheckRefusal(record, head, "helper")
       ? await this.checked(record, head, way, ask)
       : {};
     const map = way === "basic" && !ask.plain ? this.asksForMap(taskId, head) : undefined;
-    if (!map || ("missing" in checked && checked.by !== "crewmate")) return checked;
+    if (!map || ("missing" in checked && checked.by !== "helper")) return checked;
     this.host.tasks.delivery.recordChangeEvidence(taskId, { gameMapAsked: true });
     return {
       missing: ["missing" in checked ? checked.missing : checked.did, map]
         .filter(Boolean)
         .join(" "),
-      by: "crewmate",
+      by: "helper",
     };
   }
 
@@ -164,7 +162,7 @@ export class GameChecks {
     if (!record || delivery?.gameMapAsked || isFirstVersion(record)) return undefined;
     if (overridePasses(delivery, "game-check", head)) return undefined;
     if (this.host.teachesMaps?.() === false) return undefined;
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     return `This game has no ${GAME_MAP_FILE}, so HeyGM can only see whether it opens, never whether its rules work. Add one with the game-map skill, with a check for what you changed, commit it and call ${appTool("show_merge_card")} again. You hear this once: where there is nothing to check yet, call it again at this version and it goes on.`;
   }
 
@@ -176,7 +174,7 @@ export class GameChecks {
   ): Promise<GameCheckStep> {
     const taskId = record.id;
     const read = way === "map" ? await this.mapAt(record, head) : { map: undefined };
-    if ("missing" in read) return { missing: read.missing, by: "crewmate" };
+    if ("missing" in read) return { missing: read.missing, by: "helper" };
     const work = async (signal: AbortSignal) => {
       const { map } = read;
       const turn = this.line.then(() =>
@@ -189,14 +187,14 @@ export class GameChecks {
     try {
       check = await this.runs.result(taskId, head, work, { whole: plain });
     } catch (caught) {
-      return { missing: caught instanceof Error ? caught.message : String(caught), by: "crewmate" };
+      return { missing: caught instanceof Error ? caught.message : String(caught), by: "helper" };
     }
     if (!check)
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       return { missing: "HeyGM is still checking the game at this version.", by: "checks" };
-    const refused = gameCheckRefusal(this.host.tasks.get(taskId), head, "crewmate");
-    if (refused) return { missing: refused, by: "crewmate" };
-    // i18n-exempt: served to the crewmate as a tool answer
+    const refused = gameCheckRefusal(this.host.tasks.get(taskId), head, "helper");
+    if (refused) return { missing: refused, by: "helper" };
+    // i18n-exempt: served to the helper as a tool answer
     return { did: `HeyGM checked the game at this version. ${gameCheckWords(check)}` };
   }
 
@@ -210,7 +208,7 @@ export class GameChecks {
       text = await git(this.host.projectDir(record), ["show", `${head}:${GAME_MAP_FILE}`]);
     } catch {
       return {
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         missing: `This version has no ${GAME_MAP_FILE}, though the game has one. Commit it, or bring it in from the base branch.`,
       };
     }
@@ -218,14 +216,14 @@ export class GameChecks {
     try {
       value = JSON.parse(text);
     } catch (caught) {
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       return { missing: `${GAME_MAP_FILE} is not JSON: ${(caught as Error).message}` };
     }
     const parsed = gameMapSchema.safeParse(value);
     return parsed.success
       ? { map: parsed.data }
       : {
-          // i18n-exempt: served to the crewmate as a tool answer
+          // i18n-exempt: served to the helper as a tool answer
           missing: `${GAME_MAP_FILE}: ${zodRefusal(parsed.error, { input: value, root: "the map" })}`,
         };
   }
@@ -243,10 +241,10 @@ export class GameChecks {
     const rows: GameCheckRow[] = [];
     const visit = randomBytes(8).toString("hex");
     let skip = !copy
-      ? // i18n-exempt: served to the crewmate as a tool answer
+      ? // i18n-exempt: served to the helper as a tool answer
         "its files are on another computer, where HeyGM does not check games yet"
       : reader
-        ? // i18n-exempt: served to the crewmate as a tool answer
+        ? // i18n-exempt: served to the helper as a tool answer
           "this task may not run programs"
         : undefined;
     for (const check of orderedChecks(map)) {
@@ -261,7 +259,7 @@ export class GameChecks {
       );
       signal.throwIfAborted();
       rows.push({ ...row, ...found });
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       if (found.result === "failed") skip = `${check.id} failed first`;
     }
     if (!rows.some((row) => row.kind === "play"))
@@ -271,7 +269,7 @@ export class GameChecks {
         // i18n-exempt: kept with the record; the card words this row by its kind
         what: "Playing the game",
         result: "not-tested",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         why: "the game map has no check that plays the game",
       });
     if (copy) await this.stillAt(taskId, head);
@@ -292,18 +290,18 @@ export class GameChecks {
     if (!record || !copy)
       return none(
         "elsewhere",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         "its files are on another computer, where HeyGM does not check games yet",
       );
     const page = await pageAt(copy, head);
     if (!page)
       return none(
         "no-page",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         "HeyGM opens only a committed web page by itself, and this version has none",
       );
     const { playtests } = this.host;
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     if (!playtests) return none("not-opened", "this copy of the app cannot open games");
     const report = await playtests.watch({
       gameDir: copy,
@@ -321,7 +319,7 @@ export class GameChecks {
   private async stillAt(taskId: string, head: string): Promise<void> {
     if ((await this.head(taskId)) === head) return;
     throw new Error(
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       "The game's files changed while HeyGM checked it, so the result was thrown away. Commit what belongs to the change, or have the checks write only to files git ignores.",
     );
   }
@@ -362,10 +360,10 @@ export class GameChecks {
     /** One check of the game asks the person once, however many plays it holds. */
     visit: string;
   }): Promise<PlaytestReport> {
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     if (!this.host.playtests) throw new Error("This copy of the app cannot play games.");
     const text = await git(copy, ["show", `${head}:${plan}`]).catch(() => {
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       throw new Error(`This version has no ${plan}.`);
     });
     // The person's yes is for the project, whichever task's copy of it is played.
@@ -400,7 +398,7 @@ export class GameChecks {
         ? {
             ...row,
             result: "could-not-tell",
-            // i18n-exempt: served to the crewmate as a tool answer
+            // i18n-exempt: served to the helper as a tool answer
             why: "it failed and then passed on the same version",
           }
         : row,
@@ -417,7 +415,7 @@ export class GameChecks {
       hostPlatform()
     ];
     if (check.os && !check.os.includes(here ?? "linux"))
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       return { result: "not-tested", why: `it runs only on ${check.os.join(" and ")}` };
     if (check.plan !== undefined) return planned(check.plan, play);
     const seconds = check.seconds ?? GAME_CHECK_SECONDS.usual;
@@ -433,22 +431,22 @@ export class GameChecks {
     if (good.kind !== "exited") return { result: "could-not-tell", why: endWords(good, seconds) };
     const output = good.output.trim() ? { output: good.output.trim() } : {};
     if (good.code !== null && NOT_FOUND.has(good.code))
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       return { result: "not-tested", why: "a program it needs is not on this computer", ...output };
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     if (good.code !== 0) return { result: "failed", why: `exit code ${good.code}`, ...output };
     if (!check.mustFail) return { result: "passed" };
     const broken = await run(check.mustFail);
     if (broken.kind === "exited" && broken.code === 0)
       return {
         result: "could-not-tell",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         why: "it also passes on the game broken on purpose, so it cannot see that problem",
       };
     if (broken.kind !== "exited" || broken.code === null || NOT_FOUND.has(broken.code))
       return {
         result: "could-not-tell",
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         why: `its mustFail command did not run: ${broken.kind === "exited" ? `exit code ${broken.code}` : endWords(broken, seconds)}`,
       };
     return { result: "passed" };
@@ -476,7 +474,7 @@ function parsed(plan: string, text: string): unknown {
   try {
     return JSON.parse(text);
   } catch (caught) {
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     throw new Error(`${plan} is not JSON: ${(caught as Error).message}`);
   }
 }
@@ -484,7 +482,7 @@ function parsed(plan: string, text: string): unknown {
 /**
  * Plays a plan, then plays it again with no keys pressed: a plan that passes
  * either way never saw the player do anything. A plan that cannot be played
- * is the crewmate's to mend, so it fails.
+ * is the helper's to mend, so it fails.
  */
 async function planned(
   plan: string,
@@ -500,9 +498,9 @@ async function planned(
       result: "could-not-tell",
       why:
         idle.result === "passed"
-          ? // i18n-exempt: served to the crewmate as a tool answer
+          ? // i18n-exempt: served to the helper as a tool answer
             "the plan also passes with no keys pressed, so it cannot see what the player does"
-          : // i18n-exempt: served to the crewmate as a tool answer
+          : // i18n-exempt: served to the helper as a tool answer
             `playing it again with no keys pressed gave no answer: ${idle.reason}`,
     };
   } catch (caught) {
@@ -515,7 +513,7 @@ function playedWords(report: PlaytestReport): string {
   const doubts = report.checks
     .filter((check) => check.result !== "passed")
     .map((check) => `${check.id}: ${check.detail}`);
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   const proof = `The pictures and the game's log are in ${RUNS_FOLDER}/${report.id}.`;
   return [...(report.pictures.length ? [proof] : []), ...doubts].join("\n").slice(0, OUTPUT_KEPT);
 }
@@ -523,13 +521,13 @@ function playedWords(report: PlaytestReport): string {
 function endWords(outcome: Exclude<BoundedOutcome, { kind: "exited" }>, seconds: number): string {
   switch (outcome.kind) {
     case "timeout":
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       return `it did not end within ${seconds} seconds`;
     case "aborted":
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       return "it was stopped";
     default:
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       return "it could not start";
   }
 }

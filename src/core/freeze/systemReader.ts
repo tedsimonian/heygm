@@ -7,7 +7,7 @@
  * On macOS each reading starts a short `sysctl` and `ps`, and starting a
  * program holds the thread that starts it until the system has loaded it,
  * which can take seconds when the disk or the processor is short. So neither
- * is the watchdog's work, nor the record writer's (INF-17299).
+ * is the watchdog's work, nor the record writer's.
  *
  * It reads as it starts, every `everyMs` and at each message, one reading of
  * each kind at a time, and answers `{ systemReading }` and `{ scheduling }`.

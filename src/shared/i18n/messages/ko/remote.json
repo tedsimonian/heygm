@@ -82,7 +82,7 @@
   "remoteLoginNothingChangedThere": "그곳에서는 아무것도 바뀌지 않았어요.",
   "remoteLoginNothingChangedThereAskAgain": "그곳에서는 아무것도 바뀌지 않았어요. 다시 요청하세요.",
   "remoteLoginNothingThere": "{device}에는 제거할 GM의 것이 없었어요.",
-  "remoteLoginOtherFirstMateNext": "그 GM에서 제거한 다음 다시 요청하세요.",
+  "remoteLoginOtherGmNext": "그 GM에서 제거한 다음 다시 요청하세요.",
   "remoteLoginOtherSystem": "HeyGM는 {address}의 시스템에서 실행할 수 없어요.",
   "remoteLoginOtherSystemNext": "Mac, 그리고 x64 또는 ARM64 칩이 있는 Linux 컴퓨터에서 작업을 실행해요. 그곳에서는 아무것도 바뀌지 않았어요.",
   "remoteLoginOutOfReach": "{name}과(와) 연락이 닿지 않아서 {computer}에서 지금 업데이트할 수 없어요.",

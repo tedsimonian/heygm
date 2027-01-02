@@ -9,16 +9,16 @@ import java.security.MessageDigest
 import java.util.Base64
 
 /**
- * The captain's panels on the phone, the iPhone kit's `PhonePanels.swift` (docs/android.md, "Panels"). The computer
- * answers its panels (`inf:plugins:personal:list`) and its layout (`inf:shell:preferences`); the phone draws the ones a
+ * The person's panels on the phone, the iPhone kit's `PhonePanels.swift` (docs/android.md, "Panels"). The computer
+ * answers its panels (`gm:plugins:personal:list`) and its layout (`gm:shell:preferences`); the phone draws the ones a
  * rail on the computer would draw, as one column in the rails' order, each from its own files and the library they were
  * built for.
  */
 data class PhonePanel(
     val id: String,
-    /** "personal" for the captain's own, "installed" for an added plugin's, "app" for one of the app's own. */
+    /** "personal" for the person's own, "installed" for an added plugin's, "app" for one of the app's own. */
     val source: String,
-    /** An added plugin's name, or a project panel's project's, the header's owner word; null for the captain's own. */
+    /** An added plugin's name, or a project panel's project's, the header's owner word; null for the person's own. */
     val by: String?,
     /** The title the computer serves, its manifest's English for one of the app's own; the app shows `shownTitle`. */
     val title: String,
@@ -45,14 +45,14 @@ data class PhonePanel(
     val cardViews: List<String>,
     val cards: Map<String, PhonePanelCardDeclaration>,
     val header: List<PhonePanelHeaderButton>,
-    /** The settings its grant names, from the captain's panel list and the app panel list alike. */
+    /** The settings its grant names, from the person's panel list and the app panel list alike. */
     val actions: List<String>,
     /** A panel from a project's own folder (docs/project-files.md, "Panels"); an older computer sends none. */
     val project: Project? = null,
     /** A newer version of a project's panel asks to read or do more: the mark offers Allow. */
     val asksMore: Boolean = false,
     /**
-     * The captain has pressed in its page before, on the computer or a phone (docs/live-prototype-security.md, "Sound"):
+     * The person has pressed in its page before, on the computer or a phone (docs/live-prototype-security.md, "Sound"):
      * its pages may start sound with no tap of their own. An older computer sends none.
      */
     val pressed: Boolean = false,
@@ -61,7 +61,7 @@ data class PhonePanel(
     data class Paused(val asked: Boolean)
     data class Project(val id: String, val name: String)
 
-    /** An integration call that waits on the captain's approval card ("asking") or that they turned down ("declined"). */
+    /** An integration call that waits on the person's approval card ("asking") or that they turned down ("declined"). */
     data class IntegrationAsk(val integration: String, val place: String, val action: String, val label: String, val state: String)
 
     /** A read that keeps failing (docs/personal-panels.md, "Reads that keep failing"). */
@@ -74,13 +74,13 @@ data class PhonePanel(
     /** Its page can change what the phone shows while nobody sees it: it says whether it shows, or puts a card on Home. */
     val actsOutOfSight: Boolean get() = ownPresence || cardViews.isNotEmpty()
 
-    /** One of the app's own panels, whose files come from `inf:plugins:app-panel-files`. */
+    /** One of the app's own panels, whose files come from `gm:plugins:app-panel-files`. */
     val isApp: Boolean get() = source == PhoneAppPanelList.SOURCE
 
-    /** What `inf:plugins:files` names it by, or "app" for one of the app's own. */
+    /** What `gm:plugins:files` names it by, or "app" for one of the app's own. */
     val filesSource: String get() = if (isApp) PhoneAppPanelList.SOURCE else if (source == "installed") "installed" else "yours"
 
-    /** The header's owner word: an added plugin's name; none for the captain's own or the app's own, as on the desktop. */
+    /** The header's owner word: an added plugin's name; none for the person's own or the app's own, as on the desktop. */
     val owner: String? get() = if (isApp) null else by
 
     /**
@@ -104,21 +104,21 @@ data class PhonePanel(
         }
 
     /**
-     * Its page is drawn with sound handed down, as the desktop draws a panel the captain has pressed in
-     * (docs/live-prototype-security.md, "Sound"): only a panel of the captain's own or one added, never one of its cards on
+     * Its page is drawn with sound handed down, as the desktop draws a panel the person has pressed in
+     * (docs/live-prototype-security.md, "Sound"): only a panel of the person's own or one added, never one of its cards on
      * Home, which keep the tap rule on every load, as the app's own panels do.
      */
     fun playsUntapped(card: Boolean): Boolean = pressed && !card && !isApp
 
     /**
-     * The captain's tap in its page goes to the computer as the panel's press (`inf:plugins:pressed`): a panel of the
-     * captain's own or one added, not pressed in yet, on a computer that keeps presses (`panel-pressed-once`). A tap in one
+     * The person's tap in its page goes to the computer as the panel's press (`gm:plugins:pressed`): a panel of the
+     * person's own or one added, not pressed in yet, on a computer that keeps presses (`panel-pressed-once`). A tap in one
      * of its cards on Home or in one of the app's own panels is no press, as on the desktop.
      */
     fun sendsPress(card: Boolean, kept: Boolean): Boolean = kept && !pressed && !card && !isApp
 
     /**
-     * The granted settings its page is handed: those that live with the first mate (`PhonePanelRequest.sharedChanges`),
+     * The granted settings its page is handed: those that live with the GM (`PhonePanelRequest.sharedChanges`),
      * and none unless `on`, the computer takes a panel's change from a view and this phone may change.
      */
     fun grantedChanges(on: Boolean): List<String> = if (on) actions.filter { it in PhonePanelRequest.sharedChanges } else emptyList()
@@ -192,9 +192,9 @@ data class PhonePanel(
 sealed class PhonePanelStatus(val key: String, val tone: String) {
     data class Stopped(val exited: Boolean) : PhonePanelStatus("stopped", "warn")
     data class Failing(val reads: List<PhonePanel.FailingRead>) : PhonePanelStatus("failing", "warn")
-    data class Asking(val asks: List<PhonePanel.IntegrationAsk>) : PhonePanelStatus("asking", "captain")
+    data class Asking(val asks: List<PhonePanel.IntegrationAsk>) : PhonePanelStatus("asking", "person")
     data class Paused(val asked: Boolean) : PhonePanelStatus("paused", "idle")
-    data class More(val project: String) : PhonePanelStatus("more", "captain")
+    data class More(val project: String) : PhonePanelStatus("more", "person")
     data class Declined(val asks: List<PhonePanel.IntegrationAsk>) : PhonePanelStatus("declined", "idle")
 }
 
@@ -311,8 +311,8 @@ object PhonePanelList {
 }
 
 /**
- * The app's own panels the computer shows (`inf:plugins:app-panels`), drawn on the Panels tab as the captain's are. The
- * phone leaves out the ones it already draws as tabs of its own, and any whose id one of the captain's panels holds.
+ * The app's own panels the computer shows (`gm:plugins:app-panels`), drawn on the Panels tab as the person's are. The
+ * phone leaves out the ones it already draws as tabs of its own, and any whose id one of the person's panels holds.
  */
 object PhoneAppPanelList {
     const val SOURCE = "app"
@@ -413,7 +413,7 @@ class PhonePanelLibrary(val version: String, val files: Map<String, PhonePanelFi
     fun save(caches: File) = PhonePinnedFiles.save(files, folder(caches, version))
 
     companion object {
-        /** Reads a library answer (`inf:plugins:library`), refusing it whole when any file fails its pin. */
+        /** Reads a library answer (`gm:plugins:library`), refusing it whole when any file fails its pin. */
         fun read(answer: JsonElement?, version: String): PhonePanelLibrary {
             if (answer !is JsonObject) throw PhonePanelFailure.NotServed
             if (answer["version"].text != version || answer["files"] !is kotlinx.serialization.json.JsonArray) throw PhonePanelFailure.Unreadable
@@ -428,7 +428,7 @@ class PhonePanelLibrary(val version: String, val files: Map<String, PhonePanelFi
     }
 }
 
-/** A panel's own built files (`inf:plugins:files`): the library version they import, and each file with its pin. */
+/** A panel's own built files (`gm:plugins:files`): the library version they import, and each file with its pin. */
 class PhonePanelFiles(val builtFor: String, val files: Map<String, PhonePanelFile>) {
     fun save(folder: File) {
         PhonePinnedFiles.save(files, folder)
@@ -449,7 +449,7 @@ class PhonePanelFiles(val builtFor: String, val files: Map<String, PhonePanelFil
             return PhonePanelFiles(builtFor, files)
         }
 
-        /** One of the app's own panels' files (`inf:plugins:app-panel-files`), each checked against the computer's pin. */
+        /** One of the app's own panels' files (`gm:plugins:app-panel-files`), each checked against the computer's pin. */
         fun readPinned(answer: JsonElement?): PhonePanelFiles {
             if (answer !is JsonObject) throw PhonePanelFailure.NotServed
             val builtFor = answer["builtFor"].text ?: throw PhonePanelFailure.Unreadable

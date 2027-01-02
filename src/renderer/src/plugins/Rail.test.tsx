@@ -59,7 +59,7 @@ describe("Rail", () => {
     );
     expect(html).toContain('data-side-panel-running=""');
     expect(html).toContain('aria-label="Still working on this"');
-    // INF-27 (FI3-1540): the dot alone says it, so it is a keyboard stop
+    // The dot alone says it, so it is a keyboard stop
     // whose words show on rest, never a native title.
     const dot = html.match(/<span[^>]*aria-label="Still working on this"[^>]*>/)?.[0] ?? "";
     expect(dot).toContain('tabindex="0"');
@@ -119,7 +119,7 @@ describe("Rail", () => {
     expect(html).not.toContain("three open");
   });
 
-  it("keeps a panel that speaks for itself running while collapsed, drawing what it said it holds (FI3-1014 piece 5)", () => {
+  it("keeps a panel that speaks for itself running while collapsed, drawing what it said it holds", () => {
     railStore.toggleCollapsed("board");
     panelRail.summarize("board", [{ text: "2 waiting", strong: true }, { text: "1 working" }]);
     const html = renderToStaticMarkup(
@@ -134,7 +134,7 @@ describe("Rail", () => {
     expect(html).toContain("three open");
     expect(html).toContain('data-panel-summary=""');
     expect(html).toContain(
-      // INF-8181's plan: the dot keeps the smallest space each side, not a mono space.
+      // A plan: the dot keeps the smallest space each side, not a mono space.
       '<span data-panel-summary-part="" data-strong="" style="color:var(--fg-1)">2 waiting</span><span data-panel-summary-dot="" style="word-spacing:calc(var(--space-1) - 1ch)"> · </span><span data-panel-summary-part="">1 working</span>',
     );
     railStore.toggleCollapsed("board");
@@ -149,7 +149,7 @@ describe("Rail", () => {
     expect(open).not.toContain('data-side-panel-body="" hidden=""');
   });
 
-  // INF-8181's plan: a zero said on rest stays on the page for assistive
+  // A plan: a zero said on rest stays on the page for assistive
   // technology, out of sight, and the summary becomes a Tab stop whose rest reads it.
   it("leaves a part said on rest out of the line, on the page, with the summary a Tab stop", () => {
     railStore.toggleCollapsed("board");
@@ -226,7 +226,7 @@ describe("Rail", () => {
     expect(draw()).toContain('<section hidden="" data-side-panel="board"');
   });
 
-  // INF-12223: under the project filter, a panel set to other projects
+  // Under the project filter, a panel set to other projects
   // leaves its rail as one its own code takes off does, its page still running, and
   // comes back in place at one of its projects or All projects.
   it("keeps a panel set to other projects off its rail under the project filter, still mounted", () => {
@@ -299,8 +299,8 @@ describe("Rail", () => {
   });
 });
 
-describe("INF-609's own expand and lasting More choice", () => {
-  // INF-2344, captain: "Yes, to the end of its slot, saved in the layout
+describe("HGM-609's own expand and lasting More choice", () => {
+  // Person: "Yes, to the end of its slot, saved in the layout
   // where you can see it." A More pick moves the panel to its slot's edge
   // (the bottom of a bottom group) and stays through hydration.
   it("pins an explicit expand in the existing collapse record and keeps a More pick at its slot's edge through hydration", () => {

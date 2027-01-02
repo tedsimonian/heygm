@@ -7,11 +7,11 @@ const CARD_ID = "thread-fold";
 type Input = { title: string };
 
 /** The card's thread, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /**
- * The first mate's decision with a short thread under it, as the captain's
- * reply and the first mate's answer leave it: the thread opens beside the
+ * The GM's decision with a short thread under it, as the person's
+ * reply and the GM's answer leave it: the thread opens beside the
  * card in a wide window.
  */
 export default function seed(userDataDir: string, { title }: Input): void {
@@ -20,8 +20,8 @@ export default function seed(userDataDir: string, { title }: Input): void {
     const cards = new CardStore(db);
     cards.upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title,
       body: "<p>Ship the login fix on Tuesday, or wait a week so billing lands with it.</p>",
@@ -32,8 +32,8 @@ export default function seed(userDataDir: string, { title }: Input): void {
         { id: "go", label: "Approve", variant: "primary", default: true },
       ],
     });
-    cards.appendMessage({ cardId: CARD_ID, who: "captain", text: "Keep them together." });
-    cards.appendMessage({ cardId: CARD_ID, who: "firstmate", text: "Kept beside it." });
+    cards.appendMessage({ cardId: CARD_ID, who: "person", text: "Keep them together." });
+    cards.appendMessage({ cardId: CARD_ID, who: "gm", text: "Kept beside it." });
   } finally {
     db.close();
   }

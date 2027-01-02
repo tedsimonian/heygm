@@ -11,7 +11,7 @@ import { putServedCodexClientVersion } from "./piAccountLists";
 /**
  * The served starter list (docs/model-lists.md, "The served starter list"):
  * a file beside the update feed that moves the starting levels for every
- * install without an app release (captain, INF-1904: "a starter list served
+ * install without an app release (person, an earlier task: "a starter list served
  * by us so defaults move for every install without a release").
  *
  * The last answer is kept in settings and put in force at start, so a start

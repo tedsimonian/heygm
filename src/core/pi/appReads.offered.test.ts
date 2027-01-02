@@ -8,7 +8,7 @@ import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { createAppTools } from "./appTools";
 
-// The captain's words on the approved plan: "give first mate a way to see the
+// The person's words on the approved plan: "give GM a way to see the
 // full list when needed" - the off models it can still run when a task names one.
 
 const codex: AccountModels = {
@@ -33,10 +33,10 @@ function offeredRead() {
   takeAntigravityStartersOut(slots);
   const tool = createAppTools({
     dispatch: ((channel: string) => {
-      if (channel !== "inf:models:slots") throw new Error(`Unexpected request ${channel}`);
+      if (channel !== "gm:models:slots") throw new Error(`Unexpected request ${channel}`);
       return Promise.resolve(slots.view());
     }) as never,
-    actor: () => ({ kind: "firstmate", wake: "captain" }),
+    actor: () => ({ kind: "gm", wake: "person" }),
   }).find((candidate) => candidate.name === "app_state");
   if (!tool) throw new Error("Missing app_state");
   return async (args?: Record<string, unknown>) =>
@@ -56,7 +56,7 @@ const olderNeon = {
   computer: "Studio",
 };
 
-describe("the first mate's read of the off models", () => {
+describe("the GM's read of the off models", () => {
   it("lists every offered model in no level, listed and by-name, and none placed", async () => {
     const answer = await offeredRead()();
     expect(answer.read).toBe("models.offered");

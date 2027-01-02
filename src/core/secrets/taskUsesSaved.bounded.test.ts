@@ -9,7 +9,7 @@ import type { RecipientFacts } from "./recipient";
 import type { ElsewhereUse, UseComputer } from "./requests";
 import { SecretsSettings } from "./settings";
 
-// Intent: INF-17050, the captain's choice "Keep the yes through restarts,
+// Intent: The person's choice "Keep the yes through restarts,
 // saved on disk until the task closes", for one task, one computer and the
 // exact secret allowed, still ending on task close, a replaced secret or End
 // access. The rule: after any order of allowing, ending, replacing the

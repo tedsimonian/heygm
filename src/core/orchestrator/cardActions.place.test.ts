@@ -1,44 +1,44 @@
 /**
- * Where the captain is, as a crewmate hears it (docs/devices.md, "Where the
- * captain is"; the session audit's finding 5): a check that needed the
- * captain at the Mac mini ran while they clicked from their MacBook, because
- * nothing told the crewmate which window the click came from. Each case
+ * Where the person is, as a helper hears it (docs/devices.md, "Where the
+ * person is"; the session audit's finding 5): a check that needed the
+ * person at the Mac mini ran while they clicked from their MacBook, because
+ * nothing told the helper which window the click came from. Each case
  * clicks or replies through the card actions' public door, inside the
- * captain input the dispatcher runs for a window, and reads what the
- * crewmate heard and what emit_card answered it.
+ * person input the dispatcher runs for a window, and reads what the
+ * helper heard and what emit_card answered it.
  */
 
 import { HOME } from "@shared/deviceNames";
 import { describe, expect, it, vi } from "vitest";
 import {
   endTurn,
-  type FakeCrewmate,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  type FakeHelper,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { asAView } from "../askedFromAView";
-import { CaptainPlaces } from "../devices/captainPlaces";
+import { PersonPlaces } from "../devices/personPlaces";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-/** The captain's paired devices: a Mac mini that runs work and a phone. */
+/** The person's paired devices: a Mac mini that runs work and a phone. */
 const MINI = { id: "device-mini", name: "Sam's Mac mini", system: "macos" as const };
-/** The first mate's own computer, by the name macOS gives it. */
+/** The GM's own computer, by the name macOS gives it. */
 const HOME_NAME = "Sam's MacBook Pro";
 const PHONE = { id: "device-phone", name: "Sam's iPhone", system: "ios" as const };
 
 async function askedAtTheMini(devices: (typeof MINI | typeof PHONE)[]) {
-  // The crew's own clock, which emit_card's answer reads too.
-  const places = new CaptainPlaces({
+  // The studio's own clock, which emit_card's answer reads too.
+  const places = new PersonPlaces({
     devices: () => devices,
     homeName: () => HOME_NAME,
     now: () => Date.now(),
   });
-  const crewmate: FakeCrewmate = fakeCrewmate();
-  const h = setup(crewmate, { captainPlaces: places });
+  const helper: FakeHelper = fakeHelper();
+  const h = setup(helper, { personPlaces: places });
   const { taskId } = await h.supervisor.intake.commission({
     title: "Confirm one system dialog",
     intent: intentOf("confirm the system dialog on the Mac mini"),
@@ -54,12 +54,12 @@ async function askedAtTheMini(devices: (typeof MINI | typeof PHONE)[]) {
   };
   const emit = () => h.specs[0]?.onCard?.(card);
   const firstAnswer = await emit();
-  await endTurn(crewmate, taskId, "Asked the user to be at the Mac mini.");
+  await endTurn(helper, taskId, "Asked the user to be at the Mac mini.");
   const shown = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId);
   if (!shown) throw new Error(`the helper's card did not go up: ${JSON.stringify(firstAnswer)}`);
   return {
     ...h,
-    crewmate,
+    helper,
     places,
     cardId: shown.id,
     firstAnswer,
@@ -68,37 +68,37 @@ async function askedAtTheMini(devices: (typeof MINI | typeof PHONE)[]) {
   };
 }
 
-/** The captain's input as the dispatcher runs it for a window: a paired view's, or this computer's. */
-function fromWindow<T>(h: { places: CaptainPlaces }, view: string | undefined, work: () => T): T {
+/** The person's input as the dispatcher runs it for a window: a paired view's, or this computer's. */
+function fromWindow<T>(h: { places: PersonPlaces }, view: string | undefined, work: () => T): T {
   const input = () => h.places.during(work);
   return view ? asAView(input, { view }) : input();
 }
 
-describe("where the captain is, as a crewmate hears it", () => {
+describe("where the person is, as a helper hears it", () => {
   it("names the window a choice came from, so a click from another computer is not taken for being at the Mac mini", async () => {
     const h = await askedAtTheMini([MINI, PHONE]);
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
 
     fromWindow(h, undefined, () => h.supervisor.cardActions.act(h.cardId, "ready"));
     await tick();
 
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
-    const heard = h.crewmate.promptCalls.at(-1) ?? "";
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
+    const heard = h.helper.promptCalls.at(-1) ?? "";
     expect(heard).toContain(`chose "I'm at the Mac mini" (ready).`);
     expect(heard).toContain(`The user chose it in their window on ${HOME_NAME}, ${HOME.the}.`);
   });
 
   it("names the phone a reply came from, and emit_card's next answer names it as the latest", async () => {
     const h = await askedAtTheMini([MINI, PHONE]);
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
 
     fromWindow(h, PHONE.id, () =>
       h.supervisor.cardActions.replyToCard(h.cardId, "give me ten minutes"),
     );
     await tick();
 
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
-    const heard = h.crewmate.promptCalls.at(-1) ?? "";
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
+    const heard = h.helper.promptCalls.at(-1) ?? "";
     expect(heard).toContain(`The user wrote it in their window on ${PHONE.name}, a phone.`);
     expect(heard).toContain("give me ten minutes");
 
@@ -115,19 +115,19 @@ describe("where the captain is, as a crewmate hears it", () => {
     fromWindow(h, MINI.id, () => h.supervisor.cardActions.act(h.cardId, "ready"));
     await tick();
 
-    expect(h.crewmate.promptCalls.at(-1) ?? "").toContain(
+    expect(h.helper.promptCalls.at(-1) ?? "").toContain(
       `The user chose it in their window on ${MINI.name}.`,
     );
   });
 
-  it("names no computer when the captain has only one", async () => {
+  it("names no computer when the person has only one", async () => {
     const h = await askedAtTheMini([]);
     expect(h.firstAnswer).not.toContain("their window on");
 
     fromWindow(h, undefined, () => h.supervisor.cardActions.act(h.cardId, "ready"));
     await tick();
 
-    expect(h.crewmate.promptCalls.at(-1) ?? "").not.toContain("their window on");
+    expect(h.helper.promptCalls.at(-1) ?? "").not.toContain("their window on");
     expect(await h.emit()).not.toContain("their window on");
   });
 });

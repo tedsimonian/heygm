@@ -18,14 +18,14 @@ import {
 } from "./modelChecks";
 
 /**
- * INF-8664's approved plan, part 3: "Check for new models in each account
+ * An approved plan, part 3: "Check for new models in each account
  * row's menu ... It starts that account's read now and says 'Checked just
  * now' or why it failed ... It skips Bedrock, custom connections and rows of
  * computers that run work."
  */
 
 const CLAUDE = { id: "acct_claude", providerId: CLAUDE_PROVIDER_ID };
-const CUSTOM_PROVIDER_ID = "fm-custom-0123456789abcdef";
+const CUSTOM_PROVIDER_ID = "gm-custom-0123456789abcdef";
 
 describe("which rows offer Check for new models", () => {
   it("offers it on a switched-on subscription, Antigravity included", () => {
@@ -115,10 +115,10 @@ describe("the line a check leaves under its row", () => {
     });
   });
 
-  // Intent: INF-12506's finding 1, which the captain chose to build: the
+  // Intent: Which the person chose to build: the
   // check "answers the version asked as, the catalog's date and any offered
   // model this version cannot run", shown in Settings → Intelligence; and
-  // the captain's answer on its review, "Name models Pi leaves out on
+  // the person's answer on its review, "Name models Pi leaves out on
   // purpose separately".
   it("names the Codex version asked as, the catalog's date, each offered model it cannot run and each that never runs with ChatGPT", async () => {
     setComputerLocale("en-US");
@@ -147,7 +147,7 @@ describe("the line a check leaves under its row", () => {
     setComputerLocale(null);
   });
 
-  // INF-16348's approved plan, part 2: "every check names the program
+  // An approved plan, part 2: "every check names the program
   // version that decides its list where one does (Codex today, Claude Code
   // added), names models carrying the board's new mark and where they sit,
   // or says no new models".

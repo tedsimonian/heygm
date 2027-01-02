@@ -19,7 +19,7 @@ import { appPanelFilePins } from "./panelLibrary";
  * opens them (`startGatedPanels`): Knowledge's while this build keeps
  * knowledge and there is some to show, Automation's while a rule is saved
  * or a job is kept running past its task's close, and a built-in runbook's
- * while it is on. The first mate's surfaces and the panels a phone draws
+ * while it is on. The GM's surfaces and the panels a phone draws
  * both read this one rule.
  */
 export function appPanelGates(from: GateSources): AppPanelGates {
@@ -60,7 +60,7 @@ export function appPanelGatesOf(
  * The panel a change of `action` from the app panel `panelId` runs under, or null when
  * that panel is not open under `gates` or its manifest grants no such change (docs/ui-plugins.md,
  * "Changing settings"). An app panel's grant is its manifest's own `actions`: it ships with the
- * app, so no approval card asks the captain for it, as one does for a panel added from elsewhere.
+ * app, so no approval card asks the person for it, as one does for a panel added from elsewhere.
  * It names the panel by its title and by the catalog's words for it, which Activity's line
  * keeps so its reader names the panel in their own language.
  */
@@ -146,12 +146,12 @@ const GATE_EVENTS = new Set([
   "knowledge_changed",
   "memory_noted",
   "runbooks_changed",
-  "firstmate_note",
+  "gm_note",
   "personalized",
 ]);
 
 /**
- * Pushes `inf:plugins:app-panels` each time the set of app panels shown
+ * Pushes `gm:plugins:app-panels` each time the set of app panels shown
  * changes, read again after each event that may move a gate and each change
  * to the kept jobs. Returns the stop function.
  */
@@ -167,10 +167,10 @@ export function watchAppPanels(options: {
     const said = JSON.stringify(next);
     if (said === last) return;
     last = said;
-    options.emit("inf:plugins:app-panels", next);
+    options.emit("gm:plugins:app-panels", next);
   };
   const stopEvents = options.subscribe((channel, payload) => {
-    if (channel !== "inf:event") return;
+    if (channel !== "gm:event") return;
     const type = (payload as { type?: unknown } | null)?.type;
     if (typeof type === "string" && (GATE_EVENTS.has(type) || type.startsWith("repo_")))
       readAgain();

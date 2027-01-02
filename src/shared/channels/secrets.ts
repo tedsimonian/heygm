@@ -32,19 +32,19 @@ export type RestartLock = z.infer<typeof restartLockSchema>;
 
 /**
  * Secrets requests. Settings -> Secrets reaches every window that controls the
- * first mate (`secrets-from-a-view.md`); `SecretsSettings` checks which window
+ * GM (`secrets-from-a-view.md`); `SecretsSettings` checks which window
  * asked for each action, and a use's rehearsal stays on the home.
  */
 export const secretsChannels = {
   // Pairing lets a device read approvals, not grant them (docs/secrets.md, "Remote decisions").
-  "inf:secrets:approvals": {
+  "gm:secrets:approvals": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([secretApprovalsInputSchema]),
     response: secretApprovalsSchema,
   },
-  "inf:secrets:enroll": {
+  "gm:secrets:enroll": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -53,17 +53,17 @@ export const secretsChannels = {
   },
   /**
    * Setting up an approving device confirmed on a computer that controls the
-   * first mate. Only the asking program spends the pass, with a signature
+   * GM. Only the asking program spends the pass, with a signature
    * over the proposed authority whenever the home sends a challenge.
    */
-  "inf:secrets:enroll-confirm": {
+  "gm:secrets:enroll-confirm": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([secretEnrollConfirmInputSchema]),
     response: secretEnrollConfirmSchema,
   },
-  "inf:secrets:decide": {
+  "gm:secrets:decide": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -74,7 +74,7 @@ export const secretsChannels = {
   // window that shows it, here, on another Mac or on the phone, sends the typed
   // values with the card's one-time pass. It adds or replaces only what the
   // card asked for, and never reads a value back.
-  "inf:secrets:keep": {
+  "gm:secrets:keep": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -85,7 +85,7 @@ export const secretsChannels = {
   // another tool"): the window that shows it sends the card's one-time pass and
   // the ids of the ticked rows, never a value. HeyGM runs or reads the
   // source itself, inside the core, and keeps only the ticked rows.
-  "inf:secrets:bring": {
+  "gm:secrets:bring": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -93,28 +93,28 @@ export const secretsChannels = {
     response: secretBringSchema,
   },
   // Whether this build keeps protected storage at all: a build without it offers no Secrets
-  // tab (docs/secrets.md, "A build without protected storage"). Where it is offered, crewOff
-  // (`secrets-crew-off-shown.md`) is `secretsCrewOff` of the view, read without the view: it
+  // tab (docs/secrets.md, "A build without protected storage"). Where it is offered, studioOff
+  // (`secrets-studio-off-shown.md`) is `secretsStudioOff` of the view, read without the view: it
   // opens Secrets with no dialog and keeps no store that reads locked or unavailable.
-  "inf:secrets:shown": {
+  "gm:secrets:shown": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.object({
       shown: z.boolean(),
-      crewOff: z.boolean().optional(),
+      studioOff: z.boolean().optional(),
       restartLock: restartLockSchema.optional(),
     }),
   },
-  "inf:secrets:view": {
+  "gm:secrets:view": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: secretsViewSchema,
   },
-  "inf:secrets:entry": {
+  "gm:secrets:entry": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -122,35 +122,35 @@ export const secretsChannels = {
     response: secretsViewSchema,
   },
   // The only value-bearing reply; never served to renderer IPC or command callers.
-  "inf:secrets:paired-copy": {
+  "gm:secrets:paired-copy": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([pairedCopyInputSchema]),
     response: pairedCopyAnswerSchema,
   },
-  "inf:secrets:action": {
+  "gm:secrets:action": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([secretActionSchema]),
     response: secretsViewSchema,
   },
-  "inf:secrets:rehearse": {
+  "gm:secrets:rehearse": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([secretRehearsalInputSchema]),
     response: secretRehearsalSchema,
   },
-  "inf:secrets:history": {
+  "gm:secrets:history": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.string().nullable(),
   },
-  "inf:secrets:export": {
+  "gm:secrets:export": {
     effect: "change",
     surface: "host",
     request: z.tuple([]),

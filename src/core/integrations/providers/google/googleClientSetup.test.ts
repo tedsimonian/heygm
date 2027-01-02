@@ -57,7 +57,7 @@ const desktopFile = (id = OWN_CLIENT_ID, secret = OWN_CLIENT_SECRET) =>
   });
 
 /**
- * INF-5549's plan, piece 3: the Google row's setup "asks Secrets to keep the
+ * A plan, piece 3: the Google row's setup "asks Secrets to keep the
  * client file through a drop target; the owner reads Google's nested
  * `installed` fields, keeps the secret hidden, and writes the client record";
  * the row states, the 7-day check, and the switch-over: "new sign-ins use
@@ -190,7 +190,7 @@ describe("setting up the person's own Google client", () => {
   });
 
   it("reads a sign-in made with HeyGM's retired client as needing a sign-in, and never sends it to Google", async () => {
-    // INF-6344: HeyGM's own client is gone, so nothing can renew such a sign-in.
+    // HeyGM's own client is gone, so nothing can renew such a sign-in.
     const { google, clock, integrations } = await released(signedInEarlier);
     allowIntegrationReads(integrations);
     expect(integrations.view().integrations[0]?.health).toBe("needs_reauth");

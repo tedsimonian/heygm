@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// The captain's Approve and build on comfortable Apple Pencil input: the Pencil itself is the signal, never the kind
+/// The person's Approve and build on comfortable Apple Pencil input: the Pencil itself is the signal, never the kind
 /// of device. This marker puts two observers on the window it sits in: one reads each touch's kind as it comes down and
 /// at once steps aside, so it never recognizes, cancels or delays a touch, and one reads a Pencil hovering above the
 /// glass on an iPad that senses it. An iPhone never sees a Pencil, so nothing on it changes.

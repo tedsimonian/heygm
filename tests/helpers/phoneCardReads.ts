@@ -7,19 +7,19 @@ export const PHONE_LIVE_CARD_TITLE = "Tasks on the record, live";
 export const PHONE_BESIDE_CARD_TITLE = "Tasks on the record, beside";
 
 /**
- * INF-5531 piece 2's phone part (ios/HeyGM/HeyGMUITests/PhoneJourney+CardsReads.swift): the computer's side.
- * A crewmate's open card declares the board and the record's tasks view, and its own script reads the record's task
+ * An earlier task's phone part (ios/HeyGM/HeyGMUITests/PhoneJourney+CardsReads.swift): the computer's side.
+ * A helper's open card declares the board and the record's tasks view, and its own script reads the record's task
  * count through the `sql` read, the board through `tasks.board`, and tries a read and a view it did not declare, each
  * line its script fills read on the phone as text. Data: the test home's real core and its record; a task added here
- * reaches the phone as the computer's own pushes. A second crewmate's card with the same body is ended while its body
- * waits beside the shown one, and the first card, once ended and put away, comes back as a past card. The captain's
+ * reaches the phone as the computer's own pushes. A second helper's card with the same body is ended while its body
+ * waits beside the shown one, and the first card, once ended and put away, comes back as a past card. The person's
  * answer on closed cards: "Only while the card is open. Past cards keep what the author wrote, but a closed card stops
  * updating."
  */
 /** `queries`: builds the test home's query process, which the card's `sql` read and the count run in. */
 export function phoneCardReadControls(core: Core, queries: () => Promise<void>) {
   const cards = core.services.supervisor.cards;
-  /** Each live card's crewmate task and, once put up, its card. */
+  /** Each live card's helper task and, once put up, its card. */
   const live = {
     first: {
       taskId: "phone-live-reads",
@@ -44,14 +44,14 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
     "<p data-undeclared>undeclared: waiting</p><p data-view>view: waiting</p><p data-stopped>stopped: open</p>" +
     "<script>(function () {" +
     "function put(name, text) { document.querySelector('[data-' + name + ']').textContent = name + ': ' + text; }" +
-    "inf.subscribe('sql', { sql: 'SELECT COUNT(*) AS n FROM v_tasks_v1' }, function (value) { put('count', value.rows[0].n); }," +
+    "gm.subscribe('sql', { sql: 'SELECT COUNT(*) AS n FROM v_tasks_v1' }, function (value) { put('count', value.rows[0].n); }," +
     " function (error) { put('stopped', error.code); })" +
     // A refusal at the start (a past card's) only rejects `ready`, so it fills the same line.
     ".ready.catch(function (error) { put('stopped', error.code); });" +
-    "inf.subscribe('tasks.board', {}, function () { put('board', 'live'); });" +
-    "inf.subscribe('quota.snapshot', {}, function () { put('undeclared', 'answered'); })" +
+    "gm.subscribe('tasks.board', {}, function () { put('board', 'live'); });" +
+    "gm.subscribe('quota.snapshot', {}, function () { put('undeclared', 'answered'); })" +
     ".ready.catch(function (error) { put('undeclared', error.code); });" +
-    "inf.subscribe('sql', { sql: 'SELECT COUNT(*) AS n FROM v_usage_v1' }, function (value) {" +
+    "gm.subscribe('sql', { sql: 'SELECT COUNT(*) AS n FROM v_usage_v1' }, function (value) {" +
     " put('view', value.refused || 'answered'); });" +
     "})();</script>";
 
@@ -59,7 +59,7 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
   const count = async () =>
     Number(
       (
-        (await core.dispatch("inf:sql:query", [
+        (await core.dispatch("gm:sql:query", [
           { sql: "SELECT COUNT(*) AS n FROM v_tasks_v1", views: ["v_tasks_v1"] },
         ])) as {
           rows?: { n?: unknown }[];
@@ -67,7 +67,7 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
       ).rows?.[0]?.n ?? 0,
     );
 
-  /** Puts up one live card from its own crewmate, whose turn then ends, which brings the card to the stage. */
+  /** Puts up one live card from its own helper, whose turn then ends, which brings the card to the stage. */
   async function putUp(which: keyof typeof live) {
     const card = live[which];
     seedTask(core.services.tasks, {
@@ -75,7 +75,7 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
       title: `Count the record's tasks (${which})`,
       status: "idle",
     });
-    card.cardId = cards.emitCrewmateCard(
+    card.cardId = cards.emitHelperCard(
       card.taskId,
       {
         id: `live-count-${which}`,
@@ -89,18 +89,18 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
       "Sonnet 5.5",
       "on Mac mini",
     );
-    cards.closeOut({ kind: "crewmate", taskId: card.taskId }, "idle");
+    cards.closeOut({ kind: "helper", taskId: card.taskId }, "idle");
     cards.flushBroadcast();
     return { title: card.title, count: await count() };
   }
 
-  /** The card's crewmate ends it while it is on the stage, as its author's close does. */
+  /** The card's helper ends it while it is on the stage, as its author's close does. */
   async function end(which: keyof typeof live) {
     const { cardId, taskId } = live[which];
     if (!cardId) throw new Error(`The ${which} live card was never put up`);
-    cards.close(cardId, { kind: "crewmate", taskId }, "done");
+    cards.close(cardId, { kind: "helper", taskId }, "done");
     cards.flushBroadcast();
-    const ended = (await core.dispatch("inf:cards:list", [])).find(
+    const ended = (await core.dispatch("gm:cards:list", [])).find(
       (card) => card.id === cardId,
     )?.ended;
     if (!ended) throw new Error(`The ${which} live card did not stay on the stage as ended`);
@@ -111,9 +111,9 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
     /** Puts up the live card as the one card on the stage, with every other card put away. */
     async card() {
       await queries();
-      for (const card of await core.dispatch("inf:cards:list", []))
+      for (const card of await core.dispatch("gm:cards:list", []))
         await core.dispatch(
-          card.noteDone && !card.noteDone.closesTask ? "inf:cards:note-done" : "inf:cards:close",
+          card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
           [card.id],
         );
       return putUp("first");
@@ -133,9 +133,9 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
     async past() {
       const cardId = live.first.cardId;
       if (!cardId) throw new Error("The live card was never put up");
-      for (const card of await core.dispatch("inf:cards:list", []))
-        await core.dispatch("inf:cards:close", [card.id]);
-      await core.dispatch("inf:cards:show-past", [cardId]);
+      for (const card of await core.dispatch("gm:cards:list", []))
+        await core.dispatch("gm:cards:close", [card.id]);
+      await core.dispatch("gm:cards:show-past", [cardId]);
       return { title: live.first.title };
     },
     /** The test home's request for each step, as `POST <name>`; another request answers nothing. */

@@ -2,8 +2,8 @@ import type { DecisionQuestion, DecisionState } from "@shared/decisions";
 import type { EventScreenModels } from "./eventScreen";
 
 /**
- * The reader check (docs/card-authoring.md, "The reader check"; INF-4000):
- * three closed readings of a crewmate's card, asked once it is up. The
+ * The reader check (docs/card-authoring.md, "The reader check"):
+ * three closed readings of a helper's card, asked once it is up. The
  * answers go back to its author as facts in the same tool answer, never a
  * refusal: a card is never held, and a failed, unclear or switched-off
  * check says nothing.
@@ -31,7 +31,7 @@ function reading(version: string, question: string, passes: string, fails: strin
 
 /**
  * The readings, by id; the author is told each by its id's words. `oriented` and `next-step`
- * read the card rules INF-16227's approved plan merged: orient a captain who has forgotten the
+ * read the card rules an approved plan merged: orient a person who has forgotten the
  * work, and end with what happens next (`CARD_AUTHORING`).
  */
 export const CARD_READINGS = {

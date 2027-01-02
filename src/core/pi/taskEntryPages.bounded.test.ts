@@ -12,7 +12,7 @@ import {
 // The 340 histories of both fields with 5 limits ran in under 10 s on a MacBook Pro.
 vi.setConfig({ testTimeout: 60_000 });
 
-// Intent: INF-17284, the approved plan's words - a by-key read of timeline or reports "honors
+// Intent: The approved plan's words - a by-key read of timeline or reports "honors
 // --limit N: the newest N entries, newest first. With no limit it returns the newest entries that
 // fit 8,000 characters and says how to read older ones." As rules:
 // 1. following each page's `next` shows every entry of the first read's copy once, newest first,
@@ -56,7 +56,7 @@ function printed(text: string, field: string): string {
     "tasks",
     { kind: "answer", answer: { text } } as Parameters<typeof renderAppToolReply>[2],
     [],
-    { params: { key: "INF-88", field }, toolName: "tasks" } as unknown as Parameters<
+    { params: { key: "HGM-88", field }, toolName: "tasks" } as unknown as Parameters<
       typeof renderAppToolReply
     >[4],
   );
@@ -74,12 +74,12 @@ function histories(longest: number): number[][] {
 
 function toolOver(reports: Report[], field: (typeof FIELDS)[number] = "reports") {
   const row = {
-    key: "INF-88",
+    key: "HGM-88",
     task_id: "3f9d11ab",
     kind: "work",
     status: "active",
     title: "Check the chart preview",
-    project: "INF",
+    project: "HGM",
     priority: 2,
     updated_at: "2026-12-23T18:00:00.000Z",
   } as TaskQueryRow;
@@ -102,7 +102,7 @@ it.each(FIELDS)(
         const label = JSON.stringify({ field, sizes, limit });
         const seen: number[] = [];
         const asked = limit === undefined ? {} : { limit };
-        let text = (await tool.run({ key: "INF-88", field, ...asked })).text;
+        let text = (await tool.run({ key: "HGM-88", field, ...asked })).text;
         for (;;) {
           const page = parseTaskEntries(text);
           if (!page) throw new Error(`${label} is no page of entries: ${text.slice(0, 80)}`);
@@ -145,7 +145,7 @@ it.each(FIELDS)(
               JSON.stringify(whole.text).length,
             ]);
             const read = parseTasksFieldPage(
-              (await tool.run({ key: "INF-88", field, offset: Number(offset) })).text,
+              (await tool.run({ key: "HGM-88", field, offset: Number(offset) })).text,
             );
             expect(read?.text.startsWith(JSON.stringify(whole).slice(0, 2_000)), label).toBe(true);
           }
@@ -164,12 +164,12 @@ it.each(FIELDS)(
 
 it("answers a history with nothing in it, a limit beside an offset, and a next it no longer keeps", async () => {
   const empty = toolOver([]);
-  expect((await empty.run({ key: "INF-88", field: "reports" })).text).toBe(
+  expect((await empty.run({ key: "HGM-88", field: "reports" })).text).toBe(
     "field reports, no entries",
   );
   const tool = toolOver([1, 2, 3].map((id) => report(id, 90)));
   const read = async (extra: object) =>
-    (await tool.run({ key: "INF-88", field: "reports", ...extra })).text;
+    (await tool.run({ key: "HGM-88", field: "reports", ...extra })).text;
   expect(await read({ limit: 1, offset: 2 })).toMatch(/give one of them\.$/);
   // Both evening reads that gave the two gave offset 1 beside the limit they asked for.
   const newest = parseTaskEntries(await read({ limit: 1, offset: 1 }))!;
@@ -177,8 +177,8 @@ it("answers a history with nothing in it, a limit beside an offset, and a next i
   const next = parseTaskEntries(await read({ limit: 1 }))!.next!;
   // Its key and field may ride along, as a reader copies the whole call; another field may not.
   expect(parseTaskEntries(await read({ next }))?.from).toBe(2);
-  expect((await tool.run({ key: "INF-88", field: "timeline", next })).text).toBe(
-    "This next continues INF-88's reports; give it alone.",
+  expect((await tool.run({ key: "HGM-88", field: "timeline", next })).text).toBe(
+    "This next continues HGM-88's reports; give it alone.",
   );
   for (let later = 0; later < 4; later++) await read({ limit: 1 });
   expect((await tool.run({ next })).text).toBe(LIST_PAGING_RESTART);

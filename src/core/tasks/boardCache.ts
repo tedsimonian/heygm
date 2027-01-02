@@ -31,7 +31,7 @@ import {
 } from "./taskView";
 
 /**
- * The board's row cache (INF-2078): what the task protocol's last board
+ * The board's row cache: what the task protocol's last board
  * read, kept between reads so one change rebuilds only the rows it reached
  * (`TaskProtocol`, `taskProtocol.ts`, says which rows those are). The board
  * from nothing (`rebuild`, `rebuildParts`) and the board brought up to date
@@ -74,7 +74,7 @@ export type CachedView = { view: TaskView; facts: string; cards: string; languag
 
 /**
  * What the last board was built from, kept between reads so one change
- * rebuilds only the rows it reached (INF-2078, the row cache).
+ * rebuilds only the rows it reached (the row cache).
  */
 export type BoardCache = {
   /**
@@ -112,9 +112,9 @@ type ShownWindow = { cutoff: number; until: number; minimized: ReadonlySet<strin
  * The board from nothing: the first read, and the read after rows
  * vanished wholesale. Only the rows the board shows are read: the live
  * set, the last week's closed work, any minimized card's task and the
- * pinned tasks, through their partial index (INF-3127). A long
- * record is mostly closed rows from before that, and a crew event pushes
- * the board, so reading them all stalled the main process (INF-703).
+ * pinned tasks, through their partial index. A long
+ * record is mostly closed rows from before that, and a studio event pushes
+ * the board, so reading them all stalled the main process.
  */
 export function rebuild(
   reads: BoardReads,
@@ -167,7 +167,7 @@ export function* rebuildParts(
   }
   for (const record of tasks.getMany([...minimized].filter((id) => !records.has(id))))
     keep(reads, index, record);
-  // A pinned task lists whatever its state or age (INF-3127).
+  // A pinned task lists whatever its state or age.
   for (const record of tasks.listPinned()) if (!records.has(record.id)) keep(reads, index, record);
   yield records;
   const { shown, window } = shownOf(reads, index, cutoff, minimized);
@@ -188,7 +188,7 @@ export function* rebuildParts(
   const childCounts = partCountsOf(tasks, ids);
   const rows = ids.map((id) => records.get(id) as TaskRecord);
   // What replaced each dropped row, read for all of them at once; one at
-  // a time, each read its task's whole timeline (INF-2070).
+  // a time, each read its task's whole timeline.
   const replacedBy = tasks.graph.replacementsOf(rows.filter(replaced).map((record) => record.id));
   const graph = boardGraph(reads, index, replacedBy, childCounts, cards);
   const tiers = tiersOf(reads.options, rows);
@@ -251,7 +251,7 @@ export function refresh(
   // window that no shown row holds stays off the board whatever was
   // written to it, so the record its write left rules it out and it is
   // never read: closed history written since the last read costs the
-  // update nothing (the scale check, INF-2061). An edge can also run to a
+  // update nothing (the scale check). An edge can also run to a
   // task no longer there: a board built in parts reads its edges a turn
   // before the tasks at their other end, and one can be removed between.
   const reaches = (record: TaskRecord) =>
@@ -403,7 +403,7 @@ export function refresh(
       cache.views.get(id)?.cards !== cardFactsOf(records.get(id) as TaskRecord, graph)
     )
       rebuild.add(id);
-  // Those whose wait now stops elsewhere: a hold or a wait several links away (INF-5578).
+  // Those whose wait now stops elsewhere: a hold or a wait several links away.
   if (touched.length > 0)
     for (const id of index.active)
       if (
@@ -427,7 +427,7 @@ export function refresh(
   const tiers = tiersOf(reads.options, rebuilt);
   for (const record of rebuilt) cache.views.set(record.id, cachedView(reads, record, graph, tiers));
   // A part's word can move with no write of its parent (its card raised or
-  // answered, its crewmate starting), so every parent above a rebuilt row
+  // answered, its helper starting), so every parent above a rebuilt row
   // reads its parts again; what any other parent reads stands.
   const unsettled = new Set<string>();
   for (const id of rebuild) {
@@ -657,7 +657,7 @@ function sameWaitChain(a: TaskView["waitChain"], b: TaskView["waitChain"]): bool
 
 /**
  * The `partsStatus` of each of these rows that is a parent, from its shown
- * parts' views (INF-6805's plan, piece 2): every live part is shown, so a
+ * parts' views (a plan, piece 2): every live part is shown, so a
  * parent reads them all. Answers the rows whose view moved.
  */
 function settleParents(

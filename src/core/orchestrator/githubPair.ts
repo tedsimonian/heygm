@@ -4,7 +4,7 @@ import type { RepoRegistry } from "../workspace/repoRegistry";
 import { deliverableOf } from "./workShape";
 
 /**
- * Whether a task's crewmate is given `github_read` and `github_write`, read
+ * Whether a task's helper is given `github_read` and `github_write`, read
  * by the session that hands them out (`forgeToolHooks`) and by the gateway
  * before it names one of them. A task on the personal workspace, or one that
  * repairs its project's folder in place, has neither.

@@ -94,10 +94,10 @@ export function writeTakeOverAsk(workDir: string, ask: TakeOverAsk): void {
 }
 
 /**
- * Whether the first mate's computer answers this computer's work, as the
+ * Whether the GM's computer answers this computer's work, as the
  * work last saw it (docs/devices.md, "Taking over"): the window beside it
  * reads it while that computer cut its window for Can control being off,
- * since the window's own link then says nothing of whether the first mate's
+ * since the window's own link then says nothing of whether the GM's
  * computer is in reach.
  */
 export const HOME_REACH = "home-reach.json";
@@ -161,7 +161,7 @@ export function phoneOffer(options: {
  * A phone's Take over, already confirmed there with Face ID or the
  * passcode: written as this computer's own window writes its ask, unless
  * this ask was written before, as when a dropped link asks it again.
- * Resolves with the work's answer once it started the first mate or
+ * Resolves with the work's answer once it started the GM or
  * refused; the work answers every ask, so nothing here times it out.
  */
 export function askTakeOver(
@@ -201,11 +201,11 @@ export type TakeOverHereOptions = {
   /** Whether the home answers this computer now. */
   inReach: () => boolean;
   /**
-   * Whether a first mate already answers on this computer
-   * (`IncomingHomeMove.firstMateRunning`): taking over there would start a
-   * second one, as a move there would (its `first-mate-there` gap).
+   * Whether a GM already answers on this computer
+   * (`IncomingHomeMove.gmRunning`): taking over there would start a
+   * second one, as a move there would (its `gm-there` gap).
    */
-  firstMateHere: () => Promise<boolean>;
+  gmHere: () => Promise<boolean>;
   /** The arrive of a laid-out takeover (`IncomingHomeMove.takeOver`), and where it lays its files. */
   arrive: (order: {
     move: string;
@@ -216,7 +216,7 @@ export type TakeOverHereOptions = {
   filesOf: (move: string) => string;
   /**
    * Takes up a takeover a restart cut short (`IncomingHomeMove.recover`):
-   * its addresses and home number when its first mate is in place here, or
+   * its addresses and home number when its GM is in place here, or
    * null once it is undone.
    */
   recover?: (
@@ -232,7 +232,7 @@ export type TakeOverHereOptions = {
     inReach: () => { deviceId: string; name: string; gathers: boolean }[];
     ask: (deviceId: string, channel: CopyOrderChannel, args: unknown[]) => Promise<unknown>;
   };
-  /** The first mate started here: this computer's own work dials it from now on. */
+  /** The GM started here: this computer's own work dials it from now on. */
   started: (addresses: string[], homeNumber: number) => void;
   log: (line: string) => void;
   now?: () => number;
@@ -244,7 +244,7 @@ export type TakeOverHereOptions = {
 /**
  * A computer that keeps a copy taking over as the home (docs/devices.md,
  * "Taking over"). Only the window's ask starts it, written after the
- * captain confirmed the click on that computer (Touch ID or the password on
+ * person confirmed the click on that computer (Touch ID or the password on
  * a Mac, Windows Hello or the Windows password on a Windows PC): nothing here
  * decides by itself, and no timer does. It refuses while the home answers
  * this computer, lays the copy out as a move's files, with what the home
@@ -329,8 +329,8 @@ export class TakeOverHere {
           ? words.homeNeverTold
           : !own
             ? words.notJoined
-            : (await this.options.firstMateHere())
-              ? words.firstMateHere
+            : (await this.options.gmHere())
+              ? words.gmHere
               : null;
     if (refused || !home || !own || !copy.stream) {
       this.answer(ask.id, "refused", refused ?? words.noCopy);

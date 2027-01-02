@@ -24,7 +24,7 @@ import {
 } from "./nextCall.ts";
 import { type Entry, NUDGE } from "./refusalReplay.ts";
 import { projectFolder, sweepForks } from "./refusalReplayLive.ts";
-import { CLIENT_ENDED, claudeAccountFolder, claudeCrewClient, claudeCrewFolder } from "./runner.ts";
+import { CLIENT_ENDED, claudeAccountFolder, claudeStudioClient, claudeStudioFolder } from "./runner.ts";
 
 /** Requests a fork may make before it ends without the call. */
 const MAX_TURNS = 6;
@@ -122,7 +122,7 @@ function lineAnswers(
  * (`workingCopy`), for the client to resume as session `sessionId`: every mention of the recorded
  * working copy, of the client's folder name for it and of the recorded session's id names the
  * fork's own instead. The client then finds the environment its history recorded and tells the model
- * of no move; INF-9707's forks, run from a scratch folder, were told their working directory had
+ * of no move; an earlier task's forks, run from a scratch folder, were told their working directory had
  * moved and was no git repository, and spent their next call checking. `cwd` is the folder the last
  * environment row names, moved likewise, and never a folder outside `root`.
  */
@@ -219,7 +219,7 @@ export async function nextCallOnce(
   const place = relocated(fork, root, forkId);
   const cwd = place.cwd;
   mkdirSync(cwd, { recursive: true });
-  // What a read prints lies outside the working copy, as a crewmate's own files would.
+  // What a read prints lies outside the working copy, as a helper's own files would.
   const answers = join(scratch, "answers");
   mkdirSync(answers, { recursive: true });
   const folder = join(input.configDir, "projects", projectFolder(cwd));
@@ -344,18 +344,18 @@ export type NextCallCase = { id: string; fork: () => NextCallFork | Promise<Next
 
 /**
  * Run a round's cases in order on the named account's own Claude folder, only under the Claude
- * crewmate's client, as the refusal replay's round does (`replayLive`). A failed case stops the
- * round: no automatic retry on the captain's account.
+ * helper's client, as the refusal replay's round does (`replayLive`). A failed case stops the
+ * round: no automatic retry on the person's account.
  */
 export async function nextCallLive<C extends NextCallCase>(
   cases: readonly C[],
   input: { userData: string; account: string; model: string; scratchRoot: string },
   onAnswer: (c: C, answer: NextCallAnswer) => void,
-  deps: { underClient?: () => boolean; crewFolder?: string; once?: typeof nextCallOnce } = {},
+  deps: { underClient?: () => boolean; studioFolder?: string; once?: typeof nextCallOnce } = {},
 ): Promise<"finished" | "failed" | typeof CLIENT_ENDED> {
-  const underClient = deps.underClient ?? claudeCrewClient();
+  const underClient = deps.underClient ?? claudeStudioClient();
   if (!underClient()) throw new Error("A live next-call round must run under the Claude helper's own client");
-  const configDir = claudeAccountFolder(input.userData, input.account, deps.crewFolder ?? claudeCrewFolder());
+  const configDir = claudeAccountFolder(input.userData, input.account, deps.studioFolder ?? claudeStudioFolder());
   const once = deps.once ?? nextCallOnce;
   sweepForks(configDir, input.scratchRoot);
   try {

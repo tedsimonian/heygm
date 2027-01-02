@@ -1,15 +1,15 @@
 import { boardWithoutClosed } from "@shared/boardWithoutClosed";
 import type { Card } from "@shared/cards";
-import {
-  type CrewPicture,
-  type CrewResultText,
-  type CrewTranscript,
-  type CrewTranscriptRead,
-  emptyTranscript,
-} from "@shared/crewTranscript";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { onLanguageChange } from "@shared/i18n/current";
 import { foldForSearch } from "@shared/searchText";
+import {
+  emptyTranscript,
+  type StudioPicture,
+  type StudioResultText,
+  type StudioTranscript,
+  type StudioTranscriptRead,
+} from "@shared/studioTranscript";
 import {
   BOARD_RECENT_MS,
   diffTaskBoards,
@@ -59,14 +59,14 @@ export { withMoves } from "./taskView";
  * Every view is built from SQLite and live host facts at read time - flags
  * derived, never stored (principle 4). The emitter listens on
  * `TaskService.onChange`, which fires after the commit: each inserted
- * timeline event becomes a `task_event` FmEvent (its text authored as the
+ * timeline event becomes a `task_event` GmEvent (its text authored as the
  * feed line, `src/core/tasks/taskFeed.ts`), each touched row a
  * `task_changed`, and the board is pushed once per coalescing window, like
- * `inf:cards`: whole on `inf:tasks` first and after rows vanish, otherwise
- * as what changed on `inf:tasks:delta`. A client that misses a push resyncs
- * from `inf:tasks:board`; `seq` tells it which is newer.
+ * `gm:cards`: whole on `gm:tasks` first and after rows vanish, otherwise
+ * as what changed on `gm:tasks:delta`. A client that misses a push resyncs
+ * from `gm:tasks:board`; `seq` tells it which is newer.
  *
- * The board keeps what its last build read (`BoardCache`; INF-2078, the row
+ * The board keeps what its last build read (`BoardCache`; an earlier task, the row
  * cache): one change rebuilds only the rows it reached - the rows the
  * writer touched, the rows at the other ends of their edges, their parents,
  * the active rows whose standing waits name them, and any row whose card
@@ -85,10 +85,10 @@ export { withMoves } from "./taskView";
  *
  * The board is the LIVE set (open, active, closed within BOARD_RECENT_MS,
  * and the parents of those) plus every pinned task whatever its age, which
- * brings no old parent along (INF-3127); other history stays in the
+ * brings no old parent along; other history stays in the
  * database and is read one task at a time (design section 9.1).
  *
- * After the first push the push is `inf:tasks:delta`, at any board size:
+ * After the first push the push is `gm:tasks:delta`, at any board size:
  * the snapshot is still brought up to date after the commit, but only its
  * difference from the last push crosses, on the same `seq`. The delta is
  * a DIFF of two snapshots, never a replay of the writer's bookkeeping, so
@@ -139,8 +139,8 @@ export function taskChangeTriggers(change: TaskChange): string[] {
  * facts these move (its pause blockers, reach and messages), which the update
  * reads again (`BoardReads.recheckMoves`). The board update re-reading every
  * shown row's facts too ran that work twice, and made the update after a
- * card change cost three times one after a task write on a long record
- * (INF-12309). A project's change moves the repository name on closed rows
+ * card change cost three times one after a task write on a long record.
+ * A project's change moves the repository name on closed rows
  * as well, which the pass never reads, a language change moves the words of
  * every row, and an unnamed change may move anything, so those keep the
  * board update's re-read.
@@ -168,7 +168,7 @@ function onNextTurn(run: () => void): () => void {
  * due before the timer. The immediate keeps the send off the timers: sent
  * from one, the send ran just after a heartbeat, and the turn it let a read
  * take (`boardRead`) came before the next, the two one stall of 223 ms on
- * hosted Linux (INF-16804).
+ * hosted Linux.
  */
 export function onTurnAfterTimers(run: () => void): () => void {
   let immediate: ReturnType<typeof setImmediate> | undefined;
@@ -208,7 +208,7 @@ export class TaskProtocol {
     | { send: () => void; cancel: () => void; sent: Promise<void>; settle: () => void }
     | undefined;
   private disposed = false;
-  /** Each live row's live facts as the last presentation pass read them (`factsKey`): a move counts the crew again. */
+  /** Each live row's live facts as the last presentation pass read them (`factsKey`): a move counts the studio again. */
   private readonly postures = new Map<string, string>();
   /** The posture each live row's last `task_changed` carried, as JSON (`carried`). */
   private readonly announced = new Map<string, string | undefined>();
@@ -368,7 +368,7 @@ export class TaskProtocol {
    * Whether the board and the row's last `task_changed` already carry these facts
    * (`factsKey`, and the posture alone). A write's own push carries its row, and
    * its `task_changed` its posture, so the pass after it publishes nothing more and
-   * sends no second board push. The crew's stage takes posture only from
+   * sends no second board push. The studio's stage takes posture only from
    * `task_changed`, so the board alone is not enough: a waiter its blocker's push
    * rebuilt is published again. A row written since the board was built takes its
    * facts at the push still to come, unless that push borrows an earlier pass's
@@ -426,23 +426,23 @@ export class TaskProtocol {
   }
 
   /**
-   * The board a window, a phone or a command reads (`inf:tasks:board`).
+   * The board a window, a phone or a command reads (`gm:tasks:board`).
    * With no board built, as at the app's start or after rows vanished
    * wholesale, it builds one a page per turn as a push does (`warm`) and
    * answers once the last part is in. `board` finishes those parts at
    * once, and at the start of a long record that one read held the main
-   * thread 340 ms on hosted Linux (INF-15928).
+   * thread 340 ms on hosted Linux.
    */
   async boardRead(read?: TaskBoardRead): Promise<TaskBoard> {
     const waited = await this.built();
     // The answer is sent whole, so it takes a turn of its own, once any push
     // built is out: the last part's turn also builds the push, and asked for
     // on the same turn as the send's, the two shared one, about 190 ms of the
-    // main thread on hosted Linux at a record the captain's size (INF-16804).
+    // main thread on hosted Linux at a record the person's size.
     // A read that waited for no part is asked on the turn of whatever ran
     // before it was heard, so its own turn comes past the next due timers:
-    // behind a presentation pass while nine crewmates started, the two were
-    // one stall of 267 ms on hosted Linux (INF-17207).
+    // behind a presentation pass while nine helpers started, the two were
+    // one stall of 267 ms on hosted Linux.
     await this.sending?.sent;
     const turn = waited ? this.nextTurn : this.sendTurn;
     await new Promise<void>((resolve) => turn(resolve));
@@ -455,7 +455,7 @@ export class TaskProtocol {
    * answers nothing and starts the build a page per turn, as `boardRead`
    * does, so a later read finds it built; `board` would finish the parts at
    * once, about 0.6 s of the main thread at the start of a long record in
-   * memory and about 3 s with a cold file cache (INF-17647).
+   * memory and about 3 s with a cold file cache.
    */
   builtBoard(): TaskBoard | undefined {
     if (this.disposed) return undefined;
@@ -528,7 +528,7 @@ export class TaskProtocol {
    * Closed work the panel does not list - dropped work of any age, any work
    * closed before the board's window, and a question, decision or operation
    * closed within it (the panel lists only work as landed) - whose key, title or goal holds
-   * the typed text (FI3-579 piece 3). Empty text finds nothing, so nothing
+   * the typed text. Empty text finds nothing, so nothing
    * earlier is ever listed unasked. Newest closed first, at most
    * `SEARCH_LIMIT`; card and report text is never searched. The record
    * process finds the matches when the host has one (`searchClosed`), so a
@@ -584,7 +584,7 @@ export class TaskProtocol {
   /**
    * The tasks with exactly these keys, live or closed at any age, in one
    * read of the key index: the window's lookup of the keys it draws, never
-   * a search of the closed history per key (INF-3896).
+   * a search of the closed history per key.
    */
   byKeys(keys: readonly string[]): TaskView[] {
     const found = this.options.tasks.getManyByKey(keys);
@@ -602,10 +602,10 @@ export class TaskProtocol {
   }
 
   /**
-   * The task's crewmate's session as its Crewmate tab reads it: an empty
-   * transcript for a task no crewmate ran, or where nothing reads sessions.
+   * The task's helper's session as its Helper tab reads it: an empty
+   * transcript for a task no helper ran, or where nothing reads sessions.
    */
-  crewmate(id: string): CrewTranscript {
+  helper(id: string): StudioTranscript {
     const { tasks } = this.options;
     const record = tasks.get(id);
     if (!record) throw new Error(`Unknown task "${id}".`);
@@ -617,29 +617,29 @@ export class TaskProtocol {
   }
 
   /**
-   * The Crewmate tab's read: the transcript, or, when the reader names the
+   * The Helper tab's read: the transcript, or, when the reader names the
    * revision it holds and nothing moved since, that it still stands. A
    * reader that `takesTails` and names one of the task's latest few
    * revisions gets only the lines from the first one that moved
-   * (`crewmate-transcript-tails.md`).
+   * (`helper-transcript-tails.md`).
    */
-  crewmateRead(id: string, held?: string, takesTails = false): CrewTranscriptRead {
-    const transcript = this.crewmate(id);
+  helperRead(id: string, held?: string, takesTails = false): StudioTranscriptRead {
+    const transcript = this.helper(id);
     if (held === undefined) return transcript;
     if (held === transcript.revision)
       return { taskId: transcript.taskId, revision: transcript.revision, unchanged: true };
     return (takesTails && this.options.transcript?.tail(transcript, held)) || transcript;
   }
 
-  /** One call's whole result in the task's crewmate's session; null when it is gone. */
-  crewmateResult(id: string, ref: string): CrewResultText | null {
+  /** One call's whole result in the task's helper's session; null when it is gone. */
+  helperResult(id: string, ref: string): StudioResultText | null {
     const record = this.options.tasks.get(id);
     if (!record) throw new Error(`Unknown task "${id}".`);
     return this.options.transcript?.result(record, ref) ?? null;
   }
 
-  /** One picture a call's result holds in the task's crewmate's session; null when it is gone. */
-  crewmatePicture(id: string, ref: string): CrewPicture | null {
+  /** One picture a call's result holds in the task's helper's session; null when it is gone. */
+  helperPicture(id: string, ref: string): StudioPicture | null {
     const record = this.options.tasks.get(id);
     if (!record) throw new Error(`Unknown task "${id}".`);
     return this.options.transcript?.picture(record, ref) ?? null;
@@ -799,9 +799,9 @@ export class TaskProtocol {
 
   /**
    * Build the board now and send it on a turn of its own (`sendTurn`). On a
-   * record the captain's size, building the start's first push and writing
+   * record the person's size, building the start's first push and writing
    * it whole for the connection's journal held the main thread about 180 ms
-   * on one turn on hosted Linux, about 70 ms of it the build (INF-16804). A
+   * on one turn on hosted Linux, about 70 ms of it the build. A
    * push that comes while a built board waits sends that one first, so each
    * delta applies to the board before it.
    */
@@ -832,9 +832,9 @@ export class TaskProtocol {
         // What changed, at any size (`taskBoardDeltaSchema`); rows that vanished
         // push the board whole again.
         if (base && !whole) {
-          this.options.emit("inf:tasks:delta", diffTaskBoards(base, board));
+          this.options.emit("gm:tasks:delta", diffTaskBoards(base, board));
         } else {
-          this.options.emit("inf:tasks", board);
+          this.options.emit("gm:tasks", board);
         }
         this.lastPushed = board;
       } finally {
@@ -858,10 +858,10 @@ export class TaskProtocol {
     sending.send();
   }
 
-  // ---- the row cache (INF-2078; boardCache.ts) ----------------------------
+  // ---- the row cache (boardCache.ts) ----------------------------
 
   /**
-   * Build the board from nothing a part per turn, then push it (INF-3453).
+   * Build the board from nothing a part per turn, then push it.
    * A push from nothing - the first, or the one after rows vanished
    * wholesale - reads every row the board shows, and on a long record's
    * week that one stretch held the main thread past the freeze line; the
@@ -946,7 +946,7 @@ export class TaskProtocol {
    * the build has not viewed yet reads its facts as it is viewed; so the
    * start's first pass, which republishes every live row, re-views none of the
    * rows the build viewed alike, which on a long record held the main thread
-   * past the freeze line (INF-15928).
+   * past the freeze line.
    */
   private viewedApart(
     warming: Warming,
@@ -1017,7 +1017,7 @@ type Warming = {
  * event is feed-worthy (so a client never authors one), else the timeline
  * line as recorded.
  */
-export function taskEventOf(record: TaskRecord, event: TaskEvent): FmEvent {
+export function taskEventOf(record: TaskRecord, event: TaskEvent): GmEvent {
   const line = taskFeedLine(record, event);
   return {
     type: "task_event",

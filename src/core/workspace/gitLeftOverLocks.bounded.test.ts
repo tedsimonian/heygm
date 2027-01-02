@@ -1,6 +1,6 @@
 /**
  * The rule for which files the app removes after a failed git cleanup
- * (INF-14087: "an empty lock file that a stopped git run left beside a branch
+ * ("an empty lock file that a stopped git run left beside a branch
  * in a project's git folder no longer keeps that project's git cleanup
  * failing"): it removes a file from a project's git folder only when that file
  * is an empty lock on a ref or its history at least an hour old, and it
@@ -21,7 +21,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const PLACES = [
   { path: "HEAD.lock", onARef: true },
   { path: "refs/heads/main.lock", onARef: true },
-  // The two INF-14069 found.
+  // The two an earlier task found.
   { path: "refs/remotes/pr/320.lock", onARef: true },
   { path: "refs/remotes/origin/heygm/main-rerun-flake-guard-fd6a.lock", onARef: true },
   { path: "logs/HEAD.lock", onARef: true },

@@ -16,12 +16,12 @@ import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { BrowserControl } from "../browser/browserControl";
 import type { BrowsersCore } from "../browser/browserRecord";
-import type { BrowserAnswer } from "../browser/crewmateCommands";
-import type { CrewmateBrowser } from "../browser/taskBrowsers";
+import type { BrowserAnswer } from "../browser/helperCommands";
+import type { HelperBrowser } from "../browser/taskBrowsers";
 import type { TaskFiles } from "../files/taskFiles";
 import type { IntegrationAnswer, TaskIntegrations } from "../integrations";
 import { JobManager } from "../jobs/jobManager";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../pi/helperTaskTools";
 import type { BoundTool } from "../session/tools";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { isBridgedAppTool } from "./appToolRegistry";
@@ -56,7 +56,7 @@ function page(title: string, did: string, extra: Partial<BrowserAnswer> = {}): B
   };
 }
 
-function standIn(title: string): CrewmateBrowser & { calls: { op: string; input: unknown }[] } {
+function standIn(title: string): HelperBrowser & { calls: { op: string; input: unknown }[] } {
   const calls: { op: string; input: unknown }[] = [];
   const record =
     (op: string, answer: () => Promise<BrowserAnswer>) =>
@@ -282,17 +282,17 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
     expect(browser.calls.filter((call) => call.op === "inspect")).toEqual([]);
   });
 
-  // Outside issue #743: a refusal kept while the captain held the browser must not answer after Return control.
+  // Outside issue #743: a refusal kept while the person held the browser must not answer after Return control.
   it("runs the next command afresh instead of serving a kept refusal over who held the browser", async () => {
     const channel = await openChannel();
     const browser = standIn("Sign in");
-    const captainHeld = new BrowserControl({
-      browsers: new Map([["task-a", { control: "captain" }]]),
+    const personHeld = new BrowserControl({
+      browsers: new Map([["task-a", { control: "person" }]]),
     } as unknown as BrowsersCore).held("task-a") as BrowserAnswer;
     let release: (() => void) | undefined;
     browser.inspect = vi
-      .fn<CrewmateBrowser["inspect"]>()
-      .mockImplementationOnce(() => new Promise((done) => (release = () => done(captainHeld))))
+      .fn<HelperBrowser["inspect"]>()
+      .mockImplementationOnce(() => new Promise((done) => (release = () => done(personHeld))))
       .mockImplementation(standIn("Sign in").inspect);
     const granted = channel.grant("task-a", { browser });
     const limit = { [SHELL_CAP_ENV]: "1500" };
@@ -307,7 +307,7 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
   });
 
   it("returns a command's answer through Pi's shell when the app is held up past the shell's limit", async () => {
-    // INF-531: on a loaded Mac the app's process did not run from before the
+    // On a loaded Mac the app's process did not run from before the
     // channel's deadline until after Pi's limit. When it ran again, Pi's
     // limit turned a look into a background job before its answer came
     // back. The channel now tells Pi's shell that the command reached it.
@@ -327,7 +327,7 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
     const cap = 1_500;
     // The shell's limit and the channel's deadline run on a clock the test
     // moves, so the look reaches the browser before either runs out however
-    // long a loaded Mac takes to start the launcher (INF-1175).
+    // long a loaded Mac takes to start the launcher.
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const running = jobs.run({
       ownerId: "task-a",
@@ -352,7 +352,7 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
     expect(browser.inspect).toHaveBeenCalledTimes(1);
   });
 
-  // INF-2004: interrupted load claims may repeat, but an effectful command may not.
+  // Interrupted load claims may repeat, but an effectful command may not.
   it("keeps a timed-out browser action terminal and never labels it as a repeatable claim", async () => {
     const channel = await openChannel();
     const browser = standIn("Sign up");
@@ -375,7 +375,7 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
     expect(browser.act).toHaveBeenCalledTimes(1);
   });
 
-  // INF-2004: curl's documented timeout exit is a lost answer, not a refusal.
+  // Curl's documented timeout exit is a lost answer, not a refusal.
   // Inject that transport result at curl's executable seam while running the
   // real launcher; no real task key, network destination or app state is used.
   it("marks transport timeouts recoverable only for native load claims and launch receipts", async () => {
@@ -401,7 +401,7 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
     );
     expect(claim.exitCode).toBe(1);
     expect(decode(claim.stdout)).toMatchObject({ code: "CLAIM_UNAVAILABLE" });
-    // INF-2228: a receipt timeout repeats only receipt bookkeeping, never launch.
+    // A receipt timeout repeats only receipt bookkeeping, never launch.
     const receipt = await shell(
       fixture,
       [
@@ -430,9 +430,9 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
     }
   });
 
-  // INF-17304: a refused, reset or cut connection (curl's exits 7, 18, 52, 55 and 56) got a
+  // A refused, reset or cut connection (curl's exits 7, 18, 52, 55 and 56) got a
   // claim no whole answer, so it may ask again; a key file that went (exit 26) is a refusal,
-  // and no other command may repeat. INF-17308: a started run's receipt may ask again too, under
+  // and no other command may repeat. A started run's receipt may ask again too, under
   // its own code.
   it("marks a lost connection recoverable only for native load claims and receipts", async () => {
     const dir = scratchDir("heygm-axi-transport-lost-");
@@ -487,7 +487,7 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
     expect(decode(click.stdout)).toMatchObject({ code: "NO_CHANNEL" });
   });
 
-  // INF-8835: a command process per ask cost waiting runs about four processors.
+  // A command process per ask cost waiting runs about four processors.
   // The wrapper's claims, receipts and peak requests are answered by the app itself; its other
   // commands still run in a process of their own.
   it("answers load claims, receipts and peak requests without a command process, with the words one would print", async () => {
@@ -599,13 +599,13 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
       code: "VALIDATION_ERROR",
     });
     expect(claims).toHaveLength(1);
-    // INF-10486 run-peak-line: every started run asks for its peak as it ends.
+    // An earlier task run-peak-line: every started run asks for its peak as it ends.
     const peak = await load(["peak", "--caller", "4242"]);
     expect(peak.exitCode).toBe(0);
     expect(peak.stdout).toBe(
       "peak memory 3994 MiB measured of 512 MiB declared (summed resident memory of the run's processes, highest of 41 readings, one every 2 seconds)\n",
     );
-    // INF-17878's plan: a peak that counts graphics and compressed memory says so.
+    // A plan: a peak that counts graphics and compressed memory says so.
     const heldPeak = await load(["peak", "--caller", "4243"]);
     expect(heldPeak.stdout).toBe(
       "peak memory 3994 MiB measured of 512 MiB declared (summed memory, graphics and compressed memory included, of the run's processes, highest of 41 readings, one every 2 seconds)\n",
@@ -620,7 +620,7 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
   });
 
   it("counts the shell's limit from when the shell started, while that shell can still answer", async () => {
-    // INF-181: a click that finishes after the start-counted deadline, and
+    // A click that finishes after the start-counted deadline, and
     // before the receipt-counted one, must answer running. Receipt counting
     // would return the click.
     const channel = await openChannel();
@@ -709,7 +709,7 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
   });
 });
 
-// INF-775 piece 1, the captain's q1: one command on the task channel, discover then call.
+// The person's q1: one command on the task channel, discover then call.
 describe("the heygm-integrations-axi command", () => {
   /** A task's integrations as `IntegrationsService.forTask` answers them; every call recorded. */
   function integrationsStandIn(): TaskIntegrations & { calls: unknown[][] } {
@@ -773,7 +773,7 @@ describe("the heygm-integrations-axi command", () => {
     expect((await shell(granted, ["snapshot"])).stdout).toContain("code: NO_TOOL");
   });
 
-  // INF-7339 piece 3: ask-ahead sends one JSON list of rows to the task's integrations, and refuses anything else before asking.
+  // Ask-ahead sends one JSON list of rows to the task's integrations, and refuses anything else before asking.
   it("asks ahead with one JSON list of rows, and refuses rows that are not one list", async () => {
     const channel = await openChannel();
     const asked: unknown[] = [];
@@ -808,7 +808,7 @@ describe("the heygm-integrations-axi command", () => {
   });
 });
 
-// The captain's choice for INF-2468: read any file on another of their
+// The person's choice for an earlier task: read any file on another of their
 // computers through one command, with no click, each copy one line on the record.
 describe("the heygm-files-axi command", () => {
   /** A task's files command as `FileRouter.forTask` answers it; every list and copy recorded. */
@@ -927,11 +927,11 @@ describe("the heygm-files-axi command", () => {
   });
 });
 
-// Intent: INF-1085 piece 1 and INF-1093's accepted exact-operation boundary.
+// Intent: Earlier tasks' accepted exact-operation boundary.
 // Disposable adapters prove orchestration, NOT native custody or authentication.
 describe("the Secrets command's disposable operation proof", () => {
   it("sets HEYGM_AXI_BASH on Windows grants from windowsBash and omits it elsewhere", async () => {
-    // Intent: INF-9314 part 2 item 2.
+    // Intent: An earlier task item 2.
     const winChannel = await AxiChannel.open({
       spawner: forkChildProcess(fixture.entry),
       binDir: BIN_DIR,
@@ -968,34 +968,34 @@ describe("the Secrets command's disposable operation proof", () => {
   });
 
   it("runs all 24 bridged app-tool verbs a launcher runs through the real launchers, blocks forged keys, enforces exit codes, and parks slow verbs", async () => {
-    // Intent: INF-9584 part 1 (command-bridge) — every verb through the real launcher,
+    // Intent: An earlier task (command-bridge) — every verb through the real launcher,
     // forged key reaches nothing, refusals exit 1, malformed calls exit 2, slow verbs park.
     const channel = await openChannel();
     const calls: Array<{ tool: string; params: Record<string, unknown> }> = [];
     const slowGate = deferred<{ text: string }>();
 
-    const boundTools: BoundTool[] = CREWMATE_TOOLS.filter((spec) =>
-      isBridgedAppTool(spec.name),
-    ).map((spec) => ({
-      name: spec.name,
-      label: spec.name,
-      description: spec.description,
-      parameters: spec.parameters,
-      run: async (params) => {
-        const record = params as Record<string, unknown>;
-        calls.push({ tool: spec.name, params: record });
-        if (spec.name === "report" && record.text === "REFUSE_ME") {
-          throw new Error("Report refused by owner.");
-        }
-        if (spec.name === "github_read" && record.path === "/slow") {
-          return slowGate.promise;
-        }
-        return { text: JSON.stringify({ tool: spec.name, ok: true }) };
-      },
-    }));
+    const boundTools: BoundTool[] = HELPER_TOOLS.filter((spec) => isBridgedAppTool(spec.name)).map(
+      (spec) => ({
+        name: spec.name,
+        label: spec.name,
+        description: spec.description,
+        parameters: spec.parameters,
+        run: async (params) => {
+          const record = params as Record<string, unknown>;
+          calls.push({ tool: spec.name, params: record });
+          if (spec.name === "report" && record.text === "REFUSE_ME") {
+            throw new Error("Report refused by owner.");
+          }
+          if (spec.name === "github_read" && record.path === "/slow") {
+            return slowGate.promise;
+          }
+          return { text: JSON.stringify({ tool: spec.name, ok: true }) };
+        },
+      }),
+    );
 
     const granted = channel.grantAppTools("bridge-task", boundTools, (command) => ({
-      task: "INF-9584",
+      task: "HGM-9584",
       from: command,
     }));
 
@@ -1286,7 +1286,7 @@ describe("the Secrets command's disposable operation proof", () => {
       const res = await shell(granted, [c.verb, ...c.argv], {}, c.command);
       expect(res.exitCode, `${c.command} ${c.verb}: ${res.stdout}`).toBe(0);
       expect(calls, `${c.command} ${c.verb}`).toEqual([{ tool: c.tool, params: c.expected }]);
-      // A success that answers its call points at no help (INF-13056's forgiving-calls part).
+      // A success that answers its call points at no help (an earlier task's forgiving-calls part).
       expect(res.stdout, `${c.command} ${c.verb}`).not.toContain("--help");
     }
 
@@ -1295,7 +1295,7 @@ describe("the Secrets command's disposable operation proof", () => {
     expect(home.exitCode).toBe(0);
     expect(decode(home.stdout)).toMatchObject({
       command: "heygm-task-axi",
-      task: "INF-9584",
+      task: "HGM-9584",
       from: "heygm-task-axi",
     });
 
@@ -1398,13 +1398,13 @@ describe("the Secrets command's disposable operation proof", () => {
   });
 });
 
-// Intent: INF-9584's approved plan, part 6 (`switch`), and its review: a
+// Intent: An approved plan, part 6 (`switch`), and its review: a
 // command's answer names the app's tools in the words its task's grant
 // records, wherever in the call the browser words it.
 describe("a browser command's words", () => {
   it("names the app's tools in its grant's words", async () => {
     const channel = await openChannel();
-    const withdrawing = (): CrewmateBrowser => ({
+    const withdrawing = (): HelperBrowser => ({
       ...standIn("Sign in"),
       close: async () => ({
         text: `Withdrew your request. Close your request card with ${appTool("close_card")} if it is still up.`,

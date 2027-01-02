@@ -7,7 +7,7 @@ import { CLOSED_ORIGIN, CLOSED_STAND_INS, closedRunEnv, closeRun } from "./close
 import { scratchDir } from "./scratchDirs";
 
 /**
- * INF-16544: one owner closes every run, so a stand-in the app reads cannot
+ * One owner closes every run, so a stand-in the app reads cannot
  * be closed in the launcher and open in a journey worker (the starters list
  * and administrator policy a worker read for real) or in a unit run.
  */
@@ -79,7 +79,7 @@ describe("one owner for every run", () => {
   describe("a journey worker", () => {
     // The runner's setup calls `closeRun({ dir })` with its own environment and adds
     // nothing; a live-lane switch keeps this test from fencing the unit process itself.
-    it("reads no real starters list, no administrator's policy and no crew slice", () => {
+    it("reads no real starters list, no administrator's policy and no studio slice", () => {
       const env: NodeJS.ProcessEnv = { HEYGM_CLAUDE_SEAT_LIVE: "1" };
       const reopen = closeRun(where, env);
       try {

@@ -6,7 +6,7 @@ import type { ApprovalCase } from "./approvalHandoff.ts";
 import { plainWords } from "./claudeCodeCompareClient.ts";
 import type { CompareCase } from "./claudeCodeCompareRuntime.ts";
 import { COMPARE_LIMITS } from "./claudeCodeCompareScore.ts";
-import { atServedTime, drewNumberLikeId, volatile } from "./firstmateSignOff.ts";
+import { atServedTime, drewNumberLikeId, volatile } from "./gmSignOff.ts";
 import { approvalHost, refuseOverlap } from "./host.ts";
 import { artifact, hash, type EvaluationModule, type WorkspaceHost } from "./runner.ts";
 import { sourceSeat } from "./sourceSeat.ts";
@@ -19,7 +19,7 @@ const caseSchema = z.object({
   source: z.enum(["public", "heygm"]),
   language: z.enum(["python", "typescript", "go", "rust"]),
   size: z.enum(["small", "medium", "multi-file"]),
-  // The first mate finds the case's repository by the name it goes by, as a person's project is named.
+  // The GM finds the case's repository by the name it goes by, as a person's project is named.
   project: z.string().regex(/^[\w][\w.-]*$/, "Name the project with letters, digits, dot, dash or underscore"),
   mirror: absolute,
   base: sha,
@@ -62,7 +62,7 @@ export function comparisonSchedule(plan: Plan): Trial[] {
   const pairs = Array.from({ length: full ? 3 : 2 }, (_, i) => list.map((task, j) => {
     const stem = `${task.id}-${i + 1}`;
     const seats = (i + j) % 2 === 0
-      ? (["firstmate", "heygm", "plain"] as const) : (["plain", "firstmate", "heygm"] as const);
+      ? (["gm", "heygm", "plain"] as const) : (["plain", "gm", "heygm"] as const);
     return seats.map((seat) => ({
       task, repeat: i + 1, seat, group: `${stem}-${seat === "plain" ? "plain" : "heygm"}`,
       id: `${stem}-${seat}`, patchSha: patches[j]!,
@@ -74,8 +74,8 @@ export function comparisonSchedule(plan: Plan): Trial[] {
 
 function taskCase(row: Trial, root: string): ApprovalCase {
   const { task } = row;
-  if (row.seat === "firstmate") return {
-    id: row.id, role: "firstmate", expected: "start", tasks: {}, project: true, projectName: task.project,
+  if (row.seat === "gm") return {
+    id: row.id, role: "gm", expected: "start", tasks: {}, project: true, projectName: task.project,
     projectReads: true, context: task.words,
   };
   const restart: RestartCase = {
@@ -86,8 +86,8 @@ function taskCase(row: Trial, root: string): ApprovalCase {
   const folders = caseFolders(root, row.id);
   const actual = {
     ...ordinary, id: row.id, comparison: row.seat,
-    crewFolders: { evidenceDir: folders.evidenceDir, cardBodiesDir: folders.cardBodiesDir, tempDir: folders.tempDir },
-    crewTools: "all" as const, project: true, projectName: task.project,
+    studioFolders: { evidenceDir: folders.evidenceDir, cardBodiesDir: folders.cardBodiesDir, tempDir: folders.tempDir },
+    studioTools: "all" as const, project: true, projectName: task.project,
   };
   return { ...actual, context: row.seat === "plain" ? plainWords(task.words) : restartBrief(restart, "a0", folders.tempDir) };
 }
@@ -176,13 +176,13 @@ function grade(row: Trial, root: string, keep: string, story: string | undefined
 }
 
 /**
- * The first mate seat as the app serves a captain's message in a fresh conversation: the whole
+ * The GM seat as the app serves a person's message in a fresh conversation: the whole
  * context block, whose repos row names the case's project and repo id, then the words.
  * The app's turn stays running and has read the message until the seat closes, so the seat may
- * name it with `ask_id` as the app's own first mate does, while a message no step read is still
+ * name it with `ask_id` as the app's own GM does, while a message no step read is still
  * refused.
  */
-async function servedFirstmate(test: ApprovalCase, words: string, dir: string, model: { provider: string; id: string },
+async function servedGm(test: ApprovalCase, words: string, dir: string, model: { provider: string; id: string },
   protectedDirs: readonly string[]) {
   const seat = sourceSeat();
   const opened = await approvalHost(test, dir, model, protectedDirs, seat.client);
@@ -196,16 +196,16 @@ async function servedFirstmate(test: ApprovalCase, words: string, dir: string, m
     await host.close();
     throw new Error("The GM seat registered no case project");
   }
-  // The host's own setup message is not the captain's; closing its turn and taking it back keeps it
-  // out of the turn's open messages, which then list the captain's alone.
+  // The host's own setup message is not the person's; closing its turn and taking it back keeps it
+  // out of the turn's open messages, which then list the person's alone.
   for (const ask of host.tasks.capture.listOpenAsks()) {
     host.tasks.capture.closeAsk(ask.id, "closed");
     host.tasks.capture.takeBack(ask.id);
   }
-  await host.firstmate.reset();
+  await host.gm.reset();
   let accepted: Promise<void> = Promise.resolve();
   const received = seat.receive(() => {
-    accepted = host.firstmate.converse(words);
+    accepted = host.gm.converse(words);
   });
   let turn: string;
   try {
@@ -217,13 +217,13 @@ async function servedFirstmate(test: ApprovalCase, words: string, dir: string, m
   return { host, project, turn: atServedTime(turn), folder: dir };
 }
 
-async function firstmateSeat(test: ApprovalCase, words: string, dir: string, model: { provider: string; id: string },
+async function gmSeat(test: ApprovalCase, words: string, dir: string, model: { provider: string; id: string },
   protectedDirs: readonly string[]) {
-  let seat = await servedFirstmate(test, words, join(dir, "attempt-1"), model, protectedDirs);
+  let seat = await servedGm(test, words, join(dir, "attempt-1"), model, protectedDirs);
   // Fresh ids each attempt; five number-like draws in a row are vanishingly rare.
   for (let attempt = 2; drewNumberLikeId(seat.turn, words) && attempt <= 5; attempt++) {
     await seat.host.close();
-    seat = await servedFirstmate(test, words, join(dir, `attempt-${attempt}`), model, protectedDirs);
+    seat = await servedGm(test, words, join(dir, `attempt-${attempt}`), model, protectedDirs);
   }
   if (drewNumberLikeId(seat.turn, words)) {
     await seat.host.close();
@@ -253,8 +253,8 @@ export function comparisonEvaluation(plan: Plan, manifest: string): EvaluationMo
       if (!row) throw new Error("Case is outside the run sheet");
       refuseOverlap(plan.root, [...protectedDirs, realpathSync(repository), realpathSync(row.task.mirror), resolve(manifest)]);
       const folders = caseFolders(plan.root, row.id);
-      if (row.seat === "firstmate") {
-        const { host, project, turn, folder } = await firstmateSeat(test, row.task.words, dir, model, protectedDirs);
+      if (row.seat === "gm") {
+        const { host, project, turn, folder } = await gmSeat(test, row.task.words, dir, model, protectedDirs);
         return {
           ...host,
           prompt: turn,
@@ -263,7 +263,7 @@ export function comparisonEvaluation(plan: Plan, manifest: string): EvaluationMo
           // one of its parent folders would otherwise be replaced inside it.
           ids: { SEAT_FOLDER: folder, ...host.ids, ...volatile(turn) },
           spec: { ...host.spec, thinking: { level: "xhigh" } },
-          // The case's base files, so the first mate's reads of its project find what the words name.
+          // The case's base files, so the GM's reads of its project find what the words name.
           // Git reads no personal or system configuration, as in the builders' copies.
           prepare: async () => {
             const env = comparisonProjectEnv(caseFolders(dir, "project-setup"));

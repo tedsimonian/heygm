@@ -5,8 +5,8 @@ import type { Layout, PanelArrangement } from "./preferences";
 import { BUILTIN_SURFACES } from "./surfaces";
 
 /**
- * The one saved layout of the rails (INF-2344): every panel's slot and its
- * place in it, read and written the same way by the core, the first mate's
+ * The one saved layout of the rails: every panel's slot and its
+ * place in it, read and written the same way by the core, the GM's
  * panel action, the rails and Settings → Panels. Each slot lists its panels
  * in the order the rail draws them, top to bottom.
  *
@@ -80,7 +80,7 @@ function atMiddle(slot: SidePanelPlacement, listed: string[], added: string[]): 
 }
 
 /**
- * Where every panel sits now (INF-2344): the saved arrangement, with each
+ * Where every panel sits now: the saved arrangement, with each
  * panel it does not list written in.
  *
  * Before an arrangement is saved, every panel sits where the rails drew it
@@ -134,7 +134,7 @@ export function arrangePanels(layout: Layout, panels: readonly ArrangedPanel[]):
 }
 
 /**
- * Reset to defaults, as Settings → Panels and the first mate's panel reset
+ * Reset to defaults, as Settings → Panels and the GM's panel reset
  * write it: every panel back where it asks to be, in its own order. Shown,
  * hidden and collapsed stay; the More pick and the places saved before the
  * arrangement existed go too, so an older build agrees.
@@ -229,7 +229,7 @@ export function movePanel(
 }
 
 /**
- * A More row pick (captain's answer on INF-2344: "Yes, to the end of its
+ * A More row pick (person's answer on an earlier task: "Yes, to the end of its
  * slot, saved in the layout where you can see it"): the panel moves to its
  * slot's edge, where a full rail keeps panels longest.
  */
@@ -343,7 +343,7 @@ function longestRunOutside(before: PanelArrangement, after: PanelArrangement): s
 /**
  * Every panel the core knows, for the arrangement: each of the app's own
  * panels, gated or not, so a gated one has its place before its gate opens,
- * and every panel in the snapshot of the captain's own and added panels.
+ * and every panel in the snapshot of the person's own and added panels.
  * The create-your-own-panel slot is the app's chrome, always first on the
  * left rail, and never listed.
  */

@@ -9,8 +9,8 @@ import { CallsOverLink } from "./callsHere";
 import { CardOverlayController, type OverlayPanel } from "./cardOverlay";
 import { onPageLeft, pageLeft } from "./pageLeft";
 
-// Intent: INF-15581's approved plan, item 9, as INF-15591 builds it with the
-// captain's added words "make sure whenever the overlay hides we would end
+// Intent: An approved plan, item 9, as an earlier task builds it with the
+// person's added words "make sure whenever the overlay hides we would end
 // the call". A bounded check: every order of up to DEPTH steps, drawn from
 // a call started in the window or the overlay, the overlay opened, every way
 // it goes (its key, its page letting go on Escape or the hide button, a
@@ -18,25 +18,25 @@ import { onPageLeft, pageLeft } from "./pageLeft";
 // turned off, its page dying, quitting), the window in front or behind, Mute
 // from the window, the panel and the mute key, End from the window and the
 // panel, a voice move on the cards and a browser hand-off the voice pressed - run on the real
-// CardOverlayController, CallShare, CallsOverLink, CallChipController and pageLeft. The pages and the first mate are stand-ins
+// CardOverlayController, CallShare, CallsOverLink, CallChipController and pageLeft. The pages and the GM are stand-ins
 // that do what the renderer and the core do with a call; the stand-in pages
 // never end their own call as the overlay hides, so the main process's path
 // alone must keep the rule.
 //
 // Rules, each after every step. That at most one page captures the
 // microphone is not one: here only the stand-ins refuse a second call. The
-// first mate's own refusal of a second call is checked in
+// GM's own refusal of a second call is checked in
 // ../core/call/calls.test.ts instead.
-// 1. A call started in the overlay has been ended at the first mate by the
+// 1. A call started in the overlay has been ended at the GM by the
 //    time its panel goes out of sight, or by the end of the step its page died in.
 // 2. A mute from any place reaches the page holding the call.
 // 3. Once the holder goes, no page draws a call.
 // 4. While the overlay is switched on and the microphone is open, the
 //    call's row or its chip is on screen.
 // 5. A voice move runs on the cards whose front the voice was told, and
-//    nowhere else (review finding overlay-voice-moves-target, on INF-15533's
+//    nowhere else (review finding overlay-voice-moves-target, on an earlier task's
 //    ask "Put aside this current card and show me the next one"). A browser
-//    hand-off the voice pressed opens there too, and nowhere else (INF-15618's
+//    hand-off the voice pressed opens there too, and nowhere else (an earlier task's
 //    handoff: "Send both to the page naming its card, as voice moves do").
 
 const DEPTH = 4;
@@ -46,10 +46,10 @@ const MUTE_KEY = overlayAccelerator({ key: "m", ctrl: true, shift: true });
 type Page = {
   kind: "window" | "panel";
   alive: boolean;
-  /** The call this page holds, by the first mate's name for it. */
+  /** The call this page holds, by the GM's name for it. */
   holds: string | null;
   muted: boolean;
-  /** The calls this page started, as the first mate named them. */
+  /** The calls this page started, as the GM named them. */
   started: string[];
   /** What the viewer's "gone" reaches (../ipc/index.ts `viewerOf`). */
   goneListeners: (() => void)[];
@@ -111,7 +111,7 @@ class Broken extends Error {}
 function world() {
   const problems: string[] = [];
   const fail = (rule: string) => problems.push(rule);
-  const firstMate = { on: null as string | null, ended: new Set<string>(), named: 0 };
+  const gm = { on: null as string | null, ended: new Set<string>(), named: 0 };
   const pages: Page[] = [];
   const newPage = (kind: Page["kind"]): Page => {
     const page: Page = {
@@ -182,10 +182,10 @@ function world() {
       } else if (ask.kind === "end") endHere(holder);
     },
   });
-  // The first mate's end of a call reaches the page holding it, which lets the call go.
+  // The GM's end of a call reaches the page holding it, which lets the call go.
   const ended = (callId: string) => {
-    firstMate.ended.add(callId);
-    if (firstMate.on === callId) firstMate.on = null;
+    gm.ended.add(callId);
+    if (gm.on === callId) gm.on = null;
     for (const page of pages)
       if (page.holds === callId) {
         page.holds = null;
@@ -201,14 +201,14 @@ function world() {
     const callId = page.holds;
     if (callId !== null) ended(callId);
   };
-  // As the renderer's `startCall`: refused while any page draws a call; the first mate holds one at a time.
+  // As the renderer's `startCall`: refused while any page draws a call; the GM holds one at a time.
   const startCall = async (page: Page) => {
     if (!page.alive || page.holds !== null || share.on) return;
     const answer = await links.start(
       async () => {
-        if (firstMate.on !== null) return { started: false, reason: "busy" };
-        const callId = `call-${++firstMate.named}`;
-        firstMate.on = callId;
+        if (gm.on !== null) return { started: false, reason: "busy" };
+        const callId = `call-${++gm.named}`;
+        gm.on = callId;
         return { started: true, callId };
       },
       { onGone: (listener) => page.goneListeners.push(listener) },
@@ -216,7 +216,7 @@ function world() {
     const started = callStartedSchema.parse(answer);
     if (!started.started) return;
     page.started.push(started.callId);
-    if (!page.alive || firstMate.ended.has(started.callId)) return;
+    if (!page.alive || gm.ended.has(started.callId)) return;
     page.holds = started.callId;
     page.muted = false;
     share.tell(page, sharedOf(page));
@@ -225,7 +225,7 @@ function world() {
   // Rule 1's check, made as the panel goes out of sight.
   const outOfSight = (page: Page) => {
     for (const callId of page.started)
-      if (!firstMate.ended.has(callId)) fail("1: an overlay call is on as its panel hides");
+      if (!gm.ended.has(callId)) fail("1: an overlay call is on as its panel hides");
   };
 
   const timers = new Map<number, () => void>();
@@ -444,7 +444,7 @@ function world() {
     for (const page of pages)
       if (page.kind === "panel" && !page.alive)
         for (const callId of page.started)
-          if (!firstMate.ended.has(callId)) fail("1: an overlay call outlived its page");
+          if (!gm.ended.has(callId)) fail("1: an overlay call outlived its page");
     // Rule 3.
     if (holder() === null && share.on) fail("3: a call is drawn with no holder");
     for (const page of pages)

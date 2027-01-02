@@ -2,7 +2,7 @@ import { mock } from "node:test";
 import { GRADES_BUDGETS, LOAD_CLOCK_TICK_MS, startLoadClock } from "./budgets.ts";
 
 /**
- * INF-1614, the captain's approved test-clock change: the boxed classifier
+ * The person's approved test-clock change: the boxed classifier
  * proves the real request and answer, not how fast a busy Mac schedules a
  * cold client. Its process and scorer child run timeout callbacks on the
  * existing load clock. Performance runs keep the native wall clock.

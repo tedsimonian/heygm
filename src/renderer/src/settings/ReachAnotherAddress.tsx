@@ -8,9 +8,9 @@ import { SettingError } from "./settingRows";
 
 /**
  * Reach <name> at another address, under the Controlling row while the
- * first mate is out of reach (design skill `components/devices/RemoteControl`,
+ * GM is out of reach (design skill `components/devices/RemoteControl`,
  * docs/view.md "Out of reach: another address"): the button opens a field
- * and Try it, which this computer dials pinned to the first mate's key. Enter
+ * and Try it, which this computer dials pinned to the GM's key. Enter
  * tries it and Escape closes the field, which gives focus back to the button.
  */
 export function ReachAnotherAddress({
@@ -18,7 +18,7 @@ export function ReachAnotherAddress({
   away,
 }: {
   name: string;
-  /** The first mate is out of reach: the button is offered. */
+  /** The GM is out of reach: the button is offered. */
   away: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -26,7 +26,7 @@ export function ReachAnotherAddress({
   const [trying, setTrying] = useState(false);
   const [answer, setAnswer] = useState<ReachAtAnswer | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
-  // The reached line stays once the first mate is back, until this tab closes.
+  // The reached line stays once the GM is back, until this tab closes.
   if (!away && answer?.outcome !== "reached") return null;
   return (
     <ReachAnotherAddressView
@@ -106,7 +106,7 @@ export function ReachAnotherAddressView({
   const said = answer && answerWords(answer, name);
   const line = said && (
     <div
-      className="fm-devices-aside-say"
+      className="gm-devices-aside-say"
       role={answer?.outcome === "reached" ? "status" : "alert"}
       data-tone={answer?.outcome === "reached" ? undefined : "warn"}
       data-reach-answer={answer?.outcome}
@@ -116,7 +116,7 @@ export function ReachAnotherAddressView({
   );
   if (!open)
     return (
-      <div className="fm-devices-reach" data-reach-another="">
+      <div className="gm-devices-reach" data-reach-another="">
         {answer?.outcome !== "reached" && (
           <Button ref={opener} variant="secondary" size="sm" onClick={onOpen}>
             {m.settingsControllingReachOpen({ name })}
@@ -127,22 +127,22 @@ export function ReachAnotherAddressView({
     );
   return (
     <form
-      className="fm-devices-reach fm-devices-box"
+      className="gm-devices-reach gm-devices-box"
       data-reach-another="open"
       onSubmit={(event) => {
         event.preventDefault();
         if (!trying && draft.trim()) onTry();
       }}
     >
-      <label className="fm-devices-question" htmlFor="reach-another-address">
+      <label className="gm-devices-question" htmlFor="reach-another-address">
         {m.settingsControllingReachLabel({ name })}
       </label>
-      <div className="fm-devices-aside-say">
+      <div className="gm-devices-aside-say">
         {m.settingsControllingReachHint({ port: String(CONNECTION_PORT), name })}
       </div>
       {line}
       <SettingError error={problem} />
-      <div className="fm-devices-aside-actions">
+      <div className="gm-devices-aside-actions">
         <Input
           id="reach-another-address"
           mono

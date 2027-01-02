@@ -6,52 +6,52 @@
     <stringTable>
       <string id="SUPPORTED_HEYGM">HeyGM, in a version that knows the setting. An earlier version lists it in Settings and applies nothing.</string>
       <string id="HeyGM">HeyGM</string>
-      <string id="DisableBrowser">Turn off the crew's browser</string>
-      <string id="DisableBrowser_Explain">Enabled: HeyGM's crew opens no web page in a browser of its own on this computer, and a task has no Browser tab. A browser already open closes.
+      <string id="DisableBrowser">Turn off the studio's browser</string>
+      <string id="DisableBrowser_Explain">Enabled: HeyGM's studio opens no web page in a browser of its own on this computer, and a task has no Browser tab. A browser already open closes.
 
 Disabled or Not configured: this policy turns nothing off.
 
-Links and sign-ins a person opens keep opening in their default browser. A crew's shell can still run a command that opens the default browser, and Claude's own web fetch and web search tools keep working.</string>
+Links and sign-ins a person opens keep opening in their default browser. A studio's shell can still run a command that opens the default browser, and Claude's own web fetch and web search tools keep working.</string>
       <string id="DisableRemoteAccess">Turn off remote access</string>
-      <string id="DisableRemoteAccess_Explain">Enabled: nothing reaches HeyGM's first mate or crew on this computer from another device, and it reaches no other device. Phones, tablets and other computers can no longer pair or connect, built-in Tailscale, SSH setup, standby copies and phone notifications stop, and only this computer's own window and command line reach the first mate. Paired devices stay listed and connect again once the policy lifts.
+      <string id="DisableRemoteAccess_Explain">Enabled: nothing reaches HeyGM's GM or studio on this computer from another device, and it reaches no other device. Phones, tablets and other computers can no longer pair or connect, built-in Tailscale, SSH setup, standby copies and phone notifications stop, and only this computer's own window and command line reach the GM. Paired devices stay listed and connect again once the policy lifts.
 
 Disabled or Not configured: this policy turns nothing off.</string>
       <string id="AllowRemoteAccess">Allow only some kinds of remote access</string>
-      <string id="AllowRemoteAccess_Explain">Enabled: only the kinds of remote connection you list reach HeyGM's first mate or crew on this computer, or are reached from it, and every other kind is closed. List each kind on a line of its own:
+      <string id="AllowRemoteAccess_Explain">Enabled: only the kinds of remote connection you list reach HeyGM's GM or studio on this computer, or are reached from it, and every other kind is closed. List each kind on a line of its own:
 
 phones: phones and tablets, their pairing, built-in Tailscale for a phone away from the computer, and phone notifications.
-computer-windows: another computer's window controlling this first mate, and this computer's window controlling another's.
-work-computers: other computers that run work, paired by a link, a command or their address, with finding computers nearby, built-in Tailscale, standby copies, taking over and moving the first mate.
+computer-windows: another computer's window controlling this GM, and this computer's window controlling another's.
+work-computers: other computers that run work, paired by a link, a command or their address, with finding computers nearby, built-in Tailscale, standby copies, taking over and moving the GM.
 this-computer-users: another account on this computer running work, over this computer's own loopback, so it alone opens nothing to the network.
 
 When other places also set the list, only the kinds every one lists stay allowed, and Turn off remote access wins over any list. A connection of a kind that leaves the list closes at once.
 
 Disabled or Not configured: this policy limits nothing. To allow no kind of remote connection, enable Turn off remote access.</string>
 <string id="RequireLocalApproval">Ask for a yes on this computer before another device drives it</string>
-      <string id="RequireLocalApproval_Explain">Enabled: no other device drives HeyGM on this computer until the person at it says yes. That covers another computer's first mate opening a crew conversation here, giving one words, copying a file from here or updating HeyGM here, and another computer's window, a phone or a tablet controlling the first mate that lives here. The person answers in HeyGM's window, in a notification with Allow and Not now, or with "work allow" in a terminal; a program the crew started cannot answer. A yes names the device and lasts 8 hours unless the person ends it sooner; an update asks every time.
+      <string id="RequireLocalApproval_Explain">Enabled: no other device drives HeyGM on this computer until the person at it says yes. That covers another computer's GM opening a studio conversation here, giving one words, copying a file from here or updating HeyGM here, and another computer's window, a phone or a tablet controlling the GM that lives here. The person answers in HeyGM's window, in a notification with Allow and Not now, or with "work allow" in a terminal; a program the studio started cannot answer. A yes names the device and lasts 8 hours unless the person ends it sooner; an update asks every time.
 
 Disabled or Not configured: other devices drive HeyGM here as remote access allows.</string>      <string id="DisableDiagnostics">Turn off Diagnostics</string>
-      <string id="DisableDiagnostics_Explain">Enabled: HeyGM keeps and sends no Diagnostics from this computer or from the phones paired with it, and drops its install ID and any events waiting to be sent. It applies on the computer that keeps the first mate.
+      <string id="DisableDiagnostics_Explain">Enabled: HeyGM keeps and sends no Diagnostics from this computer or from the phones paired with it, and drops its install ID and any events waiting to be sent. It applies on the computer that keeps the GM.
 
 Disabled or Not configured: this policy turns nothing off, and each person chooses in Settings.</string>
       <string id="DisableUsageConnection">Turn off a person's own usage reporting</string>
-      <string id="DisableUsageConnection_Explain">Enabled: no usage reporting connection can be added or edited in HeyGM's Settings, and a saved one sends nothing, while Remove is still offered. It applies on the computer that keeps the first mate. A company reporting setup in Claude Code's managed settings is not this connection and keeps reporting.
+      <string id="DisableUsageConnection_Explain">Enabled: no usage reporting connection can be added or edited in HeyGM's Settings, and a saved one sends nothing, while Remove is still offered. It applies on the computer that keeps the GM. A company reporting setup in Claude Code's managed settings is not this connection and keeps reporting.
 
 Disabled or Not configured: this policy turns nothing off.</string>
       <string id="DisablePersonalResources">Turn off a person's own instructions, skills and runbooks</string>
-      <string id="DisablePersonalResources_Explain">Enabled: HeyGM's crewmates get none of the person's own global instructions and skills, and none of their own runbooks, copies of built-in runbooks included. A built-in runbook a copy replaced is used in its place, and copying a built-in runbook is refused. A computer that runs work under this policy reads none of the person's resources. It applies from each task's next start.
+      <string id="DisablePersonalResources_Explain">Enabled: HeyGM's helpers get none of the person's own global instructions and skills, and none of their own runbooks, copies of built-in runbooks included. A built-in runbook a copy replaced is used in its place, and copying a built-in runbook is refused. A computer that runs work under this policy reads none of the person's resources. It applies from each task's next start.
 
 Disabled or Not configured: this policy turns nothing off, and each person chooses in Settings.</string>
       <string id="DisableClaudePluginSkills">Turn off Claude Code plugin skills</string>
-      <string id="DisableClaudePluginSkills_Explain">Enabled: HeyGM's crewmates get no skills from the Claude Code plugins the person turned on. It applies from each task's next start.
+      <string id="DisableClaudePluginSkills_Explain">Enabled: HeyGM's helpers get no skills from the Claude Code plugins the person turned on. It applies from each task's next start.
 
 Disabled or Not configured: this policy turns nothing off.</string>
       <string id="DisableRepositorySkills">Turn off project skills</string>
-      <string id="DisableRepositorySkills_Explain">Enabled: HeyGM's crewmates get no skills from a project's own folders, on every model. The project's AGENTS.md, or its CLAUDE.md where it has none, still loads, and so do the runbooks HeyGM serves. Antigravity loads a project's own skills by itself, so no crewmate starts on an Antigravity model; Claude models and the other providers' models still run. It applies from each task's next start.
+      <string id="DisableRepositorySkills_Explain">Enabled: HeyGM's helpers get no skills from a project's own folders, on every model. The project's AGENTS.md, or its CLAUDE.md where it has none, still loads, and so do the runbooks HeyGM serves. Antigravity loads a project's own skills by itself, so no helper starts on an Antigravity model; Claude models and the other providers' models still run. It applies from each task's next start.
 
 Disabled or Not configured: this policy turns nothing off.</string>
-      <string id="AllowedApprovalModes">Limit the crew's approval modes</string>
-      <string id="AllowedApprovalModes_Explain">Enabled: a person may pick only the approval modes you list for their crew in HeyGM's Settings, General, Crew actions. List one mode a line:
+      <string id="AllowedApprovalModes">Limit the studio's approval modes</string>
+      <string id="AllowedApprovalModes_Explain">Enabled: a person may pick only the approval modes you list for their studio in HeyGM's Settings, General, Studio actions. List one mode a line:
 
 full: Full access. Every command, web request and edit runs.
 
@@ -63,7 +63,7 @@ Only the modes every policy lists stay allowed. When none is left, or a policy c
 
 Disabled or Not configured: every mode is allowed, and Full access is the default.</string>
       <string id="AutoReview">Automatic review rules</string>
-      <string id="AutoReview_Explain">Enabled: under Automatic review, HeyGM's reviewer decides each crew action by these rules as well as its own, in the four lists of Claude Code's autoMode setting. Write one rule a line, in plain words.
+      <string id="AutoReview_Explain">Enabled: under Automatic review, HeyGM's reviewer decides each studio action by these rules as well as its own, in the four lists of Claude Code's autoMode setting. Write one rule a line, in plain words.
 
 Environment: what the reviewer should know about your organization, such as the repositories, domains and services it trusts.
 
@@ -77,7 +77,7 @@ Each list holds at most 64 rules, and all of them together at most 16,000 charac
 
 Disabled or Not configured: the reviewer uses only its own rules.</string>
       <string id="Hooks">Run your organization's hooks</string>
-      <string id="Hooks_Explain">Enabled: HeyGM runs these hooks before each person's own hooks, at every crew action they cover, on every model, whether or not the person turned Hooks on. Write them as JSON text on one line, in the shape of Claude Code's hooks setting: each event holds groups, each with a matcher naming the actions it covers and its command hooks. For example, this runs a program you installed before every shell command:
+      <string id="Hooks_Explain">Enabled: HeyGM runs these hooks before each person's own hooks, at every studio action they cover, on every model, whether or not the person turned Hooks on. Write them as JSON text on one line, in the shape of Claude Code's hooks setting: each event holds groups, each with a matcher naming the actions it covers and its command hooks. For example, this runs a program you installed before every shell command:
 
 {"PreToolUse":[{"matcher":"Bash","hooks":[{"type":"command","command":"\"C:\\Program Files\\ExampleOrg\\command-guard.exe\"","timeout":30}]}]}
 
@@ -101,7 +101,7 @@ A serverUrl entry is an address in which * stands for any run of characters; its
 
 Disabled or Not configured: this policy limits nothing.</string>
       <string id="DeniedMcpTools">Block some MCP tools</string>
-      <string id="DeniedMcpTools_Explain">Enabled: the crew cannot call the tools you list on the servers each entry names. Write each entry as its JSON text on a line of its own, with the server named as in Allow only some MCP servers and the tools as a list, where * stands for any run of characters:
+      <string id="DeniedMcpTools_Explain">Enabled: the studio cannot call the tools you list on the servers each entry names. Write each entry as its JSON text on a line of its own, with the server named as in Allow only some MCP servers and the tools as a list, where * stands for any run of characters:
 
 {"serverUrl":"https://mcp.notion.com/*","tools":["delete_*"]}
 
@@ -109,7 +109,7 @@ A tool any policy blocks is blocked.
 
 Disabled or Not configured: this policy blocks no tool.</string>
       <string id="AllowedInstallSources">Allow runbooks and panels only from some places</string>
-      <string id="AllowedInstallSources_Explain">Enabled: HeyGM's first mate adds a runbook or panel only from the places you list. Write one place a line:
+      <string id="AllowedInstallSources_Explain">Enabled: HeyGM's GM adds a runbook or panel only from the places you list. Write one place a line:
 
 folder:C:\Company\Runbooks allows that folder and everything inside it.
 git:github.com/example-org allows git addresses on that host under that path, over https or ssh.

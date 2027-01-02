@@ -4,13 +4,13 @@ import { openInMemoryDatabase } from "../storage/db";
 import type { MergeAuthorization } from "../storage/taskRecordTypes";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { ASSESSMENT_BOUND_MS, standingAuthorization } from "./mergeAuthorization";
 import { Reviews, type ReviewsHost } from "./reviews";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 /**
  * The rule (docs/delivery-rigor.md, "An undecided repair"): a repair its
- * crewmate declared unknown on Careful work is decided only by the reader
+ * helper declared unknown on Careful work is decided only by the reader
  * recorded for it, answering at that exact version, and within the bounds
  * it always reaches a verdict or a started separate assessment - whatever
  * the order in which reviews claim it, report, close and outlive the bound.
@@ -65,7 +65,7 @@ function authorization(): MergeAuthorization {
     version: 1,
     id: "approval",
     generation: 1,
-    issuer: "captain",
+    issuer: "person",
     at: 0,
     card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
     target: {
@@ -97,7 +97,7 @@ function authorization(): MergeAuthorization {
 
 let now = 0;
 const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => now, strict: true });
-const options = { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions;
+const options = { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions;
 const host = {
   now: () => now,
   settling: {
@@ -128,7 +128,7 @@ describe("an undecided repair on Careful work, settled by its review or a separa
         now = 0;
         const id = `b${cases}`;
         seedTask(tasks, { id, title: "Fix the meter", status: "running" });
-        tasks.updateFields(id, { policies: { rigor: "reviewed" } }, "firstmate");
+        tasks.updateFields(id, { policies: { rigor: "reviewed" } }, "gm");
         const review = { a: `${id}-a`, b: `${id}-b` };
         for (const reviewer of Object.values(review))
           seedTask(tasks, { id: reviewer, title: "Review", status: "running", parentId: id });

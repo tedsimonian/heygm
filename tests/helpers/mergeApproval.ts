@@ -1,7 +1,7 @@
 import type { MergeAuthorization } from "../../src/core/storage/taskRecords";
 
 /**
- * The merge approval a task's delivery facts keep: the captain's click on
+ * The merge approval a task's delivery facts keep: the person's click on
  * the first of `versions`, and an accepted repair to each one after it.
  */
 export function mergeApproval(
@@ -14,7 +14,7 @@ export function mergeApproval(
     version: 1,
     id: `approval-${approvedHead.slice(0, 8)}`,
     generation: 1,
-    issuer: "captain",
+    issuer: "person",
     at: 1_000,
     card: { id: "card-approved", offerId: "offer-1", actionId: "merge" },
     target: {

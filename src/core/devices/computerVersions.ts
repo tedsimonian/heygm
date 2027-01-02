@@ -111,8 +111,8 @@ export function onHomeRelease(
 
 /**
  * What the list says of a computer connected on another version of
- * Firstmate than this Mac's: undefined when it runs this Mac's. Two
- * versions of Firstmate are compared when both are known, else the
+ * GM than this Mac's: undefined when it runs this Mac's. Two
+ * versions of GM are compared when both are known, else the
  * contracts they speak.
  */
 export function otherVersion(

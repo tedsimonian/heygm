@@ -17,89 +17,89 @@ import {
 export { partTimes };
 export { before, diffHunks, type Hunk } from "./words-diff.ts";
 
-// INF-79 / INF-136: the captain requested the native gate on phone/shared-contract PRs.
-// Include the captain's approved gate setup inputs, not broad shared/core/package changes.
+// The person requested the native gate on phone/shared-contract PRs.
+// Include the person's approved gate setup inputs, not broad shared/core/package changes.
 const INPUTS = [
   "ios/", "scripts/generate-phone-cards.ts", "scripts/generate-phone-contract.ts", "scripts/phone-contract-shapes.ts",
   ".github/upstream-workflows/phone.yml", "scripts/test-phone.ts", "tests/helpers/phoneHome.ts", "tests/helpers/phoneKeyboard.ts",
   "scripts/phone-checks.ts", "scripts/phone-failure-logs.ts", "scripts/phone-activity.ts", "scripts/phone-simulator.ts",
-  // INF-1645: the one Xcode and iOS simulator every Mac's phone check uses.
+  // The one Xcode and iOS simulator every Mac's phone check uses.
   "scripts/phone-pin.json",
-  // INF-1596: the sweep of earlier runs' simulators and scratch folders at the gate's start.
+  // The sweep of earlier runs' simulators and scratch folders at the gate's start.
   "scripts/phone-leftovers.ts",
-  // INF-5387 piece 1: the deadline of every command the gate runs.
+  // The deadline of every command the gate runs.
   "scripts/phone-deadlines.ts",
-  // INF-6039's plan, part 1: the build a check's first job shares with its other jobs, and the gate's check of it.
+  // A plan, part 1: the build a check's first job shares with its other jobs, and the gate's check of it.
   "scripts/phone-build.ts",
   // Outside issue #1308: the gate's check that every required @rpath load of the built app reaches a file in it.
   "scripts/phone-bundle-loads.ts",
-  // INF-1066: native geometry generation and the scene journey's real home fixture.
+  // Native geometry generation and the scene journey's real home fixture.
   "scripts/generate-phone-scene.ts", "tests/helpers/phoneScene.ts", "scripts/phone-recording.ts",
   "tests/helpers/phoneLogs.ts", "tests/helpers/phoneStacks.ts", "tests/helpers/phoneWebContent.ts",
-  // INF-1936 / INF-2185: edits to the runner's diagnostics must select their simulator consumer too.
+  // Edits to the runner's diagnostics must select their simulator consumer too.
   "scripts/phone-guest-observer.ts", "tests/helpers/phoneWebStacks.ts", "tests/helpers/phoneGuestLaunches.ts",
   "tests/helpers/phoneLauncherLog.ts", "tests/helpers/phoneLookupWait.ts", "tests/helpers/phoneProxyLaunches.ts",
-  // INF-662: each device's own test home in the one build's test plan.
+  // Each device's own test home in the one build's test plan.
   "scripts/phone-test-plan.ts",
-  // INF-1242: the rest of what the launcher loads on every part - the Photos wait, the failure timers and load clock,
+  // The rest of what the launcher loads on every part - the Photos wait, the failure timers and load clock,
   // the scratch folders, the module runner, the CI-mode and heavy-run guards and the Duo's hinge helper - and what it
-  // reads: each part's recorded work, the hinge helper's source, the Face ID helper's source (INF-7013) and the library
+  // reads: each part's recorded work, the hinge helper's source, the Face ID helper's source and the library
   // photo a part chooses (test-phone.ts's LIBRARY_PHOTO). tests/phone-ci.test.ts holds every module the launcher loads
   // to this list.
   "tests/helpers/phonePhotos.ts", "tests/helpers/budgets.ts", "tests/helpers/loadClock.ts", "tests/helpers/scratchDirs.ts",
   "tests/helpers/runScratchFolders.ts", "scripts/moduleRunner.ts", "scripts/checks-mode.ts", "scripts/heavy-run-place.ts",
   "scripts/phone-hinge.ts", "scripts/phone-hinge.m", "scripts/phone-face-id.m", "scripts/phone-work.json",
   "tests/fixtures/pictures/activity-settles-setting-runs-light.png",
-  // INF-4241 piece 3: the recorded part times the gate shares a device's parts out by.
+  // The recorded part times the gate shares a device's parts out by.
   "scripts/phone-part-times.json",
-  // INF-2625: the phone check's test home answers the phone's crewmates and first mate through the journey stand-in,
-  // its crew scripts, its models.json and the request readers it answers by.
-  "tests/e2e/mockProvider.ts", "tests/e2e/crewScripts.ts", "tests/e2e/mockModels.ts", "tests/e2e/providerRequest.ts",
-  // INF-2928 piece 3: the test home's Backlog row for a long press and a swipe, and the talk parts' task and its tags.
+  // The phone check's test home answers the phone's helpers and GM through the journey stand-in,
+  // its studio scripts, its models.json and the request readers it answers by.
+  "tests/e2e/mockProvider.ts", "tests/e2e/studioScripts.ts", "tests/e2e/mockModels.ts", "tests/e2e/providerRequest.ts",
+  // The test home's Backlog row for a long press and a swipe, and the talk parts' task and its tags.
   "tests/helpers/phoneRowMoves.ts",
   // A fixture-only change must select the task-list update checks.
   "tests/helpers/phoneTaskFixtures.ts",
-  // INF-1242: the test home's Google sign-in stand-in.
+  // The test home's Google sign-in stand-in.
   "tests/helpers/phoneGoogle.ts",
-  // INF-3563: the script the phone's Settings pages are built by, and the test home's accounts, rules and usage.
+  // The script the phone's Settings pages are built by, and the test home's accounts, rules and usage.
   "scripts/generate-phone-settings.ts", "tests/helpers/phoneSettings.ts",
-  // INF-3830 piece 2: the test home's fixture panel and the controls the Panels part asks of it.
+  // The test home's fixture panel and the controls the Panels part asks of it.
   "tests/helpers/phonePanels.ts", "tests/fixtures/phone-panels/phone-tally/", "tests/fixtures/phone-panels/phone-shy/",
   // The panels-files part's fixture panel, which keeps a file for the phone to show.
   "tests/fixtures/panel-files/reports/",
-  // INF-4207 piece 9: the test home's computer that keeps a copy, which the take-over part asks to take over.
+  // The test home's computer that keeps a copy, which the take-over part asks to take over.
   "tests/helpers/phoneTakeOver.ts",
-  // INF-4794: the test home's stand-in push relay, which the push part's pushes pass through.
+  // The test home's stand-in push relay, which the push part's pushes pass through.
   "tests/helpers/phonePushRelay.ts",
-  // INF-5265: the homes part's second computer, which the test home starts in a process of its own.
+  // The homes part's second computer, which the test home starts in a process of its own.
   "tests/helpers/phoneSecondHome.ts", "tests/helpers/phoneSecondHomeProcess.ts",
-  // INF-5608's plan, piece 2: the cards-carried part's card and what reached the computer from its choice.
+  // A plan, piece 2: the cards-carried part's card and what reached the computer from its choice.
   "tests/helpers/phoneCarried.ts",
-  // INF-7521's plan, parts 2 and 3: the sent-rows part's pictures and pastes, and the gate on each picture's read.
+  // A plan, parts 2 and 3: the sent-rows part's pictures and pastes, and the gate on each picture's read.
   "tests/helpers/phoneSentRows.ts",
   // The call part's stand-in voice and the live voice model its computer has picked.
   "tests/helpers/phoneCall.ts", "tests/helpers/liveVoiceHome.ts", "src/core/call/voiceStandIn.ts",
-  // INF-2820 piece 2: the project-filter part's three projects.
+  // The project-filter part's three projects.
   "tests/helpers/phoneProjectFilter.ts",
-  // INF-7399: the new cards "N new" walks and the switch that refuses their sightings.
+  // The new cards "N new" walks and the switch that refuses their sightings.
   "tests/helpers/phoneNewCards.ts",
-  // INF-6865: the cards-revised-scroll part's long card, revised in place.
+  // The cards-revised-scroll part's long card, revised in place.
   "tests/helpers/phoneRevisedCard.ts",
   "tests/helpers/phoneSwipeFixture.ts",
-  // INF-7472: the scene-drift part's crew and cards.
+  // The scene-drift part's studio and cards.
   "tests/helpers/phoneSceneDrift.ts",
-  // INF-6476: the test home's removal, which many parts start from and the weak-link part's removal check reads.
+  // The test home's removal, which many parts start from and the weak-link part's removal check reads.
   "tests/helpers/phoneRemove.ts",
-  // What the test home's core reads from its process, the switch that serves its scripted crewmates tools among them.
+  // What the test home's core reads from its process, the switch that serves its scripted helpers tools among them.
   "tests/helpers/phoneHomeEnv.ts",
 ] as const;
-// INF-827 (the captain's "skip changes to unused setup"): the device gates never run this
+// An earlier task (the person's "skip changes to unused setup"): the device gates never run this
 // chooser or scripts/phone-test-home.ts, so they are not inputs. The chooser runs before the
 // gates and is checked on Linux by its own unit tests; the test home is for local work only.
-// INF-524: the device gates' virtual Mac path, used only while PHONE_VIRTUAL_MAC switches it on.
+// The device gates' virtual Mac path, used only while PHONE_VIRTUAL_MAC switches it on.
 const VIRTUAL_MAC = ["scripts/virtual-mac/phone.sh", "scripts/virtual-mac/phone-job.sh", "scripts/virtual-mac/vm.sh"] as const;
 
-// INF-496: the phone and the computer come from the same pull request, so a new contract
+// The phone and the computer come from the same pull request, so a new contract
 // version number (a first-number change included) reaches the phone only as this one line.
 // docs/contract.json alone is not an input; its other effects arrive as other lines here.
 export const GENERATED_CONTRACT = "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneContract.generated.swift";
@@ -127,7 +127,7 @@ export function phoneDecision(
   return { run: reasons.length > 0, reasons };
 }
 
-// INF-3379 (the captain's "Let the generated contract and card words files reach only the parts that read the
+// An earlier task (the person's "Let the generated contract and card words files reach only the parts that read the
 // changed entries"): every part owns these two generated files, but a change to one reaches only the files that
 // read what it changed, and so only those files' owners.
 export const GENERATED_CARD_WORDS = "ios/HeyGM/HeyGMApp/PhoneCardWords.generated.swift";
@@ -239,7 +239,7 @@ export function generatedReach(
   return [...reached];
 }
 
-// INF-6223's answer (the captain's "Run only the phone parts that read a changed word"): every part owns the phone's
+// An answer (the person's "Run only the phone parts that read a changed word"): every part owns the phone's
 // generated messages and their string files, and the card and panels parts own the card and panel hosts, which
 // bundle the whole catalog; a change to them reaches only the parts whose code calls a changed message: the owners of each Swift
 // file naming it through `PhoneMessages`, and a host's owners when the host's own code calls it. A message the phone
@@ -311,16 +311,16 @@ export function wordsReach(
   return [...reached];
 }
 
-// INF-827 (the captain's approved INF-828 plan): which of the phone journey's parts a change
+// An earlier task (the person's approved in an earlier task plan): which of the phone journey's parts a change
 // reaches, and how close. 0: it edits test code the part runs; 1: a file the part owns;
 // 2: any other phone input, which reaches every part.
 export const UI_TESTS = "ios/HeyGM/HeyGMUITests/";
 // The app-hosted tests run in the rest part, beside the tests no other part names, except a class a part
-// names as its `suite` (INF-2989's weak-link), which runs in that part alone.
+// names as its `suite` (an earlier task's weak-link), which runs in that part alone.
 export const APP_TESTS = "ios/HeyGM/HeyGMTests/";
-// INF-4326: a part on the Mac (`mac`) names a test target of the phone's package and its class as its `suite`.
+// A part on the Mac (`mac`) names a test target of the phone's package and its class as its `suite`.
 export const MAC_TESTS = "ios/HeyGM/HeyGMKit/Tests/";
-// INF-2125 direction C: a part's owned files are its family's, the part name before its first hyphen,
+// A part's owned files are its family's, the part name before its first hyphen,
 // so each short part split from join, talk or cards owns what that part owned.
 export const partFamily = (part: string) => part.split("-")[0]!;
 export { PART_OWNERS } from "./phone-part-owners.ts";
@@ -378,7 +378,7 @@ export function swiftFunctions(source: string): SwiftFunction[] | undefined {
   const code = blankSwift(source);
   const lineAt = (index: number) => code.slice(0, index).split("\n").length;
   const functions: SwiftFunction[] = [];
-  // INF-3379: a computed property (`var name: Type {`, no initializer) has a body like a function's, so an edit
+  // A computed property (`var name: Type {`, no initializer) has a body like a function's, so an edit
   // inside one is placed on the parts that read its name rather than read as outside any declaration.
   const declarations = /\bfunc\s+([A-Za-z_]\w*)|(?<!\b(?:for|case|if|guard|while)\s+)(?<![\w.])var\s+([A-Za-z_]\w*)\s*:[^={}\n]+(?=\{)/g;
   for (const declared of code.matchAll(declarations)) {
@@ -403,7 +403,7 @@ export function swiftFunctions(source: string): SwiftFunction[] | undefined {
   return functions;
 }
 
-/** INF-2257: a deliberately small declaration reader, not a Swift name resolver.
+/** A deliberately small declaration reader, not a Swift name resolver.
  * Only top-level value types and literal constants have a known lazy owner.
  * Everything else remains outside a declaration and therefore selects every part when edited.
  */
@@ -460,7 +460,7 @@ export function swiftDeclarations(source: string): SwiftFunction[] | undefined {
 
 export type SwiftBlock = { kind: string; name: string; plain: boolean; start: number; end: number };
 
-/** INF-3379: each type or extension body, by its 1-based opening and closing lines; `plain` marks an extension that
+/** Each type or extension body, by its 1-based opening and closing lines; `plain` marks an extension that
  * adds no conformance or condition, so its own lines change nothing but what it declares. */
 export function swiftBlocks(source: string): SwiftBlock[] {
   const blocks: SwiftBlock[] = [];
@@ -623,7 +623,7 @@ export function partReach(
       if (![...parsed.values()].every(Boolean)) return undefined;
       const declarations = [...parsed.values()].flatMap((each) => each!);
       const reached = partFunctions(declarations, parts);
-      // INF-3379: overloads of one function name share its callers, since partFunctions joins every declaration
+      // Overloads of one function name share its callers, since partFunctions joins every declaration
       // of a name; any other name declared twice stays ambiguous.
       const kinds = new Map<string, Set<string>>();
       for (const each of declarations) kinds.set(each.name, (kinds.get(each.name) ?? new Set()).add(each.kind ?? "function"));
@@ -651,7 +651,7 @@ export function partReach(
     // `holds` is false for a declaration that only names a word on an edited line: it gets coverage, and only a
     // declaration holding the edit repeats a part.
     const place = (side: Side, each: Declaration, holds = true) => {
-      // INF-10719 fix 4: a name declared twice, or one that global setup may reach, keeps every part's coverage once;
+      // A name declared twice, or one that global setup may reach, keeps every part's coverage once;
       // its repeats still come only from the parts whose tests hold it, as any other name's do.
       if (side.ambiguous.has(each.name) || side.globalReach.has(each.name))
         everyPartOnce(`${each.name}: ambiguous name or global setup reference`);
@@ -673,7 +673,7 @@ export function partReach(
           }
         }
     };
-    // INF-3379: a line outside every declaration the reader knows - an import, a type or extension's opening or
+    // A line outside every declaration the reader knows - an import, a type or extension's opening or
     // closing line, a stored property - is placed on the declarations it can change, never on every part three
     // times. An import changes only its own file; a plain extension's lines change only what it declares; a type's
     // header changes its members, its extensions and every declaration naming it; any other line changes its
@@ -769,7 +769,7 @@ export function partReach(
   });
 }
 
-// INF-827: the captain chose six minutes, the same as the Mac journeys' (scripts/journey-budget.ts).
+// The person chose six minutes, the same as the Mac journeys' (scripts/journey-budget.ts).
 export const PHONE_BUDGET_MS = 6 * 60 * 1000;
 export const LEFT_FOR = "the nightly check of main";
 
@@ -822,7 +822,7 @@ export function reachedParts(reasons: readonly string[], reach: PartReach[]): Pa
   return reach.filter((each) => each.part === "join-read" || (each.part === "join" && !reach.some((part) => part.part === "join-read")));
 }
 
-/** The reached parts an affected request runs (DOP-535, the captain's "Nearby parts, plus every part once a day on
+/** The reached parts an affected request runs (DOP-535, the person's "Nearby parts, plus every part once a day on
  * main"): every part whose test code changed, every part a file fewer than SHARED_FILE_OWNERS parts own reaches, and of
  * the parts only a file nearly every part owns reaches, PHONE_CORE_PARTS. Unknown ownership keeps every part. `edited`
  * names the parts whose test code the whole change edits, which a request reading only the edits since a pass keeps
@@ -836,8 +836,8 @@ export function requestedParts(reasons: readonly string[], reach: PartReach[], e
   });
 }
 
-/** INF-2259: ordinary proof is round one, and each kept part whose test code changed takes two more
- * passes on the iPhone in the same request. INF-2811: a proper subset repeats its edited parts too, since a
+/** Ordinary proof is round one, and each kept part whose test code changed takes two more
+ * passes on the iPhone in the same request. A proper subset repeats its edited parts too, since a
  * computer in CI mode cannot run a local phone check; `full` still says the selection covers every live part. */
 export function phoneRepeatPlan(parts: readonly string[], reach: readonly PartReach[]): {
   full: boolean; repeatParts: string[];
@@ -846,9 +846,9 @@ export function phoneRepeatPlan(parts: readonly string[], reach: readonly PartRe
   return { full, repeatParts: EVERY.filter((part) => parts.includes(part) && reach.some((each) => each.part === part && (each.repeat ?? each.distance === 0))) };
 }
 
-/** INF-2582, as INF-4241 amends it: on an affected request, a kept part the change only reaches runs on the
+/** As an earlier task amends it: on an affected request, a kept part the change only reaches runs on the
  * iPhone, and a part whose test code changed, or a change that could not be read, runs on every device its row of
- * PHONE_PARTS names (INF-4241 piece 6). A change to the phone app's screens also runs each nearby part on the other
+ * PHONE_PARTS names. A change to the phone app's screens also runs each nearby part on the other
  * devices its row names (`appScreenEdits`, `nearbyParts`). The release check runs every part on each device it names. */
 export function iphoneOnlyParts(parts: readonly string[], reach: readonly PartReach[]): string[] {
   return parts.filter((part) => !reach.some((each) => each.part === part && each.distance === 0));
@@ -864,13 +864,13 @@ export function appScreenEdits(paths: readonly string[]): string[] {
 }
 
 /** The kept parts that a change to the phone app's screens (`screens`) also runs on the iPad and the Duo: those it
- * reaches through more than a file nearly every part owns. DOP-535 put this in place of INF-4241 piece 9's rule that any
+ * reaches through more than a file nearly every part owns. DOP-535 put this in place of an earlier task's rule that any
  * screen edit runs every part the iPad's and the Duo's rows name. */
 export const nearbyParts = (reach: readonly PartReach[], screens: boolean): string[] =>
   screens ? reach.filter((each) => !each.shared).map((each) => each.part) : [];
 
-/** INF-2970's fix 1: the parts a device's own job runs beside the iPhone's: every kept one that names the device in
- * PHONE_PARTS (INF-4241 piece 6) and that the iPhone does not run alone, or that `nearby` (`nearbyParts`) names. With
+/** The parts a device's own job runs beside the iPhone's: every kept one that names the device in
+ * PHONE_PARTS and that the iPhone does not run alone, or that `nearby` (`nearbyParts`) names. With
  * none, phone.yml's job for it ends before its gate. */
 export function deviceParts(
   device: Exclude<PhoneDevice, "iphone">, parts: readonly string[], iphoneOnly: readonly string[], nearby: readonly string[] = [],
@@ -880,12 +880,12 @@ export function deviceParts(
 export const ipadParts = (parts: readonly string[], iphoneOnly: readonly string[], nearby: readonly string[] = []) =>
   deviceParts("ipad", parts, iphoneOnly, nearby);
 
-/** The matrix value of phone.yml's one job that checks every device from one build (INF-4241 piece 8). */
+/** The matrix value of phone.yml's one job that checks every device from one build. */
 export const EVERY_DEVICE = "every";
 
 /** A manual request's devices, chosen on Linux. A request of every part on every device runs as one job of
- * every device from one build, as the phone release's call does (INF-4241 piece 8); a narrower request keeps a job
- * a device, so each takes its own phone Mac at once (INF-2970's fix 1). `screens` is an affected request whose change
+ * every device from one build, as the phone release's call does; a narrower request keeps a job
+ * a device, so each takes its own phone Mac at once. `screens` is an affected request whose change
  * edits the phone app's screens, which adds its nearby parts' passes on each other device; named parts never do. */
 export function requestDevicePlan(parts: readonly string[], reach: readonly PartReach[], {
   explicit = false, device = "", screens = false,
@@ -925,7 +925,7 @@ export function chooseRequest(kept: readonly string[], reach: readonly PartReach
 }
 
 /**
- * INF-5387's plan, piece 2: a manual request's passes, exactly the ones its jobs ran before the request was dealt into
+ * A plan, piece 2: a manual request's passes, exactly the ones its jobs ran before the request was dealt into
  * jobs, when phone.yml ran one job for each of `devices` and each job's gate built its passes from what the chooser
  * named. A device job's list was the kept parts, or its own parts for the iPad's and the Duo's, of which the iPhone ran
  * its iPhone-only parts alone; a complete selection with no iPhone-only part ran every part instead. A request that named
@@ -953,7 +953,7 @@ export function requestPasses(selection: RequestSelection): PhoneJob[] {
  * for a job of no passes, the package tests (target/suite) it runs alone (`packageTestJob`). */
 export type RequestJob = { key: string; label: string; passes: PhoneJob[]; packageTests?: string[] };
 
-/** INF-16773's fix 2: a request's phone inputs split into those the parts read and the package test fixtures no part
+/** A request's phone inputs split into those the parts read and the package test fixtures no part
  * reads (PACKAGE_TEST_FIXTURES), with the package tests those fixtures ask for, each once. */
 export function packageTestInputs(reasons: readonly string[]): { partInputs: string[]; packageTests: string[] } {
   const fixture = (path: string) => Object.hasOwn(PACKAGE_TEST_FIXTURES, path);
@@ -963,7 +963,7 @@ export function packageTestInputs(reasons: readonly string[]): { partInputs: str
   };
 }
 
-/** INF-16773's fix 2 (its answer: "a request then runs those tests and skips the app build and the smoke part"):
+/** An earlier task (its answer: "a request then runs those tests and skips the app build and the smoke part"):
  * whether a request's package tests stand in for every part, which holds when its changed package test fixtures come
  * only with generated files read as reaching no part (`generated`, as `partReach` takes it), such as the words a new
  * desktop message regenerates. Any other part input keeps the parts it reaches, or the smoke part. */
@@ -972,7 +972,7 @@ export function packageTestsAlone(packageTests: readonly string[], partInputs: r
   return packageTests.length > 0 && partInputs.every((path) => generated.get(path)?.length === 0);
 }
 
-/** INF-16773's fix 2: the one job of a request whose package tests stand in for every part (`packageTestsAlone`): those
+/** The one job of a request whose package tests stand in for every part (`packageTestsAlone`): those
  * tests alone on a phone Mac, with no app build, simulator or part. A request that keeps any part runs every package test
  * in its first job instead. */
 export function packageTestJob(tests: readonly string[]): RequestJob {
@@ -980,7 +980,7 @@ export function packageTestJob(tests: readonly string[]): RequestJob {
 }
 
 /**
- * Fix 2 of the phone queue review (the captain's "a request after a failed one keeps the parts that passed, when edits
+ * Fix 2 of the phone queue review (the person's "a request after a failed one keeps the parts that passed, when edits
  * since reach none of them"): the passes of `passes` a request leaves to the branch's newest request, which failed.
  * A pass is kept when that request passed it, or kept it itself, by its name (`phonePassName`: device, part and round),
  * and the change's own edits since that request's version reach none of its part (`reached`, as the chooser reaches
@@ -1007,7 +1007,7 @@ export function failedRequestPasses(folder: string): string[] {
   return [...new Set(files.flatMap((path) => readPhonePasses(join(folder, path))))].sort();
 }
 
-/** INF-5387's plan, piece 2: a manual request's passes dealt into jobs of at most the job budget's recorded minutes,
+/** A plan, piece 2: a manual request's passes dealt into jobs of at most the job budget's recorded minutes,
  * leaving out the passes in `kept` (`keptPasses`). */
 export function requestJobs(selection: RequestSelection, times: PhonePassTimes, kept: readonly PhoneJob[] = []): RequestJob[] {
   const left = new Set(kept.map(phonePassName));
@@ -1020,7 +1020,7 @@ export function requestJobs(selection: RequestSelection, times: PhonePassTimes, 
 export const requestStopsEarly = (selection: RequestSelection) =>
   !selection.named && (selection.full || selection.repeats.length > 0);
 
-/** INF-7079's fix 1 (the captain's "When the phone places are full, start phone checks of one or two jobs before bigger
+/** An earlier task (the person's "When the phone places are full, start phone checks of one or two jobs before bigger
  * ones"): the most jobs a request may be dealt and still wait in the small phone queue, which the placement service starts
  * ahead of bigger phone checks. */
 export const SMALL_PHONE_CHECK_JOBS = 2;
@@ -1035,7 +1035,7 @@ export function dealtJobLabel(job: PhoneDealtJob, of: number): string {
 }
 
 /**
- * INF-6223: the commit a request's named base reads. The check's clone holds the project's branches only as their
+ * The commit a request's named base reads. The check's clone holds the project's branches only as their
  * `origin/` copies, so a branch named by its name, such as `main`, reads from `origin/main`. A base neither reads is
  * refused with the reason, since comparing with it would fail and count every part on every device.
  */
@@ -1054,7 +1054,7 @@ export function readableBase(
 }
 
 /**
- * INF-3379 (the captain's "compute the base from the branch's merge point with main and ignore an older base"): a
+ * An earlier task (the person's "compute the base from the branch's merge point with main and ignore an older base"): a
  * request's base older than the branch's merge point with main would count main's own changes since that base as
  * the branch's edits, so the comparison starts at the merge point instead. A base at or past the merge point, such
  * as a stacked branch's, stands, as does any base when main or the merge point cannot be read.
@@ -1080,7 +1080,7 @@ export function requestBase(
 export type EarlierBatchVersions = (commits: readonly string[], day: string) => readonly string[];
 
 /**
- * INF-7643: the branch check's own reader of GitHub's record of batch versions (`.github/actions/change-base`), so
+ * The branch check's own reader of GitHub's record of batch versions (`.github/actions/change-base`), so
  * the phone check trusts exactly the versions that check trusts. It reads `GITHUB_REPOSITORY`, `GITHUB_API_URL` and
  * `BATCH_RUNS_TOKEN` from `env`, ends its search within its own 20 seconds, and writes its count or its `Batch
  * versions unread` warning to this process's log.
@@ -1105,7 +1105,7 @@ export function recordedBatchVersions(root: string, env: NodeJS.ProcessEnv = pro
  * for the branch's own check. Built on no batch branch's current version, it
  * starts at the newest earlier version `earlier` names on its own first-parent line, as that step also finds one: a
  * batch combined again, regenerated or merged with new hashes leaves its earlier version on no batch branch, and a
- * branch's last passing version is usually built on one (INF-7643). The batch's other changes then count as none of
+ * branch's last passing version is usually built on one. The batch's other changes then count as none of
  * the branch's edits. Each of them ran its own phone check, and the batch runs none (docs/testing.md, "The phone check
  * on request"). A branch no batch version is under, or a clone whose batch branches cannot be read, keeps its base.
  * `listed` adds versions the place the project lives lists that this clone keeps no ref of, as `pnpm check:changed`
@@ -1224,7 +1224,7 @@ function sameEdit(pass: string, now: string, read?: () => ReturnType<ReadSides>)
 }
 
 /**
- * INF-4071 (the captain's "Only the change's own edits"): the files whose edit differs between the change as it stood
+ * An earlier task (the person's "Only the change's own edits"): the files whose edit differs between the change as it stood
  * at its last passing version and the change now, each read from its own merge point. A file whose edit is the same
  * (sameEdit) counts nothing, even when bringing the branch up to date moved main's lines around it, and a file the
  * change no longer edits counts, since its version now is not the one that passed.
@@ -1448,7 +1448,7 @@ function main(): void {
   const { values } = parseArgs({ options: {
     base: { type: "string", default: "origin/main" },
     head: { type: "string", default: "HEAD" },
-    // INF-4071: the version whose affected request last passed; the change's own edits since it choose the parts.
+    // The version whose affected request last passed; the change's own edits since it choose the parts.
     since: { type: "string" },
     // Fix 2 of the phone queue review: the version of the branch's newest request, which failed, the folder holding
     // its pass records, and the file this request keeps the passes it leaves out in, for the request after it.
@@ -1487,7 +1487,7 @@ function main(): void {
     try {
       paths = git(["diff", "--name-only", "-z", range, "--"]).split("\0").filter(Boolean);
     } catch { /* An unreadable comparison must not silently omit the gate. */ }
-    // INF-4071: after a pass, only the files the change's own edits since that version reach count; the others keep
+    // After a pass, only the files the change's own edits since that version reach count; the others keep
     // the earlier pass as their proof. A last pass that cannot be read leaves the whole change counted.
     let since: { commit: string; batch?: string } & ReturnType<typeof editsSince> | undefined;
     if (sinceCommit && paths) {
@@ -1502,7 +1502,7 @@ function main(): void {
         console.error(`Phone version ${sinceCommit} could not be read; comparing the whole change with ${base.base}.`);
       }
     }
-    // INF-17036: a Swift or Kotlin file whose whole change since the merge point touches only comments builds the same
+    // A Swift or Kotlin file whose whole change since the merge point touches only comments builds the same
     // app and tests, so it is no phone input; an unreadable side keeps it.
     let quiet: string[] = [];
     if (paths) {
@@ -1516,7 +1516,7 @@ function main(): void {
     // The test files the comparison counts, so a narrowed comparison reads no other test file's edits.
     const macTests = PHONE_PARTS.flatMap((part) => "mac" in part && part.mac ? [suiteFile(part)!] : []);
     const testSpec = since ? since.files.filter((path) => path.startsWith(UI_TESTS) || hostedTest(path)) : [UI_TESTS, APP_TESTS, ...macTests];
-    // Fix 4 of the daily velocity review (the captain's "compare words and test edits only since that pass"): after a
+    // Fix 4 of the daily velocity review (the person's "compare words and test edits only since that pass"): after a
     // pass, the words, generated-file and test readers read only the change's own edits since it (editsSince), so an
     // edit the pass already proved reaches no part again.
     const changeDiff = (files: string[]) =>
@@ -1588,7 +1588,7 @@ function main(): void {
   };
   const { paths, quiet, since, decision, placement, reached, alone, packageTests } =
     choose(values.since, values.since && values.request ? choose(undefined).edited : []);
-  // Fix 2 of the phone queue review (the captain's "a request after a failed one keeps the parts that passed, when
+  // Fix 2 of the phone queue review (the person's "a request after a failed one keeps the parts that passed, when
   // edits since reach none of them"): an affected request after the branch's newest request failed leaves out each pass
   // that request passed or kept whose part the change's own edits since its version reach none of. A record or
   // comparison that cannot be read keeps nothing, so every pass of the selection runs.
@@ -1629,7 +1629,7 @@ function main(): void {
   const run = values.coverage === undefined ? decision.run : kept.length > 0;
   console.log(`run=${run}`);
   console.log(`parts=${kept.join(" ")}`);
-  // INF-5387's plan, piece 2: the request's passes dealt into jobs, one phone Mac each (`phone.yml`'s matrix).
+  // A plan, piece 2: the request's passes dealt into jobs, one phone Mac each (`phone.yml`'s matrix).
   const passTimes = JSON.parse(readFileSync(join(root, PHONE_PART_TIMES), "utf8")) as PhonePassTimes;
   if (failed) failed.kept = keptPasses(requestPasses(selection), failed.passed, failed.reached);
   const packageOnly = alone && run && !kept.length;

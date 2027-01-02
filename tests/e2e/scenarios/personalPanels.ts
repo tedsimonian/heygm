@@ -1,24 +1,23 @@
 import { CREATE_PANEL_DRAFT } from "../../../src/shared/createPanelSlot";
-import { MOCK_PANEL_REPORT, MOCK_PANEL_REVISED_REPORT } from "../crewScripts";
 import type { Scenario } from "../mockProvider";
+import { MOCK_PANEL_REPORT, MOCK_PANEL_REVISED_REPORT } from "../studioScripts";
 
 /**
  * The talk-to-personalize build loop (Step 4). "make me a panel: <title>",
  * or the words the create-your-own-panel slot puts in the message box
- * finished by the captain, makes the mock Firstmate spawn with personal_ui
+ * finished by the person, makes the mock GM spawn with personal_ui
  * true; "remove my panel <id>" is the Tier A `personalize remove`. The
- * crewmate that builds the panel answers the host's own build-in-place
- * brief, so it stays in the shared stand-in. Its report reaches the first
- * mate like any other, and the first mate closes the build as finished
- * (INF-1677).
+ * helper that builds the panel answers the host's own build-in-place
+ * brief, so it stays in the shared stand-in. Its report reaches the
+ * GM like any other, and the GM closes the build as finished.
  */
 export const PERSONAL_PANEL_PROMPT_MARKER = "make me a panel:";
 export const PERSONAL_REMOVE_PROMPT_MARKER = "remove my panel ";
 
 export const personalPanels: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream || hasToolResults) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream || hasToolResults) return undefined;
     const reported = latestUserTail.match(/reported on task ([\w-]+)/)?.[1];
     if (
       reported &&
@@ -52,7 +51,7 @@ export const personalPanels: Scenario =
       };
     }
     // The marker, or the words the create-your-own-panel slot puts in
-    // the message box, finished by the captain.
+    // the message box, finished by the person.
     const slotAsk = latestUserTail.match(new RegExp(`${CREATE_PANEL_DRAFT}([^"\\\\]+)`));
     if (latestUserTail.includes(PERSONAL_PANEL_PROMPT_MARKER) || slotAsk) {
       const title =
@@ -60,7 +59,7 @@ export const personalPanels: Scenario =
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title,
               goal: `Add a panel: ${title}`,

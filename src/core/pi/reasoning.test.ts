@@ -68,9 +68,9 @@ describe("backend-owned reasoning choices", () => {
   });
 });
 
-// INF-7003: GLM-5.3 on a custom connection offers Low, High and Max, and the
+// GLM-5.3 on a custom connection offers Low, High and Max, and the
 // app dropped Max, so requests were held at High. Max is its own choice above
-// Extra high (the captain's pick), and Extra high stays off a model without it.
+// Extra high (the person's pick), and Extra high stays off a model without it.
 describe("a model whose top reasoning level is Max", () => {
   const limits = { context: 200_000, output: 32_000 };
   const glm = (capabilities: ReturnType<typeof customStatedCapabilities>) =>
@@ -102,7 +102,7 @@ describe("a model whose top reasoning level is Max", () => {
   }
 });
 
-// INF-7872, part 1 of its approved plan: a custom connection's model with no
+// Part 1 of its approved plan: a custom connection's model with no
 // profile is sent no reasoning level and reasons at its server's default, so
 // the board and a task's record name that default rather than None.
 describe("a custom model with no reasoning profile", () => {

@@ -1,5 +1,5 @@
 /**
- * Edit 4 (`docs/forge.md`, "Crew git through the app"): a Git LFS batch
+ * Edit 4 (`docs/forge.md`, "Studio git through the app"): a Git LFS batch
  * reply's transfer links. A link on the code host itself comes back through
  * the endpoint, and the headers the host gave for it are kept by the
  * endpoint, replaced in the reply by the task's own key: GitLab's batch

@@ -3,7 +3,7 @@ import { accountLimits } from "./accountLimits";
 import { accountKey } from "./placedAccounts";
 
 /**
- * The captain's account Use on ask (docs/subscriptions-tab.md, "Use on"),
+ * The person's account Use on ask (docs/subscriptions-tab.md, "Use on"),
  * read wherever a move or a reopen asks whether an account may run a task's
  * project: one of this Mac's by its id, a computer's by its key.
  */

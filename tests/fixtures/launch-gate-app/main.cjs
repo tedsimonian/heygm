@@ -1,5 +1,5 @@
-// The stand-in app of the launch gate (INF-1768) and the data-folder check
-// (INF-2110) in tests/release-contract.test.ts: Electron's own process tree
+// The stand-in app of the launch gate (HGM-1768) and the data-folder check
+// (HGM-2110) in tests/release-contract.test.ts: Electron's own process tree
 // in a packaged app's shape. Its window answers the healthcheck the launch
 // gate asks; it opens its database in userData, as the core does early in
 // boot, which the data-folder check waits for; a quit is held while it
@@ -35,7 +35,7 @@ app.on("before-quit", (event) => {
 
 app.whenReady().then(() => {
   mkdirSync(app.getPath("userData"), { recursive: true });
-  writeFileSync(join(app.getPath("userData"), "firstmate.db"), "");
+  writeFileSync(join(app.getPath("userData"), "gm.db"), "");
   spawn(process.execPath, [join(__dirname, "child.cjs")], {
     env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", WRITE_INTO: app.getPath("userData") },
     stdio: "ignore",

@@ -7,13 +7,13 @@ import { SIGN_INS_LEFT_FILE, takeSignInsLeftHere } from "./leavingSignIns";
 import { MOVED_AWAY_DIR } from "./record";
 
 /**
- * INF-13044 (INF-13035's approved plan, part 3). Rules checked across cases,
+ * An earlier task (an approved plan, part 3). Rules checked across cases,
  * with a fixed seed so every run tries the same ones:
  *
- * 1. No sign-in lost or doubled: after the work half takes what the first
- *    mate left, each login appears once in its accounts, every account
+ * 1. No sign-in lost or doubled: after the work half takes what the
+ *    GM left, each login appears once in its accounts, every account
  *    either side held keeps its folder in the work half or set aside, every
- *    id the first mate used names a row there of the same provider, and
+ *    id the GM used names a row there of the same provider, and
  *    each host where projects live is signed in once, the work half's own
  *    kept where both held one.
  * 2. Undo: a hand-over cut short at any step by a failure leaves both
@@ -64,7 +64,7 @@ function rows(next: () => number, side: string, count: number): Row[] {
   return made;
 }
 
-/** A computer the first mate left, with stores on both sides drawn from `next`. */
+/** A computer the GM left, with stores on both sides drawn from `next`. */
 function generated(next: () => number) {
   const at = leftComputer(HOME_CERT);
   const own = rows(next, "home", Math.floor(next() * 4));
@@ -121,7 +121,7 @@ function markers(dir: string): string[] {
   return found;
 }
 
-describe("the sign-ins a first mate left, taken by its computer's work half", () => {
+describe("the sign-ins a GM left, taken by its computer's work half", () => {
   it("are never lost or doubled, whatever both sides held", () => {
     const next = random(SEED);
     for (let n = 0; n < CASES; n++) {

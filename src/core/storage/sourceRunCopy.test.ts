@@ -30,7 +30,7 @@ function installedFolder(): string {
 }
 
 describe("the copy a run from source keeps before it opens the person's record", () => {
-  // INF-5635's plan, piece 1: before pnpm dev first opens the installed app's
+  // A plan, piece 1: before pnpm dev first opens the installed app's
   // folder, it keeps a copy of the saved record to go back to.
   it("keeps the record as it stood, and no new copy while this build changes nothing in how it is saved", () => {
     const dir = installedFolder();
@@ -60,7 +60,7 @@ describe("the copy a run from source keeps before it opens the person's record",
     ).toThrow("the disk filled up");
     expect(existsSync(join(dir, SOURCE_RUN_COPY_DIR))).toBe(false);
     const kept = keepRecordBeforeSourceRun(dir, copyFileSync);
-    expect(kept && readdirSync(kept)).toContain("firstmate.db");
+    expect(kept && readdirSync(kept)).toContain("gm.db");
     expect(readdirSync(dir)).not.toContain(`${SOURCE_RUN_COPY_DIR}.partial`);
   });
 
@@ -69,11 +69,7 @@ describe("the copy a run from source keeps before it opens the person's record",
     recordPersistedFormat(dir);
     KnowledgeStore.open(join(dir, "knowledge")).close();
     const kept = keepRecordBeforeSourceRun(dir, copyFileSync) as string;
-    expect(readdirSync(kept).sort()).toEqual([
-      "firstmate.db",
-      "knowledge",
-      "saved-data-format.json",
-    ]);
+    expect(readdirSync(kept).sort()).toEqual(["gm.db", "knowledge", "saved-data-format.json"]);
     expect(readdirSync(join(kept, "knowledge"))).toContain("knowledge.db");
   });
 
@@ -91,10 +87,10 @@ describe("the copy a run from source keeps before it opens the person's record",
     });
     db.close();
     const kept = keepRecordBeforeSourceRun(dir, copyFileSync);
-    expect(kept && readdirSync(kept)).toContain("firstmate.db");
+    expect(kept && readdirSync(kept)).toContain("gm.db");
   });
 
-  // The captain's answer on the review of piece 1 (F2, before-format-change):
+  // The person's answer on the review of piece 1 (F2, before-format-change):
   // copy again before a newer version changes how the data is saved.
   it("keeps a fresh copy, replacing the older one, before a build that would migrate the record", () => {
     const dir = scratchDir("heygm-source-copy-older-");
@@ -103,7 +99,7 @@ describe("the copy a run from source keeps before it opens the person's record",
     expect(formatChangeDue(dir)).toBe(true);
     const appliedIn = (folder: string) =>
       readDatabaseSnapshot(
-        join(folder, "firstmate.db"),
+        join(folder, "gm.db"),
         (db) =>
           (db.prepare("SELECT MAX(version) AS v FROM schema_migrations").get() as { v: number }).v,
       );
@@ -127,11 +123,11 @@ describe("the copy a run from source keeps before it opens the person's record",
   it("leaves the kept copy alone when the record cannot be read", () => {
     const dir = installedFolder();
     const kept = keepRecordBeforeSourceRun(dir, copyFileSync) as string;
-    const good = readFileSync(join(kept, "firstmate.db"));
-    writeFileSync(join(dir, "firstmate.db"), "not a database");
-    rmSync(join(dir, "firstmate.db-wal"), { force: true });
+    const good = readFileSync(join(kept, "gm.db"));
+    writeFileSync(join(dir, "gm.db"), "not a database");
+    rmSync(join(dir, "gm.db-wal"), { force: true });
     expect(formatChangeDue(dir)).toBe(false);
     expect(keepRecordBeforeSourceRun(dir, copyFileSync)).toBeNull();
-    expect(readFileSync(join(kept, "firstmate.db")).equals(good)).toBe(true);
+    expect(readFileSync(join(kept, "gm.db")).equals(good)).toBe(true);
   });
 });

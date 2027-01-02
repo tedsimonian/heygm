@@ -7,7 +7,7 @@ const ONCE_PREFIX = "capture-stopped:";
 
 export type CaptureStopFacts = {
   kind: "capture-stopped";
-  /** The Mac whose app stopped the program, as the captain names it. */
+  /** The Mac whose app stopped the program, as the person names it. */
   label: string;
   device: CaptureDevice;
   /** Empty when macOS named no file. */
@@ -18,8 +18,8 @@ type Line = ReturnType<typeof saidLine>;
 
 /**
  * Names each program a Mac's app stopped for opening a device
- * (docs/macos-privacy.md, "A crewmate's program and the microphone"): one
- * Activity line on its task and one wake to its crewmate, or one line in the
+ * (docs/macos-privacy.md, "A helper's program and the microphone"): one
+ * Activity line on its task and one wake to its helper, or one line in the
  * general Activity when no open task owns it, so no stop goes unnamed.
  */
 export class CaptureStopNotices {
@@ -27,7 +27,7 @@ export class CaptureStopNotices {
 
   constructor(
     private readonly options: {
-      /** Whether the task is open or active, so a crewmate can hear it. */
+      /** Whether the task is open or active, so a helper can hear it. */
       open: (taskId: string) => boolean;
       /** Records the once-name on the task's lane, or on none (""); false when it was already there. */
       recordOnce: (taskId: string, once: string) => boolean;

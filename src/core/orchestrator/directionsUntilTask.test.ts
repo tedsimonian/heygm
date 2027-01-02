@@ -11,27 +11,27 @@ import { DirectionsUntilTask, resolveDirectionUntil } from "./directionsUntilTas
 import type { TypedWake } from "./wakes";
 
 /**
- * Intent: the Dec 9 session audit's finding 1, which the captain started -
- * a rule the captain wants applied now, while the build that makes it
+ * Intent: the Dec 9 session audit's finding 1, which the person started -
+ * a rule the person wants applied now, while the build that makes it
  * permanent waits, is kept as a direction naming a task, and "the app
  * retires it at that merge and says so on the task's timeline"; a build
  * that is dropped instead of merged "leaves the direction standing", and the
- * first mate asks whether to keep it. The captain's reply on the change:
+ * GM asks whether to keep it. The person's reply on the change:
  * "it needs to be released right? ... a direction's retire can wait for
  * anything a task waits" - so the named task may be a waiting task assigned
- * to the first mate, whose done close after its own waits retires it.
+ * to the GM, whose done close after its own waits retires it.
  */
 
 const HARBOR = { id: "repo-harbor", name: "harbor", path: "/projects/harbor" };
 const RULE =
   "Careful review runs only before the user's approval; later rebases and repairs skip it.";
 
-/** A task that waits for a tag holding the build's merge, assigned to the first mate. */
+/** A task that waits for a tag holding the build's merge, assigned to the GM. */
 const RELEASE_WAIT: WorkShape = {
   kind: "chore",
   side_effect: true,
   side_effect_moment: "tag",
-  doer: "firstmate",
+  doer: "gm",
 };
 
 function fixture(shape?: WorkShape) {
@@ -43,7 +43,7 @@ function fixture(shape?: WorkShape) {
   const knowledge = new KnowledgeService({
     projects: { get: (id) => (id === HARBOR.id ? HARBOR : undefined), list: () => [HARBOR] },
   });
-  // The first mate's inbox keeps one wake per once key, as `enqueueWake` does.
+  // The GM's inbox keeps one wake per once key, as `enqueueWake` does.
   const wakes: TypedWake[] = [];
   const watcher = new DirectionsUntilTask({
     directions: knowledge.directions,
@@ -71,7 +71,7 @@ function fixture(shape?: WorkShape) {
       }),
     ).direction;
   const current = () =>
-    knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false });
+    knowledge.directions.standing({ kind: "gm", origin: "agent", canCreate: false });
   return { tasks, knowledge, wakes, watcher, build, keep, current };
 }
 
@@ -108,7 +108,7 @@ describe("a direction kept until a task is done", () => {
 
   // Bounded check: every close reason the task record knows, each with a
   // done and a dropped status, for a build and for a waiting task assigned to
-  // the first mate, against the rule: a build meets it only when its change
+  // the GM, against the rule: a build meets it only when its change
   // ships - merged, landed or released - and a waiting task by that or by any
   // done close that did not stop or replace it.
   const reasons = Object.keys(CLOSE_EVENT_KIND) as TaskClosedReason[];
@@ -116,7 +116,7 @@ describe("a direction kept until a task is done", () => {
   const kinds: { name: string; shape?: WorkShape }[] = [
     { name: "build", shape: undefined },
     { name: "release wait", shape: RELEASE_WAIT },
-    { name: "GM task", shape: { kind: "chore", doer: "firstmate" } },
+    { name: "GM task", shape: { kind: "chore", doer: "gm" } },
     { name: "side-effect task", shape: { kind: "chore", side_effect: true } },
   ];
   for (const kind of kinds)
@@ -127,7 +127,7 @@ describe("a direction kept until a task is done", () => {
           reason === "landed" ||
           reason === "released" ||
           (kind.shape !== undefined && status === "done" && !unfinished.includes(reason));
-        it(`a ${kind.name}'s ${status} close as ${reason} ${met ? "retires it" : "leaves it standing and asks the first mate once"}`, async () => {
+        it(`a ${kind.name}'s ${status} close as ${reason} ${met ? "retires it" : "leaves it standing and asks the GM once"}`, async () => {
           const { tasks, watcher, build, keep, current, wakes } = fixture(kind.shape);
           watcher.watch(tasks);
           const kept = keep();
@@ -156,7 +156,7 @@ describe("a direction kept until a task is done", () => {
         });
       }
 
-  it("waits for a release: a waiting task assigned to the first mate retires it at its done close, not at the build's merge", async () => {
+  it("waits for a release: a waiting task assigned to the GM retires it at its done close, not at the build's merge", async () => {
     const { tasks, knowledge, watcher, current, build } = fixture();
     watcher.watch(tasks);
     const release = seedTask(tasks, {
@@ -179,7 +179,7 @@ describe("a direction kept until a task is done", () => {
     tasks.close(build.id, { status: "done", reason: "merged", actor: "host" });
     await Promise.resolve();
     expect(current().map((row) => row.id)).toEqual([kept.id]);
-    tasks.close(release.id, { status: "done", reason: "finished", actor: "firstmate" });
+    tasks.close(release.id, { status: "done", reason: "finished", actor: "gm" });
     await Promise.resolve();
     expect(current()).toEqual([]);
   });

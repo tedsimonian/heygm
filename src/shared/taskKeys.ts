@@ -1,8 +1,8 @@
 /**
- * Task keys as text writes them (FI3-594): `<PROJECT_KEY>-<seq>` (D6), a
+ * Task keys as text writes them: `<PROJECT_KEY>-<seq>` (D6), a
  * project key of 2-4 capitals or digits (`PROJECT_KEY_PATTERN` in
  * src/core/tasks/projectKey.ts) and a sequence number. A key is a word of
- * its own: `FI3-594-plan`, `xFI3-594` and `fi3-594` name no task. Shape is
+ * its own: `PI3-594-plan`, `xan earlier task` and `fi3-594` name no task. Shape is
  * only a candidate - a card body links a key only once the host has found
  * a recorded task with exactly that key, so `F13-572` stays text where no
  * project F13 exists.
@@ -29,7 +29,7 @@ export function taskKeysIn(text: string): string[] {
 export type TaskKeyPart = { text: string } | { key: string };
 
 /**
- * `text` cut where it writes a key `linked` accepts (FI3-1271): the words
+ * `text` cut where it writes a key `linked` accepts: the words
  * between stay as written, and every other key-shaped word stays in them.
  */
 export function taskKeyParts(text: string, linked: (key: string) => boolean): TaskKeyPart[] {
@@ -45,7 +45,7 @@ export function taskKeyParts(text: string, linked: (key: string) => boolean): Ta
   return parts;
 }
 
-/** A task key's two parts as the window draws them: `INF` and `-9854`. */
+/** A task key's two parts as the window draws them: `HGM` and `-9854`. */
 export type TaskKeySplit = { project: string; number: string };
 
 /**

@@ -4,10 +4,10 @@ import { z } from "zod";
 import { writePrivate } from "./identity";
 
 /**
- * The home number (docs/devices.md, "Moving the first mate"): which home of
+ * The home number (docs/devices.md, "Moving the GM"): which home of
  * the same record this is. A home that never moved is number 1; each move
  * starts the new home at the next number, and a device that heard a number
- * never again takes a home with a lower one, so a first mate left behind on
+ * never again takes a home with a lower one, so a GM left behind on
  * the old computer, even one that still shows the same key, is never
  * reached again.
  *

@@ -56,10 +56,10 @@ import kotlin.math.min
 
 /**
  * A card's sound clip as the phone plays it (docs/card-authoring.md, "Sound clips"), the iPhone's `CardSound`: the one
- * sound in the whole app, started only by the captain's press on a clip's Listen button. Its bytes come through the pinned
+ * sound in the whole app, started only by the person's press on a clip's Listen button. Its bytes come through the pinned
  * connection into memory and the system player plays them from there, so nothing is written to disk. It takes the sound
  * when a press starts it and lets it go when the clip pauses, ends or stops; it stops when its card leaves the front, and
- * pauses when the captain leaves the app or another app, such as a call, takes the sound. Used on the main thread only.
+ * pauses when the person leaves the app or another app, such as a call, takes the sound. Used on the main thread only.
  */
 object CardSound {
     /** The clip a press asked for: its card, served name, caption and the length the home wrote on its figure. */

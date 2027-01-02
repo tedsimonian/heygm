@@ -14,7 +14,7 @@ import {
   servedModelKey,
   servedProviderOf,
 } from "@shared/quota";
-import { CREW_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
+import { STUDIO_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
 import type { RuleId, WorkShape } from "@shared/routingPolicy";
 import type { QuotaService } from "../quota/quotaService";
 import type { DecisionStore, RoutingCandidateFact, SelectionFacts } from "../storage/decisionStore";
@@ -132,7 +132,7 @@ export type RoutePreview = {
   reasons: string[];
   preferenceRank: number;
   /**
-   * The model the captain named for the task (rule R0), as named, and
+   * The model the person named for the task (rule R0), as named, and
    * whether this routing serves it: Automatic places such a task only where
    * it is served, or waits and asks (`evaluatePlacement`). `exact` says it is
    * served as the whole provider/model key, not as another model's own id.
@@ -141,9 +141,9 @@ export type RoutePreview = {
   requiresReasoningWait: boolean;
   /** Every candidate weighed, with its score and reading; saved with the decision. */
   candidates?: RoutingCandidateFact[];
-  /** How many offered models sat at no level; saved with the decision (INF-11730). */
+  /** How many offered models sat at no level; saved with the decision. */
   unplaced?: number;
-  /** How the choice was made, saved with the decision (INF-1714). */
+  /** How the choice was made, saved with the decision. */
   selection?: SelectionFacts;
   /**
    * Providers whose spent allowance at the asked level made this work drop
@@ -172,7 +172,7 @@ export type RouteOptions = {
   avoidProvider?: string;
   /**
    * A provider left out entirely, with no fallback to it: a started task
-   * moved off the provider that failed it (INF-849) routes only among the
+   * moved off the provider that failed it routes only among the
    * others, and finds nothing when none can serve.
    */
   withoutProvider?: string;
@@ -185,12 +185,12 @@ export type RouteOptions = {
   /**
    * The models to route among instead of this Mac's own: a task that
    * runs on a computer that runs work takes only what that computer's
-   * own sign-ins serve (docs/helper.md, "Its own sign-ins").
+   * own sign-ins serve (docs/work-mode.md, "Its own sign-ins").
    */
   pool?: RoutingPool;
   /**
-   * The turn routed for carries the captain's pictures (`briefCarriesPictures`
-   * in `orchestrator/crewBrief.ts`): a model whose def takes text only is
+   * The turn routed for carries the person's pictures (`briefCarriesPictures`
+   * in `orchestrator/studioBrief.ts`): a model whose def takes text only is
    * skipped with its reason (`capability.ts`), never chosen to refuse them
    * at its first prompt.
    */
@@ -257,10 +257,10 @@ export class Router {
         placed?: PlacedWorkData,
       ) => boolean;
       /**
-       * The account of this Mac a crewmate on that model would bind now
-       * (`AccountSelector.crewAccount`): the model is ranked by its reading.
+       * The account of this Mac a helper on that model would bind now
+       * (`AccountSelector.studioAccount`): the model is ranked by its reading.
        */
-      crewAccount?: (
+      studioAccount?: (
         piProviderId: string,
         model: string,
         placed: PlacedWorkData,
@@ -268,7 +268,7 @@ export class Router {
       ) => string | undefined;
       /**
        * A committed decision dropped a level or waits because these
-       * providers' allowance is spent at the asked level: the crew's
+       * providers' allowance is spent at the asked level: the studio's
        * run-out card (docs/quota.md "Keep going on credits").
        */
       onSpentAt?: (piProviders: string[], deviceId?: string) => void;
@@ -309,11 +309,11 @@ export class Router {
   /**
    * The tier comes from the work-shape policy (S2, `./policy.ts`), never
    * from a judgment: `shape` is what the host established about the work
-   * and `tierFor` maps it to a slot through the captain's table. `prompt`
+   * and `tierFor` maps it to a slot through the person's table. `prompt`
    * is only what the turn will send, for the context-window check, and
-   * `options.images` whether the captain's pictures ride with it.
+   * `options.images` whether the person's pictures ride with it.
    *
-   * R0 is the one rule that names a model instead of a slot: the captain's
+   * R0 is the one rule that names a model instead of a slot: the person's
    * `override_model_id` becomes a one-off pin for this call only - matched
    * against what Pi can actually serve, tried before the persisted settings
    * pins and never written back to them - and the slot that model sits in
@@ -380,7 +380,7 @@ export class Router {
   }
 
   /**
-   * The reviewer question's models (INF-5021; docs/delivery-rigor.md,
+   * The reviewer question's models (docs/delivery-rigor.md,
    * "Which model reviews"): the usual pick, evaluated as `preview` does and
    * recorded nowhere, and each model a person placed at a level, premium
    * included, that the pool serves, with why it cannot take this review
@@ -425,7 +425,7 @@ export class Router {
     const served = [...pooled, ...(options.pool?.leftOut ?? []), ...(options.pool?.unowned ?? [])];
     const usable = [...input.available, ...(input.unowned ?? [])];
     return (assigned.length > 0 ? assigned : placedModels(input)).map(({ ref, slots }) => {
-      // Served, but Use on, the crew's approval mode or the reader fence leaves it out.
+      // Served, but Use on, the studio's approval mode or the reader fence leaves it out.
       const miss = has(served, ref) && !has(usable, ref) ? "kept" : preferenceMissKind(input, ref);
       return { ref, slots, ...(miss ? { miss } : {}) };
     });
@@ -461,16 +461,16 @@ export class Router {
       ? options.pool.catalog
       : (this.options.quota.latestModels()?.models ?? []);
     // Each model is ranked by the account that would serve it: a computer's
-    // own binding there, or this Mac's crew account pick.
+    // own binding there, or this Mac's studio account pick.
     const pool = options.pool;
-    const crewAccount = this.options.crewAccount;
+    const studioAccount = this.options.studioAccount;
     const bound = pool
       ? (model: CatalogModelView) =>
           pool.modelAccounts?.get(servedModelKey(model)) ??
           pool.accounts?.get(servedProviderOf(model.provider))
-      : crewAccount
+      : studioAccount
         ? (model: CatalogModelView, placed: PlacedWorkData) =>
-            crewAccount(servedProviderOf(model.provider), model.id, placed, options.taskId)
+            studioAccount(servedProviderOf(model.provider), model.id, placed, options.taskId)
         : undefined;
     const readings =
       options.placed?.readings ?? (pool ? (pool.readings ?? []) : this.homeReadings());
@@ -512,7 +512,7 @@ export class Router {
     // R0's tier is whichever slot the named model sits in; a model in no
     // slot (off, but still pinnable) leaves the engine's medium default.
     const bucket = tier.bucket ?? (askPin ? this.slotOf(askPin) : undefined);
-    // Taking turns (INF-3782) reads, for each model a person placed that has
+    // Taking turns reads, for each model a person placed that has
     // no allowance row, the newest routing row that chose it.
     const unowned = options.pool?.unowned ? kept(options.pool.unowned) : undefined;
     const catalogKeys = new Set(catalog.map((model) => servedModelKey(model)));
@@ -615,7 +615,7 @@ export class Router {
     // top to bottom without a second table. Reviewer placement (R9) is
     // recorded as the rule and names the tier row it rode on, except under
     // a named model: R0 wins outright, so a review started on a model keeps
-    // R0, the rule Why this model reads as the captain's own choice.
+    // R0, the rule Why this model reads as the person's own choice.
     const avoided = tier.rule === "R0" ? undefined : options.avoidProvider;
     const rule: RuleId = avoided ? "R9" : tier.rule;
     decision.reasons.unshift(
@@ -720,7 +720,7 @@ export class Router {
                     ? ("named" as const)
                     : ("pinned" as const)
                   : decision.decidedBy,
-              floorPercent: CREW_NEAR_FLOOR_PERCENT,
+              floorPercent: STUDIO_NEAR_FLOOR_PERCENT,
               computer: pool?.place ?? "home",
               ...(decision.turns ? { turns: true as const } : {}),
               ...(decision.reviewer
@@ -821,11 +821,11 @@ export class Router {
   }
 
   /**
-   * One offering named the way the captain knows it, through the one
+   * One offering named the way the person knows it, through the one
    * model-name lookup (`ModelSlots.nameOf`): its Settings row's name
    * ("Fable 5"), the raw id otherwise. The settle card's model fact reads
    * the task record's model through this - the model the session reported
-   * serving, kept current when the backend swapped it (FI3-967) - never the
+   * serving, kept current when the backend swapped it - never the
    * newest routing choice, which can disagree with it (review F1).
    */
   modelLabel(ref: PiModelRef): string {
@@ -881,7 +881,7 @@ export class Router {
       bucket: routed.bucket,
       rule: "R0",
       served: routed.servedBucket ?? routed.bucket,
-      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      // i18n-exempt: a routing record's reason, read by the GM's model, never shown as is.
       reasons: [`rule R0: the user named ${ref.provider}/${ref.id}, served without an account`],
     });
   }
@@ -998,8 +998,8 @@ function shapeReasons(shape: WorkShape): string[] {
 }
 
 /**
- * The slot each task's crewmate is served on, for the task board
- * (`TaskView.tier`) and so for the crewmate's solid on the crew orbit: the
+ * The slot each task's helper is served on, for the task board
+ * (`TaskView.tier`) and so for the helper's solid on the studio orbit: the
  * newest routing decision that chose something, its `served` slot - the
  * weaker one when the ladder fell back (S5) - or, on a row written before
  * `served` existed, the slot it asked for. A task that never routed is

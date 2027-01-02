@@ -1,11 +1,11 @@
 import { COMMITS_UNDER_READ, type WorkOrderResponse } from "@shared/work";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 import type { ApprovedVersion } from "../workspace/stackedBase";
 import type { ChangeLineCount, WorkspaceService } from "../workspace/workspaceService";
 
-type Reading = WorkOrderResponse<"inf:working-copy:revision">;
+type Reading = WorkOrderResponse<"gm:working-copy:revision">;
 
 /**
  * The lines a task's change adds and deletes at `head`, as the merge
@@ -29,7 +29,7 @@ export async function ownChangeLines(
   options: {
     tasks: TaskService;
     workspace: Pick<WorkspaceService, "commitsUnder" | "changeLines">;
-    machines?: Pick<CrewMachines, "revision" | "findsReplays">;
+    machines?: Pick<StudioMachines, "revision" | "findsReplays">;
   },
   record: TaskRecord,
   read: {

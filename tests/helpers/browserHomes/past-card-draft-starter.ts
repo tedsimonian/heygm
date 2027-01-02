@@ -5,19 +5,19 @@ import type { HomeRead } from "../browserFreshHome";
 type Input = { id: string; title: string; body: string };
 
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", ["past-draft-starter"]],
-  ["inf:cards:past", ["past-draft-starter"]],
+  ["gm:cards:thread", ["past-draft-starter"]],
+  ["gm:cards:past", ["past-draft-starter"]],
 ];
 
-/** One decision card the captain answered, whose body holds a draft starter and an action button. */
+/** One decision card the person answered, whose body holds a draft starter and an action button. */
 export default function seed(userDataDir: string, { id, title, body }: Input): void {
   const db = openDatabase(userDataDir);
   try {
     const cards = new CardStore(db);
     cards.upsert({
       id,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 50,
       title,
       body,

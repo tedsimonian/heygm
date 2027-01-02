@@ -19,9 +19,9 @@ export {
 } from "./cards";
 
 /**
- * A merge card's risk assessment (FI3-1127's plan, built in FI3-1128;
+ * A merge card's risk assessment (a plan, built in an earlier task;
  * docs/card-authoring.md "The risk chart"): seven dimensions a person weighs
- * before merging, each declared by the crewmate that did the work at one of
+ * before merging, each declared by the helper that did the work at one of
  * three levels with one line why. The app draws it as a radar at the card's top right, one
  * dot per dimension in its level's color. There is no overall level: the
  * shape and the dots are the reading, and nothing sums them up.
@@ -29,7 +29,7 @@ export {
 
 /**
  * What each dimension is called and what each of its levels means, in the
- * words the card's notes show and the crewmate's tool description names.
+ * words the card's notes show and the helper's tool description names.
  */
 export const RISK_WORDS: Readonly<
   Record<RiskDimension, { label: string; ask: string; levels: Readonly<Record<RiskLevel, string>> }>
@@ -101,7 +101,7 @@ export const RISK_WORDS: Readonly<
 
 /**
  * Each dimension's name and what each level means as a person reads them on the card, in the process's language.
- * `RISK_WORDS` keeps the English the crew's guidance and a pull request's story read.
+ * `RISK_WORDS` keeps the English the studio's guidance and a pull request's story read.
  */
 export const RISK_LABELS: Readonly<
   Record<RiskDimension, { label: string; levels: Readonly<Record<RiskLevel, string>> }>

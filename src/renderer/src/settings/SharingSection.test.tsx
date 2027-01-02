@@ -59,7 +59,7 @@ const PREVIEW: SharingPreview = {
           payload: {
             website: "site-1",
             name: "main_agent_turn_end",
-            data: { trigger: "captain", version: "1.2.3" },
+            data: { trigger: "person", version: "1.2.3" },
             id: INSTALL_ID,
           },
         },
@@ -135,7 +135,7 @@ describe("SharingSectionView", () => {
     expect(render({ ...OFF, diagnosticsDestination: null }, null)).toContain("nothing leaves");
   });
 
-  // INF-4956's approved plan, piece 3: the update check's daily and monthly
+  // An approved plan, piece 3: the update check's daily and monthly
   // mark leaves whatever the switches say, so the section says so beside them.
   it("says the update check marks this computer's first check of a day and month, with Diagnostics on or off", () => {
     for (const view of [OFF, ON, null]) {
@@ -175,7 +175,7 @@ describe("SharingSectionView", () => {
       expect(html).toContain(`data-sharing-catalog-event="${name}"`);
     }
     expect(html).toContain("reason: sign_in | time_limit | provider | no_session | error");
-    expect(html).toContain("trigger: captain | operation");
+    expect(html).toContain("trigger: person | operation");
     expect(html).toContain('data-sharing-records="contribution-pending"');
     expect(html).toContain("newest 1 of 3");
     expect(html).toContain('data-sharing-record="d1"');

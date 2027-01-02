@@ -17,7 +17,7 @@ import {
   projectSkillRoots,
   type SkillPlace,
 } from "../session/projectResources";
-import { buildCrewmateSystemPrompt } from "./piResources";
+import { buildHelperSystemPrompt } from "./piResources";
 
 /**
  * Hand-built resource loader: our system prompt, no user
@@ -25,20 +25,20 @@ import { buildCrewmateSystemPrompt } from "./piResources";
  * copy's own, plus explicitly opted-in personal resources; Pi never discovers other user configuration
  * (docs/architecture.md section 5).
  *
- * `appended` is the one section served after the prompt: the Firstmate's
- * captain-owned sequences (docs/sequences.md), read at each call so a
+ * `appended` is the one section served after the prompt: the GM's
+ * person-owned sequences (docs/sequences.md), read at each call so a
  * re-serve at an idle boundary only has to ask Pi to rebuild. Pi keeps it as
  * its own prompt section and patches the transcript only when it changed,
  * so the provider's prefix cache holds it across turns.
  *
- * `project` is the working copy a crewmate works in (FI3-789): at each
+ * `project` is the working copy a helper works in: at each
  * reload the loader hands Pi that copy's AGENTS.md (or CLAUDE.md) and the
  * skills in its `.claude/skills` and `.agents/skills`, read from its root
  * alone (`projectResources.ts`), and Pi writes its own project-instructions
  * section and skills list into the prompt.
  */
-export function createCrewmateResourceLoader(
-  systemPrompt: string = buildCrewmateSystemPrompt(),
+export function createHelperResourceLoader(
+  systemPrompt: string = buildHelperSystemPrompt(),
   appended: () => string | undefined = () => undefined,
   project?: SkillPlace & {
     personal?: PersonalResources;

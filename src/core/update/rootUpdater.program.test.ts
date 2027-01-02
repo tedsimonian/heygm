@@ -9,7 +9,7 @@ import { waitCap } from "../../../tests/helpers/budgets";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { rootInstallScript } from "./rootInstall";
 
-// INF-12012 (INF-12006's approved allowed-once route, part C): the program a
+// An earlier task (an earlier task's approved allowed-once route, part C): the program a
 // person lets run as root with no password trusts nothing their account can
 // choose (docs/linux-packages.md, "Updates with no password"). Two rules,
 // checked on the program as the package renders it, through
@@ -32,7 +32,7 @@ const BASE: string = JSON.parse(
 
 /** The program as the package build renders it, for one installed version. */
 function rendered(version: string): string {
-  const path = join(scratchDir("inf-updater-program-"), "heygm-update");
+  const path = join(scratchDir("gm-updater-program-"), "heygm-update");
   writeFileSync(
     path,
     renderUpdater(readFileSync(join(ROOT, "packaging/linux/updater/heygm-update"), "utf8"), {
@@ -69,7 +69,7 @@ const HARNESS_MS = waitCap(BUDGET_MS);
 function runCases(program: string, cases: Case[]): Answer[] {
   const ran = spawnSync(
     "python3",
-    ["-I", "-B", join(ROOT, "tests/fixtures/updater-harness.py"), program, scratchDir("inf-up-")],
+    ["-I", "-B", join(ROOT, "tests/fixtures/updater-harness.py"), program, scratchDir("gm-up-")],
     {
       input: JSON.stringify(cases),
       encoding: "utf8",
@@ -170,7 +170,7 @@ const SIDECARS: {
     installs: null,
     code: 6,
   },
-  // Review of INF-12012 (F10): a read that fails is not a release that publishes nothing.
+  // Review of an earlier task (F10): a read that fails is not a release that publishes nothing.
   { name: "server error", answer: () => 500, installs: null, code: 5 },
   { name: "timed out", answer: () => 0, installs: null, code: 5 },
 ];

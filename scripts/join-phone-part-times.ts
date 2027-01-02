@@ -1,8 +1,8 @@
 /**
- * INF-7175: the part-times.json of a phone check of every part that was dealt into jobs, joined from its jobs, and
- * INF-7181: its part-work.json the same way.
+ * The part-times.json of a phone check of every part that was dealt into jobs, joined from its jobs, and
+ * an earlier task: its part-work.json the same way.
  *
- * Each dealt job runs only some parts on its own phone Mac, the phone release's call among them (INF-7079's fix 5),
+ * Each dealt job runs only some parts on its own phone Mac, the phone release's call among them,
  * so no job's gate writes the whole record. Each gate keeps its ordinary passes' minutes as pass-times.json and their
  * work as pass-work.json, and its job uploads both; phone.yml's `part-times` job downloads them into one folder and runs
  * `node scripts/join-phone-part-times.ts --jobs <the dealt jobs> --from <that folder> --out <part-times.json>

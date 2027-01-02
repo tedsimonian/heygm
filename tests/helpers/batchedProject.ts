@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { scratchDir } from "./scratchDirs";
 
 /**
- * A crewmate's clone of a project that merges in batches, in real git: a
+ * A helper's clone of a project that merges in batches, in real git: a
  * scratch origin holds main, two batch branches and a practice version under
  * `refs/heygm/practice/`, and the clone builds on them as the batch
  * line's rebuild wake says. `tests/check-changed-base.test.ts` reads a branch's

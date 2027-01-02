@@ -7,7 +7,7 @@ import type { WorkDeviceContact } from "../connection/connection";
 import { DeviceSignIns } from "./deviceSignIns";
 
 /**
- * INF-6581's plan, piece 3: the first mate's computer sends a custom
+ * A plan, piece 3: the GM's computer sends a custom
  * connection to each computer that runs work and takes it, and that computer
  * follows its later edits; an older computer is not offered it.
  */
@@ -51,7 +51,7 @@ const other: CustomHomeDefinition = {
 function world() {
   const changes: string[] = [];
   const ask = vi.fn(async (_deviceId: string, channel: string, _args: unknown[]) =>
-    channel === "inf:sign-ins:list"
+    channel === "gm:sign-ins:list"
       ? { providers: [], accounts: [], quota: null, custom: [followed] }
       : { ok: true },
   );
@@ -72,7 +72,7 @@ function world() {
   });
   const sent = () =>
     ask.mock.calls
-      .filter(([, channel]) => channel === "inf:sign-ins:custom-definitions")
+      .filter(([, channel]) => channel === "gm:sign-ins:custom-definitions")
       .map(([, , args]) => args[0]);
   return {
     changes,
@@ -130,13 +130,13 @@ it("refuses to approve a home's connection on a computer that does not list the 
   const { changes, ask, signIns } = world();
   const args = [{ label: "Team gateway", home: HOME_ACCOUNT }];
   try {
-    await expect(signIns.custom(MINI.id, "inf:sign-ins:custom-connect", args)).rejects.toThrow(
+    await expect(signIns.custom(MINI.id, "gm:sign-ins:custom-connect", args)).rejects.toThrow(
       "Update HeyGM on Mac mini to use this connection there.",
     );
     expect(ask).not.toHaveBeenCalled();
     changes.push("custom-connection-from-home");
-    await signIns.custom(MINI.id, "inf:sign-ins:custom-connect", args).catch(() => undefined);
-    expect(ask).toHaveBeenCalledWith(MINI.id, "inf:sign-ins:custom-connect", args);
+    await signIns.custom(MINI.id, "gm:sign-ins:custom-connect", args).catch(() => undefined);
+    expect(ask).toHaveBeenCalledWith(MINI.id, "gm:sign-ins:custom-connect", args);
   } finally {
     signIns.dispose();
   }

@@ -7,9 +7,9 @@ import {
 import { describe, expect, it } from "vitest";
 import { decideValidation, recordValidation } from "./liveValidation";
 
-// INF-11899 part F (the captain's approved plan): plan live proof the checks
+// An earlier task (the person's approved plan): plan live proof the checks
 // can reach and judge it once. A scenario no check reaches goes to the
-// captain with the plan, and a run waits for no proof read that could only
+// person with the plan, and a run waits for no proof read that could only
 // say inconclusive.
 const head = "a".repeat(40);
 const later = "b".repeat(40);
@@ -91,7 +91,7 @@ describe("reachable live proof", () => {
   // Bounded check: every pair of required scenarios over four observations
   // and seven gap states, among them a request for another reason, which no
   // longer counts, and one asked at another version, which still does
-  // (INF-11899 part G: a builder's fix keeps its waiting gap card), beside a
+  // (a builder's fix keeps its waiting gap card), beside a
   // supplementary scenario's four observations (3,136 cases), on the real
   // acceptance reading.
   it("holds a run exactly while a required scenario lacks live proof, a failure and a current gap", () => {

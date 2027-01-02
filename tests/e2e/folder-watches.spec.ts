@@ -4,7 +4,7 @@ import { readInMain } from "./mainProcess";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
- * INF-18705: a restart of a Mac's file change service held the app for 58
+ * A restart of a Mac's file change service held the app for 58
  * seconds, because macOS has a process register its folder watches again on
  * its main thread, whichever thread opened them. So on a Mac the app's own
  * process holds none (docs/fseventsd.md, "The app's own folder watches").

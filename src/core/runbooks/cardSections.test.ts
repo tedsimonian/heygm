@@ -17,7 +17,7 @@ import { readCardSections } from "./cardSections";
 import { Runbooks } from "./runbooks";
 
 /**
- * INF-8259's approved plan: a runbook declares a card section in its own
+ * An approved plan: a runbook declares a card section in its own
  * files, and a person writing one hears what is wrong with them. A file
  * the app cannot read makes the runbook invalid, its reason naming the
  * section and the file, shown where the person's runbooks are listed.
@@ -48,7 +48,7 @@ describe("a runbook's card section files", () => {
   });
 
   it("make a person's runbook unavailable with the reason, and leave it readable once fixed", () => {
-    const personal = scratchDir("inf-card-section-runbooks-");
+    const personal = scratchDir("gm-card-section-runbooks-");
     const folder = join(personal, SCREEN_READER_MANIFEST.id);
     cpSync(
       writeScreenReaderRunbook({ "sections/pages.card.html": "<p>{{> missing}}</p>" }),
@@ -81,7 +81,7 @@ describe("a runbook's card section files", () => {
 });
 
 /**
- * INF-8259's approved plan, part 2: a runbook replaces the app's Live
+ * An approved plan, part 2: a runbook replaces the app's Live
  * validation section by declaring its id, and only a declaration drawn from
  * that record may use the id.
  */
@@ -93,7 +93,7 @@ describe("a runbook's section for a host record", () => {
     });
 
   it("is found by the record's id once its runbook is on, and refused under another id", () => {
-    const personal = scratchDir("inf-record-section-runbooks-");
+    const personal = scratchDir("gm-record-section-runbooks-");
     cpSync(writeShortValidationRunbook(), join(personal, SHORT_VALIDATION_MANIFEST.id), {
       recursive: true,
     });

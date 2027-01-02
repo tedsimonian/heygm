@@ -5,20 +5,20 @@ import { readsKeepingOpen } from "../scripts/contract-client.ts";
 import type { TaskBoard, TaskView } from "../src/shared/tasks.ts";
 
 /**
- * INF-1649 review R5, the captain's open-lists "Yes, for what phones and views
+ * An earlier task review R5, the person's open-lists "Yes, for what phones and views
  * read": the scripted client is a view too, so it reads a newer home's task
  * kind its file does not list as that list's unknown, against the published
  * file alone, and still reports any other wrong value.
  */
 const contract = JSON.parse(readFileSync("docs/contract.json", "utf8"));
 const ajv = new Ajv2020({ strict: true, strictTuples: false, validateFormats: false });
-const validate = ajv.compile(contract.pushes["inf:tasks"].payload);
+const validate = ajv.compile(contract.pushes["gm:tasks"].payload);
 const openLists = contract.versionRule.openLists;
 
 const row = (id: string, kind: string, status = "active") =>
   ({
     id,
-    key: `INF-${id}`,
+    key: `HGM-${id}`,
     projectId: "heygm",
     parentId: null,
     kind,
@@ -52,7 +52,7 @@ const board = (tasks: TaskView[]): TaskBoard => ({
   projects: [
     {
       id: "heygm",
-      key: "INF",
+      key: "HGM",
       name: "heygm",
       repo: null,
       archived: false,

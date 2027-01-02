@@ -7,7 +7,7 @@ import kotlin.math.abs
 /**
  * One of a card body's own sideways controls, in the body view's pixels: a slider, a canvas, a draggable element, an
  * element whose `touch-action` keeps sideways panning or whose cursor grabs, or a sideways scroller, as the iPhone's
- * `CardClaims` reads them (INF-3110). [slider] marks a range input.
+ * `CardClaims` reads them. [slider] marks a range input.
  */
 data class CardBodyClaim(val box: RectF, val slider: Boolean)
 
@@ -21,7 +21,7 @@ data class CardBodyClaim(val box: RectF, val slider: Boolean)
  * intercept, which Compose holds until the finger lifts.
  *
  * Chromium sets a range input to wherever a touch lands on it as the touch starts, before any drag shows its way, while
- * the iPhone's WebKit moves a slider only for a touch that starts on its thumb (INF-13060). So a touch that lands on a
+ * the iPhone's WebKit moves a slider only for a touch that starts on its thumb. So a touch that lands on a
  * slider reaches the page only once its drag goes sideways or the finger lifts, from where it landed; one that goes up
  * or down never reaches it, and the slider keeps its value while the card scrolls.
  */

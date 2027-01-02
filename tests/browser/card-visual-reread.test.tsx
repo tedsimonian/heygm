@@ -10,7 +10,7 @@ test("v starts on the current find match whole while the window reads the find a
   await toBodyMatch();
   // The window reads the find again when the card draws again or the host updates it, as Queue
   // does by adding the note's row; until its mark comes back, the match it read before still holds
-  // (INF-9001's plan, "Where v starts": the current find match, selected whole).
+  // (a plan, "Where v starts": the current find match, selected whole).
   const controller = controllerOf(frame);
   if (!controller) throw new Error("missing card body controller");
   expect((await controller.findRead())?.text).toContain(ANNOTATION_RANGE);

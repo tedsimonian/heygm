@@ -26,7 +26,7 @@ type Incident = {
   replacement?: FseventsdReading;
   restartFootprint?: number;
   deadline?: number;
-  /** The captain chose to turn the automatic restart on with this restart. */
+  /** The person chose to turn the automatic restart on with this restart. */
   automatic?: boolean;
   ssh?: boolean;
 };
@@ -350,10 +350,10 @@ export class FseventsdCards {
     const automatic = before.automatic?.on
       ? `<p>${text(m.fseventsdAutomaticOn({ computer: name, size: limit }))}</p>${offLine(name)}`
       : offersAuto
-        ? `<section class="inf-panel" style="margin-block-start:var(--space-3)"><p><strong>${text(m.fseventsdAutomaticHeading())}</strong></p><p>${text(m.fseventsdAutomaticOffer({ computer: name, size: limit }))}</p></section>`
+        ? `<section class="gm-panel" style="margin-block-start:var(--space-3)"><p><strong>${text(m.fseventsdAutomaticHeading())}</strong></p><p>${text(m.fseventsdAutomaticOffer({ computer: name, size: limit }))}</p></section>`
         : "";
     const offer = pending && incident.ssh ? "" : `<p>${text(m.fseventsdOffer())}</p>`;
-    const body = `<section class="inf-panel" style="margin-block-end:var(--space-3)"><p><strong><mark class="inf-mono" style="font-size:var(--text-xl)">${text(size)}</mark></strong> ${text(m.fseventsdHeld())}</p><p class="inf-muted">${facts.map(text).join(" · ")}</p></section>${offer}${automatic}${status ? `<p role="status">${text(status)}</p>` : ""}${terminal}`;
+    const body = `<section class="gm-panel" style="margin-block-end:var(--space-3)"><p><strong><mark class="gm-mono" style="font-size:var(--text-xl)">${text(size)}</mark></strong> ${text(m.fseventsdHeld())}</p><p class="gm-muted">${facts.map(text).join(" · ")}</p></section>${offer}${automatic}${status ? `<p role="status">${text(status)}</p>` : ""}${terminal}`;
     this.options.raise(
       {
         id,
@@ -413,7 +413,7 @@ export class FseventsdCards {
       id,
       meta: "HeyGM",
       title,
-      body: `<p class="inf-panel">${escapeHtml(result)}</p>${turnedOn}`,
+      body: `<p class="gm-panel">${escapeHtml(result)}</p>${turnedOn}`,
       actions: [],
     };
     this.options.raise(card, { note: card.actions.length === 0 });
@@ -445,7 +445,7 @@ export class FseventsdCards {
         id: `file-events-auto:${computerId ?? "home"}:${last.at}`,
         meta: "HeyGM",
         title,
-        body: `<p class="inf-panel">${escapeHtml(result)}</p>${offLine(name)}`,
+        body: `<p class="gm-panel">${escapeHtml(result)}</p>${offLine(name)}`,
         actions: [],
       },
       { note: true },

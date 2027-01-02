@@ -32,7 +32,7 @@ describe("buildCaptureHtml", () => {
     expect(html).toContain("<\\/style");
   });
 
-  // INF-2205 piece C: every panel draws in its own frame, so its markup is
+  // Every panel draws in its own frame, so its markup is
   // not in the window's copy; capture_panel sets each frame's reading back.
   it("sets each panel frame's own reading back in place, script-free and in the requested theme", () => {
     const html = buildCaptureHtml({

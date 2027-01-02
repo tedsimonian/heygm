@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 /**
- * A person's own hooks for crew work (docs/hooks.md): commands written for
+ * A person's own hooks for studio work (docs/hooks.md): commands written for
  * Claude Code's hooks that HeyGM runs itself at the action gate, before
- * and after each crewmate call on every model. Off until the person turns
+ * and after each helper call on every model. Off until the person turns
  * Hooks on in Settings, General, and only a kept copy of what they approved
  * there runs.
  */
@@ -114,14 +114,14 @@ export const writtenHookSchema = z.object({
 export type WrittenHook = z.infer<typeof writtenHookSchema>;
 
 /**
- * One hook as it runs at a crewmate's gate: what to run and when, with
+ * One hook as it runs at a helper's gate: what to run and when, with
  * the kept copies it names by their fingerprints. The home sends these with
  * each prompt to a computer that runs work, which finds the copies in the
  * personal set it keeps.
  */
 export const hookRunSchema = z.object({
   id: z.string().min(1).max(128),
-  /** How the crewmate's words and the record name it: its source and command. */
+  /** How the helper's words and the record name it: its source and command. */
   name: z.string().max(512),
   /**
    * An organization's hook from the administrator's policy, which runs

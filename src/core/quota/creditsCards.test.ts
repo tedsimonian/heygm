@@ -11,7 +11,7 @@ import { parseCodexUsage } from "./providers/codex";
 
 /**
  * The run-out card and feed lines for a computer that runs work's own
- * account (INF-4275, docs/quota.md "Keep going on credits"): the home offers
+ * account (docs/quota.md "Keep going on credits"): the home offers
  * the switch from that computer's rows, names the computer, and its button
  * turns the switch on there. The reading is a whole Codex answer
  * (`tests/fixtures/quota-credits`).
@@ -164,7 +164,7 @@ describe("a computer's own account that used up its allowance", () => {
     expect(world.withdrawn).toEqual(["card-credits-offer-mini-acct-codex"]);
   });
 
-  // INF-5478's plan, piece 1: the button runs only on a computer that takes the order and is in reach.
+  // A plan, piece 1: the button runs only on a computer that takes the order and is in reach.
   it("offers Use a saved reset only while that computer can use one, and raises no card with nothing to offer", () => {
     const both = { credits: true, savedResets: true };
     const ops = (world: ReturnType<typeof home>) =>
@@ -193,7 +193,7 @@ describe("a computer's own account that used up its allowance", () => {
     expect(resetsOnly.raised).toEqual([]);
   });
 
-  it("names the computer whose crew waits in the reader's language", () => {
+  it("names the computer whose studio waits in the reader's language", () => {
     const world = home({ now: said(100, false, { credits: false, savedResets: true }) });
     world.cards.spentAt(["openai-codex"], "mini");
     const body = world.raised[0]?.body ?? "";
@@ -203,7 +203,7 @@ describe("a computer's own account that used up its allowance", () => {
     expect(german).not.toContain("on Mac mini");
   });
 
-  // INF-5478's plan, piece 2: the run-out card offers Use saved resets on their own beside the reset.
+  // A plan, piece 2: the run-out card offers Use saved resets on their own beside the reset.
   it("offers Use saved resets on their own after Use a saved reset, only while that switch can be turned on", () => {
     const both = { credits: true, savedResets: true };
     const ids = (world: ReturnType<typeof home>) =>

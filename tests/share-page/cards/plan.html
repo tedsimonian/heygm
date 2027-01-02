@@ -35,35 +35,35 @@
 <h3>Your decisions</h3>
 <fieldset>
 <legend>1. How often does the list pick a new book?</legend>
-<label><input type="radio" name="pace" value="monthly" required data-inf-recommended> Once a month</label>
+<label><input type="radio" name="pace" value="monthly" required data-gm-recommended> Once a month</label>
 <label><input type="radio" name="pace" value="weekly" required> Every week</label>
 <label><input type="radio" name="pace" value="open" required> Whenever the last one is done</label>
-<label><input type="radio" name="pace" value="other" required data-inf-write-in> Something else</label>
-<table data-inf-tradeoff>
+<label><input type="radio" name="pace" value="other" required data-gm-write-in> Something else</label>
+<table data-gm-tradeoff>
 <tr><th></th><th>Time to read</th><th>Momentum</th><th>Easy to plan</th></tr>
-<tr data-inf-option="monthly"><th>Monthly</th><td data-inf-level="high">four weeks a book</td><td data-inf-level="medium">one meeting a month</td><td data-inf-level="high">a fixed day</td></tr>
-<tr data-inf-option="weekly"><th>Weekly</th><td data-inf-level="low">short books only</td><td data-inf-level="high">something every week</td><td data-inf-level="medium">a fixed day</td></tr>
-<tr data-inf-option="open"><th>When done</th><td data-inf-level="high">as long as it takes</td><td data-inf-level="low">long gaps</td><td data-inf-level="low">no fixed day</td></tr>
+<tr data-gm-option="monthly"><th>Monthly</th><td data-gm-level="high">four weeks a book</td><td data-gm-level="medium">one meeting a month</td><td data-gm-level="high">a fixed day</td></tr>
+<tr data-gm-option="weekly"><th>Weekly</th><td data-gm-level="low">short books only</td><td data-gm-level="high">something every week</td><td data-gm-level="medium">a fixed day</td></tr>
+<tr data-gm-option="open"><th>When done</th><td data-gm-level="high">as long as it takes</td><td data-gm-level="low">long gaps</td><td data-gm-level="low">no fixed day</td></tr>
 </table>
 <p>I pick the first. It gives up the weekly rhythm for books of any length.</p>
 </fieldset>
 
 <fieldset>
 <legend>2. Which kinds of book may people suggest?</legend>
-<label><input type="checkbox" name="kinds" value="fiction" data-inf-recommended> Fiction</label>
-<label><input type="checkbox" name="kinds" value="work" data-inf-recommended> Books about our work</label>
+<label><input type="checkbox" name="kinds" value="fiction" data-gm-recommended> Fiction</label>
+<label><input type="checkbox" name="kinds" value="work" data-gm-recommended> Books about our work</label>
 <label><input type="checkbox" name="kinds" value="essays"> Essays and articles</label>
-<label><input type="checkbox" name="kinds" value="other" data-inf-write-in> Something else</label>
+<label><input type="checkbox" name="kinds" value="other" data-gm-write-in> Something else</label>
 <p>More kinds bring more people; fewer keep the meetings focused.</p>
 </fieldset>
 
 <fieldset>
 <legend>3. Where do people meet about a book?</legend>
-<label><input type="radio" name="meet" value="call" required data-inf-recommended> On a call</label>
-<p class="inf-muted">Everyone can join from anywhere. Talk is shorter.</p>
+<label><input type="radio" name="meet" value="call" required data-gm-recommended> On a call</label>
+<p class="gm-muted">Everyone can join from anywhere. Talk is shorter.</p>
 <label><input type="radio" name="meet" value="room" required> In the big room</label>
-<p class="inf-muted">Longer talks. People away miss out.</p>
-<label><input type="radio" name="meet" value="other" required data-inf-write-in> Something else</label>
+<p class="gm-muted">Longer talks. People away miss out.</p>
+<label><input type="radio" name="meet" value="other" required data-gm-write-in> Something else</label>
 <p>I pick the first. Notes from each meeting go on the list either way.</p>
 </fieldset>
 
@@ -92,4 +92,4 @@ function draw(){
 document.addEventListener("change",draw);draw();
 })();
 </script>
-<section class="inf-plan-parts" data-inf-plan-parts><div class="inf-plan-parts-k">When each part and step starts</div><ol class="inf-gantt-rows"><li data-inf-plan-part="list"><span class="inf-plan-part-n">1</span><div><strong>Start the reading list</strong><p>Starts when you approve this plan</p></div><span class="inf-gantt" aria-hidden="true"><i class="inf-gantt-bar" style="inset-inline-start: 0%; inline-size: calc(50% - 3px)"></i></span></li><li data-inf-plan-part="votes"><span class="inf-plan-part-n">2</span><div><strong>Vote on the next book</strong><p>Starts after part 1 merges</p></div><span class="inf-gantt" aria-hidden="true"><i class="inf-gantt-v inf-gantt-to" style="inset-inline-start: calc(50% - 2px)"></i><i class="inf-gantt-bar" style="inset-inline-start: 50%; inline-size: calc(50% - 3px)"></i></span></li></ol><p class="inf-gantt-note">Every bar is drawn the same length: the app knows the order parts start in, not how long one takes.</p></section>
+<section class="gm-plan-parts" data-gm-plan-parts><div class="gm-plan-parts-k">When each part and step starts</div><ol class="gm-gantt-rows"><li data-gm-plan-part="list"><span class="gm-plan-part-n">1</span><div><strong>Start the reading list</strong><p>Starts when you approve this plan</p></div><span class="gm-gantt" aria-hidden="true"><i class="gm-gantt-bar" style="inset-inline-start: 0%; inline-size: calc(50% - 3px)"></i></span></li><li data-gm-plan-part="votes"><span class="gm-plan-part-n">2</span><div><strong>Vote on the next book</strong><p>Starts after part 1 merges</p></div><span class="gm-gantt" aria-hidden="true"><i class="gm-gantt-v gm-gantt-to" style="inset-inline-start: calc(50% - 2px)"></i><i class="gm-gantt-bar" style="inset-inline-start: 50%; inline-size: calc(50% - 3px)"></i></span></li></ol><p class="gm-gantt-note">Every bar is drawn the same length: the app knows the order parts start in, not how long one takes.</p></section>

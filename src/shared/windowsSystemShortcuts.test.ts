@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CARD_OVERLAY_DEFAULT_KEY } from "./cardOverlay";
 import { isWindowsOwnKey } from "./windowsSystemShortcuts";
 
-// Intent: INF-7335's approved plan, change 1 - on Windows the overlay refuses Windows' own keys
+// Intent: An approved plan, change 1 - on Windows the overlay refuses Windows' own keys
 // "as the system's (Windows-key shortcuts, Alt+Tab, Alt+F4, Alt+Esc, Ctrl+Esc, Ctrl+Shift+Esc,
 // Ctrl+Alt+Delete and keys every app answers, such as Ctrl+C)", while Ctrl+Shift+O stays free.
 

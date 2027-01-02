@@ -15,8 +15,8 @@ import {
  * computer that keeps a copy"): a custody item under a name of its own, apart
  * from this computer's own Secrets, and this computer's own confirmation of
  * the person - Touch ID or the password - which alone makes or hands the lock
- * to a home for a copy. A move's lock is the exception: `inf:home:lock` makes
- * and hands it with no confirmation here, since the captain confirms the move
+ * to a home for a copy. A move's lock is the exception: `gm:home:lock` makes
+ * and hands it with no confirmation here, since the person confirms the move
  * on the old home (docs/devices.md, "Secrets in a move").
  */
 export type StandbyLockHost = { custody: SecretCustody; authentication: FreshAuthentication };
@@ -26,10 +26,10 @@ export const STANDBY_LOCK_REASON =
   "Keep your GM's secrets on this computer, sealed with its own lock.";
 
 /**
- * A computer's side of keeping the first mate's secrets sealed with a copy:
+ * A computer's side of keeping the GM's secrets sealed with a copy:
  * the home asks it to keep them, this computer asks the person there once,
  * and only then hands the home its lock's public half. The private half stays
- * in this computer's own custody, which the first mate reads on this computer
+ * in this computer's own custody, which the GM reads on this computer
  * when it starts here from the copy (`readStandbyLock`).
  */
 export class StandbyLockKeeper {

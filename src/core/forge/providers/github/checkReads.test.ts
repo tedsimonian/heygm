@@ -29,7 +29,7 @@ describe("GitHub pull request check ownership (issue #89)", () => {
       const duplicate = {
         ...original,
         id: 44062516965,
-        head_branch: "fm/task-alias",
+        head_branch: "heygm/task-alias",
         run_number: 820,
         check_suite_id: 107973566510,
         pull_requests: withLinks ? [{ number: 1948 }] : [],
@@ -85,7 +85,7 @@ describe("GitHub pull request check ownership (issue #89)", () => {
       expect(withForeignQueued.items.map((job) => job.run)).toEqual([original.id]);
       if (!withLinks) {
         requests = [...requests, { ...request, number: 1948 }];
-        // The crew reads this reason, so it stays English whatever the app speaks (docs/i18n.md).
+        // The studio reads this reason, so it stays English whatever the app speaks (docs/i18n.md).
         setCurrentLanguage("de");
         try {
           expect(await forge.checks(change)).toMatchObject({
@@ -156,7 +156,7 @@ describe("GitHub pull request check ownership (issue #89)", () => {
 });
 
 describe("an earlier workflow run's checks", () => {
-  it("lets later passing runs decide a cancelled matrix check that kept its template name (INF-12323)", async () => {
+  it("lets later passing runs decide a cancelled matrix check that kept its template name", async () => {
     // The Android workflow's runs at the stalled version as GitHub listed
     // them: the workflow's concurrency cancelled two of three identical
     // requests before their matrix expanded, and three later runs passed.
@@ -305,7 +305,7 @@ describe("an earlier workflow run's checks", () => {
     expect(await read()).toMatchObject({ overall: "red", words: "7 passed · 1 failed" });
   });
 
-  it("sets aside a never-started cancelled job only for a passing run of its own workflow and event (INF-12323)", async () => {
+  it("sets aside a never-started cancelled job only for a passing run of its own workflow and event", async () => {
     type Run = { id: number; workflow: number; event: string; conclusion: string };
     let workflowRuns: Run[] = [];
     let earlier = "cancelled";
@@ -390,7 +390,7 @@ describe("an earlier workflow run's checks", () => {
   });
 });
 
-describe("a workflow run GitHub left queued (INF-16066)", () => {
+describe("a workflow run GitHub left queued", () => {
   // Two task branches' versions as GitHub listed them after its Dec 7 outage:
   // runs created during it stayed queued with no job, GitHub refused to
   // cancel or delete them, and a later run of each workflow and event passed.
@@ -578,9 +578,9 @@ describe("a workflow run GitHub left queued (INF-16066)", () => {
   });
 });
 
-describe("a branch's own checks beside a closed pull request (INF-11140)", () => {
+describe("a branch's own checks beside a closed pull request", () => {
   it("leaves out the runs of a pull request closed without a merge at the branch's version", async () => {
-    // A batched change's branch as GitHub listed it after a crewmate opened a pull
+    // A batched change's branch as GitHub listed it after a helper opened a pull
     // request of its own by mistake and closed it: the branch's push run passed,
     // and the closed request's run failed one check at the same version.
     const head = "7a6132ac59bf042c6f7a77204e9ca0c3d286e62e";

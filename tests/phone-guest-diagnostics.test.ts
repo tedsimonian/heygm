@@ -21,13 +21,13 @@ import {
 import { phoneWebLaunchObservationMs } from "./helpers/phoneWebStacks";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1936, approved after-alpha diagnostic: device/PID readings from artifact 13016371608.
+// Approved after-alpha diagnostic: device/PID readings from artifact 13016371608.
 // Descriptor fields use lsof's machine-readable protocol; filesystem identities come from the fixture itself.
 const simulator = "B0AD50AE-A822-4B59-85B6-04B82BAF532A";
 const launcher = 5901;
 const lookupPid = 7414;
 const savedLogDirectory = `/private/var/folders/p7/f_99nxmj7s16qrxbl0cbpz4r0000gn/T/heygm-native-ZCG3xx/home/Library/Logs/CoreSimulator/${simulator}`;
-// The guest observer runs beside a cards part, sampling as long as its test may run (INF-5387's plan, piece 1).
+// The guest observer runs beside a cards part, sampling as long as its test may run (a plan, piece 1).
 const execution = phoneExecutionArguments(
   false,
   phonePartBudget(
@@ -53,7 +53,7 @@ const lookup = () =>
     signalCode: null,
   }) as ChildProcess & { stdout: PassThrough; stderr: PassThrough };
 
-// INF-2176: keep the silent-lookup witness for the proposed guest-wide capture;
+// Keep the silent-lookup witness for the proposed guest-wide capture;
 // this callback observes a wait, not a separate sample of the setuid ps child.
 describe("the approved owned lookup wait observation", () => {
   it("reports silence once only after ten seconds with no output, and joins the observer", async () => {
@@ -82,7 +82,7 @@ describe("the approved owned lookup wait observation", () => {
     finish();
     await closed;
     expect(joined).toBe(true);
-    // Preserve the captain's sample bounds; the proxy sampler consumes these values.
+    // Preserve the person's sample bounds; the proxy sampler consumes these values.
     expect(phoneDiagnosticSampleSeconds).toBe(5);
     expect(phoneDiagnosticSampleIntervalMs).toBe(100);
   });
@@ -214,7 +214,7 @@ describe("the approved launcher file log", () => {
       ),
     ).toThrow("no unique");
   });
-  // Captain: repair the ownership check using the observed descriptor and owned UUID.
+  // Person: repair the ownership check using the observed descriptor and owned UUID.
   // Real descriptor/identity readings: run 41193851532 attempt 2, artifact 13041674115.
   it.each([
     {
@@ -319,7 +319,7 @@ describe("the approved launcher file log", () => {
     await symlink(outside, f.path);
     await expect(f.observe()).rejects.toThrow("escapes");
   });
-  // Captain's INF-1936 proxy review: use the existing owned file, not a second log reader.
+  // Person's an earlier task proxy review: use the existing owned file, not a second log reader.
   it.each([false, true])(
     "notifies only complete appended lines, with initial partial=%s",
     async (partial) => {
@@ -346,7 +346,7 @@ describe("the approved launcher file log", () => {
       expect(await readFile(f.destination, "utf8")).toBe(spawned + "\n" + running + "\n");
     },
   );
-  // Captain's one more diagnostic run: prove live delivery even without a delayed proxy.
+  // Person's one more diagnostic run: prove live delivery even without a delayed proxy.
   // Run 41224118439 retained appended records but no live observations; notification
   // delivery is controlled here, while the file identity, bytes and native reading are real.
   it("delivers a file notice before closing even when no directory notice arrives", async () => {

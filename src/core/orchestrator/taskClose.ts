@@ -12,19 +12,19 @@ import type { TaskDeliveryMode } from "@shared/tasks";
 import { retireClosedCopy } from "../computers/copyClose";
 import { recordsCopy } from "../computers/recordsCopy";
 import { currentReceipt, mergingClose } from "../storage/changeProjection";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import type { TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import type { TaskWorkspace } from "../workspace/workspaceService";
 import { answersByShape, type ClosingPlace } from "./askEnding";
 import { clickedMergeCards, writeCancelledLines } from "./cancelledOnCard";
-import type { AnswerTaskClosedPayload } from "./captainWakes";
 import { escapeCardText } from "./cardText";
 import type { PrOutcome } from "./changeMerge";
 import { PULL_REPAIR_TITLE } from "./intentBrief";
 import { joinWaitingWork } from "./joinedLater";
 import type { KeptApproval } from "./keptApproval";
 import { endedAuthorization, standingAuthorization } from "./mergeAuthorization";
+import type { AnswerTaskClosedPayload } from "./personWakes";
 import { refreshPlanCard } from "./planCritiques";
 import type { SettleServiceHost } from "./settleHost";
 import type { SettleLocks } from "./settleLocks";
@@ -63,10 +63,10 @@ export type TaskClose = {
     | "finished"
     | "superseded";
   /**
-   * Who closed it; a crewmate closes only the parts of a program it stopped
+   * Who closed it; a helper closes only the parts of a program it stopped
    * and the answer task it signed off (`DeclaredCloses.closeAnsweredTask`).
    */
-  actor: "captain" | "firstmate" | "crewmate" | "host";
+  actor: "person" | "gm" | "helper" | "host";
   text?: string;
   /** The line as a fact, in place of `text` (`CloseInput.said`). */
   said?: Said;
@@ -82,7 +82,7 @@ export type TaskClose = {
   feed?: boolean;
   /** A selected answer choice to queue after the close transaction commits. */
   answerHandoff?: AnswerTaskClosedPayload;
-  /** What else the captain's closing choice carried, which the first mate's notice brings along. */
+  /** What else the person's closing choice carried, which the GM's notice brings along. */
   answerCarried?: ChoiceCarriedRecord;
   /** An unsafe data reader wrote the answer's card, so its notice marks the card's words. */
   answerReader?: true;
@@ -111,13 +111,13 @@ function mergedClose(record: TaskRecord): MergedClose | undefined {
 }
 
 /**
- * A card that told the captain how the work came out: shaped as its outcome
- * (`answersByShape`), or a crewmate's card opening with a completion
+ * A card that told the person how the work came out: shaped as its outcome
+ * (`answersByShape`), or a helper's card opening with a completion
  * story's headings, read from the markup as the card lint reads them.
  */
 function toldOutcome(card: Card): boolean {
   if (answersByShape(card)) return true;
-  if (card.author !== "crewmate") return false;
+  if (card.author !== "helper") return false;
   const headings = bodyHeadings(card.body);
   return [COMPLETION_CARD_HEADINGS, TIERED_STORY_HEADINGS].some((outline) =>
     outline.every((heading, index) => headings[index] === heading),
@@ -127,7 +127,7 @@ function toldOutcome(card: Card): boolean {
 /**
  * How a task closes (the primitives review's P6, docs/task-record.md): its
  * record, its lane and queued wakes in one transaction (`closeAndPurge`),
- * its cards off the stack, the first mate's closing sentence and where the
+ * its cards off the stack, the GM's closing sentence and where the
  * outcome goes, its worktree retired with unlanded work saved first, and its
  * delivery children after it.
  */
@@ -141,16 +141,16 @@ export class TaskClosing {
   private readonly retirements = new Map<string, Promise<"removed" | "kept" | "none">>();
 
   /**
-   * The first mate's closing sentence for a task it is closing now
-   * (INF-547): the one sentence the captain reads about started work that
-   * closed without their click. Only the first mate's own close tools set
-   * one, so a captain's click never carries it; the close that follows
+   * The GM's closing sentence for a task it is closing now:
+   * the one sentence the person reads about started work that
+   * closed without their click. Only the GM's own close tools set
+   * one, so a person's click never carries it; the close that follows
    * takes it (`takeClosingSentence`).
    */
   private readonly closingSentences = new Map<string, string>();
 
   /**
-   * Runs one of the first mate's settles with its closing sentence, which
+   * Runs one of the GM's settles with its closing sentence, which
    * lasts only as long as that settle: the close it makes carries it.
    */
   async withClosingSentence<T>(
@@ -167,7 +167,7 @@ export class TaskClosing {
   }
 
   /**
-   * The first mate cancelled this task: its close comes when the turn it
+   * The GM cancelled this task: its close comes when the turn it
    * stopped ends (`closeRecord`), and carries the sentence then.
    */
   expectClosingSentence(taskId: string, sentence: string): void {
@@ -179,34 +179,34 @@ export class TaskClosing {
     this.closingSentences.delete(taskId);
   }
 
-  /** The sentence a close takes; never a captain's, whose click carries none. */
+  /** The sentence a close takes; never a person's, whose click carries none. */
   private takeClosingSentence(taskId: string, actor: TaskClose["actor"]): string | undefined {
     const sentence = this.closingSentences.get(taskId);
-    if (sentence === undefined || actor === "captain") return undefined;
+    if (sentence === undefined || actor === "person") return undefined;
     this.closingSentences.delete(taskId);
     return sentence;
   }
 
   /**
-   * Where a close of started work puts what became of it (INF-1610's at
+   * Where a close of started work puts what became of it (an earlier task's at
    * most one closing note, docs/task-capture.md "How a message ends"). The
-   * captain's message the work covers decides, never the close's words, and
-   * a card speaks only for its own task (INF-6115):
+   * person's message the work covers decides, never the close's words, and
+   * a card speaks only for its own task:
    * - a card of the closed task that is still up and answers the message
    *   is revised with the outcome - the merge line on a merge;
    * - a card of the task they already chose on or closed never comes back
-   *   (the captain's pick on INF-6115, and INF-2718 for a note): work they
+   *   (the person's pick on earlier tasks for a note): work they
    *   chose that was dropped after all, by someone other than them, gets
    *   its own closing note instead;
    * - other work of the message still running, or the task that took this
    *   work over, keeps it quiet;
    * - a message already answered, or waiting on a card of other work,
-   *   leaves that card as it is: a drop, merge or release with the first
-   *   mate's sentence gets its own closing note named for the task, when no
+   *   leaves that card as it is: a drop, merge or release with the
+   *   GM's sentence gets its own closing note named for the task, when no
    *   card of the task is up, and a finish stays quiet;
-   * - otherwise the first mate's sentence goes up as the app's one closing
+   * - otherwise the GM's sentence goes up as the app's one closing
    *   note, marked as the answer.
-   * Work no message of the captain's covers - work the fleet started on
+   * Work no message of the person's covers - work the fleet started on
    * its own - puts a note up only when code merged or was released, only
    * when nothing of the task is still on their stack, and only when they
    * never closed its story or completion card.
@@ -220,9 +220,9 @@ export class TaskClosing {
     const outcome = closedWithoutClick(reason);
     if (!outcome || record.startedAt === null) return;
     // Work that merged on its own with a story note says so there: the card
-    // stack draws its merged line, with the first mate's sentence, from the
+    // stack draws its merged line, with the GM's sentence, from the
     // change's receipt, so no other card takes it and no second note goes up
-    // (INF-2678, the captain's pick: the note's merged line only).
+    // (the person's pick: the note's merged line only).
     if (
       mergingClose(reason) &&
       [...this.host.cards.values()].some(
@@ -230,10 +230,10 @@ export class TaskClosing {
       )
     )
       return;
-    // Work the first mate declared the captain did not ask for raises
-    // nothing new on their stack (INF-1467): a card of its that is up still
+    // Work the GM declared the person did not ask for raises
+    // nothing new on their stack: a card of its that is up still
     // takes the outcome, and a message it served gets its answer from the
-    // first mate step.
+    // GM step.
     const asked = this.host.askEnding.closingPlace(record.id);
     let place: ClosingPlace =
       !record.shape?.internal_step || asked.kind === "unasked"
@@ -253,30 +253,30 @@ export class TaskClosing {
       return;
     }
     if (answer) {
-      // A note the captain closed stays closed (INF-2718, DOP-201's note
+      // A note the person closed stays closed (DOP-201's note
       // raised again with its "dropped" line), and a decision they chose on
-      // is never raised again (INF-6115): the close stays on the task's
+      // is never raised again: the close stays on the task's
       // record and in Activity; only a drop they did not make gets a note.
       if (answer.card.actions.length === 0) return;
-      if (outcome !== "dropped" || actor === "captain") return;
+      if (outcome !== "dropped" || actor === "person") return;
       place = { kind: "note", answering: false };
     }
     if (!sentence || place.kind === "quiet" || place.kind === "revise") return;
     const unasked = place.kind === "unasked";
-    // A note beside the message's answer tells only what the captain did
+    // A note beside the message's answer tells only what the person did
     // not see happen: a drop, merge or release, never a finish.
     const beside = place.kind === "unasked" || !place.answering;
     if (unasked && outcome !== "merged" && outcome !== "released") return;
     if (beside && outcome === "finished") return;
     if (beside && [...this.host.cards.values()].some((card) => card.taskId === record.id)) return;
-    // The captain already closed or chose on the task's story or completion
+    // The person already closed or chose on the task's story or completion
     // card: that card was its one note, so no second note goes up beside it
-    // (INF-2461, the captain's pick on INF-2442). A drop they did not make
-    // is news that card never told, so it still gets its note (INF-6115).
+    // (the person's pick on an earlier task). A drop they did not make
+    // is news that card never told, so it still gets its note.
     if (
       beside &&
       outcome !== "dropped" &&
-      this.host.cards.closedByCaptain(record.id).some(toldOutcome)
+      this.host.cards.closedByPerson(record.id).some(toldOutcome)
     )
       return;
     const closed = this.host.tasks.get(record.id) ?? record;
@@ -284,9 +284,9 @@ export class TaskClosing {
     const prNumber = closed.delivery?.prNumber;
     const pullRequest =
       outcome === "merged" && prUrl && prNumber !== undefined
-        ? `<p>Merged <a class="inf-mono" href="${escapeCardText(prUrl)}">PR #${prNumber}</a>.</p>`
+        ? `<p>Merged <a class="gm-mono" href="${escapeCardText(prUrl)}">PR #${prNumber}</a>.</p>`
         : "";
-    this.host.cards.addFirstmateCard({
+    this.host.cards.addGmCard({
       title: closingNoteTitle(record.key || record.id, outcome),
       body: `<p>${escapeCardText(sentence)}</p>${pullRequest}`,
       actions: [],
@@ -297,9 +297,9 @@ export class TaskClosing {
   }
 
   /**
-   * A card of the closed task still up for the captain, revised with what
+   * A card of the closed task still up for the person, revised with what
    * became of its work: on a merge the merge line - when, its pull request
-   * and the first mate's sentence (INF-1219) - else the close line.
+   * and the GM's sentence - else the close line.
    */
   private reviseAnswer(
     card: Card,
@@ -320,8 +320,8 @@ export class TaskClosing {
             card.body,
             mergedLine({
               at: this.host.now(),
-              onItsOwn: actor !== "captain",
-              ...(actor !== "captain"
+              onItsOwn: actor !== "person",
+              ...(actor !== "person"
                 ? mergedSource(
                     current,
                     delivery?.landedHead ??
@@ -343,8 +343,8 @@ export class TaskClosing {
   /**
    * Best effort for every abandoned attempt; never prevent local cleanup.
    * A pull request it could not close is not left with nobody on it
-   * (INF-549's sibling): the host files the task that closes it, and the
-   * note says so - on the feed too, unless the captain's own click already
+   * (an earlier task's sibling): the host files the task that closes it, and the
+   * note says so - on the feed too, unless the person's own click already
    * puts the outcome there (`line`).
    */
   async closeOpenPullRequest(
@@ -399,9 +399,9 @@ export class TaskClosing {
   }
 
   /**
-   * Settle a task: the crewmate stops, the worktree and branch go, the
+   * Settle a task: the helper stops, the worktree and branch go, the
    * lane and open cards retire, and the RECORD CLOSES - its row, timeline
-   * and session JSONL under crewmates/<taskId> stay (captain decision D2:
+   * and session JSONL under helpers/<taskId> stay (person decision D2:
    * "the sessions are very valuable ... we shouldn't remove the entire
    * session JSONL altogether"). The worktree vanishing is the externally
    * observable "settled" signal (the phase3 e2e polls for it), so the
@@ -421,7 +421,7 @@ export class TaskClosing {
     close: TaskClose,
     options: { recordBeforeStop?: boolean } = {},
   ): Promise<void> {
-    // The close door (docs/helper/stay-holder.md): a close waits
+    // The close door (docs/work-mode/stay-holder.md): a close waits
     // behind a move that holds the task's stay, then takes the stay itself,
     // so no move or other actor starts on the task while it closes; the
     // stay ends with the close. A stay that already ended, as when a task
@@ -456,7 +456,7 @@ export class TaskClosing {
     // the synchronous start and leaves a rejection to this close.
     const { stopping } = step("close-stop", () => {
       // This task settlement announces its reach before stopping the runtime;
-      // the crewmate leaves after that spark. A superseded one instead hands
+      // the helper leaves after that spark. A superseded one instead hands
       // over to its successor, whose start is its spark.
       // Work carried on closes done and goes home like any done task.
       if (close.reason !== "superseded" || close.status === "done") {
@@ -505,15 +505,15 @@ export class TaskClosing {
             ...(close.said ? { said: close.said } : close.text ? { text: close.text } : {}),
             ...(close.delivery ? { delivery: close.delivery } : {}),
             ...(close.feed === false ? { feed: false } : {}),
-            // The captain's choice on an answer's card is a fact of the
+            // The person's choice on an answer's card is a fact of the
             // close, so work built on the answer can be told what was chosen;
-            // so is the first mate's sentence on a close of its own.
+            // so is the GM's sentence on a close of its own.
             ...(data ? { data } : {}),
           });
           if (close.answerHandoff) {
             answerHandoffQueued =
               this.host.inbox.enqueueWake(
-                FIRSTMATE_RECIPIENT,
+                GM_RECIPIENT,
                 {
                   facts: {
                     kind: "answer-closed",
@@ -541,16 +541,16 @@ export class TaskClosing {
     // poking here cannot race the lane purge that precedes its insertion.
     if (answerHandoffQueued) this.host.pokeInbox();
     step("close-cards", () => {
-      if (close.actor === "firstmate") writeCancelledLines(this.host.cards, clicked, sentence);
+      if (close.actor === "gm") writeCancelledLines(this.host.cards, clicked, sentence);
       this.host.cards.retireTaskCards(taskId, close.reason, {
         keepNotes: close.status === "done",
       });
       if (record && record.status !== "done" && record.status !== "dropped") {
         this.placeOutcome(record, close.reason, close.actor, sentence);
       }
-      // A kept note still waiting on the crewmate shows now, once the close
+      // A kept note still waiting on the helper shows now, once the close
       // is recorded: a story note's merged line is already drawn from the
-      // change's receipt (INF-2533, INF-2678).
+      // change's receipt.
       this.host.cards.releaseNotes(taskId);
     });
     // A plan critique that closed without its verdict says so on the plan card (#426).
@@ -560,7 +560,7 @@ export class TaskClosing {
     step("close-asks", () => this.host.asksMoved?.());
     step("close-broadcast", () => {
       this.host.cards.scheduleBroadcast();
-      this.host.broadcastCrewCounts();
+      this.host.broadcastStudioCounts();
     });
     const closed = record;
     // Delivery machinery follows its parent out, whatever the direction
@@ -575,7 +575,7 @@ export class TaskClosing {
       // Its stops run and the programs holding its folders end before they go.
       await this.host.leftovers?.settled(taskId);
       if (closed && recordsCopy(closed) && closed.workspaceState !== "removed") {
-        // Every close keeps a copy whose work cannot be saved (INF-3169's one
+        // Every close keeps a copy whose work cannot be saved (an earlier task's one
         // drop); only dropping the closed task again removes it.
         const { retiring } = step("close-worktree", () => ({
           retiring: this.retireClosedCopyOf(closed, { force: close.removeKept === true }),
@@ -627,11 +627,11 @@ export class TaskClosing {
 
   /**
    * A standing approval ends with its task, whichever way it closes: spent
-   * by a merge, revoked by any other close (FI3-304), a cancelled or failed
+   * by a merge, revoked by any other close, a cancelled or failed
    * turn's included. Approvals of its other pull requests waiting behind it
-   * end too (INF-2746). Runs inside the close's own transaction. Answers
-   * the cards of the captain's clicks a close other than a merge ended, so
-   * a close of the first mate's says its sentence there.
+   * end too. Runs inside the close's own transaction. Answers
+   * the cards of the person's clicks a close other than a merge ended, so
+   * a close of the GM's says its sentence there.
    */
   private endApprovals(
     open: TaskRecord,
@@ -662,7 +662,7 @@ export class TaskClosing {
   }
 
   /**
-   * The containment refinement (captain-approved 2026-09-19): a live child
+   * The containment refinement (person-approved 2026-09-19): a live child
    * the host commissioned as part of delivering this task - today exactly
    * the independent review - is retired with it, silently, the way a
    * superseded escalation attempt is: runtime aborted, worktree gone, lane
@@ -687,14 +687,14 @@ export class TaskClosing {
   }
 
   /**
-   * The record side of finish(): a crewmate turn that cancelled or failed
+   * The record side of finish(): a helper turn that cancelled or failed
    * closes the record, ends its merge approvals as every close does
    * (`endApprovals`), retires its open cards, and saves/removes its worktree.
    * A cancel closes its open pull request where the project lives; a failure
-   * never does, since the attempt's change is still the captain's to merge,
-   * close or carry on in a fresh attempt. There is no `completed` here any more (WI-11): a crewmate that finished
+   * never does, since the attempt's change is still the person's to merge,
+   * close or carry on in a fresh attempt. There is no `completed` here any more (WI-11): a helper that finished
    * its work and went idle is not a close - it stays `active` and resumable
-   * until the captain merges, lands, or discards. A failure a typed backend
+   * until the person merges, lands, or discards. A failure a typed backend
    * reported keeps that fact, so the feed line never reads its words for a
    * class (docs/quota.md "Typed cut-offs").
    *
@@ -712,7 +712,7 @@ export class TaskClosing {
     taskId: string,
     status: "cancelled" | "failed",
     error: string | undefined,
-    actor: "captain" | "firstmate" | "host",
+    actor: "person" | "gm" | "host",
     typed?: TypedFailure,
     closed?: () => void,
   ): void {
@@ -738,9 +738,9 @@ export class TaskClosing {
       return;
     }
     const merged = status === "failed" && record ? mergedClose(record) : undefined;
-    // A record closed with no crewmate running - its conversation let go
+    // A record closed with no helper running - its conversation let go
     // between turns - ends its build in the personal workspace here, or
-    // later edits there keep naming a closed task (INF-3307 row 16).
+    // later edits there keep naming a closed task.
     this.host.endLiveTask(taskId);
     const sentence = status === "cancelled" ? this.takeClosingSentence(taskId, actor) : undefined;
     this.leaveLine(taskId, record, status);
@@ -779,7 +779,7 @@ export class TaskClosing {
       }
     });
     if (status === "cancelled") void this.closeOpenPullRequest(taskId);
-    if (actor === "firstmate") writeCancelledLines(this.host.cards, clicked, sentence);
+    if (actor === "gm") writeCancelledLines(this.host.cards, clicked, sentence);
     if (merged) {
       // The cards end as a merge's done close ends them (`closeTask`).
       this.host.cards.retireTaskCards(taskId, merged, { keepNotes: true });
@@ -794,7 +794,7 @@ export class TaskClosing {
   }
 
   /**
-   * A closed task's worktree ALWAYS goes (captain, 2026-09-22: "when a
+   * A closed task's worktree ALWAYS goes (person, 2026-09-22: "when a
    * task closes, its worktree gets cleaned up period. no exceptions"): a
    * done or dropped row never keeps `present`. What it holds that never
    * landed is saved on the task's hidden kept ref first
@@ -886,8 +886,8 @@ export class TaskClosing {
    */
   closeAndPurge<T>(taskIds: string[], close: () => T, stopping?: Promise<unknown>): T {
     for (const id of taskIds) this.host.killJobs?.(id);
-    // An earlier version put a note up after a merge click (INF-1275,
-    // retired by INF-2913). It carries no task, so the card retire leaves
+    // An earlier version put a note up after a merge click (an earlier task,
+    // retired by an earlier task). It carries no task, so the card retire leaves
     // it: one still up from that version ends with its task here.
     for (const id of taskIds)
       this.host.cards.hostCards.withdrawHostCard(mergePendingCardId(id), "task-closed");
@@ -895,7 +895,7 @@ export class TaskClosing {
       for (const id of taskIds) this.host.inbox.purgeTask(id);
       return close();
     });
-    // What each closed task left running stops once its crewmate has: begun
+    // What each closed task left running stops once its helper has: begun
     // as the record closes, so its working copy's retirement and its
     // temporary folder's removal wait for it (docs/leftover-programs.md).
     for (const id of taskIds) this.host.leftovers?.begin(id, stopping);

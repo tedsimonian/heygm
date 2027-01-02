@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import type { CutOff } from "@shared/authFailure";
 import type { Card } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { type ComputerSignIns, devicePlace } from "@shared/signIns";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -42,17 +42,11 @@ import { type HomeConnection, startConnection } from "../connection/connection";
 import { DevicePairing } from "../devices/pairing";
 import type { CoreDispatch } from "../dispatcher";
 import { CoreEventBus } from "../events";
-import { bindHere, ownAccounts } from "../helper/conversations";
-import { joinHome } from "../helper/join";
-import { PlacedTasks } from "../helper/placedTasks";
-import { type HelperRun, startHelper } from "../helper/run";
-import { SessionHost } from "../helper/sessionHost";
-import { WorkingCopies } from "../helper/workingCopies";
 import { absentKeychain } from "../host";
 import { jobExitWake } from "../jobs/jobManager";
-import { CrewSupervisor } from "../orchestrator/crewSupervisor";
-import type { AccountAttachment } from "../orchestrator/crewSupervisorOptions";
 import { Flagship } from "../orchestrator/flagship";
+import { StudioSupervisor } from "../orchestrator/studioSupervisor";
+import type { AccountAttachment } from "../orchestrator/studioSupervisorOptions";
 import type { TypedWake } from "../orchestrator/wakes";
 import { appPathsFor } from "../paths";
 import { AccountVault } from "../pi/accountVault";
@@ -68,6 +62,12 @@ import { DecisionStore } from "../storage/decisionStore";
 import { InboxStore } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { bindHere, ownAccounts } from "../workMode/conversations";
+import { joinHome } from "../workMode/join";
+import { PlacedTasks } from "../workMode/placedTasks";
+import { startWorkMode, type WorkModeRun } from "../workMode/run";
+import { SessionHost } from "../workMode/sessionHost";
+import { WorkingCopies } from "../workMode/workingCopies";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { WorkspaceService } from "../workspace/workspaceService";
 import { PlacedSessions } from "./placedSessions";
@@ -76,8 +76,8 @@ import { WorkDevices } from "./workDevices";
 /**
  * A task on a computer that runs work meets a typed cut-off, or spends
  * tokens, on that computer's own sign-in, and the fact and the usage are
- * that computer's, never this Mac's (docs/helper.md, "Its own sign-ins"):
- * this Mac's Firstmate and crew keep serving from its own subscription.
+ * that computer's, never this Mac's (docs/work-mode.md, "Its own sign-ins"):
+ * this Mac's GM and studio keep serving from its own subscription.
  *
  * The real placed path: at the home, the supervisor, `PlacedSessions`, the
  * connection and the pairing as `createServices` composes them, with this
@@ -208,7 +208,7 @@ function scriptedClaude() {
   };
 }
 
-/** This Mac, composed as `createServices` composes the crew, with its own account vault. */
+/** This Mac, composed as `createServices` composes the studio, with its own account vault. */
 function startHome(options: {
   userData: string;
   port: number;
@@ -237,7 +237,7 @@ function startHome(options: {
     runtimeFor: (accountId) => vault.runtimeFor(accountId),
     baseRuntime: options.piRuntime,
   });
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
   const wakes: TypedWake[] = [];
   let cards: Card[] = [];
   const noteCutOff = vi.fn((accountId: string, cutOff: CutOff) =>
@@ -287,13 +287,13 @@ function startHome(options: {
     servedChoice: () => undefined,
     modelLabel: (ref: { provider: string; id: string }) => ref.id,
   } as unknown as Router;
-  const supervisor = new CrewSupervisor({
+  const supervisor = new StudioSupervisor({
     sessions: {
       pi: { ...nothingHere, backend: "pi", controlProfile: PI_CONTROL_PROFILE },
       claude: { ...nothingHere, backend: "claude", controlProfile: CLAUDE_CONTROL_PROFILE },
     },
     machines: placed,
-    // The crew's bind as `createServices` writes it.
+    // The studio's bind as `createServices` writes it.
     bind:
       options.bind ??
       (async (accountId, providerId) =>
@@ -320,7 +320,7 @@ function startHome(options: {
       cards = snapshot;
     },
   });
-  supervisor.setFirstmateHooks({
+  supervisor.setGmHooks({
     notifyOp: (wake) => {
       if (typeof wake !== "string") wakes.push(wake);
     },
@@ -331,12 +331,12 @@ function startHome(options: {
     caughtUp: (taskIds) => supervisor.placedCaughtUp(taskIds),
     settled: (taskId) => supervisor.placedSettled(taskId),
     jobExit: (taskId, exit) =>
-      supervisor.watch.deliverJobResult(taskId, jobExitWake(exit, "crewmate")),
+      supervisor.watch.deliverJobResult(taskId, jobExitWake(exit, "helper")),
     reopened: (taskId) => supervisor.placedReopened(taskId),
     toolsNow: (taskId) => supervisor.toolsNow(taskId),
   });
   const dispatch = (async (channel, rawArgs, actor) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "gm:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -453,8 +453,8 @@ async function world(options: {
   const noteCutOff = (accountId: string, cutOff: CutOff) =>
     allowance.noteCutOff(accountId, cutOff, null);
   const bound: { described?: string | undefined; resolved?: string | undefined }[] = [];
-  let run: HelperRun | undefined;
-  const started = startHelper({
+  let run: WorkModeRun | undefined;
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [20],
@@ -506,7 +506,7 @@ async function world(options: {
 function servingHere(vault: AccountVault, accountId: string) {
   const flagship = new Flagship({
     vault,
-    settings: { getFirstmateAccount: () => accountId, setFirstmateAccount: () => {} },
+    settings: { getGmAccount: () => accountId, setGmAccount: () => {} },
     quota: { latest: () => undefined },
     baseRuntime: {} as ModelRuntime,
   });
@@ -515,8 +515,8 @@ function servingHere(vault: AccountVault, accountId: string) {
     serves: vault.servesSync(accountId),
     claudeModels: vault.availableModels().filter((model) => model.provider === CLAUDE_PROVIDER_ID)
       .length,
-    firstmateEligible: flagship.isEligible(accountId),
-    firstmatePaused: flagship.pause(accountId) ?? null,
+    gmEligible: flagship.isEligible(accountId),
+    gmPaused: flagship.pause(accountId) ?? null,
   };
 }
 
@@ -526,7 +526,7 @@ describe("a task on another computer, on that computer's own sign-in", () => {
     // This Mac's Pi base runtime, which a Claude account never binds.
     const api = await startStubApi(() => true);
     stops.push(() => api.close());
-    const piRuntime = await piStubRuntime(api.url, { provider: "fm-placed", id: "stub-1" });
+    const piRuntime = await piStubRuntime(api.url, { provider: "gm-placed", id: "stub-1" });
     let computerAccountId = "";
     let computerVault: AccountVault | undefined;
     const at = await world({
@@ -568,7 +568,7 @@ describe("a task on another computer, on that computer's own sign-in", () => {
     const at = await claudeWorld();
     const { home } = at;
     const before = servingHere(home.vault, at.thisMacAccount);
-    expect(before).toMatchObject({ cutOff: null, serves: true, firstmateEligible: true });
+    expect(before).toMatchObject({ cutOff: null, serves: true, gmEligible: true });
     expect(before.claudeModels).toBeGreaterThan(0);
 
     at.claude.play({ kind: "signed_out" });
@@ -626,12 +626,12 @@ describe("a task on another computer, on that computer's own sign-in", () => {
     home.supervisor.reconcileCutOffs();
     expect(home.vault.servesSync(at.thisMacAccount)).toBe(false);
     // The task on Mac mini runs on Mac mini's sign-in: nothing pauses it,
-    // and the captain's words go to it rather than wait on this Mac's account.
+    // and the person's words go to it rather than wait on this Mac's account.
     const record = home.tasks.get("t-placed");
     if (!record) throw new Error("The task has no record.");
     expect(home.supervisor.postures.workPosture(record).state).not.toBe("paused");
     expect(
-      await home.supervisor.steer.steerCrewmate("t-placed", "Also fix the header.", "captain"),
+      await home.supervisor.steer.steerHelper("t-placed", "Also fix the header.", "person"),
     ).not.toBe("recorded-held");
     expect(
       home.wakes.filter((wake) => JSON.stringify(wake).includes("t-placed")),
@@ -648,15 +648,15 @@ describe("a task on another computer, on that computer's own sign-in", () => {
       writeAnthropicText(res, 0, "Done here.");
       finishAnthropicStream(res, "end_turn", 3);
     });
-    const runtime = await piStubRuntime(api.url, { provider: "fm-placed", id: "stub-1" });
+    const runtime = await piStubRuntime(api.url, { provider: "gm-placed", id: "stub-1" });
     const THIS_MAC = "acct_this_mac_pi";
     const MAC_MINI = "acct_mac_mini_pi";
     const at = await world({
-      routedTo: { provider: "fm-placed", id: "stub-1" },
+      routedTo: { provider: "gm-placed", id: "stub-1" },
       piRuntime: runtime,
       accounts: {
         // This Mac's pick; a start on Mac mini is chosen there, from what it said.
-        selectForSpawn: (_task, _provider, _crew, deviceId) => (deviceId ? undefined : THIS_MAC),
+        selectForSpawn: (_task, _provider, _studio, deviceId) => (deviceId ? undefined : THIS_MAC),
         reselectForResume: (_task, accountId) => ({
           ...(accountId ? { accountId } : {}),
           changed: false,
@@ -668,19 +668,19 @@ describe("a task on another computer, on that computer's own sign-in", () => {
         ({
           vault: {
             get: (id: string) =>
-              id === MAC_MINI ? { id, providerId: "fm-placed", enabled: true } : undefined,
+              id === MAC_MINI ? { id, providerId: "gm-placed", enabled: true } : undefined,
             backendIdOf: (id: string) => (id === MAC_MINI ? "pi" : undefined),
             // Used on all projects.
             limitedToSync: () => undefined,
             connectedSync: (id: string) => id === MAC_MINI,
             pinnedAccount: () => MAC_MINI,
-            list: () => [{ id: MAC_MINI, providerId: "fm-placed", enabled: true }],
+            list: () => [{ id: MAC_MINI, providerId: "gm-placed", enabled: true }],
             runtimeFor: async () => runtime,
             noteCutOff: () => {},
             views: async () => [
               {
                 id: MAC_MINI,
-                providerId: "fm-placed",
+                providerId: "gm-placed",
                 kind: "api_key",
                 label: "Mac mini's Pi",
                 enabled: true,

@@ -2,10 +2,10 @@ import XCTest
 
 /// The cards-reads part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-5531 piece 2, the captain: "plan how we allow the same access for cards. we should not invent a new interface,
-    /// but through the same interface first mate, settings and custom panels already all use", and on closed cards: "Only
+    /// The person: "plan how we allow the same access for cards. we should not invent a new interface,
+    /// but through the same interface GM, settings and custom panels already all use", and on closed cards: "Only
     /// while the card is open. Past cards keep what the author wrote, but a closed card stops updating."
-    /// Data: the test home's real core (tests/helpers/phoneCardReads.ts) puts up crewmates' cards declaring the board and
+    /// Data: the test home's real core (tests/helpers/phoneCardReads.ts) puts up helpers' cards declaring the board and
     /// the record's tasks view; each card's own script reads the record's task count, the board, a read it did not declare
     /// and a view it did not declare, and the home adds tasks to the record. Completion: the card draws the record's count
     /// and a live board, refuses the undeclared read and view, and redraws when a task is added; a card ended while its body
@@ -38,10 +38,10 @@ extension PhoneJourney {
         XCTAssertTrue(line("count: \(added)").waitForPresence(timeout: 30), app.debugDescription)
         picture("1-live-card-redrawn")
 
-        // A second crewmate's live card draws its count, then waits beside the first card with its body kept loaded.
+        // A second helper's live card draws its count, then waits beside the first card with its body kept loaded.
         let besideFixture = try await home("live-card-beside")
         let beside = try XCTUnwrap(besideFixture["title"] as? String)
-        // Its crewmate's task joins the record, so both cards count it.
+        // Its helper's task joins the record, so both cards count it.
         let both = try XCTUnwrap(besideFixture["count"] as? Int)
         XCTAssertEqual(both, added + 1, "The second card's task joined the record")
         showCard(beside)
@@ -51,7 +51,7 @@ extension PhoneJourney {
         showCard(title)
         waitForShownBodyRevealed()
         XCTAssertTrue(line("count: \(both)").waitForPresence(timeout: 30), app.debugDescription)
-        // Its crewmate ends it there; the next task moves the shown card's count, so the computer's push reached the phone.
+        // Its helper ends it there; the next task moves the shown card's count, so the computer's push reached the phone.
         _ = try await home("live-card-beside-end")
         let nextFixture = try await home("live-card-add-task")
         let next = try XCTUnwrap(nextFixture["count"] as? Int)
@@ -67,7 +67,7 @@ extension PhoneJourney {
         showCard(title)
         waitForShownBodyRevealed()
 
-        // Ended by its crewmate while shown, the card's count read ends and the body keeps what it drew.
+        // Ended by its helper while shown, the card's count read ends and the body keeps what it drew.
         _ = try await home("live-card-end")
         XCTAssertTrue(line("stopped: read_not_declared").waitForPresence(timeout: 30), app.debugDescription)
         let laterFixture = try await home("live-card-add-task")

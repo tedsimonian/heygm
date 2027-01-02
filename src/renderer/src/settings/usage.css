@@ -6,7 +6,7 @@
    recent tasks' layout, and the container queries that stack them in a
    narrow window. Rows are apart by space, never by rules. */
 
-.fm-usage {
+.gm-usage {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -14,21 +14,21 @@
   color: var(--fg-2);
 }
 
-.fm-usage-mono {
+.gm-usage-mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-.fm-usage-muted {
+.gm-usage-muted {
   font-size: var(--text-sm);
   color: var(--fg-3);
 }
 
-.fm-usage-muted[data-tone="warn"] {
+.gm-usage-muted[data-tone="warn"] {
   color: var(--warn);
 }
 
-.fm-usage-head {
+.gm-usage-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -36,7 +36,7 @@
   gap: var(--space-3);
 }
 
-.fm-usage-filters {
+.gm-usage-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -44,57 +44,57 @@
   margin-top: var(--space-3);
 }
 
-.fm-usage-filters-end {
+.gm-usage-filters-end {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   margin-inline-start: auto;
 }
 
-.fm-usage-filters label,
-.fm-usage-task-sort {
+.gm-usage-filters label,
+.gm-usage-task-sort {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-sm);
 }
 
-.fm-usage-total {
+.gm-usage-total {
   display: flex;
   align-items: flex-end;
   gap: var(--space-4);
   margin: var(--space-6) 0 var(--space-4);
 }
 
-.fm-usage-total-value {
+.gm-usage-total-value {
   font-size: 40px;
   line-height: 1;
   color: var(--fg-1);
 }
 
-.fm-usage-total-counts {
+.gm-usage-total-counts {
   margin-inline-start: auto;
   text-align: end;
 }
 
-.fm-usage-readouts {
+.gm-usage-readouts {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
   gap: var(--space-5);
   margin: var(--space-6) 0 0;
 }
 
-.fm-usage-readout + .fm-usage-readout {
+.gm-usage-readout + .gm-usage-readout {
   border-inline-start: 1px solid var(--line-1);
   padding-inline-start: var(--space-5);
 }
 
-.fm-usage-readout-label {
+.gm-usage-readout-label {
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
 
-.fm-usage-readout-value {
+.gm-usage-readout-value {
   display: block;
   margin: var(--space-2) 0;
   font-size: 26px;
@@ -103,12 +103,12 @@
   color: var(--fg-1);
 }
 
-.fm-usage-section {
+.gm-usage-section {
   margin-top: var(--space-6);
   min-width: 0;
 }
 
-.fm-usage-section-head {
+.gm-usage-section-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -116,18 +116,18 @@
   margin-bottom: var(--space-3);
 }
 
-.fm-usage-recent .fm-usage-section-head {
+.gm-usage-recent .gm-usage-section-head {
   flex-wrap: wrap;
 }
 
-.fm-usage-section-head h3 {
+.gm-usage-section-head h3 {
   margin: 0;
   font-size: var(--text-base);
   font-weight: 500;
   color: var(--fg-1);
 }
 
-.fm-usage-chart {
+.gm-usage-chart {
   display: flex;
   align-items: flex-end;
   gap: 2px;
@@ -135,7 +135,7 @@
   border-bottom: 1px solid var(--line-1);
 }
 
-.fm-usage-day {
+.gm-usage-day {
   flex: 1;
   min-width: 1px;
   height: 100%;
@@ -143,29 +143,29 @@
   align-items: flex-end;
 }
 
-.fm-usage-day > span {
+.gm-usage-day > span {
   display: block;
   width: 100%;
   background: var(--fg-3);
 }
 
-.fm-usage-day > span[data-active] {
+.gm-usage-day > span[data-active] {
   min-height: 2px;
 }
 
-.fm-usage-day[data-today] > span {
+.gm-usage-day[data-today] > span {
   background: var(--accent);
 }
 
-.fm-usage-day:hover > span {
+.gm-usage-day:hover > span {
   background: var(--fg-2);
 }
 
-.fm-usage-day[data-today]:hover > span {
+.gm-usage-day[data-today]:hover > span {
   background: var(--accent-strong);
 }
 
-.fm-usage-chart-foot {
+.gm-usage-chart-foot {
   display: flex;
   justify-content: space-between;
   margin-top: 6px;
@@ -174,17 +174,17 @@
   color: var(--fg-3);
 }
 
-.fm-usage-legend {
+.gm-usage-legend {
   margin: 10px 0 0;
   font-size: var(--text-sm);
   color: var(--fg-3);
 }
 
-.fm-usage details {
+.gm-usage details {
   margin-top: var(--space-3);
 }
 
-.fm-usage summary {
+.gm-usage summary {
   cursor: pointer;
   font-size: var(--text-sm);
   color: var(--fg-1);
@@ -192,14 +192,14 @@
   border-radius: var(--radius-s);
 }
 
-.fm-usage table {
+.gm-usage table {
   width: 100%;
   margin-top: var(--space-2);
   border-collapse: collapse;
   font-size: var(--text-sm);
 }
 
-.fm-usage th {
+.gm-usage th {
   text-align: end;
   font-weight: 400;
   color: var(--fg-3);
@@ -207,36 +207,36 @@
   border-bottom: 1px solid var(--line-1);
 }
 
-.fm-usage td {
+.gm-usage td {
   text-align: end;
   padding: var(--space-2);
   font-family: var(--font-mono);
 }
 
-.fm-usage th:first-child,
-.fm-usage td:first-child {
+.gm-usage th:first-child,
+.gm-usage td:first-child {
   text-align: start;
   padding-inline-start: 0;
 }
 
 /* A narrow window scrolls the rounds, never the page. */
-.fm-usage-rounds {
+.gm-usage-rounds {
   overflow-x: auto;
 }
-.fm-usage-rounds caption {
+.gm-usage-rounds caption {
   padding: var(--space-3) 0 0;
   color: var(--fg-1);
   font-weight: 600;
   text-align: start;
 }
 
-.fm-usage-columns {
+.gm-usage-columns {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 28px;
 }
 
-.fm-usage-row {
+.gm-usage-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -245,7 +245,7 @@
   font-size: var(--text-sm);
 }
 
-.fm-usage-row-name {
+.gm-usage-row-name {
   display: block;
   color: var(--fg-1);
   overflow-wrap: anywhere;
@@ -253,11 +253,11 @@
 
 /* Where it went: each project under its name and subtotal, its kinds of
    work indented beneath, other work apart at the end. */
-.fm-usage-project {
+.gm-usage-project {
   margin-top: var(--space-4);
 }
 
-.fm-usage-project-head {
+.gm-usage-project-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
@@ -266,7 +266,7 @@
   font-size: var(--text-sm);
 }
 
-.fm-usage-project-head h4 {
+.gm-usage-project-head h4 {
   margin: 0;
   font-size: var(--text-sm);
   font-weight: 500;
@@ -274,30 +274,30 @@
   overflow-wrap: anywhere;
 }
 
-.fm-usage-subtotal {
+.gm-usage-subtotal {
   text-align: end;
   color: var(--fg-1);
 }
 
-.fm-usage-subtotal-label {
+.gm-usage-subtotal-label {
   display: block;
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
 
-.fm-usage-kind {
+.gm-usage-kind {
   padding: var(--space-2) 0 var(--space-2) var(--space-3);
 }
 
-.fm-usage-kind .fm-usage-row-name {
+.gm-usage-kind .gm-usage-row-name {
   color: var(--fg-2);
 }
 
-.fm-usage-other {
+.gm-usage-other {
   margin-top: var(--space-4);
 }
 
-.fm-usage-model {
+.gm-usage-model {
   display: block;
   max-width: 100%;
   padding: 0;
@@ -312,12 +312,12 @@
   overflow-wrap: anywhere;
 }
 
-.fm-usage-model:hover,
-.fm-usage-model[aria-expanded="true"] {
+.gm-usage-model:hover,
+.gm-usage-model[aria-expanded="true"] {
   color: var(--accent);
 }
 
-.fm-usage-track {
+.gm-usage-track {
   grid-column: 1 / -1;
   display: block;
   height: 3px;
@@ -327,14 +327,14 @@
   overflow: hidden;
 }
 
-.fm-usage-track > span {
+.gm-usage-track > span {
   display: block;
   height: 3px;
   background: var(--fg-3);
   border-radius: 3px;
 }
 
-.fm-usage-detail {
+.gm-usage-detail {
   margin-top: var(--space-5);
   padding: var(--space-4);
   border: 1px solid var(--line-2);
@@ -342,14 +342,14 @@
   background: var(--bg-1);
 }
 
-.fm-usage-detail-grid {
+.gm-usage-detail-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin: var(--space-4) 0;
 }
 
-.fm-usage-detail-grid strong {
+.gm-usage-detail-grid strong {
   display: block;
   margin-top: 6px;
   font-family: var(--font-mono);
@@ -358,11 +358,11 @@
   color: var(--fg-1);
 }
 
-.fm-usage-detail p {
+.gm-usage-detail p {
   margin: var(--space-1) 0 0;
 }
 
-.fm-usage-milestone {
+.gm-usage-milestone {
   display: flex;
   align-items: center;
   gap: 18px;
@@ -371,22 +371,22 @@
   border-top: 1px solid var(--line-1);
 }
 
-.fm-usage-milestone svg {
+.gm-usage-milestone svg {
   flex: none;
 }
 
-.fm-usage-milestone p {
+.gm-usage-milestone p {
   margin: 0;
 }
 
 /* Ways to spend less: a share, what stands out, and the buttons that act on it. */
-.fm-usage-advice {
+.gm-usage-advice {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.fm-usage-advice > li {
+.gm-usage-advice > li {
   display: grid;
   grid-template-columns: 4ch minmax(0, 1fr) auto;
   align-items: center;
@@ -395,12 +395,12 @@
   font-size: var(--text-sm);
 }
 
-.fm-usage-advice-share {
+.gm-usage-advice-share {
   color: var(--fg-1);
   text-align: end;
 }
 
-.fm-usage-advice-actions {
+.gm-usage-advice-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -408,17 +408,17 @@
 }
 
 /* Tools and skills: its heading takes focus when a task's tools are asked for. */
-.fm-usage-tools-heading {
+.gm-usage-tools-heading {
   scroll-margin-top: var(--space-5);
   border-radius: var(--radius-s);
 }
 
-.fm-usage-tools-heading:focus-visible {
+.gm-usage-tools-heading:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
 
-.fm-usage-tools-task {
+.gm-usage-tools-task {
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -426,19 +426,19 @@
   font-size: var(--text-sm);
 }
 
-.fm-usage-tools-list {
+.gm-usage-tools-list {
   min-width: 0;
   margin-top: var(--space-4);
 }
 
-.fm-usage-tools-list h4 {
+.gm-usage-tools-list h4 {
   margin: 0;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--fg-2);
 }
 
-.fm-usage-task-tools {
+.gm-usage-task-tools {
   margin-top: var(--space-1);
   color: var(--fg-2);
   text-decoration: underline;
@@ -447,21 +447,21 @@
 
 /* Recent tasks: a task's name beside its five figures, the total the
    strongest; in a narrow window the figures go under the name, labeled. */
-.fm-usage-recent {
+.gm-usage-recent {
   margin-top: var(--space-6);
 }
 
-.fm-usage-recent-lead {
+.gm-usage-recent-lead {
   margin: 0 0 var(--space-1);
 }
 
-.fm-usage-tasks {
+.gm-usage-tasks {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.fm-usage-task {
+.gm-usage-task {
   display: grid;
   grid-template-columns: minmax(200px, 2.6fr) repeat(5, minmax(82px, 1fr));
   align-items: start;
@@ -471,40 +471,40 @@
   border-radius: var(--radius-s);
 }
 
-.fm-usage-task:focus-visible {
+.gm-usage-task:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
 
-.fm-usage-task-head {
+.gm-usage-task-head {
   margin-top: var(--space-4);
   padding: 0;
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
 
-.fm-usage-task-head > span:not(:first-child) {
+.gm-usage-task-head > span:not(:first-child) {
   text-align: end;
 }
 
-.fm-usage-task-name {
+.gm-usage-task-name {
   min-width: 0;
 }
 
-.fm-usage-task-name > span {
+.gm-usage-task-name > span {
   display: block;
 }
 
-.fm-usage-figures {
+.gm-usage-figures {
   display: contents;
 }
 
-.fm-usage-figures > div {
+.gm-usage-figures > div {
   min-width: 0;
   text-align: end;
 }
 
-.fm-usage-figures dt {
+.gm-usage-figures dt {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -513,36 +513,36 @@
   white-space: nowrap;
 }
 
-.fm-usage-figures dd {
+.gm-usage-figures dd {
   margin: 0;
   color: var(--fg-2);
   overflow-wrap: anywhere;
 }
 
-.fm-usage-figures [data-usage-figure="total"] dd {
+.gm-usage-figures [data-usage-figure="total"] dd {
   color: var(--fg-1);
   font-weight: 500;
 }
 
-.fm-usage-figures .fm-usage-coverage {
+.gm-usage-figures .gm-usage-coverage {
   font-family: var(--font-ui);
   font-size: var(--text-xs);
   font-weight: 400;
   color: var(--fg-3);
 }
 
-.fm-usage-task-note {
+.gm-usage-task-note {
   grid-column: 1 / -1;
   margin: 0;
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
 
-.fm-usage-tasks-empty {
+.gm-usage-tasks-empty {
   margin: var(--space-4) 0 0;
 }
 
-.fm-usage-tasks-retry {
+.gm-usage-tasks-retry {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -550,7 +550,7 @@
   margin: var(--space-3) 0 0;
 }
 
-.fm-usage-tasks-foot {
+.gm-usage-tasks-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -559,40 +559,40 @@
   margin-top: var(--space-3);
 }
 
-.fm-usage-empty {
+.gm-usage-empty {
   padding: var(--space-7) 0;
   text-align: center;
 }
 
-.fm-usage-empty h3 {
+.gm-usage-empty h3 {
   margin: 0 0 var(--space-2);
   font-size: var(--text-base);
   font-weight: 500;
   color: var(--fg-1);
 }
 
-.fm-usage-empty p {
+.gm-usage-empty p {
   margin: 0;
 }
 
 @container (max-width: 850px) {
-  .fm-usage-task {
+  .gm-usage-task {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
-  .fm-usage-task-head {
+  .gm-usage-task-head {
     display: none;
   }
 
-  .fm-usage-task-name {
+  .gm-usage-task-name {
     grid-column: 1 / -1;
   }
 
-  .fm-usage-figures > div {
+  .gm-usage-figures > div {
     text-align: start;
   }
 
-  .fm-usage-figures dt {
+  .gm-usage-figures dt {
     position: static;
     width: auto;
     height: auto;
@@ -604,60 +604,60 @@
 }
 
 @container (max-width: 540px) {
-  .fm-usage-task {
+  .gm-usage-task {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .fm-usage-figures [data-usage-figure="total"] {
+  .gm-usage-figures [data-usage-figure="total"] {
     grid-column: 1 / -1;
   }
 }
 
 @container (max-width: 640px) {
-  .fm-usage-advice > li {
+  .gm-usage-advice > li {
     grid-template-columns: 4ch minmax(0, 1fr);
   }
 
-  .fm-usage-advice-actions {
+  .gm-usage-advice-actions {
     grid-column: 2;
     justify-content: flex-start;
   }
 
-  .fm-usage-columns {
+  .gm-usage-columns {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 
-  .fm-usage-readouts {
+  .gm-usage-readouts {
     gap: var(--space-3);
   }
 
-  .fm-usage-readout + .fm-usage-readout {
+  .gm-usage-readout + .gm-usage-readout {
     padding-inline-start: var(--space-3);
   }
 
-  .fm-usage-readout-value {
+  .gm-usage-readout-value {
     font-size: 22px;
   }
 
-  .fm-usage-detail-grid {
+  .gm-usage-detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Cost per task (INF-6217's plan): its lead, two checkbox filters in
+/* Cost per task (a plan): its lead, two checkbox filters in
    disclosures, the readouts, and the line over its middle-half band. */
-.fm-usage-cost-lead {
+.gm-usage-cost-lead {
   margin: 0 0 var(--space-3);
 }
 
-.fm-usage-cost-filters {
+.gm-usage-cost-filters {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
 
-.fm-usage .fm-usage-cost-filter {
+.gm-usage .gm-usage-cost-filter {
   position: relative;
   margin: 0;
   border: 1px solid var(--line-1);
@@ -667,11 +667,11 @@
 
 /* The open filter lifts its menu over everything after it in the section:
    the readouts, the line and Values. */
-.fm-usage .fm-usage-cost-filter[open] {
+.gm-usage .gm-usage-cost-filter[open] {
   z-index: 5;
 }
 
-.fm-usage .fm-usage-cost-filter > summary {
+.gm-usage .gm-usage-cost-filter > summary {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -680,25 +680,25 @@
   color: var(--fg-1);
 }
 
-.fm-usage .fm-usage-cost-filter > summary::-webkit-details-marker {
+.gm-usage .gm-usage-cost-filter > summary::-webkit-details-marker {
   display: none;
 }
 
-.fm-usage-cost-filter-label {
+.gm-usage-cost-filter-label {
   color: var(--fg-2);
 }
 
-.fm-usage-cost-filter-chevron {
+.gm-usage-cost-filter-chevron {
   flex-shrink: 0;
   color: var(--fg-3);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.fm-usage-cost-filter[open] .fm-usage-cost-filter-chevron {
+.gm-usage-cost-filter[open] .gm-usage-cost-filter-chevron {
   transform: rotate(180deg);
 }
 
-.fm-usage-cost-menu {
+.gm-usage-cost-menu {
   position: absolute;
   top: calc(100% + 4px);
   inset-inline-start: -1px;
@@ -713,13 +713,13 @@
 
 /* The choices scroll inside the menu's padding, so a long list ends at an
    inner edge with the frame still around it, never cut at the border. */
-.fm-usage-cost-menu-list {
+.gm-usage-cost-menu-list {
   max-height: min(420px, 60vh);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-.fm-usage-cost-menu-legend {
+.gm-usage-cost-menu-legend {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -728,7 +728,7 @@
   white-space: nowrap;
 }
 
-.fm-usage-cost-menu label {
+.gm-usage-cost-menu label {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -739,44 +739,44 @@
   cursor: pointer;
 }
 
-.fm-usage-cost-menu label:hover {
+.gm-usage-cost-menu label:hover {
   background: var(--bg-3);
 }
 
-.fm-usage-cost-menu label > span:first-of-type {
+.gm-usage-cost-menu label > span:first-of-type {
   flex: 1;
 }
 
-.fm-usage-cost-readouts {
+.gm-usage-cost-readouts {
   margin-top: var(--space-4);
 }
 
-.fm-usage-cost-chart {
+.gm-usage-cost-chart {
   margin-top: var(--space-4);
 }
 
-.fm-usage-cost-chart svg {
+.gm-usage-cost-chart svg {
   display: block;
   overflow: visible;
 }
 
-.fm-usage-cost-grid {
+.gm-usage-cost-grid {
   stroke: var(--line-1);
   stroke-width: 1;
 }
 
-.fm-usage-cost-tick {
+.gm-usage-cost-tick {
   font-family: var(--font-mono);
   font-size: 11px;
   fill: var(--fg-3);
 }
 
-.fm-usage-cost-band {
+.gm-usage-cost-band {
   fill: var(--accent-dim);
   stroke: none;
 }
 
-.fm-usage-cost-line {
+.gm-usage-cost-line {
   fill: none;
   stroke: var(--accent);
   stroke-width: 2;
@@ -784,49 +784,49 @@
   stroke-linecap: round;
 }
 
-.fm-usage-cost-cross {
+.gm-usage-cost-cross {
   stroke: var(--fg-3);
   stroke-width: 1;
 }
 
-.fm-usage-cost-dot {
+.gm-usage-cost-dot {
   fill: var(--accent);
   stroke: var(--bg-2);
   stroke-width: 2;
 }
 
-.fm-usage-cost-empty {
+.gm-usage-cost-empty {
   margin: 0;
   padding: var(--space-6) 0;
   text-align: center;
 }
 
-.fm-usage-recent .fm-usage-section-head > :nth-child(2) {
+.gm-usage-recent .gm-usage-section-head > :nth-child(2) {
   margin-inline-start: auto;
 }
 
 /* This week, before every other number (docs/usage.md, "This week"). */
-.fm-usage-glance {
+.gm-usage-glance {
   display: grid;
   justify-items: start;
   gap: var(--space-5);
   margin-top: var(--space-4);
 }
-.fm-usage-week {
+.gm-usage-week {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-1) var(--space-3);
   margin: 0;
 }
-.fm-usage-week strong {
+.gm-usage-week strong {
   font-size: 46px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
   color: var(--fg-1);
 }
-.fm-usage-days {
+.gm-usage-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: var(--space-2);
@@ -836,7 +836,7 @@
   padding: 0;
   list-style: none;
 }
-.fm-usage-days > li {
+.gm-usage-days > li {
   display: grid;
   grid-template-rows: auto 88px auto;
   justify-items: center;
@@ -844,33 +844,33 @@
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
-.fm-usage-days > li > span {
+.gm-usage-days > li > span {
   font-variant-numeric: tabular-nums;
   color: var(--fg-1);
   opacity: 0;
 }
-.fm-usage-days > li[data-top] > span,
-.fm-usage-days > li:hover > span {
+.gm-usage-days > li[data-top] > span,
+.gm-usage-days > li:hover > span {
   opacity: 1;
 }
 /* While another day is under the pointer, the highest gives its value the room. */
-.fm-usage-days:has(> li:hover) > li[data-top]:not(:hover) > span {
+.gm-usage-days:has(> li:hover) > li[data-top]:not(:hover) > span {
   opacity: 0;
 }
-.fm-usage-days i {
+.gm-usage-days i {
   align-self: end;
   width: 24px;
   border-radius: 4px 4px 0 0;
   background: var(--control-edge);
 }
-.fm-usage-days > li[data-top] i,
-.fm-usage-days > li:hover i {
+.gm-usage-days > li[data-top] i,
+.gm-usage-days > li:hover i {
   background: var(--accent);
 }
-.fm-usage-days small {
+.gm-usage-days small {
   font-size: inherit;
 }
-.fm-usage-bars {
+.gm-usage-bars {
   display: grid;
   gap: var(--space-3);
   width: 100%;
@@ -879,33 +879,33 @@
   padding: 0;
   list-style: none;
 }
-.fm-usage-bars > li {
+.gm-usage-bars > li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-1) var(--space-3);
 }
-.fm-usage-bars b {
+.gm-usage-bars b {
   font-weight: 550;
   color: var(--fg-1);
   overflow-wrap: anywhere;
 }
-.fm-usage-bars span {
+.gm-usage-bars span {
   font-variant-numeric: tabular-nums;
 }
-.fm-usage-bars > li > i {
+.gm-usage-bars > li > i {
   grid-column: 1 / -1;
   height: 8px;
   overflow: hidden;
   border-radius: 4px;
   background: var(--bg-3);
 }
-.fm-usage-bars i i {
+.gm-usage-bars i i {
   display: block;
   height: 100%;
   border-radius: 4px;
   background: var(--control-edge);
 }
-.fm-usage-way {
+.gm-usage-way {
   display: grid;
   gap: var(--space-2);
   box-sizing: border-box;
@@ -916,19 +916,19 @@
   border-radius: var(--radius-m);
   background: var(--bg-2);
 }
-.fm-usage-way h3 {
+.gm-usage-way h3 {
   margin: 0;
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--fg-1);
 }
-.fm-usage-way .fm-usage-advice-actions {
+.gm-usage-way .gm-usage-advice-actions {
   justify-content: flex-start;
 }
-.fm-usage-all {
+.gm-usage-all {
   margin-top: var(--space-6);
 }
-.fm-usage-all > summary {
+.gm-usage-all > summary {
   width: fit-content;
   color: var(--accent);
   cursor: pointer;

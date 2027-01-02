@@ -1,21 +1,21 @@
 /**
- * INF-17121 (from INF-17101's reading of alpha 0.8.21-alpha.255): on the
- * captain's record the minute pass's check-watch step held the main thread
+ * An earlier task (from an earlier task's reading of alpha 0.8.21-alpha.255): on the
+ * person's record the minute pass's check-watch step held the main thread
  * about 230 ms a pass, every pass. Its look over the live tasks read each
  * task's project again, a row holding a held batch's record of hundreds of
  * kilobytes, and the posture of every task with a pushed branch, though
  * none was due; each change it then read composed every version the change
  * ever had for the change's number alone. Each case runs the step as the
- * minute pass does, over a real CrewSupervisor and change delivery, and
+ * minute pass does, over a real StudioSupervisor and change delivery, and
  * counts what SQLite ran up to the step's first wait on the host.
  *
- * INF-17159 (filed from INF-17121's lab): the answers those readings wait
+ * An earlier task (filed from an earlier task's lab): the answers those readings wait
  * for land together, and what each sets off ran back to back, so on the same
  * record 48 readings held the main thread for a second, each reading its
  * project's row over ten times. Two cases hold that work to a turn of the
  * event loop per reading and to one read of the project per record.
  *
- * INF-17187 (filed from INF-17159's lab): the same tick's run watch readings
+ * An earlier task (filed from an earlier task's lab): the same tick's run watch readings
  * still recorded back to back. The cases after those hold them to the same
  * line, a turn each, whether they wait on their own run or, with their run
  * and the check readings' runs queued in the CI, on one shared read of the
@@ -45,15 +45,15 @@ import { seedProject } from "../workspace/seedProject";
 import type { WorkspaceService } from "../workspace/workspaceService";
 import { createChangeDelivery } from "./changeDelivery";
 import { ChangePresentations } from "./changePresentations";
-import { CrewSupervisor } from "./crewSupervisor";
 import type { RunReading } from "./runWatch";
+import { StudioSupervisor } from "./studioSupervisor";
 
 const PROJECT = "meter";
 const MINUTE = 60_000;
 
 /**
  * A project that merges in batches of its own, with `turned` tasks whose
- * crewmate's turn ended after their pushed branch was last read and
+ * helper's turn ended after their pushed branch was last read and
  * `resting` tasks whose pushed branch nothing asks to read on this tick.
  * The host answers each branch at its pushed version, its checks running.
  * `watched` adds that many tasks with a standing check watch and as many with
@@ -99,8 +99,8 @@ function world(
   const runIds = ids("w", watched);
   /** Each task's newest pushed version. */
   const pushed = new Map<string, string>();
-  // Each crewmate went idle at `start`. A turned task's branch was last read a minute
-  // before; a resting task's when its crewmate went idle, so nothing new is owed.
+  // Each helper went idle at `start`. A turned task's branch was last read a minute
+  // before; a resting task's when its helper went idle, so nothing new is owed.
   const seeded = (id: string, n: number, lastRead: number) => {
     const worktreeDir = join(home, "copies", id);
     mkdirSync(worktreeDir, { recursive: true });
@@ -109,7 +109,7 @@ function world(
       title: `Read meter zone ${n}`,
       status: "idle",
       repoId: PROJECT,
-      branch: `fm/task-${id}`,
+      branch: `heygm/task-${id}`,
       worktreeDir,
     });
     tasks.turns.markIdle(id, { at: start });
@@ -152,7 +152,7 @@ function world(
   });
   let waitingOnRuns = 0;
   const forge = Object.assign(new FakeForge(), {
-    branchHead: async (branch: string) => pushed.get(branch.replace("fm/task-", "")) ?? "",
+    branchHead: async (branch: string) => pushed.get(branch.replace("heygm/task-", "")) ?? "",
     runsRunning: async () => {
       await askedRuns;
       return [{ id: 900, head: head(900) }];
@@ -174,7 +174,7 @@ function world(
         id: runId,
         name: "journeys",
         headSha: pushed.get(taskId) ?? "",
-        branch: `fm/task-${taskId}`,
+        branch: `heygm/task-${taskId}`,
         attempt: 1,
         status: ci === "queued" ? "queued" : "in_progress",
         conclusion: null,
@@ -222,7 +222,7 @@ function world(
     now,
     proofDir: (taskId) => join(home, "proof", taskId),
   });
-  const supervisor = new CrewSupervisor({
+  const supervisor = new StudioSupervisor({
     sessions: { pi: fakeSessionFactory() },
     bind: async (accountId) => fakeBinding(accountId),
     workspace: {} as WorkspaceService,

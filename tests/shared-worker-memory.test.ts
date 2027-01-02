@@ -7,7 +7,7 @@ import type { FileRun } from "./fixtures/shared-worker-memory/record";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-15027: a worker the in-memory cohorts share across files (`isolate: false`) kept what
+ * A worker the in-memory cohorts share across files (`isolate: false`) kept what
  * each file left, and on GitHub's hosted 4-core, 16 GB Ubuntu runner a unit group's three
  * workers grew to 2.6 to 6.4 GB each until the runner ran out of memory and lost the job.
  * Vitest's forks pool now replaces a shared worker whose resident memory passed `vmMemoryLimit`

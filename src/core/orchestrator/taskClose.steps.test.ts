@@ -3,22 +3,22 @@
  * "A task's close"). The app's freeze record held three task closes of 589
  * to 735 ms whose slow part no capture named; each part of the close now
  * marks the stall it is in and keeps its own time, so the record names the
- * part that held the main thread. Drives a real CrewSupervisor through the
- * crew harness, with the recorder's own step runner on a clock the test moves.
+ * part that held the main thread. Drives a real StudioSupervisor through the
+ * studio harness, with the recorder's own step runner on a clock the test moves.
  */
 
 import { describe, expect, it } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { PassSteps, type PassTiming, type StepMark } from "../freeze/passSteps";
 import { legacyStateOf } from "../tasks/seedTask";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const CLOSE_PARTS = [
   "close-stop",
@@ -43,9 +43,9 @@ describe("a task's close, timed for the freeze recorder", () => {
     const marks: StepMark[] = [];
     const passes: PassTiming[] = [];
     steps.listen({ mark: (mark) => marks.push(mark), pass: (pass) => passes.push(pass) });
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     let slowJobs = 0;
-    const { supervisor, tasks } = setup(crewmate, {
+    const { supervisor, tasks } = setup(helper, {
       step: (name, run) => steps.run(name, run),
       // The one slow part: the stop's first ending of the task's jobs
       // holds the thread 600 ms; the record's own ending later is quick.
@@ -60,7 +60,7 @@ describe("a task's close, timed for the freeze recorder", () => {
       intent: intentOf("tidy the release notes"),
     });
     await tick();
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     expect(legacyStateOf(tasks.get(taskId))).toBe("idle");
 

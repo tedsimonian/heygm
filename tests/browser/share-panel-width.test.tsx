@@ -17,15 +17,15 @@ const PATH = "/Users/sam/Projects/print-shop/src/cart/checkout.ts";
 test("the Share panel's content, the page's frame included, fits the panel's width", async () => {
   const home = subscribed(await seededHome({ title: TITLE, path: PATH }));
   const bridge = fakeBridge(home);
-  // The first mate's computer says the card can be shared while the share service takes links.
-  bridge.answer("inf:card-links:card", { shareable: true, closed: false });
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  // The GM's computer says the card can be shared while the share service takes links.
+  bridge.answer("gm:card-links:card", { shareable: true, closed: false });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   // The home built the page under the seed's look; the window's card stylesheet changes only how the frame draws it.
-  const built = home["inf:card-links:preview"] as Extract<
-    Answer<"inf:card-links:preview">,
+  const built = home["gm:card-links:preview"] as Extract<
+    Answer<"gm:card-links:preview">,
     (...args: never[]) => unknown
   >;
-  bridge.answer("inf:card-links:preview", (cardId, choices, look) =>
+  bridge.answer("gm:card-links:preview", (cardId, choices, look) =>
     built(cardId, choices, { ...look, style: "" }),
   );
   await openSize();

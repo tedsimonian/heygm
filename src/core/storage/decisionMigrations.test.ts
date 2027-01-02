@@ -64,7 +64,7 @@ describe("migration 15 (supervision provenance)", () => {
       .prepare(
         "INSERT INTO supervision_outcomes (task_id, wake, verdict, summary, at) VALUES (?, ?, ?, ?, ?)",
       )
-      .run("t-pre", "[fm-op] helper 1 reported on task t-pre: done", "routine", "Quiet.", 1);
+      .run("t-pre", "[gm-op] helper 1 reported on task t-pre: done", "routine", "Quiet.", 1);
     atFourteen.close();
 
     const upgraded = openDatabase(dir);
@@ -96,7 +96,7 @@ describe("migration 15 (supervision provenance)", () => {
     upgraded.close();
   });
 
-  it("migrates a database stuck at 13 (the PoC-0 captain-install schema) through the head", () => {
+  it("migrates a database stuck at 13 (the PoC-0 person-install schema) through the head", () => {
     const dir = tmpUserData();
     const stuck = openDatabase(dir, 13);
     expect(appliedVersions(stuck).at(-1)).toBe(13);
@@ -133,7 +133,7 @@ describe("migration 16 (confirmed missed-escalation label)", () => {
       .prepare(
         "INSERT INTO supervision_outcomes (task_id, wake, verdict, summary, at) VALUES (?, ?, ?, ?, ?)",
       )
-      .run("t-pre", "[fm-op] helper 1 reported on task t-pre: done", "routine", "Quiet.", 1);
+      .run("t-pre", "[gm-op] helper 1 reported on task t-pre: done", "routine", "Quiet.", 1);
     atFifteen.close();
 
     const upgraded = openDatabase(dir);
@@ -172,7 +172,7 @@ describe("migration 50 (one decision ledger, the primitives review P6)", () => {
     // A retired triage's verdict, labelled a miss, and a rule's sort.
     sort.run(
       "t1",
-      "[fm-op] reported: tests green",
+      "[gm-op] reported: tests green",
       "routine",
       "green",
       10,
@@ -184,8 +184,8 @@ describe("migration 50 (one decision ledger, the primitives review P6)", () => {
     );
     sort.run(
       "t1",
-      "[fm-op] reported: stopped",
-      "captain",
+      "[gm-op] reported: stopped",
+      "person",
       "stopped",
       20,
       "card-1",
@@ -305,7 +305,7 @@ describe("migrations 34-35 (the work shape, its rule, and the served tier)", () 
     const tasks = new TaskService({ db: atThirtyThree, strict: true });
     seedTask(tasks, { id: "old1", title: "Routed before the shape", status: "idle" });
     // A database created after this change receives `shape_json` with the
-    // task record itself; the one this migration exists for is the captain's,
+    // task record itself; the one this migration exists for is the person's,
     // whose tasks table predates the shape entirely.
     atThirtyThree.exec("ALTER TABLE tasks DROP COLUMN shape_json;");
     const taskColumnsAt33 = columnNames(atThirtyThree, "tasks");

@@ -1,14 +1,14 @@
 /**
- * INF-9547's approved plan (question 1: wake), checked across the card
+ * An approved plan (question 1: wake), checked across the card
  * buttons below: "Words typed beside a card button reach exactly one reader,
- * once: the card's author when it hears the choice, otherwise the first
- * mate." Merge anyway is the one button both are handed, which
- * captainOverrides.checks.test.ts checks, since its merge drives real git.
+ * once: the card's author when it hears the choice, otherwise the
+ * GM." Merge anyway is the one button both are handed, which
+ * personOverrides.checks.test.ts checks, since its merge drives real git.
  * A bounded check: each card kind below, by its author and its button's
  * effect, is pressed with each shape of field - the words alone, and the
  * words beside a note, a file, a picture or all three - on a real
- * CrewSupervisor through the crew harness, and the case counts every wake
- * the crewmate's lane and the first mate were handed that holds the words.
+ * StudioSupervisor through the studio harness, and the case counts every wake
+ * the helper's lane and the GM were handed that holds the words.
  * Who should hear is typed per kind from the plan, never read from the code.
  * Outside it: the open-browser button on a request card whose browser still
  * runs, which docks the card beside the page and leaves the words in the
@@ -19,28 +19,28 @@ import { type Card, type CardAction, withAnythingElse } from "@shared/cards";
 import { type TaskBrowserFact, USE_SAVED_SIGN_IN_ACTION } from "@shared/taskBrowser";
 import type { IntegrationAsk, WriteAsk } from "@shared/writeAsk";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   completionBody,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   SETTLE_DISCARD,
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { initAttachmentsDir } from "../attachments";
 import { initOverflowDir } from "../overflow";
 import { BROWSER_SIGN_IN_STEP, EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
 import { seedProject } from "../workspace/seedProject";
 import { STANDING_YES_ACTION_ID } from "./cardYeses";
-import type { CrewmateSpec } from "./crewSession";
 import { integrationApprovalCard } from "./integrationApprovalCard";
+import type { HelperSpec } from "./studioSession";
 import { renderWake } from "./wakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // The smallest real PNG: one transparent pixel.
 const PIXEL =
@@ -68,26 +68,26 @@ const FIELDS = {
   },
 } as const;
 
-type Reader = "crewmate" | "firstmate";
+type Reader = "helper" | "gm";
 
 /**
- * A crewmate's task, its session waiting, with the stand-ins a merge and a
+ * A helper's task, its session waiting, with the stand-ins a merge and a
  * browser read: `browser` serves a task browser that hands over and takes a
  * saved sign-in while it runs, and refuses both once `stopBrowser` stopped it.
  */
-async function crewTask(
+async function studioTask(
   title: string,
   browser?: { saved?: boolean },
   extras: Parameters<typeof setup>[1] = {},
 ) {
   initAttachmentsDir(scratchDir("words-reader-attachments-"));
   initOverflowDir(scratchDir("words-reader-overflow-"));
-  const crewmate = fakeCrewmate();
+  const helper = fakeHelper();
   const stopped: TaskBrowserFact = {
     state: "stopped",
     site: "aurora.example",
     url: "http://aurora.example/signin",
-    stopped: "crewmate",
+    stopped: "helper",
     at: Date.now(),
     session: "run-1",
     generation: 2,
@@ -104,7 +104,7 @@ async function crewTask(
   const browsers = {
     forTask: () => ({}),
     fact: () => shown.fact,
-    withCaptain: () => false,
+    withPerson: () => false,
     requestHelp: vi.fn(async () => ({
       ok: true as const,
       handle: { session: "run-1", generation: 2 },
@@ -129,7 +129,7 @@ async function crewTask(
           } as const),
     ),
   };
-  const h = setup(crewmate, { ...extras, ...(browser ? { browsers: browsers as never } : {}) });
+  const h = setup(helper, { ...extras, ...(browser ? { browsers: browsers as never } : {}) });
   (h.workspace.taskWorkStatus as ReturnType<typeof vi.fn>).mockResolvedValue({
     dirty: false,
     unlandedCommits: 1,
@@ -141,10 +141,10 @@ async function crewTask(
   });
   await tick();
   vi.spyOn(h.supervisor.facts, "taskAutonomy").mockReturnValue(false);
-  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
   const endTurn = async () => {
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await tick();
   };
   const open_ = () => h.cardStore.listOpen().find((card) => card.taskId === taskId) as Card;
@@ -152,7 +152,7 @@ async function crewTask(
   const stopBrowser = () => {
     shown.fact = stopped;
   };
-  return { ...h, crewmate, taskId, emitCard, endTurn, openCard: open_, stopBrowser };
+  return { ...h, helper, taskId, emitCard, endTurn, openCard: open_, stopBrowser };
 }
 
 /** A card up and the harness reading who hears its press. */
@@ -166,9 +166,9 @@ type Built = {
   gesture?: { id: string; offerId?: string };
 };
 
-/** A crewmate's request card for its browser, the host's saved sign-in on it when `saved`. */
+/** A helper's request card for its browser, the host's saved sign-in on it when `saved`. */
 async function browserRequest(browser: { saved?: boolean }) {
-  const h = await crewTask("Help me book a flight to Lisbon", browser);
+  const h = await studioTask("Help me book a flight to Lisbon", browser);
   await h.emitCard.run({
     title: "Sign in to aurora.example to continue the booking",
     body: "<p>Aurora needs your account to hold the fare, so I paused the browser on its sign-in page.</p>",
@@ -204,10 +204,10 @@ const REPLY: WriteAsk = {
   at: 1,
 };
 
-/** A crewmate's card asking to send its kept reply, with the host's standing yes beside the send. */
+/** A helper's card asking to send its kept reply, with the host's standing yes beside the send. */
 async function keptWrite(standing: { covers: string }) {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate, {
+  const helper = fakeHelper();
+  const h = setup(helper, {
     sendWriteAsk: vi.fn(async () => ({
       ok: true as const,
       ask: { ...REPLY, sentAt: 2 },
@@ -240,11 +240,11 @@ async function keptWrite(standing: { covers: string }) {
     ],
     standing,
   });
-  crewmate.emit({ type: "turn_end", taskId });
-  crewmate.finishPrompt();
+  helper.emit({ type: "turn_end", taskId });
+  helper.finishPrompt();
   await tick();
   const card = h.cardStore.listOpen().find((entry) => entry.taskId === taskId) as Card;
-  return { ...h, crewmate, taskId, cardId: card.id };
+  return { ...h, helper, taskId, cardId: card.id };
 }
 
 const INTEGRATION_ASK: IntegrationAsk = {
@@ -275,9 +275,9 @@ const ASK = [
 const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   {
     name: "a helper's choice with no effect",
-    reader: "crewmate",
+    reader: "helper",
     build: async () => {
-      const h = await crewTask("Redesign the settings page");
+      const h = await studioTask("Redesign the settings page");
       await h.emitCard.run({ title: "Which layout", body: "<p>Pick one.</p>", actions: ASK });
       await h.endTurn();
       return { ...h, cardId: h.openCard().id, actionId: "two" };
@@ -285,9 +285,9 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "a helper merge card's Merge",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
-      const h = await crewTask("Ship the settings page");
+      const h = await studioTask("Ship the settings page");
       h.specs[0]?.onCard?.({
         requiredActions: [],
         title: "The settings page is ready to merge",
@@ -303,9 +303,9 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "a helper merge card's Discard",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
-      const h = await crewTask("Ship the settings page");
+      const h = await studioTask("Ship the settings page");
       h.specs[0]?.onCard?.({
         requiredActions: [],
         title: "The settings page is ready to merge",
@@ -321,9 +321,9 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "a helper's button that opens Settings",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
-      const h = await crewTask("Sign in to the forge");
+      const h = await studioTask("Sign in to the forge");
       await h.emitCard.run({
         title: "Sign in to the forge in Settings",
         body: "<p>The forge needs your sign-in.</p>",
@@ -343,7 +343,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "a helper's open-browser button whose browser is gone",
-    reader: "crewmate",
+    reader: "helper",
     build: async () => {
       const h = await browserRequest({});
       h.stopBrowser();
@@ -352,7 +352,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "a helper's saved sign-in button whose browser runs",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
       const h = await browserRequest({ saved: true });
       return { ...h, cardId: h.openCard().id, actionId: USE_SAVED_SIGN_IN_ACTION };
@@ -360,7 +360,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "a helper's saved sign-in button whose browser is gone",
-    reader: "crewmate",
+    reader: "helper",
     build: async () => {
       const h = await browserRequest({ saved: true });
       h.stopBrowser();
@@ -369,7 +369,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "a helper's kept write's send",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
       const h = await keptWrite({ covers: "Post replies to reporters on this project's issues" });
       return { ...h, actionId: "send" };
@@ -377,7 +377,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "a helper's kept write's Yes, and make it standing",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
       const h = await keptWrite({ covers: "Post replies to reporters on this project's issues" });
       return { ...h, actionId: STANDING_YES_ACTION_ID };
@@ -385,9 +385,9 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "the app's integration approval card for a helper's call",
-    reader: "crewmate",
+    reader: "helper",
     build: async () => {
-      const h = await crewTask("Open the proof pull request", undefined, {
+      const h = await studioTask("Open the proof pull request", undefined, {
         sendTakenIntegrationAsk: vi.fn(async (_taskId, taken) => ({
           ok: true as const,
           ask: "ask" in taken ? taken.ask : INTEGRATION_ASK,
@@ -415,37 +415,37 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "the GM's choice with no effect",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
-      const h = await crewTask("Redesign the settings page");
-      const cardId = h.supervisor.cards.addFirstmateCard({
-        id: "fm-layout",
+      const h = await studioTask("Redesign the settings page");
+      const cardId = h.supervisor.cards.addGmCard({
+        id: "gm-layout",
         title: "Pick the settings layout",
         body: "<p>Pick one.</p>",
         actions: ASK,
       });
-      h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+      h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
       return { ...h, cardId, actionId: "two" };
     },
   },
   {
     name: "the GM's merge card for a pull request it reviewed",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
-      const h = await crewTask("Ship the settings page");
+      const h = await studioTask("Ship the settings page");
       vi.spyOn(h.supervisor.settling.kept, "requestMerge").mockResolvedValue(undefined as never);
       h.supervisor.cards.hostCards.raiseHostCard({
-        id: "fm-pull-merge",
+        id: "gm-pull-merge",
         taskId: h.taskId,
         title: "Merge the settings page pull request",
         meta: "the GM",
         body: "<p>The review found nothing to fix.</p>",
         actions: [{ id: "merge", label: "Merge", default: true }],
       });
-      // The first mate's own card, as check_change pull's review shows it.
+      // The GM's own card, as check_change pull's review shows it.
       h.supervisor.cards.put({
-        ...(h.supervisor.cards.get("fm-pull-merge") as Card),
-        author: "firstmate",
+        ...(h.supervisor.cards.get("gm-pull-merge") as Card),
+        author: "gm",
         actions: [
           {
             id: "merge",
@@ -455,16 +455,16 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
           },
         ],
       });
-      return { ...h, cardId: "fm-pull-merge", actionId: "merge" };
+      return { ...h, cardId: "gm-pull-merge", actionId: "merge" };
     },
   },
   {
     name: "the GM's button that opens Settings",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
-      const h = await crewTask("Redesign the settings page");
-      const cardId = h.supervisor.cards.addFirstmateCard({
-        id: "fm-settings",
+      const h = await studioTask("Redesign the settings page");
+      const cardId = h.supervisor.cards.addGmCard({
+        id: "gm-settings",
         title: "Open Settings to sign in again",
         body: "<p>Your sign-in ended.</p>",
         actions: [
@@ -477,15 +477,15 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
           { id: "later", label: "Later" },
         ],
       });
-      h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+      h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
       return { ...h, cardId, actionId: "open" };
     },
   },
   {
     name: "an app card's own button that nobody answers",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
-      const h = await crewTask("Redesign the settings page");
+      const h = await studioTask("Redesign the settings page");
       h.supervisor.hostOps.setPluginConsent({ add: vi.fn(), decline: vi.fn() } as never);
       h.supervisor.cards.hostCards.raiseHostCard({
         id: "card-plugin-weather",
@@ -505,32 +505,32 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "an app card the GM answers, its plain choice",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
-      const h = await crewTask("Redesign the settings page");
+      const h = await studioTask("Redesign the settings page");
       h.supervisor.cards.hostCards.raiseHostCard({
-        id: "card-app-firstmate",
+        id: "card-app-gm",
         title: "Your GM paused",
         meta: "the app",
         body: "<p>Pick one.</p>",
-        answeredBy: "firstmate",
+        answeredBy: "gm",
         actions: ASK,
       });
-      return { ...h, cardId: "card-app-firstmate", actionId: "two" };
+      return { ...h, cardId: "card-app-gm", actionId: "two" };
     },
   },
   {
     name: "an app card for a helper's ask, its plain choice",
-    reader: "crewmate",
+    reader: "helper",
     build: async () => {
-      const h = await crewTask("Wire up the checkout");
+      const h = await studioTask("Wire up the checkout");
       h.supervisor.cards.hostCards.raiseHostCard({
         id: "card-app-asker",
         taskId: h.taskId,
         title: "Keep the Stripe test key",
         meta: "the app",
         body: "<p>Pick one.</p>",
-        answeredBy: "crewmate",
+        answeredBy: "helper",
         actions: ASK,
       });
       return { ...h, cardId: "card-app-asker", actionId: "two" };
@@ -538,9 +538,9 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "an app card for a helper's ask, its own button",
-    reader: "crewmate",
+    reader: "helper",
     build: async () => {
-      const h = await crewTask("Wire up the checkout");
+      const h = await studioTask("Wire up the checkout");
       h.supervisor.hostOps.setPluginConsent({ add: vi.fn(), decline: vi.fn() } as never);
       h.supervisor.cards.hostCards.raiseHostCard({
         id: "card-app-asker-op",
@@ -548,7 +548,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
         title: "Add the weather plugin for this task?",
         meta: "the app",
         body: "<p>It asks to read your tasks.</p>",
-        answeredBy: "crewmate",
+        answeredBy: "helper",
         actions: [
           {
             id: "decline",
@@ -562,9 +562,9 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   },
   {
     name: "an app card nobody reads, its plain choice",
-    reader: "firstmate",
+    reader: "gm",
     build: async () => {
-      const h = await crewTask("Redesign the settings page");
+      const h = await studioTask("Redesign the settings page");
       h.supervisor.cards.hostCards.raiseHostCard({
         id: "card-app-nobody",
         title: "A new version is ready",
@@ -602,12 +602,12 @@ describe("words typed beside a card button reach exactly one reader, once", () =
     await tick();
     listening();
     const heard = {
-      firstmate: h.ops.slice(before).filter((line) => line.includes(words)).length,
-      crewmate: lane.filter((text) => text.includes(words)).length,
+      gm: h.ops.slice(before).filter((line) => line.includes(words)).length,
+      helper: lane.filter((text) => text.includes(words)).length,
     };
     expect(heard).toEqual({
-      firstmate: kind.reader === "firstmate" ? 1 : 0,
-      crewmate: kind.reader === "crewmate" ? 1 : 0,
+      gm: kind.reader === "gm" ? 1 : 0,
+      helper: kind.reader === "helper" ? 1 : 0,
     });
   });
 });

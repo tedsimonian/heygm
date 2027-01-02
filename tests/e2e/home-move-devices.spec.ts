@@ -3,25 +3,25 @@ import { dirname, join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { HomeDialTimeoutError } from "../../src/core/devices/dial";
 import { readHomeNumber } from "../../src/core/devices/homeNumber";
-import { joinHome } from "../../src/core/helper/join";
+import { joinHome } from "../../src/core/workMode/join";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
 import { pressKey } from "./windowKeys";
 
 /**
- * The MacBook Pro the first mate moves from. Every computer that joins it
+ * The MacBook Pro the GM moves from. Every computer that joins it
  * stands in for another Mac, so Mac mini reads as a computer of its own.
  */
 const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
 
 const apps: LaunchedApp[] = [];
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 test.afterEach(async () => {
   for (const run of runs.splice(0)) await run.stop();
   for (const app of apps.splice(0).reverse()) await app.close().catch(() => {});
@@ -33,10 +33,10 @@ function appVersion(): string {
 }
 
 /**
- * Your other devices check the computer the first mate moves to (outside
+ * Your other devices check the computer the GM moves to (outside
  * request #386: after a move, the Mac's window could not reach the new
  * computer and had nothing to show; the approved plan's part
- * move-devices-check, with the captain's answer that a device that could not
+ * move-devices-check, with the person's answer that a device that could not
  * reach it warns and Move now still goes; docs/devices.md, "The Ready list").
  * The home is the built app; Mac mini, the destination, and Linux box are
  * the work mode in this process, and MacBook Air is a second built app
@@ -53,7 +53,7 @@ function appVersion(): string {
  * Platform prerequisites: none; it runs on Linux and the Mac.
  * Shared resources: one loopback port this journey claims.
  */
-test("your devices check the computer the first mate moves to: the Ready list names who reached it, warns of one that could not, and Move now still goes", async () => {
+test("your devices check the computer the GM moves to: the Ready list names who reached it, warns of one that could not, and Move now still goes", async () => {
   test.setTimeout(300_000);
   const proDir = scratchDir("heygm-home-move-devices-pro-");
   const pro = await launchApp({ userDataDir: proDir, env: MACBOOK });
@@ -78,7 +78,7 @@ test("your devices check the computer the first mate moves to: the Ready list na
   const loopback = `127.0.0.1:${miniPort}`;
   const mini = await workComputer("Mac mini");
   let miniHome: Promise<LaunchedApp> | undefined;
-  const miniRun = startHelper({
+  const miniRun = startWorkMode({
     dataDir: mini.dataDir,
     say: () => {},
     retryMs: [50],
@@ -105,7 +105,7 @@ test("your devices check the computer the first mate moves to: the Ready list na
 
   // Its dials to Mac mini never answer, as on a network that does not route there.
   const linux = await workComputer("Linux box");
-  const linuxRun = startHelper({
+  const linuxRun = startWorkMode({
     dataDir: linux.dataDir,
     say: () => {},
     retryMs: [50],
@@ -173,7 +173,7 @@ test("your devices check the computer the first mate moves to: the Ready list na
   });
 
   const exited = new Promise<void>((resolve) => pro.app.process().once("exit", () => resolve()));
-  await test.step("Move now still goes: the first mate moves to Mac mini", async () => {
+  await test.step("Move now still goes: the GM moves to Mac mini", async () => {
     await pressKey(moveNow, "Enter");
     await exited;
     expect(readHomeNumber(join(mini.root, "devices"))).toBe(2);

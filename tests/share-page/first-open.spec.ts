@@ -3,12 +3,12 @@ import { end, envelope, open, share } from "./helpers";
 import { SHARE_TEST } from "./server";
 
 /**
- * The first-open mark from the plan on INF-16627 (part "share-page-mark-and-event"): the card read carries
+ * The first-open mark from the plan on an earlier task (part "share-page-mark-and-event"): the card read carries
  * `Share-First-Open: 1` when this browser kept no key for the link, so the share service counts it as one viewer, and
  * no other read carries it; the page keeps nothing it did not keep before.
  */
 
-const KEY_PREFIX = "infShare.viewer.";
+const KEY_PREFIX = "gmShare.viewer.";
 
 /** The Share-First-Open header of each card read the page made, in order; null where the read carried none. */
 function cardReads(page: Page): (string | null)[] {
@@ -77,7 +77,7 @@ test("an ended link's read leaves no key in the browser", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "This link has ended" })).toBeVisible();
   await expect.poll(() => marks).toEqual(["1"]);
   const kept = await page.evaluate(() =>
-    Object.keys(localStorage).filter((name) => name.startsWith("infShare.viewer.")),
+    Object.keys(localStorage).filter((name) => name.startsWith("gmShare.viewer.")),
   );
   expect(kept).toEqual([]);
 });

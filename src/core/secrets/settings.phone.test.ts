@@ -10,11 +10,11 @@ import { CALENDAR, fixture, INPUT, TASK_TITLES, TOKEN } from "../../../tests/hel
 import { asAView } from "../askedFromAView";
 import { approvalCode, decisionMessage } from "./approvals";
 
-// Intent: INF-1109's approved scope, "device enrollment and the phone's approval
+// Intent: An earlier task's approved scope, "device enrollment and the phone's approval
 // screen for remote decisions" (docs/secrets.md, "Remote decisions"), built by
-// INF-1202. The phone's key is a real P-256 key and every signature a real
+// an earlier task. The phone's key is a real P-256 key and every signature a real
 // ECDSA one, so the home's own verifier decides; enrollment still needs the
-// captain's fresh confirmation on this computer, which the stand-in answers.
+// person's fresh confirmation on this computer, which the stand-in answers.
 describe("a phone's Secrets approvals", () => {
   const PHONE = "8F3C2A1E-5B7D-4C9A-9E21-0D4B6F8A7C35";
   const phoneKey = () => {
@@ -34,7 +34,7 @@ describe("a phone's Secrets approvals", () => {
     await f.click(SECRET_DEVICE_WORDS.confirm);
   };
 
-  it("enrolls a phone only after the captain compares its code and confirms on this computer", async () => {
+  it("enrolls a phone only after the person compares its code and confirms on this computer", async () => {
     const f = fixture();
     await f.settings.put(INPUT);
     const phone = phoneKey();
@@ -66,7 +66,7 @@ describe("a phone's Secrets approvals", () => {
     });
   });
 
-  // Intent: INF-1690 piece 4, the captain's pick: "In Devices, as a switch on the
+  // Intent: The person's pick: "In Devices, as a switch on the
   // paired iPhone: Approves key uses. The code comparison stays as the one
   // confirmation, with the same key underneath." The paired device is the one the
   // connection names for a view's request (`asAView`), as the dispatcher runs it.
@@ -177,7 +177,7 @@ describe("a phone's Secrets approvals", () => {
     expect(f.cards).toHaveLength(0);
     await f.settings.put(INPUT);
     const raised = f.cards.length;
-    // A Windows PC's RSA-2048 key is an approval key (INF-10078); a 1024-bit one is not.
+    // A Windows PC's RSA-2048 key is an approval key; a 1024-bit one is not.
     const rsa = generateKeyPairSync("rsa", { modulusLength: 1024 })
       .publicKey.export({ format: "der", type: "spki" })
       .toString("base64");
@@ -213,7 +213,7 @@ describe("a phone's Secrets approvals", () => {
       recipient: shown?.recipient,
       task: TASK_TITLES["planning-task"],
       facts: shown?.facts,
-      // The phone names each secret as the card does (INF-3507's review): this lone one by its name alone.
+      // The phone names each secret as the card does (a review): this lone one by its name alone.
       secrets: [
         {
           ref: INPUT.ref,
@@ -312,7 +312,7 @@ describe("a phone's Secrets approvals", () => {
     expect(f.sent).toEqual([]);
   });
 
-  it("stops a phone's approvals only after the captain confirms on this computer", async () => {
+  it("stops a phone's approvals only after the person confirms on this computer", async () => {
     const f = fixture();
     await f.settings.put(INPUT);
     const phone = phoneKey();
@@ -331,6 +331,6 @@ describe("a phone's Secrets approvals", () => {
   });
 });
 
-// Intent: INF-6315's approved plan - Copy value on a secret's row puts its
+// Intent: An approved plan - Copy value on a secret's row puts its
 // value on this computer's clipboard after the owner's confirmation, and
-// takes it off after 90 seconds (the captain's choice) or on Clear now; the
+// takes it off after 90 seconds (the person's choice) or on Clear now; the

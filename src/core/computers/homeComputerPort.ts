@@ -6,8 +6,8 @@ import type { CoreEventSink } from "../events";
 import type { FileReach } from "../files/fileReach";
 import type { FirstRunService } from "../firstRun";
 import type { ForgeSignIns } from "../forge/signIns";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
-import type { FirstmateAgent } from "../orchestrator/firstmateAgent";
+import type { GmAgent } from "../orchestrator/gmAgent";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { PiAuthService } from "../pi/piAuth";
 import type { PlacedSessions } from "../placed/placedSessions";
 import type { SaidPolicies } from "../policy/computerPolicies";
@@ -23,7 +23,7 @@ import { homeFolders } from "./folders";
 
 /**
  * The home's computer port over this computer and paired computers that run
- * work (docs/helper.md), reading providers, allowances, working copies and
+ * work (docs/work-mode.md), reading providers, allowances, working copies and
  * policies through one shape.
  */
 export function startHomeComputerPort({
@@ -34,7 +34,7 @@ export function startHomeComputerPort({
   homeQuota,
   settings,
   slots,
-  firstmate,
+  gm,
   supervisor,
   emit,
   firstRun,
@@ -55,8 +55,8 @@ export function startHomeComputerPort({
   homeQuota: HomeQuota;
   settings: SettingsStore;
   slots: HomeRouting["slots"];
-  firstmate: FirstmateAgent;
-  supervisor: Pick<CrewSupervisor, "sessions">;
+  gm: GmAgent;
+  supervisor: Pick<StudioSupervisor, "sessions">;
   emit: CoreEventSink;
   firstRun: () => FirstRunService;
   now: () => number;
@@ -86,7 +86,7 @@ export function startHomeComputerPort({
           quota.restamp();
         },
       },
-      upkeep: { served, settings, slots, firstmate, sessions: supervisor.sessions, emit },
+      upkeep: { served, settings, slots, gm, sessions: supervisor.sessions, emit },
       checkModels: own.checkAccount,
       firstRun,
       now,

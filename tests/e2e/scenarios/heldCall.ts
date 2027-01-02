@@ -3,7 +3,7 @@ import { closeSync, constants, openSync } from "node:fs";
 import { join } from "node:path";
 import type { Scenario } from "../mockProvider";
 
-/** A crewmate the spawn titles with this makes one call that keeps running until the journey lets it go. */
+/** A helper the spawn titles with this makes one call that keeps running until the journey lets it go. */
 export const HELD_CALL_MARKER = "Read the build log";
 
 /**
@@ -17,7 +17,7 @@ export function heldCallPipe(dir: string): string {
 }
 
 /**
- * A crewmate's call that is still running, as a slow read of a disk or a
+ * A helper's call that is still running, as a slow read of a disk or a
  * network share is: it reads a named pipe, whose open waits until the
  * journey lets it go. A command would not do, since one that runs past the
  * bash tool's few seconds goes on as a background job and the turn ends.
@@ -26,8 +26,8 @@ export function heldCallPipe(dir: string): string {
  */
 export function heldCall(pipe: string): Scenario {
   return () =>
-    ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-      if (isFirstmate || !wantsStream || hasToolResults) return undefined;
+    ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+      if (isGm || !wantsStream || hasToolResults) return undefined;
       if (!latestUserTail.includes(HELD_CALL_MARKER)) return undefined;
       return { calls: [{ name: "read", args: { path: pipe } }] };
     };

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { NPM_REGISTRY, parseInstallEntry } from "./installSources";
 
-// The approved plan INF-10462, part "policy-install-sources": entries are
+// The approved plan an earlier task, part "policy-install-sources": entries are
 // folder, git or npm (with an optional registry), as docs/managed-policy.md,
 // "Install sources", spells them; an entry this version cannot read allows nothing.
 describe("an install source entry as an administrator writes it", () => {

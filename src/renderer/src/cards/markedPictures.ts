@@ -6,16 +6,16 @@ import { APP_FRAME_SCHEME } from "@shared/csp";
 import { markLook } from "../design/cards/PictureMarks";
 
 /**
- * The pictures the captain marked, in this window only (docs/card-threads.md,
+ * The pictures the person marked, in this window only (docs/card-threads.md,
  * "Pointing at a place"): which picture each queued mark was made on, for the
  * queued note's small copy and for the one picture per marked picture a reply
- * carries. Nothing here is sent or kept until the captain sends: the marked
+ * carries. Nothing here is sent or kept until the person sends: the marked
  * picture is drawn at that moment, from the picture as it was marked.
  */
 
 /**
  * A picture as the viewer or the Browser tab showed it when it was marked. `shows` is set on a
- * page's picture taken while the captain holds its browser: sending it shows the crewmate a page
+ * page's picture taken while the person holds its browser: sending it shows the helper a page
  * it cannot see now, which the note's popover says.
  */
 export type MarkedSource = {
@@ -32,7 +32,7 @@ const sources = new Map<string, MarkedSource>();
 const idOf = (owner: string, note: CardNote) =>
   JSON.stringify([owner, note.key, note.start, placeKey(note.place)]);
 
-/** The queue of a running page with no card beside it: its notes leave from the crewmate's message box. */
+/** The queue of a running page with no card beside it: its notes leave from the helper's message box. */
 export function pageQueue(taskId: string): string {
   return `page:${taskId}`;
 }
@@ -90,7 +90,7 @@ function decoded(src: string): Promise<HTMLImageElement> {
 
 /**
  * A picture this window may read the pixels of. A card's own picture is asked of the core by its
- * minted name, as a view's frames ask (`inf:cards:picture`): the frame scheme's copy is another
+ * minted name, as a view's frames ask (`gm:cards:picture`): the frame scheme's copy is another
  * origin's, which a drawing surface refuses to give back. A `data:` picture is the window's own.
  */
 export async function readable(src: string): Promise<HTMLImageElement> {

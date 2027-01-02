@@ -1,12 +1,12 @@
 /**
- * Which finished changes an independent review passes before the captain is
+ * Which finished changes an independent review passes before the person is
  * asked to merge them (docs/delivery-rigor.md, "A high-risk change is
  * reviewed first"): a change rated high anywhere is reviewed by itself, one
  * rated medium offers Review first, and one rated low offers neither.
  *
  * Real git: the task's working copy is a real checkout on a local-only
  * project, so the review reads a real commit. The story steps and the
- * story's card body are stand-ins, as in crewmateCards.localRework.test.ts.
+ * story's card body are stand-ins, as in helperCards.localRework.test.ts.
  */
 
 import { execFileSync } from "node:child_process";
@@ -19,14 +19,14 @@ import { REVIEW_CAREFULLY_WORDS } from "@shared/vocabulary";
 import { expect, it, vi } from "vitest";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   METER_RISK,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { removeOnceGitEnds } from "../../../tests/helpers/trackedGit";
 import { presentationCardBody, presentationContentHash } from "../forge";
 import type { MergeCardWalk } from "./mergeCardSteps";
@@ -40,7 +40,7 @@ vi.mock("../workspace/gitProcess", async (importOriginal) =>
 
 vi.setConfig({ testTimeout: 10_000 });
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const TITLE = "The meter keeps its readings";
 const LOW: RiskDeclaration = {
@@ -56,8 +56,8 @@ const HIGH: RiskDeclaration = {
 async function finished(risk: RiskDeclaration, autonomy = false, filed?: Rigor) {
   let story: ChangePresentation | undefined;
   let next: MergeCardWalk | undefined;
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate, {
+  const helper = fakeHelper();
+  const h = setup(helper, {
     realWorkspace: true,
     completionPresentation: async (_taskId: string, revision: number) => {
       if (!story) throw new Error("No story yet");
@@ -141,7 +141,7 @@ async function finished(risk: RiskDeclaration, autonomy = false, filed?: Rigor) 
       await tick();
       return String(answer);
     },
-    endTurn: () => endTurn(crewmate, taskId),
+    endTurn: () => endTurn(helper, taskId),
     card: () => h.cards().find((entry) => entry.title === TITLE),
     care: () => h.tasks.policiesOf(h.tasks.get(taskId))?.rigor.value,
     reviews: () => h.tasks.graph.children(taskId).filter((child) => child.shape?.kind === "review"),
@@ -149,7 +149,7 @@ async function finished(risk: RiskDeclaration, autonomy = false, filed?: Rigor) 
   };
 }
 
-it("reviews a high-risk change by itself, once, before the captain is asked", async () => {
+it("reviews a high-risk change by itself, once, before the person is asked", async () => {
   const at = await finished(HIGH);
   const [first, second] = await Promise.all([at.show(), at.show()]);
   const [review] = at.reviews();
@@ -193,14 +193,14 @@ it("keeps a high-risk change that merges on its own from merging before its revi
   await at.done();
 });
 
-it("tells the crewmate when the review could not start, and shows no card", async () => {
+it("tells the helper when the review could not start, and shows no card", async () => {
   const at = await finished(HIGH);
   vi.spyOn(at.h.supervisor.intake, "commissionReview").mockRejectedValue(
     new Error("No model can review now."),
   );
   const answer = await at.show();
   expect(answer).toContain("could not start that review: No model can review now.");
-  expect(answer).toContain("needs_firstmate");
+  expect(answer).toContain("needs_gm");
   expect(at.card()).toBeUndefined();
   expect(at.care()).toBe("reviewed");
   await at.done();
@@ -214,9 +214,9 @@ it("reviews a high-risk change filed at Quick, since nobody knew its risk then",
   await at.done();
 });
 
-it("lets a lower care the captain set on the running task stand", async () => {
+it("lets a lower care the person set on the running task stand", async () => {
   const at = await finished(HIGH);
-  at.h.tasks.updateFields(at.taskId, { policies: { rigor: "standard" } }, "captain");
+  at.h.tasks.updateFields(at.taskId, { policies: { rigor: "standard" } }, "person");
   await at.show();
   expect(at.reviews()).toHaveLength(0);
   expect(at.card()?.actions.map((action) => action.label)).toContain(REVIEW_CAREFULLY_WORDS);

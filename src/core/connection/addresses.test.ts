@@ -66,7 +66,7 @@ describe("whether an address is this Mac's own", () => {
       "::ffff:192.168.1.20",
       "fd7a:115c::5",
       "[fd7a:115c::5]",
-      // Link-local, with the zone a socket or sshd names and the list does not (review INF-255 S1).
+      // Link-local, with the zone a socket or sshd names and the list does not (review an earlier task S1).
       "fe80::8c4:1520:bfba:1909%en0",
       "fe80::8c4:1520:bfba:1909",
     ])

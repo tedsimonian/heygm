@@ -5,11 +5,11 @@ import { describe, expect, it } from "vitest";
 import { fakeBinding, fakeSessionFactory } from "../../../tests/helpers/fakeSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { sourceInstall } from "../../../tests/helpers/sourceInstall";
-import { PlacedTasks } from "../helper/placedTasks";
-import { SessionHost } from "../helper/sessionHost";
-import { crewmateContractStamp, crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperContractStamp, helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import type { SessionSpec } from "../session/session";
+import { PlacedTasks } from "../workMode/placedTasks";
+import { SessionHost } from "../workMode/sessionHost";
 import {
   readSelfSource,
   readSelfSourceAsync,
@@ -25,7 +25,7 @@ function rolling(spec: SessionSpec | undefined) {
   return { ...spec, shape: spec.shape };
 }
 
-// INF-1977, approved A: the executing installation owns the path; explicit
+// Approved A: the executing installation owns the path; explicit
 // identities prevent an investigation silently reading another build.
 describe("each computer's installed source", () => {
   it("reads indexed real files at background and Linux-style paths, then follows a relocated installation", () => {
@@ -87,7 +87,7 @@ describe("each computer's installed source", () => {
     });
   });
 
-  // INF-4680's start cuts: the freeze recorder's tag reads the index alone,
+  // An earlier task's start cuts: the freeze recorder's tag reads the index alone,
   // never every indexed file, and names the same build readSelfSource does.
   it("reads the build's identity from its index alone, as readSelfSource names it", () => {
     const installed = sourceInstall(scratchDir("source-identity-"));
@@ -125,7 +125,7 @@ describe("each computer's installed source", () => {
     });
   });
 
-  // INF-5635's approved plan, piece 2: a clean copy pnpm dev's starter started
+  // An approved plan, piece 2: a clean copy pnpm dev's starter started
   // names its commit, and stays mutable, since the copy can still change.
   it("names a clean starter run's commit, still mutable", () => {
     const installed = sourceInstall(scratchDir("source-starter-"));
@@ -156,17 +156,17 @@ describe("each computer's installed source", () => {
       const paths = appPathsFor(scratchDir("source-session-"));
       const input = { taskId: "source-task", machineId: "local", cwd: paths.userData, source };
       const binding = backend === "pi" ? fakeBinding() : { backend, accountId: "test-account" };
-      const local = rolling(crewmateSessionSpec(paths, input, binding));
+      const local = rolling(helperSessionSpec(paths, input, binding));
       expect(local.instructions.base).toContain(JSON.stringify(source));
-      // The stamp names the build that wrote it, so a restart says "updated" only when it moved (INF-13309 finding 6).
+      // The stamp names the build that wrote it, so a restart says "updated" only when it moved.
       expect(local.shape.record.stamp).toEqual(
-        crewmateContractStamp(
+        helperContractStamp(
           local.instructions.base,
           local.tools,
           `${installed.map.version}@${installed.map.commit}`,
         ),
       );
-      const placed = crewmateSessionSpec(paths, { ...input, machineId: "work-computer" }, binding);
+      const placed = helperSessionSpec(paths, { ...input, machineId: "work-computer" }, binding);
       expect(placed.instructions.base).not.toContain(source.root);
       expect(placed.homeSource).toEqual(sourceIdentity(source));
       expect(placed.homeSource).not.toHaveProperty("root");
@@ -185,7 +185,7 @@ describe("each computer's installed source", () => {
         ask: async () => ({}),
       });
       try {
-        await host.answer("inf:session:open", [
+        await host.answer("gm:session:open", [
           {
             orderId: "old-home",
             task: "source-task",
@@ -206,7 +206,7 @@ describe("each computer's installed source", () => {
     },
   );
 
-  // INF-2186: yielding during source checks must not start a session after shutdown.
+  // Yielding during source checks must not start a session after shutdown.
   it("does not open a conversation after the computer stops during source validation", async () => {
     const dir = scratchDir("source-close-while-reading-");
     const installed = sourceInstall(join(dir, "work/Resources"));
@@ -230,7 +230,7 @@ describe("each computer's installed source", () => {
         return pendingSource;
       },
     });
-    const opening = host.answer("inf:session:open", [
+    const opening = host.answer("gm:session:open", [
       {
         orderId: "open",
         task: "source-task",
@@ -281,7 +281,7 @@ describe("each computer's installed source", () => {
         homeSource: sourceIdentity(readSelfSource(home.location)),
       });
       const open = () =>
-        host.answer("inf:session:open", [{ orderId: "source-open", task: "source-task", spec }]);
+        host.answer("gm:session:open", [{ orderId: "source-open", task: "source-task", spec }]);
       try {
         await open();
         const first = rolling(factory.specs[0]);
@@ -289,9 +289,9 @@ describe("each computer's installed source", () => {
           JSON.stringify(readSelfSource(installed.location)),
         );
         expect(first.instructions.base).not.toContain(home.root);
-        // This computer's build, then the home's that wrote the instructions (INF-13309 finding 6).
+        // This computer's build, then the home's that wrote the instructions.
         expect(first.shape.record.stamp).toEqual(
-          crewmateContractStamp(
+          helperContractStamp(
             first.instructions.base,
             first.tools,
             `${installed.map.version}@${installed.map.commit} ${home.map.version}@${home.map.commit}`,
@@ -318,7 +318,7 @@ describe("each computer's installed source", () => {
     },
   );
 
-  // INF-9559 piece E (captain approved): self-map.json carries the build-comparison
+  // An earlier task (person approved): self-map.json carries the build-comparison
   // steps verbatim, and sourceContext points to the index.
   it("moves build-comparison steps out of sourceContext while keeping them verbatim in SOURCE_INDEX_COMPARING_BUILDS", () => {
     const movedSentences = [

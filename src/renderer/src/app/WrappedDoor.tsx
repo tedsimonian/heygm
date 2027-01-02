@@ -36,7 +36,7 @@ function useFinishedEver(asking: boolean): number {
     // Usage's own opening request serves, which the browser tests' home answers.
     return appReadExecutor().subscribe("usage.summary", DEFAULT_USAGE_QUERY, {
       onValue: (value) => setFinishedEver((value as UsageSummary).finishedEver),
-      // A first mate that cannot answer shows no door.
+      // A GM that cannot answer shows no door.
       onError: () => {},
     });
   }, [reading]);
@@ -49,7 +49,7 @@ function useFinishedEver(asking: boolean): number {
  * first finished task, a "Wrapped 2026" pill; once Wrapped opened this
  * December, by any door, an icon for the rest of the month. Pressing it
  * opens Wrapped, and leaving Wrapped with Escape comes back here. A window
- * whose first mate is too old for Wrapped shows none, and none shows in
+ * whose GM is too old for Wrapped shows none, and none shows in
  * Settings.
  */
 export function WrappedDoor({ style, hidden }: { style?: React.CSSProperties; hidden: boolean }) {
@@ -81,7 +81,7 @@ export function WrappedDoor({ style, hidden }: { style?: React.CSSProperties; hi
   return (
     <button
       type="button"
-      className="fm-wrapped-door"
+      className="gm-wrapped-door"
       onClick={open}
       style={style}
       data-wrapped-door="label"

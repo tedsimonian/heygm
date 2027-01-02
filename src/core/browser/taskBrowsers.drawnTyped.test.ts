@@ -5,9 +5,9 @@ import { hostNodes } from "../../../tests/helpers/typedNamesPage";
 import type { BrowserNode } from "./outline";
 
 /**
- * Once the captain has held a page, no picture is taken while the page draws
+ * Once the person has held a page, no picture is taken while the page draws
  * typed text, whether or not the outline can read the field
- * (docs/task-browser.md, "A signed-in page"). INF-17774: a card number in a
+ * (docs/task-browser.md, "A signed-in page"). A card number in a
  * field hidden from screen readers was photographed. The page is a form
  * recorded from the built-in engine, before and after it opens a dialog that
  * takes every field out of the accessibility tree. Which fields the engine
@@ -62,7 +62,7 @@ describe('a picture of typed text the outline cannot read (docs/task-browser.md,
     expect(page.effects).not.toContain("capture");
   });
 
-  it("is taken once the crewmate typed all of it, and not while one field is the captain's", async () => {
+  it("is taken once the helper typed all of it, and not while one field is the person's", async () => {
     const { browser, page } = await handedBack(form);
     const read = await browser.inspect({ full: true });
     const type = async (name: string, text: string) => {
@@ -71,7 +71,7 @@ describe('a picture of typed text the outline cannot read (docs/task-browser.md,
       )?.[1] as string;
       await browser.act({ action: "type", ref, text });
     };
-    // No ref reaches the note, so the crewmate never typed it: this form leaves it empty.
+    // No ref reaches the note, so the helper never typed it: this form leaves it empty.
     const note = dialog.flatMap((node) => node.drawnTyped ?? []).filter(isNote);
     expect(note).toHaveLength(1);
     const behind = dialog.map((node) =>
@@ -97,7 +97,7 @@ describe('a picture of typed text the outline cannot read (docs/task-browser.md,
     expect(page.effects).not.toContain("capture");
   });
 
-  // INF-17834, the review of INF-17774: a frame whose read failed was skipped, and the picture taken.
+  // The review of an earlier task: a frame whose read failed was skipped, and the picture taken.
   it("is not taken while a frame on the page could not be read, unless the frame went away", async () => {
     const unread = await handedBack(
       await hostNodes(reading.dialog, { framed: true, frameFails: "still there" }),

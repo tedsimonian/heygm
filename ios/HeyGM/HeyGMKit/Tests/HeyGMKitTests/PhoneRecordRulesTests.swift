@@ -2,24 +2,24 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-2935 (INF-2928 piece 2, the captain's direction A): the phone's task record follows the Mac's. These replay the
+/// An earlier task (the person's direction A): the phone's task record follows the Mac's. These replay the
 /// desktop record's own reading of one task in each state it draws (`recordBarOf`, `recordPillToneOf`, the record's
 /// status reason and why a start could not begin from `recordStartOf`, `taskTabsOf`, `recordAttentionOf`,
-/// `recordClosedLineOf`, the fold under the goal, Drop task's question and `crewStateOf`), which
+/// `recordClosedLineOf`, the fold under the goal, Drop task's question and `studioStateOf`), which
 /// scripts/generate-phone-scene.ts records, so the phone's record says and offers what the Mac's does for the same task.
 struct PhoneRecordRulesTests {
     private struct Fixture: Decodable { let now: Double; let cases: [Case] }
     private struct Case: Decodable {
         let name: String
         let row: PhoneTask
-        let live: PhoneCrewLive?
+        let live: PhoneStudioLive?
         let bar: Bar?
         let pillTone: String
         let status: Status
         let notice: String?
         let tabs: [Tab]
         let files: Files
-        let crew: String
+        let studio: String
         let attention: Attention?
         let closed: String?
         let fold: String?
@@ -62,7 +62,7 @@ struct PhoneRecordRulesTests {
             for (tab, want) in zip(tabs, reading.tabs) where want.count != nil {
                 #expect(tab.count == want.count, "\(name): the \(want.label) tab's count")
             }
-            // INF-9315's plan, part files-place-phone: the Files tab lists what the Mac's does, in its order, each item
+            // A plan, part files-place-phone: the Files tab lists what the Mac's does, in its order, each item
             // named by the card the Mac names, and groups it by card newest first.
             let list = PhoneTaskFiles.list(task.cards ?? [])
             #expect(list.files.map { Item(id: $0.item.id, card: $0.card.id) } == reading.files.files, "\(name): the Files tab's files")
@@ -74,7 +74,7 @@ struct PhoneRecordRulesTests {
             let groups = PhoneTaskFiles.groups(list, cards: task.cards ?? [])
             #expect(groups.map(\.card.id) == (task.cards ?? []).map(\.id).filter(named.contains), "\(name): its groups, newest card first")
             expectViewerPlaces(list, groups, name)
-            #expect(PhoneRecord.crewState(task, live: reading.live).rawValue == reading.crew, "\(name): the crewmate's state")
+            #expect(PhoneRecord.studioState(task, live: reading.live).rawValue == reading.studio, "\(name): the helper's state")
             let attention = PhoneRecord.attention(task, now: recorded.now)
             #expect(attention?.title == reading.attention?.title, "\(name): what needs attention")
             #expect(attention?.guidance == reading.attention?.guidance, "\(name): its guidance")
@@ -82,7 +82,7 @@ struct PhoneRecordRulesTests {
                     "\(name): where it sits and its tone")
             #expect(PhoneRecord.closedLine(task)?.words(now: recorded.now) == reading.closed, "\(name): how it closed")
             #expect(PhoneRecord.wordsFoldName(task) == reading.fold, "\(name): the fold under the goal")
-            #expect(PhoneRecord.asks(task).map(\.id) == reading.asks, "\(name): the captain's later messages")
+            #expect(PhoneRecord.asks(task).map(\.id) == reading.asks, "\(name): the person's later messages")
             if let end = bar?.end, end != .dismissQuestion {
                 let refusal = PhoneRecord.dropRefusal(task, end: end)
                 #expect(refusal == reading.drop?.refusal, "\(name): why it cannot be dropped")
@@ -94,7 +94,7 @@ struct PhoneRecordRulesTests {
         }
     }
 
-    /// INF-9315's plan, part files-place-phone: the Files tab lists the same items as the Mac's in every case up to its
+    /// A plan, part files-place-phone: the Files tab lists the same items as the Mac's in every case up to its
     /// bound, which scripts/generate-phone-scene.ts enumerates from the Mac's `taskFilesOf`: a newer and an older card,
     /// each holding at most two items of a pool where items share content in each way the list folds them.
     @Test func theFilesTabListsWhatTheMacsDoesInEveryCaseUpToItsBound() throws {
@@ -190,7 +190,7 @@ struct PhoneRecordRulesTests {
         }
         let unreadable = try task(["time": ["from": "yesterday"]])
         #expect(unreadable.timeRead == nil)
-        #expect(PhoneRecord.tabs(unreadable).map(\.id) == ["info", "cards", "activity", "crewmate"])
+        #expect(PhoneRecord.tabs(unreadable).map(\.id) == ["info", "cards", "activity", "helper"])
         var time = try #require(row["time"] as? [String: Any])
         let lanes = try #require(time["lanes"] as? [[String: Any]])
         time["lanes"] = lanes + [["lane": "a-lane-from-a-newer-app", "spans": [[String: Any]](), "totalMs": 0]]
@@ -198,7 +198,7 @@ struct PhoneRecordRulesTests {
         #expect(newer.lanes.map(\.lane) == PhoneTaskTime.Lane.allCases)
     }
 
-    /// INF-14767: why a start could not begin is the computer's own words, as its Activity line for the same failure
+    /// Why a start could not begin is the computer's own words, as its Activity line for the same failure
     /// is, so the record's bar names the computer the phone shows where the reason says this computer. The board's row
     /// and the record's own read both decode with that computer's name (`PhoneWords.decoder`).
     @Test func theBarNamesTheComputerWhereWhyItCouldNotStartSaysThisComputer() throws {
@@ -207,14 +207,14 @@ struct PhoneRecordRulesTests {
         let cases = try #require(recorded["cases"] as? [[String: Any]])
         let row = try #require(cases.first { $0["name"] as? String == "could not start" }?["row"] as? [String: Any])
         let missing = { (on: String) in
-            "Mac Studio cannot get INF-10918's work: its starting ref refs/heygm/kept/525d77ca is missing on \(on)."
+            "Mac Studio cannot get HGM-10918's work: its starting ref refs/heygm/kept/525d77ca is missing on \(on)."
         }
         let sent = try JSONSerialization.data(withJSONObject: row.merging(["startNotice": ["reason": missing("this computer")]]) { $1 })
         let task = try PhoneWords.decoder(home: "MacBook Pro").decode(PhoneTask.self, from: sent)
         #expect(PhoneRecord.startNotice(task) == "Could not start. \(missing("MacBook Pro"))")
     }
 
-    /// INF-14793: a failed or interrupted task's newest problem is the computer's own words, so where it says this
+    /// A failed or interrupted task's newest problem is the computer's own words, so where it says this
     /// computer the record's attention names the computer the phone shows, as a window on another computer does.
     @Test func theAttentionNamesTheComputerWhereTheNewestProblemSaysThisComputer() throws {
         let url = try #require(Bundle.module.url(forResource: "PhoneTaskRecord.generated", withExtension: "json", subdirectory: "Fixtures"))
@@ -226,10 +226,10 @@ struct PhoneRecordRulesTests {
         #expect(PhoneRecord.attention(task, now: 0)?.guidance == "Something it needed is missing on MacBook Pro.")
     }
 
-    /// INF-4578 piece 2: a request card stays up while the captain holds its page on the computer, so its strip on the
-    /// phone reads who is driving again when the Mac notes the take, though the crewmate's turn has not moved. Before,
-    /// it followed the turn alone and kept saying the browser was paused for the captain's help while he held it.
-    @Test func aCardsBrowserStripReadsTheRecordAgainAsTheCaptainTakesItsPage() throws {
+    /// A request card stays up while the person holds its page on the computer, so its strip on the
+    /// phone reads who is driving again when the Mac notes the take, though the helper's turn has not moved. Before,
+    /// it followed the turn alone and kept saying the browser was paused for the person's help while he held it.
+    @Test func aCardsBrowserStripReadsTheRecordAgainAsThePersonTakesItsPage() throws {
         let url = try #require(Bundle.module.url(forResource: "PhoneTaskRecord.generated", withExtension: "json", subdirectory: "Fixtures"))
         let recorded = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         let cases = try #require(recorded["cases"] as? [[String: Any]])
@@ -239,12 +239,12 @@ struct PhoneRecordRulesTests {
             try JSONDecoder().decode(PhoneTask.self, from: JSONSerialization.data(withJSONObject: row.merging(patch) { $1 }))
         }
         let updated = try #require(row["updatedAt"] as? Double)
-        // Before the take: the crewmate idle, paused for the captain; the computer's note moves only `updatedAt`.
+        // Before the take: the helper idle, paused for the person; the computer's note moves only `updatedAt`.
         let paused = try task(["browser": ["state": "open", "site": "localhost:5173", "control": "waiting"]])
         let taken = try task(["updatedAt": updated + 60_000])
-        #expect(paused.activity == taken.activity, "the take leaves the crewmate's turn as it was")
+        #expect(paused.activity == taken.activity, "the take leaves the helper's turn as it was")
         #expect(PhoneRecord.browserLineRead(paused) != PhoneRecord.browserLineRead(taken), "the take reads the strip again")
-        // The crewmate answering a reply typed beside the page moves its turn, which reads it again too.
+        // The helper answering a reply typed beside the page moves its turn, which reads it again too.
         let answering = try task(["updatedAt": updated + 60_000, "activity": "running"])
         #expect(PhoneRecord.browserLineRead(taken) != PhoneRecord.browserLineRead(answering))
         #expect(PhoneRecord.browserLineRead(taken) == PhoneRecord.browserLineRead(try task(["updatedAt": updated + 60_000])))

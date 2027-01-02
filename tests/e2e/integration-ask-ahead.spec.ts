@@ -41,10 +41,10 @@ async function approval(page: Page, title: string) {
   return shownCard(page, title);
 }
 
-// INF-7339 piece 3's "Done when": a crewmate asks ahead with three rows and
+// An earlier task's "Done when": a helper asks ahead with three rows and
 // one card appears; unticking one keeps two yeses, the calls inside them run
 // with no card, and a call inside the unticked row raises an ordinary ask.
-test("a crewmate asks ahead with three rows on one card, and the captain's yes on two runs their calls with no card while the third still asks", async () => {
+test("a helper asks ahead with three rows on one card, and the person's yes on two runs their calls with no card while the third still asks", async () => {
   test.setTimeout(240_000);
   const userDataDir = scratchDir("heygm-ask-ahead-");
   seedGitHubSignIn(userDataDir);
@@ -65,10 +65,10 @@ test("a crewmate asks ahead with three rows on one card, and the captain's yes o
   const card = await approval(page, aheadTitle);
   expect((await titles(page)).filter((title) => title === aheadTitle)).toHaveLength(1);
   const body = cardBody(page, aheadTitle);
-  const facts = body.locator("[data-inf-ask-facts]");
+  const facts = body.locator("[data-gm-ask-facts]");
   await expect(facts).toContainText(GITHUB_AHEAD_REASON);
   await expect(facts).toContainText(AHEAD_CARD_WORDS.needs);
-  const rows = body.locator("[data-inf-ahead] > li");
+  const rows = body.locator("[data-gm-ahead] > li");
   await expect(rows).toHaveCount(3);
   await expect(rows.nth(0)).toContainText(m.integrationsPlaceChanges({ project: "octo/meterlab" }));
   await expect(rows.nth(1)).toContainText(m.integrationsPlaceChanges({ project: "octo/meterbox" }));
@@ -76,7 +76,7 @@ test("a crewmate asks ahead with three rows on one card, and the captain's yes o
     m.integrationsPlaceRemovals({ project: "octo/meterlab" }),
   );
   const rest = await openCardRest(page);
-  await expect(rest.locator("[data-inf-ask-still]")).toHaveText(
+  await expect(rest.locator("[data-gm-ask-still]")).toHaveText(
     `${AHEAD_CARD_WORDS.note} ${INTEGRATION_ASK_WORDS.stillScreened}`,
   );
   // Nothing ran on the ask.

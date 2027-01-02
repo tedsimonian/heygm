@@ -18,7 +18,7 @@ function dependencyWords(tasks: TaskService, dependency: TaskRecord): string {
     return ` ${name} was dropped: inspect its outcome and name the current owner if a fix is still needed.`;
   if (dependency.status === "active")
     return ` ${name} is underway: report the wait once and end your turn; ${resumed}`;
-  if (tasks.starts.handedToFirstmate(dependency.id))
+  if (tasks.starts.handedToGm(dependency.id))
     return ` ${name} is with the GM, which does it with its own tools: report the wait once and end your turn; ${resumed}`;
   if (!tasks.graph.awaitsStart(dependency))
     return ` ${name} is queued and starts by itself: report the wait once and end your turn; ${resumed}`;
@@ -28,7 +28,7 @@ function dependencyWords(tasks: TaskService, dependency: TaskRecord): string {
 const empty = (): CheckRepairLedger => ({ failures: [], diagnoses: [], repairs: [] });
 
 /**
- * Whether the host's own merge queue removed `headSha` under the captain's
+ * Whether the host's own merge queue removed `headSha` under the person's
  * kept approval, as the approval recorded it: the closed fact an answer to
  * that removal is checked against (docs/forge.md, "The host's merge queue").
  */
@@ -42,8 +42,8 @@ function hostRemoved(task: TaskRecord, headSha: string): boolean {
 }
 
 /**
- * A workflow run's reading on the repair ledger (INF-688), from the
- * crewmate's short read or the run watch: its failed jobs join the raw
+ * A workflow run's reading on the repair ledger, from the
+ * helper's short read or the run watch: its failed jobs join the raw
  * failure history at the run's version, so a run with no pull request
  * names an observed failing head/check, and the run's own entry keeps the
  * newest attempt's failed jobs. An incomplete job list never drops a job
@@ -82,7 +82,7 @@ export function observeRunFailures(
   return ledger;
 }
 
-/** Record the crew's evidence and judgments, without interpreting their meaning. */
+/** Record the studio's evidence and judgments, without interpreting their meaning. */
 export function declareCheckAction(
   tasks: TaskService,
   taskId: string,
@@ -101,7 +101,7 @@ export function declareCheckAction(
     };
   // A settlement matches its repair's head exactly, so a head that names no version (a
   // placeholder, a shortened id) could never be settled and would stay listed as open in
-  // every reading's facts (INF-12362).
+  // every reading's facts.
   if (input.repair && !isFullCommitId(input.repair.headSha))
     return {
       read: false,
@@ -122,7 +122,7 @@ export function declareCheckAction(
       return { read: false, text: "Check declaration refused: name the version." };
     if (declaration.verdict === "answered" && !hostRemoved(task, declaration.headSha))
       // An answer is to the host's own merge queue removing that version, as
-      // the kept approval recorded it: a closed fact, never the crew's words.
+      // the kept approval recorded it: a closed fact, never the studio's words.
       return {
         read: false,
         text: `Answer refused: the host's own merge queue has not removed ${declaration.headSha}. Answer only that queue's removal of the version it is on.`,
@@ -173,7 +173,7 @@ export function declareCheckAction(
     {
       kind: "ci",
       text: "Helper check declaration recorded",
-      actor: "crewmate",
+      actor: "helper",
     },
   );
   return {
@@ -207,7 +207,7 @@ export function declareRunCheck(
       "absentChecks",
       "repair",
       "conflictRepair",
-      "captainGuidance",
+      "personGuidance",
     ] as const
   ).filter((field) => input[field] !== undefined);
   if (other.length)

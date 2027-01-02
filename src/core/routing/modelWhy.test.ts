@@ -15,7 +15,7 @@ import { TaskService } from "../tasks/taskService";
 import { modelChoiceOf } from "./modelChoice";
 import { modelReasonOf } from "./modelReason";
 
-// INF-11730, the captain's drawing A: Why this model draws the kind of work,
+// The person's drawing A: Why this model draws the kind of work,
 // then the level it asked for, then the model, each with why, from the
 // decision's saved facts alone; an older record draws what it has and
 // invents no reason. The rows are eight real routing decisions
@@ -92,9 +92,9 @@ const row = (key: string): Row => {
   return found;
 };
 
-describe("Why this model over the eight real routing rows (INF-11730)", () => {
+describe("Why this model over the eight real routing rows", () => {
   it("draws a fix not yet reproduced: Fix, then Hard, then the only model there", () => {
-    expect(seen(drawn(row("INF-11731")))).toEqual({
+    expect(seen(drawn(row("HGM-11731")))).toEqual({
       kind: { used: true, word: "Fix", note: "Not reproduced yet" },
       level: {
         used: true,
@@ -109,7 +109,7 @@ describe("Why this model over the eight real routing rows (INF-11730)", () => {
   });
 
   it("draws a review that fell from Hard, the used-up model dimmed with why", () => {
-    const why = seen(drawn(row("INF-9296")));
+    const why = seen(drawn(row("HGM-9296")));
     expect(why).toEqual({
       kind: { used: true, word: "Review", note: null },
       level: {
@@ -126,7 +126,7 @@ describe("Why this model over the eight real routing rows (INF-11730)", () => {
   });
 
   it("draws a build that fell to Simple, decided by allowance band", () => {
-    expect(seen(drawn(row("INF-10759")))).toEqual({
+    expect(seen(drawn(row("HGM-10759")))).toEqual({
       kind: { used: true, word: "Build", note: "From a verified plan" },
       level: {
         used: true,
@@ -141,7 +141,7 @@ describe("Why this model over the eight real routing rows (INF-11730)", () => {
   });
 
   it("draws a lookup decided by spend priority", () => {
-    expect(seen(drawn(row("INF-11696")))).toEqual({
+    expect(seen(drawn(row("HGM-11696")))).toEqual({
       kind: { used: true, word: "Lookup", note: null },
       level: { used: true, asked: "low", served: "low", note: "This kind of work asks for Simple" },
       model: "Same outlook; its allowance is likelier to go unused",
@@ -151,13 +151,13 @@ describe("Why this model over the eight real routing rows (INF-11730)", () => {
   });
 
   it("dims the builder's model a review left out", () => {
-    expect(seen(drawn(row("INF-3271"))).others).toEqual([
+    expect(seen(drawn(row("HGM-3271"))).others).toEqual([
       { name: "claude-opus-5-5", note: "Left out: the builder's provider", dimmed: true },
     ]);
   });
 
   it("skips kind and difficulty for a named model", () => {
-    expect(seen(drawn(row("INF-11692")))).toEqual({
+    expect(seen(drawn(row("HGM-11692")))).toEqual({
       kind: { used: false },
       level: { used: false },
       model: "You named this model",
@@ -167,7 +167,7 @@ describe("Why this model over the eight real routing rows (INF-11730)", () => {
   });
 
   it("draws only the model for a level a program chose, which no reason holds", () => {
-    expect(seen(drawn(row("INF-5691")))).toEqual({
+    expect(seen(drawn(row("HGM-5691")))).toEqual({
       kind: null,
       level: null,
       model: "No reading, so the usual order decided",
@@ -177,8 +177,8 @@ describe("Why this model over the eight real routing rows (INF-11730)", () => {
   });
 
   it("says a pinned model was pinned, with what the work still asked for", () => {
-    expect(drawn(row("INF-8132"))?.line).toBe("You pinned this model in Settings");
-    expect(seen(drawn(row("INF-8132")))).toMatchObject({
+    expect(drawn(row("HGM-8132"))?.line).toBe("You pinned this model in Settings");
+    expect(seen(drawn(row("HGM-8132")))).toMatchObject({
       kind: { used: true, word: "Review" },
       level: { used: true, asked: "high", served: "high" },
       model: "Pinned in Settings",
@@ -186,7 +186,7 @@ describe("Why this model over the eight real routing rows (INF-11730)", () => {
   });
 });
 
-describe("a decision saved today keeps each model's levels and outcome (INF-11730)", () => {
+describe("a decision saved today keeps each model's levels and outcome", () => {
   /** Routes a record through the real router into fresh stores and reads its drawing. */
   function routed(record: ModelWhyRecord) {
     const db = freshDatabase();

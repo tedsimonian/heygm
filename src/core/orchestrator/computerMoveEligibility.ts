@@ -28,11 +28,11 @@ import {
 } from "../workspace/landingRehearsal";
 import { defaultTaskBranch } from "../workspace/taskBranches";
 import { checkedOutHead } from "./checkedOutHead";
-import type { TaskRuntime } from "./crewRuntime";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { type MovePath, waitsFor } from "./moveCrossing";
 import { readsBuilder } from "./reviewCopy";
 import { describeStatus } from "./settleService";
+import type { TaskRuntime } from "./studioRuntime";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 /**
  * How long a computer in reach may go without moving a task's move on -
@@ -44,12 +44,12 @@ export const ANSWER_BOUND = 15 * 60 * 1000;
 /**
  * A move to another computer holds its task's lane while it holds the
  * task's stay (`taken`: from its safe pause, before its rehearsal's read,
- * until it lands or stays; docs/helper/stay-holder.md), and in the
+ * until it lands or stays; docs/work-mode/stay-holder.md), and in the
  * stay it lands in until its new conversation opened there and its
  * dependencies installed (`restartFrom`, `preparing`, `reopenMovedTask`). A
  * move still waiting for a safe pause holds nothing: what it waits for,
- * such as the task's own review, may need the crewmate's next turn
- * (INF-7437). Read by `CrewFacts.laneHold` and by the record's footer, so
+ * such as the task's own review, may need the helper's next turn.
+ * Read by `StudioFacts.laneHold` and by the record's footer, so
  * both say one span.
  */
 export function moveHoldsLane(move: ComputerMove | undefined, taken: boolean): boolean {
@@ -80,11 +80,11 @@ export type DestinationRefusal = MoveRefusal & { kind: LandingRefusalKind };
 
 export class ComputerMoveEligibility {
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly host: EligibilityHost,
   ) {}
 
-  /** The free disk space where this Mac's working copies go (`CrewSupervisorOptions.freeBytes`). */
+  /** The free disk space where this Mac's working copies go (`StudioSupervisorOptions.freeBytes`). */
   private freeBytes(dir: string): number {
     return (this.options.freeBytes ?? diskFreeBytes)(dir);
   }
@@ -93,7 +93,7 @@ export class ComputerMoveEligibility {
    * The computer a task runs on answers nothing for a move - out of reach,
    * in reach but refusing its roster read as a computer stuck stopping does,
    * or catching up past `ANSWER_BOUND` - and is not being updated, so a
-   * move can only leave what it holds behind (docs/helper.md, "Moving a
+   * move can only leave what it holds behind (docs/work-mode.md, "Moving a
    * task off a computer that is out of reach").
    */
   isAway(from: string, taskId: string): boolean {
@@ -188,7 +188,7 @@ export class ComputerMoveEligibility {
   /** The bulk view needs eligibility, not a refusal sentence for each row. */
   moveBlocker(record: TaskRecord, replacing = false): (() => string) | undefined {
     const handle = () => `${record.key || record.id} "${record.title}"`;
-    // Never started, its place is its Runs on, which the first mate can still change.
+    // Never started, its place is its Runs on, which the GM can still change.
     if (
       record.kind === "work" &&
       record.status === "open" &&
@@ -196,7 +196,7 @@ export class ComputerMoveEligibility {
       !record.branch &&
       !record.sessionFile
     )
-      // i18n-exempt: a refusal served to the first mate; the window offers no Move for a task that has not started
+      // i18n-exempt: a refusal served to the GM; the window offers no Move for a task that has not started
       return () =>
         `${handle()} has not started, so it starts where its Runs on says; change that with ${seatTool("update_task")} runs_on.`;
     if (record.kind !== "work" || record.status !== "active" || TaskService.isClosed(record))
@@ -243,7 +243,7 @@ export class ComputerMoveEligibility {
     const repo = record.repoId ? this.options.repos.get(record.repoId) : undefined;
     // What a start reads of a computer: its system, chip and programs, and
     // its own sign-in where the project lives; a project kept here only
-    // crosses in a bundle (docs/helper.md, "Moving a started task").
+    // crosses in a bundle (docs/work-mode.md, "Moving a started task").
     const eligible = async (): Promise<DestinationRefusal | undefined> => {
       const refused = await this.options.automaticPlacement?.moveRefusal(
         record,
@@ -273,13 +273,13 @@ export class ComputerMoveEligibility {
     const model = this.modelOfTask(record);
     if (model) {
       // A fresh read that gets no answer is no answer, never no account:
-      // the move it is for waits for one (docs/helper.md, "A move's rehearsal").
+      // the move it is for waits for one (docs/work-mode.md, "A move's rehearsal").
       const pool = await machines.served(to, fresh, record.id).catch((caught: unknown) => {
         if (fresh) throw caught;
         return undefined;
       });
       // An account a spent allowance holds binds no model there
-      // (`AccountSelector.crewAccount`), so a model an account there lists
+      // (`AccountSelector.studioAccount`), so a model an account there lists
       // is read for a spent allowance, as routing reads it there, before
       // asking whether an account binds it. A computer too old to list what
       // it serves is read by provider, as `serves` below reads it.
@@ -292,12 +292,12 @@ export class ComputerMoveEligibility {
           kind: "allowance",
           ...saidLine(
             spent.resetsAt !== undefined
-              ? said("crewmateMoveSpentThere", {
+              ? said("helperMoveSpentThere", {
                   model: this.host.modelName(model),
                   computer: name,
                   time: resetWhen(spent.resetsAt, this.host.now()),
                 })
-              : said("crewmateMoveSpentThereUnread", {
+              : said("helperMoveSpentThereUnread", {
                   model: this.host.modelName(model),
                   computer: name,
                 }),
@@ -316,7 +316,7 @@ export class ComputerMoveEligibility {
   }
 
   /**
-   * A move's rehearsal (docs/helper.md, "A move's rehearsal"): the checks
+   * A move's rehearsal (docs/work-mode.md, "A move's rehearsal"): the checks
    * the landing runs on `to`, run before the computer the task leaves lets
    * anything go and changing nothing on either computer. What this Mac
    * holds of `to` is read again unless `fresh` is false (`destinationRefusal`); then `to`
@@ -384,7 +384,7 @@ export class ComputerMoveEligibility {
         refused: {
           kind: "account",
           text: englishOf(
-            said("crewmateMoveRefusedNoAccount", {
+            said("helperMoveRefusedNoAccount", {
               computer: HERE.This,
               model: this.host.modelName(model),
             }),
@@ -395,7 +395,7 @@ export class ComputerMoveEligibility {
       return {
         refused: {
           kind: "repository",
-          text: englishOf(said("crewmateMoveRefusedNoRepository", { computer: HERE.This })),
+          text: englishOf(said("helperMoveRefusedNoRepository", { computer: HERE.This })),
         },
       };
     const free = this.freeBytes(existingParent(this.options.paths.worktreesDir));
@@ -411,7 +411,7 @@ export class ComputerMoveEligibility {
         refused: {
           kind: "branch",
           text: englishOf(
-            said("crewmateMoveRefusedBranchTaken", { branch: at.branch, computer: HERE.this }),
+            said("helperMoveRefusedBranchTaken", { branch: at.branch, computer: HERE.this }),
           ),
         },
       };
@@ -446,19 +446,19 @@ export class ComputerMoveEligibility {
   }
 
   /**
-   * The safe pause's blockers that outlast the crewmate's turn: its merge,
+   * The safe pause's blockers that outlast the helper's turn: its merge,
    * its page and its review. Off a computer out of reach, the page and the
    * review stay behind with it, as the crossing map says of the page.
    */
   private lastingWaits(record: TaskRecord, path: MovePath = this.pathOf(record)): Said[] {
     const blockers: Said[] = [];
-    if (record.pendingSettle) blockers.push(said("crewmateMoveMergeSettles"));
-    // A live page, or one in the captain's hands, never moves or closes under the captain.
+    if (record.pendingSettle) blockers.push(said("helperMoveMergeSettles"));
+    // A live page, or one in the person's hands, never moves or closes under the person.
     const page = waitsFor("browserPage", path);
     if (
       page &&
       (this.options.browsers?.fact(record.id)?.state === "open" ||
-        this.options.browsers?.withCaptain(record.id) === true)
+        this.options.browsers?.withPerson(record.id) === true)
     )
       blockers.push(page);
     if (path !== "away" && reviewOpen(this.options.tasks, record.id))
@@ -479,7 +479,7 @@ export class ComputerMoveEligibility {
 
   /**
    * What each open review of the task waits for before it closes (#1112):
-   * one still reading finishes; one whose last report asked the first mate
+   * one still reading finishes; one whose last report asked the GM
    * waits for its answer; and a code pass kept for the proof read waits for
    * the builder's live validation (docs/delivery-rigor.md, "A pass goes
    * directly to the builder"), which the builder runs while its move waits.
@@ -493,17 +493,17 @@ export class ComputerMoveEligibility {
         const runtime = this.host.runtime(review.id);
         if (runtime && (runtime.turn.busy || runtime.session?.isStreaming() === true))
           return REVIEW_FINISHES;
-        if (this.options.tasks.lastReportEntries(review.id).at(-1)?.declared.needsFirstmate)
-          return "crewmateMoveReviewAsksFirstmate";
+        if (this.options.tasks.lastReportEntries(review.id).at(-1)?.declared.needsGm)
+          return "helperMoveReviewAsksGm";
         const assigned = review.delivery?.headSha;
         if (assigned && review.delivery?.passedHead === assigned)
-          return "crewmateMoveReviewReadsValidation";
+          return "helperMoveReviewReadsValidation";
         return REVIEW_FINISHES;
       });
     return [...new Set(waits)].map((name) => said(name));
   }
 
-  /** `pauseWaits` in English, for the words the first mate reads. */
+  /** `pauseWaits` in English, for the words the GM reads. */
   pauseBlockers(taskId: string): string[] {
     return this.pauseWaits(taskId).map(englishOf);
   }
@@ -523,9 +523,9 @@ export class ComputerMoveEligibility {
     // Its heavy runs there leave that computer's line only once it answered (`SourceConfirmations`).
     if (!away && move?.unconfirmed)
       blockers.push(
-        said("crewmateMoveSourceConfirms", { computer: this.host.computerSaid(move.from) }),
+        said("helperMoveSourceConfirms", { computer: this.host.computerSaid(move.from) }),
       );
-    const turn = waitsFor("crewTurn", path);
+    const turn = waitsFor("studioTurn", path);
     if (turn && runtime && (runtime.turn.busy || runtime.session?.isStreaming() === true))
       blockers.push(turn);
     // A switch to another model goes first at a turn's end, in place; the
@@ -546,14 +546,14 @@ export class ComputerMoveEligibility {
     for (const id of move ? (away ? [move.to] : [move.from, move.to]) : []) {
       if (id === RUNS_ON_THIS_MAC) continue;
       if (this.host.beingUpdated(id) || this.options.machines?.ready(id, taskId) !== true)
-        blockers.push(said("crewmateMoveComputerInReach", { computer: this.computerName(id) }));
+        blockers.push(said("helperMoveComputerInReach", { computer: this.computerName(id) }));
     }
     return blockers;
   }
 }
 
 /** The wait an open review names while it still reads the change. */
-const REVIEW_FINISHES = "crewmateMoveReviewFinishes";
+const REVIEW_FINISHES = "helperMoveReviewFinishes";
 
 /** `dir`, or its nearest folder that exists, whose disk a working copy there goes on. */
 function existingParent(dir: string): string {

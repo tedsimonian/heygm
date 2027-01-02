@@ -9,9 +9,9 @@ import { farSystemOf } from "./farSystems";
 import { type HostKeyRead, readOwnHostKey } from "./hostKey";
 
 /**
- * Set up from your first mate's computer, at this app's first launch
+ * Set up from your GM's computer, at this app's first launch
  * (docs/view.md, "Joining"): what the person types or compares on their
- * first mate's computer to add this one by its address. Every reading needs
+ * GM's computer to add this one by its address. Every reading needs
  * no administrator: the account, the addresses, the local network name, and
  * the key this computer's SSH server answers with on its own loopback and
  * at the first address shown; Remote Login reads off only where both refuse

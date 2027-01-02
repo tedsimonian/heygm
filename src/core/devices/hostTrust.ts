@@ -3,10 +3,10 @@ import { z } from "zod";
 import { hostPlatform } from "../platform";
 
 /**
- * The check Firstmate keeps for a Mac it reached by its address
- * (docs/devices.md, "Your yes on the check line"). The captain compares the
+ * The check GM keeps for a Mac it reached by its address
+ * (docs/devices.md, "Your yes on the check line"). The person compares the
  * line with the one that Mac shows, and a yes is remembered here, never in
- * the captain's SSH settings. A later reach of that address is checked
+ * the person's SSH settings. A later reach of that address is checked
  * against this, and one that answers unlike it is refused before anything
  * is sent.
  */
@@ -16,7 +16,7 @@ export const hostKeySchema = z.strictObject({
   type: z.string().min(1).max(64),
   /** The key itself, base64, as a known-hosts line carries it. */
   publicKey: z.string().min(1).max(4096),
-  /** The line the captain compared, such as `ED25519 SHA256:…`. */
+  /** The line the person compared, such as `ED25519 SHA256:…`. */
   line: z.string().min(1).max(160),
 });
 export type HostKey = z.infer<typeof hostKeySchema>;
@@ -29,7 +29,7 @@ export type HostTrustFile = z.infer<typeof hostTrustFileSchema>;
 
 /** The file DevicePairing keeps the yeses in, beside the device list. */
 export const HOST_TRUST_FILE = "host-trust.json";
-/** The known-hosts file SSH reads for those yeses, never the captain's. */
+/** The known-hosts file SSH reads for those yeses, never the person's. */
 export const HOST_TRUST_KNOWN_HOSTS = "known_hosts";
 
 /** Modern signature algorithms for an RSA host key, still stored as `ssh-rsa`. */
@@ -81,12 +81,12 @@ export function sameHostKey(left: HostKey, right: HostKey): boolean {
 }
 
 /**
- * The name SSH looks the key up under, so the captain's own known hosts are
+ * The name SSH looks the key up under, so the person's own known hosts are
  * never read and a port in their settings cannot point the check elsewhere.
  * Letters and digits only, never a dash at the start.
  */
 export function hostAlias(address: string): string {
-  return `fm${createHash("sha256").update(address).digest("hex").slice(0, 32)}`;
+  return `gm${createHash("sha256").update(address).digest("hex").slice(0, 32)}`;
 }
 
 export function knownHostsLine(address: string, key: HostKey): string {
@@ -95,7 +95,7 @@ export function knownHostsLine(address: string, key: HostKey): string {
 
 /**
  * A path as one word of an SSH option. SSH splits an option's value at
- * spaces, and a known-hosts option takes several files, so Firstmate's own
+ * spaces, and a known-hosts option takes several files, so GM's own
  * folder under Application Support would read as two files that do not
  * exist. Quoted, it stays one. SSH reads a backslash in a quoted word as an
  * escape, so a Windows path is written with forward slashes, which Windows'
@@ -109,9 +109,9 @@ export function sshPathWord(path: string, platform: string = hostPlatform()): st
 }
 
 /**
- * What an ssh Firstmate starts adds so it checks the remembered key and
- * writes nothing of the captain's. Empty when nothing is remembered: SSH
- * then reads the captain's own, as it always has. A command that asks
+ * What an ssh GM starts adds so it checks the remembered key and
+ * writes nothing of the person's. Empty when nothing is remembered: SSH
+ * then reads the person's own, as it always has. A command that asks
  * known hosts elsewhere is turned off, so the remembered key is the only
  * one SSH takes.
  */

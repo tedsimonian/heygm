@@ -59,7 +59,7 @@ const fromSource = (starter: string) => ({
   HEYGM_SIMULATE_UPDATE: "0",
 });
 
-// INF-5635's approved plan, piece 2: an app pnpm dev's starter started offers
+// An approved plan, piece 2: an app pnpm dev's starter started offers
 // Update and restart when main has newer commits, reached by keys, and hands
 // the update to the starter: it leaves its request naming both commits and ends.
 // Fixture: a throwaway project where it lives (a bare repository) and a clone of
@@ -98,7 +98,7 @@ test("a copy run from source updates from the keyboard, handing the update to it
   }
 });
 
-// INF-5635's approved plan, piece 2: with nothing newer on main, the update
+// An approved plan, piece 2: with nothing newer on main, the update
 // command is refused in command search, with the reason beside it.
 // Fixture: the same throwaway project with a clone up to date, and an isolated app.
 // Completion: the refused row and no request in the starter folder.
@@ -126,13 +126,13 @@ test("a copy run from source that is up to date refuses the update command, sayi
   }
 });
 
-// INF-5635's approved plan, piece 2: Update and restart saves the crew's work
+// An approved plan, piece 2: Update and restart saves the studio's work
 // before it asks the starter, as an installed update does.
 // Fixture: the same throwaway project one commit behind, and an isolated app
-// whose crewmate's turn the stand-in model holds open, still working.
-// Completion: the crewmate's turn recorded as paused for the update, the
+// whose helper's turn the stand-in model holds open, still working.
+// Completion: the helper's turn recorded as paused for the update, the
 // starter's request and the app's own exit.
-test("a copy run from source saves a crewmate's running work before it asks its starter", async () => {
+test("a copy run from source saves a helper's running work before it asks its starter", async () => {
   const { from, to, starter } = sourceCopy(1);
   const launched = await launchApp({
     withMockProvider: true,
@@ -165,7 +165,7 @@ test("a copy run from source saves a crewmate's running work before it asks its 
     await exited;
 
     expect(JSON.parse(readFileSync(join(starter, "update.json"), "utf8"))).toEqual({ from, to });
-    // The crewmate's running turn was paused for the update.
+    // The helper's running turn was paused for the update.
     const paused = readSavedData(
       launched.userDataDir,
       (db) =>

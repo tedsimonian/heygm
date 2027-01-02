@@ -24,10 +24,10 @@ export const DECIDE: Card["actions"] = [{ id: "go", label: "Go", default: true }
 
 export function card(overrides: Partial<Card> & Pick<Card, "id" | "status">): Card {
   return {
-    author: "firstmate",
+    author: "gm",
     priority: 10,
     title: "Card", // i18n-exempt: not shown, test data
-    meta: "firstmate",
+    meta: "gm",
     body: "",
     actions: [],
     createdAt: 0,

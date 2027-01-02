@@ -17,10 +17,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 describe('the check watch\'s side of a reading (docs/forge.md, "The check watch")', () => {
-  // INF-4215, the captain's "how can we prevent this kind of wasteful wait":
+  // The person's "how can we prevent this kind of wasteful wait":
   // a GitHub pull request in a project with no workflows reads an empty list
   // forever. The empty list stays pending (docs/forge.md), but no reading
-  // tells the crew to wait for a wake that only the two-hour bound sends, and
+  // tells the studio to wait for a wake that only the two-hour bound sends, and
   // that wake does not call checks running when none started.
   it("names the way out of an empty, undeclared reading, and its two-hour wake says no check started", async () => {
     let now = 1_000_000;
@@ -29,10 +29,10 @@ describe('the check watch\'s side of a reading (docs/forge.md, "The check watch"
     const { tasks, repos, service, db } = setup({ forge, now: () => now });
     await insertDirectPrTask(tasks, repos);
 
-    const said = await service.checkTool.checkForCrew("ab12cd34");
+    const said = await service.checkTool.checkForStudio("ab12cd34");
     expect(said).toContain("- no checks reported on the head SHA");
     expect(said).toContain("check_change absentChecks");
-    // INF-2114: the crewmate records it once for the project, not per version.
+    // The helper records it once for the project, not per version.
     expect(said).toContain("project true");
     expect(said).not.toContain("End your turn now and wait");
     const told = (await service.checks.run("ab12cd34")).text;
@@ -73,7 +73,7 @@ describe('the check watch\'s side of a reading (docs/forge.md, "The check watch"
     forge.states = ["success", "pending"];
     const { tasks, repos, service } = setup({ forge, now: () => now });
     await insertDirectPrTask(tasks, repos);
-    const said = await service.checkTool.checkForCrew("ab12cd34");
+    const said = await service.checkTool.checkForStudio("ab12cd34");
     expect(said).toContain(
       "The app is watching these checks and will wake you once when the first check fails, and once when they finish. End your turn now and wait for that message; do not call check_change again until it comes.",
     );
@@ -88,14 +88,14 @@ describe('the check watch\'s side of a reading (docs/forge.md, "The check watch"
     await service.checks.checkOverall("ab12cd34");
     expect(tasks.get("ab12cd34")?.delivery?.ciWatch?.since).toBe(1_000_000);
     forge.change = { ...(forge.change as ForgeChange), headSha: "feed0002" };
-    await service.checkTool.checkForCrew("ab12cd34");
+    await service.checkTool.checkForStudio("ab12cd34");
     expect(tasks.get("ab12cd34")?.delivery?.ciWatch).toMatchObject({
       head: "feed0002",
       since: 1_030_000,
     });
   });
 
-  // The captain's ask (INF-587): the checks cell says how long the checks
+  // The person's ask: the checks cell says how long the checks
   // have run, counted from the host's own start, not the app's last reading.
   // The times are main's own checks on a0cf68a2, as GitHub gave them.
   it("records when the version's checks started and finished, by the host's own times", async () => {
@@ -110,7 +110,7 @@ describe('the check watch\'s side of a reading (docs/forge.md, "The check watch"
     ];
     const { tasks, repos, service } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
-    await service.checkTool.checkForCrew("ab12cd34");
+    await service.checkTool.checkForStudio("ab12cd34");
     expect(tasks.get("ab12cd34")?.delivery).toMatchObject({
       ci: "pending",
       ciStartedAt: at("03:30:47"),
@@ -135,24 +135,24 @@ describe('the check watch\'s side of a reading (docs/forge.md, "The check watch"
     forge.change = { ...(forge.change as ForgeChange), headSha: "feed0002" };
     forge.states = ["pending"];
     forge.times = [];
-    await service.checkTool.checkForCrew("ab12cd34");
+    await service.checkTool.checkForStudio("ab12cd34");
     const fresh = tasks.get("ab12cd34")?.delivery;
     expect(fresh?.ciStartedAt).toBeUndefined();
     expect(fresh?.ciFinishedAt).toBeUndefined();
   });
 
-  it("ends on the crewmate's own finished reading, and stands through the host's own", async () => {
+  it("ends on the helper's own finished reading, and stands through the host's own", async () => {
     const forge = new FakeForge();
     forge.states = ["pending"];
     const { tasks, repos, service } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
-    await service.checkTool.checkForCrew("ab12cd34");
+    await service.checkTool.checkForStudio("ab12cd34");
     forge.states = ["success"];
-    // The crewmate has not seen this one: it is still woken.
+    // The helper has not seen this one: it is still woken.
     await service.checks.checkOverall("ab12cd34");
     expect(tasks.get("ab12cd34")?.delivery?.ciWatch).toBeDefined();
-    // The crewmate read it itself: nothing is left to tell it.
-    await service.checkTool.checkForCrew("ab12cd34");
+    // The helper read it itself: nothing is left to tell it.
+    await service.checkTool.checkForStudio("ab12cd34");
     expect(tasks.get("ab12cd34")?.delivery?.ciWatch).toBeUndefined();
   });
 
@@ -163,11 +163,11 @@ describe('the check watch\'s side of a reading (docs/forge.md, "The check watch"
       forge.states = [...states];
       const { tasks, repos, service } = setup({ forge });
       await insertDirectPrTask(tasks, repos);
-      const said = await service.checkTool.checkForCrew("ab12cd34");
+      const said = await service.checkTool.checkForStudio("ab12cd34");
       console.log(`[skipped checks] check_change:
 ${said}`);
       expect(said).toContain("facts: ");
-      expect(said).not.toContain("crew verdict:");
+      expect(said).not.toContain("studio verdict:");
       expect(said).not.toContain("Read the failed step");
       expect(said).not.toContain("watching");
       const delivery = tasks.get("ab12cd34")?.delivery;
@@ -185,10 +185,10 @@ ${said}`);
     },
   );
 
-  // INF-3915: right after a pull request opens, the host can list only a job
+  // Right after a pull request opens, the host can list only a job
   // that skips on that event, before the jobs that run register. Such a
   // reading is pending and watched like an empty one, and the merge waits,
-  // until checks run or the crew declares that version has none that run.
+  // until checks run or the studio declares that version has none that run.
   it("keeps a reading where every check skipped pending and watched, and merges it once its absence is declared", async () => {
     const { tasks, repos, service, forge } = setup();
     await insertDirectPrTask(tasks, repos);
@@ -209,7 +209,7 @@ ${said}`);
         title: "fix: ship the meter",
       }),
     });
-    await service.checkTool.checkForCrew(task.id);
+    await service.checkTool.checkForStudio(task.id);
     expect(tasks.get(task.id)?.delivery).toMatchObject({
       ci: "pending",
       checks: { items: [{ state: "skipped" }], absenceDeclared: false },
@@ -219,7 +219,7 @@ ${said}`);
     const held = await service.merges.merge(task.id);
     expect(held.ok).toBe(false);
     expect(forge.calls.some((call) => call.startsWith("putIn"))).toBe(false);
-    const stored = await service.checkTool.checkForCrew(task.id, {
+    const stored = await service.checkTool.checkForStudio(task.id, {
       absentChecks: {
         headSha,
         evidence: "Every workflow skips on this change's paths by the default branch's own rules.",
@@ -235,20 +235,20 @@ ${said}`);
     expect(forge.calls).toContain(`putIn ${task.branch} ${headSha}`);
   });
 
-  it("watches nothing on a host with no checks, and tells the crewmate so", async () => {
+  it("watches nothing on a host with no checks, and tells the helper so", async () => {
     const forge = new FakeForge({ kind: "git", place: "git.example.com" });
     forge.states = [];
-    forge.change = { url: null, branch: "fm/task-ab12cd34", headSha: "feedbeef" };
+    forge.change = { url: null, branch: "heygm/task-ab12cd34", headSha: "feedbeef" };
     const { tasks, repos, service } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
-    const said = await service.checkTool.checkForCrew("ab12cd34");
+    const said = await service.checkTool.checkForStudio("ab12cd34");
     expect(said).toContain(
       "git.example.com runs no checks the app can watch, so no wake will come: the local gate you ran is the evidence.",
     );
     expect(tasks.get("ab12cd34")?.delivery?.ciWatch).toBeUndefined();
   });
 
-  it("reports a renamed repair job and lets the crew settle its original record while actual checks still control the merge (INF-1480)", async () => {
+  it("reports a renamed repair job and lets the studio settle its original record while actual checks still control the merge", async () => {
     const { tasks, repos, service, forge } = setup();
     await insertDirectPrTask(tasks, repos);
     const task = tasks.get("ab12cd34")!;
@@ -271,12 +271,12 @@ ${said}`);
     const repairHead = await commit("fix: selected runbook prompt");
     const currentHead = await commit("chore: preserve the prompt repair");
     forge.change = { ...forge.change!, headSha: currentHead };
-    // Names reported in INF-1480 and PR #588's current check list. The host
-    // reports the old name's absence; only the crew claims a replacement.
+    // Names reported in an earlier task and PR #588's current check list. The host
+    // reports the old name's absence; only the studio claims a replacement.
     const oldCheck = "card-sent-settings/knowledge-directions";
     const replacement = "affected-journeys";
     forge.names = [replacement];
-    await service.checkTool.checkForCrew(task.id, {
+    await service.checkTool.checkForStudio(task.id, {
       repair: {
         id: "runbooks-selected-prompt-2",
         sourceHead,
@@ -285,7 +285,7 @@ ${said}`);
         evidence: "The prompt repair is preserved in the following version.",
       },
     });
-    const reading = await service.checkTool.checkForCrew(task.id);
+    const reading = await service.checkTool.checkForStudio(task.id);
     const facts = JSON.parse(
       reading
         .split("\n")
@@ -301,9 +301,9 @@ ${said}`);
     });
     // Review F6: current facts retain the unresolved identity, not repeated history.
     expect(reading).not.toContain("The prompt repair is preserved in the following version.");
-    expect(reading).not.toContain("Crew declarations:");
+    expect(reading).not.toContain("Studio declarations:");
     expect(tasks.get(task.id)!.delivery!.ciRepair!.repairs[0]!.outcome).toBeUndefined();
-    const settlement = await service.checkTool.checkForCrew(task.id, {
+    const settlement = await service.checkTool.checkForStudio(task.id, {
       declaration: {
         headSha: repairHead,
         repairId: "runbooks-selected-prompt-2",
@@ -336,22 +336,22 @@ ${said}`);
         .slice(7),
     );
     expect(settledFacts.repairChecksNotInReading).toEqual([]);
-    expect(settlement).not.toContain("Crew declarations:");
+    expect(settlement).not.toContain("Studio declarations:");
     expect(delivery.ciRepair!.repairs[0]!.evidence).toBe(
       "The prompt repair is preserved in the following version.",
     );
-    // Captain INF-1555 F12/F18d: the green reading needs no second crew-ready declaration.
-    // The internal merge executor is invoked separately; settlement minted no captain authorization above.
+    // Person an earlier task F12/F18d: the green reading needs no second studio-ready declaration.
+    // The internal merge executor is invoked separately; settlement minted no person authorization above.
     const merged = await service.merges.merge(task.id);
     expect(merged.ok).toBe(true);
     expect(forge.calls.filter((call) => call.startsWith("putIn"))).toEqual([
       `putIn ${task.branch} ${currentHead}`,
     ]);
-    expect(merged.text).not.toContain("Crew declarations:");
+    expect(merged.text).not.toContain("Studio declarations:");
     expect(merged.text).not.toContain("The prompt repair is preserved in the following version.");
     console.info(
       JSON.stringify({
-        case: "INF-1480 renamed repair check",
+        case: "HGM-1480 renamed repair check",
         reading,
         settlement,
         savedRepair: delivery.ciRepair!.repairs[0],
@@ -361,19 +361,19 @@ ${said}`);
     );
   });
 
-  // INF-1555 F25: both real service entry points preserve a bounded watch on transient reads.
-  it("preserves a watch through a crewmate read and watcher hiccup, then recovers", async () => {
+  // An earlier task F25: both real service entry points preserve a bounded watch on transient reads.
+  it("preserves a watch through a helper read and watcher hiccup, then recovers", async () => {
     const { tasks, repos, service, forge } = setup();
     await insertDirectPrTask(tasks, repos);
     forge.states = ["pending"];
-    await service.checkTool.checkForCrew("ab12cd34");
+    await service.checkTool.checkForStudio("ab12cd34");
     const before = tasks.get("ab12cd34")!.delivery!.ciWatch!;
     expect(before).toBeDefined();
     forge.fail.checks = new ForgeError(
       "transient",
       "GitHub answered 502 while listing workflow runs",
     );
-    const ownRead = await service.checkTool.checkForCrew("ab12cd34");
+    const ownRead = await service.checkTool.checkForStudio("ab12cd34");
     expect(ownRead).toContain("502");
     expect(tasks.get("ab12cd34")?.delivery?.ciWatch).toEqual(before);
     expect(await service.checks.readWatched("ab12cd34")).toMatchObject({
@@ -416,13 +416,13 @@ ${said}`);
     );
   });
 
-  // INF-2149: a spent hourly allowance ended every watch as unreadable and woke every crewmate,
+  // A spent hourly allowance ended every watch as unreadable and woke every helper,
   // so each reset began with a burst of re-armed watches. The watch now waits for GitHub's reset.
   it("keeps a watch standing through a spent allowance and reads again at GitHub's reset", async () => {
     const { tasks, repos, service, forge } = setup();
     await insertDirectPrTask(tasks, repos);
     forge.states = ["pending"];
-    await service.checkTool.checkForCrew("ab12cd34");
+    await service.checkTool.checkForStudio("ab12cd34");
     const before = tasks.get("ab12cd34")!.delivery!.ciWatch!;
     const resetAt = before.nextAt + 20 * 60_000;
     forge.fail.checks = new ForgeAllowanceSpent(
@@ -454,7 +454,7 @@ ${said}`);
     expect(wakes[0]).toMatchObject({ facts: { outcome: "finished" } });
   });
 
-  // INF-1555 F14: partial facts retain the refusal rather than looking complete or endlessly running.
+  // An earlier task F14: partial facts retain the refusal rather than looking complete or endlessly running.
   it("preserves a lasting list-refusal reason in the task snapshot and factual merge hold", async () => {
     const { tasks, repos, service, forge } = setup();
     await insertDirectPrTask(tasks, repos);
@@ -466,9 +466,9 @@ ${said}`);
       complete: false,
       problem,
     });
-    const result = await service.checkTool.checkForCrew("ab12cd34");
+    const result = await service.checkTool.checkForStudio("ab12cd34");
     expect(result).toContain(problem);
-    // INF-1555 F21: the known refusal does not arm a "still running" watch.
+    // An earlier task F21: the known refusal does not arm a "still running" watch.
     expect(result).not.toContain("End your turn now and wait");
     expect(tasks.get("ab12cd34")?.delivery?.ciWatch).toBeUndefined();
     expect(await service.checks.readWatched("ab12cd34")).toMatchObject({
@@ -490,18 +490,18 @@ ${said}`);
     expect(forge.calls.some((call) => call.startsWith("putIn"))).toBe(false);
   });
 
-  // INF-1555 F12: a read failure cannot mint another readiness verdict or make old facts fresh.
+  // An earlier task F12: a read failure cannot mint another readiness verdict or make old facts fresh.
   it("retains flake evidence on a failed subsequent read without replacing the recorded check facts", async () => {
     const { tasks, repos, service, forge } = setup();
     await insertDirectPrTask(tasks, repos);
     const headSha = forge.change!.headSha;
     forge.states = ["failure"];
-    await service.checkTool.checkForCrew("ab12cd34");
+    await service.checkTool.checkForStudio("ab12cd34");
     forge.states = ["success"];
-    await service.checkTool.checkForCrew("ab12cd34");
+    await service.checkTool.checkForStudio("ab12cd34");
     const snapshot = tasks.get("ab12cd34")!.delivery!.checks;
     forge.fail.checks = new Error("The fixture read is unavailable.");
-    await service.checkTool.checkForCrew("ab12cd34", {
+    await service.checkTool.checkForStudio("ab12cd34", {
       declaration: {
         headSha,
         verdict: "flake",
@@ -510,7 +510,7 @@ ${said}`);
       },
     });
     expect(tasks.get("ab12cd34")?.delivery).toMatchObject({ ci: "green", checks: snapshot });
-    expect(tasks.get("ab12cd34")?.delivery).not.toHaveProperty("crewVerdict");
+    expect(tasks.get("ab12cd34")?.delivery).not.toHaveProperty("studioVerdict");
     expect(tasks.get("ab12cd34")?.delivery?.ciRepair?.declarations?.at(-1)).toMatchObject({
       verdict: "flake",
     });
@@ -521,12 +521,12 @@ ${said}`);
     });
   });
 
-  it("keeps an undeclared empty hosted reading pending without a second readiness judgment (INF-1555 F12/F13)", async () => {
+  it("keeps an undeclared empty hosted reading pending without a second readiness judgment (HGM-1555 F12/F13)", async () => {
     const { tasks, repos, service, forge } = setup();
     await insertDirectPrTask(tasks, repos);
     forge.states = [];
     const headSha = forge.change!.headSha;
-    await service.checkTool.checkForCrew("ab12cd34");
+    await service.checkTool.checkForStudio("ab12cd34");
     expect(service.checks.reading("ab12cd34")?.overall).toBe("pending");
     expect(tasks.get("ab12cd34")?.delivery).toMatchObject({
       ci: "pending",
@@ -539,7 +539,7 @@ ${said}`);
     });
   });
 
-  it("waits for final checks before preparing or sending a rule bypass (captain F4)", async () => {
+  it("waits for final checks before preparing or sending a rule bypass (person F4)", async () => {
     const { tasks, repos, service, forge } = setup();
     await insertDirectPrTask(tasks, repos);
     const task = tasks.get("ab12cd34")!;
@@ -566,9 +566,9 @@ ${said}`);
       ],
       putInSkippingRules: send,
     });
-    await service.checkTool.checkForCrew(task.id);
+    await service.checkTool.checkForStudio(task.id);
     const input = { pull: 23, skipRules: { headSha, method: "squash" as const } };
-    expect(await service.checkTool.checkForCrew(task.id, input)).toContain(
+    expect(await service.checkTool.checkForStudio(task.id, input)).toContain(
       "checks have not finished",
     );
     expect(tasks.get(task.id)?.delivery?.mergeReviews?.some((review) => review.skips)).not.toBe(
@@ -580,14 +580,14 @@ ${said}`);
       ...(await completeChecks(change, movedPast)),
       complete: false,
     });
-    expect(await service.checkTool.checkForCrew(task.id, input)).toContain(
+    expect(await service.checkTool.checkForStudio(task.id, input)).toContain(
       "checks have not finished",
     );
     expect(tasks.get(task.id)?.delivery?.mergeReviews?.some((review) => review.skips)).not.toBe(
       true,
     );
     forge.checks = completeChecks;
-    expect(await service.checkTool.checkForCrew(task.id, input)).toContain("Merge review");
+    expect(await service.checkTool.checkForStudio(task.id, input)).toContain("Merge review");
     const review = tasks.get(task.id)!.delivery!.mergeReviews!.find((entry) => entry.skips)!;
     expect(review.skips?.failedChecks).toEqual(["unit-tests"]);
     forge.states = ["failure", "pending"];
@@ -601,11 +601,11 @@ ${said}`);
   });
 
   describe("readWatched", () => {
-    it("retains changed raw observations for delivery without recording another readiness verdict (INF-1555 F12)", async () => {
+    it("retains changed raw observations for delivery without recording another readiness verdict (HGM-1555 F12)", async () => {
       const { tasks, repos, service, forge } = setup();
       await insertDirectPrTask(tasks, repos);
       const headSha = forge.change!.headSha;
-      await service.checkTool.checkForCrew("ab12cd34");
+      await service.checkTool.checkForStudio("ab12cd34");
       const first = tasks.get("ab12cd34")!.delivery!.ciObservation!;
       expect(first.forwarded).toBe(true);
       await service.checks.readWatched("ab12cd34");
@@ -626,12 +626,12 @@ ${said}`);
       expect(service.checks.reading("ab12cd34")?.overall).toBe("red");
       await service.checks.readWatched("ab12cd34");
       expect(tasks.get("ab12cd34")!.delivery!.ciObservation).toEqual(changed);
-      await service.checkTool.checkForCrew("ab12cd34");
+      await service.checkTool.checkForStudio("ab12cd34");
       expect(tasks.get("ab12cd34")!.delivery!.ciObservation).toEqual({
         ...changed,
         forwarded: true,
       });
-      await service.checkTool.checkForCrew("ab12cd34");
+      await service.checkTool.checkForStudio("ab12cd34");
       expect(tasks.get("ab12cd34")!.delivery!.ci).toBe("red");
     });
 
@@ -658,9 +658,9 @@ ${said}`);
       expect(tasks.timeline("ab12cd34")).toHaveLength(recordedEvents);
     });
 
-    it("records a finished reading once until its result, head or failing checks change (INF-721 friction 6)", async () => {
-      // The captain's words: "Record a check poll only when its state
-      // changes". INF-550's pull request read red every five minutes all
+    it("records a finished reading once until its result, head or failing checks change", async () => {
+      // The person's words: "Record a check poll only when its state
+      // changes". An earlier task's pull request read red every five minutes all
       // day and wrote 239 identical rows.
       let clock = 1_000_000;
       const forge = new FakeForge();
@@ -677,7 +677,7 @@ ${said}`);
         clock += 5 * 60_000;
         await service.checks.readWatched("ab12cd34");
       }
-      await service.checkTool.checkForCrew("ab12cd34");
+      await service.checkTool.checkForStudio("ab12cd34");
       expect(rows()).toEqual(["CI red on PR #23 head feedbeef"]);
       // Each reading still moves the reading time the task shows.
       expect(tasks.get("ab12cd34")?.delivery?.ciAt).toBe(clock);
@@ -730,7 +730,7 @@ ${said}`);
       forge.change = {
         number: 23,
         url: "https://github.com/x/y/pull/23",
-        branch: "fm/task-ab12cd34",
+        branch: "heygm/task-ab12cd34",
         headSha: "feedbeef",
       };
       forge.fail.checks = new ForgeError("transient", "could not reach GitHub: ECONNRESET");

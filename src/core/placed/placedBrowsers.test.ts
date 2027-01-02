@@ -7,10 +7,10 @@ import { PlacedBrowsers } from "./placedBrowsers";
 import type { WorkDevices } from "./workDevices";
 
 /**
- * A task's browser on another computer, from the captain's side
- * (docs/task-browser.md, "On another computer"): INF-4585's plan keeps each
+ * A task's browser on another computer, from the person's side
+ * (docs/task-browser.md, "On another computer"): A plan keeps each
  * signed-in site on the computer whose kept profile holds it, so this Mac
- * sends that computer the captain's rule, a grant, a failure mark, Settings'
+ * sends that computer the person's rule, a grant, a failure mark, Settings'
  * reads and Removes, and nothing of a sign-in crosses.
  */
 const site = "club.example";
@@ -49,14 +49,14 @@ function setup(
     site,
     url: `https://${site}/`,
     title: "Club",
-    control: "captain",
+    control: "person",
     kept: true,
     ...handle,
   });
   return { browsers, notes, logs, asked };
 }
 
-/** That computer's newest fact: its browser waits for the captain and offers the sign-in kept for `offered`. */
+/** That computer's newest fact: its browser waits for the person and offers the sign-in kept for `offered`. */
 function offers(browsers: PlacedBrowsers, offered: string): void {
   browsers.heardFact("work-computer", "task", {
     state: "open",
@@ -79,7 +79,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     });
   });
 
-  it("sends the captain's rule with Return control from that computer's kept profile, and none to an older one", async () => {
+  it("sends the person's rule with Return control from that computer's kept profile, and none to an older one", async () => {
     const { browsers, asked } = setup(async () => ({ ok: true }));
     expect(await browsers.returnControl("task", handle, { site, automatic: true })).toEqual({
       ok: true,
@@ -87,20 +87,20 @@ describe("signed-in sites a computer that runs work keeps", () => {
     expect(asked).toEqual([
       [
         "work-computer",
-        "inf:task-browser:return",
+        "gm:task-browser:return",
         [{ task: "task", handle, rule: { site, automatic: true } }],
       ],
     ]);
     const older = setup(async () => ({ ok: true }), { keeps: false });
     await older.browsers.returnControl("task", handle, { site, automatic: true });
     expect(older.asked).toEqual([
-      ["work-computer", "inf:task-browser:return", [{ task: "task", handle }]],
+      ["work-computer", "gm:task-browser:return", [{ task: "task", handle }]],
     ]);
   });
 
-  // INF-4121's approved plan, piece 2: a browser on another computer is offered
+  // An approved plan, piece 2: a browser on another computer is offered
   // the tick only when that computer has it, so a tick is never dropped on the way.
-  it("sends the captain's choice to hide the page to a computer that can, and keeps control where one cannot", async () => {
+  it("sends the person's choice to hide the page to a computer that can, and keeps control where one cannot", async () => {
     const { browsers, asked } = setup(async () => ({ ok: true }), { keeps: false });
     expect(await browsers.returnControl("task", handle, { hidePage: true })).toEqual({
       ok: false,
@@ -112,22 +112,22 @@ describe("signed-in sites a computer that runs work keeps", () => {
       site,
       url: `https://${site}/`,
       title: "Club",
-      control: "captain",
+      control: "person",
       canHide: true,
       ...handle,
     });
     expect(await browsers.returnControl("task", handle, { hidePage: true })).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:return", [{ task: "task", handle, hidePage: true }]],
+      ["work-computer", "gm:task-browser:return", [{ task: "task", handle, hidePage: true }]],
     ]);
   });
 
-  it("asks that computer to use its own sign-in on the captain's click, and refuses one not yet updated", async () => {
+  it("asks that computer to use its own sign-in on the person's click, and refuses one not yet updated", async () => {
     const { browsers, asked } = setup(async () => ({ ok: true }));
     offers(browsers, site);
     expect(await browsers.grantSavedSignIn("task", handle, site)).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:use-sign-in", [{ task: "task", handle }]],
+      ["work-computer", "gm:task-browser:use-sign-in", [{ task: "task", handle }]],
     ]);
     const older = setup(async () => ({ ok: true }), { keeps: false });
     expect(await older.browsers.grantSavedSignIn("task", handle, site)).toEqual({
@@ -144,7 +144,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     });
     expect(await browsers.grantSavedSignIn("task", handle, site)).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:use-sign-in", [{ task: "task", handle, offered: site }]],
+      ["work-computer", "gm:task-browser:use-sign-in", [{ task: "task", handle, offered: site }]],
     ]);
     const older = setup(async () => ({ ok: true }));
     offers(older.browsers, "cloud.example");
@@ -155,7 +155,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     expect(older.asked).toEqual([]);
   });
 
-  it("tells that computer a crewmate's failure only once its browser was given a kept sign-in, a shared sign-in page's too", async () => {
+  it("tells that computer a helper's failure only once its browser was given a kept sign-in, a shared sign-in page's too", async () => {
     const { browsers, notes, asked } = setup(async () => ({ ok: true }));
     expect(browsers.markSavedSignInFailed("task", site)).toBe(false);
     browsers.heardFact("work-computer", "task", {
@@ -168,14 +168,14 @@ describe("signed-in sites a computer that runs work keeps", () => {
       ...handle,
     });
     expect(browsers.markSavedSignInFailed("task", site)).toBe(true);
-    // INF-10718 finding 3: a kept sign-in offered on its sign-in page is that computer's to find.
+    // A kept sign-in offered on its sign-in page is that computer's to find.
     expect(browsers.markSavedSignInFailed("task", "login.example")).toBe(true);
     await new Promise((settle) => setImmediate(settle));
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:sign-in-failed", [{ task: "task", site }]],
+      ["work-computer", "gm:task-browser:sign-in-failed", [{ task: "task", site }]],
       [
         "work-computer",
-        "inf:task-browser:sign-in-failed",
+        "gm:task-browser:sign-in-failed",
         [{ task: "task", site: "login.example" }],
       ],
     ]);
@@ -191,7 +191,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
   it("lists each computer's sites for Settings, says which could not be asked, and leaves out one not yet updated", async () => {
     const { browsers } = setup(
       async (channel) => {
-        expect(channel).toBe("inf:task-browser:sign-ins");
+        expect(channel).toBe("gm:task-browser:sign-ins");
         return { signIns: [{ site, savedAt: 1_000, id: "entry", automatic: true }] };
       },
       { computers: ["work-computer"] },
@@ -219,9 +219,9 @@ describe("signed-in sites a computer that runs work keeps", () => {
     expect(await browsers.removeThere("work-computer", site)).toEqual({ ok: true });
     expect(await browsers.removeAllThere("work-computer")).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:sign-in-rule", [{ site, id: "entry", automatic: true }]],
-      ["work-computer", "inf:task-browser:sign-in-remove", [{ site }]],
-      ["work-computer", "inf:task-browser:sign-in-remove-all", []],
+      ["work-computer", "gm:task-browser:sign-in-rule", [{ site, id: "entry", automatic: true }]],
+      ["work-computer", "gm:task-browser:sign-in-remove", [{ site }]],
+      ["work-computer", "gm:task-browser:sign-in-remove-all", []],
     ]);
     const away = setup(async () => {
       throw new DeviceOutOfReachError();
@@ -232,7 +232,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     });
   });
 
-  // INF-3129 review, the captain's ruling: a Remove stops every open task browser at once.
+  // An earlier task review, the person's ruling: a Remove stops every open task browser at once.
   it("gives the private sites list to each computer with an open browser, and only logs an older computer's refusal", async () => {
     const asked: unknown[] = [];
     const { browsers, logs } = setup(async (channel, args) => {
@@ -241,7 +241,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     });
     browsers.privateSitesChanged([".corp.example"]);
     await new Promise((settle) => setImmediate(settle));
-    expect(asked).toEqual([["inf:task-browser:private-sites", [{ sites: [".corp.example"] }]]]);
+    expect(asked).toEqual([["gm:task-browser:private-sites", [{ sites: [".corp.example"] }]]]);
     expect(logs).toEqual([
       "could not give work-computer's browsers the private sites list: No such order",
     ]);
@@ -251,7 +251,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     expect(asked).toHaveLength(1);
   });
 
-  // INF-3211 review note: a Remove made while that computer was out of reach reaches it once heard from.
+  // An earlier task review note: a Remove made while that computer was out of reach reaches it once heard from.
   it("gives a computer the private sites list again when it is back in reach with an open browser", async () => {
     const asked: unknown[] = [];
     let reach: ((contact: { deviceId: string; contact: string }) => void) | undefined;
@@ -259,7 +259,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
       devices: {
         ask: async (_device, channel, args) => {
           asked.push([channel, args]);
-          return channel === "inf:task-browser:facts"
+          return channel === "gm:task-browser:facts"
             ? {
                 facts: [
                   {
@@ -293,7 +293,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     reach?.({ deviceId: "work-computer", contact: "in-reach" });
     await vi.waitFor(() =>
       expect(asked).toContainEqual([
-        "inf:task-browser:private-sites",
+        "gm:task-browser:private-sites",
         [{ sites: [".corp.example"] }],
       ]),
     );
@@ -302,30 +302,30 @@ describe("signed-in sites a computer that runs work keeps", () => {
 });
 
 describe("a page's asks on that computer (docs/task-browser.md, \"A site's asks\")", () => {
-  it("tells that computer whether the captain's window is there, which only Chrome there can use for a passkey", async () => {
+  it("tells that computer whether the person's window is there, which only Chrome there can use for a passkey", async () => {
     const { browsers, asked } = setup(async () => ({ ok: true }), {
       changes: ["kept-sign-ins", "browser-asks"],
     });
     // This Mac's own window is away from that computer; that computer's own window is there.
     await browsers.takeControl("task", handle);
     await asAView(() => browsers.takeControl("task", handle), { view: "work-computer" });
-    await asAView(() => browsers.captainInput("task", { kind: "go", go: "reload" }), {
+    await asAView(() => browsers.personInput("task", { kind: "go", go: "reload" }), {
       view: "phone",
     });
     await asAView(() => browsers.answerAsk("task", handle, 3, "show"), {
       view: "work-computer",
     });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:take", [{ task: "task", handle, here: false }]],
-      ["work-computer", "inf:task-browser:take", [{ task: "task", handle, here: true }]],
+      ["work-computer", "gm:task-browser:take", [{ task: "task", handle, here: false }]],
+      ["work-computer", "gm:task-browser:take", [{ task: "task", handle, here: true }]],
       [
         "work-computer",
-        "inf:task-browser:input",
+        "gm:task-browser:input",
         [{ task: "task", input: { kind: "go", go: "reload" }, here: false }],
       ],
       [
         "work-computer",
-        "inf:task-browser:ask",
+        "gm:task-browser:ask",
         [{ task: "task", handle, id: 3, answer: "show", here: true }],
       ],
     ]);
@@ -341,7 +341,7 @@ describe("a page's asks on that computer (docs/task-browser.md, \"A site's asks\
   });
 });
 
-/** Intent: the captain's "i can't copy some text from within a task browser to my desktop" (docs/task-browser.md, "Copy"). */
+/** Intent: the person's "i can't copy some text from within a task browser to my desktop" (docs/task-browser.md, "Copy"). */
 describe('a copy from a page that computer runs (docs/task-browser.md, "Copy")', () => {
   it("brings back what the page copied there and a right click left to the browser", async () => {
     const { browsers } = setup(
@@ -351,7 +351,7 @@ describe('a copy from a page that computer runs (docs/task-browser.md, "Copy")',
       },
     );
     expect(
-      await browsers.captainInput("task", {
+      await browsers.personInput("task", {
         kind: "pointer",
         type: "up",
         x: 10,
@@ -364,7 +364,7 @@ describe('a copy from a page that computer runs (docs/task-browser.md, "Copy")',
   });
 });
 
-/** Intent: the captain's approved address bar - an address typed for a page another computer runs. */
+/** Intent: the person's approved address bar - an address typed for a page another computer runs. */
 describe('an address typed for a page that computer runs (docs/task-browser.md, "Typing an address")', () => {
   const open = { kind: "open", url: "example.com/verify" } as const;
 
@@ -372,15 +372,15 @@ describe('an address typed for a page that computer runs (docs/task-browser.md, 
     const { browsers, asked } = setup(async () => ({ ok: true }), {
       changes: ["kept-sign-ins", "browser-typed-address"],
     });
-    expect(await browsers.captainInput("task", open)).toEqual({ ok: true });
+    expect(await browsers.personInput("task", open)).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:input", [{ task: "task", input: open, here: false }]],
+      ["work-computer", "gm:task-browser:input", [{ task: "task", input: open, here: false }]],
     ]);
   });
 
   it("sends nothing to a computer not yet updated, and says it needs an update", async () => {
     const { browsers, asked } = setup(async () => ({ ok: true }));
-    expect(await browsers.captainInput("task", open)).toEqual({
+    expect(await browsers.personInput("task", open)).toEqual({
       ok: false,
       text: "HeyGM on the computer this browser runs on needs an update before you can type an address here.",
     });
@@ -388,7 +388,7 @@ describe('an address typed for a page that computer runs (docs/task-browser.md, 
   });
 });
 
-/** Intent: the captain's approved Open over http (INF-8676, part 2) - the click for a page another computer runs. */
+/** Intent: the person's approved Open over http - the click for a page another computer runs. */
 describe('Open over http for a page that computer runs (docs/task-browser.md, "Open over http")', () => {
   const overHttp = { kind: "http", url: "neverssl.com" } as const;
 
@@ -396,9 +396,9 @@ describe('Open over http for a page that computer runs (docs/task-browser.md, "O
     const { browsers, asked } = setup(async () => ({ ok: true }), {
       changes: ["kept-sign-ins", "browser-typed-address", "browser-open-over-http"],
     });
-    expect(await browsers.captainInput("task", overHttp)).toEqual({ ok: true });
+    expect(await browsers.personInput("task", overHttp)).toEqual({ ok: true });
     expect(asked).toEqual([
-      ["work-computer", "inf:task-browser:input", [{ task: "task", input: overHttp, here: false }]],
+      ["work-computer", "gm:task-browser:input", [{ task: "task", input: overHttp, here: false }]],
     ]);
   });
 
@@ -406,7 +406,7 @@ describe('Open over http for a page that computer runs (docs/task-browser.md, "O
     const { browsers, asked } = setup(async () => ({ ok: true }), {
       changes: ["kept-sign-ins", "browser-typed-address"],
     });
-    expect(await browsers.captainInput("task", overHttp)).toEqual({
+    expect(await browsers.personInput("task", overHttp)).toEqual({
       ok: false,
       text: "HeyGM on the computer this browser runs on needs an update before it can open a site over http.",
     });
@@ -430,7 +430,7 @@ describe('Point at on a page that computer runs (docs/task-browser.md, "Pointing
       changes: ["kept-sign-ins", "card-note-places"],
     });
     expect(await browsers.places("task")).toEqual(read);
-    expect(asked).toEqual([["work-computer", "inf:task-browser:places", [{ task: "task" }]]]);
+    expect(asked).toEqual([["work-computer", "gm:task-browser:places", [{ task: "task" }]]]);
   });
 
   it("asks nothing of a computer not yet updated, and says the page could not be read", async () => {

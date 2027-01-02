@@ -10,7 +10,7 @@ import { type FakeForge, insertTask, setup } from "./helpers/prCiHarness";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // Integration cohort (docs/test-cohorts.md): real git for the project, its host and a
-// crewmate's clone, the real GitHubForge against the GitHub stand-in on a local port, the real
+// helper's clone, the real GitHubForge against the GitHub stand-in on a local port, the real
 // check_change declaration and ChangeChecks, and the real Batches.
 vi.mock("../src/core/utilityQos", async (importOriginal) =>
   (await import("./helpers/unclampedQos")).unclampedQos(importOriginal),
@@ -20,8 +20,8 @@ vi.mock("../src/core/utilityQos", async (importOriginal) =>
  * Outside issue #355: two batches of approved changes merged seconds after their pull requests
  * opened, before any check registered, and the default branch's lint check then failed. The
  * project's workflows run on pull requests only, so a task's pushed branch runs none and
- * GitHub registers the batch pull request's lint run a few seconds after it opens. INF-10303's
- * plan, with the captain's answers "Only the project's no-checks record; a change's
+ * GitHub registers the batch pull request's lint run a few seconds after it opens. An earlier task's
+ * plan, with the person's answers "Only the project's no-checks record; a change's
  * declaration covers its branch" and "Count it as no checks only a minute after the batch's
  * push": a batch waits for the checks its pull request runs.
  *
@@ -47,7 +47,7 @@ afterEach(async () => {
 async function meterlab(project: {
   /** The project's pull requests run lint, which fails; absent, they run nothing. */
   lint: boolean;
-  /** Each crewmate declares with check_change that its pushed branch runs no checks. */
+  /** Each helper declares with check_change that its pushed branch runs no checks. */
   declared: boolean;
   /** The project is recorded as running no pull request checks. */
   record: boolean;
@@ -55,7 +55,7 @@ async function meterlab(project: {
   const root = scratchDir("batch-checks-wait-");
   const bare = join(root, "github-meterlab.git");
   const dir = join(root, "meterlab");
-  const crew = join(root, "crew");
+  const studio = join(root, "studio");
   execFileSync("git", ["init", "--bare", "--initial-branch=main", bare]);
   execFileSync("git", ["init", "--initial-branch=main", dir]);
   git(dir, "config", "user.name", "Test");
@@ -68,9 +68,9 @@ async function meterlab(project: {
   git(dir, "push", "origin", "HEAD:refs/heads/main");
   git(dir, "fetch", "--quiet", "origin");
   git(dir, "remote", "set-head", "origin", "--auto");
-  execFileSync("git", ["clone", "--quiet", bare, crew]);
-  git(crew, "config", "user.name", "Crew");
-  git(crew, "config", "user.email", "crew@localhost");
+  execFileSync("git", ["clone", "--quiet", bare, studio]);
+  git(studio, "config", "user.name", "Studio");
+  git(studio, "config", "user.email", "studio@localhost");
 
   const github = await startGitHubStub();
   stubs.push(github);
@@ -128,18 +128,18 @@ async function meterlab(project: {
     taskNote: () => {},
   });
 
-  /** A crewmate's change pushed to its own branch, declared as `project.declared` says. */
+  /** A helper's change pushed to its own branch, declared as `project.declared` says. */
   async function change(id: string, title: string) {
-    const branch = `fm/task-${id}`;
-    git(crew, "checkout", "--quiet", "-B", branch, "origin/main");
-    writeFileSync(join(crew, `${id}.txt`), `${title}\n`);
-    git(crew, "add", ".");
-    git(crew, "commit", "--quiet", "-m", title);
-    git(crew, "push", "--quiet", "origin", `HEAD:refs/heads/${branch}`);
-    const head = git(crew, "rev-parse", "HEAD");
-    insertTask(h.tasks, { id, title, repoId: REPO, repoDir: dir, worktreeDir: crew, branch });
+    const branch = `heygm/task-${id}`;
+    git(studio, "checkout", "--quiet", "-B", branch, "origin/main");
+    writeFileSync(join(studio, `${id}.txt`), `${title}\n`);
+    git(studio, "add", ".");
+    git(studio, "commit", "--quiet", "-m", title);
+    git(studio, "push", "--quiet", "origin", `HEAD:refs/heads/${branch}`);
+    const head = git(studio, "rev-parse", "HEAD");
+    insertTask(h.tasks, { id, title, repoId: REPO, repoDir: dir, worktreeDir: studio, branch });
     if (project.declared) {
-      const said = await h.service.checkTool.checkForCrew(id, {
+      const said = await h.service.checkTool.checkForStudio(id, {
         absentChecks: {
           headSha: head,
           evidence:

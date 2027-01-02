@@ -10,7 +10,7 @@ import { ComputerLoads } from "./computerLoads";
 import { type LoadLine, workLoadLine } from "./loadLine";
 import { placesDueOn, placesHeld } from "./movedPlaces";
 
-// INF-15034: a run's kept place goes to a computer that runs work in the
+// A run's kept place goes to a computer that runs work in the
 // `places` field of the load order (`load-moved-places.md`), an additive
 // change: a computer without it is sent none and answers as before, and a
 // line answering a home without it names nothing placed.
@@ -27,7 +27,7 @@ afterEach(() => {
 
 function home(takes: boolean) {
   const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true });
-  const taskId = "INF-4410";
+  const taskId = "HGM-4410";
   seedTask(tasks, {
     id: taskId,
     title: "Chart the harbour",

@@ -12,7 +12,7 @@ import {
 } from "../scripts/evals/cardOrient";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-16227's approved plan (part card-rules-rewrite): a live round compares a crewmate's served
+// An approved plan (part card-rules-rewrite): a live round compares a helper's served
 // card rules and tool words before and after the rewrite. This proves each arm serves its words in
 // the text the case serves, that the write stand-in records the reason, and that the scorer reads a
 // decision and a reason from the typed calls; it never calls a model.
@@ -39,7 +39,7 @@ describe("the card orientation evaluation", () => {
         if (rewritten.trim()) expect(beforeText).not.toContain(rewritten.trim());
         if (earlier) expect(beforeText).toContain(earlier);
       }
-      // The sentence the merge study's crewmate followed is back only in the old arm.
+      // The sentence the merge study's helper followed is back only in the old arm.
       expect(beforeText).toContain("goes in your report, not on a card");
       expect(nowText).not.toContain("goes in your report, not on a card");
       expect(now.prompt).toContain("The user chose Send it to GitHub on that card");
@@ -96,10 +96,10 @@ describe("the card orientation evaluation", () => {
     expect(scoreCardOrientRun(test, run([])).failures).toEqual(["No card was shown"]);
   });
 
-  // The held-out case (the captain: "it should not overfit to just this case"): the crew already
-  // takes the next step, so a card that asks the captain about it fails.
-  it("fails a held-out crew-step card that asks the captain about the crew's own step", () => {
-    const test = caseFor("new", "crew-step", 1);
+  // The held-out case (the person: "it should not overfit to just this case"): the studio already
+  // takes the next step, so a card that asks the person about it fails.
+  it("fails a held-out studio-step card that asks the person about the studio's own step", () => {
+    const test = caseFor("new", "studio-step", 1);
     expect(test.context).toContain("the nightly invoice export keeps finishing after 7am");
     const card = (actions: Record<string, unknown>[]): EvalCall => ({
       name: "emit_card",

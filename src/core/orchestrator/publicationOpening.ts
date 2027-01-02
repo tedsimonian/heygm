@@ -12,7 +12,7 @@ export type PublicationOpening = {
   opened?: (change: ForgeChange) => void;
   /** A merge-card walk for a selected request may update it, never open a replacement. */
   selectedRequest?: number;
-  /** The branch the change targets when it opens (INF-1873); an open change keeps its own. */
+  /** The branch the change targets when it opens; an open change keeps its own. */
   base?: string;
   /**
    * The base the caller named and the open request found onto it, if any (#354): the publication
@@ -27,8 +27,8 @@ export type PublicationOpening = {
   branchOrigin?: () => string | null;
   /** Whether Careful's records complete no-mistakes' review, test and document at this version. */
   attests?: (head: string) => boolean;
-  /** A crewmate asked for the review record where a check outside the project's files reads it. */
+  /** A helper asked for the review record where a check outside the project's files reads it. */
   record?: boolean;
-  /** The ref this Mac holds the branch at when not under its own name (INF-2490). */
+  /** The ref this Mac holds the branch at when not under its own name. */
   source?: string;
 };

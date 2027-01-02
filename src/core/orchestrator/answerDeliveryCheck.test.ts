@@ -2,15 +2,15 @@ import type { Card } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import type { AskAttachedVia } from "../storage/askStore";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { ASK_THREAD_CARRIES } from "../storage/migrations";
 import { TaskEventStore } from "../storage/taskEventStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { ANSWER_MISSING_REF, AnswerDeliveryCheck } from "./answerDeliveryCheck";
 import { askEndingOf } from "./askEnding";
-import { answerMissingWake } from "./captainWakes";
-import { captainTurn } from "./wakes";
+import { answerMissingWake } from "./personWakes";
+import { personTurn } from "./wakes";
 
 /**
  * The check over its saved state: a restart (a second check over the same
@@ -22,12 +22,12 @@ function fixture(observe = false) {
   const tasks = new TaskService({ db, strict: true });
   const inbox = new InboxStore(db);
   const notices: string[] = [];
-  // The stack: the first mate's answers the captain has not yet responded to.
+  // The stack: the GM's answers the person has not yet responded to.
   const up: Card[] = [];
   const answer = (id: string): Card => {
     const card: Card = {
       id,
-      author: "firstmate",
+      author: "gm",
       priority: 30,
       title: "Yes: a card you replied under keeps its place",
       meta: "",
@@ -58,7 +58,7 @@ function fixture(observe = false) {
   const ask = (id: string, text = `message ${id}`) => tasks.capture.openAsk({ id, text });
   const retryRows = () =>
     inbox
-      .allFor(FIRSTMATE_RECIPIENT)
+      .allFor(GM_RECIPIENT)
       .flatMap((row) => (row.facts?.kind === "answer-missing" ? [row.facts.askId] : []));
   return { db, tasks, inbox, notices, boot, ask, answer, retryRows };
 }
@@ -82,7 +82,7 @@ describe("the answer-delivery check across a restart", () => {
     const f = fixture();
     f.ask("covered");
     f.ask("silent");
-    const card = f.answer("card-firstmate-covered");
+    const card = f.answer("card-gm-covered");
     f.tasks.capture.noteDelivery(["covered"], {
       outcome: "action",
       kind: "card",
@@ -103,10 +103,10 @@ describe("the answer-delivery check across a restart", () => {
     const f = fixture();
     f.ask("parked");
     f.inbox.enqueue(
-      FIRSTMATE_RECIPIENT,
-      captainTurn("message parked", false, undefined, "parked"),
-      "captain-turn",
-      "captain",
+      GM_RECIPIENT,
+      personTurn("message parked", false, undefined, "parked"),
+      "person-turn",
+      "person",
     );
     f.boot().reconcile(["parked"]);
     expect(f.tasks.capture.getAsk("parked")?.delivery).toBe("pending");
@@ -118,7 +118,7 @@ describe("the answer-delivery check across a restart", () => {
     f.ask("m1");
     f.boot().endTurn({ asks: ["m1"], held: false, unread: [] });
     // The retry was served and acknowledged; the app quit before its check.
-    const [row] = f.inbox.allFor(FIRSTMATE_RECIPIENT);
+    const [row] = f.inbox.allFor(GM_RECIPIENT);
     f.inbox.ack([row?.id as number]);
     f.boot().reconcile([]);
     expect(f.notices).toEqual(["card-ask-m1"]);
@@ -135,9 +135,9 @@ describe("the answer-delivery check across a restart", () => {
     const f = fixture();
     f.ask("m1");
     f.boot().endTurn({ asks: ["m1"], held: false, unread: [] });
-    const [row] = f.inbox.allFor(FIRSTMATE_RECIPIENT);
+    const [row] = f.inbox.allFor(GM_RECIPIENT);
     f.inbox.ack([row?.id as number]);
-    const card = f.answer("card-firstmate-m1");
+    const card = f.answer("card-gm-m1");
     f.tasks.capture.noteDelivery(["m1"], {
       outcome: "action",
       kind: "card",
@@ -154,7 +154,7 @@ describe("the answer-delivery check across a restart", () => {
     const f = fixture();
     f.ask("m1");
     f.inbox.enqueueWake(
-      FIRSTMATE_RECIPIENT,
+      GM_RECIPIENT,
       answerMissingWake({ askId: "m1", excerpt: "message m1" }),
       "agent",
       ANSWER_MISSING_REF,
@@ -169,7 +169,7 @@ describe("the answer-delivery check across a restart", () => {
     const f = fixture();
     f.ask("m1");
     f.boot().endTurn({ asks: ["m1"], held: false, unread: [] });
-    f.inbox.deleteFor(FIRSTMATE_RECIPIENT);
+    f.inbox.deleteFor(GM_RECIPIENT);
     f.boot().lanePurged();
     f.boot().reconcile([]);
     expect(f.tasks.capture.getAsk("m1")).toMatchObject({
@@ -179,10 +179,10 @@ describe("the answer-delivery check across a restart", () => {
     expect(f.notices).toEqual([]);
   });
 
-  // INF-1610 piece 2, the first mate step: work started for a message ended
-  // with no card that answers it, so the first mate is asked once - naming
+  // The GM step: work started for a message ended
+  // with no card that answers it, so the GM is asked once - naming
   // the work - and after a restart the one notice follows, never a second ask.
-  it("asks the first mate once when the work for a message ends unanswered, and raises one notice after a restart", () => {
+  it("asks the GM once when the work for a message ends unanswered, and raises one notice after a restart", () => {
     const f = fixture();
     seedTask(f.tasks, {
       id: "panels",
@@ -190,7 +190,7 @@ describe("the answer-delivery check across a restart", () => {
       status: "running",
     });
     f.ask("m1", "build the personal panels in isolation");
-    f.tasks.capture.attachAsk("m1", "panels", "tool:spawn_crewmate");
+    f.tasks.capture.attachAsk("m1", "panels", "tool:spawn_helper");
     f.tasks.capture.closeAsk("m1", "closed");
     f.boot().endTurn({ asks: ["m1"], held: false, unread: [] });
     expect(f.tasks.capture.getAsk("m1")?.delivery).toBe("covered");
@@ -198,7 +198,7 @@ describe("the answer-delivery check across a restart", () => {
 
     f.tasks.close("panels", { status: "done", reason: "answered", actor: "host" });
     f.boot().sweep();
-    const [row] = f.inbox.allFor(FIRSTMATE_RECIPIENT);
+    const [row] = f.inbox.allFor(GM_RECIPIENT);
     expect(row?.facts).toMatchObject({
       kind: "answer-missing",
       askId: "m1",
@@ -226,7 +226,7 @@ describe("the answer-delivery check across a restart", () => {
     "credits two unanswered replies under one card to their own lines %s",
     (_when, restart) => {
       const f = fixture();
-      const cardId = "card-fm-a1b2c3";
+      const cardId = "card-gm-a1b2c3";
       f.tasks.capture.openAsk({
         id: "first",
         text: "which build has the fix?",
@@ -244,7 +244,7 @@ describe("the answer-delivery check across a restart", () => {
       if (restart) check.reconcile(["first", "second"]);
       else check.endTurn({ asks: ["first", "second"], held: false, unread: [] });
       const named = f.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .flatMap((row) =>
           row.facts?.kind === "answer-missing" ? [[row.facts.askId, row.facts.aboutCard]] : [],
         );
@@ -271,7 +271,7 @@ describe("the answer-delivery check across a restart", () => {
 
   it("leaves an open reply under the card that the turn never read uncredited", () => {
     const f = fixture();
-    const cardId = "card-fm-a1b2c3";
+    const cardId = "card-gm-a1b2c3";
     f.tasks.capture.openAsk({ id: "read", text: "which build?", typedUnder: { cardId, line: 4 } });
     f.tasks.capture.openAsk({ id: "parked", text: "and the PC?", typedUnder: { cardId, line: 7 } });
     f.boot().creditReply(cardId, ["read"]);
@@ -293,7 +293,7 @@ describe("the answer-delivery check across a restart", () => {
     expect(f.retryRows()).toEqual([]);
   });
 
-  // INF-2059 (the captain: "every several seconds it freezes for a few
+  // An earlier task (the person: "every several seconds it freezes for a few
   // seconds"): the sweep after each turn read each message's tasks twice,
   // once for its chain and again for its state.
   it("looks up each covered message's tasks once when the sweep reads every open thread", () => {
@@ -302,7 +302,7 @@ describe("the answer-delivery check across a restart", () => {
     seedTask(f.tasks, { id: "meter", title: "Fix the meter", status: "running" });
     const covered = (id: string, taskId: string) => {
       f.ask(id);
-      f.tasks.capture.attachAsk(id, taskId, "tool:spawn_crewmate");
+      f.tasks.capture.attachAsk(id, taskId, "tool:spawn_helper");
       f.tasks.capture.closeAsk(id, "closed");
       f.tasks.capture.setAskDelivery(id, "covered");
     };
@@ -326,7 +326,7 @@ describe("the answer-delivery check across a restart", () => {
     expect(f.notices).toEqual([]);
   });
 
-  // INF-6115: "The upgrade raises no new wake." A message that joined an
+  // "The upgrade raises no new wake." A message that joined an
   // earlier one's thread before the update keeps that thread's open work.
   it("keeps each open message's merged thread across the update to one thread per message, with no retry or notice", () => {
     const f = fixture();
@@ -338,15 +338,15 @@ describe("the answer-delivery check across a restart", () => {
       f.tasks.capture.closeAsk(id, "closed");
       f.tasks.capture.setAskDelivery(id, "covered");
     };
-    covered("m1", "plan", "tool:spawn_crewmate");
-    covered("m2", "size", "tool:steer_crewmate");
+    covered("m1", "plan", "tool:spawn_helper");
+    covered("m2", "size", "tool:steer_helper");
     // A reply typed under the plan's card reached it only by the host's
     // fallback, which the old release joined to m1's thread just the same.
     covered("m3", "plan", "host:fallback");
     f.tasks.close("size", { status: "done", reason: "answered", actor: "host" });
     // As the release before the update saved it: the later message joined
     // the first message's thread. The update's migration then lists both.
-    f.db.prepare("UPDATE captain_asks SET continues = 'm1' WHERE id IN ('m2', 'm3')").run();
+    f.db.prepare("UPDATE person_asks SET continues = 'm1' WHERE id IN ('m2', 'm3')").run();
     f.db.exec("DROP TABLE ask_thread_carries;");
     f.db.exec(ASK_THREAD_CARRIES);
     const ending = askEndingOf(f.tasks, {
@@ -386,7 +386,7 @@ describe("the answer-delivery check across a restart", () => {
 });
 
 /**
- * INF-14711: the captain found the first mate "took too long to respond" on a
+ * The person found the GM "took too long to respond" on a
  * call. A reply the call's voice was handed to speak counted as no answer, so
  * an output-only retry ran after it and held the next spoken message 17.7 s.
  */
@@ -405,11 +405,11 @@ describe("a reply spoken on a call", () => {
     expect(f.notices).toEqual([]);
   });
 
-  it("still asks the first mate for what the message's work found once that work ends", () => {
+  it("still asks the GM for what the message's work found once that work ends", () => {
     const f = fixture();
     seedTask(f.tasks, { id: "release", title: "Start the release", status: "running" });
     f.ask("m1", "start the release");
-    f.tasks.capture.attachAsk("m1", "release", "tool:spawn_crewmate");
+    f.tasks.capture.attachAsk("m1", "release", "tool:spawn_helper");
     f.tasks.capture.closeAsk("m1", "closed");
     const check = f.boot();
     check.note(SPOKEN, ["m1"]);

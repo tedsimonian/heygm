@@ -13,20 +13,20 @@ import { AT_FIRST_LAUNCH, fakeHost, serveConnection } from "../../tests/helpers/
 import { type ConnectionClient, connectClient } from "../../tests/helpers/connectionClient";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { claimLink } from "./devices/dial";
-import {
-  loginAgentFile,
-  type RunAgentContext,
-  runAgentAtLogin,
-  setRunAgentAtLogin,
-} from "./helper/runAgent";
 import { type Core, startCore } from "./index";
 import { appPathsFor } from "./paths";
 import { folderLinkType } from "./platform";
 import { openDatabase } from "./storage/db";
 import { SettingsStore } from "./storage/settingsStore";
+import {
+  loginAgentFile,
+  type RunAgentContext,
+  runAgentAtLogin,
+  setRunAgentAtLogin,
+} from "./workMode/runAgent";
 
 // docs/view.md, Settings on a view: the command has no window, not even for recovery.
-describe("a paired window controls the first mate's settings after a safe-mode boot", () => {
+describe("a paired window controls the GM's settings after a safe-mode boot", () => {
   let core: Core;
   let connection: Awaited<ReturnType<typeof serveConnection>>["connection"];
   let view: ConnectionClient;
@@ -75,7 +75,7 @@ describe("a paired window controls the first mate's settings after a safe-mode b
     );
     const served = await serveConnection(core);
     connection = served.connection;
-    const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at: served.at }]);
+    const { link } = await core.dispatch("gm:devices:invite", [{ kind: "mac", at: served.at }]);
     await connection.settled();
     const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "Notebook" });
     view = await connectClient(grant, { changes: ["home-settings"] });
@@ -92,8 +92,8 @@ describe("a paired window controls the first mate's settings after a safe-mode b
     await setRunAgentAtLogin(entry, false);
     const operations = () => core.services.tasks.list().filter((task) => task.kind === "operation");
     const before = new Set(operations().map((task) => task.id));
-    await view.invoke("inf:home-login:set", [true]);
-    await view.invoke("inf:home-login:set", [true]);
+    await view.invoke("gm:home-login:set", [true]);
+    await view.invoke("gm:home-login:set", [true]);
     expect(
       operations()
         .filter((task) => !before.has(task.id))
@@ -107,14 +107,14 @@ describe("a paired window controls the first mate's settings after a safe-mode b
       for (const before of [false, true]) {
         for (const next of [false, true]) {
           await setRunAgentAtLogin(entry, before);
-          expect(await view.invoke("inf:home-login:get", [])).toEqual({
+          expect(await view.invoke("gm:home-login:get", [])).toEqual({
             startAtLogin: before,
             platform: "darwin",
           });
-          expect((await view.invoke("inf:home-login:set", [next])).startAtLogin).toBe(next);
+          expect((await view.invoke("gm:home-login:set", [next])).startAtLogin).toBe(next);
           expect(existsSync(loginAgentFile(entry))).toBe(next);
           expect(windowLogin()).toBe(false);
-          expect(await core.dispatch("inf:presence:get", [])).toEqual({
+          expect(await core.dispatch("gm:presence:get", [])).toEqual({
             startAtLogin: next,
             showInDock: dock,
           });
@@ -123,30 +123,30 @@ describe("a paired window controls the first mate's settings after a safe-mode b
     }
   });
 
-  it("lets the captain recover panels but never the first mate, even on the captain's own words", async () => {
-    expect((await core.dispatch("inf:shell:preferences", [])).panels).toEqual({
+  it("lets the person recover panels but never the GM, even on the person's own words", async () => {
+    expect((await core.dispatch("gm:shell:preferences", [])).panels).toEqual({
       enabled: false,
       offReason: "safe-mode",
     });
-    expect(await view.invoke("inf:plugins:off-panels", [])).toMatchObject([
+    expect(await view.invoke("gm:plugins:off-panels", [])).toMatchObject([
       { id: "clock", title: "Tokyo", source: "yours" },
     ]);
     const active = async () =>
-      (await view.invoke("inf:plugins:personal:list", [])).extensions.map(({ id }) => id);
+      (await view.invoke("gm:plugins:personal:list", [])).extensions.map(({ id }) => id);
     expect(await active()).toEqual([]);
     for (const enabled of [true, false]) {
-      for (const wake of ["captain", "captain-choice", "scheduled", "other"] as const) {
+      for (const wake of ["person", "person-choice", "scheduled", "other"] as const) {
         await expect(
-          core.dispatch("inf:settings:panels:set", [enabled], {
-            kind: "firstmate",
+          core.dispatch("gm:settings:panels:set", [enabled], {
+            kind: "gm",
             wake,
             action: "panels-switch",
             evidence: "Turn my panels back on",
           }),
         ).rejects.toThrow("stays with the user");
-        expect((await core.dispatch("inf:shell:preferences", [])).panels.enabled).toBe(!enabled);
+        expect((await core.dispatch("gm:shell:preferences", [])).panels.enabled).toBe(!enabled);
       }
-      expect((await view.invoke("inf:settings:panels:set", [enabled])).enabled).toBe(enabled);
+      expect((await view.invoke("gm:settings:panels:set", [enabled])).enabled).toBe(enabled);
       // A saved switch precedes seeding and mounting; don't switch off or dispose during that work.
       await expect.poll(active, { timeout: 30_000 }).toEqual(enabled ? ["clock"] : []);
     }
@@ -165,11 +165,11 @@ describe("a paired window controls the first mate's settings after a safe-mode b
     writeFileSync(inside, "Group observations by date.\n");
     writeFileSync(outside, "Private notes");
     const file = "field-notes/guides/notes.md";
-    expect(await view.invoke("inf:runbooks:files", [personal])).toEqual([file]);
-    expect(await view.invoke("inf:runbooks:files", [builtin])).toContain("runbook.json");
+    expect(await view.invoke("gm:runbooks:files", [personal])).toEqual([file]);
+    expect(await view.invoke("gm:runbooks:files", [builtin])).toContain("runbook.json");
     symlinkSync(other, join(root, "elsewhere"), folderLinkType());
     linkSync(join(other, "notes.md"), join(root, "alias.md"));
-    expect(await view.invoke("inf:runbooks:files", [personal])).toEqual([file]);
+    expect(await view.invoke("gm:runbooks:files", [personal])).toEqual([file]);
     // Every path through two levels of this tree, including links, dot segments and empty names.
     const segments = ["field-notes", "guides", "elsewhere", "..", ".", ""];
     const prefixes = [
@@ -179,18 +179,18 @@ describe("a paired window controls the first mate's settings after a safe-mode b
     for (const prefix of prefixes) {
       for (const leaf of ["notes.md", "alias.md"]) {
         const name = prefix + leaf;
-        const read = view.invoke("inf:runbooks:read", [personal, name, 0]);
+        const read = view.invoke("gm:runbooks:read", [personal, name, 0]);
         if (name === file)
           expect(Buffer.from((await read).data, "base64")).toEqual(readFileSync(inside));
         else await expect(read, name).rejects.toThrow();
       }
     }
     for (const name of ["..\\notes.md", outside, "field-notes/../../notes.md"]) {
-      await expect(view.invoke("inf:runbooks:read", [personal, name, 0])).rejects.toThrow();
+      await expect(view.invoke("gm:runbooks:read", [personal, name, 0])).rejects.toThrow();
     }
-    await expect(view.invoke("inf:runbooks:read", [builtin, file, 0])).rejects.toThrow();
+    await expect(view.invoke("gm:runbooks:read", [builtin, file, 0])).rejects.toThrow();
     await expect(
-      view.invoke("inf:runbooks:files", [{ kind: "builtin", id: "../field-notes" }]),
+      view.invoke("gm:runbooks:files", [{ kind: "builtin", id: "../field-notes" }]),
     ).rejects.toThrow();
   }, 30_000);
 });

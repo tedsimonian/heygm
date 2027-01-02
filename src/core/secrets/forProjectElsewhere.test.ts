@@ -8,16 +8,16 @@ import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { earlierAllow } from "../../../tests/helpers/earlierDecision";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { CONTRACT_CHANGES, listsChange } from "../connection/contractChanges";
-import { SecretUsesThere } from "../helper/secretUses";
-import { usesForComputer } from "../orchestrator/crewToolHooks";
+import { usesForComputer } from "../orchestrator/studioToolHooks";
+import { SecretUsesThere } from "../workMode/secretUses";
 import { ProtectedSecrets } from "./protected";
 import { SECRET_REQUEST_LIFETIME_MS, type UseComputer } from "./requests";
 import { SecretsSettings } from "./settings";
 import { placedCopyOf } from "./wiring";
 
-// Intent: INF-10598's approved plan, part 2, for the outside request #532
+// Intent: An approved plan, part 2, for the outside request #532
 // (asked again and again for the same secret, on a Mac and a Linux computer
-// that run work), with the captain's answer to its question 1, "Every
+// that run work), with the person's answer to its question 1, "Every
 // computer where the run is identical": Always allow on a run inside a task's
 // working copy on a computer that runs work saved the project key, so a later
 // task of the same project runs the unchanged script with no card, there and
@@ -25,7 +25,7 @@ import { placedCopyOf } from "./wiring";
 // arguments, another project and a copy whose real path differs from the
 // roster's each ask; a decision saved before keeps matching, and a Never
 // saved for the run on another computer outranks the project key's Allow
-// there. Since INF-15946's plan, part 1, Always allow sets the key to Always
+// there. Since a plan, part 1, Always allow sets the key to Always
 // allowed instead, and decisions saved before keep matching, so each case
 // starts from the decision an earlier build saved (`saveEarlierAllow`).
 // The home's Secrets and the work computer's command are the real owners,

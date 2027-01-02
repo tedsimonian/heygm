@@ -13,7 +13,7 @@ import { allowIntegrationReads } from "../../../../../tests/helpers/integrationA
 
 /**
  * The account rule, checked on every sequence of events up to its bound
- * (method bounded; INF-14501's approved plan, part 2: "a Google request
+ * (method bounded; an approved plan, part 2: "a Google request
  * carries only the sign-in of the row it was called on, made with that
  * row's own client"):
  *

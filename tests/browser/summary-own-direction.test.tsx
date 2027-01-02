@@ -4,14 +4,14 @@ import type { TaskDetail } from "@shared/tasks";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { expect, onTestFinished, test } from "vitest";
-import { CREW_HOVER } from "../../src/renderer/src/character/crew/hoverMeasures";
+import { STUDIO_HOVER } from "../../src/renderer/src/character/studio/hoverMeasures";
 import { TaskFactRows } from "../../src/renderer/src/design/core/TaskFacts";
 import { speak } from "./languageSweep";
 import "../../src/renderer/src/design/styles.css";
-import "../../src/renderer/src/character/crew/summary.css";
+import "../../src/renderer/src/character/studio/summary.css";
 
 /**
- * INF-17855: "On the desktop in Arabic, a crew summary's English line or plan
+ * "On the desktop in Arabic, a studio summary's English line or plan
  * label that is too long keeps its beginning and ends in an ellipsis, as on
  * Android and the iPhone." The words took the page's right-to-left direction,
  * so the browser cut them at their left, where English begins: a Now line
@@ -20,7 +20,7 @@ import "../../src/renderer/src/character/crew/summary.css";
  * Now, each row still begins at the side the app's language reads from, and
  * the last ends in its full stop.
  *
- * Data: a crewmate's English Now line, current step and step names, each
+ * Data: a helper's English Now line, current step and step names, each
  * longer than its room on the summary, and a title and a record's Now of several rows.
  * Layer: the facts' own rows in one page with the window's stylesheets, at
  * the summary's widest and at a record's width.
@@ -69,7 +69,7 @@ function drawn<T>(className: string, width: number, read: (host: HTMLElement) =>
       root.render(
         <TaskFactRows
           facts={taskFactsOf(
-            detail(PLAN, className === "fm-crew-summary" ? NOW : RECORD_NOW),
+            detail(PLAN, className === "gm-studio-summary" ? NOW : RECORD_NOW),
             (model) => model,
           )}
           withTask
@@ -124,7 +124,7 @@ test("in Arabic and English, a cut English line on the summary keeps its start",
   const faults: string[] = [];
   for (const tag of ["ar", "en"]) {
     speak(tag);
-    drawn("fm-crew-summary", CREW_HOVER.maxWidthPx, (host) => {
+    drawn("gm-studio-summary", STUDIO_HOVER.maxWidthPx, (host) => {
       const at = (selector: string) => host.querySelector<HTMLElement>(selector);
       const own = [
         ...cutFaults("Now", at('[data-task-fact="now"]')),
@@ -181,10 +181,10 @@ test("in Arabic, an English title and Now line of several rows begin at the righ
   onTestFinished(() => speak("en"));
   speak("ar");
   const faults = [
-    ...drawn("fm-crew-summary", CREW_HOVER.maxWidthPx, (host) =>
+    ...drawn("gm-studio-summary", STUDIO_HOVER.maxWidthPx, (host) =>
       rowFaults("the summary's title", host.querySelector<HTMLElement>('[data-task-fact="task"]')),
     ),
-    ...drawn("fm-record-facts", 280, (host) =>
+    ...drawn("gm-record-facts", 280, (host) =>
       rowFaults("the record's Now", host.querySelector<HTMLElement>('[data-task-fact="now"]')),
     ),
   ];

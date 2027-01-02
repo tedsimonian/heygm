@@ -4,7 +4,7 @@ import XCTest
 extension PhoneJourney {
     /// The first screen's sample (docs/ios.md, "The sample"): made-up cards, tasks and Activity drawn by the app's own
     /// views, with no computer joined. Data: the sample's own English words. Completion: an answered card leaves and its
-    /// task is done, a started task's Crewmate tab reads, a message gets the sample's fixed reply, Settings links the
+    /// task is done, a started task's Helper tab reads, a message gets the sample's fixed reply, Settings links the
     /// privacy policy and asks for no notifications, and leaving from the line under the bar or from Your computer
     /// returns to the first screen. On an iPad, the one with a keyboard's focus, the sample opens and leaves by keys
     /// (docs/keyboard.md, "A new feature"). The disposable test home stays unjoined.
@@ -36,15 +36,15 @@ extension PhoneJourney {
         waitUntilEnabled(choose)
         picture("sample-home")
 
-        // INF-14415 (docs/sharing.md, "A report of a model's words"): the sample shows Report too, and its Send, once a
+        // An earlier task (docs/sharing.md, "A report of a model's words"): the sample shows Report too, and its Send, once a
         // reason is picked, says the sample sends nothing; on an iPad, Command-Return sends.
         let flag = app.buttons["card-report"]
-        XCTAssertTrue(flag.waitForPresence(timeout: 10), "The sample's first mate card offers Report: \(app.debugDescription)")
+        XCTAssertTrue(flag.waitForPresence(timeout: 10), "The sample's GM card offers Report: \(app.debugDescription)")
         tapOnPhone(flag)
         let reportSend = app.buttons["report-send"]
         XCTAssertTrue(reportSend.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(reportSend.isEnabled, "Send waits for a reason")
-        XCTAssertEqual(app.staticTexts["report-fact-2"].label, "That your first mate wrote it")
+        XCTAssertEqual(app.staticTexts["report-fact-2"].label, "That your GM wrote it")
         XCTAssertEqual(app.staticTexts["report-fact-4"].label, "This phone’s kind and the version of HeyGM on Sample computer")
         let offensive = app.buttons["report-reason-offensive"]
         tapOnPhone(offensive)
@@ -87,14 +87,14 @@ extension PhoneJourney {
         XCTAssertTrue(newsletter.label.contains("Write the spring newsletter"), newsletter.label)
         XCTAssertFalse(app.buttons["group-waiting"].exists, "Nothing waits on you once the photo card is answered")
         picture("sample-tasks")
-        // A started task's record reads its Crewmate tab with no fault line.
+        // A started task's record reads its Helper tab with no fault line.
         tapOnPhone(newsletter)
-        let crewmateTab = app.buttons["record-tab-crewmate"]
-        XCTAssertTrue(crewmateTab.waitForPresence(timeout: 10), app.debugDescription); tapOnPhone(crewmateTab)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: crewmateTab, timeout: 10), .completed)
+        let helperTab = app.buttons["record-tab-helper"]
+        XCTAssertTrue(helperTab.waitForPresence(timeout: 10), app.debugDescription); tapOnPhone(helperTab)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: helperTab, timeout: 10), .completed)
         XCTAssertTrue(app.staticTexts["No session lines to show yet."].waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertFalse(app.staticTexts["This crewmate's session could not be read."].exists, app.debugDescription)
-        picture("sample-crewmate")
+        XCTAssertFalse(app.staticTexts["This helper's session could not be read."].exists, app.debugDescription)
+        picture("sample-helper")
         tapOnPhone(app.buttons["close-record"])
         tab("Activity")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "identifier == 'activity-text' AND label CONTAINS %@",
@@ -103,7 +103,7 @@ extension PhoneJourney {
 
         // Settings opens from the keyboard; About links the privacy policy, and the computer's page leaves the sample.
         try await pressPhoneKey(",", modifiers: .command, in: app)
-        // INF-14041: the First mate side shows the sample computer's own row, and none of the pages a computer answers.
+        // The GM side shows the sample computer's own row, and none of the pages a computer answers.
         XCTAssertTrue(app.buttons["phone-settings-computer"].waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(app.buttons["phone-settings-integrations"].exists, "The sample shows only this phone's own pages")
         showThisPhoneSide()
@@ -114,7 +114,7 @@ extension PhoneJourney {
         let about = app.buttons["phone-settings-about"]
         tapOnPhone(about)
         XCTAssertTrue(app.links["privacy-policy"].waitForPresence(timeout: 10), app.debugDescription)
-        // INF-7401's approved plan, piece 6: About links the live App Store listing in the phone's words.
+        // An approved plan, piece 6: About links the live App Store listing in the phone's words.
         let appStore = app.links["app-store"]
         XCTAssertTrue(appStore.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(appStore.label, "HeyGM on the App Store")

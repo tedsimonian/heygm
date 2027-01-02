@@ -12,7 +12,7 @@ export function onCardButtons(entry: Element, node: unknown): boolean {
   return node instanceof Element && entry.contains(node) && node.closest(CARD_BUTTONS) !== null;
 }
 
-/** The least the card's field keeps beside the count and Decline (INF-9039's room for words). */
+/** The least the card's field keeps beside the count and Decline (an earlier task's room for words). */
 export const FIELD_KEEPS = 280;
 /** The least it keeps beside every button, so its words and the attach button stay readable. */
 const ROW_FIELD_KEEPS = 220;

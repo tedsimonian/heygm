@@ -3,11 +3,11 @@ import { formatDurationShort } from "@shared/quotaSignals";
 import { BATCH_TURN_WORDS, type TurnBehind } from "./words";
 
 /**
- * How long a write a crewmate's request asked for may wait for its turn before it leaves the
- * queue unrun (INF-17002): well inside the home's five-minute limit on the request, so the
- * crewmate hears that nothing was recorded rather than that it may have been.
+ * How long a write a helper's request asked for may wait for its turn before it leaves the
+ * queue unrun: well inside the home's five-minute limit on the request, so the
+ * helper hears that nothing was recorded rather than that it may have been.
  */
-export const CREW_WRITE_TURN_MS = 2 * 60_000;
+export const STUDIO_WRITE_TURN_MS = 2 * 60_000;
 
 /**
  * The work that takes a turn at a project's batch record (docs/forge.md, "Batches of your
@@ -18,15 +18,15 @@ export type TurnKind =
   | "pass"
   /** Work the app started beside the passes, such as an early run with a held batch's fix. */
   | "job"
-  /** A change to the record someone waits on, such as the captain's approval joining the line. */
+  /** A change to the record someone waits on, such as the person's approval joining the line. */
   | "write"
   /**
-   * A write a crewmate's request asked for: inside that request it leaves the queue unrun once
-   * it has waited `CREW_WRITE_TURN_MS`, or once the home gave up on the request.
+   * A write a helper's request asked for: inside that request it leaves the queue unrun once
+   * it has waited `STUDIO_WRITE_TURN_MS`, or once the home gave up on the request.
    */
-  | "crew";
+  | "studio";
 
-/** The crewmate request a turn is asked inside (`currentRequest`, src/core/session/requestLimit.ts). */
+/** The helper request a turn is asked inside (`currentRequest`, src/core/session/requestLimit.ts). */
 export type TurnRequest = {
   /** Names the request's step; naming one is progress on it. */
   step: (step: string) => void;
@@ -38,7 +38,7 @@ export type BatchTurnsOptions = {
   now: () => number;
   /** A project's name, as a waiting step names it. */
   name: (repoId: string) => string;
-  /** The crewmate request running now, if any. Absent, no turn is inside one. */
+  /** The helper request running now, if any. Absent, no turn is inside one. */
   request?: () => TurnRequest | undefined;
   /** A cancellable timer for deterministic checks; absent, `setTimeout`. */
   schedule?: (ms: number, run: () => void) => () => void;
@@ -54,7 +54,7 @@ type Line = {
   pass?: { turn: Turn; done: Promise<void> };
 };
 
-/** A pass at least this long writes each of its phases' times to the app's log (INF-17002). */
+/** A pass at least this long writes each of its phases' times to the app's log. */
 export const SLOW_PASS_MS = 60_000;
 
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
@@ -81,7 +81,7 @@ export function passPhases(repoId: string, now: () => number) {
   };
 }
 
-/** A crewmate's write that left the line unrun; its words say nothing of it was recorded. */
+/** A helper's write that left the line unrun; its words say nothing of it was recorded. */
 export class BatchTurnDropped extends Error {}
 
 function scheduleTimeout(ms: number, run: () => void): () => void {
@@ -97,7 +97,7 @@ function scheduleTimeout(ms: number, run: () => void): () => void {
  *
  * A waiting turn starts from the end of the turn before it, so each one's work runs in the
  * async context of its own ask (`inAsk`): otherwise it would run in the context of whoever
- * began the busy stretch, inside that crewmate request's limit, whose signal the host's calls
+ * began the busy stretch, inside that helper request's limit, whose signal the host's calls
  * join (`requestAbort`), and whose `currentRequest` a later write would read.
  */
 export class BatchTurns {
@@ -111,7 +111,7 @@ export class BatchTurns {
   }
 
   /**
-   * A turn for `work` of `kind`; answers what it answered, or why a crew write left unrun.
+   * A turn for `work` of `kind`; answers what it answered, or why a studio write left unrun.
    * `taskId` is the task a write may put in the record: a write that can add one always names
    * it, since `writing` answers a later ask for that task from it.
    */
@@ -143,15 +143,15 @@ export class BatchTurns {
       if (running && request && kind !== "job") {
         const behind = this.behind(repoId, running, line.writes.length - 1);
         request.step(BATCH_TURN_WORDS.waiting(behind));
-        if (kind === "crew") {
+        if (kind === "studio") {
           const drop = () => {
             const at = queue.indexOf(turn);
             if (at < 0) return;
             queue.splice(at, 1);
             release();
-            reject(new BatchTurnDropped(BATCH_TURN_WORDS.dropped(behind, CREW_WRITE_TURN_MS)));
+            reject(new BatchTurnDropped(BATCH_TURN_WORDS.dropped(behind, STUDIO_WRITE_TURN_MS)));
           };
-          const cancel = (this.options.schedule ?? scheduleTimeout)(CREW_WRITE_TURN_MS, drop);
+          const cancel = (this.options.schedule ?? scheduleTimeout)(STUDIO_WRITE_TURN_MS, drop);
           request.signal.addEventListener("abort", drop, { once: true });
           release = () => {
             cancel();

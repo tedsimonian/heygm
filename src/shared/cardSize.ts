@@ -6,10 +6,10 @@ import { servedNumber } from "./i18n/format";
 import { FRAME_TEMPLATE_MAX_BYTES } from "./plugins/frameDocument";
 
 /**
- * Every card is measured before it is shown (INF-3887): the window refuses a
+ * Every card is measured before it is shown: the window refuses a
  * card frame whose markup is longer than `FRAME_TEMPLATE_MAX_BYTES`, so a card
  * past it is handed back to its author with its size, the limit and each
- * part's size, and the captain never sees a card that cannot open. The
+ * part's size, and the person never sees a card that cannot open. The
  * measure reads the same markup function and the same limit the window does.
  */
 

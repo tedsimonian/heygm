@@ -2,7 +2,7 @@ import Foundation
 import XCTest
 @testable import HeyGMKit
 
-/// INF-1903: a phone on mobile data reaches its Mac at a Tailscale address (100.64.0.0/10), which iOS's
+/// A phone on mobile data reaches its Mac at a Tailscale address (100.64.0.0/10), which iOS's
 /// transport security does not count as local, so it ran its own trust check on the Mac's self-signed
 /// certificate after the pin matched and reset every connection. `127.1` is the test home's loopback
 /// written in a form iOS likewise does not count as local, so this app-hosted test, under the app's own

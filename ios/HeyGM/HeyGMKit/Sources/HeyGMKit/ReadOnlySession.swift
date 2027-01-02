@@ -12,7 +12,7 @@ import Observation
     /// Supplies the embedded Tailscale loopback proxy when the Tailscale step starts (1.5 s into a round), waiting for a starting device within the round.
     @ObservationIgnored public var tailscaleProxyProvider: (@MainActor () async -> PhoneTailscaleProxy?)?
     public private(set) var mac: JoinedMac
-    /// What the screens show: the home's last snapshot with the captain's pending intents folded over it (INF-2553).
+    /// What the screens show: the home's last snapshot with the person's pending intents folded over it.
     public private(set) var cards: [PhoneCard] = [] { didSet { settleHome() } }
     public private(set) var activity: [ActivityLine] = []
     public private(set) var threads: [String: PhoneJSON] = [:] {
@@ -34,19 +34,19 @@ import Observation
         // `settleHome` works out first.
         didSet { settleHome(); readStripForFocus() }
     }
-    /// INF-2820 piece 2, the captain's "Its own, saved on the phone for each computer": the project last picked in the
+    /// The person's "Its own, saved on the phone for each computer": the project last picked in the
     /// Filter sheet for this computer, kept on the phone by its pin; `projectFocus` is the one that holds.
     public var savedProjectFocus: String? {
         didSet {
             PhoneProjectFocus.save(savedProjectFocus, computer: mac.pin)
-            // A card pointed at stays on Home only until the focus changes (INF-2820 piece 3), so a return to the
+            // A card pointed at stays on Home only until the focus changes, so a return to the
             // earlier project holds it again.
             if savedProjectFocus != oldValue { letThrough = PhoneProjectFocus.LetThrough() }
             settleHome()
             readStripForFocus()
         }
     }
-    /// The held cards the captain pointed at under the focus that holds now (`pointAt`).
+    /// The held cards the person pointed at under the focus that holds now (`pointAt`).
     public private(set) var letThrough = PhoneProjectFocus.LetThrough() { didSet { settleHome() } }
     /// What the bar, Home and the Filter read of the board, worked out again when what it rests on changes (`PhoneHomeReadings`).
     private let homeReadings = PhoneHomeReadings()
@@ -71,7 +71,7 @@ import Observation
         didSet { call.turned(from: oldValue, to: lastTurn) }
     }
     public private(set) var firstRun: PhoneFirstRun?
-    /// INF-6366: the conversation's newest rounds for the strip, nil before the first read and while the computer
+    /// The conversation's newest rounds for the strip, nil before the first read and while the computer
     /// cannot answer it; the strip then shows the last turn alone (`stripRounds`).
     public private(set) var stripPage: [PhoneConversationRound]?
     /// The last turn as `stripPage` was read, which says which of its messages were sent since (`sentSince`).
@@ -84,19 +84,19 @@ import Observation
     @ObservationIgnored private var stripOwed = false
     /// False once this connection's computer refused the read: an older one, which answers it at no later ask.
     @ObservationIgnored private var conversationReadable = true
-    /// INF-2553: the home's own snapshots, never edited; the shown values above are these with `intents` folded over.
+    /// The home's own snapshots, never edited; the shown values above are these with `intents` folded over.
     @ObservationIgnored private var syncedCards: [PhoneCard] = [] {
-        // INF-5445 piece 2: a card or opening the phone did not hold before may have a draft it never read.
+        // A card or opening the phone did not hold before may have a draft it never read.
         didSet { if cardDrafts.cards(syncedCards) { readDrafts() } }
     }
     @ObservationIgnored private var syncedThreads: [String: PhoneJSON] = [:]
     @ObservationIgnored private var syncedBoard: PhoneBoard?
     @ObservationIgnored private var syncedTurn: PhoneLastTurn?
-    /// The captain's changes this phone already shows and its computer has not yet confirmed, in the order sent.
+    /// The person's changes this phone already shows and its computer has not yet confirmed, in the order sent.
     public internal(set) var ledger = PhoneIntentLedger()
     /// Why a change shown at the tap was taken back: the home refused it, or could not confirm it after reconnecting.
     public var changeNotice: PhoneChangeNotice?
-    /// INF-2553, the captain's pick: an iPhone on its side shows no notice pill, so the same words stay on the place's
+    /// The person's pick: an iPhone on its side shows no notice pill, so the same words stay on the place's
     /// own line (`PhoneIntent.place`) until that place's next change or the upright pill shows them, never cleared unseen.
     public internal(set) var takenBack: [String: String] = [:]
     @ObservationIgnored var restorers: [Int: @MainActor () -> Void] = [:]
@@ -104,14 +104,14 @@ import Observation
     @ObservationIgnored private(set) var welcomes = 0
     /// The journal's newest push when the last welcome came: the pushes up to it are replayed catch-up.
     @ObservationIgnored private var welcomeSeq = 0
-    /// Only the home's busy snapshot or numbered firstmate_state event establishes a conversational turn.
+    /// Only the home's busy snapshot or numbered gm_state event establishes a conversational turn.
     /// An older home keeps event-only activity; there is still no phone dictation/listening signal.
-    public private(set) var firstmateBusy = false
-    public private(set) var firstmateObserved = false
-    /// INF-3011: the first mate is shortening its conversation (`firstmate_state` folding), heard live only;
-    /// `firstmateFoldStarts` counts each start, so one heard starting and ending at once still plays the cinch.
-    public private(set) var firstmateFolding = false
-    public private(set) var firstmateFoldStarts = 0
+    public private(set) var gmBusy = false
+    public private(set) var gmObserved = false
+    /// The GM is shortening its conversation (`gm_state` folding), heard live only;
+    /// `gmFoldStarts` counts each start, so one heard starting and ending at once still plays the cinch.
+    public private(set) var gmFolding = false
+    public private(set) var gmFoldStarts = 0
     public private(set) var computers: [PhoneComputerPresence] = []
     /// Every welcome settles its initial roster rather than replaying arrivals or packets.
     public private(set) var sceneGeneration = 0
@@ -125,14 +125,14 @@ import Observation
     /// computer that runs work, an automation or a project. The page that is open reads again.
     public private(set) var settingsRevision = 0
     /// The pushes and events the computer's own Settings pages read again on.
-    private static let settingsPushes: Set<String> = ["inf:quota", "inf:models:changed", "inf:devices:sign-ins"]
+    private static let settingsPushes: Set<String> = ["gm:quota", "gm:models:changed", "gm:devices:sign-ins"]
     private static let settingsEvents: Set<String> = [
-        "firstmate_note", "personalized", "repo_setup", "repo_configured", "repo_runs_on", "repo_batch", "repo_queue", "repo_unregistered",
+        "gm_note", "personalized", "repo_setup", "repo_configured", "repo_runs_on", "repo_batch", "repo_queue", "repo_unregistered",
     ]
     /// The event types that changed Activity when computers began stamping pushes (`feed-push-stamp`), read only for a
     /// computer from before then. Frozen: a later kind of Activity line comes with the stamp.
     nonisolated static let feedEventsBeforeStamp: Set<String> = [
-        "task_event", "firstmate_note", "memory_noted", "personalized", "user_turn", "repo_setup", "repo_configured",
+        "task_event", "gm_note", "memory_noted", "personalized", "user_turn", "repo_setup", "repo_configured",
         "repo_runs_on", "repo_unregistered", "device_joined", "device_setup", "device_update", "device_connection",
         "device_left", "device_ability", "device_scheduler", "device_reset_removal", "device_signed_in", "device_signed_out",
         "turn_failed",
@@ -142,7 +142,7 @@ import Observation
     /// stamp the event types it changed Activity on.
     nonisolated static func changesFeed(_ frame: [String: Any], stamped: Bool) -> Bool {
         if stamped { return frame["changesFeed"] as? Bool == true }
-        guard frame["channel"] as? String == "inf:event", let event = frame["payload"] as? [String: Any],
+        guard frame["channel"] as? String == "gm:event", let event = frame["payload"] as? [String: Any],
               let type = event["type"] as? String, feedEventsBeforeStamp.contains(type) else { return false }
         return type != "task_event" || event["feed"] as? Bool == true
     }
@@ -151,7 +151,7 @@ import Observation
     /// The contract the computer's welcome said it speaks, which names the side a reads-only phone updates.
     public private(set) var homeVersion: String?
     public var notice: PhoneNotice?
-    /// INF-2631: what this phone's usage events say of it; nil sends none.
+    /// What this phone's usage events say of it; nil sends none.
     public var usage: PhoneUsage?
     @ObservationIgnored private var usageWaiting = PhoneDiagnosticsQueue()
     /// The computer's welcome named the change that takes a phone's usage events.
@@ -160,38 +160,38 @@ import Observation
     var seenCards = Set<String>()
     public private(set) var sharedCardSeen = false
     struct OwedSighting: Hashable { let card: String; let lifecycle: String; let update: String }
-    /// Sightings the computer did not take, sent again the next time it comes back in reach (INF-7399): without them
+    /// Sightings the computer did not take, sent again the next time it comes back in reach: without them
     /// a card the person read stayed new on the phone.
     @ObservationIgnored var owedSightings: Set<OwedSighting> = []
-    /// INF-3296's phone piece: the home takes typed notes on a card's reply and keeps them on its thread, so a card
+    /// An earlier task's phone piece: the home takes typed notes on a card's reply and keeps them on its thread, so a card
     /// offers Point at and Annotate; a home without them sends its notes as plain Pointed at lines.
     public private(set) var cardNotes = false
-    /// The home reads a skipped question's answer marked skipped (`card-answer-skipped`, INF-4425); one that does not reads
+    /// The home reads a skipped question's answer marked skipped (`card-answer-skipped`); one that does not reads
     /// answers strictly, so a click and a reply leave the mark out there.
     public private(set) var homeReadsSkips = false
-    /// INF-5608 piece 2: the home takes a card button's press that carries the field's photos and queued notes
+    /// The home takes a card button's press that carries the field's photos and queued notes
     /// (`choice-attachments`); against one that does not, the buttons wait while either waits, as the Mac's do.
     public private(set) var homeTakesChoiceAttachments = false
     /// The home takes a whole set of pictures in one message, up to `PhoneLimits.messagePictures` together
     /// (`message-picture-sets`); against one that does not, each box takes `PhoneLimits.images` (`PhonePictureBudget`).
     public private(set) var homeTakesPictureSets = false
-    /// The home takes a Crewmate tab line of pictures alone (`crewmate-tab-files`), so the record's steer box offers Photos.
-    public private(set) var homeTakesCrewmateFiles = false
-    /// Whether the home answers a Crewmate tab read that names the transcript it holds (`crewmate-transcript-held`).
+    /// The home takes a Helper tab line of pictures alone (`helper-tab-files`), so the record's steer box offers Photos.
+    public private(set) var homeTakesHelperFiles = false
+    /// Whether the home answers a Helper tab read that names the transcript it holds (`helper-transcript-held`).
     public private(set) var homeHoldsTranscripts = false
-    /// INF-5445 piece 2: each open card's unsent picks, the words in its field and its queued notes, which follow the
-    /// captain between the phone and every other screen through a computer whose welcome lists `card-drafts`
+    /// Each open card's unsent picks, the words in its field and its queued notes, which follow the
+    /// person between the phone and every other screen through a computer whose welcome lists `card-drafts`
     /// (docs/ios.md, "Unsent picks on the phone"); a computer without it leaves them on this phone, in memory, as before.
     @ObservationIgnored public private(set) var cardDrafts: PhoneCardDrafts!
     @ObservationIgnored private var homeKeepsDrafts = false
     /// The computer stamps each push that changes Activity (`feed-push-stamp`), so its own rule decides when Activity reads again.
     @ObservationIgnored private var homeStampsFeed = false
-    /// INF-6763's plan, part 3: the computer takes back the captain's newest message (`take-back-message`), so the strip
+    /// A plan, part 3: the computer takes back the person's newest message (`take-back-message`), so the strip
     /// offers the revert icon and Edit while changes are on.
     public private(set) var homeTakesBack = false
-    /// The call with the first mate this phone holds, if any (docs/live-voice.md, "From a phone").
+    /// The call with the GM this phone holds, if any (docs/live-voice.md, "From a phone").
     public let call = PhoneCall()
-    /// The first mate's computer runs a build that offers calls (docs/live-voice.md, "Where calls are offered"): asked
+    /// The GM's computer runs a build that offers calls (docs/live-voice.md, "Where calls are offered"): asked
     /// each time it is in reach, of a computer whose welcome lists `calls-offered`, and false until one says so.
     public private(set) var homeOffersCalls = false
     @ObservationIgnored private var homeSaysCalls = false
@@ -201,20 +201,20 @@ import Observation
     public var offersCall: Bool { homeOffersCalls && canChange && !isSample }
     /// Whether the revert icon and Edit may stand beside the newest message now.
     public var canTakeBack: Bool { homeTakesBack && canChange }
-    /// How the computer's own crew animation groups the crew (`crew-grouping`, docs/ios.md, "Grouping the crew"), as
+    /// How the computer's own studio animation groups the studio (`studio-grouping`, docs/ios.md, "Grouping the studio"), as
     /// heard at the welcome or in a look push; nil until heard. A device that has not chosen its own starts from it,
-    /// once (`PhoneCrewGrouping`); this device's choice is never sent to the computer.
-    public private(set) var crewGrouping: String?
+    /// once (`PhoneStudioGrouping`); this device's choice is never sent to the computer.
+    public private(set) var studioGrouping: String?
     /// Whether the computer answers its grouping, so the phone's Appearance offers its own choice.
-    public private(set) var homeGroupsCrew = false
+    public private(set) var homeGroupsStudio = false
     /// Whether the computer counts a saved interval rule's preview from that rule's own next run when the phone names
     /// the rule beside its schedule (`automation-preview-rule`); a computer without it refuses the rule's id.
     public private(set) var homePreviewsRule = false
     /// The Mac's stage rule: a new card waits for its author's close-out, but a replied-under card stays.
-    /// A minimized card leaves the phone's stack and count too (INF-944 item 3).
+    /// A minimized card leaves the phone's stack and count too.
     /// Worked out when the cards change (`settleHome`), not at each reading: one redraw of Home reads it many times.
     public private(set) var openStack: [PhoneCard] = []
-    /// Home's row, pager and NEW count: `openStack` less the cards the project focus holds back (INF-2820 piece 3). A
+    /// Home's row, pager and NEW count: `openStack` less the cards the project focus holds back. A
     /// held card is neither closed, put aside nor written, so every other screen sees it as before.
     public private(set) var stack: [PhoneCard] = []
 
@@ -237,9 +237,9 @@ import Observation
     /// The task `id` a card is about (`PhoneHomeReadings.cardTask`).
     public func cardTask(_ id: String) -> PhoneCardTask? { homeReadings.cardTask(id) { board } }
 
-    /// A card the captain pointed at comes forward on Home without moving the focus, until the focus changes: a
+    /// A card the person pointed at comes forward on Home without moving the focus, until the focus changes: a
     /// notification's or the in-app notice's tap, a Tasks row, a record's Cards row, a Conversation tile, a panel or the
-    /// first mate showing it. Called before the card is looked for on the stack, so a held one is there to show.
+    /// GM showing it. Called before the card is looked for on the stack, so a held one is there to show.
     public func pointAt(_ card: String) { letThrough.point(at: card, under: projectFocus) }
     public var unreadCards: Int { stack.filter { !hasSeen($0) }.count }
     public var canChange: Bool { contact == "in-reach" && access == "full" }
@@ -250,10 +250,10 @@ import Observation
     public var messagesWhileReading: Bool { contact == "in-reach" && access != "full" && homeHearsWhileReading }
     /// Whether the message box sends: everything while changes are on, plain words while `messagesWhileReading`.
     public var canMessage: Bool { canChange || messagesWhileReading }
-    /// INF-7418: the computer is in reach and what this phone shows of it is current: every first read, the board
+    /// The computer is in reach and what this phone shows of it is current: every first read, the board
     /// included, has answered and no catch-up is still being read, so Check what's waiting answers from it.
     public var readsCurrent: Bool { contact == "in-reach" && caughtUp && catchingUp == nil && held == nil }
-    /// The line under the message box: that the first mate still hears this phone, or why changes are off.
+    /// The line under the message box: that the GM still hears this phone, or why changes are off.
     public var messageLine: String? {
         guard reach == "in-reach", messagesWhileReading else { return nil }
         return PhoneUpdate.side(phone: PhoneContract.version, computer: homeVersion).hearsWords(computer: mac.name)
@@ -272,22 +272,22 @@ import Observation
             if contact == "in-reach" && oldValue != "in-reach" { sendOwedSightings() }
         }
     }
-    /// INF-4207 piece 9: a whole round failed to reach the home, and it has not answered since. A reopen, such as after
+    /// A whole round failed to reach the home, and it has not answered since. A reopen, such as after
     /// Face ID, says it is reaching again without the home answering, so what rests on the home being out of reach, Take
     /// over among it, stays until the home is in reach again. A deliberate stop, as when the background time ends, lost
     /// nothing, so it never sets this.
     public private(set) var homeLost = false
-    /// INF-4012's direction 1: the computer answers its own update's requests (`home-update`), said in its welcome or
+    /// The computer answers its own update's requests (`home-update`), said in its welcome or
     /// implied by the major that folded it in; `homeUpdate` is its last answer (docs/ios.md, "Updating the computer").
     public private(set) var homeUpdates = false
     public private(set) var homeUpdate: PhoneHomeUpdate?
-    /// INF-14651's plan, part 2: the computer answers Check for updates (`home-update-check`), which reads its release
+    /// A plan, part 2: the computer answers Check for updates (`home-update-check`), which reads its release
     /// source now; `homeUpdateChecking` while a pressed check reads there, and `homeUpdateCheckFailed` once one did not
     /// reach that source, until an answer from it comes, keeping the version known before.
     public private(set) var homeUpdateChecks = false
     public private(set) var homeUpdateChecking = false
     public private(set) var homeUpdateCheckFailed = false
-    /// INF-6888's part 3: the person's own color themes as the computer last worked them out, read from a computer whose
+    /// The person's own color themes as the computer last worked them out, read from a computer whose
     /// welcome lists `own-themes-worked` and again whenever its look changes; a computer without it leaves the list
     /// this phone last read from it (`PhoneOwnThemes`), which the app's appearance keeps.
     public private(set) var ownThemes: [PhoneOwnTheme]
@@ -310,12 +310,12 @@ import Observation
     public var homeUpdatePolls: Bool {
         homeUpdates && contact == "in-reach" && (homeUpdate?.underWay == true || access != "full")
     }
-    /// INF-2668, the captain's answer "about 20 s": what the reach line and Settings' value say. A connection
+    /// The person's answer "about 20 s": what the reach line and Settings' value say. A connection
     /// that was in reach keeps saying In reach while it redials, until the computer has been quiet for `patience`;
     /// only then do the words follow `contact`, so a cell pause passes unnoticed and a dead path is named within
     /// half a minute.
     public private(set) var reach = "reaching"
-    /// INF-4207 piece 2: after the words left In reach, how a welcome brings the phone level with the computer, until
+    /// After the words left In reach, how a welcome brings the phone level with the computer, until
     /// what it missed is read: `replay` while the missed pushes arrive, `reload` while it reads everything again. The
     /// patient `reach` says `catching-up` meanwhile, and says In reach only once the screens are current.
     public private(set) var catchingUp: String? {
@@ -323,22 +323,22 @@ import Observation
     }
     public private(set) var heardAt: Date?
     public private(set) var removed = false
-    /// How many times the computer came back in reach after the words said Out of reach (INF-589 item 12; INF-2668,
-    /// the captain's answer "only after the line said Out of reach"). A redial the words never showed is not a
+    /// How many times the computer came back in reach after the words said Out of reach (an earlier task,
+    /// the person's answer "only after the line said Out of reach"). A redial the words never showed is not a
     /// return, and neither is the ordinary reconnection when the app opens.
     public private(set) var returns = 0
     public var onMacChanged: ((JoinedMac) -> Void)?
     public var onRemoved: (() -> Void)?
-    /// The Mac's first mate reacted (a firstmate_emote), heard live; a replay on reconnect is not a reaction now.
+    /// The Mac's GM reacted (a gm_emote), heard live; a replay on reconnect is not a reaction now.
     public var onEmote: ((String) -> Void)?
     public var onSceneSignal: ((PhoneSceneSignal) -> Void)?
-    /// INF-3454: a sign-in page the computer would open for its view, heard live, and a sign-in there that stopped
+    /// A sign-in page the computer would open for its view, heard live, and a sign-in there that stopped
     /// waiting, heard live or replayed (docs/ios.md, "Google in Settings").
     public var onSignInPage: ((PhoneSignInPage) -> Void)?
     public var onSignInEnded: ((String) -> Void)?
     /// The computer takes a sign-in's return from this phone (`sign-in-return`), said in its welcome or folded into major 16.
     public private(set) var homeTakesSignInReturn = false
-    /// INF-4794: the computer takes this phone's push registration (`phone-push`), said in its welcome.
+    /// The computer takes this phone's push registration (`phone-push`), said in its welcome.
     public private(set) var homeTakesPushes = false
     /// The computer takes a report of a model's words (`output-report`; docs/sharing.md, "A report of a model's words").
     public private(set) var homeTakesReports = false
@@ -365,38 +365,38 @@ import Observation
     @ObservationIgnored var openOnReach: String?
     /// Counts the cards a notification's tap opened, so the workspace turns to Home for each.
     public internal(set) var pushOpens = 0
-    /// INF-3764: the home reads the board without its closed rows (`board-without-closed`), so the first board read
+    /// The home reads the board without its closed rows (`board-without-closed`), so the first board read
     /// leaves them out; `closedRowsWanted` is set once Tasks shows Done or a search on this connection, and reads them.
-    /// INF-3830 piece 2: the computer serves its panels to a phone (`panels-on-the-phone`), said in its welcome or folded
+    /// The computer serves its panels to a phone (`panels-on-the-phone`), said in its welcome or folded
     /// into major 16; an older computer shows no panel here (docs/ios.md, "Panels").
     public private(set) var servesPanels = false
-    /// INF-6295 piece A: the computer also serves the app's own panels it shows (`app-panels-on-the-phone`); an older one
-    /// answers only the captain's.
+    /// The computer also serves the app's own panels it shows (`app-panels-on-the-phone`); an older one
+    /// answers only the person's.
     public private(set) var servesAppPanels = false
     /// A panel's page is handed its granted settings: the computer takes a panel's change from a view
     /// (`panel-settings-from-a-view`) and its welcome gave this phone changes. Set at each welcome only, so a drop
     /// keeps the grant, as a Mac window keeps it, and a press meanwhile fails as any change does out of reach.
     public private(set) var panelChangesOn = false
-    /// The computer keeps the captain's first tap in a panel's page (`panel-pressed-once`) and serves it on the panel's
+    /// The computer keeps the person's first tap in a panel's page (`panel-pressed-once`) and serves it on the panel's
     /// entry, so a panel's page sends it (docs/live-prototype-security.md, "Sound"); an older computer keeps none.
     public private(set) var keepsPanelPresses = false
     /// Hears `panelChangesOn` change, so each panel's page is mounted again with its grant or without it.
     @ObservationIgnored public var onPanelGrant: (() -> Void)?
     /// The pushes a panel's page hears (`PhonePanelRequest.pushes`), in order: each live one alone, and a welcome's
-    /// replayed ones together once the replay is read (INF-6817 piece 2), and each welcome that reloads what the phone
+    /// replayed ones together once the replay is read, and each welcome that reloads what the phone
     /// held, after which every panel read runs again.
     @ObservationIgnored public var onPanelPush: (([PhonePanelPush]) -> Void)?
     @ObservationIgnored public var onPanelResync: (() -> Void)?
     /// A welcome reloaded what the phone held, and the pages hear it once the phone is back in reach: a page's store
-    /// catch-up lists its slice over `inf:plugins:db`, which is sent once and refused until then (INF-10410).
+    /// catch-up lists its slice over `gm:plugins:db`, which is sent once and refused until then.
     @ObservationIgnored private var resyncOnReach = false
-    /// INF-5531 piece 2: each crewmate card's page that reads live (`hearReads`) hears the same pushes and reloads.
+    /// Each helper card's page that reads live (`hearReads`) hears the same pushes and reloads.
     @ObservationIgnored private var readPages: [UUID: (push: (String, PhoneJSON) -> Void, resync: () -> Void)] = [:]
     /// The computer's panels, or a page reading as one, hear its pushes now (`PhoneFrame.decode`'s `panels`).
     private var panelsHear: Bool { (onPanelPush != nil || !readPages.isEmpty) && servesPanels }
     @ObservationIgnored private var homeLeavesClosed = false
     @ObservationIgnored private var closedRowsWanted = false
-    /// INF-6817 piece 2: the computer's welcome lists `catch-up-shown`, so it hears how long this phone's catch-up took.
+    /// The computer's welcome lists `catch-up-shown`, so it hears how long this phone's catch-up took.
     @ObservationIgnored private var homeHearsShown = false
     /// When this connection's hello went, until the phone has said how long its catch-up took to show.
     @ObservationIgnored private var helloSent: ContinuousClock.Instant?
@@ -421,10 +421,10 @@ import Observation
     @ObservationIgnored private var nextID = 0
     @ObservationIgnored private var pending: [Int: String] = [:]
     @ObservationIgnored private var order = ReadOrder()
-    /// INF-14706: board deltas the board held could not take while a board read was out. The read answers with the
+    /// Board deltas the board held could not take while a board read was out. The read answers with the
     /// board as the computer read it, and they fold onto it there (`resyncBoard`).
     @ObservationIgnored private var boardDeltasWaiting: [PhoneBoardDelta] = []
-    /// INF-14775: a catch-up shown while a board read is out keeps the board it showed until that read answers. A
+    /// A catch-up shown while a board read is out keeps the board it showed until that read answers. A
     /// replayed change with a gap before it, or a read still out when the connection ended, leaves the held board
     /// short of the computer's, and showing it as well changed the board twice.
     @ObservationIgnored private var boardAwaitsRead = false
@@ -454,13 +454,13 @@ import Observation
     /// When the computer last sent a frame or a part of one, which a pong is not.
     @ObservationIgnored private var framed: ContinuousClock.Instant?
     @ObservationIgnored private var reachTimer: Task<Void, Never>?
-    /// INF-2668: every first read, the board included, has answered since the last reload, so a replaying welcome
+    /// Every first read, the board included, has answered since the last reload, so a replaying welcome
     /// needs none of them.
     @ObservationIgnored private var caughtUp = false
     /// Reads that were still out when a connection ended; a replaying welcome sends them again without waiting on them.
     @ObservationIgnored private var owed = Set<String>()
     @ObservationIgnored private var reachWaiters: [UUID: CheckedContinuation<Void, Error>] = [:]
-    /// INF-2773, the captain's pick "keep what they showed, then change once when the catch-up is read": while a
+    /// The person's pick "keep what they showed, then change once when the catch-up is read": while a
     /// welcome's replay is read, its pushes update the synced copies and this record, and the screens change once.
     @ObservationIgnored private var held: HeldCatchUp?
     private struct HeldCatchUp {
@@ -477,7 +477,7 @@ import Observation
         /// The replayed pushes panels hear, handed to them in one call once the replay is read.
         var panelPushes: [PhonePanelPush] = []
     }
-    /// INF-3750's option A: the first reads In reach waits for, each small. The computer answers in the order asked,
+    /// The first reads In reach waits for, each small. The computer answers in the order asked,
     /// so these go before the task board, which on a large record outweighs them all and fills in once it arrives.
     private var reachReads: [String] {
         [PhoneContract.cards, PhoneContract.feed, PhoneRequest.lastTurn.rawValue, PhoneRequest.firstRun.rawValue]
@@ -574,7 +574,7 @@ import Observation
         homeUpdateCheckFailed = !PhoneHomeUpdate.answered(homeUpdate, since: before)
     }
 
-    /// Update: the computer saves its crew's work and installs the offered version, as its own Version row does.
+    /// Update: the computer saves its studio's work and installs the offered version, as its own Version row does.
     public func installHomeUpdate() async throws {
         guard homeUpdates else { throw PhoneError.unavailable }
         homeUpdate = try await request(.homeUpdateInstall, as: PhoneHomeUpdate.self)
@@ -619,7 +619,7 @@ import Observation
         }
     }
 
-    /// INF-5531 piece 2: a crewmate card's page whose body reads live hears each push a panel's page hears, and each
+    /// A helper card's page whose body reads live hears each push a panel's page hears, and each
     /// reload, until `stopHearingReads` with the returned id.
     public func hearReads(push: @escaping (String, PhoneJSON) -> Void, resync: @escaping () -> Void) -> UUID {
         let id = UUID()
@@ -628,7 +628,7 @@ import Observation
     }
     public func stopHearingReads(_ id: UUID) { readPages[id] = nil }
 
-    /// INF-3830 piece 2: one of the asks a panel's page makes, on a channel the generated list allows. A read waits for
+    /// One of the asks a panel's page makes, on a channel the generated list allows. A read waits for
     /// the computer to be in reach and asks again after a reconnect, so a panel out of reach keeps what it last drew; a
     /// change is sent once and never repeated.
     public func panelAsk(_ channel: PhonePanelRequest, _ args: [PhoneJSON]) async throws -> PhoneJSON {
@@ -649,7 +649,7 @@ import Observation
         }
     }
 
-    /// INF-1059: a card's own file (a picture, typeface or part of a recording) waits for contact rather than failing
+    /// A card's own file (a picture, typeface or part of a recording) waits for contact rather than failing
     /// for good. The stage draws a card from the first cards read while the other first reads are still out, and a
     /// reconnect or a trip to the background fails every ask in flight; such an ask is sent again once in reach.
     public func read(_ channel: PhoneCardRequest, _ args: [PhoneJSON]) async throws -> PhoneJSON {
@@ -689,7 +689,7 @@ import Observation
         if revision == threadRevisions[id, default: 0] { syncedThreads[id] = thread; saw(.thread(card: id, thread)) }
     }
 
-    /// INF-6366: the strip's rounds, newest first.
+    /// The strip's rounds, newest first.
     public var stripRounds: [PhoneConversationRound] {
         PhoneConversation.strip(turn: lastTurn, page: stripPage, readAt: stripReadAt)
     }
@@ -751,7 +751,7 @@ import Observation
     private func clearContent() {
         computers = []
         held = nil; boardAwaitsRead = false
-        syncedCards = []; activity = []; syncedBoard = nil; syncedTurn = nil; notice = nil; firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
+        syncedCards = []; activity = []; syncedBoard = nil; syncedTurn = nil; notice = nil; gmBusy = false; gmObserved = false; gmFolding = false
         syncedThreads = [:]; pastCards = []; showCardID = nil; threadRevisions = [:]; seenCards = []
         stripPage = nil; stripReadAt = nil; stripFocus = nil; conversationReadable = true
         ledger.clear(); owedSightings = []; restorers = [:]; changeNotice = nil; takenBack = [:]; refold()
@@ -766,17 +766,17 @@ import Observation
         return task
     }
 
-    /// The Crewmate tab's transcript; nil when `holding`, the transcript the record already draws, still stands. Only a
-    /// home that lists `crewmate-transcript-held` is told its revision, since an older one refuses a second argument; a
-    /// home that lists `crewmate-transcript-tails` answers a moved one with the lines from the first that moved, applied
+    /// The Helper tab's transcript; nil when `holding`, the transcript the record already draws, still stands. Only a
+    /// home that lists `helper-transcript-held` is told its revision, since an older one refuses a second argument; a
+    /// home that lists `helper-transcript-tails` answers a moved one with the lines from the first that moved, applied
     /// here to `holding`, and one that does not fit it is read again whole.
-    public func readCrew(_ id: String, holding: PhoneCrew? = nil) async throws -> PhoneCrew? {
+    public func readStudio(_ id: String, holding: PhoneStudio? = nil) async throws -> PhoneStudio? {
         let held = holding?.taskId == id ? holding : nil
         let args: [Any] = if let revision = held?.revision, homeHoldsTranscripts { [id, revision] } else { [id] }
-        let read: PhoneCrewRead = try await request(.crew, args: args)
+        let read: PhoneStudioRead = try await request(.studio, args: args)
         let standing = read.standing(holding: held)
-        if case .tail = read, standing == nil { return try await readCrew(id) }
-        if let standing { saw(.crew(standing)) }
+        if case .tail = read, standing == nil { return try await readStudio(id) }
+        if let standing { saw(.studio(standing)) }
         if case .unchanged = read { return nil }
         return standing
     }
@@ -792,7 +792,7 @@ import Observation
         let contradicted = settled.saw(snapshot, welcome: replayed ? Int.min : welcomes)
         // A write of the ledger tells every reader, even one that changes nothing, and Home's root reads it
         // (`messageSending`), so a snapshot that settles nothing leaves it unwritten: written, every board push drew
-        // all of Home again (docs/ios.md, "Smooth while the crew works"). Settling only ever takes intents out.
+        // all of Home again (docs/ios.md, "Smooth while the studio works"). Settling only ever takes intents out.
         if settled.intents.count != ledger.intents.count { ledger = settled }
         for intent in contradicted {
             restorers.removeValue(forKey: intent.id)?()
@@ -809,7 +809,7 @@ import Observation
         case .thread: threads = PhoneIntentFold.threads(syncedThreads, ledger.intents)
         case .board: if !boardAwaitsRead { board = PhoneIntentFold.board(syncedBoard, ledger.intents) }
         case .turn: lastTurn = PhoneIntentFold.lastTurn(syncedTurn, ledger.intents)
-        case .task, .crew: break
+        case .task, .studio: break
         }
     }
 
@@ -822,7 +822,7 @@ import Observation
         saw(.board(next), replayed: true, show: false)
     }
 
-    /// INF-2773: the one change a catch-up makes on the screens, at its last push or when the connection ends first.
+    /// The one change a catch-up makes on the screens, at its last push or when the connection ends first.
     private func showHeld() {
         guard held != nil else { return }
         foldHeldBoard()
@@ -836,7 +836,7 @@ import Observation
         }
         refold(); readStrip()
         if fold.work { workRevision += 1 }
-        if let busy = fold.busy { firstmateBusy = busy; firstmateObserved = true }
+        if let busy = fold.busy { gmBusy = busy; gmObserved = true }
         if let computers = fold.computers { self.computers = computers }
         if !fold.panelPushes.isEmpty { onPanelPush?(fold.panelPushes) }
     }
@@ -874,14 +874,14 @@ import Observation
         settleHome()
     }
 
-    /// Reads the computer's crew grouping at each welcome; a look push carries each later change. This device keeps
-    /// only the first it hears, while it has no choice of its own (`PhoneCrewGrouping.seed`).
-    private func readCrewGrouping() {
-        guard homeGroupsCrew, contact == "in-reach" else { return }
+    /// Reads the computer's studio grouping at each welcome; a look push carries each later change. This device keeps
+    /// only the first it hears, while it has no choice of its own (`PhoneStudioGrouping.seed`).
+    private func readStudioGrouping() {
+        guard homeGroupsStudio, contact == "in-reach" else { return }
         Task { [weak self] in
-            guard let value = try? await self?.request(.crewGrouping, as: PhoneJSON.self), let self, self.homeGroupsCrew,
+            guard let value = try? await self?.request(.studioGrouping, as: PhoneJSON.self), let self, self.homeGroupsStudio,
                   let grouping = value["grouping"].text else { return }
-            self.crewGrouping = grouping
+            self.studioGrouping = grouping
         }
     }
 
@@ -894,7 +894,7 @@ import Observation
         }
     }
 
-    /// INF-2668: the captain's patience, two missed heartbeats. In reach may stay this long on a quiet connection.
+    /// The person's patience, two missed heartbeats. In reach may stay this long on a quiet connection.
     nonisolated static let patience: Duration = .seconds(20)
 
     /// The words follow `contact`, except that In reach stays until the computer was last heard `patience` ago.
@@ -911,7 +911,7 @@ import Observation
                 return
             }
         }
-        // INF-4207 piece 2: once the words left In reach, a catch-up is named until what was missed is read; a redial
+        // Once the words left In reach, a catch-up is named until what was missed is read; a redial
         // the words never showed stays In reach.
         let target = catchingUp != nil && reach != "in-reach" && (contact == "in-reach" || contact == "reaching")
             ? "catching-up" : contact
@@ -927,7 +927,7 @@ import Observation
         if doubted != nil { doubted = nil; replacing?.cancel(); replacing = nil }
     }
 
-    /// INF-2157: the app's reopen, and a change of network, start the loop or, while it runs, look again at once:
+    /// The app's reopen, and a change of network, start the loop or, while it runs, look again at once:
     /// a kept connection must answer a ping within `reopenAnswer`, and a wait between rounds ends now.
     public func start() {
         guard !removed else { return }
@@ -938,25 +938,25 @@ import Observation
         loop = Task { [weak self] in await self?.run(generation: current) }
     }
 
-    /// INF-2157, INF-2668: the least time a kept connection has to answer the reopen's ping; a slower measured round
+    /// The least time a kept connection has to answer the reopen's ping; a slower measured round
     /// trip gives it `roundTrips` of those instead. Unanswered, it is doubted, never cut: a replacement is dialed and
     /// the kept connection is cut only once the replacement opened, unless the kept one is heard first.
     static let reopenAnswer: Duration = .seconds(5)
     static let roundTrips = 4
-    /// INF-2668: how long the phone waits on an answer before the silence counts. A ping's pong waits behind an answer
+    /// How long the phone waits on an answer before the silence counts. A ping's pong waits behind an answer
     /// on its way, so while a greeting or read is out the phone gives it twice `patience`.
     static let answerWait: Duration = .seconds(40)
     /// How often a quiet connection is pinged: twice in `patience`.
     nonisolated public static let pingEvery: Duration = .seconds(10)
-    /// INF-2668: the longest wait between failed rounds, so a computer that comes back is found within 15 s.
+    /// The longest wait between failed rounds, so a computer that comes back is found within 15 s.
     static let longestWait: Double = 14
-    /// INF-2157 (RFC 8305's attempt delay): the private network's lead over the other addresses, so it wins when both answer.
+    /// An earlier task (RFC 8305's attempt delay): the private network's lead over the other addresses, so it wins when both answer.
     static let privateLead: Duration = .milliseconds(250)
     /// How long a round's addresses have to open before the round fails, as the watchdog allowed one address before.
     static let dialLimit: Duration = .seconds(10)
 
     /// Whether a greeting or a read is still out, which gives a quiet connection `answerWait` rather than `patience`.
-    /// The weak-link tests read it too, to start a silence the captain's 20 s applies to.
+    /// The weak-link tests read it too, to start a silence the person's 20 s applies to.
     var awaitsAnswer: Bool { contact != "in-reach" || !waitingSince.isEmpty }
 
     /// Why the last connection that opened ended, for the app-hosted tests.
@@ -1011,7 +1011,7 @@ import Observation
         }
     }
 
-    /// INF-2668: keeps a doubted connection while its replacement dials, and cuts it only once the replacement
+    /// Keeps a doubted connection while its replacement dials, and cuts it only once the replacement
     /// opened. Hearing the kept connection first ends the doubt and the dial.
     private func doubt(_ socket: any PhoneSocket) {
         doubted = socket
@@ -1058,7 +1058,7 @@ import Observation
         replacing?.cancel(); replacing = nil; doubted = nil
         replacement?.transport?.close(); replacement = nil
         finishLeave(PhoneError.unavailable)
-        failCalls(); notice = nil; access = "read"; firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
+        failCalls(); notice = nil; access = "read"; gmBusy = false; gmObserved = false; gmFolding = false
         socket?.cancel(with: .goingAway, reason: nil); socket = nil; serving = nil; servingOverTailscale = false
         transport?.close(); transport = nil
         // A deliberate close has nothing to be patient about: the words follow at once, so a reopen reads Reaching
@@ -1068,14 +1068,14 @@ import Observation
         settleReach()
     }
 
-    /// INF-4207 piece 9: what Take over rests on at one computer that keeps a copy, read from it over its own link.
+    /// What Take over rests on at one computer that keeps a copy, read from it over its own link.
     public func takeOverOffer(_ standby: PhoneStandby) async throws -> PhoneTakeOverOffer {
         guard let phone else { throw PhoneError.unavailable }
         return try await StandbyLink.offer(standby, phone: phone)
     }
 
-    /// INF-4207 piece 9: asks one computer that keeps a copy to take over, once the person confirmed it on this phone.
-    /// Once it started the first mate the phone looks for the home again at once: the computer that took over answers
+    /// Asks one computer that keeps a copy to take over, once the person confirmed it on this phone.
+    /// Once it started the GM the phone looks for the home again at once: the computer that took over answers
     /// at the home's own key with the next number, at addresses each welcome already gave.
     public func takeOver(_ standby: PhoneStandby, id: UUID) async throws -> PhoneTakeOverOffer.Answer {
         guard let phone else { throw PhoneError.unavailable }
@@ -1161,7 +1161,7 @@ import Observation
             failCalls()
             pending.removeAll(); waitingSince.removeAll(); order = ReadOrder(); ready.removeAll(); boardDeltasWaiting = []; boardAwaitsRead = false
             catchingUp = nil
-            access = "read"; firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
+            access = "read"; gmBusy = false; gmObserved = false; gmFolding = false
             // Out of reach stays while later rounds try again on their own; a reopen says it is reaching.
             if attempt == 0 || woken { contact = "reaching" }
             woken = false
@@ -1192,7 +1192,7 @@ import Observation
         }
     }
 
-    /// INF-2668: 2, 4, 8 s and so on between failed rounds, each up to a quarter longer at random, never past
+    /// 2, 4, 8 S and so on between failed rounds, each up to a quarter longer at random, never past
     /// `longestWait`. A reopen or a change of network still ends the wait at once.
     static func wait(after attempt: Int, random: Double = Double.random(in: 1...1.25)) -> Duration {
         let doubling = pow(2, Double(min(max(attempt, 1), 5)))
@@ -1206,15 +1206,15 @@ import Observation
         shownOnConnection = false
         var reached = false
         var hello: [String: Any] = ["t": "hello", "protocolVersion": PhoneContract.version,
-            "as": "view", "viewFloor": PhoneContract.viewFloor, "system": "ios", "spellings": ["inf"],
+            "as": "view", "viewFloor": PhoneContract.viewFloor, "system": "ios", "spellings": ["gm"],
             "changes": [PhoneContract.frameParts, PhoneContract.cardAnnotations, PhoneGoogleWords.signInReturn, PhoneGoogleWords.accounts, PhoneContract.secretsAsk, PhoneContract.secretsBring,
                         PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts, PhoneContract.settingsCurrent,
-                        PhoneContract.choiceAttachments, PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown,
+                        PhoneContract.choiceAttachments, PhoneContract.cardAnsweredByHelper, PhoneContract.catchUpShown,
                         PhoneContract.removalNotice,
-                        PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
+                        PhoneContract.studioGrouping, PhoneContract.studioGroupingNone, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
                         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
                         PhoneContract.integrationUseOn,
-                        PhoneContract.cardLabelFacts, PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
+                        PhoneContract.cardLabelFacts, PhoneContract.pastCardFiles, PhoneContract.helperTranscriptTails,
                         PhoneContract.homeMoveReachPhone,
                         PhoneContract.liveVoiceSources, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses,
                         PhoneContract.callVoiceCardIds,
@@ -1223,7 +1223,7 @@ import Observation
         // Its own version, as Settings shows it, which the computer's Devices lists.
         if let version = PhoneAppVersion.forHello(Bundle.main.infoDictionary) { hello["appVersion"] = version }
         let opened = ContinuousClock.now
-        // INF-2668: the connection is cut for silence alone, never because an answer is slow. Quiet for `patience`
+        // The connection is cut for silence alone, never because an answer is slow. Quiet for `patience`
         // while nothing is awaited, or for `answerWait` while a greeting or read is out, it is cut and redialed.
         let watchdog = Task { [weak self, weak socket] in
             var pinged = ContinuousClock.now
@@ -1250,12 +1250,12 @@ import Observation
         }
         defer { watchdog.cancel() }
         var parts = PhoneParts()
-        // INF-6476: a read waits on the socket from the greeting until the socket ends, while the frames before it are
+        // A read waits on the socket from the greeting until the socket ends, while the frames before it are
         // still being read. URLSession keeps the computer's close code only for a read waiting when the close arrives:
         // a send after the close, with no read waiting, fails the whole socket with no code, so a removal pushed right
         // behind a frame the phone answers was read as a lost connection. The reader ends when `transport` closes; the
         // sample's connection has no transport, so its socket is cancelled as this serve ends, which ends its reader.
-        // INF-7084: a send still going as the close arrives loses the code even with a read waiting, so a computer
+        // A send still going as the close arrives loses the code even with a read waiting, so a computer
         // that lists `removalNotice` says `unpaired` as a frame first, which the reader always gets.
         let (messages, delivered) = AsyncThrowingStream<URLSessionWebSocketTask.Message, Error>.makeStream()
         Task.detached { [socket] in
@@ -1272,7 +1272,7 @@ import Observation
                 guard let message = try await reading.next() else { throw CancellationError() }
                 guard current == generation, !Task.isCancelled else { break }
                 guard case .string(let text) = message else { throw PhoneError.invalidReply }
-                // INF-2832: each part of a long frame is the computer sending, heard as it arrives; the frame is read
+                // Each part of a long frame is the computer sending, heard as it arrives; the frame is read
                 // once whole, so an answer still arriving is never cut as a stuck one. A welcome is heard only once it
                 // is this phone's home (`receive`), so neither are its parts: a refused home whose welcome runs past one
                 // piece would otherwise be heard at every attempt, and the words would stay at Live.
@@ -1280,7 +1280,7 @@ import Observation
                     if welcomed { hear(); framed = .now }
                     continue
                 }
-                // INF-2566: the frame is parsed and its payload decoded off the main thread, then read here in order.
+                // The frame is parsed and its payload decoded off the main thread, then read here in order.
                 let frame = try await PhoneFrame.decode(whole, reads: pending, home: mac.name, panels: panelsHear, held: syncedCards)
                 guard current == generation, !Task.isCancelled else { break }
                 try await receive(frame, on: socket, ofCall: PhoneParts.isCall(whole[0]))
@@ -1303,7 +1303,7 @@ import Observation
         }
         if current == generation { showHeld() }
         owed.formUnion(pending.values)
-        failCalls(); firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
+        failCalls(); gmBusy = false; gmObserved = false; gmFolding = false
         transport?.close()
         guard current == generation else { return reached }
         self.socket = nil; self.transport = nil; serving = nil; servingOverTailscale = false; checking = nil
@@ -1328,7 +1328,7 @@ import Observation
             // A home a move left behind is never this phone's home again: it waits for the new one.
             let homeNumber = PhoneHomeMove.number(inWelcome: frame)
             guard PhoneHomeMove.accepts(welcome: homeNumber, known: mac.homeNumber) else { throw PhoneError.wrongMac }
-            // INF-4207 piece 9: a second first mate that says the same number after another takeover is refused too.
+            // A second GM that says the same number after another takeover is refused too.
             guard !PhoneTakeOver.secondHome(frame, mac: mac) else { throw PhoneError.wrongMac }
             hear(); framed = .now
             if let welcomed = PhoneTakeOver.welcomed(mac, frame: frame) { mac = welcomed; onMacChanged?(mac) }
@@ -1373,16 +1373,16 @@ import Observation
             homeStampsFeed = homeChanges.contains(PhoneContract.feedPushStamp)
             homeTakesChoiceAttachments = homeChanges.contains(PhoneContract.choiceAttachments)
             homeTakesPictureSets = homeChanges.contains(PhoneContract.pictureSets)
-            homeTakesCrewmateFiles = homeChanges.contains(PhoneContract.crewmateTabFiles)
-            homeHoldsTranscripts = homeChanges.contains(PhoneContract.crewmateTranscriptHeld)
+            homeTakesHelperFiles = homeChanges.contains(PhoneContract.helperTabFiles)
+            homeHoldsTranscripts = homeChanges.contains(PhoneContract.helperTranscriptHeld)
             homeHearsShown = homeChanges.contains(PhoneContract.catchUpShown)
             homeTakesBack = homeChanges.contains(PhoneContract.takeBackMessage)
             homeSaysCalls = homeChanges.contains(PhoneContract.callsOffered)
             homeTakesCallOutput = homeChanges.contains(PhoneContract.callOutput)
             if !homeSaysCalls { homeOffersCalls = false }
-            homeGroupsCrew = homeChanges.contains(PhoneContract.crewGrouping)
+            homeGroupsStudio = homeChanges.contains(PhoneContract.studioGrouping)
             homePreviewsRule = homeChanges.contains(PhoneContract.automationPreviewRule)
-            if !homeGroupsCrew { crewGrouping = nil }
+            if !homeGroupsStudio { studioGrouping = nil }
             homeWorksOutOwnThemes = homeChanges.contains(PhoneContract.ownThemesWorked)
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
             homeTakesReports = homeChanges.contains(PhoneContract.outputReport)
@@ -1410,11 +1410,11 @@ import Observation
             if !sceneObservations { computers = [] }
             sceneGeneration += 1
             contact = "reaching"
-            // INF-2668: a replay brings every push the phone missed, so what it holds is current once the replay is
+            // A replay brings every push the phone missed, so what it holds is current once the replay is
             // read; only the scene's two small reads, and reads a cut left unanswered, go again, unawaited. A change
             // whose result was lost still waits on the full reads that settle it.
             let lost = ledger.intents.contains { if case .unknown = $0.state { true } else { false } }
-            // INF-4207 piece 2: a catch-up after the phone was in reach before is named; the first connection is not one.
+            // A catch-up after the phone was in reach before is named; the first connection is not one.
             let named = reaches > 0
             if catchUp == "replay", caughtUp, !lost {
                 catchingUp = named && seq > sequence ? "replay" : nil
@@ -1440,11 +1440,11 @@ import Observation
             if !replayed { showHeld() }
             let holding = held != nil
             defer { if seq >= welcomeSeq { showHeld(); settleCatchUp() } }
-            if holding, frame["channel"] as? String == "inf:cards" {
+            if holding, frame["channel"] as? String == "gm:cards" {
                 guard frame["payload"] != nil else { throw PhoneError.invalidReply }
                 syncedCards = try decoded.cards(); held?.cardsChanged = true
                 saw(.cards(syncedCards), replayed: true, show: false)
-            } else if frame["channel"] as? String == "inf:cards" {
+            } else if frame["channel"] as? String == "gm:cards" {
                 guard frame["payload"] != nil else { throw PhoneError.invalidReply }
                 let updated = try decoded.cards()
                 let departed = syncedCards.filter { old in !updated.contains { $0.id == old.id } }.map(\.id)
@@ -1455,30 +1455,30 @@ import Observation
                 // A replayed push can predate a lost change, so the cards read sent at the welcome still settles it.
                 if !replayed { supersede(PhoneContract.cards) }
             }
-            if frame["channel"] as? String == "inf:computers:presence", frame["payload"] != nil, sceneObservations {
+            if frame["channel"] as? String == "gm:computers:presence", frame["payload"] != nil, sceneObservations {
                 if holding { held?.computers = try decoded.computers() } else { computers = try decoded.computers() }
                 supersede(PhoneRequest.computers.rawValue)
             }
             // The computer numbers its card link pushes like any other change (`src/core/cardLinks/homeCardLinks.ts`).
-            if let channel = frame["channel"] as? String, channel == "inf:card-links" || channel == "inf:card-link-input",
+            if let channel = frame["channel"] as? String, channel == "gm:card-links" || channel == "gm:card-link-input",
                let payload = frame["payload"] {
                 heardCardLinks(channel, payload)
             }
             // A whole board is newer than every delta before it.
-            if frame["channel"] as? String == "inf:tasks", frame["payload"] != nil { boardDeltasWaiting = [] }
-            if holding, frame["channel"] as? String == "inf:tasks", frame["payload"] != nil {
+            if frame["channel"] as? String == "gm:tasks", frame["payload"] != nil { boardDeltasWaiting = [] }
+            if holding, frame["channel"] as? String == "gm:tasks", frame["payload"] != nil {
                 syncedBoard = try decoded.board()
                 held?.deltas = []; held?.boardSeq = syncedBoard!.seq; held?.work = true
                 saw(.board(syncedBoard!), replayed: true, show: false)
-            } else if frame["channel"] as? String == "inf:tasks", frame["payload"] != nil {
+            } else if frame["channel"] as? String == "gm:tasks", frame["payload"] != nil {
                 syncedBoard = try decoded.board(); boardAwaitsRead = false
                 saw(.board(syncedBoard!), replayed: replayed)
                 if !replayed { supersede(PhoneRequest.board.rawValue) }
                 workRevision += 1
             }
-            // A delta folds onto the board held, as on the Mac (INF-1854); a full read is the contract's resync path
+            // A delta folds onto the board held, as on the Mac; a full read is the contract's resync path
             // for a delta with no base to apply to.
-            if holding, let base = held?.boardSeq, frame["channel"] as? String == "inf:tasks:delta", frame["payload"] != nil {
+            if holding, let base = held?.boardSeq, frame["channel"] as? String == "gm:tasks:delta", frame["payload"] != nil {
                 let delta = try decoded.delta()
                 if delta.seq <= base {
                     // Older than the board held, as `applying` passes it over.
@@ -1490,7 +1490,7 @@ import Observation
                     foldHeldBoard()
                     try await resyncBoard(after: delta, on: socket)
                 }
-            } else if frame["channel"] as? String == "inf:tasks:delta", frame["payload"] != nil {
+            } else if frame["channel"] as? String == "gm:tasks:delta", frame["payload"] != nil {
                 let delta = try decoded.delta()
                 if let held = syncedBoard, let next = held.applying(delta) {
                     if next.seq != held.seq { syncedBoard = next; saw(.board(next), replayed: replayed); if !replayed { supersede(PhoneRequest.board.rawValue) }; workRevision += 1 }
@@ -1498,19 +1498,19 @@ import Observation
                     try await resyncBoard(after: delta, on: socket)
                 }
             }
-            if frame["channel"] as? String == "inf:event", let event = frame["payload"] as? [String: Any], let type = event["type"] as? String {
-                if type == "firstmate_state", let busy = event["busy"] as? Bool {
-                    if holding { held?.busy = busy } else { firstmateBusy = busy; firstmateObserved = true }
+            if frame["channel"] as? String == "gm:event", let event = frame["payload"] as? [String: Any], let type = event["type"] as? String {
+                if type == "gm_state", let busy = event["busy"] as? Bool {
+                    if holding { held?.busy = busy } else { gmBusy = busy; gmObserved = true }
                     // A shortening replayed while reconnecting is over by now, so only a live one plays.
                     let folding = !replayed && event["folding"] as? Bool == true
-                    if folding && !firstmateFolding { firstmateFoldStarts += 1 }
-                    firstmateFolding = folding
+                    if folding && !gmFolding { gmFoldStarts += 1 }
+                    gmFolding = folding
                     if sceneObservations { supersede(PhoneRequest.conversationState.rawValue) }
                 }
-                // A reaction replayed while reconnecting is not played (INF-2773: a caught-up replay is in reach).
+                // A reaction replayed while reconnecting is not played (a caught-up replay is in reach).
                 if contact == "in-reach", !replayed, let signal = PhoneSceneSignal.read(event) { onSceneSignal?(signal) }
-                if type == "firstmate_emote", contact == "in-reach", !replayed, let emote = event["emote"] as? String { onEmote?(emote) }
-                if type == "user_turn" || type == "firstmate_reply" {
+                if type == "gm_emote", contact == "in-reach", !replayed, let emote = event["emote"] as? String { onEmote?(emote) }
+                if type == "user_turn" || type == "gm_reply" {
                     try await refresh(PhoneRequest.lastTurn.rawValue, on: socket)
                 }
                 if ["task_changed", "task_event", "turn_end", "tool_execution_end"].contains(type) {
@@ -1524,30 +1524,30 @@ import Observation
                 else { onPanelPush?([PhonePanelPush(channel: channel, payload: value)]) }
                 if PhonePanelRequest.pagePushes.contains(channel) { for page in readPages.values { page.push(channel, value) } }
             }
-            if frame["channel"] as? String == "inf:secrets:changed" { onSecretsChanged?() }
+            if frame["channel"] as? String == "gm:secrets:changed" { onSecretsChanged?() }
             // The look, pushed whole whenever a screen changes it; a computer that lists the change always names its grouping's absence.
-            if homeGroupsCrew, frame["channel"] as? String == "inf:shell:preferences",
+            if homeGroupsStudio, frame["channel"] as? String == "gm:shell:preferences",
                let look = (frame["payload"] as? [String: Any])?["appearance"] as? [String: Any] {
-                crewGrouping = look["crewGrouping"] as? String ?? "computer"
+                studioGrouping = look["studioGrouping"] as? String ?? "computer"
             }
             // Saving, changing or removing an own theme changes the look; a replay ends in the welcome's own read.
-            if !replayed, homeWorksOutOwnThemes, frame["channel"] as? String == "inf:shell:preferences" {
+            if !replayed, homeWorksOutOwnThemes, frame["channel"] as? String == "gm:shell:preferences" {
                 Task { [weak self] in try? await self?.readOwnThemes() }
             }
             // A replay ends in reach, where the open page reads again anyway.
             if !replayed, let channel = frame["channel"] as? String,
                Self.settingsPushes.contains(channel)
-                || (channel == "inf:event" && Self.settingsEvents.contains((frame["payload"] as? [String: Any])?["type"] as? String ?? "")) {
+                || (channel == "gm:event" && Self.settingsEvents.contains((frame["payload"] as? [String: Any])?["type"] as? String ?? "")) {
                 settingsRevision += 1
             }
             // A page opens only as it is asked; an ending still ends the wait after a reconnect.
-            if frame["channel"] as? String == "inf:app:sign-in-page", !replayed, let page = PhoneSignInPage(frame["payload"]) {
+            if frame["channel"] as? String == "gm:app:sign-in-page", !replayed, let page = PhoneSignInPage(frame["payload"]) {
                 onSignInPage?(page)
             }
-            if frame["channel"] as? String == "inf:app:sign-in-ended", let id = (frame["payload"] as? [String: Any])?["id"] as? String {
+            if frame["channel"] as? String == "gm:app:sign-in-ended", let id = (frame["payload"] as? [String: Any])?["id"] as? String {
                 onSignInEnded?(id)
             }
-            if frame["channel"] as? String == "inf:cards:thread", let payload = frame["payload"] {
+            if frame["channel"] as? String == "gm:cards:thread", let payload = frame["payload"] {
                 let thread = try PhoneJSON.read(payload)
                 if let id = thread["cardId"].text {
                     threadRevisions[id, default: 0] += 1
@@ -1555,7 +1555,7 @@ import Observation
                     saw(.thread(card: id, thread), replayed: replayed, show: !holding)
                 }
             }
-            if frame["channel"] as? String == "inf:event", let event = frame["payload"] as? [String: Any],
+            if frame["channel"] as? String == "gm:event", let event = frame["payload"] as? [String: Any],
                let id = event["cardId"] as? String {
                 if event["type"] as? String == "past_card_shown" {
                     Task { try? await self.readPast(id); self.showCardID = id }
@@ -1594,7 +1594,7 @@ import Observation
                 // A gap the answer leaves keeps the catch-up's board for the read again.
                 if boardAwaitsRead { boardAwaitsRead = order.owes(channel) }
                 saw(.board(syncedBoard!)); workRevision += 1
-            case PhoneRequest.conversationState.rawValue: firstmateBusy = try decoded.conversation().busy; firstmateObserved = true
+            case PhoneRequest.conversationState.rawValue: gmBusy = try decoded.conversation().busy; gmObserved = true
             case PhoneRequest.computers.rawValue: computers = try decoded.computers()
             case PhoneRequest.lastTurn.rawValue: syncedTurn = try decoded.lastTurn(); saw(.turn(syncedTurn))
             case PhoneRequest.firstRun.rawValue: firstRun = try decoded.firstRun()
@@ -1607,12 +1607,12 @@ import Observation
                let value = try? PhoneJSON.read(payload), let (id, live) = PhoneCallLive.read(value) {
                 call.heard(id, live)
             }
-            // INF-5445 piece 2: another screen changed a card's draft. A frame missed while away is read at the next welcome.
-            if frame["channel"] as? String == "inf:cards:draft", let payload = frame["payload"],
+            // Another screen changed a card's draft. A frame missed while away is read at the next welcome.
+            if frame["channel"] as? String == "gm:cards:draft", let payload = frame["payload"],
                let value = try? PhoneJSON.read(payload), let draft = PhoneCardDraft(value) {
                 cardDrafts.heard(draft)
             }
-            // The first mate moved: keep where the new home answers, then end this connection and dial there.
+            // The GM moved: keep where the new home answers, then end this connection and dial there.
             if frame["channel"] as? String == PhoneHomeMove.movedChannel,
                let followed = PhoneHomeMove.followed(mac, payload: frame["payload"]) {
                 mac = followed; onMacChanged?(mac)
@@ -1623,13 +1623,13 @@ import Observation
                let ask = PhoneMoveReach.ask(frame["payload"], deviceID: mac.deviceID) {
                 answerReach(ask)
             }
-            // INF-4207 piece 9: the computers that keep a copy, and the routes, as the home now lists them.
+            // The computers that keep a copy, and the routes, as the home now lists them.
             if frame["channel"] as? String == PhoneStandbyContract.routes,
                let routed = PhoneTakeOver.routed(mac, payload: frame["payload"]) {
                 mac = routed; onMacChanged?(mac)
             }
         case "unpaired":
-            // INF-7084: this phone was removed. The computer waits for it to close the connection, since a close that
+            // This phone was removed. The computer waits for it to close the connection, since a close that
             // arrives while a read is still being sent is lost and the phone would read it as out of reach.
             removed = true; clearContent()
             contact = "removed"; finishLeave(); onRemoved?()
@@ -1658,7 +1658,7 @@ import Observation
         if reached { reachRoute() }
         contact = "in-reach"
         if missed { missed = false; returns += 1 }
-        if reached { reaches += 1; followers.welcome(); onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping()
+        if reached { reaches += 1; followers.welcome(); onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readStudioGrouping()
             if resyncOnReach { resyncOnReach = false; onPanelResync?(); for page in readPages.values { page.resync() } }
             conversationReadable = true; readStrip()
             if let id = openOnReach { openOnReach = nil; openCard(id) }
@@ -1666,7 +1666,7 @@ import Observation
         settleCatchUp()
     }
 
-    /// INF-4207 piece 2: the catch-up ends once every first read has answered and the replay's last push is shown.
+    /// The catch-up ends once every first read has answered and the replay's last push is shown.
     private func settleCatchUp() {
         guard contact == "in-reach", caughtUp, sequence >= welcomeSeq, held == nil else { return }
         shownOnConnection = true
@@ -1674,7 +1674,7 @@ import Observation
         catchingUp = nil
     }
 
-    /// INF-6817 piece 2: the computer's catch-up line hears how long this connection's catch-up took to show, by this
+    /// The computer's catch-up line hears how long this connection's catch-up took to show, by this
     /// phone's clock, since the computer's own acknowledgment comes once the bytes arrive, before they are read.
     private func tellShown() {
         guard let sent = helloSent, let socket else { return }
@@ -1684,7 +1684,7 @@ import Observation
         Task { try? await self.send(["t": "shown", "ms": max(0, ms)], on: socket) }
     }
 
-    /// INF-2773: the route and its preference are worked out once per connection, in the step that turns it In reach,
+    /// The route and its preference are worked out once per connection, in the step that turns it In reach,
     /// so nothing reads In reach beside the last connection's route while the catch-up's reads are still being sent.
     private func reachRoute() {
         guard let address = serving else { return }
@@ -1697,7 +1697,7 @@ import Observation
         }
     }
 
-    // MARK: INF-2631: the phone's usage events go to its computer, which alone decides whether any leaves.
+    // MARK: The phone's usage events go to its computer, which alone decides whether any leaves.
 
     /// Notes one usage event: it waits in memory until the computer is in reach, then is handed over once.
     public func noteUsage(_ event: PhoneDiagnosticEvent) {
@@ -1719,7 +1719,7 @@ import Observation
     /// A delta the board held cannot take resyncs from a full read. A read already out answers with the board as the
     /// computer read it, which a push can reach the phone before, so the delta waits to fold onto that answer and only a
     /// gap it leaves reads the board again: a second whole read doubled a large board's first read and, still out when
-    /// the phone went away, changed the board again after its catch-up showed (INF-14706).
+    /// the phone went away, changed the board again after its catch-up showed.
     private func resyncBoard(after delta: PhoneBoardDelta, on socket: any PhoneSocket) async throws {
         guard !pending.values.contains(PhoneRequest.board.rawValue) else { boardDeltasWaiting.append(delta); return }
         try await refresh(PhoneRequest.board.rawValue, on: socket)
@@ -1728,7 +1728,7 @@ import Observation
     private func refresh(_ channel: String, on socket: any PhoneSocket) async throws {
         if pending.values.contains(channel) { order.invalidate(channel); return }
         nextID += 1; pending[nextID] = channel; waitingSince[nextID] = Date()
-        // INF-3764: the board leaves out its closed rows until Tasks shows them.
+        // The board leaves out its closed rows until Tasks shows them.
         let lesser = channel == PhoneRequest.board.rawValue && homeLeavesClosed && !closedRowsWanted
         let args: [Any] = lesser ? [["closed": false]] : []
         try await send(["t": "invoke", "id": nextID, "channel": channel, "args": args], on: socket)
@@ -1740,7 +1740,7 @@ import Observation
         Task { try? await self.refresh(PhoneRequest.lastTurn.rawValue, on: socket) }
     }
 
-    /// INF-3764: Tasks shows Done or a search, so the closed rows the first board read left out are read now, and every
+    /// Tasks shows Done or a search, so the closed rows the first board read left out are read now, and every
     /// board read on this connection reads them too.
     public func readClosedRows() {
         guard !closedRowsWanted else { return }

@@ -5,9 +5,9 @@ import { avahiAnnounceArgs } from "./avahi";
 import type { DnsSdRun } from "./dnsSd";
 
 /**
- * INF-64 piece 1: while a phone is on the list, this Mac announces itself
+ * While a phone is on the list, this Mac announces itself
  * over Bonjour so the phone can find it again (docs/devices.md, "Announcing
- * to devices"); INF-95: so does a Linux home, with Avahi; INF-4207 piece 1:
+ * to devices"); an earlier task: so does a Linux home, with Avahi; an earlier task:
  * so it does for a computer that dials it at an address. Against a stand-in
  * for dns-sd or avahi-publish in memory; never the system's own.
  */
@@ -52,7 +52,7 @@ function announcer(
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe("announcing to a phone", () => {
-  // INF-64 piece 2: Nearby must find the first phone's Mac before that phone is paired.
+  // Nearby must find the first phone's Mac before that phone is paired.
   it("announces while a direct invitation is open, then stops unless a phone joined", async () => {
     const { announcement, started, stopped } = announcer();
     announcement.devicesChanged([], true);
@@ -81,7 +81,7 @@ describe("announcing to a phone", () => {
     expect(started).toEqual([["-R", "Kun’s Mac mini", ANNOUNCE_SERVICE, "local.", "47623"]]);
   });
 
-  // INF-95: a Linux home announces the same service with Avahi, so a phone paired to it finds it again.
+  // A Linux home announces the same service with Avahi, so a phone paired to it finds it again.
   it("asks a Linux home's avahi-publish for the same service under its name at the connection's port", async () => {
     const { announcement, started } = announcer(avahiAnnounceArgs, "studio");
     announcement.devicesChanged([device("view", "ios")]);
@@ -106,7 +106,7 @@ describe("announcing to a phone", () => {
     expect(stopped).toEqual([0, 1]);
   });
 
-  // INF-4207 piece 1: a Mac's window and a computer that runs work find their home by
+  // A Mac's window and a computer that runs work find their home by
   // its announcement after its address moved, so it is made for them too.
   it("announces for a computer that dials this one at an address, never for one here or on this computer's own SSH", async () => {
     const { announcement, started, stopped } = announcer();

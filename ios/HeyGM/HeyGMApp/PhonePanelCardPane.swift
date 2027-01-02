@@ -1,7 +1,7 @@
 import HeyGMKit
 import SwiftUI
 
-/// INF-3830 piece 3: one of a panel's cards on Home, as the desktop draws one in its stack (`PanelCardView`): the card's
+/// One of a panel's cards on Home, as the desktop draws one in its stack (`PanelCardView`): the card's
 /// title, whose panel it is and a Hide, over the panel's own card view. Only the shown card runs a page; a card beside it
 /// in the row is its surface and title until it shows.
 struct PhonePanelCardPane: View {
@@ -22,7 +22,7 @@ struct PhonePanelCardPane: View {
 
     private var entry: PhonePanelCardEntry? { model.cards.entry(entryID) }
     private var host: PanelWebHost? { model.cardHosts[entryID] }
-    /// INF-6926: an iPhone on its side leaves about 23 points between the bar and the keyboard while a text box in the
+    /// An iPhone on its side leaves about 23 points between the bar and the keyboard while a text box in the
     /// page types, less than the title row, so there the row scrolls with the page, as a computer card's bar does on its
     /// side (`PhoneCardPane.barStays`), and the page's scroller brings the box into that room (`PhoneTypingWebView`).
     /// The row stays in the scroller with the keyboard down too, so the keyboard closing leaves the page where it was.
@@ -55,7 +55,7 @@ struct PhonePanelCardPane: View {
         .onChange(of: shown, initial: true) { _, shown in if shown { _ = model.cardHost(entryID) } }
         .onChange(of: shown ? cardHeight : nil, initial: true) { _, height in if let height { row.height = height } }
         .onChange(of: visible, initial: true) { _, visible in if visible { model.seen(entryID) } }
-        // INF-1208's direction C: only the shown card speaks for its page's text box, as a computer's card does.
+        // Only the shown card speaks for its page's text box, as a computer's card does.
         .onChange(of: shown && host?.typing == true, initial: shown) { was, typing in
             if shown || was { messageContext.panelCardTyping = typing }
         }
@@ -87,7 +87,7 @@ struct PhonePanelCardPane: View {
     }
 
     /// The panel's own card view: at its page's height up to the room the stage has, scrolling past it, or the whole
-    /// room for a card that fills. INF-4350: it can shrink to nothing, so Home's column fits the card into the room the
+    /// room for a card that fills. It can shrink to nothing, so Home's column fits the card into the room the
     /// keyboard leaves; a card that cannot shrink overflows the column centred, its title under the bar and the message
     /// box under the keyboard.
     @ViewBuilder private func page(_ entry: PhonePanelCardEntry) -> some View {

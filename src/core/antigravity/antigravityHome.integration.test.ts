@@ -26,11 +26,11 @@ import type { UsageRead } from "./antigravityUsage";
 import { parseUsageGroups, parseUsageReport } from "./usageReport";
 
 /**
- * Intent: INF-7957's approved plan restores Antigravity crewmates "so saved
+ * Intent: An approved plan restores Antigravity helpers "so saved
  * accounts come back", and its review asked that a restored account take
  * routed work and that a sign-in the program refuses on reopening a
  * conversation withhold the account from routing and allowance reads.
- * INF-8117: a new account's first turn runs on the model it offers before
+ * A new account's first turn runs on the model it offers before
  * any session has named the program's list. The vault, router, account
  * selector, binder and the host's Antigravity wiring are the app's own; the
  * program is the scripted stand-in (`tests/helpers/agyStandIn.ts`), and the
@@ -162,7 +162,7 @@ function program(scenario: AgyScenario) {
 }
 
 describe("a restored Antigravity account on this computer", () => {
-  it("takes routed crewmate work, and a sign-in refused on reopening withholds it from routing and allowance reads", async () => {
+  it("takes routed helper work, and a sign-in refused on reopening withholds it from routing and allowance reads", async () => {
     const vault = accountVault();
     await vault.status(SAVED_ID);
     const { quota, router, selector, placed } = routing(vault);
@@ -170,7 +170,7 @@ describe("a restored Antigravity account on this computer", () => {
     const choice = router.preview("tidy the notes", UNCLEAR, { placed })?.result.choice;
     expect(choice?.provider).toBe(ANTIGRAVITY_PROVIDER_ID);
     expect(choice?.id).toMatch(/^gemini-/);
-    const accountId = selector.crewAccount(ANTIGRAVITY_PROVIDER_ID, choice?.id ?? "", placed);
+    const accountId = selector.studioAccount(ANTIGRAVITY_PROVIDER_ID, choice?.id ?? "", placed);
     expect(accountId).toBe(SAVED_ID);
     const binding = await new SessionBinder({
       runtimeFor: () => Promise.reject(new Error("no Pi runtime here")),
@@ -235,7 +235,9 @@ describe("a restored Antigravity account on this computer", () => {
 
     expect(vault.cutOff(SAVED_ID)?.class).toBe("signed_out");
     expect(router.preview("tidy the notes", UNCLEAR, { placed })?.result.choice).toBeUndefined();
-    expect(selector.crewAccount(ANTIGRAVITY_PROVIDER_ID, choice?.id ?? "", placed)).toBeUndefined();
+    expect(
+      selector.studioAccount(ANTIGRAVITY_PROVIDER_ID, choice?.id ?? "", placed),
+    ).toBeUndefined();
     expect(await home.press()).toBe(false);
     expect(reads).toEqual([]);
   });
@@ -243,7 +245,7 @@ describe("a restored Antigravity account on this computer", () => {
 
 describe("a new Antigravity account on this computer", () => {
   it("is routed, before any session, only a model the program offers, and its first turn runs on it", async () => {
-    // INF-8117: the shipped list named gemini-3.8-flash after the program
+    // The shipped list named gemini-3.8-flash after the program
     // stopped offering it, so a new account's first turn was refused with
     // "Antigravity does not offer the model gemini-3.8-flash on this sign-in".
     const offered = programChoice("model");
@@ -256,7 +258,9 @@ describe("a new Antigravity account on this computer", () => {
     const choice = router.preview("tidy the notes", UNCLEAR, { placed })?.result.choice;
     expect(choice?.provider).toBe(ANTIGRAVITY_PROVIDER_ID);
     expect(offeredIds).toContain(choice?.id);
-    expect(selector.crewAccount(ANTIGRAVITY_PROVIDER_ID, choice?.id ?? "", placed)).toBe(SAVED_ID);
+    expect(selector.studioAccount(ANTIGRAVITY_PROVIDER_ID, choice?.id ?? "", placed)).toBe(
+      SAVED_ID,
+    );
     const binding = await new SessionBinder({
       runtimeFor: () => Promise.reject(new Error("no Pi runtime here")),
     }).bindAccount(SAVED_ID, ANTIGRAVITY_PROVIDER_ID);
@@ -296,14 +300,14 @@ describe("a new Antigravity account on this computer", () => {
 });
 
 /**
- * Intent: INF-14321 - an Antigravity account that reaches a plan limit,
- * five-hour or weekly, gets no crewmate turns on the spent limit's models
+ * Intent: An Antigravity account that reaches a plan limit,
+ * five-hour or weekly, gets no helper turns on the spent limit's models
  * until it resets, though the program never sends the protocol's refusal
  * stop, and nothing is held on ordinary words that only look like a limit.
- * INF-14575 (#982) narrows the hold to the spent limit's own model group:
+ * An earlier task (#982) narrows the hold to the spent limit's own model group:
  * the Gemini group's models are held while the Claude and GPT group keeps
  * serving, and the other way round. The program's two real forms are
- * INF-11837's read of agy 1.5.25 and 1.5.26: a failed step's message chunk
+ * an earlier task's read of agy 1.5.25 and 1.5.26: a failed step's message chunk
  * then `end_turn`, or a -32603 prompt error. The usage report is the
  * program's real capture (`tests/fixtures/antigravity/usage-report.json`)
  * with its resets moved ahead of today and, for a paid plan, the five-hour
@@ -370,7 +374,7 @@ describe("an Antigravity account that reaches a plan limit", () => {
   const GEMINI_NEON = { id: "gemini-4-neon", name: "Gemini 4 Neon" };
 
   /**
-   * An account whose crewmate opens a session on the routed Gemini model, or
+   * An account whose helper opens a session on the routed Gemini model, or
    * on `opens` when given, with the program offering its captured Gemini row
    * and a Claude row.
    */
@@ -436,7 +440,7 @@ describe("an Antigravity account that reaches a plan limit", () => {
     const events: SessionEvent[] = [];
     session.subscribe((event) => {
       events.push(event);
-      // The host records a failed turn's cut-off on its account (`crewToolHooks`).
+      // The host records a failed turn's cut-off on its account (`studioToolHooks`).
       if (event.type === "turn_failed" && event.cutOff) hold(SAVED_ID, event.cutOff);
     });
     return {
@@ -449,7 +453,7 @@ describe("an Antigravity account that reaches a plan limit", () => {
         report = next;
       },
       model,
-      // Whether the account serves crewmate work now (`AccountSelector.serving`).
+      // Whether the account serves helper work now (`AccountSelector.serving`).
       serves: () => selector.serving(SAVED_ID),
       // The hold standing on one of the account's models (`ModelHoldBook.held`).
       held: (id: string) => vault.modelHolds.held(SAVED_ID, id),
@@ -571,7 +575,7 @@ describe("an Antigravity account that reaches a plan limit", () => {
     expect(world.vault.cutOff(SAVED_ID)).toBeUndefined();
   });
 
-  // INF-11388 review: a model no usage group names has no group of its own to
+  // An earlier task review: a model no usage group names has no group of its own to
   // be held on, so a spent limit holds the whole account until its reset.
   it("holds the whole account when a model no group names ends its turn on a spent limit", async () => {
     const weekly = ahead(30 * HOUR);

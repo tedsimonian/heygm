@@ -20,7 +20,7 @@ export default function seed(userDataDir: string) {
       id: "chart",
       taskId,
       title: "Harbour chart",
-      author: "firstmate",
+      author: "gm",
       priority: 50,
       meta: "harbour",
       body: "<p>The soundings are ready.</p>",

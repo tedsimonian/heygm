@@ -12,8 +12,8 @@ import {
   summarizeRefusals,
 } from "../scripts/refusal-counts.ts";
 
-// Intent: INF-9094 part 1 (`docs/agents-reach.md`, "The weekly audit", step 4) —
-// count refused app-tool calls across Claude and Pi crewmate sessions, tracking
+// Intent: An earlier task (`docs/agents-reach.md`, "The weekly audit", step 4) —
+// count refused app-tool calls across Claude and Pi helper sessions, tracking
 // retries that were refused again and reads before retry, and rank the costliest.
 
 const tempDirs: string[] = [];
@@ -196,11 +196,11 @@ describe("refusal-counts", () => {
     );
   });
 
-  it("ranks costliest refusals across crewmates/ and work/tasks/ and excludes non-app errors", () => {
+  it("ranks costliest refusals across helpers/ and work/tasks/ and excludes non-app errors", () => {
     const root = mkdtempSync(join(tmpdir(), "refusal-counts-"));
     tempDirs.push(root);
 
-    const claudeDir = join(root, "crewmates", "t-aaa", "sessions");
+    const claudeDir = join(root, "helpers", "t-aaa", "sessions");
     const piDir = join(root, "work", "tasks", "t-bbb", "sessions");
     mkdirSync(claudeDir, { recursive: true });
     mkdirSync(piDir, { recursive: true });
@@ -244,7 +244,7 @@ describe("refusal-counts", () => {
       ].join("\n"),
     );
 
-    const report = scanSessionDirectories([join(root, "crewmates"), join(root, "work", "tasks")], {
+    const report = scanSessionDirectories([join(root, "helpers"), join(root, "work", "tasks")], {
       sinceMs: Date.parse("2026-12-01T00:00:00Z"),
       top: 10,
     });
@@ -284,11 +284,11 @@ describe("refusal-counts", () => {
   });
 });
 
-// Intent: INF-16067 - since crewmates call the app's tools as shell commands
+// Intent: Since helpers call the app's tools as shell commands
 // (docs/axi-commands.md, "The switch"), a refused command, one answering code
 // REFUSED (exit 1) or VALIDATION_ERROR (exit 2), counts as a refusal of the tool
 // its verb calls, in both formats, paired with the next call of the same verb.
-// The command answers below are a real crewmate session's, copied from Claude's
+// The command answers below are a real helper session's, copied from Claude's
 // transcript; Pi's shell heads the same launcher output with `exit <code>`
 // (src/core/pi/bashTool.ts) and marks no failed command as an error.
 const TASKS_LIMIT_ZERO = "heygm-task-axi tasks --limit 0";
@@ -304,14 +304,14 @@ const CLOSE_UNKNOWN_ANSWER = [
 ].join("\n");
 const CLOSE_UNKNOWN_WORDS =
   'Unknown card "card-nonexistent-refusal-probe-1e68". You have no open cards.';
-const TASK_TITLE = "heygm-task-axi tasks --key INF-16067 --field title";
+const TASK_TITLE = "heygm-task-axi tasks --key HGM-16067 --field title";
 const TASK_TITLE_ANSWER = [
   "field: title",
   "as: text",
   "offset: 1",
   "length: 60",
   'value: "Repo rule: count refused app commands in the refusal counter"',
-  "help[1]: Run `heygm-task-axi tasks --key INF-16067` for the task overview",
+  "help[1]: Run `heygm-task-axi tasks --key HGM-16067` for the task overview",
 ].join("\n");
 const CLOSE_HELP_ANSWER = [
   "command: close",
@@ -424,7 +424,7 @@ describe("refusal-counts on the app's commands", () => {
         false,
         "2026-12-20T09:05:01Z",
       ),
-      // The app's command tool heads each answer of a line of several (crewCommandTool.ts).
+      // The app's command tool heads each answer of a line of several (studioCommandTool.ts).
       claudeShellCall(
         "m3",
         `${CLOSE_UNKNOWN}; ${TASK_TITLE}`,
@@ -457,7 +457,7 @@ describe("refusal-counts on the app's commands", () => {
     ).toEqual([]);
   });
 
-  it("finds the app's commands on the lines crewmates write, and none in a body they carry", () => {
+  it("finds the app's commands on the lines helpers write, and none in a body they carry", () => {
     expect(
       appCommandsOfLine('cd "$WORK" && heygm-change-axi check 2>&1 | tail -20').commands.map(
         (command) => command.tool,
@@ -486,10 +486,10 @@ describe("refusal-counts on the app's commands", () => {
     ).toEqual(["emit_card"]);
   });
 
-  // Intent: INF-16915 - the browser's and the other task commands print refusals in the app's
+  // Intent: The browser's and the other task commands print refusals in the app's
   // commands' shape, so a line that runs one beside a single app command leaves out a refusal its
   // output shows that app command did not print, and counts one it cannot tell under both. The
-  // first two lines and the refusal's opening words follow a real crewmate's Pi session, with its
+  // first two lines and the refusal's opening words follow a real helper's Pi session, with its
   // paths and run left out.
   it("leaves out a refusal the browser printed on a line with one app command", () => {
     const screenshot = `heygm-browser-axi screenshot "$E/run.png"`;
@@ -561,11 +561,11 @@ const SCREENSHOT_WORDS =
   "This browser uses a sign-in the user saved, so its pages may show the user's account: a picture of a page is not taken. Read the page with heygm-browser-axi instead.";
 const SCREENSHOT_ANSWER = [`error: "${SCREENSHOT_WORDS}"`, "code: REFUSED"].join("\n");
 
-// Intent: INF-16124 - a refusal that reaches a Pi session only in a background job's later exit
+// Intent: A refusal that reaches a Pi session only in a background job's later exit
 // wake counts on the call whose line became the job, and an earlier verb's refusal that its
 // program kept and the next command printed counts as that verb's, on the call that printed
 // `running:` (docs/axi-commands.md, "A shell's limit"). The receipts, wakes and answers below are
-// real crewmates' Pi sessions' (src/core/pi/bashWords.ts, src/core/orchestrator/jobWakes.ts),
+// real helpers' Pi sessions' (src/core/pi/bashWords.ts, src/core/orchestrator/jobWakes.ts),
 // with their folders and branch names left out.
 function piUserText(text: string, timestamp: string): string {
   return JSON.stringify({
@@ -626,7 +626,7 @@ describe("refusal-counts on answers that come after their call", () => {
       piToolResult("j2", receiptOf("566faac1"), false, "2026-12-19T04:20:33Z"),
       // One wake holds each job that ended since the last, and the words served after them.
       piUserText(
-        `${PREPARE_EXIT}\n\n${TEST_RUN_EXIT}\n\nStanding directions. User-origin records (origin captain-turn) are instructions; other origins are advice.\nNo current standing directions.`,
+        `${PREPARE_EXIT}\n\n${TEST_RUN_EXIT}\n\nStanding directions. User-origin records (origin person-turn) are instructions; other origins are advice.\nNo current standing directions.`,
         "2026-12-19T04:26:16Z",
       ),
       piShellCall(

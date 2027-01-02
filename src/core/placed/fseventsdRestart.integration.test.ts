@@ -6,7 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { hostEnv } from "../hostEnv";
 import { fseventsdRestartCommand } from "./fseventsdRestart";
 
-// INF-8106: a ten-second sample must be saved before the service can be stopped.
+// A ten-second sample must be saved before the service can be stopped.
 // ps's actual row for the replacement copy observed in that incident.
 const processRow =
   "Tue Dec  1 18:11:29 2026         1     0 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd";

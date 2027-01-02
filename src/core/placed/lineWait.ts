@@ -37,9 +37,9 @@ export type LineMoveOffer = {
 /** A run past the bound that its line holds for its disk's low free space. */
 export type LineDiskHold = { key: string; ageMs: number; freeBytes: number };
 /**
- * One computer's line with a choice for the first mate: tasks that can move
+ * One computer's line with a choice for the GM: tasks that can move
  * and are neither kept nor moved by the app itself, or a run its low disk
- * holds. What runs there and what is left out the first mate reads on demand.
+ * holds. What runs there and what is left out the GM reads on demand.
  */
 export type LineWaitFacts = Computer & {
   kind: "line-wait";
@@ -55,7 +55,7 @@ export type LineWaitFacts = Computer & {
   running?: TaskRun[];
   /** A wake saved before one wake per line: other computers with room for its run. */
   destinations?: (Computer & { room: LoadDemand })[];
-  /** A wake saved before one wake per line: the tasks the captain kept there. */
+  /** A wake saved before one wake per line: the tasks the person kept there. */
   kept?: string[];
   /** A wake saved before `movable`: this run's own destinations, without `moveTo`. */
   moveDestinations?: Computer[];
@@ -92,7 +92,7 @@ export function lineMoveOffers(facts: LineWaitFacts): LineMoveOffer[] {
 /** What decides where a waiting run may go, one rule for the line's notice and the app's own moves. */
 export type LineReach = {
   snapshot: () => ComputerResourcesView;
-  /** Asks one computer for a new reading, which nothing else does while no crew work goes on, and waits for it. */
+  /** Asks one computer for a new reading, which nothing else does while no studio work goes on, and waits for it. */
   readNext?: (computerId: string | null) => Promise<unknown>;
   takesWork: (computerId: string) => boolean;
   /** Whether a computer's own work hours are open now; none means always (docs/devices.md, "Work hours"). */
@@ -153,10 +153,10 @@ function readTold(names: string[]): Map<string, Told> {
 }
 
 /**
- * One wake per computer's line, and only for a choice the first mate has not
+ * One wake per computer's line, and only for a choice the GM has not
  * heard (docs/heavy-runs.md, "Capacity and pressure"): a task past the bound that
  * another computer with room takes, whose move checks pass and that the
- * captain did not keep there, or a run its low disk holds. A line whose
+ * person did not keep there, or a run its low disk holds. A line whose
  * waiting tasks cannot move or are all kept wakes nobody; a run holding the
  * line too long is the job bound's to tell (`jobWakes.ts`). At most one wake
  * per line per bound, and none while every choice it would name was already
@@ -179,7 +179,7 @@ export class LineWait {
       waitsFor?: (taskId: string) => string[];
       /**
        * The id the line's card goes up under: emit_card refuses a card with
-       * actions under an id the captain already answered with a choice, so
+       * actions under an id the person already answered with a choice, so
        * after a choice the next wait offers the next id in the series.
        */
       cardId?: (stableId: string) => string;

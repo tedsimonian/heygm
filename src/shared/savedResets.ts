@@ -4,7 +4,7 @@ import { z } from "zod";
  * Using a saved Codex reset (docs/codex-client.md, docs/quota.md "Saved
  * resets"): HeyGM asks the Codex CLI the person installed, through its
  * app-server, to use one of the account's saved resets. These are the
- * shapes the window, a computer that runs work and the first mate share.
+ * shapes the window, a computer that runs work and the GM share.
  */
 
 /**
@@ -31,7 +31,7 @@ export type SavedResetResult = z.infer<typeof savedResetResultSchema>;
 /**
  * How a use is asked for: the computer that runs work whose own account it
  * is, and whether Codex may start its sign-in when it has none for the
- * account. A use without `signIn` (the first mate's, or a card's while
+ * account. A use without `signIn` (the GM's, or a card's while
  * Codex is signed in) is refused with words saying where to sign in.
  */
 export const useSavedResetOptionsSchema = z.strictObject({

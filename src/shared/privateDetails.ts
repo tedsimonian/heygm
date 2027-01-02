@@ -335,7 +335,7 @@ export function writtenEitherWay(texts: readonly string[]): string {
 }
 
 /**
- * The finder for one first mate's computers: their names as it knows them, each as a whole word in any case and with
+ * The finder for one GM's computers: their names as it knows them, each as a whole word in any case and with
  * its apostrophes and quotes written either way, curly or straight. macOS names a computer with a curly apostrophe,
  * and a keyboard types a straight one.
  */
@@ -386,7 +386,7 @@ export class PrivateDetailFinder {
 }
 
 /**
- * The kinds the screen hides (the captain's answer on what counts: "only information that when exposed can be used
+ * The kinds the screen hides (the person's answer on what counts: "only information that when exposed can be used
  * to affect the user. like email, ip address, keys etc."): names, computer names, user names and folder paths stay
  * drawn, as does a network address by its local name.
  */

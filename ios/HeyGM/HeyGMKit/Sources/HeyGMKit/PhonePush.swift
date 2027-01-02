@@ -3,12 +3,12 @@ import CryptoKit
 import Foundation
 import Observation
 
-/// INF-4794, the phone's half of card pushes (docs/phone-push.md; docs/ios.md, "Card pushes"): the computer seals each
+/// The phone's half of card pushes (docs/phone-push.md; docs/ios.md, "Card pushes"): the computer seals each
 /// card for this phone under the phone's own key and posts it to HeyGM's relay, which wakes the phone through
 /// Apple. The relay sends this phone a grant for its push address by a background push; the phone hands the address,
 /// the grant and its key to its computer on each welcome, and the notification part opens what arrives.
 
-/// What the phone hands its computer (`inf:devices:push`, `phonePushRegistrationSchema`).
+/// What the phone hands its computer (`gm:devices:push`, `phonePushRegistrationSchema`).
 public struct PhonePushRegistration: Equatable, Sendable {
     public let token: String
     public let environment: PhonePushEnvironment
@@ -31,7 +31,7 @@ public struct PhonePushWithdrawal: Decodable, Equatable, Sendable {
     public let kind: String
     /// Each card whose notifications go, with the pushes of it withdrawn (`PhonePushCard.push`).
     public let cards: [Card]
-    /// INF-7419: what the widget shows of the computer as the withdrawal went; nil from an older computer.
+    /// What the widget shows of the computer as the withdrawal went; nil from an older computer.
     public let glance: PhoneGlance.Pushed?
 
     public struct Card: Decodable, Equatable, Sendable {
@@ -51,7 +51,7 @@ public struct PhonePushWithdrawal: Decodable, Equatable, Sendable {
     }
 }
 
-/// INF-5275: what one letter for one kept computer says once opened (`phonePushLetterSchema`): renew, with the push
+/// What one letter for one kept computer says once opened (`phonePushLetterSchema`): renew, with the push
 /// address, its service and the grant, or stop, once the phone forgot that computer. `at` is when the phone wrote it, in
 /// milliseconds by its clock; a computer takes only a letter newer than the last it took.
 public struct PhonePushLetter: Codable, Equatable, Sendable {
@@ -78,7 +78,7 @@ public enum PhonePush {
         // i18n-exempt: a request path, never shown
         URL(string: PhoneContract.pushRelay)!.deletingLastPathComponent().appendingPathComponent("register")
     }()
-    /// INF-5275: where the phone leaves a letter for one kept computer, beside the register request.
+    /// Where the phone leaves a letter for one kept computer, beside the register request.
     public static let letter: URL = {
         // i18n-exempt: a request path, never shown
         URL(string: PhoneContract.pushRelay)!.deletingLastPathComponent().appendingPathComponent("letter")
@@ -113,7 +113,7 @@ public enum PhonePush {
     }
 
     /// The registration to hand, when the phone holds a grant for this address and service that has not expired.
-    /// INF-5265: the key is the one kept for `computer`, or the record's own key for a record kept before.
+    /// The key is the one kept for `computer`, or the record's own key for a record kept before.
     public static func registration(_ held: PhonePushHeld, token: String, environment: PhonePushEnvironment, now: Date,
                                     computer: String? = nil) -> PhonePushRegistration? {
         guard held.token == token, held.environment == environment, let grant = held.grant,
@@ -154,12 +154,12 @@ public enum PhonePush {
                                       outputByteCount: 32)
     }
 
-    /// INF-5275: the box a kept computer's letters wait in, derived from its key; the relay sees the box, never the key.
+    /// The box a kept computer's letters wait in, derived from its key; the relay sees the box, never the key.
     public static func letterBox(key: String) -> String? {
         derive(key, letterBoxInfo).map { derived in PhonePushSeal.base64url(derived.withUnsafeBytes { Data($0) }) }
     }
 
-    /// INF-5275: one letter sealed as a card push is (AES-256-GCM, base64url of nonce, ciphertext and tag), under the
+    /// One letter sealed as a card push is (AES-256-GCM, base64url of nonce, ciphertext and tag), under the
     /// key derived for letters from the computer's key.
     public static func sealLetter(_ letter: PhonePushLetter, key: String) -> String? {
         guard let sealing = derive(key, letterSealInfo), let plain = try? JSONEncoder().encode(letter),
@@ -188,7 +188,7 @@ public enum PhonePush {
     /// Whether a push shows while HeyGM is in front. In reach, the in-app notice already shows the card; with no
     /// computer joined, it comes from a computer this phone forgot; and one the notification part could not open names
     /// no card. Away from its computer with HeyGM open, the in-app notice cannot show it, so the push shows.
-    /// INF-5265: a push names its computer; one from a kept computer the phone does not show cannot be shown by the
+    /// A push names its computer; one from a kept computer the phone does not show cannot be shown by the
     /// in-app notice, so it shows. One that names no computer comes from the one kept before.
     public static func showsInFront(contact: String?, cardID: String?, computer: String? = nil, shown: String? = nil) -> Bool {
         guard let contact, cardID != nil else { return false }
@@ -231,7 +231,7 @@ public struct PhonePushEffects {
     public var now: @MainActor () -> Date
     /// Waits before a letter the relay found too soon after the last to its box is written again.
     public var wait: @Sendable (TimeInterval) async -> Void
-    /// INF-7419: hands the widget's push record a withdrawal carried, for the computer whose key opened it.
+    /// Hands the widget's push record a withdrawal carried, for the computer whose key opened it.
     public var glance: @MainActor (PhoneGlance) -> Void
 
     public init(permission: @escaping @MainActor () async -> PhonePushPermission, askPermission: @escaping @MainActor () async -> Bool,
@@ -253,7 +253,7 @@ public struct PhonePushEffects {
 
 /// The phone's pushes over a run: it asks the person once after joining, keeps its push address and grant current
 /// with as few asks of the relay as it can, and hands its computer the registration, or null while notifications for
-/// HeyGM are off in the phone's Settings, at each open and each welcome. INF-5265: every kept computer shares the
+/// HeyGM are off in the phone's Settings, at each open and each welcome. Every kept computer shares the
 /// address and grant, and each has its own sealing key, handed at its own welcome.
 @MainActor @Observable public final class PhonePushes {
     public private(set) var permission: PhonePushPermission?
@@ -274,7 +274,7 @@ public struct PhonePushEffects {
     @ObservationIgnored private var hand: ((PhonePushRegistration?) async throws -> Bool)?
     /// The pin of the computer `hand` reaches.
     @ObservationIgnored private var reaching: String?
-    /// INF-5275: a pass of letters is under way, and another is asked for after it.
+    /// A pass of letters is under way, and another is asked for after it.
     @ObservationIgnored private var lettering = false
     @ObservationIgnored private var letterAgain = false
 
@@ -284,7 +284,7 @@ public struct PhonePushEffects {
     }
 
     /// HeyGM came to the front: iOS's setting is read again, since iOS tells no app when it changes.
-    /// INF-5265: it asks iOS for the push address only while the phone keeps a computer; with none kept, the address
+    /// It asks iOS for the push address only while the phone keeps a computer; with none kept, the address
     /// the last forget gave up stays given up, and the next join asks for one.
     public func opened() async {
         permission = await effects.permission()
@@ -294,10 +294,10 @@ public struct PhonePushEffects {
         await writeLetters()
     }
 
-    /// INF-5265: the computers the phone keeps, by pin and name. Each gets its own key, named for the notification
+    /// The computers the phone keeps, by pin and name. Each gets its own key, named for the notification
     /// part, and a forgotten one's key goes. A record kept before gives its one key to the one computer kept then, the
     /// key that computer already holds, once; every computer added after gets a new key, never one another computer
-    /// held. The record's own key then belongs to no computer (the captain's pick on INF-5265's review, "Keep keys
+    /// held. The record's own key then belongs to no computer (the person's pick on a review, "Keep keys
     /// separate; do not support notifications after downgrading"), so an older build hands no computer's key.
     ///
     /// The app hands the list only once it read it, so the list is the phone's own: a computer missing from it was
@@ -324,7 +324,7 @@ public struct PhonePushEffects {
             }
             held.key = PhonePushSeal.newKey()
         }
-        // INF-5265's record kept before has its one computer's key as the record's own: it stays that computer's.
+        // An earlier task's record kept before has its one computer's key as the record's own: it stays that computer's.
         let dropped = computers.filter { computer in !kept.contains { $0.pin == computer.pin } }
         if !dropped.isEmpty { held = stopping(dropped.map(\.key), in: held) }
         computers.removeAll { computer in !kept.contains { $0.pin == computer.pin } }
@@ -338,7 +338,7 @@ public struct PhonePushEffects {
         return Task { await removeUnkept(); await writeLetters() }
     }
 
-    /// The computer's welcome reached In reach: `hand` asks `inf:devices:push` on this connection, and hands the key
+    /// The computer's welcome reached In reach: `hand` asks `gm:devices:push` on this connection, and hands the key
     /// kept for `computer`.
     public func reached(computer: String? = nil, takesPushes: Bool, takesWithdrawals: Bool = false,
                         hand: @escaping (PhonePushRegistration?) async throws -> Bool) async {
@@ -356,13 +356,13 @@ public struct PhonePushEffects {
     /// The connection ended, or this phone left its computer.
     public func left() { hand = nil; reaching = nil; update() }
 
-    /// This phone forgot its computer (the captain's answer on INF-4794's review: "if i forget a computer, then the
+    /// This phone forgot its computer (the person's answer on a review: "if i forget a computer, then the
     /// phone app should stop showing any push notifications from that home"). The phone gives up its push address,
     /// makes a new key and drops the grant, so that computer's pushes open to no card and show nothing while
     /// HeyGM is in front, and it removes the notifications that computer's cards left. A forgotten computer may
-    /// still show "A card is ready" while HeyGM is closed (the captain's pick, "Say plainly that a forgotten
+    /// still show "A card is ready" while HeyGM is closed (the person's pick, "Say plainly that a forgotten
     /// computer may still show these"): the relay cannot cancel its grant, and iOS may hand back the same address.
-    /// INF-5265: forgetting one computer while the phone keeps others drops only that computer's key and its
+    /// Forgetting one computer while the phone keeps others drops only that computer's key and its
     /// notifications; the push address and grant stay, since the others still push to them.
     public func forgot(computer: String? = nil) async {
         // The handover stays with the computer it reaches, unless that is the one forgotten.
@@ -370,7 +370,7 @@ public struct PhonePushEffects {
         // A record that cannot be read now changes nothing: the list, read again once it can be, lets go of the key.
         guard var held = keep() else { return }
         let rest = (held.computers ?? []).filter { $0.pin != computer }
-        // INF-5275: the forgotten computer's stop letter is made while its key is still kept, and kept until the relay
+        // The forgotten computer's stop letter is made while its key is still kept, and kept until the relay
         // answers it, so that computer stops sending within a day rather than when its grant ends.
         let forgotten = held.computers.map { $0.filter { $0.pin == computer }.map(\.key) } ?? [held.key]
         if let computer, !rest.isEmpty {
@@ -392,7 +392,7 @@ public struct PhonePushEffects {
 
     /// The last computer is forgotten: no handover, no push address, and a new key that belongs to no computer. False
     /// when the new record could not be written, which the next empty list tries again.
-    /// INF-5275: the stop letters waiting in `held`, one for each computer the phone forgets now among them, go with the
+    /// The stop letters waiting in `held`, one for each computer the phone forgets now among them, go with the
     /// new record.
     @discardableResult private func reset(from held: PhonePushHeld?) -> Bool {
         left()
@@ -404,7 +404,7 @@ public struct PhonePushEffects {
         return commit(next)
     }
 
-    /// INF-5275: the record with a stop letter for each of `keys` added to those waiting.
+    /// The record with a stop letter for each of `keys` added to those waiting.
     private func stopping(_ keys: [String], in held: PhonePushHeld) -> PhonePushHeld {
         var next = held
         let made = stops(for: keys, in: held, stamped: &next)
@@ -461,7 +461,7 @@ public struct PhonePushEffects {
         }
     }
 
-    /// INF-5265: the computer a shown notification came from: the one it names, or for one that names none, shown
+    /// The computer a shown notification came from: the one it names, or for one that names none, shown
     /// before the phone kept a key per computer, the computer kept then (`PhonePushHeld.untagged`). None when it names
     /// none and no computer kept then is still kept, or the record cannot be read now: such a notification belongs to
     /// no computer, so a tap opens nothing and clearing leaves it.
@@ -507,9 +507,9 @@ public struct PhonePushEffects {
 
     /// A silent push from the relay carried a withdrawal: the notifications of the pushes it names go. Any other push of
     /// a named card, such as a newer reply Apple delivered before this slower silent push, stays, and so does a
-    /// notification that names no push. True when one of this phone's keys opened it. INF-5265: each kept computer's
+    /// notification that names no push. True when one of this phone's keys opened it. Each kept computer's
     /// key is tried in turn, and the one that opens it names the computer whose notifications it may remove.
-    /// INF-7419: the widget's facts it carries go to the widget's push record, for that computer.
+    /// The widget's facts it carries go to the widget's push record, for that computer.
     @discardableResult public func withdrawArrived(_ userInfo: [AnyHashable: Any]) async -> Bool {
         guard let held = keep(), let opened = held.openers.lazy.compactMap({ opener in
             PhonePush.withdrawal(inPush: userInfo, key: opener.key).map { ($0, opener.computer) }
@@ -531,8 +531,8 @@ public struct PhonePushEffects {
     }
 
     /// Removes the notifications for cards no longer on the stage or already seen, once the computer's cards are read
-    /// and again whenever one is seen (INF-5209's plan, piece 1): a card seen anywhere needs no notification left on the phone.
-    /// INF-5265: only `computer`'s notifications (`owner(named:)`); one that opened no card names no computer, so it
+    /// and again whenever one is seen (a plan, piece 1): a card seen anywhere needs no notification left on the phone.
+    /// Only `computer`'s notifications (`owner(named:)`); one that opened no card names no computer, so it
     /// goes only while the phone keeps one computer.
     public func clear(stage: [PhoneCard], seen: (PhoneCard) -> Bool, computer: String) async {
         let due = Set(stage.filter { !seen($0) }.map(\.id))
@@ -558,7 +558,7 @@ public struct PhonePushEffects {
         return commit(PhonePushHeld(key: PhonePushSeal.newKey())) ? held : nil
     }
 
-    /// INF-5275 (docs/phone-push.md, "Letters"): writes the stop letters waiting, then a renew letter for each kept
+    /// An earlier task (docs/phone-push.md, "Letters"): writes the stop letters waiting, then a renew letter for each kept
     /// computer whose last letter carried another grant than the one held, the shown computer included, so a computer
     /// the phone does not show still learns a new grant or push address. One pass at a time; a call during one runs
     /// another after it.

@@ -9,7 +9,7 @@ import { openWindow } from "./window";
 /**
  * Issue #627's card with a thread under it, which opens beside the card: its
  * choices stand under the thread's field, so the count and Decline stay with
- * them and never move beside the card's own field (INF-9659's plan, part 4,
+ * them and never move beside the card's own field (a plan, part 4,
  * "on a card with its field and no open thread slot").
  */
 test("under an open thread's field the count and Decline stay with the choices, never beside the field", async () => {
@@ -25,7 +25,7 @@ test("under an open thread's field the count and Decline stay with the choices, 
   );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:cards:saved-files", { files: [], batch: null });
+  bridge.answer("gm:cards:saved-files", { files: [], batch: null });
   await page.viewport(1280, 800);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();

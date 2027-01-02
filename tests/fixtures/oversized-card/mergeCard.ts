@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 /**
- * A merge card body shaped like the one that could not open (INF-3887's
+ * A merge card body shaped like the one that could not open (HGM-3887's
  * cause): a story's words and tables, a still drawing, a scripted map view,
  * and the host's live validation section with each proof transcript kept
  * inline, the same transcripts repeated across rows. The transcripts are

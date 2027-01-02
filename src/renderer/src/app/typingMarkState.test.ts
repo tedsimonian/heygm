@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { shouldShowTypingMark } from "./typingMarkState";
 
-it("INF-7877: the mark only shows while letters can run shortcuts", () => {
+it("the mark only shows while letters can run shortcuts", () => {
   const visibleState = [true, true, true, false, false];
   for (const enabled of [false, true])
     for (const hasKeys of [false, true])

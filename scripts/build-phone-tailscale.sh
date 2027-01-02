@@ -1,5 +1,5 @@
 #!/bin/bash
-# INF-9620 part 2: builds libtailscale (tailscale/libtailscale, BSD-3-Clause) as a static archive for iOS with
+# an earlier task: builds libtailscale (tailscale/libtailscale, BSD-3-Clause) as a static archive for iOS with
 # Tailscale log upload compiled out (-tags ios,ts_omit_logtail).
 set -euo pipefail
 

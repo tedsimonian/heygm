@@ -14,16 +14,16 @@ import { closeSite } from "./taskBrowser";
 
 // The audit stream (docs/audit-stream.md) through the built-in engine: the
 // real task browsers on the real Electron host, in the hermetic launcher,
-// send each top-level page the crewmate's browser opens or is refused,
+// send each top-level page the helper's browser opens or is refused,
 // a redirect's hop and a download with its file's hash to a real
 // organization sender, which delivers them to a local collector named by a
-// stand-in managed Claude Code settings file; nothing the captain does
+// stand-in managed Claude Code settings file; nothing the person does
 // while holding the browser goes. The Chrome
 // engine's same case is in src/main/host/chrome/chromeEngine.integration.test.ts.
 const LETTER = "%PDF-1.7\n% Notice CP2000, tax year 2025\n";
 const SITE = `<!doctype html><title>Notices</title><h1>Your notices</h1>`;
 
-test("the crew's browser sends each page, hop, refusal and download to the managed collector, and nothing while the captain holds it", async ({
+test("the studio's browser sends each page, hop, refusal and download to the managed collector, and nothing while the person holds it", async ({
   browserName,
 }, info) => {
   void browserName;
@@ -67,7 +67,7 @@ test("the crew's browser sends each page, hop, refusal and download to the manag
       res.end();
       return;
     }
-    if (req.url === "/letter.pdf" || req.url === "/captain.pdf") {
+    if (req.url === "/letter.pdf" || req.url === "/person.pdf") {
       res.writeHead(200, {
         "content-type": "application/pdf",
         "content-disposition": `attachment; filename="${req.url.slice(1)}"`,
@@ -109,7 +109,7 @@ test("the crew's browser sends each page, hop, refusal and download to the manag
           computer: "home",
           lastRunEndedUnexpectedly: false,
           policy: () => ({ sources: [], effective: {} }),
-          roleOf: () => "crewmate",
+          roleOf: () => "helper",
           workKindOf: () => null,
           taskKeyOf: () => "ACME-12",
           names: { name: "design-mac", account: "ada" },
@@ -145,7 +145,7 @@ test("the crew's browser sends each page, hop, refusal and download to the manag
               await browsers.returnControl("t1", { session: browsers.session, generation: 1 }),
             );
           return JSON.stringify(
-            await browsers.captainInput("t1", { kind: "open", url: args.input as string }),
+            await browsers.personInput("t1", { kind: "open", url: args.input as string }),
           );
         },
         { step, input },
@@ -176,11 +176,11 @@ test("the crew's browser sends each page, hop, refusal and download to the manag
       })
       .toBe(true);
 
-    // The captain takes the browser, opens a page and downloads a file, and returns it.
+    // The person takes the browser, opens a page and downloads a file, and returns it.
     expect(await run("take", null)).toContain('"ok":true');
-    await run("captain", `${url}captain-settings`);
-    await run("captain", `${url}captain.pdf`);
-    await expect.poll(() => existsSync(join(evidence, "downloads", "captain.pdf"))).toBe(true);
+    await run("person", `${url}person-settings`);
+    await run("person", `${url}person.pdf`);
+    await expect.poll(() => existsSync(join(evidence, "downloads", "person.pdf"))).toBe(true);
     expect(await run("return", null)).toContain('"ok":true');
     await run("navigate", { url: `${url}after` });
     await expect
@@ -218,8 +218,8 @@ test("the crew's browser sends each page, hop, refusal and download to the manag
       "host.name": "design-mac",
     });
     const sent = JSON.stringify(org.arrived);
-    expect(sent).not.toContain("captain-settings");
-    expect(sent).not.toContain("captain.pdf");
+    expect(sent).not.toContain("person-settings");
+    expect(sent).not.toContain("person.pdf");
     expect(readFileSync(letter, "utf8")).toBe(LETTER);
   } finally {
     writeFileSync(info.outputPath("audit-transcript.txt"), transcript.join("\n\n"));

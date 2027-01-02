@@ -9,13 +9,13 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
- * Settings -> Devices on a computer that controls a first mate that is out of
+ * Settings -> Devices on a computer that controls a GM that is out of
  * reach (docs/view.md, "Settings on a view"). This computer's built-in
  * Tailscale lives on its own row in Your devices, not under Controlling (the
  * ask: Tailscale on this computer "doesn't feel belong under the
- * 'controlling' one"), and the review's question answered by the captain:
+ * 'controlling' one"), and the review's question answered by the person:
  * "Draw this computer's row alone when the list cannot load". Built-in
- * Tailscale is how this computer reaches its first mate from another network,
+ * Tailscale is how this computer reaches its GM from another network,
  * so its switch shows while that list cannot be read.
  */
 
@@ -31,14 +31,14 @@ const AWAY_HOME: ThisMac = {
   caughtUp: 0,
 };
 
-test("while the first mate's computer cannot list its devices, this computer's row stands alone with its own Tailscale", async () => {
+test("while the GM's computer cannot list its devices, this computer's row stands alone with its own Tailscale", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:this-mac", AWAY_HOME);
-  // HomeLink refuses every read it sends the first mate's computer while it is out of reach.
-  bridge.answer("inf:devices:list", () => {
-    throw refusedAs("inf:devices:list", "MacBook Pro is out of reach.");
+  bridge.answer("gm:devices:this-mac", AWAY_HOME);
+  // HomeLink refuses every read it sends the GM's computer while it is out of reach.
+  bridge.answer("gm:devices:list", () => {
+    throw refusedAs("gm:devices:list", "MacBook Pro is out of reach.");
   });
-  bridge.answer("inf:devices:local-tailscale:get", DEFAULT_TAILSCALE_STATUS);
+  bridge.answer("gm:devices:local-tailscale:get", DEFAULT_TAILSCALE_STATUS);
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
@@ -47,8 +47,8 @@ test("while the first mate's computer cannot list its devices, this computer's r
   await openDevicesPage("here");
 
   const alone = await shown("[data-this-computer-alone]");
-  expect(alone.querySelector(".fm-devices-name")?.textContent).toBe("This computer");
-  expect(alone.querySelector(".fm-devices-detail")?.textContent).toBe(
+  expect(alone.querySelector(".gm-devices-name")?.textContent).toBe("This computer");
+  expect(alone.querySelector(".gm-devices-detail")?.textContent).toBe(
     "Your other devices show once MacBook Pro answers.",
   );
   await expect
@@ -60,10 +60,10 @@ test("while the first mate's computer cannot list its devices, this computer's r
   // One box only: none under Controlling, none on another row.
   expect(document.querySelectorAll("[data-local-tailscale]")).toHaveLength(1);
 
-  // Once the first mate's computer answers again, its list carries this computer's own row,
+  // Once the GM's computer answers again, its list carries this computer's own row,
   // and the lone row goes so the switch never shows twice.
   const listed: DeviceView[] = [AIR];
-  bridge.answer("inf:devices:list", listed);
-  bridge.push("inf:devices", listed);
+  bridge.answer("gm:devices:list", listed);
+  bridge.push("gm:devices", listed);
   await gone("[data-this-computer-alone]");
 });

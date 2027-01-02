@@ -404,9 +404,9 @@ it("drains a wedged continuation's interrupted result without a new failure", as
   await session.closed();
 });
 
-// Intent: a priced first-mate result must not
+// Intent: a priced gm result must not
 // announce success before the failure that protects its runaway streak.
-it("announces a failed first-mate result before its queued usage boundary", async () => {
+it("announces a failed gm result before its queued usage boundary", async () => {
   const call: ClaudeCallCost = {
     requestId: "req_failed_cost",
     model: "claude-haiku-4-5",
@@ -484,7 +484,7 @@ it("announces a failed first-mate result before its queued usage boundary", asyn
 });
 
 /**
- * INF-17886's approved part, point 3: a message the client took is delivered
+ * An earlier task's approved part, point 3: a message the client took is delivered
  * once, and one it never took is delivered again. The lines are the ones the
  * installed client was measured saying around a steer pushed as a turn closed.
  */

@@ -184,7 +184,7 @@ describe("Claude sign-in again into an account's own folder on a computer that r
     expect(health.state).not.toBe("needs_reauth");
   });
 
-  // INF-6214 reproduced the refusal on Windows 11 with Claude Code's own
+  // An earlier task reproduced the refusal on Windows 11 with Claude Code's own
   // leftovers: a sign-out keeps a remote-device key and drops the login (G),
   // and a refused renewal blanks the login's tokens in place (H). Claude
   // says it is signed out, so the add starts Claude's sign-in, which saves
@@ -261,7 +261,7 @@ describe("Claude sign-in again into an account's own folder on a computer that r
     });
   });
 
-  it("INF-2317: reads the saved sign-in as signed in despite its passed refresh date", async () => {
+  it("reads the saved sign-in as signed in despite its passed refresh date", async () => {
     const { terminal, dir, vault, env } = home();
     lapsedFile(dir);
     expect(
@@ -276,10 +276,10 @@ describe("Claude sign-in again into an account's own folder on a computer that r
     expect(health.state).not.toBe("needs_reauth");
   });
 
-  it("INF-2319: the row's Sign in over that saved sign-in runs Claude's login, and the fresh one counts", async () => {
+  it("the row's Sign in over that saved sign-in runs Claude's login, and the fresh one counts", async () => {
     // The row offers Sign in only once Anthropic refused the saved sign-in,
     // and using it once more would change nothing.
-    // INF-2400: reproduce a rewrite within the file date's resolution without
+    // Reproduce a rewrite within the file date's resolution without
     // depending on how quickly this host finishes the stand-in login.
     const { terminal, dir, vault, env } = home();
     lapsedFile(dir);
@@ -316,7 +316,7 @@ describe("Claude sign-in again into an account's own folder on a computer that r
   // The account's Sign in runs in its own folder, from the browser on this
   // computer and from a pasted code on a computer that runs work.
   describe.each([false, true])(
-    "INF-2400: current login evidence in the account's folder (pasteCode=%s)",
+    "HGM-2400: current login evidence in the account's folder (pasteCode=%s)",
     (pasteCode) => {
       it.each([false, true])(
         "compares the actual Keychain credentials across login when its date stays equal (changed=%s)",

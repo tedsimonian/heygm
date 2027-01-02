@@ -36,7 +36,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * INF-17452: on a phone in Arabic, English words that people, the first mate or the crew wrote end in their own
+ * On a phone in Arabic, English words that people, the GM or the studio wrote end in their own
  * punctuation everywhere, as on the iPhone: in conversation messages, card titles and threads, the task record and
  * Activity. Every line still begins at the side the app's language reads from.
  */
@@ -77,9 +77,9 @@ class WrittenWordsOwnDirectionTest(language: String, private val direction: Layo
         val card = StandInComputer.home.list.first { it["id"].text == "c-chart" }.jsonObject + ("title" to JsonPrimitive("Which chart reads best?"))
         val cards = JsonArray(listOf(JsonObject(card)))
         val computer = StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to json(mapOf("cardId" to "c-chart", "messages" to listOf(
-            mapOf("who" to "firstmate", "text" to question, "at" to 1_793_000_100_000),
-            mapOf("who" to "captain", "text" to "Yes, mark it with its light.", "at" to 1_793_000_160_000),
-            mapOf("who" to "crewmate", "text" to latest, "at" to 1_793_000_400_000),
+            mapOf("who" to "gm", "text" to question, "at" to 1_793_000_100_000),
+            mapOf("who" to "person", "text" to "Yes, mark it with its light.", "at" to 1_793_000_160_000),
+            mapOf("who" to "helper", "text" to latest, "at" to 1_793_000_400_000),
         )))))
         inReach(computer, cards = cards)
         until { computer.answer(cards); showing("thread-cue") }
@@ -98,9 +98,9 @@ class WrittenWordsOwnDirectionTest(language: String, private val direction: Layo
     @Test fun aTasksRow() {
         val title = "Which chart reads best?"
         val recorded = StandInComputer.recorded("PhoneTaskList.generated.json")["readings"].list.single { it["name"].text == "several projects" }["board"]!!.jsonObject
-        // Its row says, in the app's words, that it was found on INF-2901.
+        // Its row says, in the app's words, that it was found on an earlier task.
         val found = recorded["tasks"].list.single { it["id"].text == "t-2907" }.jsonObject
-        val asked = found + mapOf("id" to JsonPrimitive("t-asked"), "key" to JsonPrimitive("INF-2908"), "title" to JsonPrimitive(title), "foundOn" to JsonNull)
+        val asked = found + mapOf("id" to JsonPrimitive("t-asked"), "key" to JsonPrimitive("HGM-2908"), "title" to JsonPrimitive(title), "foundOn" to JsonNull)
         inReach(StandInComputer(mapOf(PhoneRequest.`board`.raw to JsonObject(recorded + ("tasks" to JsonArray(listOf(found, JsonObject(asked))))))))
         compose.onNodeWithTag("tab-tasks").performClick()
         compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("group-backlog"))
@@ -118,7 +118,7 @@ class WrittenWordsOwnDirectionTest(language: String, private val direction: Layo
     }
 
     @Test fun aTasksRecord() {
-        val title = "Why does the crew summary cut the pull request's number?"
+        val title = "Why does the studio summary cut the pull request's number?"
         val goal = "Say why the pull request's number is cut."
         val recorded = StandInComputer.recorded("PhoneTaskFacts.generated.json")["cases"].list.single { it["name"].text == "waiting for its checks" }
         val task = JsonObject(recorded["row"]!!.jsonObject + ("waitingCardId" to JsonNull) + ("title" to JsonPrimitive(title)) + ("goal" to JsonPrimitive(goal)))

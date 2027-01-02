@@ -52,7 +52,7 @@ describe("finding A: one placement snapshot per batch, matching task rows only",
         });
         tasks.close(id, { status: "done", reason: "finished", actor: "host" });
       }
-      // The existing recorded-reading fixture owns these values (INF-438).
+      // The existing recorded-reading fixture owns these values.
       const reading = row();
       const settings = new SettingsStore(db);
       const local = new PlacedWorkScores(db, settings);
@@ -198,9 +198,9 @@ describe("finding A: one placement snapshot per batch, matching task rows only",
   });
 });
 
-// INF-17246: a by-key read of a task no one opened lately waited on the disk
+// A by-key read of a task no one opened lately waited on the disk
 // for each of its rows on the main thread, 302 ms in a lab copy of the
-// captain's record, so the record process reads those rows first.
+// person's record, so the record process reads those rows first.
 describe("a task's rows read ahead of its by-key read", () => {
   it("reads every event and card row the by-key read goes on to read, with the report its brief names and the notes of an earlier attempt", () => {
     const db = freshDatabase();
@@ -234,7 +234,7 @@ describe("a task's rows read ahead of its by-key read", () => {
       cards.upsert({
         id: "card-harbour",
         taskId: "harbour",
-        author: "crewmate",
+        author: "helper",
         priority: 1,
         title: "Which datum",
         meta: "",
@@ -282,7 +282,7 @@ describe("a task's rows read ahead of its by-key read", () => {
   });
 });
 
-// INF-14715's plan, part record-reads-lighter: the record process goes when
+// A plan, part record-reads-lighter: the record process goes when
 // idle and a fresh one starts on the next read, so whether it was let go
 // between two allowance readings must never change the prices learned.
 describe("price learning across a record process let go and started again", () => {
@@ -296,7 +296,7 @@ describe("price learning across a record process let go and started again", () =
       const usage = new UsageStore(db);
       for (let reading = 1; reading < READINGS; reading++)
         usage.record({
-          taskId: "firstmate",
+          taskId: "gm",
           accountId: "mini-grok",
           model: GROK,
           usage: { cost: SPENT, costSource: "listed-prices" },

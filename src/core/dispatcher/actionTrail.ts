@@ -7,12 +7,12 @@ import { type RepoView, repoConfiguredEvent } from "@shared/repos";
 import type { CoreServices } from "../coreServices";
 import { fromAnotherWindow } from "../secrets/fromAWindow";
 
-/** The captain's settled-run window (docs/orchestrator-contract.md). */
+/** The person's settled-run window (docs/orchestrator-contract.md). */
 export const SETTLE_MS = 10_000;
 
 export type SettingStep = { target: string; from: unknown; to: unknown };
 
-/** Records catalog changes and settles consecutive captain settings. */
+/** Records catalog changes and settles consecutive person settings. */
 export function createActionTrail(
   services: CoreServices,
   options: {
@@ -20,9 +20,9 @@ export function createActionTrail(
   },
 ) {
   /**
-   * The captain's open settled run (docs/orchestrator-contract.md, "Settled
+   * The person's open settled run (docs/orchestrator-contract.md, "Settled
    * runs"): one setting - a catalog action and its target - changed by the
-   * captain, `from` its state before the run's first step, `at` the newest
+   * person, `from` its state before the run's first step, `at` the newest
    * step, written as one Activity line and one operation.
    */
   let openRun: {
@@ -39,14 +39,14 @@ export function createActionTrail(
   } | null = null;
 
   /**
-   * The open run a step on this setting continues: the captain's own, on the
+   * The open run a step on this setting continues: the person's own, on the
    * same setting at the same computer, within SETTLE_MS of its last step,
    * while its line is still Activity's newest and its operation is still on
    * the record.
    */
   function runOf(name: ActionName, target: string, actor: ActionActor) {
     const run = openRun;
-    if (actor.kind !== "captain" || !run || run.name !== name || run.target !== target) return null;
+    if (actor.kind !== "person" || !run || run.name !== name || run.target !== target) return null;
     if (run.panel !== actor.panel || run.computer !== actor.window?.deviceId) return null;
     if (services.ticker.now() - run.at > SETTLE_MS) return null;
     if (services.activityRun() !== run.id || !services.tasks.get(run.operationId)) return null;
@@ -54,7 +54,7 @@ export function createActionTrail(
   }
 
   /**
-   * The captain's step on a setting (docs/orchestrator-contract.md, "Settled
+   * The person's step on a setting (docs/orchestrator-contract.md, "Settled
    * runs"): the run's first step writes its line and operation, a later one
    * rewrites both in place, and a run back where it started withdraws both.
    */
@@ -62,7 +62,7 @@ export function createActionTrail(
     name: ActionName,
     value: Record<string, unknown>,
     step: SettingStep,
-    actor: Extract<ActionActor, { kind: "captain" }>,
+    actor: Extract<ActionActor, { kind: "person" }>,
   ): void {
     const { panel, window } = actor;
     const run = runOf(name, step.target, actor);
@@ -81,7 +81,7 @@ export function createActionTrail(
       services.broadcastEvent({
         type: "personalized",
         text,
-        actor: "captain",
+        actor: "person",
         ...named,
         run: { id: run.id, withdrawn: true },
       });
@@ -94,7 +94,7 @@ export function createActionTrail(
         type: "personalized",
         text,
         ...lineSaid,
-        actor: "captain",
+        actor: "person",
         ...named,
         run: { id: run.id },
       });
@@ -105,7 +105,7 @@ export function createActionTrail(
       title: text,
       outcome: text,
       tool: "app_change",
-      actor: "captain",
+      actor: "person",
     });
     openRun = {
       id: randomUUID(),
@@ -121,7 +121,7 @@ export function createActionTrail(
       type: "personalized",
       text,
       ...lineSaid,
-      actor: "captain",
+      actor: "person",
       ...named,
       run: { id: openRun.id },
     });
@@ -133,7 +133,7 @@ export function createActionTrail(
     actor: ActionActor,
     step?: SettingStep,
   ): void {
-    if (step && actor.kind === "captain") {
+    if (step && actor.kind === "person") {
       settle(name, value, step, actor);
       return;
     }
@@ -167,7 +167,7 @@ export function createActionTrail(
         ? { repoId: (value.repo as RepoView).id }
         : {}),
     });
-    if (actor.kind === "firstmate") options.onActionRecorded?.(row.id, name, value);
+    if (actor.kind === "gm") options.onActionRecorded?.(row.id, name, value);
     if (name === "project-remove") {
       const repo = value.repo as RepoView;
       services.broadcastEvent({
@@ -194,7 +194,7 @@ export function createActionTrail(
         ...(value.description ? { description: value.description as string } : {}),
         ...(value.said ? { said: value.said as Said } : {}),
         actor: actor.kind,
-        ...(actor.kind === "captain" ? panelNamed(actor) : {}),
+        ...(actor.kind === "person" ? panelNamed(actor) : {}),
       });
     else if (name === "project-runs-on") {
       const repo = value.repo as RepoView;
@@ -206,7 +206,7 @@ export function createActionTrail(
         text,
         said: runsOnDoneSaid(value),
         actor: actor.kind,
-        ...(actor.kind === "captain" ? panelNamed(actor) : {}),
+        ...(actor.kind === "person" ? panelNamed(actor) : {}),
       });
     } else if (!(name === "secret-end-read" && fromAnotherWindow()))
       // Secrets writes the one feed line for a read ended in another computer's
@@ -216,7 +216,7 @@ export function createActionTrail(
         text,
         ...(said ? { said } : {}),
         actor: actor.kind,
-        ...(actor.kind === "captain" ? panelNamed(actor) : {}),
+        ...(actor.kind === "person" ? panelNamed(actor) : {}),
       });
   }
 
@@ -236,20 +236,20 @@ function doneLineSaid(
   computer: string | undefined,
 ): Said | undefined {
   const { doneSaid, donePart } = ACTIONS[name];
-  const panel = actor.kind === "captain" ? actor.panel : undefined;
+  const panel = actor.kind === "person" ? actor.panel : undefined;
   if (doneSaid)
     return doneSaid(value, { who: byWho(actor.kind, panel), ...(computer ? { computer } : {}) });
   if (!donePart || computer) return undefined;
-  const panelSaid = actor.kind === "captain" ? actor.panelSaid : undefined;
+  const panelSaid = actor.kind === "person" ? actor.panelSaid : undefined;
   return changeLineSaid(actor.kind, donePart(value), panel, panelSaid);
 }
 
 /**
- * The panel a captain's change came from, as its Activity line names it: the
+ * The panel a person's change came from, as its Activity line names it: the
  * title, and the title's saved fact for one of the app's own panels; nothing
  * for a change from Settings.
  */
-function panelNamed(actor: Extract<ActionActor, { kind: "captain" }>): {
+function panelNamed(actor: Extract<ActionActor, { kind: "person" }>): {
   panel?: string;
   panelSaid?: SaidPart;
 } {

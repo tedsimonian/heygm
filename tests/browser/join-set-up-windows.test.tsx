@@ -7,12 +7,12 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * A Windows PC's first launch keeps its two chips (INF-4931's plan, round 3): only a Mac or an
+ * A Windows PC's first launch keeps its two chips (a plan, round 3): only a Mac or an
  * x64 or ARM64 Linux computer can be added by its address, so it offers no Set up from your
- * first mate's computer. The Mac's view is join-set-up.test.tsx.
+ * GM's computer. The Mac's view is join-set-up.test.tsx.
  */
 
-test("a Windows PC keeps the two chips, with no set up from the first mate's computer", async () => {
+test("a Windows PC keeps the two chips, with no set up from the GM's computer", async () => {
   const home = freshHome();
   // What a Windows PC reads of itself: the address way sets nothing up there.
   const windows: SetUpHere = {
@@ -25,13 +25,13 @@ test("a Windows PC keeps the two chips, with no set up from the first mate's com
     lineAt: null,
     opensSharing: false,
   };
-  const bridge = fakeBridge({ ...home, "inf:devices:set-up-here": windows });
+  const bridge = fakeBridge({ ...home, "gm:devices:set-up-here": windows });
   await openSize();
   await openWindow(bridge);
   await chooseAtWelcome("running");
   const group = await shown('[data-join-another-mac="closed"]');
-  await expect.poll(() => bridge.requests("inf:devices:set-up-here").length).toBeGreaterThan(0);
-  const chips = [...group.querySelectorAll<HTMLElement>(".fm-gate-choice-name")];
+  await expect.poll(() => bridge.requests("gm:devices:set-up-here").length).toBeGreaterThan(0);
+  const chips = [...group.querySelectorAll<HTMLElement>(".gm-gate-choice-name")];
   expect(chips.map((chip) => chip.textContent)).toEqual([
     m.devicesJoinPasteChip(),
     m.devicesJoinAddressChip(),

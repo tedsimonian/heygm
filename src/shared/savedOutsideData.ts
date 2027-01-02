@@ -6,10 +6,10 @@ import { X_DATA_FENCE } from "./x.ts";
 
 /**
  * What the app keeps of the words from outside its integrations hand an
- * agent, and for how long (INF-952; docs/task-retention.md, "Words from
+ * agent, and for how long (docs/task-retention.md, "Words from
  * outside"). A kind whose words are fenced (`@shared/outsideData`) declares
  * how many days they stay in saved conversations and what to call them; a
- * pass then puts a short note where they were, and the captain can do the
+ * pass then puts a short note where they were, and the person can do the
  * same for everything at once in Settings → Integrations' Data section.
  */
 
@@ -109,7 +109,7 @@ function conversationCount(count: number): string {
 /** Settings → Integrations' Data row (`delete-outside-data`). */
 export const SAVED_OUTSIDE_DATA_WORDS = {
   title: (kept: readonly KeptWords[]) => m.settingsOutsideDataDelete({ what: whatOf(kept) }),
-  /** `computer` names the first mate's computer where the row shows on a computer that controls it. */
+  /** `computer` names the GM's computer where the row shows on a computer that controls it. */
   description: (kept: readonly KeptWords[], computer = m.placeThisComputer()) => {
     const days = formatList(
       [...new Set(kept.map((entry) => entry.days))].map((count) => formatNumber(count)),

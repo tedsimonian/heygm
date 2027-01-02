@@ -5,7 +5,7 @@ import koffi from "koffi";
  * The Mac memory facts `vm_stat` and `sysctl` print, read from the same
  * kernel interfaces without starting either program, since starting them
  * with every sample was a measured share of the background program's CPU at
- * rest (INF-16323). Every call runs on Koffi's worker threads, never the main
+ * rest. Every call runs on Koffi's worker threads, never the main
  * thread. A read that fails or does not pass its checks answers nothing, so
  * the caller starts that field's command.
  */

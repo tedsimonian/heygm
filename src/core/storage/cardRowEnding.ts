@@ -26,7 +26,7 @@ export const CARD_ROW_HOWS = [
 ] as const;
 export type CardRowHow = (typeof CARD_ROW_HOWS)[number];
 
-const CARD_ROW_ACTORS = ["captain", "firstmate", "crewmate", "host"] as const;
+const CARD_ROW_ACTORS = ["person", "gm", "helper", "host"] as const;
 export type CardRowActor = (typeof CARD_ROW_ACTORS)[number];
 
 /** What a writer saves with a row's resolution: how it ended and who ended it. */
@@ -50,12 +50,12 @@ export type CardRowEndingColumns = {
   resolved_by?: string | null;
 };
 
-/** How `chosen_action` spells a choice by each actor: the captain's bare, the app's and an agent's marked. */
+/** How `chosen_action` spells a choice by each actor: the person's bare, the app's and an agent's marked. */
 const CHOICE_PREFIX: Record<CardRowActor, string> = {
-  captain: "",
+  person: "",
   host: "host:",
-  firstmate: "script:",
-  crewmate: "script:",
+  gm: "script:",
+  helper: "script:",
 };
 
 /** The `chosen_action` a choice of `action` by `by` saves, which readers of the spelling alone still read. */
@@ -87,20 +87,20 @@ export function typedRowEnding(row: CardRowEndingColumns): CardRowEnding | undef
 
 /**
  * A row saved before `resolved_how`, read by its spelling as its readers
- * read it then: a declared id is the captain's choice of it, `close` a
+ * read it then: a declared id is the person's choice of it, `close` a
  * note's Got it or Done, `duplicate` a duplicate flag, and a `host:` or
  * `script:` spelling the app's or an agent's choice. A card with actions is
  * no note, so a `close` it declares is its choice.
  */
 function legacyEnding(spelled: string, declared: readonly { id: string }[]): CardRowEnding {
   if (declared.some((action) => action.id === spelled))
-    return { how: "chose", by: "captain", choice: spelled };
-  if (spelled === "close") return { how: "note-read", by: "captain" };
+    return { how: "chose", by: "person", choice: spelled };
+  if (spelled === "close") return { how: "note-read", by: "person" };
   if (spelled === "duplicate") return { how: "duplicate" };
   if (spelled.startsWith(CHOICE_PREFIX.host))
     return { how: "chose", by: "host", choice: spelled.slice(CHOICE_PREFIX.host.length) };
-  if (spelled.startsWith(CHOICE_PREFIX.crewmate))
-    return { how: "chose", choice: spelled.slice(CHOICE_PREFIX.crewmate.length) };
+  if (spelled.startsWith(CHOICE_PREFIX.helper))
+    return { how: "chose", choice: spelled.slice(CHOICE_PREFIX.helper.length) };
   return { how: "unknown" };
 }
 
@@ -111,7 +111,7 @@ function legacyEnding(spelled: string, declared: readonly { id: string }[]): Car
 export function declaredChoice(
   ending: CardRowEnding,
   actions: readonly { id: string }[],
-  by: readonly CardRowActor[] = ["captain"],
+  by: readonly CardRowActor[] = ["person"],
 ): string | undefined {
   if (ending.how !== "chose" || ending.by === undefined || !by.includes(ending.by))
     return undefined;
@@ -119,7 +119,7 @@ export function declaredChoice(
   return actions.some((action) => action.id === choice) ? choice : undefined;
 }
 
-/** Got it or Done on a note: the captain's own close of it, which chooses no action. */
+/** Got it or Done on a note: the person's own close of it, which chooses no action. */
 export function readsNote(ending: CardRowEnding): boolean {
   return ending.how === "note-read" || ending.how === "answer-done";
 }

@@ -5,9 +5,9 @@ import { novaHistory, OneStream, openNovaVoice } from "./novaVoice";
 import type { VoiceEvents, VoiceSession } from "./voiceSession";
 
 /**
- * INF-13679: a call is "a real time continuous chat", and Amazon ends each
+ * A call is "a real time continuous chat", and Amazon ends each
  * Nova Sonic stream at eight minutes, so a call moves to a new stream and
- * the captain hears one call.
+ * the person hears one call.
  */
 
 let session: VoiceSession | undefined;
@@ -110,7 +110,7 @@ it("moves a long call to a new stream with the conversation, the card and the wo
   expect(closed).toEqual([]);
 });
 
-// INF-15560: the captain chose a typed flag on the work tool saying a request finishes the last one.
+// The person chose a typed flag on the work tool saying a request finishes the last one.
 it("declares the flag that a request finishes the last one, and passes it on with the request", async () => {
   const { lines, work } = await call({ moveMs: 60_000, moveByMs: 60_000 });
   await vi.waitFor(() => expect(lines[0]?.sent.some((event) => event.promptStart)).toBe(true));
@@ -140,7 +140,7 @@ it("declares the flag that a request finishes the last one, and passes it on wit
   ]);
 });
 
-it("stays on its stream while the captain speaks, until the stream's own end is near", async () => {
+it("stays on its stream while the person speaks, until the stream's own end is near", async () => {
   const { session, lines } = await call({ moveMs: 200, moveByMs: 1_500 });
   const startedAt = Date.now();
   const loud = Buffer.alloc(3_200);
@@ -167,7 +167,7 @@ it("carries on with the stream it has when a new one does not open, losing nothi
   expect(closed).toEqual([]);
 });
 
-it("tells a new stream the newest conversation that fits, the captain's words first", () => {
+it("tells a new stream the newest conversation that fits, the person's words first", () => {
   const said = [
     { role: "USER" as const, text: "What is this card about?" },
     { role: "ASSISTANT" as const, text: "The footer fix." },

@@ -1,18 +1,18 @@
 import { expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import {
   idleLadderHarness,
   settle,
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
 import { statementsDuring } from "../../../tests/helpers/statementRuns";
+import { fakeHelper, fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import { seedTask } from "../tasks/seedTask";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 const { clock, clockedSetup } = idleLadderHarness();
 
 async function minute(units: number) {
-  const h = wakesThroughInbox(clockedSetup(fakeCrewmate()));
+  const h = wakesThroughInbox(clockedSetup(fakeHelper()));
   for (let n = 0; n < units; n++) {
     const closed = `closed-${n}`;
     const open = `open-${n}`;

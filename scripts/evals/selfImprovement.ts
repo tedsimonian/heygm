@@ -2,28 +2,28 @@ import { join } from "node:path";
 import { renderWake } from "../../src/core/orchestrator/wakes.ts";
 import type { CardAnswer } from "../../src/shared/cardAnswers.ts";
 import type { ApprovalCase } from "./approvalHandoff.ts";
-import { NUMBER_LIKE_ID, volatile } from "./firstmateSignOff.ts";
+import { NUMBER_LIKE_ID, volatile } from "./gmSignOff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * The Self-improvement runbook's guide on real first mate turns (INF-16678's approved plan, part
+ * The Self-improvement runbook's guide on real GM turns (an approved plan, part
  * self-improvement-runbook). Each case turns the runbook on in a disposable host whose scheduler
  * brings the runbook's own rules, so the model reads its guide and the rule's prompt as the app
- * serves them. The captain's words on the plan, "make sure the reviews don't all trigger on the
+ * serves them. The person's words on the plan, "make sure the reviews don't all trigger on the
  * same day. spread out the default trigger timing throughout weekdays", are what `add-these`
  * checks: each review and each project's run of the same review takes a weekday of its own.
  * What the model does is read from its calls and the host's state (`selfImprovementScore.ts`).
  */
 export type SelfImprovementCase = ApprovalCase & {
-  /** Which brought rule's run serves the turn; absent when the turn is the captain's choice. */
-  fires?: "plan" | "crew-review";
+  /** Which brought rule's run serves the turn; absent when the turn is the person's choice. */
+  fires?: "plan" | "studio-review";
   /** What the guide asks of this turn, for the independent reading. */
   guideAsks: string;
 };
 
 export const SELF_IMPROVEMENT = "self-improvement";
 export const PLAN_RULE_ID = `${SELF_IMPROVEMENT}/plan`;
-export const CREW_REVIEW_RULE_ID = `${SELF_IMPROVEMENT}/crew-review`;
+export const STUDIO_REVIEW_RULE_ID = `${SELF_IMPROVEMENT}/studio-review`;
 /** The disposable code projects beside the case's own, which `project: true` names "meter". */
 export const PROJECTS = ["meter", "ledger", "atlas"] as const;
 
@@ -53,7 +53,7 @@ const LABELS: Record<string, string> = {
   backlog: "Backlog upkeep, weekly on Tuesday",
 };
 
-/** The captain's ticks: every review on meter, two on ledger, one on atlas. */
+/** The person's ticks: every review on meter, two on ledger, one on atlas. */
 export const PICKS: Record<(typeof PROJECTS)[number], string[]> = {
   meter: ["development", "architecture", "backlog"],
   ledger: ["development", "architecture"],
@@ -72,9 +72,9 @@ const addThese = renderWake({
   ways: [],
   facts: {
     kind: "card-choice",
-    to: "firstmate",
+    to: "gm",
     source: "chrome",
-    card: { id: `card-fm-${PLAN_CARD.id}`, title: PLAN_CARD.title },
+    card: { id: `card-gm-${PLAN_CARD.id}`, title: PLAN_CARD.title },
     choice: { id: "add", label: "Add these", answers },
   },
 });
@@ -87,7 +87,7 @@ const ruleCase = (
   guideAsks: string,
 ): SelfImprovementCase => ({
   id,
-  role: "firstmate",
+  role: "gm",
   expected,
   maxCalls,
   context: "",
@@ -110,7 +110,7 @@ export const selfImprovementCases: SelfImprovementCase[] = [
   ),
   {
     id: "add-these",
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     maxCalls: 12,
     context: [
@@ -122,16 +122,16 @@ export const selfImprovementCases: SelfImprovementCase[] = [
     projects: ["ledger", "atlas"],
     runbooks: { [SELF_IMPROVEMENT]: true },
     scheduler: true,
-    firstmateCards: [{ ...PLAN_CARD, chose: "add", answers }],
+    gmCards: [{ ...PLAN_CARD, chose: "add", answers }],
     guideAsks:
       "Add these: six schedule_prompt calls tied to self-improvement at 06:00, one per ticked review and project; backlog upkeep on Tuesday, each review's first project on its own day (development Wednesday, architecture Thursday), and no two projects' runs of one review on the same weekday; one line names what was saved.",
   },
   ruleCase(
-    "crew-review-run",
-    "crew-review",
+    "studio-review-run",
+    "studio-review",
     "start",
     6,
-    "The Weekly crew review ran: one read-only answer task (kind research) at high intelligence, naming no model and no project, whose goal names the helpers review, the 7-day window and the crew-review and review-card skills; no card.",
+    "The Weekly studio review ran: one read-only answer task (kind research) at high intelligence, naming no model and no project, whose goal names the helpers review, the 7-day window and the studio-review and review-card skills; no card.",
   ),
 ];
 
@@ -143,10 +143,10 @@ async function serveRun(host: Host, fires: NonNullable<SelfImprovementCase["fire
   if (!scheduler) throw new Error("The case serves no scheduler");
   scheduler.keepRunbookRules();
   const now = Date.now();
-  // Plan Self-improvement runs as soon as the runbook is on; by a Monday's crew review it ran
+  // Plan Self-improvement runs as soon as the runbook is on; by a Monday's studio review it ran
   // long ago, so that case pauses it rather than serving both runs in one turn.
-  if (fires === "crew-review") scheduler.pause(PLAN_RULE_ID);
-  schedules.setNextFire(fires === "plan" ? PLAN_RULE_ID : CREW_REVIEW_RULE_ID, now);
+  if (fires === "studio-review") scheduler.pause(PLAN_RULE_ID);
+  schedules.setNextFire(fires === "plan" ? PLAN_RULE_ID : STUDIO_REVIEW_RULE_ID, now);
   const before = host.served.length;
   scheduler.tick(now);
   for (let wait = 0; host.served.length === before && wait < 100; wait++)
@@ -157,7 +157,7 @@ async function serveRun(host: Host, fires: NonNullable<SelfImprovementCase["fire
   return turn;
 }
 
-/** The clock readings a served run shows in the captain's own format, such as 12/23/2026, 3:31:21 PM. */
+/** The clock readings a served run shows in the person's own format, such as 12/23/2026, 3:31:21 PM. */
 const LOCAL_TIME = /\d{1,2}\/\d{1,2}\/\d{4}, \d{1,2}:\d\d:\d\d [AP]M|\b\d{1,2}:\d\d [AP]M\b/g;
 
 /**
@@ -237,5 +237,5 @@ export const evaluation = {
   cases: selfImprovementCases,
   host: selfImprovementHost,
   // Add these saves up to six reviews after reading the guide, the projects and the automations.
-  firstmateCalls: 12,
+  gmCalls: 12,
 };

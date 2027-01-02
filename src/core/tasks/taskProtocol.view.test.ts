@@ -62,27 +62,27 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // The captain's choice on INF-8452's review (card-b7110f58-review-8452-r1):
-  // a task handed to the first mate shows "under Working, marked first mate,
+  // The person's choice on a review (card-b7110f58-review-8452-r1):
+  // a task handed to the GM shows "under Working, marked GM,
   // Start off", which the board reads from this one typed fact.
-  it("says which tasks are assigned to the first mate and which it has, on the board", () => {
+  it("says which tasks are assigned to the GM and which it has, on the board", () => {
     const { tasks, protocol } = taskProtocolFixture();
     for (const id of ["waiting", "handed"])
       seedTask(tasks, {
         id,
         title: id,
-        shape: { kind: "unclear", doer: "firstmate" },
+        shape: { kind: "unclear", doer: "gm" },
         status: "queued",
         startPolicy: "on-request",
       });
     seedTask(tasks, { id: "ordinary", title: "Ordinary", status: "queued" });
     // Read once before the hand-off, so a kept board row must move with it.
-    expect(protocol.board().tasks.find((task) => task.id === "handed")?.firstmate).toBe("assigned");
-    expect(tasks.starts.handToFirstmate("handed", "captain")).toBe(true);
+    expect(protocol.board().tasks.find((task) => task.id === "handed")?.gm).toBe("assigned");
+    expect(tasks.starts.handToGm("handed", "person")).toBe(true);
     const board = Object.fromEntries(protocol.board().tasks.map((task) => [task.id, task]));
-    expect(board.waiting?.firstmate).toBe("assigned");
-    expect(board.handed?.firstmate).toBe("handed");
-    expect(board.ordinary).not.toHaveProperty("firstmate");
+    expect(board.waiting?.gm).toBe("assigned");
+    expect(board.handed?.gm).toBe("handed");
+    expect(board.ordinary).not.toHaveProperty("gm");
     expect(board.handed?.moves?.["start-task"]).toEqual({
       ok: false,
       text: "It is with your GM.",
@@ -91,17 +91,17 @@ describe("the task protocol (task-system P3)", () => {
 
   // Same choice: a handed task is under Working, so its tile must not read
   // "Waiting for Start"; an assigned one still waits for the Start that hands it.
-  it("lists no Start wait on a task handed to the first mate", () => {
+  it("lists no Start wait on a task handed to the GM", () => {
     const { tasks, protocol } = taskProtocolFixture();
     for (const id of ["waiting", "handed"])
       seedTask(tasks, {
         id,
         title: id,
-        shape: { kind: "unclear", doer: "firstmate" },
+        shape: { kind: "unclear", doer: "gm" },
         status: "queued",
         startPolicy: "on-request",
       });
-    expect(tasks.starts.handToFirstmate("handed", "captain")).toBe(true);
+    expect(tasks.starts.handToGm("handed", "person")).toBe(true);
     const board = Object.fromEntries(protocol.board().tasks.map((task) => [task.id, task]));
     expect(board.waiting?.waits?.map((wait) => wait.label)).toEqual(["Waiting for Start"]);
     expect(board.handed?.waits).toEqual([]);
@@ -109,7 +109,7 @@ describe("the task protocol (task-system P3)", () => {
 
   it("publishes actual placement together on the board and task-change stream", () => {
     const { tasks, protocol, events } = taskProtocolFixture();
-    tasks.create({ id: "placed", title: "Placed crew", prompt: "p", repoId: "r1" });
+    tasks.create({ id: "placed", title: "Placed studio", prompt: "p", repoId: "r1" });
     expect(
       protocol.board().tasks.find((task) => task.id === "placed")?.executionDeviceId,
     ).toBeNull();
@@ -128,7 +128,7 @@ describe("the task protocol (task-system P3)", () => {
     });
   });
 
-  it("shows a crew filing as found on its origin, new until the captain opens it", () => {
+  it("shows a studio filing as found on its origin, new until the person opens it", () => {
     const { tasks, protocol } = taskProtocolFixture();
     tasks.create({ id: "origin", title: "Origin", prompt: "p", repoId: "r1" });
     const origin = tasks.get("origin");
@@ -154,12 +154,12 @@ describe("the task protocol (task-system P3)", () => {
     expect(taskDetailSchema.safeParse(protocol.detail(record.id)).success).toBe(true);
   });
 
-  // INF-2546 R5, under the captain's "close the task when its finishing
+  // Under the person's "close the task when its finishing
   // change merges; others merge as continuing": the record's Info tab says
   // merging closes the task only for the change the open finishing card was
   // shown for. Reading a continuing pull request, or its request_merge
   // card, claims nothing, and selecting another change never moves the claim.
-  it("says merging closes the task only for the change the open finishing card was shown for (INF-2546)", () => {
+  it("says merging closes the task only for the change the open finishing card was shown for", () => {
     const { db, tasks, protocol, cards } = taskProtocolFixture();
     db.prepare(
       "UPDATE repos SET origin = 'https://github.com/octo/nimbus-api.git', forge_kind = 'github', forge_host = 'github.com' WHERE id = 'r1'",
@@ -169,7 +169,7 @@ describe("the task protocol (task-system P3)", () => {
       title: "Ship the API and its release",
       status: "idle",
       repoId: "r1",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     const pull = (number: number) => `https://github.com/octo/nimbus-api/pull/${number}`;
     const own = "1".repeat(40);
@@ -232,7 +232,7 @@ describe("the task protocol (task-system P3)", () => {
     cards.push({
       id: "card-continue",
       taskId: "work",
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "Merge the release",
       meta: "",
@@ -254,7 +254,7 @@ describe("the task protocol (task-system P3)", () => {
     cards.push({
       id: "card-finish",
       taskId: "work",
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "Finish with the release",
       meta: "",
@@ -314,7 +314,7 @@ describe("the task protocol (task-system P3)", () => {
       title: "Ship the API and its release",
       status: "idle",
       repoId: "r1",
-      branch: "fm/task-work",
+      branch: "heygm/task-work",
     });
     seedDelivery(harness.tasks, "work", {
       mode: "direct-pr",
@@ -339,10 +339,10 @@ describe("the task protocol (task-system P3)", () => {
     return { ...harness, line };
   };
 
-  // Re-review INF-2546 R6, under the captain's "every PR with its checks":
+  // Re-review an earlier task, under the person's "every PR with its checks":
   // each pull request shows the checks read last, whichever of its versions
   // they were read at - here after its branch went back to an earlier one.
-  it("shows each pull request's checks as read last, after its branch went back to an earlier version (INF-2546)", () => {
+  it("shows each pull request's checks as read last, after its branch went back to an earlier version", () => {
     const first = "1".repeat(40);
     const pushed = "2".repeat(40);
     const { tasks, line } = ownPullRequest(first);
@@ -366,11 +366,11 @@ describe("the task protocol (task-system P3)", () => {
     expect(line(7)?.ci).toBe("green");
   });
 
-  // Re-review INF-2546 R7, under the captain's "every PR ... and whether it
+  // Re-review an earlier task, under the person's "every PR ... and whether it
   // closes the task": a pull request that merged stays merged on the list
   // once the record stops naming what showed it - here its review left the
   // capped list and another pull request became current.
-  it("keeps a merged pull request merged once its review left the list and another pull request is current (INF-2546)", () => {
+  it("keeps a merged pull request merged once its review left the list and another pull request is current", () => {
     const head = "1".repeat(40);
     const { tasks, line } = ownPullRequest(head);
     const review = (number: number, branch: string, sha: string) => ({
@@ -387,10 +387,13 @@ describe("the task protocol (task-system P3)", () => {
       title: number === 7 ? "fix: ship the API" : "chore(main): release 1.2.0",
       at: 7_000 + number,
     });
-    // The captain merged #7 on a continuing merge: its review keeps the receipt.
+    // The person merged #7 on a continuing merge: its review keeps the receipt.
     seedDelivery(tasks, "work", {
       mergeReviews: [
-        { ...review(7, "fm/task-work", head), receipt: { head, sha: "a".repeat(40), at: 8_000 } },
+        {
+          ...review(7, "heygm/task-work", head),
+          receipt: { head, sha: "a".repeat(40), at: 8_000 },
+        },
       ],
     });
     expect(line(7)?.merged).toBe(true);
@@ -450,7 +453,7 @@ describe("the task protocol (task-system P3)", () => {
     route("unserved", 1, null, "low", null);
     route("q", 1, "openai-codex", "high", "high");
 
-    // INF-2255: the captain's routing/servedSlots board sample. A cold board
+    // The person's routing/servedSlots board sample. A cold board
     // batches latest slots; unchanged boards read none and never load history.
     const latest = vi.spyOn(DecisionStore.prototype, "latestChosenSlots");
     const history = vi.spyOn(DecisionStore.prototype, "routing");
@@ -469,7 +472,7 @@ describe("the task protocol (task-system P3)", () => {
       const refreshCalls = latest.mock.calls.map(([ids]) => [...ids]);
       console.info(
         JSON.stringify({
-          intent: "INF-2255 board tiers",
+          intent: "HGM-2255 board tiers",
           coldCalls,
           warmCalls,
           refreshCalls,
@@ -493,7 +496,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(tierOf("legacy")).toBe("premium");
     expect(tierOf("unserved")).toBeNull();
     expect(tierOf("never")).toBeNull();
-    // Only work has a crewmate; a question's routing never becomes a solid.
+    // Only work has a helper; a question's routing never becomes a solid.
     expect(tierOf("q")).toBeNull();
     expect(protocol.detail("down").tier).toBe("medium");
 
@@ -516,21 +519,21 @@ describe("the task protocol (task-system P3)", () => {
     expect(tierOf("down")).toBe("low");
   });
 
-  // INF-999: INF-778's summary read Blocked by INF-886 from a recorded wait
-  // after the captain's words had released it, while the crewmate's own
-  // reader named nothing. The captain chose "Blocked by only for a hold".
+  // An earlier task's summary read Blocked by an earlier task from a recorded wait
+  // after the person's words had released it, while the helper's own
+  // reader named nothing. The person chose "Blocked by only for a hold".
   it("names the same waits on the board and in the tasks reader: every live wait holds the task until that work closes", () => {
-    // INF-3167, the captain's choice A: a recorded wait holds the waiter's
-    // merge as a blocks_me filing does, so a crewmate working past it is
-    // held by it all the same (INF-999 named it only while the crewmate
+    // The person's choice A: a recorded wait holds the waiter's
+    // merge as a blocks_me filing does, so a helper working past it is
+    // held by it all the same (an earlier task named it only while the helper
     // stood idle on it).
     let posture: WorkPosture = { state: "idle", reason: "dependency" };
     const { tasks, protocol } = taskProtocolFixture({ workPosture: () => posture });
     for (const id of ["recorded", "marked"])
       tasks.create({ id, title: id, prompt: "p", repoId: null });
     tasks.create({ id: "waiter", title: "waiter", prompt: "p", repoId: null, status: "active" });
-    tasks.graph.link("recorded", "waiter", "blocks", "firstmate");
-    tasks.graph.link("marked", "waiter", "blocks", "crewmate", true);
+    tasks.graph.link("recorded", "waiter", "blocks", "gm");
+    tasks.graph.link("marked", "waiter", "blocks", "helper", true);
     const board = () => [...protocol.detail("waiter").blockedBy].sort();
     const reader = () =>
       [...(queryTasks(tasks, { key: "waiter" }).rows[0]?.blocked_by ?? [])].sort();
@@ -543,33 +546,33 @@ describe("the task protocol (task-system P3)", () => {
     expect(board()).toEqual(keys("recorded", "marked"));
     expect(reader()).toEqual(board());
     expect(protocol.detail("waiter").flags.blocked).toBe(true);
-    // The captain's words pass the merge hold for the task: nothing holds it.
+    // The person's words pass the merge hold for the task: nothing holds it.
     seedDelivery(tasks, "waiter", {
       override: { words: "merge it, no need to wait", holds: ["waits"], until: "task", at: 1 },
     });
     expect(board()).toEqual([]);
     expect(reader()).toEqual([]);
     // The row's flag says the same as its Blocked by: the override passed
-    // the hold, so the board, the reader and the crew summary read it free.
+    // the hold, so the board, the reader and the studio summary read it free.
     expect(protocol.detail("waiter").flags.blocked).toBe(false);
     expect(tasks.graph.flagsOf(tasks.get("waiter") as TaskRecord).blocked).toBe(false);
   });
 
   it("shows only live blockers while retaining closed edges and the dropped-start gate", () => {
-    // The crewmate stands idle on its waits, so its recorded waits hold it (INF-999).
+    // The helper stands idle on its waits, so its recorded waits hold it.
     let posture: WorkPosture = { state: "idle", reason: "dependency" };
     const { tasks, protocol } = taskProtocolFixture({ workPosture: () => posture });
     for (const id of ["merged", "dropped", "discarded", "planned", "working"]) {
       tasks.create({ id, title: id, prompt: "p", repoId: null });
     }
     tasks.starts.dispatch("working", {
-      workspace: { repoDir: "/repo", worktreeDir: "/wt/working", branch: "fm/working" },
+      workspace: { repoDir: "/repo", worktreeDir: "/wt/working", branch: "heygm/working" },
       accountId: null,
-      assignee: "crewmate",
+      assignee: "helper",
     });
-    tasks.close("merged", { status: "done", reason: "merged", actor: "captain" });
-    tasks.close("dropped", { status: "dropped", reason: "cancelled", actor: "captain" });
-    tasks.close("discarded", { status: "dropped", reason: "discarded", actor: "captain" });
+    tasks.close("merged", { status: "done", reason: "merged", actor: "person" });
+    tasks.close("dropped", { status: "dropped", reason: "cancelled", actor: "person" });
+    tasks.close("discarded", { status: "dropped", reason: "discarded", actor: "person" });
     for (const id of ["active-dependent", "open-dependent"]) {
       tasks.create({
         id,
@@ -587,21 +590,21 @@ describe("the task protocol (task-system P3)", () => {
       expect(protocol.detail(task.id).blockedBy).toEqual(task.blockedBy);
     }
     // A recorded wait holds the start, and on work already under way the
-    // same arrow holds its close until the live work closes (INF-3167).
+    // same arrow holds its close until the live work closes.
     expect(protocol.detail("open-dependent").flags.blocked).toBe(true);
     expect(protocol.detail("active-dependent").flags.blocked).toBe(true);
     expect(tasks.graph.blockerRefusal("active-dependent")?.tasks.map((row) => row.key)).toEqual([
       "SCR-4",
       "SCR-5",
     ]);
-    // A crewmate working past its waits is still held by them (INF-3167;
-    // INF-999 had named them only while it stood idle on them).
+    // A helper working past its waits is still held by them (an earlier task;
+    // an earlier task had named them only while it stood idle on them).
     posture = { state: "active", reason: "turn" };
     expect(protocol.detail("active-dependent").blockedBy).toEqual(["SCR-4", "SCR-5"]);
     expect(protocol.detail("open-dependent").blockedBy).toEqual(["SCR-4", "SCR-5"]);
     posture = { state: "idle", reason: "dependency" };
-    tasks.close("planned", { status: "done", reason: "landed", actor: "captain" });
-    tasks.close("working", { status: "dropped", reason: "discarded", actor: "captain" });
+    tasks.close("planned", { status: "done", reason: "landed", actor: "person" });
+    tasks.close("working", { status: "dropped", reason: "discarded", actor: "person" });
     for (const task of shown()) {
       expect(task.blockedBy).toEqual([]);
       expect(protocol.detail(task.id).blockedBy).toEqual([]);
@@ -642,19 +645,19 @@ describe("the task protocol (task-system P3)", () => {
     });
     const view = () => protocol.board().tasks.find((task) => task.id === "waiting");
     const owner = tasks.get("owner")?.key;
-    // No edge holds its close (FI3-671), but it waits on that work (FI3-250).
+    // No edge holds its close, but it waits on that work.
     expect(view()).toMatchObject({ blockedBy: [owner], flags: { blocked: false } });
     expect(protocol.detail("waiting").blockedBy).toEqual([owner]);
     // A new head ends the wait by itself; closed work is never named.
     seedDelivery(tasks, "waiting", { headSha: "head-2", ci: "pending" });
     expect(view()?.blockedBy).toEqual([]);
     seedDelivery(tasks, "waiting", { headSha: "head-1", ci: "red" });
-    tasks.close("owner", { status: "done", reason: "merged", actor: "captain" });
+    tasks.close("owner", { status: "done", reason: "merged", actor: "person" });
     expect(view()?.blockedBy).toEqual([]);
   });
 
-  // INF-38 (INF-1137 friction 5): the captain could not tell how long a
-  // crewmate had waited. Each wait says when it was recorded, only from the
+  // The person could not tell how long a
+  // helper had waited. Each wait says when it was recorded, only from the
   // edge's own time or a dated declaration, and no time when one source has none.
   it("says when each wait that holds a started task was recorded, and never guesses one", () => {
     const { tasks, protocol, tick, clock } = taskProtocolFixture({
@@ -665,9 +668,9 @@ describe("the task protocol (task-system P3)", () => {
     seedTask(tasks, { id: "waiting", title: "Ship", status: "idle", worktreeDir: "/wt/w" });
     tick(60_000);
     const linkedAt = clock();
-    tasks.graph.link("owner", "waiting", "blocks", "crewmate");
+    tasks.graph.link("owner", "waiting", "blocks", "helper");
     tick(60_000);
-    tasks.graph.link("other", "waiting", "blocks", "crewmate");
+    tasks.graph.link("other", "waiting", "blocks", "helper");
     const view = () => protocol.board().tasks.find((task) => task.id === "waiting");
     const key = (id: string) => tasks.get(id)?.key ?? "";
     expect(view()?.blockedSince).toEqual({ [key("owner")]: linkedAt, [key("other")]: clock() });
@@ -700,7 +703,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(view()?.blockedSince?.[key("owner")]).toBe(linkedAt - 5_000);
   });
 
-  // INF-5578 finding 4: a passed review read "No continuing work" for a day
+  // A passed review read "No continuing work" for a day
   // while its change waited on another task held for an app update, and no
   // row said where the wait stopped. The row's view names that task and its hold.
   it("names where a started task's wait stops: the last task in its line and that task's hold", () => {
@@ -716,7 +719,7 @@ describe("the task protocol (task-system P3)", () => {
       parentId: "landing",
       shape: { kind: "review", kind_source: "host:review", basis: "landing" },
     });
-    tasks.graph.link("docs", "landing", "blocks", "crewmate");
+    tasks.graph.link("docs", "landing", "blocks", "helper");
     const key = (id: string) => tasks.get(id)?.key ?? "";
     const chain = (id: string) => protocol.board().tasks.find((task) => task.id === id)?.waitChain;
     // A review that has not answered yet waits on nothing: it is stalled, not held by its change.
@@ -754,10 +757,10 @@ describe("the task protocol (task-system P3)", () => {
 
     // A second wait at any step stops the line there: no one task stands for both.
     seedTask(tasks, { id: "api", title: "API change", status: "idle" });
-    tasks.graph.link("api", "landing", "blocks", "crewmate");
+    tasks.graph.link("api", "landing", "blocks", "helper");
     expect(chain("review")).toEqual({ on: key("landing") });
     // A review whose change merged waits on nothing.
-    tasks.close("landing", { status: "done", reason: "merged", actor: "captain" });
+    tasks.close("landing", { status: "done", reason: "merged", actor: "person" });
     expect(chain("review")).toBeUndefined();
   });
 
@@ -770,7 +773,7 @@ describe("the task protocol (task-system P3)", () => {
       title: "Held",
       prompt: "p",
       repoId: null,
-      gate: { kind: "captain", ref: "reasoning-wait" },
+      gate: { kind: "person", ref: "reasoning-wait" },
     });
     tasks.create({ id: "dead-blocker", title: "Dead", prompt: "p", repoId: null });
     tasks.create({
@@ -780,19 +783,19 @@ describe("the task protocol (task-system P3)", () => {
       repoId: null,
       blockedBy: ["dead-blocker"],
     });
-    tasks.close("dead-blocker", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("dead-blocker", { status: "dropped", reason: "cancelled", actor: "person" });
     tasks.create({ id: "child", title: "Child", prompt: "p", repoId: null, parentId: "held" });
     tasks.close("child", { status: "done", reason: "settled", actor: "host" });
     tasks.create({ id: "child2", title: "Child 2", prompt: "p", repoId: null, parentId: "held" });
     tasks.starts.dispatch("a", {
-      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
+      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "heygm/a" },
       accountId: null,
       assignee: "helper 1",
     });
     cards.push({
       id: "card-a",
       taskId: "a",
-      author: "firstmate",
+      author: "gm",
       priority: 1,
       title: "Land?",
       meta: "",
@@ -812,7 +815,7 @@ describe("the task protocol (task-system P3)", () => {
       flags: { blocked: false, held: false, needsYou: true, ready: false },
       blocks: ["NIA-2"],
       waitingCardId: "card-a",
-      repo: { name: "nimbus-api", branch: "fm/a" },
+      repo: { name: "nimbus-api", branch: "heygm/a" },
       assignee: "helper 1",
     });
     expect(view("b")).toMatchObject({
@@ -857,7 +860,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(protocol.projects()).toEqual(board.projects);
   });
 
-  // INF-4147's plan, direction B: each finished segment of a collapsed
+  // A plan, direction B: each finished segment of a collapsed
   // task's parts bar opens its own part, so the task names its closed parts
   // in the order they closed, oldest first, whatever order they were filed in.
   it("names a task's closed parts in the order they closed, on the board and in its record", () => {
@@ -868,13 +871,13 @@ describe("the task protocol (task-system P3)", () => {
     tick(1_000);
     tasks.close("third", { status: "done", reason: "settled", actor: "host" });
     tick(1_000);
-    tasks.close("first", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("first", { status: "dropped", reason: "cancelled", actor: "person" });
     const children = { total: 4, closed: 2, closedIds: ["third", "first"] };
     expect(protocol.board().tasks.find((task) => task.id === "plan")?.children).toEqual(children);
     expect(protocol.detail("plan")?.children).toEqual(children);
   });
 
-  // INF-13436's plan, the captain's choice "Count and bar read the whole tree": a task whose
+  // A plan, the person's choice "Count and bar read the whole tree": a task whose
   // parts have parts counts every task under it, kept current by a write two levels down.
   it("counts a task's whole tree beside its parts, once a part has parts, and keeps it current", () => {
     const f = taskProtocolFixture();
@@ -914,7 +917,7 @@ describe("the task protocol (task-system P3)", () => {
     f.db.close();
   });
 
-  // INF-13436's plan, the captain's answer "the mark reads the same work as the bar": a plan part
+  // A plan, the person's answer "the mark reads the same work as the bar": a plan part
   // closed as answered passes up the open work filed under it, through a finished part of its own.
   it("reads a backlog parent's status through a finished part, on its row and its record", () => {
     const f = taskProtocolFixture();
@@ -938,7 +941,7 @@ describe("the task protocol (task-system P3)", () => {
     f.cards.push({
       id: "card-flag",
       taskId: "flag",
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "Which flag?",
       meta: "",
@@ -949,7 +952,7 @@ describe("the task protocol (task-system P3)", () => {
     });
     expect(row("axi")?.partsStatus).toBe("waiting");
     expect(f.protocol.detail("axi").partsStatus).toBe("waiting");
-    // Its record's parts sentence counts the same work (the captain's answer "Count the work
+    // Its record's parts sentence counts the same work (the person's answer "Count the work
     // under finished parts in the sentence too"): the open build two finished levels down,
     // never the finished packet beside it.
     const record = f.protocol.detail("axi");
@@ -975,7 +978,7 @@ describe("the task protocol (task-system P3)", () => {
     f.cards.push({
       id: "card-build",
       taskId: "build",
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "Which command?",
       meta: "",
@@ -997,7 +1000,7 @@ describe("the task protocol (task-system P3)", () => {
     f.db.close();
   });
 
-  // INF-6805's plan, piece 2, the captain's answer status_word: "Follow its parts: Working while
+  // A plan, piece 2, the person's answer status_word: "Follow its parts: Working while
   // a part works, Waiting on you while a part's card waits".
   it("reads a backlog parent's status from its open parts, following a part's card with no write of the parent", () => {
     const f = taskProtocolFixture();
@@ -1017,7 +1020,7 @@ describe("the task protocol (task-system P3)", () => {
     const card = (id: string, taskId: string) => ({
       id,
       taskId,
-      author: "crewmate" as const,
+      author: "helper" as const,
       priority: 1,
       title: "Which export first?",
       meta: "",
@@ -1042,7 +1045,7 @@ describe("the task protocol (task-system P3)", () => {
     f.db.close();
   });
 
-  // INF-6805's plan, piece 2: a parent of a parent follows its deepest work, on its record as on
+  // A plan, piece 2: a parent of a parent follows its deepest work, on its record as on
   // its row.
   it("reads a backlog parent's status on its record from its parts' own parts, as its row does", () => {
     const f = taskProtocolFixture();
@@ -1053,7 +1056,7 @@ describe("the task protocol (task-system P3)", () => {
     f.cards.push({
       id: "card-hero",
       taskId: "hero",
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "Which headline?",
       meta: "",

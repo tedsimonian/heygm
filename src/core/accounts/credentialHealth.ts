@@ -23,7 +23,7 @@ import { isClientIssueReason } from "@shared/claudeClient";
  * Five-rule contract (spec §11.2.3):
  * 1. Sign in once. Any extra grant (Claude's Keychain ACL) is asked for by
  *    the allowance reading a connect or sign-in asks for once it ends, where
- *    a dialog is expected; the sign-in itself asks nothing (INF-2319).
+ *    a dialog is expected; the sign-in itself asks nothing.
  * 2. Self-heal invisibly. Every failure class has a bounded automatic remedy
  *    before anything reaches a surface.
  * 3. Unknown is never absent, and a no-UI / no-interaction failure is
@@ -114,7 +114,7 @@ export const CUT_OFF_SIGNED_OUT = "signed_out";
  * Whether an account serves models right now: connected, and not withheld
  * by a fact beside its credential - no client to run it (F14) or a
  * recorded cut-off. The one predicate the routing pool, the flagship's
- * eligibility and crew delivery read.
+ * eligibility and studio delivery read.
  */
 export function servesModels(status: { connected: boolean; reason?: string }): boolean {
   return status.connected && !isWithheldReason(status.reason);

@@ -5,7 +5,7 @@ import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { removeOldCompileCache } from "./oldCompileCache";
 
 // The app no longer caches compiled code, and a start removes the folder an
-// earlier build left in the data folder (INF-15023's goal).
+// earlier build left in the data folder (an earlier task's goal).
 test("a start removes an earlier build's compile cache and leaves the rest of the data folder", async () => {
   const dataDir = scratchDir("old-compile-cache-");
   // As a cache-writing build left it: compile-cache/<version-size-time>/<Node's version tag>/<entry>.
@@ -17,8 +17,8 @@ test("a start removes an earlier build's compile cache and leaves the rest of th
   );
   mkdirSync(entries, { recursive: true });
   writeFileSync(join(entries, "a1b2c3d4"), "compiled");
-  writeFileSync(join(dataDir, "firstmate.db"), "saved");
+  writeFileSync(join(dataDir, "gm.db"), "saved");
   await removeOldCompileCache(dataDir);
   expect(existsSync(join(dataDir, "compile-cache"))).toBe(false);
-  expect(existsSync(join(dataDir, "firstmate.db"))).toBe(true);
+  expect(existsSync(join(dataDir, "gm.db"))).toBe(true);
 });

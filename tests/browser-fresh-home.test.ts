@@ -43,7 +43,7 @@ function installedClaudeCode(): { ran: string } {
 }
 
 function claudeRow(answers: FreshHomeAnswers) {
-  const providers = answers.plain["inf:auth:providers"] as InvokeResponse<"inf:auth:providers">;
+  const providers = answers.plain["gm:auth:providers"] as InvokeResponse<"gm:auth:providers">;
   return providers.find((provider) => provider.id === "anthropic-claude");
 }
 

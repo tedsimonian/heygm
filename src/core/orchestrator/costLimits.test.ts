@@ -1,52 +1,52 @@
 /**
- * The per-task cost limit (INF-3112's plan, built by INF-3131;
+ * The per-task cost limit (a plan, built by an earlier task;
  * docs/usage.md, "The cost limit"): a task whose spend, with everything
  * under it, reaches its limit stops at a safe point and asks on one card;
  * Allow more, No limit and Stop here each answer it, and so do the
- * captain's words. Each case drives a real CrewSupervisor through the crew
- * harness (tests/helpers/crewHarness.ts) over a real usage ledger.
+ * person's words. Each case drives a real StudioSupervisor through the studio
+ * harness (tests/helpers/studioHarness.ts) over a real usage ledger.
  */
 import { DEFAULT_COST_LIMIT } from "@shared/costLimit";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
+import type { FakeSessionOptions } from "../../../tests/helpers/fakeSession";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reboot,
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import type { FakeSessionOptions } from "../../../tests/helpers/fakeSession";
-import { heldSteerText } from "../pi/crewTools";
+} from "../../../tests/helpers/studioHarness";
+import { heldSteerText } from "../pi/studioTools";
 import { CostLimitStore } from "../storage/costLimitStore";
 import { UsageStore } from "../storage/usageStore";
 import { costCardId } from "./costLimits";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-/** A crewmate that stops at a safe point when asked, as a real session waits for its running call. */
-function safelyStoppingCrewmate(options: FakeSessionOptions = {}) {
-  const crewmate = fakeCrewmate(options);
+/** A helper that stops at a safe point when asked, as a real session waits for its running call. */
+function safelyStoppingHelper(options: FakeSessionOptions = {}) {
+  const helper = fakeHelper(options);
   const stops: (() => void)[] = [];
-  crewmate.stopSafely = () =>
+  helper.stopSafely = () =>
     new Promise((resolve) => {
       stops.push(() => {
         resolve("stopped");
-        crewmate.finishPrompt();
+        helper.finishPrompt();
       });
     });
-  return Object.assign(crewmate, { stops });
+  return Object.assign(helper, { stops });
 }
 
 function costSetup() {
-  const crewmate = safelyStoppingCrewmate({
+  const helper = safelyStoppingHelper({
     model: { provider: "anthropic", id: "claude-opus-5-5" },
   });
   let usage: UsageStore | undefined;
   let store: CostLimitStore | undefined;
-  const h = setup(crewmate, {
+  const h = setup(helper, {
     costLimits: (db) => {
       usage = new UsageStore(db);
       store = new CostLimitStore(db);
@@ -56,13 +56,13 @@ function costSetup() {
   });
   /** One model response's priced usage, as a session reports it when a tool call ends. */
   const respond = (cost: number) =>
-    crewmate.emit({
+    helper.emit({
       type: "tool_end",
       taskId: "",
       callId: `call-${cost}`,
       toolName: "bash",
       usage: { input: 90_000, output: 3_000, cost },
-    } as Parameters<typeof crewmate.emit>[0]);
+    } as Parameters<typeof helper.emit>[0]);
   const resumeRows = (taskId: string) =>
     h.inbox
       .allFor(taskId)
@@ -70,7 +70,7 @@ function costSetup() {
       .map((row) => row.facts);
   return {
     ...h,
-    crewmate,
+    helper,
     respond,
     resumeRows,
     store: () => store as CostLimitStore,
@@ -104,11 +104,11 @@ describe("CostLimits", () => {
       ["No limit for this task", false],
       ["Stop here", false],
     ]);
-    expect(h.crewmate.stops).toHaveLength(1);
+    expect(h.helper.stops).toHaveLength(1);
     expect(h.resumeRows(h.taskId)).toEqual([{ kind: "turn-resumed", stopped: "cost-limit" }]);
     expect(h.store().hold(h.taskId)).toMatchObject({ limitUsd: 50, spentUsd: 51.5 });
     // The running call finishes, and the turn ends paused, never failed.
-    h.crewmate.stops[0]?.();
+    h.helper.stops[0]?.();
     await tick();
     expect(h.supervisor.costLimits.heldBy(h.taskId)).toBeDefined();
     h.respond(1);
@@ -117,13 +117,13 @@ describe("CostLimits", () => {
     await h.supervisor.disposeAll();
   });
 
-  // INF-4165 finding 2: four messages kept behind spending-limit cards were
+  // Four messages kept behind spending-limit cards were
   // each reported as "account is not answering".
   it("answers a message kept behind the limit with the limit and its card, not the account", async () => {
     const h = await heldTask();
-    h.crewmate.stops[0]?.();
+    h.helper.stops[0]?.();
     await tick();
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "and the tests")).toBe("recorded-held");
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "and the tests")).toBe("recorded-held");
     const hold = h.supervisor.facts.laneHold(h.taskId);
     expect(hold).toMatchObject({
       kind: "cost-limit",
@@ -143,16 +143,16 @@ describe("CostLimits", () => {
 
   it("raises the task's limit to $100 on Allow $50 more and carries the turn on", async () => {
     const h = await heldTask();
-    h.crewmate.stops[0]?.();
+    h.helper.stops[0]?.();
     await tick();
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     h.supervisor.cardActions.act(costCardId(h.taskId), "allow-more");
     await tick();
     expect(h.store().limitOf("task", h.taskId)).toEqual({ usd: 100 });
     expect(h.store().hold(h.taskId)).toBeUndefined();
     expect(h.cards().find((card) => card.id === costCardId(h.taskId))).toBeUndefined();
-    expect(h.crewmate.promptCalls.length).toBeGreaterThan(prompts);
-    expect(h.crewmate.promptCalls.at(-1)).toContain("passed its cost limit");
+    expect(h.helper.promptCalls.length).toBeGreaterThan(prompts);
+    expect(h.helper.promptCalls.at(-1)).toContain("passed its cost limit");
     await h.supervisor.disposeAll();
   });
 
@@ -179,9 +179,9 @@ describe("CostLimits", () => {
   // Found on Windows: the press failed on the unfinished change, and only the log said so.
   it("says why a merge card cannot merge while the limit holds its work part way", async () => {
     const h = await heldTask();
-    h.crewmate.stops[0]?.();
+    h.helper.stops[0]?.();
     await tick();
-    const merge = h.supervisor.addFirstmateCard({
+    const merge = h.supervisor.addGmCard({
       taskId: h.taskId,
       requiredActions: [],
       title: "The importer is ready",
@@ -199,7 +199,7 @@ describe("CostLimits", () => {
 
   it("lifts the task's limit on No limit for this task", async () => {
     const h = await heldTask();
-    h.crewmate.stops[0]?.();
+    h.helper.stops[0]?.();
     await tick();
     h.supervisor.cardActions.act(costCardId(h.taskId), "no-limit");
     await tick();
@@ -213,7 +213,7 @@ describe("CostLimits", () => {
 
   it("moves the task to the backlog with its work kept on Stop here", async () => {
     const h = await heldTask();
-    h.crewmate.stops[0]?.();
+    h.helper.stops[0]?.();
     await tick();
     h.supervisor.cardActions.act(costCardId(h.taskId), "stop-here");
     await tick();
@@ -228,9 +228,9 @@ describe("CostLimits", () => {
     await h.supervisor.disposeAll();
   });
 
-  it("lets the captain's words set another amount, which lifts a hold it now clears", async () => {
+  it("lets the person's words set another amount, which lifts a hold it now clears", async () => {
     const h = await heldTask();
-    h.crewmate.stops[0]?.();
+    h.helper.stops[0]?.();
     await tick();
     h.supervisor.costLimits.setTaskLimit(h.taskId, { usd: 51 });
     expect(h.store().hold(h.taskId)).toBeDefined();
@@ -253,11 +253,11 @@ describe("CostLimits", () => {
     await tick();
     // Spend over the limit that no response has met yet.
     h.usage().record({ taskId, at: Date.now(), usage: { input: 1, output: 1, cost: 51 } });
-    h.crewmate.emit({
+    h.helper.emit({
       type: "turn_end",
       taskId: "",
       observed: { request: { kind: "turn" } },
-    } as Parameters<typeof h.crewmate.emit>[0]);
+    } as Parameters<typeof h.helper.emit>[0]);
     await tick();
     expect(h.store().hold(taskId)).toBeUndefined();
     expect(
@@ -303,7 +303,7 @@ describe("CostLimits", () => {
   });
 
   // A plan closes once it is approved, and its rounds are created afterwards,
-  // under it or beside it on its basis, as the first mate files them: together
+  // under it or beside it on its basis, as the GM files them: together
   // they passed a limit neither passed alone.
   describe.each(["under it", "on its basis"] as const)("a closed plan and rounds %s", (where) => {
     /** An approved plan that spent `planCost` and closed, then its first round, at work. */
@@ -317,7 +317,7 @@ describe("CostLimits", () => {
           prompt: "",
           repoId: null,
           ...(plan && where === "under it" ? { parentId: plan } : {}),
-          // The key a reference may name it by, as the first mate writes it.
+          // The key a reference may name it by, as the GM writes it.
           ...(plan && where === "on its basis"
             ? { shape: { kind: "implement", basis: plan } }
             : {}),
@@ -385,7 +385,7 @@ describe("CostLimits", () => {
       await h.supervisor.disposeAll();
     });
 
-    it("takes another amount in the captain's words as the limit the card named", async () => {
+    it("takes another amount in the person's words as the limit the card named", async () => {
       const h = await closedPlan(42);
       await h.spend("round-1", 9);
       // Still under what was spent: the hold stands.
@@ -506,7 +506,7 @@ describe("CostLimits", () => {
       kind: "work",
       title: "Ship the importer",
       prompt: "",
-      repoId: "repo-fm",
+      repoId: "repo-gm",
       status: "open",
       actor: "host",
     });
@@ -515,7 +515,7 @@ describe("CostLimits", () => {
       kind: "work",
       title: "Importer tests",
       prompt: "",
-      repoId: "repo-fm",
+      repoId: "repo-gm",
       parentId: plan.id,
       status: "open",
       actor: "host",
@@ -524,7 +524,7 @@ describe("CostLimits", () => {
       limit: DEFAULT_COST_LIMIT,
       source: "app",
     });
-    h.store().setLimit("project", "repo-fm", { usd: 75 }, Date.now());
+    h.store().setLimit("project", "repo-gm", { usd: 75 }, Date.now());
     expect(h.supervisor.costLimits.limitFor(part)).toEqual({
       limit: { usd: 75 },
       source: "project",
@@ -577,11 +577,11 @@ describe("CostLimits", () => {
     await h.supervisor.disposeAll();
   });
 
-  // INF-13256 piece 2 (#526): a version whose program closed itself left its
+  // An earlier task (#526): a version whose program closed itself left its
   // cost card up, every choice refused, and the next launch restores it.
   it("takes down at launch the cost card and hold a closed task kept, never an open task's", async () => {
     const h = await heldTask();
-    h.crewmate.stops[0]?.();
+    h.helper.stops[0]?.();
     await tick();
     h.supervisor.costLimits.clearClosed();
     expect(h.supervisor.cards.shown(costCardId(h.taskId))).toBeDefined();
@@ -597,7 +597,7 @@ describe("CostLimits", () => {
     await h.supervisor.disposeAll();
     const next = reboot(
       { paths: h.paths, db: h.db, workspace: h.workspace },
-      vi.fn(async () => fakeCrewmate()),
+      vi.fn(async () => fakeHelper()),
       {
         tasks: h.tasks,
         cardStore: h.cardStore,
@@ -614,14 +614,14 @@ describe("CostLimits", () => {
     await next.disposeAll();
   });
 
-  // INF-13256 piece 3: the cost card has no Decline, so the first mate's
-  // refusal names what answers it from the captain's words instead.
-  it("refuses the first mate's close of a cost card, naming the limit that answers it", async () => {
+  // The cost card has no Decline, so the GM's
+  // refusal names what answers it from the person's words instead.
+  it("refuses the GM's close of a cost card, naming the limit that answers it", async () => {
     const h = await heldTask();
-    expect(() => h.supervisor.cards.close(costCardId(h.taskId), { kind: "firstmate" })).toThrow(
+    expect(() => h.supervisor.cards.close(costCardId(h.taskId), { kind: "gm" })).toThrow(
       /cost-limit card[\s\S]*update_task cost_limit/,
     );
-    expect(() => h.supervisor.cards.close(costCardId(h.taskId), { kind: "firstmate" })).not.toThrow(
+    expect(() => h.supervisor.cards.close(costCardId(h.taskId), { kind: "gm" })).not.toThrow(
       /Decline/,
     );
     await h.supervisor.disposeAll();

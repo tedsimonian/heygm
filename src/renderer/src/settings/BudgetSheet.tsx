@@ -10,11 +10,11 @@ import type { RowMenuItem } from "../design";
 import { Button, Input } from "../design";
 import { SettingError } from "./settingRows";
 import "./budgetSheet.css";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 
 /**
  * The spending budget sheet (docs/quota.md, "A spending budget"): under a
- * pay-per-use account of the first mate's computer - a custom connection
+ * pay-per-use account of the GM's computer - a custom connection
  * without an allowance reader, OpenRouter or Amazon Bedrock - the dollars
  * per day, week or month routing paces the account to.
  *
@@ -33,7 +33,7 @@ export function closeBudgetSheet(): void {
 }
 
 /**
- * An account of the first mate's computer that takes a budget: pay-per-use
+ * An account of the GM's computer that takes a budget: pay-per-use
  * with no allowance reader, on its own computer. A custom connection with a
  * reader takes none, since the reader wins.
  */
@@ -113,7 +113,7 @@ export function BudgetSheet({
   const [wrong, setWrong] = useState(false);
   const amountId = useId();
   const periodId = useId();
-  // The limit counts on the first mate's computer's clock, so another computer's window names it.
+  // The limit counts on the GM's computer's clock, so another computer's window names it.
   const here = useHereAs();
 
   const send = (budget: AccountBudget | null) => {
@@ -133,7 +133,7 @@ export function BudgetSheet({
 
   return (
     <section
-      className="fm-budget-sheet"
+      className="gm-budget-sheet"
       data-budget-sheet={account.id}
       aria-label={m.settingsBudgetTitle({ account: account.label })}
       onKeyDown={(event) => {
@@ -142,15 +142,15 @@ export function BudgetSheet({
         closeBudgetSheet();
       }}
     >
-      <div className="fm-budget-title">{m.settingsBudgetTitle({ account: account.label })}</div>
-      <p className="fm-budget-intro">{m.settingsBudgetIntro()}</p>
+      <div className="gm-budget-title">{m.settingsBudgetTitle({ account: account.label })}</div>
+      <p className="gm-budget-intro">{m.settingsBudgetIntro()}</p>
       {refusal && (
-        <p className="fm-budget-refusal" role="status" data-budget-refusal="">
+        <p className="gm-budget-refusal" role="status" data-budget-refusal="">
           {refusal}
         </p>
       )}
       <form
-        className="fm-budget-form"
+        className="gm-budget-form"
         onSubmit={(event) => {
           event.preventDefault();
           if (refusal) return;
@@ -163,8 +163,8 @@ export function BudgetSheet({
           send({ usd, period });
         }}
       >
-        <div className="fm-budget-fields">
-          <div className="fm-budget-field">
+        <div className="gm-budget-fields">
+          <div className="gm-budget-field">
             <label htmlFor={amountId}>{m.settingsBudgetAmount()}</label>
             <Input
               id={amountId}
@@ -183,7 +183,7 @@ export function BudgetSheet({
               autoFocus
             />
           </div>
-          <div className="fm-budget-field">
+          <div className="gm-budget-field">
             <label htmlFor={periodId}>{m.settingsBudgetPeriod()}</label>
             <select
               id={periodId}
@@ -200,8 +200,8 @@ export function BudgetSheet({
             </select>
           </div>
         </div>
-        <p className="fm-budget-hint">{here(m.settingsBudgetHint())}</p>
-        <div className="fm-budget-acts">
+        <p className="gm-budget-hint">{here(m.settingsBudgetHint())}</p>
+        <div className="gm-budget-acts">
           <Button
             variant="primary"
             size="sm"

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-7417, piece 1 of INF-7404's approved plan: the Home Screen widget's record, which slot it draws from, and where
+/// Piece 1 of an approved plan: the Home Screen widget's record, which slot it draws from, and where
 /// its taps lead. The board is the one the desktop records for the project filter (PhoneProjectFocus.generated.json),
 /// so the widget's counts are read against the counts that fixture's own test owns.
 struct PhoneGlanceTests {
@@ -29,7 +29,7 @@ struct PhoneGlanceTests {
 
     private func glance(_ computer: PhoneGlance.Computer?, at: Double, waiting: Int = 1) -> PhoneGlance {
         PhoneGlance(computer: computer, at: at, waiting: waiting, working: 0, open: 1,
-                    cards: [.init(id: "card-1", task: "t-1", key: "INF-1", title: "Answer the harbour master", ask: .note, project: "HeyGM")],
+                    cards: [.init(id: "card-1", task: "t-1", key: "HGM-1", title: "Answer the harbour master", ask: .note, project: "HeyGM")],
                     tasks: [], colors: nil)
     }
 
@@ -46,15 +46,15 @@ struct PhoneGlanceTests {
         // Four tasks wait, but Home holds seven cards open: "+N more" counts the cards, not the tasks.
         #expect(record.open == 7)
         #expect(record.cards == [
-            .init(id: "card-1", task: "t-1", key: "INF-1", title: "Answer the harbour master", ask: .note, project: "HeyGM"),
+            .init(id: "card-1", task: "t-1", key: "HGM-1", title: "Answer the harbour master", ask: .note, project: "HeyGM"),
             .init(id: "card-5", task: "t-5", key: "HAR-5", title: "Relight the lamp", ask: .note, project: "Harbour"),
-            .init(id: "card-fm", task: nil, key: nil, title: "First mate's note", ask: .note, project: nil),
+            .init(id: "card-gm", task: nil, key: nil, title: "GM's note", ask: .note, project: nil),
             .init(id: "card-6", task: "t-6", key: "HAR-6", title: "Ring the bell", ask: .note, project: "Harbour"),
         ])
         // Every task here was last written at the same moment, so the board's order holds.
         #expect(record.tasks == [
-            .init(id: "t-2", key: "INF-2", title: "Port the row's word"),
-            .init(id: "t-4", key: "INF-4", title: "Sink the piles"),
+            .init(id: "t-2", key: "HGM-2", title: "Port the row's word"),
+            .init(id: "t-4", key: "HGM-4", title: "Sink the piles"),
             .init(id: "t-7", key: "WEB-7", title: "Compress the hero images"),
         ])
     }
@@ -69,13 +69,13 @@ struct PhoneGlanceTests {
         return try JSONDecoder().decode(Fixture.self, from: JSONSerialization.data(withJSONObject: json))
     }
 
-    // INF-7417's live proof: Home keeps a card that was answered or that its author ended until it is put aside, but the
+    // An earlier task's live proof: Home keeps a card that was answered or that its author ended until it is put aside, but the
     // widget names only cards that still wait, and counts only those under "+N more".
     @Test func anAnsweredOrEndedCardIsLeftOut() throws {
         let home = try fixture()
         let changes: [String: (String, PhoneJSON)] = [
             "card-1": ("ending", .object(["how": .string("chose"), "label": .string("Apply"), "actionId": .string("apply")])),
-            "card-5": ("ended", .object(["line": .string("Its crewmate ended this card: done."), "at": .number(1_793_984_400_000)])),
+            "card-5": ("ended", .object(["line": .string("Its helper ended this card: done."), "at": .number(1_793_984_400_000)])),
         ]
         let stack = try home.cards.map { card -> PhoneCard in
             guard let (field, value) = changes[card.id] else { return card }
@@ -84,7 +84,7 @@ struct PhoneGlanceTests {
             return try PhoneCard(.object(fields))
         }
         let record = PhoneGlance.of(computer: mac, board: home.board, stack: stack, at: Date(timeIntervalSince1970: 1), colors: nil)
-        #expect(record.cards.map(\.id) == ["card-fm", "card-6", "card-7", "card-8"])
+        #expect(record.cards.map(\.id) == ["card-gm", "card-6", "card-7", "card-8"])
         #expect(record.open == 5)
     }
 
@@ -95,17 +95,17 @@ struct PhoneGlanceTests {
         #expect(record.tasks.map(\.id) == ["t-7", "t-4", "t-2"])
     }
 
-    // INF-9261, the captain's "Split by color: ember counts crew working now, cyan the rest": a crewmate waiting for its
+    // The person's "Split by color: ember counts studio working now, cyan the rest": a helper waiting for its
     // checks (t-13) or with nothing continuing (t-3) is idle, so it never takes a working row or counts as working,
     // however recently it was written.
-    @Test func anIdleCrewmateTakesNoWorkingRow() throws {
+    @Test func anIdleHelperTakesNoWorkingRow() throws {
         let home = try fixture(changing: ["t-13": ["updatedAt": 1_793_984_400_000], "t-3": ["updatedAt": 1_793_984_390_000]])
         let record = PhoneGlance.of(computer: mac, board: home.board, stack: home.cards, at: Date(timeIntervalSince1970: 1), colors: nil)
         #expect(record.tasks.map(\.id) == ["t-2", "t-4", "t-7"])
         #expect(record.working == 6)
     }
 
-    // INF-7418's review: a task resting at Working's end, waiting on others or put off by you, is not working in the
+    // A review: a task resting at Working's end, waiting on others or put off by you, is not working in the
     // counts, so it never takes a working row, however recently it was written.
     @Test func aRestingTaskTakesNoWorkingRow() throws {
         let home = try fixture(changing: ["t-11": ["updatedAt": 1_793_984_400_000], "t-12": ["updatedAt": 1_793_984_390_000]])
@@ -122,11 +122,11 @@ struct PhoneGlanceTests {
         #expect(record.working == 5)
     }
 
-    // INF-8452: the captain's answer "Show it under Working, marked first mate, Start off". A task handed to the first
-    // mate is working though no crewmate holds it, so the widget and the Filter's pills count it as the Mac's glance does.
-    @Test func aTaskHandedToTheFirstMateCountsAsWorking() throws {
+    // The person's answer "Show it under Working, marked GM, Start off". A task handed to the 
+    // GM is working though no helper holds it, so the widget and the Filter's pills count it as the Mac's glance does.
+    @Test func aTaskHandedToTheGmCountsAsWorking() throws {
         let home = try fixture(changing: ["t-9": ["status": "open", "closedReason": NSNull(), "closedAt": NSNull(), "startedAt": NSNull(),
-                                                  "startPolicy": "on-request", "assignee": "firstmate", "firstmate": "handed",
+                                                  "startPolicy": "on-request", "assignee": "gm", "gm": "handed",
                                                   "updatedAt": 1_793_984_400_000]])
         let record = PhoneGlance.of(computer: mac, board: home.board, stack: home.cards, at: Date(timeIntervalSince1970: 1), colors: nil)
         #expect(record.working == 7)
@@ -138,9 +138,9 @@ struct PhoneGlanceTests {
 
     // The widget words what a card asks: a merge, a decision among buttons, or a note to read.
     @Test func aCardSaysWhatItAsks() throws {
-        let merge = try card(#"{"id":"c-m","title":"Merge the pier","author":"crewmate","body":"<p>Ready.</p>","actions":[{"id":"merge","label":"Merge","effect":{"kind":"merge","after":"close"}}]}"#)
-        let decision = try card(#"{"id":"c-d","title":"Pick a lamp","author":"crewmate","body":"<p>Which one?</p>","actions":[{"id":"red","label":"Red"},{"id":"green","label":"Green"}]}"#)
-        let note = try card(#"{"id":"c-n","title":"Read it","author":"firstmate","body":"<p>Read it.</p>","actions":[]}"#)
+        let merge = try card(#"{"id":"c-m","title":"Merge the pier","author":"helper","body":"<p>Ready.</p>","actions":[{"id":"merge","label":"Merge","effect":{"kind":"merge","after":"close"}}]}"#)
+        let decision = try card(#"{"id":"c-d","title":"Pick a lamp","author":"helper","body":"<p>Which one?</p>","actions":[{"id":"red","label":"Red"},{"id":"green","label":"Green"}]}"#)
+        let note = try card(#"{"id":"c-n","title":"Read it","author":"gm","body":"<p>Read it.</p>","actions":[]}"#)
         #expect(PhoneGlance.ask(merge) == .merge)
         #expect(PhoneGlance.ask(decision) == .decision)
         #expect(PhoneGlance.ask(note) == .note)
@@ -149,7 +149,7 @@ struct PhoneGlanceTests {
     // The plan's limits: up to four cards and three working tasks.
     @Test func theRecordKeepsFourCardsAndThreeTasks() {
         let cards = (1...6).map { PhoneGlance.Card(id: "c-\($0)", task: nil, key: nil, title: "Card \($0)", ask: .note, project: nil) }
-        let tasks = (1...5).map { PhoneGlance.Task(id: "t-\($0)", key: "INF-\($0)", title: "Task \($0)") }
+        let tasks = (1...5).map { PhoneGlance.Task(id: "t-\($0)", key: "HGM-\($0)", title: "Task \($0)") }
         let record = PhoneGlance(computer: mac, at: 1, waiting: 6, working: 5, open: 6, cards: cards, tasks: tasks, colors: nil)
         #expect(record.cards.map(\.id) == ["c-1", "c-2", "c-3", "c-4"])
         #expect(record.tasks.map(\.id) == ["t-1", "t-2", "t-3"])
@@ -192,7 +192,7 @@ struct PhoneGlanceTests {
         #expect(PhoneGlance.shown(app: left, push: glance(mac, at: 500))?.computer == nil)
     }
 
-    /// INF-7419: a push writes the push slot only for the computer the app shows, since the widget follows it, and only
+    /// A push writes the push slot only for the computer the app shows, since the widget follows it, and only
     /// with facts newer than the slot holds of that computer, since Apple may deliver an older push after a newer one;
     /// times are compared only within one computer's clock, and a slot the Keychain cannot read now is left unwritten.
     @Test func thePushSlotKeepsOnlyNewerFactsOfTheComputerShown() throws {
@@ -232,7 +232,7 @@ struct PhoneGlanceTests {
         #expect(slot == glance(mac, at: 1))
     }
 
-    /// INF-7419 and the plan's "clears the record when a computer is left or forgotten and at first launch": showing no
+    /// An earlier task and the plan's "clears the record when a computer is left or forgotten and at first launch": showing no
     /// computer empties the push slot as well, so a let-go computer's titles leave the Keychain, even when the push slot
     /// cannot be emptied now.
     @Test func showingNoComputerEmptiesThePushSlot() throws {
@@ -248,7 +248,7 @@ struct PhoneGlanceTests {
         #expect(app == none)
     }
 
-    /// INF-7419 and the plan's "clears the record when a computer is left or forgotten": forgetting a computer the app
+    /// An earlier task and the plan's "clears the record when a computer is left or forgotten": forgetting a computer the app
     /// does not show shows no computer while the app record still names it, as before the next computer's board is
     /// read, and otherwise empties the push slot only when it names that computer.
     @Test func forgettingAComputerNotShownLetsGoOfItsRecords() throws {

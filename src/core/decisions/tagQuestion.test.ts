@@ -15,7 +15,7 @@ import { TAG_QUESTION_VERSION, tagQuestions, tagState } from "./tagQuestion";
  * question. Every existing use keeps one call per question.
  */
 
-// Three of the tags the captain confirmed for this project.
+// Three of the tags the person confirmed for this project.
 const TAGS = [
   {
     name: "windows",
@@ -36,7 +36,7 @@ const TAGS = [
 const TASK = tagState({
   project: "heygm",
   title: "Reproduce the Windows unsupported Codex model error",
-  goal: "Reproduce why the first mate on the Windows PC picks a model its Codex account cannot use and fails, and find what differs from the Mac.",
+  goal: "Reproduce why the GM on the Windows PC picks a model its Codex account cannot use and fails, and find what differs from the Mac.",
 });
 
 const RUNTIME = { kind: "runtime" } as unknown as ModelRuntime;
@@ -50,7 +50,7 @@ function adapterReplying(replies: string[]) {
   const opened: SessionSpec[] = [];
   const prompts: string[] = [];
   const adapter = new AdaptedDecisionModel({
-    homeDir: "/tmp/fm-home",
+    homeDir: "/tmp/gm-home",
     availableModels: () => [{ provider: "xai", id: "grok-cheap", slot: "low" }],
     quotaModels: () => CATALOG,
     selectAccount: () => "acct_a",
@@ -83,7 +83,7 @@ function replying(text: string, prompts: string[]): ModelSession {
     prompt: async (input: string) => {
       prompts.push(input);
       for (const event of [
-        { type: "turn_end", taskId: "firstmate" },
+        { type: "turn_end", taskId: "gm" },
         { type: "turn_closed", text },
       ] as SessionEvent[]) {
         for (const listener of listeners) listener(event);

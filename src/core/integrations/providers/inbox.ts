@@ -15,7 +15,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { escapeHtml } from "@shared/cardBodyMarkup";
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, GM_CARD_META } from "@shared/cards";
 import { formatDateTime } from "@shared/i18n/format";
 import { INBOX_WORDS, type IntegrationDoorView } from "@shared/integrations";
 import { AXI_KEY_HEADER } from "../../axi/protocol";
@@ -23,13 +23,13 @@ import type { IntegrationBinding, IntegrationEventItem, IntegrationEventSpec } f
 import { HEYGM_COMMAND } from "../commandWords";
 
 /**
- * The inbox (docs/integrations.md, "The inbox"; INF-1214, direction A): a
+ * The inbox (docs/integrations.md, "The inbox"): a
  * door a person's own program on this computer drops a freeform event
  * through, and an integration kind whose one event an Automation rule
- * listens to, so the first mate wakes on it as evidence from outside, never
+ * listens to, so the GM wakes on it as evidence from outside, never
  * an instruction.
  *
- * Since `heygm-axi` (INF-1894) the inbox is that command's switch and
+ * Since `heygm-axi` the inbox is that command's switch and
  * its notes: a program drops an event with `heygm-axi note`, which
  * enters through the connection's local door like every other verb
  * (docs/axi-commands.md, "HeyGM from your terminal"), and the inbox
@@ -38,16 +38,16 @@ import { HEYGM_COMMAND } from "../commandWords";
  * Its folder, `userData/integrations/inbox/` (0700), holds the mark that it
  * was turned on (`key`, 0600, the inbox's own door key before the command,
  * which admits nothing now) and a log of what happened (`events.jsonl`,
- * 0600): each event as it was recorded, and each handled mark once a first
- * mate turn handled the rule's delivery that carried it. A line's `seq` is
+ * 0600): each event as it was recorded, and each handled mark once a
+ * GM turn handled the rule's delivery that carried it. A line's `seq` is
  * its place in the log: a look reads events after a cursor of it, and a
  * receipts read lists lines after one. Once something ran the command's
  * old name, `heygm-inbox-axi`, it also holds when that last happened
  * and from which folder (`old-name.json`, 0600), which Settings shows,
  * and each folder whose run raised the warning note (`old-name-warned.json`).
  *
- * The switch in Settings is the connection's pause (INF-1567, the
- * captain's direction C): off, the command refuses and the rule is told
+ * The switch in Settings is the connection's pause (the
+ * person's direction C): off, the command refuses and the rule is told
  * nothing, while the mark and the log stay. Deleting, in Settings'
  * Data section, removes the folder.
  */
@@ -91,7 +91,7 @@ export type InboxReceipt = {
   recorded: boolean;
   /** The request id was seen before: the earlier event's id, recorded once. */
   duplicate?: true;
-  /** How many turned-on rules listen; none means nothing wakes the first mate. */
+  /** How many turned-on rules listen; none means nothing wakes the GM. */
   listening: number;
 };
 
@@ -121,20 +121,20 @@ export type InboxWake = {
 
 /**
  * The old name's warning, as the host raises it: a card the host authors
- * with one button, so it wears the attention badge (the captain's reply on
- * INF-3904), one per folder under an id the folder names.
+ * with one button, so it wears the attention badge (the person's reply on
+ * an earlier task), one per folder under an id the folder names.
  */
 export type OldNameWarning = Pick<Card, "id" | "title" | "meta" | "body" | "actions">;
 
 export function oldNameWarning(run: { at: number; cwd: string }): OldNameWarning {
   const words = INBOX_WORDS.oldNameWarning;
   const when = formatDateTime(run.at, { dateStyle: "medium", timeStyle: "short" });
-  const mono = (text: string) => `<span class="inf-mono">${escapeHtml(text)}</span>`;
+  const mono = (text: string) => `<span class="gm-mono">${escapeHtml(text)}</span>`;
   const folder = createHash("sha256").update(run.cwd).digest("hex").slice(0, 16);
   return {
     id: `card-old-command-name-${folder}`,
     title: words.title,
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: [
       `<p>${words.ran(mono("heygm-inbox-axi"), escapeHtml(when), mono(run.cwd))}</p>`,
       `<p>${words.change(mono(HEYGM_COMMAND))}</p>`,
@@ -233,7 +233,7 @@ export class Inbox {
   }
 
   /**
-   * The captain turned the inbox on from Settings: its rule is added and
+   * The person turned the inbox on from Settings: its rule is added and
    * turned on with it, unless a rule on the inbox is already there.
    */
   added(say?: (text: string) => void): void {
@@ -264,7 +264,7 @@ export class Inbox {
     rmSync(this.path("address"), { force: true });
   }
 
-  /** A first mate turn handled the delivery that carried these events. */
+  /** A GM turn handled the delivery that carried these events. */
   handled(ids: readonly string[], at: number): void {
     if (!this.kept) return;
     const lines = this.lines();
@@ -317,7 +317,7 @@ export class Inbox {
     symlinkSync(this.options.command, view.link.path);
   }
 
-  /** The binding Settings, the first mate and Automation reach the inbox through. */
+  /** The binding Settings, the GM and Automation reach the inbox through. */
   binding(): IntegrationBinding {
     return {
       kind: "inbox",

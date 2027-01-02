@@ -1,11 +1,11 @@
 /**
  * How an outside AI sits in a seat of the raced core (README.md beside this file).
  *
- *   node scripts/bench/race/seat.ts text <seat-dir> gm|crew     the seat's whole served text
+ *   node scripts/bench/race/seat.ts text <seat-dir> gm|studio     the seat's whole served text
  *   node scripts/bench/race/seat.ts gm <seat-dir> '<command>'   run one line of the app's commands
  *   node scripts/bench/race/seat.ts gm <seat-dir> --end '<sentence>'
- *   node scripts/bench/race/seat.ts crew <seat-dir> '<shell line>'
- *   node scripts/bench/race/seat.ts crew <seat-dir> --end '<closing words>'
+ *   node scripts/bench/race/seat.ts studio <seat-dir> '<shell line>'
+ *   node scripts/bench/race/seat.ts studio <seat-dir> --end '<closing words>'
  */
 
 import { spawnSync } from "node:child_process";
@@ -17,7 +17,7 @@ type Request = { messages: Message[]; tools?: unknown[] };
 
 const [verb, dir, first, second] = process.argv.slice(2);
 if (!verb || !dir || !first) {
-  console.error("usage: seat.ts text|gm|crew <seat-dir> <line | --end words | gm | crew>");
+  console.error("usage: seat.ts text|gm|studio <seat-dir> <line | --end words | gm | studio>");
   process.exit(2);
 }
 
@@ -72,16 +72,16 @@ if (verb === "text") {
     console.log(messages.slice(last + 1).map(words).join("\n"));
   }
 } else if (first === "--end") {
-  writeFileSync(join(dir, "crew.final"), second ?? "The work is done.");
+  writeFileSync(join(dir, "studio.final"), second ?? "The work is done.");
   writeFileSync(join(dir, "done"), "");
   console.log("Turn ended.");
 } else {
-  const kept = readFileSync(join(dir, "crew.env"), "utf8")
+  const kept = readFileSync(join(dir, "studio.env"), "utf8")
     .split("\n")
     .filter((line) => line.includes("="))
     .map((line) => [line.slice(0, line.indexOf("=")), line.slice(line.indexOf("=") + 1)]);
   const run = spawnSync("bash", ["-c", first], {
-    cwd: readFileSync(join(dir, "crew.cwd"), "utf8").trim(),
+    cwd: readFileSync(join(dir, "studio.cwd"), "utf8").trim(),
     env: {
       ...process.env,
       ...Object.fromEntries(kept),

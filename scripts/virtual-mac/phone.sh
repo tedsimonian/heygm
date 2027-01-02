@@ -2,7 +2,7 @@
 # Legacy fixed-clone lifecycle, retained for existing callers and cleanup.
 # Phone verification now uses phone.yml and MAC_QUEUES.phone on the two vBoxx VMs.
 # Do not use this script or a Mac mini borrow for phone proof. No current workflow
-# calls it; PHONE_VIRTUAL_MAC no longer selects a workflow route (INF-2202).
+# calls it; PHONE_VIRTUAL_MAC no longer selects a workflow route.
 # The lifecycle below is kept intact so rollout does not interrupt existing jobs.
 #
 # usage: scripts/virtual-mac/phone.sh run <results folder> <iphone|ipad>...

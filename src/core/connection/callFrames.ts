@@ -3,13 +3,13 @@ import type { FrameAbout } from "./outbox";
 
 /** The answers a phone or window waits on to open a call and to know its speech is heard. */
 const CALL_ANSWERS: ReadonlySet<string> = new Set([
-  "inf:settings:live-voice",
-  "inf:call:start",
-  "inf:call:audio",
-  "inf:call:card",
-  "inf:call:moved",
-  "inf:call:output",
-  "inf:call:end",
+  "gm:settings:live-voice",
+  "gm:call:start",
+  "gm:call:audio",
+  "gm:call:card",
+  "gm:call:moved",
+  "gm:call:output",
+  "gm:call:end",
 ]);
 
 export function answerAbout(channel: string): FrameAbout {

@@ -12,7 +12,7 @@ import { appPathsFor } from "./paths";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import { beginRunNote } from "./runNote";
 import { openDatabase } from "./storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "./storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "./storage/inboxStore";
 import { keptJobsAt } from "./tasks/keptJobs";
 import { seedTask } from "./tasks/seedTask";
 import { TaskService } from "./tasks/taskService";
@@ -30,12 +30,12 @@ vi.mock("./utilityQos", async (importOriginal) =>
  */
 describe("a start after a run that ended without its quit", () => {
   const HOUR = 60 * 60_000;
-  /** The tasks this start ends a hold of, so their crewmates open on their own. */
+  /** The tasks this start ends a hold of, so their helpers open on their own. */
   const holding = ["update-task", "timed-task"];
   let userDataDir: string;
   let quotaDir: string;
   let core: Core;
-  let rows: Record<"away" | "here" | "firstmate" | "welcome", number>;
+  let rows: Record<"away" | "here" | "gm" | "welcome", number>;
   let trashed: string;
   let unexplained: string;
   let strayInPool: string;
@@ -74,7 +74,7 @@ describe("a start after a run that ended without its quit", () => {
     // gate cleared, so each of these holds one.
     const started = (id: string) => {
       const worktreeDir = join(paths.worktreesDir, id);
-      const sessions = join(paths.crewmatesDir, id, "sessions");
+      const sessions = join(paths.helpersDir, id, "sessions");
       for (const dir of [worktreeDir, sessions]) mkdirSync(dir, { recursive: true });
       const sessionFile = join(sessions, `${id}.jsonl`);
       writeFileSync(sessionFile, "");
@@ -82,7 +82,7 @@ describe("a start after a run that ended without its quit", () => {
     };
     seedTask(tasks, { ...started("away-task"), title: "Run the checks", deviceId: buildBox });
     seedTask(tasks, { ...started("here-task"), title: "Tidy the docs" });
-    // Their crewmates held them once started, as a start clears a hold.
+    // Their helpers held them once started, as a start clears a hold.
     seedTask(tasks, { ...started("update-task"), title: "Use the new card" });
     tasks.placement.setGate("update-task", {
       kind: "at-time",
@@ -101,7 +101,7 @@ describe("a start after a run that ended without its quit", () => {
     tasks.close("backup-task", { status: "done", reason: "merged", actor: "host" });
     // It moved off the build box while open, which left its job running there;
     // the quit came between its merge and the decision on that job.
-    keptJobsAt(paths.crewmatesDir).record(
+    keptJobsAt(paths.helpersDir).record(
       [
         {
           id: "s1",
@@ -118,10 +118,10 @@ describe("a start after a run that ended without its quit", () => {
     rows = {
       away: inbox.enqueue("away-task", "Run them on the new branch too."),
       here: inbox.enqueue("here-task", "Keep the old headings."),
-      firstmate: inbox.enqueue(FIRSTMATE_RECIPIENT, "The nightly checks passed."),
-      welcome: inbox.enqueue(FIRSTMATE_RECIPIENT, { facts: { kind: "welcome" } }),
+      gm: inbox.enqueue(GM_RECIPIENT, "The nightly checks passed."),
+      welcome: inbox.enqueue(GM_RECIPIENT, { facts: { kind: "welcome" } }),
     };
-    inbox.markDelivered([rows.away, rows.here, rows.firstmate]);
+    inbox.markDelivered([rows.away, rows.here, rows.gm]);
     db.close();
     beginRunNote(userDataDir);
 
@@ -136,8 +136,8 @@ describe("a start after a run that ended without its quit", () => {
 
   afterAll(async () => {
     // A stop does not wait for a conversation still opening, which would make its folders again
-    // after they are removed here. A task whose hold ended keeps no gate until its crewmate's
-    // first turn is refused, as nothing is signed in, and that waits on the captain.
+    // after they are removed here. A task whose hold ended keeps no gate until its helper's
+    // first turn is refused, as nothing is signed in, and that waits on the person.
     if (core) await waitFor(() => holding.every((id) => core.services.tasks.get(id)?.gate), 10_000);
     await core?.dispose();
     await core?.services.workspace.poolSettled();
@@ -158,28 +158,28 @@ describe("a start after a run that ended without its quit", () => {
   };
 
   // docs/inbox.md, "A turn the app stops under twice": an end without a quit
-  // counts against the lane whose turn it cut, and docs/helper.md: a turn on
+  // counts against the lane whose turn it cut, and docs/work-mode.md: a turn on
   // a computer that runs work went on without this app.
   it("gives a cut turn's message back, and leaves one served on another computer in flight there", () => {
     expect(saved(rows.here)).toMatchObject({ cuts: 1, crashes: 1 });
-    expect(saved(rows.firstmate)).toMatchObject({ cuts: 1 });
+    expect(saved(rows.gm)).toMatchObject({ cuts: 1 });
     expect(saved(rows.away)).toMatchObject({ cuts: 0, crashes: 0, attempts: 1 });
     expect(saved(rows.away)?.deliveredAt).not.toBeNull();
   });
 
-  it("drops the welcome an earlier version asked the first mate for, and keeps its other mail", () => {
+  it("drops the welcome an earlier version asked the GM for, and keeps its other mail", () => {
     expect(saved(rows.welcome)).toBeUndefined();
-    expect(saved(rows.firstmate)).toBeDefined();
+    expect(saved(rows.gm)).toBeDefined();
   });
 
-  // INF-5578 finding 4: a hold that waited for this app's update ends once it is installed.
+  // A hold that waited for this app's update ends once it is installed.
   it("ends a hold this version's install answers, and one whose time passed while the app was closed", async () => {
     const held = () =>
       holding.filter((id) => core.services.tasks.get(id)?.gate?.kind === "at-time");
     await vi.waitFor(() => expect(held()).toEqual([]), 10_000);
   }, 20_000);
 
-  // docs/leftover-programs.md, "A job the captain asked to keep": a merged close keeps it.
+  // docs/leftover-programs.md, "A job the person asked to keep": a merged close keeps it.
   it("decides a kept job the last run's merged task left undecided on another computer", async () => {
     await waitFor(() => core.services.leftovers.keptJobs.untilClose("backup-task").length === 0);
     expect(core.services.leftovers.keptJobs.list()).toMatchObject([

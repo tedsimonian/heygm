@@ -209,7 +209,7 @@ export type VoiceInputProps = {
   shellRef?: React.RefObject<HTMLDivElement | null>;
   /**
    * The tallest the shell may grow, in px (the host keeps it clear of the
-   * Firstmate's frame). The field also stops at 8 lines, then scrolls.
+   * GM's frame). The field also stops at 8 lines, then scrolls.
    */
   maxHeight?: number;
   attachments?: Array<{ id: string; preview: string; name?: string }>;
@@ -240,7 +240,7 @@ export type VoiceInputProps = {
   /** Dropping and choosing files (`docs/composer.md`, "Files"); absent, the input takes none. */
   files?: FileIntake;
   /**
-   * Calls with the first mate (docs/live-voice.md): the Call button at the
+   * Calls with the GM (docs/live-voice.md): the Call button at the
    * end of the empty box and, while `face` is on, the row the box grows by.
    * Absent, the input offers no call.
    */
@@ -249,7 +249,7 @@ export type VoiceInputProps = {
     onCall: (() => void) | null;
     keys?: ControlKeys;
     face: CallFace | null;
-    /** What the row says while muted: how the captain opens the microphone again. */
+    /** What the row says while muted: how the person opens the microphone again. */
     mutedWords: string;
   };
 };

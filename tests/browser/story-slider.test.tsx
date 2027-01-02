@@ -7,7 +7,7 @@ import { inCardBody } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * INF-16998's approved plan: a still press or Enter on a pair opens the
+ * An approved plan: a still press or Enter on a pair opens the
  * window's picture viewer on After, with Before one arrow away, and the
  * line's own keys stay in the card. How the line follows a pointer, the keys
  * and a finger is owned by card-compare-pair.test.ts, which needs no window;
@@ -16,8 +16,8 @@ import { openWindow } from "./window";
 
 test("a still press or Enter on a pair opens the viewer on After, and the line's keys stay in the card", async () => {
   const bridge = fakeBridge(await seededHome(STORY));
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:keyboard:offer", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
+  bridge.answer("gm:keyboard:offer", { ok: true });
   await page.viewport(1280, 1800);
   await openWindow(bridge);
   await showDrawnCard(TABLE);
@@ -33,11 +33,11 @@ test("a still press or Enter on a pair opens the viewer on After, and the line's
   await expect.poll(viewerCount).toBeNull();
 
   await inCardBody(TABLE, () =>
-    document.querySelectorAll<HTMLElement>(".inf-compare-stage")[1]?.focus(),
+    document.querySelectorAll<HTMLElement>(".gm-compare-stage")[1]?.focus(),
   );
   await userEvent.keyboard("{Home}{ArrowRight}{Shift>}{ArrowRight}{/Shift}{Enter}");
   await expect.poll(viewerCount).toBe("4 / 6 · After");
   // Only the lone Shift reached the window's keys.
-  expect(bridge.requests("inf:keyboard:offer").map((request) => request[0].key)).toEqual(["Shift"]);
+  expect(bridge.requests("gm:keyboard:offer").map((request) => request[0].key)).toEqual(["Shift"]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

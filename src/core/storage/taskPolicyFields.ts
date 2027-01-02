@@ -1,6 +1,6 @@
 /**
- * A task's policy inputs (INF-1296 piece 3, `docs/task-record.md` "A
- * task's policy record"): the delivery, merging and care the captain asked
+ * A task's policy inputs (`docs/task-record.md` "A
+ * task's policy record"): the delivery, merging and care the person asked
  * for when it was filed (`delivery_ask`, `autonomy_ask`, `rigor_ask`) and
  * the live edits made since (`policies`). They live in `task_policies`,
  * one row per task, and a record's work shape is still read with each one

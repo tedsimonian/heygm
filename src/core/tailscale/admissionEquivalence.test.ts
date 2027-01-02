@@ -17,7 +17,7 @@ import { CoreEventBus } from "../events";
 import { tagTailscaleCaller } from "./callerTag";
 
 /**
- * Bounded machine check (INF-9620 part 1):
+ * Bounded machine check:
  * Rule: A connection arriving through the built-in Tailscale device is admitted
  * by the home if and only if a direct connection presenting the same TLS client
  * certificate, request headers, path, and pairing state would be admitted.
@@ -25,7 +25,7 @@ import { tagTailscaleCaller } from "./callerTag";
  * Exhaustively checks all 3 x 3 x 4 x 2 x 3 = 216 combinations of:
  *   - pairing state: paired, unpaired, removed
  *   - client TLS cert: matching, mismatched, absent
- *   - request path: /connection, /pair, /firstmate, /other
+ *   - request path: /connection, /pair, /gm, /other
  *   - Origin header: absent, present
  *   - Tailscale caller identity: matching, spoofed, empty
  */
@@ -116,7 +116,7 @@ describe("built-in Tailscale admission equivalence (bounded check)", () => {
   });
 
   it("matches direct admission across all 216 state/cert/path/origin/caller combinations", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-equiv-"));
+    const dir = mkdtempSync(join(tmpdir(), "gm-ts-equiv-"));
     dirs.push(dir);
 
     const pairedKey = createKeyIdentity("paired-device");
@@ -279,7 +279,7 @@ describe("built-in Tailscale admission equivalence (bounded check)", () => {
   });
 
   it("treats forwarded Tailscale sockets as non-loopback for /pair, reachedAt, and ResetFarewells", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-equiv-"));
+    const dir = mkdtempSync(join(tmpdir(), "gm-ts-equiv-"));
     dirs.push(dir);
     const ownUid = 501;
     const pairing = new DevicePairing({

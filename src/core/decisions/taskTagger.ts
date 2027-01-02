@@ -1,5 +1,5 @@
 import type { DecisionAnswer } from "@shared/decisions";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { type Said, said, saidLine } from "@shared/i18n/said";
 import type { TagCheckChange, TagCheckReach, TagCheckRead, TagCheckView } from "@shared/tagCheck";
 import type { TagSuggestionRefusal } from "@shared/tagSuggestion";
@@ -28,7 +28,7 @@ import { tagQuestions, tagState } from "./tagQuestion";
 /** A task whose request failed is asked again after this long, or at the next start. */
 export const TAG_RETRY_MS = 60 * 60 * 1000;
 
-/** A refused start, in words Settings and the first mate both show. */
+/** A refused start, in words Settings and the GM both show. */
 export class TagCheckRefusal extends Error {}
 
 const ANSWERS = new Set(["yes", "no"]);
@@ -284,7 +284,7 @@ export class TaskTagger {
   }
 
   /**
-   * What a Suggest tags press tells the first mate about a project
+   * What a Suggest tags press tells the GM about a project
    * (docs/task-tags.md, "Suggesting tags"), or why the press sends nothing:
    * no such project, a removed one, or one that has a tag already.
    */
@@ -305,10 +305,10 @@ export class TaskTagger {
     };
   }
 
-  /** Start or stop a project's check (`inf:projects:tag-check`). */
+  /** Start or stop a project's check (`gm:projects:tag-check`). */
   change(change: TagCheckChange): TagCheckView {
     const project = this.options.tasks.projects.get(change.projectId);
-    // i18n-exempt: a refusal served to the first mate; Settings offers only what it can start
+    // i18n-exempt: a refusal served to the GM; Settings offers only what it can start
     if (!project) throw new TagCheckRefusal(`There is no project ${change.projectId}.`);
     const saved = this.options.settings.getTagCheck();
     if (change.op === "stop") {
@@ -317,20 +317,20 @@ export class TaskTagger {
     }
     const tags = this.options.tasks.projects.tags.of(project.id);
     if (tags.length === 0)
-      // i18n-exempt: a refusal served to the first mate; Settings offers no check without tags
+      // i18n-exempt: a refusal served to the GM; Settings offers no check without tags
       throw new TagCheckRefusal(`${project.name} has no tags to check.`);
     const unknown = (change.tagIds ?? []).filter((id) => !tags.some((tag) => tag.id === id));
     if (unknown.length > 0)
-      // i18n-exempt: a refusal served to the first mate; Settings offers only the project's tags
+      // i18n-exempt: a refusal served to the GM; Settings offers only the project's tags
       throw new TagCheckRefusal(`${project.name} has no tag ${unknown.join(", ")}.`);
     if (!this.options.models.allowsUse("tags"))
       throw new TagCheckRefusal(
-        // i18n-exempt: a refusal served to the first mate; Settings offers no Start while the use is off
+        // i18n-exempt: a refusal served to the GM; Settings offers no Start while the use is off
         "Tag tasks automatically is off in Settings → AI and spending, so nothing can be checked.",
       );
     if (saved && saved.projectId !== project.id) {
       const other = this.options.tasks.projects.get(saved.projectId)?.name ?? saved.projectId;
-      // i18n-exempt: a refusal served to the first mate; Settings shows the other check instead of Start
+      // i18n-exempt: a refusal served to the GM; Settings shows the other check instead of Start
       throw new TagCheckRefusal(`A check of ${other}'s tasks is under way; stop it first.`);
     }
     const scope: TagCheckScope = {
@@ -403,7 +403,7 @@ export function startTaskTagger(input: {
   models: DecisionModels;
   settings: SettingsStore;
   ticker: Ticker;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
 }): { tagger: TaskTagger; stop: () => void } {
   const tagger = new TaskTagger({
     tasks: input.tasks,
@@ -411,7 +411,7 @@ export function startTaskTagger(input: {
     models: input.models,
     settings: input.settings,
     now: input.ticker.now,
-    activity: (line) => input.broadcastEvent({ type: "firstmate_note", ...saidLine(line) }),
+    activity: (line) => input.broadcastEvent({ type: "gm_note", ...saidLine(line) }),
   });
   const stops = [
     input.tasks.onChange((change) => tagger.heard(change)),

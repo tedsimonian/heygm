@@ -5,7 +5,7 @@ import { createServer } from "node:net";
 export const FIXTURE_AREAS = ["decisions", "phone", "history", "copy"] as const;
 export type FixtureArea = (typeof FIXTURE_AREAS)[number];
 
-/** INF-1109: own-window proof controls, never evaluation, text entry or authentication. */
+/** HGM-1109: own-window proof controls, never evaluation, text entry or authentication. */
 export const FIXTURE_COMMANDS = [
   "status",
   "capture",

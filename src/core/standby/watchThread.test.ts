@@ -22,10 +22,10 @@ type Opened = { heard: Set<string>; lost: number; failed: string[] };
 
 /** A tasks' folder shaped as a home's: a task's evidence beside its temporary and move folders. */
 function tasksFolder(): string {
-  const crewmates = join(scratchDir("heygm-watch-thread-"), "crewmates");
+  const helpers = join(scratchDir("heygm-watch-thread-"), "helpers");
   for (const folder of ["evidence", "temp", "move"])
-    mkdirSync(join(crewmates, "t1", folder), { recursive: true });
-  return crewmates;
+    mkdirSync(join(helpers, "t1", folder), { recursive: true });
+  return helpers;
 }
 
 const ways: [string, (places: WatchPlace[], opened: Opened) => () => void][] = [
@@ -68,32 +68,32 @@ function heardWrite(opened: Opened, abs: string): Promise<void> {
 
 describe.each(ways)("the watch on tasks' folders %s", (_way, open) => {
   it("names a task's evidence, even a folder named temp inside it, and nothing in its temporary or move folder", async () => {
-    const crewmates = tasksFolder();
+    const helpers = tasksFolder();
     const opened: Opened = { heard: new Set(), lost: 0, failed: [] };
-    closing.push(open([{ dir: crewmates, recursive: true, inTasks: true }], opened));
-    await heardWrite(opened, join(crewmates, "t1", "evidence", "first.log"));
+    closing.push(open([{ dir: helpers, recursive: true, inTasks: true }], opened));
+    await heardWrite(opened, join(helpers, "t1", "evidence", "first.log"));
 
     for (let index = 0; index < 50; index++) {
-      writeFileSync(join(crewmates, "t1", "temp", `scratch-${index}.txt`), "this computer's only");
-      writeFileSync(join(crewmates, "t1", "move", `pack-${index}.bin`), "this computer's only");
+      writeFileSync(join(helpers, "t1", "temp", `scratch-${index}.txt`), "this computer's only");
+      writeFileSync(join(helpers, "t1", "move", `pack-${index}.bin`), "this computer's only");
     }
-    mkdirSync(join(crewmates, "t1", "temp", "node_modules", "left-pad"), { recursive: true });
-    writeFileSync(join(crewmates, "t1", "temp", "node_modules", "left-pad", "index.js"), "");
-    rmSync(join(crewmates, "t1", "move"), { recursive: true });
-    mkdirSync(join(crewmates, "t1", "evidence", "temp"), { recursive: true });
+    mkdirSync(join(helpers, "t1", "temp", "node_modules", "left-pad"), { recursive: true });
+    writeFileSync(join(helpers, "t1", "temp", "node_modules", "left-pad", "index.js"), "");
+    rmSync(join(helpers, "t1", "move"), { recursive: true });
+    mkdirSync(join(helpers, "t1", "evidence", "temp"), { recursive: true });
     // Written after the rest, so the watch named whatever it would of them first.
-    await heardWrite(opened, join(crewmates, "t1", "evidence", "temp", "kept.txt"));
+    await heardWrite(opened, join(helpers, "t1", "evidence", "temp", "kept.txt"));
 
     const inTask = [...opened.heard]
-      .map((path) => relative(crewmates, path).split(sep))
+      .map((path) => relative(helpers, path).split(sep))
       .filter((parts) => parts[1] === "temp" || parts[1] === "move");
     expect(inTask).toEqual([]);
     expect(opened.failed).toEqual([]);
   });
 
   it("names every file of a large kept folder removed at once, itself or by a folder that held it", async () => {
-    const crewmates = tasksFolder();
-    const packages = join(crewmates, "t1", "evidence", "packages");
+    const helpers = tasksFolder();
+    const packages = join(helpers, "t1", "evidence", "packages");
     const scopes: string[] = [];
     const files: string[] = [];
     for (let scope = 0; scope < 10; scope++) {
@@ -106,8 +106,8 @@ describe.each(ways)("the watch on tasks' folders %s", (_way, open) => {
       }
     }
     const opened: Opened = { heard: new Set(), lost: 0, failed: [] };
-    closing.push(open([{ dir: crewmates, recursive: true, inTasks: true }], opened));
-    await heardWrite(opened, join(crewmates, "t1", "evidence", "first.log"));
+    closing.push(open([{ dir: helpers, recursive: true, inTasks: true }], opened));
+    await heardWrite(opened, join(helpers, "t1", "evidence", "first.log"));
     // A Mac may name the last files made as the watch opens; only what is named from here on is the removal's.
     opened.heard.clear();
 

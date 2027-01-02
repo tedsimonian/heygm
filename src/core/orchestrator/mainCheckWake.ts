@@ -8,7 +8,7 @@ import type { TypedWake } from "./wakes";
 
 /**
  * Default-branch observations for tasks waiting on baseline checks.
- * Each commit is relayed once when its checks finish; the crew judges whether it clears the wait.
+ * Each commit is relayed once when its checks finish; the studio judges whether it clears the wait.
  * One read per project per tick shares the check watch's clock.
  * A host that cannot read these checks leaves the task-close notification in place.
  */
@@ -25,7 +25,7 @@ export type MainBranchReading =
   | {
       kind: "failed";
       problem?: string;
-      /** The host's allowance is spent until this time (epoch ms); no read before it (INF-2149). */
+      /** The host's allowance is spent until this time (epoch ms); no read before it. */
       retryAt?: number;
     };
 
@@ -62,7 +62,7 @@ export class MainCheckWatcher {
     await Promise.all(
       [...waiting].map(([repoId, taskIds]) =>
         this.pollRepo(repoId, taskIds, now).catch((caught: unknown) => {
-          console.warn("[crew] main check wake could not read a project:", caught);
+          console.warn("[studio] main check wake could not read a project:", caught);
         }),
       ),
     );
@@ -76,7 +76,7 @@ export class MainCheckWatcher {
     try {
       read = await this.host.read(repoId);
     } catch (caught) {
-      console.warn("[crew] main check wake could not read the default branch:", caught);
+      console.warn("[studio] main check wake could not read the default branch:", caught);
       const retryAt = allowanceResetOf(caught);
       read = {
         kind: "failed",
@@ -86,7 +86,7 @@ export class MainCheckWatcher {
     } finally {
       this.reading.delete(repoId);
     }
-    // Captain F14: retain the reason on each waiting task without creating a
+    // Person F14: retain the reason on each waiting task without creating a
     // non-final main-check wake (F5). The existing task record deduplicates it.
     if (read.kind !== "unsupported" && read.problem) {
       const problem = { ...(read.kind === "read" ? { sha: read.sha } : {}), problem: read.problem };
@@ -122,7 +122,7 @@ export class MainCheckWatcher {
     }
     const sha = read.sha;
     this.retryAfter.delete(repoId);
-    // Captain F5: absence and incomplete/running readings are not final results.
+    // Person F5: absence and incomplete/running readings are not final results.
     if (
       read.complete === false ||
       read.problem ||
@@ -141,7 +141,7 @@ export class MainCheckWatcher {
           once,
         });
       } catch (caught) {
-        console.warn("[crew] a main check's steer not delivered:", caught);
+        console.warn("[studio] a main check's steer not delivered:", caught);
       }
     }
   }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// The captain's full-screen cards (INF-16351's approved plan): while a card's words are read on an upright phone,
+/// The person's full-screen cards (an approved plan): while a card's words are read on an upright phone,
 /// Home's top bar, its bottom row and the card's pinned foot step aside and the card takes their room. One pure rule
 /// shared by every view that moves with it, fed the card scroller's readings and the signals that bring the chrome back.
 /// Travel is counted in points since the last change of direction, so a resting, trembling thumb does nothing.

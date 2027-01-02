@@ -16,7 +16,7 @@ import {
 } from "../scripts/agent-memory.ts";
 
 /**
- * The size check on AGENTS.md (INF-5611's approved plan, the captain's
+ * The size check on AGENTS.md (an approved plan, the person's
  * "warn at 1200 words, but the hard error is raised at something higher like
  * 1500"). `pnpm check` runs it over the project; here, what it refuses, on
  * the project's own AGENTS.md and docs index.

@@ -7,7 +7,7 @@ import { type FakePage, harness } from "../../../tests/helpers/taskBrowserStandI
  * "Google's sign-in"), against the stand-in host. Outside request #1047: a
  * person who took control of a task's browser to sign in to Google met
  * Google's "This browser or app may not be secure" page, and the step stayed
- * blocked with nothing from HeyGM saying why or what to do. INF-12544
+ * blocked with nothing from HeyGM saying why or what to do. An earlier task
  * reproduced it on the built-in engine only; Google accepts the installed
  * Google Chrome. The addresses are the ones Google served in that run.
  */
@@ -29,18 +29,18 @@ async function held(engine: HostBrowserEngine) {
   return { ...h, browser, page, handle };
 }
 
-/** The captain's address step, which Google answers with its refusal page. */
+/** The person's address step, which Google answers with its refusal page. */
 function googleAnswers(page: FakePage, url: string): void {
   page.current = url;
   page.opened.onNavigated(url);
 }
 
 describe("Google's refusal of a sign-in in the built-in engine", () => {
-  it("marks the captain's view once Google refuses, never on its sign-in page", async () => {
+  it("marks the person's view once Google refuses, never on its sign-in page", async () => {
     const { browsers, page } = await held(BUILT_IN);
     expect(browsers.fact("t1")).not.toHaveProperty("googleRefused");
     googleAnswers(page, REJECTED);
-    expect(browsers.fact("t1")).toMatchObject({ googleRefused: true, control: "captain" });
+    expect(browsers.fact("t1")).toMatchObject({ googleRefused: true, control: "person" });
   });
 
   it("goes once the page moves on", async () => {
@@ -50,7 +50,7 @@ describe("Google's refusal of a sign-in in the built-in engine", () => {
     expect(browsers.fact("t1")).not.toHaveProperty("googleRefused");
   });
 
-  it("tells the crewmate's first look after the return why, and that Chrome is the way", async () => {
+  it("tells the helper's first look after the return why, and that Chrome is the way", async () => {
     const { browsers, browser, page, handle } = await held(BUILT_IN);
     googleAnswers(page, REJECTED);
     expect(await browsers.returnControl("t1", handle)).toEqual({ ok: true });

@@ -10,7 +10,7 @@ import { phoneWebLaunchObservationMs } from "./helpers/phoneWebStacks";
 
 afterEach(() => vi.useRealTimers());
 
-// Captain's INF-1936 request: capture pending proxy children, including later delays,
+// Person's an earlier task request: capture pending proxy children, including later delays,
 // with the same ownership protections. Native records and owner tables are real;
 // the as-yet-unrecorded child ps response is explicitly a controlled dependency.
 function fixture(index = 0) {

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * The line that opens what the crew posts to an outside contributor
+ * The line that opens what the studio posts to an outside contributor
  * (docs/forge.md, "Disclosing AI assistance"), unless the project turns it
  * off or writes its own in Settings → Projects. It is posted where the
  * project lives, in the project's own words, so it is not translated.
@@ -16,7 +16,7 @@ export const DEFAULT_CONTRIBUTOR_DISCLOSURE =
  */
 export const contributorDisclosureSchema = z.string().trim().max(300);
 
-/** The line a project's crew opens with, or undefined when the project turned it off. */
+/** The line a project's studio opens with, or undefined when the project turned it off. */
 export function contributorDisclosureLine(
   repo: { contributorDisclosure?: string } | undefined,
 ): string | undefined {

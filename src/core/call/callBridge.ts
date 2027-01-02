@@ -1,9 +1,9 @@
 import { coversEarlier, WORK_FAILED_RESULT, WORK_SLOW_RESULT } from "../prompts/liveVoiceCall";
 
 /**
- * Which first mate reply answers which work request on a call
+ * Which GM reply answers which work request on a call
  * (docs/live-voice.md, "The bridge"). The voice asks for work; each request
- * goes to the first mate as a message of its own; the first mate's turn may
+ * goes to the GM as a message of its own; the GM's turn may
  * read several messages and write one reply, which stands beside the newest
  * message it read. So a reply answers that message's request and every older
  * one still open, never a newer one, and every request gets exactly one
@@ -18,7 +18,7 @@ type Request = { id: string; askId?: string; order: number; open: boolean };
 
 export class CallBridge {
   private readonly requests: Request[] = [];
-  /** Every message the captain sent, on the call or typed, in the order they opened. */
+  /** Every message the person sent, on the call or typed, in the order they opened. */
   private readonly asks = new Map<string, number>();
   private nextOrder = 0;
 
@@ -50,7 +50,7 @@ export class CallBridge {
   }
 
   /**
-   * A first mate reply beside message `askId`: it answers every open request
+   * A GM reply beside message `askId`: it answers every open request
    * whose message opened no later. A reply beside a message the bridge never
    * saw opening answers nothing.
    */
@@ -63,7 +63,7 @@ export class CallBridge {
     );
   }
 
-  /** The first mate's turn failed: every open request hears so. */
+  /** The GM's turn failed: every open request hears so. */
   failed(): WorkResult[] {
     return this.answer(
       this.requests.filter((request) => request.open),
@@ -76,7 +76,7 @@ export class CallBridge {
     return this.alone(id, WORK_SLOW_RESULT);
   }
 
-  /** One request never reached the first mate, or its message failed to send: it alone hears that it failed. */
+  /** One request never reached the GM, or its message failed to send: it alone hears that it failed. */
   unsent(id: string): WorkResult[] {
     return this.alone(id, WORK_FAILED_RESULT);
   }

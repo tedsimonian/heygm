@@ -13,7 +13,7 @@ import {
 import { inCardBody } from "./stack";
 
 /**
- * Formal verification (bounded check) for INF-9440 item 11 and docs/live-prototype-security.md:
+ * Formal verification (bounded check) for an earlier task and docs/live-prototype-security.md:
  * Rule:
  * 1. Only the window starts or moves the card cursor (`event.source === parent` and document id).
  * 2. The bridge posts only the cursor's box and closed control facts, never card words.
@@ -41,10 +41,10 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
   try {
     // Card script snoops the host's document id and bridge version from a legitimate start.
     await inCardBody(ANNOTATION_TITLE, () => {
-      const seen = window as unknown as { heard?: { fm: unknown; document: unknown } };
+      const seen = window as unknown as { heard?: { gm: unknown; document: unknown } };
       window.addEventListener("message", (event) => {
         if (!seen.heard && event.data?.type === "visual") {
-          seen.heard = { fm: event.data.fm, document: event.data.document };
+          seen.heard = { gm: event.data.gm, document: event.data.document };
         }
       });
     });
@@ -57,7 +57,7 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
 
     // 1. Cursor OFF: all 4 host message types x 2 forged shapes = 8 cases must never start the cursor.
     const forgedOff = await inCardBody(ANNOTATION_TITLE, async () => {
-      const heard = (window as unknown as { heard: { fm: unknown; document: unknown } }).heard;
+      const heard = (window as unknown as { heard: { gm: unknown; document: unknown } }).heard;
       const payloads = [
         { type: "visual", on: true, mode: "cursor", vim: true, top: 0, page: 400 },
         { type: "cursor-key", key: "w", top: 0, page: 400 },
@@ -66,13 +66,13 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
       ];
       for (const p of payloads) {
         window.postMessage({ ...heard, ...p }, "*");
-        window.postMessage({ fm: heard.fm, document: "wrong-doc-id", ...p }, "*");
+        window.postMessage({ gm: heard.gm, document: "wrong-doc-id", ...p }, "*");
       }
       await new Promise<void>((done) => {
         window.addEventListener("message", (e) => e.data === "after-off" && done());
         window.postMessage("after-off", "*");
       });
-      return document.querySelector("[data-inf-cursor]") !== null;
+      return document.querySelector("[data-gm-cursor]") !== null;
     });
     expect(forgedOff).toBe(false);
 
@@ -82,7 +82,7 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
       target.focus();
       expect(document.activeElement).toBe(target);
       await inCardBody(ANNOTATION_TITLE, () => {
-        const heard = (window as unknown as { heard: { fm: unknown; document: unknown } }).heard;
+        const heard = (window as unknown as { heard: { gm: unknown; document: unknown } }).heard;
         for (const forged of [
           { type: "visual-moved", top: 10, height: 16, mode: "cursor", focus: "frame" },
           { type: "visual-moved", top: 10, height: 16, focus: "buttons" },
@@ -104,7 +104,7 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
     expect(await cursorChar()).toBe("A");
 
     const afterForgedOn = await inCardBody(ANNOTATION_TITLE, async () => {
-      const heard = (window as unknown as { heard: { fm: unknown; document: unknown } }).heard;
+      const heard = (window as unknown as { heard: { gm: unknown; document: unknown } }).heard;
       const payloads = [
         { type: "visual", on: false },
         { type: "cursor-key", key: "w", top: 0, page: 400 },
@@ -113,15 +113,15 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
       ];
       for (const p of payloads) {
         window.postMessage({ ...heard, ...p }, "*");
-        window.postMessage({ fm: heard.fm, document: "wrong-doc-id", ...p }, "*");
+        window.postMessage({ gm: heard.gm, document: "wrong-doc-id", ...p }, "*");
       }
       await new Promise<void>((done) => {
         window.addEventListener("message", (e) => e.data === "after-on" && done());
         window.postMessage("after-on", "*");
       });
       return {
-        drawn: document.querySelector("[data-inf-cursor]") !== null,
-        ch: document.querySelector("[data-inf-cursor]")?.textContent ?? "",
+        drawn: document.querySelector("[data-gm-cursor]") !== null,
+        ch: document.querySelector("[data-gm-cursor]")?.textContent ?? "",
       };
     });
     expect(afterForgedOn).toEqual({ drawn: true, ch: "A" });
@@ -133,7 +133,7 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
     await userEvent.keyboard("{Enter}");
     await userEvent.keyboard("1");
     await inCardBody(ANNOTATION_TITLE, () => {
-      const heard = (window as unknown as { heard: { fm: unknown; document: unknown } }).heard;
+      const heard = (window as unknown as { heard: { gm: unknown; document: unknown } }).heard;
       window.parent.postMessage(
         { ...heard, type: "visual-moved", top: 0, height: 0, focus: "buttons" },
         "*",
@@ -146,7 +146,7 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
     await userEvent.keyboard("1");
     await new Promise((r) => setTimeout(r, 270));
     await inCardBody(ANNOTATION_TITLE, () => {
-      const heard = (window as unknown as { heard: { fm: unknown; document: unknown } }).heard;
+      const heard = (window as unknown as { heard: { gm: unknown; document: unknown } }).heard;
       window.parent.postMessage(
         { ...heard, type: "visual-moved", top: 10, height: 16, mode: "cursor", focus: "frame" },
         "*",
@@ -162,7 +162,7 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
       "[data-card-actions] button[data-card-action-default]",
     );
     await inCardBody(ANNOTATION_TITLE, () => {
-      const heard = (window as unknown as { heard: { fm: unknown; document: unknown } }).heard;
+      const heard = (window as unknown as { heard: { gm: unknown; document: unknown } }).heard;
       const hijack = () => {
         window.removeEventListener("focus", hijack);
         window.parent.postMessage(
@@ -230,7 +230,7 @@ test("bounded check: only the window starts or moves the cursor, forged focus is
     await expect.poll(() => cursorDrawn()).toBe(false);
 
     const allowedKeys = new Set([
-      "fm",
+      "gm",
       "type",
       "document",
       "top",

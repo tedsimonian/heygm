@@ -12,7 +12,7 @@ import {
 import { openInMemoryDatabase } from "./db";
 import { savedWorkPage } from "./savedWork";
 
-// INF-13489: each launch reads every commit the record names as saved work, to
+// Each launch reads every commit the record names as saved work, to
 // make its ref again where a project lost it. The read must find each save
 // whoever wrote it, newest last, without walking the rest of the record.
 it("reads every save the record names, a page at a time, from the saves alone", async () => {

@@ -2,12 +2,12 @@ import type { GameGenre } from "@shared/game/answers";
 
 /**
  * What makers of a kind of game learned, given to the first version's
- * crewmate with its page. A card is here only once it won its own race
+ * helper with its page. A card is here only once it won its own race
  * (scripts/bench/race/README.md). What it teaches comes from people who made
  * games of that kind, or is marked as ours.
  */
 
-// i18n-exempt: served to a crewmate model, not shown to a person
+// i18n-exempt: served to a helper model, not shown to a person
 const RACING = `# Racing
 
 **Promise.** I am going fast, and I am just in control.
@@ -31,7 +31,7 @@ Speed means loading fast. Test the whole track at top speed. Keep the frame rate
 ## Test (ours)
 Give a tester ten laps. Do their times improve and do they want lap eleven?`;
 
-// i18n-exempt: served to a crewmate model, not shown to a person
+// i18n-exempt: served to a helper model, not shown to a person
 const ROGUELIKE = `# Roguelike and deckbuilder
 
 **Promise.** Every run tells a new story, and I get smarter.
@@ -54,7 +54,7 @@ Light. Save the random seed so any run can be replayed to find a bug.
 ## Test (ours)
 After a loss, does the tester name what they would do differently and press "again"?`;
 
-// i18n-exempt: served to a crewmate model, not shown to a person
+// i18n-exempt: served to a helper model, not shown to a person
 const STORY = `# Story and visual novel
 
 **Promise.** I care what happens, and my words mattered.
@@ -86,7 +86,7 @@ const CARDS: Partial<Record<GameGenre, string>> = {
 /** The card for a kind of game with the line that says how to use it; empty for a kind with none. */
 export function genreCard(genre: GameGenre | undefined): string {
   const card = genre && CARDS[genre];
-  // i18n-exempt: served to a crewmate model, not shown to a person
+  // i18n-exempt: served to a helper model, not shown to a person
   return card
     ? `\n\nWhat makers of this kind of game learned. Use it for better questions and a better game:\n${card}`
     : "";

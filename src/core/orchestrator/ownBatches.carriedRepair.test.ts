@@ -8,7 +8,7 @@ import {
   REPAIR_WHILE_BATCH_RUNS,
 } from "./mergeAuthorization";
 
-// Intent: the captain's checked fix "keep a batch's carried version approved until it lands".
+// Intent: the person's checked fix "keep a batch's carried version approved until it lands".
 // A rebuild declared while its batch's checks ran moved the approval off the version the batch
 // carried, so the rest were combined again and a run that passed could not land. While a batch
 // whose checks run carries a change's version, its repair waits until the batch lands or sends
@@ -77,7 +77,7 @@ describe("a repair of a version its running batch carries", () => {
     expect(at.record().open?.head).toBe(version);
   });
 
-  it("still ends the approval when the crewmate declares the work changed", async () => {
+  it("still ends the approval when the helper declares the work changed", async () => {
     const at = home();
     at.approve(PARSER);
     at.approve(EXPORT);

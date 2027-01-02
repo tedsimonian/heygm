@@ -3,13 +3,13 @@ import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { railStore } from "../../src/renderer/src/plugins/railStore";
-import { openCrewWindow } from "./crewWindow";
 import { freshHome } from "./freshHome";
+import { openStudioWindow } from "./studioWindow";
 
 const cartridges = () =>
-  document.querySelector<HTMLElement>('[data-crew-layer="near"]')?.dataset.cartridges;
-const helpers = () => document.querySelectorAll("[data-crew-model-name]").length;
-const places = () => document.querySelectorAll("[data-crew-place]:not([hidden])").length;
+  document.querySelector<HTMLElement>('[data-studio-layer="near"]')?.dataset.cartridges;
+const helpers = () => document.querySelectorAll("[data-studio-model-name]").length;
+const places = () => document.querySelectorAll("[data-studio-place]:not([hidden])").length;
 const rect = (selector: string) =>
   document.querySelector<HTMLElement>(selector)?.getBoundingClientRect();
 
@@ -18,17 +18,17 @@ const rect = (selector: string) =>
  * board with its names makes room until an AI is connected again.
  */
 test("the board makes room while the page asks for an AI, and comes back after", async () => {
-  const crew = await openCrewWindow();
-  crew.arrive();
+  const studio = await openStudioWindow();
+  studio.arrive();
   await expect.poll(helpers).toBeGreaterThan(0);
   await expect.poll(cartridges).not.toBe("");
-  const firstRun = freshHome()["inf:app:first-run"];
+  const firstRun = freshHome()["gm:app:first-run"];
   if (!firstRun || typeof firstRun === "function")
     throw new Error("A fresh home answers its first run");
 
   // Section: with no AI left, the title stands under the console and no name of the board is there.
-  crew.bridge.answer("inf:app:first-run", { ...firstRun, gateOpen: true });
-  crew.bridge.push("inf:models:changed", { ok: true });
+  studio.bridge.answer("gm:app:first-run", { ...firstRun, gateOpen: true });
+  studio.bridge.push("gm:models:changed", { ok: true });
   await expect.poll(() => document.querySelector('[data-first-run-gate="open"]')).not.toBeNull();
   await expect.poll(cartridges).toBe("");
   await expect.poll(places).toBe(0);
@@ -42,21 +42,21 @@ test("the board makes room while the page asks for an AI, and comes back after",
     await expect
       .poll(() => {
         const title = document.querySelector("[data-gate-title]")?.getBoundingClientRect();
-        const gm = document.querySelector(".fm-cartridge-gm")?.getBoundingClientRect();
+        const gm = document.querySelector(".gm-cartridge-gm")?.getBoundingClientRect();
         return title && gm ? title.top - gm.bottom : null;
       })
       .toBeGreaterThanOrEqual(0);
   }
 
   // Section: beside open side panels, the console, the words and the corner button all move over.
-  crew.bridge.answer("inf:settings:layout:set", (layout) => layout);
+  studio.bridge.answer("gm:settings:layout:set", (layout) => layout);
   railStore.setKeepStudioOpen(false);
   await userEvent.click(page.getByRole("button", { name: m.shellSidePanels(), exact: true }));
   await expect.poll(() => rect('[data-side-place="open"]')).toBeDefined();
   await expect
     .poll(() => {
       const side = rect("[data-side-place]")?.left ?? 0;
-      const parts = [".fm-gate", ".fm-gate-corner", ".fm-cartridge-gm"].map(rect);
+      const parts = [".gm-gate", ".gm-gate-corner", ".gm-cartridge-gm"].map(rect);
       return Math.min(...parts.map((part) => side - (part?.right ?? Infinity)));
     })
     .toBeGreaterThanOrEqual(0);
@@ -64,14 +64,14 @@ test("the board makes room while the page asks for an AI, and comes back after",
   await expect
     .poll(() => {
       const title = rect("[data-gate-title]");
-      const gm = rect(".fm-cartridge-gm");
+      const gm = rect(".gm-cartridge-gm");
       return title && gm ? Math.abs(title.left + title.right - gm.left - gm.right) : null;
     })
     .toBeLessThanOrEqual(4);
 
   // Section: with an AI again, the helpers are back on the board.
-  crew.bridge.answer("inf:app:first-run", { ...firstRun, gateOpen: false });
-  crew.bridge.push("inf:models:changed", { ok: true });
+  studio.bridge.answer("gm:app:first-run", { ...firstRun, gateOpen: false });
+  studio.bridge.push("gm:models:changed", { ok: true });
   await expect.poll(helpers).toBeGreaterThan(0);
   await expect.poll(cartridges).not.toBe("");
 });

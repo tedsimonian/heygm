@@ -15,9 +15,9 @@ import java.util.regex.Pattern
  * The `languages` part (scripts/android-test-plan.ts), what the iPhone's `testLanguages` checks: the app speaks a catalog
  * language set as its own, right to left in Arabic, with Japanese for another script; a move card the home saved in
  * English reads its title, opening sentence and both buttons in the app's language, live and, once answered, opened
- * again as a past card; the Batches panel's title reads in the app's language on the Panels tab (INF-16922's goal), as do
- * its own words and those of the card its Show button puts up on Home, as card bodies do (INF-16933's goal), that
- * button's name and that card's title (INF-16928's goal); Settings → Appearance names that language and opens the
+ * again as a past card; the Batches panel's title reads in the app's language on the Panels tab (an earlier task's goal), as do
+ * its own words and those of the card its Show button puts up on Home, as card bodies do (an earlier task's goal), that
+ * button's name and that card's title (an earlier task's goal); Settings → Appearance names that language and opens the
  * system's language page, by touch and by the keyboard; under a pseudo-language every word on Appearance comes from the
  * catalog and fits the screen; and in Arabic a plan's chart runs right to left.
  *

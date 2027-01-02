@@ -21,16 +21,16 @@ import {
   userSystemd,
 } from "../../../tests/helpers/ubuntuPackage";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
-import { installPackageHere, packageKindHere } from "../helper/packageInstall";
 import * as platform from "../platform";
 import { PACKAGE_TYPE_FILE } from "../update/linuxInstall";
+import { installPackageHere, packageKindHere } from "../workMode/packageInstall";
 import * as dial from "./dial";
 import { RemoteLoginRefusedError } from "./remoteLogin";
 
 /**
  * A joined Linux computer that runs HeyGM from its Ubuntu package, with
  * no SSH server there, updated from this Mac over its own connection
- * (docs/devices.md, "Updating a package over the connection"). INF-7875's
+ * (docs/devices.md, "Updating a package over the connection"). An earlier task's
  * report: such a computer under WSL stayed on its old version after Update,
  * since only Remote Login could install its package.
  */
@@ -83,7 +83,7 @@ async function ubuntuComputer(
     extra?: number;
     /** Remote Login reaches it at an address, and updates it there. */
     sshServer?: boolean;
-    /** The crew's save there, and the home's timers, in place of the world's. */
+    /** The studio's save there, and the home's timers, in place of the world's. */
     pauseTasks?: NonNullable<Parameters<typeof world>[0]>["pauseTasks"];
     schedule?: NonNullable<Parameters<typeof world>[0]>["schedule"];
   } = {},
@@ -155,7 +155,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
       deviceId: at.deviceId,
       connection: true,
     });
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
     expect(there.asked()).toBe("");
 
     // Its service starts the new program once the old run ends.
@@ -168,7 +168,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
     await expect(answer).resolves.toMatchObject({ id: at.deviceId });
     expect(at.work.version(at.deviceId)?.app).toBe(HOME_APP);
     expect(there.installed()).toEqual(bytes);
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     expect(updateByAddress).not.toHaveBeenCalled();
 
     // The password lives only in that call: no feed line, list, note, run line or file holds it.
@@ -177,7 +177,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
     expect(filesHolding(PASSWORD, at.dataDir, at.appData, at.userData)).toEqual([]);
   });
 
-  // INF-12196: an update's save cuts what still runs there at 2 minutes on
+  // An update's save cuts what still runs there at 2 minutes on
   // every route a computer is updated by, and the update goes on.
   it("cuts what still runs there when its save passes 2 minutes, then installs this Mac's package", async () => {
     const limits: (() => void)[] = [];
@@ -230,7 +230,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
     expect((answer as RemoteLoginPasswordQuestion).wrong).toBe(true);
     expect(there.installed()).toBeNull();
     expect(at.work.version(at.deviceId)?.app).toBe(OLD);
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
   });
 
   it("asks the password again when the connection drops before the answer, and never sends the order again", async () => {
@@ -245,7 +245,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
     await at.drop();
     await expect(answer).resolves.toMatchObject({ asks: "password", connection: true });
     there.release();
-    const orders = sent.mock.calls.filter(([, order]) => order === "inf:package:install");
+    const orders = sent.mock.calls.filter(([, order]) => order === "gm:package:install");
     expect(orders).toHaveLength(1);
     expect(there.installed()).toBeNull();
     expect(at.work.version(at.deviceId)?.app).toBe(OLD);
@@ -357,7 +357,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
     expect(answer).toEqual({ asks: "package-address" });
   });
 
-  // INF-17044, the flake verify run 51433176453 showed on Linux: root's step
+  // The flake verify run 51433176453 showed on Linux: root's step
   // checks the deb as soon as its last byte comes and ends, before or after
   // the home's answer ends. Each order is forced, and the refusal is the same.
   const ORDERS = [
@@ -434,7 +434,7 @@ describe("a joined Ubuntu package computer with no SSH server", () => {
     await expect.poll(() => at.nudged.raised.length).toBe(1);
     expect(at.nudged.updates).toEqual([]);
     expect(at.nudged.raised[0]?.body).toContain(m.devicesPackageOrderCard());
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
     expect(there.asked()).toBe("");
   });
 });

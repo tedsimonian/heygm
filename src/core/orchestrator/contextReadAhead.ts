@@ -7,7 +7,7 @@ export type OpenAskRows = { note?: string; unlisted?: string; rows: ContextRow[]
 type ReadAhead = { rows: ContextRow[]; asks: OpenAskRows | undefined };
 
 /**
- * Crew rows read together: enough to share a read's statements, and few
+ * Studio rows read together: enough to share a read's statements, and few
  * enough that rows whose pages come off the disk stay inside a turn (32 of
  * them held one for 53 ms).
  */
@@ -18,15 +18,15 @@ const SLICE_MS = 15;
 const READINGS = 3;
 /**
  * How old kept rows may be, in milliseconds. A row also says what no write
- * marks, such as the tool a crewmate is inside, so an unmoved stamp alone
+ * marks, such as the tool a helper is inside, so an unmoved stamp alone
  * does not keep it true.
  */
 const KEPT_MS = 1_000;
 
 /**
- * The crew rows of the first mate's next context, read on main-thread turns
- * of their own before the turn that builds and serves it (INF-17270): on a
- * record the captain's size they are half of a context's time, and the start
+ * The studio rows of the GM's next context, read on main-thread turns
+ * of their own before the turn that builds and serves it: on a
+ * record the person's size they are half of a context's time, and the start
  * of a turn follows it on the same thread. A context built on a fold's lists
  * every open message, so those are read ahead with them.
  *

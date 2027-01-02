@@ -12,15 +12,15 @@ import {
 } from "@shared/cardPictures";
 import type { InvokeRequest, InvokeResponse } from "@shared/ipc";
 import type { CoreServices } from "../coreServices";
-import { crewmateCardPicturesDir } from "../paths";
+import { helperCardPicturesDir } from "../paths";
 
 type MediaChannel =
-  | "inf:cards:picture"
-  | "inf:cards:typeface"
-  | "inf:cards:media"
-  | "inf:cards:library"
-  | "inf:cards:data"
-  | "inf:cards:log";
+  | "gm:cards:picture"
+  | "gm:cards:typeface"
+  | "gm:cards:media"
+  | "gm:cards:library"
+  | "gm:cards:data"
+  | "gm:cards:log";
 type MediaHandlers = {
   [C in MediaChannel]: (...args: InvokeRequest<C>) => Promise<InvokeResponse<C>>;
 };
@@ -54,13 +54,13 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // The home's own copy of a picture a card names, for a view's frames
     // (docs/view.md). Located from the minted name alone, as the frame
     // scheme locates it; a refusal names no path.
-    "inf:cards:picture": async (name) => {
+    "gm:cards:picture": async (name) => {
       const picture = parseCardPictureFileName(name);
       if (!picture) throw new Error("That is not the name of a card picture.");
       let bytes: Buffer;
       try {
         bytes = await readFile(
-          join(crewmateCardPicturesDir(services.paths, picture.taskId), picture.fileName),
+          join(helperCardPicturesDir(services.paths, picture.taskId), picture.fileName),
         );
       } catch {
         throw new Error("No card picture has that name.");
@@ -71,13 +71,13 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // The home's own copy of a project font a preview names, for a view's
     // frames (docs/view.md), located from the minted name alone as a
     // picture is; a refusal names no path.
-    "inf:cards:typeface": async (name) => {
+    "gm:cards:typeface": async (name) => {
       const typeface = parseCardTypefaceFileName(name);
       if (!typeface) throw new Error("That is not the name of a card's font.");
       let bytes: Buffer;
       try {
         bytes = await readFile(
-          join(crewmateCardPicturesDir(services.paths, typeface.taskId), typeface.fileName),
+          join(helperCardPicturesDir(services.paths, typeface.taskId), typeface.fileName),
         );
       } catch {
         throw new Error("No card font has that name.");
@@ -89,13 +89,13 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // the bridge for it (docs/card-authoring.md, "Data by reference") in a
     // window, a view or a phone: located from the minted name alone, as a
     // picture is; a refusal names no path.
-    "inf:cards:data": async (name) => {
+    "gm:cards:data": async (name) => {
       const data = parseCardDataFileName(name);
       if (!data) throw new Error("That is not the name of a card's data file.");
       let text: string;
       try {
         text = await readFile(
-          join(crewmateCardPicturesDir(services.paths, data.taskId), data.fileName),
+          join(helperCardPicturesDir(services.paths, data.taskId), data.fileName),
           "utf8",
         );
       } catch {
@@ -107,13 +107,13 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // The home's own copy of a proof log a merge card names, for a view's or
     // a phone's log reader (docs/card-authoring.md "Proof logs"), located
     // from the kept name alone as a picture is; a refusal names no path.
-    "inf:cards:log": async (name) => {
+    "gm:cards:log": async (name) => {
       const log = parseCardLogFileName(name);
       if (!log) throw new Error("That is not the name of a proof log.");
       let bytes: Buffer;
       try {
         bytes = await readFile(
-          join(crewmateCardPicturesDir(services.paths, log.taskId), log.fileName),
+          join(helperCardPicturesDir(services.paths, log.taskId), log.fileName),
         );
       } catch {
         throw new Error("No proof log has that name.");
@@ -128,11 +128,11 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // A piece of the home's own copy of a card's demo recording, for a
     // view's picture viewer (docs/view.md): located from the minted name
     // alone, read from the offset asked and no further than the file.
-    "inf:cards:media": async (name, offset, length) => {
+    "gm:cards:media": async (name, offset, length) => {
       const recording = parseCardMediaFileName(name);
       if (!recording) throw new Error("That is not the name of a card's recording.");
       const path = join(
-        crewmateCardPicturesDir(services.paths, recording.taskId),
+        helperCardPicturesDir(services.paths, recording.taskId),
         recording.fileName,
       );
       return {
@@ -145,10 +145,10 @@ export function cardMediaHandlers(services: CoreServices): MediaHandlers {
     // A piece of the home's own copy of a card's code library or binary file
     // (docs/card-authoring.md, "Code and binary files by reference"), read
     // as a recording's is; a refusal names no path.
-    "inf:cards:library": async (name, offset, length) => {
+    "gm:cards:library": async (name, offset, length) => {
       const library = parseCardLibraryFileName(name);
       if (!library) throw new Error("That is not the name of a card's library.");
-      const path = join(crewmateCardPicturesDir(services.paths, library.taskId), library.fileName);
+      const path = join(helperCardPicturesDir(services.paths, library.taskId), library.fileName);
       // i18n-exempt: an answer to a window or phone that asked by a wrong name, which draws its own words
       return filePiece(path, offset, length, "No card library has that name.");
     },

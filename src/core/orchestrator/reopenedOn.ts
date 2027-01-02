@@ -1,11 +1,11 @@
 import { levelDefaultReasoning } from "@shared/routingPolicy";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { CrewCore } from "./crewCore";
-import type { CrewmateSpec } from "./crewSession";
 import { type ConversationLevel, keptLevel } from "./repairLane";
+import type { StudioCore } from "./studioCore";
+import type { HelperSpec } from "./studioSession";
 
 /**
- * What a reopen asks for (INF-1272): the model of the task's newest
+ * What a reopen asks for: the model of the task's newest
  * routing choice, its start's or its newest move's, at the effort a move
  * works out - here or on a computer that runs work. A Claude conversation
  * that starts over after an update has no transcript to restore a model
@@ -17,16 +17,16 @@ import { type ConversationLevel, keptLevel } from "./repairLane";
  * is held, or was the newest model named.
  *
  * A conversation of a task whose approved builder rested keeps the level it
- * opened at (INF-10951 part 2, `repairLane.ts`): the builder's and each
+ * opened at (`repairLane.ts`): the builder's and each
  * repair's are read first, so a reopen asks for that conversation's own,
- * whichever opened last. The task's own effort, which the captain may name
+ * whichever opened last. The task's own effort, which the person may name
  * after it started (docs/task-record.md, "Changing a started task's
  * effort"), still goes ahead of that conversation's level.
  */
 export function reopenedOn(
-  core: Pick<CrewCore, "options">,
+  core: Pick<StudioCore, "options">,
   record: TaskRecord,
-): Pick<CrewmateSpec, "model" | "thinkingLevel" | "quick"> {
+): Pick<HelperSpec, "model" | "thinkingLevel" | "quick"> {
   const kept = keptOn(core, record);
   const named = record.shape?.override_reasoning;
   if (kept)
@@ -51,10 +51,10 @@ export function reopenedOn(
  * builder rested (`repairLane.ts`). The task's newest routing row may be a
  * later repair's, so a reopen of a kept conversation judges its model
  * leaving, its account and what it opened on by this level, never by that
- * row (`CrewSessions.openResumed`).
+ * row (`StudioSessions.openResumed`).
  */
 export function keptOn(
-  core: Pick<CrewCore, "options">,
+  core: Pick<StudioCore, "options">,
   record: TaskRecord,
 ): ConversationLevel | undefined {
   return keptLevel(core.options.tasks.turns.conversations(record.id), record.sessionFile);

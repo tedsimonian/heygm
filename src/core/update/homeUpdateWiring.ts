@@ -8,9 +8,9 @@ import { createHomeUpdates } from "./homeUpdate";
 
 /**
  * This computer's own update as the core answers it (docs/view.md, "Updating
- * the first mate's computer"): `inf:update:status` for its own window, naming
- * the view that started an update under way, and the `inf:home-update:*`
- * requests any paired view asks. On a Mac whose first mate a command started,
+ * the GM's computer"): `gm:update:status` for its own window, naming
+ * the view that started an update under way, and the `gm:home-update:*`
+ * requests any paired view asks. On a Mac whose GM a command started,
  * only the window opened beside it replaces the copy, so every step is asked
  * of it, opening it first when it is closed.
  */
@@ -34,11 +34,11 @@ export function dispatcherHomeUpdates({ services, host, emit, ownWindow }: CoreD
       tasks: services.supervisor.updates.wouldStopHere(),
       jobs: services.jobs.runningCount(),
       jobsBy: [...services.jobs.runningByOwner()].slice(0, HOME_STOPS_MAX).map(([owner, jobs]) => ({
-        task: services.tasks.get(owner)?.title ?? m.settingsHomeUpdateFirstMate(),
+        task: services.tasks.get(owner)?.title ?? m.settingsHomeUpdateGm(),
         jobs,
       })),
     }),
-    asked: (from) => emit("inf:update:asked", { from }),
+    asked: (from) => emit("gm:update:asked", { from }),
     followers: (asker) => homeFollowersOf(services.computers.list(), asker),
   });
   const askingViewName = (): string | undefined => {
@@ -46,14 +46,14 @@ export function dispatcherHomeUpdates({ services, host, emit, ownWindow }: CoreD
     return id ? services.devices.list().find((device) => device.id === id)?.name : undefined;
   };
   return {
-    "inf:update:status": () => homeUpdates.own(),
-    "inf:home-update:status": () => homeUpdates.status(askingView()),
-    "inf:home-update:check": () => homeUpdates.check(askingView()),
-    "inf:home-update:channel": (next: UpdateChannel) => homeUpdates.channel(next, askingView()),
+    "gm:update:status": () => homeUpdates.own(),
+    "gm:home-update:status": () => homeUpdates.status(askingView()),
+    "gm:home-update:check": () => homeUpdates.check(askingView()),
+    "gm:home-update:channel": (next: UpdateChannel) => homeUpdates.channel(next, askingView()),
     // An Update now from an older view, its argument, waits as Update does.
-    "inf:home-update:install": () => homeUpdates.install(askingViewName()),
-    "inf:home-update:later": () => homeUpdates.later(),
-    "inf:update:password-free-off": () =>
+    "gm:home-update:install": () => homeUpdates.install(askingViewName()),
+    "gm:home-update:later": () => homeUpdates.later(),
+    "gm:update:password-free-off": () =>
       services.updateChecker.passwordFreeOff?.() ?? services.updateChecker.getStatus(),
   };
 }

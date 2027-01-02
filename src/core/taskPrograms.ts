@@ -1,11 +1,11 @@
-import { inTaskGroup } from "./crewGroups";
 import { hostPlatform } from "./platform";
+import { inTaskGroup } from "./studioGroups";
 
 /**
- * Every program the app starts for a task - a crewmate's shell commands,
- * a coding Claude client, an Antigravity crewmate's program, a hook, a
+ * Every program the app starts for a task - a helper's shell commands,
+ * a coding Claude client, an Antigravity helper's program, a hook, a
  * task page's start - goes through `asTaskProgram`, so the system treats
- * it as the crew's rather than the app's.
+ * it as the studio's rather than the app's.
  *
  * On Linux, when memory and swap run out, the kernel's out-of-memory
  * killer stops the process with the highest score. A task program starts
@@ -22,8 +22,8 @@ import { hostPlatform } from "./platform";
  * the spawn.
  *
  * Where the person's systemd hands them the memory controller, a program
- * with an owner also starts in its task's group under the crew's memory
- * ceiling (`inTaskGroup`, ./crewGroups.ts), and its `label` names it when
+ * with an owner also starts in its task's group under the studio's memory
+ * ceiling (`inTaskGroup`, ./studioGroups.ts), and its `label` names it when
  * the system holds or stops it.
  *
  * A Mac and Windows have no such killer: the command comes back unchanged.
@@ -35,7 +35,7 @@ export const TASK_OOM_SCORE_ADJ = 500;
 const RAISE = `{ read -r s < /proc/self/oom_score_adj && [ "$s" -lt ${TASK_OOM_SCORE_ADJ} ] && echo ${TASK_OOM_SCORE_ADJ} > /proc/self/oom_score_adj; } 2>/dev/null`;
 const RAISE_THEN_EXEC = `${RAISE}; exec "$@"`;
 
-/** The task a program runs for, and the words that name it to its crewmate. */
+/** The task a program runs for, and the words that name it to its helper. */
 export type TaskProgramOwner = { owner: string; label: string };
 
 export function asTaskProgram(

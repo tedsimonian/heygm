@@ -26,7 +26,7 @@ import {
   UBUNTU_PROBE_LINES,
 } from "./ubuntuPackage";
 
-/** A real deb archive, with harmless data, for the installer boundary (INF-1571). */
+/** A real deb archive, with harmless data, for the installer boundary. */
 function packageFile(at: string): string {
   const control = join(at, "control");
   const data = join(at, "data");
@@ -131,8 +131,8 @@ function installer(
               "deb",
             ]
           : options.join
-            ? ["-c", `umask 000\n${UBUNTU_INSTALL}`, "firstmate", src, "sam", sum]
-            : ["-c", `umask 000\n${INSTALL_AS_ROOT}`, "firstmate", src, sum],
+            ? ["-c", `umask 000\n${UBUNTU_INSTALL}`, "gm", src, "sam", sum]
+            : ["-c", `umask 000\n${INSTALL_AS_ROOT}`, "gm", src, sum],
         {
           env: { ...hostEnv(), PATH: `${bin}:/usr/bin:/bin`, SUDO_USER: "sam" },
           encoding: "utf8",
@@ -142,7 +142,7 @@ function installer(
   };
 }
 
-// INF-1571: address add/update must check and install the same root-owned copy,
+// Address add/update must check and install the same root-owned copy,
 // not a file the account can replace between sha256sum and apt-get.
 describe("the Ubuntu address install's private copy", () => {
   it("installs the checked bytes even when the account replaces the received package after verification", () => {
@@ -180,7 +180,7 @@ describe("the Ubuntu address install's private copy", () => {
     expect(existsSync(at.staged())).toBe(false);
   });
 
-  // INF-8724: the home's own update and the join command opened their folders before the
+  // The home's own update and the join command opened their folders before the
   // check. Bounded check, every case: the home's install, a work computer's and the join
   // command's, each with a package that matches and one that does not; no other account may
   // enter root's folder before the check, nor after a failed one.
@@ -261,8 +261,8 @@ async function stage(
   const deb = readFileSync(packageFile(at));
   const sum = createHash("sha256").update(deb).digest("hex");
   const cache = join(at, "cache");
-  mkdirSync(join(cache, "firstmate-earlier"), { recursive: true });
-  writeFileSync(join(cache, "firstmate-earlier", "heygm.deb"), "another installer");
+  mkdirSync(join(cache, "gm-earlier"), { recursive: true });
+  writeFileSync(join(cache, "gm-earlier", "heygm.deb"), "another installer");
   writeFileSync(join(cache, "notes"), "kept");
   const file = (name: string) => shellWord(join(at, name));
   const tool = (name: string, lines: string[]) =>
@@ -300,7 +300,7 @@ async function stage(
     ]);
   const child = spawn(
     "/bin/sh",
-    ["-c", STAGE_AS_ROOT, "firstmate", String(deb.length), sum, INSTALL_AS_ROOT],
+    ["-c", STAGE_AS_ROOT, "gm", String(deb.length), sum, INSTALL_AS_ROOT],
     {
       env: {
         ...hostEnv(),
@@ -386,13 +386,9 @@ async function stage(
   };
 }
 
-const CACHE_BEFORE = [
-  "firstmate-earlier/",
-  "firstmate-earlier/heygm.deb: another installer",
-  "notes: kept",
-];
+const CACHE_BEFORE = ["gm-earlier/", "gm-earlier/heygm.deb: another installer", "notes: kept"];
 
-// INF-7713: a package sent to a computer that then needs no install is kept
+// A package sent to a computer that then needs no install is kept
 // only by root's step, which removes it however it ends; the account's own
 // files are never touched.
 describe("root's step that receives the package", () => {

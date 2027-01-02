@@ -6,11 +6,11 @@ import typographyCss from "../../../src/renderer/src/design/tokens/typography.cs
  * drawing the sizes stay the Mac's, so a label never grows into its neighbour. The rule follows the Mac's own tokens and
  * only ever rides a phone page; the Mac's stylesheet is untouched. It also tells WebKit to leave the text's size alone
  * (`text-size-adjust: 100%`): left to itself, iOS enlarges a wide card's words, so the same line drew at 19 points in a
- * wide card and 17 in a narrow one (INF-4838).
+ * wide card and 17 in a narrow one.
  */
 
 /** The custom property the factor sits in: the rule's own value at mount, then the frame's `text-scale` message. */
-export const TEXT_SCALE_PROPERTY = "--inf-text-scale";
+export const TEXT_SCALE_PROPERTY = "--gm-text-scale";
 
 export function typeSizes(css: string = typographyCss): [name: string, px: number][] {
   return [...css.matchAll(/(--text-[a-z]+)\s*:\s*([\d.]+)px/g)].map((match) => [String(match[1]), Number(match[2])]);

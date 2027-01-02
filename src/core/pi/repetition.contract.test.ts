@@ -24,9 +24,9 @@ import { UsageStore } from "../storage/usageStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 
-// Intent: INF-1996's accepted piece 2, including the captain's three-total
+// Intent: Including the person's three-total
 // choice for failed repeats and efficient long-session observation, and
-// INF-6091 finding 4: repeats that worked wake the first mate only at a higher
+// an earlier task: repeats that worked wake the GM only at a higher
 // count. Real read-tool content is used below; the transcript envelopes are
 // the two backends' recorded shapes.
 const WORKED = REPETITION_WAKE_AT.worked;
@@ -116,7 +116,7 @@ async function environment() {
   const enqueue = (notice: RepetitionNotice) => {
     notices.push(notice);
     inbox.enqueueWake(
-      "firstmate",
+      "gm",
       {
         once: notice.identity,
         facts: {
@@ -173,7 +173,7 @@ describe("incremental completed-operation repetition", () => {
           append(e.path, ...entries(`call-${index}`, { path: operation, limit: 20 }, content));
           await e.work.scan(e.path, e.deliver);
           expect(e.notices).toHaveLength(index < wakes ? 0 : 1);
-          // INF-6091 finding 4: A's third identical working completion wakes nobody.
+          // A's third identical working completion wakes nobody.
           if (index === 6) expect(e.notices).toHaveLength(0);
           if (index === 4) {
             append(e.path, { type: "compaction", id: "fold", summary: "pictures compared" });
@@ -192,7 +192,7 @@ describe("incremental completed-operation repetition", () => {
           first: { callId: "call-0" },
           latest: { callId: `call-${wakes}` },
         });
-        expect(e.inbox.pending("firstmate")).toHaveLength(1);
+        expect(e.inbox.pending("gm")).toHaveLength(1);
         const notice = e.notices[0];
         if (!notice) throw new Error("The third result did not produce its notice");
         const text = renderWake({
@@ -203,7 +203,7 @@ describe("incremental completed-operation repetition", () => {
             usage: null,
           },
         });
-        // INF-5123 finding 2: a repeat of calls that worked never reads as a failure.
+        // A repeat of calls that worked never reads as a failure.
         expect(text).toContain("every one of those calls worked; none failed");
         expect(text).not.toContain("error");
         expect(text).toContain("Repeated tests, rereads and polling may be useful");
@@ -214,7 +214,7 @@ describe("incremental completed-operation repetition", () => {
         for (const event of [...e.events]) e.deliver(event);
         await e.work.scan(e.path, e.deliver);
         expect(e.work.work.fingerprintBytes).toBe(count);
-        expect(e.inbox.pending("firstmate")).toHaveLength(1);
+        expect(e.inbox.pending("gm")).toHaveLength(1);
         expect(
           e.db
             .prepare(
@@ -269,7 +269,7 @@ describe("incremental completed-operation repetition", () => {
           type: "tool_observation",
           stream: "older.jsonl",
           sequence,
-          source: "crewmate",
+          source: "helper",
           at: 2000 + sequence,
           fact: {
             kind: "completed",
@@ -352,7 +352,7 @@ describe("incremental completed-operation repetition", () => {
           throw new Error("crash before commit");
         }),
       ).toThrow("crash before commit");
-      expect(e.inbox.pending("firstmate")).toHaveLength(0);
+      expect(e.inbox.pending("gm")).toHaveLength(0);
       expect(e.db.prepare("SELECT sequence FROM task_repetition_cursors").get()).toEqual({
         sequence: 2,
       });
@@ -360,7 +360,7 @@ describe("incremental completed-operation repetition", () => {
       const recovered = new TaskRepetitionStore(e.db);
       recovered.consume("task", event(3), e.enqueue);
       recovered.consume("task", event(3), e.enqueue);
-      expect(e.inbox.pending("firstmate")).toHaveLength(1);
+      expect(e.inbox.pending("gm")).toHaveLength(1);
       expect(e.db.prepare("SELECT COUNT(*) AS n FROM inbox_once").get()).toEqual({ n: 1 });
     } finally {
       await e.work.close();
@@ -420,7 +420,7 @@ describe("incremental completed-operation repetition", () => {
         event: e.events.at(-1),
       });
       e.deliver(transported.event as ToolObservation);
-      expect(e.inbox.pending("firstmate")).toHaveLength(1);
+      expect(e.inbox.pending("gm")).toHaveLength(1);
     } finally {
       await work.close();
       e.db.close();
@@ -669,7 +669,7 @@ describe("incremental completed-operation repetition", () => {
     }
   });
 
-  // INF-2248: asynchronous transcript discovery must neither overlap scans nor lose the final completion.
+  // Asynchronous transcript discovery must neither overlap scans nor lose the final completion.
   it("drains an in-flight refresh and the final completion before closing its index", async () => {
     const dir = scratchDir("heygm-repetition-refresh-");
     const path = join(dir, "source.jsonl");
@@ -730,7 +730,7 @@ describe("incremental completed-operation repetition", () => {
     expect(stop()).toBe(stop());
   });
 
-  // INF-14708: on a slow disk the app stalled inside the follower's record copy
+  // On a slow disk the app stalled inside the follower's record copy
   // and read, which ran once per streamed piece of a reply. A piece adds no
   // line to the record, so the tool event after the pieces reads the line.
   it("reads the record at each recorded boundary, never once per streamed piece", async () => {
@@ -872,7 +872,7 @@ describe("incremental completed-operation repetition", () => {
       const inbox = new InboxStore(db);
       const enqueue = (notice: RepetitionNotice) =>
         inbox.enqueueWake(
-          "firstmate",
+          "gm",
           {
             once: notice.identity,
             facts: {
@@ -888,7 +888,7 @@ describe("incremental completed-operation repetition", () => {
       tasks.observeTool("task", event(3), enqueue);
       tasks.observeTool("task", event(3), enqueue);
       tasks.observeTool("task", event(4), enqueue);
-      expect(inbox.pending("firstmate")).toHaveLength(1);
+      expect(inbox.pending("gm")).toHaveLength(1);
       expect(db.prepare("SELECT count FROM task_repetitions").get()).toEqual({ count: 4 });
     } finally {
       db.close();

@@ -13,7 +13,7 @@ import {
   type WrapperWords,
 } from "./wrapper";
 
-// The #399 plan's two rules for a step that runs in the captain's terminal
+// The #399 plan's two rules for a step that runs in the person's terminal
 // (docs/required-actions.md, "A step that runs in your terminal"): what the
 // terminal shows before Return is byte for byte what runs, and nothing runs
 // without Return. Each case runs the shipped wrapper under the real /bin/sh,
@@ -209,7 +209,7 @@ describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () =>
     expect(missing.status).toBe("not-run folder-missing\n");
   });
 
-  // INF-15848, after outside issue #2119: a project whose repository uses
+  // After outside issue #2119: a project whose repository uses
   // SHA-256 names its commits with 64 hex digits, and a step pinned to one is
   // declared, runs at it and is refused off it as a step pinned to a SHA-1 commit is.
   it("takes a step pinned to a SHA-256 project's commit, runs it there and refuses it off that commit", () => {

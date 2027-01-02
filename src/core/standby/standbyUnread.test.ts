@@ -37,13 +37,13 @@ afterEach(() => {
   for (const close of closing.splice(0).reverse()) close();
 });
 
-const PATH = join("crewmates", "t1", "transcript.jsonl");
+const PATH = join("helpers", "t1", "transcript.jsonl");
 
 function keeping() {
   const userData = scratchDir("heygm-unread-home-");
   const db = openDatabase(userData);
   closing.push(() => db.close());
-  mkdirSync(join(userData, "crewmates", "t1"), { recursive: true });
+  mkdirSync(join(userData, "helpers", "t1"), { recursive: true });
   writeFileSync(join(userData, PATH), '{"line":1}\n');
   const workDir = scratchDir("heygm-unread-copy-");
   const keeper = new StandbyKeeper({ workDir, log: () => {} });
@@ -53,7 +53,7 @@ function keeping() {
     userData,
     claudeDir: null,
     stagingDir: join(scratchDir("heygm-unread-staging-"), "standby-stream"),
-    pagesDatabases: () => [{ path: "firstmate.db", connection: () => db }],
+    pagesDatabases: () => [{ path: "gm.db", connection: () => db }],
     ask: async (_deviceId, channel, args) =>
       JSON.parse(
         JSON.stringify(

@@ -11,11 +11,11 @@ import type { WorkingCopy } from "./recipient";
 import { SecretsSettings } from "./settings";
 import { workingCopyOf } from "./wiring";
 
-// Intent: INF-7339's approved plan, piece 5: Always allow on a run inside a
+// Intent: An approved plan, piece 5: Always allow on a run inside a
 // task's working copy recorded its paths by project and path inside it, so a
 // later task of the same project runs the unchanged script and arguments with
 // no card, while an edited script, other arguments or another project each
-// raise a card, and decisions saved before keep matching. Since INF-15946's
+// raise a card, and decisions saved before keep matching. Since an earlier task's
 // plan, part 1, Always allow sets the key to Always allowed instead, and
 // decisions saved before keep matching, so each case starts from the decision
 // an earlier build saved (`saveEarlierAllow`). Custody and confirmation are

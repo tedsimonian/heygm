@@ -27,7 +27,7 @@ const copies = "src/core/placed/copies.ts";
 const moves = "src/core/placed/moves.ts";
 const writes = "src/core/placed/writes.ts";
 
-// INF-16581: a held batch's version holds more references than any one change
+// A held batch's version holds more references than any one change
 // counted, so its fix is measured from the base's code.
 it("reads the base's references from its code, with uncommitted, new and deleted files", () => {
   const { root, git, write, now } = project();
@@ -72,7 +72,7 @@ it("reads the base's references from its code, with uncommitted, new and deleted
   ]);
 });
 
-// INF-16913: batch #2477 held because a change counted its file's references
+// Batch #2477 held because a change counted its file's references
 // before main split that file, and the combined version read out of step with
 // the committed per-file list. A change built before the split and combined
 // after it passes when it adds no reference, and is refused when it adds one.

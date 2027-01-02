@@ -174,8 +174,8 @@
     "one": "{count} nicht gestartet",
     "other": "{count} nicht gestartet"
   },
-  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "gefunden bei {key}",
+  "nowPanelRowGm": "GM",
   "nowPanelRowHeld": "zurückgehalten",
   "nowPanelRowMaintainers": "Maintainer",
   "nowPanelRowNewCount": {

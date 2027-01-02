@@ -35,7 +35,7 @@ export function factDotSvg(state: FactDotState): string {
     "ring" in shape
       ? `<circle cx="5" cy="5" r="4" fill="none" stroke="${shape.ring}" stroke-width="1.5"/>`
       : `<circle cx="5" cy="5" r="4.5" fill="${shape.disc}"/><path d="${shape.mark}" stroke="var(--bg-2)" stroke-width="1.4"${shape.open ? ' fill="none"' : ""} stroke-linecap="round"/>`;
-  return `<svg class="inf-fact-dot" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">${drawn}</svg>`;
+  return `<svg class="gm-fact-dot" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">${drawn}</svg>`;
 }
 
 export function roundWords(spent: number, cap: number): string {
@@ -43,8 +43,8 @@ export function roundWords(spent: number, cap: number): string {
 }
 
 /**
- * The rounds a cap counts, drawn after a fact cell's words (INF-1501, the
- * captain's option C): one mark per round the cap allows, filled for each
+ * The rounds a cap counts, drawn after a fact cell's words (the
+ * person's option C): one mark per round the cap allows, filled for each
  * round spent, hollow for the rest; once the cap holds the task every mark
  * is `--danger` and the word held follows, since the cell's own dot can be
  * a tick by then. The count in words rides the cell's `title` and the
@@ -58,6 +58,6 @@ export function factRoundsSvg(spent: number, cap: number, held: boolean): string
       : `<circle cx="${cx}" cy="5" r="2.7" fill="none" stroke="var(--fg-3)" stroke-width="1.1"/>`;
   }).join("");
   const width = cap * 10 - 2;
-  const drawn = `<svg class="inf-fact-rounds" width="${width}" height="10" viewBox="0 0 ${width} 10" role="img" aria-label="${roundWords(spent, cap)}">${marks}</svg>`;
-  return held ? `${drawn}<span class="inf-fact-held">held</span>` : drawn;
+  const drawn = `<svg class="gm-fact-rounds" width="${width}" height="10" viewBox="0 0 ${width} 10" role="img" aria-label="${roundWords(spent, cap)}">${marks}</svg>`;
+  return held ? `${drawn}<span class="gm-fact-held">held</span>` : drawn;
 }

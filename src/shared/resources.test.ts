@@ -44,7 +44,7 @@ describe("validMemoryUsedBytes", () => {
   });
 });
 
-// INF-1621: the real new Use row exposed "1 processes"; numeric readouts keep singular units singular.
+// The real new Use row exposed "1 processes"; numeric readouts keep singular units singular.
 describe("task resource words", () => {
   it("renders one process and processor distinctly from plural counts", () => {
     const residentBytes = 48_807_936;
@@ -56,7 +56,7 @@ describe("task resource words", () => {
     );
   });
 
-  // Intent (INF-17525): "the values under a task record's Load and Cost labels
+  // Intent: "the values under a task record's Load and Cost labels
   // read in the window's language from the catalog". The large share
   // is the Mac mini reading src/core/placed/resourcePressure.test.ts holds.
   it("words a share in the window's language, with its own decimals and plural forms", () => {

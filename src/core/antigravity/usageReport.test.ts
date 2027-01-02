@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { familyOf, groupOf, parseUsageGroups, parseUsageReport, spentHold } from "./usageReport";
 
 /**
- * Intent: INF-3776's approved plan and #982's (INF-11388, part 1) - the
+ * Intent: An approved plan and #982's - the
  * Antigravity allowance shows each model group's weekly limit from the
  * program's own usage report as its own meter, and a report it cannot read
  * shows no reading rather than a wrong one.
@@ -102,7 +102,7 @@ describe("the Antigravity usage report", () => {
 });
 
 /**
- * Intent: INF-14321 and #982's approved plan (INF-11388, part 1): a reached
+ * Intent: An earlier task and #982's approved plan: a reached
  * limit holds only when the program's own usage report shows a limit with
  * nothing left and its reset still ahead, until the latest such reset,
  * whatever the limit's window is called; and a spent limit in one model

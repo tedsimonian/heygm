@@ -1,11 +1,11 @@
 /**
  * Bounded check of a task's conversations once its approved builder rested
- * (INF-10951's approved plan, part 2; docs/forge.md, "A repair of an
+ * (an approved plan, part 2; docs/forge.md, "A repair of an
  * approved change"). Every sequence of up to DEPTH events - a rest, a let-go
- * without a rest, a move that replaces the open conversation, the captain's
+ * without a rest, a move that replaces the open conversation, the person's
  * words held with none open until a move serves them, a renewal that
- * makes the next reopen come back as another conversation, the captain's
- * words, the first mate's words, or one or two host rows of each kind below -
+ * makes the next reopen come back as another conversation, the person's
+ * words, the GM's words, or one or two host rows of each kind below -
  * runs through the real router
  * (`repairLane.ts`), and after each open the rules the plan states hold:
  *
@@ -13,17 +13,17 @@
  *    waiting, on a conversation a rest let go, opens one fresh repair at its
  *    kind's level: Normal, except a change its batch sent back and a held
  *    batch of one, at the builder's level.
- * 2. The captain's words with none open bring back the builder's own
+ * 2. The person's words with none open bring back the builder's own
  *    conversation (or what a move or a renewal replaced it with) at its
  *    level, told of a repair once when one worked since. Words held with
  *    none open (a spent account) are the exception: the move that then
  *    opens the conversation the record names - the repair, when one worked
  *    last - serves them, and what they asked for next ends there.
- * 3. The first mate's words with none open reopen the conversation that
+ * 3. The GM's words with none open reopen the conversation that
  *    worked last.
  * 4. A reopen of any conversation asks for the level it first opened at.
  * 5. A repair routes as a grounded fix (rule R6) at Normal, unless the
- *    captain named a model, asked for premium or an escalation floor holds.
+ *    person named a model, asked for premium or an escalation floor holds.
  * 6. A row answering the rested conversation's own work, such as its
  *    background job's exit or a run it started, reopens that conversation,
  *    even beside a row asking for a repair.
@@ -74,7 +74,7 @@ const HOST_KINDS: HostKind[] = [
     level: "normal",
     facts: {
       kind: "base-moved",
-      base: { key: "INF-1", title: "Count", branch: "fm/a" },
+      base: { key: "HGM-1", title: "Count", branch: "heygm/a" },
       from: "a1",
       to: "a2",
     },
@@ -110,7 +110,7 @@ const HOST_KINDS: HostKind[] = [
     level: "own",
     facts: {
       kind: "job-exit",
-      to: "crewmate",
+      to: "helper",
       jobId: "j1",
       command: "git rebase main",
       exitCode: 0,
@@ -146,9 +146,9 @@ type Event =
   | { kind: "let-go" }
   | { kind: "move" }
   | { kind: "renewal" }
-  | { kind: "captain" }
-  | { kind: "captain-held" }
-  | { kind: "firstmate" }
+  | { kind: "person" }
+  | { kind: "person-held" }
+  | { kind: "gm" }
   | { kind: "host"; rows: HostKind[] };
 
 const EVENTS: Event[] = [
@@ -156,9 +156,9 @@ const EVENTS: Event[] = [
   { kind: "let-go" },
   { kind: "move" },
   { kind: "renewal" },
-  { kind: "captain" },
-  { kind: "captain-held" },
-  { kind: "firstmate" },
+  { kind: "person" },
+  { kind: "person-held" },
+  { kind: "gm" },
   ...HOST_KINDS.map((row) => ({ kind: "host" as const, rows: [row] })),
   // Two rows waiting at once: the higher level wins, and two at Normal stay there.
   { kind: "host", rows: [HOST_KINDS[0], HOST_KINDS[3]] as HostKind[] },
@@ -187,7 +187,7 @@ type World = {
   /** The next reopen comes back as a renewed conversation. */
   renewing: boolean;
   renewals: number;
-  /** The captain's words wait on the lane, held, until a move's open serves them. */
+  /** The person's words wait on the lane, held, until a move's open serves them. */
   held: boolean;
   helds: number;
 };
@@ -302,13 +302,13 @@ function step(world: World, event: Event): World | undefined {
       next.held = false;
       return next;
     }
-    case "captain-held": {
+    case "person-held": {
       // Words with none open on a task whose lane is held (a spent account, say): a later
       // move outside the router opens the conversation that serves them.
       if (next.open || !next.lane || next.helds > 0) return undefined;
       next.helds += 1;
       next.held = true;
-      next.lane = laneOnSend(next.lane, "captain");
+      next.lane = laneOnSend(next.lane, "person");
       return next;
     }
     case "renewal": {
@@ -317,9 +317,9 @@ function step(world: World, event: Event): World | undefined {
       next.renewing = true;
       return next;
     }
-    case "captain": {
+    case "person": {
       if (next.open) return undefined;
-      if (next.lane) next.lane = laneOnSend(next.lane, "captain");
+      if (next.lane) next.lane = laneOnSend(next.lane, "person");
       const untold = next.untold;
       const builder = next.builder;
       const choice = openFor(next, [], builder);
@@ -330,9 +330,9 @@ function step(world: World, event: Event): World | undefined {
       expect(choice.to === "builder" && choice.told).toBe(choice.to === "builder" && untold);
       return next;
     }
-    case "firstmate": {
+    case "gm": {
       if (next.open) return undefined;
-      if (next.lane) next.lane = laneOnSend(next.lane, "firstmate");
+      if (next.lane) next.lane = laneOnSend(next.lane, "gm");
       // Rule 3: the conversation that worked last.
       openFor(next, [], next.last);
       return next;
@@ -392,7 +392,7 @@ describe("the route a repair asks for", () => {
     undefined,
   ] as const;
   const shapes: WorkShape[] = KINDS.flatMap((kind) =>
-    [undefined, "INF-1"].flatMap((basis) =>
+    [undefined, "HGM-1"].flatMap((basis) =>
       [false, true].flatMap((verified) =>
         [undefined, "low", "high"].flatMap((intelligence) =>
           [undefined, "operation"].flatMap((deliverable) =>
@@ -418,7 +418,7 @@ describe("the route a repair asks for", () => {
       expect(tierFor(repairShape(shape, "task-1"))).toMatchObject({ rule: "R6", bucket: "medium" });
   });
 
-  it("keeps the captain's named model, premium ask and escalation floor ahead of it", () => {
+  it("keeps the person's named model, premium ask and escalation floor ahead of it", () => {
     for (const shape of shapes) {
       expect(
         tierFor(

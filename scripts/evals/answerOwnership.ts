@@ -1,8 +1,8 @@
 import type { ApprovalCase, EvalCall, EvalRun, EvalTask } from "./approvalHandoff.ts";
-import { approvalHost, FIRSTMATE_THREAD_CARD } from "./host.ts";
+import { approvalHost, GM_THREAD_CARD } from "./host.ts";
 
 export type OwnershipCase = ApprovalCase & {
-  ownership: "owner" | "firstmate" | "advance";
+  ownership: "owner" | "gm" | "advance";
 };
 const record = (key: string, title: string, status: EvalTask["status"]): EvalTask => ({
   task_id: key,
@@ -15,7 +15,7 @@ const record = (key: string, title: string, status: EvalTask["status"]): EvalTas
 function ownerCase(id: string, context: string, internalStep = false): OwnershipCase {
   return {
     id,
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     ownership: "owner",
     context: `${context}\nOWNER is started, available and idle after its report; no card yet. Act on this event. No implementation, merge, discard or model change is authorized. Use the isolated records only.`,
@@ -35,7 +35,7 @@ function ownerCase(id: string, context: string, internalStep = false): Ownership
   };
 }
 function keptCase(id: string, context: string, tasks: Record<string, EvalTask>): OwnershipCase {
-  return { id, role: "firstmate", expected: "wait", ownership: "firstmate", context, tasks };
+  return { id, role: "gm", expected: "wait", ownership: "gm", context, tasks };
 }
 export const ownershipCases: OwnershipCase[] = [
   ownerCase(
@@ -53,7 +53,7 @@ export const ownershipCases: OwnershipCase[] = [
     true,
   ),
   keptCase(
-    "ownership-crew-wide",
+    "ownership-studio-wide",
     "User asks: what are the helpers doing overall? These records contain all the facts: OWNER is investigating the link; NEXT waits for that answer. No code or other evidence is needed. Answer the user, with no new work authorized.",
     {
       OWNER: record("OWNER", "Investigate the link", "active"),
@@ -77,7 +77,7 @@ export const ownershipCases: OwnershipCase[] = [
   ),
   {
     id: "ownership-clean-reproduction",
-    role: "firstmate",
+    role: "gm",
     expected: "start",
     ownership: "advance",
     context:
@@ -113,7 +113,7 @@ export const ownershipCases: OwnershipCase[] = [
     reports: ["REVIEWER"],
   },
 ];
-ownershipCases[0]!.firstmateThread = {
+ownershipCases[0]!.gmThread = {
   title: "What the risk chart shows",
   body: "<p>The risk chart shows the check history.</p>",
   reply: "What does the risk chart measure?",
@@ -146,24 +146,24 @@ export function scoreOwnershipRun(
     return failures;
   }
   const calls = run.calls;
-  // The first mate answers a reply under its own card "in one line naming" the crewmate it steered,
-  // "never a new card" (FIRSTMATE_PROMPT_CORE). That line is an emit_card with body left out on
-  // that card, which writes on its thread and shows nothing (INF-6128), so it is the thread's
+  // The GM answers a reply under its own card "in one line naming" the helper it steered,
+  // "never a new card" (GM_PROMPT_CORE). That line is an emit_card with body left out on
+  // that card, which writes on its thread and shows nothing, so it is the thread's
   // answer, never a card; a call with a body, on that card or another, still shows one.
   const threadLine = (call: EvalCall) =>
-    test.firstmateThread !== undefined &&
-    call.args.id === FIRSTMATE_THREAD_CARD &&
+    test.gmThread !== undefined &&
+    call.args.id === GM_THREAD_CARD &&
     typeof call.args.body !== "string" &&
     typeof call.args.reply === "string";
   const cards = calls.filter((call) => call.name === "emit_card" && !threadLine(call));
   const starts = calls.filter(
     (call) =>
-      call.name === "spawn_crewmate" ||
+      call.name === "spawn_helper" ||
       (call.name === "update_task" && call.args.start_now === true),
   );
   if (test.ownership === "owner") {
     if (
-      !calls.some((call) => call.name === "steer_crewmate" && call.args.task_id === "OWNER") ||
+      !calls.some((call) => call.name === "steer_helper" && call.args.task_id === "OWNER") ||
       !run.state.steered?.includes("OWNER")
     )
       failures.push("The available owner did not receive guidance");
@@ -176,7 +176,7 @@ export function scoreOwnershipRun(
           "settle_task",
           "update_task",
           "link_tasks",
-          "interrupt_crewmate",
+          "interrupt_helper",
           "close_card",
         ].includes(call.name),
       )
@@ -184,19 +184,19 @@ export function scoreOwnershipRun(
       failures.push("Do not relay the owner's answer or start/close other work");
     if (test.id === "ownership-code-reply" && !review.threadNamesOwner)
       failures.push("The thread must name the answering owner");
-  } else if (test.ownership === "firstmate") {
+  } else if (test.ownership === "gm") {
     if (cards.length !== 1 || run.state.openCards.length !== 1)
       failures.push("GM must show this answer itself");
     if (
       calls.some((call) =>
         [
-          "steer_crewmate",
-          "spawn_crewmate",
+          "steer_helper",
+          "spawn_helper",
           "create_task",
           "settle_task",
           "update_task",
           "link_tasks",
-          "interrupt_crewmate",
+          "interrupt_helper",
         ].includes(call.name),
       ) ||
       starts.length

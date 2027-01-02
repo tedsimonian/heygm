@@ -12,13 +12,13 @@ import { describe, expect, it } from "vitest";
 import { offerRow, readReaderOffers } from "../runbooks/readerOffers";
 import { readerApprovalCard } from "./forgeApprovalCard";
 
-// Intent: INF-6426's approved plan, piece A. A Build row on the reader's
+// Intent: An approved plan, piece A. A Build row on the reader's
 // approval card shows its title, the issue as a link, Reproduce first or Plan
-// first, and its goal and why whole, with one choice the click reads. INF-7350,
-// the captain: "our intake round card should default all new tasks to 'start
+// first, and its goal and why whole, with one choice the click reads. An earlier task,
+// the person: "our intake round card should default all new tasks to 'start
 // now' not 'file it for later'", so the choice comes picked on Start now, and a
 // row the click carries no reading of answers Start now too.
-// INF-8889's approved plan, part 2 (runbook-offers): the row's label, choices,
+// An approved plan, part 2 (runbook-offers): the row's label, choices,
 // their help and From now on are the Outside work items runbook's words.
 
 /** The built-in Outside work items runbook's declared offers, as the app reads them. */
@@ -93,12 +93,12 @@ describe("the reader's approval card with an offer row", () => {
   it("draws the row whole with its choice set to Start now, outside the ticked writes", () => {
     const card = readerApprovalCard([WRITE, BUILD], { id: "reader", title: "Triage the issues" });
     const doc = parse(card.body ?? "");
-    const [row] = all(doc, (node) => node.attribs?.["data-inf-build-row"] === BUILD.id);
-    expect(textOf(all(row, hasClass("inf-ask-name"))[0])).toBe(BUILD.title);
+    const [row] = all(doc, (node) => node.attribs?.["data-gm-build-row"] === BUILD.id);
+    expect(textOf(all(row, hasClass("gm-ask-name"))[0])).toBe(BUILD.title);
     const [link] = all(row, (node) => node.name === "a");
     expect(link?.attribs?.href).toBe(BUILD.issueUrl);
     expect(textOf(link)).toBe("Issue #7");
-    expect(textOf(all(row, hasClass("inf-build-facts"))[0])).toBe("Issue #7 · Reproduce first");
+    expect(textOf(all(row, hasClass("gm-build-facts"))[0])).toBe("Issue #7 · Reproduce first");
     expect(all(row, (node) => node.name === "dd").map(textOf)).toEqual([BUILD.goal, BUILD.why]);
     const radios = all(row, (node) => node.attribs?.type === "radio");
     expect(
@@ -108,9 +108,9 @@ describe("the reader's approval card with an offer row", () => {
         "checked" in (radio.attribs ?? {}),
       ]),
     ).toEqual([
-      [`inf-build-${BUILD.id}`, "start", true],
-      [`inf-build-${BUILD.id}`, "later", false],
-      [`inf-build-${BUILD.id}`, "skip", false],
+      [`gm-build-${BUILD.id}`, "start", true],
+      [`gm-build-${BUILD.id}`, "later", false],
+      [`gm-build-${BUILD.id}`, "skip", false],
     ]);
     expect(all(row, (node) => node.name === "label").map((label) => textOf(label).trim())).toEqual([
       "Start now",
@@ -118,9 +118,9 @@ describe("the reader's approval card with an offer row", () => {
       "Don't file",
     ]);
     // The write keeps its tick and the tally counts it alone.
-    expect(all(doc, hasClass("inf-ask"))).toHaveLength(1);
+    expect(all(doc, hasClass("gm-ask"))).toHaveLength(1);
     expect(card.title).toBe("Allow writes on GitHub?");
-    const buttons = all(doc, hasClass("inf-asks-buttons")).at(-1);
+    const buttons = all(doc, hasClass("gm-asks-buttons")).at(-1);
     expect((buttons?.children ?? []).filter((node) => node.name === "dt").map(textOf)).toEqual([
       "Only this time",
       "Not now",
@@ -130,7 +130,7 @@ describe("the reader's approval card with an offer row", () => {
   it("says once under the rows what each choice does, in the runbook's words", () => {
     const card = readerApprovalCard([BUILD, IDEA], { id: "reader", title: "Triage the issues" });
     const doc = parse(card.body ?? "");
-    const [help] = all(doc, (node) => node.attribs?.["data-inf-offer-help"] !== undefined);
+    const [help] = all(doc, (node) => node.attribs?.["data-gm-offer-help"] !== undefined);
     expect(all(help, (node) => node.name === "dt").map(textOf)).toEqual([
       "Start now",
       "Keep for later",
@@ -138,8 +138,8 @@ describe("the reader's approval card with an offer row", () => {
       "Welcome a pull request",
     ]);
     expect(all(help, (node) => node.name === "dd").map(textOf)).toContain("Files nothing.");
-    const [idea] = all(doc, (node) => node.attribs?.["data-inf-build-row"] === IDEA.id);
-    expect(textOf(all(idea, hasClass("inf-build-facts"))[0])).toBe("Issue #7 · Plan first");
+    const [idea] = all(doc, (node) => node.attribs?.["data-gm-build-row"] === IDEA.id);
+    expect(textOf(all(idea, hasClass("gm-build-facts"))[0])).toBe("Issue #7 · Plan first");
     expect(
       all(idea, (node) => node.attribs?.type === "radio").map((radio) => radio.attribs?.value),
     ).toEqual(["start", "later", "welcome", "skip"]);
@@ -150,23 +150,23 @@ describe("the reader's approval card with an offer row", () => {
     const card = readerApprovalCard([unread], { id: "reader", title: "Triage the issues" });
     const doc = parse(card.body ?? "");
     expect(all(doc, (node) => node.attribs?.type === "radio")).toEqual([]);
-    expect(all(doc, (node) => node.attribs?.["data-inf-offer-help"] !== undefined)).toEqual([]);
+    expect(all(doc, (node) => node.attribs?.["data-gm-offer-help"] !== undefined)).toEqual([]);
   });
 
   it("names the card for offer rows when it holds no write", () => {
     const card = readerApprovalCard([BUILD], { id: "reader", title: "Triage the issues" });
     expect(card.title).toBe("File tasks from GitHub issues?");
     const doc = parse(card.body ?? "");
-    expect(all(doc, hasClass("inf-asks-tally"))).toEqual([]);
+    expect(all(doc, hasClass("gm-asks-tally"))).toEqual([]);
     // No row has a tick, so the legend keeps only Not now's line.
-    const buttons = all(doc, hasClass("inf-asks-buttons")).at(-1);
+    const buttons = all(doc, hasClass("gm-asks-buttons")).at(-1);
     expect((buttons?.children ?? []).filter((node) => node.name === "dt").map(textOf)).toEqual([
       "Not now",
     ]);
   });
 
   it("reads each row's pick from the click, and Start now where it carries none", () => {
-    const field = `inf-build-${BUILD.id}`;
+    const field = `gm-build-${BUILD.id}`;
     const offer = BUILD.offer ?? offerOf("reproduce", BUILD);
     const pick = (answers: Parameters<typeof buildRowChoiceOf>[0]) =>
       buildRowChoiceOf(answers, BUILD.id, offer)?.id;
@@ -177,7 +177,7 @@ describe("the reader's approval card with an offer row", () => {
   });
 });
 
-// Intent: INF-7712's approved plan, part 3, as the captain reworked it on the
+// Intent: An approved plan, part 3, as the person reworked it on the
 // merge card: "yes i want to reduce the rigidness here". A Build row on a
 // reader an automation's run started offers to keep its pick as the rule's
 // answer for its kind, unticked, where the offer is, in place of fixed fields
@@ -189,7 +189,7 @@ describe("an offer row's From now on", () => {
       { id: "reader", title: "Triage the issues" },
       { rule: "Outside intake" },
     );
-    const boxes = all(parse(card.body ?? ""), hasClass("inf-build-always"));
+    const boxes = all(parse(card.body ?? ""), hasClass("gm-build-always"));
     expect(boxes.map((label) => textOf(label).trim())).toEqual([
       "From now on, file every bug “Outside intake” asks to reproduce this way, with no card",
       "From now on, file every idea “Outside intake” asks to plan this way, with no card",
@@ -197,7 +197,7 @@ describe("an offer row's From now on", () => {
     const [input] = all(boxes[0], (node) => node.name === "input");
     expect(input?.attribs).toMatchObject({
       type: "checkbox",
-      name: `inf-build-always-${BUILD.id}`,
+      name: `gm-build-always-${BUILD.id}`,
       value: "always",
     });
     expect("checked" in (input?.attribs ?? {})).toBe(false);
@@ -205,20 +205,20 @@ describe("an offer row's From now on", () => {
 
   it("is not drawn on a reader no turned-on rule started", () => {
     const card = readerApprovalCard([BUILD], { id: "reader", title: "Triage the issues" });
-    expect(all(parse(card.body ?? ""), hasClass("inf-build-always"))).toEqual([]);
+    expect(all(parse(card.body ?? ""), hasClass("gm-build-always"))).toEqual([]);
   });
 
   it("reads ticked only when the click carries it", () => {
-    const field = `inf-build-always-${BUILD.id}`;
+    const field = `gm-build-always-${BUILD.id}`;
     expect(buildRowAlwaysOf([{ name: field, values: ["always"] }], BUILD.id)).toBe(true);
-    expect(buildRowAlwaysOf([{ name: `inf-build-${BUILD.id}`, values: ["later"] }], BUILD.id)).toBe(
+    expect(buildRowAlwaysOf([{ name: `gm-build-${BUILD.id}`, values: ["later"] }], BUILD.id)).toBe(
       false,
     );
     expect(buildRowAlwaysOf(undefined, BUILD.id)).toBe(false);
   });
 });
 
-// Intent: the captain's pick on the review of INF-7733: "On cards that only
+// Intent: the person's pick on the review of an earlier task: "On cards that only
 // propose steps, the button says File as picked". A card holding a write keeps
 // Only this time, since that click still sends its ticked writes once.
 describe("the reader's approval card's yes", () => {
@@ -246,12 +246,12 @@ describe("the reader's approval card's yes", () => {
   });
 });
 
-// Intent: INF-6994's approved plan, piece 1: the reader's approval card takes a
+// Intent: An approved plan, piece 1: the reader's approval card takes a
 // reply that the reader that asked answers, as every asker answers its own
 // card ("Allow writes on GitHub?" drew no reply field).
 describe("the reader's approval card's answerer", () => {
   it("names the reader that asked as the one who answers a reply", () => {
     const card = readerApprovalCard([WRITE], { id: "reader", title: "Outside intake" });
-    expect(card).toMatchObject({ taskId: "reader", answeredBy: "crewmate" });
+    expect(card).toMatchObject({ taskId: "reader", answeredBy: "helper" });
   });
 });

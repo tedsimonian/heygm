@@ -8,7 +8,7 @@ import { defaultTaskBranch } from "../workspace/taskBranches";
 import type { SettleServiceHost } from "./settleHost";
 import type { SettleLocks } from "./settleLocks";
 
-/** What a move to another repository needs beside what settling has (`CrewSupervisor`). */
+/** What a move to another repository needs beside what settling has (`StudioSupervisor`). */
 export type RepositoryMoveHost = Pick<
   SettleServiceHost,
   "now" | "tasks" | "workspace" | "stopRuntime" | "killJobs" | "endLiveTask"
@@ -33,11 +33,11 @@ export type RepositoryMoveOutcome = { ok: boolean; text: string };
 
 /**
  * A started task whose change lives in another repository of its project
- * moves there while it has no commits of its own (INF-6536 finding 1): its
- * crewmate stops, its empty working copy goes, and it starts again in that
- * repository with its key, record, the captain's words and consents. The
- * app never judges where a change belongs: the crewmate reports it, and the
- * first mate asks for the move through update_task's `repository`. A task
+ * moves there while it has no commits of its own: its
+ * helper stops, its empty working copy goes, and it starts again in that
+ * repository with its key, record, the person's words and consents. The
+ * app never judges where a change belongs: the helper reports it, and the
+ * GM asks for the move through update_task's `repository`. A task
  * with commits or edits of its own keeps its work: a takeover carries it.
  */
 export class RepositoryMoves {
@@ -64,10 +64,10 @@ export class RepositoryMoves {
   async move(
     taskId: string,
     repository: string,
-    actor: "captain" | "firstmate",
+    actor: "person" | "gm",
   ): Promise<RepositoryMoveOutcome> {
     const record = this.host.tasks.get(taskId);
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const key = record.key || record.id;
     let target: { id: string; name: string };
@@ -78,11 +78,11 @@ export class RepositoryMoves {
       throw caught;
     }
     if (target.id === record.repoId)
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return { ok: true, text: `${key} already works in the ${target.name} repository.` };
     const refused = this.refusal(record, target);
     if (refused) return { ok: false, text: refused };
-    // i18n-exempt: the lock's label, read only in tool answers to the first mate
+    // i18n-exempt: the lock's label, read only in tool answers to the GM
     const lease = this.locks.claim(taskId, "a move to another repository");
     try {
       const held = await this.workRefusal(record, target.name);
@@ -94,24 +94,24 @@ export class RepositoryMoves {
         await stopping;
         this.locks.turnEnded(taskId);
       }
-      // The crewmate could commit or edit until it stopped, so the copy is
+      // The helper could commit or edit until it stopped, so the copy is
       // read again before anything removes it.
       const after = await this.workRefusal(record, target.name);
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       if (after) return { ok: false, text: `${key}'s helper stopped, but ${after}` };
       const removed = await this.removeCopy(record);
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       if (removed) return { ok: false, text: `${key}'s helper stopped, but ${removed}` };
       const now = this.host.tasks.get(taskId);
       if (!now || TaskService.isClosed(now))
-        // i18n-exempt: a tool answer served to the first mate, not shown to a person
+        // i18n-exempt: a tool answer served to the GM, not shown to a person
         return { ok: false, text: `${key} closed while it was moving, so it stays closed.` };
       this.host.tasks.restartInRepository(taskId, target, actor);
       this.host.repoint(taskId);
       void this.host.sweepGates(this.host.now());
       return {
         ok: true,
-        // i18n-exempt: a tool answer served to the first mate, not shown to a person
+        // i18n-exempt: a tool answer served to the GM, not shown to a person
         text: `Moved ${key} to the ${target.name} repository: its helper stopped, its empty working copy was removed, and it starts again there with its key, brief and the user's consents.`,
       };
     } finally {
@@ -124,31 +124,31 @@ export class RepositoryMoves {
     const key = record.key || record.id;
     const name = target.name;
     if (!RepositoryMoves.started(record))
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return `${key} is not started work, so this move does not apply: ${seatTool("update_task")}'s repository moves open work that has not started on its own.`;
     const holder = this.locks.holder(record.id);
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     if (holder) return `${key} cannot move now: ${holder} is in progress. Wait for its outcome.`;
     if (this.host.moving(record.id))
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return `${key} cannot move to the ${name} repository while it moves to another model or computer.`;
     if (record.delivery?.prNumber !== undefined || record.delivery?.prUrl)
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return `${key} already has a change where its project lives, so it keeps its repository; a takeover in the ${name} repository carries its work.`;
     if (record.shape?.branch_from)
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return `${key} started from ${record.shape.branch_from}'s work in its own repository, so it keeps that repository.`;
     if (record.shape?.merge_from?.length)
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return `${key} started combining ${record.shape.merge_from.join(", ")}'s work in its own repository, so it keeps that repository.`;
     if (record.shape?.into?.trim())
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return `${key} goes into the branch ${record.shape.into.trim()} of its own repository, so it keeps that repository.`;
     const part = this.host.tasks.graph
       .children(record.id)
       .find((child) => !TaskService.isClosed(child));
     if (part)
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return `${key} has an open part, ${part.key || part.id}, so it cannot start again in the ${name} repository; move or close its parts first.`;
     return this.host.tasks.repositoryMoveRefusal(record.id, target);
   }
@@ -172,10 +172,10 @@ export class RepositoryMoves {
           )
           .catch(() => null);
     if (!work)
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return `${key}'s working copy cannot be read now, so nobody can tell whether it holds work of its own; try the move again once its computer is in reach.`;
     if (work.dirty || work.unlandedCommits > 0)
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return `${key} has ${work.unlandedCommits > 0 ? "commits" : "edits"} of its own, so it keeps its repository: only a task with none moves. A takeover in the ${name} repository carries its work.`;
     return undefined;
   }
@@ -184,7 +184,7 @@ export class RepositoryMoves {
   private async removeCopy(record: TaskRecord): Promise<string | undefined> {
     try {
       if (record.deviceId) {
-        // i18n-exempt: a tool answer served to the first mate, not shown to a person
+        // i18n-exempt: a tool answer served to the GM, not shown to a person
         if (!this.host.retireThere) return "its computer cannot remove its working copy.";
         await this.host.retireThere(record.deviceId, record.id);
       } else if (record.worktreeDir && existsSync(record.worktreeDir)) {
@@ -197,12 +197,12 @@ export class RepositoryMoves {
           repoDir: record.repoDir,
         });
         if (retired.outcome === "kept")
-          // i18n-exempt: a tool answer served to the first mate, not shown to a person
+          // i18n-exempt: a tool answer served to the GM, not shown to a person
           return `its working copy could not be saved before removal (${retired.reason}), so it keeps its repository; try the move again.`;
       }
       return undefined;
     } catch (caught) {
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return `its working copy could not be removed (${errorText(caught)}), so it keeps its repository; try the move again.`;
     }
   }

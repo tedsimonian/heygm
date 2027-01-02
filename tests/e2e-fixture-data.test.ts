@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { appPathsFor, crewmateSessionsDir } from "../src/core/paths";
+import { appPathsFor, helperSessionsDir } from "../src/core/paths";
 import { AccountVault } from "../src/core/pi/accountVault";
 import { createFixtureRefresh } from "../src/core/quota/fixture";
 import { SessionFollower } from "../src/core/storage/sessionReader";
@@ -9,10 +9,10 @@ import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./e2e/ac
 import { personalResourcesHome } from "./e2e/homeFixtures";
 import { seedQuotaFixture } from "./e2e/quotaFixtures";
 import { starterFor } from "./e2e/starters";
-import { seedCrewTranscript } from "./e2e/transcriptFixtures";
+import { seedStudioTranscript } from "./e2e/transcriptFixtures";
 import { scratchDir } from "./helpers/scratchDirs";
 
-/** INF-2394 measure 4: moved fixtures must still satisfy the product's real readers. */
+/** An earlier task measure 4: moved fixtures must still satisfy the product's real readers. */
 describe("owned journey fixture data", () => {
   it("keeps the account matrix, disabled rows, pins and provider credentials readable", () => {
     const userDataDir = scratchDir("heygm-account-fixture-");
@@ -83,7 +83,7 @@ describe("owned journey fixture data", () => {
       );
   });
 
-  // INF-2455: the journeys that wrote a snapshot alone into their own scratch folder, with
+  // The journeys that wrote a snapshot alone into their own scratch folder, with
   // no catalog, now seed through the owner; the reading is first-launch's empty Claude Mac
   // and needs-reauth's locked store.
   it("seeds a snapshot alone into an existing folder, and refuses a reading the reader would refuse", async () => {
@@ -118,7 +118,7 @@ describe("owned journey fixture data", () => {
     expect(existsSync(join(refused, "snapshot.json"))).toBe(false);
   });
 
-  it("places the crew transcript where the shared path owner and session reader expect it", () => {
+  it("places the studio transcript where the shared path owner and session reader expect it", () => {
     const userDataDir = scratchDir("heygm-transcript-fixture-");
     const entries = [
       { type: "session", version: 3, id: "practice", cwd: "/work/practice" },
@@ -128,9 +128,9 @@ describe("owned journey fixture data", () => {
         message: { role: "assistant", content: [{ type: "text", text: "The plan is ready." }] },
       },
     ];
-    const file = seedCrewTranscript(userDataDir, "practice", "practice.jsonl", entries);
+    const file = seedStudioTranscript(userDataDir, "practice", "practice.jsonl", entries);
     expect(file).toBe(
-      join(crewmateSessionsDir(appPathsFor(userDataDir), "practice"), "practice.jsonl"),
+      join(helperSessionsDir(appPathsFor(userDataDir), "practice"), "practice.jsonl"),
     );
     const reading = new SessionFollower(file).read();
     expect(reading.entries).toEqual(entries);

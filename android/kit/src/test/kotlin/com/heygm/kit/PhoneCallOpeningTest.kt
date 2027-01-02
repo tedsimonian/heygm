@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The wait that opens a call's sound on Android, from the captain's ask (INF-17105): "Make sure the audio can actually be
+ * The wait that opens a call's sound on Android, from the person's ask: "Make sure the audio can actually be
  * heard before saying the call has started, otherwise the response comes back and the user cannot hear anything."
  * Data: Android's own rules for a streaming track, from the documentation of `AudioTrack.play`, `getTimestamp` and
  * `setStartThresholdInFrames`: it starts only once its whole buffer is full, a timestamp may come late or never, and one

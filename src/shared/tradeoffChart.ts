@@ -6,9 +6,9 @@ import * as m from "./i18n/messages.generated.ts";
 import { formatRefusalList } from "./refusalList";
 
 /**
- * The tradeoff chart (docs/card-authoring.md, "The tradeoff chart"; INF-5510's
+ * The tradeoff chart (docs/card-authoring.md, "The tradeoff chart"; an earlier task's
  * plan, piece 2): a question's options weighed under a few headings, which the
- * author writes as a plain table marked `data-inf-tradeoff` and every reader -
+ * author writes as a plain table marked `data-gm-tradeoff` and every reader -
  * the window, a view of another computer and the phone - draws when it builds
  * the body's markup (`withTradeoffCharts`, from `cardBodyMarkup`). Two
  * headings draw as one scatter; three or more draw a small radar on each
@@ -19,18 +19,18 @@ import { formatRefusalList } from "./refusalList";
  *
  * The author writes:
  *
- *   <table data-inf-tradeoff>
+ *   <table data-gm-tradeoff>
  *     <tr><th>Option</th><th>User experience</th><th>Ship fast</th></tr>
- *     <tr data-inf-option="keep"><th>Keep it</th>
- *       <td data-inf-level="high">one click</td><td data-inf-level="high">now</td></tr>
+ *     <tr data-gm-option="keep"><th>Keep it</th>
+ *       <td data-gm-level="high">one click</td><td data-gm-level="high">now</td></tr>
  *   </table>
  *
  * The first row names the headings; each later row names, by its value, the
  * option of the same question it stands for, then gives a level - high,
  * medium or low - in every heading's cell, with the author's few words. Each
  * row names its own option, never the write-in and never one another row
- * names, so each mark on the chart stands for one option the question offers
- * (INF-9058). The app draws each heading and option as written and reads no
+ * names, so each mark on the chart stands for one option the question offers.
+ * The app draws each heading and option as written and reads no
  * word of it.
  */
 
@@ -46,7 +46,7 @@ export type TradeoffRow = {
   current: boolean;
   recommended: boolean;
   /**
-   * The option's input is a checkbox, so the captain may pick several: its
+   * The option's input is a checkbox, so the person may pick several: its
    * mark on the chart draws as a box, as the checkbox itself would, never the
    * round ring a single pick shows.
    */
@@ -65,7 +65,7 @@ export type TradeoffTable = {
   /**
    * Where the chart stands when it takes the options' place: before the first
    * option's own row in the element holding every option, so a row laid out
-   * as a flex line, such as div.inf-row, never squeezes the chart beside it.
+   * as a flex line, such as div.gm-row, never squeezes the chart beside it.
    */
   chartAt?: number;
   headings: string[];
@@ -131,8 +131,7 @@ function rowsOf(table: Node): Node[] {
  * The question a table weighs: the fieldset holding it, else the nearest
  * fieldset that ends before it, else the whole body. Authors often put the
  * table just after its question, and the whole body would let two questions
- * offering one value (such as as-built) draw one question's chart in another
- * (INF-9666).
+ * offering one value (such as as-built) draw one question's chart in another.
  */
 function questionOf(table: Node, root: Node): Node {
   for (let at = table.parent; at; at = at.parent) if (tagOf(at) === "fieldset") return at;
@@ -177,7 +176,7 @@ function readTable(table: Node, root: Node, html: string): Read {
   if (headings.length < 2) {
     return {
       // i18n-exempt: a card check refusal served to the author model, never shown
-      problem: `a <table data-inf-tradeoff> names ${headings.length} heading${headings.length === 1 ? "" : "s"} in its first row; it draws two or more: an empty first cell, then one cell per heading where the options differ.`,
+      problem: `a <table data-gm-tradeoff> names ${headings.length} heading${headings.length === 1 ? "" : "s"} in its first row; it draws two or more: an empty first cell, then one cell per heading where the options differ.`,
     };
   }
   const question = questionOf(table, root);
@@ -207,12 +206,12 @@ function readTable(table: Node, root: Node, html: string): Read {
     const shown = words(cells[0] ?? row);
     // i18n-exempt: names a row in a card check refusal served to the author model, never shown
     const name = shown || "a row";
-    // A bare data-inf-option reads as the empty value, which only a write-in
-    // valued "" offers: INF-8942's card drew every row as Something else.
+    // A bare data-gm-option reads as the empty value, which only a write-in
+    // valued "" offers: An earlier task's card drew every row as Something else.
     if (!option) {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
-        problem: `the tradeoff row "${name}" names no option: put data-inf-option="<value>" on its <tr>, the value of the question's own radio or checkbox it stands for; a bare data-inf-option names none.${optionList}`,
+        problem: `the tradeoff row "${name}" names no option: put data-gm-option="<value>" on its <tr>, the value of the question's own radio or checkbox it stands for; a bare data-gm-option names none.${optionList}`,
       };
     }
     const offering = choices.filter((each) => (each.attribs?.value ?? "on") === option);
@@ -220,7 +219,7 @@ function readTable(table: Node, root: Node, html: string): Read {
     if (!choice) {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
-        problem: `the tradeoff row "${name}" names the option "${option}", which its question does not offer; data-inf-option holds the value of one of the question's own radios or checkboxes.${optionList}`,
+        problem: `the tradeoff row "${name}" names the option "${option}", which its question does not offer; data-gm-option holds the value of one of the question's own radios or checkboxes.${optionList}`,
       };
     }
     if (offering.some((each) => hasHook(each.attribs, "write-in"))) {
@@ -233,7 +232,7 @@ function readTable(table: Node, root: Node, html: string): Read {
     if (earlier !== undefined) {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
-        problem: `the tradeoff rows "${earlier}" and "${name}" both name the option "${option}"; give each option one row, its data-inf-option the value of that option's own input.`,
+        problem: `the tradeoff rows "${earlier}" and "${name}" both name the option "${option}"; give each option one row, its data-gm-option the value of that option's own input.`,
       };
     }
     named.set(option, name);
@@ -250,7 +249,7 @@ function readTable(table: Node, root: Node, html: string): Read {
       if (!TRADEOFF_LEVELS.includes(level as TradeoffLevel)) {
         return {
           // i18n-exempt: a card check refusal served to the author model, never shown
-          problem: `the tradeoff row "${name}" has a cell with no level; put data-inf-level="high", "medium" or "low" on every cell, high always the most of what its heading names.`,
+          problem: `the tradeoff row "${name}" has a cell with no level; put data-gm-level="high", "medium" or "low" on every cell, high always the most of what its heading names.`,
         };
       }
       levels.push(level as TradeoffLevel);
@@ -283,14 +282,14 @@ function readTable(table: Node, root: Node, html: string): Read {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
         problem:
-          "a <table data-inf-tradeoff> has no row for what the code does now: give the question's option marked data-inf-current its own row, so the user sees what each way gains or gives up against it.",
+          "a <table data-gm-tradeoff> has no row for what the code does now: give the question's option marked data-gm-current its own row, so the user sees what each way gains or gives up against it.",
       };
     }
   } else if (descendants(question, (each) => hasHook(each.attribs, "current")).length > 0) {
     return {
       // i18n-exempt: a card check refusal served to the author model, never shown
       problem:
-        "a <table data-inf-tradeoff> sits in a question with no option marked data-inf-current: put data-inf-current on the <input> of what the code does now, never on its label, and give that option its own row.",
+        "a <table data-gm-tradeoff> sits in a question with no option marked data-gm-current: put data-gm-current on the <input> of what the code does now, never on its label, and give that option its own row.",
     };
   }
   return {
@@ -307,7 +306,7 @@ function readTable(table: Node, root: Node, html: string): Read {
 /**
  * Where the first option's row starts inside the element holding every
  * option's label: the label itself when the labels sit side by side, or the
- * row around it, such as a div.inf-row holding its control and label.
+ * row around it, such as a div.gm-row holding its control and label.
  */
 function optionsStart(labels: Node[]): number {
   const first = labels.reduce((a, b) => ((b.startIndex ?? 0) < (a.startIndex ?? 0) ? b : a));
@@ -321,7 +320,7 @@ function optionsStart(labels: Node[]): number {
 }
 
 function readAll(html: string): Read[] {
-  if (!html.includes("data-inf-tradeoff")) return [];
+  if (!html.includes("data-gm-tradeoff")) return [];
   const root = parseDocument(html, {
     decodeEntities: true,
     withStartIndices: true,
@@ -358,12 +357,12 @@ function rank(level: TradeoffLevel): number {
 
 /** The marks the frame stylesheet and the form's own script read on an option's place on the chart. */
 function pickAttributes(row: TradeoffRow): string {
-  return ` data-inf-tradeoff-pick="${escapeHtml(row.option)}"${row.current ? " data-inf-tradeoff-current" : ""}${row.recommended ? " data-inf-tradeoff-recommended" : ""}`;
+  return ` data-gm-tradeoff-pick="${escapeHtml(row.option)}"${row.current ? " data-gm-tradeoff-current" : ""}${row.recommended ? " data-gm-tradeoff-recommended" : ""}`;
 }
 
 function optionWords(row: TradeoffRow, own: boolean): string {
   const shown = own && row.placed ? row.placed.words : escapeHtml(row.words);
-  return `<i data-inf-tradeoff-ring${row.multiple ? '="box"' : ""}></i><span data-inf-tradeoff-words>${shown}</span>`;
+  return `<i data-gm-tradeoff-ring${row.multiple ? '="box"' : ""}></i><span data-gm-tradeoff-words>${shown}</span>`;
 }
 
 /** The radar's outer ring, in drawing units. */
@@ -403,25 +402,25 @@ function radarSvg(headings: string[], levels: TradeoffLevel[]): string {
   });
   const rings = [1, 2, 3]
     .map(
-      (k) => `<polygon data-inf-tradeoff-grid points="${polygon(() => (RADAR_RADIUS * k) / 3)}"/>`,
+      (k) => `<polygon data-gm-tradeoff-grid points="${polygon(() => (RADAR_RADIUS * k) / 3)}"/>`,
     )
     .join("");
   const spokes = headings
     .map((_, i) => {
       const [x, y] = point(i, RADAR_RADIUS);
-      return `<line data-inf-tradeoff-grid x1="0" y1="0" x2="${round(x)}" y2="${round(y)}"/>`;
+      return `<line data-gm-tradeoff-grid x1="0" y1="0" x2="${round(x)}" y2="${round(y)}"/>`;
     })
     .join("");
   const reach = (i: number) => (RADAR_RADIUS * rank(levels[i] ?? "low")) / 3;
   const dots = headings
     .map((_, i) => {
       const [x, y] = point(i, reach(i));
-      return `<circle data-inf-tradeoff-dot cx="${round(x)}" cy="${round(y)}" r="3"/>`;
+      return `<circle data-gm-tradeoff-dot cx="${round(x)}" cy="${round(y)}" r="3"/>`;
     })
     .join("");
   const width = maxX - minX + 4;
   const height = maxY - minY + 4;
-  return `<svg viewBox="${round(minX - 2)} ${round(minY - 2)} ${round(width)} ${round(height)}" width="${round(width)}" height="${round(height)}" aria-hidden="true">${rings}${spokes}<polygon data-inf-tradeoff-shape points="${polygon(reach)}"/>${dots}${labels.join("")}</svg>`;
+  return `<svg viewBox="${round(minX - 2)} ${round(minY - 2)} ${round(width)} ${round(height)}" width="${round(width)}" height="${round(height)}" aria-hidden="true">${rings}${spokes}<polygon data-gm-tradeoff-shape points="${polygon(reach)}"/>${dots}${labels.join("")}</svg>`;
 }
 
 function radarChart(table: TradeoffTable, own: boolean): string {
@@ -431,7 +430,7 @@ function radarChart(table: TradeoffTable, own: boolean): string {
         `<div${pickAttributes(row)}>${radarSvg(table.headings, row.levels)}<p>${optionWords(row, own)}</p></div>`,
     )
     .join("");
-  return `<div data-inf-tradeoff-chart="radar" aria-hidden="true">${tiles}</div>`;
+  return `<div data-gm-tradeoff-chart="radar" aria-hidden="true">${tiles}</div>`;
 }
 
 /**
@@ -451,15 +450,15 @@ function scatterChart(table: TradeoffTable, own: boolean): string {
         .map((row) => `<div${pickAttributes(row)}>${optionWords(row, own)}</div>`)
         .join("");
       cells.push(
-        `<div data-inf-tradeoff-cell data-inf-tradeoff-x="${x}" data-inf-tradeoff-y="${y}">${marks}</div>`,
+        `<div data-gm-tradeoff-cell data-gm-tradeoff-x="${x}" data-gm-tradeoff-y="${y}">${marks}</div>`,
       );
     }
   }
-  return `<div data-inf-tradeoff-chart="scatter" aria-hidden="true"><div data-inf-tradeoff-axis="up">${escapeHtml(up)}</div><div data-inf-tradeoff-plane>${cells.join("")}</div><div data-inf-tradeoff-axis="across">${escapeHtml(across)}</div></div>`;
+  return `<div data-gm-tradeoff-chart="scatter" aria-hidden="true"><div data-gm-tradeoff-axis="up">${escapeHtml(up)}</div><div data-gm-tradeoff-plane>${cells.join("")}</div><div data-gm-tradeoff-axis="across">${escapeHtml(across)}</div></div>`;
 }
 
 /** The mark that takes a charted option's label and control out of view. */
-const CHARTED = " data-inf-tradeoff-charted";
+const CHARTED = " data-gm-tradeoff-charted";
 
 /**
  * The markup with each sound tradeoff table drawn. When every option has a
@@ -478,7 +477,7 @@ export function withTradeoffCharts(html: string): string {
     const chart = table.headings.length === 2 ? scatterChart(table, own) : radarChart(table, own);
     const written = html.slice(table.start, table.end);
     // i18n-exempt: markup around the catalog's words, not shown as typed
-    const fold = `<details data-inf-tradeoff-table><summary>${escapeHtml(m.cardTradeoffTable())}</summary>${written}</details>`;
+    const fold = `<details data-gm-tradeoff-table><summary>${escapeHtml(m.cardTradeoffTable())}</summary>${written}</details>`;
     if (!own) {
       edits.push({ at: table.start, end: table.end, put: `${chart}${fold}` });
       continue;

@@ -4,7 +4,7 @@ import { type FilesAnswer, type FilesReadInput, filesAnswerSchema } from "@share
  * The files command as one task reaches it (docs/files.md): the computers it
  * may name, one folder's listing on another of them, and one file copied
  * into the task's hand-over folder. The home answers every one: for a
- * crewmate of its own directly (`FileRouter.forTask`), and for one on a
+ * helper of its own directly (`FileRouter.forTask`), and for one on a
  * computer that runs work through that computer, which asks the home each
  * time (`filesAskedOfHome`). Each answer is rows or a refusal's words.
  */
@@ -22,7 +22,7 @@ export type AskHomeForFiles = {
 
 /**
  * The files command on a computer that runs work: each list and copy asked
- * of the home (`inf:work:files`, `inf:work:copy-file`), which reads the file
+ * of the home (`gm:work:files`, `gm:work:copy-file`), which reads the file
  * where it is and delivers its copy into the task's hand-over folder here.
  */
 export function filesAskedOfHome(ask: AskHomeForFiles): TaskFiles {

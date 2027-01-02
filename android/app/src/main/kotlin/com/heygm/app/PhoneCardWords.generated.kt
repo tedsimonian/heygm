@@ -35,14 +35,14 @@ internal object PhoneCardWords {
         get() = PhoneMessages.`cardLeaveAsideRest`()
     val requiredActionsLead: String
         get() = PhoneMessages.`cardRequiredActionsLead`()
-    val captainStepsLead: String
-        get() = PhoneMessages.`cardCaptainStepsLead`()
+    val personStepsLead: String
+        get() = PhoneMessages.`cardPersonStepsLead`()
     val afterMergeLead: String
         get() = PhoneMessages.`cardAfterMergeLead`()
     val afterMergeDoer: Map<String, String>
-        get() = mapOf("crewmate" to PhoneMessages.`cardAfterMergeDoerCrewmate`(), "firstmate" to PhoneMessages.`cardAfterMergeDoerFirstmate`())
+        get() = mapOf("helper" to PhoneMessages.`cardAfterMergeDoerHelper`(), "gm" to PhoneMessages.`cardAfterMergeDoerGm`())
     val threadWho: Map<String, String>
-        get() = mapOf("captain" to PhoneMessages.`cardThreadWhoCaptain`(), "crewmate" to PhoneMessages.`cardThreadWhoCrewmate`(), "firstmate" to PhoneMessages.`cardThreadWhoFirstmate`(), "host" to PhoneMessages.`cardThreadWhoHost`())
+        get() = mapOf("person" to PhoneMessages.`cardThreadWhoPerson`(), "helper" to PhoneMessages.`cardThreadWhoHelper`(), "gm" to PhoneMessages.`cardThreadWhoGm`(), "host" to PhoneMessages.`cardThreadWhoHost`())
     val threadWorking: String
         get() = PhoneMessages.`cardThreadWorking`()
     val threadCard: String
@@ -50,9 +50,9 @@ internal object PhoneCardWords {
     val threadCardUpdated: String
         get() = PhoneMessages.`cardThreadCardUpdated`()
     val driverWords: Map<String, String>
-        get() = mapOf("crewmate" to PhoneMessages.`taskBrowserDriverCrewmate`(), "nobody" to PhoneMessages.`taskBrowserDriverNobody`(), "waiting" to PhoneMessages.`taskBrowserDriverWaiting`(), "taking" to PhoneMessages.`taskBrowserDriverTaking`(), "captain" to PhoneMessages.`taskBrowserDriverCaptain`())
+        get() = mapOf("helper" to PhoneMessages.`taskBrowserDriverHelper`(), "nobody" to PhoneMessages.`taskBrowserDriverNobody`(), "waiting" to PhoneMessages.`taskBrowserDriverWaiting`(), "taking" to PhoneMessages.`taskBrowserDriverTaking`(), "person" to PhoneMessages.`taskBrowserDriverPerson`())
     val stopLineWords: Map<String, String>
-        get() = mapOf("captain" to PhoneMessages.`taskBrowserStoppedCaptain`(), "crewmate" to PhoneMessages.`taskBrowserStoppedCrewmate`(), "idle" to PhoneMessages.`taskBrowserStoppedIdle`(), "gone" to PhoneMessages.`taskBrowserStoppedGone`(), "task-closed" to PhoneMessages.`taskBrowserStoppedTaskClosed`())
+        get() = mapOf("person" to PhoneMessages.`taskBrowserStoppedPerson`(), "helper" to PhoneMessages.`taskBrowserStoppedHelper`(), "idle" to PhoneMessages.`taskBrowserStoppedIdle`(), "gone" to PhoneMessages.`taskBrowserStoppedGone`(), "task-closed" to PhoneMessages.`taskBrowserStoppedTaskClosed`())
     val staleBrowser: String
         get() = PhoneMessages.`taskBrowserStaleAttachment`()
     val pointAt: String

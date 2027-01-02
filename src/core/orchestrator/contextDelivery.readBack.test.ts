@@ -9,8 +9,8 @@ import {
 } from "./contextDelivery";
 
 /**
- * INF-16819 (part 3 of INF-16813's plan): the rule the complete context's
- * words state must give back the facts. Whatever order a crew's rows change
+ * An earlier task (part 3 of a plan): the rule the complete context's
+ * words state must give back the facts. Whatever order a studio's rows change
  * in, and whichever inputs the model reads, a reader that applies each read
  * context by those words (`readContext`, written from them) holds every row
  * as it stands now, except a time inside a field, which holds its value from
@@ -56,7 +56,7 @@ function section(state: readonly Row[], ids: readonly string[]): ContextSection 
   };
 }
 
-const SHAPE = { ids: { crew: "task_id" }, rolling: [], turnOnly: ["delivery"] };
+const SHAPE = { ids: { studio: "task_id" }, rolling: [], turnOnly: ["delivery"] };
 
 /** Serve one state; when read, the reader applies the context the model got. */
 function serve(
@@ -65,7 +65,7 @@ function serve(
   ids: readonly string[],
   read: boolean,
 ): HeldContext {
-  const rendered = delivery.render({ crew: section(state, ids) });
+  const rendered = delivery.render({ studio: section(state, ids) });
   const context = {
     delivery: rendered.complete ? DELIVERY_COMPLETE : "changes",
     ...rendered.payload,
@@ -80,7 +80,7 @@ function serve(
 
 /** A built input read later, in the order the model reads it. */
 function build(delivery: ContextDelivery, state: readonly Row[], ids: readonly string[]) {
-  const rendered = delivery.render({ crew: section(state, ids) });
+  const rendered = delivery.render({ studio: section(state, ids) });
   const body = JSON.stringify({
     delivery: rendered.complete ? DELIVERY_COMPLETE : "changes",
     ...rendered.payload,
@@ -118,9 +118,9 @@ function expected(
   return next;
 }
 
-const crewOf = (held: HeldContext) =>
+const studioOf = (held: HeldContext) =>
   new Map(
-    ((held.crew as Record<string, unknown>[] | undefined) ?? []).map((row) => [
+    ((held.studio as Record<string, unknown>[] | undefined) ?? []).map((row) => [
       row.task_id as string,
       row,
     ]),
@@ -164,7 +164,7 @@ function check(states: readonly (readonly Row[])[], ids: readonly string[]) {
             model = next;
           };
           const compare = (label: string) => {
-            const rows = crewOf(held);
+            const rows = studioOf(held);
             for (const id of ids)
               if (sorted(rows.get(id)) !== sorted(model[id]))
                 fail(
@@ -182,7 +182,7 @@ function check(states: readonly (readonly Row[])[], ids: readonly string[]) {
             // Read out of order of their building, a fact the earlier one put back
             // goes again in the next input: one wake settles it.
             held = readContext(held, serve(delivery, last, ids, true), SHAPE);
-            const rows = crewOf(held);
+            const rows = studioOf(held);
             for (const [at, row] of last.entries()) {
               const id = ids[at] as string;
               const now = row ? { task_id: id, ...row } : undefined;
@@ -207,7 +207,7 @@ function check(states: readonly (readonly Row[])[], ids: readonly string[]) {
   return { cases, failures };
 }
 
-describe("a reader of the delivery rule gets the crew back (bounded check)", () => {
+describe("a reader of the delivery rule gets the studio back (bounded check)", () => {
   it("holds two rows as they stand, report times as of the row's whole send, for every three-state sequence", () => {
     const rows: Row[] = [undefined];
     for (const status of [undefined, "running", "idle"])
@@ -240,7 +240,7 @@ describe("a reader of the delivery rule gets the crew back (bounded check)", () 
 });
 
 /**
- * INF-16820, the approved plan's part 4: after a fold an idle task's full row
+ * The approved plan's part 4: after a fold an idle task's full row
  * "arrives whole on its first change after the fold". The rule, for every
  * row: a reader of the compact context holds each task either whole or as its
  * line, and it holds only the line exactly while nothing that decides the row
@@ -251,19 +251,19 @@ describe("a reader of the delivery rule gets the crew back (bounded check)", () 
  * input was built with before the fold and read after it (or no such input),
  * one at the fold, and one after it.
  */
-describe("a reader of the compact context after a fold gets the crew back (bounded check)", () => {
+describe("a reader of the compact context after a fold gets the studio back (bounded check)", () => {
   const KEY = "MET-7";
-  const LINED = { ...SHAPE, lines: { crew: "crew_lines" }, lineIds: { crew: "key" } };
+  const LINED = { ...SHAPE, lines: { studio: "studio_lines" }, lineIds: { studio: "key" } };
   const quiet = (row: Row) => row?.status === "idle";
   const lined = (state: Row): Record<string, ContextSection> => {
-    const crew = section([state], ["t1"]);
-    if (crew.kind !== "rows") throw new Error("crew is rows");
+    const studio = section([state], ["t1"]);
+    if (studio.kind !== "rows") throw new Error("studio is rows");
     return {
-      crew: {
-        ...crew,
-        lines: "crew_lines",
+      studio: {
+        ...studio,
+        lines: "studio_lines",
         lineId: "key",
-        rows: crew.rows.map((row) => ({
+        rows: studio.rows.map((row) => ({
           ...row,
           ...(quiet(state) ? { line: { key: KEY, title: "Fix the gauge" } } : {}),
         })),
@@ -318,8 +318,8 @@ describe("a reader of the compact context after a fold gets the crew back (bound
             held = send(delivery, after).read(held);
             // A field only the stale input gave leaves in the input after the row (`readBack`'s rule).
             if (stale) held = send(delivery, after).read(held);
-            const row = crewOf(held).get("t1");
-            const line = ((held.crew_lines as unknown[] | undefined) ?? []).length > 0;
+            const row = studioOf(held).get("t1");
+            const line = ((held.studio_lines as unknown[] | undefined) ?? []).length > 0;
             const now = after ? { task_id: "t1", ...after } : undefined;
             const decidedNow = decided(now);
             const lineStands =

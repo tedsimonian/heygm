@@ -11,7 +11,7 @@ import { boundTool, stringEnum, zodParameter } from "../session/tools";
 import { claudeToolServer } from "./claudeTaskTools";
 
 /**
- * INF-9094 part p2-schema-translator: schema refusals on all three runtime
+ * An earlier task part p2-schema-translator: schema refusals on all three runtime
  * boundaries (Claude MCP server, Pi prepareArguments, Antigravity
  * AcpToolServer) and uncaught ZodErrors inside any bound tool's run go
  * through `zodRefusal` rather than raw SDK/validator output.
@@ -220,13 +220,13 @@ describe("runtime tool validation boundaries (Claude, Pi, Antigravity)", () => {
     }
   });
 
-  // Issue #880: a first mate answering a message typed outside any card put
+  // Issue #880: a GM answering a message typed outside any card put
   // the message's id in answers_message and repeated the call; the refusal
   // must say what the field takes and that it can be left out, so the next
   // call passes.
   it("refuses an answers_message that is a message id with what it takes, and the call without it shows the card, on all three seats", async () => {
-    const onCard = vi.fn(() => "card-fm-meter");
-    const emitCard = createEmitCardTool(onCard, undefined, { role: "firstmate" });
+    const onCard = vi.fn(() => "card-gm-meter");
+    const emitCard = createEmitCardTool(onCard, undefined, { role: "gm" });
     const card = { title: "What changed in the meter", body: "<p>The meter reads tokens.</p>" };
     const withId = { ...card, answers_message: "cd2762b0" };
     const expected =
@@ -289,11 +289,11 @@ describe("runtime tool validation boundaries (Claude, Pi, Antigravity)", () => {
     }
   });
 
-  // Issue #880: the message id the first mate wrote was unquoted, so the model
+  // Issue #880: the message id the GM wrote was unquoted, so the model
   // client refused the whole call as unreadable before the refusal above could
-  // run; what the field takes must reach the first mate before it writes the call.
-  it("serves the first mate what answers_message takes before any call, on all three seats", async () => {
-    const emitCard = createEmitCardTool(() => "card-fm-meter", undefined, { role: "firstmate" });
+  // run; what the field takes must reach the GM before it writes the call.
+  it("serves the GM what answers_message takes before any call, on all three seats", async () => {
+    const emitCard = createEmitCardTool(() => "card-gm-meter", undefined, { role: "gm" });
     const expected =
       "The user's line number it answers, as a wake or the card's thread gives it, such as 5897; a message's id goes in ask_id. A message typed outside any card has none: leave this out.";
     type Served = { properties?: Record<string, { description?: string }> };

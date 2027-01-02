@@ -4,7 +4,7 @@ import { arrive, US, waitingOnEu } from "./mcpRefill";
 
 /**
  * A card that refills the MCP form for another server while the first
- * server's sign-in still waits for the browser (INF-8837 problem 1): the
+ * server's sign-in still waits for the browser (an earlier task problem 1): the
  * form showed the new server's fields under the old server's wait, with no
  * Connect, and Open the page again reopened the old server's page. The
  * replaced form's sign-in now ends, by the attempt that form started so no
@@ -14,7 +14,7 @@ import { arrive, US, waitingOnEu } from "./mcpRefill";
 test("a card refilling the MCP form ends the earlier server's sign-in wait", async () => {
   const { bridge, attempt, form, settle, clear } = await waitingOnEu();
   expect(attempt).toEqual(expect.any(String));
-  bridge.answer("inf:integrations:sign-in-cancel", () => {
+  bridge.answer("gm:integrations:sign-in-cancel", () => {
     settle.add(new Error("The sign-in was cancelled."));
     return clear();
   });
@@ -26,7 +26,7 @@ test("a card refilling the MCP form ends the earlier server's sign-in wait", asy
   ];
   expect(fields.map((field) => field.value)).toEqual([US.name, US.runs]);
   expect(document.querySelector("[data-integration-mcp-signing-in]")).toBeNull();
-  expect(bridge.requests("inf:integrations:sign-in-cancel")).toEqual([[{ attempt }]]);
+  expect(bridge.requests("gm:integrations:sign-in-cancel")).toEqual([[{ attempt }]]);
   // The cancelled first sign-in's refusal belongs to the form it replaced.
   await expect.poll(() => page.getByText("The sign-in was cancelled.").elements()).toEqual([]);
 });

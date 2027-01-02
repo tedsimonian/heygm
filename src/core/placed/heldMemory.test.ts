@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { machineHoldings } from "./machineTrees";
 import { type ProcessReading, processesFromPs, processResources } from "./processResources";
 
-// INF-17878: a task's record and the memory warning name what a program really holds on a Mac,
+// A task's record and the memory warning name what a program really holds on a Mac,
 // graphics and compressed memory included. Fixture: the plan's lab reading, 1,024 MiB filled by
 // the graphics chip that read 13 MiB resident and 1,030 MiB held, beside a program of another
 // account, whose footprint the kernel refuses.
@@ -19,8 +19,8 @@ const rows = (footprints: Record<number, number>): ProcessReading[] =>
     ...(footprints[row.pid] ? { footprintBytes: footprints[row.pid] } : {}),
   }));
 const owners = new Map([
-  [700, "INF-1"],
-  [701, "INF-1"],
+  [700, "HGM-1"],
+  [701, "HGM-1"],
 ]);
 
 describe("the memory a task's programs hold", () => {
@@ -47,7 +47,7 @@ describe("the memory a task's programs hold", () => {
 
   it("sizes a tied machine the same way", () => {
     const { machines } = machineHoldings(rows({ 700: 1030 * MIB }), new Map(), [
-      { pid: 700, kind: "ios-simulator", taskIds: ["INF-1"] },
+      { pid: 700, kind: "ios-simulator", taskIds: ["HGM-1"] },
     ]);
     expect(machines).toMatchObject([{ residentBytes: 15 * MIB, heldBytes: 1032 * MIB }]);
   });

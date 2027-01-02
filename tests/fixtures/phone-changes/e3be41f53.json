@@ -1,6 +1,6 @@
 {
   "commit": "e3be41f5320d7a8dcdaa87bcf5c87085f9f00adf",
-  "subject": "feat(integrations): add Settings → Integrations, the first mate's integration tools and the crewmate's command, with GitHub as the first integration",
+  "subject": "feat(integrations): add Settings → Integrations, the GM's integration tools and the helper's command, with GitHub as the first integration",
   "paths": [
     ".claude/skills/heygm-design/components/integrations/IntegrationRow.prompt.md",
     ".claude/skills/heygm-design/components/projects/ForgeRow.prompt.md",
@@ -36,9 +36,9 @@
     "src/core/integrations/service.test.ts",
     "src/core/integrations/service.ts",
     "src/core/integrations/store.ts",
-    "src/core/orchestrator/crewSession.ts",
-    "src/core/orchestrator/crewSupervisor.ts",
-    "src/core/orchestrator/firstmateAgent.ts",
+    "src/core/orchestrator/studioSession.ts",
+    "src/core/orchestrator/studioSupervisor.ts",
+    "src/core/orchestrator/gmAgent.ts",
     "src/core/orchestrator/githubGateway.ts",
     "src/core/paths.ts",
     "src/core/pi/appTools.ts",
@@ -72,7 +72,7 @@
     "tests/e2e/integrations.spec.ts",
     "tests/e2e/lanes.ts",
     "tests/e2e/phase0-guardrails.spec.ts",
-    "tests/helpers/firstmateTools.ts",
+    "tests/helpers/gmTools.ts",
     "tests/release-contract.test.ts"
   ],
   "testDiff": "",

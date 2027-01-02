@@ -3,12 +3,12 @@ import { openDatabase } from "../../../src/core/storage/db";
 import type { HomeRead } from "../browserFreshHome";
 
 const ID = "card-cursor-start";
-export const asked: HomeRead[] = [["inf:cards:thread", [ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [ID]]];
 
 export const CURSOR_START_TITLE = "Nightly export per project";
 
 /**
- * A body as a crewmate's body file writes it: one element per line, lists
+ * A body as a helper's body file writes it: one element per line, lists
  * indented, so whitespace-only text sits between every two blocks. It runs
  * past the card's height so the body scrolls.
  */
@@ -39,8 +39,8 @@ export default async function seed(userDataDir: string): Promise<void> {
   try {
     new CardStore(db).upsert({
       id: ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: CURSOR_START_TITLE,
       body: BODY,
       actions: [{ id: "done", label: "Got it", variant: "primary", default: true }],

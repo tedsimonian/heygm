@@ -3,21 +3,21 @@ import type { LocalLanding } from "../workspace/localLand";
 import type { MergeActor } from "./settleRefusals";
 
 /**
- * Whether a local land is the captain's own merge card click, which its
+ * Whether a local land is the person's own merge card click, which its
  * change receipt names as his (`ChangeReceipt.by`). The app's land under
- * autonomy or a direction is not, nor is the first mate's, even on the
- * captain's recorded words; project files count each of them as his all
+ * autonomy or a direction is not, nor is the GM's, even on the
+ * person's recorded words; project files count each of them as his all
  * the same (docs/project-files.md, "Which text runs"). A quit can
- * interrupt the first mate's land while it waits for its crewmate's turn,
- * and it resumes in the captain's name (`SettleService.resumePendingSettles`),
+ * interrupt the GM's land while it waits for its helper's turn,
+ * and it resumes in the person's name (`SettleService.resumePendingSettles`),
  * so the kept intent's own actor decides then.
  */
-export function landClickedByCaptain(
+export function landClickedByPerson(
   actor: MergeActor,
   direction: DirectionApproval | undefined,
   pending: Pick<PendingSettleIntent, "actor"> | null | undefined,
 ): boolean {
-  return actor === "captain" && !direction && (pending?.actor ?? "captain") === "captain";
+  return actor === "person" && !direction && (pending?.actor ?? "person") === "person";
 }
 
 /**
@@ -29,11 +29,11 @@ export function landClickedByCaptain(
  */
 export function localLandFacts(
   landed: LocalLanding | undefined,
-  byCaptain: boolean,
+  byPerson: boolean,
 ): Pick<TaskDelivery, "mergedSha" | "landedFrom" | "landedBy"> {
   return {
     mergedSha: landed?.sha,
     landedFrom: landed?.from,
-    landedBy: landed && byCaptain ? "captain" : undefined,
+    landedBy: landed && byPerson ? "person" : undefined,
   };
 }

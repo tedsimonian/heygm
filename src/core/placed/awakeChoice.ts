@@ -10,7 +10,7 @@ import type { ComputerChoiceModels } from "./computerChoice";
 import { directionsThatFit } from "./computerChoice";
 
 /**
- * The awake question (docs/decision-models.md, "The uses"; docs/helper.md,
+ * The awake question (docs/decision-models.md, "The uses"; docs/work-mode.md,
  * "Staying awake while it works"): what the person's standing directions say
  * about keeping one computer awake while it runs their work, read with the
  * local time and its power source. The answer covers plugged in and on
@@ -26,7 +26,7 @@ export type AwakeChoiceInput = {
   computer: { name: string; here: boolean };
   /** The power source it read when asked. */
   power: AwakePower;
-  /** The local time and zone, as the first mate reads it (`formatServedLocalTime`). */
+  /** The local time and zone, as the GM reads it (`formatServedLocalTime`). */
   localTime: string;
   /** Every current standing direction, each whole. */
   directions: readonly string[];

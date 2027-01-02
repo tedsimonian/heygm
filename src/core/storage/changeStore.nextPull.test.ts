@@ -1,12 +1,12 @@
 /**
  * A task kept open after a merge, then its next pull request on the same
- * branch (INF-15132, filed from the review of INF-14974), checked over every
- * order of events up to a bound, on the real settle the captain's merge
+ * branch (filed from the review of an earlier task), checked over every
+ * order of events up to a bound, on the real settle the person's merge
  * click runs, the real check reader and one task record and change store:
  *
  * 1. Once a task's record shows one of its pull requests merged, it still
  *    shows that merge, at its head and commit, and the commit still counts
- *    as the captain's for project files (docs/project-files.md, "Which text
+ *    as the person's for project files (docs/project-files.md, "Which text
  *    runs"), whatever pull request its branch names next.
  * 2. A pull request a task names on its own branch reads open - its own
  *    change unmerged, no merge for a close to read, and on the Info tab no
@@ -24,11 +24,11 @@ import {
 } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { createChangeDelivery } from "../orchestrator/changeDelivery";
-import { captainMergeCommits } from "../projectFiles/captainMerges";
+import { personMergeCommits } from "../projectFiles/personMerges";
 import { currentReceipt, taskPullRequestsOf } from "./changeProjection";
 import { ChangeStore } from "./changeStore";
 
-const BRANCH = "fm/task-meter";
+const BRANCH = "heygm/task-meter";
 const FIRST = 71;
 /**
  * Five events over three pull requests reach two merges that keep the task
@@ -67,8 +67,8 @@ const headNow = (story: Story, number: number) => headOf(number, story.versions.
 /**
  * The events that can come next: the branch names a pull request it has not
  * merged, its next new one or one it named before; and while the one it
- * names is open, a new version of it, a reading of its checks, the captain's
- * approval of it, or the captain's merge of it, keeping the task open or not.
+ * names is open, a new version of it, a reading of its checks, the person's
+ * approval of it, or the person's merge of it, keeping the task open or not.
  */
 function nextEvents(story: Story): Event[] {
   if (story.done) return [];
@@ -216,14 +216,14 @@ function expectRules(world: SettleWorld, story: Story, trace: string) {
         (change) => change.handle?.number === number && change.receipt?.outcome === "merged",
       )?.receipt,
       `rule 1, #${number}'s receipt after ${trace}`,
-    ).toMatchObject({ outcome: "merged", head: merge.head, sha: merge.sha, by: "captain" });
+    ).toMatchObject({ outcome: "merged", head: merge.head, sha: merge.sha, by: "person" });
     expect(
       lines.find((line) => line.number === number)?.merged,
       `rule 1, #${number}'s Info line after ${trace}`,
     ).toBe(true);
   }
   expect(
-    captainMergeCommits(new ChangeStore(world.db).list(), "project")
+    personMergeCommits(new ChangeStore(world.db).list(), "project")
       .map((merge) => merge.sha)
       .sort(),
     `rule 1, the user's merges for project files after ${trace}`,

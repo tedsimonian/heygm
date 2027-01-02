@@ -1,4 +1,4 @@
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import type { BackendId } from "@shared/providers";
 import {
   isSearchService,
@@ -18,13 +18,13 @@ import { type WebSource, webSearchAnswer } from "../pi/codexSearch";
 /**
  * The app's routed `web_search` (docs/web-search.md): each search reads the
  * Web search list as it stands at the call and tries its rows in
- * `searchOrder`, the crewmate's own provider's row first when it is on. A row
- * that is off is never asked. It runs on the crewmate's own computer, on that
+ * `searchOrder`, the helper's own provider's row first when it is on. A row
+ * that is off is never asked. It runs on the helper's own computer, on that
  * computer's accounts; the switches are always the home's, read there at
  * the home and asked of it from a computer that runs work.
  */
 
-/** Who searches: the crewmate's task, and its own provider's row, account and model when it has one. */
+/** Who searches: the helper's task, and its own provider's row, account and model when it has one. */
 export type WebSearchCaller = {
   taskId: string;
   own?: WebSearchPlanRow;
@@ -42,7 +42,7 @@ export type RowSearchOutcome = {
   /** The added service refused the person's key. */
   refused?: true;
   /** What the search spent, on the account it ran on. */
-  usage?: FmUsage;
+  usage?: GmUsage;
   accountId?: string;
   model?: { provider: string; id: string };
 };
@@ -58,7 +58,7 @@ export type WebSearchServiceOptions = {
   /**
    * The home's saved choice, read at the start of each search and again
    * before each row is asked (`SettingsStore.getWebSearch`, or
-   * `inf:work:web-search-choice` from a computer that runs work).
+   * `gm:work:web-search-choice` from a computer that runs work).
    */
   choice(): WebSearchChoice | Promise<WebSearchChoice>;
   /** Whether a plan row has an account connected on this computer. */
@@ -69,7 +69,7 @@ export type WebSearchServiceOptions = {
     taskId: string;
     accountId?: string;
     model?: { provider: string; id: string };
-    usage: FmUsage;
+    usage: GmUsage;
   }): void;
   now?: () => number;
 };
@@ -100,7 +100,7 @@ export class WebSearchService {
     const order = await this.order(caller);
     if (order.length === 0)
       return {
-        // i18n-exempt: served to a crewmate model
+        // i18n-exempt: served to a helper model
         text: `web_search ${asked} sent nothing: every source in Settings > Intelligence > Web search is off or not connected. Use addresses you know, and say in your report what you could not find.`,
         isError: true,
       };
@@ -133,24 +133,24 @@ export class WebSearchService {
           source: row,
         };
       if (signal?.aborted) break;
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       if (outcome.limited) misses.push(`${name} is limited for now`);
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       else if (outcome.refused) misses.push(`${name} refused the key in Settings`);
       else if (outcome.failure) misses.push(`${name} failed (${oneLine(outcome.failure)})`);
       else if (outcome.searched) empty ??= row;
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       else misses.push(`${name} answered without searching`);
     }
     if (empty)
       return {
-        // i18n-exempt: served to a crewmate model
+        // i18n-exempt: served to a helper model
         text: `web_search ${asked} with ${WEB_SEARCH_SOURCE_NAMES[empty]} found no pages. Try other words.`,
         isError: false,
         source: empty,
       };
     return {
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       text: `web_search ${asked} found nothing: ${misses.join("; ") || "the search was stopped"}. Try again in a while, or use addresses you know; never open a browser to search.`,
       isError: true,
     };
@@ -162,15 +162,15 @@ function oneLine(text: string): string {
 }
 
 /**
- * The home's own routed search, for its own crewmates, and what it serves
- * a crewmate session as it opens, here or on another computer: there each
- * search runs beside the crewmate, which asks the home only the choice.
+ * The home's own routed search, for its own helpers, and what it serves
+ * a helper session as it opens, here or on another computer: there each
+ * search runs beside the helper, which asks the home only the choice.
  */
 export class HomeWebSearch extends WebSearchService {
   constructor(
     private readonly home: Omit<WebSearchServiceOptions, "choice"> & {
       choice(): WebSearchChoice;
-      /** The model each plan row searches with where the crewmate does not own it. */
+      /** The model each plan row searches with where the helper does not own it. */
       models(): Partial<Record<WebSearchPlanRow, { provider: string; id: string }>>;
       /**
        * The same for a task on a computer that runs work, from that
@@ -186,7 +186,7 @@ export class HomeWebSearch extends WebSearchService {
   }
 
   /**
-   * What a crewmate session opening now is served (`servedWebSearch`). On
+   * What a helper session opening now is served (`servedWebSearch`). On
    * another computer that computer's own accounts serve the plan rows, and a
    * row with none there is skipped at the search.
    */
@@ -207,7 +207,7 @@ export class HomeWebSearch extends WebSearchService {
 
   /**
    * A search a computer that runs work asks the home to send with an added
-   * service (`inf:work:web-search-service`), since only the home keeps its
+   * service (`gm:work:web-search-service`), since only the home keeps its
    * key: sent only while the service is added and its switch is on now.
    */
   async searchService(
@@ -219,19 +219,19 @@ export class HomeWebSearch extends WebSearchService {
     const choice = this.home.choice();
     const search = this.home.rows[service];
     if (!search || !choice.added?.includes(service) || choice[service] === false)
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       return { searched: false, sources: [], failure: "it is off in Settings" };
     return search({ taskId }, query, signal);
   }
 
-  /** Whether a row's switch is on now: a Claude crewmate's own WebSearch asks it before each search. */
+  /** Whether a row's switch is on now: a Claude helper's own WebSearch asks it before each search. */
   allowed(row: WebSearchRow): boolean {
     return this.home.choice()[row] !== false;
   }
 
   /**
    * What a computer that runs work is answered before each search and each
-   * row (`inf:work:web-search-choice`) for a task there: the list as it
+   * row (`gm:work:web-search-choice`) for a task there: the list as it
    * stands, and each plan row's model as that computer's sign-ins serve it.
    */
   async answer(

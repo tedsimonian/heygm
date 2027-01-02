@@ -8,7 +8,7 @@ import { forkChildProcess } from "../../src/core/sql/forkChildProcess";
 /**
  * The app's own process as the files command runs in it, which
  * `fileReachLocks.integration.test.ts` bundles and runs with plain Node:
- * `recordHolder <folder> <rows> [set-aside entry]` holds `firstmate.db` open
+ * `recordHolder <folder> <rows> [set-aside entry]` holds `gm.db` open
  * in WAL mode as the app does, copies the record, its log and its shared
  * memory through its own `FileReach` - in a process of its own when the
  * set-aside entry is named, in this one otherwise - and then writes while a
@@ -37,7 +37,7 @@ try {
 
 const [folder, rowsArg, setAsideEntry] = process.argv.slice(2) as [string, string, string?];
 const rows = Number(rowsArg);
-const record = join(folder, "firstmate.db");
+const record = join(folder, "gm.db");
 const db = new Database(record);
 db.pragma("journal_mode = WAL");
 // Every note stays in the log and nearly every read misses the cache, so
@@ -59,7 +59,7 @@ const reach = new FileReach({
 });
 const copied: { name: string; file: string; size: number; sha256: string; database: boolean }[] =
   [];
-for (const name of ["firstmate.db", "firstmate.db-wal", "firstmate.db-shm"]) {
+for (const name of ["gm.db", "gm.db-wal", "gm.db-shm"]) {
   const snapshot = await reach.snapshot(join(folder, name));
   copied.push({
     name,
