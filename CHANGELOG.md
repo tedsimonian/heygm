@@ -2,6 +2,39 @@
 
 Every version of HeyGM, newest first.
 
+## 0.3.3 (2027-01-02)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.3.2 (2027-01-02)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.3.1 (2027-01-02)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.3.0 (2027-01-01)
+
+### New
+
+- **See how well each round of building went**: When a round of building ends, a card on the Roadmap shows how many parts passed the first time, what the judge sent back and what a finished part cost, beside the round before. It also names one thing to fix. Press Add the check, and a helper adds a check that catches the same mistake by itself next time. The numbers of every round are in Settings, AI and spending, under All the numbers.
+
+### Fixed
+
+- **Reset on Windows leaves your own project folders alone**: On a Windows PC, Reset HeyGM now keeps every file of a project you added from your own folder. Before, finishing the reset could empty that folder, even work you had not saved anywhere else.
+- **A Windows PC that runs work keeps up with your instructions, skills and hooks**: When you change your own instructions, skills or hooks, a Windows PC that runs work for your GM now takes the change, also when files of its saved copy went missing. A PC in that state puts itself right the next time it connects.
+- **Secrets after a space are hidden in what a helper shows**: A password, token or key that a command takes as a separate word, such as the value after --api-key, is now hidden on the task, as it already was after an equals sign. So are the next entry of a quoted list and the password inside a connection address. A helper’s report is kept with its secrets hidden too. The saved conversation file still holds what a command printed, so replace a secret that was printed.
+- **Keys from your other tools no longer add AI models**: When your computer has a key such as OPENAI_API_KEY or GEMINI_API_KEY set for another tool, your accounts and your GM now use only the providers you signed in to or defined in models.json. Before, your GM could pick one of those models by itself and run on that key. A GM already on such a model moves to one of your own at its next start.
+- **Every card button that discards a task asks first**: A button that would end a task without merging now reads Discard and asks you to confirm before anything happens, on every card. A card can no longer send your answers, or your Not now, into a discard.
+- **Your yes for one change no longer brings in another**: When a helper moved a change you had approved onto another task’s work, your yes could move with it, even if you had never approved that other work. Both could then merge. Your yes now moves only onto work already approved for the same branch.
+
+## 0.2.0 (2027-01-01)
+
+### Better
+
+- **Version numbers are short and plain**: A version is now three numbers, such as 0.2.0, with nothing after them. Everything below 1.0 is a beta. The page of each version on GitHub starts with what is new.
+
 ## 0.2.0-beta.22 (2026-12-29)
 
 ### Fixed
