@@ -3223,6 +3223,7 @@
     <string name="editorMovedTitle">أيهما تريد؟</string>
     <string name="editorName">الاسم</string>
     <string name="editorNew">جديد</string>
+    <string name="editorNext">التالي</string>
     <string name="editorNo">لا</string>
     <plurals name="editorNotInGame">
         <item quantity="zero">لا تغييرات خارج لعبتك (%1$s)</item>
@@ -3239,6 +3240,7 @@
     <string name="editorPickGone">%1$s: لم يعد في لعبتك</string>
     <string name="editorPickNone">لم يُختر بعد</string>
     <string name="editorPickOne">اضغط على عنصر لتعديله.</string>
+    <string name="editorPrevious">السابق</string>
     <string name="editorProblem">لم يعد جزء من هذا المحرّر يطابق لعبتك.</string>
     <string name="editorProblemWhy">ما الذي حدث</string>
     <string name="editorProperties">خصائصك</string>
@@ -3276,6 +3278,9 @@
     <string name="editorRowDown">نقل لأسفل: %1$s</string>
     <string name="editorRowUp">نقل لأعلى: %1$s</string>
     <string name="editorRowsNone">لا شيء بعد</string>
+    <string name="editorRunChanged">العب بتغييراتك</string>
+    <string name="editorRunFailed">لم تبدأ لعبتك هنا.</string>
+    <string name="editorRunStarting">يجري تشغيل لعبتك</string>
     <string name="editorSame">مطابق للعبتك</string>
     <string name="editorSave">حفظ</string>
     <plurals name="editorSaveCount">
@@ -3333,9 +3338,12 @@
         <item quantity="many">%1$s تغييرًا غير محفوظ</item>
         <item quantity="other">%1$s تغيير غير محفوظ</item>
     </plurals>
+    <string name="editorUnsavedMark">لم يُحفظ بعد</string>
     <string name="editorView">العرض</string>
-    <string name="editorViewCards">بطاقات</string>
+    <string name="editorViewGame">لعبتك</string>
+    <string name="editorViewPicture">الصورة</string>
     <string name="editorViewTable">جدول</string>
+    <string name="editorWas">كان %1$s</string>
     <string name="editorWeight">الوزن</string>
     <string name="editorWontOpen">لا يفتح</string>
     <string name="editorWontOpenBody">شيء يعرضه لم يعد في مكانه في لعبتك. لعبتك بخير، ولم يضع شيء.</string>

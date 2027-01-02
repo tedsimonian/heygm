@@ -2733,6 +2733,7 @@
     <string name="editorMovedTitle">어느 쪽으로 할까요?</string>
     <string name="editorName">이름</string>
     <string name="editorNew">새 항목</string>
+    <string name="editorNext">다음</string>
     <string name="editorNo">아니요</string>
     <plurals name="editorNotInGame">
         <item quantity="other">변경 %1$s개가 아직 게임에 없어요</item>
@@ -2744,6 +2745,7 @@
     <string name="editorPickGone">%1$s: 이제 게임에 없음</string>
     <string name="editorPickNone">아직 선택 안 함</string>
     <string name="editorPickOne">바꿀 것을 누르세요.</string>
+    <string name="editorPrevious">이전</string>
     <string name="editorProblem">이 에디터의 일부가 더는 게임과 맞지 않아요.</string>
     <string name="editorProblemWhy">무엇이 잘못됐나요</string>
     <string name="editorProperties">내 속성</string>
@@ -2781,6 +2783,9 @@
     <string name="editorRowDown">아래로 이동: %1$s</string>
     <string name="editorRowUp">위로 이동: %1$s</string>
     <string name="editorRowsNone">아직 없음</string>
+    <string name="editorRunChanged">바꾼 값으로 플레이</string>
+    <string name="editorRunFailed">여기서는 게임이 시작되지 않았어요.</string>
+    <string name="editorRunStarting">게임을 시작하고 있어요</string>
     <string name="editorSame">게임과 같아요</string>
     <string name="editorSave">저장</string>
     <plurals name="editorSaveCount">
@@ -2823,9 +2828,12 @@
     <plurals name="editorUnsaved">
         <item quantity="other">변경 %1$s개 저장 안 됨</item>
     </plurals>
+    <string name="editorUnsavedMark">아직 저장 안 됨</string>
     <string name="editorView">보기</string>
-    <string name="editorViewCards">카드</string>
+    <string name="editorViewGame">내 게임</string>
+    <string name="editorViewPicture">그림</string>
     <string name="editorViewTable">표</string>
+    <string name="editorWas">이전 값 %1$s</string>
     <string name="editorWeight">가중치</string>
     <string name="editorWontOpen">열리지 않음</string>
     <string name="editorWontOpenBody">보여 줄 것이 게임의 원래 자리에 없어요. 게임은 괜찮고, 잃은 것도 없어요.</string>

@@ -2436,6 +2436,7 @@
 "editorMovedTitle" = "どちらにしますか？";
 "editorName" = "名前";
 "editorNew" = "新規";
+"editorNext" = "次へ";
 "editorNo" = "いいえ";
 "editorNothingFound" = "見つかりませんでした。";
 "editorNothingYet" = "まだ何もありません。";
@@ -2444,6 +2445,7 @@
 "editorPickGone" = "%1$@:もうゲームにありません";
 "editorPickNone" = "まだ選ばれていません";
 "editorPickOne" = "変更したいものを押してください。";
+"editorPrevious" = "前へ";
 "editorProblem" = "このエディターの一部がゲームと合わなくなっています。";
 "editorProblemWhy" = "何が起きたか";
 "editorProperties" = "あなたのプロパティ";
@@ -2481,6 +2483,9 @@
 "editorRowDown" = "下へ移動:%1$@";
 "editorRowUp" = "上へ移動:%1$@";
 "editorRowsNone" = "まだありません";
+"editorRunChanged" = "変更した数値で遊ぶ";
+"editorRunFailed" = "ここではゲームが起動しませんでした。";
+"editorRunStarting" = "ゲームを起動しています";
 "editorSame" = "ゲームと同じです";
 "editorSave" = "保存";
 "editorSaveFailed" = "変更を保存できませんでした。もう一度お試しください。";
@@ -2514,9 +2519,12 @@
 "editorTryWrong" = "この数値ではテストできません。";
 "editorUndo" = "取り消す";
 "editorUnreadable" = "このエディターのファイルを読み込めませんでした。";
+"editorUnsavedMark" = "まだ保存していません";
 "editorView" = "表示";
-"editorViewCards" = "カード";
+"editorViewGame" = "あなたのゲーム";
+"editorViewPicture" = "絵";
 "editorViewTable" = "表";
+"editorWas" = "前は %1$@";
 "editorWeight" = "重み";
 "editorWontOpen" = "開けません";
 "editorWontOpenBody" = "表示するものが、ゲームの元の場所にありません。ゲームは無事で、何も失われていません。";

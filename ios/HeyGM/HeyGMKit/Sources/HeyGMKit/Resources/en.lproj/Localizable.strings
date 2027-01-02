@@ -2436,6 +2436,7 @@
 "editorMovedTitle" = "Which one do you want?";
 "editorName" = "Name";
 "editorNew" = "New";
+"editorNext" = "The next one";
 "editorNo" = "no";
 "editorNothingFound" = "Nothing found.";
 "editorNothingYet" = "Nothing here yet.";
@@ -2444,6 +2445,7 @@
 "editorPickGone" = "%1$@: no longer in your game";
 "editorPickNone" = "Not picked yet";
 "editorPickOne" = "Press one to change it.";
+"editorPrevious" = "The one before";
 "editorProblem" = "A part of this editor does not match your game any more.";
 "editorProblemWhy" = "What went wrong";
 "editorProperties" = "Your properties";
@@ -2481,6 +2483,9 @@
 "editorRowDown" = "Move down: %1$@";
 "editorRowUp" = "Move up: %1$@";
 "editorRowsNone" = "None yet";
+"editorRunChanged" = "Play with your changes";
+"editorRunFailed" = "Your game did not start here.";
+"editorRunStarting" = "Starting your game";
 "editorSame" = "Same as your game";
 "editorSave" = "Save";
 "editorSaveFailed" = "Your changes could not be saved. Try again.";
@@ -2514,9 +2519,12 @@
 "editorTryWrong" = "This test does not work with these numbers.";
 "editorUndo" = "Undo";
 "editorUnreadable" = "This editor’s file could not be read.";
+"editorUnsavedMark" = "not saved yet";
 "editorView" = "View";
-"editorViewCards" = "Cards";
+"editorViewGame" = "Your game";
+"editorViewPicture" = "Picture";
 "editorViewTable" = "Table";
+"editorWas" = "was %1$@";
 "editorWeight" = "Weight";
 "editorWontOpen" = "Will not open";
 "editorWontOpenBody" = "Something it shows is not where it was in your game. Your game is fine, and nothing is lost.";

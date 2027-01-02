@@ -2436,6 +2436,7 @@
 "editorMovedTitle" = "أيهما تريد؟";
 "editorName" = "الاسم";
 "editorNew" = "جديد";
+"editorNext" = "التالي";
 "editorNo" = "لا";
 "editorNothingFound" = "لم يُعثر على شيء.";
 "editorNothingYet" = "لا شيء هنا بعد.";
@@ -2444,6 +2445,7 @@
 "editorPickGone" = "%1$@: لم يعد في لعبتك";
 "editorPickNone" = "لم يُختر بعد";
 "editorPickOne" = "اضغط على عنصر لتعديله.";
+"editorPrevious" = "السابق";
 "editorProblem" = "لم يعد جزء من هذا المحرّر يطابق لعبتك.";
 "editorProblemWhy" = "ما الذي حدث";
 "editorProperties" = "خصائصك";
@@ -2481,6 +2483,9 @@
 "editorRowDown" = "نقل لأسفل: %1$@";
 "editorRowUp" = "نقل لأعلى: %1$@";
 "editorRowsNone" = "لا شيء بعد";
+"editorRunChanged" = "العب بتغييراتك";
+"editorRunFailed" = "لم تبدأ لعبتك هنا.";
+"editorRunStarting" = "يجري تشغيل لعبتك";
 "editorSame" = "مطابق للعبتك";
 "editorSave" = "حفظ";
 "editorSaveFailed" = "تعذّر حفظ تغييراتك. حاول مرة أخرى.";
@@ -2514,9 +2519,12 @@
 "editorTryWrong" = "لا يعمل هذا الاختبار بهذه الأرقام.";
 "editorUndo" = "تراجع";
 "editorUnreadable" = "تعذّرت قراءة ملف هذا المحرّر.";
+"editorUnsavedMark" = "لم يُحفظ بعد";
 "editorView" = "العرض";
-"editorViewCards" = "بطاقات";
+"editorViewGame" = "لعبتك";
+"editorViewPicture" = "الصورة";
 "editorViewTable" = "جدول";
+"editorWas" = "كان %1$@";
 "editorWeight" = "الوزن";
 "editorWontOpen" = "لا يفتح";
 "editorWontOpenBody" = "شيء يعرضه لم يعد في مكانه في لعبتك. لعبتك بخير، ولم يضع شيء.";

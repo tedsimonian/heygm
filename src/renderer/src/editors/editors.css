@@ -75,6 +75,9 @@
   border-radius: var(--radius-xs);
   background: var(--warn);
 }
+[data-light="good"] {
+  background: var(--accent);
+}
 [data-light="bad"] {
   background: var(--danger);
 }
@@ -113,6 +116,9 @@
   margin-block-end: var(--space-2);
 }
 [data-editors-head] > div > p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: var(--fg-2);
   font-size: var(--text-sm);
 }
@@ -303,6 +309,47 @@
     padding-inline: var(--space-4);
   }
 }
+/* The person's own game in the big picture's place. */
+[data-game-run] {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+}
+[data-game-run] iframe {
+  position: absolute;
+  top: 0;
+  left: 0; /* physical: it is drawn smaller from this corner, the same both ways */
+  border: none;
+  transform-origin: 0 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+[data-game-run="starting"] iframe {
+  opacity: 0;
+}
+[data-game-run] p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--fg-2);
+}
+/* What there is to press or to know stands over the corner of the game. */
+[data-game-run] > div:last-child:not([data-stage]) {
+  position: absolute;
+  top: var(--space-3);
+  inset-inline-end: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-3);
+}
+[data-game-run="broke"] span[role="status"] {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
 /* Try it: one press, and what the change does over many. */
 [data-try] {
   box-sizing: border-box;
@@ -380,6 +427,15 @@
     padding-top: 0;
     border-top: none;
   }
+}
+/* Under the fields of the thing it tries, it is one more group of them. */
+[data-try="inside"] {
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-4) 0 0;
+  background: none;
+  border: 0 solid var(--control-line);
+  border-top-width: 2px;
+  border-radius: 0;
 }
 /* Beside long lists it stays in sight, under the head with Save. */
 [data-editors-main] :is(a2ui-basic-row > *, a2ui-basic-row > * > *):has(> [data-try]) {

@@ -2436,6 +2436,7 @@
 "editorMovedTitle" = "你想要哪一个？";
 "editorName" = "名称";
 "editorNew" = "新建";
+"editorNext" = "下一个";
 "editorNo" = "否";
 "editorNothingFound" = "没有找到。";
 "editorNothingYet" = "这里还没有内容。";
@@ -2444,6 +2445,7 @@
 "editorPickGone" = "%1$@:已不在你的游戏中";
 "editorPickNone" = "尚未选择";
 "editorPickOne" = "点一个来修改。";
+"editorPrevious" = "上一个";
 "editorProblem" = "这个编辑器有一部分与你的游戏对不上了。";
 "editorProblemWhy" = "出了什么问题";
 "editorProperties" = "你的属性";
@@ -2481,6 +2483,9 @@
 "editorRowDown" = "下移:%1$@";
 "editorRowUp" = "上移:%1$@";
 "editorRowsNone" = "还没有";
+"editorRunChanged" = "用你的改动来玩";
+"editorRunFailed" = "你的游戏没能在这里启动。";
+"editorRunStarting" = "正在启动你的游戏";
 "editorSame" = "与你的游戏一致";
 "editorSave" = "保存";
 "editorSaveFailed" = "无法保存你的更改。请重试。";
@@ -2514,9 +2519,12 @@
 "editorTryWrong" = "这个测试不适用于这些数字。";
 "editorUndo" = "撤销";
 "editorUnreadable" = "无法读取这个编辑器的文件。";
+"editorUnsavedMark" = "尚未保存";
 "editorView" = "视图";
-"editorViewCards" = "卡片";
+"editorViewGame" = "你的游戏";
+"editorViewPicture" = "图片";
 "editorViewTable" = "表格";
+"editorWas" = "之前是 %1$@";
 "editorWeight" = "权重";
 "editorWontOpen" = "打不开";
 "editorWontOpenBody" = "它要显示的内容已不在游戏里原来的位置。你的游戏没事，也没有丢失任何东西。";

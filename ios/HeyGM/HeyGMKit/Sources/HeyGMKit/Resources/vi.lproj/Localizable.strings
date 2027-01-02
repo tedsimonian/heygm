@@ -2436,6 +2436,7 @@
 "editorMovedTitle" = "Bạn muốn bản nào?";
 "editorName" = "Tên";
 "editorNew" = "Mới";
+"editorNext" = "Mục tiếp theo";
 "editorNo" = "không";
 "editorNothingFound" = "Không tìm thấy gì.";
 "editorNothingYet" = "Chưa có gì ở đây.";
@@ -2444,6 +2445,7 @@
 "editorPickGone" = "%1$@: không còn trong trò chơi";
 "editorPickNone" = "Chưa chọn";
 "editorPickOne" = "Bấm vào một mục để sửa.";
+"editorPrevious" = "Mục trước";
 "editorProblem" = "Một phần của trình chỉnh sửa này không còn khớp với trò chơi của bạn.";
 "editorProblemWhy" = "Điều gì đã sai";
 "editorProperties" = "Thuộc tính của bạn";
@@ -2481,6 +2483,9 @@
 "editorRowDown" = "Chuyển xuống: %1$@";
 "editorRowUp" = "Chuyển lên: %1$@";
 "editorRowsNone" = "Chưa có gì";
+"editorRunChanged" = "Chơi với thay đổi của bạn";
+"editorRunFailed" = "Trò chơi của bạn không chạy được ở đây.";
+"editorRunStarting" = "Đang mở trò chơi của bạn";
 "editorSame" = "Giống trò chơi của bạn";
 "editorSave" = "Lưu";
 "editorSaveFailed" = "Không lưu được thay đổi của bạn. Hãy thử lại.";
@@ -2514,9 +2519,12 @@
 "editorTryWrong" = "Phép thử này không chạy với các số này.";
 "editorUndo" = "Hoàn tác";
 "editorUnreadable" = "Không đọc được tệp của trình chỉnh sửa này.";
+"editorUnsavedMark" = "chưa lưu";
 "editorView" = "Kiểu xem";
-"editorViewCards" = "Thẻ";
+"editorViewGame" = "Trò chơi của bạn";
+"editorViewPicture" = "Hình";
 "editorViewTable" = "Bảng";
+"editorWas" = "trước là %1$@";
 "editorWeight" = "Trọng số";
 "editorWontOpen" = "Không mở được";
 "editorWontOpenBody" = "Thứ nó hiển thị không còn ở chỗ cũ trong trò chơi. Trò chơi của bạn vẫn ổn, và không mất gì cả.";

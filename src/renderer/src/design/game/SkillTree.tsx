@@ -24,6 +24,7 @@ import { Button } from "../core/Button";
 import { GroupedPills } from "../core/GroupedPills";
 import { KeyWords } from "../core/KeyCap";
 import { ViewControls } from "../core/ViewControls";
+import { motionEase, motionToken } from "../motion";
 import { blankRecord } from "./Collection";
 import { GameRecord } from "./GameField";
 import type { PropertyEdits } from "./Properties";
@@ -71,6 +72,8 @@ export type SkillTreeProps = {
   goTo?: GoTo | undefined;
   /** Hears which point is chosen, so its owner can come back to it. */
   onOpen?: ((id: string | null) => void) | undefined;
+  /** The points as the game holds them, so a changed number shows what was there. */
+  saved?: Json | undefined;
 };
 
 type View = { x: number; y: number; w: number };
@@ -120,6 +123,22 @@ function around(
 /** What one press of a key or a button zooms, and a double click. */
 const STEP = 1.4;
 
+/** A line that was just joined draws itself from one end; those of a tree being opened stand there at once. */
+function drawsItself(line: SVGGElement | null): void {
+  const tree = line?.ownerSVGElement;
+  const way = line?.querySelector<SVGPathElement>("[data-line-way]");
+  if (!tree || !way || performance.now() - Number(tree.dataset.since ?? Infinity) < 500) return;
+  const [duration, long] = [motionToken(way, "--dur-med"), way.getTotalLength()];
+  if (duration <= 0) return;
+  way.animate(
+    [
+      { strokeDasharray: `${long}`, strokeDashoffset: long },
+      { strokeDasharray: `${long}`, strokeDashoffset: 0 },
+    ],
+    { duration, easing: motionEase(way) },
+  );
+}
+
 /** Points joined by lines, to move, join and edit, or to try a build on. */
 export function SkillTree({
   value,
@@ -139,6 +158,7 @@ export function SkillTree({
   properties,
   goTo,
   onOpen,
+  saved,
 }: SkillTreeProps) {
   const svg = useRef<SVGSVGElement>(null);
   const [mode, setMode] = useState<"edit" | "try">("edit");
@@ -217,6 +237,7 @@ export function SkillTree({
   useEffect(() => {
     const element = svg.current;
     if (!element) return;
+    element.dataset.since = String(performance.now());
     const watch = new ResizeObserver(([entry]) => {
       const box = entry?.contentRect;
       if (box?.width && box.height) setShape(box.width / box.height);
@@ -344,6 +365,14 @@ export function SkillTree({
   const joined = [...((chosen && neighborsOf(points, oneWay).get(chosen.id)) ?? [])].flatMap(
     (id) => byId.get(id) ?? [],
   );
+  // With one picked, what it is not joined to steps back, so its own lines stand out.
+  const near = new Set(
+    mode === "edit" && chosen && !drag && joiningId === null
+      ? [chosen.id, ...joined.map(({ id }) => id)]
+      : points.map(({ id }) => id),
+  );
+  const far = { opacity: 0.45 };
+  const step = { transition: "opacity var(--dur-med) var(--ease-out)" };
   const stop = chosen?.id ?? points.find((point) => point.start)?.id ?? points[0]?.id;
   // Names are drawn only while they can be read.
   const named = shown.w / gap < 14;
@@ -365,10 +394,23 @@ export function SkillTree({
       <g
         key={id}
         data-line={id}
+        ref={drawsItself}
+        style={{
+          ...step,
+          ...(near.size < points.length && a !== chosen?.id && b !== chosen?.id && over !== id
+            ? far
+            : {}),
+        }}
         onPointerEnter={() => setOver(id)}
         onPointerLeave={() => setOver(null)}
       >
-        <path d={way} fill="none" stroke={stroke} strokeWidth={gap * (lit ? 0.05 : 0.025)} />
+        <path
+          data-line-way=""
+          d={way}
+          fill="none"
+          stroke={stroke}
+          strokeWidth={gap * (lit ? 0.05 : 0.025)}
+        />
         {oneWay && (
           <path
             d={`M${-tip} ${-tip}L${tip} 0L${-tip} ${tip}Z`}
@@ -559,7 +601,10 @@ export function SkillTree({
                   aria-label={called(point)}
                   aria-pressed={lit}
                   aria-keyshortcuts={mode === "edit" ? "J Delete" : undefined}
-                  style={{ cursor: "pointer", outline: "none" }}
+                  style={{
+                    cursor: "pointer",
+                    outline: "none",
+                  }}
                   onPointerEnter={() => setOver(point.id)}
                   onPointerLeave={() => setOver(null)}
                   onFocus={(event) => {
@@ -641,63 +686,78 @@ export function SkillTree({
                       strokeWidth={gap * 0.03}
                     />
                   )}
+                  {/* One that steps back still hides the line that runs behind it. */}
                   {cards ? (
-                    <PointCard
-                      x={point.x}
-                      y={point.y}
-                      half={(half * 100) / gap}
-                      scale={gap / 100}
-                      name={named || lit ? called(point) : ""}
-                      under={named || lit ? priceOf(point) : ""}
-                      lit={lit}
+                    <rect
+                      x={point.x - reach.x}
+                      y={point.y - reach.y}
+                      width={2 * reach.x}
+                      height={2 * reach.y}
+                      rx={gap * 0.08}
+                      fill="var(--bg-1)"
                     />
                   ) : (
-                    <>
-                      <circle
-                        data-face=""
-                        cx={point.x}
-                        cy={point.y}
-                        r={r}
-                        fill={mode === "try" && lit ? "var(--accent)" : "var(--bg-2)"}
-                        stroke={
-                          lit
-                            ? "var(--accent)"
-                            : point.start
-                              ? "var(--fg-1)"
-                              : "var(--control-edge)"
-                        }
-                        strokeWidth={gap * (lit || point.start ? 0.05 : 0.025)}
-                      />
-                      <PointFace
-                        path={picture ? textOf(valueAt(point.value, placeOf(picture))) : ""}
-                        letter={[...called(point)][0]?.toUpperCase() ?? ""}
-                        read={readPicture}
+                    <circle cx={point.x} cy={point.y} r={r} fill="var(--bg-1)" />
+                  )}
+                  <g style={{ ...step, ...(near.has(point.id) || over === point.id ? {} : far) }}>
+                    {cards ? (
+                      <PointCard
                         x={point.x}
                         y={point.y}
-                        r={r}
-                        lit={mode === "try" && lit}
+                        half={(half * 100) / gap}
+                        scale={gap / 100}
+                        name={named || lit ? called(point) : ""}
+                        under={named || lit ? priceOf(point) : ""}
+                        lit={lit}
                       />
-                      {(named || lit) && (
-                        <text
+                    ) : (
+                      <>
+                        <circle
+                          data-face=""
+                          cx={point.x}
+                          cy={point.y}
+                          r={r}
+                          fill={mode === "try" && lit ? "var(--accent)" : "var(--bg-2)"}
+                          stroke={
+                            lit
+                              ? "var(--accent)"
+                              : point.start
+                                ? "var(--fg-1)"
+                                : "var(--control-edge)"
+                          }
+                          strokeWidth={gap * (lit || point.start ? 0.05 : 0.025)}
+                        />
+                        <PointFace
+                          path={picture ? textOf(valueAt(point.value, placeOf(picture))) : ""}
+                          letter={[...called(point)][0]?.toUpperCase() ?? ""}
+                          read={readPicture}
                           x={point.x}
-                          y={point.y + r + gap * 0.17}
-                          textAnchor="middle"
-                          fontSize={gap * 0.13}
-                          fill="var(--fg-1)"
-                          // An edge of the ground's own color, so a line behind the name never crosses it.
-                          stroke="var(--bg-1)"
-                          strokeWidth={gap * 0.05}
-                          style={{
-                            paintOrder: "stroke",
-                            pointerEvents: "none",
-                            userSelect: "none",
-                          }}
-                        >
-                          {called(point)}
-                        </text>
-                      )}
-                    </>
-                  )}
+                          y={point.y}
+                          r={r}
+                          lit={mode === "try" && lit}
+                        />
+                        {(named || lit) && (
+                          <text
+                            x={point.x}
+                            y={point.y + r + gap * 0.17}
+                            textAnchor="middle"
+                            fontSize={gap * 0.13}
+                            fill="var(--fg-1)"
+                            // An edge of the ground's own color, so a line behind the name never crosses it.
+                            stroke="var(--bg-1)"
+                            strokeWidth={gap * 0.05}
+                            style={{
+                              paintOrder: "stroke",
+                              pointerEvents: "none",
+                              userSelect: "none",
+                            }}
+                          >
+                            {called(point)}
+                          </text>
+                        )}
+                      </>
+                    )}
+                  </g>
                   {dots &&
                     [0, 1, 2, 3].map((turn) => {
                       const [dx, dy] = [
@@ -773,6 +833,7 @@ export function SkillTree({
                 key={chosen.id}
                 fields={fields}
                 value={chosen.value as { [key: string]: Json }}
+                saved={entriesOf(saved).find(({ id }) => id === chosen.id)?.value}
                 name={called(chosen)}
                 onEdit={(at, now) => onEdit([chosen.key, ...at], now)}
                 readPicture={readPicture}

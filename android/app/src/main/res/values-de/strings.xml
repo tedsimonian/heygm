@@ -2831,6 +2831,7 @@
     <string name="editorMovedTitle">Welche Version möchtest du?</string>
     <string name="editorName">Name</string>
     <string name="editorNew">Neu</string>
+    <string name="editorNext">Weiter zum nächsten</string>
     <string name="editorNo">nein</string>
     <plurals name="editorNotInGame">
         <item quantity="one">%1$s Änderung noch nicht in deinem Spiel</item>
@@ -2843,6 +2844,7 @@
     <string name="editorPickGone">%1$s: nicht mehr in deinem Spiel</string>
     <string name="editorPickNone">Noch nichts gewählt</string>
     <string name="editorPickOne">Klick etwas an, um es zu ändern.</string>
+    <string name="editorPrevious">Zurück zum vorigen</string>
     <string name="editorProblem">Ein Teil dieses Editors passt nicht mehr zu deinem Spiel.</string>
     <string name="editorProblemWhy">Was schiefging</string>
     <string name="editorProperties">Deine Eigenschaften</string>
@@ -2880,6 +2882,9 @@
     <string name="editorRowDown">Nach unten: %1$s</string>
     <string name="editorRowUp">Nach oben: %1$s</string>
     <string name="editorRowsNone">Noch nichts</string>
+    <string name="editorRunChanged">Mit deinen Änderungen spielen</string>
+    <string name="editorRunFailed">Dein Spiel ist hier nicht gestartet.</string>
+    <string name="editorRunStarting">Dein Spiel startet</string>
     <string name="editorSame">Genau wie in deinem Spiel</string>
     <string name="editorSave">Speichern</string>
     <plurals name="editorSaveCount">
@@ -2925,9 +2930,12 @@
         <item quantity="one">%1$s Änderung nicht gespeichert</item>
         <item quantity="other">%1$s Änderungen nicht gespeichert</item>
     </plurals>
+    <string name="editorUnsavedMark">noch nicht gespeichert</string>
     <string name="editorView">Ansicht</string>
-    <string name="editorViewCards">Karten</string>
+    <string name="editorViewGame">Dein Spiel</string>
+    <string name="editorViewPicture">Bild</string>
     <string name="editorViewTable">Tabelle</string>
+    <string name="editorWas">war %1$s</string>
     <string name="editorWeight">Gewicht</string>
     <string name="editorWontOpen">Lässt sich nicht öffnen</string>
     <string name="editorWontOpenBody">Etwas, das er zeigt, ist nicht mehr dort, wo es in deinem Spiel war. Deinem Spiel geht es gut, und nichts ist verloren.</string>

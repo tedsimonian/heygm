@@ -24240,7 +24240,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     data: record(string(), json()),
     problems: array(string()),
     /** What each Try part runs, by the name of its file, in a sandboxed frame alone. */
-    tries: record(string(), tryScriptSchema)
+    tries: record(string(), tryScriptSchema),
+    /** The game is a page that can run in the editor with the numbers on the screen. */
+    runs: boolean().optional()
   });
   strictObject({
     repoId: string().min(1).max(64),

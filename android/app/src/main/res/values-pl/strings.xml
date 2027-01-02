@@ -3027,6 +3027,7 @@
     <string name="editorMovedTitle">Którą wersję chcesz?</string>
     <string name="editorName">Nazwa</string>
     <string name="editorNew">Nowe</string>
+    <string name="editorNext">Następny</string>
     <string name="editorNo">nie</string>
     <plurals name="editorNotInGame">
         <item quantity="one">%1$s zmiana jeszcze nie w grze</item>
@@ -3041,6 +3042,7 @@
     <string name="editorPickGone">%1$s: nie ma już w twojej grze</string>
     <string name="editorPickNone">Jeszcze nie wybrano</string>
     <string name="editorPickOne">Kliknij coś, żeby to zmienić.</string>
+    <string name="editorPrevious">Poprzedni</string>
     <string name="editorProblem">Część tego edytora nie zgadza się już z twoją grą.</string>
     <string name="editorProblemWhy">Co poszło nie tak</string>
     <string name="editorProperties">Twoje właściwości</string>
@@ -3078,6 +3080,9 @@
     <string name="editorRowDown">Przesuń w dół: %1$s</string>
     <string name="editorRowUp">Przesuń w górę: %1$s</string>
     <string name="editorRowsNone">Jeszcze nic</string>
+    <string name="editorRunChanged">Zagraj ze swoimi zmianami</string>
+    <string name="editorRunFailed">Twoja gra tu się nie uruchomiła.</string>
+    <string name="editorRunStarting">Twoja gra się uruchamia</string>
     <string name="editorSame">Tak samo jak w grze</string>
     <string name="editorSave">Zapisz</string>
     <plurals name="editorSaveCount">
@@ -3129,9 +3134,12 @@
         <item quantity="many">%1$s niezapisanych zmian</item>
         <item quantity="other">%1$s niezapisanej zmiany</item>
     </plurals>
+    <string name="editorUnsavedMark">jeszcze niezapisane</string>
     <string name="editorView">Widok</string>
-    <string name="editorViewCards">Karty</string>
+    <string name="editorViewGame">Twoja gra</string>
+    <string name="editorViewPicture">Obraz</string>
     <string name="editorViewTable">Tabela</string>
+    <string name="editorWas">było %1$s</string>
     <string name="editorWeight">Waga</string>
     <string name="editorWontOpen">Nie otwiera się</string>
     <string name="editorWontOpenBody">Czegoś, co pokazuje, nie ma już tam, gdzie było w twojej grze. Z grą wszystko w porządku i nic nie przepadło.</string>

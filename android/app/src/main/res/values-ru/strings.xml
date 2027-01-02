@@ -3027,6 +3027,7 @@
     <string name="editorMovedTitle">Что оставить?</string>
     <string name="editorName">Название</string>
     <string name="editorNew">Новое</string>
+    <string name="editorNext">Следующий</string>
     <string name="editorNo">нет</string>
     <plurals name="editorNotInGame">
         <item quantity="one">%1$s изменение ещё не в игре</item>
@@ -3041,6 +3042,7 @@
     <string name="editorPickGone">%1$s: больше нет в игре</string>
     <string name="editorPickNone">Пока не выбрано</string>
     <string name="editorPickOne">Нажмите на что-нибудь, чтобы изменить.</string>
+    <string name="editorPrevious">Предыдущий</string>
     <string name="editorProblem">Часть этого редактора больше не совпадает с вашей игрой.</string>
     <string name="editorProblemWhy">Что пошло не так</string>
     <string name="editorProperties">Ваши свойства</string>
@@ -3078,6 +3080,9 @@
     <string name="editorRowDown">Переместить вниз: %1$s</string>
     <string name="editorRowUp">Переместить вверх: %1$s</string>
     <string name="editorRowsNone">Пока ничего</string>
+    <string name="editorRunChanged">Играть с вашими изменениями</string>
+    <string name="editorRunFailed">Ваша игра здесь не запустилась.</string>
+    <string name="editorRunStarting">Ваша игра запускается</string>
     <string name="editorSame">Как в вашей игре</string>
     <string name="editorSave">Сохранить</string>
     <plurals name="editorSaveCount">
@@ -3129,9 +3134,12 @@
         <item quantity="many">%1$s изменений не сохранено</item>
         <item quantity="other">%1$s изменения не сохранено</item>
     </plurals>
+    <string name="editorUnsavedMark">ещё не сохранено</string>
     <string name="editorView">Вид</string>
-    <string name="editorViewCards">Карточки</string>
+    <string name="editorViewGame">Ваша игра</string>
+    <string name="editorViewPicture">Картинка</string>
     <string name="editorViewTable">Таблица</string>
+    <string name="editorWas">было %1$s</string>
     <string name="editorWeight">Вес</string>
     <string name="editorWontOpen">Не открывается</string>
     <string name="editorWontOpenBody">То, что он показывает, больше не на своём месте в игре. С игрой всё хорошо, и ничего не потеряно.</string>

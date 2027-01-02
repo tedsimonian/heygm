@@ -1172,6 +1172,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest open view is forgotten; the window shows one viewer at a time, and View opens a file again",
     ),
   },
+  "src/main/frames/gameRuns.ts": {
+    MAX_RUNS: physical(
+      "the oldest run is forgotten; an editor shows one game at a time, and opening it again starts it again",
+    ),
+  },
   "src/shared/viewableFiles.ts": {
     PDF_VIEW_MAX_BYTES: physical(
       "PDF.js holds the whole document in the viewer frame's process: a larger PDF's row offers Save alone, and the computer's own viewer opens the saved copy",

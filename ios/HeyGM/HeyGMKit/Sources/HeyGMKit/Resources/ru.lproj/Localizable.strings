@@ -2436,6 +2436,7 @@
 "editorMovedTitle" = "Что оставить?";
 "editorName" = "Название";
 "editorNew" = "Новое";
+"editorNext" = "Следующий";
 "editorNo" = "нет";
 "editorNothingFound" = "Ничего не найдено.";
 "editorNothingYet" = "Здесь пока ничего нет.";
@@ -2444,6 +2445,7 @@
 "editorPickGone" = "%1$@: больше нет в игре";
 "editorPickNone" = "Пока не выбрано";
 "editorPickOne" = "Нажмите на что-нибудь, чтобы изменить.";
+"editorPrevious" = "Предыдущий";
 "editorProblem" = "Часть этого редактора больше не совпадает с вашей игрой.";
 "editorProblemWhy" = "Что пошло не так";
 "editorProperties" = "Ваши свойства";
@@ -2481,6 +2483,9 @@
 "editorRowDown" = "Переместить вниз: %1$@";
 "editorRowUp" = "Переместить вверх: %1$@";
 "editorRowsNone" = "Пока ничего";
+"editorRunChanged" = "Играть с вашими изменениями";
+"editorRunFailed" = "Ваша игра здесь не запустилась.";
+"editorRunStarting" = "Ваша игра запускается";
 "editorSame" = "Как в вашей игре";
 "editorSave" = "Сохранить";
 "editorSaveFailed" = "Не удалось сохранить изменения. Попробуйте ещё раз.";
@@ -2514,9 +2519,12 @@
 "editorTryWrong" = "С такими числами проверка не работает.";
 "editorUndo" = "Отменить";
 "editorUnreadable" = "Не удалось прочитать файл этого редактора.";
+"editorUnsavedMark" = "ещё не сохранено";
 "editorView" = "Вид";
-"editorViewCards" = "Карточки";
+"editorViewGame" = "Ваша игра";
+"editorViewPicture" = "Картинка";
 "editorViewTable" = "Таблица";
+"editorWas" = "было %1$@";
 "editorWeight" = "Вес";
 "editorWontOpen" = "Не открывается";
 "editorWontOpenBody" = "То, что он показывает, больше не на своём месте в игре. С игрой всё хорошо, и ничего не потеряно.";

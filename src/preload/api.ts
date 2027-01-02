@@ -313,6 +313,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       saveEditor: (change) =>
         readableRequest("inf:game:editor-save", () => invoke("inf:game:editor-save", change)),
       editorPicture: (repoId, path) => invoke("inf:game:editor-picture", repoId, path),
+      runInEditor: (ask) => invoke("inf:game:editor-run", ask),
+      closeRun: (id) => invoke("inf:game:editor-run-close", id),
     },
     repos: {
       setup: (spec, accounts) =>

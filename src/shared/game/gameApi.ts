@@ -1,4 +1,5 @@
 import type { EditorListing, EditorSave, EditorSaved, EditorView } from "../editors/editor";
+import type { GameRun, GameRunAsk } from "../editors/gamePage";
 import type { GameWay } from "./answers";
 import type { GameDiary } from "./diary";
 import type { GameDecision, GameNotebookView } from "./notebook";
@@ -78,4 +79,7 @@ export type GameApi = {
   saveEditor: (change: EditorSave) => Promise<EditorSaved>;
   /** A picture inside the game as a data URL, or null when there is none. */
   editorPicture: (repoId: string, path: string) => Promise<string | null>;
+  /** Runs the game's own page in its editor; null where it cannot. */
+  runInEditor: (ask: GameRunAsk) => Promise<GameRun | null>;
+  closeRun: (id: string) => Promise<{ ok: true }>;
 };

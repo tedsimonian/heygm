@@ -2533,6 +2533,7 @@ editorMovedTheirs
 editorMovedTitle		
 editorName		
 editorNew		
+editorNext		
 editorNo		
 editorNotInGame	count	count
 editorNothingFound		
@@ -2542,6 +2543,7 @@ editorOpenLink
 editorPickGone	name	
 editorPickNone		
 editorPickOne		
+editorPrevious		
 editorProblem		
 editorProblemWhy		
 editorProperties		
@@ -2579,6 +2581,9 @@ editorRowAdd	name
 editorRowDown	name	
 editorRowUp	name	
 editorRowsNone		
+editorRunChanged		
+editorRunFailed		
+editorRunStarting		
 editorSame		
 editorSave		
 editorSaveCount	count	count
@@ -2615,9 +2620,12 @@ editorTryWrong
 editorUndo		
 editorUnreadable		
 editorUnsaved	count	count
+editorUnsavedMark		
 editorView		
-editorViewCards		
+editorViewGame		
+editorViewPicture		
 editorViewTable		
+editorWas	value	
 editorWeight		
 editorWontOpen		
 editorWontOpenBody		

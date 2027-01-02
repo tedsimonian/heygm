@@ -2733,6 +2733,7 @@
     <string name="editorMovedTitle">どちらにしますか？</string>
     <string name="editorName">名前</string>
     <string name="editorNew">新規</string>
+    <string name="editorNext">次へ</string>
     <string name="editorNo">いいえ</string>
     <plurals name="editorNotInGame">
         <item quantity="other">%1$s 件の変更はまだゲームに入っていません</item>
@@ -2744,6 +2745,7 @@
     <string name="editorPickGone">%1$s:もうゲームにありません</string>
     <string name="editorPickNone">まだ選ばれていません</string>
     <string name="editorPickOne">変更したいものを押してください。</string>
+    <string name="editorPrevious">前へ</string>
     <string name="editorProblem">このエディターの一部がゲームと合わなくなっています。</string>
     <string name="editorProblemWhy">何が起きたか</string>
     <string name="editorProperties">あなたのプロパティ</string>
@@ -2781,6 +2783,9 @@
     <string name="editorRowDown">下へ移動:%1$s</string>
     <string name="editorRowUp">上へ移動:%1$s</string>
     <string name="editorRowsNone">まだありません</string>
+    <string name="editorRunChanged">変更した数値で遊ぶ</string>
+    <string name="editorRunFailed">ここではゲームが起動しませんでした。</string>
+    <string name="editorRunStarting">ゲームを起動しています</string>
     <string name="editorSame">ゲームと同じです</string>
     <string name="editorSave">保存</string>
     <plurals name="editorSaveCount">
@@ -2823,9 +2828,12 @@
     <plurals name="editorUnsaved">
         <item quantity="other">%1$s 件の変更が未保存</item>
     </plurals>
+    <string name="editorUnsavedMark">まだ保存していません</string>
     <string name="editorView">表示</string>
-    <string name="editorViewCards">カード</string>
+    <string name="editorViewGame">あなたのゲーム</string>
+    <string name="editorViewPicture">絵</string>
     <string name="editorViewTable">表</string>
+    <string name="editorWas">前は %1$s</string>
     <string name="editorWeight">重み</string>
     <string name="editorWontOpen">開けません</string>
     <string name="editorWontOpenBody">表示するものが、ゲームの元の場所にありません。ゲームは無事で、何も失われていません。</string>

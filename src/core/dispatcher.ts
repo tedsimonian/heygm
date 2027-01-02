@@ -613,6 +613,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:editor": (repoId, id) => services.gameEditors.open(repoId, id),
     "inf:game:editor-save": (change) => services.gameEditors.save(change),
     "inf:game:editor-picture": (repoId, path) => services.gameEditors.picture(repoId, path),
+    "inf:game:editor-run-files": (ask) => services.gameEditors.runFiles(ask),
+    "inf:game:page-file": (repoId, path, offset) =>
+      services.gameEditors.pageFile(repoId, path, offset),
     "inf:batches:list": () => batchesViewOf(services),
     "inf:repos:configure": async (repoId, changes) => {
       if (changes.contributionDestination !== undefined) {

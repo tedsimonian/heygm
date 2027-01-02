@@ -2436,6 +2436,7 @@
 "editorMovedTitle" = "Którą wersję chcesz?";
 "editorName" = "Nazwa";
 "editorNew" = "Nowe";
+"editorNext" = "Następny";
 "editorNo" = "nie";
 "editorNothingFound" = "Nic nie znaleziono.";
 "editorNothingYet" = "Nic tu jeszcze nie ma.";
@@ -2444,6 +2445,7 @@
 "editorPickGone" = "%1$@: nie ma już w twojej grze";
 "editorPickNone" = "Jeszcze nie wybrano";
 "editorPickOne" = "Kliknij coś, żeby to zmienić.";
+"editorPrevious" = "Poprzedni";
 "editorProblem" = "Część tego edytora nie zgadza się już z twoją grą.";
 "editorProblemWhy" = "Co poszło nie tak";
 "editorProperties" = "Twoje właściwości";
@@ -2481,6 +2483,9 @@
 "editorRowDown" = "Przesuń w dół: %1$@";
 "editorRowUp" = "Przesuń w górę: %1$@";
 "editorRowsNone" = "Jeszcze nic";
+"editorRunChanged" = "Zagraj ze swoimi zmianami";
+"editorRunFailed" = "Twoja gra tu się nie uruchomiła.";
+"editorRunStarting" = "Twoja gra się uruchamia";
 "editorSame" = "Tak samo jak w grze";
 "editorSave" = "Zapisz";
 "editorSaveFailed" = "Nie udało się zapisać zmian. Spróbuj ponownie.";
@@ -2514,9 +2519,12 @@
 "editorTryWrong" = "Ten test nie działa z tymi liczbami.";
 "editorUndo" = "Cofnij";
 "editorUnreadable" = "Nie udało się odczytać pliku tego edytora.";
+"editorUnsavedMark" = "jeszcze niezapisane";
 "editorView" = "Widok";
-"editorViewCards" = "Karty";
+"editorViewGame" = "Twoja gra";
+"editorViewPicture" = "Obraz";
 "editorViewTable" = "Tabela";
+"editorWas" = "było %1$@";
 "editorWeight" = "Waga";
 "editorWontOpen" = "Nie otwiera się";
 "editorWontOpenBody" = "Czegoś, co pokazuje, nie ma już tam, gdzie było w twojej grze. Z grą wszystko w porządku i nic nie przepadło.";
