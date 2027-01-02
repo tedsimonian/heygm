@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "輸入「{phrase}」以繼續",
+  "uiAgreeMade": "「{name}」會被刪除。想再用，就得重新製作。",
+  "uiAgreeNote": "此操作無法復原。",
+  "uiAgreePhrase": "我同意",
   "uiButtonPending": "處理中…",
   "uiCallArmed": "正在等待許可",
   "uiCallConnecting": "連線中…",
@@ -64,6 +68,8 @@
   "uiFileViewerUnreadable": "無法顯示這個檔案。請儲存後再開啟。",
   "uiFileViewerZoomIn": "放大",
   "uiFileViewerZoomOut": "縮小",
+  "uiHoldHint": "按住不放。點一下會先詢問。",
+  "uiHoldKeep": "繼續按住…",
   "uiLogReaderClose": "關閉日誌",
   "uiLogReaderDone": "完成",
   "uiLogReaderFrom": "來自 {title} 的日誌",

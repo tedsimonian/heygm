@@ -894,6 +894,8 @@
   "cardShareDetailsLead": "Cada uno queda oculto en la página hasta que lo muestres.",
   "cardShareDetailsNone": "No se encontró ninguno.",
   "cardShareEnd": "Terminar enlace",
+  "cardShareEndGone": "Se eliminan la página compartida, sus votos y sus notas. El enlace deja de funcionar para todos los que lo tienen.",
+  "cardShareEndTitle": "¿Terminar este enlace?",
   "cardShareFirstWeek": "En tu primera semana, los enlaces duran hasta {days} días y puede haber {links} abiertos; después, {fullLinks} enlaces de hasta {fullDays} días.",
   "cardShareFirstWeekGrows": "Hasta el {date}, los enlaces duran hasta {days} días y puede haber {links} abiertos; después, {fullLinks} enlaces de hasta {fullDays} días.",
   "cardShareHideHeading": "Palabras que ocultar",

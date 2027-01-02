@@ -130,7 +130,9 @@
     "other": "Chạy khoảng {count} lần mỗi tuần. Mỗi lần chạy là một lượt của GM, kể cả khi không có gì thay đổi."
   },
   "settingsAutomationDelete": "Xóa",
+  "settingsAutomationDeleteAsk": "Xóa “{name}”?",
   "settingsAutomationDeleteForGood": "Xóa vĩnh viễn",
+  "settingsAutomationDeleteGoes": "HeyGM xóa công việc này cùng cài đặt và ghi chú của nó, và nó sẽ không bao giờ chạy lại.",
   "settingsAutomationDeliveryCancelled": "Đã hủy",
   "settingsAutomationDeliveryHandled": "Đã xử lý",
   "settingsAutomationDeliveryRetrying": "Đang thử lại",
@@ -2743,6 +2745,7 @@
   "settingsSharingTerms": "Điều khoản",
   "settingsSharingUpdateCheck": "Dù báo cáo bật hay tắt, việc kiểm tra phiên bản mới cũng đếm máy tính này một lần mỗi ngày và một lần mỗi tháng. Nó không mang tên hay ID.",
   "settingsSharingWhatWouldLeave": "Những gì sẽ rời khỏi {place}",
+  "settingsSignInAgainAfter": "Để dùng lại, bạn cần đăng nhập lại.",
   "settingsSoundAmbientMusic": "Nhạc",
   "settingsSoundAmbientMusicDescription": "Nhạc êm khi bạn làm việc. Có tiếng chuông khi có việc chờ bạn.",
   "settingsSoundHeading": "Âm thanh",

@@ -252,7 +252,7 @@ When the author answers the card, the app tells the service that the card was de
 A link made for a card already answered closes voting from the start.
 A decision the service could not take is kept and told again on the next call that reaches it.
 Turning the switch on after deciding sends the decision then; the service keeps a shown decision, so turning it off later does not take it back from the page.
-End link deletes the copy, votes and notes from the service; a link the service already ended counts as ended.
+End link asks in the box that waits for typed words (`AgreeDialog`), then deletes the copy, votes and notes from the service; a link the service already ended counts as ended.
 
 ### Open links
 

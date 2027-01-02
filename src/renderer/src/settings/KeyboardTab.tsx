@@ -61,6 +61,7 @@ import {
   Switch,
 } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { HoldButton } from "../design/core/HoldButton";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
 import {
   keysTried,
@@ -198,6 +199,11 @@ export function KeyboardTab({
         });
       })
       .finally(() => setSaving(false));
+  };
+  const resetAll = () => {
+    setResetArmed(false);
+    setWithout(null);
+    write(withAllCatalogKeys(snapshot.saved, panels), "all");
   };
 
   const latest = useRef({ snapshot, write, setRecording, setPrefixRecording, setOverlayRecording });
@@ -478,24 +484,31 @@ export function KeyboardTab({
             onChange={(event) => setQuery(event.currentTarget.value)}
           />
         </div>
-        <Button
-          variant={resetArmed ? "danger" : "ghost"}
-          size="sm"
-          data-keyboard-reset-all=""
-          disabled={(!changed && !resetArmed) || saving || anyRecording}
-          onClick={() => {
-            if (!resetArmed) {
-              setResetArmed(true);
-              return;
-            }
-            setResetArmed(false);
-            setWithout(null);
-            write(withAllCatalogKeys(snapshot.saved, panels), "all");
-          }}
-          onBlur={() => setResetArmed(false)}
-        >
-          {resetArmed ? m.settingsKeyboardResetAllConfirm() : m.settingsKeyboardResetAll()}
-        </Button>
+        {resetArmed ? (
+          <Button
+            variant="danger"
+            size="sm"
+            autoFocus
+            data-keyboard-reset-all=""
+            disabled={saving || anyRecording}
+            onClick={resetAll}
+            onBlur={() => setResetArmed(false)}
+          >
+            {m.settingsKeyboardResetAllConfirm()}
+          </Button>
+        ) : (
+          <HoldButton
+            name="keyboard-reset"
+            variant="ghost"
+            size="sm"
+            data-keyboard-reset-all=""
+            disabled={!changed || saving || anyRecording}
+            onAsk={() => setResetArmed(true)}
+            onDone={resetAll}
+          >
+            {m.settingsKeyboardResetAll()}
+          </HoldButton>
+        )}
       </div>
       {snapshot.unreadable && (
         <p

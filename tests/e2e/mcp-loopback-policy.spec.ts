@@ -8,6 +8,7 @@ import { serveSignInNotes } from "../helpers/mcpSignInStandIn";
 import { serveNotesHttp } from "../helpers/mcpStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
+import { hold } from "./safePress";
 import { launchSecrets } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -146,7 +147,7 @@ test("restrictLoopbackMcp holds a saved server on ::1 with its reason, refuses o
         }),
         "Enter",
       );
-      await pressKey(page.getByRole("menuitem", { name: INTEGRATIONS_MCP_WORDS.remove }), "Enter");
+      await hold(page.getByRole("menuitem", { name: INTEGRATIONS_MCP_WORDS.remove }));
       await expect(row).toHaveCount(0);
       await expect(tab.locator("[data-integration-row]")).toHaveCount(2);
     });

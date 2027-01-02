@@ -1757,6 +1757,8 @@
     <string name="cardShareDetailsLead">Každý z nich zůstane na stránce skrytý, dokud ho nezobrazíte.</string>
     <string name="cardShareDetailsNone">Nic nenalezeno.</string>
     <string name="cardShareEnd">Ukončit odkaz</string>
+    <string name="cardShareEndGone">Sdílená stránka, její hlasy a poznámky se smažou. Odkaz přestane fungovat všem, kdo ho mají.</string>
+    <string name="cardShareEndTitle">Ukončit tento odkaz?</string>
     <string name="cardShareFirstWeek">V prvním týdnu mají odkazy platnost do %1$s dní a otevřených jich může být nejvýše %4$s; po něm jich může být %3$s, každý s platností do %2$s dní.</string>
     <string name="cardShareFirstWeekGrows">Do %1$s mají odkazy platnost do %2$s dní a otevřených jich může být nejvýše %5$s; potom jich může být %4$s, každý s platností do %3$s dní.</string>
     <string name="cardShareHideHeading">Slova ke skrytí</string>
@@ -3518,6 +3520,8 @@
     <string name="gameFirstVersionTask">První verze hry %1$s</string>
     <string name="gameFirstWait">Nejdřív pro vás nakreslím pár otázek, což může trvat 10 minut. Po vašich odpovědích hru postavím.</string>
     <string name="gameFolderRefused">Do %1$s nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.</string>
+    <string name="gameForgetAsk">Zapomenout?</string>
+    <string name="gameForgetHold">Podržením zapomenete</string>
     <string name="gameFoundAdds">Přidám jednu složku „game“ na naše poznámky a začnu historii, pokud ji projekt nemá. Vaše soubory zůstanou, jak jsou.</string>
     <string name="gameFoundEngine">Používá %1$s.</string>
     <string name="gameFoundNoEngine">Nevím, v čem je postavená. To nevadí.</string>
@@ -3909,6 +3913,10 @@
     <string name="gameReleasedSay">Moje hra je venku</string>
     <string name="gameReleasedTitle">Je vaše hra venku?</string>
     <string name="gameReleasedWhy">Poslední kroky v obchodě udělejte sami. GM vás vede a nikdy nezveřejňuje za vás.</string>
+    <string name="gameRemoveAsk">Odebrat?</string>
+    <string name="gameRemoveAskName">Odebrat %1$s?</string>
+    <string name="gameRemoveHold">Podržením odeberete</string>
+    <string name="gameRemoveHoldName">Podržením odeberete %1$s</string>
     <string name="gameResume">Pokračovat ve hře %1$s</string>
     <string name="gameRetryHint">Dopis odletí, ale v zahradě je teď o jedno světlo méně.</string>
     <string name="gameRetryTitle">Co se stane, když hráč neuspěje?</string>
@@ -3959,6 +3967,8 @@
     <string name="gameSkillRelease">Vydání hry</string>
     <string name="gameSkip">Zatím přeskočit</string>
     <string name="gameSkipStep">Pokračovat bez tohoto kroku</string>
+    <string name="gameSkipStepAsk">Pokračovat bez kroku %1$s?</string>
+    <string name="gameSkipStepHold">Podržením pokračujte bez tohoto kroku</string>
     <string name="gameSmallExample">Skok je příliš nízký</string>
     <string name="gameSmallHint">Obyčejná AI to udělá hned. O něčem velkém si promluv s GM.</string>
     <string name="gameSmallLabel">Jaká maličkost se má změnit?</string>
@@ -4449,7 +4459,6 @@
     <string name="integrationsGoogleOtherAccountGone">Toto přihlášení skončilo. Pro přidání účtu se přihlaste znovu.</string>
     <string name="integrationsGoogleOtherAccountLead">Na stránce Google proběhlo přihlášení jako %1$s, takže účet %2$s zůstává beze změny. Přidat %1$s jako další účet Google?</string>
     <string name="integrationsGoogleOtherAccountNotNow">Teď ne</string>
-    <string name="integrationsGoogleRemoveCancel">Zrušit</string>
     <string name="integrationsGoogleRemoveOthers">Odebráním účtu %1$s se smaže i obsah Google, který váš GM a pomocníci načetli přes vaše ostatní účty Google.</string>
     <string name="integrationsGoogleServiceCalendar">Kalendář</string>
     <string name="integrationsGoogleServiceDocs">Dokumenty</string>
@@ -4572,6 +4581,8 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows soubor %1$s sám nespustí: dejte před něj program, který ho spouští, například node.exe pro soubor JavaScript nebo python.exe pro soubor Python.</string>
     <string name="integrationsPlaceChanges">Jakékoli přidání nebo změna v projektu %1$s</string>
     <string name="integrationsPlaceRemovals">Jakékoli odebrání v projektu %1$s</string>
+    <string name="integrationsRemoveGone">HeyGM se odhlásí a smaže, co přes to GM a pomocníci zatím přečetli.</string>
+    <string name="integrationsRemoveTitle">Odebrat %1$s?</string>
     <string name="integrationsSignInAgain">Znovu otevřít stránku</string>
     <string name="integrationsSignInCancel">Zrušit</string>
     <string name="integrationsSignInCancelled">Přihlášení bylo zrušeno.</string>
@@ -5605,12 +5616,14 @@
     <string name="panelRemoveCancel">Zrušit</string>
     <string name="panelRemoveConfirm">Odebrat</string>
     <string name="panelRemoveFailed">Panel %1$s nešlo odebrat.</string>
+    <string name="panelRemoveGone">Smažou se i jeho uložená data.</string>
+    <string name="panelRemoveGoneAdded">Smažou se jeho uložená data a jeho opětovné přidání bude znovu vyžadovat váš souhlas.</string>
     <string name="panelRemoveNamed">Odebrat panel %1$s</string>
     <string name="panelRemoveOk">OK</string>
-    <string name="panelRemoveQuestion">Odebrat panel %1$s? Smažou se i jeho uložená data.</string>
-    <string name="panelRemoveQuestionAdded">Odebrat panel %2$s od autora %1$s? Smažou se jeho uložená data a jeho opětovné přidání bude znovu vyžadovat váš souhlas.</string>
     <string name="panelRemoveQuestionAddedShared">Odebrat panel %2$s od autora %1$s? Jeho uložená data zůstanou u druhého panelu a jeho opětovné přidání bude znovu vyžadovat váš souhlas.</string>
     <string name="panelRemoveQuestionShared">Odebrat panel %1$s? Jeho uložená data zůstanou u druhého panelu.</string>
+    <string name="panelRemoveTitle">Odebrat panel %1$s?</string>
+    <string name="panelRemoveTitleAdded">Odebrat panel %2$s od autora %1$s?</string>
     <string name="panelRemoveZone">Pusťte sem pro odebrání</string>
     <string name="panelRemoving">Odebírá se...</string>
     <string name="panelRetry">Zkusit znovu</string>
@@ -8707,7 +8720,9 @@
         <item quantity="other">Běží asi %1$skrát týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</item>
     </plurals>
     <string name="settingsAutomationDelete">Smazat</string>
+    <string name="settingsAutomationDeleteAsk">Smazat „%1$s“?</string>
     <string name="settingsAutomationDeleteForGood">Trvale smazat</string>
+    <string name="settingsAutomationDeleteGoes">HeyGM smaže tuto úlohu i s nastavením a poznámkami a už se nikdy nespustí.</string>
     <string name="settingsAutomationDeliveryCancelled">Odvoláno</string>
     <string name="settingsAutomationDeliveryHandled">Vyřízeno</string>
     <string name="settingsAutomationDeliveryRetrying">Zkouší se znovu</string>
@@ -11422,6 +11437,7 @@
     <string name="settingsSharingTerms">Podmínky</string>
     <string name="settingsSharingUpdateCheck">Ať jsou hlášení zapnutá, nebo ne, kontrola nové verze započítá tento počítač jednou denně a jednou měsíčně. Neobsahuje jméno ani ID.</string>
     <string name="settingsSharingWhatWouldLeave">Co by opustilo %1$s</string>
+    <string name="settingsSignInAgainAfter">Chcete-li to znovu používat, přihlásíte se znovu.</string>
     <string name="settingsSoundAmbientMusic">Hudba</string>
     <string name="settingsSoundAmbientMusicDescription">Klidná hudba při práci. Zacinká, když na vás něco čeká.</string>
     <string name="settingsSoundHeading">Zvuk</string>
@@ -13783,6 +13799,10 @@
     <string name="timelineConversationStarted">Konverzace začala.</string>
     <string name="trayOpen">Otevřít HeyGM</string>
     <string name="trayQuit">Ukončit HeyGM</string>
+    <string name="uiAgreeAsk">Pro pokračování napište „%1$s“</string>
+    <string name="uiAgreeMade">„%1$s“ se smaže. Chcete-li to zpět, musíte to vytvořit znovu.</string>
+    <string name="uiAgreeNote">Tohle nejde vrátit zpět.</string>
+    <string name="uiAgreePhrase">Souhlasím</string>
     <string name="uiButtonPending">Probíhá...</string>
     <string name="uiCallArmed">Čeká na váš souhlas</string>
     <string name="uiCallConnecting">Připojování…</string>
@@ -13854,6 +13874,8 @@
     <string name="uiFileViewerUnreadable">Tento soubor se nepodařilo zobrazit. Chcete-li ho otevřít, uložte ho.</string>
     <string name="uiFileViewerZoomIn">Přiblížit</string>
     <string name="uiFileViewerZoomOut">Oddálit</string>
+    <string name="uiHoldHint">Stiskněte a podržte. Kliknutí se nejdřív zeptá.</string>
+    <string name="uiHoldKeep">Držte dál…</string>
     <string name="uiLogReaderClose">Zavřít log</string>
     <string name="uiLogReaderDone">Hotovo</string>
     <string name="uiLogReaderFrom">Log: %1$s</string>

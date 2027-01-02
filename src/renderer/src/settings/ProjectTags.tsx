@@ -6,6 +6,7 @@ import { mainMessageRefusal } from "../app/composer";
 import { useShellStore } from "../app/store";
 import { useProjectTags } from "../app/useProjectTags";
 import { Button, Input } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { ProjectTagCheck } from "./ProjectTagCheck";
 import { RowTitle } from "./RowTitle";
 import { SettingError } from "./settingRows";
@@ -209,19 +210,21 @@ export function ProjectTags({
               >
                 {m.settingsProjectsTagsEdit()}
               </Button>
-              <Button
+              <HoldButton
+                name={`tag-${tag.id}`}
                 variant="ghost"
                 size="sm"
                 data-tag-remove
                 aria-label={m.settingsProjectsTagsRemoveNamed({ name: tag.name })}
-                disabled={phase.kind !== "rest"}
-                onClick={() => {
+                disabled={busy || phase.kind !== "rest"}
+                onDone={() => void send({ op: "remove", tagId: tag.id }, null)}
+                onAsk={() => {
                   setError(null);
                   setPhase({ kind: "asking", tagId: tag.id });
                 }}
               >
                 {m.settingsProjectsTagsRemove()}
-              </Button>
+              </HoldButton>
             </span>
           </div>
         ),

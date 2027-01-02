@@ -21,6 +21,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom";
 import { useShellStore } from "../../app/store";
 import { Button, Input, Switch } from "../../design";
+import { AgreeDialog } from "../../design/core/AgreeDialog";
 import { useModalKeys } from "../../design/core/modalKeys";
 import { cardStylesheet } from "../prototypeSrcdoc";
 import { useCardLinks } from "./cardLinksView";
@@ -90,6 +91,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
   const [choices, setChoices] = useState<ShareChoices | null>(null);
   const [link, setLink] = useState<CardLinkView | null>(null);
   const [refusal, setRefusal] = useState<CardLinkRefusal | null>(null);
+  const [endAsked, setEndAsked] = useState(false);
   const [busy, setBusy] = useState<"create" | "update" | "end" | "decision" | null>(null);
   const [copied, setCopied] = useState(false);
   /** A choice changed since the link's copy was sent, so Update link has something to send. */
@@ -516,6 +518,19 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
             <p style={QUIET}>{m.cardShareShowDecisionLead()}</p>
           </section>
         ) : null}
+        {endAsked && (
+          <AgreeDialog
+            name="share-link"
+            title={m.cardShareEndTitle()}
+            lines={[m.cardShareEndGone()]}
+            act={m.cardShareEnd()}
+            onAct={() => {
+              setEndAsked(false);
+              void end();
+            }}
+            onClose={() => setEndAsked(false)}
+          />
+        )}
         {refusal ? (
           <p role="alert" data-share-refusal={refusal} style={{ ...QUIET, color: "var(--danger)" }}>
             {REFUSAL_WORDS[refusal]()}
@@ -540,7 +555,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
                 data-share-end=""
                 pending={busy === "end"}
                 disabled={busy !== null}
-                onClick={() => void end()}
+                onClick={() => setEndAsked(true)}
               >
                 {m.cardShareEnd()}
               </Button>

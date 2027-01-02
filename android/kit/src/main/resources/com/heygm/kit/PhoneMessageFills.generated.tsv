@@ -1353,6 +1353,8 @@ cardShareDetailsHeading
 cardShareDetailsLead		
 cardShareDetailsNone		
 cardShareEnd		
+cardShareEndGone		
+cardShareEndTitle		
 cardShareFirstWeek	days,fullDays,fullLinks,links	
 cardShareFirstWeekGrows	date,days,fullDays,fullLinks,links	
 cardShareHideHeading		
@@ -2969,6 +2971,8 @@ gameFirstTitle
 gameFirstVersionTask	name	
 gameFirstWait		
 gameFolderRefused	path	
+gameForgetAsk		
+gameForgetHold		
 gameFoundAdds		
 gameFoundEngine	engine	
 gameFoundNoEngine		
@@ -3355,6 +3359,10 @@ gameReleasedAsk
 gameReleasedSay		
 gameReleasedTitle		
 gameReleasedWhy		
+gameRemoveAsk		
+gameRemoveAskName	name	
+gameRemoveHold		
+gameRemoveHoldName	name	
 gameResume	name	
 gameRetryHint		
 gameRetryTitle		
@@ -3400,6 +3408,8 @@ gameSkillDesign
 gameSkillRelease		
 gameSkip		
 gameSkipStep		
+gameSkipStepAsk	step	
+gameSkipStepHold		
 gameSmallExample		
 gameSmallHint		
 gameSmallLabel		
@@ -3865,7 +3875,6 @@ integrationsGoogleOtherAccountAdd	account
 integrationsGoogleOtherAccountGone		
 integrationsGoogleOtherAccountLead	account,row	
 integrationsGoogleOtherAccountNotNow		
-integrationsGoogleRemoveCancel		
 integrationsGoogleRemoveOthers	account	
 integrationsGoogleServiceCalendar		
 integrationsGoogleServiceDocs		
@@ -3973,6 +3982,8 @@ integrationsMcpSignInResult	name
 integrationsMcpWindowsOpensWithApp	file	
 integrationsPlaceChanges	project	
 integrationsPlaceRemovals	project	
+integrationsRemoveGone		
+integrationsRemoveTitle	name	
 integrationsSignInAgain		
 integrationsSignInCancel		
 integrationsSignInCancelled		
@@ -4836,12 +4847,14 @@ panelRemoveBuildingStudio	title
 panelRemoveCancel		
 panelRemoveConfirm		
 panelRemoveFailed	title	
+panelRemoveGone		
+panelRemoveGoneAdded		
 panelRemoveNamed	title	
 panelRemoveOk		
-panelRemoveQuestion	title	
-panelRemoveQuestionAdded	maker,title	
 panelRemoveQuestionAddedShared	maker,title	
 panelRemoveQuestionShared	title	
+panelRemoveTitle	title	
+panelRemoveTitleAdded	maker,title	
 panelRemoveZone		
 panelRemoving		
 panelRetry		
@@ -7398,7 +7411,9 @@ settingsAutomationCostOnce
 settingsAutomationCostWatch	count,perHour	count
 settingsAutomationCostWeek	count	count
 settingsAutomationDelete		
+settingsAutomationDeleteAsk	name	
 settingsAutomationDeleteForGood		
+settingsAutomationDeleteGoes		
 settingsAutomationDeliveryCancelled		
 settingsAutomationDeliveryHandled		
 settingsAutomationDeliveryRetrying		
@@ -9858,6 +9873,7 @@ settingsSharingReportOnlyPhone
 settingsSharingTerms		
 settingsSharingUpdateCheck		
 settingsSharingWhatWouldLeave	place	
+settingsSignInAgainAfter		
 settingsSoundAmbientMusic		
 settingsSoundAmbientMusicDescription		
 settingsSoundHeading		
@@ -11934,6 +11950,10 @@ timelineConversationResumed
 timelineConversationStarted		
 trayOpen		
 trayQuit		
+uiAgreeAsk	phrase	
+uiAgreeMade	name	
+uiAgreeNote		
+uiAgreePhrase		
 uiButtonPending		
 uiCallArmed		
 uiCallConnecting		
@@ -11990,6 +12010,8 @@ uiFileViewerTooLarge
 uiFileViewerUnreadable		
 uiFileViewerZoomIn		
 uiFileViewerZoomOut		
+uiHoldHint		
+uiHoldKeep		
 uiLogReaderClose		
 uiLogReaderDone		
 uiLogReaderFrom	title	

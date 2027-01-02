@@ -1597,6 +1597,8 @@
     <string name="cardShareDetailsLead">Jede ist auf der Seite ausgeblendet, bis du sie zeigst.</string>
     <string name="cardShareDetailsNone">Keine gefunden.</string>
     <string name="cardShareEnd">Link beenden</string>
+    <string name="cardShareEndGone">Die geteilte Seite, ihre Stimmen und ihre Notizen werden gelöscht. Der Link funktioniert für niemanden mehr.</string>
+    <string name="cardShareEndTitle">Diesen Link beenden?</string>
     <string name="cardShareFirstWeek">In deiner ersten Woche gelten Links bis zu %1$s Tage und %4$s können offen sein; danach %3$s Links mit bis zu %2$s Tagen.</string>
     <string name="cardShareFirstWeekGrows">Bis zum %1$s gelten Links bis zu %2$s Tage und %5$s können offen sein; danach %4$s Links mit bis zu %3$s Tagen.</string>
     <string name="cardShareHideHeading">Auszublendende Wörter</string>
@@ -3300,6 +3302,8 @@
     <string name="gameFirstVersionTask">Erste Version von %1$s</string>
     <string name="gameFirstWait">Zuerst zeichne ich ein paar Fragen für dich, das kann 10 Minuten dauern. Nach deinen Antworten baue ich das Spiel.</string>
     <string name="gameFolderRefused">Ich kann nicht in %1$s schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.</string>
+    <string name="gameForgetAsk">Vergessen?</string>
+    <string name="gameForgetHold">Zum Vergessen halten</string>
     <string name="gameFoundAdds">Ich lege einen Ordner „game“ für unsere Notizen an und führe einen Verlauf, falls dein Projekt keinen hat. Deine eigenen Dateien bleiben, wie sie sind.</string>
     <string name="gameFoundEngine">Es nutzt %1$s.</string>
     <string name="gameFoundNoEngine">Ich weiß nicht, womit es gebaut ist. Das macht nichts.</string>
@@ -3689,6 +3693,10 @@
     <string name="gameReleasedSay">Mein Spiel ist draußen</string>
     <string name="gameReleasedTitle">Ist dein Spiel draußen?</string>
     <string name="gameReleasedWhy">Die letzten Schritte im Store machst du selbst. Der GM führt dich und veröffentlicht nie für dich.</string>
+    <string name="gameRemoveAsk">Entfernen?</string>
+    <string name="gameRemoveAskName">%1$s entfernen?</string>
+    <string name="gameRemoveHold">Zum Entfernen halten</string>
+    <string name="gameRemoveHoldName">Halten, um %1$s zu entfernen</string>
     <string name="gameResume">%1$s fortsetzen</string>
     <string name="gameRetryHint">Der Brief weht davon, aber im Garten brennt jetzt ein Licht weniger.</string>
     <string name="gameRetryTitle">Was passiert, wenn man scheitert?</string>
@@ -3737,6 +3745,8 @@
     <string name="gameSkillRelease">Ein Spiel veröffentlichen</string>
     <string name="gameSkip">Vorerst überspringen</string>
     <string name="gameSkipStep">Ohne diesen Schritt weiter</string>
+    <string name="gameSkipStepAsk">Ohne „%1$s“ weiter?</string>
+    <string name="gameSkipStepHold">Halten, um ohne diesen Schritt weiterzugehen</string>
     <string name="gameSmallExample">Der Sprung ist zu niedrig</string>
     <string name="gameSmallHint">Eine einfache KI macht das sofort. Über Großes sprich mit dem GM.</string>
     <string name="gameSmallLabel">Welche Kleinigkeit soll sich ändern?</string>
@@ -4217,7 +4227,6 @@
     <string name="integrationsGoogleOtherAccountGone">Diese Anmeldung ist abgelaufen. Melde dich erneut an, um das Konto hinzuzufügen.</string>
     <string name="integrationsGoogleOtherAccountLead">Du hast dich auf der Google-Seite als %1$s angemeldet, daher bleibt %2$s unverändert. %1$s als weiteres Google-Konto hinzufügen?</string>
     <string name="integrationsGoogleOtherAccountNotNow">Nicht jetzt</string>
-    <string name="integrationsGoogleRemoveCancel">Abbrechen</string>
     <string name="integrationsGoogleRemoveOthers">Wenn du %1$s entfernst, werden auch die Google-Inhalte gelöscht, die dein GM und deine Helfer über deine anderen Google-Konten gelesen haben.</string>
     <string name="integrationsGoogleServiceCalendar">Kalender</string>
     <string name="integrationsGoogleServiceDocs">Docs</string>
@@ -4334,6 +4343,8 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows startet %1$s nicht von selbst: Setze das Programm, das die Datei ausführt, davor, etwa node.exe für eine JavaScript-Datei oder python.exe für eine Python-Datei.</string>
     <string name="integrationsPlaceChanges">Jedes Hinzufügen oder Ändern in %1$s</string>
     <string name="integrationsPlaceRemovals">Jedes Entfernen in %1$s</string>
+    <string name="integrationsRemoveGone">HeyGM meldet sich ab und löscht, was GM und Helfer bisher darüber gelesen haben.</string>
+    <string name="integrationsRemoveTitle">%1$s entfernen?</string>
     <string name="integrationsSignInAgain">Seite erneut öffnen</string>
     <string name="integrationsSignInCancel">Abbrechen</string>
     <string name="integrationsSignInCancelled">Die Anmeldung wurde abgebrochen.</string>
@@ -5299,12 +5310,14 @@
     <string name="panelRemoveCancel">Abbrechen</string>
     <string name="panelRemoveConfirm">Entfernen</string>
     <string name="panelRemoveFailed">%1$s konnte nicht entfernt werden.</string>
+    <string name="panelRemoveGone">Seine gespeicherten Daten werden ebenfalls gelöscht.</string>
+    <string name="panelRemoveGoneAdded">Seine gespeicherten Daten werden gelöscht, und wenn du es wieder hinzufügst, wirst du erneut gefragt.</string>
     <string name="panelRemoveNamed">%1$s entfernen</string>
     <string name="panelRemoveOk">OK</string>
-    <string name="panelRemoveQuestion">%1$s entfernen? Seine gespeicherten Daten werden ebenfalls gelöscht.</string>
-    <string name="panelRemoveQuestionAdded">%2$s von %1$s entfernen? Seine gespeicherten Daten werden gelöscht, und wenn du es wieder hinzufügst, wirst du erneut gefragt.</string>
     <string name="panelRemoveQuestionAddedShared">%2$s von %1$s entfernen? Die gespeicherten Daten bleiben beim anderen Panel. Beim erneuten Hinzufügen wirst du wieder gefragt.</string>
     <string name="panelRemoveQuestionShared">%1$s entfernen? Die gespeicherten Daten bleiben beim anderen Panel.</string>
+    <string name="panelRemoveTitle">%1$s entfernen?</string>
+    <string name="panelRemoveTitleAdded">%2$s von %1$s entfernen?</string>
     <string name="panelRemoveZone">Hier ablegen zum Entfernen</string>
     <string name="panelRemoving">Wird entfernt ...</string>
     <string name="panelRetry">Erneut versuchen</string>
@@ -8185,7 +8198,9 @@
         <item quantity="other">Läuft etwa %1$s-mal pro Woche. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.</item>
     </plurals>
     <string name="settingsAutomationDelete">Löschen</string>
+    <string name="settingsAutomationDeleteAsk">„%1$s“ löschen?</string>
     <string name="settingsAutomationDeleteForGood">Endgültig löschen</string>
+    <string name="settingsAutomationDeleteGoes">HeyGM löscht diesen Job mit seinen Einstellungen und Notizen, und er läuft nie wieder.</string>
     <string name="settingsAutomationDeliveryCancelled">Zurückgenommen</string>
     <string name="settingsAutomationDeliveryHandled">Erledigt</string>
     <string name="settingsAutomationDeliveryRetrying">Neuer Versuch</string>
@@ -10798,6 +10813,7 @@
     <string name="settingsSharingTerms">Die Bedingungen</string>
     <string name="settingsSharingUpdateCheck">Ob Berichte an oder aus sind: Die Suche nach einer neuen Version zählt diesen Computer einmal am Tag und einmal im Monat mit. Sie enthält keinen Namen und keine ID.</string>
     <string name="settingsSharingWhatWouldLeave">Was %1$s verlassen würde</string>
+    <string name="settingsSignInAgainAfter">Um es wieder zu nutzen, melden Sie sich neu an.</string>
     <string name="settingsSoundAmbientMusic">Musik</string>
     <string name="settingsSoundAmbientMusicDescription">Ruhige Musik, während du arbeitest. Sie klingelt, wenn etwas auf dich wartet.</string>
     <string name="settingsSoundHeading">Ton</string>
@@ -13045,6 +13061,10 @@
     <string name="timelineConversationStarted">Die Unterhaltung hat begonnen.</string>
     <string name="trayOpen">HeyGM öffnen</string>
     <string name="trayQuit">HeyGM beenden</string>
+    <string name="uiAgreeAsk">Tippe „%1$s“, um weiterzumachen</string>
+    <string name="uiAgreeMade">„%1$s“ wird gelöscht. Wenn Sie es wieder möchten, müssen Sie es neu erstellen.</string>
+    <string name="uiAgreeNote">Das lässt sich nicht rückgängig machen.</string>
+    <string name="uiAgreePhrase">Ich stimme zu</string>
     <string name="uiButtonPending">Wird ausgeführt ...</string>
     <string name="uiCallArmed">Wartet auf deine Zustimmung</string>
     <string name="uiCallConnecting">Verbindet …</string>
@@ -13110,6 +13130,8 @@
     <string name="uiFileViewerUnreadable">Diese Datei konnte nicht gezeigt werden. Sichere sie, um sie zu öffnen.</string>
     <string name="uiFileViewerZoomIn">Vergrößern</string>
     <string name="uiFileViewerZoomOut">Verkleinern</string>
+    <string name="uiHoldHint">Gedrückt halten. Ein Klick fragt erst nach.</string>
+    <string name="uiHoldKeep">Weiter halten …</string>
     <string name="uiLogReaderClose">Log schließen</string>
     <string name="uiLogReaderDone">Fertig</string>
     <string name="uiLogReaderFrom">Log aus %1$s</string>

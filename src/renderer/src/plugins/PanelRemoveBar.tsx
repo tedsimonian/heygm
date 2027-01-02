@@ -3,7 +3,13 @@ import { focusWithRing } from "../design/focus";
 import { type Box, promptRemoveZone } from "./panelDrag";
 import type { RemovablePanel } from "./panelRemoveFlow";
 import { mainRemoveFlow, useRemoveFlow } from "./panelRemoveQuestion";
-import { RemoveQuestion, removeQuestionWords, removeRefusalWords } from "./RemoveQuestion";
+import {
+  asksInBox,
+  RemoveBox,
+  RemoveQuestion,
+  removeQuestionWords,
+  removeRefusalWords,
+} from "./RemoveQuestion";
 
 /**
  * The main window's remove question (design skill
@@ -11,7 +17,9 @@ import { RemoveQuestion, removeQuestionWords, removeRefusalWords } from "./Remov
  * the remove zone's place above the message box, asked by a drop on the
  * zone or ⌫ on a chevron. Cancel has focus, so Enter never removes; only
  * Remove removes (`./panelRemoveFlow.ts`). Cancel, Escape, a press outside
- * it or the window losing focus closes it.
+ * it or the window losing focus closes it. A panel that takes its saved data
+ * along asks in the box instead (`RemoveBox`), which only Go back or Escape
+ * closes.
  */
 
 /** Where focus goes once the question ends: the panel's own chevron, or after a removal the next one on its rail. */
@@ -38,6 +46,8 @@ export function askToRemovePanel(panel: RemovablePanel): void {
     id: panel.id,
     next: at < 0 ? [] : [...shown.slice(at + 1), ...shown.slice(0, at).reverse()],
   };
+  // The box gives focus back to what had it, and a drag leaves it anywhere.
+  chevronOf(panel.id)?.focus();
   mainRemoveFlow.dispatch({ kind: "ask", panel });
 }
 
@@ -76,7 +86,8 @@ function useZoneBox(open: boolean): Box | null {
 
 export function PanelRemoveBar() {
   const state = useRemoveFlow(mainRemoveFlow);
-  const open = state.kind !== "idle";
+  const boxed = asksInBox(state);
+  const open = state.kind !== "idle" && !boxed;
   const box = useZoneBox(open);
   const bar = useRef<HTMLElement>(null);
   const previous = useRef(state);
@@ -105,6 +116,7 @@ export function PanelRemoveBar() {
       window.removeEventListener("blur", blur);
     };
   }, [open]);
+  if (boxed) return <RemoveBox state={state} flow={mainRemoveFlow} />;
   if (state.kind === "idle" || !box) return null;
   const words =
     state.kind === "refused" ? removeRefusalWords(state) : removeQuestionWords(state.panel);

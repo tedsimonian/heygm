@@ -16,6 +16,7 @@ import { useQuietStudio } from "../app/side/sideStore";
 import { useShellStore } from "../app/store";
 import { useStudioGroupingShown } from "../app/studioGroupingShown";
 import { Button, GroupedPills, KeyWords, Switch } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import { SelectGroup } from "../design/core/SelectGroup";
 import { isView } from "../devices/viewWords";
 import { railStore } from "../plugins/railStore";
@@ -448,6 +449,7 @@ export function MusicPage() {
   const ownChosen = own.find((saved) => saved.id === style);
   const setAmbientStyle = useShellStore((s) => s.setAmbientStyle);
   const removeOwnStyle = useShellStore((s) => s.removeAmbientOwnStyle);
+  const [removing, setRemoving] = useState<{ id: string; name: string } | null>(null);
   const playsWhenAway = useShellStore((s) => s.ambientPlaysWhenAway);
   const setPlaysWhenAway = useShellStore((s) => s.setAmbientPlaysWhenAway);
   // Offered only where this computer can tell nobody is at it.
@@ -506,11 +508,24 @@ export function MusicPage() {
                 <Button
                   variant="secondary"
                   aria-description={m.settingsSoundOwnRemoveNamed({ name: ownChosen.name })}
-                  onClick={() => removeOwnStyle(ownChosen.id)}
+                  onClick={() => setRemoving(ownChosen)}
                 >
                   {m.settingsSoundOwnRemove()}
                 </Button>
               </span>
+            )}
+            {removing && (
+              <AgreeDialog
+                name="own-sound"
+                title={m.settingsSoundOwnRemoveNamed({ name: removing.name })}
+                lines={[m.uiAgreeMade({ name: removing.name })]}
+                act={m.settingsSoundOwnRemove()}
+                onAct={() => {
+                  removeOwnStyle(removing.id);
+                  setRemoving(null);
+                }}
+                onClose={() => setRemoving(null)}
+              />
             )}
             <span data-ambient-own-describe="">
               <Button variant="secondary" onClick={describeOwnStyle}>

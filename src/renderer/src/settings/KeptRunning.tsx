@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { KeyedText } from "../cards/TaskKey";
 import { Button, StatusDot, type StatusDotTone } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import { focusWithRing } from "../design/focus";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { LABEL_GAP, SettingError } from "./settingRows";
@@ -102,15 +103,6 @@ export function KeptRunning() {
     );
     if (button) focusWithRing(button);
   }, [arrival, jobs]);
-
-  // Remove asks once: Remove for good takes the keyboard.
-  useEffect(() => {
-    if (confirming === null) return;
-    const button = listRef.current?.querySelector<HTMLElement>(
-      `[data-kept-job="${CSS.escape(confirming)}"] [data-kept-remove-for-good]`,
-    );
-    if (button) focusWithRing(button);
-  }, [confirming]);
 
   const replace = (job: KeptJobView) =>
     setJobs((list) => (list ?? []).map((entry) => (entry.id === job.id ? job : entry)));
@@ -225,11 +217,6 @@ export function KeptRunning() {
                     {removeFailed}
                   </span>
                 )}
-                {asking && (
-                  <span style={{ color: "var(--fg-2)", fontSize: "var(--text-sm)" }}>
-                    {m.settingsAutomationKeptRemoveAsk({ computer: job.computerName })}
-                  </span>
-                )}
               </div>
               <div style={{ display: "flex", gap: "var(--space-2)" }}>
                 <Button
@@ -241,34 +228,25 @@ export function KeptRunning() {
                 >
                   {m.settingsAutomationKeptCheck()}
                 </Button>
-                {asking ? (
-                  <Button
-                    type="button"
-                    variant="danger"
-                    disabled={busy !== null}
-                    onClick={() => void remove(job)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Escape") {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        setConfirming(null);
-                      }
-                    }}
-                    onBlur={() => setConfirming((id) => (id === job.id ? null : id))}
-                    data-kept-remove-for-good=""
-                  >
-                    {m.settingsAutomationKeptRemoveForGood()}
-                  </Button>
-                ) : (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    disabled={busy !== null}
-                    onClick={() => setConfirming(job.id)}
-                    data-kept-remove=""
-                  >
-                    {m.settingsAutomationKeptRemove()}
-                  </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  disabled={busy !== null}
+                  onClick={() => setConfirming(job.id)}
+                  data-kept-remove=""
+                >
+                  {m.settingsAutomationKeptRemove()}
+                </Button>
+                {asking && (
+                  <AgreeDialog
+                    name="kept-job"
+                    title={job.label}
+                    lines={[m.settingsAutomationKeptRemoveAsk({ computer: job.computerName })]}
+                    act={m.settingsAutomationKeptRemoveForGood()}
+                    pending={busy !== null}
+                    onAct={() => void remove(job)}
+                    onClose={() => setConfirming(null)}
+                  />
                 )}
               </div>
               {job.removeFailed && !asking && (

@@ -3,8 +3,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePopoverPresence } from "../motion";
 import { Button } from "./Button";
+import { ConfirmDialog } from "./ConfirmDialog";
 import { IconButton } from "./IconButton";
-import { EDGE, MENU_ITEMS, MenuPanel, type RowMenuItem, stepMenuFocus } from "./MenuPanel";
+import {
+  EDGE,
+  MENU_ITEMS,
+  type MenuAction,
+  MenuPanel,
+  type RowMenuItem,
+  stepMenuFocus,
+} from "./MenuPanel";
 
 export type { RowMenuItem } from "./MenuPanel";
 
@@ -55,7 +63,8 @@ const kebab = (
  * above the kebab when the panel would run past the window's bottom edge
  * (a row low in the Models list otherwise opened its menu off-screen, where
  * no click could reach it); closes on Escape, an outside click, or a pick
- * of an action. An on/off setting (`checked`) draws a small switch and stays
+ * of an action. An item that is held (`hold`) runs when it is; a click on it
+ * closes the menu and asks "Are you sure?" first. An on/off setting (`checked`) draws a small switch and stays
  * open when picked, focus on it, so the person sees the switch move.
  * Arrow keys walk the items and focus returns to the kebab on close (or
  * where `restoreFocus` says), so the menu is a keyboard citizen. An item
@@ -88,6 +97,8 @@ export function RowMenu({
   useEffect(() => {
     opening.current?.(open);
   }, [open]);
+  // The item whose click asks "Are you sure?" before it runs (`hold`).
+  const [asked, setAsked] = useState<MenuAction | null>(null);
   const [anchor, setAnchor] = useState<{ top: number; right: number } | null>(null);
   const wrap = useRef<HTMLSpanElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -209,18 +220,32 @@ export function RowMenu({
             label={label}
             items={items}
             style={{ top: anchor.top, right: anchor.right }}
-            onPick={(item) => {
+            onPick={(item, held) => {
               if (item.checked !== undefined) {
                 item.onSelect?.();
                 return;
               }
               setOpen(false);
               giveBackFocus();
-              item.onSelect?.();
+              if (item.hold !== undefined && !held) setAsked(item);
+              else item.onSelect?.();
             }}
           />,
           document.body,
         )}
+      {asked && (
+        <ConfirmDialog
+          asks={asked.id}
+          message={asked.hold ?? ""}
+          act={asked.label}
+          danger
+          onAct={() => {
+            setAsked(null);
+            asked.onSelect?.();
+          }}
+          onClose={() => setAsked(null)}
+        />
+      )}
     </span>
   );
 }

@@ -1,15 +1,20 @@
 import * as m from "@shared/i18n/messages.generated";
+import { useEffect, useRef } from "react";
 import { KeyedText } from "../cards/TaskKey";
 import { Button } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import type { RemovablePanel, RemoveState } from "./panelRemoveFlow";
 import type { RemoveFlow } from "./panelRemoveQuestion";
 
 /**
  * The one remove question every door shows (design skill
- * `components/panel/Panel.prompt.md`, "Removing a panel"): its sentence,
- * Cancel focused beside Remove, or the refusal with OK. The main window
- * draws it in the remove zone's place (`PanelRemoveBar`), a Settings →
- * Panels row in its own place (`settings/PanelsTab.tsx`).
+ * `components/panel/Panel.prompt.md`, "Removing a panel"). Where the panel's
+ * saved data goes with it, nobody can bring that back, so the box with the
+ * words to type asks (`RemoveBox`). Where the data stays with the other
+ * panel, its sentence asks in place with Cancel focused beside Remove, and a
+ * refusal says why there with OK (`RemoveQuestion`): the main window draws
+ * those in the remove zone's place (`PanelRemoveBar`), a Settings → Panels
+ * row in its own place (`settings/PanelsTab.tsx`).
  */
 
 /** Lucide trash-2's paths, for the React icon and the drag's own drawing (`panelDrag.ts`). */
@@ -41,15 +46,34 @@ export function TrashIcon() {
   );
 }
 
+/** The sentence that asks in place, for a panel whose saved data stays. */
 export function removeQuestionWords(panel: RemovablePanel): string {
-  if (panel.sharedData) {
-    return panel.maker
-      ? m.panelRemoveQuestionAddedShared({ title: panel.title, maker: panel.maker })
-      : m.panelRemoveQuestionShared({ title: panel.title });
-  }
   return panel.maker
-    ? m.panelRemoveQuestionAdded({ title: panel.title, maker: panel.maker })
-    : m.panelRemoveQuestion({ title: panel.title });
+    ? m.panelRemoveQuestionAddedShared({ title: panel.title, maker: panel.maker })
+    : m.panelRemoveQuestionShared({ title: panel.title });
+}
+
+/** Whether the box asks now, over the window, so the door keeps its own place as it is. */
+export function asksInBox(state: RemoveState): boolean {
+  return (state.kind === "asking" || state.kind === "removing") && !state.panel.sharedData;
+}
+
+/** The box before a panel leaves with its saved data. Draw it outside the door's row, whose keys are its own. */
+export function RemoveBox({ state, flow }: { state: RemoveState; flow: RemoveFlow }) {
+  if (state.kind === "idle" || !asksInBox(state)) return null;
+  const { title, maker } = state.panel;
+  return (
+    <AgreeDialog
+      name="panel"
+      title={maker ? m.panelRemoveTitleAdded({ title, maker }) : m.panelRemoveTitle({ title })}
+      lines={[maker ? m.panelRemoveGoneAdded() : m.panelRemoveGone()]}
+      act={m.panelRemoveConfirm()}
+      pending={state.kind === "removing"}
+      pendingLabel={m.panelRemoving()}
+      onAct={() => flow.dispatch({ kind: "remove" })}
+      onClose={() => flow.dispatch({ kind: "close" })}
+    />
+  );
 }
 
 export function removeRefusalWords(state: Extract<RemoveState, { kind: "refused" }>): string {
@@ -72,6 +96,11 @@ export function RemoveQuestion({
   const refused = state.kind === "refused";
   const words = refused ? removeRefusalWords(state) : removeQuestionWords(state.panel);
   const close = () => flow.dispatch({ kind: "close" });
+  const ok = useRef<HTMLButtonElement>(null);
+  // The box gives focus back as it closes, so the refusal's OK takes it after that.
+  useEffect(() => {
+    if (refused) ok.current?.focus();
+  }, [refused]);
   return (
     <>
       <span
@@ -91,7 +120,7 @@ export function RemoveQuestion({
       </span>
       <span style={{ display: "flex", gap: "var(--space-2)", flexShrink: 0 }}>
         {refused ? (
-          <Button variant="secondary" size="sm" autoFocus onClick={close}>
+          <Button ref={ok} variant="secondary" size="sm" onClick={close}>
             {m.panelRemoveOk()}
           </Button>
         ) : (

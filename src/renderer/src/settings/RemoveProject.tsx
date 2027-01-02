@@ -8,14 +8,15 @@ import {
 import { useState } from "react";
 import { KeyedText } from "../cards/TaskKey";
 import { Button } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { RowTitle } from "./RowTitle";
 
 /**
  * The last line of a repository's settings on its project's page (design skill
  * `components/projects/RemoveProject`). Remove first reads the tasks still on
  * the project: any of them is named at once and nothing is asked. Otherwise
- * the line turns into one question with Cancel focused, so Enter never
- * removes. The folder is never touched.
+ * holding it removes, and a click turns the line into one question with
+ * Cancel focused, so Enter never removes. The folder is never touched.
  */
 type Phase = { kind: "rest" } | { kind: "checking" } | { kind: "asking" } | { kind: "removing" };
 
@@ -23,7 +24,8 @@ export function RemoveProject({ repo, onRemoved }: { repo: RepoView; onRemoved: 
   const [phase, setPhase] = useState<Phase>({ kind: "rest" });
   const [notice, setNotice] = useState<string | null>(null);
 
-  const begin = () => {
+  /** Held, it goes straight on once no task is on the project; a click asks here first. */
+  const begin = (held: boolean) => {
     setNotice(null);
     setPhase({ kind: "checking" });
     window.heygm.repos.removal(repo.id).then(
@@ -31,7 +33,8 @@ export function RemoveProject({ repo, onRemoved }: { repo: RepoView; onRemoved: 
         if (tasks.length > 0) {
           setNotice(repoRemovalRefusal(repo.name, tasks));
           setPhase({ kind: "rest" });
-        } else setPhase({ kind: "asking" });
+        } else if (held) remove();
+        else setPhase({ kind: "asking" });
       },
       () => {
         setNotice(m.settingsProjectsRemoveCheckFailed());
@@ -105,15 +108,17 @@ export function RemoveProject({ repo, onRemoved }: { repo: RepoView; onRemoved: 
           </Button>
         </span>
       ) : (
-        <Button
+        <HoldButton
+          name="project"
           variant="danger"
           size="sm"
           disabled={phase.kind === "checking"}
-          onClick={begin}
+          onAsk={() => begin(false)}
+          onDone={() => begin(true)}
           aria-label={m.settingsProjectsRemoveNamed({ name: repo.name })}
         >
           {m.settingsProjectsRemoveConfirm()}
-        </Button>
+        </HoldButton>
       )}
     </div>
   );

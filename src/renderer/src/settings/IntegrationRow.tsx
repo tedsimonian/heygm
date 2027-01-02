@@ -142,6 +142,7 @@ export function IntegrationRow({
   onCheck,
   onPause,
   onRemove,
+  removeAsks,
   onEditCommand,
   useOn,
   place,
@@ -163,6 +164,8 @@ export function IntegrationRow({
   onCheck: () => void;
   onPause: (paused: boolean) => void;
   onRemove: () => void;
+  /** Remove opens a question of its own, such as the box before outside words are deleted. */
+  removeAsks: boolean;
   onEditCommand?: ((trigger: HTMLButtonElement) => void) | undefined;
   /**
    * Use on (docs/integrations.md, "Use on"): the menu item opens the
@@ -322,6 +325,7 @@ export function IntegrationRow({
                   ? INTEGRATIONS_MCP_WORDS.remove
                   : m.settingsIntegrationsSignOutRemove(),
               tone: "danger",
+              ...(removeAsks ? {} : { hold: m.settingsSignInAgainAfter() }),
               onSelect: onRemove,
             },
           ]}

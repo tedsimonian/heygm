@@ -35,7 +35,7 @@ Its head has a 40px badge in that color, a title, one small line and a Mark; its
 While helpers work it says "You can leave.
 I call you when it is your turn."
 Under it each other thing is a 48px row of a 36px badge, bold words over a small line, then a Mark and its button.
-"Go on without this step" is the last button of the step the person is in.
+"Hold to go on without this step" is the last button of the step the person is in (`../core/HoldButton.prompt.md`); while it is held, the step's cartridge on the map fades.
 
 **A question** (`Question.tsx`).
 Its small step and "Question 2 of 4" in `--text-sm`, the question as the title, one `--fg-2` line on why, the answers, then Back, "Help me choose", "Skip for now" and Continue in a row that stays in sight.

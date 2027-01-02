@@ -8,6 +8,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { seedClockPanels } from "./personalFixtures";
 import { expectRailsDrawn, feedLine } from "./rails";
+import { agree, agreeBox, goBack } from "./safePress";
 import { settingsTab } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
@@ -83,8 +84,8 @@ async function carryToZone(page: Page, id: string): Promise<Locator> {
  * The person's report: "there's no way for the user to manually remove a
  * custom panel". The approved plan: a remove zone above the message box
  * while one of the person's own or added panels is held, ⌫ on its chevron,
- * and a Remove button on its Settings → Panels row, each asking first with
- * Cancel focused; the app's own panels are only hidden, and a runbook's
+ * and a Remove button on its Settings → Panels row, each asking for
+ * typed words first; the app's own panels are only hidden, and a runbook's
  * shows no zone and leaves with its runbook (the person's answer). Data: the clock
  * skill fixture with three real cities on the left rail's top group, the
  * app's own Activity, and a runbook's panel, the panel-cards fixture. Completion: the rails, the question, the feed
@@ -121,15 +122,19 @@ test("a panel of the person's own is removed from the remove zone, its chevron a
       await expect(zone).toHaveText(m.panelRemoveZone());
       await page.mouse.up();
       await expect(zone).toHaveCount(0);
-      await expect(page.locator("[data-panel-remove-question]")).toHaveCount(0);
+      await expect(agreeBox(page, "panel")).toHaveCount(0);
     });
 
-    await test.step("letting go on the zone asks, with Cancel focused; Escape keeps the panel", async () => {
+    await test.step("letting go on the zone asks for the words; Escape keeps the panel", async () => {
       await carryToZone(page, "clock-0");
       await page.mouse.up();
-      const question = page.locator('[data-panel-remove-question="clock-0"]');
-      await expect(question).toContainText(m.panelRemoveQuestion({ title: "Tokyo" }));
-      await expect(question.getByRole("button", { name: m.panelRemoveCancel() })).toBeFocused();
+      const question = agreeBox(page, "panel");
+      await expect(question).toContainText(m.panelRemoveTitle({ title: "Tokyo" }));
+      await expect(question).toContainText(m.panelRemoveGone());
+      await expect(question.locator("[data-agree-words]")).toBeFocused();
+      // Enter with no words typed removes nothing.
+      await page.keyboard.press("Enter");
+      await expect(question).toBeVisible();
       await page.keyboard.press("Escape");
       await expect(question).toHaveCount(0);
       await expect(chevron(page, "clock-0")).toBeFocused();
@@ -140,8 +145,8 @@ test("a panel of the person's own is removed from the remove zone, its chevron a
     await test.step("Remove in the question takes the panel away with its folder, and focus goes to the next panel", async () => {
       await carryToZone(page, "clock-0");
       await page.mouse.up();
-      const question = page.locator('[data-panel-remove-question="clock-0"]');
-      await question.getByRole("button", { name: m.panelRemoveConfirm() }).click();
+      const question = agreeBox(page, "panel");
+      await agree(page, "panel");
       await expect(page.locator('[data-side-panel="clock-0"]')).toHaveCount(0);
       await expect(question).toHaveCount(0);
       await expect(chevron(page, "clock-1")).toBeFocused();
@@ -152,16 +157,15 @@ test("a panel of the person's own is removed from the remove zone, its chevron a
     await test.step("⌫ on a chevron asks the same question; Cancel keeps the panel", async () => {
       await focusOn(chevron(page, "clock-1"));
       await pressKey(chevron(page, "clock-1"), "Backspace");
-      const question = page.locator('[data-panel-remove-question="clock-1"]');
-      await expect(question).toContainText(m.panelRemoveQuestion({ title: "London" }));
-      await question.getByRole("button", { name: m.panelRemoveCancel() }).click();
-      await expect(question).toHaveCount(0);
+      await expect(agreeBox(page, "panel")).toContainText(m.panelRemoveTitle({ title: "London" }));
+      await goBack(page, "panel");
+      await expect(chevron(page, "clock-1")).toBeFocused();
       await expect(page.locator('[data-side-panel="clock-1"]')).toHaveCount(1);
     });
 
     await test.step("⌫ on an app panel's chevron asks nothing", async () => {
       await pressKey(chevron(page, "activity"), "Backspace");
-      await expect(page.locator("[data-panel-remove-question]")).toHaveCount(0);
+      await expect(agreeBox(page, "panel")).toHaveCount(0);
       await expect(page.locator('[data-side-panel="activity"]')).toHaveCount(1);
     });
 
@@ -186,9 +190,9 @@ test("a panel of the person's own is removed from the remove zone, its chevron a
       await expect(page.locator("[data-panel-remove-zone]")).toHaveCount(0);
       await page.mouse.up();
       await expect(page.locator("[data-panel-drag-ghost]")).toHaveCount(0);
-      await expect(page.locator("[data-panel-remove-question]")).toHaveCount(0);
+      await expect(agreeBox(page, "panel")).toHaveCount(0);
       await pressKey(chevron(page, RUNBOOK_PANEL), "Backspace");
-      await expect(page.locator("[data-panel-remove-question]")).toHaveCount(0);
+      await expect(agreeBox(page, "panel")).toHaveCount(0);
       await expect(page.locator(`[data-side-panel="${RUNBOOK_PANEL}"]`)).toHaveCount(1);
     });
 
@@ -210,21 +214,22 @@ test("a panel of the person's own is removed from the remove zone, its chevron a
       const kept = row(page, RUNBOOK_PANEL).locator('[data-panels-kept="runbook"]');
       await expect(kept).toContainText(m.settingsPanelsRunbookOnly());
       await expect(kept.getByRole("button", { name: m.settingsPanelsRunbooks() })).toBeVisible();
-      await expect(row(page, RUNBOOK_PANEL).locator("[data-remove-words]")).toHaveCount(0);
+      await expect(agreeBox(page, "panel")).toHaveCount(0);
     });
 
-    await test.step("⌫ on a row asks in the row; Remove takes it, and focus goes to the row in its place", async () => {
+    await test.step("⌫ on a row asks; Remove takes it, and focus goes to the row in its place", async () => {
       await pressKey(row(page, "clock-1"), "Backspace");
-      await expect(row(page, "clock-1").locator("[data-remove-words]")).toHaveText(
-        m.panelRemoveQuestion({ title: "London" }),
-      );
-      const cancel = row(page, "clock-1").getByRole("button", { name: m.panelRemoveCancel() });
-      await expect(cancel).toBeFocused();
+      const question = agreeBox(page, "panel");
+      await expect(question).toContainText(m.panelRemoveTitle({ title: "London" }));
+      await expect(question.locator("[data-agree-words]")).toBeFocused();
       await page.keyboard.press("Escape");
-      await expect(row(page, "clock-1").locator("[data-remove-words]")).toHaveCount(0);
+      await expect(question).toHaveCount(0);
       await expect(row(page, "clock-1")).toBeFocused();
       await row(page, "clock-1").locator("[data-panels-remove]").click();
-      await row(page, "clock-1").getByRole("button", { name: m.panelRemoveConfirm() }).click();
+      await goBack(page, "panel");
+      await expect(row(page, "clock-1")).toBeFocused();
+      await row(page, "clock-1").locator("[data-panels-remove]").click();
+      await agree(page, "panel");
       await expect(row(page, "clock-1")).toHaveCount(0);
       await expect(row(page, "clock-2")).toBeFocused();
       expect(existsSync(join(workspace, "clock-1"))).toBe(false);

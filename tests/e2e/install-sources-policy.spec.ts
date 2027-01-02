@@ -14,6 +14,7 @@ import { heroShot, regionShot, regionShotAbove } from "./pictures";
 import { promptInput } from "./prompt";
 import { latestServedTurn, servedInstructions } from "./providerRequest";
 import { feedLine, feedLineOf } from "./rails";
+import { agree, agreeBox } from "./safePress";
 import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel";
 import { ADD_RUNBOOK_PROMPT_MARKER, installRunbook } from "./scenarios/installRunbook";
 import { settingRow, settingsSection } from "./settings";
@@ -244,9 +245,11 @@ test("adds runbooks and panels only from places the organization's policy allows
       const removePanel = blocked.locator("[data-panels-remove]");
       await focusOn(removePanel);
       await pressKey(removePanel, "Enter");
-      const confirmPanel = blocked.getByRole("button", { name: m.panelRemoveConfirm() });
-      await focusOn(confirmPanel);
-      await pressKey(confirmPanel, "Enter");
+      await expect(agreeBox(page, "panel").locator("[data-agree-words]")).toBeFocused();
+      await agreeBox(page, "panel")
+        .locator("[data-agree-words]")
+        .pressSequentially(m.uiAgreePhrase());
+      await page.keyboard.press("Enter");
       await expect(blocked).toHaveCount(0);
       expect(existsSync(join(plugins, "token-meter"))).toBe(false);
 
@@ -257,20 +260,10 @@ test("adds runbooks and panels only from places the organization's policy allows
       });
       await focusOn(remove);
       await pressKey(remove, "Enter");
-      await expect(row.locator("[data-runbook-remove-ask]")).toContainText(
+      await expect(agreeBox(page, "runbook")).toContainText(
         m.settingsRunbooksRemoveAsk({ name: studio.name }),
       );
-      await regionShotAbove(
-        row,
-        row.locator("[data-policy-locked]"),
-        test.info().outputPath("after-runbooks-remove-ask.png"),
-      );
-      const confirm = row.getByRole("button", {
-        name: m.settingsRunbooksRemoveConfirm(),
-        exact: true,
-      });
-      await expect(confirm).toBeFocused();
-      await pressKey(confirm, "Enter");
+      await agree(page, "runbook");
       await expect(row).toHaveCount(0);
       expect(existsSync(join(plugins, studio.id))).toBe(false);
       // The person's answer to the change's review: removing a blocked runbook

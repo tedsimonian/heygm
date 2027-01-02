@@ -53712,6 +53712,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `End link`;
   }
+  function cardShareEndGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستُحذف الصفحة المشتركة وأصواتها وملاحظاتها. ويتوقف الرابط عن العمل لكل من لديه.`;
+      case "cs":
+        return `Sdílená stránka, její hlasy a poznámky se smažou. Odkaz přestane fungovat všem, kdo ho mají.`;
+      case "de":
+        return `Die geteilte Seite, ihre Stimmen und ihre Notizen werden gelöscht. Der Link funktioniert für niemanden mehr.`;
+      case "es":
+        return `Se eliminan la página compartida, sus votos y sus notas. El enlace deja de funcionar para todos los que lo tienen.`;
+      case "fr":
+        return `La page partagée, ses votes et ses notes sont supprimés. Le lien ne marche plus pour personne.`;
+      case "ja":
+        return `共有ページと、その投票とメモが削除されます。リンクは誰も使えなくなります。`;
+      case "ko":
+        return `공유 페이지와 투표, 메모가 삭제됩니다. 링크를 가진 모두에게서 링크가 작동하지 않게 됩니다.`;
+      case "pl":
+        return `Udostępniona strona, jej głosy i notatki zostaną usunięte. Link przestanie działać u wszystkich, którzy go mają.`;
+      case "pt-BR":
+        return `A página compartilhada, os votos e as notas são excluídos. O link para de funcionar para todos que o têm.`;
+      case "ru":
+        return `Общая страница, её голоса и заметки будут удалены. Ссылка перестанет работать у всех, у кого она есть.`;
+      case "vi":
+        return `Trang đã chia sẻ cùng phiếu bầu và ghi chú sẽ bị xóa. Liên kết ngừng hoạt động với mọi người đang có nó.`;
+      case "zh-Hans":
+        return `共享页面及其投票和备注会被删除。所有人手里的链接都将失效。`;
+      case "zh-Hant":
+        return `分享的頁面及其投票和備註會被刪除。所有人手上的連結都會失效。`;
+      case "en-XA":
+        return `[Ţĥé šĥáŕéð þáĝé, îţš ṽöţéš áñð îţš ñöţéš áŕé ðéļéţéð. Ţĥé ļîñķ šţöþš ŵöŕķîñĝ ƒöŕ éṽéŕýöñé ŵĥö ĥáš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The shared page, its votes and its notes are deleted. The link stops working for everyone who has it.‬`;
+    }
+    return `The shared page, its votes and its notes are deleted. The link stops working for everyone who has it.`;
+  }
+  function cardShareEndTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تريد إنهاء هذا الرابط؟`;
+      case "cs":
+        return `Ukončit tento odkaz?`;
+      case "de":
+        return `Diesen Link beenden?`;
+      case "es":
+        return `¿Terminar este enlace?`;
+      case "fr":
+        return `Mettre fin à ce lien ?`;
+      case "ja":
+        return `このリンクを終了しますか？`;
+      case "ko":
+        return `이 링크를 끝낼까요?`;
+      case "pl":
+        return `Zakończyć ten link?`;
+      case "pt-BR":
+        return `Encerrar este link?`;
+      case "ru":
+        return `Закрыть эту ссылку?`;
+      case "vi":
+        return `Kết thúc liên kết này?`;
+      case "zh-Hans":
+        return `结束这个链接？`;
+      case "zh-Hant":
+        return `結束這個連結？`;
+      case "en-XA":
+        return `[Éñð ţĥîš ļîñķ? ~~~~~]`;
+      case "ar-XB":
+        return `‮End this link?‬`;
+    }
+    return `End this link?`;
+  }
   function cardShareFirstWeek(input2) {
     const days = input2.days;
     const fullDays = input2.fullDays;
@@ -113920,6 +113990,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I cannot write to ${path}, because it is a link or a file. Rename it, then try again.`;
   }
+  function gameForgetAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تريد نسيانه؟`;
+      case "cs":
+        return `Zapomenout?`;
+      case "de":
+        return `Vergessen?`;
+      case "es":
+        return `¿Olvidarlo?`;
+      case "fr":
+        return `Oublier ?`;
+      case "ja":
+        return `忘れますか？`;
+      case "ko":
+        return `잊을까요?`;
+      case "pl":
+        return `Zapomnieć?`;
+      case "pt-BR":
+        return `Esquecer?`;
+      case "ru":
+        return `Забыть?`;
+      case "vi":
+        return `Quên đi?`;
+      case "zh-Hans":
+        return `要忘记吗？`;
+      case "zh-Hant":
+        return `要忘記嗎？`;
+      case "en-XA":
+        return `[Ƒöŕĝéţ îţ? ~~~~]`;
+      case "ar-XB":
+        return `‮Forget it?‬`;
+    }
+    return `Forget it?`;
+  }
+  function gameForgetHold() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط مطولًا للنسيان`;
+      case "cs":
+        return `Podržením zapomenete`;
+      case "de":
+        return `Zum Vergessen halten`;
+      case "es":
+        return `Mantén pulsado para olvidar`;
+      case "fr":
+        return `Gardez appuyé pour oublier`;
+      case "ja":
+        return `長押しで忘れる`;
+      case "ko":
+        return `길게 눌러 잊기`;
+      case "pl":
+        return `Przytrzymaj, aby zapomnieć`;
+      case "pt-BR":
+        return `Segure para esquecer`;
+      case "ru":
+        return `Удерживайте, чтобы забыть`;
+      case "vi":
+        return `Nhấn giữ để quên`;
+      case "zh-Hans":
+        return `按住以忘记`;
+      case "zh-Hant":
+        return `按住以忘記`;
+      case "en-XA":
+        return `[Ĥöļð ţö ƒöŕĝéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Hold to forget‬`;
+    }
+    return `Hold to forget`;
+  }
   function gameFoundAdds() {
     switch (currentLanguage()) {
       case "ar":
@@ -127579,6 +127719,148 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Do the last steps in the store yourself. The GM guides you, and never publishes for you.`;
   }
+  function gameRemoveAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تريد إزالته؟`;
+      case "cs":
+        return `Odebrat?`;
+      case "de":
+        return `Entfernen?`;
+      case "es":
+        return `¿Quitarlo?`;
+      case "fr":
+        return `Supprimer ?`;
+      case "ja":
+        return `削除しますか？`;
+      case "ko":
+        return `제거할까요?`;
+      case "pl":
+        return `Usunąć?`;
+      case "pt-BR":
+        return `Remover?`;
+      case "ru":
+        return `Удалить?`;
+      case "vi":
+        return `Gỡ bỏ?`;
+      case "zh-Hans":
+        return `要移除吗？`;
+      case "zh-Hant":
+        return `要移除嗎？`;
+      case "en-XA":
+        return `[Ŕéɱöṽé îţ? ~~~~]`;
+      case "ar-XB":
+        return `‮Remove it?‬`;
+    }
+    return `Remove it?`;
+  }
+  function gameRemoveAskName(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تريد إزالة ${name}؟`;
+      case "cs":
+        return `Odebrat ${name}?`;
+      case "de":
+        return `${name} entfernen?`;
+      case "es":
+        return `¿Quitar ${name}?`;
+      case "fr":
+        return `Retirer ${name} ?`;
+      case "ja":
+        return `${name} を削除しますか？`;
+      case "ko":
+        return `${name}: 제거할까요?`;
+      case "pl":
+        return `Usunąć ${name}?`;
+      case "pt-BR":
+        return `Remover ${name}?`;
+      case "ru":
+        return `Убрать ${name}?`;
+      case "vi":
+        return `Gỡ ${name}?`;
+      case "zh-Hans":
+        return `要移除 ${name} 吗？`;
+      case "zh-Hant":
+        return `要移除 ${name} 嗎？`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${name}? ~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${name}‮?‬`;
+    }
+    return `Remove ${name}?`;
+  }
+  function gameRemoveHold() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط مطولًا للإزالة`;
+      case "cs":
+        return `Podržením odeberete`;
+      case "de":
+        return `Zum Entfernen halten`;
+      case "es":
+        return `Mantén pulsado para quitar`;
+      case "fr":
+        return `Gardez appuyé pour supprimer`;
+      case "ja":
+        return `長押しで削除`;
+      case "ko":
+        return `길게 눌러 제거`;
+      case "pl":
+        return `Przytrzymaj, aby usunąć`;
+      case "pt-BR":
+        return `Segure para remover`;
+      case "ru":
+        return `Удерживайте, чтобы удалить`;
+      case "vi":
+        return `Nhấn giữ để gỡ bỏ`;
+      case "zh-Hans":
+        return `按住以移除`;
+      case "zh-Hant":
+        return `按住以移除`;
+      case "en-XA":
+        return `[Ĥöļð ţö ŕéɱöṽé ~~~~~]`;
+      case "ar-XB":
+        return `‮Hold to remove‬`;
+    }
+    return `Hold to remove`;
+  }
+  function gameRemoveHoldName(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط مطولًا لإزالة ${name}`;
+      case "cs":
+        return `Podržením odeberete ${name}`;
+      case "de":
+        return `Halten, um ${name} zu entfernen`;
+      case "es":
+        return `Mantén pulsado para quitar ${name}`;
+      case "fr":
+        return `Gardez appuyé pour retirer ${name}`;
+      case "ja":
+        return `長押しで ${name} を削除`;
+      case "ko":
+        return `길게 눌러 ${name} 제거`;
+      case "pl":
+        return `Przytrzymaj, aby usunąć ${name}`;
+      case "pt-BR":
+        return `Segure para remover ${name}`;
+      case "ru":
+        return `Удерживайте, чтобы убрать ${name}`;
+      case "vi":
+        return `Nhấn giữ để gỡ ${name}`;
+      case "zh-Hans":
+        return `按住以移除 ${name}`;
+      case "zh-Hant":
+        return `按住以移除 ${name}`;
+      case "en-XA":
+        return `[Ĥöļð ţö ŕéɱöṽé ${name} ~~~~~]`;
+      case "ar-XB":
+        return `‮Hold to remove ‬${name}`;
+    }
+    return `Hold to remove ${name}`;
+  }
   function gameResume(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -129258,6 +129540,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Go on without this step‬`;
     }
     return `Go on without this step`;
+  }
+  function gameSkipStepAsk(input2) {
+    const step = input2.step;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تتابع بدون «${step}»؟`;
+      case "cs":
+        return `Pokračovat bez kroku ${step}?`;
+      case "de":
+        return `Ohne „${step}“ weiter?`;
+      case "es":
+        return `¿Seguir sin ${step}?`;
+      case "fr":
+        return `Continuer sans « ${step} » ?`;
+      case "ja":
+        return `「${step}」なしで進みますか？`;
+      case "ko":
+        return `‘${step}’ 없이 계속할까요?`;
+      case "pl":
+        return `Iść dalej bez kroku ${step}?`;
+      case "pt-BR":
+        return `Seguir sem ${step}?`;
+      case "ru":
+        return `Идти дальше без шага «${step}»?`;
+      case "vi":
+        return `Đi tiếp không cần ${step}?`;
+      case "zh-Hans":
+        return `跳过“${step}”继续？`;
+      case "zh-Hant":
+        return `跳過「${step}」繼續？`;
+      case "en-XA":
+        return `[Ĝö öñ ŵîţĥöûţ ${step}? ~~~~~]`;
+      case "ar-XB":
+        return `‮Go on without ‬${step}‮?‬`;
+    }
+    return `Go on without ${step}?`;
+  }
+  function gameSkipStepHold() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط مطولًا للمتابعة بدون هذه الخطوة`;
+      case "cs":
+        return `Podržením pokračujte bez tohoto kroku`;
+      case "de":
+        return `Halten, um ohne diesen Schritt weiterzugehen`;
+      case "es":
+        return `Mantén pulsado para seguir sin este paso`;
+      case "fr":
+        return `Gardez appuyé pour continuer sans cette étape`;
+      case "ja":
+        return `長押しでこのステップなしで進む`;
+      case "ko":
+        return `길게 눌러 이 단계 없이 계속하기`;
+      case "pl":
+        return `Przytrzymaj, aby iść dalej bez tego kroku`;
+      case "pt-BR":
+        return `Segure para seguir sem esta etapa`;
+      case "ru":
+        return `Удерживайте, чтобы идти дальше без этого шага`;
+      case "vi":
+        return `Nhấn giữ để đi tiếp không cần bước này`;
+      case "zh-Hans":
+        return `按住以跳过这一步继续`;
+      case "zh-Hant":
+        return `按住以跳過這一步繼續`;
+      case "en-XA":
+        return `[Ĥöļð ţö ĝö öñ ŵîţĥöûţ ţĥîš šţéþ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hold to go on without this step‬`;
+    }
+    return `Hold to go on without this step`;
   }
   function gameSmallExample() {
     switch (currentLanguage()) {
@@ -146210,41 +146563,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not now`;
   }
-  function integrationsGoogleRemoveCancel() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إلغاء`;
-      case "cs":
-        return `Zrušit`;
-      case "de":
-        return `Abbrechen`;
-      case "es":
-        return `Cancelar`;
-      case "fr":
-        return `Annuler`;
-      case "ja":
-        return `キャンセル`;
-      case "ko":
-        return `취소`;
-      case "pl":
-        return `Anuluj`;
-      case "pt-BR":
-        return `Cancelar`;
-      case "ru":
-        return `Отмена`;
-      case "vi":
-        return `Hủy`;
-      case "zh-Hans":
-        return `取消`;
-      case "zh-Hant":
-        return `取消`;
-      case "en-XA":
-        return `[Çáñçéļ ~~]`;
-      case "ar-XB":
-        return `‮Cancel‬`;
-    }
-    return `Cancel`;
-  }
   function integrationsGoogleRemoveOthers(input2) {
     const account = input2.account;
     switch (currentLanguage()) {
@@ -150319,6 +150637,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Any removal in ‬${project}`;
     }
     return `Any removal in ${project}`;
+  }
+  function integrationsRemoveGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسجّل HeyGM الخروج ويحذف كل ما قرأه GM والمساعدون من خلاله حتى الآن.`;
+      case "cs":
+        return `HeyGM se odhlásí a smaže, co přes to GM a pomocníci zatím přečetli.`;
+      case "de":
+        return `HeyGM meldet sich ab und löscht, was GM und Helfer bisher darüber gelesen haben.`;
+      case "es":
+        return `HeyGM cierra la sesión y elimina lo que el GM y los ayudantes han leído por ahí hasta ahora.`;
+      case "fr":
+        return `HeyGM se déconnecte et supprime ce que le GM et les assistants ont lu par ce biais jusqu’ici.`;
+      case "ja":
+        return `HeyGMはサインアウトし、GMとヘルパーがこれまでに読んだ内容を削除します。`;
+      case "ko":
+        return `HeyGM이 로그아웃하고 GM과 도우미가 지금까지 읽은 내용을 삭제합니다.`;
+      case "pl":
+        return `HeyGM wyloguje się i usunie to, co GM i pomocnicy dotąd przez to przeczytali.`;
+      case "pt-BR":
+        return `O HeyGM sai da conta e exclui o que o GM e os ajudantes leram por ela até agora.`;
+      case "ru":
+        return `HeyGM выйдет из аккаунта и удалит всё, что GM и помощники успели через него прочитать.`;
+      case "vi":
+        return `HeyGM đăng xuất và xóa những gì GM và các trợ thủ đã đọc qua đó đến giờ.`;
+      case "zh-Hans":
+        return `HeyGM 会退出登录，并删除 GM 和助手至今通过它读到的内容。`;
+      case "zh-Hant":
+        return `HeyGM 會登出，並刪除 GM 和助手至今透過它讀到的內容。`;
+      case "en-XA":
+        return `[ĤéýĜṀ šîĝñš öûţ áñð ðéļéţéš ŵĥáţ ýöûŕ ĜṀ áñð ĥéļþéŕš ŕéáð ţĥŕöûĝĥ îţ šö ƒáŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM signs out and deletes what your GM and helpers read through it so far.‬`;
+    }
+    return `HeyGM signs out and deletes what your GM and helpers read through it so far.`;
+  }
+  function integrationsRemoveTitle(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تريد إزالة ${name}؟`;
+      case "cs":
+        return `Odebrat ${name}?`;
+      case "de":
+        return `${name} entfernen?`;
+      case "es":
+        return `¿Quitar ${name}?`;
+      case "fr":
+        return `Retirer ${name} ?`;
+      case "ja":
+        return `${name}を削除しますか？`;
+      case "ko":
+        return `${name}을(를) 제거할까요?`;
+      case "pl":
+        return `Usunąć ${name}?`;
+      case "pt-BR":
+        return `Remover ${name}?`;
+      case "ru":
+        return `Удалить ${name}?`;
+      case "vi":
+        return `Gỡ ${name}?`;
+      case "zh-Hans":
+        return `移除 ${name}？`;
+      case "zh-Hant":
+        return `移除 ${name}？`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${name}? ~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${name}‮?‬`;
+    }
+    return `Remove ${name}?`;
   }
   function integrationsSignInAgain() {
     switch (currentLanguage()) {
@@ -167246,6 +167635,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${title} could not be removed.`;
   }
+  function panelRemoveGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُحذف بياناتها المحفوظة أيضًا.`;
+      case "cs":
+        return `Smažou se i jeho uložená data.`;
+      case "de":
+        return `Seine gespeicherten Daten werden ebenfalls gelöscht.`;
+      case "es":
+        return `Sus datos guardados también se borran.`;
+      case "fr":
+        return `Ses données enregistrées sont aussi supprimées.`;
+      case "ja":
+        return `保存されたデータも削除されます。`;
+      case "ko":
+        return `저장된 데이터도 함께 삭제됩니다.`;
+      case "pl":
+        return `Jego zapisane dane też znikną.`;
+      case "pt-BR":
+        return `Os dados salvos dele também são apagados.`;
+      case "ru":
+        return `Её сохранённые данные тоже удалятся.`;
+      case "vi":
+        return `Dữ liệu đã lưu của bảng cũng sẽ bị xóa.`;
+      case "zh-Hans":
+        return `它保存的数据也会一并删除。`;
+      case "zh-Hant":
+        return `它儲存的資料也會一併刪除。`;
+      case "en-XA":
+        return `[Îţš šáṽéð ðáţá ĝöéš ţöö. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its saved data goes too.‬`;
+    }
+    return `Its saved data goes too.`;
+  }
+  function panelRemoveGoneAdded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُحذف بياناتها المحفوظة، وإضافتها مجددًا تسألك من جديد.`;
+      case "cs":
+        return `Smažou se jeho uložená data a jeho opětovné přidání bude znovu vyžadovat váš souhlas.`;
+      case "de":
+        return `Seine gespeicherten Daten werden gelöscht, und wenn du es wieder hinzufügst, wirst du erneut gefragt.`;
+      case "es":
+        return `Sus datos guardados se borran y, si lo vuelves a añadir, se te pregunta de nuevo.`;
+      case "fr":
+        return `Ses données enregistrées sont supprimées, et l’ajouter de nouveau vous redemande votre accord.`;
+      case "ja":
+        return `保存されたデータは削除され、もう一度追加するときは改めて確認します。`;
+      case "ko":
+        return `저장된 데이터가 삭제되며, 다시 추가할 때 다시 묻습니다.`;
+      case "pl":
+        return `Jego zapisane dane znikną, a przy ponownym dodaniu znów pojawi się pytanie o zgodę.`;
+      case "pt-BR":
+        return `Os dados salvos dele são apagados, e adicioná-lo de novo pergunta a você outra vez.`;
+      case "ru":
+        return `Её сохранённые данные удалятся, а при повторном добавлении вас снова спросят.`;
+      case "vi":
+        return `Dữ liệu đã lưu của bảng sẽ bị xóa, và khi thêm lại ứng dụng sẽ hỏi lại bạn.`;
+      case "zh-Hans":
+        return `它保存的数据会被删除，再次添加时会重新征求你的同意。`;
+      case "zh-Hant":
+        return `它儲存的資料會被刪除，再次新增時會重新徵求你的同意。`;
+      case "en-XA":
+        return `[Îţš šáṽéð ðáţá ĝöéš, áñð áððîñĝ îţ áĝáîñ ášķš ýöû áĝáîñ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its saved data goes, and adding it again asks you again.‬`;
+    }
+    return `Its saved data goes, and adding it again asks you again.`;
+  }
   function panelRemoveNamed(input2) {
     const title = input2.title;
     switch (currentLanguage()) {
@@ -167316,79 +167775,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮OK‬`;
     }
     return `OK`;
-  }
-  function panelRemoveQuestion(input2) {
-    const title = input2.title;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة ${title}؟ تُحذف بياناتها المحفوظة أيضًا.`;
-      case "cs":
-        return `Odebrat panel ${title}? Smažou se i jeho uložená data.`;
-      case "de":
-        return `${title} entfernen? Seine gespeicherten Daten werden ebenfalls gelöscht.`;
-      case "es":
-        return `¿Quitar ${title}? Sus datos guardados también se borran.`;
-      case "fr":
-        return `Retirer ${title} ? Ses données enregistrées sont aussi supprimées.`;
-      case "ja":
-        return `${title} を削除しますか？保存されたデータも削除されます。`;
-      case "ko":
-        return `${title}을(를) 제거할까요? 저장된 데이터도 함께 삭제됩니다.`;
-      case "pl":
-        return `Usunąć panel ${title}? Jego zapisane dane też znikną.`;
-      case "pt-BR":
-        return `Remover ${title}? Os dados salvos dele também são apagados.`;
-      case "ru":
-        return `Удалить панель ${title}? Её сохранённые данные тоже удалятся.`;
-      case "vi":
-        return `Gỡ bỏ ${title}? Dữ liệu đã lưu của bảng cũng sẽ bị xóa.`;
-      case "zh-Hans":
-        return `移除 ${title}？它保存的数据也会一并删除。`;
-      case "zh-Hant":
-        return `移除 ${title}？它儲存的資料也會一併刪除。`;
-      case "en-XA":
-        return `[Ŕéɱöṽé ${title}? Îţš šáṽéð ðáţá ĝöéš ţöö. ~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Remove ‬${title}‮? Its saved data goes too.‬`;
-    }
-    return `Remove ${title}? Its saved data goes too.`;
-  }
-  function panelRemoveQuestionAdded(input2) {
-    const maker = input2.maker;
-    const title = input2.title;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة ${title} من ${maker}؟ تُحذف بياناتها المحفوظة، وإضافتها مجددًا تسألك من جديد.`;
-      case "cs":
-        return `Odebrat panel ${title} od autora ${maker}? Smažou se jeho uložená data a jeho opětovné přidání bude znovu vyžadovat váš souhlas.`;
-      case "de":
-        return `${title} von ${maker} entfernen? Seine gespeicherten Daten werden gelöscht, und wenn du es wieder hinzufügst, wirst du erneut gefragt.`;
-      case "es":
-        return `¿Quitar ${title} de ${maker}? Sus datos guardados se borran y, si lo vuelves a añadir, se te pregunta de nuevo.`;
-      case "fr":
-        return `Retirer ${title} de ${maker} ? Ses données enregistrées sont supprimées, et l’ajouter de nouveau vous redemande votre accord.`;
-      case "ja":
-        return `${maker} の ${title} を削除しますか？保存されたデータは削除され、もう一度追加するときは改めて確認します。`;
-      case "ko":
-        return `${maker}의 ${title}을(를) 제거할까요? 저장된 데이터가 삭제되며, 다시 추가할 때 다시 묻습니다.`;
-      case "pl":
-        return `Usunąć panel ${title} od ${maker}? Jego zapisane dane znikną, a przy ponownym dodaniu znów pojawi się pytanie o zgodę.`;
-      case "pt-BR":
-        return `Remover ${title} de ${maker}? Os dados salvos dele são apagados, e adicioná-lo de novo pergunta a você outra vez.`;
-      case "ru":
-        return `Удалить панель ${title} от ${maker}? Её сохранённые данные удалятся, а при повторном добавлении вас снова спросят.`;
-      case "vi":
-        return `Gỡ bỏ ${title} của ${maker}? Dữ liệu đã lưu của bảng sẽ bị xóa, và khi thêm lại ứng dụng sẽ hỏi lại bạn.`;
-      case "zh-Hans":
-        return `移除 ${maker} 的 ${title}？它保存的数据会被删除，再次添加时会重新征求你的同意。`;
-      case "zh-Hant":
-        return `移除 ${maker} 的 ${title}？它儲存的資料會被刪除，再次新增時會重新徵求你的同意。`;
-      case "en-XA":
-        return `[Ŕéɱöṽé ${title} ƀý ${maker}? Îţš šáṽéð ðáţá ĝöéš, áñð áððîñĝ îţ áĝáîñ ášķš ýöû áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Remove ‬${title}‮ by ‬${maker}‮? Its saved data goes, and adding it again asks you again.‬`;
-    }
-    return `Remove ${title} by ${maker}? Its saved data goes, and adding it again asks you again.`;
   }
   function panelRemoveQuestionAddedShared(input2) {
     const maker = input2.maker;
@@ -167462,6 +167848,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Remove ‬${title}‮? Its saved data stays with the other panel.‬`;
     }
     return `Remove ${title}? Its saved data stays with the other panel.`;
+  }
+  function panelRemoveTitle(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة ${title}؟`;
+      case "cs":
+        return `Odebrat panel ${title}?`;
+      case "de":
+        return `${title} entfernen?`;
+      case "es":
+        return `¿Quitar ${title}?`;
+      case "fr":
+        return `Retirer ${title} ?`;
+      case "ja":
+        return `${title} を削除しますか？`;
+      case "ko":
+        return `${title}을(를) 제거할까요?`;
+      case "pl":
+        return `Usunąć panel ${title}?`;
+      case "pt-BR":
+        return `Remover ${title}?`;
+      case "ru":
+        return `Удалить панель ${title}?`;
+      case "vi":
+        return `Gỡ bỏ ${title}?`;
+      case "zh-Hans":
+        return `移除 ${title}？`;
+      case "zh-Hant":
+        return `移除 ${title}？`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${title}? ~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${title}‮?‬`;
+    }
+    return `Remove ${title}?`;
+  }
+  function panelRemoveTitleAdded(input2) {
+    const maker = input2.maker;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة ${title} من ${maker}؟`;
+      case "cs":
+        return `Odebrat panel ${title} od autora ${maker}?`;
+      case "de":
+        return `${title} von ${maker} entfernen?`;
+      case "es":
+        return `¿Quitar ${title} de ${maker}?`;
+      case "fr":
+        return `Retirer ${title} de ${maker} ?`;
+      case "ja":
+        return `${maker} の ${title} を削除しますか？`;
+      case "ko":
+        return `${maker}의 ${title}을(를) 제거할까요?`;
+      case "pl":
+        return `Usunąć panel ${title} od ${maker}?`;
+      case "pt-BR":
+        return `Remover ${title} de ${maker}?`;
+      case "ru":
+        return `Удалить панель ${title} от ${maker}?`;
+      case "vi":
+        return `Gỡ bỏ ${title} của ${maker}?`;
+      case "zh-Hans":
+        return `移除 ${maker} 的 ${title}？`;
+      case "zh-Hant":
+        return `移除 ${maker} 的 ${title}？`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${title} ƀý ${maker}? ~~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${title}‮ by ‬${maker}‮?‬`;
+    }
+    return `Remove ${title} by ${maker}?`;
   }
   function panelRemoveZone() {
     switch (currentLanguage()) {
@@ -236450,6 +236909,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Delete`;
   }
+  function settingsAutomationDeleteAsk(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تريد حذف «${name}»؟`;
+      case "cs":
+        return `Smazat „${name}“?`;
+      case "de":
+        return `„${name}“ löschen?`;
+      case "es":
+        return `¿Eliminar «${name}»?`;
+      case "fr":
+        return `Supprimer « ${name} » ?`;
+      case "ja":
+        return `「${name}」を削除しますか？`;
+      case "ko":
+        return `‘${name}’을(를) 삭제할까요?`;
+      case "pl":
+        return `Usunąć „${name}”?`;
+      case "pt-BR":
+        return `Excluir “${name}”?`;
+      case "ru":
+        return `Удалить «${name}»?`;
+      case "vi":
+        return `Xóa “${name}”?`;
+      case "zh-Hans":
+        return `删除“${name}”？`;
+      case "zh-Hant":
+        return `刪除「${name}」？`;
+      case "en-XA":
+        return `[Ðéļéţé “${name}”? ~~~~]`;
+      case "ar-XB":
+        return `‮Delete “‬${name}‮”?‬`;
+    }
+    return `Delete “${name}”?`;
+  }
   function settingsAutomationDeleteForGood() {
     switch (currentLanguage()) {
       case "ar":
@@ -236484,6 +236979,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Delete for good‬`;
     }
     return `Delete for good`;
+  }
+  function settingsAutomationDeleteGoes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحذف HeyGM هذه المهمة مع إعداداتها وملاحظاتها، ولن تعمل مرة أخرى.`;
+      case "cs":
+        return `HeyGM smaže tuto úlohu i s nastavením a poznámkami a už se nikdy nespustí.`;
+      case "de":
+        return `HeyGM löscht diesen Job mit seinen Einstellungen und Notizen, und er läuft nie wieder.`;
+      case "es":
+        return `HeyGM elimina este trabajo con sus ajustes y notas, y no volverá a ejecutarse.`;
+      case "fr":
+        return `HeyGM supprime ce travail avec ses réglages et ses notes, et il ne s’exécutera plus jamais.`;
+      case "ja":
+        return `HeyGM はこのジョブを設定とメモごと削除します。二度と実行されません。`;
+      case "ko":
+        return `HeyGM이 이 작업을 설정과 메모까지 삭제하며, 다시는 실행되지 않습니다.`;
+      case "pl":
+        return `HeyGM usunie to zadanie razem z ustawieniami i notatkami i nigdy więcej go nie uruchomi.`;
+      case "pt-BR":
+        return `O HeyGM exclui este trabalho com os ajustes e as notas, e ele nunca mais será executado.`;
+      case "ru":
+        return `HeyGM удалит это задание вместе с настройками и заметками, и оно больше никогда не запустится.`;
+      case "vi":
+        return `HeyGM xóa công việc này cùng cài đặt và ghi chú của nó, và nó sẽ không bao giờ chạy lại.`;
+      case "zh-Hans":
+        return `HeyGM 会删除这个任务及其设置和笔记，它不会再运行。`;
+      case "zh-Hant":
+        return `HeyGM 會刪除這個工作及其設定和筆記，它不會再執行。`;
+      case "en-XA":
+        return `[ĤéýĜṀ ðéļéţéš ţĥîš ĵöƀ ŵîţĥ îţš šéţţîñĝš áñð ñöţéš, áñð îţ ñéṽéŕ ŕûñš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM deletes this job with its settings and notes, and it never runs again.‬`;
+    }
+    return `HeyGM deletes this job with its settings and notes, and it never runs again.`;
   }
   function settingsAutomationDeliveryCancelled() {
     switch (currentLanguage()) {
@@ -328373,6 +328903,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What would leave ${place2}`;
   }
+  function settingsSignInAgainAfter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لاستخدامه مجددًا، ستسجّل الدخول من جديد.`;
+      case "cs":
+        return `Chcete-li to znovu používat, přihlásíte se znovu.`;
+      case "de":
+        return `Um es wieder zu nutzen, melden Sie sich neu an.`;
+      case "es":
+        return `Para volver a usarlo, hay que iniciar sesión de nuevo.`;
+      case "fr":
+        return `Pour l’utiliser à nouveau, il faudra se reconnecter.`;
+      case "ja":
+        return `また使うには、もう一度サインインします。`;
+      case "ko":
+        return `다시 쓰려면 다시 로그인해야 합니다.`;
+      case "pl":
+        return `Aby znów tego użyć, trzeba zalogować się ponownie.`;
+      case "pt-BR":
+        return `Para usar de novo, é preciso entrar outra vez.`;
+      case "ru":
+        return `Чтобы пользоваться снова, нужно будет войти ещё раз.`;
+      case "vi":
+        return `Để dùng lại, bạn cần đăng nhập lại.`;
+      case "zh-Hans":
+        return `想再用，需要重新登录。`;
+      case "zh-Hant":
+        return `想再用，需要重新登入。`;
+      case "en-XA":
+        return `[Ţö ûšé îţ áĝáîñ, ýöû šîĝñ îñ áĝáîñ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To use it again, you sign in again.‬`;
+    }
+    return `To use it again, you sign in again.`;
+  }
   function settingsSoundAmbientMusic() {
     switch (currentLanguage()) {
       case "ar":
@@ -407141,6 +407706,148 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Quit HeyGM`;
   }
+  function uiAgreeAsk(input2) {
+    const phrase = input2.phrase;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب «${phrase}» للمتابعة`;
+      case "cs":
+        return `Pro pokračování napište „${phrase}“`;
+      case "de":
+        return `Tippe „${phrase}“, um weiterzumachen`;
+      case "es":
+        return `Escribe «${phrase}» para continuar`;
+      case "fr":
+        return `Saisissez « ${phrase} » pour continuer`;
+      case "ja":
+        return `続けるには「${phrase}」と入力してください`;
+      case "ko":
+        return `계속하려면 ‘${phrase}’라고 입력하세요`;
+      case "pl":
+        return `Wpisz „${phrase}”, aby przejść dalej`;
+      case "pt-BR":
+        return `Digite “${phrase}” para continuar`;
+      case "ru":
+        return `Введите «${phrase}», чтобы продолжить`;
+      case "vi":
+        return `Nhập “${phrase}” để tiếp tục`;
+      case "zh-Hans":
+        return `输入“${phrase}”以继续`;
+      case "zh-Hant":
+        return `輸入「${phrase}」以繼續`;
+      case "en-XA":
+        return `[Ţýþé “${phrase}” ţö ĝö öñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Type “‬${phrase}‮” to go on‬`;
+    }
+    return `Type “${phrase}” to go on`;
+  }
+  function uiAgreeMade(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سيُحذف «${name}». لاستعادته عليك أن تصنعه من جديد.`;
+      case "cs":
+        return `„${name}“ se smaže. Chcete-li to zpět, musíte to vytvořit znovu.`;
+      case "de":
+        return `„${name}“ wird gelöscht. Wenn Sie es wieder möchten, müssen Sie es neu erstellen.`;
+      case "es":
+        return `Se elimina «${name}». Para volver a tenerlo, hay que crearlo de nuevo.`;
+      case "fr":
+        return `« ${name} » est supprimé. Pour le retrouver, il faut le recréer.`;
+      case "ja":
+        return `「${name}」は削除されます。また使うには作り直しが必要です。`;
+      case "ko":
+        return `“${name}”이(가) 삭제됩니다. 다시 쓰려면 새로 만들어야 합니다.`;
+      case "pl":
+        return `„${name}” zostanie usunięte. Aby to odzyskać, trzeba to zrobić od nowa.`;
+      case "pt-BR":
+        return `“${name}” será excluído. Para ter de novo, é preciso criar outra vez.`;
+      case "ru":
+        return `«${name}» будет удалено. Чтобы вернуть, придётся создать заново.`;
+      case "vi":
+        return `“${name}” sẽ bị xóa. Muốn có lại thì phải tạo lại.`;
+      case "zh-Hans":
+        return `“${name}”将被删除。想再用，就得重新制作。`;
+      case "zh-Hant":
+        return `「${name}」會被刪除。想再用，就得重新製作。`;
+      case "en-XA":
+        return `[“${name}” îš ðéļéţéð. Ţö ĥáṽé îţ áĝáîñ, ýöû ĥáṽé ţö ɱáķé îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${name}‮” is deleted. To have it again, you have to make it again.‬`;
+    }
+    return `“${name}” is deleted. To have it again, you have to make it again.`;
+  }
+  function uiAgreeNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن التراجع عن هذا.`;
+      case "cs":
+        return `Tohle nejde vrátit zpět.`;
+      case "de":
+        return `Das lässt sich nicht rückgängig machen.`;
+      case "es":
+        return `Esto no se puede deshacer.`;
+      case "fr":
+        return `Cette action est irréversible.`;
+      case "ja":
+        return `この操作は元に戻せません。`;
+      case "ko":
+        return `이 작업은 되돌릴 수 없습니다.`;
+      case "pl":
+        return `Tego nie można cofnąć.`;
+      case "pt-BR":
+        return `Isso não pode ser desfeito.`;
+      case "ru":
+        return `Это нельзя отменить.`;
+      case "vi":
+        return `Không thể hoàn tác việc này.`;
+      case "zh-Hans":
+        return `此操作无法撤销。`;
+      case "zh-Hant":
+        return `此操作無法復原。`;
+      case "en-XA":
+        return `[Ţĥîš çáñ'ţ ƀé ûñðöñé. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮This can't be undone.‬`;
+    }
+    return `This can't be undone.`;
+  }
+  function uiAgreePhrase() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوافق`;
+      case "cs":
+        return `Souhlasím`;
+      case "de":
+        return `Ich stimme zu`;
+      case "es":
+        return `Acepto`;
+      case "fr":
+        return `J’accepte`;
+      case "ja":
+        return `同意します`;
+      case "ko":
+        return `동의합니다`;
+      case "pl":
+        return `Zgadzam się`;
+      case "pt-BR":
+        return `Concordo`;
+      case "ru":
+        return `Подтверждаю`;
+      case "vi":
+        return `Tôi đồng ý`;
+      case "zh-Hans":
+        return `我同意`;
+      case "zh-Hant":
+        return `我同意`;
+      case "en-XA":
+        return `[Î áĝŕéé ~~~]`;
+      case "ar-XB":
+        return `‮I agree‬`;
+    }
+    return `I agree`;
+  }
   function uiButtonPending() {
     switch (currentLanguage()) {
       case "ar":
@@ -409396,6 +410103,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Zoom out‬`;
     }
     return `Zoom out`;
+  }
+  function uiHoldHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط مطولًا. النقرة تسأل أولًا.`;
+      case "cs":
+        return `Stiskněte a podržte. Kliknutí se nejdřív zeptá.`;
+      case "de":
+        return `Gedrückt halten. Ein Klick fragt erst nach.`;
+      case "es":
+        return `Mantén pulsado. Un clic pregunta primero.`;
+      case "fr":
+        return `Maintenez appuyé. Un clic demande d’abord.`;
+      case "ja":
+        return `長押しします。クリックだと先に確認します。`;
+      case "ko":
+        return `길게 누르세요. 클릭하면 먼저 물어봅니다.`;
+      case "pl":
+        return `Naciśnij i przytrzymaj. Kliknięcie najpierw zapyta.`;
+      case "pt-BR":
+        return `Pressione e segure. Um clique pergunta primeiro.`;
+      case "ru":
+        return `Нажмите и удерживайте. Щелчок сначала спросит.`;
+      case "vi":
+        return `Nhấn và giữ. Nhấp một lần sẽ hỏi trước.`;
+      case "zh-Hans":
+        return `按住不放。单击会先询问。`;
+      case "zh-Hant":
+        return `按住不放。點一下會先詢問。`;
+      case "en-XA":
+        return `[Þŕéšš áñð ĥöļð. Å çļîçķ ášķš ƒîŕšţ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press and hold. A click asks first.‬`;
+    }
+    return `Press and hold. A click asks first.`;
+  }
+  function uiHoldKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استمر في الضغط…`;
+      case "cs":
+        return `Držte dál…`;
+      case "de":
+        return `Weiter halten …`;
+      case "es":
+        return `Sigue pulsando…`;
+      case "fr":
+        return `Gardez appuyé…`;
+      case "ja":
+        return `そのまま長押し…`;
+      case "ko":
+        return `계속 누르세요…`;
+      case "pl":
+        return `Trzymaj dalej…`;
+      case "pt-BR":
+        return `Continue segurando…`;
+      case "ru":
+        return `Держите дальше…`;
+      case "vi":
+        return `Giữ tiếp…`;
+      case "zh-Hans":
+        return `继续按住…`;
+      case "zh-Hant":
+        return `繼續按住…`;
+      case "en-XA":
+        return `[Ķééþ ĥöļðîñĝ… ~~~~~]`;
+      case "ar-XB":
+        return `‮Keep holding…‬`;
+    }
+    return `Keep holding…`;
   }
   function uiLogReaderClose() {
     switch (currentLanguage()) {
@@ -427927,6 +428704,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardShareDetailsLead,
     cardShareDetailsNone,
     cardShareEnd,
+    cardShareEndGone,
+    cardShareEndTitle,
     cardShareFirstWeek,
     cardShareFirstWeekGrows,
     cardShareHideHeading,
@@ -429543,6 +430322,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameFirstVersionTask,
     gameFirstWait,
     gameFolderRefused,
+    gameForgetAsk,
+    gameForgetHold,
     gameFoundAdds,
     gameFoundEngine,
     gameFoundNoEngine,
@@ -429929,6 +430710,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameReleasedSay,
     gameReleasedTitle,
     gameReleasedWhy,
+    gameRemoveAsk,
+    gameRemoveAskName,
+    gameRemoveHold,
+    gameRemoveHoldName,
     gameResume,
     gameRetryHint,
     gameRetryTitle,
@@ -429974,6 +430759,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameSkillRelease,
     gameSkip,
     gameSkipStep,
+    gameSkipStepAsk,
+    gameSkipStepHold,
     gameSmallExample,
     gameSmallHint,
     gameSmallLabel,
@@ -430439,7 +431226,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsGoogleOtherAccountGone,
     integrationsGoogleOtherAccountLead,
     integrationsGoogleOtherAccountNotNow,
-    integrationsGoogleRemoveCancel,
     integrationsGoogleRemoveOthers,
     integrationsGoogleServiceCalendar,
     integrationsGoogleServiceDocs,
@@ -430547,6 +431333,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsMcpWindowsOpensWithApp,
     integrationsPlaceChanges,
     integrationsPlaceRemovals,
+    integrationsRemoveGone,
+    integrationsRemoveTitle,
     integrationsSignInAgain,
     integrationsSignInCancel,
     integrationsSignInCancelled,
@@ -431012,12 +431800,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelRemoveCancel,
     panelRemoveConfirm,
     panelRemoveFailed,
+    panelRemoveGone,
+    panelRemoveGoneAdded,
     panelRemoveNamed,
     panelRemoveOk,
-    panelRemoveQuestion,
-    panelRemoveQuestionAdded,
     panelRemoveQuestionAddedShared,
     panelRemoveQuestionShared,
+    panelRemoveTitle,
+    panelRemoveTitleAdded,
     panelRemoveZone,
     panelRemoving,
     panelRetry,
@@ -432740,7 +433530,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationCostWatch,
     settingsAutomationCostWeek,
     settingsAutomationDelete,
+    settingsAutomationDeleteAsk,
     settingsAutomationDeleteForGood,
+    settingsAutomationDeleteGoes,
     settingsAutomationDeliveryCancelled,
     settingsAutomationDeliveryHandled,
     settingsAutomationDeliveryRetrying,
@@ -435200,6 +435992,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSharingTerms,
     settingsSharingUpdateCheck,
     settingsSharingWhatWouldLeave,
+    settingsSignInAgainAfter,
     settingsSoundAmbientMusic,
     settingsSoundAmbientMusicDescription,
     settingsSoundHeading,
@@ -437276,6 +438069,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     timelineConversationStarted,
     trayOpen,
     trayQuit,
+    uiAgreeAsk,
+    uiAgreeMade,
+    uiAgreeNote,
+    uiAgreePhrase,
     uiButtonPending,
     uiCallArmed,
     uiCallConnecting,
@@ -437332,6 +438129,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiFileViewerUnreadable,
     uiFileViewerZoomIn,
     uiFileViewerZoomOut,
+    uiHoldHint,
+    uiHoldKeep,
     uiLogReaderClose,
     uiLogReaderDone,
     uiLogReaderFrom,
@@ -438961,6 +439760,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardShareDetailsLead": [],
     "cardShareDetailsNone": [],
     "cardShareEnd": [],
+    "cardShareEndGone": [],
+    "cardShareEndTitle": [],
     "cardShareFirstWeek": ["days", "fullDays", "fullLinks", "links"],
     "cardShareFirstWeekGrows": ["date", "days", "fullDays", "fullLinks", "links"],
     "cardShareHideHeading": [],
@@ -440577,6 +441378,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameFirstVersionTask": ["name"],
     "gameFirstWait": [],
     "gameFolderRefused": ["path"],
+    "gameForgetAsk": [],
+    "gameForgetHold": [],
     "gameFoundAdds": [],
     "gameFoundEngine": ["engine"],
     "gameFoundNoEngine": [],
@@ -440963,6 +441766,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameReleasedSay": [],
     "gameReleasedTitle": [],
     "gameReleasedWhy": [],
+    "gameRemoveAsk": [],
+    "gameRemoveAskName": ["name"],
+    "gameRemoveHold": [],
+    "gameRemoveHoldName": ["name"],
     "gameResume": ["name"],
     "gameRetryHint": [],
     "gameRetryTitle": [],
@@ -441008,6 +441815,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameSkillRelease": [],
     "gameSkip": [],
     "gameSkipStep": [],
+    "gameSkipStepAsk": ["step"],
+    "gameSkipStepHold": [],
     "gameSmallExample": [],
     "gameSmallHint": [],
     "gameSmallLabel": [],
@@ -441473,7 +442282,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsGoogleOtherAccountGone": [],
     "integrationsGoogleOtherAccountLead": ["account", "row"],
     "integrationsGoogleOtherAccountNotNow": [],
-    "integrationsGoogleRemoveCancel": [],
     "integrationsGoogleRemoveOthers": ["account"],
     "integrationsGoogleServiceCalendar": [],
     "integrationsGoogleServiceDocs": [],
@@ -441581,6 +442389,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsMcpWindowsOpensWithApp": ["file"],
     "integrationsPlaceChanges": ["project"],
     "integrationsPlaceRemovals": ["project"],
+    "integrationsRemoveGone": [],
+    "integrationsRemoveTitle": ["name"],
     "integrationsSignInAgain": [],
     "integrationsSignInCancel": [],
     "integrationsSignInCancelled": [],
@@ -442046,12 +442856,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelRemoveCancel": [],
     "panelRemoveConfirm": [],
     "panelRemoveFailed": ["title"],
+    "panelRemoveGone": [],
+    "panelRemoveGoneAdded": [],
     "panelRemoveNamed": ["title"],
     "panelRemoveOk": [],
-    "panelRemoveQuestion": ["title"],
-    "panelRemoveQuestionAdded": ["maker", "title"],
     "panelRemoveQuestionAddedShared": ["maker", "title"],
     "panelRemoveQuestionShared": ["title"],
+    "panelRemoveTitle": ["title"],
+    "panelRemoveTitleAdded": ["maker", "title"],
     "panelRemoveZone": [],
     "panelRemoving": [],
     "panelRetry": [],
@@ -443774,7 +444586,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationCostWatch": ["count", "perHour"],
     "settingsAutomationCostWeek": ["count"],
     "settingsAutomationDelete": [],
+    "settingsAutomationDeleteAsk": ["name"],
     "settingsAutomationDeleteForGood": [],
+    "settingsAutomationDeleteGoes": [],
     "settingsAutomationDeliveryCancelled": [],
     "settingsAutomationDeliveryHandled": [],
     "settingsAutomationDeliveryRetrying": [],
@@ -446234,6 +447048,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSharingTerms": [],
     "settingsSharingUpdateCheck": [],
     "settingsSharingWhatWouldLeave": ["place"],
+    "settingsSignInAgainAfter": [],
     "settingsSoundAmbientMusic": [],
     "settingsSoundAmbientMusicDescription": [],
     "settingsSoundHeading": [],
@@ -448310,6 +449125,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "timelineConversationStarted": [],
     "trayOpen": [],
     "trayQuit": [],
+    "uiAgreeAsk": ["phrase"],
+    "uiAgreeMade": ["name"],
+    "uiAgreeNote": [],
+    "uiAgreePhrase": [],
     "uiButtonPending": [],
     "uiCallArmed": [],
     "uiCallConnecting": [],
@@ -448366,6 +449185,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiFileViewerUnreadable": [],
     "uiFileViewerZoomIn": [],
     "uiFileViewerZoomOut": [],
+    "uiHoldHint": [],
+    "uiHoldKeep": [],
     "uiLogReaderClose": [],
     "uiLogReaderDone": [],
     "uiLogReaderFrom": ["title"],

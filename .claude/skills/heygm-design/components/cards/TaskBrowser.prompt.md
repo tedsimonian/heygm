@@ -160,7 +160,7 @@ One `--text-sm` `--fg-2` line leads: `They stay in that computer's browser profi
 A row shows the site, when the person signed in there (`signed in today`, `signed in yesterday`, `signed in Oct 4`) and the site's rule at the end; opening it offers `Later tasks` in `--text-xs` `--fg-2` with a select of `Ask me each time` and `Use it without asking`, and a small secondary Button `Remove`.
 Below the lists a `--text-xs` `--fg-3` line says that a rule covers every project on that computer and never a payment or a final submission.
 Remove takes the row away at once and signs that computer's kept profile out of the site; there is no undo.
-Under each computer's list, one row, with an empty list too: `--text-xs` `--fg-3` words saying what Remove all does there, and a small secondary Button `Remove all`, which asks on itself first with `Keep everything` (secondary, takes focus) beside a danger `Remove all`.
+Under each computer's list, one row, with an empty list too: `--text-xs` `--fg-3` words saying what Remove all does there, and a small `Remove all` that is held (`../core/HoldButton.prompt.md`); a click asks on itself first with `Keep everything` (secondary, takes focus) beside a danger `Remove all`.
 With none, the box holds one `--text-sm` `--fg-3` line: `None yet. A site is added when you sign in to it in a task's browser and give the page back.` It never lists the person's own browser's sign-ins, the GM's subscription sign-ins, or anything typed.
 
 **More** opens a `RowMenu` under its button (`../core/RowMenu.prompt.md`):

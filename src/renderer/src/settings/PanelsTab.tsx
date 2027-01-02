@@ -11,6 +11,7 @@ import { useProjectFocus } from "../app/projectFocus";
 import { useQuietStudio } from "../app/side/sideStore";
 import { Button, focusWithRing, KeyCap, MicroLabel, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { HoldButton } from "../design/core/HoldButton";
 import type { SidePanelContribution } from "../plugins/contributions";
 import { knownArrangedPanels, pluginHost, useContributions } from "../plugins/host";
 import {
@@ -27,7 +28,7 @@ import {
 } from "../plugins/panelMoveKeys";
 import { panelRail } from "../plugins/panelRail";
 import { createRemoveFlow, removablePanel, useRemoveFlow } from "../plugins/panelRemoveQuestion";
-import { RemoveQuestion } from "../plugins/RemoveQuestion";
+import { asksInBox, RemoveBox, RemoveQuestion } from "../plugins/RemoveQuestion";
 import { railFolds } from "../plugins/railFolds";
 import { railStore, useRailLayout } from "../plugins/railStore";
 import { RowKeptLine, RowRemoveButton } from "./PanelRowRemove";
@@ -156,7 +157,8 @@ export function PanelsTab() {
     [],
   );
   const question = useRemoveFlow(removeFlow);
-  const asked = question.kind === "idle" ? null : question.panel.id;
+  // A box over the window leaves its row as it is.
+  const asked = question.kind === "idle" || asksInBox(question) ? null : question.panel.id;
   // The row focus goes to once the question ends: its own, or after a removal the one in its place.
   const askedFrom = useRef<{ id: string; next: string[] } | null>(null);
   const [kept, setKept] = useState<{ id: string; kind: "app" | "runbook" } | null>(null);
@@ -216,6 +218,8 @@ export function PanelsTab() {
       id,
       next: [...order.slice(at + 1), ...order.slice(0, Math.max(at, 0)).reverse()],
     };
+    // The box gives focus back to the row, never to the button inside it.
+    document.querySelector<HTMLElement>(`[data-panels-row="${CSS.escape(id)}"]`)?.focus();
     removeFlow.dispatch({ kind: "ask", panel: removable });
   };
 
@@ -303,6 +307,7 @@ export function PanelsTab() {
 
   return (
     <div data-panels-settings="">
+      <RemoveBox state={question} flow={removeFlow} />
       <p
         style={{
           margin: `0 0 ${ROW_GAP}`,
@@ -587,23 +592,33 @@ export function PanelsTab() {
       </p>
       <ProjectPanelGroup />
       <div style={{ marginTop: SECTION_GAP }}>
-        <Button
-          variant={resetArmed ? "danger" : "ghost"}
-          size="sm"
-          data-panels-reset=""
-          disabled={atDefaults && !resetArmed}
-          onClick={() => {
-            if (!resetArmed) {
-              setResetArmed(true);
-              return;
-            }
-            setResetArmed(false);
-            railStore.resetArrangement(known);
-          }}
-          onBlur={() => setResetArmed(false)}
-        >
-          {resetArmed ? PANELS_WORDS.confirmReset : PANELS_WORDS.reset}
-        </Button>
+        {resetArmed ? (
+          <Button
+            variant="danger"
+            size="sm"
+            autoFocus
+            data-panels-reset=""
+            onClick={() => {
+              setResetArmed(false);
+              railStore.resetArrangement(known);
+            }}
+            onBlur={() => setResetArmed(false)}
+          >
+            {PANELS_WORDS.confirmReset}
+          </Button>
+        ) : (
+          <HoldButton
+            name="panels-reset"
+            variant="ghost"
+            size="sm"
+            data-panels-reset=""
+            disabled={atDefaults}
+            onAsk={() => setResetArmed(true)}
+            onDone={() => railStore.resetArrangement(known)}
+          >
+            {PANELS_WORDS.reset}
+          </HoldButton>
+        )}
       </div>
     </div>
   );

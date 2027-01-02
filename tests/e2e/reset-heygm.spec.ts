@@ -11,6 +11,7 @@ import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { startedLine, taskKey } from "./rails";
+import { agree, agreeBox, goBack } from "./safePress";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -165,15 +166,16 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
       expect(existsSync(join(userDataDir, SENTINEL))).toBe(true);
     };
 
-    await test.step("Keep everything has focus, so Enter resets nothing", async () => {
+    await test.step("Enter without the words resets nothing, and Keep everything closes the box", async () => {
       await resetButton().click();
-      const question = row.locator("[data-reset-question]");
+      const question = agreeBox(page, "reset");
       await expect(question).toContainText(m.settingsGeneralResetKeeps());
       await expect(question).toContainText(m.settingsGeneralResetOpenTasks({ count: 1 }));
-      const keep = row.getByRole("button", { name: m.settingsGeneralResetKeep(), exact: true });
-      await expect(keep).toBeFocused();
+      await expect(question.locator("[data-agree-words]")).toBeFocused();
       await page.keyboard.press("Enter");
-      await expect(question).toHaveCount(0);
+      await expect(question).toBeVisible();
+      await expect(question.locator("[data-agree-act]")).toBeDisabled();
+      await goBack(page, "reset");
       await expect(resetButton()).toBeFocused();
       untouched();
     });
@@ -187,8 +189,8 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
       });
       const before = await confirmations();
       await resetButton().click();
-      await row.getByRole("button", { name: m.settingsGeneralReset(), exact: true }).click();
-      await expect(row.locator("[data-reset-question]")).toHaveCount(0);
+      await agree(page, "reset");
+      await expect(agreeBox(page, "reset")).toHaveCount(0);
       await expect(resetButton()).toBeFocused();
       expect(await confirmations()).toBe(before + 1);
       untouched();
@@ -201,7 +203,7 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
       });
       const exited = new Promise<void>((done) => app.process().once("exit", () => done()));
       await resetButton().click();
-      await row.getByRole("button", { name: m.settingsGeneralReset(), exact: true }).click();
+      await agree(page, "reset");
       await exited;
       expect(existsSync(mark)).toBe(true);
       expect(existsSync(removed)).toBe(true);

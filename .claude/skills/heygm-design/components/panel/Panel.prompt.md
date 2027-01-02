@@ -119,15 +119,17 @@ A move never changes the panel's collapse choice.
 A panel the person's helpers built, or one they added from elsewhere, can be removed; the app's own panels and a guide's panels can only be hidden.
 On a rail, holding a removable panel shows a remove zone above the message box, `--space-3` over its top edge: as wide as the message box and 40 px high, a 1 px dashed `--line-2` outline at `--radius-l` with no fill, and centered in it a 14 px Lucide trash-2 and "Drop here to remove", both `--text-sm` / `--fg-3`.
 With the pointer inside, its outline turns solid `--danger` on `--danger-dim`, its icon and words turn `--danger` and read "Remove {title}", and the ghost and the rail line go, so one lit color shows at a time.
-Letting go on the zone puts the panel back in its place, and the zone's place shows the question as a quiet bar of the same width: `--bg-2`, a 1 px `--line-1` border, `--radius-l`, `--shadow-2`, its sentence at `--text-sm` / `--fg-1` and, at its end, a `secondary` `sm` Cancel and a `danger` `sm` Remove.
-The sentence is "Remove {title}?
-Its saved data goes too."; for a panel added from elsewhere, "Remove {title} by {maker}?
-Its saved data goes, and adding it again asks you again."
+Letting go on the zone puts the panel back in its place and asks.
+A panel takes its saved data along, which nobody can bring back, so the typed box asks (`../core/AgreeDialog`): "Remove {title}?" and "Its saved data goes too."; for a panel added from elsewhere, "Remove {title} by {maker}?" and "Its saved data goes, and adding it again asks you again."
+Go back or Escape closes it with focus back on the panel's chevron.
+Where the saved data stays with another panel, the zone's place shows the question as a quiet bar of the same width: `--bg-2`, a 1 px `--line-1` border, `--radius-l`, `--shadow-2`, its sentence at `--text-sm` / `--fg-1` and, at its end, a `secondary` `sm` Cancel and a `danger` `sm` Remove.
+Its sentence is "Remove {title}?
+Its saved data stays with the other panel."
 Cancel has focus, so Enter never removes; Cancel, Escape or a press outside the bar closes it with focus back on the panel's chevron.
 Remove reads "Removing..." while it runs; then focus goes to the next panel's chevron on that rail, else the message box.
 A panel a helper is building right now is not removed: the bar says "{title} is being built by {task}.
 Remove it once that task's turn ends.", the task's key a link to it, with one `secondary` `sm` OK.
-From the keyboard, ⌫ or Delete on the chevron asks the same question in the zone's place.
+From the keyboard, ⌫ or Delete on the chevron asks the same question.
 In Settings the row asks for itself (`components/core/PanelsSettings.prompt.md`, "Removing a row").
 
 **When a rail runs out of room.**

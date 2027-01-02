@@ -24,6 +24,7 @@ import { handoverCard, leaveSettings, offeredCard } from "./handoverCards";
 import { askGm } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
+import { agree, agreeBox } from "./safePress";
 import { X_SEARCH_MARKER, xSearch } from "./scenarios/xSearch";
 import { launchSecrets } from "./secretsHarness";
 import { settingsSection } from "./settings";
@@ -212,10 +213,7 @@ test("X connects through the person's own app from its setup by keys, and its ro
           row.getByRole("button", { name: SAVED_OUTSIDE_DATA_WORDS.delete, exact: true }),
           "Enter",
         );
-        await pressKey(
-          row.getByRole("button", { name: SAVED_OUTSIDE_DATA_WORDS.confirm, exact: true }),
-          "Enter",
-        );
+        await agree(page, "outside-data");
       };
       // The GM's conversation holds X's search answer and nothing from Google.
       await remove(google);
@@ -265,6 +263,8 @@ test("X connects through the person's own app from its setup by keys, and its ro
         .getByRole("menu", { name: label })
         .getByRole("menuitem", { name: INTEGRATIONS_MCP_WORDS.remove });
       await pressKey(remove, "Enter");
+      await expect(agreeBox(page, "integration")).toContainText(m.integrationsRemoveGone());
+      await agree(page, "integration");
       await expect(row).toHaveCount(0);
       const note = tab.locator("[data-integration-x-removed]");
       await expect(note).toContainText(m.integrationsXRemoved());

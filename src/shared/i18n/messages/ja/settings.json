@@ -130,7 +130,9 @@
     "other": "週に約{count}回実行します。何も変わっていなくても、実行のたびにGMの1ターンになります。"
   },
   "settingsAutomationDelete": "削除",
+  "settingsAutomationDeleteAsk": "「{name}」を削除しますか？",
   "settingsAutomationDeleteForGood": "完全に削除",
+  "settingsAutomationDeleteGoes": "HeyGM はこのジョブを設定とメモごと削除します。二度と実行されません。",
   "settingsAutomationDeliveryCancelled": "キャンセル済み",
   "settingsAutomationDeliveryHandled": "対応済み",
   "settingsAutomationDeliveryRetrying": "再試行中",
@@ -2743,6 +2745,7 @@
   "settingsSharingTerms": "規約",
   "settingsSharingUpdateCheck": "レポートのオン・オフにかかわらず、新しいバージョンの確認では、このコンピューターを1日1回、月1回だけ数えます。名前も ID も含みません。",
   "settingsSharingWhatWouldLeave": "{place} から送られる内容",
+  "settingsSignInAgainAfter": "また使うには、もう一度サインインします。",
   "settingsSoundAmbientMusic": "音楽",
   "settingsSoundAmbientMusicDescription": "作業中の静かな音楽です。待っているものがあるとチャイムが鳴ります。",
   "settingsSoundHeading": "サウンド",

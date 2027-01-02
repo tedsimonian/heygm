@@ -354,7 +354,13 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
       },
       {
         channel: "gm:accounts:remove",
-        act: () => choose("Disconnect", "menuitem"),
+        act: async () => {
+          await choose("Disconnect", "menuitem");
+          // A click asks "Are you sure?" first; a hold would not.
+          await userEvent.click(
+            document.querySelector<HTMLElement>("[data-confirm-act]") as HTMLElement,
+          );
+        },
         unchanged: async () => {
           await expect.element(accountRow() as HTMLElement).toBeVisible();
         },

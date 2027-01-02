@@ -1718,7 +1718,18 @@ Read the owner's current rules before adding one.
 | Linear, Discord | the rules give no clear leave for this use | plus |
 
 The HeyGM command's box, the inbox's, sits under Connections, with no row and no chip: its switch turns it and its rule on the first time, and after that pauses and resumes it, keeping its key and notes ("The inbox").
-The Data section closes the tab, under the inbox: Delete Google content, and Delete X content while an X row is there, one row for each kind that deletes only that kind's words, each armed on the first press and run on the second, as Purge task data is ([Task retention](task-retention.md#words-from-outside)), and, while the inbox is kept, Delete HeyGM Inbox notes, armed and run the same way, which deletes its key and log.
+The Data section closes the tab,
+under the inbox:
+Delete Google content,
+and Delete X content while an X row is there,
+one row for each kind that deletes only that kind's words,
+each asking in the box that waits for typed words,
+as Purge task data does ([Task retention](task-retention.md#words-from-outside)),
+and,
+while the inbox is kept,
+Delete HeyGM Inbox notes,
+asked the same way,
+which deletes its key and log.
 Delete Google content shows whether or not Google is connected, since what the agents read can outlive a connection removed by an earlier version.
 Settings -> Projects holds no sign-in.
 A card's `open` effect that names `projects` with a forge host in `signIn` lands on this tab (`openedSection`), so older cards and the host's "Sign in to GitHub again" card still arrive where the sign-in lives, and so does one with `forgeSignInOn`, which starts that computer's own sign-in under its row; one naming GitHub by its kind, `signIn: "github"`, starts github.com's code sign-in as `github.com` does (`integrationSignIn`), and the card tool refuses a `sign_in` that names no sign-in; one with `signIn: "google"` lands here and opens the setup or notice for the first Google row, as that row's Sign in again does, or for a first account when none is connected, and the notice's accept opens Google's page.

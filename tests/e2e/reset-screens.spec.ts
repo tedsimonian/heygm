@@ -24,11 +24,18 @@ import { pressKeyEndingApp } from "./windowKeys";
 const question = (page: Page) =>
   page.getByRole("heading", { name: m.settingsGeneralResetQuestion() });
 
+const typedWords = (page: Page) =>
+  page.getByRole("textbox", { name: m.uiAgreeAsk({ phrase: m.uiAgreePhrase() }) });
+
 async function askAndKeep(page: Page) {
   await page.getByRole("button", { name: m.settingsGeneralReset() }).click();
   await expect(question(page)).toBeVisible();
-  await expect(page.getByRole("button", { name: m.settingsGeneralResetKeep() })).toBeFocused();
+  await expect(typedWords(page)).toBeFocused();
+  // The wrong words ask again.
+  await typedWords(page).fill("no");
   await page.keyboard.press("Enter");
+  await expect(typedWords(page)).toHaveValue("");
+  await page.getByRole("button", { name: m.settingsGeneralResetKeep() }).click();
   await expect(question(page)).toHaveCount(0);
 }
 
@@ -36,6 +43,7 @@ async function confirmReset(launched: LaunchedApp) {
   const exited = new Promise<void>((done) => launched.app.process().once("exit", () => done()));
   await launched.page.getByRole("button", { name: m.settingsGeneralReset() }).click();
   await expect(question(launched.page)).toBeVisible();
+  await typedWords(launched.page).fill(m.uiAgreePhrase());
   await launched.page
     .locator("main[data-reset-question]")
     .getByRole("button", { name: m.settingsGeneralReset() })
@@ -70,7 +78,7 @@ test("the saved-data refusal resets HeyGM once the person confirms", async () =>
     const { page, app } = launched;
     await expect(page.getByRole("heading", { name: SAVED_DATA_REFUSAL_TITLE })).toBeVisible();
 
-    await test.step("Keep everything has focus, so Enter resets nothing", async () => {
+    await test.step("the wrong words and Keep everything reset nothing", async () => {
       await askAndKeep(page);
       expect(existsSync(mark)).toBe(false);
     });
@@ -80,6 +88,7 @@ test("the saved-data refusal resets HeyGM once the person confirms", async () =>
         (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = false;
       });
       await page.getByRole("button", { name: m.settingsGeneralReset() }).click();
+      await typedWords(page).fill(m.uiAgreePhrase());
       await page
         .locator("main[data-reset-question]")
         .getByRole("button", { name: m.settingsGeneralReset() })

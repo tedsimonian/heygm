@@ -3871,7 +3871,7 @@ The tab after Usage, built to the agreed design in the design skill's `component
   so your GM never moves there or keeps a copy there."),
   and fixed as they are while it settles ("Wait until it finishes updating or being reached again.").
   A switch the GM's card opens arrives with its question already asked.
-- **Remove** asks once in place, with Keep it focused, so Enter never removes: "Remove MacBook Air?
+- **Remove** asks once in place, from a device's own button or menu, with Keep it focused, so Enter never removes: "Remove MacBook Air?
   It is cut off at once." over "To come back, it needs a new link." for a Mac that controls this GM; "Remove Mac mini?
   Its unmerged work comes here first." over "Its task on website stops.
   HeyGM then removes what it set up there, with its sign-ins." and "website runs on this computer after." for a computer that runs work in reach; and "Remove Mac mini?

@@ -4,23 +4,31 @@ import { SCREEN_ADDRESS, screenActionOf, screenBody } from "./screen";
 
 /**
  * The reset on the screens shown when HeyGM cannot open (docs/reset.md,
- * "Where a reset can start"): its question starts on Keep everything, so a
- * stray Return keeps everything, as the Settings row's question does.
+ * "Where a reset can start"): its question waits for the typed
+ * words, as the Settings row's box does.
  */
 const words = { title: "Title", message: "Message", next: "Next" };
 
 describe("the reset screen", () => {
   it("reads only its own buttons' answers", () => {
-    expect(screenActionOf(`${SCREEN_ADDRESS}?do=reset`)).toBe("reset");
+    const typed = encodeURIComponent(` ${m.uiAgreePhrase().toUpperCase()}`);
+    expect(screenActionOf(`${SCREEN_ADDRESS}?words=${typed}&do=reset`)).toBe("reset");
+    expect(screenActionOf(`${SCREEN_ADDRESS}?words=&do=keep`)).toBe("keep");
     expect(screenActionOf(`${SCREEN_ADDRESS}?do=wipe`)).toBeUndefined();
     expect(screenActionOf("https://example.com/?do=reset")).toBeUndefined();
   });
 
-  it("asks before it resets, with Keep everything focused", () => {
+  it("asks again when the words were not typed", () => {
+    expect(screenActionOf(`${SCREEN_ADDRESS}?do=reset`)).toBe("ask");
+    expect(screenActionOf(`${SCREEN_ADDRESS}?words=no&do=reset`)).toBe("ask");
+  });
+
+  it("asks for the typed words before it resets, and lets go without them", () => {
     const body = screenBody({ kind: "question" });
     expect(body).toContain(m.settingsGeneralResetQuestion());
-    expect(body).toMatch(/value="keep"[^>]*autofocus/);
-    expect(body).not.toMatch(/value="reset"[^>]*autofocus/);
+    expect(body).toMatch(/name="words"[^>]*required[^>]*autofocus/);
+    expect(body).toMatch(/value="keep"[^>]*formnovalidate/);
+    expect(body).not.toMatch(/value="reset"[^>]*(autofocus|formnovalidate)/);
   });
 
   it("offers Try again first where the app could not start, and only reset on a refusal", () => {

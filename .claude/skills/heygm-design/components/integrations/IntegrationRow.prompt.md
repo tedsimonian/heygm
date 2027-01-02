@@ -117,7 +117,7 @@ The page is empty where the build keeps no task browsers.
 The words are `PRIVATE_SITES_WORDS` in `src/shared/privateSites.ts`.
 
 **The deletes.**
-One setting row for each kind of outside words the build keeps, "Delete Google content" and "Delete X content", whose danger "Delete" turns into "Confirm delete" on the first press and whose answer takes the description's place.
+One setting row for each kind of outside words the build keeps, "Delete Google content" and "Delete X content", whose danger "Delete" asks in the box that waits for typed words (`../core/AgreeDialog.prompt.md`) and whose answer takes the description's place.
 They show whether or not the service is connected, since removing it deletes none of what was read, and are absent where the build keeps no such content; the words are `SAVED_OUTSIDE_DATA_WORDS` in `src/shared/savedOutsideData.ts`.
 While the inbox is kept, "Delete HeyGM Inbox notes" follows in the same shape, its small ghost "Delete" turning danger once armed.
 

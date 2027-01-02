@@ -4,6 +4,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { useCardLinks } from "../cards/share/cardLinksView";
 import { Button } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import { PolicyLockedLine, useManagedPolicy } from "./policyLock";
 import { ROW_GAP, SETTINGS_QUIET_TEXT, SettingError } from "./settingRows";
 
@@ -15,6 +16,7 @@ export function CardLinksSection() {
   const view = useCardLinks();
   const policy = useManagedPolicy();
   const [ending, setEnding] = useState<string | null>(null);
+  const [endAsked, setEndAsked] = useState<CardLinkView | null>(null);
   const [error, setError] = useState<string | null>(null);
   if (!view) return null;
   const end = async (link: CardLinkView) => {
@@ -93,7 +95,7 @@ export function CardLinksSection() {
                   data-card-link-end=""
                   pending={ending === link.id}
                   disabled={ending !== null}
-                  onClick={() => void end(link)}
+                  onClick={() => setEndAsked(link)}
                 >
                   {m.cardShareEnd()}
                 </Button>
@@ -101,6 +103,19 @@ export function CardLinksSection() {
             </li>
           ))}
         </ul>
+      )}
+      {endAsked && (
+        <AgreeDialog
+          name="share-link"
+          title={m.cardShareEndTitle()}
+          lines={[endAsked.title, m.cardShareEndGone()]}
+          act={m.cardShareEnd()}
+          onAct={() => {
+            setEndAsked(null);
+            void end(endAsked);
+          }}
+          onClose={() => setEndAsked(null)}
+        />
       )}
       <SettingError error={error} surface="card-links" />
     </section>

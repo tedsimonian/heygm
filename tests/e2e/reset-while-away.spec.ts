@@ -9,6 +9,7 @@ import { resizeWindow, slidePointer } from "./layout";
 import { heroShot } from "./pictures";
 import { activityFrame, atRest, expandDock } from "./rails";
 import { unlessReplaced } from "./replacedPage";
+import { agree } from "./safePress";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -70,7 +71,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
       await openSettingsPlace(home.page, "general", { item: "reset-heygm" });
       const row = settingRow(home.page, "reset-heygm");
       await row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true }).click();
-      await row.getByRole("button", { name: m.settingsGeneralReset(), exact: true }).click();
+      await agree(home.page, "reset");
       await exited;
       expect(existsSync(record)).toBe(true);
     });

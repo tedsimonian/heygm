@@ -1274,6 +1274,8 @@
 "cardShareDetailsLead" = "Mỗi mục được ẩn trên trang cho đến khi bạn cho hiện.";
 "cardShareDetailsNone" = "Không tìm thấy mục nào.";
 "cardShareEnd" = "Kết thúc liên kết";
+"cardShareEndGone" = "Trang đã chia sẻ cùng phiếu bầu và ghi chú sẽ bị xóa. Liên kết ngừng hoạt động với mọi người đang có nó.";
+"cardShareEndTitle" = "Kết thúc liên kết này?";
 "cardShareFirstWeek" = "Trong tuần đầu tiên, liên kết có hạn tối đa %1$@ ngày và có thể mở %4$@ liên kết; sau đó là %3$@ liên kết, mỗi liên kết tối đa %2$@ ngày.";
 "cardShareFirstWeekGrows" = "Đến %1$@, liên kết có hạn tối đa %2$@ ngày và có thể mở %5$@ liên kết; sau đó là %4$@ liên kết, mỗi liên kết tối đa %3$@ ngày.";
 "cardShareHideHeading" = "Từ cần ẩn";
@@ -2861,6 +2863,8 @@
 "gameFirstVersionTask" = "Phiên bản đầu tiên của %1$@";
 "gameFirstWait" = "Đầu tiên tôi vẽ vài câu hỏi cho bạn, có thể mất 10 phút. Sau khi bạn trả lời, tôi làm trò chơi.";
 "gameFolderRefused" = "Tôi không thể ghi vào %1$@ vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.";
+"gameForgetAsk" = "Quên đi?";
+"gameForgetHold" = "Nhấn giữ để quên";
 "gameFoundAdds" = "Tôi thêm một thư mục tên “game” cho ghi chú, và lưu lịch sử nếu dự án chưa có. Tệp của bạn vẫn giữ nguyên.";
 "gameFoundEngine" = "Trò chơi dùng %1$@.";
 "gameFoundNoEngine" = "Tôi không biết nó được làm bằng gì. Không sao cả.";
@@ -3246,6 +3250,10 @@
 "gameReleasedSay" = "Trò chơi của tôi đã ra mắt";
 "gameReleasedTitle" = "Trò chơi của bạn đã ra mắt chưa?";
 "gameReleasedWhy" = "Bạn tự làm những bước cuối trong cửa hàng. GM hướng dẫn và không bao giờ phát hành thay bạn.";
+"gameRemoveAsk" = "Gỡ bỏ?";
+"gameRemoveAskName" = "Gỡ %1$@?";
+"gameRemoveHold" = "Nhấn giữ để gỡ bỏ";
+"gameRemoveHoldName" = "Nhấn giữ để gỡ %1$@";
 "gameResume" = "Tiếp tục %1$@";
 "gameRetryHint" = "Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.";
 "gameRetryTitle" = "Chuyện gì xảy ra khi người chơi thất bại?";
@@ -3290,6 +3298,8 @@
 "gameSkillRelease" = "Phát hành trò chơi";
 "gameSkip" = "Bỏ qua lúc này";
 "gameSkipStep" = "Đi tiếp không cần bước này";
+"gameSkipStepAsk" = "Đi tiếp không cần %1$@?";
+"gameSkipStepHold" = "Nhấn giữ để đi tiếp không cần bước này";
 "gameSmallExample" = "Cú nhảy quá thấp";
 "gameSmallHint" = "Một AI thường sẽ làm ngay. Với việc lớn, hãy nói chuyện với GM.";
 "gameSmallLabel" = "Điều nhỏ nào cần thay đổi?";
@@ -3750,7 +3760,6 @@
 "integrationsGoogleOtherAccountGone" = "Lần đăng nhập đó đã hết hạn. Hãy đăng nhập lại để thêm tài khoản.";
 "integrationsGoogleOtherAccountLead" = "Bạn đã đăng nhập bằng %1$@ trên trang của Google, nên %2$@ vẫn giữ nguyên. Thêm %1$@ làm một tài khoản Google khác?";
 "integrationsGoogleOtherAccountNotNow" = "Để sau";
-"integrationsGoogleRemoveCancel" = "Hủy";
 "integrationsGoogleRemoveOthers" = "Gỡ %1$@ cũng xóa nội dung Google mà GM và các trợ thủ của bạn đã đọc qua các tài khoản Google khác của bạn.";
 "integrationsGoogleServiceCalendar" = "Lịch";
 "integrationsGoogleServiceDocs" = "Tài liệu";
@@ -3855,6 +3864,8 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows không tự khởi động %1$@: hãy viết chương trình chạy tệp đó ở phía trước, chẳng hạn node.exe cho tệp JavaScript hoặc python.exe cho tệp Python.";
 "integrationsPlaceChanges" = "Mọi thao tác thêm hoặc thay đổi trong %1$@";
 "integrationsPlaceRemovals" = "Mọi thao tác xóa trong %1$@";
+"integrationsRemoveGone" = "HeyGM đăng xuất và xóa những gì GM và các trợ thủ đã đọc qua đó đến giờ.";
+"integrationsRemoveTitle" = "Gỡ %1$@?";
 "integrationsSignInAgain" = "Mở lại trang";
 "integrationsSignInCancel" = "Hủy";
 "integrationsSignInCancelled" = "Đã hủy đăng nhập.";
@@ -4684,12 +4695,14 @@
 "panelRemoveCancel" = "Hủy";
 "panelRemoveConfirm" = "Gỡ bỏ";
 "panelRemoveFailed" = "Không thể gỡ bỏ %1$@.";
+"panelRemoveGone" = "Dữ liệu đã lưu của bảng cũng sẽ bị xóa.";
+"panelRemoveGoneAdded" = "Dữ liệu đã lưu của bảng sẽ bị xóa, và khi thêm lại ứng dụng sẽ hỏi lại bạn.";
 "panelRemoveNamed" = "Gỡ bỏ %1$@";
 "panelRemoveOk" = "OK";
-"panelRemoveQuestion" = "Gỡ bỏ %1$@? Dữ liệu đã lưu của bảng cũng sẽ bị xóa.";
-"panelRemoveQuestionAdded" = "Gỡ bỏ %2$@ của %1$@? Dữ liệu đã lưu của bảng sẽ bị xóa, và khi thêm lại ứng dụng sẽ hỏi lại bạn.";
 "panelRemoveQuestionAddedShared" = "Gỡ bỏ %2$@ của %1$@? Dữ liệu đã lưu vẫn ở lại cùng bảng kia, và khi thêm lại ứng dụng sẽ hỏi lại bạn.";
 "panelRemoveQuestionShared" = "Gỡ bỏ %1$@? Dữ liệu đã lưu vẫn ở lại cùng bảng kia.";
+"panelRemoveTitle" = "Gỡ bỏ %1$@?";
+"panelRemoveTitleAdded" = "Gỡ bỏ %2$@ của %1$@?";
 "panelRemoveZone" = "Thả vào đây để gỡ bỏ";
 "panelRemoving" = "Đang gỡ bỏ…";
 "panelRetry" = "Thử lại";
@@ -7138,7 +7151,9 @@
 "settingsAutomationCost" = "Chi phí";
 "settingsAutomationCostOnce" = "Chạy một lần, là một lượt của GM.";
 "settingsAutomationDelete" = "Xóa";
+"settingsAutomationDeleteAsk" = "Xóa “%1$@”?";
 "settingsAutomationDeleteForGood" = "Xóa vĩnh viễn";
+"settingsAutomationDeleteGoes" = "HeyGM xóa công việc này cùng cài đặt và ghi chú của nó, và nó sẽ không bao giờ chạy lại.";
 "settingsAutomationDeliveryCancelled" = "Đã hủy";
 "settingsAutomationDeliveryHandled" = "Đã xử lý";
 "settingsAutomationDeliveryRetrying" = "Đang thử lại";
@@ -9547,6 +9562,7 @@
 "settingsSharingTerms" = "Điều khoản";
 "settingsSharingUpdateCheck" = "Dù báo cáo bật hay tắt, việc kiểm tra phiên bản mới cũng đếm máy tính này một lần mỗi ngày và một lần mỗi tháng. Nó không mang tên hay ID.";
 "settingsSharingWhatWouldLeave" = "Những gì sẽ rời khỏi %1$@";
+"settingsSignInAgainAfter" = "Để dùng lại, bạn cần đăng nhập lại.";
 "settingsSoundAmbientMusic" = "Nhạc";
 "settingsSoundAmbientMusicDescription" = "Nhạc êm khi bạn làm việc. Có tiếng chuông khi có việc chờ bạn.";
 "settingsSoundHeading" = "Âm thanh";
@@ -11566,6 +11582,10 @@
 "timelineConversationStarted" = "Cuộc trò chuyện đã bắt đầu.";
 "trayOpen" = "Mở HeyGM";
 "trayQuit" = "Thoát HeyGM";
+"uiAgreeAsk" = "Nhập “%1$@” để tiếp tục";
+"uiAgreeMade" = "“%1$@” sẽ bị xóa. Muốn có lại thì phải tạo lại.";
+"uiAgreeNote" = "Không thể hoàn tác việc này.";
+"uiAgreePhrase" = "Tôi đồng ý";
 "uiButtonPending" = "Đang xử lý…";
 "uiCallArmed" = "Đang chờ sự đồng ý của bạn";
 "uiCallConnecting" = "Đang kết nối…";
@@ -11619,6 +11639,8 @@
 "uiFileViewerUnreadable" = "Không thể hiển thị tệp này. Hãy lưu để mở nó.";
 "uiFileViewerZoomIn" = "Phóng to";
 "uiFileViewerZoomOut" = "Thu nhỏ";
+"uiHoldHint" = "Nhấn và giữ. Nhấp một lần sẽ hỏi trước.";
+"uiHoldKeep" = "Giữ tiếp…";
 "uiLogReaderClose" = "Đóng nhật ký";
 "uiLogReaderDone" = "Xong";
 "uiLogReaderFrom" = "Nhật ký từ %1$@";

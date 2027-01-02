@@ -23,47 +23,6 @@ export const FIRST_GOOGLE = "google";
 export const needsSetup = (client: IntegrationClientView | undefined) =>
   client !== undefined && ((!client.kept && !client.runClient) || client.refused !== undefined);
 
-/** The confirm a Google row's remove waits for while another Google row stands. */
-export function GoogleRemoveConfirm({
-  integration,
-  onRemove,
-  onCancel,
-}: {
-  integration: IntegrationView;
-  onRemove: () => void;
-  onCancel: () => void;
-}) {
-  return (
-    <div className="gm-connect-aside gm-forges-aside" data-integration-remove={integration.id}>
-      <p className="gm-integrations-notice-lead">
-        {m.integrationsGoogleRemoveOthers({
-          account: integration.account ?? integration.name,
-        })}
-      </p>
-      <div className="gm-forges-aside-actions">
-        <Button variant="danger" size="sm" onClick={onRemove}>
-          {m.settingsIntegrationsSignOutRemove()}
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          autoFocus
-          onClick={() => {
-            onCancel();
-            document
-              .querySelector<HTMLElement>(
-                `[data-integration-toggle="${CSS.escape(integration.id)}"]`,
-              )
-              ?.focus();
-          }}
-        >
-          {m.integrationsGoogleRemoveCancel()}
-        </Button>
-      </div>
-    </div>
-  );
-}
-
 /** The offer to add the other account a Google row's sign-in came back as. */
 export function GoogleOtherAccount({
   integration,

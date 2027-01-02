@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "Digite “{phrase}” para continuar",
+  "uiAgreeMade": "“{name}” será excluído. Para ter de novo, é preciso criar outra vez.",
+  "uiAgreeNote": "Isso não pode ser desfeito.",
+  "uiAgreePhrase": "Concordo",
   "uiButtonPending": "Trabalhando...",
   "uiCallArmed": "Aguardando sua permissão",
   "uiCallConnecting": "Conectando…",
@@ -70,6 +74,8 @@
   "uiFileViewerUnreadable": "Não foi possível mostrar este arquivo. Salve-o para abri-lo.",
   "uiFileViewerZoomIn": "Ampliar",
   "uiFileViewerZoomOut": "Reduzir",
+  "uiHoldHint": "Pressione e segure. Um clique pergunta primeiro.",
+  "uiHoldKeep": "Continue segurando…",
   "uiLogReaderClose": "Fechar o log",
   "uiLogReaderDone": "Concluído",
   "uiLogReaderFrom": "Log de {title}",

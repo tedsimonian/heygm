@@ -941,6 +941,8 @@
   "cardShareDetailsLead": "Каждое из них скрыто на странице, пока вы его не покажете.",
   "cardShareDetailsNone": "Ничего не найдено.",
   "cardShareEnd": "Закрыть ссылку",
+  "cardShareEndGone": "Общая страница, её голоса и заметки будут удалены. Ссылка перестанет работать у всех, у кого она есть.",
+  "cardShareEndTitle": "Закрыть эту ссылку?",
   "cardShareFirstWeek": "В первую неделю ссылки действуют до {days} дн., и открытыми могут быть {links}; после неё открытыми могут быть {fullLinks}, а срок — до {fullDays} дн.",
   "cardShareFirstWeekGrows": "До {date} ссылки действуют до {days} дн., и открытыми могут быть {links}; затем открытыми могут быть {fullLinks}, а срок — до {fullDays} дн.",
   "cardShareHideHeading": "Скрываемые слова",

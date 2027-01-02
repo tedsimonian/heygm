@@ -13,6 +13,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { expandDock, expectRecordBody, pressRow, recordCard, taskFact } from "./rails";
+import { hold } from "./safePress";
 import { SAVED_SITE_VISIT, savedSiteTitle, savedSiteVisit } from "./scenarios/savedSiteVisit";
 import { launchSecrets } from "./secretsHarness";
 import { settingsSection } from "./settings";
@@ -163,7 +164,7 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
       ASK_EACH_TIME_LABEL,
       USE_WITHOUT_ASKING_LABEL,
     ]);
-    await row().getByRole("button", { name: "Remove", exact: true }).click();
+    await hold(row().getByRole("button", { name: "Remove", exact: true }));
     await expect(row()).toHaveCount(0);
     await expect
       .poll(() => pageCookieNames(app, `${url}?visit=first-task`))

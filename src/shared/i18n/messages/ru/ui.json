@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "Введите «{phrase}», чтобы продолжить",
+  "uiAgreeMade": "«{name}» будет удалено. Чтобы вернуть, придётся создать заново.",
+  "uiAgreeNote": "Это нельзя отменить.",
+  "uiAgreePhrase": "Подтверждаю",
   "uiButtonPending": "Выполняется…",
   "uiCallArmed": "Ждёт вашего согласия",
   "uiCallConnecting": "Соединение…",
@@ -73,6 +77,8 @@
   "uiFileViewerUnreadable": "Не удалось показать этот файл. Сохраните его, чтобы открыть.",
   "uiFileViewerZoomIn": "Увеличить",
   "uiFileViewerZoomOut": "Уменьшить",
+  "uiHoldHint": "Нажмите и удерживайте. Щелчок сначала спросит.",
+  "uiHoldKeep": "Держите дальше…",
   "uiLogReaderClose": "Закрыть лог",
   "uiLogReaderDone": "Готово",
   "uiLogReaderFrom": "Лог: {title}",

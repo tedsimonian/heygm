@@ -1517,6 +1517,8 @@
     <string name="cardShareDetailsLead">每一项在你显示之前都会在页面上隐藏。</string>
     <string name="cardShareDetailsNone">没有找到。</string>
     <string name="cardShareEnd">结束链接</string>
+    <string name="cardShareEndGone">共享页面及其投票和备注会被删除。所有人手里的链接都将失效。</string>
+    <string name="cardShareEndTitle">结束这个链接？</string>
     <string name="cardShareFirstWeek">在你的第一周，链接最长有效 %1$s 天，最多可同时开放 %4$s 个；之后可开放 %3$s 个，每个最长 %2$s 天。</string>
     <string name="cardShareFirstWeekGrows">在 %1$s 之前，链接最长有效 %2$s 天，最多可同时开放 %5$s 个；之后可开放 %4$s 个，每个最长 %3$s 天。</string>
     <string name="cardShareHideHeading">要隐藏的文字</string>
@@ -3191,6 +3193,8 @@
     <string name="gameFirstVersionTask">%1$s 的第一个版本</string>
     <string name="gameFirstWait">我先为你画几个问题，可能需要 10 分钟。你回答之后，我就开始做游戏。</string>
     <string name="gameFolderRefused">我无法写入 %1$s，因为它是链接或文件。请给它改名，然后重试。</string>
+    <string name="gameForgetAsk">要忘记吗？</string>
+    <string name="gameForgetHold">按住以忘记</string>
     <string name="gameFoundAdds">我会加一个名为“game”的文件夹来放笔记，如果项目没有历史记录就建一个。你自己的文件保持不变。</string>
     <string name="gameFoundEngine">它使用 %1$s。</string>
     <string name="gameFoundNoEngine">我不知道它是用什么做的。没关系。</string>
@@ -3579,6 +3583,10 @@
     <string name="gameReleasedSay">我的游戏发布了</string>
     <string name="gameReleasedTitle">你的游戏发布了吗？</string>
     <string name="gameReleasedWhy">商店里的最后几步由你自己完成。GM 会指导你，但绝不会替你发布。</string>
+    <string name="gameRemoveAsk">要移除吗？</string>
+    <string name="gameRemoveAskName">要移除 %1$s 吗？</string>
+    <string name="gameRemoveHold">按住以移除</string>
+    <string name="gameRemoveHoldName">按住以移除 %1$s</string>
     <string name="gameResume">继续 %1$s</string>
     <string name="gameRetryHint">信被吹走了，但花园里的灯也少了一盏。</string>
     <string name="gameRetryTitle">玩家失败时会发生什么？</string>
@@ -3626,6 +3634,8 @@
     <string name="gameSkillRelease">发布游戏</string>
     <string name="gameSkip">暂时跳过</string>
     <string name="gameSkipStep">跳过这一步继续</string>
+    <string name="gameSkipStepAsk">跳过“%1$s”继续？</string>
+    <string name="gameSkipStepHold">按住以跳过这一步继续</string>
     <string name="gameSmallExample">跳得太低了</string>
     <string name="gameSmallHint">普通 AI 会马上完成。大的改动请和 GM 谈。</string>
     <string name="gameSmallLabel">要改哪个小地方？</string>
@@ -4101,7 +4111,6 @@
     <string name="integrationsGoogleOtherAccountGone">该登录已结束。请重新登录以添加账号。</string>
     <string name="integrationsGoogleOtherAccountLead">你在 Google 页面上以 %1$s 登录，因此 %2$s 保持不变。要将 %1$s 添加为另一个 Google 账号吗？</string>
     <string name="integrationsGoogleOtherAccountNotNow">暂不</string>
-    <string name="integrationsGoogleRemoveCancel">取消</string>
     <string name="integrationsGoogleRemoveOthers">移除 %1$s 也会删除你的 GM 和助手通过你的其他 Google 账号读取的 Google 内容。</string>
     <string name="integrationsGoogleServiceCalendar">日历</string>
     <string name="integrationsGoogleServiceDocs">文档</string>
@@ -4215,6 +4224,8 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows 不会直接启动 %1$s：请在它前面写上运行它的程序，例如 JavaScript 文件用 node.exe，Python 文件用 python.exe。</string>
     <string name="integrationsPlaceChanges">%1$s 中的任何添加或更改</string>
     <string name="integrationsPlaceRemovals">%1$s 中的任何删除</string>
+    <string name="integrationsRemoveGone">HeyGM 会退出登录，并删除 GM 和助手至今通过它读到的内容。</string>
+    <string name="integrationsRemoveTitle">移除 %1$s？</string>
     <string name="integrationsSignInAgain">重新打开页面</string>
     <string name="integrationsSignInCancel">取消</string>
     <string name="integrationsSignInCancelled">登录已取消。</string>
@@ -5146,12 +5157,14 @@
     <string name="panelRemoveCancel">取消</string>
     <string name="panelRemoveConfirm">移除</string>
     <string name="panelRemoveFailed">无法移除 %1$s。</string>
+    <string name="panelRemoveGone">它保存的数据也会一并删除。</string>
+    <string name="panelRemoveGoneAdded">它保存的数据会被删除，再次添加时会重新征求你的同意。</string>
     <string name="panelRemoveNamed">移除 %1$s</string>
     <string name="panelRemoveOk">好</string>
-    <string name="panelRemoveQuestion">移除 %1$s？它保存的数据也会一并删除。</string>
-    <string name="panelRemoveQuestionAdded">移除 %1$s 的 %2$s？它保存的数据会被删除，再次添加时会重新征求你的同意。</string>
     <string name="panelRemoveQuestionAddedShared">移除 %1$s 的 %2$s？已保存的数据将保留在另一个面板中，再次添加时会重新征求你的同意。</string>
     <string name="panelRemoveQuestionShared">移除 %1$s？已保存的数据将保留在另一个面板中。</string>
+    <string name="panelRemoveTitle">移除 %1$s？</string>
+    <string name="panelRemoveTitleAdded">移除 %1$s 的 %2$s？</string>
     <string name="panelRemoveZone">拖到这里移除</string>
     <string name="panelRemoving">正在移除...</string>
     <string name="panelRetry">重试</string>
@@ -7924,7 +7937,9 @@
         <item quantity="other">每周约运行 %1$s 次。即使没有变化，每次运行也是 GM 的一轮。</item>
     </plurals>
     <string name="settingsAutomationDelete">删除</string>
+    <string name="settingsAutomationDeleteAsk">删除“%1$s”？</string>
     <string name="settingsAutomationDeleteForGood">永久删除</string>
+    <string name="settingsAutomationDeleteGoes">HeyGM 会删除这个任务及其设置和笔记，它不会再运行。</string>
     <string name="settingsAutomationDeliveryCancelled">已取消</string>
     <string name="settingsAutomationDeliveryHandled">已处理</string>
     <string name="settingsAutomationDeliveryRetrying">正在重试</string>
@@ -10486,6 +10501,7 @@
     <string name="settingsSharingTerms">条款</string>
     <string name="settingsSharingUpdateCheck">无论报告是否打开，检查新版本时都会把这台电脑每天计一次、每月计一次。其中没有名称，也没有 ID。</string>
     <string name="settingsSharingWhatWouldLeave">会离开 %1$s 的内容</string>
+    <string name="settingsSignInAgainAfter">想再用，需要重新登录。</string>
     <string name="settingsSoundAmbientMusic">音乐</string>
     <string name="settingsSoundAmbientMusicDescription">工作时的轻音乐。有事等你时会响一声。</string>
     <string name="settingsSoundHeading">声音</string>
@@ -12676,6 +12692,10 @@
     <string name="timelineConversationStarted">对话已开始。</string>
     <string name="trayOpen">打开 HeyGM</string>
     <string name="trayQuit">退出 HeyGM</string>
+    <string name="uiAgreeAsk">输入“%1$s”以继续</string>
+    <string name="uiAgreeMade">“%1$s”将被删除。想再用，就得重新制作。</string>
+    <string name="uiAgreeNote">此操作无法撤销。</string>
+    <string name="uiAgreePhrase">我同意</string>
     <string name="uiButtonPending">处理中...</string>
     <string name="uiCallArmed">正在等待许可</string>
     <string name="uiCallConnecting">连接中…</string>
@@ -12738,6 +12758,8 @@
     <string name="uiFileViewerUnreadable">无法显示这个文件。请保存后再打开。</string>
     <string name="uiFileViewerZoomIn">放大</string>
     <string name="uiFileViewerZoomOut">缩小</string>
+    <string name="uiHoldHint">按住不放。单击会先询问。</string>
+    <string name="uiHoldKeep">继续按住…</string>
     <string name="uiLogReaderClose">关闭日志</string>
     <string name="uiLogReaderDone">完成</string>
     <string name="uiLogReaderFrom">来自 %1$s 的日志</string>

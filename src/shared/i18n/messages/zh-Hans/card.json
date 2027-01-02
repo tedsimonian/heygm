@@ -800,6 +800,8 @@
   "cardShareDetailsLead": "每一项在你显示之前都会在页面上隐藏。",
   "cardShareDetailsNone": "没有找到。",
   "cardShareEnd": "结束链接",
+  "cardShareEndGone": "共享页面及其投票和备注会被删除。所有人手里的链接都将失效。",
+  "cardShareEndTitle": "结束这个链接？",
   "cardShareFirstWeek": "在你的第一周，链接最长有效 {days} 天，最多可同时开放 {links} 个；之后可开放 {fullLinks} 个，每个最长 {fullDays} 天。",
   "cardShareFirstWeekGrows": "在 {date} 之前，链接最长有效 {days} 天，最多可同时开放 {links} 个；之后可开放 {fullLinks} 个，每个最长 {fullDays} 天。",
   "cardShareHideHeading": "要隐藏的文字",

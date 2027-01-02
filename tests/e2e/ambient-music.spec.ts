@@ -9,6 +9,7 @@ import { atRest } from "./layout";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { feedLine } from "./rails";
+import { agree } from "./safePress";
 import { readSavedData } from "./savedData";
 import {
   AMBIENT_OWN_PROMPT,
@@ -329,6 +330,7 @@ test("the GM writes the person's own style, and Settings lists and removes it", 
     await pressKey(style, "Tab");
     await expect(remove).toBeFocused();
     await pressKey(remove, "Enter");
+    await agree(page, "own-sound");
     await expect.poll(() => playingStyle(page)).toBe(DEFAULT_AMBIENT_STYLE);
     await expect(style).toHaveValue(DEFAULT_AMBIENT_STYLE);
     await expect(remove).toHaveCount(0);

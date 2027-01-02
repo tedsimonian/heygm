@@ -7,6 +7,7 @@ import type {
 } from "@shared/usageConnection";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button, Input, SecretField, Switch } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { focusWithRing } from "../design/focus";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
 import { SettingError, SettingRow } from "./settingRows";
@@ -85,18 +86,30 @@ export function UsageConnectionRow() {
   const focusAfter = useFocusAfter(() => document.querySelector(ROW), [view, editing, armed]);
   if (view === undefined) return null;
   const host = view ? new URL(view.endpoint).host : null;
+  const remove = () =>
+    void window.heygm.settings
+      .removeUsageConnection()
+      .then((next) => {
+        setView(next);
+        setArmed(false);
+        setError(null);
+        focusAfter(ROW_BUTTON);
+      })
+      .catch(() => setError(m.settingsUsageConnectionFailed()));
   const removeButton = (
-    <Button
+    <HoldButton
+      name="usage-connection"
       variant="ghost"
       size="sm"
       data-usage-connection-remove=""
-      onClick={() => {
+      onDone={remove}
+      onAsk={() => {
         setArmed(true);
         focusAfter("[data-usage-connection-confirm]");
       }}
     >
       {m.settingsUsageConnectionRemove()}
-    </Button>
+    </HoldButton>
   );
   return (
     <SettingRow
@@ -142,17 +155,7 @@ export function UsageConnectionRow() {
                 variant="secondary"
                 size="sm"
                 data-usage-connection-confirm=""
-                onClick={() =>
-                  void window.heygm.settings
-                    .removeUsageConnection()
-                    .then((next) => {
-                      setView(next);
-                      setArmed(false);
-                      setError(null);
-                      focusAfter(ROW_BUTTON);
-                    })
-                    .catch(() => setError(m.settingsUsageConnectionFailed()))
-                }
+                onClick={remove}
               >
                 {m.settingsUsageConnectionRemoveConfirm()}
               </Button>

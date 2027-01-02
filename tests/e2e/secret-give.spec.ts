@@ -28,6 +28,7 @@ import {
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import type { LaunchedApp } from "./launch";
+import { agree, agreeBox } from "./safePress";
 import { readSavedData } from "./savedData";
 import { savedText } from "./savedText";
 import { GIVE_GOAL, GIVE_REPORT, giveElsewhere } from "./scenarios/giveElsewhere";
@@ -309,11 +310,10 @@ test("Replace updates the connection and names it, and Forget names where a copy
   const forget = row.getByRole("button", { name: SECRETS_WORDS.forget, exact: true });
   if (!(await forget.isVisible())) await pressKey(row.locator("summary"), "Enter");
   await pressKey(forget, "Enter");
-  await expect(row).toContainText(SECRET_GIVE_WORDS.forgetHolds([NAME]));
-  await pressKey(
-    row.getByRole("button", { name: SECRET_QUESTION_WORDS.forget, exact: true }),
-    "Enter",
+  await expect(agreeBox(h.page, "secret-forget")).toContainText(
+    SECRET_GIVE_WORDS.forgetHolds([NAME]),
   );
+  await agree(h.page, "secret-forget");
   await expect(section.getByRole("status")).toHaveText(SECRET_QUESTION_WORDS.forgotten);
   // The connection keeps its own copy, as the question said.
   expect((await h.row())?.health).toBe("ok");

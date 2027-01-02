@@ -1274,6 +1274,8 @@
 "cardShareDetailsLead" = "كل واحدة منها مخفية في الصفحة حتى تُظهرها.";
 "cardShareDetailsNone" = "لم يُعثر على شيء.";
 "cardShareEnd" = "إنهاء الرابط";
+"cardShareEndGone" = "ستُحذف الصفحة المشتركة وأصواتها وملاحظاتها. ويتوقف الرابط عن العمل لكل من لديه.";
+"cardShareEndTitle" = "هل تريد إنهاء هذا الرابط؟";
 "cardShareFirstWeek" = "في أسبوعك الأول، تدوم الروابط مدة أقصاها %1$@ من الأيام، ويمكن أن يكون %4$@ منها مفتوحًا في وقت واحد؛ وبعده، %3$@ من الروابط تدوم مدة أقصاها %2$@ من الأيام.";
 "cardShareFirstWeekGrows" = "حتى %1$@، تدوم الروابط مدة أقصاها %2$@ من الأيام، ويمكن أن يكون %5$@ منها مفتوحًا في وقت واحد؛ ثم %4$@ من الروابط تدوم مدة أقصاها %3$@ من الأيام.";
 "cardShareHideHeading" = "كلمات للإخفاء";
@@ -2861,6 +2863,8 @@
 "gameFirstVersionTask" = "النسخة الأولى من %1$@";
 "gameFirstWait" = "أولًا أرسم لك بعض الأسئلة، وقد يستغرق ذلك 10 دقائق. وبعد إجاباتك أبني اللعبة.";
 "gameFolderRefused" = "لا يمكنني الكتابة في %1$@ لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.";
+"gameForgetAsk" = "هل تريد نسيانه؟";
+"gameForgetHold" = "اضغط مطولًا للنسيان";
 "gameFoundAdds" = "أضيف مجلدًا واحدًا باسم “game” لملاحظاتنا، وأحتفظ بسجل إن لم يكن لمشروعك سجل. تبقى ملفاتك كما هي.";
 "gameFoundEngine" = "تستخدم %1$@.";
 "gameFoundNoEngine" = "لا أعرف بماذا بُنيت. لا بأس.";
@@ -3246,6 +3250,10 @@
 "gameReleasedSay" = "لعبتي صدرت";
 "gameReleasedTitle" = "هل صدرت لعبتك؟";
 "gameReleasedWhy" = "أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.";
+"gameRemoveAsk" = "هل تريد إزالته؟";
+"gameRemoveAskName" = "هل تريد إزالة %1$@؟";
+"gameRemoveHold" = "اضغط مطولًا للإزالة";
+"gameRemoveHoldName" = "اضغط مطولًا لإزالة %1$@";
 "gameResume" = "استأنف %1$@";
 "gameRetryHint" = "تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.";
 "gameRetryTitle" = "ماذا يحدث عندما يفشل اللاعب؟";
@@ -3290,6 +3298,8 @@
 "gameSkillRelease" = "إصدار لعبة";
 "gameSkip" = "تخطٍّ الآن";
 "gameSkipStep" = "تابع بدون هذه الخطوة";
+"gameSkipStepAsk" = "هل تتابع بدون «%1$@»؟";
+"gameSkipStepHold" = "اضغط مطولًا للمتابعة بدون هذه الخطوة";
 "gameSmallExample" = "القفزة منخفضة جدًا";
 "gameSmallHint" = "ينجزه ذكاء اصطناعي عادي فورًا. للأمور الكبيرة، تحدث مع GM.";
 "gameSmallLabel" = "ما الشيء الصغير الذي يجب تغييره؟";
@@ -3750,7 +3760,6 @@
 "integrationsGoogleOtherAccountGone" = "انتهى تسجيل الدخول هذا. سجّل الدخول مرة أخرى لإضافة الحساب.";
 "integrationsGoogleOtherAccountLead" = "سجّلت الدخول باسم %1$@ في صفحة Google، لذا يبقى %2$@ كما هو. هل تريد إضافة %1$@ كحساب Google آخر؟";
 "integrationsGoogleOtherAccountNotNow" = "ليس الآن";
-"integrationsGoogleRemoveCancel" = "إلغاء";
 "integrationsGoogleRemoveOthers" = "إزالة %1$@ تحذف أيضًا محتوى Google الذي قرأه GM والمساعدون عبر حسابات Google الأخرى لديك.";
 "integrationsGoogleServiceCalendar" = "التقويم";
 "integrationsGoogleServiceDocs" = "المستندات";
@@ -3855,6 +3864,8 @@
 "integrationsMcpWindowsOpensWithApp" = "لا يشغّل Windows الملف %1$@ بمفرده: ضع قبله البرنامج الذي يشغّله، مثل node.exe لملف JavaScript أو python.exe لملف Python.";
 "integrationsPlaceChanges" = "أي إضافة أو تغيير في %1$@";
 "integrationsPlaceRemovals" = "أي حذف في %1$@";
+"integrationsRemoveGone" = "يسجّل HeyGM الخروج ويحذف كل ما قرأه GM والمساعدون من خلاله حتى الآن.";
+"integrationsRemoveTitle" = "هل تريد إزالة %1$@؟";
 "integrationsSignInAgain" = "فتح الصفحة مرة أخرى";
 "integrationsSignInCancel" = "إلغاء";
 "integrationsSignInCancelled" = "أُلغي تسجيل الدخول.";
@@ -4684,12 +4695,14 @@
 "panelRemoveCancel" = "إلغاء";
 "panelRemoveConfirm" = "إزالة";
 "panelRemoveFailed" = "تعذّرت إزالة %1$@.";
+"panelRemoveGone" = "تُحذف بياناتها المحفوظة أيضًا.";
+"panelRemoveGoneAdded" = "تُحذف بياناتها المحفوظة، وإضافتها مجددًا تسألك من جديد.";
 "panelRemoveNamed" = "إزالة %1$@";
 "panelRemoveOk" = "حسنًا";
-"panelRemoveQuestion" = "إزالة %1$@؟ تُحذف بياناتها المحفوظة أيضًا.";
-"panelRemoveQuestionAdded" = "إزالة %2$@ من %1$@؟ تُحذف بياناتها المحفوظة، وإضافتها مجددًا تسألك من جديد.";
 "panelRemoveQuestionAddedShared" = "إزالة %2$@ من %1$@؟ تبقى بياناتها المحفوظة مع اللوحة الأخرى، وستُسأل مجددًا عند إضافتها.";
 "panelRemoveQuestionShared" = "إزالة %1$@؟ تبقى بياناتها المحفوظة مع اللوحة الأخرى.";
+"panelRemoveTitle" = "إزالة %1$@؟";
+"panelRemoveTitleAdded" = "إزالة %2$@ من %1$@؟";
 "panelRemoveZone" = "أفلِت هنا للإزالة";
 "panelRemoving" = "جارٍ الإزالة...";
 "panelRetry" = "إعادة المحاولة";
@@ -7138,7 +7151,9 @@
 "settingsAutomationCost" = "التكلفة";
 "settingsAutomationCostOnce" = "يعمل مرة واحدة، في جولة واحدة لـ GM.";
 "settingsAutomationDelete" = "حذف";
+"settingsAutomationDeleteAsk" = "هل تريد حذف «%1$@»؟";
 "settingsAutomationDeleteForGood" = "حذف نهائي";
+"settingsAutomationDeleteGoes" = "يحذف HeyGM هذه المهمة مع إعداداتها وملاحظاتها، ولن تعمل مرة أخرى.";
 "settingsAutomationDeliveryCancelled" = "أُلغيت";
 "settingsAutomationDeliveryHandled" = "عولجت";
 "settingsAutomationDeliveryRetrying" = "إعادة المحاولة";
@@ -9547,6 +9562,7 @@
 "settingsSharingTerms" = "الشروط";
 "settingsSharingUpdateCheck" = "سواء كانت التقارير مفعّلة أم لا، يعدّ فحص الإصدار الجديد هذا الحاسوب مرة في اليوم ومرة في الشهر. لا يحمل اسمًا ولا معرّفًا.";
 "settingsSharingWhatWouldLeave" = "ما الذي سيخرج من %1$@";
+"settingsSignInAgainAfter" = "لاستخدامه مجددًا، ستسجّل الدخول من جديد.";
 "settingsSoundAmbientMusic" = "الموسيقى";
 "settingsSoundAmbientMusicDescription" = "موسيقى هادئة أثناء عملك. ترنّ عندما ينتظرك شيء.";
 "settingsSoundHeading" = "الصوت";
@@ -11566,6 +11582,10 @@
 "timelineConversationStarted" = "بدأت المحادثة.";
 "trayOpen" = "فتح HeyGM";
 "trayQuit" = "إنهاء HeyGM";
+"uiAgreeAsk" = "اكتب «%1$@» للمتابعة";
+"uiAgreeMade" = "سيُحذف «%1$@». لاستعادته عليك أن تصنعه من جديد.";
+"uiAgreeNote" = "لا يمكن التراجع عن هذا.";
+"uiAgreePhrase" = "أوافق";
 "uiButtonPending" = "جارٍ العمل...";
 "uiCallArmed" = "بانتظار موافقتك";
 "uiCallConnecting" = "جارٍ الاتصال…";
@@ -11619,6 +11639,8 @@
 "uiFileViewerUnreadable" = "تعذّر عرض هذا الملف. احفظه لتفتحه.";
 "uiFileViewerZoomIn" = "تكبير";
 "uiFileViewerZoomOut" = "تصغير";
+"uiHoldHint" = "اضغط مطولًا. النقرة تسأل أولًا.";
+"uiHoldKeep" = "استمر في الضغط…";
 "uiLogReaderClose" = "إغلاق سجل التشغيل";
 "uiLogReaderDone" = "تم";
 "uiLogReaderFrom" = "سجل التشغيل من %1$@";

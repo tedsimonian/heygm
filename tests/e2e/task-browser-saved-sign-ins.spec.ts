@@ -23,6 +23,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { isTaskRequest } from "./providerRequest";
+import { hold } from "./safePress";
 import {
   MOCK_SAVED_ACTION,
   MOCK_SAVED_ASKED_REPORT,
@@ -392,7 +393,11 @@ test("a sign-in kept in this computer's profile signs in a later task on the per
 
     await test.step("Remove in Settings signs the kept profile out of the site, and the browser using it with it", async () => {
       const section = await openSignedInSites();
-      await (await openSite(section, site)).getByRole("button", { name: "Remove" }).click();
+      // The words above the list arrive after it and move it down, out from under a held press.
+      await expect(
+        page.getByRole("status").filter({ hasText: /only signed-in sites/ }),
+      ).toBeVisible();
+      await hold((await openSite(section, site)).getByRole("button", { name: "Remove" }));
       await expect(section.locator("[data-website-sign-ins-empty]")).toBeVisible();
       await expect(section.locator(`[data-website-sign-in="${site}"]`)).toHaveCount(0);
       await shoot(section, "settings-website-sign-ins-removed-dark.png");
@@ -555,7 +560,11 @@ test("a site that keeps its sign-in in its own page storage stays signed in for 
 
     await test.step("Remove in Settings clears the site's storage in the kept profile", async () => {
       const section = await openSignedInSites();
-      await (await openSite(section, site)).getByRole("button", { name: "Remove" }).click();
+      // The words above the list arrive after it and move it down, out from under a held press.
+      await expect(
+        page.getByRole("status").filter({ hasText: /only signed-in sites/ }),
+      ).toBeVisible();
+      await hold((await openSite(section, site)).getByRole("button", { name: "Remove" }));
       await expect(section.locator(`[data-website-sign-in="${site}"]`)).toHaveCount(0);
       await closeSettings();
       expect(savedSignInFiles()).toEqual([]);

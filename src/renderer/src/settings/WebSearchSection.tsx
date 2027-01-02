@@ -9,6 +9,7 @@ import {
 } from "@shared/webSearch";
 import { useEffect, useId, useState } from "react";
 import { Button, SecretField, Switch } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { ROW_GAP, SETTINGS_QUIET_TEXT, SettingError, SettingRow } from "./settingRows";
 import { useFocusAfter } from "./UsageConnectionRow";
 import "./usageConnection.css";
@@ -151,18 +152,20 @@ export function WebSearchSection({ accountsKey }: { accountsKey: string }) {
               control={
                 <div className="gm-usage-conn-acts">
                   {isSearchService(row.id) && armed !== row.id ? (
-                    <Button
+                    <HoldButton
+                      name="web-search"
                       variant="ghost"
                       size="sm"
                       data-web-search-remove={row.id}
                       aria-label={m.settingsWebSearchRemoveService({ service: name })}
-                      onClick={() => {
+                      onDone={() => removed(row.id as SearchService)}
+                      onAsk={() => {
                         setArmed(row.id as SearchService);
                         focusAfter(`[data-web-search-confirm="${row.id}"]`);
                       }}
                     >
                       {m.settingsWebSearchRemove()}
-                    </Button>
+                    </HoldButton>
                   ) : null}
                   <Switch
                     aria-label={m.settingsWebSearchAllow({ source: name })}

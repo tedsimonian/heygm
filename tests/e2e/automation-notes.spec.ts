@@ -6,6 +6,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { feedLineOf } from "./rails";
+import { hold } from "./safePress";
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
@@ -90,7 +91,7 @@ test("a rule's notes are edited, saved, read back and cleared in Settings by key
     await expect(version(1)).toContainText(LEARNED);
     await expect(version(1)).toContainText(writer(m.settingsAutomationNotesByStudio));
 
-    await pressKey(tab.locator("[data-automation-notes-clear]"), "Enter");
+    await hold(tab.locator("[data-automation-notes-clear]"));
     await expect(field).toHaveValue("");
     await expect(version(3)).toContainText(m.settingsAutomationNotesEmpty());
     await expect(tab.locator("[data-automation-notes-version]")).toHaveCount(3);

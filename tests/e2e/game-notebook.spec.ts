@@ -10,6 +10,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
+import { hold } from "./safePress";
 import {
   GAME_NOTEBOOK_MARKER,
   GAME_NOTEBOOK_PROJECT,
@@ -101,9 +102,8 @@ test("a discarded job leaves nothing in the game's notebook", async () => {
     const { app, page } = launched;
     await resizeWindow(app, page, { width: 1280, height: 900 });
     const job = await jobWithItsCard(page, dir);
-    await job.card.getByRole("button", { name: "Discard", exact: true }).click();
-    // The card says the task ends without its work, and asks once more.
-    await job.card.getByRole("button", { name: "Discard", exact: true }).click();
+    // Held, it goes at once; a click asks first (honest-settles.spec.ts).
+    await hold(job.card.getByRole("button", { name: "Discard", exact: true }));
     await expectNoCard(page, GAME_NOTEBOOK_TITLE);
     // The job is closed once its work is set aside, outside the game.
     await expect.poll(job.setAside, { timeout: 30_000 }).toContain("refs/heygm/kept/");

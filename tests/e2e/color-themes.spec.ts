@@ -8,6 +8,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
+import { agree, goBack } from "./safePress";
 import { readSavedData } from "./savedData";
 import {
   OWN_THEME_BLUE_PROMPT,
@@ -252,6 +253,10 @@ test("the GM saves, changes and removes a theme of the person's own", async () =
     await pressKey(terminal, "Tab");
     await expect(remove).toBeFocused();
     await pressKey(remove, "Enter");
+    await goBack(page, "own-theme");
+    await expect(remove).toBeFocused();
+    await pressKey(remove, "Enter");
+    await agree(page, "own-theme");
     await expect(terminal).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => document.body.dataset.colorTheme)).toBeUndefined();
     await expect.poll(() => page.evaluate(() => document.body.dataset.theme)).toBe("dark");

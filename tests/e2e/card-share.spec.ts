@@ -18,6 +18,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { ShareStandIn } from "../share-page/standIn";
 import { bodyIn } from "./frames";
 import { launchApp } from "./launch";
+import { agree } from "./safePress";
 import { openSettingsPlace } from "./settingsPlaces";
 import { showCard, shownEntry, stageAtRest } from "./stack";
 import { commandSearch, focusOn, pressWindowKey, runFromSearch } from "./windowKeys";
@@ -378,6 +379,7 @@ test("Share opens the panel from the card's menu and the command, and Create lin
 
     await test.step("End link ends it at the service and the panel offers Create link again", async () => {
       await panel(page).locator("[data-share-end]").click();
+      await agree(page, "share-link");
       await expect(panel(page).locator("[data-share-create]")).toBeVisible();
       expect((await served(service.address, url)).status).toBe(404);
       await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
@@ -397,6 +399,7 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       await expect(row).toHaveCount(1);
       await expect(row).toContainText(DECISION);
       await row.locator("[data-card-link-end]").click();
+      await agree(page, "share-link");
       await expect(row).toHaveCount(0);
       await expect(page.locator("[data-card-links]")).toContainText(
         m.settingsSharingCardLinksNone(),
@@ -430,6 +433,7 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       expect(service.sent).toContainEqual({ method: "POST", path: `/v1/links/${id}/decide` });
       expect((await served(service.address, shared)).card?.title).toBe(ANSWERED);
       await panel(page).locator("[data-share-end]").click();
+      await agree(page, "share-link");
       await expect(panel(page).locator("[data-share-create]")).toBeVisible();
       await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
       await page.keyboard.press("Escape");

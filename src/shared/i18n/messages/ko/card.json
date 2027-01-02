@@ -800,6 +800,8 @@
   "cardShareDetailsLead": "각 항목은 보이게 하기 전까지 페이지에서 가려져요.",
   "cardShareDetailsNone": "찾은 항목이 없어요.",
   "cardShareEnd": "링크 종료",
+  "cardShareEndGone": "공유 페이지와 투표, 메모가 삭제됩니다. 링크를 가진 모두에게서 링크가 작동하지 않게 됩니다.",
+  "cardShareEndTitle": "이 링크를 끝낼까요?",
   "cardShareFirstWeek": "첫 주에는 링크가 최대 {days}일 유지되고 {links}개까지 열어 둘 수 있어요. 그 후에는 최대 {fullDays}일짜리 링크를 {fullLinks}개까지 열 수 있어요.",
   "cardShareFirstWeekGrows": "{date}까지는 링크가 최대 {days}일 유지되고 {links}개까지 열어 둘 수 있어요. 그 후에는 최대 {fullDays}일짜리 링크를 {fullLinks}개까지 열 수 있어요.",
   "cardShareHideHeading": "가릴 단어",

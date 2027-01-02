@@ -274,6 +274,29 @@
 .gm-map-step:is([data-state="not-started"], [data-state="skipped"]) .gm-map-cartridge {
   filter: saturate(0.25) brightness(0.75);
 }
+/* While the person holds a button that leaves something out, that thing fades: the step's
+   cartridge on the map, a file or a remembered choice. Let go, and it comes back. */
+.gm-map-cartridge,
+:is(.gm-game-chips, .gm-game-files) li > * {
+  transition:
+    opacity var(--dur-med) var(--ease-out),
+    filter var(--dur-med) var(--ease-out),
+    translate var(--dur-med) var(--ease-out);
+}
+.gm-road:has([data-hold="skip-step"][data-holding])
+  .gm-map-step[data-state="here"]
+  .gm-map-cartridge,
+:is(.gm-game-chips, .gm-game-files) li:has([data-holding]) > :not(.gm-hold) {
+  opacity: 0.25;
+  filter: grayscale(1);
+  transition-duration: 1200ms;
+  transition-timing-function: linear;
+}
+.gm-road:has([data-hold="skip-step"][data-holding])
+  .gm-map-step[data-state="here"]
+  .gm-map-cartridge {
+  translate: 0 -16px;
+}
 /* The GM's console stands on the step the person is in, and moves with them. */
 .gm-map-gm {
   position: absolute;
@@ -1404,6 +1427,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .gm-map-cartridge {
+    translate: none !important;
+  }
   .gm-road-desk,
   .gm-mark[data-news] {
     animation: none;

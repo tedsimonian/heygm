@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "Tippe „{phrase}“, um weiterzumachen",
+  "uiAgreeMade": "„{name}“ wird gelöscht. Wenn Sie es wieder möchten, müssen Sie es neu erstellen.",
+  "uiAgreeNote": "Das lässt sich nicht rückgängig machen.",
+  "uiAgreePhrase": "Ich stimme zu",
   "uiButtonPending": "Wird ausgeführt ...",
   "uiCallArmed": "Wartet auf deine Zustimmung",
   "uiCallConnecting": "Verbindet …",
@@ -67,6 +71,8 @@
   "uiFileViewerUnreadable": "Diese Datei konnte nicht gezeigt werden. Sichere sie, um sie zu öffnen.",
   "uiFileViewerZoomIn": "Vergrößern",
   "uiFileViewerZoomOut": "Verkleinern",
+  "uiHoldHint": "Gedrückt halten. Ein Klick fragt erst nach.",
+  "uiHoldKeep": "Weiter halten …",
   "uiLogReaderClose": "Log schließen",
   "uiLogReaderDone": "Fertig",
   "uiLogReaderFrom": "Log aus {title}",

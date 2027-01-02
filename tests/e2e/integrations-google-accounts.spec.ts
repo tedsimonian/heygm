@@ -12,6 +12,7 @@ import {
   startGoogleStandIn,
 } from "../helpers/googleStandIn";
 import { type LaunchedApp, SHORT_TICK } from "./launch";
+import { agree, agreeBox } from "./safePress";
 import { launchSecrets } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { focusOn, pressKey, runFromSearch, typeInto } from "./windowKeys";
@@ -170,16 +171,11 @@ test("two Google accounts each sign in, call Google and sign out on their own ro
       "Enter",
     );
     const revokes = stand.revoked.length;
-    const confirm = tab.locator(`[data-integration-remove="${second}"]`);
+    const confirm = agreeBox(page, "integration");
     await expect(confirm).toContainText(
       m.integrationsGoogleRemoveOthers({ account: SECOND_ACCOUNT }),
     );
-    const cancel = confirm.getByRole("button", { name: m.integrationsGoogleRemoveCancel() });
-    await expect(cancel).toBeFocused();
-    await pressKey(
-      confirm.getByRole("button", { name: m.settingsIntegrationsSignOutRemove(), exact: true }),
-      "Enter",
-    );
+    await agree(page, "integration");
     await expect.poll(googleRows).toEqual([["google", STAND_IN_ACCOUNT]]);
     // Google is told to forget the removed account's sign-in alone.
     expect(stand.revoked.length).toBe(revokes + 1);

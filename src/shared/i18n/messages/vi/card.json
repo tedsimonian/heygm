@@ -800,6 +800,8 @@
   "cardShareDetailsLead": "Mỗi mục được ẩn trên trang cho đến khi bạn cho hiện.",
   "cardShareDetailsNone": "Không tìm thấy mục nào.",
   "cardShareEnd": "Kết thúc liên kết",
+  "cardShareEndGone": "Trang đã chia sẻ cùng phiếu bầu và ghi chú sẽ bị xóa. Liên kết ngừng hoạt động với mọi người đang có nó.",
+  "cardShareEndTitle": "Kết thúc liên kết này?",
   "cardShareFirstWeek": "Trong tuần đầu tiên, liên kết có hạn tối đa {days} ngày và có thể mở {links} liên kết; sau đó là {fullLinks} liên kết, mỗi liên kết tối đa {fullDays} ngày.",
   "cardShareFirstWeekGrows": "Đến {date}, liên kết có hạn tối đa {days} ngày và có thể mở {links} liên kết; sau đó là {fullLinks} liên kết, mỗi liên kết tối đa {fullDays} ngày.",
   "cardShareHideHeading": "Từ cần ẩn",

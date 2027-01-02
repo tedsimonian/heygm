@@ -17,6 +17,7 @@ import { launchApp } from "./launch";
 import { minimumWindowSize, overflows, resizeWindow } from "./layout";
 import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { agree, agreeBox } from "./safePress";
 import { LABEL, programTitle, TOKEN, TRUE } from "./secretsFixtures";
 import { launchSecrets, type SecretsJourneyGlobal, secretsArea, studioUse } from "./secretsHarness";
 import { settingsSection } from "./settings";
@@ -37,7 +38,7 @@ import {
 // confirm the forget.. let's plan for the confirmation flow to happen in the
 // settings page right where the forget flow already is". Data: two disposable
 // secrets in launchSecrets' home. Completion: Forget turns the row's buttons into
-// the question with Keep secret focused, the window stays on Settings with no
+// the box that waits for typed words, the window stays on Settings with no
 // card, Keep secret changes nothing and returns focus to Forget, and Forget
 // secret removes the secret, says so and focuses the next secret. Prerequisites:
 // Electron and the built renderer; custody stands in. No native store, account
@@ -102,38 +103,40 @@ test("Forget asks on the secret's own row and the window stays on Settings", asy
     await pressKey(row.locator("summary"), "Enter");
     const forget = row.getByRole("button", { name: SECRETS_WORDS.forget, exact: true });
     const title = SECRET_QUESTION_WORDS.forgetTitle(secretName([kept, forgotten], forgotten.ref));
-    const keep = row.getByRole("button", { name: SECRET_QUESTION_WORDS.keepSecret, exact: true });
-    const confirm = row.getByRole("button", { name: SECRET_QUESTION_WORDS.forget, exact: true });
+    const box = agreeBox(page, "secret-forget");
+    const keep = box.locator("[data-agree-back]");
+    const words = box.locator("[data-agree-words]");
 
     await focusOn(forget);
     await pressKey(forget, "Enter");
-    await expect(row).toContainText(title);
-    for (const line of SECRET_QUESTION_WORDS.forgetLines()) await expect(row).toContainText(line);
+    await expect(box).toContainText(title);
+    for (const line of SECRET_QUESTION_WORDS.forgetLines()) await expect(box).toContainText(line);
     await expect(keep).toBeDisabled();
-    await expect(row.locator('button[aria-busy="true"]')).toBeDisabled();
+    await expect(box.locator('button[aria-busy="true"]')).toBeDisabled();
     await app.evaluate(() =>
       (globalThis as SecretsJourneyGlobal).secretsJourney.finishForgetReply?.(),
     );
     await expect(keep).toBeEnabled();
-    await expect(keep).toBeFocused();
+    await expect(words).toBeFocused();
     await expect(row.getByRole("button", { name: SECRETS_WORDS.replace, exact: true })).toHaveCount(
       0,
     );
     await expect(section).toBeVisible();
     await expect(shownCard(page, title)).toHaveCount(0);
     expect(await secretCards()).toBe(0);
-    await regionShot(row, test.info().outputPath("forget-question.png"));
+    await regionShot(box, test.info().outputPath("forget-question.png"));
 
+    // Enter without the words forgets nothing, and Keep secret closes the box.
     await page.keyboard.press("Enter");
+    await expect(box).toBeVisible();
+    await pressKey(keep, "Enter");
+    await expect(box).toHaveCount(0);
     await expect(forget).toBeFocused();
-    await expect(row).not.toContainText(title);
     expect(await entries()).toEqual([kept.ref, forgotten.ref].sort());
 
     await pressKey(forget, "Enter");
-    await expect(keep).toBeFocused();
-    await pressKey(keep, "Tab");
-    await expect(confirm).toBeFocused();
-    await pressKey(confirm, "Enter");
+    await expect(words).toBeFocused();
+    await agree(page, "secret-forget");
     await expect(section.getByRole("status")).toHaveText(SECRET_QUESTION_WORDS.forgotten);
     await expect(row).toHaveCount(0);
     await expect(

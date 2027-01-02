@@ -346,6 +346,8 @@ test("an older home keeps accounts, allowance, custom connections and forge mana
     // Its own settings stay in the menu, off until that computer updates; Disconnect works.
     expect((await shown('[data-menu-item="rename"]')).getAttribute("aria-disabled")).toBe("true");
     await userEvent.click(await shown('[data-menu-item="disconnect"]'));
+    // A click asks "Are you sure?" first; a hold would not.
+    await userEvent.click(await shown("[data-confirm-act]"));
     expect(bridge.requests("gm:accounts:remove")).toEqual([
       ["custom-work", "work"],
       [account.id, "work"],

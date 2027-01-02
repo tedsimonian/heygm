@@ -130,7 +130,9 @@
     "other": "每週約執行 {count} 次。即使沒有變化，每次執行也是 GM 的一輪。"
   },
   "settingsAutomationDelete": "刪除",
+  "settingsAutomationDeleteAsk": "刪除「{name}」？",
   "settingsAutomationDeleteForGood": "永久刪除",
+  "settingsAutomationDeleteGoes": "HeyGM 會刪除這個工作及其設定和筆記，它不會再執行。",
   "settingsAutomationDeliveryCancelled": "已取消",
   "settingsAutomationDeliveryHandled": "已處理",
   "settingsAutomationDeliveryRetrying": "重試中",
@@ -2743,6 +2745,7 @@
   "settingsSharingTerms": "條款",
   "settingsSharingUpdateCheck": "無論報告是否開啟，檢查新版本時都會把這台電腦每天計一次、每月計一次。其中沒有名稱，也沒有 ID。",
   "settingsSharingWhatWouldLeave": "會離開 {place} 的內容",
+  "settingsSignInAgainAfter": "想再用，需要重新登入。",
   "settingsSoundAmbientMusic": "音樂",
   "settingsSoundAmbientMusicDescription": "工作時的輕音樂。有事等你時會響一聲。",
   "settingsSoundHeading": "聲音",

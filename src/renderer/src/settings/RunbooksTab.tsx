@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { followPolicyChanges } from "../app/followPolicy";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import { Button } from "../design/core/Button";
 import { Switch } from "../design/core/Switch";
 import { isView } from "../devices/viewWords";
@@ -53,12 +54,6 @@ export function RunbooksTab() {
   const [asking, setAsking] = useState<string | null>(null);
   const focusRemove = useRef<string | null>(null);
   const rowsRef = useRef<HTMLDivElement>(null);
-  // The question takes focus as it opens, on its Remove, and gives it back to
-  // the row's Remove when it closes with the runbook kept.
-  useEffect(() => {
-    if (asking === null) return;
-    rowsRef.current?.querySelector<HTMLButtonElement>("[data-runbook-remove-confirm]")?.focus();
-  }, [asking]);
   useEffect(() => {
     if (asking !== null || focusRemove.current === null) return;
     const id = focusRemove.current;
@@ -90,54 +85,23 @@ export function RunbooksTab() {
     }
   };
   const removeAsk = (book: RunbookView, name: string) => (
-    <fieldset
-      aria-label={m.settingsRunbooksRemoveNamed({ name })}
-      data-runbook-remove-ask=""
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: ROW_GAP,
-        flexWrap: "wrap",
-        flexBasis: "100%",
-        margin: 0,
-        padding: 0,
-        border: "none",
-      }}
-      onKeyDown={(event) => {
-        if (event.key !== "Escape") return;
-        event.preventDefault();
-        event.stopPropagation();
+    <AgreeDialog
+      name="runbook"
+      title={m.settingsRunbooksRemoveNamed({ name })}
+      lines={[m.settingsRunbooksRemoveAsk({ name })]}
+      act={m.settingsRunbooksRemoveConfirm()}
+      back={m.settingsRunbooksRemoveKeep()}
+      pending={saved.saving}
+      onAct={() =>
+        void saved
+          .save(() => window.heygm.settings.removeRunbook(book.id))
+          .finally(() => setAsking(null))
+      }
+      onClose={() => {
         focusRemove.current = book.id;
         setAsking(null);
       }}
-    >
-      <span style={{ fontSize: "var(--text-sm)" }}>{m.settingsRunbooksRemoveAsk({ name })}</span>
-      <Button
-        size="sm"
-        variant="danger"
-        data-runbook-remove-confirm=""
-        pending={saved.saving}
-        disabled={saved.saving}
-        onClick={() =>
-          void saved
-            .save(() => window.heygm.settings.removeRunbook(book.id))
-            .finally(() => setAsking(null))
-        }
-      >
-        {m.settingsRunbooksRemoveConfirm()}
-      </Button>
-      <Button
-        size="sm"
-        variant="secondary"
-        disabled={saved.saving}
-        onClick={() => {
-          focusRemove.current = book.id;
-          setAsking(null);
-        }}
-      >
-        {m.settingsRunbooksRemoveKeep()}
-      </Button>
-    </fieldset>
+    />
   );
   const removeButton = (book: RunbookView, name: string) => (
     <Button
@@ -171,7 +135,6 @@ export function RunbooksTab() {
         id={`runbook-${book.id}`}
         title={name}
         description={runbookDescription(book)}
-        // The question's words need the row's width, not the end of its line.
         below={
           asking === book.id ? (
             <>
@@ -229,7 +192,7 @@ export function RunbooksTab() {
         }
         error={book.error}
         control={
-          asking === book.id ? null : blocked ? (
+          blocked ? (
             <div style={{ display: "flex", alignItems: "center", gap: ROW_GAP }}>
               <PolicyLockedValue>{m.settingsPolicyBlocked()}</PolicyLockedValue>
               {removeButton(book, name)}

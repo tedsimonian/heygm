@@ -7,6 +7,7 @@ import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { regionShot } from "./pictures";
+import { agree } from "./safePress";
 import { LOFI_STYLE } from "./scenarios/ambientOwn";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -147,6 +148,7 @@ test("own styles and themes are one list every computer shows, joined once and r
       await settingRow(studio.page, "theme")
         .getByRole("button", { name: m.settingsAppearanceThemeOwnRemove(), exact: true })
         .click();
+      await agree(studio.page, "own-theme");
       await expect.poll(() => themeNames(home.page)).toEqual(["Moss", "Dusk"]);
       await expect.poll(() => themeNames(studio.page)).toEqual(["Moss", "Dusk"]);
       await expect.poll(() => wearing(studio.page)).toBeNull();
@@ -159,6 +161,7 @@ test("own styles and themes are one list every computer shows, joined once and r
       await settingRow(home.page, "theme")
         .getByRole("button", { name: m.settingsAppearanceThemeOwnRemove(), exact: true })
         .click();
+      await agree(home.page, "own-theme");
       await expect.poll(() => themeNames(studio.page)).toEqual(["Dusk"]);
       await expect.poll(() => wearing(home.page)).toBeNull();
       await regionShot(

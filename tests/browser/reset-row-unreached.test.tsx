@@ -8,9 +8,9 @@ import { button, shown } from "./devicesTab";
 
 // docs/reset.md, "From a computer that controls the GM": a
 // GM's computer that does not answer resets nothing on either computer,
-// and the row says so and stays on its question, keyboard focus on it.
+// and the row says so, with keyboard focus back on its Reset.
 
-test("a GM's computer that does not answer leaves the row on its question, focus kept", async () => {
+test("a GM's computer that does not answer says so on the row, focus kept", async () => {
   const bridge = fakeBridge({
     "gm:app:reset-scope": { tasks: 0 },
     "gm:app:reset": { outcome: "unreached" },
@@ -23,17 +23,19 @@ test("a GM's computer that does not answer leaves the row on its question, focus
   try {
     (await shown('[data-setting="reset-heygm"] button')).focus();
     await userEvent.keyboard("{Enter}");
-    await shown("[data-reset-question]");
-    // Keep everything holds focus; the reset itself is one Tab away.
-    await userEvent.keyboard("{Tab}");
-    const reset = button(mount, m.settingsGeneralReset());
-    expect(document.activeElement).toBe(reset);
+    const words = await shown('[data-agree="reset"] [data-agree-words]');
+    expect(document.activeElement).toBe(words);
+    // Enter resets only once the words are typed.
     await userEvent.keyboard("{Enter}");
+    expect(bridge.requests("gm:app:reset")).toHaveLength(0);
+    await userEvent.keyboard(`${m.uiAgreePhrase()}{Enter}`);
     await expect
       .poll(() => mount.textContent)
       .toContain(m.settingsGeneralResetUnreached({ home: "Mac mini" }));
-    expect(mount.querySelector("[data-reset-question]")).not.toBeNull();
-    expect(document.activeElement).toBe(button(mount, m.settingsGeneralReset()));
+    expect(document.querySelector('[data-agree="reset"]')).toBeNull();
+    await expect
+      .poll(() => document.activeElement)
+      .toBe(button(mount, m.settingsGeneralResetButton()));
     expect(bridge.requests("gm:app:reset")).toHaveLength(1);
   } finally {
     root.unmount();

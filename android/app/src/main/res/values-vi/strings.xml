@@ -1517,6 +1517,8 @@
     <string name="cardShareDetailsLead">Mỗi mục được ẩn trên trang cho đến khi bạn cho hiện.</string>
     <string name="cardShareDetailsNone">Không tìm thấy mục nào.</string>
     <string name="cardShareEnd">Kết thúc liên kết</string>
+    <string name="cardShareEndGone">Trang đã chia sẻ cùng phiếu bầu và ghi chú sẽ bị xóa. Liên kết ngừng hoạt động với mọi người đang có nó.</string>
+    <string name="cardShareEndTitle">Kết thúc liên kết này?</string>
     <string name="cardShareFirstWeek">Trong tuần đầu tiên, liên kết có hạn tối đa %1$s ngày và có thể mở %4$s liên kết; sau đó là %3$s liên kết, mỗi liên kết tối đa %2$s ngày.</string>
     <string name="cardShareFirstWeekGrows">Đến %1$s, liên kết có hạn tối đa %2$s ngày và có thể mở %5$s liên kết; sau đó là %4$s liên kết, mỗi liên kết tối đa %3$s ngày.</string>
     <string name="cardShareHideHeading">Từ cần ẩn</string>
@@ -3191,6 +3193,8 @@
     <string name="gameFirstVersionTask">Phiên bản đầu tiên của %1$s</string>
     <string name="gameFirstWait">Đầu tiên tôi vẽ vài câu hỏi cho bạn, có thể mất 10 phút. Sau khi bạn trả lời, tôi làm trò chơi.</string>
     <string name="gameFolderRefused">Tôi không thể ghi vào %1$s vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.</string>
+    <string name="gameForgetAsk">Quên đi?</string>
+    <string name="gameForgetHold">Nhấn giữ để quên</string>
     <string name="gameFoundAdds">Tôi thêm một thư mục tên “game” cho ghi chú, và lưu lịch sử nếu dự án chưa có. Tệp của bạn vẫn giữ nguyên.</string>
     <string name="gameFoundEngine">Trò chơi dùng %1$s.</string>
     <string name="gameFoundNoEngine">Tôi không biết nó được làm bằng gì. Không sao cả.</string>
@@ -3579,6 +3583,10 @@
     <string name="gameReleasedSay">Trò chơi của tôi đã ra mắt</string>
     <string name="gameReleasedTitle">Trò chơi của bạn đã ra mắt chưa?</string>
     <string name="gameReleasedWhy">Bạn tự làm những bước cuối trong cửa hàng. GM hướng dẫn và không bao giờ phát hành thay bạn.</string>
+    <string name="gameRemoveAsk">Gỡ bỏ?</string>
+    <string name="gameRemoveAskName">Gỡ %1$s?</string>
+    <string name="gameRemoveHold">Nhấn giữ để gỡ bỏ</string>
+    <string name="gameRemoveHoldName">Nhấn giữ để gỡ %1$s</string>
     <string name="gameResume">Tiếp tục %1$s</string>
     <string name="gameRetryHint">Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.</string>
     <string name="gameRetryTitle">Chuyện gì xảy ra khi người chơi thất bại?</string>
@@ -3626,6 +3634,8 @@
     <string name="gameSkillRelease">Phát hành trò chơi</string>
     <string name="gameSkip">Bỏ qua lúc này</string>
     <string name="gameSkipStep">Đi tiếp không cần bước này</string>
+    <string name="gameSkipStepAsk">Đi tiếp không cần %1$s?</string>
+    <string name="gameSkipStepHold">Nhấn giữ để đi tiếp không cần bước này</string>
     <string name="gameSmallExample">Cú nhảy quá thấp</string>
     <string name="gameSmallHint">Một AI thường sẽ làm ngay. Với việc lớn, hãy nói chuyện với GM.</string>
     <string name="gameSmallLabel">Điều nhỏ nào cần thay đổi?</string>
@@ -4101,7 +4111,6 @@
     <string name="integrationsGoogleOtherAccountGone">Lần đăng nhập đó đã hết hạn. Hãy đăng nhập lại để thêm tài khoản.</string>
     <string name="integrationsGoogleOtherAccountLead">Bạn đã đăng nhập bằng %1$s trên trang của Google, nên %2$s vẫn giữ nguyên. Thêm %1$s làm một tài khoản Google khác?</string>
     <string name="integrationsGoogleOtherAccountNotNow">Để sau</string>
-    <string name="integrationsGoogleRemoveCancel">Hủy</string>
     <string name="integrationsGoogleRemoveOthers">Gỡ %1$s cũng xóa nội dung Google mà GM và các trợ thủ của bạn đã đọc qua các tài khoản Google khác của bạn.</string>
     <string name="integrationsGoogleServiceCalendar">Lịch</string>
     <string name="integrationsGoogleServiceDocs">Tài liệu</string>
@@ -4215,6 +4224,8 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows không tự khởi động %1$s: hãy viết chương trình chạy tệp đó ở phía trước, chẳng hạn node.exe cho tệp JavaScript hoặc python.exe cho tệp Python.</string>
     <string name="integrationsPlaceChanges">Mọi thao tác thêm hoặc thay đổi trong %1$s</string>
     <string name="integrationsPlaceRemovals">Mọi thao tác xóa trong %1$s</string>
+    <string name="integrationsRemoveGone">HeyGM đăng xuất và xóa những gì GM và các trợ thủ đã đọc qua đó đến giờ.</string>
+    <string name="integrationsRemoveTitle">Gỡ %1$s?</string>
     <string name="integrationsSignInAgain">Mở lại trang</string>
     <string name="integrationsSignInCancel">Hủy</string>
     <string name="integrationsSignInCancelled">Đã hủy đăng nhập.</string>
@@ -5146,12 +5157,14 @@
     <string name="panelRemoveCancel">Hủy</string>
     <string name="panelRemoveConfirm">Gỡ bỏ</string>
     <string name="panelRemoveFailed">Không thể gỡ bỏ %1$s.</string>
+    <string name="panelRemoveGone">Dữ liệu đã lưu của bảng cũng sẽ bị xóa.</string>
+    <string name="panelRemoveGoneAdded">Dữ liệu đã lưu của bảng sẽ bị xóa, và khi thêm lại ứng dụng sẽ hỏi lại bạn.</string>
     <string name="panelRemoveNamed">Gỡ bỏ %1$s</string>
     <string name="panelRemoveOk">OK</string>
-    <string name="panelRemoveQuestion">Gỡ bỏ %1$s? Dữ liệu đã lưu của bảng cũng sẽ bị xóa.</string>
-    <string name="panelRemoveQuestionAdded">Gỡ bỏ %2$s của %1$s? Dữ liệu đã lưu của bảng sẽ bị xóa, và khi thêm lại ứng dụng sẽ hỏi lại bạn.</string>
     <string name="panelRemoveQuestionAddedShared">Gỡ bỏ %2$s của %1$s? Dữ liệu đã lưu vẫn ở lại cùng bảng kia, và khi thêm lại ứng dụng sẽ hỏi lại bạn.</string>
     <string name="panelRemoveQuestionShared">Gỡ bỏ %1$s? Dữ liệu đã lưu vẫn ở lại cùng bảng kia.</string>
+    <string name="panelRemoveTitle">Gỡ bỏ %1$s?</string>
+    <string name="panelRemoveTitleAdded">Gỡ bỏ %2$s của %1$s?</string>
     <string name="panelRemoveZone">Thả vào đây để gỡ bỏ</string>
     <string name="panelRemoving">Đang gỡ bỏ…</string>
     <string name="panelRetry">Thử lại</string>
@@ -7924,7 +7937,9 @@
         <item quantity="other">Chạy khoảng %1$s lần mỗi tuần. Mỗi lần chạy là một lượt của GM, kể cả khi không có gì thay đổi.</item>
     </plurals>
     <string name="settingsAutomationDelete">Xóa</string>
+    <string name="settingsAutomationDeleteAsk">Xóa “%1$s”?</string>
     <string name="settingsAutomationDeleteForGood">Xóa vĩnh viễn</string>
+    <string name="settingsAutomationDeleteGoes">HeyGM xóa công việc này cùng cài đặt và ghi chú của nó, và nó sẽ không bao giờ chạy lại.</string>
     <string name="settingsAutomationDeliveryCancelled">Đã hủy</string>
     <string name="settingsAutomationDeliveryHandled">Đã xử lý</string>
     <string name="settingsAutomationDeliveryRetrying">Đang thử lại</string>
@@ -10486,6 +10501,7 @@
     <string name="settingsSharingTerms">Điều khoản</string>
     <string name="settingsSharingUpdateCheck">Dù báo cáo bật hay tắt, việc kiểm tra phiên bản mới cũng đếm máy tính này một lần mỗi ngày và một lần mỗi tháng. Nó không mang tên hay ID.</string>
     <string name="settingsSharingWhatWouldLeave">Những gì sẽ rời khỏi %1$s</string>
+    <string name="settingsSignInAgainAfter">Để dùng lại, bạn cần đăng nhập lại.</string>
     <string name="settingsSoundAmbientMusic">Nhạc</string>
     <string name="settingsSoundAmbientMusicDescription">Nhạc êm khi bạn làm việc. Có tiếng chuông khi có việc chờ bạn.</string>
     <string name="settingsSoundHeading">Âm thanh</string>
@@ -12676,6 +12692,10 @@
     <string name="timelineConversationStarted">Cuộc trò chuyện đã bắt đầu.</string>
     <string name="trayOpen">Mở HeyGM</string>
     <string name="trayQuit">Thoát HeyGM</string>
+    <string name="uiAgreeAsk">Nhập “%1$s” để tiếp tục</string>
+    <string name="uiAgreeMade">“%1$s” sẽ bị xóa. Muốn có lại thì phải tạo lại.</string>
+    <string name="uiAgreeNote">Không thể hoàn tác việc này.</string>
+    <string name="uiAgreePhrase">Tôi đồng ý</string>
     <string name="uiButtonPending">Đang xử lý…</string>
     <string name="uiCallArmed">Đang chờ sự đồng ý của bạn</string>
     <string name="uiCallConnecting">Đang kết nối…</string>
@@ -12738,6 +12758,8 @@
     <string name="uiFileViewerUnreadable">Không thể hiển thị tệp này. Hãy lưu để mở nó.</string>
     <string name="uiFileViewerZoomIn">Phóng to</string>
     <string name="uiFileViewerZoomOut">Thu nhỏ</string>
+    <string name="uiHoldHint">Nhấn và giữ. Nhấp một lần sẽ hỏi trước.</string>
+    <string name="uiHoldKeep">Giữ tiếp…</string>
     <string name="uiLogReaderClose">Đóng nhật ký</string>
     <string name="uiLogReaderDone">Xong</string>
     <string name="uiLogReaderFrom">Nhật ký từ %1$s</string>

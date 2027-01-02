@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { reachTone, reachWords, refusedWords, showGm, takeOverWhy } from "../devices/GmSwitcher";
 import { JoinAnotherMac } from "../devices/JoinAnotherMac";
 import { isView, type ViewMac } from "../devices/viewWords";
@@ -127,6 +128,11 @@ function GmRowView({
   // Only an offer that can take over opens asked, as the switcher offers only that one.
   const askedFromSwitcher = pickedInSwitcher && row.takeOver?.ready === true;
   const take = useTakeOver(row.id, askedFromSwitcher);
+  const leave = () => {
+    setLeaving(true);
+    // The window starts over on the GM it shows next.
+    void onLeave().catch(() => setLeaving(false));
+  };
   // The shown one by its window's contact, one in the background by its link's reach.
   const away =
     mac !== null
@@ -178,11 +184,7 @@ function GmRowView({
           size="sm"
           pending={leaving}
           pendingLabel={m.settingsControllingLeaving()}
-          onClick={() => {
-            setLeaving(true);
-            // The window starts over on the GM it shows next.
-            void onLeave().catch(() => setLeaving(false));
-          }}
+          onClick={leave}
         >
           {m.settingsControllingLeaveButton()}
         </Button>
@@ -233,14 +235,17 @@ function GmRowView({
         </Button>
       )}
       {!row.own && (
-        <Button
-          variant="secondary"
+        <HoldButton
+          name="leave-gm"
           size="sm"
+          pending={leaving}
+          pendingLabel={m.settingsControllingLeaving()}
           aria-label={m.settingsControllingLeaveNamed({ name: row.name })}
-          onClick={() => setAsking(true)}
+          onAsk={() => setAsking(true)}
+          onDone={leave}
         >
           {m.settingsControllingLeaveButton()}
-        </Button>
+        </HoldButton>
       )}
     </div>
   );

@@ -12,6 +12,7 @@ import { endCommands, run, runEnv } from "./commandRun";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { mockModelsJson } from "./mockModels";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
+import { agree, agreeBox } from "./safePress";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
@@ -103,10 +104,10 @@ test("a computer that controls a GM started by a command resets it, and the wind
       await openSettingsPlace(studio.page, "general", { item: "reset-heygm" });
       const row = settingRow(studio.page, "reset-heygm");
       await row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true }).click();
-      await expect(row.locator("[data-reset-question]")).toContainText(
+      await expect(agreeBox(studio.page, "reset")).toContainText(
         m.settingsGeneralResetQuestionBoth({ home: HOME }),
       );
-      await row.getByRole("button", { name: m.settingsGeneralReset(), exact: true }).click();
+      await agree(studio.page, "reset");
       expect(await ran.exited, ran.error()).toBe(0);
       expect(ran.lines()).toContain(RUN_WORDS.reset());
       await studioEnded;

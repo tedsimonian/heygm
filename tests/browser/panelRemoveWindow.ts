@@ -2,14 +2,14 @@ import * as m from "@shared/i18n/messages.generated";
 import { expect } from "vitest";
 import { userEvent } from "vitest/browser";
 import { notesWindow } from "./notesPanel";
-import { expectSlicesCover, sequencesFrom, settle } from "./panelRemoveSequences";
+import { agree, expectSlicesCover, sequencesFrom, settle } from "./panelRemoveSequences";
 import { openSize, openWindow } from "./window";
 
 /**
  * Formal verification, rule 2 on the main window (the person's report that
  * a panel could not be removed by hand, and the approved plan's question
  * before every removal): a panel is removed only after Remove is pressed in
- * its question. Bounded: every sequence of up to three of the inputs a
+ * its box with its words typed. Bounded: every sequence of up to three of the inputs a
  * person gives the window - a press on the panel's header, a move over the
  * remove zone, the rail or elsewhere, letting go, Escape, ⌫, Enter, Tab,
  * Cancel, Remove and the window losing focus - run through the real drag,
@@ -18,8 +18,8 @@ import { openSize, openWindow } from "./window";
  * same rule over six steps of the question's own inputs.
  *
  * Each step's oracle is read from the window before the step: a request
- * goes out exactly when the question asks and the step is a press on its
- * Remove, or Enter with focus on Remove; and a question opens only on
+ * goes out exactly when the box asks and the step types its words and
+ * presses its Remove, so Enter alone sends nothing; and the box opens only on
  * letting go over the lit zone or ⌫ on the panel's chevron. The core's
  * answer refuses, so the question's refusal is among the states reached.
  *
@@ -60,9 +60,13 @@ const chevron = () =>
   document.querySelector<HTMLButtonElement>(
     '[data-side-panel="notes"] header [data-side-panel-chevron]',
   );
-const question = () => document.querySelector<HTMLElement>("[data-panel-remove-question]");
+const box = () => document.querySelector<HTMLElement>('[data-agree="panel"]');
+const bar = () => document.querySelector<HTMLElement>("[data-panel-remove-question]");
+const question = () => box() ?? bar();
+const back = () => box()?.querySelector<HTMLButtonElement>("[data-agree-back]") ?? null;
+const act = () => box()?.querySelector<HTMLButtonElement>("[data-agree-act]") ?? null;
 const button = (words: string) =>
-  [...(question()?.querySelectorAll<HTMLButtonElement>("button") ?? [])].find(
+  [...(bar()?.querySelectorAll<HTMLButtonElement>("button") ?? [])].find(
     // A pending-capable button also holds its pending words, after its own.
     (candidate) => candidate.textContent?.startsWith(words),
   ) ?? null;
@@ -137,10 +141,10 @@ export async function windowRemovals(
         pointer("pointerup", last);
         break;
       case "cancel":
-        button(m.panelRemoveCancel())?.click();
+        back()?.click();
         break;
       case "remove":
-        button(m.panelRemoveConfirm())?.click();
+        await agree(box());
         break;
       case "blur":
         window.dispatchEvent(new Event("blur"));
@@ -154,7 +158,7 @@ export async function windowRemovals(
   const reset = async () => {
     if (held()) window.dispatchEvent(new PointerEvent("pointercancel", { pointerId: 1 }));
     for (let tries = 0; question() && tries < 5; tries += 1) {
-      (button(m.panelRemoveOk()) ?? button(m.panelRemoveCancel()))?.click();
+      (button(m.panelRemoveOk()) ?? back())?.click();
       await settle();
     }
     expect(question()).toBeNull();
@@ -169,17 +173,14 @@ export async function windowRemovals(
   const run = async (sequence: readonly Input[]) => {
     await reset();
     for (const input of sequence) {
-      const asking = question() !== null && button(m.panelRemoveConfirm()) !== null;
-      const removeButton = button(m.panelRemoveConfirm());
-      const onRemove = removeButton !== null && document.activeElement === removeButton;
-      const pending = removeButton?.getAttribute("aria-busy") === "true";
+      const asking = act() !== null;
+      const pending = act()?.getAttribute("aria-busy") === "true";
       const lit = zone()?.hasAttribute("data-lit") === true;
       const onChevron = document.activeElement === chevron();
       const open = question() !== null;
       const before = sent().length;
       await give(input);
-      const expected =
-        asking && !pending && (input === "remove" || (input === "Enter" && onRemove)) ? 1 : 0;
+      const expected = asking && !pending && input === "remove" ? 1 : 0;
       expect(sent().length - before, `${sequence.join(" ")} at ${input}`).toBe(expected);
       if (!open && question() !== null) {
         expect(

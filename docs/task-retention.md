@@ -345,8 +345,8 @@ The Settings row shows what is kept now,
 by computer once another computer keeps any,
 Open folder in the GM's own window,
 and Remove,
-which deletes every kept file on every computer after one question.
-Choosing a shorter time that ends some kept files says how many tasks' files go and asks once; the kept question's Keep them is focused, so Enter never deletes.
+which deletes every kept file on every computer after the box that waits for typed words (`AgreeDialog`).
+Choosing a shorter time that ends some kept files says how many tasks' files go and asks in the same box.
 The purge deletes the whole kept folder with the record, and Reset's question names kept files and their size.
 Kept files are not part of the record: the export leaves them out, and nothing reads them as a task's evidence.
 

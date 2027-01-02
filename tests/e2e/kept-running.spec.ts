@@ -6,6 +6,7 @@ import automationManifest from "../../src/panels/automation/manifest.json" with 
 import { scratchDir } from "../helpers/scratchDirs";
 import { panelBody } from "./frames";
 import { launchApp } from "./launch";
+import { agree, agreeBox, goBack } from "./safePress";
 import { settingsSection } from "./settings";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -23,7 +24,7 @@ import { focusOn, pressKey } from "./windowKeys";
  *   Remove ask once, and Enter on Remove for good runs its remove, which
  *   takes its file and kept folder and takes it off the list. A job whose
  *   remove fails stays listed with how it went; Remove there asks once,
- *   hiding Forget, and Escape or leaving it runs nothing; Forget beside it
+ *   hiding Forget, and Escape or Go back runs nothing; Forget beside it
  *   (the person's choice on the review) takes it off the list, running
  *   nothing; and with no job left and no automation saved, the section and
  *   the panel go.
@@ -140,10 +141,9 @@ test("kept jobs are listed, checked and removed by keys, and a failed remove kee
       await pressKey(job("task-1-s1").locator("[data-kept-check]"), "Tab");
       await expect(job("task-1-s1").locator("[data-kept-remove]")).toBeFocused();
       await pressKey(job("task-1-s1").locator("[data-kept-remove]"), "Enter");
-      const forGood = job("task-1-s1").locator("[data-kept-remove-for-good]");
-      await expect(forGood).toBeFocused();
+      await expect(agreeBox(page, "kept-job").locator("[data-agree-words]")).toBeFocused();
       expect(existsSync(marker)).toBe(true);
-      await pressKey(forGood, "Enter");
+      await agree(page, "kept-job");
       await expect(job("task-1-s1")).toHaveCount(0);
       expect(existsSync(backup)).toBe(false);
       expect(saved().map((entry) => entry.label)).toEqual([STUCK]);
@@ -151,7 +151,7 @@ test("kept jobs are listed, checked and removed by keys, and a failed remove kee
 
     await test.step("a remove that fails keeps the job listed, with how it went", async () => {
       await pressKey(job("task-2-s1").locator("[data-kept-remove]"), "Enter");
-      await pressKey(job("task-2-s1").locator("[data-kept-remove-for-good]"), "Enter");
+      await agree(page, "kept-job");
       await expect(job("task-2-s1").locator("[data-kept-remove-failed]")).toHaveAttribute(
         "data-kept-remove-failed",
         "failed",
@@ -160,17 +160,19 @@ test("kept jobs are listed, checked and removed by keys, and a failed remove kee
       expect(saved()[0]?.removeFailed?.outcome).toBe("failed");
     });
 
-    await test.step("Remove on that row asks once, hiding Forget, and Escape or leaving it runs nothing", async () => {
+    await test.step("Remove on that row asks once, hiding Forget, and Escape or Go back runs nothing", async () => {
       const failed = job("task-2-s1");
       const before = saved()[0]?.removeFailed;
       await pressKey(failed.locator("[data-kept-remove]"), "Enter");
-      await expect(failed.locator("[data-kept-remove-for-good]")).toBeFocused();
+      const words = agreeBox(page, "kept-job").locator("[data-agree-words]");
+      await expect(words).toBeFocused();
       await expect(failed.locator("[data-kept-forget]")).toHaveCount(0);
-      await pressKey(failed.locator("[data-kept-remove-for-good]"), "Escape");
+      await pressKey(words, "Escape");
+      await expect(words).toHaveCount(0);
       await expect(failed.locator("[data-kept-remove]")).toBeVisible();
       await expect(failed.locator("[data-kept-forget]")).toBeVisible();
       await pressKey(failed.locator("[data-kept-remove]"), "Enter");
-      await pressKey(failed.locator("[data-kept-remove-for-good]"), "Tab");
+      await goBack(page, "kept-job");
       await expect(failed.locator("[data-kept-remove]")).toBeVisible();
       await expect(failed.locator("[data-kept-forget]")).toBeVisible();
       expect(saved()[0]?.removeFailed).toEqual(before);

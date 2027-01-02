@@ -15,7 +15,9 @@ import type { PresenceSettings } from "@shared/update";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button, Input, KeyCap, KeyWords, Switch } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import { thisDesktop } from "../design/core/desktop";
+import { HoldButton } from "../design/core/HoldButton";
 import { isView } from "../devices/viewWords";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
 import { HomeUpdateRow } from "./HomeUpdateRow";
@@ -545,17 +547,13 @@ export function DictationRow() {
 /**
  * Stop, beside HeyGM started by a command (docs/run.md, "Quit and
  * Stop"): quitting closes only the window, so this row is where the person
- * ends the GM and studio. A first press arms it, as Purge does.
+ * ends the GM and studio. Held, it stops; a click asks first.
  */
 function StopCommandRow() {
   const [armed, setArmed] = useState(false);
   const [stopping, setStopping] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const stop = () => {
-    if (!armed) {
-      setArmed(true);
-      return;
-    }
     setStopping(true);
     void window.heygm.app
       .stopCommand()
@@ -575,15 +573,29 @@ function StopCommandRow() {
       title={m.settingsCommandStopTitle()}
       description={m.settingsCommandStopDescription()}
       control={
-        <Button
-          variant={armed ? "danger" : "secondary"}
-          size="sm"
-          onClick={stop}
-          pending={stopping}
-          pendingLabel={m.settingsCommandStopping()}
-        >
-          {armed ? m.settingsCommandStopConfirm() : m.settingsCommandStop()}
-        </Button>
+        armed ? (
+          <Button
+            variant="danger"
+            size="sm"
+            autoFocus
+            onClick={stop}
+            pending={stopping}
+            pendingLabel={m.settingsCommandStopping()}
+          >
+            {m.settingsCommandStopConfirm()}
+          </Button>
+        ) : (
+          <HoldButton
+            name="stop-command"
+            size="sm"
+            onAsk={() => setArmed(true)}
+            onDone={stop}
+            pending={stopping}
+            pendingLabel={m.settingsCommandStopping()}
+          >
+            {m.settingsCommandStop()}
+          </HoldButton>
+        )
       }
     />
   );
@@ -725,7 +737,7 @@ export function NotificationsRow() {
 }
 
 export function PurgeRow() {
-  const [armed, setArmed] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [purging, setPurging] = useState(false);
   const inFlight = useRef(false);
@@ -744,10 +756,6 @@ export function PurgeRow() {
   }, []);
   const purge = () => {
     if (inFlight.current) return;
-    if (!armed) {
-      setArmed(true);
-      return;
-    }
     inFlight.current = true;
     setPurging(true);
     setNote(null);
@@ -758,33 +766,43 @@ export function PurgeRow() {
       .finally(() => {
         inFlight.current = false;
         setPurging(false);
-        setArmed(false);
+        setAsking(false);
       });
   };
+  const goes = takesKnowledge
+    ? m.settingsGeneralPurgeDescriptionKnowledge()
+    : m.settingsGeneralPurgeDescription();
   return (
-    <SettingRow
-      id="purge-task-data"
-      title={m.settingsGeneralPurge()}
-      description={
-        note ??
-        (takesKnowledge
-          ? m.settingsGeneralPurgeDescriptionKnowledge()
-          : m.settingsGeneralPurgeDescription())
-      }
-      control={
-        // Only the armed press starts a purge, so only Confirm purge keeps
-        // room for Purging...: at rest that hidden room would centre
-        // Purge left of every other row's control on the right edge.
-        <Button
-          variant="danger"
-          onClick={purge}
-          pending={armed ? purging : undefined}
+    <>
+      <SettingRow
+        id="purge-task-data"
+        title={m.settingsGeneralPurge()}
+        description={note ?? goes}
+        control={
+          <Button
+            variant="danger"
+            onClick={() => {
+              setNote(null);
+              setAsking(true);
+            }}
+          >
+            {m.settingsGeneralPurgeButton()}
+          </Button>
+        }
+      />
+      {asking && (
+        <AgreeDialog
+          name="purge"
+          title={m.settingsGeneralPurge()}
+          lines={[goes]}
+          act={m.settingsGeneralPurgeConfirm()}
+          pending={purging}
           pendingLabel={m.settingsGeneralPurging()}
-        >
-          {armed ? m.settingsGeneralPurgeConfirm() : m.settingsGeneralPurgeButton()}
-        </Button>
-      }
-    />
+          onAct={purge}
+          onClose={() => setAsking(false)}
+        />
+      )}
+    </>
   );
 }
 

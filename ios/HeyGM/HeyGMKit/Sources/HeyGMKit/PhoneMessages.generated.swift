@@ -1359,6 +1359,8 @@ public enum PhoneMessages {
     public static func `cardShareDetailsLead`() -> String { PhoneWords.format("cardShareDetailsLead", []) }
     public static func `cardShareDetailsNone`() -> String { PhoneWords.format("cardShareDetailsNone", []) }
     public static func `cardShareEnd`() -> String { PhoneWords.format("cardShareEnd", []) }
+    public static func `cardShareEndGone`() -> String { PhoneWords.format("cardShareEndGone", []) }
+    public static func `cardShareEndTitle`() -> String { PhoneWords.format("cardShareEndTitle", []) }
     public static func `cardShareFirstWeek`(`days`: String, `fullDays`: String, `fullLinks`: String, `links`: String) -> String { PhoneWords.format("cardShareFirstWeek", [`days`, `fullDays`, `fullLinks`, `links`]) }
     public static func `cardShareFirstWeekGrows`(`date`: String, `days`: String, `fullDays`: String, `fullLinks`: String, `links`: String) -> String { PhoneWords.format("cardShareFirstWeekGrows", [`date`, `days`, `fullDays`, `fullLinks`, `links`]) }
     public static func `cardShareHideHeading`() -> String { PhoneWords.format("cardShareHideHeading", []) }
@@ -2975,6 +2977,8 @@ public enum PhoneMessages {
     public static func `gameFirstVersionTask`(`name`: String) -> String { PhoneWords.format("gameFirstVersionTask", [`name`]) }
     public static func `gameFirstWait`() -> String { PhoneWords.format("gameFirstWait", []) }
     public static func `gameFolderRefused`(`path`: String) -> String { PhoneWords.format("gameFolderRefused", [`path`]) }
+    public static func `gameForgetAsk`() -> String { PhoneWords.format("gameForgetAsk", []) }
+    public static func `gameForgetHold`() -> String { PhoneWords.format("gameForgetHold", []) }
     public static func `gameFoundAdds`() -> String { PhoneWords.format("gameFoundAdds", []) }
     public static func `gameFoundEngine`(`engine`: String) -> String { PhoneWords.format("gameFoundEngine", [`engine`]) }
     public static func `gameFoundNoEngine`() -> String { PhoneWords.format("gameFoundNoEngine", []) }
@@ -3361,6 +3365,10 @@ public enum PhoneMessages {
     public static func `gameReleasedSay`() -> String { PhoneWords.format("gameReleasedSay", []) }
     public static func `gameReleasedTitle`() -> String { PhoneWords.format("gameReleasedTitle", []) }
     public static func `gameReleasedWhy`() -> String { PhoneWords.format("gameReleasedWhy", []) }
+    public static func `gameRemoveAsk`() -> String { PhoneWords.format("gameRemoveAsk", []) }
+    public static func `gameRemoveAskName`(`name`: String) -> String { PhoneWords.format("gameRemoveAskName", [`name`]) }
+    public static func `gameRemoveHold`() -> String { PhoneWords.format("gameRemoveHold", []) }
+    public static func `gameRemoveHoldName`(`name`: String) -> String { PhoneWords.format("gameRemoveHoldName", [`name`]) }
     public static func `gameResume`(`name`: String) -> String { PhoneWords.format("gameResume", [`name`]) }
     public static func `gameRetryHint`() -> String { PhoneWords.format("gameRetryHint", []) }
     public static func `gameRetryTitle`() -> String { PhoneWords.format("gameRetryTitle", []) }
@@ -3406,6 +3414,8 @@ public enum PhoneMessages {
     public static func `gameSkillRelease`() -> String { PhoneWords.format("gameSkillRelease", []) }
     public static func `gameSkip`() -> String { PhoneWords.format("gameSkip", []) }
     public static func `gameSkipStep`() -> String { PhoneWords.format("gameSkipStep", []) }
+    public static func `gameSkipStepAsk`(`step`: String) -> String { PhoneWords.format("gameSkipStepAsk", [`step`]) }
+    public static func `gameSkipStepHold`() -> String { PhoneWords.format("gameSkipStepHold", []) }
     public static func `gameSmallExample`() -> String { PhoneWords.format("gameSmallExample", []) }
     public static func `gameSmallHint`() -> String { PhoneWords.format("gameSmallHint", []) }
     public static func `gameSmallLabel`() -> String { PhoneWords.format("gameSmallLabel", []) }
@@ -3871,7 +3881,6 @@ public enum PhoneMessages {
     public static func `integrationsGoogleOtherAccountGone`() -> String { PhoneWords.format("integrationsGoogleOtherAccountGone", []) }
     public static func `integrationsGoogleOtherAccountLead`(`account`: String, `row`: String) -> String { PhoneWords.format("integrationsGoogleOtherAccountLead", [`account`, `row`]) }
     public static func `integrationsGoogleOtherAccountNotNow`() -> String { PhoneWords.format("integrationsGoogleOtherAccountNotNow", []) }
-    public static func `integrationsGoogleRemoveCancel`() -> String { PhoneWords.format("integrationsGoogleRemoveCancel", []) }
     public static func `integrationsGoogleRemoveOthers`(`account`: String) -> String { PhoneWords.format("integrationsGoogleRemoveOthers", [`account`]) }
     public static func `integrationsGoogleServiceCalendar`() -> String { PhoneWords.format("integrationsGoogleServiceCalendar", []) }
     public static func `integrationsGoogleServiceDocs`() -> String { PhoneWords.format("integrationsGoogleServiceDocs", []) }
@@ -3979,6 +3988,8 @@ public enum PhoneMessages {
     public static func `integrationsMcpWindowsOpensWithApp`(`file`: String) -> String { PhoneWords.format("integrationsMcpWindowsOpensWithApp", [`file`]) }
     public static func `integrationsPlaceChanges`(`project`: String) -> String { PhoneWords.format("integrationsPlaceChanges", [`project`]) }
     public static func `integrationsPlaceRemovals`(`project`: String) -> String { PhoneWords.format("integrationsPlaceRemovals", [`project`]) }
+    public static func `integrationsRemoveGone`() -> String { PhoneWords.format("integrationsRemoveGone", []) }
+    public static func `integrationsRemoveTitle`(`name`: String) -> String { PhoneWords.format("integrationsRemoveTitle", [`name`]) }
     public static func `integrationsSignInAgain`() -> String { PhoneWords.format("integrationsSignInAgain", []) }
     public static func `integrationsSignInCancel`() -> String { PhoneWords.format("integrationsSignInCancel", []) }
     public static func `integrationsSignInCancelled`() -> String { PhoneWords.format("integrationsSignInCancelled", []) }
@@ -4842,12 +4853,14 @@ public enum PhoneMessages {
     public static func `panelRemoveCancel`() -> String { PhoneWords.format("panelRemoveCancel", []) }
     public static func `panelRemoveConfirm`() -> String { PhoneWords.format("panelRemoveConfirm", []) }
     public static func `panelRemoveFailed`(`title`: String) -> String { PhoneWords.format("panelRemoveFailed", [`title`]) }
+    public static func `panelRemoveGone`() -> String { PhoneWords.format("panelRemoveGone", []) }
+    public static func `panelRemoveGoneAdded`() -> String { PhoneWords.format("panelRemoveGoneAdded", []) }
     public static func `panelRemoveNamed`(`title`: String) -> String { PhoneWords.format("panelRemoveNamed", [`title`]) }
     public static func `panelRemoveOk`() -> String { PhoneWords.format("panelRemoveOk", []) }
-    public static func `panelRemoveQuestion`(`title`: String) -> String { PhoneWords.format("panelRemoveQuestion", [`title`]) }
-    public static func `panelRemoveQuestionAdded`(`maker`: String, `title`: String) -> String { PhoneWords.format("panelRemoveQuestionAdded", [`maker`, `title`]) }
     public static func `panelRemoveQuestionAddedShared`(`maker`: String, `title`: String) -> String { PhoneWords.format("panelRemoveQuestionAddedShared", [`maker`, `title`]) }
     public static func `panelRemoveQuestionShared`(`title`: String) -> String { PhoneWords.format("panelRemoveQuestionShared", [`title`]) }
+    public static func `panelRemoveTitle`(`title`: String) -> String { PhoneWords.format("panelRemoveTitle", [`title`]) }
+    public static func `panelRemoveTitleAdded`(`maker`: String, `title`: String) -> String { PhoneWords.format("panelRemoveTitleAdded", [`maker`, `title`]) }
     public static func `panelRemoveZone`() -> String { PhoneWords.format("panelRemoveZone", []) }
     public static func `panelRemoving`() -> String { PhoneWords.format("panelRemoving", []) }
     public static func `panelRetry`() -> String { PhoneWords.format("panelRetry", []) }
@@ -7404,7 +7417,9 @@ public enum PhoneMessages {
     public static func `settingsAutomationCostWatch`(`count`: Int, `perHour`: String) -> String { PhoneWords.format("settingsAutomationCostWatch", [`count`, `perHour`]) }
     public static func `settingsAutomationCostWeek`(`count`: Int) -> String { PhoneWords.format("settingsAutomationCostWeek", [`count`]) }
     public static func `settingsAutomationDelete`() -> String { PhoneWords.format("settingsAutomationDelete", []) }
+    public static func `settingsAutomationDeleteAsk`(`name`: String) -> String { PhoneWords.format("settingsAutomationDeleteAsk", [`name`]) }
     public static func `settingsAutomationDeleteForGood`() -> String { PhoneWords.format("settingsAutomationDeleteForGood", []) }
+    public static func `settingsAutomationDeleteGoes`() -> String { PhoneWords.format("settingsAutomationDeleteGoes", []) }
     public static func `settingsAutomationDeliveryCancelled`() -> String { PhoneWords.format("settingsAutomationDeliveryCancelled", []) }
     public static func `settingsAutomationDeliveryHandled`() -> String { PhoneWords.format("settingsAutomationDeliveryHandled", []) }
     public static func `settingsAutomationDeliveryRetrying`() -> String { PhoneWords.format("settingsAutomationDeliveryRetrying", []) }
@@ -9864,6 +9879,7 @@ public enum PhoneMessages {
     public static func `settingsSharingTerms`() -> String { PhoneWords.format("settingsSharingTerms", []) }
     public static func `settingsSharingUpdateCheck`() -> String { PhoneWords.format("settingsSharingUpdateCheck", []) }
     public static func `settingsSharingWhatWouldLeave`(`place`: String) -> String { PhoneWords.format("settingsSharingWhatWouldLeave", [`place`]) }
+    public static func `settingsSignInAgainAfter`() -> String { PhoneWords.format("settingsSignInAgainAfter", []) }
     public static func `settingsSoundAmbientMusic`() -> String { PhoneWords.format("settingsSoundAmbientMusic", []) }
     public static func `settingsSoundAmbientMusicDescription`() -> String { PhoneWords.format("settingsSoundAmbientMusicDescription", []) }
     public static func `settingsSoundHeading`() -> String { PhoneWords.format("settingsSoundHeading", []) }
@@ -11940,6 +11956,10 @@ public enum PhoneMessages {
     public static func `timelineConversationStarted`() -> String { PhoneWords.format("timelineConversationStarted", []) }
     public static func `trayOpen`() -> String { PhoneWords.format("trayOpen", []) }
     public static func `trayQuit`() -> String { PhoneWords.format("trayQuit", []) }
+    public static func `uiAgreeAsk`(`phrase`: String) -> String { PhoneWords.format("uiAgreeAsk", [`phrase`]) }
+    public static func `uiAgreeMade`(`name`: String) -> String { PhoneWords.format("uiAgreeMade", [`name`]) }
+    public static func `uiAgreeNote`() -> String { PhoneWords.format("uiAgreeNote", []) }
+    public static func `uiAgreePhrase`() -> String { PhoneWords.format("uiAgreePhrase", []) }
     public static func `uiButtonPending`() -> String { PhoneWords.format("uiButtonPending", []) }
     public static func `uiCallArmed`() -> String { PhoneWords.format("uiCallArmed", []) }
     public static func `uiCallConnecting`() -> String { PhoneWords.format("uiCallConnecting", []) }
@@ -11996,6 +12016,8 @@ public enum PhoneMessages {
     public static func `uiFileViewerUnreadable`() -> String { PhoneWords.format("uiFileViewerUnreadable", []) }
     public static func `uiFileViewerZoomIn`() -> String { PhoneWords.format("uiFileViewerZoomIn", []) }
     public static func `uiFileViewerZoomOut`() -> String { PhoneWords.format("uiFileViewerZoomOut", []) }
+    public static func `uiHoldHint`() -> String { PhoneWords.format("uiHoldHint", []) }
+    public static func `uiHoldKeep`() -> String { PhoneWords.format("uiHoldKeep", []) }
     public static func `uiLogReaderClose`() -> String { PhoneWords.format("uiLogReaderClose", []) }
     public static func `uiLogReaderDone`() -> String { PhoneWords.format("uiLogReaderDone", []) }
     public static func `uiLogReaderFrom`(`title`: String) -> String { PhoneWords.format("uiLogReaderFrom", [`title`]) }
@@ -13809,6 +13831,8 @@ extension PhoneWords {
         "cardShareDetailsLead": [],
         "cardShareDetailsNone": [],
         "cardShareEnd": [],
+        "cardShareEndGone": [],
+        "cardShareEndTitle": [],
         "cardShareFirstWeek": ["days", "fullDays", "fullLinks", "links"],
         "cardShareFirstWeekGrows": ["date", "days", "fullDays", "fullLinks", "links"],
         "cardShareHideHeading": [],
@@ -15425,6 +15449,8 @@ extension PhoneWords {
         "gameFirstVersionTask": ["name"],
         "gameFirstWait": [],
         "gameFolderRefused": ["path"],
+        "gameForgetAsk": [],
+        "gameForgetHold": [],
         "gameFoundAdds": [],
         "gameFoundEngine": ["engine"],
         "gameFoundNoEngine": [],
@@ -15811,6 +15837,10 @@ extension PhoneWords {
         "gameReleasedSay": [],
         "gameReleasedTitle": [],
         "gameReleasedWhy": [],
+        "gameRemoveAsk": [],
+        "gameRemoveAskName": ["name"],
+        "gameRemoveHold": [],
+        "gameRemoveHoldName": ["name"],
         "gameResume": ["name"],
         "gameRetryHint": [],
         "gameRetryTitle": [],
@@ -15856,6 +15886,8 @@ extension PhoneWords {
         "gameSkillRelease": [],
         "gameSkip": [],
         "gameSkipStep": [],
+        "gameSkipStepAsk": ["step"],
+        "gameSkipStepHold": [],
         "gameSmallExample": [],
         "gameSmallHint": [],
         "gameSmallLabel": [],
@@ -16321,7 +16353,6 @@ extension PhoneWords {
         "integrationsGoogleOtherAccountGone": [],
         "integrationsGoogleOtherAccountLead": ["account", "row"],
         "integrationsGoogleOtherAccountNotNow": [],
-        "integrationsGoogleRemoveCancel": [],
         "integrationsGoogleRemoveOthers": ["account"],
         "integrationsGoogleServiceCalendar": [],
         "integrationsGoogleServiceDocs": [],
@@ -16429,6 +16460,8 @@ extension PhoneWords {
         "integrationsMcpWindowsOpensWithApp": ["file"],
         "integrationsPlaceChanges": ["project"],
         "integrationsPlaceRemovals": ["project"],
+        "integrationsRemoveGone": [],
+        "integrationsRemoveTitle": ["name"],
         "integrationsSignInAgain": [],
         "integrationsSignInCancel": [],
         "integrationsSignInCancelled": [],
@@ -17292,12 +17325,14 @@ extension PhoneWords {
         "panelRemoveCancel": [],
         "panelRemoveConfirm": [],
         "panelRemoveFailed": ["title"],
+        "panelRemoveGone": [],
+        "panelRemoveGoneAdded": [],
         "panelRemoveNamed": ["title"],
         "panelRemoveOk": [],
-        "panelRemoveQuestion": ["title"],
-        "panelRemoveQuestionAdded": ["maker", "title"],
         "panelRemoveQuestionAddedShared": ["maker", "title"],
         "panelRemoveQuestionShared": ["title"],
+        "panelRemoveTitle": ["title"],
+        "panelRemoveTitleAdded": ["maker", "title"],
         "panelRemoveZone": [],
         "panelRemoving": [],
         "panelRetry": [],
@@ -19854,7 +19889,9 @@ extension PhoneWords {
         "settingsAutomationCostWatch": ["count", "perHour"],
         "settingsAutomationCostWeek": ["count"],
         "settingsAutomationDelete": [],
+        "settingsAutomationDeleteAsk": ["name"],
         "settingsAutomationDeleteForGood": [],
+        "settingsAutomationDeleteGoes": [],
         "settingsAutomationDeliveryCancelled": [],
         "settingsAutomationDeliveryHandled": [],
         "settingsAutomationDeliveryRetrying": [],
@@ -22314,6 +22351,7 @@ extension PhoneWords {
         "settingsSharingTerms": [],
         "settingsSharingUpdateCheck": [],
         "settingsSharingWhatWouldLeave": ["place"],
+        "settingsSignInAgainAfter": [],
         "settingsSoundAmbientMusic": [],
         "settingsSoundAmbientMusicDescription": [],
         "settingsSoundHeading": [],
@@ -24390,6 +24428,10 @@ extension PhoneWords {
         "timelineConversationStarted": [],
         "trayOpen": [],
         "trayQuit": [],
+        "uiAgreeAsk": ["phrase"],
+        "uiAgreeMade": ["name"],
+        "uiAgreeNote": [],
+        "uiAgreePhrase": [],
         "uiButtonPending": [],
         "uiCallArmed": [],
         "uiCallConnecting": [],
@@ -24446,6 +24488,8 @@ extension PhoneWords {
         "uiFileViewerUnreadable": [],
         "uiFileViewerZoomIn": [],
         "uiFileViewerZoomOut": [],
+        "uiHoldHint": [],
+        "uiHoldKeep": [],
         "uiLogReaderClose": [],
         "uiLogReaderDone": [],
         "uiLogReaderFrom": ["title"],

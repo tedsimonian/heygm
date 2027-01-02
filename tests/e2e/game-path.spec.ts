@@ -20,6 +20,7 @@ import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { PASTE_PICTURE_PNG_BASE64, pastePictures } from "./prompt";
+import { hold, holdButton } from "./safePress";
 import { FRESH, freshAsked, freshChoices, LATER } from "./scenarios/freshChoices";
 import {
   SMALL_CHANGE_CLOSING,
@@ -1469,7 +1470,7 @@ test("the person sees what was decided about their game, and changes it", async 
       await page.keyboard.press("Escape");
       await expect(health).toContainText(mine);
       await pressKey(health.getByRole("button"), "Enter");
-      await page.locator("[data-game-decision-remove]").click();
+      await hold(holdButton(page, "decision-remove"));
       await expect(health).toHaveCount(0);
       await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
       expect(readFileSync(file, "utf8")).not.toContain(mine);
@@ -1554,7 +1555,7 @@ test("the next game knows what the person picked before, and asks before it reme
     });
     await test.step("the person forgets one, and turns it all off", async () => {
       await openMemory();
-      await page.locator('[data-game-remembered="levels"]').getByRole("button").click();
+      await hold(holdButton(page, "forget-levels"));
       await expect(page.locator("[data-game-remembered]")).toHaveCount(0);
       await pressKey(page.getByRole("switch", { name: m.gameMemorySuggest() }), "Space");
       await expect(page.getByRole("switch", { name: m.gameMemorySuggest() })).not.toBeChecked();

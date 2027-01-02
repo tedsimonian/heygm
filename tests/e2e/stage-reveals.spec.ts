@@ -402,7 +402,10 @@ for (const held of ["record", "past"] as const) {
           .locator("[data-card-layer]")
           .screenshot({ path: `${process.env.GM_HIDE_EVIDENCE}/${held}-held.png` });
       const preparedTitle = await warm.getAttribute("title");
-      await shownEntry(page).getByRole("button", { name: "Hide", exact: true }).click();
+      await shownEntry(page)
+        .locator("[data-card-corner]")
+        .getByRole("button", { name: "Hide", exact: true })
+        .click();
       await expect(shownCard(page, READ_NOTE)).toBeVisible();
       await expect(page.getByRole("status").filter({ hasText: "1 new" })).toBeVisible();
       await expect(cardBody(page, READ_NOTE).locator("html")).toHaveAttribute(

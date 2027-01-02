@@ -5,6 +5,7 @@ import {
 } from "@shared/savedOutsideData";
 import { useRef, useState } from "react";
 import { Button } from "../design";
+import { AgreeDialog } from "../design/core/AgreeDialog";
 import { useGmName } from "../devices/useGmPlace";
 import { SettingRow } from "./settingRows";
 
@@ -16,8 +17,8 @@ import { SettingRow } from "./settingRows";
  * other word stays. With `label`, the row is one kind's and deletes only
  * that kind's words, since removing Google and deleting X content are the
  * person's separate choices; without one, every kind in `kept` goes, as a
- * home without the `x-integration` change does. Armed on the first press
- * and run on the second, as Purge is. Absent where this build keeps none.
+ * home without the `x-integration` change does. It asks in the
+ * box for what cannot be undone (`AgreeDialog`). Absent where this build keeps none.
  */
 export function OutsideDataRow({
   kept,
@@ -26,7 +27,7 @@ export function OutsideDataRow({
   kept: readonly KeptOutsideData[];
   label?: string;
 }) {
-  const [armed, setArmed] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const inFlight = useRef(false);
@@ -36,10 +37,6 @@ export function OutsideDataRow({
 
   const remove = () => {
     if (inFlight.current) return;
-    if (!armed) {
-      setArmed(true);
-      return;
-    }
     inFlight.current = true;
     setDeleting(true);
     setNote(null);
@@ -50,25 +47,41 @@ export function OutsideDataRow({
       .finally(() => {
         inFlight.current = false;
         setDeleting(false);
-        setArmed(false);
+        setAsking(false);
       });
   };
 
+  const goes = words.description(kept, gmName ?? undefined);
   return (
-    <SettingRow
-      id="delete-outside-data"
-      title={words.title(kept)}
-      description={note ?? words.description(kept, gmName ?? undefined)}
-      control={
-        <Button
-          variant="danger"
-          onClick={remove}
-          pending={armed ? deleting : undefined}
+    <>
+      <SettingRow
+        id="delete-outside-data"
+        title={words.title(kept)}
+        description={note ?? goes}
+        control={
+          <Button
+            variant="danger"
+            onClick={() => {
+              setNote(null);
+              setAsking(true);
+            }}
+          >
+            {words.delete}
+          </Button>
+        }
+      />
+      {asking && (
+        <AgreeDialog
+          name="outside-data"
+          title={words.title(kept)}
+          lines={[goes]}
+          act={words.confirm}
+          pending={deleting}
           pendingLabel={words.pending}
-        >
-          {armed ? words.confirm : words.delete}
-        </Button>
-      }
-    />
+          onAct={remove}
+          onClose={() => setAsking(false)}
+        />
+      )}
+    </>
   );
 }

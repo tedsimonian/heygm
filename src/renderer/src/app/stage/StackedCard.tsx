@@ -92,6 +92,7 @@ import { LinkButtonVotes } from "../../cards/share/LinkInputPanel";
 import { CardProjectParts, CardTaskKey, KeyedText } from "../../cards/TaskKey";
 import { useChoiceAttachmentsHome } from "../../cards/useAnnotationHome";
 import { Button, ResponseCard } from "../../design";
+import { HoldButton } from "../../design/core/HoldButton";
 import { VISUALLY_HIDDEN } from "../../design/core/visuallyHidden";
 import { focusWithRing } from "../../design/focus";
 import { AdminStep, terminalSource } from "../../devices/AdminStep";
@@ -625,22 +626,21 @@ export function StackedCard({
             : action.default && parts && (unanswered || asksFirst)
               ? m.cardPartToAsk()
               : wordedCardText(action.label, card.body, action.labelSaid);
-          const button = (half?: { words: ReactNode; style: CSSProperties }) => (
-            <Button
-              key={action.id}
-              data-card-press={action.id}
-              data-voice-armed={lit ? "" : undefined}
+          const button = (half?: { words: ReactNode; style: CSSProperties }) => {
+            const shown = {
+              "data-card-press": action.id,
+              "data-voice-armed": lit ? "" : undefined,
               // Where Go to the card's buttons lands (docs/keyboard.md).
-              data-card-action-default={action.default ? "" : undefined}
+              "data-card-action-default": action.default ? "" : undefined,
               // `cards.decline` presses the decision's way to say no.
-              data-card-declines={action.declines ? "" : undefined}
-              data-card-choice={at !== undefined && at < choiceKeys.length ? at : undefined}
-              aria-keyshortcuts={choiceKey?.keys ? choiceKey["aria-keyshortcuts"] : undefined}
-              data-key-command={choiceKey?.["data-key-command"]}
+              "data-card-declines": action.declines ? "" : undefined,
+              "data-card-choice": at !== undefined && at < choiceKeys.length ? at : undefined,
+              "aria-keyshortcuts": choiceKey?.keys ? choiceKey["aria-keyshortcuts"] : undefined,
+              "data-key-command": choiceKey?.["data-key-command"],
               // The key sits inside the button at the size its label gives it.
-              keys={choiceKey?.keys}
-              variant={footerVariant(action)}
-              style={{
+              keys: choiceKey?.keys,
+              variant: footerVariant(action),
+              style: {
                 minWidth: choicesIn ? undefined : 0,
                 maxWidth: "100%",
                 flexShrink: 1,
@@ -655,65 +655,92 @@ export function StackedCard({
                   : {}),
                 ...(lit ? { boxShadow: "0 0 0 2px var(--accent), var(--glow-accent)" } : {}),
                 ...half?.style,
-              }}
-              pending={pending?.actionId === action.id}
-              disabled={Boolean(pending)}
-              off={actionOff !== null || filesFirst}
-              note={
-                noticeCovers
-                  ? undefined
-                  : (actionOff ??
-                    (lit ? m.uiCallArmed() : undefined) ??
-                    (filesFirst ? pendingReplyWords : thereWords(action)) ??
-                    (mergeEffectOf(action) ? closesWords : undefined) ??
-                    // Where in Settings it opens, named before the press.
-                    settingsPlaceWords(action))
-              }
+              } satisfies CSSProperties,
+              pending: pending?.actionId === action.id,
+              disabled: Boolean(pending),
+              off: actionOff !== null || filesFirst,
+              note: noticeCovers
+                ? undefined
+                : (actionOff ??
+                  (lit ? m.uiCallArmed() : undefined) ??
+                  (filesFirst ? pendingReplyWords : thereWords(action)) ??
+                  (mergeEffectOf(action) ? closesWords : undefined) ??
+                  // Where in Settings it opens, named before the press.
+                  settingsPlaceWords(action)),
               // The notice shows the reason in place of the label; a
               // screen reader on the button still hears it.
-              aria-description={actionOff ?? undefined}
-              aria-disabled={unanswered && action.default ? true : undefined}
-              // The offer this footer belongs to rides the click, read now.
-              onClick={(event) => {
-                if (action.default && asksFirst) {
-                  showPartInBodies(card.id, "ask");
-                  return;
-                }
-                if (unanswered && action.default) {
-                  void collect(true);
-                  return;
-                }
-                // A press that closed an open note's editor only queued it.
-                if (pressQueuedNote()) return;
-                if (action.confirmDiscard) {
-                  askDiscard(offer);
-                  return;
-                }
-                if (confirmsCareful(action)) {
-                  askCareful(offer);
-                  return;
-                }
-                if (asksForOthers(action)) {
-                  askOthers(offer);
-                  return;
-                }
-                if (liftsLimit(action)) {
-                  askLimit(offer);
-                  return;
-                }
-                if (confirmsRisk(action)) {
-                  askRisk(offer);
-                  return;
-                }
-                // What pressed it rides the click, read now (./pressInput).
-                const input = pressInputOf(event.nativeEvent, event.currentTarget);
-                void onAction(action.id, "chrome", undefined, collect, card, input);
-              }}
-            >
-              {half?.words ?? words}
-              <LinkButtonVotes cardId={card.id} actionId={action.id} />
-            </Button>
-          );
+              "aria-description": actionOff ?? undefined,
+              "aria-disabled": unanswered && action.default ? true : undefined,
+            };
+            const label = (
+              <>
+                {half?.words ?? words}
+                <LinkButtonVotes cardId={card.id} actionId={action.id} />
+              </>
+            );
+            // Discard ends the task and keeps its work, so it is held; a click asks in the footer.
+            if (action.confirmDiscard)
+              return (
+                <HoldButton
+                  key={action.id}
+                  {...shown}
+                  name="discard"
+                  onAsk={() => {
+                    // A press that closed an open note's editor only queued it.
+                    if (!pressQueuedNote()) askDiscard(offer);
+                  }}
+                  onDone={(key) => {
+                    if (pressQueuedNote()) return;
+                    const input = key
+                      ? ({ kind: "key", key } as const)
+                      : ({ kind: "pointer" } as const);
+                    void onAction(action.id, "chrome", undefined, collect, card, input);
+                  }}
+                >
+                  {label}
+                </HoldButton>
+              );
+            return (
+              <Button
+                key={action.id}
+                {...shown}
+                // The offer this footer belongs to rides the click, read now.
+                onClick={(event) => {
+                  if (action.default && asksFirst) {
+                    showPartInBodies(card.id, "ask");
+                    return;
+                  }
+                  if (unanswered && action.default) {
+                    void collect(true);
+                    return;
+                  }
+                  // A press that closed an open note's editor only queued it.
+                  if (pressQueuedNote()) return;
+                  if (confirmsCareful(action)) {
+                    askCareful(offer);
+                    return;
+                  }
+                  if (asksForOthers(action)) {
+                    askOthers(offer);
+                    return;
+                  }
+                  if (liftsLimit(action)) {
+                    askLimit(offer);
+                    return;
+                  }
+                  if (confirmsRisk(action)) {
+                    askRisk(offer);
+                    return;
+                  }
+                  // What pressed it rides the click, read now (./pressInput).
+                  const input = pressInputOf(event.nativeEvent, event.currentTarget);
+                  void onAction(action.id, "chrome", undefined, collect, card, input);
+                }}
+              >
+                {label}
+              </Button>
+            );
+          };
           // Critique and Review first carry their model menu where the
           // GM's computer offers it (docs/delivery-rigor.md,
           // "Choosing the model that reviews").

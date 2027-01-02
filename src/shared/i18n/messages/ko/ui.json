@@ -1,4 +1,8 @@
 {
+  "uiAgreeAsk": "계속하려면 ‘{phrase}’라고 입력하세요",
+  "uiAgreeMade": "“{name}”이(가) 삭제됩니다. 다시 쓰려면 새로 만들어야 합니다.",
+  "uiAgreeNote": "이 작업은 되돌릴 수 없습니다.",
+  "uiAgreePhrase": "동의합니다",
   "uiButtonPending": "처리 중...",
   "uiCallArmed": "허용 대기 중",
   "uiCallConnecting": "연결 중…",
@@ -64,6 +68,8 @@
   "uiFileViewerUnreadable": "이 파일을 보여 줄 수 없어요. 저장해서 여세요.",
   "uiFileViewerZoomIn": "확대",
   "uiFileViewerZoomOut": "축소",
+  "uiHoldHint": "길게 누르세요. 클릭하면 먼저 물어봅니다.",
+  "uiHoldKeep": "계속 누르세요…",
   "uiLogReaderClose": "로그 닫기",
   "uiLogReaderDone": "완료",
   "uiLogReaderFrom": "{title}의 로그",

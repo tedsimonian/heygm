@@ -1274,6 +1274,8 @@
 "cardShareDetailsLead" = "それぞれ、表示するまでページ上で隠されます。";
 "cardShareDetailsNone" = "見つかりませんでした。";
 "cardShareEnd" = "リンクを終了";
+"cardShareEndGone" = "共有ページと、その投票とメモが削除されます。リンクは誰も使えなくなります。";
+"cardShareEndTitle" = "このリンクを終了しますか？";
 "cardShareFirstWeek" = "最初の1週間は、リンクの有効期間は最長%1$@日、同時に開いておけるのは%4$@件です。その後は%3$@件、最長%2$@日になります。";
 "cardShareFirstWeekGrows" = "%1$@ までは、リンクの有効期間は最長%2$@日、同時に開いておけるのは%5$@件です。その後は%4$@件、最長%3$@日になります。";
 "cardShareHideHeading" = "隠す語句";
@@ -2861,6 +2863,8 @@
 "gameFirstVersionTask" = "%1$@ の最初のバージョン";
 "gameFirstWait" = "まず、絵つきの質問をいくつか用意します。10分ほどかかることがあります。答えてもらったら、ゲームを作ります。";
 "gameFolderRefused" = "%1$@ はリンクまたはファイルのため、書き込めません。名前を変えてから、もう一度お試しください。";
+"gameForgetAsk" = "忘れますか？";
+"gameForgetHold" = "長押しで忘れる";
 "gameFoundAdds" = "メモ用に「game」というフォルダーを1つ追加し、履歴がなければ作ります。あなたのファイルはそのままです。";
 "gameFoundEngine" = "%1$@ を使っています。";
 "gameFoundNoEngine" = "何で作られているか分かりません。問題ありません。";
@@ -3246,6 +3250,10 @@
 "gameReleasedSay" = "ゲームを公開した";
 "gameReleasedTitle" = "ゲームは公開されましたか？";
 "gameReleasedWhy" = "ストアでの最後の手順は自分で行います。GM は案内しますが、代わりに公開することはありません。";
+"gameRemoveAsk" = "削除しますか？";
+"gameRemoveAskName" = "%1$@ を削除しますか？";
+"gameRemoveHold" = "長押しで削除";
+"gameRemoveHoldName" = "長押しで %1$@ を削除";
 "gameResume" = "%1$@ を再開";
 "gameRetryHint" = "手紙は飛ばされてしまいますが、庭の明かりが 1 つ減ります。";
 "gameRetryTitle" = "失敗すると何が起きますか？";
@@ -3290,6 +3298,8 @@
 "gameSkillRelease" = "ゲームの公開";
 "gameSkip" = "今はスキップ";
 "gameSkipStep" = "このステップなしで進む";
+"gameSkipStepAsk" = "「%1$@」なしで進みますか？";
+"gameSkipStepHold" = "長押しでこのステップなしで進む";
 "gameSmallExample" = "ジャンプが低すぎる";
 "gameSmallHint" = "普通の AI がすぐに行います。大きなことは GM に話してください。";
 "gameSmallLabel" = "どんな小さなことを変えますか？";
@@ -3750,7 +3760,6 @@
 "integrationsGoogleOtherAccountGone" = "そのサインインは終了しました。アカウントを追加するにはもう一度サインインしてください。";
 "integrationsGoogleOtherAccountLead" = "Google のページで %1$@ としてサインインしたため、%2$@ はそのままです。%1$@ を別の Google アカウントとして追加しますか？";
 "integrationsGoogleOtherAccountNotNow" = "今はしない";
-"integrationsGoogleRemoveCancel" = "キャンセル";
 "integrationsGoogleRemoveOthers" = "%1$@ を削除すると、GMとヘルパーがほかの Google アカウントを通して読んだ Google のコンテンツも削除されます。";
 "integrationsGoogleServiceCalendar" = "カレンダー";
 "integrationsGoogleServiceDocs" = "ドキュメント";
@@ -3855,6 +3864,8 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows は %1$@ を単独では起動しません。JavaScript ファイルなら node.exe、Python ファイルなら python.exe のように、それを実行するプログラムを前に書いてください。";
 "integrationsPlaceChanges" = "%1$@ 内の追加や変更すべて";
 "integrationsPlaceRemovals" = "%1$@ 内の削除すべて";
+"integrationsRemoveGone" = "HeyGMはサインアウトし、GMとヘルパーがこれまでに読んだ内容を削除します。";
+"integrationsRemoveTitle" = "%1$@を削除しますか？";
 "integrationsSignInAgain" = "ページをもう一度開く";
 "integrationsSignInCancel" = "キャンセル";
 "integrationsSignInCancelled" = "サインインはキャンセルされました。";
@@ -4684,12 +4695,14 @@
 "panelRemoveCancel" = "キャンセル";
 "panelRemoveConfirm" = "削除";
 "panelRemoveFailed" = "%1$@ を削除できませんでした。";
+"panelRemoveGone" = "保存されたデータも削除されます。";
+"panelRemoveGoneAdded" = "保存されたデータは削除され、もう一度追加するときは改めて確認します。";
 "panelRemoveNamed" = "%1$@ を削除";
 "panelRemoveOk" = "OK";
-"panelRemoveQuestion" = "%1$@ を削除しますか？保存されたデータも削除されます。";
-"panelRemoveQuestionAdded" = "%1$@ の %2$@ を削除しますか？保存されたデータは削除され、もう一度追加するときは改めて確認します。";
 "panelRemoveQuestionAddedShared" = "%1$@ の %2$@ を削除しますか？保存されたデータはもう一方のパネルに残ります。もう一度追加するときは改めて確認します。";
 "panelRemoveQuestionShared" = "%1$@ を削除しますか？保存されたデータはもう一方のパネルに残ります。";
+"panelRemoveTitle" = "%1$@ を削除しますか？";
+"panelRemoveTitleAdded" = "%1$@ の %2$@ を削除しますか？";
 "panelRemoveZone" = "ここにドロップして削除";
 "panelRemoving" = "削除中...";
 "panelRetry" = "再試行";
@@ -7138,7 +7151,9 @@
 "settingsAutomationCost" = "コスト";
 "settingsAutomationCostOnce" = "1回だけ実行します。GMの1ターンです。";
 "settingsAutomationDelete" = "削除";
+"settingsAutomationDeleteAsk" = "「%1$@」を削除しますか？";
 "settingsAutomationDeleteForGood" = "完全に削除";
+"settingsAutomationDeleteGoes" = "HeyGM はこのジョブを設定とメモごと削除します。二度と実行されません。";
 "settingsAutomationDeliveryCancelled" = "キャンセル済み";
 "settingsAutomationDeliveryHandled" = "対応済み";
 "settingsAutomationDeliveryRetrying" = "再試行中";
@@ -9547,6 +9562,7 @@
 "settingsSharingTerms" = "規約";
 "settingsSharingUpdateCheck" = "レポートのオン・オフにかかわらず、新しいバージョンの確認では、このコンピューターを1日1回、月1回だけ数えます。名前も ID も含みません。";
 "settingsSharingWhatWouldLeave" = "%1$@ から送られる内容";
+"settingsSignInAgainAfter" = "また使うには、もう一度サインインします。";
 "settingsSoundAmbientMusic" = "音楽";
 "settingsSoundAmbientMusicDescription" = "作業中の静かな音楽です。待っているものがあるとチャイムが鳴ります。";
 "settingsSoundHeading" = "サウンド";
@@ -11566,6 +11582,10 @@
 "timelineConversationStarted" = "会話が始まりました。";
 "trayOpen" = "HeyGM を開く";
 "trayQuit" = "HeyGM を終了";
+"uiAgreeAsk" = "続けるには「%1$@」と入力してください";
+"uiAgreeMade" = "「%1$@」は削除されます。また使うには作り直しが必要です。";
+"uiAgreeNote" = "この操作は元に戻せません。";
+"uiAgreePhrase" = "同意します";
 "uiButtonPending" = "処理中...";
 "uiCallArmed" = "許可待ち";
 "uiCallConnecting" = "接続中…";
@@ -11619,6 +11639,8 @@
 "uiFileViewerUnreadable" = "このファイルを表示できませんでした。保存して開いてください。";
 "uiFileViewerZoomIn" = "拡大";
 "uiFileViewerZoomOut" = "縮小";
+"uiHoldHint" = "長押しします。クリックだと先に確認します。";
+"uiHoldKeep" = "そのまま長押し…";
 "uiLogReaderClose" = "ログを閉じる";
 "uiLogReaderDone" = "完了";
 "uiLogReaderFrom" = "%1$@ のログ";

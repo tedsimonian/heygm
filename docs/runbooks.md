@@ -127,7 +127,7 @@ a GitHub page of one folder,
 `npm:<package>` or a full folder path on the computer where the GM lives.
 `typedSource` (`src/shared/pluginText.ts`) reads those shapes and nothing else; other words answer with the shapes it knows.
 Check it (`gm:settings:runbooks:add`, `HomePlugins.addPlugin`) runs the same fetch, checks and card as the GM's tool, and only that card's Add it adds anything.
-Every added runbook's row under Yours has Remove, which asks once in the row.
+Every added runbook's row under Yours has Remove, which asks in the box that waits for typed words (`AgreeDialog`).
 
 Ask the GM to add a runbook from a full folder path,
 a git address (optionally pinned with `#ref`),
@@ -153,7 +153,7 @@ An add from a place no entry allows is refused before anything is fetched, and a
 An added runbook whose saved source the policy no longer allows serves nowhere, and a built-in it replaced serves in its place.
 Its row in Settings > Runbooks reads Blocked by your organization,
 with Remove in place of its switch;
-Remove asks once in the row and removes it as the GM's remove does (`gm:settings:runbooks:remove`),
+Remove asks in that box and removes it as the GM's remove does (`gm:settings:runbooks:remove`),
 turning on the built-in it replaced only while that built-in serves in its place (the runbook's own switch on,
 the built-in neither locked nor replaced by a locked runbook),
 so removing it changes nothing the studio is served.

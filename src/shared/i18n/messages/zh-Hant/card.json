@@ -800,6 +800,8 @@
   "cardShareDetailsLead": "每一項在你顯示之前，都會在頁面上隱藏。",
   "cardShareDetailsNone": "沒有找到。",
   "cardShareEnd": "結束連結",
+  "cardShareEndGone": "分享的頁面及其投票和備註會被刪除。所有人手上的連結都會失效。",
+  "cardShareEndTitle": "結束這個連結？",
   "cardShareFirstWeek": "在你的第一週，連結最長有效 {days} 天，最多可同時開放 {links} 個；之後可開放 {fullLinks} 個，每個最長 {fullDays} 天。",
   "cardShareFirstWeekGrows": "在 {date} 之前，連結最長有效 {days} 天，最多可同時開放 {links} 個；之後可開放 {fullLinks} 個，每個最長 {fullDays} 天。",
   "cardShareHideHeading": "要隱藏的文字",

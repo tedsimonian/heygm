@@ -148,7 +148,9 @@
     "other": "Uruchamia się około {count} razy w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło."
   },
   "settingsAutomationDelete": "Usuń",
+  "settingsAutomationDeleteAsk": "Usunąć „{name}”?",
   "settingsAutomationDeleteForGood": "Usuń trwale",
+  "settingsAutomationDeleteGoes": "HeyGM usunie to zadanie razem z ustawieniami i notatkami i nigdy więcej go nie uruchomi.",
   "settingsAutomationDeliveryCancelled": "Anulowano",
   "settingsAutomationDeliveryHandled": "Obsłużono",
   "settingsAutomationDeliveryRetrying": "Ponawianie",
@@ -2914,6 +2916,7 @@
   "settingsSharingTerms": "Warunki",
   "settingsSharingUpdateCheck": "Niezależnie od raportów sprawdzanie nowej wersji liczy ten komputer raz dziennie i raz w miesiącu. Nie zawiera nazwy ani identyfikatora.",
   "settingsSharingWhatWouldLeave": "Co opuściłoby {place}",
+  "settingsSignInAgainAfter": "Aby znów tego użyć, trzeba zalogować się ponownie.",
   "settingsSoundAmbientMusic": "Muzyka",
   "settingsSoundAmbientMusicDescription": "Spokojna muzyka podczas pracy. Dzwoni, gdy coś na ciebie czeka.",
   "settingsSoundHeading": "Dźwięk",

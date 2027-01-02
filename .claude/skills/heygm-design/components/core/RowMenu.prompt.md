@@ -52,3 +52,7 @@ In the app this is `PointMenu` (`src/renderer/src/design/core/PointMenu.tsx`), s
 A right-click on selected words or in a text field, anywhere no view draws a menu of its own, opens the system's native menu, never this panel: Copy over selected words; Cut, Copy, Paste and Select All in a text field, greyed out where the field refuses them; nothing over nothing selected (`docs/keyboard.md`, "Copy with the pointer").
 It is the same native menu the task's Browser tab shows for a right-click its page leaves to the browser.
 A view that draws this panel at the pointer cancels the window's right-click, so two menus never open at once.
+
+**An item that is held** (`hold`).
+One that signs out or removes something that can come back: held for 1.2 seconds it runs, with the held button's line under its words (`HoldButton.prompt.md`).
+A click closes the menu and asks "Are you sure?" with the item's sentence, such as "To use it again, you sign in again."

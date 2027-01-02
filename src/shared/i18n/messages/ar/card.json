@@ -1035,6 +1035,8 @@
   "cardShareDetailsLead": "كل واحدة منها مخفية في الصفحة حتى تُظهرها.",
   "cardShareDetailsNone": "لم يُعثر على شيء.",
   "cardShareEnd": "إنهاء الرابط",
+  "cardShareEndGone": "ستُحذف الصفحة المشتركة وأصواتها وملاحظاتها. ويتوقف الرابط عن العمل لكل من لديه.",
+  "cardShareEndTitle": "هل تريد إنهاء هذا الرابط؟",
   "cardShareFirstWeek": "في أسبوعك الأول، تدوم الروابط مدة أقصاها {days} من الأيام، ويمكن أن يكون {links} منها مفتوحًا في وقت واحد؛ وبعده، {fullLinks} من الروابط تدوم مدة أقصاها {fullDays} من الأيام.",
   "cardShareFirstWeekGrows": "حتى {date}، تدوم الروابط مدة أقصاها {days} من الأيام، ويمكن أن يكون {links} منها مفتوحًا في وقت واحد؛ ثم {fullLinks} من الروابط تدوم مدة أقصاها {fullDays} من الأيام.",
   "cardShareHideHeading": "كلمات للإخفاء",

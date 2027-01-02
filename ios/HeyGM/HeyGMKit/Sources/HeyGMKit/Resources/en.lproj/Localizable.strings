@@ -1274,6 +1274,8 @@
 "cardShareDetailsLead" = "Each one is hidden on the page until you show it.";
 "cardShareDetailsNone" = "None found.";
 "cardShareEnd" = "End link";
+"cardShareEndGone" = "The shared page, its votes and its notes are deleted. The link stops working for everyone who has it.";
+"cardShareEndTitle" = "End this link?";
 "cardShareFirstWeek" = "In your first week, links last up to %1$@ days and %4$@ can be open; after it, %3$@ links of up to %2$@ days.";
 "cardShareFirstWeekGrows" = "Until %1$@, links last up to %2$@ days and %5$@ can be open; then %4$@ links of up to %3$@ days.";
 "cardShareHideHeading" = "Words to hide";
@@ -2861,6 +2863,8 @@
 "gameFirstVersionTask" = "First version of %1$@";
 "gameFirstWait" = "First I draw a few questions for you, which can take 10 minutes. After your answers I build the game.";
 "gameFolderRefused" = "I cannot write to %1$@, because it is a link or a file. Rename it, then try again.";
+"gameForgetAsk" = "Forget it?";
+"gameForgetHold" = "Hold to forget";
 "gameFoundAdds" = "I add one folder named “game” for our notes, and keep a history if your project has none. Your own files stay as they are.";
 "gameFoundEngine" = "It uses %1$@.";
 "gameFoundNoEngine" = "I do not know what it is built with. That is fine.";
@@ -3246,6 +3250,10 @@
 "gameReleasedSay" = "My game is out";
 "gameReleasedTitle" = "Is your game out?";
 "gameReleasedWhy" = "Do the last steps in the store yourself. The GM guides you, and never publishes for you.";
+"gameRemoveAsk" = "Remove it?";
+"gameRemoveAskName" = "Remove %1$@?";
+"gameRemoveHold" = "Hold to remove";
+"gameRemoveHoldName" = "Hold to remove %1$@";
 "gameResume" = "Resume %1$@";
 "gameRetryHint" = "The letter blows away, but the garden now has one light fewer.";
 "gameRetryTitle" = "What happens when the player fails?";
@@ -3290,6 +3298,8 @@
 "gameSkillRelease" = "Releasing a game";
 "gameSkip" = "Skip for now";
 "gameSkipStep" = "Go on without this step";
+"gameSkipStepAsk" = "Go on without %1$@?";
+"gameSkipStepHold" = "Hold to go on without this step";
 "gameSmallExample" = "The jump is too low";
 "gameSmallHint" = "A plain AI does this at once. For something big, talk to the GM.";
 "gameSmallLabel" = "What small thing should change?";
@@ -3750,7 +3760,6 @@
 "integrationsGoogleOtherAccountGone" = "That sign-in has ended. Sign in again to add the account.";
 "integrationsGoogleOtherAccountLead" = "You signed in as %1$@ on Google's page, so %2$@ stays as it was. Add %1$@ as another Google account?";
 "integrationsGoogleOtherAccountNotNow" = "Not now";
-"integrationsGoogleRemoveCancel" = "Cancel";
 "integrationsGoogleRemoveOthers" = "Removing %1$@ also deletes the Google content your GM and helpers read through your other Google accounts.";
 "integrationsGoogleServiceCalendar" = "Calendar";
 "integrationsGoogleServiceDocs" = "Docs";
@@ -3855,6 +3864,8 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows does not start %1$@ by itself: put the program that runs it in front of it, such as node.exe for a JavaScript file or python.exe for a Python file.";
 "integrationsPlaceChanges" = "Any add or change in %1$@";
 "integrationsPlaceRemovals" = "Any removal in %1$@";
+"integrationsRemoveGone" = "HeyGM signs out and deletes what your GM and helpers read through it so far.";
+"integrationsRemoveTitle" = "Remove %1$@?";
 "integrationsSignInAgain" = "Open the page again";
 "integrationsSignInCancel" = "Cancel";
 "integrationsSignInCancelled" = "The sign-in was cancelled.";
@@ -4684,12 +4695,14 @@
 "panelRemoveCancel" = "Cancel";
 "panelRemoveConfirm" = "Remove";
 "panelRemoveFailed" = "%1$@ could not be removed.";
+"panelRemoveGone" = "Its saved data goes too.";
+"panelRemoveGoneAdded" = "Its saved data goes, and adding it again asks you again.";
 "panelRemoveNamed" = "Remove %1$@";
 "panelRemoveOk" = "OK";
-"panelRemoveQuestion" = "Remove %1$@? Its saved data goes too.";
-"panelRemoveQuestionAdded" = "Remove %2$@ by %1$@? Its saved data goes, and adding it again asks you again.";
 "panelRemoveQuestionAddedShared" = "Remove %2$@ by %1$@? Its saved data stays with the other panel, and adding it again asks you again.";
 "panelRemoveQuestionShared" = "Remove %1$@? Its saved data stays with the other panel.";
+"panelRemoveTitle" = "Remove %1$@?";
+"panelRemoveTitleAdded" = "Remove %2$@ by %1$@?";
 "panelRemoveZone" = "Drop here to remove";
 "panelRemoving" = "Removing...";
 "panelRetry" = "Retry";
@@ -7138,7 +7151,9 @@
 "settingsAutomationCost" = "Cost";
 "settingsAutomationCostOnce" = "Runs once, as one GM turn.";
 "settingsAutomationDelete" = "Delete";
+"settingsAutomationDeleteAsk" = "Delete “%1$@”?";
 "settingsAutomationDeleteForGood" = "Delete for good";
+"settingsAutomationDeleteGoes" = "HeyGM deletes this job with its settings and notes, and it never runs again.";
 "settingsAutomationDeliveryCancelled" = "Cancelled";
 "settingsAutomationDeliveryHandled" = "Handled";
 "settingsAutomationDeliveryRetrying" = "Retrying";
@@ -9547,6 +9562,7 @@
 "settingsSharingTerms" = "The terms";
 "settingsSharingUpdateCheck" = "Reports on or off, the check for a new version also counts this computer once a day and once a month. It carries no name and no ID.";
 "settingsSharingWhatWouldLeave" = "What would leave %1$@";
+"settingsSignInAgainAfter" = "To use it again, you sign in again.";
 "settingsSoundAmbientMusic" = "Music";
 "settingsSoundAmbientMusicDescription" = "Calm music while you work. It chimes when something waits for you.";
 "settingsSoundHeading" = "Sound";
@@ -11566,6 +11582,10 @@
 "timelineConversationStarted" = "The conversation started.";
 "trayOpen" = "Open HeyGM";
 "trayQuit" = "Quit HeyGM";
+"uiAgreeAsk" = "Type “%1$@” to go on";
+"uiAgreeMade" = "“%1$@” is deleted. To have it again, you have to make it again.";
+"uiAgreeNote" = "This can't be undone.";
+"uiAgreePhrase" = "I agree";
 "uiButtonPending" = "Working...";
 "uiCallArmed" = "Waiting for your yes";
 "uiCallConnecting" = "Connecting…";
@@ -11619,6 +11639,8 @@
 "uiFileViewerUnreadable" = "This file could not be shown. Save it to open it.";
 "uiFileViewerZoomIn" = "Zoom in";
 "uiFileViewerZoomOut" = "Zoom out";
+"uiHoldHint" = "Press and hold. A click asks first.";
+"uiHoldKeep" = "Keep holding…";
 "uiLogReaderClose" = "Close the log";
 "uiLogReaderDone" = "Done";
 "uiLogReaderFrom" = "Log from %1$@";

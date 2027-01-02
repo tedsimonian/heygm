@@ -6,17 +6,24 @@ Purge task data, the row above it, removes tasks alone and keeps projects, sign-
 ## The row
 
 The row resets the computer whose window shows it, and on a computer that controls another's GM it resets both ("From a computer that controls the GM").
-Pressing Reset turns the row into its question,
-as Secrets' Forget does:
-what it deletes,
+Pressing Reset opens the box that waits for typed words (`AgreeDialog`),
+as Secrets' Forget does.
+It says what it deletes,
 including kept working files and their size when there are any (`docs/task-retention.md`,
 "Keeping working files longer"),
 how many open card links end first and how many open tasks stop (`gm:app:reset-scope`),
 and that projects in the person's own folders keep every file and commit,
 with Purge task data named for clearing tasks only.
-Keep everything has focus, so Enter never resets; it changes nothing and gives focus back to Reset.
+Reset HeyGM stays off until the person types "I agree" in their own language, so Enter alone never resets; Keep everything changes nothing and gives focus back to Reset.
 The danger button, Reset HeyGM, asks the system's own confirmation of the person at this computer, the one Secrets uses: Touch ID or the account password on a Mac, Windows Hello, or the Linux system prompt.
-Cancelling it, or a confirmation that fails, changes nothing and gives focus back to Reset; where the system has none to ask, such as an isolated folder, or a Windows PC without Windows Hello once an empty entry showed that its account has no password (`docs/secrets.md`, "Trusted approvals"), the row's question alone confirms.
+Cancelling it,
+or a confirmation that fails,
+changes nothing and gives focus back to Reset;
+where the system has none to ask,
+such as an isolated folder,
+or a Windows PC without Windows Hello once an empty entry showed that its account has no password (`docs/secrets.md`,
+"Trusted approvals"),
+the typed words alone confirm.
 Once confirmed, the app quits and starts again.
 
 No agent can start a reset.
@@ -45,7 +52,7 @@ Then this computer's program asks the home `gm:home-reset:start` over the connec
 2. The home resets itself with no question of its own, since its person confirmed at the computer that asked: every step of "Before it quits" runs there, except that it leaves the asking computer on its list, so the two never race over unpairing.
 3. This computer then resets itself: it has no GM of its own to undo, so it clears what it reaches outside its folder, writes the mark and restarts on the welcome screen.
 
-A home that does not answer, or refuses, resets nothing on either computer: the row says the home did not answer and stays on its question.
+A home that does not answer, or refuses, resets nothing on either computer: the box closes and the row says the home did not answer.
 
 ### A GM with no window
 
@@ -83,7 +90,12 @@ paired devices are not told,
 open tasks' stops do not run,
 accounts are not signed out with their providers and projects keep the settings HeyGM wrote into them.
 
-A screen's Reset HeyGM turns the screen into the row's question, with Keep everything focused, then asks the system's confirmation; where the system has none to ask, the question alone confirms, as on the row.
+A screen's Reset HeyGM turns the screen into the row's question with its field to type in,
+asks again when the words are wrong (`screenActionOf`),
+then asks the system's confirmation;
+where the system has none to ask,
+the typed words alone confirm,
+as on the row.
 A reset that is not confirmed goes back to the screen and says nothing was reset.
 
 ### HeyGM could not start

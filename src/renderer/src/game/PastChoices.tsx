@@ -2,6 +2,7 @@ import { PICKED_AGAIN, type PickedAgain, type PickedAgainId } from "@shared/game
 import { type PastChoice, samePick } from "@shared/game/pastChoices";
 import * as m from "@shared/i18n/messages.generated";
 import { Button, Switch } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { changeMemory, useGamePath } from "./gamePathStore";
 import { pickWords, QUESTION_WORDS } from "./gameWords";
 
@@ -85,15 +86,17 @@ export function RememberedChoices() {
             <li key={id} data-game-remembered={id}>
               <span>{QUESTION_WORDS[id].title()}</span>
               <span className="gm-game-small">{pickWords({ [id]: memory.remembered[id] })}</span>
-              <Button
-                variant="secondary"
+              <HoldButton
                 size="sm"
+                name={`forget-${id}`}
+                about={m.gameMemoryForgetLabel({ question: QUESTION_WORDS[id].title() })}
+                asks={m.gameForgetAsk()}
+                act={m.gamePastForget()}
                 disabled={busy}
-                aria-label={m.gameMemoryForgetLabel({ question: QUESTION_WORDS[id].title() })}
-                onClick={() => void changeMemory({ forget: [id] })}
+                onDone={() => void changeMemory({ forget: [id] })}
               >
-                {m.gamePastForget()}
-              </Button>
+                {m.gameForgetHold()}
+              </HoldButton>
             </li>
           ))}
         </ul>

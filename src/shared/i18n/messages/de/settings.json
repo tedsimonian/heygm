@@ -136,7 +136,9 @@
     "other": "Läuft etwa {count}-mal pro Woche. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat."
   },
   "settingsAutomationDelete": "Löschen",
+  "settingsAutomationDeleteAsk": "„{name}“ löschen?",
   "settingsAutomationDeleteForGood": "Endgültig löschen",
+  "settingsAutomationDeleteGoes": "HeyGM löscht diesen Job mit seinen Einstellungen und Notizen, und er läuft nie wieder.",
   "settingsAutomationDeliveryCancelled": "Zurückgenommen",
   "settingsAutomationDeliveryHandled": "Erledigt",
   "settingsAutomationDeliveryRetrying": "Neuer Versuch",
@@ -2800,6 +2802,7 @@
   "settingsSharingTerms": "Die Bedingungen",
   "settingsSharingUpdateCheck": "Ob Berichte an oder aus sind: Die Suche nach einer neuen Version zählt diesen Computer einmal am Tag und einmal im Monat mit. Sie enthält keinen Namen und keine ID.",
   "settingsSharingWhatWouldLeave": "Was {place} verlassen würde",
+  "settingsSignInAgainAfter": "Um es wieder zu nutzen, melden Sie sich neu an.",
   "settingsSoundAmbientMusic": "Musik",
   "settingsSoundAmbientMusicDescription": "Ruhige Musik, während du arbeitest. Sie klingelt, wenn etwas auf dich wartet.",
   "settingsSoundHeading": "Ton",

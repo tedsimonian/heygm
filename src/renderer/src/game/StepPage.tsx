@@ -22,6 +22,7 @@ import { type ReactNode, useEffect, useId, useState } from "react";
 import { useShellStore } from "../app/store";
 import { keepTyped, useTyped } from "../app/typedWords";
 import { Button, Switch } from "../design";
+import { HoldButton } from "../design/core/HoldButton";
 import { isView } from "../devices/viewWords";
 import { openTask } from "../plugins/point/openTask";
 import { openStory } from "../story/openStory";
@@ -105,6 +106,7 @@ export function StepPage({
   heading: HeadingRef;
 }) {
   const { journey } = game;
+  const busy = useGamePath((s) => s.busy);
   const all = useGameWork(game.repoId);
   const here = step === journey.step;
   const state = stateOf(journey, step);
@@ -158,13 +160,16 @@ export function StepPage({
       )}
       {here && !game.roundDone && isOpenStep(step) && step !== "idea" && (
         <div>
-          <Button
-            variant="secondary"
-            data-game-skip-step=""
-            onClick={() => void finishStep(step, "skipped")}
+          <HoldButton
+            key={step}
+            name="skip-step"
+            asks={m.gameSkipStepAsk({ step: STEP_WORDS[step]() })}
+            act={m.gameSkipStep()}
+            disabled={busy}
+            onDone={() => void finishStep(step, "skipped")}
           >
-            {m.gameSkipStep()}
-          </Button>
+            {m.gameSkipStepHold()}
+          </HoldButton>
         </div>
       )}
     </>
@@ -706,6 +711,7 @@ function GameFiles({ game }: { game: GameView }) {
           picture: shown[file],
           ...(mine ? { note: m.gamePictureMine() } : {}),
         }))}
+        hold
         onRemove={(file) => void changeGame({ removePicture: file })}
       />
       <p className="gm-game-small">{view ? m.gamePicturesElsewhere() : m.gameAttachWhy()}</p>

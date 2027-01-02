@@ -89,6 +89,12 @@ const quotaFeedback = () =>
 
 /** The Purge task data row, which says a purge's refusal and its result. */
 const purgeRow = () => document.querySelector<HTMLElement>('[data-setting="purge-task-data"]');
+/** Types the words the purge's box waits for. */
+const agreeing = () =>
+  userEvent.fill(
+    document.querySelector<HTMLElement>('[data-agree="purge"] [data-agree-words]') as HTMLElement,
+    m.uiAgreePhrase(),
+  );
 const purgeButton = () =>
   page
     .elementLocator(purgeRow() as HTMLElement)
@@ -160,13 +166,14 @@ test("quota refresh and purge commit in place, refuse duplicate clicks, and show
   await expectReadable(quotaFeedback, REQUEST_REASON);
   await expect.element(button("Refresh")).toBeEnabled();
 
-  // Section: purge arms first, commits in place, refuses a duplicate click and shows its failure.
+  // Section: purge asks for its words, commits in place, refuses a duplicate click and shows its failure.
   const purgedTasks = 2;
   const purgeRequest = hold(bridge, "gm:retention:purge", { purgedTasks });
   await openSettingsPlace("privacy");
   await userEvent.click(purgeButton());
-  expect(purgeRequest.calls).toBe(0); // Arming is not destructive.
-  await expect.element(button("Delete the records")).toBeVisible();
+  expect(purgeRequest.calls).toBe(0); // Opening the box is not destructive.
+  await expect.element(button("Delete the records")).toBeDisabled();
+  await agreeing();
   const purgeBefore = box(button("Delete the records").element());
   expect(await pressTwice("Delete the records")).toBe(true);
   await expect.element(button("Purging...")).toBeDisabled();
@@ -175,6 +182,7 @@ test("quota refresh and purge commit in place, refuse duplicate clicks, and show
   purgeRequest.reply(true);
   await expectReadable(purgeRow, REQUEST_REASON);
   await userEvent.click(purgeButton());
+  await agreeing();
   await userEvent.click(button("Delete the records"));
   await expect.poll(() => purgeRequest.calls).toBe(2);
   purgeRequest.reply();

@@ -1274,6 +1274,8 @@
 "cardShareDetailsLead" = "Каждое из них скрыто на странице, пока вы его не покажете.";
 "cardShareDetailsNone" = "Ничего не найдено.";
 "cardShareEnd" = "Закрыть ссылку";
+"cardShareEndGone" = "Общая страница, её голоса и заметки будут удалены. Ссылка перестанет работать у всех, у кого она есть.";
+"cardShareEndTitle" = "Закрыть эту ссылку?";
 "cardShareFirstWeek" = "В первую неделю ссылки действуют до %1$@ дн., и открытыми могут быть %4$@; после неё открытыми могут быть %3$@, а срок — до %2$@ дн.";
 "cardShareFirstWeekGrows" = "До %1$@ ссылки действуют до %2$@ дн., и открытыми могут быть %5$@; затем открытыми могут быть %4$@, а срок — до %3$@ дн.";
 "cardShareHideHeading" = "Скрываемые слова";
@@ -2861,6 +2863,8 @@
 "gameFirstVersionTask" = "Первая версия игры %1$@";
 "gameFirstWait" = "Сначала я рисую для вас несколько вопросов, это может занять 10 минут. После ваших ответов я сделаю игру.";
 "gameFolderRefused" = "Не могу записать в %1$@: это ссылка или файл. Переименуйте и попробуйте ещё раз.";
+"gameForgetAsk" = "Забыть?";
+"gameForgetHold" = "Удерживайте, чтобы забыть";
 "gameFoundAdds" = "Я добавлю одну папку «game» для наших заметок и начну историю, если её нет. Ваши файлы останутся как есть.";
 "gameFoundEngine" = "Она сделана на %1$@.";
 "gameFoundNoEngine" = "Я не знаю, на чём она сделана. Это не страшно.";
@@ -3246,6 +3250,10 @@
 "gameReleasedSay" = "Моя игра вышла";
 "gameReleasedTitle" = "Ваша игра вышла?";
 "gameReleasedWhy" = "Последние шаги в магазине сделайте сами. GM помогает и никогда не публикует за вас.";
+"gameRemoveAsk" = "Удалить?";
+"gameRemoveAskName" = "Убрать %1$@?";
+"gameRemoveHold" = "Удерживайте, чтобы удалить";
+"gameRemoveHoldName" = "Удерживайте, чтобы убрать %1$@";
 "gameResume" = "Продолжить %1$@";
 "gameRetryHint" = "Письмо уносит ветром, но в саду теперь на один огонёк меньше.";
 "gameRetryTitle" = "Что происходит, когда игрок проигрывает?";
@@ -3290,6 +3298,8 @@
 "gameSkillRelease" = "Выпуск игры";
 "gameSkip" = "Пока пропустить";
 "gameSkipStep" = "Дальше без этого шага";
+"gameSkipStepAsk" = "Идти дальше без шага «%1$@»?";
+"gameSkipStepHold" = "Удерживайте, чтобы идти дальше без этого шага";
 "gameSmallExample" = "Прыжок слишком низкий";
 "gameSmallHint" = "Обычный ИИ сделает это сразу. О чём-то большом поговорите с GM.";
 "gameSmallLabel" = "Какую мелочь изменить?";
@@ -3750,7 +3760,6 @@
 "integrationsGoogleOtherAccountGone" = "Этот вход истёк. Войдите снова, чтобы добавить аккаунт.";
 "integrationsGoogleOtherAccountLead" = "Вы вошли на странице Google как %1$@, поэтому %2$@ остаётся без изменений. Добавить %1$@ как ещё один аккаунт Google?";
 "integrationsGoogleOtherAccountNotNow" = "Не сейчас";
-"integrationsGoogleRemoveCancel" = "Отмена";
 "integrationsGoogleRemoveOthers" = "При удалении %1$@ также удаляется содержимое Google, которое ваш GM и помощники прочитали через другие ваши аккаунты Google.";
 "integrationsGoogleServiceCalendar" = "Календарь";
 "integrationsGoogleServiceDocs" = "Документы";
@@ -3855,6 +3864,8 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows не запускает %1$@ сам по себе: укажите перед ним программу, которая его выполняет, например node.exe для файла JavaScript или python.exe для файла Python.";
 "integrationsPlaceChanges" = "Любое добавление или изменение в проекте %1$@";
 "integrationsPlaceRemovals" = "Любое удаление в проекте %1$@";
+"integrationsRemoveGone" = "HeyGM выйдет из аккаунта и удалит всё, что GM и помощники успели через него прочитать.";
+"integrationsRemoveTitle" = "Удалить %1$@?";
 "integrationsSignInAgain" = "Открыть страницу снова";
 "integrationsSignInCancel" = "Отменить";
 "integrationsSignInCancelled" = "Вход отменён.";
@@ -4684,12 +4695,14 @@
 "panelRemoveCancel" = "Отменить";
 "panelRemoveConfirm" = "Удалить";
 "panelRemoveFailed" = "Не удалось удалить панель %1$@.";
+"panelRemoveGone" = "Её сохранённые данные тоже удалятся.";
+"panelRemoveGoneAdded" = "Её сохранённые данные удалятся, а при повторном добавлении вас снова спросят.";
 "panelRemoveNamed" = "Удалить панель %1$@";
 "panelRemoveOk" = "ОК";
-"panelRemoveQuestion" = "Удалить панель %1$@? Её сохранённые данные тоже удалятся.";
-"panelRemoveQuestionAdded" = "Удалить панель %2$@ от %1$@? Её сохранённые данные удалятся, а при повторном добавлении вас снова спросят.";
 "panelRemoveQuestionAddedShared" = "Удалить панель %2$@ от %1$@? Её сохранённые данные останутся у другой панели, а при повторном добавлении вас снова спросят.";
 "panelRemoveQuestionShared" = "Удалить панель %1$@? Её сохранённые данные останутся у другой панели.";
+"panelRemoveTitle" = "Удалить панель %1$@?";
+"panelRemoveTitleAdded" = "Удалить панель %2$@ от %1$@?";
 "panelRemoveZone" = "Перетащите сюда, чтобы удалить";
 "panelRemoving" = "Удаление…";
 "panelRetry" = "Повторить";
@@ -7138,7 +7151,9 @@
 "settingsAutomationCost" = "Стоимость";
 "settingsAutomationCostOnce" = "Запускается один раз — это один ход GM.";
 "settingsAutomationDelete" = "Удалить";
+"settingsAutomationDeleteAsk" = "Удалить «%1$@»?";
 "settingsAutomationDeleteForGood" = "Удалить насовсем";
+"settingsAutomationDeleteGoes" = "HeyGM удалит это задание вместе с настройками и заметками, и оно больше никогда не запустится.";
 "settingsAutomationDeliveryCancelled" = "Отменено";
 "settingsAutomationDeliveryHandled" = "Обработано";
 "settingsAutomationDeliveryRetrying" = "Повтор";
@@ -9547,6 +9562,7 @@
 "settingsSharingTerms" = "Условия";
 "settingsSharingUpdateCheck" = "Включены отчёты или нет, проверка новой версии учитывает этот компьютер раз в день и раз в месяц. В ней нет ни имени, ни ID.";
 "settingsSharingWhatWouldLeave" = "Что покинет %1$@";
+"settingsSignInAgainAfter" = "Чтобы пользоваться снова, нужно будет войти ещё раз.";
 "settingsSoundAmbientMusic" = "Музыка";
 "settingsSoundAmbientMusicDescription" = "Спокойная музыка во время работы. Она звенит, когда вас что-то ждёт.";
 "settingsSoundHeading" = "Звук";
@@ -11566,6 +11582,10 @@
 "timelineConversationStarted" = "Разговор начался.";
 "trayOpen" = "Открыть HeyGM";
 "trayQuit" = "Завершить HeyGM";
+"uiAgreeAsk" = "Введите «%1$@», чтобы продолжить";
+"uiAgreeMade" = "«%1$@» будет удалено. Чтобы вернуть, придётся создать заново.";
+"uiAgreeNote" = "Это нельзя отменить.";
+"uiAgreePhrase" = "Подтверждаю";
 "uiButtonPending" = "Выполняется…";
 "uiCallArmed" = "Ждёт вашего согласия";
 "uiCallConnecting" = "Соединение…";
@@ -11619,6 +11639,8 @@
 "uiFileViewerUnreadable" = "Не удалось показать этот файл. Сохраните его, чтобы открыть.";
 "uiFileViewerZoomIn" = "Увеличить";
 "uiFileViewerZoomOut" = "Уменьшить";
+"uiHoldHint" = "Нажмите и удерживайте. Щелчок сначала спросит.";
+"uiHoldKeep" = "Держите дальше…";
 "uiLogReaderClose" = "Закрыть лог";
 "uiLogReaderDone" = "Готово";
 "uiLogReaderFrom" = "Лог: %1$@";

@@ -847,6 +847,8 @@
   "cardShareDetailsLead": "Jede ist auf der Seite ausgeblendet, bis du sie zeigst.",
   "cardShareDetailsNone": "Keine gefunden.",
   "cardShareEnd": "Link beenden",
+  "cardShareEndGone": "Die geteilte Seite, ihre Stimmen und ihre Notizen werden gelöscht. Der Link funktioniert für niemanden mehr.",
+  "cardShareEndTitle": "Diesen Link beenden?",
   "cardShareFirstWeek": "In deiner ersten Woche gelten Links bis zu {days} Tage und {links} können offen sein; danach {fullLinks} Links mit bis zu {fullDays} Tagen.",
   "cardShareFirstWeekGrows": "Bis zum {date} gelten Links bis zu {days} Tage und {links} können offen sein; danach {fullLinks} Links mit bis zu {fullDays} Tagen.",
   "cardShareHideHeading": "Auszublendende Wörter",

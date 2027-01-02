@@ -27,7 +27,7 @@ A project's view (`projectViewSchema`, `src/shared/tasks.ts`) carries its tags i
   A project's page in Settings → Projects has a Tags box between Project and Repositories (`ProjectTags`, `src/renderer/src/settings/ProjectTags.tsx`; design skill `components/projects/ProjectPage`).
   Each row names a tag, how many tasks carry it and its description, with Edit and Remove; Add a tag ends the box.
   Edit and Add a tag open a form in the row's place with the name and which tasks qualify; Enter saves, and Escape or Cancel puts the row back.
-  Remove turns its row into one question with Cancel focused, so Enter never removes.
+  Remove is held (`HoldButton`); a click turns its row into one question with Cancel focused, so Enter never removes.
   The form refuses an empty name, an empty description and a name the project already has in the person's own words before anything is sent.
 - **The GM.**
   The `project-tags` line of the action catalog (`src/shared/tagActions.ts`) sends the same request Settings sends,
