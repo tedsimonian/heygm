@@ -17,7 +17,7 @@ export const ORDINARY_NOTE_READ_GUIDANCE = ordinaryNoteReadGuidance("tools");
 /**
  * The card contract, re-homed BY KIND (orchestrator contract v3.6, person
  * lock 1 of 2026-09-19 on the visual-density audit
- * `fm3000-card-visual-density-audit-s1`, section 6.1). Until v3.5 one 5.3 KB
+ * `card-visual-density-audit-s1`, section 6.1). Until v3.5 one 5.3 KB
  * blob in the `emit_card` description carried four different kinds of
  * instruction at once. The audit measured what that cost and where each kind
  * belongs:

@@ -20,12 +20,11 @@ describe("bridge v2", () => {
       expect(FRAME_BRIDGE_SCRIPT).toContain(`${verb}: function`);
     }
     // The v1 affordances agent-authored card bodies rely on stay, under
-    // HeyGM's names and GM 3000's (a data-gm- hook is read as
-    // its data-gm- twin).
+    // each spelling (a data-inf- hook is read as its data-gm- twin).
     expect(FRAME_BRIDGE_SCRIPT).toContain("window.gmAction");
-    expect(FRAME_BRIDGE_SCRIPT).toContain("window.gmAction");
+    expect(FRAME_BRIDGE_SCRIPT).toContain("window.infAction");
     expect(FRAME_BRIDGE_SCRIPT).toContain("[data-gm-action]");
-    expect(FRAME_BRIDGE_SCRIPT).toContain('var OTHERS = ["gm"]');
+    expect(FRAME_BRIDGE_SCRIPT).toContain('var OTHERS = ["inf"]');
     expect(FRAME_BRIDGE_SCRIPT).toContain("Object.freeze(gm)");
     expect(FRAME_BRIDGE_SCRIPT).not.toContain("</script");
     expect(FRAME_BRIDGE_SCRIPT).toContain("document.body.getBoundingClientRect().height");

@@ -19,12 +19,7 @@ import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
 import * as gitModule from "../workspace/git";
 import { git } from "../workspace/git";
 import { packWork } from "../workspace/workMove";
-import {
-  keptRefFor,
-  keptRefsFor,
-  SEEDED_REF,
-  WorkspaceService,
-} from "../workspace/workspaceService";
+import { keptRefFor, SEEDED_REF, WorkspaceService } from "../workspace/workspaceService";
 import { WorkingCopies } from "./workingCopies";
 
 /**
@@ -830,38 +825,6 @@ describe("the working copies a computer that runs work keeps", () => {
       await git(home, ["merge-base", "--is-ancestor", commit, kept.sha]);
     await copies.retire(task, kept.sha);
     expect(copies.has(task)).toBe(false);
-  });
-
-  // The HeyGM rename (step 8 of a plan): work this computer
-  // kept as GM 3000, before it was updated, is still found.
-  it("bundles work kept under GM 3000's name before an update, and retires once the home holds it", async () => {
-    const { origin, home, main } = await project();
-    const { dataDir, copies } = computer();
-    const { dir } = await copies.prepare("t-older", { origin });
-    writeFileSync(join(dir, "older.txt"), "kept before the update\n");
-    await commitAll(dir, "feat: kept before the update");
-    const { kept } = await copies.keep("t-older");
-    if (!kept) throw new Error("expected kept work");
-    const [newer, older] = keptRefsFor("t-older") as [string, string];
-    const clone = join(dataDir, "repos", readdirSync(join(dataDir, "repos"))[0] ?? "");
-    await git(clone, ["update-ref", older, kept.sha]);
-    await git(clone, ["update-ref", "-d", newer]);
-
-    const made = await copies.bundle("t-older", "kept", [main]);
-    expect(made.sha).toBe(kept.sha);
-    if (!made.bundle) throw new Error("expected a bundle");
-    const file = readBundle(copies, "t-older", "kept", join(dataDir, "older.bundle"));
-    expect(await git(home, ["bundle", "list-heads", file])).toContain(older);
-    await takeBundle(home, file, made.bundle, older, keptRefFor("t-older"), kept.sha);
-    expect(await git(home, ["show", `${keptRefFor("t-older")}:older.txt`])).toBe(
-      "kept before the update",
-    );
-    await expect(copies.retire("t-older", main)).rejects.toThrow(
-      "does not hold this task's kept work",
-    );
-    await copies.retire("t-older", kept.sha);
-    expect(copies.has("t-older")).toBe(false);
-    await expect(git(clone, ["rev-parse", "--verify", "--quiet", older])).rejects.toThrow();
   });
 
   it("refuses to call unreadable existing work absent, keep nothing, bundle nothing or retire it, and recovers after repair", async () => {

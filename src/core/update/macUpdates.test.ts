@@ -25,7 +25,6 @@ import {
 import { releaseSource } from "./releaseSource";
 import {
   buildUpdateTarget,
-  GM_TAP,
   HEYGM_TAP,
   readUpdateChannelMarker,
   targetsUrlOf,
@@ -118,22 +117,6 @@ describe("HGM-640 Mac update consent and channel ownership", () => {
       expect(f.driver.install).not.toHaveBeenCalled();
     },
   );
-
-  it("keeps the explicit channel and saved work during the old-cask handover", async () => {
-    const root = scratchDir("gm-mac-old-cask-");
-    writeFileSync(
-      join(root, UPDATE_CHANNEL_MARKER),
-      JSON.stringify({ schemaVersion: 1, channel: "alpha", cameThroughOldCask: true }),
-    );
-    writeFileSync(join(root, "work.txt"), "Existing project work");
-    const f = fixture("0.5.0", root);
-    await f.checker.getStatus();
-    expect(JSON.parse(readFileSync(join(root, UPDATE_CHANNEL_MARKER), "utf8"))).toEqual({
-      schemaVersion: 1,
-      channel: "alpha",
-    });
-    expect(readFileSync(join(root, "work.txt"), "utf8")).toBe("Existing project work");
-  });
 
   it("adopts an explicit older version-bound subscription when an app is copied by hand", async () => {
     const root = scratchDir("gm-mac-versioned-channel-");
@@ -591,7 +574,7 @@ describe("an offered update on a direct Mac copy", () => {
 });
 
 describe("per-copy Mac installation routing", () => {
-  for (const tap of [HEYGM_TAP, GM_TAP]) {
+  for (const tap of [HEYGM_TAP]) {
     it.each(["stable", "alpha"] as const)(
       `keeps ${tap.tap} %s updates with Homebrew`,
       async (channel) => {
@@ -646,7 +629,7 @@ describe("per-copy Mac installation routing", () => {
     const f = fixture("0.5.0-alpha.9");
     writeFileSync(
       join(f.dataRoot, UPDATE_CHANNEL_MARKER),
-      JSON.stringify({ schemaVersion: 1, channel: "alpha", cameThroughOldCask: true }),
+      JSON.stringify({ schemaVersion: 1, channel: "alpha" }),
     );
     const fetchImpl = vi.fn<typeof fetch>();
     const checker = createInstalledUpdateChecker({

@@ -240,8 +240,8 @@ jobs:
       # build (docs/sharing.md); a package made to try carries none.
       - run: pnpm build
         env:
-          HEYGM_UMAMI_HOST: ${{ inputs.version && (vars.HEYGM_UMAMI_HOST || vars.FM3000_UMAMI_HOST) || '' }}
-          HEYGM_UMAMI_WEBSITE_ID: ${{ inputs.version && (vars.HEYGM_UMAMI_WEBSITE_ID || vars.FM3000_UMAMI_WEBSITE_ID) || '' }}
+          HEYGM_UMAMI_HOST: ${{ inputs.version && vars.HEYGM_UMAMI_HOST || '' }}
+          HEYGM_UMAMI_WEBSITE_ID: ${{ inputs.version && vars.HEYGM_UMAMI_WEBSITE_ID || '' }}
           # The self-map names the version the running app reports; a
           # package made to try reports the repository's.
           HEYGM_RELEASE_VERSION: ${{ inputs.version }}
@@ -590,8 +590,8 @@ jobs:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.HEYGM_NODE_HEADERS }}
       - run: pnpm build
         env:
-          HEYGM_UMAMI_HOST: ${{ inputs.version && (vars.HEYGM_UMAMI_HOST || vars.FM3000_UMAMI_HOST) || '' }}
-          HEYGM_UMAMI_WEBSITE_ID: ${{ inputs.version && (vars.HEYGM_UMAMI_WEBSITE_ID || vars.FM3000_UMAMI_WEBSITE_ID) || '' }}
+          HEYGM_UMAMI_HOST: ${{ inputs.version && vars.HEYGM_UMAMI_HOST || '' }}
+          HEYGM_UMAMI_WEBSITE_ID: ${{ inputs.version && vars.HEYGM_UMAMI_WEBSITE_ID || '' }}
           HEYGM_RELEASE_VERSION: ${{ inputs.version }}
       - *fetch-catalog
       - *wait-for-catalog

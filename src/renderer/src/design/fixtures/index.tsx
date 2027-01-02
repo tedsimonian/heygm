@@ -21,14 +21,10 @@ import { UiKitGallery } from "./UiKitGallery";
  */
 
 export const DESIGN_FIXTURES_KEY = "heygm.designFixtures";
-/** The same switch under GM 3000's name, from before the HeyGM rename. */
-const OLDER_DESIGN_FIXTURES_KEY = "fm3000.designFixtures";
 
 export function designFixturesEnabled(): boolean {
   try {
-    return [DESIGN_FIXTURES_KEY, OLDER_DESIGN_FIXTURES_KEY].some(
-      (key) => window.localStorage.getItem(key) === "ui-kit",
-    );
+    return window.localStorage.getItem(DESIGN_FIXTURES_KEY) === "ui-kit";
   } catch {
     // Storage can be unavailable; a fixture seam never breaks a boot.
     return false;

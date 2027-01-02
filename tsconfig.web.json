@@ -22,12 +22,9 @@
       // The app's panels and the e2e fixture panels (tests/fixtures/personal)
       // type-check against the real contracts and the real design library -
       // the `@heygm/ui` boundary is src/renderer/src/design/index.ts
-      // (src/renderer/src/frameRealm/entries/ui.ts). A fixture written before the HeyGM rename
-      // names them `@gm/`, which the compiler reads as the same.
+      // (src/renderer/src/frameRealm/entries/ui.ts).
       "@heygm/contracts": ["./src/shared/personal/contracts.ts"],
-      "@heygm/ui": ["./src/renderer/src/design/index.ts"],
-      "@gm/contracts": ["./src/shared/personal/contracts.ts"],
-      "@gm/ui": ["./src/renderer/src/design/index.ts"]
+      "@heygm/ui": ["./src/renderer/src/design/index.ts"]
     }
   },
   "include": [

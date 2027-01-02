@@ -16,8 +16,8 @@ function keyWithComment(comment: string): string {
 }
 
 describe("the Mac's own SSH key", () => {
-  it("reads a key that names itself GM 3000, as this app writes it", () => {
-    expect(readOwnKey(keyWithComment("gm-3000"))).not.toBeNull();
+  it("reads a key that names itself HeyGM, as this app writes it", () => {
+    expect(readOwnKey(keyWithComment("heygm"))).not.toBeNull();
   });
 
   it("reads a key that names itself HeyGM, too", () => {

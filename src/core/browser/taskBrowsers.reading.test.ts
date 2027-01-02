@@ -539,7 +539,7 @@ describe("a task's own browser", () => {
       {
         id: "3",
         role: "link",
-        name: "GM 3000 0.2.1-alpha.52",
+        name: "HeyGM 0.2.1-alpha.52",
         ignored: false,
         childIds: [],
         target: 90,
@@ -549,7 +549,7 @@ describe("a task's own browser", () => {
     page.boxes.set(90, { x: 10, y: 40, width: 240, height: 20 });
     const opened = await browser.inspect({});
     const ref = opened.text.match(
-      new RegExp(`link "GM 3000 0.2.1-alpha.52" \\[(${REF_PATTERN})\\]`),
+      new RegExp(`link "HeyGM 0.2.1-alpha.52" \\[(${REF_PATTERN})\\]`),
     )?.[1];
     expect(ref).toBeTruthy();
     let armed = false;
@@ -564,12 +564,12 @@ describe("a task's own browser", () => {
         reads += 1;
         if (reads >= 3) {
           page.current = "http://localhost:5173/releases/tag/alpha";
-          page.pageTitle = "GM 3000 0.2.1-alpha.52";
+          page.pageTitle = "HeyGM 0.2.1-alpha.52";
           page.nodeList = [
             {
               id: "1",
               role: "RootWebArea",
-              name: "GM 3000 0.2.1-alpha.52",
+              name: "HeyGM 0.2.1-alpha.52",
               ignored: false,
               childIds: ["2"],
               properties: {},
@@ -577,7 +577,7 @@ describe("a task's own browser", () => {
             {
               id: "2",
               role: "heading",
-              name: "GM 3000 0.2.1-alpha.52",
+              name: "HeyGM 0.2.1-alpha.52",
               ignored: false,
               childIds: [],
               properties: { level: 1 },
@@ -592,7 +592,7 @@ describe("a task's own browser", () => {
     const clicked = await browser.act({ action: "click", ref: ref as string });
     expect(clicked.text).toContain("Clicked link");
     expect(clicked.text).toContain("http://localhost:5173/releases/tag/alpha");
-    expect(clicked.text).toContain('heading "GM 3000 0.2.1-alpha.52"');
+    expect(clicked.text).toContain('heading "HeyGM 0.2.1-alpha.52"');
     expect(clicked.text).not.toContain('heading "Releases"');
     expect(reads).toBeGreaterThanOrEqual(3);
     expect(reads).toBeLessThan(16);

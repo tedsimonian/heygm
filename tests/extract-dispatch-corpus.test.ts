@@ -26,7 +26,7 @@ import {
   main,
   parseArgs,
 } from "../scripts/extract-dispatch-corpus.ts";
-import { RELEASE_USER_DATA_FOLDER, USER_DATA_FOLDERS } from "../src/shared/userDataFolders";
+import { RELEASE_USER_DATA_FOLDER } from "../src/shared/userDataFolders";
 import { scratchDir } from "./helpers/scratchDirs";
 import { withScratchHome } from "./helpers/scratchHome";
 
@@ -46,7 +46,7 @@ const CONTEXT = [
   '- task a1b2c3d4 idle "Stabilize ledger reconciliation tests" repo ledgerline-core',
   '- task queued99 queued "Dark mode" repo nimbus-api (after task a1b2c3d4)',
   "quota: anthropic 42% used",
-  "self-source: /Applications/Gm 3000.app/Contents/Resources/self-source",
+  "self-source: /Applications/HeyGM.app/Contents/Resources/self-source",
 ].join("\n");
 
 /**
@@ -69,7 +69,7 @@ const CONTEXT_P1 = [
   "- SCR Scratch: 1 open, 0 active, 0 delivered, 4 closed recently",
   '  - SCR-9 (task_id: dec1s10n) decision waiting on you "Which release train?"',
   "quota: anthropic 42% used",
-  "self-source: /Applications/Gm 3000.app/Contents/Resources/self-source",
+  "self-source: /Applications/HeyGM.app/Contents/Resources/self-source",
   'about: LEDG-3 "Stabilize ledger reconciliation tests" (idle) - task_id a1b2c3d4; the open card points at it',
 ].join("\n");
 
@@ -1072,14 +1072,8 @@ describe("dispatch extractor - CLI", () => {
     process.env.HEYGM_USER_DATA_DIR = "/tmp/override";
     expect(defaultUserDataDir()).toBe("/tmp/override");
     delete process.env.HEYGM_USER_DATA_DIR;
-    // The folder the release app really opens (src/shared/userDataFolders.ts),
-    // or, before the one-time move, GM 3000's (the HeyGM rename's
-    // step 10), read under a scratch home rather than this computer's.
+    // The folder the release app really opens (src/shared/userDataFolders.ts), read under a scratch home rather than this computer's.
     withScratchHome((appData) => {
-      expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
-      mkdirSync(join(appData, USER_DATA_FOLDERS.gm.release), { recursive: true });
-      expect(defaultUserDataDir()).toBe(join(appData, USER_DATA_FOLDERS.gm.release));
-      mkdirSync(join(appData, RELEASE_USER_DATA_FOLDER));
       expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
     });
     if (previous !== undefined) process.env.HEYGM_USER_DATA_DIR = previous;

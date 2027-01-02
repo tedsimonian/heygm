@@ -601,7 +601,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
   // the byte, but `candidateFrameBytes` weighs it as the link frames orders now
   // (`StudioMachines.frameRoom`): the GM's next message leaves it set aside without trying
   // it again. The count is the home's, so the computer reconnecting in the same spelling leaves
-  // the row as far past the frame; reconnecting in the older spelling, a byte shorter, the same
+  // the row as far past the frame; reconnecting in this app's spelling, a byte shorter than the older one, the same
   // row, its context unshortened, goes in a frame exactly at the limit, and its read is declared.
   it("keeps a relay its link refused at a two-digit id set aside until its order fits as the link frames it now", async () => {
     initOverflowDir(scratchDir("heygm-studio-delivery-overflow-"));
@@ -626,7 +626,11 @@ describe("a line its computer's link refused as longer than one frame", () => {
     const home = homeCount(10);
     through(
       h.helper,
-      framedPlaced(h.taskId, frames, { compaction: () => summaryCompaction(point), home }),
+      framedPlaced(h.taskId, frames, {
+        compaction: () => summaryCompaction(point),
+        home,
+        spelling: "inf",
+      }),
     );
     const relay = (words: string) =>
       h.supervisor.steer.steerHelper(h.taskId, words, "gm", { personWords: true });
@@ -721,7 +725,11 @@ describe("a line its computer's link refused as longer than one frame", () => {
     // still past the frame and the next message leaves it set aside, untried.
     through(
       h.helper,
-      framedPlaced(h.taskId, frames, { compaction: () => summaryCompaction(point), home }),
+      framedPlaced(h.taskId, frames, {
+        compaction: () => summaryCompaction(point),
+        home,
+        spelling: "inf",
+      }),
     );
     expect(held()).toContain("too long for the order that would carry them now");
     await h.supervisor.steer.steerHelper(h.taskId, "Still there?", "gm");
@@ -735,7 +743,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
     expect(h.inbox.get(edge.id)?.escalatedAt).not.toBeNull();
     expect(home.next).toBeGreaterThan(10);
 
-    // It reconnects in the older spelling, a byte shorter: the same row, with the same summary
+    // It reconnects in this app's spelling, a byte shorter: the same row, with the same summary
     // rule beside it, now fits that link to the byte under the home's two-digit count.
     through(
       h.helper,

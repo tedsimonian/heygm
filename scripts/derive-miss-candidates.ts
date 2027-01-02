@@ -1,6 +1,6 @@
 /**
  * C2 - the retrospective miss deriver (PoC-2 capture; design record
- * `fm3000-poc1-finetune-pivot-board-s1/report.md` §A.1.3).
+ * `poc1-finetune-pivot-board-s1/report.md` §A.1.3).
  *
  * For every `supervision_outcomes` row with `verdict='routine'` on task T
  * at time t, look forward in a window (default 24h). If T subsequently

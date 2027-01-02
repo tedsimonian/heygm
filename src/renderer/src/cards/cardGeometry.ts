@@ -10,7 +10,7 @@ import {
 
 /**
  * How wide a card is on the stage (the person's Q5 to Q7 A of 2026-09-28,
- * proposal 2 of `fm3000-card-decisions-width-s1`). The arithmetic lives
+ * proposal 2 of `card-decisions-width-s1`). The arithmetic lives
  * here, away from the DOM, for the reason `threadGeometry.ts` does: it is
  * the whole of the behaviour worth pinning, and `threadGeometry.test.ts`
  * walks it at the window sizes the person reviewed.

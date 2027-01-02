@@ -6,8 +6,6 @@ import { type SaidPart, saidPart } from "@shared/i18n/said";
  * project there starts from.
  */
 export const SEEDED_REF = "refs/heygm/home-main";
-/** Where GM 3000 kept it, read beside `SEEDED_REF` (the HeyGM rename). */
-export const OLDER_SEEDED_REF = "refs/fm3000/home-main";
 
 /**
  * Where a closed task's unlanded work is kept once its worktree and branch
@@ -17,13 +15,6 @@ export const OLDER_SEEDED_REF = "refs/fm3000/home-main";
  * expires it yet.
  */
 export const KEPT_REF_PREFIX = "refs/heygm/kept/";
-/**
- * Where GM 3000 kept that work before the HeyGM rename: still
- * read, so work kept before an update is found after it, here and on a
- * computer that runs work.
- */
-export const OLDER_KEPT_REF_PREFIX = "refs/fm3000/kept/";
-
 export function keptRefFor(taskId: string): string {
   return `${KEPT_REF_PREFIX}${taskId}`;
 }
@@ -51,24 +42,17 @@ export function awayCopyRefFor(taskId: string, movedAt: number): string {
   return `${AWAY_COPY_REF_PREFIX}${taskId}/${movedAt}`;
 }
 
-/** Every name a task's kept work may be under, HeyGM's first. */
-export function keptRefsFor(taskId: string): string[] {
-  return [keptRefFor(taskId), `${OLDER_KEPT_REF_PREFIX}${taskId}`];
-}
-
 /**
  * The private ref a destination computer fetches a task's starting work
- * into (docs/work-mode.md, "Starting from a source task"): HeyGM's name
- * for a computer that takes it (`speaksHeyGMNames`), GM 3000's
- * for an older one, which takes no other.
+ * into (docs/work-mode.md, "Starting from a source task").
  */
-export function sourceRefFor(taskId: string, sourceId: string, heygm: boolean): string {
-  return `refs/${heygm ? "heygm" : "fm3000"}/sources/${taskId}-${sourceId}`;
+export function sourceRefFor(taskId: string, sourceId: string): string {
+  return `refs/heygm/sources/${taskId}-${sourceId}`;
 }
 
-/** The refs a destination computer may keep a task's starting work under, in either name. */
-export function sourceRefPatterns(taskId: string): string[] {
-  return [`refs/heygm/sources/${taskId}-*`, `refs/fm3000/sources/${taskId}-*`];
+/** The refs a destination computer may keep a task's starting work under. */
+export function sourceRefPattern(taskId: string): string {
+  return `refs/heygm/sources/${taskId}-*`;
 }
 
 /** The one commit a retired worktree's unlanded work was saved as. */

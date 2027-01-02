@@ -470,7 +470,7 @@ export const workingCopyOrders = {
    * One piece of an artifact the home downloaded for the task's helper,
    * written at `offset` into the working copy's
    * `.heygm-artifacts/run-<runId>/artifact-<artifactId>.zip` (a computer
-   * before 8.4: `.gm-artifacts/`) once every
+   * before 8.4: `.heygm-artifacts/`) once every
    * piece is there and its digest matches; never over a file already there.
    */
   "gm:working-copy:artifact": {

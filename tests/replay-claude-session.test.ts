@@ -63,7 +63,7 @@ vi.setConfig({ testTimeout: 15_000 });
 const FIXTURE = resolve(__dirname, "fixtures", "replay", "sep26-claude");
 const WRITE_FIXTURE = process.env.HEYGM_WRITE_CLAUDE_FIXTURE === "1";
 /** Where the committed fixture says the recording's userData lived. */
-const FIXTURE_USER_DATA = "/Users/person/Library/Application Support/gm-3000";
+const FIXTURE_USER_DATA = "/Users/person/Library/Application Support/heygm";
 
 const MODEL = "claude-opus-5-5";
 

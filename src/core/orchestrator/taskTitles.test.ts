@@ -28,7 +28,7 @@ import { askTitle } from "./askCapture";
 fakeStudioTimersEachTest();
 
 // The words an earlier task was filed with; the record saved their first 64, "...on a vi".
-const FILED = "Name the GM's computer in its timeline and cards on a view";
+const FILED = "Name the GM's computer in its timeline and its cards on a narrow view";
 
 /** A helper on its first turn in "meter", with its follow-up tool bound. */
 async function working() {

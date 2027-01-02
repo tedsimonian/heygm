@@ -110,8 +110,8 @@ describe("migration 32 (inbox origin)", () => {
       ["[gm-op] a background j", "agent"],
       ["[gm-op] scheduled: quo", "scheduled"],
       ["[user]\nwrong ref", "agent"],
-      ["[gm-op] helper 1 rep", "helper-report"],
-      ["[gm-op] helper 1 rep", "helper-report"],
+      ["[gm-op] helper 1 repor", "helper-report"],
+      ["[gm-op] helper 1 repor", "helper-report"],
       ["keep going", null],
     ]);
     // A row written after the upgrade is its emitter's stamp, whatever it says.

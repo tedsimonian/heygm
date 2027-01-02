@@ -11,8 +11,7 @@
 // `--user-data-dir=<user-data-dir>` (scripts/check-app-launch.sh does both,
 // on a throwaway profile). Chromium names the port it chose in the profile's
 // DevToolsActivePort file; the probe finds the app's window there and calls
-// the app's own healthcheck in it - `window.heygm.app.healthcheck()`, or
-// `window.gm`'s for an app from before the HeyGM rename -
+// the app's own healthcheck in it - `window.heygm.app.healthcheck()` -
 // answered in the main process by Electron's `app.getVersion()` - then
 // prints the version. Plain Node: the release gates run it on the signing
 // runner, against the signed app, with nothing installed for it.
@@ -69,7 +68,7 @@ function evaluate(webSocketDebuggerUrl, expression) {
 }
 
 const HEALTHCHECK =
-  "(() => { const api = window.heygm ?? window.gm; return typeof api?.app?.healthcheck === 'function' ? api.app.healthcheck().then((health) => health.version) : null; })()";
+  "(() => { const api = window.heygm; return typeof api?.app?.healthcheck === 'function' ? api.app.healthcheck().then((health) => health.version) : null; })()";
 
 const deadline = Date.now() + PROBE_SECONDS * 1000;
 let seen = "no DevToolsActivePort in the profile";

@@ -31,8 +31,17 @@ Scratch (the project with no repository) and the app's own workspace, personal, 
 The board's project view says which repository is the workspace (`repo.kind` is `personal`), so the rule reads a typed fact, never the name.
 An archived project gets none.
 The pill shows only while there are two projects or more; with one there is nothing to choose.
-A pill counts its project's tasks that wait on the person, that work now and that sit idle under Working, each task once by its own state (`workingCountsOf`), so a pill and the Tasks panel's collapsed summary narrowed to its project always agree.
-Working splits by each row's own mark (the person's "Split by color: ember counts studio working now, cyan the rest"): a task counts as working while its mark is the ember working mark - a turn, a background job, queued guidance or a settlement - and idle otherwise, a checks or batch wait included (`workingLightOf`).
+A pill counts its project's tasks that wait on the person,
+that work now and that sit idle under Working,
+each task once by its own state (`workingCountsOf`),
+so a pill and the Tasks panel's collapsed summary narrowed to its project always agree.
+Working splits by each row's own mark (the person's "Split by color:
+ember counts studio working now,
+cyan the rest"):
+a task counts as working while its mark is the ember working mark - a turn,
+a background job,
+queued guidance or a settlement - and idle otherwise,
+a checks or batch wait included (`workingLightOf`).
 The stage's spoken count still counts a checks wait as working; only the counts drawn beside the marks split this way.
 A task resting at Working's end, waiting on others or put off by the person, counts in neither (`countsAsWorking`), on the phone too.
 A project with nothing waiting, nothing working and nothing idle reads dimmer.
@@ -55,7 +64,10 @@ A project with nothing waiting, nothing working and nothing idle reads dimmer.
   and a summary lights its helper's computer's studio instead (`docs/studio-stage.md`,
   "Grouping the studio").
 - The GM hears the filter with every message the person sends (below).
-- Activity lists only the lines about the focused project's tasks and the lines about no task: the person's own turns, the GM's and the app's (the person's answer to an earlier task's question 3, "Hide them while focus is on").
+- Activity lists only the lines about the focused project's tasks and the lines about no task:
+  the person's own turns,
+  the GM's and the app's (the person's answer to an earlier task's question 3,
+  "Hide them while focus is on").
   A line's task key says its project, because a task's key starts with its project's key and a project's key never changes, so a line about a task the board no longer lists follows the same rule (`linesInFocus`).
   Collapsed, its header shows the newest line it keeps.
 - The card stack holds other projects' cards back (below).
@@ -70,7 +82,12 @@ Put every card aside or bring them back follows the focus: it brings back the fo
 
 ## Panels and the focus
 
-Each panel shows in All projects, the default, or in the projects the person selected, saved in this computer's layout as `panelProjects`: a list of project ids per panel, with no entry for All projects (`src/shared/preferences.ts`).
+Each panel shows in All projects,
+the default,
+or in the projects the person selected,
+saved in this computer's layout as `panelProjects`:
+a list of project ids per panel,
+with no entry for All projects (`src/shared/preferences.ts`).
 Under a focus on project P, a panel not hidden is on its rail when it is on All projects or its list holds P; with no focus, every panel not hidden is (`panelShowsIn`).
 The focus the rule reads is the held one, so an id of an archived or removed project matches nothing and is never rewritten.
 
@@ -88,10 +105,20 @@ The focus the rule reads is the held one, so an id of an archived or removed pro
 
 ## The GM
 
-Every message from a window says the window's filter to the GM, as the context's `project_filter` line: the focused project, or All projects while the pill shows; it goes in a complete context and again when it changes, so a message under the same filter sends nothing new.
+Every message from a window says the window's filter to the GM,
+as the context's `project_filter` line:
+the focused project,
+or All projects while the pill shows;
+it goes in a complete context and again when it changes,
+so a message under the same filter sends nothing new.
 A window with one project has nothing to pick, so its message says no filter.
 A reply under a GM card says it too; a helper's card ignores it.
-A message from the phone says the phone's own focus (below): the project it is focused on, said as the filter on the person's phone, or at All projects that it came from the phone, which then shows every project (the person's answers to an earlier task's question 2 and an earlier task's "messages: focus").
+A message from the phone says the phone's own focus (below):
+the project it is focused on,
+said as the filter on the person's phone,
+or at All projects that it came from the phone,
+which then shows every project (the person's answers to an earlier task's question 2 and an earlier task's "messages:
+focus").
 Ask again, a Helper tab line and a button's press say nothing of their own, so the filter from the person's last message holds, and so does it for every studio report and wake until the next message.
 The line tells the GM what decides a message's project, strongest first: a project, repository or task the person's words name, the card they replied under, the shown record or card, then the filter.
 Where nothing stronger names a project, the filter scopes new work, answers and actions on many tasks, and the GM names what it left out (the person's answer to an earlier task's question 1).
@@ -102,16 +129,38 @@ The GM says so in a few words when the filter decided something the person did n
 The iPhone and iPad keep a focus of their own, picked from the top bar's Filter button (a plan, piece 2; `docs/ios.md`, "The project filter").
 `PhoneProjectFocus` ports `projectPillsOf`, `pillShown`, `heldFocus`, `waitingElsewhere`, `linesInFocus` and `holdsBack`, and `PhoneProjectFocusTests` replays the desktop's own readings of one board, which `scripts/generate-phone-scene.ts` records.
 The focus is saved on the phone for each kept computer and never written to the computer, so a Mac window's focus and the phone's are apart.
-It narrows the phone's Tasks, its tag row and Activity, lights its project in the studio scene, takes the panels set to other projects off the Panels tab by the rule above (`PhonePanelOrder.offForFocus`; `docs/ios.md`, "Panels"), reaches a panel that reads the board as `view.focusedProjectId`, and rides the phone's messages and card replies as `focusedProjectId`.
+It narrows the phone's Tasks,
+its tag row and Activity,
+lights its project in the studio scene,
+takes the panels set to other projects off the Panels tab by the rule above (`PhonePanelOrder.offForFocus`;
+`docs/ios.md`,
+"Panels"),
+reaches a panel that reads the board as `view.focusedProjectId`,
+and rides the phone's messages and card replies as `focusedProjectId`.
 The strip above the message box and the Conversation sheet read the conversation for the phone's focus by the rules above ("The conversation"), once the board is read, and the sheet's Waiting on you holds back the cards Home holds back.
-Home holds back the cards about other projects' tasks by the stack's rules below (a plan, piece 3, the person's answer "cards: hold"): they leave Home's row, the pager's count and its NEW count, and nothing is closed, put aside or written, so every Mac sees them as before.
+Home holds back the cards about other projects' tasks by the stack's rules below (a plan,
+piece 3,
+the person's answer "cards:
+hold"):
+they leave Home's row,
+the pager's count and its NEW count,
+and nothing is closed,
+put aside or written,
+so every Mac sees them as before.
 Picking their project or All projects brings them back in their place, one that arrived while held still new and one already seen still seen, since a card's seen mark is written only when the phone draws it.
-A card the person points at comes forward without moving the focus and stays until the focus changes (`pointAt`): a notification's or the in-app notice's tap, a Tasks row, a record's Cards row, a Conversation tile, a panel or the GM showing it.
+A card the person points at comes forward without moving the focus and stays until the focus changes (`pointAt`):
+a notification's or the in-app notice's tap,
+a Tasks row,
+a record's Cards row,
+a Conversation tile,
+a panel or the GM showing it.
 The in-app notice still shows a held card's arrival, as a notification would, and every project still notifies.
 
 ## The card stack
 
-While the window is focused on a project, the stack holds back the cards about other projects' tasks until the focus changes (the person's answer to an earlier task's question 2, "Hold other projects' cards back until focus changes").
+While the window is focused on a project,
+the stack holds back the cards about other projects' tasks until the focus changes (the person's answer to an earlier task's question 2,
+"Hold other projects' cards back until focus changes").
 A held card stays open: nothing closes and nothing is written, so the GM, another Mac's view and the phone see it as before.
 How the stack draws it is the design skill's `components/cards/CardStack.prompt.md`, "Held back by the project focus".
 
@@ -123,7 +172,10 @@ How the stack draws it is the design skill's `components/cards/CardStack.prompt.
 - The pager counts only the cards on the stack; the pill's tail counts what waits on the person in other projects, held cards among them.
 - A card that arrives while it is held back stirs nothing on the stack and gives no notice pulse.
 - Picking its project or All projects brings a held card back in its place: one that arrived while held comes back marked new, and one the person had seen comes back seen.
-- A card the person points at (the GM shows it, a task key, a record's Show the card or a card chosen in [command search](keyboard.md#command-search)) comes to the front without moving the focus, and stays until the focus changes (`focusCard`).
+- A card the person points at (the GM shows it,
+  a task key,
+  a record's Show the card or a card chosen in [command search](keyboard.md#command-search)) comes to the front without moving the focus,
+  and stays until the focus changes (`focusCard`).
 
 Every reading of the window's stack passes its project-held cards through `stackOf` and `shownEntry`; no automatic note-collapse list exists.
 The hold moves with the focus and the board: the stack reads them as each cards snapshot lands and again whenever the focus store speaks (`applyHold`), and writes nothing when the held cards stay the same.
@@ -156,7 +208,10 @@ Esc, a press outside the row, the window changing size or losing focus, and a pi
 Esc folds it wherever focus is: a row the pointer opened leaves focus where it was, such as the message box, so the window's Escape folds the open row before anything else it closes (`App.tsx`).
 A row too wide for the bar's room ends in a +N pill that lists the rest in a menu; the focused project always keeps its pill in the row.
 A pointer or the keyboard resting on a pill lights that project's studio on the stage before anything is picked.
-The pointer lights a pill only once it moves onto it: the row opens under the pointer that pressed the folded pill, and a pill that lands under a still pointer lights nothing, so a click alone never dims the studio.
+The pointer lights a pill only once it moves onto it:
+the row opens under the pointer that pressed the folded pill,
+and a pill that lands under a still pointer lights nothing,
+so a click alone never dims the studio.
 The row is a radio group: the arrows, Home and End move along it, and Enter or Space picks.
 Opened by a key or the command, focus lands on the checked pill; folded, focus goes back to the pill.
 
@@ -168,6 +223,52 @@ Before the board is read at launch the saved focus holds, so a restart never sho
 
 ## Tests
 
-- Unit: `src/shared/panelProjects.test.ts` (every panel, list and focus against the rule), `src/shared/projectFocus.test.ts` (pills, Scratch, archived, the held focus, the tail and which cards are held back), `src/renderer/src/app/stackActions.test.ts` (the stack holding, bringing back and letting a pointed-at card through), `src/renderer/src/character/studio/focusLight.test.ts` (the light on the orbit's own frames, and an open summary's project giving way over the focus) and `computers.test.ts` (that light on another computer), `src/panels/now/rows.test.ts` (the narrowed summary), `src/panels/activity/feedRows.test.ts` (Activity's lines under focus), `src/renderer/src/plugins/panelPoint.test.ts` (`focusProject` only from the person's click or key) and `src/renderer/src/app/composer.test.ts` and `cardActions.test.ts` (the filter a message and a reply carry), `src/core/orchestrator/projectFilter.test.ts` (the filter a window or the phone says), `src/core/orchestrator/gmAgent.projectFilter.test.ts` (the line, and which messages keep it), `src/core/storage/conversationRead.test.ts` (a page for one project, reading on past the rest) and `src/shared/conversation.test.ts` (the strip leaving out a message the page left out).
+- Unit:
+  `src/shared/panelProjects.test.ts` (every panel,
+  list and focus against the rule),
+  `src/shared/projectFocus.test.ts` (pills,
+  Scratch,
+  archived,
+  the held focus,
+  the tail and which cards are held back),
+  `src/renderer/src/app/stackActions.test.ts` (the stack holding,
+  bringing back and letting a pointed-at card through),
+  `src/renderer/src/character/studio/focusLight.test.ts` (the light on the orbit's own frames,
+  and an open summary's project giving way over the focus) and `computers.test.ts` (that light on another computer),
+  `src/panels/now/rows.test.ts` (the narrowed summary),
+  `src/panels/activity/feedRows.test.ts` (Activity's lines under focus),
+  `src/renderer/src/plugins/panelPoint.test.ts` (`focusProject` only from the person's click or key) and `src/renderer/src/app/composer.test.ts` and `cardActions.test.ts` (the filter a message and a reply carry),
+  `src/core/orchestrator/projectFilter.test.ts` (the filter a window or the phone says),
+  `src/core/orchestrator/gmAgent.projectFilter.test.ts` (the line,
+  and which messages keep it),
+  `src/core/storage/conversationRead.test.ts` (a page for one project,
+  reading on past the rest) and `src/shared/conversation.test.ts` (the strip leaving out a message the page left out).
 - Phone: `PhoneFocusLightTests` replays the desktop's light for one board of two computers and two projects; `PhonePanelsTests` replays the desktop's panels kept under each focus; `PhoneProjectFocusTests` replays the desktop's pills, held focus, waiting elsewhere, Activity lines and held cards, lets a pointed-at card through until the focus changes, keeps each computer's own saved focus, and leaves the held cards out of the Conversation's Waiting on you; `PhoneConversationTests` reads the strip from a page read for one project; `PhoneTaskListTests` reads the Tasks groups and tag row narrowed to a focused project.
-- Journey: `tests/e2e/computer-clusters.spec.ts` reads a helper's summary lighting its project's studio on another computer, and its light going when the summary closes; `tests/e2e/project-focus.spec.ts` drives the pill by keys, the Tasks list, the stage's light, a restart and Show all projects, the held cards and hidden Activity lines coming back, the Conversation card's Everything and Cards views and the strip keeping to the focus and All projects bringing every round back, and the project filter line the GM hears from the main box, a card reply, a Helper tab /feedback line and a paired phone; `tests/browser/project-focus-still-click.test.tsx` holds a still click on the pill to the row opening with no studio dimmed, moving onto a pill lighting its project, and Esc from the message box folding the row that click opened; `tasks-search.spec.ts` and `task-board.spec.ts` cover the chips as the one focus; the phone's `project-filter` part (`testProjectFilter`) picks a project from Filter on an iPhone and an iPad, narrows Tasks, its tag row, Activity and a panel, takes a panel set to another project off Panels and brings it back folded in its place at All projects, leaves Home when no panel is left, sends a message with and without the project, keeps the focus through a relaunch, drives the sheet by keys and shows every project again from the ×; the phone's `project-filter-cards` part (`testProjectFilterCards`) holds another project's cards off Home, brings them back at All projects with the late one new, and shows a held card from its notice's tap until the focus changes.
+- Journey:
+  `tests/e2e/computer-clusters.spec.ts` reads a helper's summary lighting its project's studio on another computer,
+  and its light going when the summary closes;
+  `tests/e2e/project-focus.spec.ts` drives the pill by keys,
+  the Tasks list,
+  the stage's light,
+  a restart and Show all projects,
+  the held cards and hidden Activity lines coming back,
+  the Conversation card's Everything and Cards views and the strip keeping to the focus and All projects bringing every round back,
+  and the project filter line the GM hears from the main box,
+  a card reply,
+  a Helper tab /feedback line and a paired phone;
+  `tests/browser/project-focus-still-click.test.tsx` holds a still click on the pill to the row opening with no studio dimmed,
+  moving onto a pill lighting its project,
+  and Esc from the message box folding the row that click opened;
+  `tasks-search.spec.ts` and `task-board.spec.ts` cover the chips as the one focus;
+  the phone's `project-filter` part (`testProjectFilter`) picks a project from Filter on an iPhone and an iPad,
+  narrows Tasks,
+  its tag row,
+  Activity and a panel,
+  takes a panel set to another project off Panels and brings it back folded in its place at All projects,
+  leaves Home when no panel is left,
+  sends a message with and without the project,
+  keeps the focus through a relaunch,
+  drives the sheet by keys and shows every project again from the ×;
+  the phone's `project-filter-cards` part (`testProjectFilterCards`) holds another project's cards off Home,
+  brings them back at All projects with the late one new,
+  and shows a held card from its notice's tap until the focus changes.

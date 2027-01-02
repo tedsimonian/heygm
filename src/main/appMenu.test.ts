@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { APP_IDENTITIES, OWN_IDENTITY } from "@shared/codeNames";
+import { APP_IDENTITY } from "@shared/codeNames";
 import { DEFAULT_BINDINGS } from "@shared/keyboard";
 import { DEFAULT_SAVED_KEYMAP, resolveBindings } from "@shared/keymap";
 import type { Menu, MenuItemConstructorOptions } from "electron";
@@ -228,7 +228,7 @@ describe("Electron's own menu, named as macOS names the app", () => {
     ],
   } as unknown as Menu;
 
-  it.each(Object.values(APP_IDENTITIES[OWN_IDENTITY].app))(
+  it.each(Object.values(APP_IDENTITY.app))(
     "reads %s in the app menu's title, About, Hide and Quit, and changes nothing else",
     (name) => {
       const menu = namedMenuTemplate(electronMenu, { electron: packageName, app: name });

@@ -1,6 +1,6 @@
 /**
  * C5 - the dispatch extractor (PoC-2 capture; design record
- * `fm3000-poc1-finetune-pivot-board-s1/report.md` §A.1.3).
+ * `poc1-finetune-pivot-board-s1/report.md` §A.1.3).
  *
  * Reconstructs the GM's own six-way classify-first orchestrator turns
  * - the G3 (dispatch class) / G4 (restraint) / G5 (output contract) dataset -

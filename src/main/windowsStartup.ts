@@ -1,4 +1,4 @@
-import { APP_IDENTITIES, OWN_IDENTITY } from "@shared/codeNames";
+import { APP_IDENTITY } from "@shared/codeNames";
 
 /**
  * The identity Windows files the app's windows and notifications under
@@ -9,6 +9,6 @@ import { APP_IDENTITIES, OWN_IDENTITY } from "@shared/codeNames";
  * it never stands in for the installed app.
  */
 export function windowsAppUserModelId(release: boolean): string {
-  const id = APP_IDENTITIES[OWN_IDENTITY].bundleId;
+  const id = APP_IDENTITY.bundleId;
   return release ? id : `${id}.dev`;
 }

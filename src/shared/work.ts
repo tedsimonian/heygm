@@ -112,7 +112,7 @@ export {
  * digits, `_`, `-` and `/`. A branch git takes with other characters, such
  * as `release/1.2`, crosses under a stand-in ref the sender makes.
  */
-export const SOURCE_REF_FROM = /^refs\/(heads|heygm\/kept|fm3000\/kept)\/[A-Za-z0-9_/-]+$/;
+export const SOURCE_REF_FROM = /^refs\/(heads|heygm\/kept)\/[A-Za-z0-9_/-]+$/;
 
 /** The most events one `gm:work:events` request carries. */
 export const PLACED_EVENTS_MAX_PER_REQUEST = 512;
@@ -1071,7 +1071,7 @@ export const workOrders = {
           .regex(/^[A-Za-z0-9_-]+\.bundle$/)
           .max(200),
         from: z.string().regex(SOURCE_REF_FROM),
-        to: z.string().regex(/^refs\/(heygm|fm3000)\/sources\/[A-Za-z0-9_-]+$/),
+        to: z.string().regex(/^refs\/heygm\/sources\/[A-Za-z0-9_-]+$/),
         sha: z.string().regex(/^[0-9a-f]{40,64}$/),
         size: z.number().int().positive(),
         sha256: z.string().regex(/^[0-9a-f]{64}$/),

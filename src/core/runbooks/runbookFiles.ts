@@ -6,6 +6,7 @@ import {
   readRunbookRules,
 } from "../../shared/runbookRules";
 import {
+  manifestInTodaysNames,
   type RunbookManifest,
   runbookManifestSchema,
   studioSectionsOf,
@@ -186,7 +187,7 @@ export function checkRunbookFiles(
       "Put a plain runbook.json there.",
     );
   const manifest = runbookManifestSchema.parse({
-    ...(readJson(root, "runbook.json") as object),
+    ...manifestInTodaysNames(readJson(root, "runbook.json") as object),
     ...identity,
   });
   if (!manifest.author || !manifest.version)

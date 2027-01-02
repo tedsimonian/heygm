@@ -66,15 +66,6 @@ const QUIET_COPY_MS = 10 * 60 * 1000;
 const SIGN_IN_FILE_NAMES = new Set([".credentials.json"]);
 
 /**
- * The app's data folders, which sit side by side: both flavors of every
- * spelling, the older ones the one-time move leaves in place included
- * (docs/saved-data-compatibility.md, "The one-time move").
- */
-const APP_FOLDER_NAMES = Object.values(USER_DATA_FOLDERS).flatMap((flavors) =>
-  Object.values(flavors),
-);
-
-/**
  * A user's private folders, which another macOS user on the same computer
  * never reads through the files command, whatever their permissions: the
  * words for adding that user say it reads the home folder outside them
@@ -101,7 +92,7 @@ export function protectedPlaces(input: {
 }): ProtectedPlaces {
   const apps = new Set([
     input.userData,
-    ...APP_FOLDER_NAMES.map((name) => join(dirname(input.userData), name)),
+    ...USER_DATA_FOLDERS.map((name) => join(dirname(input.userData), name)),
   ]);
   const work = new Set([...apps].map((app) => join(app, "work")));
   if (input.workDir) work.add(input.workDir);

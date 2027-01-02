@@ -31,7 +31,7 @@ import { savedWorkAreaSchema } from "./workAreas";
 
 /**
  * The work shape and the tier policy over it (person-approved design
- * 2026-09-18, `fm3000-intelligence-bucket-routing-s1/report.md` sections
+ * 2026-09-18, `intelligence-bucket-routing-s1/report.md` sections
  * 3-5). The eight rules the person locked are not eight model
  * preferences: they are ONE deterministic table over three facts about a
  * piece of work - what KIND it is, whether it is grounded in an

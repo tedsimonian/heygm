@@ -65,9 +65,28 @@ The pairing seam is `any()`, `subscribe(listener)`, `identity()` (the home's TLS
 Pairing decides how a device proves itself; the connection never reads a secret from an address.
 A change to what is paired reaches the connection before the change returns: every connected device whose `holds` no longer answers true is closed in that same call (`unpaired`), or, when its hello lists `removal-notice`, told so in that call and closed once it closes itself or the grace passes ("Closing"), and a frame from a device no longer held is dropped and the device closed.
 
-Beside `/connection` and `/pair`, the listener answers two plain requests from a computer that runs work, admitted by the same seam: `/gm`, this app (`docs/devices.md`, "Getting HeyGM by its own key"), and `/heygm-source`, the committed tree of the commit a home run from source runs (`FETCH_SOURCE_PATH`, `docs/devices.md`, "Matching the home's build").
+Beside `/connection` and `/pair`,
+the listener answers two plain requests from a computer that runs work,
+admitted by the same seam:
+`/gm`,
+this app (`docs/devices.md`,
+"Getting HeyGM by its own key"),
+and `/heygm-source`,
+the committed tree of the commit a home run from source runs (`FETCH_SOURCE_PATH`,
+`docs/devices.md`,
+"Matching the home's build").
 
-A device has a `kind`, set at the home (`docs/devices.md`, "The shape"), and each of its connections is a `view` or its `work`, as its hello says within what its kind may be: a `view` is HeyGM open on another Mac showing this one, and is sent every push, with pictures of the task browsers it watches as unnumbered `live` frames ("Live pushes" below); a `work` connection is a computer's work (`docs/work-mode.md`), sent no push, which asks only the work requests and is asked the home's orders (below).
+A device has a `kind`,
+set at the home (`docs/devices.md`,
+"The shape"),
+and each of its connections is a `view` or its `work`,
+as its hello says within what its kind may be:
+a `view` is HeyGM open on another Mac showing this one,
+and is sent every push,
+with pictures of the task browsers it watches as unnumbered `live` frames ("Live pushes" below);
+a `work` connection is a computer's work (`docs/work-mode.md`),
+sent no push,
+which asks only the work requests and is asked the home's orders (below).
 A `mac` may hold one of each at once; a `view` device is only ever a view, and a `work` device only ever its work.
 
 ## The local door
@@ -85,17 +104,37 @@ It follows the phone door's pattern (`docs/devices.md`, "A phone that joins by i
 - **Reading the key is the permission.**
   Only the account the home runs as can read it, and that account could already read the home's record.
   Another account on the same computer reaches the loopback port but not the key.
-  Every program of that account can read it, a helper's shell included, so the person's command also refuses a request from the studio's programs (`docs/axi-commands.md`, "Never the studio's"); the connection's path admits by the key alone.
+  Every program of that account can read it,
+  a helper's shell included,
+  so the person's command also refuses a request from the studio's programs (`docs/axi-commands.md`,
+  "Never the studio's");
+  the connection's path admits by the key alone.
 - **Its listener.**
   The same TLS 1.3, with a key of the door's own, made in memory each run and never written, so pairing still writes nothing, not even the home's key, until the first link (`docs/devices.md`).
   The client pins it as every dial is, and shows no key of its own; the door asks for none, since macOS's curl cannot answer that request from Node 26.
   An upgrade on `CONNECTION_PATH` carrying the key in `x-heygm-local-key` (`LOCAL_DOOR_KEY_HEADER`) is admitted; a wrong or missing key is 401, an `Origin` 403 and another path 404, before any frame.
-  It answers no pairing and no download of the app: every plain request is 426 on `CONNECTION_PATH` and 404 elsewhere, except a POST on `COMMAND_PATH` (`/command`) carrying the same key, which goes to the person's own command, `heygm-axi`, while the app wires one (`docs/axi-commands.md`, "HeyGM from your terminal"); a wrong key there is 401 and an `Origin` 403.
+  It answers no pairing and no download of the app:
+  every plain request is 426 on `CONNECTION_PATH` and 404 elsewhere,
+  except a POST on `COMMAND_PATH` (`/command`) carrying the same key,
+  which goes to the person's own command,
+  `heygm-axi`,
+  while the app wires one (`docs/axi-commands.md`,
+  "HeyGM from your terminal");
+  a wrong key there is 401 and an `Origin` 403.
 - **What a local client is.**
   Every local client shares one id, `local` (`LOCAL_CLIENT`), and any number may be connected at once with the same key.
   It is no device: it is on no list, is never heard coming or going (`onViewDevice`), never says its system or version, is never told a version is waiting, and has nothing to `leave`.
   It is this computer's own build, so it changes things whatever contract either side says (`access: "full"`).
-  It is a view, sent every push, and asks as the person himself (`{ kind: "person" }`, no `view`), the actor the window always had: every core request, what stays on the home (`reach: "home"`, a Secrets use's rehearsal included) too, but a computer's work, which is refused as asked only by a computer that runs work.
+  It is a view,
+  sent every push,
+  and asks as the person himself (`{ kind: "person" }`,
+  no `view`),
+  the actor the window always had:
+  every core request,
+  what stays on the home (`reach: "home"`,
+  a Secrets use's rehearsal included) too,
+  but a computer's work,
+  which is refused as asked only by a computer that runs work.
   Pages it would open open on the home (`docs/view.md`, "Pages it would open").
 
 ## Copying a secret to a paired Mac
@@ -106,7 +145,40 @@ The requesting Mac writes the item to its own concealed clipboard and keeps only
 
 ## The handshake and the numbering
 
-A device's first frame is `hello`, carrying the contract version it speaks (`PROTOCOL_VERSION`), the version of HeyGM it runs (`appVersion`: a computer's work from `WORK_UPDATE_SINCE` on, the app open on another computer and the phone since `copy-versions`; `docs/devices.md`, "Each copy's version"), when it was connected before its cursor, for a `mac` what this connection is (`as`: `view` from its window, `work` from its work mode), for a view the oldest home major it can still change things on (`viewFloor`, its build's `VIEW_FLOOR`; `docs/contract.md`, "The version rule"), what the device is (`system` and `chip`, from protocol 2.15; `docs/devices.md`, "The shape"), which the home keeps beside its kind (`PairedDevices.noteSystem`), the spellings of channel names it reads (`spellings`, from protocol 8.2; below, "Two spellings"), the name of each contract change it has (`changes`, and in `laterChanges` each name added after the 256 every older build reads; `docs/contract.md`, "Changes by name" and "Two lists of names"), for a computer that runs work that went back from a copy an update brought, `failedUpdate` (`docs/work-mode.md`, "A copy that does not start"), and for a Linux computer that runs work from its system package with no copy of its own, `systemPackage` (`docs/devices.md`, "Updating").
+A device's first frame is `hello`,
+carrying the contract version it speaks (`PROTOCOL_VERSION`),
+the version of HeyGM it runs (`appVersion`:
+a computer's work from `WORK_UPDATE_SINCE` on,
+the app open on another computer and the phone since `copy-versions`;
+`docs/devices.md`,
+"Each copy's version"),
+when it was connected before its cursor,
+for a `mac` what this connection is (`as`:
+`view` from its window,
+`work` from its work mode),
+for a view the oldest home major it can still change things on (`viewFloor`,
+its build's `VIEW_FLOOR`;
+`docs/contract.md`,
+"The version rule"),
+what the device is (`system` and `chip`,
+from protocol 2.15;
+`docs/devices.md`,
+"The shape"),
+which the home keeps beside its kind (`PairedDevices.noteSystem`),
+the spellings of channel names it reads (`spellings`,
+from protocol 8.2;
+below,
+"Two spellings"),
+the name of each contract change it has (`changes`,
+and in `laterChanges` each name added after the 256 every older build reads;
+`docs/contract.md`,
+"Changes by name" and "Two lists of names"),
+for a computer that runs work that went back from a copy an update brought,
+`failedUpdate` (`docs/work-mode.md`,
+"A copy that does not start"),
+and for a Linux computer that runs work from its system package with no copy of its own,
+`systemPackage` (`docs/devices.md`,
+"Updating").
 A system or chip this version has no word for is a later major's, so its hello is closed as `protocol`; a device on a system the record has no word for leaves the field out.
 Absent, a connection is what its kind is, and a `mac`'s is its work; a hello whose `as` its kind may not be is closed as `protocol`.
 The home answers `welcome` with its own contract version, its journal's `epoch` and newest `seq`, what the version rule lets the device ask (`access`, below), its own `name` when it can read it (`computerName`, `src/core/devices/computerName.ts`; a view says the Mac it controls by it), the spellings of channel names it reads (`spellings`), the name of each contract change it has (`changes` and `laterChanges`, read as one list), and how the device catches up:
@@ -115,8 +187,21 @@ The home answers `welcome` with its own contract version, its journal's `epoch` 
 - `reload`: the device reads its state again through ordinary requests.
   A first connection is always a reload.
 
-A `work` connection's welcome also carries `takesWork`: whether its version may take new work from this home, which needs the home's own major and `PLACED_WORK_SINCE` or later (`takesWork`, `src/shared/contractFeatures.ts`; `docs/work-mode.md`, "Versions").
-It carries `onHomeMac` too, from protocol 9.1: whether that computer joined from this Mac itself, as the home's list found it (`onThisMac`, `docs/devices.md`, "Where a computer joins from"), which the computer keeps on its grant and its work's priority follows (`docs/work-mode.md`, "In the background"); absent while the list does not say.
+A `work` connection's welcome also carries `takesWork`:
+whether its version may take new work from this home,
+which needs the home's own major and `PLACED_WORK_SINCE` or later (`takesWork`,
+`src/shared/contractFeatures.ts`;
+`docs/work-mode.md`,
+"Versions").
+It carries `onHomeMac` too,
+from protocol 9.1:
+whether that computer joined from this Mac itself,
+as the home's list found it (`onThisMac`,
+`docs/devices.md`,
+"Where a computer joins from"),
+which the computer keeps on its grant and its work's priority follows (`docs/work-mode.md`,
+"In the background");
+absent while the list does not say.
 Whatever it says, the home hears what a `work` device said of its versions and its changes (`onWorkVersion`), and may ask it the update order, and from protocol 8.15 the download order and how far that download got (`docs/devices.md`, "Updating over the connection" and "Downloading over the connection").
 A `view` connection's welcome carries `startedByCommand: true` only when that view is older than major 16 and its hello does not list `every-view-asks`, so a view from before one rule for every view still asks what every view now may; a major that breaks views removes the field.
 A computer's join dials once only to hear the home's name and `onHomeMac`, and its hello says so with `nameOnly`: the home welcomes it as any device, and tells nothing of it - never that computer in reach, its version, or a connection to ask (`docs/devices.md`, "Held on the local network").
@@ -150,7 +235,12 @@ A phone reads Activity again on that stamp alone, so a new kind of Activity line
 A replay sends only what the newest whole list leaves (`replayOf`, `src/core/connection/journal.ts`).
 A card list (`gm:cards`) is pushed whole, so a later card list in the same replay replaces every earlier one.
 A whole board (`gm:tasks`) replaces every earlier board and every change to one (`gm:tasks:delta`).
-Each replaced push goes as an empty push under its own number, on `gm:replaced` (`REPLACED_PUSH_CHANNEL`, `src/shared/connection.ts`) with a null payload, so a device's numbering stays whole, as the phone requires, and it reads nothing from it.
+Each replaced push goes as an empty push under its own number,
+on `gm:replaced` (`REPLACED_PUSH_CHANNEL`,
+`src/shared/connection.ts`) with a null payload,
+so a device's numbering stays whole,
+as the phone requires,
+and it reads nothing from it.
 A device from before the change ignores that push, as it does any push on a channel it does not read.
 
 A device counts the numbers: a push whose `seq` skips one after the place it holds was lost on the way.
@@ -196,15 +286,27 @@ A device asks with `invoke` (`id`, `channel`, `args`) and gets one `result` per 
 An empty argument before a given one still goes as null, so a request that can have one reads null there as absent, as `gm:task:run` does for a panel's move with no review.
 
 - A view's request for a core channel whose `reach` is `views` is forwarded.
-  It goes to `core.dispatch` as the person, naming the view - the actor the window on the home asks as, because a paired view is the person at another Mac - and the core parses the arguments itself, so its own refusals (a malformed request, a refused action) come back as the reason.
+  It goes to `core.dispatch` as the person,
+  naming the view - the actor the window on the home asks as,
+  because a paired view is the person at another Mac - and the core parses the arguments itself,
+  so its own refusals (a malformed request,
+  a refused action) come back as the reason.
   Words a view types (`gm:converse`, `gm:cards:reply`) are therefore the person's own words, own-words changes included (`docs/devices.md`, "The requests").
-- A computer that runs work's request for a core channel whose `reach` is `work` is forwarded as that device (`{ kind: "device", deviceId }`), by the pairing its socket proved, once its welcome said it takes work (`src/shared/work.ts`, `docs/work-mode.md` "Holding a conversation").
+- A computer that runs work's request for a core channel whose `reach` is `work` is forwarded as that device (`{ kind: "device", deviceId }`),
+  by the pairing its socket proved,
+  once its welcome said it takes work (`src/shared/work.ts`,
+  `docs/work-mode.md` "Holding a conversation").
   The core answers a work request only for a device, and a device nothing else.
   A view asking one is refused as asked only by a computer that runs work.
 - A core channel whose `reach` is `home` is refused as answered only on the computer where the GM lives, and a host channel or an unknown name as not a request this home answers.
   Neither reaches the core.
 - A device whose `access` is `read` is answered its reads and sent every push; a channel whose `effect` is `change` is refused, until the device is updated, and does not reach the core.
-  The one exception is `READ_ONLY_ASKS` (`src/shared/contractFeatures.ts`): a view's `gm:converse` with a single non-blank string, the person's plain words, is forwarded as above, which a home on major 16 or later does by its version and an older home announces by listing `messages-while-reading` (`docs/view.md`, "Read only").
+  The one exception is `READ_ONLY_ASKS` (`src/shared/contractFeatures.ts`):
+  a view's `gm:converse` with a single non-blank string,
+  the person's plain words,
+  is forwarded as above,
+  which a home on major 16 or later does by its version and an older home announces by listing `messages-while-reading` (`docs/view.md`,
+  "Read only").
   So are a view's `gm:home-update:install` and `gm:home-update:later` with no arguments, the home's own update (`home-update`, `docs/view.md` "Updating the GM's computer").
 - A device may send `leave` instead of a request: the home takes it off the list, as Remove does, and closes it as `unpaired`, telling it first when its hello lists `removal-notice` ("Closing"; `docs/devices.md`, "Leave").
 
@@ -217,39 +319,86 @@ The shell attaches the connection only once its window opened, so a computer or 
 A computer that runs work asks its work requests again after a drop under the same call id, which its home answers from what it kept; a view never asks again.
 
 Every core channel of the contract (`src/shared/ipc.ts`, with its groups of channels in `src/shared/channels/`) declares its `reach`, and the type of the contract refuses one that does not.
-A view of any GM, with its window or started by a command, asks everything but what stays with that GM's computer (`reach: "home"`): a Secrets use's rehearsal, and what is only ever that computer's own (look, dictation, voice model, Observe, release notes, Dock and update), with what only the window on that computer may ask of a GM a command started (`docs/run.md`, "The window opened beside it").
+A view of any GM,
+with its window or started by a command,
+asks everything but what stays with that GM's computer (`reach: "home"`):
+a Secrets use's rehearsal,
+and what is only ever that computer's own (look,
+dictation,
+voice model,
+Observe,
+release notes,
+Dock and update),
+with what only the window on that computer may ask of a GM a command started (`docs/run.md`,
+"The window opened beside it").
 A desktop window asks its own computer for dictation and the speech model instead (`docs/view.md`, "Settings on a view"); it sends no dictation audio to the GM.
-The person's panels, their files and data, and the SQL they read reach every view (`panels-in-every-window`, `docs/view.md`, "Panels in every window"), and so does the panel library their files import, for a phone (`panels-on-the-phone`, `docs/view.md`, "Panels on the phone").
+The person's panels,
+their files and data,
+and the SQL they read reach every view (`panels-in-every-window`,
+`docs/view.md`,
+"Panels in every window"),
+and so does the panel library their files import,
+for a phone (`panels-on-the-phone`,
+`docs/view.md`,
+"Panels on the phone").
 A panel's setting change reaches every view too (`panel-settings-from-a-view`): the home runs a setting that lives with it, asks a window's own of the window of the computer that pressed it, and refuses one that stays with its computer (`docs/ui-plugins.md`, "Changing settings").
 Its computers and phones, the addresses they find it at, and its Knowledge reach a view (`devices-from-a-view`, `docs/devices.md`, "Settings -> Devices"), and so does Settings → Secrets for a computer's window that lists `secrets-from-a-view`, never a phone, whose controller checks which window asked (`docs/secrets.md`, "From a window on another computer").
 An approving Mac window and home that both list `signed-secret-removals` exchange a short-lived authority challenge and signed answer through those Settings requests; only a removal can be saved.
 A page the GM would open in a browser for a view's request goes to its views as the push `gm:app:open-page`, and a GM started by a command, with nobody at its computer, sends every such page that way.
-A sign-in whose browser returns to the GM's own loopback address goes as `gm:app:sign-in-page` instead, and the view passes the return back with `gm:integrations:sign-in-return` (`docs/view.md`, "A sign-in that returns to the GM's computer").
+A sign-in whose browser returns to the GM's own loopback address goes as `gm:app:sign-in-page` instead,
+and the view passes the return back with `gm:integrations:sign-in-return` (`docs/view.md`,
+"A sign-in that returns to the GM's computer").
 `src/shared/ipc.test.ts` pins the list, so widening it is deliberate.
 
 ## Live pushes
 
-A picture of a task's browser goes only to the view that watches it, as a `live` frame (`{"t":"live","channel":"gm:browser:frame","payload":...}`), never through the journal: it has no `seq`, a replay never sends it again, and a welcome after a drop sends none (`browser-from-any-view`, `docs/task-browser.md` "The view").
+A picture of a task's browser goes only to the view that watches it,
+as a `live` frame (`{"t":"live","channel":"gm:browser:frame","payload":...}`),
+never through the journal:
+it has no `seq`,
+a replay never sends it again,
+and a welcome after a drop sends none (`browser-from-any-view`,
+`docs/task-browser.md` "The view").
 A view's request to watch, size or stop watching a task's browser reaches the core with that connection as its viewer (`BrowserViewer`, `src/core/browser/browserViews.ts`), and the core sends that viewer's pictures down that connection alone.
 The connection ends every watch it holds when it closes, so a view watches again after each welcome (`ViewBackend`, `docs/view.md`, "A task's browser on a view").
 Per task, one picture is written at a time through the outbox; a newer one that comes meanwhile replaces any still waiting, so a slow link shows the page as it is now rather than a queue of old pictures, and `behind` still cuts a device that stops reading.
 A view older than major 16 whose hello does not list the change is sent no `live` frame, since it never watches; a home older than major 16 that does not list it answers no watch, and its views say to update it.
 
-A call with the GM sends its state, the voice's speech and its words to the connection that started it alone, as `live` frames on `gm:call:live`, never through the journal (`live-voice-calls`, `docs/live-voice.md`); a connection that falls behind is cut rather than sent a gap in the speech, and the call ends when the connection goes.
+A call with the GM sends its state,
+the voice's speech and its words to the connection that started it alone,
+as `live` frames on `gm:call:live`,
+never through the journal (`live-voice-calls`,
+`docs/live-voice.md`);
+a connection that falls behind is cut rather than sent a gap in the speech,
+and the call ends when the connection goes.
 
-What is happening in a turn now is live too (`streamed-events-live`): a streamed piece of a reply or its thinking (`assistant_delta`, `thinking_delta`), the GM's words so far (`gm_writing`), and a tool's start or an end that reports no usage (`tool_start`, `tool_end`), go on `gm:event` as `live` frames (`isStreamedEvent`, `src/shared/events.ts`).
+What is happening in a turn now is live too (`streamed-events-live`):
+a streamed piece of a reply or its thinking (`assistant_delta`,
+`thinking_delta`),
+the GM's words so far (`gm_writing`),
+and a tool's start or an end that reports no usage (`tool_start`,
+`tool_end`),
+go on `gm:event` as `live` frames (`isStreamedEvent`,
+`src/shared/events.ts`).
 They take no place in the journal, so a stream of them never pushes a dropped device's place out of what is kept, and a short gap still replays.
 A view reads each again whole on its next event (the helper transcript and what it is writing now), so a replay that skips the ones it missed leaves it current at the next one.
 A tool's end that reports usage, or requests Observe alone records (`observed`), stays numbered, since the usage reads follow it.
 A phone is sent none of them, since it never reads them.
 A view older than major 16 whose hello does not list the change is sent each as a `push` under the newest number already sent, which moves its cursor nowhere, so it reads them as before; a major that breaks views removes that.
 
-The computers' processor and memory readings are live the same way (`computer-readings-live`): `gm:computers:resources` goes as a `live` frame, every two seconds while studio work runs or a screen asks, and every four while only a task record's Use cell asks (`docs/work-mode.md`, "Shared live readings").
+The computers' processor and memory readings are live the same way (`computer-readings-live`):
+`gm:computers:resources` goes as a `live` frame,
+every two seconds while studio work runs or a screen asks,
+and every four while only a task record's Use cell asks (`docs/work-mode.md`,
+"Shared live readings").
 Each reading is whole and the next one replaces it, so a replay that skips the ones a view missed leaves nothing behind.
 A phone is sent none of them, since it never shows them, so they never wake it while studio work runs.
 A view older than major 16 whose hello does not list the change is sent each as a `push` under the newest number already sent, as with streamed events; a major that breaks views removes that.
 
-An open card's unsent draft is live too (`card-drafts`, `docs/card-authoring.md` "Unsent picks follow you"): each change the home took goes on `gm:cards:draft` as a `live` frame, the card's whole draft.
+An open card's unsent draft is live too (`card-drafts`,
+`docs/card-authoring.md` "Unsent picks follow you"):
+each change the home took goes on `gm:cards:draft` as a `live` frame,
+the card's whole draft.
 A window reads every draft again at each welcome (`gm:cards:drafts`), so a frame it missed while out of reach leaves nothing behind.
 A device whose hello does not list the change is sent none; the phone lists it (`docs/ios.md`, "Unsent picks on the phone").
 
@@ -286,7 +435,14 @@ A frame may be up to `CONNECTION_MAX_FRAME_BYTES` (64 MiB); a request longer tha
 
 A message's whole set of pictures, its attached files, and its four pasted files can together run past one frame: 25 MB of pictures are about 33 MB as base64, 25 MB of attached files are about 33 MB as base64, and four 5 MB files of quotes and backslashes about 40 MB once JSON escapes them, staying under the 128 MiB staged limit together.
 A view whose home lists `message-picture-sets` sends such a request behind one Send as several frames (`src/core/connection/stagedText.ts`).
-Only a request that carries a message goes this way (`STAGED_CHANNELS`: `gm:converse`, `gm:cards:reply`, `gm:cards:act`, `gm:cards:note-done` and `gm:task:steer`), and the window's answer that carries a panel's picture (`gm:own-window:answer`, `docs/personal-panels.md`, "Placed on the rail").
+Only a request that carries a message goes this way (`STAGED_CHANNELS`:
+`gm:converse`,
+`gm:cards:reply`,
+`gm:cards:act`,
+`gm:cards:note-done` and `gm:task:steer`),
+and the window's answer that carries a panel's picture (`gm:own-window:answer`,
+`docs/personal-panels.md`,
+"Placed on the rail").
 When the request's frame would pass `STAGE_ABOVE_BYTES` (half a frame), it first sends each string of at least 1 MiB in a `stage` frame of its own naming the request's id, `{"t":"stage","id":…,"key":…,"text":…}`, then the request marked `"staged":true` with `{"$staged": key}` in each one's place.
 The home keeps only a view's staged strings, for one request at a time and at most twice a frame and 64 of them; strings naming another request replace them, and a computer that runs work has none kept.
 The request with that id takes them whatever its outcome; only when it is marked and carries a message does the home put them back before reading it, each read once.
@@ -317,10 +473,23 @@ The answer is built and sent on a turn of its own, once any push built before it
 
 ### Holding for a move
 
-While the GM moves to another computer (`docs/devices.md`, "Moving the GM"), `hold(why)` holds the connection: a change a view asks is refused with `why`, and a request a computer that runs work asks is left unanswered, so it is asked again of the new home.
-One change passes the hold: `gm:home-move:start-here` (`HOME_MOVE_START_HERE`), the person's confirmation to start the GM again on the old home, from a controlling window or one beside a command (`docs/devices.md`, "A destination that never answers").
+While the GM moves to another computer (`docs/devices.md`,
+"Moving the GM"),
+`hold(why)` holds the connection:
+a change a view asks is refused with `why`,
+and a request a computer that runs work asks is left unanswered,
+so it is asked again of the new home.
+One change passes the hold:
+`gm:home-move:start-here` (`HOME_MOVE_START_HERE`),
+the person's confirmation to start the GM again on the old home,
+from a controlling window or one beside a command (`docs/devices.md`,
+"A destination that never answers").
 The hold lasts until the process ends: a move that did not finish starts the GM here again by starting the app again, whose connection holds nothing.
-`moved(payload)` then sends every welcomed client, the local door's included, the live frame `gm:home:moved`, and resolves once each was sent or a short wait passed; the connection ends with the old home's process.
+`moved(payload)` then sends every welcomed client,
+the local door's included,
+the live frame `gm:home:moved`,
+and resolves once each was sent or a short wait passed;
+the connection ends with the old home's process.
 The welcome carries `homeNumber` from `devices/home-number.json`.
 
 ## Pacing and liveness
@@ -349,7 +518,12 @@ Frames wait in the order they were sent, with two exceptions: a click's answer d
 The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, a `result`, or a frame of a `call`.
 A push, a live frame or a result of at most one piece goes ahead of the results longer than one piece at the end of the queue that have not begun; a long result lets at most its own length go ahead of it, so a stream of pushes never keeps it waiting for good.
 A frame already begun ends whole before anything else, frames that go ahead keep their order among themselves, so pushes keep their numbered order, and nothing goes ahead of a frame sent with nothing said of it, such as a welcome or an order.
-A newer whole list (`WHOLE_LISTS`: a card list, or a whole board) replaces each older push it covers that is still waiting and has not begun, as a replay does ("Catching up"): that push goes in its own place as the empty push on `gm:replaced` under its own number, so the device's numbering stays whole.
+A newer whole list (`WHOLE_LISTS`:
+a card list,
+or a whole board) replaces each older push it covers that is still waiting and has not begun,
+as a replay does ("Catching up"):
+that push goes in its own place as the empty push on `gm:replaced` under its own number,
+so the device's numbering stays whole.
 Results already come in whatever order the answers finish ("Requests"),
 and a view takes a push that lands before an older read's answer as newer than it (`src/renderer/src/plugins/reads/executor.ts`;
 `readCardsAgain`;
@@ -414,7 +588,14 @@ A computer that stops reading is cut: by the heartbeat when it sends nothing eit
 
 ## Where a device dials
 
-A device reaches the home through one function, `pinnedSocket` (`src/core/devices/dial.ts`), and every dial goes through it: the check before a join, using a link, finding the home again, every connection after, and getting HeyGM from the home (`fetchGm`).
+A device reaches the home through one function,
+`pinnedSocket` (`src/core/devices/dial.ts`),
+and every dial goes through it:
+the check before a join,
+using a link,
+finding the home again,
+every connection after,
+and getting HeyGM from the home (`fetchGm`).
 Where a dial physically goes is apart from who must answer it.
 The target (`DialTarget`) is an address, `host:port`, or a Unix-domain socket on the device's own Mac.
 The authority is the home's pin and the device's own key, checked the same way whichever the target is: TLS 1.3, both certificates, no session resumed, and the pin checked before a byte of a request is written.
@@ -427,15 +608,16 @@ A controlling or work computer with built-in Tailscale on also falls back to dia
 
 ## Two spellings
 
-The HeyGM rename renames every code name and keeps the old names as aliases (the person's answer on an earlier task), so a channel's name has two spellings: GM 3000's `gm:cards` and HeyGM's `gm:cards` (`src/shared/codeNames.ts`).
+A channel's name has a spelling in front, such as `gm:cards`, and this build knows two of them, `gm` and `inf` (`SPELLINGS`, `src/shared/codeNames.ts`).
 Each side's `hello` or `welcome` says which spellings it reads (`spellings`); this build reads both and says so.
-A side writes a channel in its own spelling when the other side said it reads it, and in `gm` otherwise, which every version reads: a side that says nothing is from before the rename and reads only `gm` (`spellingFor`).
+A side writes a channel in its own spelling when the other side said it reads it, and in `gm` otherwise, which every version reads (`spellingFor`).
 Each side reads either spelling as its own at the edge (`ownChannel`), so the core, a view and the work mode see only their own names, and a request in a spelling it does not know is refused as any unknown name is.
-This build writes `gm` (step 8 of the rename), so it writes HeyGM's names to every side that said it reads them - GM 3000 from the bridge release on says so - and GM 3000's `gm:` names to a side from before the rename; it reads both.
 A push is numbered once and written once in the journal, and respelled for a device that reads the other spelling at the moment it is sent (`pushFrameIn`), so every device still gets the same push under the same number.
-The update order, `gm:gm:update`, keeps its one name in every spelling (`FROZEN_CHANNELS`), as do the download order, `gm:gm:update-download`, and `gm:gm:update-progress`, and as the paths `/connection`, `/pair` and `/gm` keep theirs, so a home on either side of the rename can still update a computer on the other (`docs/devices.md`, "Updating over the connection").
-A spelling covers channel names alone: a shape's fields and values - an event's type, a work outcome's `gm` key, an SSH message - are the contract's, and change only under the version rule (`docs/contract.md`).
-A development run may stand in either spelling for the home's connection with `HEYGM_WIRE_SPELLING` (`gm` or `gm`), so two development runs rehearse a home and a device on two sides of the rename; a packaged app ignores it.
+A spelling covers channel names alone:
+a shape's fields and values - an event's type,
+a work outcome's `gm` key,
+an SSH message - are the contract's,
+and change only under the version rule (`docs/contract.md`).
 
 ## Capabilities
 
@@ -448,7 +630,15 @@ The names are open strings: a client ignores one it does not know, and a newer h
 - `src/core/connection/listenChange.test.ts`: which listeners stay, close and open when the addresses or the key change; `connection.keepLinks.test.ts`: a device on an address that stays keeps its link while another address comes and goes.
 - `src/core/connection/connection.test.ts`: admission, pairing, the numbering and catch-up, a card list encoded and measured once however many windows it goes to, and where it listens said only when that changes, against a stand-in core, the real event bus and the real pairing; `connection.reach.test.ts`: which requests a view may ask; `connection.work.test.ts`: the work requests and the home's own requests to a computer that runs work, the versions it reports, and a view heard coming and going.
 - `src/core/connection/connection.weighing.test.ts`, "weighing each device's re-read by the shape it reads": a phone whose replay outweighs its light re-read reloads while a window replays, and a whole board pushed leaves the phone's weight alone.
-- `src/core/connection/localDoor.test.ts`, "the local door": its folder and files, its key admitting the person with no device row and two clients at once, its refusals, no pairing on it, an earlier key refused, no pushes kept while nothing is paired, and its clients kept while devices' listeners restart.
+- `src/core/connection/localDoor.test.ts`,
+  "the local door":
+  its folder and files,
+  its key admitting the person with no device row and two clients at once,
+  its refusals,
+  no pairing on it,
+  an earlier key refused,
+  no pushes kept while nothing is paired,
+  and its clients kept while devices' listeners restart.
 - `src/core/connection/journal.test.ts` and `addresses.test.ts`: the numbering and the listening rule on their own.
 - `src/core/connection/livePushes.test.ts`, "keeps streamed reply pieces and tool events out of the numbering" and "sends the computers' readings outside the numbering, and none to a phone": a returning device replays past a stream that outgrew the journal, a current view reads the stream and the readings live, a view from before the change under the newest number, and a phone none of it.
 - `src/core/connection/outbox.test.ts`:
@@ -507,7 +697,10 @@ The names are open strings: a client ignores one it does not know, and a newer h
 - `src/core/core.contract.test.ts`, "a client that knows only the published contract": `scripts/contract-client.ts`, which reads only `docs/contract.json`, answers a card and reads the feed over the connection, and the version rule's window from both sides (`docs/contract.md`).
 - `src/core/devices/homeLink.test.ts`: the device's own side as the app as a view runs it (`docs/view.md`): catching up, a push lost on the way caught up before the next is handed on, a replay that keeps skipping a number ending in a reload, a major-15 home's replay followed and its rest replayed after a drop partway through, a seeded loop of lost pushes and drops that checks each push is handed on once and in order, refusing while out of reach, Remove and Leave, a long push read whole from its parts, a message longer than a frame sent as several to a home that reads them and refused whole to one that does not, and strings sent ahead read only into the one marked request that names them, from a view; and a home and a device on two sides of the HeyGM rename, read on the wire.
 - `src/core/devices/homeLink.liveness.test.ts`: over a real link that slows with a long push under way, a Mac's link staying up until the push has arrived whole, and cut and dialed again when it goes silent; and, in every order of seven ping intervals that brought nothing, some bytes or a pong, the link cut at the first silent one after a ping and at no other.
-- `src/core/connection/heldAnswers.test.ts`, "a read the view already holds": the real link against the real home connection, with the real task record behind `gm:tasks:detail` ("A read the view already holds").
+- `src/core/connection/heldAnswers.test.ts`,
+  "a read the view already holds":
+  the real link against the real home connection,
+  with the real task record behind `gm:tasks:detail` ("A read the view already holds").
 - `tests/helpers/connectionClient.ts`: a device written against the wire alone (`connectClient`), dialing with a real grant through the device's own side of pairing (`src/core/devices/dial.ts`), at any target, and able to change its upgrade for refusal tests; a home that closes before welcoming it fails its dial with the close code.
 - `tests/helpers/connectionHome.ts`: the home's connection with the real event bus, the real pairing over a scratch folder and a stand-in core (`home`), whose heartbeat runs on the time the worker ran (`beatEvery`, `tests/helpers/runningBeat.ts`) rather than the wall clock, since the tests' devices share its process and a stall of the worker holds them too.
 - `src/core/devices/dialAnswerEnd.test.ts`: a GM fetch whose sink closes after the first piece, as tar's input does once tar has the whole app, still reads the home's answer to its end.

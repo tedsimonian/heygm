@@ -1,7 +1,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { SETTING_PREFIXES } from "@shared/envSettings";
+import { SETTING_PREFIX } from "@shared/envSettings";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { resolveAgyExecutable } from "./antigravity/agyExecutable";
@@ -23,7 +23,7 @@ import { readWindowsSavedPath } from "./windowsSavedPath";
 const REG = "C:\\Windows\\System32\\reg.exe";
 const ENVIRONMENT = "HKCU\\Environment";
 const VARIABLE = "HEYGM_SAVED_PATH_CHECK";
-const CLAUDE_OVERRIDES = SETTING_PREFIXES.map((prefix) => `${prefix}CLAUDE_CLI`);
+const CLAUDE_OVERRIDES = [`${SETTING_PREFIX}CLAUDE_CLI`];
 
 function reg(...args: string[]): void {
   execFileSync(REG, args, { stdio: "ignore" });

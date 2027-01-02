@@ -47,7 +47,6 @@ import {
   parseUpdateTargets,
   releasesPageFor,
   resolveUpdateChannel,
-  resolveUpdateTap,
   TAP,
   type TapNames,
   targetsUrlOf,
@@ -85,10 +84,6 @@ import {
 // A Windows installation reads the same builds file, under `windows`, its
 // chip and `exe`, and installs its channel's installer itself after
 // checking the published checksum (docs/alpha.md "Updates on Windows").
-//
-// A Mac that came to HeyGM through GM 3000's cask (the old-cask
-// switch) reads that tap instead, and its notice names that cask's command,
-// so it is offered only what the command it uses installs.
 const withQuery = (url: string, name: string, value: string) => {
   const named = new URL(url);
   named.searchParams.set(name, value);
@@ -173,7 +168,7 @@ export type CreateUpdateCheckerOptions = {
   channel: () => UpdateChannel;
   /**
    * The tap the installation updates through, asked on every check:
-   * this build's own unless its installer came through the old cask.
+   * this build's own by default.
    */
   tap?: () => TapNames;
   /** The published targets file; the public tap's by default. */
@@ -1220,10 +1215,7 @@ export function createInstalledUpdateChecker(
         ? installation.channel
         : resolveUpdateChannel(app.userDataDir, currentVersion, linux ? resourcesDir : undefined),
     // The running copy's receipt takes priority over another copy's saved subscription.
-    tap: () =>
-      installation?.kind === "homebrew"
-        ? installation.tap
-        : resolveUpdateTap(app.userDataDir, currentVersion),
+    tap: () => (installation?.kind === "homebrew" ? installation.tap : TAP),
     ...(overrides.targetsUrl ? { targetsUrl: overrides.targetsUrl } : {}),
     ...(overrides.releasesUrl ? { releasesUrl: overrides.releasesUrl } : {}),
     ...(policy ? { policy } : {}),

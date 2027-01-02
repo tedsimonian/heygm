@@ -56,7 +56,7 @@ it("has a notes folder for every page that may not grow", () => {
   expect(missing).toEqual([]);
   expect(Object.keys(PAGE_NOTES)).toEqual(
     expect.arrayContaining(
-      ["testing", "test-cohorts", "axi-commands", "android", "helper", "files"].map(
+      ["testing", "test-cohorts", "axi-commands", "android", "work-mode", "files"].map(
         (name) => `docs/${name}.md`,
       ),
     ),

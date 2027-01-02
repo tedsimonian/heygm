@@ -783,7 +783,7 @@ describe("safe mode takes back the panels the person added", () => {
     // record through the record's one writer - beside one of his own, and
     // a launch record that says the last launch did not settle either.
     const panel =
-      'import type { PanelProps } from "@gm/contracts";\nexport default (props: PanelProps) => props.id;\n';
+      'import type { PanelProps } from "@heygm/contracts";\nexport default (props: PanelProps) => props.id;\n';
     const added = join(userDataDir, "plugins", "meter");
     mkdirSync(added, { recursive: true });
     writeFileSync(

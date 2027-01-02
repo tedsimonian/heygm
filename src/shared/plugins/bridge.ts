@@ -1011,7 +1011,7 @@ export type HostMessage =
   /** The document's markup anew: the bridge rewrites only what differs, in place. */
   | { gm: typeof FRAME_BRIDGE_VERSION; type: "markup"; html: string };
 
-/** What `window.gm` (and `window.gm`) looks like from inside a frame; frame scripts type against this. */
+/** What `window.gm` looks like from inside a frame; frame scripts type against this. */
 export type FrameBridgeApi = {
   readonly version: typeof FRAME_BRIDGE_VERSION;
   readonly theme: "dark" | "light";

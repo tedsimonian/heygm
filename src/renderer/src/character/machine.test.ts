@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { EMOTE_DURATION_MS, GmMachine } from "./machine";
 
 // Behaviors here are the ones the person verified live in the Lavish review
-// (gm/data/fm3000-character-animation-prototypes-s1/report.md):
+// (gm/data/character-animation-prototypes-s1/report.md):
 // attention always wins, busy is a parameter rather than a state, emotes are
 // one-shot / guarded / directly interruptible.
 

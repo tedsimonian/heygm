@@ -25,7 +25,19 @@ Historical download URLs stay available; the readers retain their exact-version 
 
 - Contribution stays hidden until approved terms are published; [HeyGM’s privacy policy](https://heygm.invalid/privacy) covers Diagnostics and phone notifications.
   The alpha notice ships with the build, and outside code merges only once its author accepted the Contributor License Agreement (`docs/public-ci.md`, "Outside contributors").
-  The amendment is the EONA alpha-before-incorporating decision (person, 2026-09-22: "on from the first cask: an anonymous daily count, opt-out, disclosed in the notice"), widened by the person the same day for funnel and retention accounting: the Diagnostics switch is ON by default and carries an allowlisted set of anonymous usage events - the app opening, a GM turn ending or failing, the first-run funnel - with the app version and an anonymous random install ID that resets when Diagnostics is turned off and back on, never anything typed; it is disclosed in the alpha notice and on the first launch, and turned off by the switch (`docs/sharing.md` is the one home).
+  The amendment is the EONA alpha-before-incorporating decision (person,
+  2026-09-22:
+  "on from the first cask:
+  an anonymous daily count,
+  opt-out,
+  disclosed in the notice"),
+  widened by the person the same day for funnel and retention accounting:
+  the Diagnostics switch is ON by default and carries an allowlisted set of anonymous usage events - the app opening,
+  a GM turn ending or failing,
+  the first-run funnel - with the app version and an anonymous random install ID that resets when Diagnostics is turned off and back on,
+  never anything typed;
+  it is disclosed in the alpha notice and on the first launch,
+  and turned off by the switch (`docs/sharing.md` is the one home).
 
 ## Update channels
 
@@ -88,7 +100,13 @@ The host enables native replacement only for an installed release Mac, not a dev
   **Update and restart** is the one consent: the update downloads while the person works, saves the studio's work, closes the app and opens it again.
   Up to date, a copy ahead of its channel, or no release yet: the line says so and when the release source last answered (`checkedAt`; "Up to date on Stable.
   Checked just now."), with Check for updates.
-  Check for updates reads the release source now on every copy whose installation the app knows, past the 4-hour saved answer, and joins a check already reading (`checkNow`, `gm:update:check`); command search's Check for updates and the app menu's Check for Updates… open Settings → General with focus on the row's Check for updates, or its next step where it offers none, and press Check for updates.
+  Check for updates reads the release source now on every copy whose installation the app knows,
+  past the 4-hour saved answer,
+  and joins a check already reading (`checkNow`,
+  `gm:update:check`);
+  command search's Check for updates and the app menu's Check for Updates… open Settings → General with focus on the row's Check for updates,
+  or its next step where it offers none,
+  and press Check for updates.
   On a window that controls another computer, both check the GM's computer instead, and its row leads Settings → General (`docs/view.md`, "Updating the GM's computer").
   A failed check with nothing found says so beside Try again and Open the releases page; it never says the copy is up to date.
   A version available offers Update and restart (Install on Linux) or, where a package manager installs it (Homebrew, Arch, NixOS), shows its command with Copy command, each beside Check for updates, since a newer version may be out; the line says when it last checked ("Version 0.6.5 is available.
@@ -97,10 +115,19 @@ The host enables native replacement only for an installed release Mac, not a dev
   A failed check keeps a version already found ("Updates could not be checked.
   Version 0.6.5 is still available."), and the quiet read keeps it without a word, on every system.
   Once an update downloads, saves work, updates or waits to restart, the row offers no check, and a check from the menu or command search changes nothing.
-  While an update downloads the line shows its progress; while it saves the studio's work it says Saving work and whose running work it waits for, with Update later and when its 2-minute limit passes, when what still runs is cut, then Updating, and after the restart Resuming work until every turn the update stopped has started again.
+  While an update downloads the line shows its progress;
+  while it saves the studio's work it says Saving work and whose running work it waits for,
+  with Update later and when its 2-minute limit passes,
+  when what still runs is cut,
+  then Updating,
+  and after the restart Resuming work until every turn the update stopped has started again.
   A staged update whose restart did not finish offers Restart; a copy of unknown installation explains itself beside Open the releases page.
   The Update channel row shows only its own problem, a failed channel change.
-  A computer controlling another whose GM lists `home-update-check` checks and changes the channel of the GM's computer, which its own copy then follows, and never offers or installs a version newer than that computer says it runs (`docs/view.md`, "Following the home's version"); against an older GM it changes and checks its own installed app.
+  A computer controlling another whose GM lists `home-update-check` checks and changes the channel of the GM's computer,
+  which its own copy then follows,
+  and never offers or installs a version newer than that computer says it runs (`docs/view.md`,
+  "Following the home's version");
+  against an older GM it changes and checks its own installed app.
   The release indicator and Settings share one renderer status store.
 
 ## Builds by system and chip
@@ -132,17 +159,29 @@ A Linux installation updates through the one update reader (`src/core/update/upd
   An installation whose package HeyGM cannot name is offered the version and its release page, and installs nothing.
 - **A deb or an rpm.**
   The panel offers Install.
-  The app downloads the build into its own data folder, refuses bytes whose SHA-256 is not the published one, saves the studio's work ("Saving work before an update" below), and asks the system for the person's password (`pkexec`).
+  The app downloads the build into its own data folder,
+  refuses bytes whose SHA-256 is not the published one,
+  saves the studio's work ("Saving work before an update" below),
+  and asks the system for the person's password (`pkexec`).
   The command that runs then copies the package into a folder only the superuser can write, checks that copy's checksum again before the folder opens for the installer to read, so the bytes it installs are the bytes it checked, and hands it to `apt-get`, `dnf` or, on openSUSE, which has no dnf, `zypper` with `--allow-unsigned-rpm`, as the package carries no signature; each brings anything the package needs, and only a system with none of them falls back to `dpkg` or `rpm`, which bring nothing; it is the one root install a computer that runs work runs too (`rootInstallScript`, `src/core/update/rootInstall.ts`).
   The app then writes its channel marker with the version it installed and starts again.
 - **A deb or an rpm with no password.**
   Each package ships its own updater, which a person may let run with no password once (`docs/linux-packages.md`, "Updates with no password").
   While Install asks for the password, the Version row offers a tick beside it that gives that yes with the install's one password prompt, and the one line that gives it at the computer, with Copy.
-  Once given, Install asks nothing: the app saves the studio's work and runs the updater through `sudo -n` with its channel and the version offered, which it installs from that version's own release files and their published SHA-256 (still the version offered when a newer one was published meanwhile), and the app writes its channel marker with that version and starts again (`src/core/update/rootUpdater.ts`).
+  Once given,
+  Install asks nothing:
+  the app saves the studio's work and runs the updater through `sudo -n` with its channel and the version offered,
+  which it installs from that version's own release files and their published SHA-256 (still the version offered when a newer one was published meanwhile),
+  and the app writes its channel marker with that version and starts again (`src/core/update/rootUpdater.ts`).
   The row then says updates install with no password, with Turn off, which removes the rule with no password.
   A pressed check reads the rule again, so a line run at a terminal shows at once; otherwise the reader reads it at most every 30 seconds.
 - **An AppImage.**
-  The panel offers Install; the app downloads the build beside the AppImage it runs from, checks its checksum, saves the studio's work, replaces the file in one rename and starts the new one, with no password.
+  The panel offers Install;
+  the app downloads the build beside the AppImage it runs from,
+  checks its checksum,
+  saves the studio's work,
+  replaces the file in one rename and starts the new one,
+  with no password.
   The new file is started from this process once this process has ended, not through the shell's relaunch helper, which would start it without the privileges its mount needs.
   An AppImage in a folder the person cannot write is refused in plain words.
 - **Arch, Omarchy and NixOS.**
@@ -150,7 +189,13 @@ A Linux installation updates through the one update reader (`src/core/update/upd
   Each recipe writes its channel marker beside the app, so an alpha installation that takes a stable version stays on alpha.
   The recipes publish on the configured public release; nothing publishes to the Arch User Repository.
 - **When installing cannot finish.**
-  A closed password prompt, a computer with no way to ask, a refused checksum or a stopped installer each say so in the panel, nothing changes, the studio's work carries on, and the panel shows the command that installs the same build by hand, checksum first.
+  A closed password prompt,
+  a computer with no way to ask,
+  a refused checksum or a stopped installer each say so in the panel,
+  nothing changes,
+  the studio's work carries on,
+  and the panel shows the command that installs the same build by hand,
+  checksum first.
   A stopped installer's notice names every requirement it said it could not meet, read from rpm's, dnf's, zypper's or apt's own words, and otherwise its last line (`stoppedInstallerProblem`).
   An rpm's command names `dnf`, or `zypper` with `--allow-unsigned-rpm` where the system has zypper and no dnf, as on openSUSE.
 - **Development and tests.**
@@ -173,7 +218,14 @@ A Windows installation updates through the same update reader, from the builds f
   The app writes its channel marker with the version it hands over (a channel the person chose stays with no version) before the hand-over, since the installer runs after the app ends: a marker it cannot read or write hands nothing over, and a hand-over that fails puts the earlier marker back whole, or says it could not and asks the person to check the channel in Settings → General.
   Then it ends: a window quits, and a command ends with 75 as for any update (`docs/run.md`, "After an update").
   The installer replaces the copy for this person alone, with no administrator, and keeps the data folder and the Task Scheduler tasks, which name the same program.
-  The new copy opens on the data folder the old one was opened on: the person's own through the Start menu entry, as the installer's `--force-run` opens it, whose window starts the scheduled command again, and a folder named with `--user-data-dir` by the hand-over, with that folder again, whose window runs its own GM as it did before, since a switched data folder starts no command (`docs/run.md`).
+  The new copy opens on the data folder the old one was opened on:
+  the person's own through the Start menu entry,
+  as the installer's `--force-run` opens it,
+  whose window starts the scheduled command again,
+  and a folder named with `--user-data-dir` by the hand-over,
+  with that folder again,
+  whose window runs its own GM as it did before,
+  since a switched data folder starts no command (`docs/run.md`).
 - **Who the installer trusts.**
   Until the Windows package is signed, an update trusts the download site and the published checksum alone, as a Linux package does; requiring the expected publisher's signature is a later piece of the Windows plan.
 - **When installing cannot finish.**
@@ -191,14 +243,25 @@ A Windows installation updates through the same update reader, from the builds f
   A copy missing its program or its `resources\app.asar`, or one that shows no new window on that data folder within two minutes, is said in a message from the hand-over, with the release page to download the installer from, which it opens next.
 - **A window controlling another computer.**
   Its Version row names a newer version of its own copy and its downloads page, and installs nothing.
-  Once that PC's work keeps a copy of its own (`docs/work-mode.md`, "A Windows PC's own copy"), the window follows the home's version by itself through this installer while nobody uses it, and unsent words in a window hold it (`docs/view.md`, "Following the home's version"); until then it follows nothing, since the installer would end the work it runs mid-run (`docs/windows.md`, "Joining another computer").
+  Once that PC's work keeps a copy of its own (`docs/work-mode.md`,
+  "A Windows PC's own copy"),
+  the window follows the home's version by itself through this installer while nobody uses it,
+  and unsent words in a window hold it (`docs/view.md`,
+  "Following the home's version");
+  until then it follows nothing,
+  since the installer would end the work it runs mid-run (`docs/windows.md`,
+  "Joining another computer").
 - **Development and tests.**
   Only an unpackaged run reads `HEYGM_UPDATE_BUILDS_URL` and `HEYGM_UPDATE_WINDOWS_INSTALLER=1`, which stand in for the download source and for an installed copy; a run from source on Windows without them reads what a Mac reads.
 
 ## Saving work before an update
 
 An update of this computer's own copy saves the studio's work here before anything replaces the copy (the stop-and-resume update the person approved on an earlier task).
-The update asks the studio's work (`StudioWorkForUpdate`, `src/core/update/updateWork.ts`), which `StudioUpdates.saveForUpdate` answers, through the stops and wait a computer that runs work uses too (`UpdateStops`, `src/core/session/updateStops.ts`).
+The update asks the studio's work (`StudioWorkForUpdate`,
+`src/core/update/updateWork.ts`),
+which `StudioUpdates.saveForUpdate` answers,
+through the stops and wait a computer that runs work uses too (`UpdateStops`,
+`src/core/session/updateStops.ts`).
 The Mac updater asks once the download is done and before native installation; the Linux updater asks once the download's checksum is checked and before the password prompt or the AppImage's rename (`beforeReplace`, `src/core/update/linuxInstall.ts`), and the Windows updater once the installer's checksum is checked and before it hands the installer over (`src/core/update/windowsInstall.ts`).
 
 - **Nothing new starts.**
@@ -222,17 +285,38 @@ The Mac updater asks once the download is done and before native installation; t
 - **After the restart.**
   The sweep carries each stopped turn on once from its row, before the words that waited; Settings' Version row says Resuming work until every such row is served (`resumingAfterUpdate`).
 - **Update later.**
-  While the update saves, Update later in the update panel or in command search (`updates.later`, `gm:update:later`) lets the update go: nothing is replaced, a turn still waiting for its calls goes on as if never asked, a turn already stopped carries on from its row, and the words that waited go now, in order.
+  While the update saves,
+  Update later in the update panel or in command search (`updates.later`,
+  `gm:update:later`) lets the update go:
+  nothing is replaced,
+  a turn still waiting for its calls goes on as if never asked,
+  a turn already stopped carries on from its row,
+  and the words that waited go now,
+  in order.
   An installation that fails after the save, such as a closed password prompt or a refused signature, lets the work carry on the same way.
 - **A GM started by a command.**
   Its own updater is the only updater where it can be: on Linux the command replaces the program after the same save and ends with 75, for whatever started it to start the new copy (`docs/run.md`, "After an update").
   On Windows the command hands the installer over after the same save and ends with 75; the installer opens the new copy's window, which starts the command again.
-  On a Mac only a program in the person's own session can install the update, so the window opened beside the command installs it for that GM, while the GM holds the studio's work saved (`createUpdateHold`, `src/core/update/updateHold.ts`; `gm:update:hold`, asked only by this computer's window).
-  The window asks `save` where a window with its own GM asks the studio's work, `later` for Update later, `release` when nothing replaced the copy, and `replaced` once it did, which ends the GM with its work still saved for the new copy to resume (`studioWorkHeldThere`).
+  On a Mac only a program in the person's own session can install the update,
+  so the window opened beside the command installs it for that GM,
+  while the GM holds the studio's work saved (`createUpdateHold`,
+  `src/core/update/updateHold.ts`;
+  `gm:update:hold`,
+  asked only by this computer's window).
+  The window asks `save` where a window with its own GM asks the studio's work,
+  `later` for Update later,
+  `release` when nothing replaced the copy,
+  and `replaced` once it did,
+  which ends the GM with its work still saved for the new copy to resume (`studioWorkHeldThere`).
   The GM counts the save's limit, and the window's panel names the deadline that GM gives with each `status`, and none while it gives none, as a GM without the `update-save-limit` change does.
   The hold belongs to the window's connection: a window that closes or drops mid-save lets the save go and the work carries on, so a closed window never leaves the studio waiting.
   A `replaced` with no work saved is refused, and nothing ends.
-  Once `replaced` answers, the window lets go of the agent it started the command with (`BesideWindow.replacing`, `src/main/besideWindow.ts`): that agent starts the command again after an update's exit, which would start the old copy before the installer replaced it, and macOS's installer refuses to replace a copy that runs (an earlier task found it giving up with no window back).
+  Once `replaced` answers,
+  the window lets go of the agent it started the command with (`BesideWindow.replacing`,
+  `src/main/besideWindow.ts`):
+  that agent starts the command again after an update's exit,
+  which would start the old copy before the installer replaced it,
+  and macOS's installer refuses to replace a copy that runs (an earlier task found it giving up with no window back).
   The new copy's window, which the installer opens, starts the command again.
 - **What it does not wait for.**
   A background job is app-lifetime: the shutdown stops it and its row says the quit stopped it (`src/core/jobs/jobManager.ts`), which the helper hears after the restart.
@@ -278,16 +362,6 @@ A dry run preserves the generated casks without pushing them.
 Its optional `mac_runner` input selects a temporary runner for that dry run without changing `MAC_RUNNER`; publication ignores the override.
 Historical releases, tags and checksum sidecars stay intact, and unrelated products on the shared taps remain untouched.
 
-## The old-cask switch
-
-Existing GM 3000 users install an HeyGM disk image directly, without a final Homebrew upgrade.
-The existing saved-folder handover preserves their work and explicit channel choice; the new updater replaces the marker's legacy routing fields with its persistent subscription.
-Optional Homebrew ownership cleanup happens before copying the new app and never uses `--zap` (`docs/mac-installation.md`).
-For channels activated in `packaging/old-cask-switch.json`, the release also mirrors the finalized ZIP and Linux assets to the old tap, verifies their public downloads, and advances its casks and frozen-schema metadata.
-People who keep their Homebrew installation continue upgrading the same cask; the app's offered command names its tap explicitly so it also works after Homebrew begins requiring tap trust.
-Moving to a disk image remains optional.
-The switch lists `alpha` and `stable`; releases of either channel also update the corresponding older cask.
-
 ## The signed channel workflow
 
 `release.yml` resolves one source and publishes verified immutable artifacts before any channel moves.
@@ -317,7 +391,12 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   The source repository becomes public at cutover, independently of the installer origins; both Homebrew taps retain their releases and update files.
 - **Two version identities.**
   The packaged `package.json` carries the logical version (`-c.extraMetadata.version`), which the running app reports (`app.getVersion()`); `CFBundleShortVersionString` and `CFBundleVersion` both carry its numeric core, so nothing relies on macOS accepting a prerelease suffix.
-  The packaged `self-map.json`, in `Resources/` and inside `Resources/self-source/`, names the logical version too: the build step passes it as `HEYGM_RELEASE_VERSION` to `scripts/generate-self-source.mjs`, so a helper reading only the self-source can tell which build it holds; the `package.json` inside that tree is the repository's own and keeps 0.1.30.
+  The packaged `self-map.json`,
+  in `Resources/` and inside `Resources/self-source/`,
+  names the logical version too:
+  the build step passes it as `HEYGM_RELEASE_VERSION` to `scripts/generate-self-source.mjs`,
+  so a helper reading only the self-source can tell which build it holds;
+  the `package.json` inside that tree is the repository's own and keeps 0.1.30.
   That tree leaves out past releases' pictures; the release's own hero pictures ship beside its catalog in `Resources/release-notes/`.
   `scripts/check-app-launch.sh <app> <logical version>` proves them separately at every launch gate - the built app, the distribution zip, and both fetched-back copies: the two fields from the bundle, the logical version by asking the running app, on a throwaway profile, through its own healthcheck over Chromium's debugging port (`scripts/app-runtime-version.mjs`).
   The gate starts the app in a process group of its own; afterwards it asks the app to quit and waits for it, stops outright whatever of that group, or whatever names the profile, is still running, reaps the app, and removes the profile only once nothing can write into it.
@@ -332,10 +411,27 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   It then lays out the Linux files (`linux-files`) from that copy and uploads them beside the zip to every place, adopting any package a retry finds already published on one of them.
   The publication job fetches every Linux file back from each place like the zip - the public copies without a credential - and compares it and its sidecar with the upload job's list before the feed commit writes the builds file.
 - **Full alpha checks, inherited stable checks.**
-  Every alpha needs every Playwright journey passed on its exact files, on Linux in shards (`docs/testing.md`, "The Linux source desktop") and on the Mac, since main runs none of the old journey set (the person: "old set at the release check only, from the first piece on").
-  An automatic alpha whose files a green swept batch checked with every journey reuses that run and runs no lane itself (the person on an earlier task: "Keep every journey in the batch, and let an alpha reuse them"; `docs/testing.md`, "The swept batch").
+  Every alpha needs every Playwright journey passed on its exact files,
+  on Linux in shards (`docs/testing.md`,
+  "The Linux source desktop") and on the Mac,
+  since main runs none of the old journey set (the person:
+  "old set at the release check only,
+  from the first piece on").
+  An automatic alpha whose files a green swept batch checked with every journey reuses that run and runs no lane itself (the person on an earlier task:
+  "Keep every journey in the batch,
+  and let an alpha reuse them";
+  `docs/testing.md`,
+  "The swept batch").
   Any other automatic alpha calls `verify.yml` with `part: journeys` for them, and reuses the rest of the completed rolling-main run's full check without running it again: its Linux checks, the `linux-checks` lane's typecheck, lint, adherence lint and build and every Linux test group's unit, integration, probe and browser tests, and its Mac lanes' macOS unit tests, tests tagged `MAC_ONLY_TAG`, installed Claude client check, replay gate, and development package with its signature, data-folder and bundled-git checks.
-  Since an earlier task the full check's Mac work is native tests, replay and package, in two jobs since an earlier task (the Mac's unit files, and the replay gate and package); parallel journeys; and, since an earlier task, desktop journeys in two groups (`docs/testing.md`, "E2E scheduling and launch diagnostics").
+  Since an earlier task the full check's Mac work is native tests,
+  replay and package,
+  in two jobs since an earlier task (the Mac's unit files,
+  and the replay gate and package);
+  parallel journeys;
+  and,
+  since an earlier task,
+  desktop journeys in two groups (`docs/testing.md`,
+  "E2E scheduling and launch diagnostics").
   The journeys part runs only the two journey jobs, each with only the install, the build, the recorder and the suite.
   The release also runs the update check (`mac-update.yml`, "The update check" below) on Apple silicon: the real update from the signing job's zip, once every check passed, before publication.
   There is no Linux-only bypass.
@@ -345,9 +441,26 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   The run must have succeeded with every lane's latest execution completed successfully, each Linux journey shard included.
   An alpha that ran only the journeys part, with no Linux checks job, needs complete Linux shard sets and also validated exact-source main proof for the rest.
   An automatic alpha that ran only some journey lanes, after a partly covered main run, is promoted only when main's proof, read again, names no journey lane its run did not pass (`alphaLanes` in `scripts/main-alpha-proof.mjs`).
-  An automatic alpha that ran no lane reused every one, so it is promoted only when the run it reused also holds complete Linux shard sets: its swept batch's, or a main run from before an earlier task, which carried every journey (`scripts/main-alpha-proof.mjs`).
-  Reuse reads GitHub's run and latest per-job executions, requires a trusted main push, or the after-merge signal of the team queue this project merged through before, and the full-check owners, the Linux checks and the three Mac jobs (or, in a run from before an earlier task, the one `mac` job), and refuses skipped required owners, partial, cancelled, failed or other-source results.
-  The Linux checks are the `linux-checks` lane and every Linux test group's complete set, or, in a run from before an earlier task split them, the one `linux-checks` job that ran them all (`scripts/main-alpha-proof.mjs`).
+  An automatic alpha that ran no lane reused every one,
+  so it is promoted only when the run it reused also holds complete Linux shard sets:
+  its swept batch's,
+  or a main run from before an earlier task,
+  which carried every journey (`scripts/main-alpha-proof.mjs`).
+  Reuse reads GitHub's run and latest per-job executions,
+  requires a trusted main push,
+  or the after-merge signal of the team queue this project merged through before,
+  and the full-check owners,
+  the Linux checks and the three Mac jobs (or,
+  in a run from before an earlier task,
+  the one `mac` job),
+  and refuses skipped required owners,
+  partial,
+  cancelled,
+  failed or other-source results.
+  The Linux checks are the `linux-checks` lane and every Linux test group's complete set,
+  or,
+  in a run from before an earlier task split them,
+  the one `linux-checks` job that ran them all (`scripts/main-alpha-proof.mjs`).
   A manual alpha without reusable main proof, including a rehearsal, still runs full verification.
   A stable is refused without its alpha's proof, never verified again on its own.
   A promoted alpha must also have a passing update check on Apple silicon, or, for an alpha released before the update check, passing five-copy signed installer and updater jobs for both architectures.
@@ -378,7 +491,12 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   It never carries the app, the workspace, a credential or the environment, nor the Linux files, which come from the linux job; both artifacts' ids, the zip's on its own and the manifest's checksum are the signing job's outputs, and every reader fetches the artifacts by id into one folder.
   The `upload` job starts only after the signing job, the update check and every check succeeded, on GitHub's hosted `ubuntu-24.04`, one run of a version at a time.
   Before any effect it validates the handoff: the manifest is the one the signing job wrote, names this run, an attempt no later than this one, this workflow revision and this release, and the files are exactly those it lists, byte for byte.
-  Then it lays out the Linux files and reads every place - the record, Cloudflare through its storage API, the Homebrew tap and the GM 3000 tap - for the disk image, the Windows installer, the Windows app zip and the Linux files, adopts a copy any of them already holds, and fails before anything is written when two places hold different bytes or a held Windows installer or zip is not the one this run's Windows check built and checked.
+  Then it lays out the Linux files and reads every place - the record,
+  Cloudflare through its storage API and the Homebrew tap - for the disk image,
+  the Windows installer,
+  the Windows app zip and the Linux files,
+  adopts a copy any of them already holds,
+  and fails before anything is written when two places hold different bytes or a held Windows installer or zip is not the one this run's Windows check built and checked.
   Only then does it record the zip in the source record, its first effect and alone, so no place can hold a zip the record lacks.
   It compares each place's copies as soon as it reads them and keeps only the adopted copy of each file, and a copy fetched back only to prove an upload's bytes the same is deleted once checked, so a retry after every place took every file holds one copy of each on the hosted machine's disk, not one per place.
   It then uploads to every place at once, the recipes rendered from the adopted packages, and hands the publication job each file's name and checksum; its summary names the places and how long the uploads took.
@@ -437,11 +555,29 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   An alpha with exact-source proof from main's run runs every journey on Linux and the Mac in its own `verify.yml` call and reuses main's other checks.
   An alpha whose swept batch ran every journey on its files reuses every lane, and an alpha without reusable proof runs every lane.
   An alpha that reuses either still runs the live pi.dev catalog probe itself, in its `live-catalog` job, since a batch runs it only as a warning (`docs/testing.md`, "The swept batch").
-  Full e2e runs are CI-only, including release preparation; request an additional run for any branch on GitHub's Actions page, or through `github_write` for the ref the helper's task needs (`docs/forge.md`, "Verification workflow requests").
+  Full e2e runs are CI-only,
+  including release preparation;
+  request an additional run for any branch on GitHub's Actions page,
+  or through `github_write` for the ref the helper's task needs (`docs/forge.md`,
+  "Verification workflow requests").
   Locally, run only affected spec files (with `--no-deps` for renderer/application specs).
 - **Failed alpha checks.**
   Nothing is recorded or published: the signing job may have finished, but its signed files stay only in the run's handoff artifact, which expires after seven days.
-  The cut stops at its first failed job, a rehearsal's too (an approved plan): its `watch` job, `<trigger> · Watch for a stop`, reads the run every half minute (`scripts/batch-stop.mjs`, the cut's rule), and once any job before the upload failed or timed out, its `stop` jobs enter the concurrency group of every job that can still be running - the verify lanes, test groups and journey groups, the signing job, the Linux package build and install checks, the Windows build and check, the signed installer build (which also checks the fresh copies), the job finding the signed zip and the update check - with cancel-in-progress, the merge batch's stop ("The swept batch" in `docs/testing.md`).
+  The cut stops at its first failed job,
+  a rehearsal's too (an approved plan):
+  its `watch` job,
+  `<trigger> · Watch for a stop`,
+  reads the run every half minute (`scripts/batch-stop.mjs`,
+  the cut's rule),
+  and once any job before the upload failed or timed out,
+  its `stop` jobs enter the concurrency group of every job that can still be running - the verify lanes,
+  test groups and journey groups,
+  the signing job,
+  the Linux package build and install checks,
+  the Windows build and check,
+  the signed installer build (which also checks the fresh copies),
+  the job finding the signed zip and the update check - with cancel-in-progress,
+  the merge batch's stop ("The swept batch" in `docs/testing.md`).
   The cut does not request reused installer copies, so their separate check has no stop in the cut.
   Each cancelled job shows as cancelled, each stop passes, and the watch then fails itself, `Stopped the cut after <job> failed`, so the cut's red lines are the failed job and the watch, and the Mac and Windows machines are free about two minutes after the failure.
   Its line says the cut's other jobs show as cancelled only when the reading that found the failure listed a job the stops cancel still queued or running (the watch's `running` output); when the failed job was the last one running, it says no other job was left running to stop.
@@ -595,8 +731,18 @@ The alpha cuts only when no earlier alpha is still being cut, no stable is being
 Main's last job, once every check before it passed, dispatches `release.yml` with `channel` alpha, the checked source as `candidate`, and its own run as `main_run` and `main_run_number`.
 It starts the cut by dispatch, naming its own run, rather than by a completion trigger on `release.yml`.
 A check started by hand dispatches nothing.
-The dispatched release uses the checked source, not main's newer head, waits for that main run to end, since it starts during the run's last job, and runs only the journeys part of the full check, which main leaves to the release (the person: "old set at the release check only, from the first piece on").
-A source the swept batch checked with every journey runs no part: the batch already ran them on its files (the person on an earlier task: "Keep every journey in the batch, and let an alpha reuse them").
+The dispatched release uses the checked source,
+not main's newer head,
+waits for that main run to end,
+since it starts during the run's last job,
+and runs only the journeys part of the full check,
+which main leaves to the release (the person:
+"old set at the release check only,
+from the first piece on").
+A source the swept batch checked with every journey runs no part:
+the batch already ran them on its files (the person on an earlier task:
+"Keep every journey in the batch,
+and let an alpha reuse them").
 A source a batch only partly covered, because it changed its own check and did not pass every lane on its first try, runs only the journey lanes that batch did not pass on its first try (`docs/testing.md`, "The swept batch").
 A main run holds no phone check ("An alpha does not wait on the phone check", below).
 A failed, cancelled or incomplete main run cuts nothing; main's waiting-version coalescing and fix-forward process stay unchanged.
@@ -629,13 +775,25 @@ The resolve job's first step decides it, before main's proof is read, and when i
 It skips in three cases:
 
 1. **An earlier alpha is still being cut.**
-   While an earlier rolling alpha run is still going, no new one cuts, whatever either holds (the person: "as long as there's one main alpha release still happening, don't start any new alpha cuts. doesn't matter what changes are in each").
+   While an earlier rolling alpha run is still going,
+   no new one cuts,
+   whatever either holds (the person:
+   "as long as there's one main alpha release still happening,
+   don't start any new alpha cuts. doesn't matter what changes are in each").
    An earlier run counts once its notes job exists, so a run still deciding whether to skip never stops another.
 2. **A stable is being promoted or rehearsed.**
    A promotion tags its version only when it publishes, so an alpha numbered meanwhile takes the newest stable tag before it and can share the promoted stable's numeric core.
-   A stable outranks every alpha of its own core, so once the stable reaches the alpha feed, subscribers are never offered that alpha, and its update check fails (`0.7.0-alpha.510`, cut while `0.7.0` was promoted).
+   A stable outranks every alpha of its own core,
+   so once the stable reaches the alpha feed,
+   subscribers are never offered that alpha,
+   and its update check fails (`0.7.0-alpha.510`,
+   cut while `0.7.0` was promoted).
    While a requested stable run is still going, no rolling alpha cuts; a run counts once its first job exists.
-   A stable rehearsal counts too: it publishes nothing, but the promotion it rehearses follows it, and an alpha cut beside the rehearsal is still cutting when that stable publishes (`0.8.5-alpha.12`, cut while `0.8.5` was rehearsed).
+   A stable rehearsal counts too:
+   it publishes nothing,
+   but the promotion it rehearses follows it,
+   and an alpha cut beside the rehearsal is still cutting when that stable publishes (`0.8.5-alpha.12`,
+   cut while `0.8.5` was rehearsed).
    An alpha rehearsal never counts.
 3. **Nothing the desktop app is built from changed.**
    `node scripts/release-notes.ts desktop-changes --source <commit>` finds the previous release by the notes check's own rule and lists the paths that changed since it on the desktop build list, `scripts/desktop-build.ts`.
@@ -697,7 +855,9 @@ Neither passing main nor automatic publication authorizes merging an unrelated p
 ## The phone goes first
 
 A phone updates more slowly than the desktop app, so a desktop release waits for a phone build that keeps changing things on it.
-The person's words: "alpha desktop builds wait for phone build is on testflight. stable desktop releases wait for phone builds are live in app store (which we haven't done yet, so enforce this only once the first ios app release is live in app store)".
+The person's words:
+"alpha desktop builds wait for phone build is on testflight. stable desktop releases wait for phone builds are live in app store (which we haven't done yet,
+so enforce this only once the first ios app release is live in app store)".
 A phone build keeps changing things on a release when the release's view floor reaches the phone's contract, or the phone's own floor reaches the release's (`docs/contract.md`, "The version rule").
 
 - **Alpha.**
@@ -725,7 +885,14 @@ A phone build keeps changing things on a release when the release's view floor r
   After a major that broke views, the release helper dispatches `android-release.yml` from main beside `ios-release.yml`, and dispatches the alpha once both builds are confirmed.
 
 The Linux packages and the desktop checks wait for the phone job too, so a failed phone job spends no hosted machine minutes on packages that can never publish.
-Only an answer about the phone builds fails the phone job or the Play job: a server error (HTTP 5xx, 408 or 429) or a lost connection from GitHub or Play says nothing about them, so each read waits it out, 30 seconds apart, for up to 30 minutes, naming each wait in the job's log, as the keyless downloads do (an alpha failed on one 502 while a build that fit was on TestFlight).
+Only an answer about the phone builds fails the phone job or the Play job:
+a server error (HTTP 5xx,
+408 or 429) or a lost connection from GitHub or Play says nothing about them,
+so each read waits it out,
+30 seconds apart,
+for up to 30 minutes,
+naming each wait in the job's log,
+as the keyless downloads do (an alpha failed on one 502 while a build that fit was on TestFlight).
 Any other answer, such as a 404, or an answer that is not JSON, fails the job at once, and each job's time limit leaves room for one such wait.
 Play answers a track that lists no release with HTTP 204 and no body, which reads as no release.
 Without such a build the phone job fails, and the release job neither signs nor publishes anything; a rehearsal says what it would wait for and never fails on it.
@@ -746,7 +913,11 @@ Read the named job's log on a failure wake; a release run outcome is not a pull 
 
 1. **Pick the highlights.**
    The person picks the three highlights a stable shows, from every change since the last stable (person); each alpha review's ranks stay with its alpha users.
-   Before anything runs, the helper preparing the promotion builds the stable's catalog the way the release run does, with the alpha's own tooling, in a scratch working copy at the alpha's tag (`git worktree add --detach <copy> v<alpha>`): `node <copy>/scripts/release-notes.ts generate --version <X.Y.Z> --source HEAD --out <dir>/release-notes.json`.
+   Before anything runs,
+   the helper preparing the promotion builds the stable's catalog the way the release run does,
+   with the alpha's own tooling,
+   in a scratch working copy at the alpha's tag (`git worktree add --detach <copy> v<alpha>`):
+   `node <copy>/scripts/release-notes.ts generate --version <X.Y.Z> --source HEAD --out <dir>/release-notes.json`.
    The script does not start through a path with a symbolic link in it, such as macOS's `/tmp`, so the copy lives at a real path.
    The build takes several minutes, past a foreground command's limit: run it as a background command, then end the turn until its completion notice arrives, never polling it with a sleep, an `until` loop or `pgrep -f`.
    From main, `node scripts/release-notes.ts stable-highlights --catalog <dir>/release-notes.json` lists every change since the last stable, with the rank each alpha review gave it and whether it has a hero picture.
@@ -754,7 +925,12 @@ Read the named job's log on a failure wake; a release run outcome is not a pull 
    Each slot lists every one of those changes, the lead's only the ones with a picture, and the card shows each change's hero picture beside its title.
    It marks one recommendation per slot by the release review's rule (`docs/release-notes.md` "Who writes what"): a new feature most people will see, over a fix or a niche case.
    It starts nothing until the person picks, and the person's picks, lead first, are the run's `highlights`.
-   The same card offers the phone's App Store release beside it (the person's pick on an earlier task: each stable offers the phone version): the newest build Apple confirmed on TestFlight, which goes to Apple only through its own listing record and the App Store step's dispatches (`docs/ios.md`, "App Store releases"), each asked first.
+   The same card offers the phone's App Store release beside it (the person's pick on an earlier task:
+   each stable offers the phone version):
+   the newest build Apple confirmed on TestFlight,
+   which goes to Apple only through its own listing record and the App Store step's dispatches (`docs/ios.md`,
+   "App Store releases"),
+   each asked first.
 2. **Start.**
    `gh workflow run release.yml --ref main -f channel=stable -f promote=<alpha version> -f highlights=<lead>,<second>,<third>` (for example `0.1.31-alpha.40`, and the picked changes' entry ids).
    The resolver refuses unless the alpha has a source tag `v<alpha>`, its numeric core is newer than the latest stable, and it carries a feat, fix or breaking change since that stable.
@@ -908,7 +1084,15 @@ A replacement that never arrives keeps the app's last status reading, ShipIt's `
 The app itself is unchanged, so this tracing never voids reused signed copies.
 The installed-version reader pins the archive with a temporary hard link on the same volume, so replacement cannot mix one archive's header with another's contents; a missing archive remains unobserved and malformed contents still fail.
 The saved-work handover must finish with both copies intact, the original retired and refused, and the new folder openable; the recovery copy is never expected to disappear.
-The proof exercises fresh copies, alpha-to-alpha with unchanged numeric bundle versions, alpha-to-promoted-stable-to-next-alpha, stable-to-stable, no-downgrade switching, cancellation, corrupt bytes, invalid signatures, permissions, read-only images and the saved-work handover from GM 3000 to HeyGM.
+The proof exercises fresh copies,
+alpha-to-alpha with unchanged numeric bundle versions,
+alpha-to-promoted-stable-to-next-alpha,
+stable-to-stable,
+no-downgrade switching,
+cancellation,
+corrupt bytes,
+invalid signatures,
+permissions and read-only images.
 An unwritable copy's refusal withdraws Update and restart for the rest of that run, so the probe starts the restored copy again before it checks cancellation.
 It temporarily removes Homebrew's standard entrypoints on each disposable machine for the native-update checks, then restores them for signed Homebrew installation and upgrade checks.
 `scripts/check-installed-homebrew.mjs` runs generated Stable and Alpha casks from both supported taps against the signed ZIPs, using disposable local taps and cached artifacts.
@@ -989,7 +1173,8 @@ An item is done when its result is recorded where it names; it is never ticked h
 
 - [ ] **Re-read Anthropic's pages on the Claude seat** (added 2026-09-26, the owner's Q8 a on W1: the Claude seat ships in every build, and the beta re-reads the terms).
   Read the Claude Agent SDK overview, Anthropic's legal and usage page, and the Help Center's usage-limits note again.
-  Record the reading as a new dated entry under "The terms" in `docs/architecture.md` §16.1 - never an edit of an older one - and confirm the Claude seat still ships, or escalate to the person before the beta.
+  Record the reading as a new dated entry under "The terms" in `docs/architecture.md` §16.1 - never an edit of an older one - and confirm the Claude seat still ships,
+  or escalate to the person before the beta.
 
 ## Verification owners
 
@@ -997,7 +1182,12 @@ An item is done when its result is recorded where it names; it is never ticked h
 - `src/main/host/macUpdates.test.ts` owns native configuration, writable-install checks, signature failure and shutdown ordering.
 - `src/core/update/releaseFeeds.test.ts` exercises the actual updater metadata parser, immutable manifests and channel advancement.
 - `tests/e2e/mac-updates.spec.ts` drives keyboard selection, restart persistence, progress, recovery, cancellation, Saving work and Update later, through the hermetic app.
-- `src/core/orchestrator/studioSessions.reopen.test.ts` ("saving work before this computer's update") owns the hold, the safe stop, a later turn of a task already stopped, Update later and the carry-on after the restart, and a later turn on a computer that runs work held by the same row; `tests/helpers/sessionContract.ts` owns each backend's safe stop.
+- `src/core/orchestrator/studioSessions.reopen.test.ts` ("saving work before this computer's update") owns the hold,
+  the safe stop,
+  a later turn of a task already stopped,
+  Update later and the carry-on after the restart,
+  and a later turn on a computer that runs work held by the same row;
+  `tests/helpers/sessionContract.ts` owns each backend's safe stop.
 - `src/core/update/linuxInstall.test.ts` and `src/core/update/updateChecker.test.ts` own the Linux save before replacement and its Update later.
 - `src/core/update/updateChecker.test.ts` ("choosing Stable or Alpha outside a Mac") and `src/core/update/updateDownload.test.ts` own the Windows and Linux channel choice and how an update keeps it; `tests/e2e/update-channels.spec.ts` drives it from Settings on a deb copy and on a deb window controlling another computer.
 - The `tests/release-workflows-*.test.ts` files evaluate the release workflow's conditions, promotion evidence and no-publication rehearsals.

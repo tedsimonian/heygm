@@ -680,7 +680,7 @@ describe("a line with a quote that never closes", () => {
       (error: Error) => error.message,
     );
     expect(refusal).toMatch(
-      /^This line has an unterminated quote, so nothing ran: the " at character 103 opens text that never closes, in /,
+      /^This line has an unterminated quote, so nothing ran: the " at character 105 opens text that never closes, in /,
     );
     expect(refusal).toContain("the apostrophe in user's ended it early");
     expect(ran).toEqual([]);

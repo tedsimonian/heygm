@@ -144,15 +144,29 @@ The share service counts new links and viewers, tied to no one (its own `docs/sh
 The page's read of the card carries `Share-First-Open: 1` only when this browser kept no key for the link (`keptViewerKey`, `src/share-page/viewer.ts`), so a browser counts once per link until its storage is cleared.
 The page makes and keeps the key only once the card opens, so a link that is gone or damaged leaves nothing in the browser, and its next open still counts.
 A browser that keeps nothing counts on every visit, and a private window, another browser and the author's own browser each count too.
-With Diagnostics on, the GM's computer also records `card_link_created` each time Create link makes a link, whichever window or phone pressed it (`CardLinksDeps.created`), with only the app version and the install ID (`docs/sharing.md`, "The events"): never the link, its fingerprint, its length or anything of the card.
+With Diagnostics on,
+the GM's computer also records `card_link_created` each time Create link makes a link,
+whichever window or phone pressed it (`CardLinksDeps.created`),
+with only the app version and the install ID (`docs/sharing.md`,
+"The events"):
+never the link,
+its fingerprint,
+its length or anything of the card.
 A press for a card that already has a link, a refused press and Update link record nothing.
-The service keeps each link's creation time beside its fingerprint's digest, so a `card_link_created` could be lined up with a link by time; that trade lets shares count per install, the unit active GMs are counted in.
+The service keeps each link's creation time beside its fingerprint's digest,
+so a `card_link_created` could be lined up with a link by time;
+that trade lets shares count per install,
+the unit active GMs are counted in.
 
 ## Sharing from the app
 
 Share sits in a card's ⋯ menu, after Find in this card, between Point at and Maximize in its corner, on open and past cards alike, and the `cards.share` command, ⇧⌘S (Ctrl+Shift+S on Linux and Windows) or chosen by name, does the same for the shown card; when the share service takes no links, or the card offers no Share, it opens the card's menu instead, whose disabled row says why.
 Either opens the Share panel; only the panel's Create link, and Update link on a card already shared, send any part of a card.
-The GM's computer builds and seals the copy and talks to the share service (`CardLinks`, `src/core/cardLinks/cardLinks.ts`), whichever window asked; a window on another computer sends only the card's id, the author's choices and the card stylesheet it draws with.
+The GM's computer builds and seals the copy and talks to the share service (`CardLinks`,
+`src/core/cardLinks/cardLinks.ts`),
+whichever window asked;
+a window on another computer sends only the card's id,
+the author's choices and the card stylesheet it draws with.
 Sends go one at a time, so two windows pressing at once make one link.
 
 ### Which cards offer Share
@@ -212,7 +226,11 @@ The envelope is checked against `sharedCardSchema` and sealed with a new 32-byte
 ### The GM's fingerprint
 
 The service limits links per sharer by a fingerprint, never by an account.
-On the first share the app derives it one way, HKDF-SHA256 over the private half of the home's identity key (`devices/home-key.pem`, made then if missing, opening no connection), and keeps it in `gm.db` (`src/core/cardLinks/fingerprint.ts`).
+On the first share the app derives it one way,
+HKDF-SHA256 over the private half of the home's identity key (`devices/home-key.pem`,
+made then if missing,
+opening no connection),
+and keeps it in `gm.db` (`src/core/cardLinks/fingerprint.ts`).
 The saved one wins; a missing one is derived again, so losing either the key or the saved fingerprint alone never changes it.
 
 ### The allowance
@@ -265,7 +283,11 @@ Remove deletes a note and its replies from the page and the app.
 
 ### Sharing from a phone
 
-The iPhone, iPad and Android apps offer the same Share in a card's ⋯ menu in its top bar, and the same count beside it on a shared card, while the GM's computer lists the `card-links` and `card-link-input` contract changes (docs/ios.md, docs/android.md).
+The iPhone,
+iPad and Android apps offer the same Share in a card's ⋯ menu in its top bar,
+and the same count beside it on a shared card,
+while the GM's computer lists the `card-links` and `card-link-input` contract changes (docs/ios.md,
+docs/android.md).
 The phone asks the same channels a window on another computer does and holds no key: the GM's computer builds the preview, seals the copy, talks to the share service and reads what came in.
 The Share sheet shows the panel's parts in its order; the finished page is drawn by the phone's card host (`phoneCard.preview`, `ios/HeyGM/CardRuntime/cardHost.ts`) from the same markup as the panel's frame (`sharePreviewPage`), and the look it sends is that host's card stylesheet.
 Link lasts lists the panel's lengths, those past the first week's allowance held off with the day they open (`PhoneCardLinks.dayLengths` in each phone kit): on the iPhone and iPad a menu whose open lengths are a picker and whose later ones are buttons held off, since a menu picker holds off no single choice, and on Android chips held off.

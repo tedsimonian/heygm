@@ -1,18 +1,17 @@
 /**
  * The app's old names for the people it speaks of, beside a word only those
- * people do: "the person asked", "the GM's approval". The person
+ * people do: "the person asked", "the helper's choice". The person
  * reads "you" and "the GM" (`src/core/prompts/cardContract.ts`), and a small
  * model copies the old name from a field such as `person_words`. A game may
  * have a person of its own, so the name alone is never refused, and the
  * refusal says how to name a character.
  */
 const OLD_NAME =
-  /\bthe (person|GM|helper)(?:['’]s (?:ask|request|words|approval|answer|choice|direction|yes)\b| (?:has |had )?(?:asked|asks|wanted|wants|requested|requests|approved|approves|chose|picked|decided)\b)/i;
+  /\bthe (person|helper)(?:['’]s (?:ask|request|words|approval|answer|choice|direction|yes)\b| (?:has |had )?(?:asked|asks|wanted|wants|requested|requests|approved|approves|chose|picked|decided)\b)/i;
 
 // i18n-exempt: refusals served to the GM and helpers, which stay English
 const SAY: Record<string, string> = {
   person: '"you" ("you asked")',
-  GM: '"the GM"',
   helper: 'its kind of work ("the art guy"), or "the random guy"',
 };
 

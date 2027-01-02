@@ -1,5 +1,5 @@
-import type { PanelProps, SqlAnswer } from "@gm/contracts";
-import { Empty, MicroLabel, Row } from "@gm/ui";
+import type { PanelProps, SqlAnswer } from "@heygm/contracts";
+import { Empty, MicroLabel, Row } from "@heygm/ui";
 import { useEffect, useState } from "react";
 import { formatTokens, rowsOf, TOKENS_QUERY, toneOf } from "./tokens";
 

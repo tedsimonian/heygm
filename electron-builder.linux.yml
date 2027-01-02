@@ -96,20 +96,9 @@ linux:
 # and openSUSE install by default (docs/linux-packages.md, "Updates with no
 # password").
 #
-# Each package is heygm, and replaces, conflicts with and provides
-# gm-3000, GM 3000's package, so installing it takes that
-# package's place (fpm writes --replaces as the Ubuntu package's Replaces
-# and the Fedora package's Obsoletes). Its install script, electron-builder's
-# own with steps added and its command link and sandbox helper test changed
-# (packaging/linux/scripts/), leaves GM
-# 3000's program path, /opt/gm-3000/gm-3000 and
-# /usr/bin/gm-3000, as links to its own program, so an older app
-# that installed it as an update starts again from where it started; its
-# removal script takes them away on a removal, never on an upgrade. rpm
-# runs that script before it takes the replaced package away, which deletes
-# that path, so the Fedora package makes the links again once its whole
-# transaction is done (--rpm-posttrans). docs/linux-packages.md, "The old
-# program path".
+# Each package is heygm. Its install script is electron-builder's own with
+# steps added and its command link and sandbox helper test changed
+# (packaging/linux/scripts/).
 #
 # A screenless or locked start can use TPM credentials, so the packages
 # recommend the systemd TPM libraries (libtss2 on deb and tpm2-tss on rpm).
@@ -132,9 +121,6 @@ deb:
   afterInstall: packaging/linux/scripts/after-install.tpl
   afterRemove: packaging/linux/scripts/after-remove.tpl
   fpm:
-    - --replaces=gm-3000
-    - --conflicts=gm-3000
-    - --provides=gm-3000
     - packaging/linux/package-type/deb=/opt/heygm/resources/package-type
     - packaging/generated/linux/updater/heygm-update=/opt/heygm/resources/updater/heygm-update
     - packaging/generated/linux/updater/heygm-allow-updates=/opt/heygm/resources/updater/heygm-allow-updates
@@ -167,10 +153,6 @@ rpm:
   afterInstall: packaging/linux/scripts/after-install.tpl
   afterRemove: packaging/linux/scripts/after-remove.tpl
   fpm:
-    - --replaces=gm-3000
-    - --conflicts=gm-3000
-    - --provides=gm-3000
-    - --rpm-posttrans=packaging/linux/scripts/rpm-posttrans.sh
     - "--rpm-tag=Recommends: (gnome-keyring or kf6-kwallet or keepassxc)"
     - "--rpm-tag=Suggests: gnome-keyring"
     - "--rpm-tag=Recommends: tpm2-tss"

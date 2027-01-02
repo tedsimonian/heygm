@@ -65,24 +65,6 @@ describe("resolveLocalOrchestrator", () => {
     ).toBe("sk-dev");
   });
 
-  it("reads the settings under GM 3000's older names too; HeyGM's win", () => {
-    const older = {
-      FM3000_LOCAL_ORCHESTRATOR_URL: ENV.HEYGM_LOCAL_ORCHESTRATOR_URL,
-      FM3000_LOCAL_ORCHESTRATOR_MODEL: "qwen3:8b",
-    };
-    expect(resolveLocalOrchestrator({ isPackaged: false, env: older })).toMatchObject({
-      baseUrl: "http://localhost:11434/v1",
-      model: "qwen3:8b",
-      source: "environment",
-    });
-    expect(
-      resolveLocalOrchestrator({
-        isPackaged: false,
-        env: { ...older, HEYGM_LOCAL_ORCHESTRATOR_MODEL: "gemma4:12b" },
-      })?.model,
-    ).toBe("gemma4:12b");
-  });
-
   it("needs both the URL and the model, and the URL an http(s) one", () => {
     expect(resolveLocalOrchestrator({ isPackaged: false })).toBeUndefined();
     expect(

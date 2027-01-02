@@ -12,7 +12,7 @@ import { hostPlatform } from "./platform";
  * threads that draw the character. `taskpolicy -c utility` clamps the child,
  * and everything it starts, to utility QoS, so it still gets every idle
  * core but yields to the drawing when they compete (character-jank scout,
- * fm3000-character-anim-jank-s1: spawn-time frame drops 19.6% -> 8.2% with
+ * character-anim-jank-s1: spawn-time frame drops 19.6% -> 8.2% with
  * app-started CPU load clamped to utility). `taskpolicy` execs the program
  * in its own process, so the pid, signals, exit status and output are the
  * program's own. Elsewhere, and on a Mac without the tool, the command is

@@ -68,8 +68,7 @@ export async function showDataRefusal(
 
 /**
  * A window for a standalone page: no preload, no service bridge, no child
- * windows. Shown by its caller once the page is in. The one-time move's
- * hand-over (./handOver.ts) uses it too.
+ * windows. Shown by its caller once the page is in.
  */
 export function standaloneWindow(input: {
   title: string;

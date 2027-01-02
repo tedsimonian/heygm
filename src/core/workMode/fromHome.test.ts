@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { PassThrough } from "node:stream";
-import { OWN_IDENTITY } from "@shared/codeNames";
+
 import { readWorkOutcome, workOutcomeLine } from "@shared/remoteLogin";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { claudeOnComputer } from "../../../tests/helpers/computerClaude";
@@ -47,9 +47,9 @@ import { workModeWords } from "./words";
  */
 
 function bundleAt(dir: string, says: string): string {
-  const app = join(dir, "GM 3000.app");
+  const app = join(dir, "HeyGM.app");
   mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
-  writeFileSync(join(app, "Contents", "MacOS", "GM 3000"), `#!/bin/sh\n# ${says}\n`, {
+  writeFileSync(join(app, "Contents", "MacOS", "HeyGM"), `#!/bin/sh\n# ${says}\n`, {
     mode: 0o755,
   });
   return app;
@@ -88,7 +88,7 @@ async function joined() {
   new JoinedHome(dataDir, () => {}).name("MacBook Pro");
   const kept = bundleAt(join(dataDir, "app"), "the old version");
   await startInBackground(background, {
-    launcher: { executable: join(kept, "Contents", "MacOS", "GM 3000"), args: [] },
+    launcher: { executable: join(kept, "Contents", "MacOS", "HeyGM"), args: [] },
     env: {},
     app: kept,
   });
@@ -116,7 +116,7 @@ describe("the work mode started by its home over Remote Login", () => {
       sent,
     );
     expect(outcome).toEqual({ gm: "updated", background: "running" });
-    expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+    expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
       "the home's version",
     );
     const file = join(at.background.homeDir, "Library", "LaunchAgents", `${label}.plist`);
@@ -160,13 +160,9 @@ describe("the work mode started by its home over Remote Login", () => {
         place: {
           packaged: false,
           flavor: "dev",
-          spelling: OWN_IDENTITY,
-          folderSpelling: OWN_IDENTITY,
           dataDir: at.dataDir,
-          move: null,
-          retired: false,
         },
-        launcher: { executable: join(at.kept, "Contents", "MacOS", "GM 3000"), args: [] },
+        launcher: { executable: join(at.kept, "Contents", "MacOS", "HeyGM"), args: [] },
         serviceManager: { launchctl: at.background.launchctl },
         homeDir: at.background.homeDir,
         backgroundEnv: {},
@@ -185,7 +181,7 @@ describe("the work mode started by its home over Remote Login", () => {
     expect(at.asked.filter(([verb]) => verb === "bootstrap").map((ask) => ask.at(-1))).toEqual([
       file,
     ]);
-    expect(readFileSync(file, "utf8")).toContain(join(at.kept, "Contents", "MacOS", "GM 3000"));
+    expect(readFileSync(file, "utf8")).toContain(join(at.kept, "Contents", "MacOS", "HeyGM"));
   });
 
   // An administrator's lock at Stable (docs/managed-policy.md, "The update
@@ -215,7 +211,7 @@ describe("the work mode started by its home over Remote Login", () => {
       ).toEqual({ gm: "refused", reason: "policy-stable" });
     }
     expect(at.asked).toEqual([]);
-    expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+    expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
       "the old version",
     );
   });
@@ -252,13 +248,9 @@ describe("the work mode started by its home over Remote Login", () => {
           place: {
             packaged: false,
             flavor: "dev",
-            spelling: OWN_IDENTITY,
-            folderSpelling: OWN_IDENTITY,
             dataDir: at.dataDir,
-            move: null,
-            retired: false,
           },
-          launcher: { executable: join(at.kept, "Contents", "MacOS", "GM 3000"), args: [] },
+          launcher: { executable: join(at.kept, "Contents", "MacOS", "HeyGM"), args: [] },
           serviceManager: { launchctl: at.background.launchctl },
           homeDir: at.background.homeDir,
           backgroundEnv: {},
@@ -272,7 +264,7 @@ describe("the work mode started by its home over Remote Login", () => {
     };
     const untouched = () => {
       expect(at.asked).toEqual([]);
-      expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+      expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
         "the old version",
       );
     };
@@ -376,7 +368,7 @@ describe("the work mode started by its home over Remote Login", () => {
       expect(await askUpdateFromHome(context)).toEqual({ gm: "allowed" });
       expect(at.asked).toEqual([]);
       const launcher = {
-        executable: join(at.kept, "Contents", "MacOS", "GM 3000"),
+        executable: join(at.kept, "Contents", "MacOS", "HeyGM"),
         args: [],
       };
       expect(await restartInstalled(context, launcher)).toEqual({
@@ -426,7 +418,7 @@ describe("the work mode started by its home over Remote Login", () => {
         gm: "updated",
         background: "running",
       });
-      expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+      expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
         "the home's version",
       );
       // The yes let that one update run: the next asks again.
@@ -459,7 +451,7 @@ describe("the work mode started by its home over Remote Login", () => {
           sent,
         ),
       ).toEqual({ gm: "updated", background: "running" });
-      expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+      expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
         "the home's version",
       );
     }
@@ -481,7 +473,7 @@ describe("the work mode started by its home over Remote Login", () => {
       ["bootout", `gui/502/${label}`],
       ["bootstrap", "gui/502", file],
     ]);
-    expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+    expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
       "the old version",
     );
     expect(new JoinedHome(at.dataDir, () => {}).read()?.grant.deviceId).toBe("mini");
@@ -526,14 +518,10 @@ describe("the work mode started by its home over Remote Login", () => {
             place: {
               packaged: false,
               flavor: "dev",
-              spelling: OWN_IDENTITY,
-              folderSpelling: OWN_IDENTITY,
               dataDir: at.dataDir,
-              move: null,
-              retired: false,
             },
             launcher: {
-              executable: join(at.kept, "Contents", "MacOS", "GM 3000"),
+              executable: join(at.kept, "Contents", "MacOS", "HeyGM"),
               args: [],
             },
             serviceManager: { launchctl },
@@ -778,7 +766,7 @@ describe("the work mode started by its home over Remote Login", () => {
     }
     expect(at.asked).toEqual([]);
     expect(new JoinedHome(at.dataDir, () => {}).read()?.grant.deviceId).toBe("mini");
-    expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+    expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
       "the old version",
     );
   });
@@ -813,7 +801,7 @@ describe("the work mode started by its home over Remote Login", () => {
       ["bootout", `gui/502/${label}`],
       ["bootstrap", "gui/502", file],
     ]);
-    expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+    expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
       "the old version",
     );
     expect(existsSync(join(at.dataDir, "home.json"))).toBe(true);
@@ -840,7 +828,7 @@ describe("the work mode started by its home over Remote Login", () => {
       sent,
     );
     expect(outcome).toEqual({ gm: "updated", background: "running" });
-    expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+    expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
       "the home's version",
     );
 
@@ -850,13 +838,13 @@ describe("the work mode started by its home over Remote Login", () => {
     await expect
       .poll(() => asked().slice(startedNew), { timeout: 8_000 })
       .toEqual([`bootout gui/502/${label}`, `bootstrap gui/502 ${file}`]);
-    expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+    expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
       "the old version",
     );
     expect(readFileSync(file, "utf8")).toBe(agent);
     expect(readFileSync(join(at.dataDir, "installed.json"), "utf8")).toBe(record);
     // Its next hello tells the home the copy it sent did not start here.
-    expect(readdirSync(join(at.dataDir, "app")).sort()).toEqual(["GM 3000.app", "went-back.json"]);
+    expect(readdirSync(join(at.dataDir, "app")).sort()).toEqual(["HeyGM.app", "went-back.json"]);
   });
 
   it("keeps the copy the home sent with no trial when its agent starts only at the next login", async () => {
@@ -879,8 +867,8 @@ describe("the work mode started by its home over Remote Login", () => {
     );
     expect(outcome).toEqual({ gm: "updated", background: "at-login" });
     // No trial is open, so no watcher takes it back or calls it a copy that did not start.
-    expect(readdirSync(join(at.dataDir, "app"))).toEqual(["GM 3000.app"]);
-    expect(readFileSync(join(at.kept, "Contents", "MacOS", "GM 3000"), "utf8")).toContain(
+    expect(readdirSync(join(at.dataDir, "app"))).toEqual(["HeyGM.app"]);
+    expect(readFileSync(join(at.kept, "Contents", "MacOS", "HeyGM"), "utf8")).toContain(
       "the home's version",
     );
   });

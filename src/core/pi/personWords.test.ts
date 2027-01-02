@@ -5,7 +5,6 @@ it.each([
   ["and the person asked for it a little quieter.", '"you"'],
   ["<p>As <b>the person</b> wanted</p>", '"you"'],
   ["Waits for the person’s approval", '"you"'],
-  ["The GM chose this", '"the GM"'],
   ["the helper has decided", "the art guy"],
 ])("sends back %s", (text, say) => {
   expect(oldNameRefusal(text)).toContain(say);
@@ -13,6 +12,7 @@ it.each([
 
 it.each([
   "You asked for it a little quieter.",
+  "The GM chose this for you.",
   "The person now walks around the ship.",
   "The person says hello when the boat docks.",
   "Helpers vote someone off the ship.",

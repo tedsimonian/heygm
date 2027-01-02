@@ -590,7 +590,7 @@ describe("the task graph (R1)", () => {
         rule: "R1a",
       },
     });
-    // On demand is the one class Gm may only relay, never judge, so a
+    // On demand is the one class GM may only relay, never judge, so a
     // downgrade of it is the person's to answer.
     const {
       taskId,

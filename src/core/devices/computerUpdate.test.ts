@@ -282,10 +282,7 @@ describe("a computer that runs work on another version of GM", () => {
     const installedApp = bundle("the Mac's own app");
     const ownLauncher = fetchedLauncher(installedApp);
     if (!ownLauncher) throw new Error("no launcher");
-    await startInBackground(
-      { ...context, spelling: "gm" },
-      { launcher: ownLauncher, env: {}, app: null },
-    );
+    await startInBackground({ ...context }, { launcher: ownLauncher, env: {}, app: null });
     const service = readInstalled(at.dataDir).service;
     if (!service) throw new Error("no agent");
 
@@ -295,13 +292,13 @@ describe("a computer that runs work on another version of GM", () => {
     const updating = at.computers.update(at.deviceId);
     expect(await before.ended).toBe("updated");
 
-    const kept = join(at.dataDir, "app", "GM 3000.app");
+    const kept = join(at.dataDir, "app", "HeyGM.app");
     expect(readInstalled(at.dataDir)).toEqual({ service, app: kept });
     expect(readFileSync(join(kept, "Contents", "Resources", "marker"), "utf8").trim()).toBe(
       "the home's own copy",
     );
     const agent = readFileSync(service.file, "utf8");
-    expect(agent).toContain(`<string>${join(kept, "Contents", "MacOS", "GM 3000")}</string>`);
+    expect(agent).toContain(`<string>${join(kept, "Contents", "MacOS", "HeyGM")}</string>`);
     expect(agent).not.toContain(ownLauncher.executable);
     // launchd read the agent anew once the run let the folder go.
     expect(asked).toEqual([

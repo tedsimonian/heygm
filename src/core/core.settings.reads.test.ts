@@ -165,9 +165,9 @@ describe("what the GM and panels read of Settings, driven through the core with 
     expect(Object.keys(one).sort()).toEqual([
       "action",
       "allowedNow",
-      "personAllowed",
       "current",
       "gmAllowed",
+      "personAllowed",
       "valueSchema",
     ]);
     expect(one).toMatchObject(

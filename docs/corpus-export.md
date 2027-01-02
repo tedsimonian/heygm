@@ -1,10 +1,14 @@
 # The corpus export (PoC-2 capture, C4)
 
-One local command that packages everything HeyGM has already captured into an eval/training corpus: the **supervision** decisions from the tables, **pre-S7c archived** supervision turns, the GM's **dispatch** turns, and R2's provenance events.
+One local command that packages everything HeyGM has already captured into an eval/training corpus:
+the **supervision** decisions from the tables,
+**pre-S7c archived** supervision turns,
+the GM's **dispatch** turns,
+and R2's provenance events.
 The supervision-turn extractor is a reader of pre-S7c exports only (`docs/supervision-extractor.md`): the app no longer writes supervision transcripts, while current whose-turn outcomes still appear in the `supervision_outcomes` compatibility view (`docs/report-sort.md`).
 No schema change, no second store, no product surface, no telemetry, nothing leaves the box.
 
-Design record: `fm3000-poc1-finetune-pivot-board-s1/report.md` §A.1.3 (C4) and Appendix C.2.
+Design record: `poc1-finetune-pivot-board-s1/report.md` §A.1.3 (C4) and Appendix C.2.
 It depends on C1 (migration 15's provenance columns), C5 (the dispatch extractor, `docs/dispatch-extractor.md`), and G1 (the supervision-turn extractor, `docs/supervision-extractor.md`).
 It calls both extractors rather than re-implementing them.
 
@@ -34,7 +38,13 @@ pnpm export:corpus --user-data /path/to/exported/userData --out ./corpus
 HEYGM_DEV_OBSERVE=1 pnpm export:corpus --out ./corpus   # a packaged build you are debugging
 ```
 
-Every input is a parameter with a sensible default (`--user-data`, `--sessions`, `--claude-sessions`, `--supervision-sessions`, `--db`, `--session-file`), so an **exported copy** of another machine's userData runs identically - the live corpus lives on whichever machine the person dogfoods on.
+Every input is a parameter with a sensible default (`--user-data`,
+`--sessions`,
+`--claude-sessions`,
+`--supervision-sessions`,
+`--db`,
+`--session-file`),
+so an **exported copy** of another machine's userData runs identically - the live corpus lives on whichever machine the person dogfoods on.
 Reads are read-only; the export never writes to the app's own files.
 `--supervision-sessions` names pre-S7c archives only; its default is `<user-data>/supervision/sessions` for retained historical files.
 No supervision directory is required for a current export.
@@ -67,7 +77,14 @@ That run is staged and renamed into place and refuses a nonempty `--out` (exit 4
 - **`task`** and **`card`**: the `tasks` ⋈ `repos` posture and the card the escalation produced.
   Its descriptive `title` / `body` / `actions` come from the version at the outcome (`description_version`, with an explicit creation fallback when the outcome predates the card); `resolution_actions`, `chosen_effect`, and contact semantics come from the version at `resolved_at` (`resolution_version`).
   Missing versions stay `unknown`, never borrow a nearby shape.
-  The join also says who resolved it (`resolved_by`, from the record's actor-labelled timeline), gives a `resolution` of `open` / `acted` / `dismissed` / `retired`, and carries the person-confirmed duplicate label (`duplicate_of` / `duplicate_note` / `duplicate_at`, migration 25, stamped by `flag_duplicate`; `null` is no label, never a confirmed non-duplicate).
+  The join also says who resolved it (`resolved_by`,
+  from the record's actor-labelled timeline),
+  gives a `resolution` of `open` / `acted` / `dismissed` / `retired`,
+  and carries the person-confirmed duplicate label (`duplicate_of` / `duplicate_note` / `duplicate_at`,
+  migration 25,
+  stamped by `flag_duplicate`;
+  `null` is no label,
+  never a confirmed non-duplicate).
   Dispatch records carry the same three fields on their card joins.
 - **`label`**: `gold_verdict`, `weak`, `confidence`, explicit `unknown` / `basis`, the C3 miss fields, and the `evidence` behind it.
 
@@ -84,7 +101,27 @@ Databases predating `started_at` keep their historical shape-based reading.
 
 ### The rigor rollup
 
-`manifest.rigor` is its twin for how carefully the fleet shipped (delivery rigor phase 4): `by_rigor`, `reviews` with `by_verdict` and `by_risk`, `reviewed_changes`, `cap_hits`, `overrides_by_hold` (each override the person's words declared, counted under each hold kind it passed; `docs/agents-reach.md`), `overrides` (the same overrides one by one, oldest first, each with its task, time, holds, span, route and the one it replaced; `docs/agents-reach.md`), `named_yes_sends_by_hold` (each kept write sent with no card on a yes the helper named, counted under the hold it passed; `docs/agents-reach.md`), and `metrics` - the phase-4 numbers scored by the same `scripts/interaction-metrics.ts`, so a dogfood export and a replay report cannot disagree about what a review round or a cap hit is.
+`manifest.rigor` is its twin for how carefully the fleet shipped (delivery rigor phase 4):
+`by_rigor`,
+`reviews` with `by_verdict` and `by_risk`,
+`reviewed_changes`,
+`cap_hits`,
+`overrides_by_hold` (each override the person's words declared,
+counted under each hold kind it passed;
+`docs/agents-reach.md`),
+`overrides` (the same overrides one by one,
+oldest first,
+each with its task,
+time,
+holds,
+span,
+route and the one it replaced;
+`docs/agents-reach.md`),
+`named_yes_sends_by_hold` (each kept write sent with no card on a yes the helper named,
+counted under the hold it passed;
+`docs/agents-reach.md`),
+and `metrics` - the phase-4 numbers scored by the same `scripts/interaction-metrics.ts`,
+so a dogfood export and a replay report cannot disagree about what a review round or a cap hit is.
 `docs/delivery-rigor.md` "Numbers" is the one home of what each row counts.
 The inputs are records the app already writes: the work shape's `rigor`, the delivery facts (the PR, `ciRounds`, the caps), the `review` and `cap_reset` timeline events, the `note` rows that carry an override, a review task's own recorded report, and the merge cards.
 A database older than the tiers exports the same way - its shaped rows read as `quick`, it has no reviews, and every review number is `null` rather than zero.
@@ -116,7 +153,17 @@ See `docs/dispatch-extractor.md`.
 
 ## Tests
 
-`tests/export-corpus-corrections.test.ts` drives this **real CLI** over a fixture userData written in today's host shapes and asserts on the exported files: operational turns stay operational, a person turn that carried wakes keeps both halves, the current decision joins its work, a settle effect is not a steer, a withdrawal is not a dismissal, a card-shape class stays explicitly unknown, backup copies are excluded, history keeps its own contract version, each override is listed with its route and the one it replaced, and no planted credential survives in any field.
+`tests/export-corpus-corrections.test.ts` drives this **real CLI** over a fixture userData written in today's host shapes and asserts on the exported files:
+operational turns stay operational,
+a person turn that carried wakes keeps both halves,
+the current decision joins its work,
+a settle effect is not a steer,
+a withdrawal is not a dismissal,
+a card-shape class stays explicitly unknown,
+backup copies are excluded,
+history keeps its own contract version,
+each override is listed with its route and the one it replaced,
+and no planted credential survives in any field.
 
 `tests/export-corpus.test.ts` builds a fixture userData with the app's **own** migrations and stores (`openDatabase`, `TaskStore`, `CardStore`, `DecisionStore`) plus a fixture Pi JSONL, and proves the gate both ways: a packaged build with the flag unset (or set to anything but exactly `1`) exports nothing and creates no directory, and an unpackaged build - or a packaged one with `HEYGM_DEV_OBSERVE=1` - writes the expected JSONL.
 

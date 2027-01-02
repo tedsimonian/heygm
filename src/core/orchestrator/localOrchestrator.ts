@@ -41,7 +41,7 @@ import type { ModelRuntime } from "../pi/types";
  */
 
 export const LOCAL_ORCHESTRATOR_PROVIDER_ID = "local";
-/** The settings a headless run names (`HEYGM_<NAME>`, or the older `FM3000_<NAME>`; `@shared/envSettings`). */
+/** The settings a headless run names (`HEYGM_<NAME>`, `@shared/envSettings`). */
 export const LOCAL_ORCHESTRATOR_URL_SETTING = "LOCAL_ORCHESTRATOR_URL";
 export const LOCAL_ORCHESTRATOR_MODEL_SETTING = "LOCAL_ORCHESTRATOR_MODEL";
 export const LOCAL_ORCHESTRATOR_KEY_SETTING = "LOCAL_ORCHESTRATOR_KEY";

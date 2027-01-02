@@ -131,6 +131,8 @@ export const authored = new Set([
   ...RULES.flatMap((r) => [r.name ?? "", r.prompt]),
   // A tool's own name reads the same in every language.
   ...GAME_TOOLS.map((tool) => tool.name),
+  // So does the name of a service a game connects to.
+  ...["BugSplat", "Discord", "Firebase Crashlytics", "Gmail", "Sentry", "Slack"],
 ]);
 export function withSettings(home: Answers): Answers {
   return {

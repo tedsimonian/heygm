@@ -77,13 +77,7 @@ import {
   workTips,
   worktreeTree,
 } from "./unmergedWork";
-import {
-  type KeptWork,
-  keptRefFor,
-  keptRefsFor,
-  OLDER_SEEDED_REF,
-  SEEDED_REF,
-} from "./workspaceRefs";
+import { type KeptWork, keptRefFor, SEEDED_REF } from "./workspaceRefs";
 import { isMatchingWorktree, worktreePlace } from "./worktreePlace";
 import {
   copyToTakeBack,
@@ -211,13 +205,10 @@ export {
   KEPT_REF_PREFIX,
   type KeptWork,
   keptRefFor,
-  keptRefsFor,
   keptWorkSaid,
-  OLDER_KEPT_REF_PREFIX,
-  OLDER_SEEDED_REF,
   SEEDED_REF,
   sourceRefFor,
-  sourceRefPatterns,
+  sourceRefPattern,
 } from "./workspaceRefs";
 
 /**
@@ -690,7 +681,7 @@ export class WorkspaceService {
       await clearOtherFormat(dir, format, "The default workspace here", async (ref, commit) =>
         ref === "refs/heads/main"
           ? (await git(dir, ["rev-list", "--count", commit])) === "1"
-          : ref === SEEDED_REF || ref === OLDER_SEEDED_REF,
+          : ref === SEEDED_REF,
       );
     if (existsSync(join(dir, ".git"))) {
       try {
@@ -1427,14 +1418,11 @@ export class WorkspaceService {
       : await git(repoDir, ["rev-parse", `${tip}^{tree}`]);
     const ref = keptRefFor(taskId);
     let earlier = "";
-    // An earlier save, under GM 3000's name too, stays an ancestor.
-    for (const name of keptRefsFor(taskId)) {
-      try {
-        earlier = await git(repoDir, ["rev-parse", "--verify", "--quiet", `${name}^{commit}`]);
-        if (earlier) break;
-      } catch {
-        // The first save for this task, under this name.
-      }
+    // An earlier save stays an ancestor.
+    try {
+      earlier = await git(repoDir, ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`]);
+    } catch {
+      // The first save for this task.
     }
     if (
       earlier &&
@@ -1533,7 +1521,7 @@ export class WorkspaceService {
    * worktree and the branch, and this returns: deleting the tree itself -
    * with `node_modules`, tens of thousands of files and many seconds of
    * disk and CPU - happens in the background below the UI, so a settle
-   * never waits on it (character-jank scout, fm3000-character-anim-jank-s1).
+   * never waits on it (character-jank scout, character-anim-jank-s1).
    * A tree the rename cannot move is removed in place, as before.
    * `keepBranch` removes only the tree: the branch is the copy this Mac
    * holds of a task that runs on another computer (docs/work-mode.md,
