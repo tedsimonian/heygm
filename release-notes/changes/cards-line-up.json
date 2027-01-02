@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "cards-line-up",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Cards side by side line up",
+      "body": "On the Roadmap every step has the same height, and the switches in the Polish step stand in the middle of their boxes, whatever the length of their words.",
+      "noPicture": "The cards look the same as before and only line up.",
+      "noDocsSite": "No page describes where a card's buttons stand.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

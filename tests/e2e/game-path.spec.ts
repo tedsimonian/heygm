@@ -15,6 +15,7 @@ import { STORE_UPDATES } from "../../src/shared/game/storeUpdates";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SMALLEST_WINDOW } from "../../src/shared/smallestWindow";
 import { brokenOn } from "./axe";
+import { unevenCardRows } from "./cardRows";
 import { voiceSettled } from "./dictation";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
@@ -243,6 +244,8 @@ test("a first game goes from one box to a release, with a second round", async (
       expect(pages("release.md")).toContain("text on screen");
       expect(pages("release.md")).toContain("in their words: A mode for one hand");
       await picture(page, "15-polish");
+      // Steps, choices and switches side by side line up, whatever their words need.
+      await expect.poll(() => unevenCardRows(page)).toEqual([]);
       await choiceInSight(launched.app, page);
       await page.locator("[data-game-play]").click();
       await page.locator('[data-game-settle="wholeGame"]').click();

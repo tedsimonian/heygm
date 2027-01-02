@@ -114,6 +114,9 @@ This is the look of the body itself, and it must agree with both.
 - **Backgrounds:** the window is opaque on every desktop, the body painting `--bg-0` once; the app paints no other window-sized surface, gradient, texture or pattern.
   Pictures belong to the game and to the GM's world: the studio's board, the Roadmap's board, a drawn answer, a picture of the game.
   Panels stay chromeless on it and the voice input's shell is its hairline alone; cards paint solid `--bg-2` without blur; only modal overlays keep their own blur.
+- **Cards in a row:** cards side by side share one height, titles and words start at the top, and the buttons stand on one line at the bottom, so the space between grows and the buttons never move with the length of the words.
+  Mark the row `data-card-row` and the last part of each card, its buttons, `data-card-foot` (`src/renderer/src/design/cardRow.css`); a choice pressed as a whole has the row's height too.
+  `tests/e2e/every-screen.spec.ts` names a row that breaks it.
 - **Borders & cards:** 1px hairlines `--line-1`.
   Cards, stack peeks and card/thread pairs are solid `--bg-2`, with no backdrop blur, `--line-1` borders and the unchanged highlight/drop shadow.
   Legacy `--acrylic-*` names remain as material aliases.

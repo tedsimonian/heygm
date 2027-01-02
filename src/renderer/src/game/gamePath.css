@@ -382,7 +382,7 @@
       inset-block-start: var(--map-y);
       inset-inline-start: var(--map-x);
       width: 132px;
-      min-height: 136px;
+      min-height: 142px; /* one height, also for a step with no mark under its name */
       margin-inline: -66px 0;
       padding: 0 4px 8px;
       translate: 0 -50%;
@@ -586,6 +586,8 @@
   gap: var(--space-2);
 }
 .gm-now-switches li {
+  display: grid;
+  align-items: center;
   padding: 10px var(--space-3);
   border-radius: var(--game-box-corner);
   background: var(--game-panel);

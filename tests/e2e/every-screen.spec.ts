@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { SETTINGS_PAGE_IDS } from "../../src/shared/settingsLayout";
 import { brokenOn } from "./axe";
+import { unevenCardRows } from "./cardRows";
 import { observeElement } from "./frames";
 import { launchApp } from "./launch";
 import { openSettingsPlace, settingsTab } from "./settingsPlaces";
@@ -14,7 +15,7 @@ import { runFromSearch } from "./windowKeys";
  * axe-core against WCAG 2.2 A and AA (docs/testing/before-done.md).
  *
  * - Promised result: each screen opens, says something, logs no error, and
- *   every control has a name and readable colors.
+ *   every control has a name and readable colors, and cards side by side line up.
  * - Data: a new person's app with a model connected, and one small game for how it connects.
  * - Completion signal: each screen's own heading, or the page opened.
  * - Platform prerequisites: none beyond the hermetic launcher.
@@ -83,6 +84,7 @@ for (const theme of ["dark", "light"] as const) {
       const name = `${theme} ${screen}`;
       if (shots) await page.screenshot({ path: join(shots, `${name.replace(/\W+/g, "-")}.png`) });
       broken.push(...(await brokenOn(page, name, KNOWN)));
+      broken.push(...(await unevenCardRows(page)).map((fault) => `${name}: ${fault}`));
     };
     const topBar = (name: string) => page.getByRole("button", { name, exact: true });
     try {
