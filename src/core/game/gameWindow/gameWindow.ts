@@ -1,6 +1,5 @@
 import { execFile } from "node:child_process";
-import { existsSync } from "node:fs";
-import { mkdir, rm, symlink } from "node:fs/promises";
+import { access, mkdir, rm, symlink } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import type { EngineHere } from "@shared/engines";
@@ -87,7 +86,7 @@ export class GameWindows {
       await mkdir(data, { recursive: true });
       if (!(await copyGame(workingCopy, copy, ownOf(opener)))) return null;
       const parts = join(workingCopy, "node_modules");
-      if (existsSync(parts) && !existsSync(join(copy, "node_modules")))
+      if ((await there(parts)) && !(await there(join(copy, "node_modules"))))
         await symlink(parts, join(copy, "node_modules"), "junction");
       const picture = await this.photograph(startOf(copy, opener), savesIn(data), opener, stop);
       return stop.signal.aborted ? null : picture;
@@ -174,6 +173,12 @@ export class GameWindows {
     return seen.find((picture) => !isBlank(picture)) ?? null;
   }
 }
+
+const there = (path: string) =>
+  access(path).then(
+    () => true,
+    () => false,
+  );
 
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 

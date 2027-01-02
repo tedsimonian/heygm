@@ -72,6 +72,8 @@ export const LEDGER: Ledger = {
   "gm:game:look-art": windowOnly,
   "gm:game:play": windowOnly,
   "gm:game:playable": windowOnly,
+  // A Mac asks for its screen permission on its own screen.
+  "gm:game:allow-pictures": windowOnly,
   "gm:tasks:show": tool,
   "gm:update:status": windowOnly,
   "gm:update:check": windowOnly,

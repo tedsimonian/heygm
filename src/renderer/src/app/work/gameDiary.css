@@ -119,11 +119,8 @@
 /* The newest picture in the corner of the studio, beside the board and above the facts. */
 .gm-corner {
   position: absolute;
-  right: calc(
-    var(--space-4) -
-    var(--stage-shift, 0px) *
-    2
-  ); /* physical: the side place is on the right */
+  --corner-side: calc(var(--space-4) - var(--stage-shift, 0px) * 2);
+  right: var(--corner-side); /* physical: the side place is on the right */
   bottom: calc(var(--prompt-floor) + 112px);
   display: grid;
   gap: var(--space-3);
