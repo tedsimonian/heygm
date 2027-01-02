@@ -76,6 +76,7 @@ export const forkContribution: Scenario = () => {
                           alt: "A cyan panel with a dark cross",
                           inspected: true,
                           captureHead: head,
+                          takenWith: "The example's own build drew it.",
                           faults: [],
                         },
                       ],

@@ -1440,10 +1440,17 @@ export class AxiChannel {
     if (!browser || !OPS.has(op)) {
       return { text: "This task has no browser.", refused: "refused" };
     }
-    const asked = (message.input ?? {}) as { start?: object };
-    // A saved start runs in the folder the command's shell was in, as the channel knows it.
+    const asked = (message.input ?? {}) as { start?: object; url?: string };
+    // A saved start runs, and a page's file is found, in the folder the command's shell was in,
+    // as the channel knows it.
     const input = (
-      op === "navigate" && asked.start ? { ...asked, start: { ...asked.start, cwd } } : asked
+      op !== "navigate"
+        ? asked
+        : asked.start
+          ? { ...asked, start: { ...asked.start, cwd } }
+          : asked.url && !asked.url.includes("://")
+            ? { ...asked, folder: cwd }
+            : asked
     ) as never;
     try {
       const { image: _image, ...answer } = await (op === "pages"

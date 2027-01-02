@@ -34,6 +34,11 @@ export const presentationMediaSchema = z.strictObject({
   captureHead: head,
   /** Required when media was captured off its state's version: Before's base, After's head. */
   applicability: words.optional(),
+  /**
+   * How the author photographed the running result, for a picture the
+   * task's own browser did not take (`unphotographed`).
+   */
+  takenWith: words.optional(),
   /** A recording names its inspected still poster here; an image has none. */
   poster: z.string().min(1).max(4096).optional(),
 });

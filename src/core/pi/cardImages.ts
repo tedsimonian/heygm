@@ -44,6 +44,7 @@ import { hasHook, hasHookClass, hookAttributes, hookValue } from "@shared/codeNa
 import { scriptKind } from "@shared/plugins/frameBodyGuard";
 import { guardScript } from "@shared/plugins/frameWebRtc";
 import { Parser } from "htmlparser2";
+import { takenPictures } from "../browser/takenPictures";
 import { isProtectedFile, type ProtectedPlaces } from "../files/fileReach";
 import { readFont } from "../fontFormat";
 import { isGif, MAX_GIF_DEMO_BYTES, readDemoGif } from "../gifFormat";
@@ -215,6 +216,8 @@ export type CardPictureRoot = {
    * working copy.
    */
   evidenceDir?: string;
+  /** The sha256 of every picture the task's own browser took; absent, a story's pictures are not asked about. */
+  taken?: () => Promise<ReadonlySet<string>>;
   /** Closed places on this computer (`protectedPlaces`): no library or binary file is copied from one. */
   protectedPlaces?: ProtectedPlaces;
   /** The host's decoder for demo recordings; absent, a card that names one is refused. */
@@ -237,12 +240,13 @@ export function cardPictureRoot(spec: {
   mediaProbe?: MediaProbe;
   typefaceProbe?: TypefaceProbe;
 }): CardPictureRoot | undefined {
+  const { evidenceDir } = spec;
   return spec.picturesDir && spec.cwd && spec.taskId
     ? {
         worktree: spec.cwd,
         dir: spec.picturesDir,
         taskId: spec.taskId,
-        ...(spec.evidenceDir ? { evidenceDir: spec.evidenceDir } : {}),
+        ...(evidenceDir ? { evidenceDir, taken: () => takenPictures(evidenceDir) } : {}),
         ...(spec.protectedPlaces ? { protectedPlaces: spec.protectedPlaces } : {}),
         ...(spec.mediaProbe ? { probe: spec.mediaProbe } : {}),
         ...(spec.typefaceProbe ? { typefaceProbe: spec.typefaceProbe } : {}),
