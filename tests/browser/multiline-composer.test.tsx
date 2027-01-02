@@ -6,7 +6,7 @@ import { messageBox, messageBoxLocator, pasteText } from "./prompt";
 import { openSize, openWindow } from "./window";
 
 /**
- * The multi-line composer (fm3000-multiline-input-s1, PR 2; docs/composer.md).
+ * The multi-line composer (multiline-input-s1, PR 2; docs/composer.md).
  * The test drives the real field and reads what the window sent the core:
  * the keys add lines or send, text that arrives without a key moves the
  * code-block hint too, a short paste goes inline, Up brings the last turn

@@ -12,7 +12,7 @@ import {
 
 const DAY = 86_400_000;
 const NOW = new Date(2026, 9, 5, 15, 0).getTime();
-const FM = { id: "repo-gm", name: "gm-3000" };
+const FM = { id: "repo-gm", name: "heygm" };
 const WEB = { id: "repo-web", name: "Website" };
 
 /** A finished task, closed `daysAgo` days before now, costing `cost` dollars at about 2.3M tokens a dollar. */
@@ -29,7 +29,7 @@ const task = (
   ...more,
 });
 
-/** Thirty days of work with the week before them: gm-3000's builds grow dearer, Website's fixes stay flat. */
+/** Thirty days of work with the week before them: heygm's builds grow dearer, Website's fixes stay flat. */
 function month(): UsageTaskCosts {
   const tasks: UsageTaskCost[] = [];
   for (let day = 36; day >= 0; day--) {

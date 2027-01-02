@@ -15,14 +15,19 @@ There is no global switch for model choice or requested recovery moves.
 ### Which model reviews
 
 An independent review (rule R9, `avoidProvider` in `route()`) ranks among the models of providers other than its builder's at its level, so a second model family reads the change; with none there, it falls back to the builder's provider and says so.
-The exception is allowance (the person's near-floor answer): while a model of the builder's provider at that level is above the near-floor (10%, `STUDIO_NEAR_FLOOR_PERCENT`), the review leaves every other provider's model at or below it or on credits.
+The exception is allowance (the person's near-floor answer):
+while a model of the builder's provider at that level is above the near-floor (10%,
+`STUDIO_NEAR_FLOOR_PERCENT`),
+the review leaves every other provider's model at or below it or on credits.
 It then goes to another provider's model above the floor or with no reading, and stays on the builder's provider only when every other provider's model there is at or below the floor or on credits, ranking only the builder's models above the floor.
 With the builder's side at or below the floor too, the review goes to another provider as before.
 A model with no reading counts as unknown, never as nearly spent; a review never drops a level for any of this, premium stays out of automatic picks, and pins, a named model and a review's preferred model still come first.
 A review started on a named model is recorded under that model's rule R0, never R9, so Why this model says the person asked for it; when nothing serves the named model, the ladder that takes over still prefers another provider than the builder's.
 The same rule serves this Mac's pool, a computer's own pool, a reopen's route, an account switch that routes again, the repair assessment and every move of a started review (`TaskMoves.planMove` and the record's model menu, `TaskMoves.switchOptions`): the sign-in card's Move, `update_task unstick move`, a switch to a named level and a carry-on move all prepare the review's route away from the provider its builder's newest routing row chose, so a review moved off its own provider lands on its builder's only by this rule's exception; a switch to a named model keeps rule R0, as a start on one does.
 When the placement changed which model the review got, the routing row saves it as `selection.reviewer` (`kept` on the builder's provider, or `away` from it while a builder-provider model ranked ahead), with the model it passed over, and Why this model names that model.
-A person steers it through the GM: "review my changes with <model>" becomes a standing direction the reviewer question reads (`docs/decision-models.md`), and "move <task> to <model>" moves one running review (`update_task` `override_model_id`).
+A person steers it through the GM:
+"review my changes with <model>" becomes a standing direction the reviewer question reads (`docs/decision-models.md`),
+and "move <task> to <model>" moves one running review (`update_task` `override_model_id`).
 
 On upgrade from Dynamic routing Off, saved pins remain inactive until restored in Settings → Intelligence → Models.
 Projects previously set to Automatic stay at home until you choose Automatic again under Projects → Runs on.
@@ -30,13 +35,22 @@ Unstarted tasks with their own or inherited Automatic request stay at home; exis
 
 ## Pictures
 
-A helper's first turn carries the person's pictures its brief draws on (`docs/task-capture.md`, "Pictures stay with the task"): the task's own, those of the work its brief carries forward, and those of the message that started it.
+A helper's first turn carries the person's pictures its brief draws on (`docs/task-capture.md`,
+"Pictures stay with the task"):
+the task's own,
+those of the work its brief carries forward,
+and those of the message that started it.
 Routing reads the same sources (`briefCarriesPictures` in `src/core/orchestrator/studioBrief.ts`) and sets the turn's `needs.images` when any of those pictures still has its saved copy.
 Every start routes with it: a queued or spawned task's dispatch, Automatic's comparison of computers, and a review or repair assessment, whose basis is the builder whose pictures ride its brief.
 A candidate whose def takes text only is then skipped with its reason on the routing record (`src/core/routing/capability.ts`), so the task starts on a model that reads pictures instead of failing when its first prompt refuses them.
 When that skip drops the task below the level it asked for, or finds nothing there, and every model placed at that level reads text only, whatever its allowance, the route says so (`RouteResult.picturesUnread`, set by the engine beside `emptyBucket`, also a line in the routing reasons).
 A model there that reads pictures but has spent its allowance comes back at its reset, and so does one no def describes, so then the words stay the allowance's.
-The feed's downgrade line then says none of that level's models can read the pictures the task carries, a premium ask or a stronger-model retry is held with a status line in the level's words, such as `held: none of your on demand models reads pictures`, and the GM's `reasoning-wait` wake says no quota reset starts it: it waits until a model that reads pictures is placed at that level, unless the GM starts it lower.
+The feed's downgrade line then says none of that level's models can read the pictures the task carries,
+a premium ask or a stronger-model retry is held with a status line in the level's words,
+such as `held: none of your on demand models reads pictures`,
+and the GM's `reasoning-wait` wake says no quota reset starts it:
+it waits until a model that reads pictures is placed at that level,
+unless the GM starts it lower.
 That hold's gate carries its cause (`TaskGate.cause`: `pictures`, or `empty` when no model is placed at the level), so the task's record says the same in its attention box, its wait and its queue line rather than naming the level's allowance (`docs/task-record.md`, "A held task says why"); a hold whose cause changes sets the gate again.
 Whether a model reads pictures is the catalog's own label: its def lists `image` among its input, and a custom connection's model does only once its check proved **Reads pictures** (`docs/custom-api.md`).
 A model no runtime knows, such as Claude on its own client, is unknown rather than text only, so it stays a candidate.
@@ -58,15 +72,29 @@ An install signed in only to OpenRouter has nothing placed, so the slot record's
 Beside a subscription whose starter models are placed, OpenRouter's models arrive off and route only once placed or named; if that subscription's account is withheld, the same fallback reaches them.
 A provider the app does not offer, such as one in the base engine's own `models.json`, is still never a choice.
 Before any allowance is read, the quota catalog is empty: at launch until the first reading lands, or while none lands.
-Then every offered model's allowance is unknown, never zero, so routing admits a subscription's placed models by their slot alone too, ahead of a model nobody reads in the same slot, as their catalog rows would once a reading came back unknown.
+Then every offered model's allowance is unknown,
+never zero,
+so routing admits a subscription's placed models by their slot alone too,
+ahead of a model nobody reads in the same slot,
+as their catalog rows would once a reading came back unknown.
 Once the catalog has rows, a model it lacks keeps out and a spent one stays spent.
 
-Models no allowance is read for take turns inside a slot: nothing ranks one above another, so when the slot's leader is such a model, the start goes to the one among them whose newest chosen routing row is oldest, and a model never chosen goes first, in list order.
-Only models a person placed take turns (`ModelSlots.routable`'s `placed`); models the slot record's fallback placed keep list order, so an install signed in only to OpenRouter does not scatter its helpers across that whole catalog.
+Models no allowance is read for take turns inside a slot:
+nothing ranks one above another,
+so when the slot's leader is such a model,
+the start goes to the one among them whose newest chosen routing row is oldest,
+and a model never chosen goes first,
+in list order.
+Only models a person placed take turns (`ModelSlots.routable`'s `placed`);
+models the slot record's fallback placed keep list order,
+so an install signed in only to OpenRouter does not scatter its helpers across that whole catalog.
 A subscription in the same slot with a reading, or whose reading has not landed (above), still comes first, and an older model of a line among them sits out as same-line recency says.
 `Router` reads each one's newest chosen routing row (`DecisionStore.lastChosenIds`, seeking `decisions_routing_model_recent`) and passes them to the pure engine as `turns`.
 Every start, review, move, Automatic placement and named or pinned pick writes a routing row, so it counts as that model's turn, and each runs inside `Router.inOrder`, so the next one sees it; a restart keeps the turn because the record does.
-A preview writes nothing and never advances the turn; a resume keeps its model while a level holds it ("A model that left every level" below), the GM's model is picked once and kept, and the decision-model walk (`orderCandidates`) keeps pool order.
+A preview writes nothing and never advances the turn;
+a resume keeps its model while a level holds it ("A model that left every level" below),
+the GM's model is picked once and kept,
+and the decision-model walk (`orderCandidates`) keeps pool order.
 Such a choice records `decidedBy: runway-order` with `selection.turns`, and the models that took turns as candidates in the unknown band, so Why this model lists them and says they take turns.
 When routing finds no model for a local start, the local runtime can use its own default only if it serves a model of its own (`PiAuthService.servesAnyModel`).
 When routing chooses a model and no account can serve it, startup refuses unless the local runtime itself serves that exact standalone model.
@@ -75,12 +103,34 @@ When routing chooses a model and no account can serve it, startup refuses unless
 
 R10 maps classifier-owned `retrieval` to low: the whole task must ask for a fact, or how or why something is so, read from what this app can already read - the code and its history, the task record, the docs, and the current state of the computers, checks and GitHub runs it connects to (`docs/kind-classifier.md`).
 An answer that needs a cause traced across past runs, a computer the app does not reach, a reproduction, a measurement, the web or an outside report, an audit or a design excludes that route; ambiguous work still reaches R8 high.
-A retrieval helper is the person's quick answer: its card's first sentence answers the question as asked from what is inside that boundary, saying how sure it is, and it stops at the boundary rather than climbing on its own.
-When the answer stops short, the card ends with a line beginning "Quick answer." that says what was not checked and what Look deeper adds, and makes Look deeper the default, which the GM answers with a read-only research step built on that answer.
+A retrieval helper is the person's quick answer:
+its card's first sentence answers the question as asked from what is inside that boundary,
+saying how sure it is,
+and it stops at the boundary rather than climbing on its own.
+When the answer stops short,
+the card ends with a line beginning "Quick answer." that says what was not checked and what Look deeper adds,
+and makes Look deeper the default,
+which the GM answers with a read-only research step built on that answer.
 When its sources hold no meaningful answer, it shows no card and reports so, and the GM starts that research step at once.
-When its goal asks for something done rather than known - a comment or story published, something sent, merged, built or changed, or a merge card shown - it shows no card and hands the goal back with `needs_gm`, and the GM starts that work at once as asked, never as research.
-The classifier's retrieval boundary sorts such a goal as a change, never as any kind that delivers an answer; the hand-back catches one that reaches a quick answer anyway, such as a filed follow-up the GM starts as filed.
-A reply under its card that asks for more than those sources hold - how to do something, what is usual, a source past the reach, or an action - gets one sentence of what the sources establish, and may get one more from general knowledge that begins "Not checked here:"; then the helper closes its card and hands the reply to the GM with `needs_gm`, and the GM starts the work the person's words need at once, built on that answer.
+When its goal asks for something done rather than known - a comment or story published,
+something sent,
+merged,
+built or changed,
+or a merge card shown - it shows no card and hands the goal back with `needs_gm`,
+and the GM starts that work at once as asked,
+never as research.
+The classifier's retrieval boundary sorts such a goal as a change,
+never as any kind that delivers an answer;
+the hand-back catches one that reaches a quick answer anyway,
+such as a filed follow-up the GM starts as filed.
+A reply under its card that asks for more than those sources hold - how to do something,
+what is usual,
+a source past the reach,
+or an action - gets one sentence of what the sources establish,
+and may get one more from general knowledge that begins "Not checked here:";
+then the helper closes its card and hands the reply to the GM with `needs_gm`,
+and the GM starts the work the person's words need at once,
+built on that answer.
 The quick model answers in seconds and never climbs on its own; the hand-off is how a reply reaches a model that can solve it.
 The app marks every helper card from a retrieval task with a Quick answer chip (`Card.quick`, `isQuickAnswer`).
 R0 named models, R1a premium asks and R1b escalation remain above it, and pins, capability and availability keep their existing precedence and fallback.
@@ -92,7 +142,12 @@ Settings → Usage calls the saved kind “Lookups and explanations”, past loo
 
 The GM may request `intelligence` on spawn or create, the same typed choice program parts carry.
 R11 reads that request before kind, below named models, premium asks and escalation.
-A level a started task was switched to, the shape's `level_ask` (`docs/task-record.md`, "Switching a started task to another model"), goes ahead of that request in R11, since it is the person's or GM's later word on the task; On demand is a premium ask instead.
+A level a started task was switched to,
+the shape's `level_ask` (`docs/task-record.md`,
+"Switching a started task to another model"),
+goes ahead of that request in R11,
+since it is the person's or GM's later word on the task;
+On demand is a premium ask instead.
 A premium hint is never premium consent; without the person's premium ask it falls through to ordinary routing.
 `ongoing` declares that personal-workspace turns continue until explicitly finished, committing routine progress without a gm wake.
 The compatibility migration translates the retired `teach` kind into `ongoing: true`, `intelligence: high` and `kind: unclear` while keeping saved records and historical routing decisions.
@@ -105,7 +160,12 @@ With no slot record every model counts as held; a pool known to be empty, on thi
 While this Mac's pool is not yet read (`Router.poolRead`) - empty, or with the defaults leaving the model out while an account has not said what it serves - whether the defaults hold the model is not known: the conversation does not open and the task's lane holds, saying nothing, until the accounts said what they serve.
 A task whose approved builder rested asks first for the level its reopened conversation opened at (`keptLevel`): the builder's own, or a repair's, which routed as a grounded fix (R6, Normal) when it opened (`docs/forge.md`, "A repair of an approved change"); whether that model left every level, and which account resumes it, are judged by that level, never by a later repair's routing row (`keptOn`, `ModelReroutes.reopensOn`).
 The task also keeps the model when its newest routing choice served a model named, at its start or by a move, so a reopen never undoes the latest model the person asked for; the routing row records whether the named model was served (`named` in its facts), and a row from before that counts as named when its selection was decided by the name.
-Otherwise the task routes again on its own shape before its conversation opens (`ModelReroutes.routeAgainIfLeft`), inside `Router.inOrder`, as its start did - a review still prefers a provider other than its builder's (R9) - among the models where it opens: this Mac's, or that computer's own sign-ins (docs/work-mode.md, "Its own sign-ins").
+Otherwise the task routes again on its own shape before its conversation opens (`ModelReroutes.routeAgainIfLeft`),
+inside `Router.inOrder`,
+as its start did - a review still prefers a provider other than its builder's (R9) - among the models where it opens:
+this Mac's,
+or that computer's own sign-ins (docs/work-mode.md,
+"Its own sign-ins").
 The levels are read from the whole pool there, and a replacement no account there serves is passed over within them, so passing one over never lets the starter map stand in.
 A task on a custom connection routes only among that connection's models, on its account, so it never moves to another server on its own.
 When the replacement chosen left its level while its account was picked, the task takes the one routing picks now.
@@ -128,17 +188,59 @@ Words sent while such a reopen routes wait for it - the conversation is the task
 A sibling account a resume moves to is written, recorded and said only once the conversation on it is accepted.
 On this Mac the account picked must serve the replacement - on, connected, withheld by nothing, with allowance left, and listing it, or listing nothing while no sibling lists it (`AccountSelector.servesNow`) - or the replacement is passed over; it is marked selected only once that transaction committed (`AccountSelector.pickForSpawn`).
 On a computer that runs work the open carries that computer's account for the model, an account whose sign-in lists it ahead of one only inferred from its provider, and the effort routing chose, Quick care a rung lower unless an effort was chosen.
-A reopen or resume on a computer that runs work first only reattaches to a conversation still open there, which keeps whatever model it runs, routes nothing and records nothing; only an answer that it holds none routes again before a new conversation opens (docs/work-mode.md, "That computer restarts").
+A reopen or resume on a computer that runs work first only reattaches to a conversation still open there,
+which keeps whatever model it runs,
+routes nothing and records nothing;
+only an answer that it holds none routes again before a new conversation opens (docs/work-mode.md,
+"That computer restarts").
 A conversation this Mac refused there, one that opened on a model or account it does not take, is never reattached to: the next open on that computer opens anew (`ModelReroutes.refusedThere`), after this Mac restarts too, since the refusal is kept with the task's placed record (`PlacedLedger.keepRefused`) until a conversation there is accepted.
 A new conversation there is marked refused before it is asked, so one that opened when this Mac quit, or whose open failed, before it was accepted is never reattached to unchecked either.
 What an older computer answers, which may reattach or open anew, is checked as a new conversation, never taken as a live one.
 An older computer that answers it holds no conversation opens anew the same way, and the conversation it opens is read as a new one.
 The conversation then opens as a reopen does, and the newest routing row names a held model, so a later reopen keeps it and says nothing more.
-When no other model on the levels that an account there serves can take the task, its conversation does not open: the task waits, its lane holds (`ModelReroutes.waitsForModel`, a `model` lane hold, the `model-levels` hold in docs/delivery-rigor.md) and one timeline and feed line says so (`helperWaitsForModel`), said again only after the task routed again.
+When no other model on the levels that an account there serves can take the task,
+its conversation does not open:
+the task waits,
+its lane holds (`ModelReroutes.waitsForModel`,
+a `model` lane hold,
+the `model-levels` hold in docs/delivery-rigor.md) and one timeline and feed line says so (`helperWaitsForModel`),
+said again only after the task routed again.
 A restart that meets the wait stays on the task's lane as its restart reason, so it still opens a new conversation once a model can take it, after a relaunch too; a computer move's reopen waits without saying it could not reopen, and a waiting delivery spends none of its attempts.
-On a computer that runs work, a reopen after it restarted lets its helper here go instead, so the next message opens the conversation through the ordinary resume; so does one whose replacement runs on the other backend, one that computer did not confirm open, and one adopted on another model than it asked, which has no spec to open again.
-An older computer, one that cannot be asked only to reattach (`reattach-only-open.md`), could open a conversation it holds again on the model that left, so its reopen waits until that computer is updated or holds that conversation no more, whatever else could take the task, and its line says it needs an update (`helperWaitsForUpdate`); a message held meanwhile, and the task's paused line, give that same reason, as a wait while the accounts have not said what they serve gives that one (`ModelReroutes.modelWaitCause`); before a cleanup of words from outside there, which opens the conversation again by itself, the home lets go of its own session, so the next words open one checked as new.
-The wait ends when the task's routing choice, the levels, the pins, the slot record, whether this Mac's pool was read, any account's allowance - each of its scopes spent or not, or on credits, as the account pick reads it - the models this Mac's accounts list, what that computer last said of its sign-ins or a cut-off there whose reset passed, whether it opens only what it holds, or whether it holds the task's conversation open change, or when the task closes, and the next message or sweep tries again; a waiting restart is delivered then even with no helper held.
+On a computer that runs work,
+a reopen after it restarted lets its helper here go instead,
+so the next message opens the conversation through the ordinary resume;
+so does one whose replacement runs on the other backend,
+one that computer did not confirm open,
+and one adopted on another model than it asked,
+which has no spec to open again.
+An older computer,
+one that cannot be asked only to reattach (`reattach-only-open.md`),
+could open a conversation it holds again on the model that left,
+so its reopen waits until that computer is updated or holds that conversation no more,
+whatever else could take the task,
+and its line says it needs an update (`helperWaitsForUpdate`);
+a message held meanwhile,
+and the task's paused line,
+give that same reason,
+as a wait while the accounts have not said what they serve gives that one (`ModelReroutes.modelWaitCause`);
+before a cleanup of words from outside there,
+which opens the conversation again by itself,
+the home lets go of its own session,
+so the next words open one checked as new.
+The wait ends when the task's routing choice,
+the levels,
+the pins,
+the slot record,
+whether this Mac's pool was read,
+any account's allowance - each of its scopes spent or not,
+or on credits,
+as the account pick reads it - the models this Mac's accounts list,
+what that computer last said of its sign-ins or a cut-off there whose reset passed,
+whether it opens only what it holds,
+or whether it holds the task's conversation open change,
+or when the task closes,
+and the next message or sweep tries again;
+a waiting restart is delivered then even with no helper held.
 A move, a stop, a quit or a close that takes the task while it routes supersedes the reopen: it opens nothing, and the account it picked is recorded only with a move it commits.
 
 ## A start a spent allowance stops
@@ -150,7 +252,11 @@ The models it names are only those on the person's model list there (docs/model-
 They come in the person's placements' order: the level nearest the asked one first, the stronger level of two equally near, then listed models in no level; within that, the catalog's spend order, and the newer generation first where spend ties, as one provider's models on one shared reading do, never the ids' A to Z order (`RoomOffer`, `src/core/routing/spentAllowance.ts`).
 A provider the catalog cannot name, such as a custom connection with an allowance reader, is named by its reading's label, the name the person gave the connection, never its internal id.
 A provider spent by its spending budget carries that budget (`SpentAllowance.budgets`), so the served words say the allowance is a budget of so many US dollars a period, spent until the period ends, and the card says what it spent of the amount.
-On a computer that runs work, a sign-in held as spent there until its reset counts as spent the same way, even while that computer's own reading of it still shows room (`heldReadings`, docs/work-mode.md, "A task's model").
+On a computer that runs work,
+a sign-in held as spent there until its reset counts as spent the same way,
+even while that computer's own reading of it still shows room (`heldReadings`,
+docs/work-mode.md,
+"A task's model").
 Any other cause keeps its words: a computer holding no sign-in that can take the work is still told to sign one in.
 A premium ask or an escalation still waits on its level's reset instead, with the GM's `reasoning-wait` wake; an ordinary start never begins to wait silently.
 
@@ -159,15 +265,42 @@ whatever started them:
 a queued start,
 the GM's spawn or a Review first press,
 whose failed record goes and whose card then lists no task.
-The first one raises one card of the app's own, revised in place as later failures join it, listing the stopped tasks, when the allowance resets and a button for each of the first two models with room, "Run on GPT-6.2 Sol", beside "Wait for Claude", naming the spent provider, and says the choice covers later work it stops there until the reset, and that Wait keeps the listed tasks stopped until the reset, when the GM starts them; with no model that has room it is a note.
+The first one raises one card of the app's own,
+revised in place as later failures join it,
+listing the stopped tasks,
+when the allowance resets and a button for each of the first two models with room,
+"Run on GPT-6.2 Sol",
+beside "Wait for Claude",
+naming the spent provider,
+and says the choice covers later work it stops there until the reset,
+and that Wait keeps the listed tasks stopped until the reset,
+when the GM starts them;
+with no model that has room it is a note.
 With no reading of when the allowance resets, the card says so: a Run on choice covers only the tasks it lists, while Wait also holds later work it stops there until a reading shows the allowance back.
-A note with no reset to wait for asks nothing more once the GM hears, so a later stop, even of the same task, opens a group of its own and is told again; until then the note still goes once its work starts or a reading shows the allowance back.
+A note with no reset to wait for asks nothing more once the GM hears,
+so a later stop,
+even of the same task,
+opens a group of its own and is told again;
+until then the note still goes once its work starts or a reading shows the allowance back.
 A card that lists no task asks about the next starts there and says to start the stopped work again after choosing; with no reset to hold that choice until, it is a note naming the models with room.
 A card that lists tasks beside such a start, in either order, adds that line when it reads a reset, since its choice cannot start what it does not list.
 A card with nothing to choose sits at a note's priority, below every decision.
-The GM hears once per group (`spent-start`, docs/inbox.md), a few seconds after its first failure so starts the queue makes one after another are listed together, and no failure in the group sends its own `queued-start-failed`.
-The person's model is kept as the group's typed answer: every listed task still open with nothing running whose own stop found room on that model, among all its models with room and not only the three it names, is named it on its record, as the person's, and started as the person's Start.
-A listed task whose own stop did not, such as one whose project's Use on leaves out the account serving that model (`docs/subscriptions-tab.md`, "Use on"), stays on its usual route, unnamed, and the same wake with `notOn` tells the GM which tasks those are and that it hears again at the reset.
+The GM hears once per group (`spent-start`,
+docs/inbox.md),
+a few seconds after its first failure so starts the queue makes one after another are listed together,
+and no failure in the group sends its own `queued-start-failed`.
+The person's model is kept as the group's typed answer:
+every listed task still open with nothing running whose own stop found room on that model,
+among all its models with room and not only the three it names,
+is named it on its record,
+as the person's,
+and started as the person's Start.
+A listed task whose own stop did not,
+such as one whose project's Use on leaves out the account serving that model (`docs/subscriptions-tab.md`,
+"Use on"),
+stays on its usual route,
+unnamed,
+and the same wake with `notOn` tells the GM which tasks those are and that it hears again at the reset.
 Until the reset,
 model selection holds that answer for every later start the allowance would stop there (`decideHeld`):
 a queued start,
@@ -177,14 +310,33 @@ as a one-off pin,
 without a card.
 A premium ask or an escalation keeps its own route and waits for its level's reset, as above.
 Work that names a model keeps its own route too and waits for that model, as a named model does (below), since a pin to the person's model would read as the named one served.
-After Wait, each later start the allowance stops there is told on its own (`spent-start` with `left`), naming the person's choice so the GM neither asks again nor retries it before the reset, and joins the tasks the reset wake lists; no start begins to wait silently.
+After Wait,
+each later start the allowance stops there is told on its own (`spent-start` with `left`),
+naming the person's choice so the GM neither asks again nor retries it before the reset,
+and joins the tasks the reset wake lists;
+no start begins to wait silently.
 With no reading of when the allowance resets, Wait holds until a reading shows it back.
 A start already on the person's model that still found nothing is told one by one, as before.
 Each stopped task's notice also keeps the room it lacked, so a reading that shows room there starts it again by itself before the group is weighed, and the group lists only the tasks still on request (`docs/task-graph.md`, "A start that found no room").
-At the reset the card goes, and the GM hears once more which stopped tasks are still open with nothing running (`spent-start` with `reset`): it starts the ones still wanted, or after Wait every one of them (`waited`).
-The card never asks about work already running: when a listed task starts by any path (`StudioStarts.startTask`), closes or is dropped, the card is redrawn listing only the tasks still waiting, and once none waits and no unlisted press is held on it, it goes ("The stopped work has started"), ending the group unless a Run on choice holds; an emptied list never turns into the card for the next work.
+At the reset the card goes,
+and the GM hears once more which stopped tasks are still open with nothing running (`spent-start` with `reset`):
+it starts the ones still wanted,
+or after Wait every one of them (`waited`).
+The card never asks about work already running:
+when a listed task starts by any path (`StudioStarts.startTask`),
+closes or is dropped,
+the card is redrawn listing only the tasks still waiting,
+and once none waits and no unlisted press is held on it,
+it goes ("The stopped work has started"),
+ending the group unless a Run on choice holds;
+an emptied list never turns into the card for the next work.
 Each allowance reading for that computer - this Mac's quota refresh, or a computer that runs work sending its sign-ins - asks whether a start at the group's level would now route on its usual ladder there (`TaskPlacement.routesOnLadder`), with a listed task's own shape; when it would, the allowance is back before its predicted reset, and the group ends as at the reset, with "Its allowance is back" and the same wake with `back`.
-The GM may answer the card from the person's words (`app_change spent-start`, read with `app_state spent-start`): a model with room there runs the card's Run on, `wait` its Wait, and the card goes as answered; a model with no room or a computer and level with no card is refused.
+The GM may answer the card from the person's words (`app_change spent-start`,
+read with `app_state spent-start`):
+a model with room there runs the card's Run on,
+`wait` its Wait,
+and the card goes as answered;
+a model with no room or a computer and level with no card is refused.
 `close_card` still refuses the app's card, naming that action.
 The card names the reset in the app's language: the time on the same day, the weekday within a week, the date past it.
 The group and its answer are kept in memory: a restart withdraws the card it left, and the next stopped start asks again.
@@ -198,7 +350,10 @@ The saved values stay premium, high, medium and low; a person reads On demand, H
 On demand names the level a person asks for, since the app sorts no work into it on its own.
 A held task's wait and queue line name the level's models the same way ("Waiting for an on demand model with allowance"), never the saved value.
 The task record's Difficulty is the level the task's routing asked for, not the level that served it.
-The GM's tools still take the saved values; its models list heads each level with both, such as `high (Hard)` and `premium (On demand)`, and spawn_helper's `intelligence` rule tells it to say the person's word.
+The GM's tools still take the saved values;
+its models list heads each level with both,
+such as `high (Hard)` and `premium (On demand)`,
+and spawn_helper's `intelligence` rule tells it to say the person's word.
 
 ## Notes
 
@@ -209,7 +364,9 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
    High-slot placement is trusted fully (no reasoning skip).
    A def no runtime knows is UNKNOWN, not incapable.
    There is deliberately NO failure/incident ledger; the person cut it.
- - **Premium** (`PREMIUM_SLOT` / `AUTO_ROUTABLE_SLOTS` in `src/shared/modelSlots.ts`): a fourth slot above high that helper automatic selection NEVER picks - not in `route()`'s ladder or the cheap-first candidate walk (`src/core/routing/candidates.ts`, including its uncatalogued tail).
+ - **Premium** (`PREMIUM_SLOT` / `AUTO_ROUTABLE_SLOTS` in `src/shared/modelSlots.ts`):
+   a fourth slot above high that helper automatic selection NEVER picks - not in `route()`'s ladder or the cheap-first candidate walk (`src/core/routing/candidates.ts`,
+   including its uncatalogued tail).
    A review's preferred model may sit at premium: a standing direction naming it is the person's own choice, as a pin is, so `route()` takes it before the ladder, and an independent review's other-provider preference (R9) does not apply to it.
    The GM's Auto instead tries high → medium → premium → low across Pi and Claude in one pool; premium is its automatic fallback before low.
    A premium starter row (`claude-fable-5-2` on Claude, `gpt-6-astra` on Codex) is pinnable without a settings trip; studio never auto-picks it.
@@ -221,25 +378,75 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
    Pins bypass it - naming a model is its own placement.
    Per-account control is the account's pause, not a second toggle.
    Every skip and every rung lands in `routing_decisions` / `account_decisions`; never quiet it.
- - **The tier itself** is COMPUTED from the work's SHAPE, never judged (person-approved 2026-09-18, `fm3000-intelligence-bucket-routing-s1/report.md`).
+ - **The tier itself** is COMPUTED from the work's SHAPE, never judged (person-approved 2026-09-18, `intelligence-bucket-routing-s1/report.md`).
    Its two homes: `src/shared/routingPolicy.ts` is the shape (kind, basis, premium_ask, override_model_id, escalate_from, escalation) and the policy as DATA, so a later user override reads the same definition the way `model-slots` overrides `STARTER_SLOTS`; `src/core/routing/policy.ts` is `tierFor` - pure, reads no task text, and hands an `override_model_id` back as a pin because it knows no slot record (`Router.decide` resolves that pin's own slot as the tier).
    The kind comes from `KindClassifier` (`kindClassifier.ts`; the `none` implementation abstains, and `unclear` routes HIGH by the person's call), never from the engine and never from the GM.
    Premium stays unreachable automatically: only a person ask, the bounded escalation rung or a review's preferred model, which a standing direction names.
-   The spawn carries the facts (contract v2.8) and `TaskIntake.commission` builds the shape: it checks the basis against the record (done, or carrying an outcome - an unverified basis routes high; a verified basis routes `implement` work at medium under R4, with medium reasoning when served at medium; planning stays high under R2, and a grounded `fix` (R6) also routes medium) and stores the shape on `tasks.shape_json`, so a queued row dispatches from what it was commissioned with (a filed row takes a model the person names later through `update_task override_model_id`, contract v4.46, into the same field); the rule lands on `routing_decisions.rule` beside the shape's reason lines, and the C5 join carries `shape`/`tier`/`rule` as the classification's label.
-   A named model routes only when it can serve, which a spent allowance where the task runs rules out as it rules out no sign-in; otherwise every start waits for a computer that serves it - Automatic, which passes over a computer whose allowance for the named model is spent for one with room, This computer, a named computer, and Automatic's re-check of the computer it already chose - and the GM hears that once and asks the person, while a review's spawn is refused with the same ask, since a review has no queue to wait in (`docs/work-mode.md`, "Automatic starts"), so the GM hears that work the person named a model for has started only when the named one was not available or no model is recorded to confirm it, and then hears the model that took it (`src/core/orchestrator/namedModel.ts`, matched the way `Router.decide` matches the pin): the queued-started wake for work whose wait ended.
-   Work `spawn_helper` (a review included) or `update_task start_now` started behind its answer, whose answer returns once the task is recorded, before any model takes it, wakes the GM with `asked` only when it started on another model than the one named or with no model recorded; a start on the named model is no news, and the studio list in the GM's context names each started task's `model`.
+   The spawn carries the facts (contract v2.8) and `TaskIntake.commission` builds the shape:
+   it checks the basis against the record (done,
+   or carrying an outcome - an unverified basis routes high;
+   a verified basis routes `implement` work at medium under R4,
+   with medium reasoning when served at medium;
+   planning stays high under R2,
+   and a grounded `fix` (R6) also routes medium) and stores the shape on `tasks.shape_json`,
+   so a queued row dispatches from what it was commissioned with (a filed row takes a model the person names later through `update_task override_model_id`,
+   contract v4.46,
+   into the same field);
+   the rule lands on `routing_decisions.rule` beside the shape's reason lines,
+   and the C5 join carries `shape`/`tier`/`rule` as the classification's label.
+   A named model routes only when it can serve,
+   which a spent allowance where the task runs rules out as it rules out no sign-in;
+   otherwise every start waits for a computer that serves it - Automatic,
+   which passes over a computer whose allowance for the named model is spent for one with room,
+   This computer,
+   a named computer,
+   and Automatic's re-check of the computer it already chose - and the GM hears that once and asks the person,
+   while a review's spawn is refused with the same ask,
+   since a review has no queue to wait in (`docs/work-mode.md`,
+   "Automatic starts"),
+   so the GM hears that work the person named a model for has started only when the named one was not available or no model is recorded to confirm it,
+   and then hears the model that took it (`src/core/orchestrator/namedModel.ts`,
+   matched the way `Router.decide` matches the pin):
+   the queued-started wake for work whose wait ended.
+   Work `spawn_helper` (a review included) or `update_task start_now` started behind its answer,
+   whose answer returns once the task is recorded,
+   before any model takes it,
+   wakes the GM with `asked` only when it started on another model than the one named or with no model recorded;
+   a start on the named model is no news,
+   and the studio list in the GM's context names each started task's `model`.
    `tasks.difficulty` still holds the tier, computed now - an older row (or a recorded spawn in replay) is translated by `legacyShapeFromDifficulty`.
-   The GM may declare the kind; undeclared work comes from a model (`docs/kind-classifier.md`; the implementation is `DecisionKindClassifier` over the decision-model class, and the default answerer is the question's one-shot on the session contract (`session/questionSession.ts`), served by `pi/session.ts` or by its Claude twin `claude/session.ts` when the walk binds a Claude model): one bounded call on the cheapest slotted model, the cheap-first binding walk, a byte-stable versioned instruction, and fail-soft - every failure and the model's own abstention are `unclear`, which R8 still routes high, each naming itself in `kind_source` (`KIND_SOURCE`).
+   The GM may declare the kind;
+   undeclared work comes from a model (`docs/kind-classifier.md`;
+   the implementation is `DecisionKindClassifier` over the decision-model class,
+   and the default answerer is the question's one-shot on the session contract (`session/questionSession.ts`),
+   served by `pi/session.ts` or by its Claude twin `claude/session.ts` when the walk binds a Claude model):
+   one bounded call on the cheapest slotted model,
+   the cheap-first binding walk,
+   a byte-stable versioned instruction,
+   and fail-soft - every failure and the model's own abstention are `unclear`,
+   which R8 still routes high,
+   each naming itself in `kind_source` (`KIND_SOURCE`).
    It is skipped, with a `skipped:` source, exactly where the table decides above the kind (R0/R1a/R1b), runs at most once per row (`kindEstablished`), costs one row in `usage_events` under the task, and reaches no user surface.
    `pnpm score:kinds` scores the labelled fixtures and the hand labels in `tests/fixtures/kind-classifier/`; bump `KIND_CLASSIFIER_INSTRUCTION_VERSION` when the instruction text changes and re-run it.
    The routing numbers - tier distribution, classifier-source share, downgrade rate, escalations per lineage - have ONE home, `scoreRouting` in `scripts/interaction-metrics.ts`, fed by `ObservedDispatch` rows so the replay gate and the offline corpus export (`manifest.routing`) cannot disagree; a distribution has no good direction, so those metric rows are `direction: "either"` - written to the baseline, never graded by the gate - while the downgrade rate and the escalation depth still are.
-   Migration 35's `routing_decisions.served` is what makes a downgrade a join instead of a regex over the reasons prose, and Observe's helper header renders rule/tier/served/kind-stamp (`docs/dev-observe.md`) - the only surface in the app that shows them as recorded.
+   Migration 35's `routing_decisions.served` is what makes a downgrade a join instead of a regex over the reasons prose,
+   and Observe's helper header renders rule/tier/served/kind-stamp (`docs/dev-observe.md`) - the only surface in the app that shows them as recorded.
    The helper summary's reason line (below) says the same decision in the person's words.
- - **Escalation** is that ladder's one automatic rung and the PERSON opens it : `spawn_helper` carries `escalate_from` - no new tool, the count stays 24 - and the field is refused as text at the tool boundary on any turn that is not a person turn (`StudioDelegate.isPersonTurn`, the wake stamp `remember` reads), so a helper's own "I am blocked" never climbs; that report earns one decision card with a non-default premium way when it can serve, otherwise the stronger-model fallback when a rung remains, and only the person's click is the say-so (O2).
+ - **Escalation** is that ladder's one automatic rung and the PERSON opens it :
+   `spawn_helper` carries `escalate_from` - no new tool,
+   the count stays 24 - and the field is refused as text at the tool boundary on any turn that is not a person turn (`StudioDelegate.isPersonTurn`,
+   the wake stamp `remember` reads),
+   so a helper's own "I am blocked" never climbs;
+   that report earns one decision card with a non-default premium way when it can serve,
+   otherwise the stronger-model fallback when a rung remains,
+   and only the person's click is the say-so (O2).
    `resolveEscalation` in `workShape.ts` refuses before anything exists - an unknown task, one that never ran ("never on first dispatch"), a lineage past `maxEscalations` (2), or nothing above premium - then `applyEscalation` links the pair `discovered-from`, writes the two `escalated` timeline rows (the rejected attempt's is the move's ONE feed line; the supersede's own close is `feed: false`) and `supersedeAttempt` interrupts the attempt and closes it `dropped`/`superseded` with `escalated_to`, its worktree and branch retired like any close but ALWAYS saved first on its kept ref, which the brief names (O1).
    Discard, rework and cancel share a best-effort close of the abandoned attempt’s open pull request; success or a failure is recorded on its timeline, and a host failure never prevents local cleanup.
    A failed turn closes its task but never its pull request, which stays open for the person to merge, close or carry on in a fresh attempt.
-   A stronger-model retry of a failed task leaves that pull request open, and its brief names the pull request, its link and branch, so the fresh helper decides whether to build on top of it or overwrite it (`EscalationBriefFacts.previousPullRequest`).
+   A stronger-model retry of a failed task leaves that pull request open,
+   and its brief names the pull request,
+   its link and branch,
+   so the fresh helper decides whether to build on top of it or overwrite it (`EscalationBriefFacts.previousPullRequest`).
    Discarding the failed task closes it (`TaskDrop.drop`), even though the task itself is already closed, unless an open task, such as that retry, now delivers through the same pull request; the discard's answer then names that task.
    Existing closed tasks are not revisited.
    The fresh row inherits kind, basis, repo and parent; a clicked premium way also carries `premium_ask` and stamps premium as the floor (R1a outranks R1b), while a stronger-model click takes the next rung.
@@ -257,22 +464,62 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Settings → Intelligence → Models offers a reasoning menu beside each model in each used level.
   An explicit provider/model/served-level choice overrides that default, after routing, and keeps its chosen level under Quick care, bounded by the executing backend's capabilities.
   A reasoning effort the person named for the task (`override_reasoning` on its shape) outranks that choice for this task alone and is treated the same way; the Settings choice is unchanged.
-  Persistent, OpenAI's level above Max, opens at Max and goes as Persistent per request (`docs/model-lists.md`, "Persistent"); Quick care steps a Settings Persistent down to Max, and a Persistent the person named stays.
+  Persistent,
+  OpenAI's level above Max,
+  opens at Max and goes as Persistent per request (`docs/model-lists.md`,
+  "Persistent");
+  Quick care steps a Settings Persistent down to Max,
+  and a Persistent the person named stays.
   An inherited choice whose derived rigor is Quick moves one offered rung below that clamped level, if possible.
   Standard and reviewed rigor, answers, reviewers and the personal workspace do not step down.
   A named model or premium ask with inherited reasoning still takes the adjustment; an escalation raises the slot first.
   Every reopen of a conversation works the level out again from the task's own effort, the Settings choice and the level's default, so a resumed conversation opens at the level that holds when it reopens; a change of a started task's effort reopens its conversation at the end of the running turn (`docs/task-record.md`, "Changing a started task's effort").
-  The session says what it opened at (`ModelSession.reasoning()`, an earlier task: the level after the cap and the Quick step, why it is lower - `quick` or `capped` - `off` for a model the runtime marks as not reasoning, `default` where the app sends no level and the model keeps its own: Claude where it sends none, and a custom connection's model with no reasoning profile), the supervisor records it on the `dispatched` timeline row beside the model, and on the line of a reopen that carried out a change of effort, and `TaskDetail.reasoning` carries the newest one while the record still names that model; the helper summary shows it.
+  The session says what it opened at (`ModelSession.reasoning()`,
+  an earlier task:
+  the level after the cap and the Quick step,
+  why it is lower - `quick` or `capped` - `off` for a model the runtime marks as not reasoning,
+  `default` where the app sends no level and the model keeps its own:
+  Claude where it sends none,
+  and a custom connection's model with no reasoning profile),
+  the supervisor records it on the `dispatched` timeline row beside the model,
+  and on the line of a reopen that carried out a change of effort,
+  and `TaskDetail.reasoning` carries the newest one while the record still names that model;
+  the helper summary shows it.
 - Same-tier routing order: spend priority first (the scope whose paid allowance is most on track to expire unused; a known signal, even negative, outranks an unmeasurable one, and unknown is NEVER zero), then a newer id within the same model line (dotted/dashed version tokens; the line is the id's prefix AND suffix around the version, so gpt-5.6-luna never outranks gpt-5.3-codex-spark) still overrides; unmeasurable candidates keep runway order, except that models no allowance is read for take turns ("Models no allowance is read for" above) (`newerId` + the ranked pool in `src/core/routing/routingEngine.ts`; the account pick in `accountPolicy.ts` ranks the same way).
-  A studio task ranks by allowance band first (`spendBand` and `compareBandRank` in `src/shared/quotaSignals.ts`), decided from the raw, model-scoped reading before any placed-work charge: room (above the near-floor, a known score projected to last through every reset), conserve (above the near-floor, projected to run out first), near-floor (a known allowance at or below `STUDIO_NEAR_FLOOR_PERCENT`, 10%), then unknown (no usable, fresh reading), then credits (a spent allowance whose account keeps going on credits, `docs/quota.md` "Keep going on credits"; the published model choice names it `near_floor` with `onCredits`).
+  A studio task ranks by allowance band first (`spendBand` and `compareBandRank` in `src/shared/quotaSignals.ts`),
+  decided from the raw,
+  model-scoped reading before any placed-work charge:
+  room (above the near-floor,
+  a known score projected to last through every reset),
+  conserve (above the near-floor,
+  projected to run out first),
+  near-floor (a known allowance at or below `STUDIO_NEAR_FLOOR_PERCENT`,
+  10%),
+  then unknown (no usable,
+  fresh reading),
+  then credits (a spent allowance whose account keeps going on credits,
+  `docs/quota.md` "Keep going on credits";
+  the published model choice names it `near_floor` with `onCredits`).
   So Claude at 20% that runs out still outranks Codex at 4%, whatever their scores: the larger remaining allowance is spent before a near-floor one.
   Inside a band the placed-work-adjusted spend priority orders candidates, and a placed-work charge never moves a candidate between bands.
   Recency overrides only inside the leader's band, and the reasons name a higher-scored model passed over because of its band.
   A model on credits stays at its level ahead of every weaker one, and the reasons and Why this model say it keeps going on credits.
   The GM and the decision models keep the three groups of `compareSpendRank` (lasts through every reset, runs out first, unmeasurable); only studio routing and the studio account pick read the bands.
-  Nothing becomes ineligible for it: pins, slots, capability, the 0% exclusion and the fallback ladder are unchanged, and a running helper keeps its model; the reviewer's provider changes only as "Which model reviews" above says.
+  Nothing becomes ineligible for it:
+  pins,
+  slots,
+  capability,
+  the 0% exclusion and the fallback ladder are unchanged,
+  and a running helper keeps its model;
+  the reviewer's provider changes only as "Which model reviews" above says.
   The model catalog's best account per model, a computer's own pool and the account pick rank the same way.
-- A task on a computer that runs work routes among that computer's own subscriptions, never this Mac's (`docs/work-mode.md`, "A task's model"): `Router.decide` takes a `pool` in place of this Mac's models and quota catalog, the slot record, pins and the ladder read it as they read this Mac's own, and its reasons name it.
+- A task on a computer that runs work routes among that computer's own subscriptions,
+  never this Mac's (`docs/work-mode.md`,
+  "A task's model"):
+  `Router.decide` takes a `pool` in place of this Mac's models and quota catalog,
+  the slot record,
+  pins and the ladder read it as they read this Mac's own,
+  and its reasons name it.
   No account of this Mac's is selected for such a task.
   A sign-in there with a typed cut-off standing on it, as its rows say, leaves that pool as a withheld account here leaves this Mac's; when nothing else there serves and a lost sign-in or a refusal holds it, the task waits for that sign-in rather than starting, while a spent allowance stops the start as above ("A start a spent allowance stops").
 - Serveability (`docs/quota.md` "The cut-off on the account"): an account withheld by a fact beside its credential - no client to run it, or a standing `refused` / `signed_out` cut-off - leaves the routing pool (`AccountVault.availableModelsByAccount`), is never the flagship, and is skipped by account selection with `withheld (<reason>)` in the spawn's `account` row, which also names a withheld account of another provider that routing never reached.
@@ -288,16 +535,33 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   The line then says that provider's models in the slot are paused until you sign in again, while it refuses your sign-in, or because it cannot run on this computer.
   With no withheld cause, a task whose pictures that slot's models cannot read gets a line saying so (`RouteResult.picturesUnread`, "Pictures" above).
   Otherwise, including when the withheld model's own allowance is spent, the line says that slot's models have used up their allowance.
-- **A move leaves a provider out**: `withoutProvider` removes one provider from what may serve - the available models, a computer's unlisted ones and the pins - with no fallback to it, unlike R9's `avoidProvider`, and adds a reason line naming it.
+- **A move leaves a provider out**:
+  `withoutProvider` removes one provider from what may serve - the available models,
+  a computer's unlisted ones and the pins - with no fallback to it,
+  unlike R9's `avoidProvider`,
+  and adds a reason line naming it.
   A started task moving off the provider that failed it routes this way on its own shape, and finds nothing when only that provider serves (`docs/task-record.md`, "Moving a started task to another provider").
 - **Why this model** (person's pick 2026-10-01): the task record says why its model was chosen, under its Why this model disclosure since an earlier task (`docs/studio-stage.md` "The summary").
   `modelReasonOf` (`src/core/routing/modelReason.ts`) builds `TaskDetail.modelReason` from the TYPED columns of the task's newest routing decision that chose something - `rule`, `bucket`, `served` - beside the shape it was made from (the kind for R2, the basis key for R4/R6, the rejected attempt for R1b, the builder for a review, whether another provider than the builder's served an R9 review, read off the builder's own decision at that time, and `kept` when the decision's saved `selection.reviewer` says the review stayed on the builder's provider for allowance).
   It never reads the reasons prose.
   Two facts are derived at the read because the row has no column for them: `named` (R0, and the served model is the one the shape named) and `pinned` (the served model is a current Settings pin, which outranks every slot).
   It is absent when the task never routed, when the row predates the rule column, or when the record's model is not the one the decision chose, so the line never explains a model the helper is not on.
-  The record's model follows the model that answers: when Claude Code moves a helper to another model, the record names it and the routing ledger keeps the router's decision as it was made (`docs/claude-client.md`, "The model that answers").
-  `modelReasonLine` (`src/shared/modelReason.ts`) is the one wording: the person's own choice first ("You asked for this model", "You pinned this model in Settings"), then a slot that could not serve ("None of your models for hard tasks could take it"), then the rule's reason ("Building from the plan in PI3-419").
-  Since an earlier task the line never leads with the level: the task record shows the task's Difficulty, the level its routing asked for, and the reasoning as their own labeled values, and the footnote says why the reasoning is lower ("Reasoning one step lower for Quick care.", `reasoningNote`); the summary shows the Difficulty badge beside the model.
+  The record's model follows the model that answers:
+  when Claude Code moves a helper to another model,
+  the record names it and the routing ledger keeps the router's decision as it was made (`docs/claude-client.md`,
+  "The model that answers").
+  `modelReasonLine` (`src/shared/modelReason.ts`) is the one wording:
+  the person's own choice first ("You asked for this model",
+  "You pinned this model in Settings"),
+  then a slot that could not serve ("None of your models for hard tasks could take it"),
+  then the rule's reason ("Building from the plan in PI3-419").
+  Since an earlier task the line never leads with the level:
+  the task record shows the task's Difficulty,
+  the level its routing asked for,
+  and the reasoning as their own labeled values,
+  and the footnote says why the reasoning is lower ("Reasoning one step lower for Quick care.",
+  `reasoningNote`);
+  the summary shows the Difficulty badge beside the model.
   The task record draws the steps that chose the model under its Why this model disclosure, with this line and why one model won over another inside a slot (band, spend priority, recency) as the drawing's accessible name ("Why this model on the task record" below); the summary shows neither.
 
 ## Read-only computer evaluation
@@ -324,7 +588,10 @@ The resolver says which platform fields it filled from the home's own (`inherite
 An unknown home platform or an empty intersection admits nothing.
 A working copy requires git; every other tool must be declared by identity, never discovered by parsing task text.
 The caller supplies typed access to the particular project and the tools on each computer; missing or unknown facts exclude that computer.
-A project read that only ran out of time (`projectUnanswered`) still excludes it, but `evaluatePlacement` compares that computer for room too, so a wait reads room while room also refuses it (`waitRejections`, `docs/work-mode.md`).
+A project read that only ran out of time (`projectUnanswered`) still excludes it,
+but `evaluatePlacement` compares that computer for room too,
+so a wait reads room while room also refuses it (`waitRejections`,
+`docs/work-mode.md`).
 Project configuration and task tools persist declarations through their existing owners; `AutomaticPlacement` collects fresh compatibility facts before using this seam.
 
 The profile is independent of model-routing kind: a research task may use a browser, and a build may launch large tools.
@@ -416,7 +683,10 @@ A task already beyond that average uses the average of finished tasks costing at
 Missing costs do not become zero-cost samples.
 Each allowance window learns points per listed-price dollar from its cycle's drop and the same sign-in's usage between those readings, once the pooled drop reaches three points.
 Grok and Codex sign-ins pool by provider, while Claude pools by provider-reported login, falling back to the individual sign-in when it names no login.
-Drops and usage are summed across those sign-ins, including the GM's calls in usage; this deliberately counts shared Grok/Codex meters twice when two sign-ins report the same drop, as accepted in question 6.
+Drops and usage are summed across those sign-ins,
+including the GM's calls in usage;
+this deliberately counts shared Grok/Codex meters twice when two sign-ins report the same drop,
+as accepted in question 6.
 Each window has its own price, and a model-specific window counts only matching model usage.
 A reset or top-up begins a new observation interval; the last learned price remains available across resets and restarts.
 Duplicate, older, stale and failed readings do not advance learning.
@@ -432,21 +702,72 @@ Automatic placement commits its chosen route in the existing transaction, so the
 
 ## Why this model on the task record
 
-The task record's fact strip ends with a Why this model disclosure (person's pick A with the note to fold the model's reason into it and keep it off the hover preview; `ModelWhy` in `src/renderer/src/design/core/TaskFacts.tsx`); the helper summary shows none of it.
-Since an earlier task (person's pick A, steps in a row with allowance bars in the model box) it draws the three steps that chose the model, left to right: 1 Kind, the kind of work in words and what about it set the level; 2 Difficulty, the level it asked for, struck through beside the level that served when it fell, and why; 3 Model, the chosen model lit, with its allowance as a bar against the near-floor and its percent, why it won, its reading age, reset and any budget or placed-work estimate.
+The task record's fact strip ends with a Why this model disclosure (person's pick A with the note to fold the model's reason into it and keep it off the hover preview;
+`ModelWhy` in `src/renderer/src/design/core/TaskFacts.tsx`);
+the helper summary shows none of it.
+Since an earlier task (person's pick A,
+steps in a row with allowance bars in the model box) it draws the three steps that chose the model,
+left to right:
+1 Kind,
+the kind of work in words and what about it set the level;
+2 Difficulty,
+the level it asked for,
+struck through beside the level that served when it fell,
+and why;
+3 Model,
+the chosen model lit,
+with its allowance as a bar against the near-floor and its percent,
+why it won,
+its reading age,
+reset and any budget or placed-work estimate.
 Under the chosen model sit the other models weighed at that level, each with its bar and why it did not take the work, dimmed when it could not (used up, cannot serve this turn, left out as the builder's provider, passed over for allowance), then how many offered models sit at no level.
 Kind and level are words (`src/shared/modelWhy.ts`), never the rule id or the classifier's stamp, which stay in Observe; the reason's sentence and the allowance's sentence (`modelReasonLine`, `modelChoiceLine`) are the drawing's accessible name.
 A named model draws Kind and Difficulty dashed as Not used; below 560 px the Model step moves under the other two.
 A model read from a spending budget names it beside its allowance, what it spent of the amount this period (`budget` on the candidate fact, `docs/quota.md`, "A spending budget").
 For a review whose provider the reviewer placement changed, the sentence names the model it passed over instead (`ModelChoice.reviewer`, the candidate marked `passedOver`): the other provider's model at the floor or on credits, or the builder's model that ranked ahead; and a pick that beat an avoided model is never called the only model.
 `modelChoiceOf` (`src/core/routing/modelChoice.ts`) builds `TaskDetail.modelChoice` from the same routing row `modelReasonOf` reads, and only while the record's model is the one it chose.
-The routing row's candidate facts carry each model's band, the score it ranked by, the raw score when placed work changed it, the account whose reading it used, when that reading was taken, when its limiting window resets and, for a budget's reading, the budget, and since an earlier task the levels the model is placed at and its outcome (`chosen`, `could-take`, `used-up`, `cannot-serve`, `not-reached`, `reviewer`, `allowance` or `turns`), for every placed model the router weighed or never reached; its `unplaced` counts the offered models at no level, and its `selection` records the facts version, what decided (`named`, `pinned`, `band`, `spend-priority`, `recency`, `runway-order` or `only-candidate`), the near-floor percent, the computer, when models no allowance is read for took turns, `turns`, and, when the reviewer placement changed a review's pick, `reviewer` (`kept` or `away`, with the model it passed over).
+The routing row's candidate facts carry each model's band,
+the score it ranked by,
+the raw score when placed work changed it,
+the account whose reading it used,
+when that reading was taken,
+when its limiting window resets and,
+for a budget's reading,
+the budget,
+and since an earlier task the levels the model is placed at and its outcome (`chosen`,
+`could-take`,
+`used-up`,
+`cannot-serve`,
+`not-reached`,
+`reviewer`,
+`allowance` or `turns`),
+for every placed model the router weighed or never reached;
+its `unplaced` counts the offered models at no level,
+and its `selection` records the facts version,
+what decided (`named`,
+`pinned`,
+`band`,
+`spend-priority`,
+`recency`,
+`runway-order` or `only-candidate`),
+the near-floor percent,
+the computer,
+when models no allowance is read for took turns,
+`turns`,
+and,
+when the reviewer placement changed a review's pick,
+`reviewer` (`kept` or `away`,
+with the model it passed over).
 A model the person named or pinned shows that reason and no comparison; a choice recorded before the bands reads "Comparison not recorded".
 `modelReasonOf` adds the work's kind, whether it is an operation, and why a level that fell could not serve (`fell`: no model placed there, every one used up, none could serve this turn, or a mix), read from those outcomes; `modelChoiceOf` adds the models that could not take the work (`dropped`) and `unplaced`.
 A row saved before levels and outcomes draws what it holds: the models its saved status marks are dimmed with that outcome (used up, left out as the builder's provider), there is no count at no level, and a level that fell reads "No model at that level could take it".
 The projection reads only what was saved when the choice was made, so a later reading, a refresh or a restart never rewrites it.
 
-The studio account the model ranking reads is the account the task binds: at home `AccountSelector.studioAccount` previews the same model-scoped, pin-first, reserve-respecting choice `selectForSpawn` records, and on a computer that runs work the pool's own binding for that model.
+The studio account the model ranking reads is the account the task binds:
+at home `AccountSelector.studioAccount` previews the same model-scoped,
+pin-first,
+reserve-respecting choice `selectForSpawn` records,
+and on a computer that runs work the pool's own binding for that model.
 
 ## Operations
 

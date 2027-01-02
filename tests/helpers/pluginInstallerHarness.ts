@@ -205,7 +205,7 @@ export function manifest(overrides: Record<string, unknown> = {}): string {
 }
 
 export const PANEL =
-  'import type { PanelProps } from "@gm/contracts";\nexport default function Panel(props: PanelProps) { return props.id; }\n';
+  'import type { PanelProps } from "@heygm/contracts";\nexport default function Panel(props: PanelProps) { return props.id; }\n';
 
 /**
  * A panel that, if anything ever EXECUTED it in the core, would write the

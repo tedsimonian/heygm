@@ -1,13 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { OWN_IDENTITY, readSpellings, type Spelling } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
-import {
-  BUILD_FLAVOR_KEY,
-  type BuildFlavor,
-  OLDER_BUILD_FLAVOR_KEY,
-  userDataFolderOf,
-} from "@shared/userDataFolders";
+import { BUILD_FLAVOR_KEY, type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 
 /**
  * Which userData directory this process opens (src/shared/userDataFolders.ts
@@ -32,8 +26,6 @@ export type UserDataInput = {
   appData: string;
   /** The app's own package.json, read only for a packaged build. */
   readAppPackageJson: () => string;
-  /** Whose folders this run opens (`folderSpellingFor`); this build's own unless given. */
-  spelling?: Spelling;
 };
 
 export function chooseUserDataDir(input: UserDataInput): UserDataChoice {
@@ -43,26 +35,7 @@ export function chooseUserDataDir(input: UserDataInput): UserDataChoice {
   if (isolated) return { kind: "isolated", dir: isolated };
   if (input.hasUserDataDirSwitch) return { kind: "switch" };
   const flavor = runFlavor({ ...input, isolated: false });
-  const spelling = input.spelling ?? OWN_IDENTITY;
-  return { kind: "flavor", flavor, dir: join(input.appData, userDataFolderOf(spelling, flavor)) };
-}
-
-/**
- * Whose data folders this run opens: this build's own identity's
- * (`OWN_IDENTITY`, `@shared/codeNames`). A development run may stand in HeyGM's with
- * `HEYGM_FOLDER_SPELLING=gm`, so it opens `heygm` and first moves
- * `gm-3000` into it: the one-time move, rehearsed on a throwaway
- * home (docs/saved-data-compatibility.md, "The one-time move"). A packaged
- * app ignores it.
- */
-export function folderSpellingFor(input: {
-  packaged: boolean;
-  env: Record<string, string | undefined>;
-}): Spelling {
-  if (input.packaged) return OWN_IDENTITY;
-  return (
-    readSpellings([settingFrom(input.env, "FOLDER_SPELLING")?.trim() ?? ""])?.[0] ?? OWN_IDENTITY
-  );
+  return { kind: "flavor", flavor, dir: join(input.appData, userDataFolderFor(flavor)) };
 }
 
 /**
@@ -128,11 +101,7 @@ export function windowStaysHidden(input: {
 export function packagedFlavor(readAppPackageJson: () => string): BuildFlavor {
   try {
     const parsed: unknown = JSON.parse(readAppPackageJson());
-    if (
-      parsed &&
-      typeof parsed === "object" &&
-      [BUILD_FLAVOR_KEY, OLDER_BUILD_FLAVOR_KEY].some((key) => Reflect.get(parsed, key) === "dev")
-    ) {
+    if (parsed && typeof parsed === "object" && Reflect.get(parsed, BUILD_FLAVOR_KEY) === "dev") {
       return "dev";
     }
   } catch {}

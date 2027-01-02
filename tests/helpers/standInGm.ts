@@ -1,7 +1,6 @@
 import { appendFileSync, chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { shellWord } from "../../src/core/devices/joinCommand";
-import { RETIRED_PROFILE_MARKER } from "../../src/core/storage/retiredProfile";
 import {
   type BackgroundState,
   type WorkOutcome,
@@ -165,8 +164,7 @@ export function standInGm(
       "  while IFS= read -r M; do",
       '    case "$M" in',
       `      *'"forwarded"'*) echo "forwarded $S/s" >> "$R"; printf '{"gm":"route","v":1,"agent":"%s"}\\n' ${shellWord(background.agent === "unavailable" ? "unknown" : (background.agent ?? "running"))}${background.agent === "unavailable" ? `; printf '{"gm":"agent","v":1,"agent":"unavailable"}\\n'` : ""};;`,
-      // Its folder retired - moved into a newer app's - it says so and ends, as the real controller does.
-      `      *'"beat"'*) echo "beat $S/s" >> "$R"; if [ -f "$(dirname "$HEYGM_WORK_MODE_DATA_DIR")/${RETIRED_PROFILE_MARKER}" ]; then printf '{"gm":"refused","reason":"moved"}\\n'; exit 0; fi;;`,
+      `      *'"beat"'*) echo "beat $S/s" >> "$R";;`,
       "    esac",
       "  done",
       "  exit 0",
@@ -181,7 +179,7 @@ export function standInGm(
       "IFS= read -r M",
       String.raw`L="$(printf '%s' "$M" | sed -n 's/.*"link":"\([^"]*\)".*/\1/p')"`,
       String.raw`SOCK="$(printf '%s' "$M" | sed -n 's/.*"socket":"\([^"]*\)".*/\1/p')"`,
-      `case "$L" in heygm://* | gm3000://*) echo "${STAND_IN_RECORD.link}" >> "$R";; esac`,
+      `case "$L" in heygm://*) echo "${STAND_IN_RECORD.link}" >> "$R";; esac`,
       `[ -n "$SOCK" ] && echo "${STAND_IN_RECORD.socket}" >> "$R"`,
       "Q=\"$(printf '%s' \"$L\" | sed 's/^[^?]*?//')\"",
       "get() { printf '%s' \"$Q\" | tr '&' '\\n' | sed -n \"s/^$1=//p\"; }",

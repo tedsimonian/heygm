@@ -5,11 +5,19 @@ This page owns that data, who writes it, the checks on it, the version tracking,
 
 ## Who writes what
 
-- **The change author** (normally the implementation helper) adds a note to the same pull request, in plain language for someone who has never opened a terminal and by the rules in "What a note may say", or an exclusion with a reason for internal work a person does not notice.
+- **The change author** (normally the implementation helper) adds a note to the same pull request,
+  in plain language for someone who has never opened a terminal and by the rules in "What a note may say",
+  or an exclusion with a reason for internal work a person does not notice.
   A source change with neither blocks the next alpha.
   The note declares the feature area it belongs to, and a change a person can see keeps its hero picture pair beside the note, or says in one sentence why there is nothing to see ("Hero pictures" below).
   A feature, improvement or removal also names the docs site pages the same change updated, or says in one sentence why no page needs to change ("The docs site declaration" below).
-- **The reviewing helper** checks the notes against the actual changes before merge: accuracy, omissions, repeated descriptions, plain wording, the rules in "What a note may say", and any declared highlight ranks.
+- **The reviewing helper** checks the notes against the actual changes before merge:
+  accuracy,
+  omissions,
+  repeated descriptions,
+  plain wording,
+  the rules in "What a note may say",
+  and any declared highlight ranks.
   A note about internal work becomes an exclusion, and a product the app does not support is written out of the note.
   Prefer a new feature most people will see and use over a bug fix or a niche case when choosing highlights.
   Inspect each highlight's hero picture; the lead always has one.
@@ -20,7 +28,11 @@ This page owns that data, who writes it, the checks on it, the version tracking,
   A manual notes-only candidate retains its reviewed-source and committed-record requirements.
   A note added separately names the change it describes in `covers`, so it keeps its releases after squash merge.
   A stable's optional committed record retains its person-picked highlights (`--highlights`); a rehearsal publishes no tag and pins nothing.
-- **The person** picks a stable's highlights on a card when an alpha is promoted (`docs/alpha.md` "Promoting an alpha"): three, lead first, from every change since the last stable, and only a change with a hero picture can lead.
+- **The person** picks a stable's highlights on a card when an alpha is promoted (`docs/alpha.md` "Promoting an alpha"):
+  three,
+  lead first,
+  from every change since the last stable,
+  and only a change with a hero picture can lead.
   The release run writes them into the stable's catalog as its only ranks, so declared alpha ranks reach alpha users alone.
 - **The workflow** checks declarations and packages the prose.
   It cannot tell whether a note is true or well written; that is the pre-merge review above.
@@ -37,7 +49,16 @@ An exclusion's `reason` and a `noPicture` reason never reach a screen, so the ru
 
 - **Only changes a person notices.**
   A note describes something a person sees on screen, or a result the GM or a helper gives them.
-  Internal work takes an exclusion with a reason, never a note: refactors, tests, docs, build, CI and release work, library upgrades, how the project itself is developed, and a change to what the GM or a helper is told that has no result a person notices.
+  Internal work takes an exclusion with a reason,
+  never a note:
+  refactors,
+  tests,
+  docs,
+  build,
+  CI and release work,
+  library upgrades,
+  how the project itself is developed,
+  and a change to what the GM or a helper is told that has no result a person notices.
   When a change to what the GM or a helper is told does have a result a person notices, the note describes that result, not the instructions.
   The check refuses a `maintenance` entry from a change or a release review; `pi-1-0`, written and shipped before the rule, is the one it allows.
 - **Only products the app supports.**
@@ -45,7 +66,9 @@ An exclusion's `reason` and a `noPicture` reason never reach a screen, so the ru
   It names nothing else from outside: no engine or library the app is built on (such as Pi or Electron), no developer tool (such as npm), no other service (such as Discord), and no provider the app no longer supports.
   A `removal` entry may name the product whose support it removes, since saying what is gone is its whole point.
 - **People judge, not a word list.**
-  Whether a name is supported or a change is internal is a judgment, so the change author makes it and the release helper reviews it; no check reads a note's words (`AGENTS.md` "Put ambiguous judgments in agent instructions").
+  Whether a name is supported or a change is internal is a judgment,
+  so the change author makes it and the release helper reviews it;
+  no check reads a note's words (`AGENTS.md` "Put ambiguous judgments in agent instructions").
 
 ## The ledger
 
@@ -59,7 +82,19 @@ Everything lives under `release-notes/`.
 | `archive.json` | The record of past releases ("A fresh history"): where the archived history lives, the newest `stable` and `alpha` it published, and each of its releases' manifest by the SHA-256 of its file. |
 
 An entry has a stable `id`, a `kind` (`feature`, `improvement`, `fix`, `removal`, or `maintenance`, which a change or a release review no longer writes), a `title`, an optional `body`, an optional `highlight` rank, an `area`, a `picture` or a `noPicture` reason, `docsSite` pages or a `noDocsSite` reason, and `provenance` (`origin`: `change`, `release-review` or `changelog-backfill`; `covers`: commits beyond the adding commit).
-The `area` is one of the closed list in `NOTE_AREAS` (`src/core/releaseNotes/catalog.ts`), in the order a person meets them: GM, Message box, Cards, Tasks, Helpers, Projects, Subscriptions, Settings and appearance, Your devices, Updates, Other changes.
+The `area` is one of the closed list in `NOTE_AREAS` (`src/core/releaseNotes/catalog.ts`),
+in the order a person meets them:
+GM,
+Message box,
+Cards,
+Tasks,
+Helpers,
+Projects,
+Subscriptions,
+Settings and appearance,
+Your devices,
+Updates,
+Other changes.
 Every entry a change or a release review writes declares one; nothing infers an area from the words, and backfilled history declares none.
 An exclusion has an `id`, a `reason`, and optional `covers`.
 Fields are closed: an unknown field is refused.
@@ -78,7 +113,11 @@ The release helper pins each published manifest after publication, with `node sc
 HeyGM keeps no notes, releases or archive of the original app, so its first release numbers from `package.json`'s version and lists only its own notes.
 The rest of this section says how a project that does carry an archive reads it.
 
-The HeyGM rename (step 7 of a plan) starts a new repository from one parentless commit of the old one's tree, so the commits every published manifest names, and the tags the versions number from, stay with the archived history, `tedsimonian/gm-3000-archive`.
+HeyGM started a new repository from one parentless commit of the old one's tree,
+so the commits every published manifest names,
+and the tags the versions number from,
+stay with the archived history,
+`tedsimonian/heygm-archive`.
 `archive.json` is the record that carries them across.
 
 - **What it pins.**
@@ -107,7 +146,11 @@ The person's an earlier task plan: every change a person can see keeps one hero 
   A `feature`, `improvement`, `fix` or `removal` entry of origin `change` or `release-review` declares a `picture` or a `noPicture` sentence saying why there is nothing to see; maintenance and backfilled history are exempt.
   Entries recorded before hero pictures were kept say so in their reason, and a release review takes a pair for one it ranks.
 - **Who takes it.**
-  The helper that builds the change, at every rigor level, from one of its After views, cropped at build time with `heroShot` (`tests/e2e/pictures.ts`) by the recipe in `docs/testing.md` "A hero picture", and committed in the change's own pull request.
+  The helper that builds the change,
+  at every rigor level,
+  from one of its After views,
+  cropped at build time with `heroShot` (`tests/e2e/pictures.ts`) by the recipe in `docs/testing.md` "A hero picture",
+  and committed in the change's own pull request.
   It is part of the change, not evidence; the change's other pictures stay in its evidence folder.
   Nothing is drawn on it: the alt text and the note's title name the new thing.
 - **The release helper** looks at the pictures of the entries it ranks and re-takes a pair when it does not carry, rather than re-cropping it, since there is no larger source to cut from.
@@ -143,7 +186,9 @@ The docs site (`website/`) changes in the same pull request as the code it descr
 
 Published stable and alpha history was recovered from tags, the generated stable changelog and the commits between tags.
 Entries with origin `changelog-backfill` carry the changelog's own wording, tidied only for capitalization and scope prefixes, and have not been rewritten into plain language.
-The startup note never lists them (the person's an earlier task answer); the ledger and the catalog keep them, because published manifests name their ids and the checks read every release's membership.
+The startup note never lists them (the person's an earlier task answer);
+the ledger and the catalog keep them,
+because published manifests name their ids and the checks read every release's membership.
 Commits the changelog does not list are covered by one exclusion per release.
 `0.1.0` is the first stable release: its earlier history is not recoverable, so its manifest is marked `incomplete`, not empty.
 
@@ -160,7 +205,11 @@ Every later job reads the one `notes` result, which holds only when both parts p
    A stable promotion instead proves `release-notes/` is identical to its alpha's.
 2. `generate` writes the offline catalog: this release's entries and every published release's membership, and its highlighted entries' hero pairs in `release-notes/pictures/` beside it, each file's sha256 and size in the catalog's `pictures`.
    The signing job, the Linux packages and the Windows installer each download both and package them as `release-notes.json` and `release-notes/pictures/` in the app's resources (`Resources/` on the Mac).
-3. For a stable, `stable-highlights --picks <ids>` then rewrites that catalog so the person's picks are its only highlights, lead first, with only their hero pairs beside it; nothing else in it changes.
+3. For a stable,
+   `stable-highlights --picks <ids>` then rewrites that catalog so the person's picks are its only highlights,
+   lead first,
+   with only their hero pairs beside it;
+   nothing else in it changes.
    It refuses a lead with no picture, a pick that is not a change since the last stable (backfilled history never is), a change picked twice, and a count of picks other than its slots.
    It runs from the workflow's own commit, since the promoted alpha's may predate it, and the alpha's own `verify-package` checks the result at once.
    Without `--picks` it lists the changes since the last stable to pick from, for the promotion's card.
@@ -188,7 +237,10 @@ and runs `ledgerProblems` the same way,
 so a change with no note of its own fails the batch before it merges.
 It reads each change's docs site declaration against the pages that change's own commit edits.
 A batch's regenerated commit is no change of its own: a commit carrying the trailer `Batch-regenerated: phone`, with one parent, whose every file the `.gitattributes` of that parent marks `linguist-generated`, needs no note in the batch or at the alpha (`Repo.regenerated`; `docs/testing.md`, "The swept batch"), and the changes whose sources it follows carry their own.
-An outside contributor's pull request in a batch is one change: the app carries it as one merge commit whose first parent is the batch so far and whose second is the contributor's approved head, with the studio's verified title and body and the trailer `HeyGM-Outside-Pull-Request: <owner>/<repo>#<number>`, and leaves the contributor's commits as they wrote them.
+An outside contributor's pull request in a batch is one change:
+the app carries it as one merge commit whose first parent is the batch so far and whose second is the contributor's approved head,
+with the studio's verified title and body and the trailer `HeyGM-Outside-Pull-Request: <owner>/<repo>#<number>`,
+and leaves the contributor's commits as they wrote them.
 That merge commit and the commits it brings in through its second parent, those its first parent does not reach, count as one change in the batch and at the alpha (`Repo.commits`, `uncoveredCommits`), covered when the merge commit or any one of those commits adds a note or an exclusion, so a contributor writes no note per commit; the refusal names the merge commit.
 The trailer alone marks such a merge, never its shape or subjects: any other merge commit is no change, and the commits it brings in each count as their own.
 A note the merge commit adds is credited to it, since each merge reads as what it adds to its first parent, and its docs site declaration reads against everything the merge adds to the batch so far, whichever of its commits added the note.
@@ -211,7 +263,13 @@ A saved-data refusal still happens before any of this writes, and a profile open
 
 ## The startup note
 
-The person's an earlier task choices, as revised on earlier tasks: the **Briefing** design; an existing profile that came from a version with no recorded history gets every change the catalog records for people, once; a first installation gets no note, so its welcome is its only card.
+The person's an earlier task choices,
+as revised on earlier tasks:
+the **Briefing** design;
+an existing profile that came from a version with no recorded history gets every change the catalog records for people,
+once;
+a first installation gets no note,
+so its welcome is its only card.
 `ReleaseNotesService` (`src/core/releaseNotes/startup.ts`) runs where `recordLaunch` used to, before the window's first card snapshot, with no network, sign-in or model.
 A packaged build reads its own `release-notes.json`; a dev or end-to-end run reads one only from `HEYGM_RELEASE_NOTES_DIR` (a folder holding `release-notes.json`, ignored by a packaged build) and otherwise just records its version.
 A run from source on the person's own data records nothing, since its package.json version names no release (`HostAppInfo.sourceOnOwnData`, `docs/saved-data-compatibility.md`, "A run from source").
@@ -240,9 +298,15 @@ A run from source on the person's own data records nothing, since its package.js
 - **Its pictures.**
   Both pictures of a highlight's pair ride the note, each `<img>` marked `data-gm-theme`; the frame stylesheet shows the one matching the frame's theme, so a theme switch swaps them live.
   Each sits on a mat, a `--line-1` hairline panel on `--bg-1` with 12 px of padding, by inline style like the rest of the note.
-  At delivery the host copies each pair through the card-picture check into `helpers/release-notes/cards` (`RELEASE_NOTES_PICTURE_OWNER`, a reserved owner that is no task), so the note keeps its pictures after the next upgrade replaces this build's files and they open in the picture viewer; a pair that is not both in the catalog and on disk leaves its highlight as text.
+  At delivery the host copies each pair through the card-picture check into `helpers/release-notes/cards` (`RELEASE_NOTES_PICTURE_OWNER`,
+  a reserved owner that is no task),
+  so the note keeps its pictures after the next upgrade replaces this build's files and they open in the picture viewer;
+  a pair that is not both in the catalog and on disk leaves its highlight as text.
 - **Where it goes.**
-  `CardService.addRecordedGmNote(..., { onTop: true })` gives the note a priority one past the highest card on the stack, so it is the stack's top, shown first at launch; a card arriving later sorts as it always does.
+  `CardService.addRecordedGmNote(..., { onTop: true })` gives the note a priority one past the highest card on the stack,
+  so it is the stack's top,
+  shown first at launch;
+  a card arriving later sorts as it always does.
   The priority is saved with the card, so a restart restores it on top.
 - **No notification.**
   The note asks nothing of the person, so its arrival makes no notification on any surface: the computer's, a view's, or a push to a paired phone (#656).
@@ -275,7 +339,10 @@ A run from source on the person's own data records nothing, since its package.js
 
 ## The star ask
 
-The person's an earlier task choices: a note that lists changes may carry one panel after the highlights, before the full list, asking the person to star the project on GitHub (`src/core/releaseNotes/starAsk.ts`).
+The person's an earlier task choices:
+a note that lists changes may carry one panel after the highlights,
+before the full list,
+asking the person to star the project on GitHub (`src/core/releaseNotes/starAsk.ts`).
 Settings' Community tab holds the same ask as a standing row, by the person's an earlier task reply.
 Nothing else asks: it is never a card, toast or reminder, and it offers no reward.
 
@@ -323,7 +390,13 @@ The person's an earlier task plan, direction B: a note the app showed can be rea
   An open note comes to the front of the stack (`open_card_shown`, which the shell answers with `focusCard`); a closed one comes back read-only as a past card (`past_card_shown`, `docs/card-evidence.md` "The past card"), with its highlights, pictures and full list.
   Before any note was shown it refuses with "No release notes yet."
 - **The list.**
-  `gm:release-notes:list` reads the notes the app showed, newest first, each with its version, its name with its channel, whether it listed changes and when it was shown, beside the version running now (`releaseNotesView`, `src/core/releaseNotes/shown.ts`).
+  `gm:release-notes:list` reads the notes the app showed,
+  newest first,
+  each with its version,
+  its name with its channel,
+  whether it listed changes and when it was shown,
+  beside the version running now (`releaseNotesView`,
+  `src/core/releaseNotes/shown.ts`).
   A delivery recorded with no card is not on it.
   A new note pushes the list whole (`gm:release-notes`), so the window and the Help menu know at once that there is one to open.
   Both channels are the home's own: a Mac that controls another runs a version of its own, so it asks neither.
@@ -341,4 +414,16 @@ The person's an earlier task plan, direction B: a note the app showed can be rea
 - **The GM.**
   The asked catalog action `show-whats-new` takes the same door, with an optional `version` read from `app_state` (`docs/orchestrator-contract.md`); it needs no card id, makes no card and leaves one feed line.
 
-Tests: `src/core/releaseNotes/shown.test.ts` (the list and which note opens), `src/core/core.settings.doors.test.ts` ("the one What's new door"), `src/main/appMenu.test.ts` (the Help menu), `commandRows.test.ts` and `commandRefusals.test.ts` (the row, its words and its reason), `VersionRow.test.tsx`, and `tests/e2e/whats-new.spec.ts` (the journey by keys and the menu, open and closed, Settings, the GM, a recorded key, and no note yet).
+Tests:
+`src/core/releaseNotes/shown.test.ts` (the list and which note opens),
+`src/core/core.settings.doors.test.ts` ("the one What's new door"),
+`src/main/appMenu.test.ts` (the Help menu),
+`commandRows.test.ts` and `commandRefusals.test.ts` (the row,
+its words and its reason),
+`VersionRow.test.tsx`,
+and `tests/e2e/whats-new.spec.ts` (the journey by keys and the menu,
+open and closed,
+Settings,
+the GM,
+a recorded key,
+and no note yet).

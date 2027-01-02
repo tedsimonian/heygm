@@ -20,7 +20,7 @@ import time
 
 def positive(text):
     value = float(text)
-    if not 0 < value < float("gm"):
+    if not 0 < value < float("inf"):
         raise argparse.ArgumentTypeError("give a finite positive number of seconds")
     return value
 

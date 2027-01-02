@@ -90,7 +90,7 @@ describe("GitHubForge", () => {
     expect(forge.label(change as NonNullable<typeof change>)).toBe("#23");
     const [request] = seen;
     expect(request?.url).toBe(
-      "/repos/octo/meter/pulls?head=octo%3Afm%2Ftask-1&state=open&per_page=1",
+      "/repos/octo/meter/pulls?head=octo%3Aheygm%2Ftask-1&state=open&per_page=1",
     );
     expect(request?.headers.authorization).toBe("Bearer gho_test");
     expect(request?.headers.accept).toBe("application/vnd.github+json");
@@ -862,14 +862,6 @@ describe("githubApiBaseUrl", () => {
     expect(githubApiBaseUrl({ packaged: false, env })).toBe("http://127.0.0.1:7777");
     expect(githubApiBaseUrl({ packaged: true, env })).toBe(GITHUB_API_URL);
     expect(githubApiBaseUrl({ packaged: false, env: {} })).toBe(GITHUB_API_URL);
-  });
-
-  it("reads the override under the older FM3000_ name too; HeyGM's wins", () => {
-    const older = { FM3000_GITHUB_API_URL: "http://127.0.0.1:7777/" };
-    expect(githubApiBaseUrl({ packaged: false, env: older })).toBe("http://127.0.0.1:7777");
-    const env = { ...older, HEYGM_GITHUB_API_URL: "http://127.0.0.1:8888/" };
-    expect(githubApiBaseUrl({ packaged: false, env })).toBe("http://127.0.0.1:8888");
-    expect(githubApiBaseUrl({ packaged: true, env })).toBe(GITHUB_API_URL);
   });
 });
 

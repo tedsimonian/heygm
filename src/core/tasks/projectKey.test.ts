@@ -4,7 +4,7 @@ import { deriveProjectKey, normalizeProjectKey, PROJECT_KEY_PATTERN } from "./pr
 
 describe("deriveProjectKey", () => {
   it("takes two letters of the first word plus initials of the rest", () => {
-    expect(deriveProjectKey("gm-3000", [])).toBe("PI3");
+    expect(deriveProjectKey("pilot-3000", [])).toBe("PI3");
     expect(deriveProjectKey("harbor ledger", [])).toBe("HAL");
     expect(deriveProjectKey("meter-scan-cli-tool", [])).toBe("MESC");
   });

@@ -121,7 +121,7 @@ describe("a stronger-model retry of a task that ran on a computer that runs work
     await expect
       .poll(() => home.tasks.get(handle.taskId)?.activity, { timeout: 10_000 })
       .toBe("idle");
-    const carried = sourceRefFor(handle.taskId, "t-carry", true);
+    const carried = sourceRefFor(handle.taskId, "t-carry");
     expect(await git(at.folders(handle.taskId).work, ["rev-parse", carried])).toBe(
       await git(project.home, ["rev-parse", keptRefFor("t-carry")]),
     );

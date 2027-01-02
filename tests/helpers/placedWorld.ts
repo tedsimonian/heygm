@@ -56,7 +56,6 @@ import { stopPlacedWorld, stops } from "./placedWorldStops";
 import { scratchDir } from "./scratchDirs";
 import type { ContractWorld } from "./sessionContract";
 import { untilHolds } from "./traceWait";
-import { moveWorkFolder, olderWorkFolder } from "./workFolderMove";
 
 /**
  * The world of a task whose helper runs on a computer that runs work, end
@@ -459,11 +458,6 @@ export async function world(
     /** Whether GM there runs work for another GM now, as the home's SSH connection found. */
     runsForAnotherGm?: (deviceId: string) => boolean;
     /**
-     * Its work starts in GM 3000's folder, as a computer's does
-     * before its first update to HeyGM (`moveComputer`).
-     */
-    inOlderFolder?: boolean;
-    /**
      * Its helpers' long commands are background jobs there, kept as the
      * work mode keeps them (`startConversations`); otherwise Pi's own bash.
      * `counted`: it tells the home how many run but names none, as a
@@ -582,12 +576,7 @@ export async function world(
     options.remoteLogin ? { remoteLogin: options.remoteLogin } : {},
   );
   await home.settled();
-  // The application-data folder that holds both apps' folders, for a computer
-  // whose work starts in GM 3000's.
-  const appData = options.inOlderFolder ? scratchDir("heygm-placed-app-data-") : undefined;
-  let dataDir = appData
-    ? olderWorkFolder(appData)
-    : join(scratchDir("heygm-placed-computer-"), "work");
+  const dataDir = join(scratchDir("heygm-placed-computer-"), "work");
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const joined = await joinHome({
     text: link,
@@ -907,19 +896,6 @@ export async function world(
     /** The computer's own process quits, as when nobody is logged in there. */
     stopComputer: async () => {
       await run?.stop();
-    },
-    /**
-     * The computer's first update to HeyGM: its work stops, the
-     * one-time move brings GM 3000's folder into HeyGM's, and its
-     * work runs again from there (docs/work-mode.md, "Under the other name"),
-     * after `moved` runs on the work folder the move made.
-     */
-    moveComputer: async (moved?: (work: string) => void) => {
-      if (!appData) throw new Error("This computer's work is in no older folder.");
-      await run?.stop();
-      dataDir = await moveWorkFolder(appData);
-      moved?.(dataDir);
-      startComputer();
     },
     folders: (taskId: string) =>
       placedTaskFolders(join(dataDir, "tasks"), taskId, join(dataDir, "worktrees")),

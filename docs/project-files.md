@@ -74,11 +74,19 @@ An app from before the list reads a file naming it as faulty and keeps the setti
 The settings stay with their repository, as in the app: in a project of two repositories, one file sets only its own.
 A key the file names wins over the app's own saved value, which stays beneath it unchanged: removing the key returns the app's value.
 A key the file leaves out keeps the app's value, which stays editable in Settings and through `project-settings`.
-The registry lays the applied file's values over the repository's saved row (`RepoRegistry.viewOf`, `src/core/workspace/repoFileSettings.ts`), so every reader of a repository, from a new task's rigor to the GM's context, gets the value in effect.
+The registry lays the applied file's values over the repository's saved row (`RepoRegistry.viewOf`,
+`src/core/workspace/repoFileSettings.ts`),
+so every reader of a repository,
+from a new task's rigor to the GM's context,
+gets the value in effect.
 The applied settings are kept as `repos.file_settings_json` with their commit and are written only by `ProjectFileRules` through `RepoRegistry.applyFileSettings`.
 
-They take effect by the rule in "Which text runs": a read takes the file's settings only when every commit since the applied one that changed `settings.json` landed through a merge that counts as the person's, and otherwise the change waits for Apply.
-A repository's first read applies a file that sets nothing at once, and a file that sets something waits for Apply, as a repository joining the app brings its file as a change the person did not merge.
+They take effect by the rule in "Which text runs":
+a read takes the file's settings only when every commit since the applied one that changed `settings.json` landed through a merge that counts as the person's,
+and otherwise the change waits for Apply.
+A repository's first read applies a file that sets nothing at once,
+and a file that sets something waits for Apply,
+as a repository joining the app brings its file as a change the person did not merge.
 While a recorded no-checks finding would change Require pull request checks, a file that sets it keeps its value: the record is neither written nor ended.
 A faulty `settings.json` keeps the settings last applied and clears a waiting change.
 Each applied or waiting change is an Activity line on the project.
@@ -87,7 +95,19 @@ A push that leaves a waiting change's settings as they were moves the commit App
 ## What stays in the app
 
 A file that names anything the app grants is refused by name, as is any key its schema does not take.
-The granted names include turning a rule on (`enabled`, `state`), the person's authority, autonomy, asking before merging, a cost limit, standing answers, directions, secrets, permissions, the computer it runs on, folders and addresses, and the project (`PROJECT_FILE_GRANTS`).
+The granted names include turning a rule on (`enabled`,
+`state`),
+the person's authority,
+autonomy,
+asking before merging,
+a cost limit,
+standing answers,
+directions,
+secrets,
+permissions,
+the computer it runs on,
+folders and addresses,
+and the project (`PROJECT_FILE_GRANTS`).
 A rule belongs to the project of the repository whose file declares it, so a file names no project.
 Tags, delivery, Ask before merging, Decision cards, the cost limit, the folder, the computer, the address, the name and the key stay in the app; `settings.json` takes no `tags` key, and one makes the file faulty by name.
 
@@ -113,7 +133,13 @@ Turning it on stamps the person's authority, as for any draft.
 A draft follows its file: each read gives it the file's text.
 
 A rule that is on, or paused, takes new text at a read only when every commit since the text it runs that changed its two files landed through a merge that counts as the person's.
-Every merge the app makes counts as the person's, whoever sent it: the person's merge card click, his words to the GM, the project's autonomy or a standing merge direction, as he granted each (`ChangeReceipt.approved`, `src/core/projectFiles/personMerges.ts`).
+Every merge the app makes counts as the person's,
+whoever sent it:
+the person's merge card click,
+his words to the GM,
+the project's autonomy or a standing merge direction,
+as he granted each (`ChangeReceipt.approved`,
+`src/core/projectFiles/personMerges.ts`).
 It counts only when the host put in a version its approval covers: the approved head, or one an accepted repair carried the approval to (`MergeAuthorization.lineage`); for a merge with no kept approval, or a reviewed pull request, the version the app sent.
 A merge whose host put in a push made after that version, as a host whose merge names no version may, waits, and so does one the app found already made on the host, even of the approved version: `ChangeReceipt.approved` is false for both.
 A merge the app sent whose answer never came is its own when a later read finds it made at the version it sent, whether that read follows the request, a later try or a later run, and counts as any merge it sent does; one found made at another version waits (`mergeResult`, `src/core/storage/mergeReceipt.ts`).
@@ -126,7 +152,14 @@ The app counts the rewritten suffix ending at that merge only when the subjects 
 When GitHub does not list that merge within about two seconds, or the source commits are unavailable or do not match, only the merge's last commit counts, and a change an earlier commit made waits for Apply.
 On GitLab, a merge without squash under the project's fast-forward merge method moves the default branch straight to the merge request's head: the receipt names that head and the start of the diff version GitLab merged, so every commit of that version counts, for the task's own merge request and a reviewed one alike (`MergeAnswer.from`, `MergeReview.receipt.from`).
 When GitLab's answer names no diff version for the merged head, only the head counts.
-A change merged outside the app, by someone else on the project's host, by hand before the app's merge, or pushed straight to the default branch, waits: Settings shows Before, After and Apply, and the rule runs its last applied text until the person applies it.
+A change merged outside the app,
+by someone else on the project's host,
+by hand before the app's merge,
+or pushed straight to the default branch,
+waits:
+Settings shows Before,
+After and Apply,
+and the rule runs its last applied text until the person applies it.
 A merge the app sent with no kept approval, which the host's own merge queue took, is not one: the queue's merge of the version handed to it counts as any merge the app sent does, and one made at another version waits (`TaskDelivery.handedToQueue`, `mergeResult`).
 A default branch rewritten so it no longer holds the commit a rule runs also waits for Apply.
 A change that removes a rule's files deletes a draft at once and otherwise waits for Apply, which deletes the rule.
@@ -139,7 +172,10 @@ No read turns a rule on, pauses it or stamps the person's authority; only a merg
 ## Apply
 
 Apply in Settings → Automation, or on the phone's rule page, sends `gm:automation:apply` with the rule and the commit of the change it showed (`automation-apply` in the catalog, the person's alone).
-Apply in Settings → Projects, on the repository's page, sends `gm:repos:apply-file-settings` with the repository and the commit of the settings change it showed (`project-file-apply`, the person's alone).
+Apply in Settings → Projects,
+on the repository's page,
+sends `gm:repos:apply-file-settings` with the repository and the commit of the settings change it showed (`project-file-apply`,
+the person's alone).
 The app reads the repository again and refuses when the waiting change is no longer at that commit, so Apply never takes text the person did not see.
 
 ## Faults
@@ -170,12 +206,17 @@ A folder's name is lowercase words joined by hyphens, and a folder or file whose
 The editor's schema is published at `https://raw.githubusercontent.com/tedsimonian/heygm/main/docs/schemas/project-runbook.schema.json`.
 
 A runbook arrives off and serves nothing.
-Turning it on in Settings → Runbooks, or the GM's `app_change runbook`, puts up the host's add card, which names the repository and commit (From), what it reaches (Reaches) and any built-in it turns off for the project (Turns off).
+Turning it on in Settings → Runbooks,
+or the GM's `app_change runbook`,
+puts up the host's add card,
+which names the repository and commit (From),
+what it reaches (Reaches) and any built-in it turns off for the project (Turns off).
 The person's Add it copies the version the card showed into the data folder (`<userData>/project-runbooks/`, written only by `ProjectRunbooks`), and only that kept copy serves.
 A version that landed since the card went up is not the one it adds.
 The card outlives a restart of the app, so what it showed is saved beside the switches; a card out of date adds nothing and says so in the feed.
 
-A later version replaces the kept copy at once only when every commit that touched the runbook's folder since the kept one landed through a merge that counts as the person's, the rules' own rule ("Which text runs").
+A later version replaces the kept copy at once only when every commit that touched the runbook's folder since the kept one landed through a merge that counts as the person's,
+the rules' own rule ("Which text runs").
 Any other change waits for Apply in Settings → Runbooks, which shows each changed file Before and After; the kept copy serves meanwhile, and Apply is refused when the change moved since.
 The phone's Runbooks page shows the same text beside its Apply, and the GM's `app_state` names the changed files without it.
 A change that landed while the add card was up is judged the same way at the next look, since Add it adds the version the card showed.
@@ -196,11 +237,19 @@ A folder's name is lowercase words joined by hyphens, at most 39 characters, and
 
 A panel arrives off and draws nothing until the person adds it; each version a read finds is checked and built into the panel cache to name its faults, and none of it runs.
 Turning it on in Settings → Panels, under From your projects, puts up the host's add card, which names the repository and commit (From) and what it reads, which integrations it calls, which task moves it makes and which settings it changes.
-The person's Add it copies the version the card showed into the data folder and records those grants; only that kept copy draws, and its first add sets it to show in its own project only (`panelProjects`, docs/personal-panels.md).
-Its id on the rails joins its folder's name and a mark of its repository and its path there, so two panels of one name, in two repositories or two places in one, never clash with each other or with a panel of the person's own.
+The person's Add it copies the version the card showed into the data folder and records those grants;
+only that kept copy draws,
+and its first add sets it to show in its own project only (`panelProjects`,
+docs/personal-panels.md).
+Its id on the rails joins its folder's name and a mark of its repository and its path there,
+so two panels of one name,
+in two repositories or two places in one,
+never clash with each other or with a panel of the person's own.
 Its saved data and settings are keyed by its repository and folder, so they stay across a new version and across the panel being turned off and on.
 
-A later version within the agreed grants follows the runbooks' rule ("Runbooks"): it replaces the kept copy at once when every commit that touched its folder since the kept one landed through a merge that counts as the person's, and otherwise waits for Apply in Settings → Panels.
+A later version within the agreed grants follows the runbooks' rule ("Runbooks"):
+it replaces the kept copy at once when every commit that touched its folder since the kept one landed through a merge that counts as the person's,
+and otherwise waits for Apply in Settings → Panels.
 A version that asks to read or do more than was agreed never replaces the kept copy by any merge.
 The kept copy draws on, its status mark on the rail says a newer version asks for more, and Allow there or in Settings → Panels puts up the add card naming the new grants; Add it draws the new version and records them.
 A faulty version holds back only its own panel, whose kept copy keeps drawing.
@@ -246,7 +295,10 @@ The phone's rule page shows the source line, the waiting change and Apply.
 
 The merge card's host strip says what merging does to the repository's rules, one sentence each, from the paths the change touches under `.heygm/`, such as "Merging changes the Outside intake rule's prompt."
 A change to `settings.json` says what it does to each setting, such as "Merging sets this repository's rigor to Careful.", "Merging sets this repository's working branch to staging." or "Merging returns this repository's scope to the one saved in the app.", and names only the file when either version is faulty.
-A change to a runbook's folder says what it does to that runbook: "Merging adds the Release runbook to Harbour; it arrives off.", "Merging changes the Release runbook's gm guide." or "Merging removes the Release runbook."
+A change to a runbook's folder says what it does to that runbook:
+"Merging adds the Release runbook to Harbour;
+it arrives off.",
+"Merging changes the Release runbook's gm guide." or "Merging removes the Release runbook."
 A change to a panel's folder says the same of that panel: "Merging adds the Deploys panel to Harbour; it arrives off.", "Merging changes the Deploys panel; a version that asks to read or do more waits for your Allow." or "Merging removes the Deploys panel."
 The paths and settings are read with the change's lines (`WorkspaceService.changeLines`,
 `projectFolderChanges`),

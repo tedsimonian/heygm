@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join } from "node:path";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -21,7 +21,6 @@ import { renderDirections } from "../knowledge/directions";
 import { JOB_BOUND_MS } from "../orchestrator/idleLadder";
 import { unnamedBackgroundWork } from "../orchestrator/jobWakes";
 import { helperRenewedNote, helperRestartText } from "../orchestrator/studioSession";
-import { helperSessionsDir } from "../paths";
 import { HELPER_TOOLS } from "../pi/helperTaskTools";
 import { helperComputersNote } from "../pi/piResources";
 import type { HelperTool } from "../session/tools";
@@ -474,88 +473,5 @@ describe("a task that runs on a computer that runs work", () => {
     expect(copies()).toBe(1);
     await steer("And the links.");
     expect(copies()).toBe(1);
-  });
-
-  // After its update moves GM 3000's folder into
-  // HeyGM's, a conversation held there must go on in the new folder,
-  // never in the older one the move keeps as its recovery copy.
-  // Protocol 9 requires the home and work computer to update together.
-  it("goes on from the migrated record after both computers update (HGM-416 L)", async () => {
-    const at = await world(undefined, { inOlderFolder: true });
-    model([
-      { text: "Started on the footer." },
-      {
-        tools: [{ name: "report", args: { text: "The header is fixed too.", summary: "Fixed." } }],
-      },
-      { text: "Reported." },
-      {
-        tools: [{ name: "report", args: { text: "The footer still holds.", summary: "Held." } }],
-      },
-      { text: "Reported." },
-    ]);
-    await at.start("t-moved");
-    await expect.poll(() => at.home().tasks.get("t-moved")?.activity).toBe("idle");
-    const older = at.folders("t-moved");
-    const before = at.home().tasks.get("t-moved")?.sessionFile ?? "";
-    expect(before.startsWith(`${older.sessions}/`)).toBe(true);
-    const kept = readFileSync(before, "utf8");
-    const initialSessions = at.home().tasks.archive.sessions("t-moved");
-    expect(initialSessions).toHaveLength(1);
-
-    await at.stopComputer();
-    await at.restartHome(() => at.moveComputer());
-    await at.inReach("t-moved");
-    const requests = api.requests.length;
-    await at.home().supervisor.steer.steerHelper("t-moved", "Fix the header too.");
-    await expect
-      .poll(() => at.home().tasks.get("t-moved")?.outcome)
-      .toBe("The header is fixed too.");
-
-    const moved = at.folders("t-moved");
-    const file = join(moved.sessions, relative(older.sessions, before));
-    const now = readFileSync(file, "utf8");
-    expect(now.startsWith(kept)).toBe(true);
-    expect(now).toContain("Fix the header too.");
-    expect(readFileSync(before, "utf8")).toBe(kept);
-    await expect.poll(() => at.home().tasks.get("t-moved")?.sessionFile).toBe(file);
-    const copy = join(
-      helperSessionsDir(at.home().paths, "t-moved"),
-      relative(moved.sessions, file),
-    );
-    await expect.poll(() => readFileSync(copy, "utf8")).toBe(readFileSync(file, "utf8"));
-    const system = JSON.stringify(api.requests[requests]?.body.system);
-    expect(system).toContain(moved.evidence);
-    expect(system).toContain(moved.cardBodies);
-    expect(system).toContain(moved.temp);
-    expect(system).not.toContain(`${join(older.root, "..", "..", "..")}/`);
-    expect(said(api.requests[requests])).not.toContain("Your working copy was");
-
-    // That computer restarts again: its conversation opens there with the
-    // same paths mapped, and its helper is not told a second time.
-    await at.restartComputer();
-    await at.inReach("t-moved");
-    await at.home().supervisor.steer.steerHelper("t-moved", "Check the footer again.");
-    await expect
-      .poll(() => at.home().tasks.get("t-moved")?.outcome)
-      .toBe("The footer still holds.");
-    const asked = ["Fix the footer.", "Fix the header too.", "Check the footer again."];
-    for (const text of asked) {
-      expect(said(api.requests.at(-1))).toContain(text);
-      expect(readFileSync(file, "utf8")).toContain(text);
-    }
-    expect(readFileSync(before, "utf8")).toBe(kept);
-    const restartedSessions = at.home().tasks.archive.sessions("t-moved");
-    expect(restartedSessions).toHaveLength(1);
-    expect(restartedSessions[0]).toMatchObject({
-      conversation: initialSessions[0]?.conversation,
-      file,
-      device_id: at.deviceId,
-      began: "start",
-      current: true,
-    });
-    console.info(
-      "HGM-1295 remote Pi association continuity",
-      JSON.stringify({ initialSessions, restartedSessions }),
-    );
   });
 });

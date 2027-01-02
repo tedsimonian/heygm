@@ -194,9 +194,7 @@ export function undeclaredViewsMessage(): string {
 }
 
 /**
- * The type-only module; a value import of it is refused at compile. A panel
- * written before the HeyGM rename names it `@gm/contracts`, which
- * the compiler reads as this one (`ownHostModule`).
+ * The type-only module; a value import of it is refused at compile.
  */
 export const PERSONAL_CONTRACTS_MODULE = "@heygm/contracts";
 

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PassThrough } from "node:stream";
-import { OWN_IDENTITY } from "@shared/codeNames";
+
 import * as m from "@shared/i18n/messages.generated";
 import {
   type ManagedPolicy,
@@ -356,11 +356,7 @@ async function workCommand(args: readonly string[], dataDir: string, policyDir: 
     place: {
       packaged: false,
       flavor: "dev",
-      spelling: OWN_IDENTITY,
       dataDir,
-      folderSpelling: OWN_IDENTITY,
-      move: null,
-      retired: false,
     },
     launcher: { executable: process.execPath, args: [] },
     serviceManager: null,

@@ -4,7 +4,7 @@
       "name": "backlog, free to start",
       "row": {
         "id": "t-3101",
-        "key": "INF-3101",
+        "key": "HGM-3101",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -127,13 +127,13 @@
         "queued": {
           "kind": "ask",
           "op": "queue-task",
-          "sentence": "Start automatically? INF-3101 can begin at once and spends your plan's allowance.",
+          "sentence": "Start automatically? HGM-3101 can begin at once and spends your plan's allowance.",
           "confirm": "Queue it"
         },
         "working": {
           "kind": "ask",
           "op": "start-task",
-          "sentence": "Start INF-3101 now? It spends your plan's allowance; what it waits on is checked again first.",
+          "sentence": "Start HGM-3101 now? It spends your plan's allowance; what it waits on is checked again first.",
           "confirm": "Start"
         },
         "landed": {
@@ -143,7 +143,7 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3101? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3101? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
@@ -165,7 +165,7 @@
       "name": "backlog, waiting on one task",
       "row": {
         "id": "t-3102",
-        "key": "INF-3102",
+        "key": "HGM-3102",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -183,7 +183,7 @@
           "ready": false
         },
         "blockedBy": [
-          "INF-3101"
+          "HGM-3101"
         ],
         "blocks": [],
         "children": {
@@ -212,7 +212,7 @@
           },
           "start-task": {
             "ok": false,
-            "text": "INF-3101 must finish first."
+            "text": "HGM-3101 must finish first."
           },
           "start-again": {
             "ok": false,
@@ -251,14 +251,14 @@
         {
           "id": "queue",
           "label": "Queue it",
-          "detail": "Starts by itself once INF-3101 is done · at once",
+          "detail": "Starts by itself once HGM-3101 is done · at once",
           "disabled": false,
           "target": "queued"
         },
         {
           "id": "start",
           "label": "Start now",
-          "detail": "INF-3101 must finish first. The dependency stays.",
+          "detail": "HGM-3101 must finish first. The dependency stays.",
           "disabled": true,
           "target": "working"
         },
@@ -291,12 +291,12 @@
         "queued": {
           "kind": "now",
           "op": "queue-task",
-          "text": "Queued at once. It starts on its own once INF-3101 is done.",
-          "done": "INF-3102 moved to Queued. It starts on its own once INF-3101 is done."
+          "text": "Queued at once. It starts on its own once HGM-3101 is done.",
+          "done": "HGM-3102 moved to Queued. It starts on its own once HGM-3101 is done."
         },
         "working": {
           "kind": "refused",
-          "text": "INF-3101 must finish first. The dependency stays."
+          "text": "HGM-3101 must finish first. The dependency stays."
         },
         "landed": {
           "kind": "refused",
@@ -305,20 +305,20 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3102? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3102? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
       "rowStart": {
         "label": "Start",
-        "reason": "INF-3101 must finish first."
+        "reason": "HGM-3101 must finish first."
       },
       "group": "backlog",
       "home": null,
       "controls": {
         "start": {
           "label": "Start",
-          "reason": "INF-3101 must finish first."
+          "reason": "HGM-3101 must finish first."
         },
         "pin": "pin"
       }
@@ -327,7 +327,7 @@
       "name": "backlog, waiting on three tasks",
       "row": {
         "id": "t-3103",
-        "key": "INF-3103",
+        "key": "HGM-3103",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -345,9 +345,9 @@
           "ready": false
         },
         "blockedBy": [
-          "INF-3101",
-          "INF-3102",
-          "INF-3110"
+          "HGM-3101",
+          "HGM-3102",
+          "HGM-3110"
         ],
         "blocks": [],
         "children": {
@@ -376,7 +376,7 @@
           },
           "start-task": {
             "ok": false,
-            "text": "INF-3101, INF-3102 and INF-3110 must finish first."
+            "text": "HGM-3101, HGM-3102 and HGM-3110 must finish first."
           },
           "start-again": {
             "ok": false,
@@ -415,14 +415,14 @@
         {
           "id": "queue",
           "label": "Queue it",
-          "detail": "Starts by itself once INF-3101, INF-3102 and INF-3110 is done · at once",
+          "detail": "Starts by itself once HGM-3101, HGM-3102 and HGM-3110 is done · at once",
           "disabled": false,
           "target": "queued"
         },
         {
           "id": "start",
           "label": "Start now",
-          "detail": "INF-3101, INF-3102 and INF-3110 must finish first. The dependencies stay.",
+          "detail": "HGM-3101, HGM-3102 and HGM-3110 must finish first. The dependencies stay.",
           "disabled": true,
           "target": "working"
         },
@@ -455,12 +455,12 @@
         "queued": {
           "kind": "now",
           "op": "queue-task",
-          "text": "Queued at once. It starts on its own once INF-3101, INF-3102 and INF-3110 is done.",
-          "done": "INF-3103 moved to Queued. It starts on its own once INF-3101, INF-3102 and INF-3110 is done."
+          "text": "Queued at once. It starts on its own once HGM-3101, HGM-3102 and HGM-3110 is done.",
+          "done": "HGM-3103 moved to Queued. It starts on its own once HGM-3101, HGM-3102 and HGM-3110 is done."
         },
         "working": {
           "kind": "refused",
-          "text": "INF-3101, INF-3102 and INF-3110 must finish first. The dependencies stay."
+          "text": "HGM-3101, HGM-3102 and HGM-3110 must finish first. The dependencies stay."
         },
         "landed": {
           "kind": "refused",
@@ -469,20 +469,20 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3103? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3103? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
       "rowStart": {
         "label": "Start",
-        "reason": "INF-3101, INF-3102 and INF-3110 must finish first."
+        "reason": "HGM-3101, HGM-3102 and HGM-3110 must finish first."
       },
       "group": "backlog",
       "home": null,
       "controls": {
         "start": {
           "label": "Start",
-          "reason": "INF-3101, INF-3102 and INF-3110 must finish first."
+          "reason": "HGM-3101, HGM-3102 and HGM-3110 must finish first."
         },
         "pin": "pin"
       }
@@ -491,7 +491,7 @@
       "name": "backlog, held",
       "row": {
         "id": "t-3104",
-        "key": "INF-3104",
+        "key": "HGM-3104",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -615,7 +615,7 @@
           "kind": "now",
           "op": "queue-task",
           "text": "Queued at once. It starts on its own once its hold ends.",
-          "done": "INF-3104 moved to Queued. It starts on its own once its hold ends."
+          "done": "HGM-3104 moved to Queued. It starts on its own once its hold ends."
         },
         "working": {
           "kind": "refused",
@@ -628,7 +628,7 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3104? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3104? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
@@ -650,7 +650,7 @@
       "name": "backlog, a parent with open parts",
       "row": {
         "id": "t-3105",
-        "key": "INF-3105",
+        "key": "HGM-3105",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -787,7 +787,7 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3105? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3105? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
@@ -809,7 +809,7 @@
       "name": "backlog, a parent whose parts closed",
       "row": {
         "id": "t-3106",
-        "key": "INF-3106",
+        "key": "HGM-3106",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -946,7 +946,7 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3106? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3106? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
@@ -968,7 +968,7 @@
       "name": "backlog, could not start",
       "row": {
         "id": "t-3107",
-        "key": "INF-3107",
+        "key": "HGM-3107",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -1094,13 +1094,13 @@
         "queued": {
           "kind": "ask",
           "op": "queue-task",
-          "sentence": "Start automatically? INF-3107 can begin at once and spends your plan's allowance.",
+          "sentence": "Start automatically? HGM-3107 can begin at once and spends your plan's allowance.",
           "confirm": "Queue it"
         },
         "working": {
           "kind": "ask",
           "op": "start-task",
-          "sentence": "Start INF-3107 now? It spends your plan's allowance; what it waits on is checked again first.",
+          "sentence": "Start HGM-3107 now? It spends your plan's allowance; what it waits on is checked again first.",
           "confirm": "Start"
         },
         "landed": {
@@ -1110,7 +1110,7 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3107? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3107? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
@@ -1132,7 +1132,7 @@
       "name": "backlog, started and put back",
       "row": {
         "id": "t-3108",
-        "key": "INF-3108",
+        "key": "HGM-3108",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -1265,7 +1265,7 @@
         "working": {
           "kind": "ask",
           "op": "start-task",
-          "sentence": "Start INF-3108 again? Its helper carries on in the same conversation and spends your plan's allowance.",
+          "sentence": "Start HGM-3108 again? Its helper carries on in the same conversation and spends your plan's allowance.",
           "confirm": "Start"
         },
         "landed": {
@@ -1275,7 +1275,7 @@
         "drop": {
           "kind": "ask",
           "op": "stop-task",
-          "sentence": "Drop INF-3108? It ends the task and keeps a copy of its unfinished work.",
+          "sentence": "Drop HGM-3108? It ends the task and keeps a copy of its unfinished work.",
           "confirm": "Drop task"
         }
       },
@@ -1297,7 +1297,7 @@
       "name": "backlog, started and waiting on a task",
       "row": {
         "id": "t-3109",
-        "key": "INF-3109",
+        "key": "HGM-3109",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -1315,7 +1315,7 @@
           "ready": false
         },
         "blockedBy": [
-          "INF-3101"
+          "HGM-3101"
         ],
         "blocks": [],
         "children": {
@@ -1432,7 +1432,7 @@
         "working": {
           "kind": "ask",
           "op": "start-task",
-          "sentence": "Start INF-3109 again? Its helper carries on in the same conversation and spends your plan's allowance.",
+          "sentence": "Start HGM-3109 again? Its helper carries on in the same conversation and spends your plan's allowance.",
           "confirm": "Start"
         },
         "landed": {
@@ -1442,7 +1442,7 @@
         "drop": {
           "kind": "ask",
           "op": "stop-task",
-          "sentence": "Drop INF-3109? It ends the task and keeps a copy of its unfinished work.",
+          "sentence": "Drop HGM-3109? It ends the task and keeps a copy of its unfinished work.",
           "confirm": "Drop task"
         }
       },
@@ -1464,7 +1464,7 @@
       "name": "queued",
       "row": {
         "id": "t-3110",
-        "key": "INF-3110",
+        "key": "HGM-3110",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -1585,7 +1585,7 @@
           "kind": "now",
           "op": "unqueue-task",
           "text": "It now waits for your word. Its blockers and holds stay.",
-          "done": "INF-3110 moved to Backlog. It waits for your word; its blockers and holds stay."
+          "done": "HGM-3110 moved to Backlog. It waits for your word; its blockers and holds stay."
         },
         "queued": {
           "kind": "none",
@@ -1602,7 +1602,7 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3110? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3110? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
@@ -1621,7 +1621,7 @@
       "name": "queued, waiting on a task",
       "row": {
         "id": "t-3111",
-        "key": "INF-3111",
+        "key": "HGM-3111",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -1639,7 +1639,7 @@
           "ready": false
         },
         "blockedBy": [
-          "INF-3110"
+          "HGM-3110"
         ],
         "blocks": [],
         "children": {
@@ -1668,7 +1668,7 @@
           },
           "start-task": {
             "ok": false,
-            "text": "INF-3110 must finish first."
+            "text": "HGM-3110 must finish first."
           },
           "start-again": {
             "ok": false,
@@ -1714,7 +1714,7 @@
         {
           "id": "start",
           "label": "Start now",
-          "detail": "INF-3110 must finish first. The dependency stays.",
+          "detail": "HGM-3110 must finish first. The dependency stays.",
           "disabled": true,
           "target": "working"
         },
@@ -1744,7 +1744,7 @@
           "kind": "now",
           "op": "unqueue-task",
           "text": "It now waits for your word. Its blockers and holds stay.",
-          "done": "INF-3111 moved to Backlog. It waits for your word; its blockers and holds stay."
+          "done": "HGM-3111 moved to Backlog. It waits for your word; its blockers and holds stay."
         },
         "queued": {
           "kind": "none",
@@ -1752,7 +1752,7 @@
         },
         "working": {
           "kind": "refused",
-          "text": "INF-3110 must finish first. The dependency stays."
+          "text": "HGM-3110 must finish first. The dependency stays."
         },
         "landed": {
           "kind": "refused",
@@ -1761,13 +1761,13 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3111? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3111? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
       "rowStart": {
         "label": "Start",
-        "reason": "INF-3110 must finish first."
+        "reason": "HGM-3110 must finish first."
       },
       "group": "queued",
       "home": null,
@@ -1780,7 +1780,7 @@
       "name": "queued, starting",
       "row": {
         "id": "t-3112",
-        "key": "INF-3112",
+        "key": "HGM-3112",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -1939,7 +1939,7 @@
       "name": "handed to the GM",
       "row": {
         "id": "t-3128",
-        "key": "INF-3128",
+        "key": "HGM-3128",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -2063,7 +2063,7 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3128? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3128? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
@@ -2082,7 +2082,7 @@
       "name": "working",
       "row": {
         "id": "t-3113",
-        "key": "INF-3113",
+        "key": "HGM-3113",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -2200,7 +2200,7 @@
           "kind": "now",
           "op": "unqueue-task",
           "text": "Its turn stops and its work stays. It waits for your Start.",
-          "done": "INF-3113 moved to Backlog. Its work is kept; Start picks it up."
+          "done": "HGM-3113 moved to Backlog. Its work is kept; Start picks it up."
         },
         "queued": {
           "kind": "refused",
@@ -2217,7 +2217,7 @@
         "drop": {
           "kind": "ask",
           "op": "stop-task",
-          "sentence": "Drop INF-3113? It ends the task and keeps a copy of its unfinished work.",
+          "sentence": "Drop HGM-3113? It ends the task and keeps a copy of its unfinished work.",
           "confirm": "Drop task"
         }
       },
@@ -2236,7 +2236,7 @@
       "name": "working, interrupted",
       "row": {
         "id": "t-3114",
-        "key": "INF-3114",
+        "key": "HGM-3114",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -2355,7 +2355,7 @@
           "kind": "now",
           "op": "unqueue-task",
           "text": "Its turn stops and its work stays. It waits for your Start.",
-          "done": "INF-3114 moved to Backlog. Its work is kept; Start picks it up."
+          "done": "HGM-3114 moved to Backlog. Its work is kept; Start picks it up."
         },
         "queued": {
           "kind": "refused",
@@ -2372,7 +2372,7 @@
         "drop": {
           "kind": "ask",
           "op": "stop-task",
-          "sentence": "Drop INF-3114? It ends the task and keeps a copy of its unfinished work.",
+          "sentence": "Drop HGM-3114? It ends the task and keeps a copy of its unfinished work.",
           "confirm": "Drop task"
         }
       },
@@ -2391,7 +2391,7 @@
       "name": "working, held after the app stopped twice",
       "row": {
         "id": "t-3129",
-        "key": "INF-3129",
+        "key": "HGM-3129",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -2510,7 +2510,7 @@
           "kind": "now",
           "op": "unqueue-task",
           "text": "Its turn stops and its work stays. It waits for your Start.",
-          "done": "INF-3129 moved to Backlog. Its work is kept; Start picks it up."
+          "done": "HGM-3129 moved to Backlog. Its work is kept; Start picks it up."
         },
         "queued": {
           "kind": "refused",
@@ -2527,7 +2527,7 @@
         "drop": {
           "kind": "ask",
           "op": "stop-task",
-          "sentence": "Drop INF-3129? It ends the task and keeps a copy of its unfinished work.",
+          "sentence": "Drop HGM-3129? It ends the task and keeps a copy of its unfinished work.",
           "confirm": "Drop task"
         }
       },
@@ -2546,7 +2546,7 @@
       "name": "working, a part of a working parent",
       "row": {
         "id": "t-3115",
-        "key": "INF-3115",
+        "key": "HGM-3115",
         "projectId": "p-har",
         "parentId": "t-3114",
         "kind": "work",
@@ -2664,7 +2664,7 @@
           "kind": "now",
           "op": "unqueue-task",
           "text": "Its turn stops and its work stays. It waits for your Start.",
-          "done": "INF-3115 moved to Backlog. Its work is kept; Start picks it up."
+          "done": "HGM-3115 moved to Backlog. Its work is kept; Start picks it up."
         },
         "queued": {
           "kind": "refused",
@@ -2681,7 +2681,7 @@
         "drop": {
           "kind": "ask",
           "op": "stop-task",
-          "sentence": "Drop INF-3115? It ends the task and keeps a copy of its unfinished work.",
+          "sentence": "Drop HGM-3115? It ends the task and keeps a copy of its unfinished work.",
           "confirm": "Drop task"
         }
       },
@@ -2700,7 +2700,7 @@
       "name": "waiting on its decision",
       "row": {
         "id": "t-3116",
-        "key": "INF-3116",
+        "key": "HGM-3116",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -2829,7 +2829,7 @@
         "drop": {
           "kind": "ask",
           "op": "stop-task",
-          "sentence": "Drop INF-3116? It ends the task and keeps a copy of its unfinished work.",
+          "sentence": "Drop HGM-3116? It ends the task and keeps a copy of its unfinished work.",
           "confirm": "Drop task"
         }
       },
@@ -2848,7 +2848,7 @@
       "name": "waiting on its completion card",
       "row": {
         "id": "t-3117",
-        "key": "INF-3117",
+        "key": "HGM-3117",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -2979,7 +2979,7 @@
         "drop": {
           "kind": "ask",
           "op": "stop-task",
-          "sentence": "Drop INF-3117? It ends the task and keeps a copy of its unfinished work.",
+          "sentence": "Drop HGM-3117? It ends the task and keeps a copy of its unfinished work.",
           "confirm": "Drop task"
         }
       },
@@ -2998,7 +2998,7 @@
       "name": "waiting with its card put aside",
       "row": {
         "id": "t-3118",
-        "key": "INF-3118",
+        "key": "HGM-3118",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3128,7 +3128,7 @@
         "drop": {
           "kind": "ask",
           "op": "stop-task",
-          "sentence": "Drop INF-3118? It ends the task and keeps a copy of its unfinished work.",
+          "sentence": "Drop HGM-3118? It ends the task and keeps a copy of its unfinished work.",
           "confirm": "Drop task"
         }
       },
@@ -3147,7 +3147,7 @@
       "name": "an answer ready for Done",
       "row": {
         "id": "t-3119",
-        "key": "INF-3119",
+        "key": "HGM-3119",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3274,7 +3274,7 @@
         "drop": {
           "kind": "ask",
           "op": "stop-task",
-          "sentence": "Drop INF-3119? It ends the task and keeps a copy of its unfinished work.",
+          "sentence": "Drop HGM-3119? It ends the task and keeps a copy of its unfinished work.",
           "confirm": "Drop task"
         }
       },
@@ -3293,7 +3293,7 @@
       "name": "the GM's question",
       "row": {
         "id": "t-3120",
-        "key": "INF-3120",
+        "key": "HGM-3120",
         "projectId": "p-har",
         "parentId": null,
         "kind": "decision",
@@ -3436,7 +3436,7 @@
       "name": "a required step ready",
       "row": {
         "id": "t-3121",
-        "key": "INF-3121",
+        "key": "HGM-3121",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3580,7 +3580,7 @@
       "name": "done",
       "row": {
         "id": "t-3122",
-        "key": "INF-3122",
+        "key": "HGM-3122",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3655,7 +3655,7 @@
       "name": "dropped",
       "row": {
         "id": "t-3123",
-        "key": "INF-3123",
+        "key": "HGM-3123",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3774,7 +3774,7 @@
       "name": "an earlier search match",
       "row": {
         "id": "t-3124",
-        "key": "INF-3124",
+        "key": "HGM-3124",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3870,7 +3870,7 @@
       "name": "pinned, in the backlog",
       "row": {
         "id": "t-3125",
-        "key": "INF-3125",
+        "key": "HGM-3125",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -3994,13 +3994,13 @@
         "queued": {
           "kind": "ask",
           "op": "queue-task",
-          "sentence": "Start automatically? INF-3125 can begin at once and spends your plan's allowance.",
+          "sentence": "Start automatically? HGM-3125 can begin at once and spends your plan's allowance.",
           "confirm": "Queue it"
         },
         "working": {
           "kind": "ask",
           "op": "start-task",
-          "sentence": "Start INF-3125 now? It spends your plan's allowance; what it waits on is checked again first.",
+          "sentence": "Start HGM-3125 now? It spends your plan's allowance; what it waits on is checked again first.",
           "confirm": "Start"
         },
         "landed": {
@@ -4010,7 +4010,7 @@
         "drop": {
           "kind": "ask",
           "op": "drop-task",
-          "sentence": "Drop INF-3125? It won't start, and there is no unfinished work to keep. Its record stays.",
+          "sentence": "Drop HGM-3125? It won't start, and there is no unfinished work to keep. Its record stays.",
           "confirm": "Drop task"
         }
       },
@@ -4032,7 +4032,7 @@
       "name": "pinned, done",
       "row": {
         "id": "t-3126",
-        "key": "INF-3126",
+        "key": "HGM-3126",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -4108,7 +4108,7 @@
       "name": "pinned, dropped",
       "row": {
         "id": "t-3127",
-        "key": "INF-3127",
+        "key": "HGM-3127",
         "projectId": "p-har",
         "parentId": null,
         "kind": "work",
@@ -4228,16 +4228,16 @@
   "drops": [
     {
       "name": "no effects read",
-      "key": "INF-3201",
+      "key": "HGM-3201",
       "effects": null,
       "ask": {
         "kind": "refused",
-        "text": "INF-3201 changed. Look at it again before dropping it."
+        "text": "HGM-3201 changed. Look at it again before dropping it."
       }
     },
     {
       "name": "nothing else affected",
-      "key": "INF-3201",
+      "key": "HGM-3201",
       "effects": {
         "parts": [],
         "waiting": [],
@@ -4245,7 +4245,7 @@
       },
       "ask": {
         "kind": "ask",
-        "sentence": "Drop INF-3201? It won't start, and there is no unfinished work to keep. Its record stays.",
+        "sentence": "Drop HGM-3201? It won't start, and there is no unfinished work to keep. Its record stays.",
         "review": {
           "parts": [],
           "waiting": [],
@@ -4255,66 +4255,66 @@
     },
     {
       "name": "one task waiting, two working",
-      "key": "INF-3201",
+      "key": "HGM-3201",
       "effects": {
         "parts": [],
         "waiting": [
           {
-            "key": "INF-3202",
-            "title": "Work on INF-3202"
+            "key": "HGM-3202",
+            "title": "Work on HGM-3202"
           }
         ],
         "underway": [
           {
-            "key": "INF-3204",
-            "title": "Work on INF-3204"
+            "key": "HGM-3204",
+            "title": "Work on HGM-3204"
           },
           {
-            "key": "INF-3203",
-            "title": "Work on INF-3203"
+            "key": "HGM-3203",
+            "title": "Work on HGM-3203"
           }
         ]
       },
       "ask": {
         "kind": "ask",
-        "sentence": "Drop INF-3201? It won't start, and there is no unfinished work to keep. Its record stays. INF-3202 is still waiting on this work. Dropping this task will not start it. 2 tasks are already working (INF-3204, INF-3203) and will not be stopped.",
+        "sentence": "Drop HGM-3201? It won't start, and there is no unfinished work to keep. Its record stays. HGM-3202 is still waiting on this work. Dropping this task will not start it. 2 tasks are already working (HGM-3204, HGM-3203) and will not be stopped.",
         "review": {
           "parts": [],
           "waiting": [
-            "INF-3202"
+            "HGM-3202"
           ],
           "underway": [
-            "INF-3203",
-            "INF-3204"
+            "HGM-3203",
+            "HGM-3204"
           ]
         }
       }
     },
     {
       "name": "two tasks waiting",
-      "key": "INF-3201",
+      "key": "HGM-3201",
       "effects": {
         "parts": [],
         "waiting": [
           {
-            "key": "INF-3206",
-            "title": "Work on INF-3206"
+            "key": "HGM-3206",
+            "title": "Work on HGM-3206"
           },
           {
-            "key": "INF-3205",
-            "title": "Work on INF-3205"
+            "key": "HGM-3205",
+            "title": "Work on HGM-3205"
           }
         ],
         "underway": []
       },
       "ask": {
         "kind": "ask",
-        "sentence": "Drop INF-3201? It won't start, and there is no unfinished work to keep. Its record stays. 2 tasks are still waiting on this work (INF-3206, INF-3205). Dropping this task will not start them.",
+        "sentence": "Drop HGM-3201? It won't start, and there is no unfinished work to keep. Its record stays. 2 tasks are still waiting on this work (HGM-3206, HGM-3205). Dropping this task will not start them.",
         "review": {
           "parts": [],
           "waiting": [
-            "INF-3205",
-            "INF-3206"
+            "HGM-3205",
+            "HGM-3206"
           ],
           "underway": []
         }
@@ -4322,11 +4322,11 @@
     },
     {
       "name": "a part still open",
-      "key": "INF-3201",
+      "key": "HGM-3201",
       "effects": {
         "parts": [
           {
-            "key": "INF-3207",
+            "key": "HGM-3207",
             "title": "Sound the channel",
             "started": false
           }
@@ -4336,10 +4336,10 @@
       },
       "ask": {
         "kind": "ask",
-        "sentence": "Drop INF-3201? It won't start, and there is no unfinished work to keep. Its record stays. Its part INF-3207 stays planned.",
+        "sentence": "Drop HGM-3201? It won't start, and there is no unfinished work to keep. Its record stays. Its part HGM-3207 stays planned.",
         "review": {
           "parts": [
-            "INF-3207"
+            "HGM-3207"
           ],
           "waiting": [],
           "underway": []
@@ -4348,16 +4348,16 @@
     },
     {
       "name": "a part started",
-      "key": "INF-3201",
+      "key": "HGM-3201",
       "effects": {
         "parts": [
           {
-            "key": "INF-3207",
+            "key": "HGM-3207",
             "title": "Sound the channel",
             "started": false
           },
           {
-            "key": "INF-3208",
+            "key": "HGM-3208",
             "title": "Mark the reef",
             "started": true
           }
@@ -4367,11 +4367,11 @@
       },
       "ask": {
         "kind": "ask",
-        "sentence": "Drop INF-3201? It won't start, and there is no unfinished work to keep. Its record stays. Its part INF-3207 stays planned. Its part INF-3208 has started and keeps working.",
+        "sentence": "Drop HGM-3201? It won't start, and there is no unfinished work to keep. Its record stays. Its part HGM-3207 stays planned. Its part HGM-3208 has started and keeps working.",
         "review": {
           "parts": [
-            "INF-3207",
-            "INF-3208"
+            "HGM-3207",
+            "HGM-3208"
           ],
           "waiting": [],
           "underway": []

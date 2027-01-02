@@ -678,7 +678,7 @@ describe("GitLabForge", () => {
       );
       expect(await forge.branchHead("heygm/task-1")).toBe("c".repeat(40));
       expect(new URL(String(fetcher.mock.calls[0]?.[0])).pathname).toBe(
-        `/api/v4${PROJECT}/repository/branches/gm%2Ftask-1`,
+        `/api/v4${PROJECT}/repository/branches/heygm%2Ftask-1`,
       );
       await expect(forge.branchHead("missing")).rejects.toMatchObject({ failure: "refused" });
     });

@@ -4,7 +4,9 @@ The user-facing care labels are Quick (stored `quick`), Default (stored `standar
 These names do not alter the gates, review, fallback, or persisted values.
 
 This document is the care model's one home: the three care names the host records, how a task's care is derived, what the evidence contract is, how a review runs, and what the host holds as a record.
-What each care asks of a helper is the Rigor levels runbook's (`resources/runbooks/care`), served by the care's name and held by nothing of the host's (the person: "the host only knows the three names as typed fact - a metadata. how to execute each rigor level becomes something the runbooks cover").
+What each care asks of a helper is the Rigor levels runbook's (`resources/runbooks/care`),
+served by the care's name and held by nothing of the host's (the person:
+"the host only knows the three names as typed fact - a metadata. how to execute each rigor level becomes something the runbooks cover").
 
 Rigor derives from the user's words and the repository's configured rigor alone (person rulings, 2026-09-19): standard is every project's standing value, never the intelligence tier or an escalation.
 Careful's guidance orders the review before the pull request, on the builder's branch; the host holds neither the push nor the merge on it.
@@ -23,7 +25,11 @@ Every helper's coding session receives the working copy's own instruction file a
 `projectResources.ts` reads the first available root instruction file (`AGENTS.md`, otherwise `CLAUDE.md`) and discovers skills directly under `.claude/skills` and `.agents/skills`, from the working copy alone.
 Pi serves the instruction file through its resource loader's `agentsFiles` and exposes the project skills through its skill loader; Claude stages the project skills as a local plugin and appends the project instructions to its prompt (`piResourceLoader.ts`, `claudeProjectResources.ts`, `claude/claudeSessionOptions.ts`).
 These are project resources, not the person's machine-wide instructions, skills, or agent configuration; Claude's empty `settingSources` does not prevent the app from supplying the working copy's own resources.
-The prompt's core carries the consent rule and the facts every helper needs; the Rigor levels runbook's sections follow by the care's name - its Default section when care is standard or reviewed, its Careful section beside that when care is reviewed, and its Quick sentence when care is quick (`resources/runbooks/care/runbook.json`, `docs/runbooks.md`).
+The prompt's core carries the consent rule and the facts every helper needs;
+the Rigor levels runbook's sections follow by the care's name - its Default section when care is standard or reviewed,
+its Careful section beside that when care is reviewed,
+and its Quick sentence when care is quick (`resources/runbooks/care/runbook.json`,
+`docs/runbooks.md`).
 A task whose typed delivery and care say a section does not apply is not served that section, on either model backend and on a task that runs on another computer.
 Unknown facts are served the Default section and the delivery judgment.
 The resource readers supply the project-specific instructions and skills.
@@ -42,22 +48,50 @@ This is the agent's scope judgment and the person's consent, not a host-side int
 
 Every helper, at every care and on every backend, confirms before its first edit that it can deliver and prove its work (from an earlier task's delivery audit).
 A builder in that audit, its implementation done, still waited for a reader of its evidence to be built.
-So the helper prompt (`buildHelperSystemPrompt`) asks the helper to name what delivery and evidence will take: pushing, opening the pull request and reading its checks when the work ships through one, and whatever its evidence needs, such as a reader of workflow logs or artifacts, a test runner or launcher, an account or a device.
+So the helper prompt (`buildHelperSystemPrompt`) asks the helper to name what delivery and evidence will take:
+pushing,
+opening the pull request and reading its checks when the work ships through one,
+and whatever its evidence needs,
+such as a reader of workflow logs or artifacts,
+a test runner or launcher,
+an account or a device.
 It confirms each with the cheapest call that changes nothing (the tool is in its session, `git push --dry-run` or a read where the project lives answers, the runner reports its version), closes the gaps it can itself, and plans only evidence it can gather.
-A gap only someone else can close surfaces before the build, through the paths a handoff blocker already takes: a missing tool or a defect in the way is a filing (`blocks_me` when delivery cannot finish without it), and a sign-in or access only the person can give is a blocker in its report.
-That report ends the turn and says what the helper can build meanwhile, so it is sorted now rather than at handoff (`docs/report-sort.md`): a filing wakes the GM on any backend, and a blocker alone reaches it as any report does, at once where the host sees all of the backend's work and on the idle ladder's clock where it cannot.
+A gap only someone else can close surfaces before the build,
+through the paths a handoff blocker already takes:
+a missing tool or a defect in the way is a filing (`blocks_me` when delivery cannot finish without it),
+and a sign-in or access only the person can give is a blocker in its report.
+That report ends the turn and says what the helper can build meanwhile,
+so it is sorted now rather than at handoff (`docs/report-sort.md`):
+a filing wakes the GM on any backend,
+and a blocker alone reaches it as any report does,
+at once where the host sees all of the backend's work and on the idle ladder's clock where it cannot.
 The recorded brief says what was confirmed.
 Which tools a task needs is a judgment about the work, so it lives in the instructions; the host adds no check of its own (`AGENTS.md`, "Put ambiguous judgments in agent instructions").
 The host's own dispatch-time sign-in hold still runs first (`docs/forge.md`, "Dispatch-time GitHub auth refusal").
 
 ## The default rule on tests
 
-Every helper on a plan, reproduce, implement, fix or chore task on a project, at every care, delivery and backend, is served one passage on how tests are written and repaired (`HELPER_TEST_DEFAULT` in `src/core/pi/piResources.ts`, from an approved plan).
+Every helper on a plan,
+reproduce,
+implement,
+fix or chore task on a project,
+at every care,
+delivery and backend,
+is served one passage on how tests are written and repaired (`HELPER_TEST_DEFAULT` in `src/core/pi/piResources.ts`,
+from an approved plan).
 It names six words a test meets - intent, fixture, failure, layer, owner and gate - so a test is written only for a stated intent: the user's ask, a standing ruling, or a bug being fixed.
 Its failure word names the three tests that cannot fail: one whose expected value the code under test computes, one that asserts what a stand-in was set to return, and one that makes no assertion; its owner word has the owning test state its fact, and a pin elsewhere is read from that source, which the failure word allows.
 It gives four rules for an existing test: a failure is a bug report first; a test the product outgrew on purpose is re-typed only for a stated intent and otherwise deleted; an intermittent failure is fixed at its owner with no retry or sleep; and a repaired test meets the same six words as a new one.
-It adds the person's direction on a change's own tests: a test whose own code the change adds or edits - a journey file, a device test function, a unit test file, never only a helper, scenario or runner it uses - is never a suspected flake.
-Before its merge card, the helper runs each test its change adds or edits once against code the test should reject - without the change, or with the guarded behavior broken - sees it fail, restores the code and reports the break and the failure.
+It adds the person's direction on a change's own tests:
+a test whose own code the change adds or edits - a journey file,
+a device test function,
+a unit test file,
+never only a helper,
+scenario or runner it uses - is never a suspected flake.
+Before its merge card,
+the helper runs each test its change adds or edits once against code the test should reject - without the change,
+or with the guarded behavior broken - sees it fail,
+restores the code and reports the break and the failure.
 It then runs only those tests on the computer it works on, ten times in a row for unit tests and end-to-end tests and three times on each device for device tests, with no retries, and reports the passes.
 The host adds no pull request check that repeats them; a project's own rule may move them to one, as this project's `ci.yml` does for unit test files (`docs/testing.md`, "This project's rulings on tests").
 The passage is the one copy of its words.
@@ -66,7 +100,12 @@ A test file, helper or stand-in a change edits is brought to the six words in th
 A pattern seen elsewhere is named in the report for the GM to file, not fixed in passing and never copied; deleting a test that was there before the change still asks for the person's approval.
 Every independent review on a project is served Testing rules' review section instead (`docs/runbooks.md`): a test the change adds or edits, or any test in a test file it edits, that cannot fail is a warning to fix: one the change itself adds is cut to what it proves when it cannot be made to fail, auto-fix, and only a fix that deletes or weakens a test that was there before the change is ask-user; reading a value from the test that owns it is not a finding; the same fault in a test file the change does not edit gets a follow-up; and the project's own rule on tests wins there too.
 This project adds six rulings, including ask-first weakening, skipping or deletion of a test that was there before the change, while a test the change itself adds is its builder's and reviewer's to settle (`docs/testing.md`, "This project's rulings on tests").
-A new end-to-end journey follows the passage like any other test, with no ask, and its review still names the promised result, the data, the completion signal, the platform prerequisites and the shared resources.
+A new end-to-end journey follows the passage like any other test,
+with no ask,
+and its review still names the promised result,
+the data,
+the completion signal,
+the platform prerequisites and the shared resources.
 The passage decides the rest.
 The brief's `tests-required` constraint asks for tests of the task's stated intent, in the passage's sense (`src/core/orchestrator/intentBrief.ts`).
 
@@ -79,14 +118,34 @@ The brief's `tests-required` constraint asks for tests of the task's stated inte
 | **Careful** | `reviewed` | Default, then the careful-change skill: an independent review of the committed code, then live proof run once and read by a reviewer, before the push, the pull request and the merge card, with routine findings, proof and pass handoffs delivered by the host (`resources/runbooks/care/careful.json` and its `skills/careful-change`) | only when asked for: the person's words (`rigor_ask`) or a repository configured `reviewed` |
 
 The middle care is **Default** (stored `standard`), not "checked" (person's call): it is what a careful engineer does by default, not an extra step layered on.
-The host knows the three names as a typed fact on the record: it selects guidance by them (`Runbooks.studioSections`), shows them on the fact strip, in `studio_status` and in the brief's one care line (`renderRigorSection`), and holds nothing by them - no review hold, no live-proof hold, no refusal of an early card.
-Three host rules still read the name as a fact: a Quick task is exempt from the merge card's picture check, the delivery judgment is served only to pull request delivery (direct-pr or queue-pr), and a Careful builder's report wakes the GM while its committed work has no review open and no pass covering it (`docs/report-sort.md`, row 0e).
+The host knows the three names as a typed fact on the record:
+it selects guidance by them (`Runbooks.studioSections`),
+shows them on the fact strip,
+in `studio_status` and in the brief's one care line (`renderRigorSection`),
+and holds nothing by them - no review hold,
+no live-proof hold,
+no refusal of an early card.
+Three host rules still read the name as a fact:
+a Quick task is exempt from the merge card's picture check,
+the delivery judgment is served only to pull request delivery (direct-pr or queue-pr),
+and a Careful builder's report wakes the GM while its committed work has no review open and no pass covering it (`docs/report-sort.md`,
+row 0e).
 The review and live proof Careful's guidance orders are recorded when they happen, and the host reads those records only to attest a pull request (`docs/forge.md`, "No-mistakes' attestation") and to show them beside the checks.
 
 ### What Default asks
 
 The Default section (`resources/runbooks/care/default.json`) is the procedure's one text, and `src/core/pi/piResources.helper.test.ts` pins where it is served.
-Before opening or updating a pull request it has the helper bring its branch up to date and resolve overlap itself, read the whole diff once against the user's words and its self-brief and revert or name every change the words did not ask for, update every document the change makes stale, and validate the change itself, evidence first: the intent demonstrated end to end as an end user would experience it, product-level artifacts for each concrete thing an end user would do, pictures and demo recordings of each visible view before the first edit and after the last, kept in the task's evidence folder and never committed, the smallest set of existing tests that would catch a break in what an end user experiences, and a test written or improved under the default rule on tests when none produces evidence.
+Before opening or updating a pull request it has the helper bring its branch up to date and resolve overlap itself,
+read the whole diff once against the user's words and its self-brief and revert or name every change the words did not ask for,
+update every document the change makes stale,
+and validate the change itself,
+evidence first:
+the intent demonstrated end to end as an end user would experience it,
+product-level artifacts for each concrete thing an end user would do,
+pictures and demo recordings of each visible view before the first edit and after the last,
+kept in the task's evidence folder and never committed,
+the smallest set of existing tests that would catch a break in what an end user experiences,
+and a test written or improved under the default rule on tests when none produces evidence.
 It never combines its commits itself, since a pull request is squashed when it merges: a `git reset --soft` onto a default branch another working copy has moved keeps the older files, and merging it undoes the newer work (PR #913); the prompt's core says so at every care.
 A picture the repository's own instructions keep with the change - this project's release-note hero pair (`docs/release-notes.md` "Hero pictures") - is part of the change, not evidence, and is committed where they say.
 Bulk working material goes in the task's temporary folder beside the evidence folder, which the app removes when the task closes; evidence keeps its week (`docs/task-retention.md`).
@@ -99,7 +158,12 @@ Each changed view pairs its Before and After pictures; recordings stack, new vie
 Version-1 stories keep their existing drawing; the report, legacy descriptions and free-form completion outline stay unchanged.
 The helper is told that once, on `emit_card`'s `presentation` field (`tests/helper-fixed-context.test.ts`).
 Failed checks first require reading the failed step and logs and declaring an explicit diagnosis at the head/check via `check_change`.
-Own regressions are repaired on this task: the helper declares a stable repair id, source head, new target head/check and fix evidence, and later settles that repair with a `declaration` naming it, its version and its outcome.
+Own regressions are repaired on this task:
+the helper declares a stable repair id,
+source head,
+new target head/check and fix evidence,
+and later settles that repair with a `declaration` naming it,
+its version and its outcome.
 The settlement matches the repair's head exactly, so `check_change` refuses a repair whose head is not a full commit id, such as a placeholder or a shortened id, and records nothing (`declareCheckAction`).
 The host records each diagnosis, repair and settlement and counts none of them.
 When a helper stops repairing and reports a blocker (no merge card) is the delivery judgment's guidance (`resources/runbooks/delivery`), never a host count.
@@ -108,17 +172,45 @@ The GM takes a blocker report through stall recovery, then coordinates the next 
 An evidenced suspected flake may reserve a failed-job rerun with `check_change`'s `rerun`, before running it without code changes.
 The host records the reservation with the failed run it found and refuses no later one: a second reservation, before or after a restart, replaces the standing one while the declaration history keeps both, and no count or allowance stands behind either.
 How many reruns a failure is worth is the agents' judgment from their guidance, never a host refusal.
-A suspected flake is only ever a test whose own code the change does not add or edit: `check_change` takes `changedTest`, the helper's typed answer, which its description says is false for a suspected flake; the host records the answer and refuses nothing on it.
+A suspected flake is only ever a test whose own code the change does not add or edit:
+`check_change` takes `changedTest`,
+the helper's typed answer,
+which its description says is false for a suspected flake;
+the host records the answer and refuses nothing on it.
 A failing test is baseline-blocked only with evidence of that same test failing on untouched main, not just a failing job with the same name.
 A test the change adds has no such baseline: the helper diagnoses its own regression and makes it pass for the work it owes.
-If the test needs work outside the change that is not built yet, the helper takes the new test out, hands it to the task building that work and reports the task key, filing a follow-up for deferred coverage only if none owns it.
+If the test needs work outside the change that is not built yet,
+the helper takes the new test out,
+hands it to the task building that work and reports the task key,
+filing a follow-up for deferred coverage only if none owns it.
 The story's Not done names the coverage left out; removal of a pre-existing test still follows the project's rules.
 The draft-journey case in `tests/fixtures/delivery-judgment/` exercises this choice on a disposable change.
-An operation, which ships no change and has no pull request, holds the same `check_change` for a workflow run it read: it records the diagnosis, reserves a rerun and declares a flake there, and refuses a pull request reading or a repair (`declareRunCheck`).
+An operation,
+which ships no change and has no pull request,
+holds the same `check_change` for a workflow run it read:
+it records the diagnosis,
+reserves a rerun and declares a flake there,
+and refuses a pull request reading or a repair (`declareRunCheck`).
 The diagnosis's description asks a baseline failure for untouched-main reproduction evidence and a separately owned task, which the diagnosis names as its `dependencyTask`; the host refuses only a task outside the project or one that would close a wait loop.
 The GM coordinates its dependency.
-The host relays each finished run of the checks of the branch work goes into, the working branch when the project sets one, to the waiting helper, once per commit, and that task's close, and the helper judges whether the wait is cleared (an earlier task Fix 4).
-The declaration's answer says where that task stands: nobody has started it, so the helper leads its report with its key and that report wakes the GM on any backend (`docs/report-sort.md`, row 2a), which starts it, steers the helper to fold the fix into its own branch when that is smaller, or asks the person in one card; it is underway or queued, so the helper reports the wait once and ends its turn, and nothing nudges it until a default-branch run or that task's close wakes it to judge the wait; it is done, so the helper brings its change up to date.
+The host relays each finished run of the checks of the branch work goes into,
+the working branch when the project sets one,
+to the waiting helper,
+once per commit,
+and that task's close,
+and the helper judges whether the wait is cleared (an earlier task Fix 4).
+The declaration's answer says where that task stands:
+nobody has started it,
+so the helper leads its report with its key and that report wakes the GM on any backend (`docs/report-sort.md`,
+row 2a),
+which starts it,
+steers the helper to fold the fix into its own branch when that is smaller,
+or asks the person in one card;
+it is underway or queued,
+so the helper reports the wait once and ends its turn,
+and nothing nudges it until a default-branch run or that task's close wakes it to judge the wait;
+it is done,
+so the helper brings its change up to date.
 A blocking follow-up nobody started wakes the GM the same way.
 Before accepting a diagnosis that names a dependency task, the host checks the same live-wait graph used by ordinary blocker insertion (`docs/task-graph.md`, "Combining repairs after a circular-wait refusal").
 A loop refusal names the complete task-key path and changes no diagnosis, link or repair record.
@@ -126,13 +218,28 @@ The helper reports it to the GM, which chooses one existing owner, combines attr
 Historical diagnoses and closed dependencies do not create mixed-wait edges; valid waits still derive from durable delivery records across restart and resume when the dependency closes.
 A wait instruction alone proves no external ownership.
 Diagnosis, waiting and reruns earn no person card.
-The delivery judgment gives an unknown cause one bounded investigation, then a report for the GM to coordinate if it is still unknown, rather than repeated readings or reruns; the host refuses no second unknown diagnosis.
+The delivery judgment gives an unknown cause one bounded investigation,
+then a report for the GM to coordinate if it is still unknown,
+rather than repeated readings or reruns;
+the host refuses no second unknown diagnosis.
 Only a blocker the GM cannot resolve, or a real decision, access or information only the person can supply, warrants a question.
 Every current check must still pass before completion.
 
 Validation at every care may use whatever it truly needs, preferring disposable data/accounts, isolated app homes, local instances or workspace-local tools when they prove the same boundary.
-Before sensitive or costly access, the helper asks on a card naming the resource, check and possible cost or changes: sign-ins/accounts, allowance or money, real data/production, keychain/signing or credential access, and anything others see.
-The helper asks each consent for the rest of the task and says so in the ask: one approval covers what it named, as the ask described it, for every later check, run or version of the task; a sign-in is used through its owning app or program.
+Before sensitive or costly access,
+the helper asks on a card naming the resource,
+check and possible cost or changes:
+sign-ins/accounts,
+allowance or money,
+real data/production,
+keychain/signing or credential access,
+and anything others see.
+The helper asks each consent for the rest of the task and says so in the ask:
+one approval covers what it named,
+as the ask described it,
+for every later check,
+run or version of the task;
+a sign-in is used through its owning app or program.
 Another sign-in or unrelated sensitive or costly resource needs consent of its own.
 Secrets stay off command lines and out of printed output.
 Asking for resource consent needs no reviewer clearance, and does not replace separate persistent-effect approval, browser handoff or merge consent.
@@ -154,9 +261,19 @@ The order is fixed and short (person rulings, 2026-09-19); the first rule that a
    Three tasks are ungated: one whose deliverable is an ANSWER ships nothing at all (`WorkShape.deliverable`, below), one on the personal workspace builds in place - there is no branch to review and no pull request to hold - and a review task reads a change rather than shipping one.
    For each, `rigorFor` answers no care at all rather than a quick one, the brief's care line reads none, and nothing is stamped on the shape.
 1. **The person's ask.**
-   The user said in words how careful to be, and the GM passed it as `rigor_ask` at creation or `rigor` on `update_task` for open work; a live edit supersedes the original ask, while `project` explicitly resets it.
-   A standing direction of theirs counts as that ask, cited with `update_task`'s `direction`, including one that names a risk radar reading (the person's answer "Yes, both ways: a low reading may also drop Careful to Default").
-   Such a direction raises or lowers care only once the work is built and its helper declares the reading: the helper reads its directions against that reading before its first push or review request and reports a match with `needs_gm`, naming the direction and the matching dimensions, and the GM edits the care citing it ("Directions that read the risk radar" below).
+   The user said in words how careful to be,
+   and the GM passed it as `rigor_ask` at creation or `rigor` on `update_task` for open work;
+   a live edit supersedes the original ask,
+   while `project` explicitly resets it.
+   A standing direction of theirs counts as that ask,
+   cited with `update_task`'s `direction`,
+   including one that names a risk radar reading (the person's answer "Yes,
+   both ways:
+   a low reading may also drop Careful to Default").
+   Such a direction raises or lowers care only once the work is built and its helper declares the reading:
+   the helper reads its directions against that reading before its first push or review request and reports a match with `needs_gm`,
+   naming the direction and the matching dimensions,
+   and the GM edits the care citing it ("Directions that read the risk radar" below).
 2. **The repository's own rigor.**
    The `rigor` its own applied `.heygm/settings.json` sets comes first (`docs/project-files.md`, "Settings"); while it does, Settings and `app_change project-settings` refuse a rigor edit, naming the file.
    Where the file sets none, `repos.rigor` (migration 36) applies, set by talking - `app_change project-settings` with `changes.rigor: quick|standard|reviewed`, on the user's words alone, and `default` to hand the repository back to this derivation.
@@ -208,13 +325,22 @@ The reviewer reads the builder's own rating, so a change rated too low is not ca
 
 ### Directions that read the risk radar
 
-A person's standing direction may name a reading of the risk radar a helper declares on its story and merge card (`docs/card-authoring.md`, "The risk chart"), such as "a change rated high on Sensitivity or Undo gets a careful review before it merges".
+A person's standing direction may name a reading of the risk radar a helper declares on its story and merge card (`docs/card-authoring.md`,
+"The risk chart"),
+such as "a change rated high on Sensitivity or Undo gets a careful review before it merges".
 The radar has no overall level, so a direction names dimensions; a dimension not assessed never counts as low.
 What such a direction can ask, and who carries it out:
 
 - **Care.**
-  A careful review while care is below Careful, or a lower care for a low reading: the helper commits, opens no pull request, shows no merge card and reports with `needs_gm`; the GM sets the care with `update_task` `rigor` and `direction`, and on a rise to Careful starts the review with `review_of`.
-  A lowering direction never lowers a care the person asked for on that task in their own words or another direction set (the person's answer on a review: "Never lower care you or another direction set for that task").
+  A careful review while care is below Careful,
+  or a lower care for a low reading:
+  the helper commits,
+  opens no pull request,
+  shows no merge card and reports with `needs_gm`;
+  the GM sets the care with `update_task` `rigor` and `direction`,
+  and on a rise to Careful starts the review with `review_of`.
+  A lowering direction never lowers a care the person asked for on that task in their own words or another direction set (the person's answer on a review:
+  "Never lower care you or another direction set for that task").
   The care edit follows "Changing policy on open work" like any other.
 - **The person first.**
   The helper declares `asks_first` on its merge effect, citing the direction, and the card waits for the person's click with Review first on it ("Raising care from a merge card").
@@ -223,7 +349,10 @@ What such a direction can ask, and who carries it out:
   There is no second path, and the merge still waits for every hold, check and review.
 - **Findings and comments answered.**
   The helper shows its merge card only once an independent review passed at the offered version and every comment on its pull request is answered.
-  Reading comments needs the Pull request comments runbook, which starts off and is one switch for every project; when it is off, the helper reports the direction with `needs_gm` and the GM asks the person to switch it on.
+  Reading comments needs the Pull request comments runbook,
+  which starts off and is one switch for every project;
+  when it is off,
+  the helper reports the direction with `needs_gm` and the GM asks the person to switch it on.
 
 The studio guidance is the Rigor levels runbook's `radar.md` section, served at every care, and its gm guide; the merge card's `risk` parameter points at it.
 The helper rates its own change, so a low self-rating can leave a direction unapplied; the reading stays on every story and merge card for the person to read.
@@ -232,42 +361,86 @@ A direction naming the work itself, such as "changes to sign-in code", still app
 ### The deliverable axis (Task B)
 
 Rule 0's first case is its own fact on the record.
-`WorkShape.deliverable` is `answer`, `change` or `operation`, derived by the host at the mint from the GM’s typed constraints (`deliverableFor` in `src/core/orchestrator/intentBrief.ts`): `read-only` declares an answer and `operation` declares an effect.
+`WorkShape.deliverable` is `answer`,
+`change` or `operation`,
+derived by the host at the mint from the GM’s typed constraints (`deliverableFor` in `src/core/orchestrator/intentBrief.ts`):
+`read-only` declares an answer and `operation` declares an effect.
 The sequences document marks every plan, retrieval, research and reproduce step read-only, and the constraint’s description says a task without read-only or operation ships a change.
 Folder work is an operation; read-only beside operation or folder work is refused before starting.
 Everything else is a change; no feature-specific kind overrides the typed deliverable.
-For work the GM commissioned, the classifier's kind only routes, never decides the deliverable (a build whose goal asked for a preview first was classified a plan, so its brief said answer only and the person's choice on the preview closed it).
+For work the GM commissioned,
+the classifier's kind only routes,
+never decides the deliverable (a build whose goal asked for a preview first was classified a plan,
+so its brief said answer only and the person's choice on the preview closed it).
 A plan is its own answer step since contract v4.6 (`docs/sequences.md`), so the retired `plan-first` constraint - which a stored intent may still name - changes nothing here.
 No agent judges it, the same way none judges the model tier or the care.
 
 An operation is not classified: R12 requests medium after a named model, premium, escalation and a program’s declared intelligence.
 Its brief says the effect is the deliverable: make it, check it took, commit and push nothing, open no pull request, and stop and report if code must change.
-The person’s own words naming an effect, never a goal standing in for them, are their yes to every step it needs, including steps a project’s own instructions say to ask the person before; keychain, signing, outside writes, payments, browser handoffs and anything beyond the named effects retain their existing consent requirements, and the outcome note names the steps that ran under the ask.
+The person’s own words naming an effect,
+never a goal standing in for them,
+are their yes to every step it needs,
+including steps a project’s own instructions say to ask the person before;
+keychain,
+signing,
+outside writes,
+payments,
+browser handoffs and anything beyond the named effects retain their existing consent requirements,
+and the outcome note names the steps that ran under the ask.
 Its own project’s forge writes go at once, while outside-project writes still ask, and it has no prepare/open/check change tools.
 An operation has no delivery, autonomy or care policy, and no merge card; its factual outcome note stays until the person closes it.
-An operation the studio started itself (`internal_step`) puts no outcome note up: its brief sends what took effect and its evidence to the GM in the report, with a card only for what only the person can give and a note only for a fact they should see (`FLEET_STARTED_OPERATION_WORDS` in `src/core/orchestrator/studioStartedWords.ts`, worded in where the brief enters the inbox as the answer and change briefs are).
-So a merge is never an operation's effect, past the branch rules included: the GM is told so where it declares the constraint, and the helper is told never to merge from its shell (`docs/forge.md`, "A merge past the branch rules").
+An operation the studio started itself (`internal_step`) puts no outcome note up:
+its brief sends what took effect and its evidence to the GM in the report,
+with a card only for what only the person can give and a note only for a fact they should see (`FLEET_STARTED_OPERATION_WORDS` in `src/core/orchestrator/studioStartedWords.ts`,
+worded in where the brief enters the inbox as the answer and change briefs are).
+So a merge is never an operation's effect,
+past the branch rules included:
+the GM is told so where it declares the constraint,
+and the helper is told never to merge from its shell (`docs/forge.md`,
+"A merge past the branch rules").
 Once its helper is idle and has reported, the GM declares verification with `settle_task` done, why `finished`, and `evidence`.
 The existing settle owner records `done/finished` and the evidence, checks outstanding work and decisions, and retires any scratch working copy through its existing owner; the project folder stays untouched.
 Merge and land are refused; dismissal of a note is never proof of the effect.
 
 An answer task is told so, in the one place the visual-density audit measured as the channel every model family obeys - the brief.
 It gets no `Delivery:` line, a care line reading none, and `renderAnswerShapeSection` says the rest as facts about the task: its card is the deliverable, its worktree is a laboratory that is discarded when the task closes, and it commits nothing, pushes nothing, and opens no pull request.
-The host does not only ask: `settle_task merge-pr` and `land` are refused on it, a card carrying a settle effect is refused at the card boundary the way the personal workspace's is, and its worktree goes when it closes by the same rule as every other closed task's: whatever never landed is saved first on a hidden kept ref, and nothing of it ships (`docs/work-mode.md`, "One rule on every computer").
-The kinds nest under it (`KINDS_BY_DELIVERABLE`): the classifier is told the deliverable the host derived and offered only that branch's kinds - `retrieval`, `research`, `plan` and `reproduce` for an answer, `implement`, `fix` and `chore` for a change - so an answer is never sorted into a change kind or the reverse.
+The host does not only ask:
+`settle_task merge-pr` and `land` are refused on it,
+a card carrying a settle effect is refused at the card boundary the way the personal workspace's is,
+and its worktree goes when it closes by the same rule as every other closed task's:
+whatever never landed is saved first on a hidden kept ref,
+and nothing of it ships (`docs/work-mode.md`,
+"One rule on every computer").
+The kinds nest under it (`KINDS_BY_DELIVERABLE`):
+the classifier is told the deliverable the host derived and offered only that branch's kinds - `retrieval`,
+`research`,
+`plan` and `reproduce` for an answer,
+`implement`,
+`fix` and `chore` for a change - so an answer is never sorted into a change kind or the reverse.
 A helper's follow-up has no intent, so nobody declared it: for it alone the classifier is offered every kind and its kind decides, an answer-branch kind being an answer.
 It is held to the same brief, though it has no intent to render from: its brief was written at filing, with the `Delivery:` line last, so when its kind makes it an answer the host drops that line (`withoutDeliveryLine`) and appends the same answer-shape section.
 Its tools follow the same stamped deliverable, so an answer is never told to open a pull request it has no `open_change` to open.
-A follow-up the classifier calls a change gets that line written again when it starts, from its own record's posture - the project's, or an ask made of the follow-up itself - which is the one its merge takes (`withDeliveryLine`).
+A follow-up the classifier calls a change gets that line written again when it starts,
+from its own record's posture - the project's,
+or an ask made of the follow-up itself - which is the one its merge takes (`withDeliveryLine`).
 An ask made of the origin never reaches it, and a posture the project changed while it waited does.
 
 The person's choice on that card is the CLOSE (person F2 A): it closes the row `done/answered`, because the deliverable was produced and the person answered it.
-A card its helper declared `continues`, such as a consent before it uses something sensitive, is not that card, and its choice goes back to the helper; nor is a card handing the person the task's browser, whose click hands it over while the task goes on.
+A card its helper declared `continues`,
+such as a consent before it uses something sensitive,
+is not that card,
+and its choice goes back to the helper;
+nor is a card handing the person the task's browser,
+whose click hands it over while the task goes on.
 The person's close control never ends work or selects a choice: putting a card aside or reading a marked saved answer sends no author wake.
 An ordinary note read acknowledges its message and reaches its helper through `card-closed`; a duplicate closure also reaches the author without being an ordinary-read acknowledgement.
 After an ordinary read, the helper reports `finished` if nothing remains, and the GM can close the answer row with `settle_task` done, why `answered`.
 A marked saved answer instead waits for explicit Done, which receipts it and closes an answer deliverable `done/answered` without a `card-closed` wake.
-The findings travel to a builder through `basis`: when `spawn_helper` names a verified basis, `renderBasisSection` carries that task's person words and its report into the builder's brief, and names the file its card body is saved to whole (`docs/sequences.md`); any agent can read them back with the `tasks` query by key.
+The findings travel to a builder through `basis`:
+when `spawn_helper` names a verified basis,
+`renderBasisSection` carries that task's person words and its report into the builder's brief,
+and names the file its card body is saved to whole (`docs/sequences.md`);
+any agent can read them back with the `tasks` query by key.
 
 The posture never lowers it: Careful on local-only work keeps its review and live proof, which come before the local merge as they come before the push on a pull request.
 
@@ -282,13 +455,38 @@ The GM never judges a rigor, the same way it never judges a reasoning class (rou
 ## Changing policy on open work
 
 `update_task` is the conversation-first editing surface described in `docs/task-record.md`, “Live task policies”.
-An explicit self-merging request (including a reset to an autonomous project) releases only a routine merge card and its matching person wait; unrelated decisions, dependencies, explicit withdrawals and safety holds remain.
+An explicit self-merging request (including a reset to an autonomous project) releases only a routine merge card and its matching person wait;
+unrelated decisions,
+dependencies,
+explicit withdrawals and safety holds remain.
 The app then authorizes the open merge card itself, and the merge rereads current checks, destination, review, consent and close requirements; permission is not evidence that they passed.
-A task that merges on its own shows the same merge card as any other: at green its helper emits it, and the app authorizes the merge from the card as it goes up (`HelperCards.mergeFromCard`, through `SettleService.mergeRefusal`, the one reader of autonomy), with no GM turn; Activity and the record say so.
-The card then carries no buttons, only the merging line, so it reads as the task's story note: it carries the risk chart and the merge card's fact strip, and the host keeps it off the stack until the merge has a result, then shows it once, already saying it merged, with the GM's sentence (`docs/card-authoring.md`, "Work that closed without the person's click").
-The note stays until the person closes it, and a merge that leaves nothing of the task on their stack puts up the GM's sentence instead (`docs/card-authoring.md`, "Work that closed without the person's click").
+A task that merges on its own shows the same merge card as any other:
+at green its helper emits it,
+and the app authorizes the merge from the card as it goes up (`HelperCards.mergeFromCard`,
+through `SettleService.mergeRefusal`,
+the one reader of autonomy),
+with no GM turn;
+Activity and the record say so.
+The card then carries no buttons,
+only the merging line,
+so it reads as the task's story note:
+it carries the risk chart and the merge card's fact strip,
+and the host keeps it off the stack until the merge has a result,
+then shows it once,
+already saying it merged,
+with the GM's sentence (`docs/card-authoring.md`,
+"Work that closed without the person's click").
+The note stays until the person closes it,
+and a merge that leaves nothing of the task on their stack puts up the GM's sentence instead (`docs/card-authoring.md`,
+"Work that closed without the person's click").
 When a hold stops the app's authorization, the card keeps its buttons and waits for the person.
-A merge the app sends at once because it keeps no approval for it - a local merge, or a plain Git host - gives the card its buttons back when it is refused except on a local merge conflict, so the merge is never left with no one: the card's kept offer moves to the version it comes back as, so the person's press is the one it offers, and a helper already idle has the card shown at once, since no close-out is coming to show it (`HelperCards.restoreButtons`).
+A merge the app sends at once because it keeps no approval for it - a local merge,
+or a plain Git host - gives the card its buttons back when it is refused except on a local merge conflict,
+so the merge is never left with no one:
+the card's kept offer moves to the version it comes back as,
+so the person's press is the one it offers,
+and a helper already idle has the card shown at once,
+since no close-out is coming to show it (`HelperCards.restoreButtons`).
 Its Activity line names the hold that refused it in the reader's language, for a local merge and for one where the project lives alike (`mergeHoldSaid` and `plainProblem`'s merge hold rules, #1408).
 Any other refusal carries its reason as a fact (`PrOutcome.plainSaid`),
 and a raw failure reads as what it means for the project's host or this computer (`settleProblemSaid`),
@@ -298,13 +496,50 @@ The GM applies the standing directions that bear on a task, merging included, wh
 
 #### Merging set at start from a direction
 
-While the decision model's merge use is on, the GM may set a task to merge by itself before it starts, from a standing direction heard from the person whose item names the task's kind, such as a fix for a broken main or a held batch, a file split or a backlog sweep fix (a plan, the person's choice "Set at start; only a named exception or risk rule holds it").
-It cites the direction with `update_task`'s `direction` and `direction_item` on a task that has not started, or with `spawn_helper`'s `direction` and `direction_item` beside `autonomy_ask: true`, which the batch-held wake names for a held batch's repair; the host checks only closed facts (`PersonOverrides.startDirection`): the direction is current, its current revision was heard from the person and the task's studio reads it.
-A task already started is refused, since only the person's own words for that task set its merging then, and a kind known only from the finished change, such as tests only, is left to the merge question at the offer.
-A spawn starts its work in the same call, so it settles merging there (the person's choice for a held batch's repair, "spawn takes every citation upfront, no extra turn"): while the merge use is on and a direction heard from the person is served to the work, `spawn_helper` refuses a change started now in a project that asks first, which sets neither `autonomy_ask` nor `leave_merging_to_project`, files nothing and names both ways that pass (`TaskIntake.commission`, `PersonOverrides.startDirectionServed`).
-A change in a project that merges on its own is never refused, since it needs no direction to merge, nor is work that merges nothing, such as an answer, folder work, the personal workspace or work with no project, nor a spawn queued for later, whose first start waits for the GM's go on the `ready-start` wake ([Task graph](task-graph.md), "A queued task's go").
+While the decision model's merge use is on,
+the GM may set a task to merge by itself before it starts,
+from a standing direction heard from the person whose item names the task's kind,
+such as a fix for a broken main or a held batch,
+a file split or a backlog sweep fix (a plan,
+the person's choice "Set at start;
+only a named exception or risk rule holds it").
+It cites the direction with `update_task`'s `direction` and `direction_item` on a task that has not started,
+or with `spawn_helper`'s `direction` and `direction_item` beside `autonomy_ask: true`,
+which the batch-held wake names for a held batch's repair;
+the host checks only closed facts (`PersonOverrides.startDirection`):
+the direction is current,
+its current revision was heard from the person and the task's studio reads it.
+A task already started is refused,
+since only the person's own words for that task set its merging then,
+and a kind known only from the finished change,
+such as tests only,
+is left to the merge question at the offer.
+A spawn starts its work in the same call,
+so it settles merging there (the person's choice for a held batch's repair,
+"spawn takes every citation upfront,
+no extra turn"):
+while the merge use is on and a direction heard from the person is served to the work,
+`spawn_helper` refuses a change started now in a project that asks first,
+which sets neither `autonomy_ask` nor `leave_merging_to_project`,
+files nothing and names both ways that pass (`TaskIntake.commission`,
+`PersonOverrides.startDirectionServed`).
+A change in a project that merges on its own is never refused,
+since it needs no direction to merge,
+nor is work that merges nothing,
+such as an answer,
+folder work,
+the personal workspace or work with no project,
+nor a spawn queued for later,
+whose first start waits for the GM's go on the `ready-start` wake ([Task graph](task-graph.md),
+"A queued task's go").
 The spawn's `direction` may also stand behind its `rigor_ask`, `delivery_ask` and `runs_on_ask`, as `update_task`'s does behind its edits, so a direction's care, such as Careful for a repair of the app's own code, is set in the same call; the batch-held wake and the refusal of an `autonomy_ask` no direction covers name `leave_merging_to_project` for a repair no direction lets merge on its own.
-The task's policy keeps the direction's id, revision and item (`autonomyDirection`, `src/shared/taskPolicies.ts`), its history names them, and its helper is told to declare `asks_first`, citing the direction, when the finished change falls under an exception the direction names.
+The task's policy keeps the direction's id,
+revision and item (`autonomyDirection`,
+`src/shared/taskPolicies.ts`),
+its history names them,
+and its helper is told to declare `asks_first`,
+citing the direction,
+when the finished change falls under an exception the direction names.
 At the merge offer the app still asks the merge question,
 and the card waits for the person's click,
 its reason on it,
@@ -328,14 +563,20 @@ Each accepted edit advances a revision; asynchronous merge attempts compare it a
 GitHub unattended merges also check draft, conflicts, head and review readiness at that boundary.
 Once a merge has been sent it cannot be recalled; the GM says so, and any retry reads the new policy.
 Changing delivery keeps commits, published work and the original pull request linked; switching back reuses that identity when possible and never silently closes it or falls back on missing access.
-Higher care holds nothing by itself: the notice on the task's lane carries the care sections the new facts select that the helper's instructions did not - the Careful section on a rise to Careful - and the helper follows them before its next push or card.
+Higher care holds nothing by itself:
+the notice on the task's lane carries the care sections the new facts select that the helper's instructions did not - the Careful section on a rise to Careful - and the helper follows them before its next push or card.
 A rise in care, however the person asked for it, takes that task's merge card down, so no Merge offered at the old care is left to fail; the helper brings a new one after the work the new care needs.
 Lower care removes nothing from the record: review history, failed checks, declarations and the host's holds stay.
 Queued or waiting work does not start merely because a policy changed, and active studios receive the notice through the existing inbox rather than restarting.
 `tests/e2e/task-policies.spec.ts` exercises keyboard edits, sources, Activity, reset/restart and an already-ready result under passing and failed checks; the supervisor and workspace tests cover the asynchronous cancellation boundaries.
 
 The merge gate checks direction-issued approvals at the offered version, not at Start.
-The merge question reads the risk radar the helper declared on the offered card as its own fact, `risk_radar`, each dimension listed under its declared level, or "none declared" (`riskRadarFact`, `src/core/decisions/mergeQuestion.ts`), so a direction naming a reading is judged on the declared levels rather than the card's words.
+The merge question reads the risk radar the helper declared on the offered card as its own fact,
+`risk_radar`,
+each dimension listed under its declared level,
+or "none declared" (`riskRadarFact`,
+`src/core/decisions/mergeQuestion.ts`),
+so a direction naming a reading is judged on the declared levels rather than the card's words.
 Beside it, the app asks the decision model which reading each direction's words name, such as low on every dimension to merge or high on Undo to ask, once for each direction's words, and keeps the answer (`MergeReadings`); code compares that reading with the declared levels and serves the result to the merge question beside the direction (`radarMet`, `mergeChoice`, `docs/decision-models.md`, "merge").
 A direction that lets some changes merge at a level, such as a sweep fix that merges unless any dimension is high, reads as that merge level even when it asks otherwise.
 A direction whose ask reading the declared levels meet makes the offer ask, also for a change outside any other condition its words set, since asking is the safe side of a misread.
@@ -345,25 +586,41 @@ a reading that got no answer makes the answer unsure and the offer asks again,
 so the comparison can only make the answer safer.
 A direction cannot pass asks-first, pending checks, review, proof or other holds.
 When a direction is added, revised or retired, or another fact the merge question read changes, while an approval the app took under a direction waits, the app asks the merge question again at the same version with the card's words it answered, rather than ending the approval (`MergeDirections.recheck`, `KeptMerge.runFront`).
-The approval stands on an answer naming a current direction heard from the person, now recorded against the new answer; any other answer, a timeout or a failed call ends it as invalidated, in words naming each direction added, changed or no longer applying, each other fact that changed, and the new answer ("Ends" below).
+The approval stands on an answer naming a current direction heard from the person,
+now recorded against the new answer;
+any other answer,
+a timeout or a failed call ends it as invalidated,
+in words naming each direction added,
+changed or no longer applying,
+each other fact that changed,
+and the new answer ("Ends" below).
 Each recorded or changed direction runs every such approval at once (`KeptMerge.directionsChanged`), and its batch keeps the change in line while the question is asked again ([the forge seam](forge.md), "A direction approval asked again").
 
 ### Raising care from a merge card
 
 Every merge card on a Quick or Default pull request the person merges personally carries a Review first button between Discard and Merge, keyed ⌘2 (Merge keeps ⌘1 and Discard moves to ⌘3).
 A change that merges on this computer carries it when any dimension of its risk is rated above low.
-That includes a card whose merge effect declares `asks_first` on a task whose autonomy is on, since a standing direction left that merge to the person's click (`reviewCarefullyOffered`, `src/core/orchestrator/helperCards.ts`).
+That includes a card whose merge effect declares `asks_first` on a task whose autonomy is on,
+since a standing direction left that merge to the person's click (`reviewCarefullyOffered`,
+`src/core/orchestrator/helperCards.ts`).
 Low-risk local merges, plain jobs, work that merges on its own, Careful tasks and the GM's own cards get no button.
 A request to merge someone else's pull request carries it like the person's own, since the studio's review of that pull request runs only on this press ("Someone else's pull request").
 The host adds it in `HelperCards.withCompletionActions` as an action with `care: reviewed` and no effect; the card lint does not count it among the author's two or three choices.
 The person's click closes the card and mints no merge approval.
-It sets care to Careful through `TaskService.updateFields` with the person as the actor and "from the merge card" in Activity and the feed, then the choice reaches the helper like any choice on its card, which starts it with the care notice ahead of it.
+It sets care to Careful through `TaskService.updateFields` with the person as the actor and "from the merge card" in Activity and the feed,
+then the choice reaches the helper like any choice on its card,
+which starts it with the care notice ahead of it.
 A body's script cannot press it.
 The pull request stays as it is: nothing is pushed, closed or marked as a draft, and its checks reading stays.
-The click also starts the review of the version the card offered: the app commissions it on the commit the task's working copy has checked out (`checkedOutHead`) as soon as the care is on the record, a child of the task like any review, and notes it on the task's timeline.
+The click also starts the review of the version the card offered:
+the app commissions it on the commit the task's working copy has checked out (`checkedOutHead`) as soon as the care is on the record,
+a child of the task like any review,
+and notes it on the task's timeline.
 The builder hears the review's key and the version it reads in a `review-from-card` notice, guidance its running or next turn reads, so it does not ask the GM to start one.
 A task whose record holds no words of the person's, such as a filed follow-up, is reviewed against its goal, and the brief says the goal stands in for those words.
-A part of the click the app cannot carry out - the care it sets, or the review it starts - it names in the feed and tells the GM at once in a `card-action-undone` wake with the reason, and the GM carries it out with its own tools or tells the person what stops it.
+A part of the click the app cannot carry out - the care it sets,
+or the review it starts - it names in the feed and tells the GM at once in a `card-action-undone` wake with the reason,
+and the GM carries it out with its own tools or tells the person what stops it.
 When the review does not start, the builder's `review-from-card` notice says why and that the GM already heard it.
 The care notice carries the Careful section, which has the helper commit, report without pushing and wait for that review.
 The press asks for one review and no more, so the notice and the careful-change skill have the helper plan and run no live proof after it, unless the person or a finding asks for one:
@@ -444,15 +701,35 @@ A plan card's version is a digest of what its planner wrote on it (`planCardVers
 
 The press closes, approves and files nothing: `CardActions.act` starts the critique and returns, the planner hears no choice (`taskResultResponse` is false for it), and Decide automatically and a phone's swipe never press it, while it never stops them deciding the card's own choices.
 The press takes the card off the stack at once on every window and phone, as a Review first press does on a merge card, and the next card comes up (`CardService.sendAwayForCritique`).
-The card waits in its close-out wait, held for its critique (`StageHold.forCritique`), so a phone that knows nothing of critiques drops it too; its place reads waiting, so the planner's task leaves Waiting on you, a person wait naming the card included, and the planner's row says the critique runs, with the model (`WorkPosture.critique`).
+The card waits in its close-out wait,
+held for its critique (`StageHold.forCritique`),
+so a phone that knows nothing of critiques drops it too;
+its place reads waiting,
+so the planner's task leaves Waiting on you,
+a person wait naming the card included,
+and the planner's row says the critique runs,
+with the model (`WorkPosture.critique`).
 The press writes one app line in the card's thread and one on the feed: Critique started, with any words sent with it.
 The card comes back once, unread, as an arrival with the phones' notice, never one Decide automatically takes: at the planner's close-out after a clear or findings verdict, the turn that answers the critique; at once when the critique did not run, with the Critique button back; at once when the findings cannot reach the planner; and at the background-job bound (`JOB_BOUND_MS`, two hours) after the press at the latest (`critiqueHolds` in `critiqueHold.ts`).
 Any return to the stage ends the send-away for good (`endCritiqueAway`), so a later close-out never takes the card off again.
 The hold is read from the planner's record, so after a restart a running critique still holds the card; a restart ends every turn, so it is the close-out a finished critique waits for.
-Opening the card early, from its task's row or record, command search, a phone, the call's voice or the GM's `show-card` (`docs/card-threads.md`, "A plan card away for its critique"), brings it back for good with its running line, and its choices answer it as usual.
+Opening the card early,
+from its task's row or record,
+command search,
+a phone,
+the call's voice or the GM's `show-card` (`docs/card-threads.md`,
+"A plan card away for its critique"),
+brings it back for good with its running line,
+and its choices answer it as usual.
 The app critiques no plan on its own: a critique starts only from the press, or from `review_of` naming the planning task (below).
 The critique is a review child of the planner, `kind_source: host:plan-critique` (`IntakeReviews.commissionCritique`, `src/core/orchestrator/intakeReviews.ts`), working in a fresh copy of the default branch, never the planner's.
-Its brief carries the person's words, the plan card handed over whole as a file on whichever computer the critique runs, the card's thread, the words sent with the press, the planner's report and the planner's task, whose record names its evidence folder, and never the planner's session.
+Its brief carries the person's words,
+the plan card handed over whole as a file on whichever computer the critique runs,
+the card's thread,
+the words sent with the press,
+the planner's report and the planner's task,
+whose record names its evidence folder,
+and never the planner's session.
 A critique started with `review_of` also serves the user words that spawn carried, when they are not the plan's own, under a line of their own after the plan's goal (`critiqueFacts`, `src/core/orchestrator/planCritiqueFacts.ts`); no press sent them, so the reviewer question, the critique's run and the planner's notice never read them as the press's words.
 `review_of` naming a planning task starts the same critique instead of refusing a task with no commits, and is refused when no ready plan card is up.
 The constraints and delivery note that spawn passed reach the critic as lines of their own after the plan's goal, each constraint in the words a builder's brief gives it (`constraintText`, `src/core/orchestrator/briefLines.ts`), since the critique's own goal replaces the spawn's.
@@ -465,7 +742,15 @@ which prefers another provider than the planner's (R9);
 a premium model only when the person names one.
 The critique and its findings never wait on allowance: with no model to take it, nothing starts and the card's line says so.
 
-The critique's one report carries a typed verdict, its task's result shape (`PLAN_CRITIQUE_VERDICT_SCHEMA` in `src/shared/planCritique.ts`): clear, findings or blocked, at most three findings, each serious or worth raising, each naming a part or a section of the card, its way (the planner can change the plan, or only the person's choice settles it) and its evidence.
+The critique's one report carries a typed verdict,
+its task's result shape (`PLAN_CRITIQUE_VERDICT_SCHEMA` in `src/shared/planCritique.ts`):
+clear,
+findings or blocked,
+at most three findings,
+each serious or worth raising,
+each naming a part or a section of the card,
+its way (the planner can change the plan,
+or only the person's choice settles it) and its evidence.
 The host records the counts on the planner, sends the findings to the planner once in a `plan-critique-findings` notice and closes the critique; no second critique reads the planner's answer.
 The planner changes the plan where it agrees, asks the person a real tradeoff with both views, says why where it disagrees, and revises the same card with a folded Critique findings section.
 The code-review machinery leaves the critique out, as it does a repair assessment (`isHostAssessment`).
@@ -545,40 +830,108 @@ What is left closes after After when decision-relevant, otherwise in details, no
 The helper's standing instructions carry one sentence; its card boundary refuses a declared settle-merge decision missing an ordered heading, but notes follow the instruction alone.
 Answer cards, previews included, keep their own shape.
 The report's five headings and rigor numbers are unchanged.
-The host appends the CI state, a review, the person's override, the project, the PR link, the change's lines and a rigor level other than Default itself (`SettleFacts.strip` in `settleCardFacts.ts`, contract v2.0 ruling D4; a status line since a plan), so the body never repeats those either.
+The host appends the CI state,
+a review,
+the person's override,
+the project,
+the PR link,
+the change's lines and a rigor level other than Default itself (`SettleFacts.strip` in `settleCardFacts.ts`,
+contract v2.0 ruling D4;
+a status line since a plan),
+so the body never repeats those either.
 
-`tests/e2e/rigor-standard.spec.ts` is the binding test: a helper commissioned through the real app on a real Pi session is served the prompt for its own delivery and care, which names its care, and reports under the five headings, and a merge card with the four-heading outline publishes through the real emit -> lint -> CI gate -> frame path with the host's own buttons on it; a missing heading is refused and the corrected card publishes, with no answer line before Why.
+`tests/e2e/rigor-standard.spec.ts` is the binding test:
+a helper commissioned through the real app on a real Pi session is served the prompt for its own delivery and care,
+which names its care,
+and reports under the five headings,
+and a merge card with the four-heading outline publishes through the real emit -> lint -> CI gate -> frame path with the host's own buttons on it;
+a missing heading is refused and the corrected card publishes,
+with no answer line before Why.
 
 PR-8 stands (board decision): a project that runs no checks (a PR that reports zero checks where none are coming) is green when the report's Verified names the local gate that ran on the final commit; checks that have not started yet read pending (`docs/forge.md`).
 
 ## The review
 
 A review is an independent read of a change at a version, commissioned on request at any care.
-Careful's guidance (`resources/runbooks/care/careful.json` and its careful-change skill) orders it BEFORE the pull request (the no-mistakes ordering, person-approved 2026-09-19), so fix rounds are local commits rather than push + CI cycles; the host holds neither the push nor the merge on it: a review task is its builder's child and carries no `blocks` edge onto it.
+Careful's guidance (`resources/runbooks/care/careful.json` and its careful-change skill) orders it BEFORE the pull request (the no-mistakes ordering,
+person-approved 2026-09-19),
+so fix rounds are local commits rather than push + CI cycles;
+the host holds neither the push nor the merge on it:
+a review task is its builder's child and carries no `blocks` edge onto it.
 The host owns the derivation, the reviewer's brief, the typed record and direct delivery of routine review handoffs through the durable task lanes.
 The GM reads the recorded summary when it next acts and is woken for decisions, blocked reviews and failed handoffs, not routine relays.
-Since an earlier task (cut C) those instructions sit where each step arises: the GM's delivery guide, which it reads before acting on a review, says when to commission one and to carry the person's latest decision into every fix and review steer, each review wake names the step it asks for, and the builder's direct findings handoff carries how to fix a finding (`REVIEW_FIX_RULES` in `REVIEW_HANDOFF_NEXT`, `reportWakes.ts`).
+Since an earlier task (cut C) those instructions sit where each step arises:
+the GM's delivery guide,
+which it reads before acting on a review,
+says when to commission one and to carry the person's latest decision into every fix and review steer,
+each review wake names the step it asks for,
+and the builder's direct findings handoff carries how to fix a finding (`REVIEW_FIX_RULES` in `REVIEW_HANDOFF_NEXT`,
+`reportWakes.ts`).
 
-A stop comes before every handoff (#357; a plan, part studio-stop): the fix, reread, proof and decision handoffs, the careful-change skill and the delivery runbook tell the studio that the project's instructions, a check that asks for a person and the person's words come first, and when one says to pause or ask, the builder or the reviewer reports with `stop`.
+A stop comes before every handoff (#357;
+a plan,
+part studio-stop):
+the fix,
+reread,
+proof and decision handoffs,
+the careful-change skill and the delivery runbook tell the studio that the project's instructions,
+a check that asks for a person and the person's words come first,
+and when one says to pause or ask,
+the builder or the reviewer reports with `stop`.
 The change then waits in the backlog: `returnToReview` returns none of its versions and every handoff waits on its lane until a recorded start (`docs/task-board.md`, "A stop the studio declared").
 The host never infers a stop from a wait on the person and keeps no round count or cap.
 
 1. **A Careful builder finishes locally and emits no card.**
-   The Careful section has it commit its work on its branch, report under the five headings with `needs_gm` asking for the review in a report that names no check-back, and neither push, open a PR nor emit a merge card until the host delivers the reviewed handoff; the host refuses none of those by the care's name, so an early card is the GM's to question, not the host's to refuse (`resources/runbooks/care/guide.md`).
+   The Careful section has it commit its work on its branch,
+   report under the five headings with `needs_gm` asking for the review in a report that names no check-back,
+   and neither push,
+   open a PR nor emit a merge card until the host delivers the reviewed handoff;
+   the host refuses none of those by the care's name,
+   so an early card is the GM's to question,
+   not the host's to refuse (`resources/runbooks/care/guide.md`).
    A Careful repair of a held batch is an exception to the proof handoff's "report without pushing": the Batched pull requests runbook's Careful section has it push and confirm its story once the code review passes, since the batch's run with its fix is its delivery check (`docs/forge.md`, "A held batch").
    Its report reaches the GM through the whose-turn sort like any builder's; only a review task's own events skip the sort (`routeStudioEvent`).
-   The host starts no Careful review by itself, so a Careful builder's report wakes the GM whenever its branch holds commits of its own that no passed review covers and no review is open, even without `needs_gm`, unless the report names a check-back or is a turn's closing words while its work still moves: the builder's next report without one wakes it instead (`docs/report-sort.md`, row 0e).
+   The host starts no Careful review by itself,
+   so a Careful builder's report wakes the GM whenever its branch holds commits of its own that no passed review covers and no review is open,
+   even without `needs_gm`,
+   unless the report names a check-back or is a turn's closing words while its work still moves:
+   the builder's next report without one wakes it instead (`docs/report-sort.md`,
+   row 0e).
 2. **A review is started** - by the GM's `spawn_helper` with `review_of` naming the builder and the user's original words (no new tool,
    the count stays 24),
    or by the app itself when the person presses Review first on a merge card ("Raising care from a merge card").
-   A review is an operation on a change at a version: any helper work with commits on its branch can be reviewed on request, at any care, before or after its pull request; the care names are metadata the record carries, and what each asks for is runbook guidance.
-   The host refuses it as text only when the builder is not helper work or is closed, has no commits on its branch (`WorkspaceService.branchHead`), or already has a review open; a builder that has not reported yet is reviewed against its branch, and its brief says the report is still to come.
+   A review is an operation on a change at a version:
+   any helper work with commits on its branch can be reviewed on request,
+   at any care,
+   before or after its pull request;
+   the care names are metadata the record carries,
+   and what each asks for is runbook guidance.
+   The host refuses it as text only when the builder is not helper work or is closed,
+   has no commits on its branch (`WorkspaceService.branchHead`),
+   or already has a review open;
+   a builder that has not reported yet is reviewed against its branch,
+   and its brief says the report is still to come.
    A builder with a pull request already on record is still reviewed at its committed version, not that pull request's recorded head.
-   That version is the commit the builder's working copy has checked out (`checkedOutHead`), as a story's is: the task's branch, or another branch the helper committed on and pushed from, so a task's branch left behind is never the version reviewed or proved.
-3. **The host briefs the reviewer** (`renderReviewBrief`, byte-stable like the escalation brief, its instruction text aligned to the no-mistakes review prompt): the fixed review instruction around the person's verbatim words, the builder's branch at the assigned commit (worktrees share refs, so the diff of that commit against the branch work goes into - the project's working branch when set, else the default branch - is the change, never the live branch), and the builder's last report and the complete changed-file checklist at that head.
+   That version is the commit the builder's working copy has checked out (`checkedOutHead`),
+   as a story's is:
+   the task's branch,
+   or another branch the helper committed on and pushed from,
+   so a task's branch left behind is never the version reviewed or proved.
+3. **The host briefs the reviewer** (`renderReviewBrief`,
+   byte-stable like the escalation brief,
+   its instruction text aligned to the no-mistakes review prompt):
+   the fixed review instruction around the person's verbatim words,
+   the builder's branch at the assigned commit (worktrees share refs,
+   so the diff of that commit against the branch work goes into - the project's working branch when set,
+   else the default branch - is the change,
+   never the live branch),
+   and the builder's last report and the complete changed-file checklist at that head.
    The reviewer runs on its builder's recorded computer, in a separate working copy at the assigned commit, with the evidence folder on that computer (`docs/work-mode.md`, "Independent reviews").
    Its provider is selected from that computer's own subscriptions, preferring a different provider than the builder's when one can serve, except that it leaves another provider's model at 10% or less, or on credits, while a model of the builder's provider at its level is above 10% (`docs/routing.md`, "Which model reviews").
-   Its Why this model names the model that choice passed over, and a person steers it through the GM: a standing direction such as "review my changes with <model>", or "move <task> to <model>" for one running review.
+   Its Why this model names the model that choice passed over,
+   and a person steers it through the GM:
+   a standing direction such as "review my changes with <model>",
+   or "move <task> to <model>" for one running review.
    When no model is named for the review, the decision model first reads the standing directions that apply to the builder's project (the `reviewer` use in `docs/decision-models.md`).
    The app works out the usual pick by its ordinary routing and lists the models placed at a level that the builder's computer serves, each marked with whether it can take this review now by the ladder's own checks.
    The question answers usual, or names a model a direction calls for, and, when that model cannot review now, whether a direction says to wait for it.
@@ -593,32 +946,65 @@ The host never infers a stop from a wait on the person and keeps no round count 
    which a pass over a resting task's files leaves stale (`docs/task-retention.md`,
    "A resting task's files").
    Edits or unexpected commits refuse the refresh without losing work, and the review's Activity line names which one and says the GM is told.
-   A reviewer whose first turn ended with no report, such as after a provider failure, keeps its first commit only while that is still the builder's newest; its next turn takes a newer one like any re-review turn.
+   A reviewer whose first turn ended with no report,
+   such as after a provider failure,
+   keeps its first commit only while that is still the builder's newest;
+   its next turn takes a newer one like any re-review turn.
    The answer to a review ask names the commit assigned,
    and says when the builder holds edits not yet committed,
    which the review does not see;
    Review first's timeline line names the commit too,
    and the merge card's version when the two differ.
    Guidance during a review waits for the next turn, and the verdict records the commit assigned to that turn, not a later builder head.
-   The wait shows: the review's Activity line for the message reads as waiting to be delivered until a turn takes it, a quiet review's wakes and studio status name it as queued, and a Helper tab line the review closed before taking reads never delivered.
+   The wait shows:
+   the review's Activity line for the message reads as waiting to be delivered until a turn takes it,
+   a quiet review's wakes and studio status name it as queued,
+   and a Helper tab line the review closed before taking reads never delivered.
    A builder's review line names the version a findings or blocked verdict read when its newer version has no verdict, such as repairs whose review was cancelled.
    The reviewer checks every listed path, does not call an omitted path clean, and recomputes the checklist at a new head.
-   A review commissioned after an earlier review of the same builder passed at another version names that passed version and reads only what changed since it, not the whole change again (the person's direction for an unavoidable update).
+   A review commissioned after an earlier review of the same builder passed at another version names that passed version and reads only what changed since it,
+   not the whole change again (the person's direction for an unavoidable update).
    Its brief gives the reviewer `git range-diff` between the two versions, keeps the complete checklist to compare path by path, and says a path whose change reads the same was reviewed at the pass.
    The review task records that version as `passedHead`, so each later turn of that review, a re-review after findings included, keeps the same scope.
    A review commissioned at the very version an earlier review passed is the proof read: its brief says the code passed there and asks it to read only the live proof.
    A review asked for on a version a pass already covers by its change reading starts nothing: the ask is refused with the pass that covers it, and the version's reading is stored as carried.
    It still starts when a live proof run is recorded and not accepted at that version, since only a review there can judge that the earlier run still reaches it.
-   It starts too while an exact effect asked at that version waits for a review there to clear it (`effectsAwaitingClearance`): the carried pass records no review at that version, so it clears no effect, and the person's card, their click and the effect's start stay refused until one does.
-   A validation write approved at an earlier version waits the same way to start at that version, and only a review recorded at that version has read it, since a review started after the write was asked may have read only the older version.
+   It starts too while an exact effect asked at that version waits for a review there to clear it (`effectsAwaitingClearance`):
+   the carried pass records no review at that version,
+   so it clears no effect,
+   and the person's card,
+   their click and the effect's start stay refused until one does.
+   A validation write approved at an earlier version waits the same way to start at that version,
+   and only a review recorded at that version has read it,
+   since a review started after the write was asked may have read only the older version.
    With a review of the task already open, the ask names that review to steer instead.
    The builder's committed head must be available on the builder's computer before the reviewer can start at that commit.
    A bounded follow-up coverage turn is not implied.
-   It judges over-engineering by the code the change leaves, never the size of the diff: anything left that the user's goal could do without - unneeded code, state or options, a second copy of something the project has, code left without a use, a new subsystem existing primitives could support, a test likely to fail on intentional changes rather than regressions, or a symptom patch where removing code would fix the root cause - is a warning that blocks, and a small tidy-up stays info.
+   It judges over-engineering by the code the change leaves,
+   never the size of the diff:
+   anything left that the user's goal could do without - unneeded code,
+   state or options,
+   a second copy of something the project has,
+   code left without a use,
+   a new subsystem existing primitives could support,
+   a test likely to fail on intentional changes rather than regressions,
+   or a symptom patch where removing code would fix the root cause - is a warning that blocks,
+   and a small tidy-up stays info.
    Once the change has grown since its first reviewed round, it also weighs the whole change's size and what it builds against the approved plan ("When a change outgrows its plan" below).
    It also judges whether the documents are current: a document the change makes stale and leaves unchanged is a finding, and its pass stands as the change's documentation check, which no-mistakes' attestation counts (`docs/forge.md`, "No-mistakes' attestation").
    It is read-only by instruction - change nothing, commit nothing, push nothing, run no tests: the builder's Verified section and the builder's evidence folder (named in the brief) are the test record; evidence is never committed.
-   Missing evidence in that record is a finding, except a check the project requires before a push, such as its gate or the repeated rounds of edited tests, which holds the push and never the code (a plan, part c): the builder runs it beside the review, a code round clears the code without its result and names it once in a report line opening "Owed before the push:" (`PUSH_CONDITION_OWED`), and the round whose pass hands the change to its delivery confirms it passed at that exact head, a missing, running, failed or earlier-version result being an error finding to fix (`PUSH_CONDITION_CONFIRM`).
+   Missing evidence in that record is a finding,
+   except a check the project requires before a push,
+   such as its gate or the repeated rounds of edited tests,
+   which holds the push and never the code (a plan,
+   part c):
+   the builder runs it beside the review,
+   a code round clears the code without its result and names it once in a report line opening "Owed before the push:"
+   (`PUSH_CONDITION_OWED`),
+   and the round whose pass hands the change to its delivery confirms it passed at that exact head,
+   a missing,
+   running,
+   failed or earlier-version result being an error finding to fix (`PUSH_CONDITION_CONFIRM`).
    That round is the one the host ends the review on:
    a round with no scenario recorded,
    as after Review first on work already built,
@@ -627,14 +1013,24 @@ The host never infers a stop from a wait on the person and keeps no round count 
    as when the difference since a run reaches a scenario,
    names the check owed,
    and the proof read after it confirms (`pushConditionLine`).
-   Its shape is `kind: review`, established by the host (`kind_source: host:review`, never the classifier) and routed like research (high); its title is `Review: <builder title>`, its parent the BUILDER itself - the one stored review-to-builder join since the `review_of` fold (person-approved 2026-09-19; `review_of` survives only as the spawn ask) - and no `blocks` edge onto the builder: the host holds nothing on a review, and whether a merge waits for the verdict is the care runbook's guidance.
+   Its shape is `kind: review`,
+   established by the host (`kind_source: host:review`,
+   never the classifier) and routed like research (high);
+   its title is `Review: <builder title>`,
+   its parent the BUILDER itself - the one stored review-to-builder join since the `review_of` fold (person-approved 2026-09-19;
+   `review_of` survives only as the spawn ask) - and no `blocks` edge onto the builder:
+   the host holds nothing on a review,
+   and whether a merge waits for the verdict is the care runbook's guidance.
    The `host:*` kind_source makes the review delivery machinery: it never counts in the children-open close gate, its parent is fixed, and every builder close in any direction retires a live review with it (superseded, silent) as the builder's record closes, beside the builder's own folder cleanup, so a reviewer never outlives its builder.
 4. **The verdict is the typed review record**.
    The reviewer reports it on `report.validation` with kind `review` at the head and evidence revision its turn was assigned (`validationReviewSchema`): `code` clear, findings or blocked; `findings`, one typed entry each - id, severity (error / warning / info), file and line, one sentence of text, and an action: auto-fix, ask-user or no-op (`reviewFindingSchema`); and `risk` low, medium or high with one sentence why.
    The host reads nothing off the report's words: the code judgment is the verdict (`REVIEW_VERDICT_OF_CODE` - clear is a pass), the record refuses one that contradicts itself (clear code beside a finding that blocks, or code findings none of which block; `recordValidation`), and info findings ride a clear review because info never blocks (`findingsBlock` - blocking is an error or warning severity, or an ask-user action at any severity).
    A report with no typed review record, or one naming another head than the assigned commit, records nothing - a reviewer's acknowledgment ("standing by") is not a verdict, and the review stays open, so it still fails toward the human.
    The refusal names the assigned commit and evidence revision, the ones the record named, and the builder's newest commit.
-   The code judgment is the verdict as typed at every care; the reviewer's live-proof judgment is its own typed record beside it ("Careful live validation" below), which Careful's guidance has the reviewer give and the GM read, and which the host reads only to attest the pull request.
+   The code judgment is the verdict as typed at every care;
+   the reviewer's live-proof judgment is its own typed record beside it ("Careful live validation" below),
+   which Careful's guidance has the reviewer give and the GM read,
+   and which the host reads only to attest the pull request.
    The verdict, the head read, the change reading taken at assignment and the risk land on the builder's delivery facts (`reviewVerdict`, `reviewSha`, `reviewChange`, `reviewRisk`, `reviewRiskNote`, `reviewedAt`) as a `review` timeline event whose data also names the review task; which review a builder's verdict came from is otherwise read off the parent edge (`TaskService.graph.verdictReviewOf`).
    The typed findings stay on the live-validation record, the findings wake carries them one line each, and the change record's version carries them with the verdict (`ChangeReview.findings`, `docs/task-record.md`).
    A pass carries to a later version whose stored change reading matches the review's reading, for the attestation and the record; no merge is held on it.
@@ -667,45 +1063,168 @@ The host never infers a stop from a wait on the person and keeps no round count 
    The person's latest decision governs subsequent fixes and reviews: a declined finding is not implemented and a chosen fix is not undone merely because earlier wording differed.
    Genuinely new problems remain reviewable.
    Info findings never block and need no steer.
-   A finding reaches the person only when it is a real tradeoff (a plan, piece 1): before choosing a noticeable finding's action, the reviewer lists its ways forward, the code as built among them, and weighs them under the few headings where they differ.
-   A heading names a quality of the whole product the person wants more of, named positively so high is better (save cost, never cost), in one or two words that would fit an unrelated change (security, not approval guarantee), as the shared card rules' tradeoff table defines it for every author; its suggestions are not a limit, and the app checks no heading.
-   A small fix that wins or ties under every heading, or a finding a project rule, the approved plan or the user's words answer for that very case, is auto-fix, even against a choice the builder gave a reason for: a builder's easier, cleaner or shorter way never reopens the plan (a plan, part 1, under the person's careful review).
+   A finding reaches the person only when it is a real tradeoff (a plan,
+   piece 1):
+   before choosing a noticeable finding's action,
+   the reviewer lists its ways forward,
+   the code as built among them,
+   and weighs them under the few headings where they differ.
+   A heading names a quality of the whole product the person wants more of,
+   named positively so high is better (save cost,
+   never cost),
+   in one or two words that would fit an unrelated change (security,
+   not approval guarantee),
+   as the shared card rules' tradeoff table defines it for every author;
+   its suggestions are not a limit,
+   and the app checks no heading.
+   A small fix that wins or ties under every heading,
+   or a finding a project rule,
+   the approved plan or the user's words answer for that very case,
+   is auto-fix,
+   even against a choice the builder gave a reason for:
+   a builder's easier,
+   cleaner or shorter way never reopens the plan (a plan,
+   part 1,
+   under the person's careful review).
    Behavior the approved plan did not ask to change stays as it is on the default branch, so restoring it is such a fix; a general goal or plan read onto a case it did not name does not settle a finding, and a finding minor either way is an info note.
-   Every way giving something up, a winning fix of medium size or larger, undoing a choice the user made, changing what gets built beyond this change, an approval only the person can give (one yes or no) and doubt make it ask-user, and so does an approved plan that cannot be built as written, would break a project rule or a standing direction, would lose saved data or weaken security, contradicts another part of itself, or rests on a fact that changed since its approval.
+   Every way giving something up,
+   a winning fix of medium size or larger,
+   undoing a choice the user made,
+   changing what gets built beyond this change,
+   an approval only the person can give (one yes or no) and doubt make it ask-user,
+   and so does an approved plan that cannot be built as written,
+   would break a project rule or a standing direction,
+   would lose saved data or weaken security,
+   contradicts another part of itself,
+   or rests on a fact that changed since its approval.
    An ask-user finding on work built from an approved plan quotes the plan's nearest sentence and says why it does not settle the case, or which fact means the plan must change.
-   A project rule makes a finding ask-user only when its sentence, read on the page that owns it, names that very case, and the finding quotes the sentence: a rule shortened where it is repeated, such as a test rule summarized without its "there before the change", does not reach a case its own page leaves to the studio.
-   A noticeable finding settled this way says Settled without asking in its text and the reviewer's report, with what was found, what was done and why the person was not asked; the builder lists them on its merge card as story checked facts, one line of a few words each for what was found, what was done and why, in words for a stranger (`SETTLED_FINDINGS_RULES`), where a reply that overturns one is the person's decision.
+   A project rule makes a finding ask-user only when its sentence,
+   read on the page that owns it,
+   names that very case,
+   and the finding quotes the sentence:
+   a rule shortened where it is repeated,
+   such as a test rule summarized without its "there before the change",
+   does not reach a case its own page leaves to the studio.
+   A noticeable finding settled this way says Settled without asking in its text and the reviewer's report,
+   with what was found,
+   what was done and why the person was not asked;
+   the builder lists them on its merge card as story checked facts,
+   one line of a few words each for what was found,
+   what was done and why,
+   in words for a stranger (`SETTLED_FINDINGS_RULES`),
+   where a reply that overturns one is the person's decision.
    A settled fix carries warning or error, since the host sends a builder no info finding; info is only for a settled note.
-   A builder that disputes a settled fix leaves it unmade and says why: while the review is open its report returns to the reviewer, which makes the dispute an ask-user finding, with a new commit once per assignment and with none once per findings verdict; after the review passed, it names the dispute in `needs_gm` for the GM to take on.
+   A builder that disputes a settled fix leaves it unmade and says why:
+   while the review is open its report returns to the reviewer,
+   which makes the dispute an ask-user finding,
+   with a new commit once per assignment and with none once per findings verdict;
+   after the review passed,
+   it names the dispute in `needs_gm` for the GM to take on.
    An ask-user finding goes back to the reviewer that read the change, with the card rules (`REVIEW_CARD_RULES`), which reach only a reviewer whose verdict holds such a finding.
-   The reviewer settles a finding the user's own words, the approved plan or the review history already answer, and a finding whose recommended way is the plan or the user's words as written: it records that finding again as auto-fix at the same head, which sends it to the builder as a fix, and raises no card that turn, since the next handoff carries only the findings still left for the person.
-   A finding the builder's answer at the same version disputes, or says it cannot make, is never settled that way: it stays on the card for the person, so the settle clause cannot send the same auto-fix back with no new commit.
+   The reviewer settles a finding the user's own words,
+   the approved plan or the review history already answer,
+   and a finding whose recommended way is the plan or the user's words as written:
+   it records that finding again as auto-fix at the same head,
+   which sends it to the builder as a fix,
+   and raises no card that turn,
+   since the next handoff carries only the findings still left for the person.
+   A finding the builder's answer at the same version disputes,
+   or says it cannot make,
+   is never settled that way:
+   it stays on the card for the person,
+   so the settle clause cannot send the same auto-fix back with no new commit.
    A finding the builder already has as a fix from this version stays out of that new record until the builder answers it, since the host refuses a record that sends it again (#2120).
    It puts the rest to the person on ONE decision card per round; a card from an earlier round that is still open is revised in place, keeping each question still waiting on it.
-   Before asking a question an earlier round's card asked, the reviewer reads that card, since the round's decisions date from the round's start: an answer the person gave settles the question, and the reviewer raises no card for it (`docs/card-threads.md`, "A question already answered").
-   The host labels a decision card from an independent review Review finding and draws the builder's change on it, with none of its checks or the review's own state, which stay on the merge card; the GM raises no card for an ask-user finding and is not told about one, and a builder's report wake names its reviewer's open Review finding cards so the GM asks nobody for another.
-   The card opens with a short paragraph reminding the person what the builder's task set out to do, from the user's words and the builder's goal, which the host names in the reviewer's card handoff since the review brief carries the goal only when no user words were recorded; one sentence then says how many choices wait and whether people using the project will notice.
+   Before asking a question an earlier round's card asked,
+   the reviewer reads that card,
+   since the round's decisions date from the round's start:
+   an answer the person gave settles the question,
+   and the reviewer raises no card for it (`docs/card-threads.md`,
+   "A question already answered").
+   The host labels a decision card from an independent review Review finding and draws the builder's change on it,
+   with none of its checks or the review's own state,
+   which stay on the merge card;
+   the GM raises no card for an ask-user finding and is not told about one,
+   and a builder's report wake names its reviewer's open Review finding cards so the GM asks nobody for another.
+   The card opens with a short paragraph reminding the person what the builder's task set out to do,
+   from the user's words and the builder's goal,
+   which the host names in the reviewer's card handoff since the review brief carries the goal only when no user words were recorded;
+   one sentence then says how many choices wait and whether people using the project will notice.
    For each finding the card asks the question in a fieldset's legend, beside a plain seriousness tag: Serious for an error, Worth fixing for a warning, Minor otherwise.
    Under it, one figure shows what happens now on one concrete example from the change, with at most one sentence beside it, then one option per way in a dozen words at most with its rough size after the words.
-   One option is what the code does now, marked `data-gm-current`, which the app tags As built (the reviewer adds Leave it as built when no listed way is), and the Recommended mark goes on the reviewer's pick.
-   Under the options a table marked `data-gm-tradeoff`, required on a review question with the as-built row while the shared card rules say how to write it, lays out the tradeoff: one row per option, as built included, naming its option's value, one column per heading where the options differ, and in each cell a level, high, medium or low, where high is always better, the most of what a positively named heading names, with a few words for this change.
+   One option is what the code does now,
+   marked `data-gm-current`,
+   which the app tags As built (the reviewer adds Leave it as built when no listed way is),
+   and the Recommended mark goes on the reviewer's pick.
+   Under the options a table marked `data-gm-tradeoff`,
+   required on a review question with the as-built row while the shared card rules say how to write it,
+   lays out the tradeoff:
+   one row per option,
+   as built included,
+   naming its option's value,
+   one column per heading where the options differ,
+   and in each cell a level,
+   high,
+   medium or low,
+   where high is always better,
+   the most of what a positively named heading names,
+   with a few words for this change.
    The app draws it as a chart each option is picked on, a scatter for two headings and a small radar on each option for more, with the table folded under it (`docs/card-authoring.md`, "The tradeoff chart").
-   One line names the headings on which the options are level, and one names the pick, what it gives up and its reason; a question only the person can approve is one yes or no with no table, and a builder's view, only when the builder gave one, takes its own line under the builder's name.
+   One line names the headings on which the options are level,
+   and one names the pick,
+   what it gives up and its reason;
+   a question only the person can approve is one yes or no with no table,
+   and a builder's view,
+   only when the builder gave one,
+   takes its own line under the builder's name.
    A fold titled Settled without asking you, with its count, lists the round's noticeable findings the reviewer settled itself.
    A fold titled The finding as recorded holds the seriousness, file, reviewed version and the finding's text from the review record.
-   The person's choice goes straight to the builder with the review history, with no GM turn (`CardActions.act`), and a reply under the card goes to the reviewer, which answers from the change it read.
+   The person's choice goes straight to the builder with the review history,
+   with no GM turn (`CardActions.act`),
+   and a reply under the card goes to the reviewer,
+   which answers from the change it read.
    The card outlives its review's passing close; a choice made after that close tells the builder to commit a chosen change, push it and follow its delivery for a new merge card and a new review, since no reviewer is left to read it.
    Once the review has closed, only the person ends the card.
    The card stays up when a later round passes and the review closes, and holds the builder's task open past its merge, as any open question on it does (`reviewCard.ts`).
-   Supervision reads it as the builder's card too: while it is up, the builder waits on the person, as it would on a decision card of its own, so nothing nudges it, wakes the GM about it or counts it standing still in the backlog.
-   Only the report's sort reads whether the builder declared that wait: a report that declares it sorts as the person's turn, and a plain report is still re-read by the GM while the review's last verdict was findings or blocked.
+   Supervision reads it as the builder's card too:
+   while it is up,
+   the builder waits on the person,
+   as it would on a decision card of its own,
+   so nothing nudges it,
+   wakes the GM about it or counts it standing still in the backlog.
+   Only the report's sort reads whether the builder declared that wait:
+   a report that declares it sorts as the person's turn,
+   and a plain report is still re-read by the GM while the review's last verdict was findings or blocked.
    The app defines no size scale and checks no size: sizes and reasons ride the finding's text.
    The builder's next report names its open review, that review's last verdict and the head it read (`review` on the `report` wake).
-   When that report brings a new committed head, evidence revision or validation state, or follows the person's answer on the reviewer's own card since its verdict, the host returns it directly to the same reviewer, once per assignment.
-   An effect's lifecycle records (started, succeeded, failed or unknown) are no new validation state, so they return nothing, while a new effect request, a new proof run and the person's answer still return, except a run the proof read holds, which returns nothing at the version the reviewer already read unless an effect asked at that version waits for its clearance (`proofReadHold`).
+   When that report brings a new committed head,
+   evidence revision or validation state,
+   or follows the person's answer on the reviewer's own card since its verdict,
+   the host returns it directly to the same reviewer,
+   once per assignment.
+   An effect's lifecycle records (started,
+   succeeded,
+   failed or unknown) are no new validation state,
+   so they return nothing,
+   while a new effect request,
+   a new proof run and the person's answer still return,
+   except a run the proof read holds,
+   which returns nothing at the version the reviewer already read unless an effect asked at that version waits for its clearance (`proofReadHold`).
    A report naming a check-back, or a turn's closing words while the builder's work still moves, returns nothing to the reviewer, even with a new commit, since its work still runs; the builder's next report without one returns its newest version once.
    So the builder puts progress in `note_progress` and reports a version ready without a check-back once it is committed, even while its own test run continues in the background (`REVIEW_HANDOFF_NEXT.fix`).
-   After a findings verdict, an unchanged report returns too, once per verdict, as the builder's answer at the same version, and the reviewer records a verdict on it, except while the decision is the person's: the verdict holds an ask-user finding, the reviewer's question card is up, the builder's merge card is, the person's merge click came after the verdict, or the builder closed, and the builder restates that answer after the person's answer; `needs_gm` beside it still wakes the GM for work only it routes.
+   After a findings verdict,
+   an unchanged report returns too,
+   once per verdict,
+   as the builder's answer at the same version,
+   and the reviewer records a verdict on it,
+   except while the decision is the person's:
+   the verdict holds an ask-user finding,
+   the reviewer's question card is up,
+   the builder's merge card is,
+   the person's merge click came after the verdict,
+   or the builder closed,
+   and the builder restates that answer after the person's answer;
+   `needs_gm` beside it still wakes the GM for work only it routes.
    A report answers only findings that had reached the builder when it wrote the report:
    one made earlier,
    such as mid-turn before the verdict or before the running turn read the fix handoff,
@@ -717,10 +1236,29 @@ The host never infers a stop from a wait on the person and keeps no round count 
    so it never arrives as the answer to findings it predates;
    a turn that ends with no verdict,
    a pass or a blocked verdict leaves it to go next (`Reviews.takeBackRead`).
-   A finding the reviewer keeps that this answer disputes, or says it cannot make, becomes an ask-user finding for the person, never the same auto-fix again (`REVIEW_HANDOFF_NEXT.reread`), so a builder and reviewer never trade one finding with no new commit.
-   The host holds that bound itself (#2120): at one version - the same commit, evidence revision and validation state - and with no person answer or reply under the reviewer's card since, each auto-fix finding id goes to the builder at most once.
-   A typed review that keeps, as auto-fix, a finding id whose fix handoff already went at that version records nothing, and its refusal says what passes: the finding stays out of a new record until the builder answers it; once that answer disputes it, says it cannot make it or leaves it unmade, record it as ask-user for the person, or drop it if the answer settles it (`repeatedFixes`, checked in `ReportIntake.recordValidationReport`).
-   A finding with a new id still goes to the builder as a fix, and the answer to that verdict returns once as before; once the reviewer records the repeated finding as ask-user, the person's turn above holds further returns until the person answers.
+   A finding the reviewer keeps that this answer disputes,
+   or says it cannot make,
+   becomes an ask-user finding for the person,
+   never the same auto-fix again (`REVIEW_HANDOFF_NEXT.reread`),
+   so a builder and reviewer never trade one finding with no new commit.
+   The host holds that bound itself (#2120):
+   at one version - the same commit,
+   evidence revision and validation state - and with no person answer or reply under the reviewer's card since,
+   each auto-fix finding id goes to the builder at most once.
+   A typed review that keeps,
+   as auto-fix,
+   a finding id whose fix handoff already went at that version records nothing,
+   and its refusal says what passes:
+   the finding stays out of a new record until the builder answers it;
+   once that answer disputes it,
+   says it cannot make it or leaves it unmade,
+   record it as ask-user for the person,
+   or drop it if the answer settles it (`repeatedFixes`,
+   checked in `ReportIntake.recordValidationReport`).
+   A finding with a new id still goes to the builder as a fix,
+   and the answer to that verdict returns once as before;
+   once the reviewer records the repeated finding as ask-user,
+   the person's turn above holds further returns until the person answers.
    The host matches findings by their typed id, so a reviewer that renames a finding it already sent is not caught; the served words name the rule instead.
    A later unchanged report against the same verdict,
    one written before that verdict's findings reached the builder,
@@ -744,17 +1282,37 @@ The host never infers a stop from a wait on the person and keeps no round count 
    The direct handoff tells the builder to follow its brief's delivery and show its completion card; local-only work needs no push or PR, and merge consent is unchanged.
    When the builder planned live-validation scenarios, the host reads whether its proof is accepted at the passed head (`acceptedValidation`); while the proof is not accepted, its direct handoff asks for proof instead: the builder proves once and reports the run without pushing, the host returns the new proof to the same reviewer, a repair gets a review of its own difference, and proof that only runs on a pushed branch finishes beside the checks.
    The merge card carries the review beside CI in the host's facts strip (a Review state: `passed`, with `Passed <sha> · risk <level>` and the note on rest; `open` while one is live).
-   A pass that does not cover the version on offer (`reviewCoversHead`: the exact version, the same files, or a stored change reading that matches) reads `passed at an earlier version <sha>` with a warning dot in Details (the task view's `reviewCovers`), and `passed at an earlier version` on the merge card, which keeps both versions for rest; a pass of one of the unpushed commits past the offered version reads `passed at a newer version` on the merge card instead, with a warning dot; `studio_status` says `review passed at <sha> only, an earlier version than <sha> on offer`, or `a newer version than <sha> on offer that is not pushed` for a pass of an unpushed commit (`reviewPassesUnpushed`), and the builder's report wake names both versions (`earlierPass`), so an earlier review never reads as covering later work.
+   A pass that does not cover the version on offer (`reviewCoversHead`:
+   the exact version,
+   the same files,
+   or a stored change reading that matches) reads `passed at an earlier version <sha>` with a warning dot in Details (the task view's `reviewCovers`),
+   and `passed at an earlier version` on the merge card,
+   which keeps both versions for rest;
+   a pass of one of the unpushed commits past the offered version reads `passed at a newer version` on the merge card instead,
+   with a warning dot;
+   `studio_status` says `review passed at <sha> only, an earlier version than <sha> on offer`,
+   or `a newer version than <sha> on offer that is not pushed` for a pass of an unpushed commit (`reviewPassesUnpushed`),
+   and the builder's report wake names both versions (`earlierPass`),
+   so an earlier review never reads as covering later work.
 
 **Risk never holds (Q4).**
-The reviewer's risk is recorded on the builder and rendered beside CI; autonomy on is consent to merge at any risk, so a green reviewed PR on an autonomy-on repository merges like any other, and the GM settles after a pass without reading it.
-Only a person's standing direction naming a reading makes a reading count, through the studio and the merge decision ("Directions that read the risk radar"); the host holds nothing on a risk level by itself.
+The reviewer's risk is recorded on the builder and rendered beside CI;
+autonomy on is consent to merge at any risk,
+so a green reviewed PR on an autonomy-on repository merges like any other,
+and the GM settles after a pass without reading it.
+Only a person's standing direction naming a reading makes a reading count,
+through the studio and the merge decision ("Directions that read the risk radar");
+the host holds nothing on a risk level by itself.
 
 ### When a change outgrows its plan
 
 A change can grow past its approved plan one small fix at a time, each round's findings answered by more machinery, until it is several times its estimate and nobody was asked (#411).
 The studio notices and asks; the host holds, caps, wakes and routes nothing by size, so the judgment "outgrown" stays served guidance (#411's plan, part outgrow-guidance).
-The comparison is the same for each role: the change's lines at each round ("A review handoff on the record" below) and what it builds, beside the approved plan it is built from, any size estimate in that plan or the builder's brief, and the person's choices since.
+The comparison is the same for each role:
+the change's lines at each round ("A review handoff on the record" below) and what it builds,
+beside the approved plan it is built from,
+any size estimate in that plan or the builder's brief,
+and the person's choices since.
 It has clearly outgrown the plan when it is well past the estimate or, with none given, several times its first reviewed size from machinery the plan never named, and the next fixes would extend that same design.
 Growth that only finishes what the plan named is not outgrowing it, and neither is growth an answer of the person's already accepted, until the change outgrows what that answer accepted.
 
@@ -767,20 +1325,62 @@ One helper asks at a time, so the person never gets two questions on one change:
   Code quality is still judged whatever the size of the diff; size is evidence of scope only.
 - **The builder** (`outgrownFixRule` in its fix handoff once the change has grown) makes no more fixes that extend the design once it judges the change outgrown: it says so in its report, which returns to its reviewer, and raises no card.
   It is never told to build less than the plan and the person's choices ask.
-- **The GM** reads it on the grown build's studio line (`outgrownSteerWords` beside the review state in `studio_status`): before steering another repair or review of it, it weighs the build's lines beside its plan, and once the build has outgrown the plan steers no more of that growth: it asks nobody while a review is open, and otherwise steers the builder to put the question on one decision card.
+- **The GM** reads it on the grown build's studio line (`outgrownSteerWords` beside the review state in `studio_status`):
+  before steering another repair or review of it,
+  it weighs the build's lines beside its plan,
+  and once the build has outgrown the plan steers no more of that growth:
+  it asks nobody while a review is open,
+  and otherwise steers the builder to put the question on one decision card.
   When the person picks the simpler design, one builder owns that design.
 
-The question names the change's size against the plan and offers three ways, each with a rough size: a smaller usable step (what it reuses, which guarantees it defers, what stays off meanwhile), a simpler design that keeps every guarantee the person chose, or going on as built.
+The question names the change's size against the plan and offers three ways,
+each with a rough size:
+a smaller usable step (what it reuses,
+which guarantees it defers,
+what stays off meanwhile),
+a simpler design that keeps every guarantee the person chose,
+or going on as built.
 
 ### The review history
 
-The app writes what was decided so far on a reviewed change into the reviewer's whole assignment, each entry decided since a conversation's last read into its next handoff (`docs/review-handoffs.md`), and into the GM's findings wake (the person's direction B: "the app writes the history only"; `src/core/orchestrator/reviewHistory.ts`).
-It reads only typed facts the record already keeps, oldest first: each review round the host recorded, with its verdict, its head, the change's lines at that head (below) and the typed findings the reviewer reported for it, one line each (a record written before reviews were typed keeps its rounds with no findings); each answer the person chose on a card on the builder's task, with the card's answers word for word and any notes or attachments sent with the choice; each answer the person chose on a card of the task the builder is built on (its verified basis, which may be a plan or a reproduction), named as that task's and with the same submitted context; each answer the person chose on a card of a task built on the builder, such as an investigation of its failed proof, named as that task's and with the same submitted context; each reply the person typed under a helper's card on that task; and each live-validation request with its answer and, for an approved gap, whether that approval covers the latest run.
+The app writes what was decided so far on a reviewed change into the reviewer's whole assignment,
+each entry decided since a conversation's last read into its next handoff (`docs/review-handoffs.md`),
+and into the GM's findings wake (the person's direction B:
+"the app writes the history only";
+`src/core/orchestrator/reviewHistory.ts`).
+It reads only typed facts the record already keeps,
+oldest first:
+each review round the host recorded,
+with its verdict,
+its head,
+the change's lines at that head (below) and the typed findings the reviewer reported for it,
+one line each (a record written before reviews were typed keeps its rounds with no findings);
+each answer the person chose on a card on the builder's task,
+with the card's answers word for word and any notes or attachments sent with the choice;
+each answer the person chose on a card of the task the builder is built on (its verified basis,
+which may be a plan or a reproduction),
+named as that task's and with the same submitted context;
+each answer the person chose on a card of a task built on the builder,
+such as an investigation of its failed proof,
+named as that task's and with the same submitted context;
+each reply the person typed under a helper's card on that task;
+and each live-validation request with its answer and,
+for an approved gap,
+whether that approval covers the latest run.
 The section is metadata, after no-mistakes' round history and settled questions: a later entry supersedes an earlier one, a declined finding is not re-reported unless the code introduces a new, materially different problem, and a settled question is not asked again in any wording.
 The host never decides which answer settles which finding; the reviewer and the GM judge that.
-A conversation that starts or is summarized reads the whole history again with its assignment, and one that already read it is handed only the entries decided since (`docs/review-handoffs.md`), so the history survives the reviewer's conversation being summarized, and the GM never retypes declined findings into a re-review steer.
+A conversation that starts or is summarized reads the whole history again with its assignment,
+and one that already read it is handed only the entries decided since (`docs/review-handoffs.md`),
+so the history survives the reviewer's conversation being summarized,
+and the GM never retypes declined findings into a re-review steer.
 It adds no size limit.
-A reviewer's brief also names that task in a short section of its own - its key, title, saved card file, and the person's choice and answers on it, and what the person sent with that choice - and leaves whether it is a plan the person approved to the reviewer, while its reports stay with it, for the reviewer to read with `tasks` when a finding turns on them (`renderReviewedPlanSection`).
+A reviewer's brief also names that task in a short section of its own - its key,
+title,
+saved card file,
+and the person's choice and answers on it,
+and what the person sent with that choice - and leaves whether it is a plan the person approved to the reviewer,
+while its reports stay with it,
+for the reviewer to read with `tasks` when a finding turns on them (`renderReviewedPlanSection`).
 
 A builder's brief puts what the person sent with the plan choice directly after the original ask.
 On approval, the person's words and notes take precedence over the goal and the plan card where they differ.
@@ -789,8 +1389,19 @@ On approval, the person's words and notes take precedence over the goal and the 
 
 Each handoff the host sends between a review and the change it reads keeps its typed facts on its steer (`SteerEventData.handoff`, `reviewHandoffOf` in `reportWakes.ts`): its step (fix, proof, ship, reread, card, decision or decided), the version, the task it came from, how many findings it carried and its round.
 The round counts the review verdicts already on the change's record (`Reviews.roundsOf`, the rounds of the review history), one more for a reread; it is for reading only, is not the retired `reviewRounds` count, and nothing holds, caps or routes by it.
-The task's Activity reads each such steer as one sentence from those facts in the reader's language (`handoffSaid` in `recordActivity.ts`, the `recordHandoff*` messages), such as "Review round 2 at 7551832 found 8 things to fix; the app sent them to the helper."; the words the helper was sent stay whole on the steer, which the Helper tab reads.
-A handoff the lane holds instead of delivering (its steer's outcome `recorded-held`: a studio stop, a task parked in the backlog, a computer out of reach) reads as held, never as sent, since nothing reached the helper yet (`recordHandoffHeld`): "The app held a review handoff at <version> until the helper could take it."
+The task's Activity reads each such steer as one sentence from those facts in the reader's language (`handoffSaid` in `recordActivity.ts`,
+the `recordHandoff*` messages),
+such as "Review round 2 at 7551832 found 8 things to fix;
+the app sent them to the helper.";
+the words the helper was sent stay whole on the steer,
+which the Helper tab reads.
+A handoff the lane holds instead of delivering (its steer's outcome `recorded-held`:
+a studio stop,
+a task parked in the backlog,
+a computer out of reach) reads as held,
+never as sent,
+since nothing reached the helper yet (`recordHandoffHeld`):
+"The app held a review handoff at <version> until the helper could take it."
 The phone shows the same line, from the English the record saves beside the fact.
 A steer recorded before handoffs kept their facts reads its words as before.
 
@@ -805,14 +1416,50 @@ with files the project's `.gitattributes` marks `linguist-generated` counted apa
 A merge card can name fewer lines for a change built by hand on another task's approved version,
 since it leaves that work out (`docs/card-authoring.md`,
 "The host's settle facts") and the review still reads it.
-The reading rides the handoff's typed facts (`lines`, the written `added` and `deleted` and any `generated`), the words the helper is sent ("The host counted the whole change at <sha>: +4,621 −0 lines."), a second sentence on the Activity line (`recordHandoffSized`, such as "The change at 4f2a9c1 counts +4,621 −0 lines, and +12,040 −9 in generated files."), each round of the review history, the reviewer's brief under its changed-file checklist, and the studio lines (`reviews <key> at <sha>, a change of …`, `review open (<key>) at <sha>, a change of …`, `review: findings at <sha>, a change of …`).
+The reading rides the handoff's typed facts (`lines`,
+the written `added` and `deleted` and any `generated`),
+the words the helper is sent ("The host counted the whole change at <sha>:
++4,621 −0 lines."),
+a second sentence on the Activity line (`recordHandoffSized`,
+such as "The change at 4f2a9c1 counts +4,621 −0 lines,
+and +12,040 −9 in generated files."),
+each round of the review history,
+the reviewer's brief under its changed-file checklist,
+and the studio lines (`reviews <key> at <sha>, a change of …`,
+`review open (<key>) at <sha>, a change of …`,
+`review: findings at <sha>, a change of …`).
 A version that could not be read names no count, never a zero, and nothing holds, caps, wakes or routes by the reading: judging whether a change outgrew its plan stays with the studio.
 
-Where the review stands is on every surface the fleet already has: `studio_status` and the context block's studio lines carry `rigor` and the review state (`review open (<key>)`, `review: findings`, each with the change's lines when read, `review passed at <sha>`, `waiting for its Careful review: committed at <sha>, ...` for Careful work committed with no review open and no pass covering it, or `not ready for its Careful review yet: ...` while its builder's newest report said its work still runs, and `reviews <key>` on the reviewer's own row), the task detail carries `rigor` and the review facts in `delivery`, and Details shows current Care separately from Delivery, with the verdict and its risk beside CI.
+Where the review stands is on every surface the fleet already has:
+`studio_status` and the context block's studio lines carry `rigor` and the review state (`review open (<key>)`,
+`review: findings`,
+each with the change's lines when read,
+`review passed at <sha>`,
+`waiting for its Careful review: committed at <sha>, ...` for Careful work committed with no review open and no pass covering it,
+or `not ready for its Careful review yet: ...` while its builder's newest report said its work still runs,
+and `reviews <key>` on the reviewer's own row),
+the task detail carries `rigor` and the review facts in `delivery`,
+and Details shows current Care separately from Delivery,
+with the verdict and its risk beside CI.
 Nothing new reaches a user surface: no card kind, no setting, no control.
 
-`tests/e2e/rigor-reviewed.spec.ts` is the binding test: through the real app on real Pi sessions with a local GitHub stand-in the app reads through its own sign-in (`tests/e2e/githubStub.ts`), a direct-pr task derived Careful reports green with no card, the GM checks CI and spawns `review_of`, the host delivers auto-fix findings and the GM asks one decision card, the task waits on nothing while the review is open, the re-review's pass is one feed line that releases the builder's close, and the merge card renders the review beside CI and merges.
-`reviews.test.ts` and `reviews.version.test.ts` cover the verdicts, the version a review reads, the review record across care edits, the sort and the facts each review wake carries; `wakes.test.ts` the next steps each review wake words; `tests/gm-fixed-context.test.ts` that every step the core gave up is still served where it arises; `rigor.test.ts` the derivation order, the typed finding and the blocking rule; `intentBrief.test.ts` the care line and the review brief.
+`tests/e2e/rigor-reviewed.spec.ts` is the binding test:
+through the real app on real Pi sessions with a local GitHub stand-in the app reads through its own sign-in (`tests/e2e/githubStub.ts`),
+a direct-pr task derived Careful reports green with no card,
+the GM checks CI and spawns `review_of`,
+the host delivers auto-fix findings and the GM asks one decision card,
+the task waits on nothing while the review is open,
+the re-review's pass is one feed line that releases the builder's close,
+and the merge card renders the review beside CI and merges.
+`reviews.test.ts` and `reviews.version.test.ts` cover the verdicts,
+the version a review reads,
+the review record across care edits,
+the sort and the facts each review wake carries;
+`wakes.test.ts` the next steps each review wake words;
+`tests/gm-fixed-context.test.ts` that every step the core gave up is still served where it arises;
+`rigor.test.ts` the derivation order,
+the typed finding and the blocking rule;
+`intentBrief.test.ts` the care line and the review brief.
 
 ## The record and its holds (phase 3)
 
@@ -834,12 +1481,36 @@ Its switch changes new studio prompts, not the fixed care procedure, actual chec
 The host does not decide green from check states, automatically settle repairs, or enforce a repair, rerun or review-round count.
 The delivery guidance tells the studio how to judge readiness, diagnose a failure, investigate uncertainty and decide when to stop.
 A merge offer expresses readiness only for its named version and grants no merge permission.
-The checks hold a new merge card until the pull request's own checks pass (the person: the app turns the merge card down until the pull request's own checks pass), while a revision of a merge card already up goes up as they run.
-A pull request the host reads as conflicting with its base holds every merge card at that version, a revision and a checks override included (#544): GitHub starts no `pull_request` workflow while it conflicts, so the checks that passed are not its reading, and the refusal names the conflict and what passes, a pushed version the host reads as mergeable with its checks passed (`docs/forge.md`, "Check facts and studio judgment").
-A pull request with no check registered, or with only skipped ones, reads pending, not no checks, until the studio's absence declaration for that version is stored (`docs/forge.md`, "Check facts and studio judgment"): the refusal names `check_change` `absentChecks`, the stored declaration makes the reading say no checks and lets the offer up, and the person's kept click on an empty reading completes once that declaration arrives at the approved version, with no checks override.
+The checks hold a new merge card until the pull request's own checks pass (the person:
+the app turns the merge card down until the pull request's own checks pass),
+while a revision of a merge card already up goes up as they run.
+A pull request the host reads as conflicting with its base holds every merge card at that version,
+a revision and a checks override included (#544):
+GitHub starts no `pull_request` workflow while it conflicts,
+so the checks that passed are not its reading,
+and the refusal names the conflict and what passes,
+a pushed version the host reads as mergeable with its checks passed (`docs/forge.md`,
+"Check facts and studio judgment").
+A pull request with no check registered,
+or with only skipped ones,
+reads pending,
+not no checks,
+until the studio's absence declaration for that version is stored (`docs/forge.md`,
+"Check facts and studio judgment"):
+the refusal names `check_change` `absentChecks`,
+the stored declaration makes the reading say no checks and lets the offer up,
+and the person's kept click on an empty reading completes once that declaration arrives at the approved version,
+with no checks override.
 A project recorded as running no checks needs no declaration for each version: its readings where no check ran say no checks at once and let the offer up (`docs/forge.md`, "A project with no checks").
-A failed reading lets the offer up with Merge anyway beside the merge in two cases (`HelperCards.pendingCiGate`): every failed check at that version carries the helper's diagnosis, or the default branch's newest run of every failed check failed too (`TaskDelivery.mainChecks`), which the card states from that fact under its Checks cell.
-In the second case the helper spends no rerun and asks for no reopening: the person decides on that card, merging now with Merge anyway or waiting for main's fix, which the app watches (`docs/forge.md`, "A main failure's wake").
+A failed reading lets the offer up with Merge anyway beside the merge in two cases (`HelperCards.pendingCiGate`):
+every failed check at that version carries the helper's diagnosis,
+or the default branch's newest run of every failed check failed too (`TaskDelivery.mainChecks`),
+which the card states from that fact under its Checks cell.
+In the second case the helper spends no rerun and asks for no reopening:
+the person decides on that card,
+merging now with Merge anyway or waiting for main's fix,
+which the app watches (`docs/forge.md`,
+"A main failure's wake").
 The person's click on Merge anyway passes the checks hold for that version.
 For a pushed branch with no pull request of its own, the click admits that branch to its project's batch despite the named failures.
 It does not pass unfinished checks, another branch's or version's checks, or the batch's own checks.
@@ -851,8 +1522,17 @@ Review findings still record the reviewer's verdict and evidence; they do not ac
 The five report headings remain the report's; the review and live validation are what Careful's guidance asks, recorded when they happen and held by nothing of the host's.
 
 **The autonomy hold.**
-Autonomy - who merges a task's green work - now has the shape delivery and rigor have (contract v3.9, person ruling F7 A of 2026-09-20: "this should actually be the same - repo default, per-task ask allowed").
-The repository's `autonomy` column is the default, the GM relays the person's own words for one task as `autonomy_ask` on `spawn_helper`, or a heard direction naming the task's kind while the merge decision use is on ("Merging set at start from a direction"), and `autonomyFor` (`src/shared/repos.ts`, beside `deliveryFor`) is the one derivation: the ask, then the repository.
+Autonomy - who merges a task's green work - now has the shape delivery and rigor have (contract v3.9,
+person ruling F7 A of 2026-09-20:
+"this should actually be the same - repo default,
+per-task ask allowed").
+The repository's `autonomy` column is the default,
+the GM relays the person's own words for one task as `autonomy_ask` on `spawn_helper`,
+or a heard direction naming the task's kind while the merge decision use is on ("Merging set at start from a direction"),
+and `autonomyFor` (`src/shared/repos.ts`,
+beside `deliveryFor`) is the one derivation:
+the ask,
+then the repository.
 In a game the person lets build on by itself,
 a checked part of its approved plan merges as on their own ask,
 where neither the task nor the repository says otherwise (`TaskService.policiesOf`;
@@ -861,9 +1541,18 @@ where neither the task nor the repository says otherwise (`TaskService.policiesO
 The ask is read by PRESENCE, so `autonomy_ask: false` - "ask me before merging this one" on an autonomous repository - is an ask, not a silence.
 The mint stamps the effective value on `WorkShape.autonomy` the quiet way rigor is stamped, as provenance; every reader that decides anything derives it live from the record instead, so turning a repository autonomous reaches work already in flight.
 
-It is a host-enforced merge rule, beside v3.8's answer task, and the only one that had been prompt-only: with autonomy off, `settleTaskOnce` refuses a `merge-pr` or `land` whose actor is the GM and settles nothing, returning the structured `autonomy-off` `SettleRefusal` (WI-12).
-Its one way out is not a tool the GM can run - it is the button already in front of the person, so the refusal names the open merge card's own merge action by card and action id (a `SettleWay` variant that carries a `card` rather than a `tool`), and says whose card is owed when none is up.
-When none is up because the person's click already approved the merge and that approval stands, the refusal names no way and says the approval is kept and the host merges once the gates pass, and that the click is no override.
+It is a host-enforced merge rule,
+beside v3.8's answer task,
+and the only one that had been prompt-only:
+with autonomy off,
+`settleTaskOnce` refuses a `merge-pr` or `land` whose actor is the GM and settles nothing,
+returning the structured `autonomy-off` `SettleRefusal` (WI-12).
+Its one way out is not a tool the GM can run - it is the button already in front of the person,
+so the refusal names the open merge card's own merge action by card and action id (a `SettleWay` variant that carries a `card` rather than a `tool`),
+and says whose card is owed when none is up.
+When none is up because the person's click already approved the merge and that approval stands,
+the refusal names no way and says the approval is kept and the host merges once the gates pass,
+and that the click is no override.
 The person's click arrives as `actor: "person"` and this rule never reads it.
 Three rows take no autonomy at all, for the reason they take no care - there is no merge to hold: a task on the personal workspace (it builds in place), an **answer** task (it commits nothing, and v3.8's deliverable hold refuses its merge whoever asks, so that refusal speaks first), and a task with **no repository** - the default workspace - because the hold enforces a REPOSITORY's standing answer and there is none to enforce there.
 `studio_status` and the context studio lines carry it per task; the fact strip has no autonomy cell, and a task that merges on its own says so in its story note's merge line.
@@ -879,13 +1568,29 @@ A failed batch still needs a repair.
 
 - **The baseline.**
   When a helper offers a merge, that offer itself expresses the studio's judgment that the work is ready; no separate ready/red declaration is required or recorded.
-  After the current change lookup obtains its target (`HelperCards.pendingCiGate`), `HelperCards.recordCompletionOffer` keeps the shown offer's id with that head and its pull request (`delivery.completionOffers`, the newest four).
+  After the current change lookup obtains its target (`HelperCards.pendingCiGate`),
+  `HelperCards.recordCompletionOffer` keeps the shown offer's id with that head and its pull request (`delivery.completionOffers`,
+  the newest four).
   Pending and partially unreadable checks hold a new offer, and failed checks hold it unless each is diagnosed or fails on the default branch too ("Check facts and declarations" above); the facts remain visible on the card and hold the merge at the click.
   A lookup that obtains no target cannot bind an exact-version offer and reports why; it cannot reuse a stale earlier reading as fresh.
   An offer that shows the same content at another head keeps no baseline.
-  A new completion or requested-merge card at another version supersedes that pull request's standing approval: the helper is asking again; one at a version an approval covers is refused ("No second card for an approved version" below).
+  A new completion or requested-merge card at another version supersedes that pull request's standing approval:
+  the helper is asking again;
+  one at a version an approval covers is refused ("No second card for an approved version" below).
 - **The approval.**
-  The person's chrome click, or their spoken yes on a call that the voice confirmed (`docs/live-voice.md`, "Buttons held for the click"), mints `delivery.mergeAuthorization` (version 1) in the card resolution's own transaction (`CardService.resolve`'s `alongside`): a fresh id and a generation, the card, lifecycle, offer, action and gesture ids, the GitHub repository, pull request and branch, squash, the approved head and an empty repair lineage.
+  The person's chrome click,
+  or their spoken yes on a call that the voice confirmed (`docs/live-voice.md`,
+  "Buttons held for the click"),
+  mints `delivery.mergeAuthorization` (version 1) in the card resolution's own transaction (`CardService.resolve`'s `alongside`):
+  a fresh id and a generation,
+  the card,
+  lifecycle,
+  offer,
+  action and gesture ids,
+  the GitHub repository,
+  pull request and branch,
+  squash,
+  the approved head and an empty repair lineage.
   That click also stores the approved head's change reading on the approval, so the story refresh at a repaired version compares it for the attestation without reading the branch.
   It is minted only on a GitHub direct-pr task for an offer with a baseline on one of the task's pull requests - its own change or a review it holds (`taskPull`) - whichever branch it is on.
   A GM merge card, a seeded merge card, a plain Git host or an ambiguous baseline mints nothing: that click is one attempt, as before.
@@ -894,9 +1599,21 @@ A failed batch still needs a repair.
   A click on a merge card approves the pull request that card was shown for, even after another one became current.
   A rule-skipping review remains a one-shot click and mints no kept approval.
   Frames and agents cannot mint one - a settle effect runs only from the chrome.
-  One other route mints it in the person's name: on a project that merges in batches of the person's own, the GM's merge while the person's words recorded as an override pass `asks-first` at the task's current version, and the helper's merge card is up with its offer at that version (`SettleService.mergeOnPersonWords`, an earlier task's audit, finding 2).
-  The `decisions` hold still applies to it, as to every GM merge: an open question, a recorded wait on the person or a gate on the task refuses it unless the override passes `decisions` too (`SettleService.decisionsHold`).
-  The approval it keeps records that it came from the person's words (`fromWords`), so each later run of it reads that hold again at the last look before its change goes in line; only the person's own click, or their spoken yes on a call, passes the hold (`clickedByPerson`).
+  One other route mints it in the person's name:
+  on a project that merges in batches of the person's own,
+  the GM's merge while the person's words recorded as an override pass `asks-first` at the task's current version,
+  and the helper's merge card is up with its offer at that version (`SettleService.mergeOnPersonWords`,
+  an earlier task's audit,
+  finding 2).
+  The `decisions` hold still applies to it,
+  as to every GM merge:
+  an open question,
+  a recorded wait on the person or a gate on the task refuses it unless the override passes `decisions` too (`SettleService.decisionsHold`).
+  The approval it keeps records that it came from the person's words (`fromWords`),
+  so each later run of it reads that hold again at the last look before its change goes in line;
+  only the person's own click,
+  or their spoken yes on a call,
+  passes the hold (`clickedByPerson`).
   It mints from that card's offer outside any card resolution, and the app takes the card down unanswered (`CardService.takeDown`), so it reads as taken down by the app, not as a click.
 - **A card behind its change.**
   One reading, `MergeCardActions.mergeBehind`, says whether an open merge card shows less than its change: a newer version pushed past its offer, another pull request now the task's current change, an offer an earlier version of the app saved without recording where its change lives, commits in the task's working copy past the offered version that were never pushed, a newer commit in a local-only change's working copy, a local merge conflict, or only a newer story revision at the same version.
@@ -931,29 +1648,86 @@ A failed batch still needs a repair.
   The earlier click grants nothing on the repair; autonomy can merge the fresh version.
   An offer an earlier version saved has its own held line, refusal and wake, which say an earlier version showed the card and never that another pull request became current; showing the card again saves an offer that records where its change lives, so Merge returns.
   A click that lands on a card behind its change merges nothing, names the newer version and shows the card as it now stands; a click on a card that changed while the person read it says so.
-  The unpushed commits are a typed reading (`TaskDelivery.unpushed`, `unpushedCommits`): after each helper turn the check watch reads, in the task's working copy, how many commits its checked-out tip holds past the version just read where the project lives.
-  While that reading stands at the offered version, the card's line and the refused click say the helper must push those commits and show the card again, since a merge would leave them out, and the author's wake says the same; the reading after a push clears it.
-  A working copy on another computer reads them there and answers them with its checkout (`gm:working-copy:status` with `pushed`, `working-copy-unpushed.md`); a computer without that change, out of reach or failing the read answers nothing, so the record keeps the reading it last had, and a task records none whose checks follow another change it selected (`checkTarget`), which its own commits never push to.
-  The merge step reads the working copy again right before it sends (`ChangeMerge.unpushedPast`), for a pull request and a batch alike: a click that waited for the helper's turn, a kept approval and an autonomy merge reach it long after the card was read, so commits left unpushed meanwhile stop the merge, under an approval as a moved version does: a kept approval waits for the push and its repair declaration, and the wait's notes to the GM and the helper name the push.
+  The unpushed commits are a typed reading (`TaskDelivery.unpushed`,
+  `unpushedCommits`):
+  after each helper turn the check watch reads,
+  in the task's working copy,
+  how many commits its checked-out tip holds past the version just read where the project lives.
+  While that reading stands at the offered version,
+  the card's line and the refused click say the helper must push those commits and show the card again,
+  since a merge would leave them out,
+  and the author's wake says the same;
+  the reading after a push clears it.
+  A working copy on another computer reads them there and answers them with its checkout (`gm:working-copy:status` with `pushed`,
+  `working-copy-unpushed.md`);
+  a computer without that change,
+  out of reach or failing the read answers nothing,
+  so the record keeps the reading it last had,
+  and a task records none whose checks follow another change it selected (`checkTarget`),
+  which its own commits never push to.
+  The merge step reads the working copy again right before it sends (`ChangeMerge.unpushedPast`),
+  for a pull request and a batch alike:
+  a click that waited for the helper's turn,
+  a kept approval and an autonomy merge reach it long after the card was read,
+  so commits left unpushed meanwhile stop the merge,
+  under an approval as a moved version does:
+  a kept approval waits for the push and its repair declaration,
+  and the wait's notes to the GM and the helper name the push.
   A merge sent with no approval, on the person's words or under autonomy, reads them against the version the pull request is at and is refused the same way.
   A newer story revision at the same version does not hold Merge: the click merges that version, as above.
-  A local-only change is never pushed, so its version is its working copy's committed tip (`TaskDelivery.localTip`, #483): the check watch reads it where the working copy lives, never where a project lives, after the helper's turn ends and on every tick while its merge card waits under a person's reply or is held, once a merge card offered the change.
+  A local-only change is never pushed,
+  so its version is its working copy's committed tip (`TaskDelivery.localTip`,
+  #483):
+  the check watch reads it where the working copy lives,
+  never where a project lives,
+  after the helper's turn ends and on every tick while its merge card waits under a person's reply or is held,
+  once a merge card offered the change.
   A reading taken since the card offered its version that names another commit, or a newer story at another commit, holds Merge with the line, the refused click and the author's wake saying a newer commit was made, never that one was pushed; a reading from before the card offered its version says nothing about it.
   Under a person's reply, such a card stays away until its helper shows it again at that commit (`docs/card-threads.md`, "A reworked merge card").
-  On a project that merges in batches of its own, the task's change is its pushed branch with no pull request, and the reading is the same: the check watch reads that branch after the helper's turn ends, when a run watch starts on it, and on every tick while its merge card waits under a person's reply or is held (`CheckWatcher`, `readsBranch`), so a push from the helper's shell takes Merge off as a pushed pull request does.
+  On a project that merges in batches of its own,
+  the task's change is its pushed branch with no pull request,
+  and the reading is the same:
+  the check watch reads that branch after the helper's turn ends,
+  when a run watch starts on it,
+  and on every tick while its merge card waits under a person's reply or is held (`CheckWatcher`,
+  `readsBranch`),
+  so a push from the helper's shell takes Merge off as a pushed pull request does.
   A reading at a new version with no check started, or only checks a person starts, arms no watch there, since nothing but its bound would end it.
   Under a person's reply, such a card stays away until the new version's checks end, and while its working copy holds commits it never pushed (`docs/card-threads.md`, "A reworked merge card").
 - **Its words.**
-  The merge card's merge says what a click does, on an offer a click would approve (`approvableOffer`, `MergeCardActions.mergeLabel`): Merge when checks pass while checks are pending or unreadable, Merge after fixing errors when checks fail (person an earlier task F20), and Merge the pull request once the checks pass.
-  On batched pull requests that last reads Merge in the next batch, since the click puts the change in line for its project's next batch, whether or not it still has a pull request of its own (`mergeWordsFor`); a merge of a reviewed pull request (`check_change` pull) keeps Merge the pull request.
-  While the person's override passes the checks at the card's version and the pull request is still at it, a click merges at once, so it reads Merge the pull request, or Merge in the next batch, whatever the checks read.
+  The merge card's merge says what a click does,
+  on an offer a click would approve (`approvableOffer`,
+  `MergeCardActions.mergeLabel`):
+  Merge when checks pass while checks are pending or unreadable,
+  Merge after fixing errors when checks fail (person an earlier task F20),
+  and Merge the pull request once the checks pass.
+  On batched pull requests that last reads Merge in the next batch,
+  since the click puts the change in line for its project's next batch,
+  whether or not it still has a pull request of its own (`mergeWordsFor`);
+  a merge of a reviewed pull request (`check_change` pull) keeps Merge the pull request.
+  While the person's override passes the checks at the card's version and the pull request is still at it,
+  a click merges at once,
+  so it reads Merge the pull request,
+  or Merge in the next batch,
+  whatever the checks read.
   While the checks fail at the card's version and no checks override passes them, the host draws Merge anyway beside the merge (`MergeCardActions.mergeAnyway`).
-  Under the status line, a failed check whose newest run on the default branch failed too reads Fails on main too, with the host's sentence naming that run and when it was read, so the person sees what failed and why it is outside the change before choosing (`checkVerdicts`).
-  Its click is the person's own word: it records the override on the checks for that version in his name, with the button's words and the card's title as its reason (`choiceWords`), and the merge runs at once; GitHub's own rules still decide whether it merges.
+  Under the status line,
+  a failed check whose newest run on the default branch failed too reads Fails on main too,
+  with the host's sentence naming that run and when it was read,
+  so the person sees what failed and why it is outside the change before choosing (`checkVerdicts`).
+  Its click is the person's own word:
+  it records the override on the checks for that version in his name,
+  with the button's words and the card's title as its reason (`choiceWords`),
+  and the merge runs at once;
+  GitHub's own rules still decide whether it merges.
   It goes once the checks no longer fail, the pull request moves past the card's version, or an override already passes it.
   `CardService.refreshSettleFacts` writes it with the fact strip whenever the task's record changes, so it follows each new reading.
   A click keeps the approval, and its feed line distinguishes a wait for a fix after failed checks from a wait for pending or unreadable checks (`keptFeedLine`, person F27).
-  A fix brings a new version with fresh checks, so it goes up on a new merge card when it changed the work (a repair declared `changed-work`, under "Repairs" below), which the person decides unless the task merges on its own or the merge question decides its merges ("Ends" below); the same version passing on a rerun can merge on the kept approval.
+  A fix brings a new version with fresh checks,
+  so it goes up on a new merge card when it changed the work (a repair declared `changed-work`,
+  under "Repairs" below),
+  which the person decides unless the task merges on its own or the merge question decides its merges ("Ends" below);
+  the same version passing on a rerun can merge on the kept approval.
   A fix that leaves the approved work unchanged does so only if the approval can carry to a new commit.
   A card whose click approves nothing keeps its words, since a click there is refused and nothing waits.
 - **The head it covers.**
@@ -962,7 +1736,16 @@ A failed batch still needs a repair.
 - **Repairs.**
   An approval issued under a direction or under the project setting after the merge question is bound to its offered commit.
   A new commit needs a new merge offer after its checks pass, even if the repair leaves the work unchanged; `conflictRepair` cannot extend that approval.
-  For an approval that can carry, any new version after the approved one is a repair - bringing the change up to date, a reworded commit, a fix for what refused the merge - and the helper declares it with `check_change conflictRepair` (`fromHead`, `toHead`, `newBase`, `impact`, `changedPaths`, `evidence`, `validation`).
+  For an approval that can carry,
+  any new version after the approved one is a repair - bringing the change up to date,
+  a reworded commit,
+  a fix for what refused the merge - and the helper declares it with `check_change conflictRepair` (`fromHead`,
+  `toHead`,
+  `newBase`,
+  `impact`,
+  `changedPaths`,
+  `evidence`,
+  `validation`).
   The host checks the closed facts with git:
   the repair starts from the candidate head,
   `toHead` is a commit here,
@@ -1040,7 +1823,9 @@ A failed batch still needs a repair.
   The app reads the base once, at the declaration:
   an approval withdrawn later, or already waiting on newer words or an undecided repair, does not end this change's own approval,
   so that work can still go in under this change.
-  Another task's version under the approved head is read as the base too when no record of the change names it, since a helper may move its branch onto one by itself (`stackedOnVersions`): the nearest version recorded on another task's change in the project that holds the base above and each other such version.
+  Another task's version under the approved head is read as the base too when no record of the change names it,
+  since a helper may move its branch onto one by itself (`stackedOnVersions`):
+  the nearest version recorded on another task's change in the project that holds the base above and each other such version.
   It counts only while that work goes in by itself: that task's change had a merge approval at one of its versions, the task did not close without its work merging, and the version carries no earlier version of this change.
   Any other work under the approved head goes in with it, so its paths count as the approved change's own.
   The commits of the branch work goes into never do:
@@ -1054,75 +1839,222 @@ A failed batch still needs a repair.
   A change built on another task's approved version that has not merged names that task's newest approved version as `newBase` once it is moved onto it (docs/task-graph.md, "Following the part under it").
   Once the approval covers that repair, the change's recorded base moves to that version (`followBase`).
   That same read stores the repaired head's change reading on the repair.
-  The impact is the helper's judgment of what the repair did to the approved work, and the host records it rather than sorting the repair into a kind (the person's guard = builder; an earlier task's E6): `none` extends the lineage; `changed-work` invalidates the approval, holding the merge only as "Ends" says, and the helper puts up a new merge card; `unknown` holds the merge for an independent assessment (next).
-  `conflict-only`, `none`'s name before an earlier task, still means `none` wherever it arrives: the work request a computer sends its home carries it, so the published contract keeps its shape (`wireRepairImpact`, `repairImpact`).
+  The impact is the helper's judgment of what the repair did to the approved work,
+  and the host records it rather than sorting the repair into a kind (the person's guard = builder;
+  an earlier task's E6):
+  `none` extends the lineage;
+  `changed-work` invalidates the approval,
+  holding the merge only as "Ends" says,
+  and the helper puts up a new merge card;
+  `unknown` holds the merge for an independent assessment (next).
+  `conflict-only`,
+  `none`'s name before an earlier task,
+  still means `none` wherever it arrives:
+  the work request a computer sends its home carries it,
+  so the published contract keeps its shape (`wireRepairImpact`,
+  `repairImpact`).
 - **An undecided repair.**
-  The guard = builder choice gives uncertainty "an independent bounded assessment", so a helper's `unknown` is its last word on that repair: the host checks the same lineage facts, keeps the paths both changes touch on the repair (`paths`), and refuses the helper's own later `none` for it (`changed-work` still ends the approval).
-  Once the helper's turn is over, the kept merge's preflight asks the supervisor to assess it (`Reviews.assessRepair` in `reviews.ts`), which commissions one assessment of that repair and records it on the repair before it starts, so a second read starts none.
+  The guard = builder choice gives uncertainty "an independent bounded assessment",
+  so a helper's `unknown` is its last word on that repair:
+  the host checks the same lineage facts,
+  keeps the paths both changes touch on the repair (`paths`),
+  and refuses the helper's own later `none` for it (`changed-work` still ends the approval).
+  Once the helper's turn is over,
+  the kept merge's preflight asks the supervisor to assess it (`Reviews.assessRepair` in `reviews.ts`),
+  which commissions one assessment of that repair and records it on the repair before it starts,
+  so a second read starts none.
   On a Careful task whose repaired version has no passed review yet, the review that version owes settles it instead: no assessment starts for up to the same bound from the declaration, and a review commissioned at that version claims the repair (`Reviews.claimRepair`, recorded as an `assessment` with `review: true`), its brief carries the same facts (`repairImpactSection`), and its report at that version opens with the same impact line, decided as an assessment's verdict is (`settleRepairByReview`).
   A claimed review has its own bound from its claim, and the separate assessment decides when it does not: at once for a report with no impact line, and at the evidence wait's next read for a review that closed without reporting or ran past that bound.
   The assessment is a review-kind child of the builder with `kind_source: host:repair-assessment` (`isRepairAssessment`): delivery machinery like the independent review, retired with its builder, placed by the same reviewer rule as a review (another provider than the builder's when one can serve, unless the allowance exception in "Reviewer placement" keeps it on the builder's), and never counted as the task's code review.
-  Its brief (`renderRepairAssessmentBrief`) names the approved head, the repair's heads, the newer base, every path either change touches and the helper's evidence, and asks for one read-only look answered with a first line, `impact: none|changed-work|unknown` (`parseRepairAssessment`).
-  Its first report is its verdict, and the host closes it (`decideMergeRepair`): `none` adds the repair to the lineage and the kept merge runs again under every gate; anything else - `changed-work`, `unknown`, no impact line - invalidates the approval, holding the merge only as "Ends" says, writes one feed line naming whose approval ended, and steers the helper once (`repair-assessed`) to put up a new merge card: the person decides it, or the app approves it once its checks pass on a task that merges on its own, unless the card asks the person first, or on a task the merge question decides when its answer names a current heard direction of the person's.
+  Its brief (`renderRepairAssessmentBrief`) names the approved head,
+  the repair's heads,
+  the newer base,
+  every path either change touches and the helper's evidence,
+  and asks for one read-only look answered with a first line,
+  `impact: none|changed-work|unknown` (`parseRepairAssessment`).
+  Its first report is its verdict,
+  and the host closes it (`decideMergeRepair`):
+  `none` adds the repair to the lineage and the kept merge runs again under every gate;
+  anything else - `changed-work`,
+  `unknown`,
+  no impact line - invalidates the approval,
+  holding the merge only as "Ends" says,
+  writes one feed line naming whose approval ended,
+  and steers the helper once (`repair-assessed`) to put up a new merge card:
+  the person decides it,
+  or the app approves it once its checks pass on a task that merges on its own,
+  unless the card asks the person first,
+  or on a task the merge question decides when its answer names a current heard direction of the person's.
   The bound is a fact the tick reads: an `evidence` wait is timed, and an assessment that could not start, stopped without reporting, or is still open an hour after it started (`ASSESSMENT_BOUND_MS`) ends the approval the same way.
   A verdict about a repair the approval no longer waits on - a newer repair, a newer approval, an ended one - records nothing.
 - **The person's newer words.**
-  While the approval stands, every steer of the person's on the task is guidance that holds its merge: the person's reply under a helper's card, the person's choice on one or the person's ask to explain it, a line the person types in the task's Helper tab, and the GM's steer on an action that names a message of the person's its turn holds (`isPersonGuidance`, read from who sent the steer and its typed kind, never from the person's words).
+  While the approval stands,
+  every steer of the person's on the task is guidance that holds its merge:
+  the person's reply under a helper's card,
+  the person's choice on one or the person's ask to explain it,
+  a line the person types in the task's Helper tab,
+  and the GM's steer on an action that names a message of the person's its turn holds (`isPersonGuidance`,
+  read from who sent the steer and its typed kind,
+  never from the person's words).
   The person's close of a card is not a choice and Continue is the host's own nudge, so neither holds anything, and neither does the GM's steer on an operational wake.
-  In the transaction that records the steer's row, `KeptApproval.holdForGuidance` gives it the approval's next mark (`guidance.latest`), with a timeline line and, when the hold begins, one feed line; the mark rides the message itself (`kept-merge-guidance`, `withGuidanceMark`), so the helper can declare only guidance it read.
+  In the transaction that records the steer's row,
+  `KeptApproval.holdForGuidance` gives it the approval's next mark (`guidance.latest`),
+  with a timeline line and,
+  when the hold begins,
+  one feed line;
+  the mark rides the message itself (`kept-merge-guidance`,
+  `withGuidanceMark`),
+  so the helper can declare only guidance it read.
   A new click's marks go on past the last mark of the approval before it (`guidance.from`), so one mark names one approval's guidance, and a declaration of a mark at or below `from` is refused rather than read as this approval's.
   The mark also carries the scope it was numbered under (`guidance.scope`, the approval whose click began the marks, carried on as a queued approval comes to the front), so a row of an older approval, including one saved before marks went on across approvals, never holds a newer one.
-  The lane delivers marked rows in the order of their marks, whatever their row order: a marked row waits behind a lower mark the conversation has not taken (`StudioFacts.deliverableRows`, `markedBehind`), since a declaration clears through its mark.
-  The helper declares the newest mark it read with `check_change personGuidance` (`mark`, `impact`, `evidence`): `none` lifts the hold through that mark, and a later mark still holds; `changed-work` invalidates the approval with a hold, and the helper puts up a new merge card.
-  The hold leaves a change that merges in a batch where it is, in line or in the open batch, whose last look waits for the declaration; `changed-work` takes it out at once, and a member still unanswered 30 minutes after its batch was ready leaves the batch (`docs/forge.md`, "Words to a change's helper").
+  The lane delivers marked rows in the order of their marks,
+  whatever their row order:
+  a marked row waits behind a lower mark the conversation has not taken (`StudioFacts.deliverableRows`,
+  `markedBehind`),
+  since a declaration clears through its mark.
+  The helper declares the newest mark it read with `check_change personGuidance` (`mark`,
+  `impact`,
+  `evidence`):
+  `none` lifts the hold through that mark,
+  and a later mark still holds;
+  `changed-work` invalidates the approval with a hold,
+  and the helper puts up a new merge card.
+  The hold leaves a change that merges in a batch where it is,
+  in line or in the open batch,
+  whose last look waits for the declaration;
+  `changed-work` takes it out at once,
+  and a member still unanswered 30 minutes after its batch was ready leaves the batch (`docs/forge.md`,
+  "Words to a change's helper").
   A mark no message named is refused.
-  Guidance the task's lane sets aside unread after its attempts (`docs/inbox.md`) leaves the approval standing: `KeptApproval.strandGuidance` saves each set-aside row with its mark as `guidance.stranded` on the task's record, in the transaction that sets the rows aside and queues the GM's wake, so the row, its hold and the wake survive a restart together.
-  Each such row holds the merge, and a declaration of any later mark leaves it in place; a declaration of a set-aside mark is refused, and the helper's next step and the kept-approval line name only marks it was sent.
-  The GM's next steer to the task puts every set-aside row back on the lane ahead of its own message, each under the approval's next mark (`KeptApproval.resendStranded`, `InboxStore.putBack`), in the transaction that records that steer; those marks then hold the merge as any guidance does, until the helper reads and declares them.
+  Guidance the task's lane sets aside unread after its attempts (`docs/inbox.md`) leaves the approval standing:
+  `KeptApproval.strandGuidance` saves each set-aside row with its mark as `guidance.stranded` on the task's record,
+  in the transaction that sets the rows aside and queues the GM's wake,
+  so the row,
+  its hold and the wake survive a restart together.
+  Each such row holds the merge,
+  and a declaration of any later mark leaves it in place;
+  a declaration of a set-aside mark is refused,
+  and the helper's next step and the kept-approval line name only marks it was sent.
+  The GM's next steer to the task puts every set-aside row back on the lane ahead of its own message,
+  each under the approval's next mark (`KeptApproval.resendStranded`,
+  `InboxStore.putBack`),
+  in the transaction that records that steer;
+  those marks then hold the merge as any guidance does,
+  until the helper reads and declares them.
   That steer goes through the lane with the rows it put back, never straight into the running turn; each row put back names that steer's own row (`leads`), which waits until every row it put back goes, whether they go in one delivery or several, wait out a retry or are set aside again until a later steer puts them back, so its message and its tracked request always arrive after them; other rows go their own way meanwhile.
-  When a later steer puts those rows back again, an earlier steer that relayed the person's words and still waits takes a new mark after theirs, so a declaration through their marks never lifts the hold before it is read.
+  When a later steer puts those rows back again,
+  an earlier steer that relayed the person's words and still waits takes a new mark after theirs,
+  so a declaration through their marks never lifts the hold before it is read.
   A row whose order a computer's link refused as too long with it alone keeps that refusal (`refused`): set aside, steers leave it set aside, still holding the merge, until the order that would carry it then can pass, since sent unchanged it would only be refused again; one longer than a frame alone fits only once the task runs on this computer, and one too long only with what its order carried fits once the order that would carry it now, rebuilt and framed as it would be sent, fits one frame as that computer's link frames it now: a steer into a turn running there carries its words alone, a prompt fits once the pending requests beside it come or the summary setting writes a shorter rule, and the link frames it shorter once that computer reconnects in a shorter spelling or this app starts again, counting its orders from one; a reconnect alone keeps the home's count.
-  A row put back that its link still refuses is set aside again at once, without a new ladder, and stays so until the order that would carry it fits as that link frames it (`docs/inbox.md`); the hold and the GM's wait line read the current fit, and the wake says which of the two the refusal was and promises back only what the order that would carry it then can take.
-  The mark a row carried before it went back under a new one, and the mark a waiting steer carried before it took a new one behind them, names no words any more (`guidance.vacated`, written in the same record write as the new mark): it holds nothing, the helper is never asked to declare it, and a declaration of it is refused whatever mark was declared before.
+  A row put back that its link still refuses is set aside again at once,
+  without a new ladder,
+  and stays so until the order that would carry it fits as that link frames it (`docs/inbox.md`);
+  the hold and the GM's wait line read the current fit,
+  and the wake says which of the two the refusal was and promises back only what the order that would carry it then can take.
+  The mark a row carried before it went back under a new one,
+  and the mark a waiting steer carried before it took a new one behind them,
+  names no words any more (`guidance.vacated`,
+  written in the same record write as the new mark):
+  it holds nothing,
+  the helper is never asked to declare it,
+  and a declaration of it is refused whatever mark was declared before.
   The GM's own words never stand for the person's, marks the helper already declared and rows of an earlier approval hold nothing, and approvals on other tasks are untouched.
 - **The gates.**
-  A host-run attempt (`runMergeAuthorization`: every idle boundary, the tick's `kept-merges` rider when a timed wait comes due, the end of another settle that held the task when the approval's run met it, and boot) first checks the task and pull request are still the approved ones, no new merge card is up, no guidance of the person's waits for its declaration, and no repair is undecided; it holds nothing on a review.
+  A host-run attempt (`runMergeAuthorization`:
+  every idle boundary,
+  the tick's `kept-merges` rider when a timed wait comes due,
+  the end of another settle that held the task when the approval's run met it,
+  and boot) first checks the task and pull request are still the approved ones,
+  no new merge card is up,
+  no guidance of the person's waits for its declaration,
+  and no repair is undecided;
+  it holds nothing on a review.
   The kept-merge line on a checks reading asks the helper to bring the branch up to date only when the merge waits on a conflict or a moved version.
   Then every page of the checks (`GitHubForge.checks`; a suite past the pages it reads keeps a pending item), and GitHub's own readiness for the pinned pull request (`GitHubForge.pull`): only `clean` merges, so a sign-in that could bypass a required review or another branch rule never does.
   The person's own click keeps today's single attempt and reads readiness only to classify a refusal.
   GitHub's refusal because the main branch moved while it merged is the exception for both: the merge is sent again on its own, right away, once GitHub reads the pull request clean at the approved head; only a conflict or another stop it reads then waits for someone ([the forge seam](forge.md), "Failures are typed").
-  Right before the last look, the guard's `held` reads the approval again, so guidance that arrives while the gates are read - or while the person's own click waits for the helper's turn to end - stops the merge as a `guidance` wait and the approval stands.
+  Right before the last look,
+  the guard's `held` reads the approval again,
+  so guidance that arrives while the gates are read - or while the person's own click waits for the helper's turn to end - stops the merge as a `guidance` wait and the approval stands.
 - **Waits.**
-  A conflict, a moved head, checks, a review, GitHub's rules, GitHub not knowing yet, a draft, a sign-in, a hiccup, the person's undeclared guidance or another refusal leaves the approval standing with `waiting` on that stop.
+  A conflict,
+  a moved head,
+  checks,
+  a review,
+  GitHub's rules,
+  GitHub not knowing yet,
+  a draft,
+  a sign-in,
+  a hiccup,
+  the person's undeclared guidance or another refusal leaves the approval standing with `waiting` on that stop.
   A wait new for its head is a quiet timeline line, and one wake to the GM where someone other than the helper the check watch wakes must move.
   Timed waits (`retryAt`, backing off to 30 minutes) are read again by the tick, never in a hot loop.
   A wait only a read ends, since the host announces nothing - its own merge queue, a review it requires, or its branch rules (`protected`) - backs off to at most five minutes (`waits`), since a longer back-off leaves an approved merge waiting up to half an hour after the host allows it (issue #1170).
   The check watch's quiet read that finds the pull request clean at the version waiting on the branch rules runs the approval then ([the forge seam](forge.md), "The check watch").
-  At the last look, an at-time gate whose end matches the task's reported check-back is only a reminder and does not hold an app-approved merge; a scheduled continuation, allowance gate, person gate, open question or recorded person wait still holds it.
+  At the last look,
+  an at-time gate whose end matches the task's reported check-back is only a reminder and does not hold an app-approved merge;
+  a scheduled continuation,
+  allowance gate,
+  person gate,
+  open question or recorded person wait still holds it.
   The refusal names the actual hold.
-  A task's own close rules - a task it waits on, or its own open parts - hold it on `open-work` at either look, never as a refusal from GitHub (issue #2082): the timeline line names the open tasks by key, and the GM's wake carries the refusal with them.
+  A task's own close rules - a task it waits on,
+  or its own open parts - hold it on `open-work` at either look,
+  never as a refusal from GitHub (issue #2082):
+  the timeline line names the open tasks by key,
+  and the GM's wake carries the refusal with them.
   The settle reads the task's checks at that version at the same time and records the reading, so the line and the wake name a failed or unfinished check too, rather than only once the work closes; a reading that fails leaves the one recorded before.
   Nothing announces a wait removed or a part closed, so the tick reads the close rules again from ten minutes, backing off; the helper's idle boundary runs the merge as soon as it ends its turn.
   Another last-look refusal while the same approval and generation still stand records the existing refused wait, with one timeline line and GM wake per head and a backed-off retry.
   An ended or replaced approval leaves no new wait.
 - **Batches of your own.**
   On a batched project, the attempt that passed every gate above and the last look below puts the approved version in line for the person's next batch instead of merging, and waits on `queue`.
-  That last look is the guard's and then the settle's own (`SettleService.mergeBoundary`, as a mark that records nothing sent), as before a merge request, so an open question, a recorded wait on the person or a gate on the task holds an approval the app took under autonomy, or one kept from the person's words, before its change goes in line; the person's own click passes them.
+  That last look is the guard's and then the settle's own (`SettleService.mergeBoundary`,
+  as a mark that records nothing sent),
+  as before a merge request,
+  so an open question,
+  a recorded wait on the person or a gate on the task holds an approval the app took under autonomy,
+  or one kept from the person's words,
+  before its change goes in line;
+  the person's own click passes them.
   It reads merged from its batch's receipt, and a change sent back from a batch keeps its approval, waiting on `checks` for its declared repair as a failed batch of one does ([the forge seam](forge.md), "A change sent back").
 - **The host's merge queue.**
   On a GitHub branch with a merge queue of its own, GitHub takes the merge the attempt sent into that queue instead of merging it, and the approval waits on `host-queue` with no card and no wake.
-  The host reads the queue again at most five minutes apart, before any gate above, and sends nothing meanwhile; GitHub's merge spends the approval, and a version GitHub removed waits on `host-removed` until a declared repair, the helper's answer to the removal or the person's click sends one again ([the forge seam](forge.md), "The host's merge queue").
+  The host reads the queue again at most five minutes apart,
+  before any gate above,
+  and sends nothing meanwhile;
+  GitHub's merge spends the approval,
+  and a version GitHub removed waits on `host-removed` until a declared repair,
+  the helper's answer to the removal or the person's click sends one again ([the forge seam](forge.md),
+  "The host's merge queue").
 - **A review the host requires.**
   When the host holds the approved pull request for a person's review - an approval its rules require, or a reviewer's changes request - the approval waits on `review` in place of the branch-rules wait `protected`, with no card.
-  A sign-in the host lets merge without the review is offered the plain merge words, with the Approval state saying so, and its click merges at once (the person's answer to an earlier task's finding f1).
+  A sign-in the host lets merge without the review is offered the plain merge words,
+  with the Approval state saying so,
+  and its click merges at once (the person's answer to an earlier task's finding f1).
   The host reads the pull request again every five minutes, and merges the approved version on its own once the host reads it clean; a pull request that moved past it waits on `repair` as any other.
   The task rests under Waiting on others, its word naming the reviewers, and Activity says the merge waits for their review ([the forge seam](forge.md), "A review the host requires").
-  The GM hears of the wait once per version: when the person's sign-in may skip the rules that hold it, the note steers the helper to its skip merge card, as the branch-rules wait does; otherwise nothing is needed from the studio, and the helper pushes nothing just to bring the branch up to date unless the host reads it behind.
+  The GM hears of the wait once per version:
+  when the person's sign-in may skip the rules that hold it,
+  the note steers the helper to its skip merge card,
+  as the branch-rules wait does;
+  otherwise nothing is needed from the studio,
+  and the helper pushes nothing just to bring the branch up to date unless the host reads it behind.
 - **A project whose merges need a review.**
-  The studio's pull request opens as a draft, and the person's click is the first moment it goes for review: the click marks it ready, once under that approval, then waits on `checks` and `review` as above ([the forge seam](forge.md), "A project whose merges need a review").
+  The studio's pull request opens as a draft,
+  and the person's click is the first moment it goes for review:
+  the click marks it ready,
+  once under that approval,
+  then waits on `checks` and `review` as above ([the forge seam](forge.md),
+  "A project whose merges need a review").
   A draft a person returns to after the click holds the approval on `draft`; only a new click marks it ready again.
 - **No card after the click.**
-  A person's merge click on any project, on any merge card, takes the card away and the host puts up no card of its own while the merge waits, goes through or stops; the person's words: "only show a card if the merge went wrong and needs the user's decision".
+  A person's merge click on any project,
+  on any merge card,
+  takes the card away and the host puts up no card of its own while the merge waits,
+  goes through or stops;
+  the person's words:
+  "only show a card if the merge went wrong and needs the user's decision".
   Activity's one folding line says what became of the click (`settleLine`, `keptFeedLine`), and the host's sign-in card stays the one card for a refused sign-in.
   A Merge click held only for a healthy batch check keeps its approval without a host card or routine GM wake.
   A batch must pass with the approved version in it before the host merges it.
@@ -1175,36 +2107,89 @@ A failed batch still needs a repair.
   reads each change on the main thread in its turn,
   and a read ahead that fails altogether leaves the rest to the pass,
   so no merge waits on it for good.
-  A revoked or invalidated end of an approval whose change was in its batch, in line or left out tells the helper and the GM once that the change left the line ([the forge seam](forge.md), "An approval that ends while its change waits"), and the GM's own stop answers that it ended the approval (`STOP_ENDED_APPROVAL`, `src/core/pi/studioTools.ts`), so neither says the approval carries on.
-  A revoked end, and changed work from the person's newer guidance (`personGuidance`), `holds` the task's merge for the person, except the app's own autonomy revoke, which holds nothing: `mergeGate` refuses a GM merge whatever the project's autonomy, until the person's new click.
-  A repair that changed the approved work, declared by its helper or found by the independent assessment, holds only when the person decides the new merge card at that moment (`changedWorkDecider`), whoever approved the earlier version.
-  On a task that merges on its own, the new merge card goes through the one merge gate, so the app approves it once its checks pass unless the card asks the person first, as it would a new card put up with no declaration.
-  On a task the merge question decides - the project's setting asks before merging and the decision model's merge use is on - the new card is asked like any other: the app approves it at green only on an answer naming a current direction heard from the person whose kept reading allows it (`mergeChoice`), and any other answer leaves the card asking the person.
+  A revoked or invalidated end of an approval whose change was in its batch,
+  in line or left out tells the helper and the GM once that the change left the line ([the forge seam](forge.md),
+  "An approval that ends while its change waits"),
+  and the GM's own stop answers that it ended the approval (`STOP_ENDED_APPROVAL`,
+  `src/core/pi/studioTools.ts`),
+  so neither says the approval carries on.
+  A revoked end,
+  and changed work from the person's newer guidance (`personGuidance`),
+  `holds` the task's merge for the person,
+  except the app's own autonomy revoke,
+  which holds nothing:
+  `mergeGate` refuses a GM merge whatever the project's autonomy,
+  until the person's new click.
+  A repair that changed the approved work,
+  declared by its helper or found by the independent assessment,
+  holds only when the person decides the new merge card at that moment (`changedWorkDecider`),
+  whoever approved the earlier version.
+  On a task that merges on its own,
+  the new merge card goes through the one merge gate,
+  so the app approves it once its checks pass unless the card asks the person first,
+  as it would a new card put up with no declaration.
+  On a task the merge question decides - the project's setting asks before merging and the decision model's merge use is on - the new card is asked like any other:
+  the app approves it at green only on an answer naming a current direction heard from the person whose kept reading allows it (`mergeChoice`),
+  and any other answer leaves the card asking the person.
   A task whose own setting asks before merging, or whose merge question is off, holds the merge for the person, since its new card is not asked.
   The task's note and the helper's answer name whose approval ended, the person's or the app's, and who decides the new card: the person, the app on its own, or the person's standing directions.
   Contract 4.66's unversioned `delivery.mergeOrder` names no approved head, so the boot retires it and says so rather than carrying it forward.
 - **Many merges on one task.**
   A task may ask for many merges, and every merge card's approval stands on its own until its pull request merges.
   Each approval is keyed to its own pull request (`taskPull`): the task's own change or a review it holds, never whichever change is current, so asking for another merge leaves the earlier approval standing.
-  An approval of another pull request than the one in front stands beside it (`MergeAuthorization.queued`), never in its place, and each goes ahead on its own as soon as it is ready (person: "Let each go ahead on its own").
-  `KeptMerge.runMergeAuthorization` runs the approval in front once; one that waits without merging steps to the back (`KeptApproval.stepBack`), and the next runs, until every approval has run once in that pass or a settle, a working helper or an outstanding attempt holds the task.
+  An approval of another pull request than the one in front stands beside it (`MergeAuthorization.queued`),
+  never in its place,
+  and each goes ahead on its own as soon as it is ready (person:
+  "Let each go ahead on its own").
+  `KeptMerge.runMergeAuthorization` runs the approval in front once;
+  one that waits without merging steps to the back (`KeptApproval.stepBack`),
+  and the next runs,
+  until every approval has run once in that pass or a settle,
+  a working helper or an outstanding attempt holds the task.
   On a batched project, the approval of the task's own change joins its batch, and each approval of a pull request named by number merges on its own.
   The person's guidance marks stay with the approval in front, and a repair declaration or assessment brings the approval it is about to the front (`standInFront`).
   When the approval in front ends, the next stands in its place (`KeptApproval.promoteQueued`) and leaves the task's current change as it is; a run that merges the task's own change makes it current just before the merge (`selectCovered`).
-  An end that holds the task's merge for the person ends the other approvals too, as do the task's close and a policy change (`KeptApproval.dropQueued`, `StudioSupervisor.policiesChanged`); each such end wakes the helper once, naming the merges that will not run, to put their merge cards up again.
-  When the app's own approval ends because the task no longer merges on its own, only the other approvals the app took under autonomy end with it, and those the person clicked still go ahead (`endsWith`).
+  An end that holds the task's merge for the person ends the other approvals too,
+  as do the task's close and a policy change (`KeptApproval.dropQueued`,
+  `StudioSupervisor.policiesChanged`);
+  each such end wakes the helper once,
+  naming the merges that will not run,
+  to put their merge cards up again.
+  When the app's own approval ends because the task no longer merges on its own,
+  only the other approvals the app took under autonomy end with it,
+  and those the person clicked still go ahead (`endsWith`).
   A new merge card for a pull request at another version ends that pull request's approval and leaves the others as they are.
 - **No second card for an approved version.**
-  A merge card at a version a standing approval covers - its approved head or its newest accepted repair, from the person's click or the app's own approval - is refused before anything is written: `show_merge_card` answers with the approval's line, and `emit_card` refuses the card with the same words (`coveringApproval`, `keptApprovalLine`, `src/core/orchestrator/mergeAuthorization.ts`).
+  A merge card at a version a standing approval covers - its approved head or its newest accepted repair,
+  from the person's click or the app's own approval - is refused before anything is written:
+  `show_merge_card` answers with the approval's line,
+  and `emit_card` refuses the card with the same words (`coveringApproval`,
+  `keptApprovalLine`,
+  `src/core/orchestrator/mergeAuthorization.ts`).
   The approval keeps its generation, the change keeps its place in line, and nothing is posted on the pull request.
   An approval waiting its turn behind another covers its version the same way (`standingApprovals`).
   The version is the one the card offers: the committed version `show_merge_card` verified pushed, or the saved story's on `emit_card`, never a record a check reading has not caught up with.
-  What the refusal says to do comes from one place (`coveredNextStep`): while the person's newer words hold that approval, declare them with `check_change personGuidance`; while its batch failed that version alone or left it out, which no checks override passes, fix the cause in a new version declared with `conflictRepair`, which joins the project's next batch (`docs/forge.md` "Batches of your own"); while the pull request's own checks failed there, push a fix and declare it with `conflictRepair`, record a rerun, or, under a person approval, report a Merge anyway case so the GM records the person's override.
+  What the refusal says to do comes from one place (`coveredNextStep`):
+  while the person's newer words hold that approval,
+  declare them with `check_change personGuidance`;
+  while its batch failed that version alone or left it out,
+  which no checks override passes,
+  fix the cause in a new version declared with `conflictRepair`,
+  which joins the project's next batch (`docs/forge.md` "Batches of your own");
+  while the pull request's own checks failed there,
+  push a fix and declare it with `conflictRepair`,
+  record a rerun,
+  or,
+  under a person approval,
+  report a Merge anyway case so the GM records the person's override.
   Under autonomy, the helper fixes its own failures and reports `needs_gm` with the checks and diagnoses when only the person can pass what remains, asking for the task to ask first.
   With none of these holds, end the turn, since the app runs the merge once nothing holds it.
   A card after a choice other than Merge under the same id still goes up with a new id, its answer naming the earlier choice; a card after the approval ended, or for a pull request merged outside the app, goes up as before.
   The check watch sends no wake for a version the approval covers once every check passed there, and runs the approval in its place, since that wake's turn was what ran it (`CheckWatcher.withApproval`, `runKept`); any other check-watch wake at that version carries the approval's line and the refusal's next step.
-  Once the approval's own pull request reads merged outside the app, neither the helper's `check_change` reading nor a check-watch wake carries the approval's line: nothing is left for it to merge or repair, and the reading's merged words say what follows.
+  Once the approval's own pull request reads merged outside the app,
+  neither the helper's `check_change` reading nor a check-watch wake carries the approval's line:
+  nothing is left for it to merge or repair,
+  and the reading's merged words say what follows.
   Closing a card, a merge card or any other, leaves an approval as it was.
   An approval still standing keeps the task open after another merge that declared it closes the task.
 
@@ -1213,11 +2198,23 @@ A GM merge on project autonomy reads no guidance mark: the hold is the kept appr
 
 **Reviewer placement (Q5).**
 `Router.decide` takes `avoidProvider` on a review task - the Pi provider the builder's newest `routing_decisions` row chose (`Router.servedProvider`) - and the ladder prefers another signed-in provider at the same tier, falling back to the builder's with the reason on the record when none can serve.
-The one exception is allowance: when every other provider's model at that tier is at or below the near-floor or on credits while a builder-provider model there is above it, the review stays on the builder's provider, on its models above the floor, and the routing row's `selection.reviewer` records it (`docs/routing.md`, "Choosing a model").
+The one exception is allowance:
+when every other provider's model at that tier is at or below the near-floor or on credits while a builder-provider model there is above it,
+the review stays on the builder's provider,
+on its models above the floor,
+and the routing row's `selection.reviewer` records it (`docs/routing.md`,
+"Choosing a model").
 It never descends a tier for it, and a pin still wins.
 The decision is recorded with rule `R9` (`ruleIdSchema`), its reasons naming the tier row it rode on (`review -> high`, R2); a review started on a named model keeps that model's rule `R0` instead.
 
-Observe's helper header renders the rigor beside the tier, a builder's review verdict with its risk, and on a review task the builder it reads (`docs/dev-observe.md`); the dispatch corpus carries `rigor`, `review_of`, `review_verdict` and `review_risk` on every task join, null where the record carries none (`docs/dispatch-extractor.md`); a pre-phase-2 database exports exactly as before.
+Observe's helper header renders the rigor beside the tier,
+a builder's review verdict with its risk,
+and on a review task the builder it reads (`docs/dev-observe.md`);
+the dispatch corpus carries `rigor`,
+`review_of`,
+`review_verdict` and `review_risk` on every task join,
+null where the record carries none (`docs/dispatch-extractor.md`);
+a pre-phase-2 database exports exactly as before.
 
 ## The holds
 
@@ -1257,7 +2254,13 @@ The last column names exceptions, not the normal owner.
 | `sent-once` | fixed | outside fact | write, merge | nobody | a write or merge sent a second time | no one |
 | `recorded-path` | fixed | physical limit | merge, link | nobody | a merge outside the merge card, and a wait that closes a cycle | no one |
 
-The list leaves out what is no hold of the app's on work: an unsafe data reader's fence ("An unsafe data reader" in `docs/agents-reach.md`), which keeps its writes for the person's click whatever yes they name, a feedback report, which only the person's click or their spoken yes on a call publishes, and the limits ledger, which counts limits and holds nothing.
+The list leaves out what is no hold of the app's on work:
+an unsafe data reader's fence ("An unsafe data reader" in `docs/agents-reach.md`),
+which keeps its writes for the person's click whatever yes they name,
+a feedback report,
+which only the person's click or their spoken yes on a call publishes,
+and the limits ledger,
+which counts limits and holds nothing.
 Every refusal ends with its hold's sentence.
 `softHoldWords(kind, audience)` names the override: to the GM as the way the person declares it, and to a helper as words only the person gives, through the GM.
 A soft hold with its own way (`escalation`, `program-bound`, `start-waits`, `card-question`, `model-levels`, `kept-write`, `draft-review-only`) names that way instead.
@@ -1265,30 +2268,88 @@ A soft hold with its own way (`escalation`, `program-bound`, `start-waits`, `car
 
 **The override.**
 The person's words are one recorded override on the task (`delivery.override`, `HoldOverride`): the person's words, the soft holds the GM declared they pass, and how long.
-How long is the GM's reading of the person's words: `version`, the version it was declared at - the task's head then, of the pull request it named then, its own or one it selected to read - or `task`, the rest of the task's life.
+How long is the GM's reading of the person's words:
+`version`,
+the version it was declared at - the task's head then,
+of the pull request it named then,
+its own or one it selected to read - or `task`,
+the rest of the task's life.
 The GM declares it with `update_task override` (`holds`, `until`, `from`) on the person's own words, and the host keeps those words as its reason without reading them.
 The words are the turn's own: every message of the person's the turn carries, however it began, words typed while a helper's report was being read included.
-Or they are the words `from` cites: on a card of the task (`from` is the card's id), the newer of the person's reply in its thread and the person's click on one of its buttons, on the GM's cards and a helper's alike; the person's newest line in its Helper tab (`helper-tab`); or the words of the override standing on the task (`standing`).
-A click reads as the button's words, the card's title and anything the person wrote beside it (`choiceWords`), the words Merge anyway records too; a script in a card's body choosing is never the person's click.
-A click on a merge - the merge card's merge or Merge when checks pass among its words - is the person's scoped approval of that change at that version, kept until the checks pass with the existing repair-carry rules, never a general override.
-The host reads that from the clicked action's declared effect, never from its words (`PersonOverrides.clickApprovesMerge`), and refuses any override on that ordinary click with nothing recorded (`mergeClickRefusal`).
+Or they are the words `from` cites:
+on a card of the task (`from` is the card's id),
+the newer of the person's reply in its thread and the person's click on one of its buttons,
+on the GM's cards and a helper's alike;
+the person's newest line in its Helper tab (`helper-tab`);
+or the words of the override standing on the task (`standing`).
+A click reads as the button's words,
+the card's title and anything the person wrote beside it (`choiceWords`),
+the words Merge anyway records too;
+a script in a card's body choosing is never the person's click.
+A click on a merge - the merge card's merge or Merge when checks pass among its words - is the person's scoped approval of that change at that version,
+kept until the checks pass with the existing repair-carry rules,
+never a general override.
+The host reads that from the clicked action's declared effect,
+never from its words (`PersonOverrides.clickApprovesMerge`),
+and refuses any override on that ordinary click with nothing recorded (`mergeClickRefusal`).
 Older saved overrides marked `HoldOverride.mergeClick` remain in history but never stand, pass a hold or supply words through `standing`.
 Separately spoken task-long permission and explicit proof-gap acceptance keep their own consent routes.
 Merge anyway passes the checks itself, and a merge past the branch rules names each failed check it skips, so neither is such a click.
 `standing` lets the GM name more holds with the one sentence the person already gave, so a second sentence is never asked for the same go-ahead.
-The host reads a cited reply from the card's thread, a click from the card's recorded ending and a Helper tab line from the steer that carried it (`PersonOverrides.citedPersonWords`), so it checks only closed facts: the words are the person's, they are on this task, and the turn is not a scheduled check that carries none of the person's words.
-A cited card on another task, a card with none of the person's words on the record, `standing` with no override standing, and a card, `helper-tab` or `standing` cited in a scheduled check that carries none of the person's words are refused in words, with nothing recorded; a scheduled check still sees the override standing, and its refusal on `update_task` names the `d:` citation below, which `settle_task` done's never does.
-`from` may instead name a standing direction of the task's project or everywhere by its `d:` id, on any turn, a scheduled check included, since the direction's words are already recorded (a plan, piece A2).
-The host checks only closed facts (`PersonOverrides.citedDirection`): the direction is current, the task's studio reads it - it is kept for the task's own project or for everywhere, never GM only or another project - and its current revision was heard from the person (`docs/knowledge.md`, "Heard from the person"); anything else is refused in words, with nothing recorded.
+The host reads a cited reply from the card's thread,
+a click from the card's recorded ending and a Helper tab line from the steer that carried it (`PersonOverrides.citedPersonWords`),
+so it checks only closed facts:
+the words are the person's,
+they are on this task,
+and the turn is not a scheduled check that carries none of the person's words.
+A cited card on another task,
+a card with none of the person's words on the record,
+`standing` with no override standing,
+and a card,
+`helper-tab` or `standing` cited in a scheduled check that carries none of the person's words are refused in words,
+with nothing recorded;
+a scheduled check still sees the override standing,
+and its refusal on `update_task` names the `d:` citation below,
+which `settle_task` done's never does.
+`from` may instead name a standing direction of the task's project or everywhere by its `d:` id,
+on any turn,
+a scheduled check included,
+since the direction's words are already recorded (a plan,
+piece A2).
+The host checks only closed facts (`PersonOverrides.citedDirection`):
+the direction is current,
+the task's studio reads it - it is kept for the task's own project or for everywhere,
+never GM only or another project - and its current revision was heard from the person (`docs/knowledge.md`,
+"Heard from the person");
+anything else is refused in words,
+with nothing recorded.
 The override keeps the direction's text as its words and the direction's id and revision (`HoldOverride.direction`),
 and its row names the direction and each hold it passes,
 worded in the reader's language (`HOLD_SAID` in `src/shared/holds.ts`),
 while the studio is still served `HOLDS`' English names.
-It stands only while that revision does: when the direction is revised or retired, the host ends each override citing it on a live task, or on a closed task a live part of it reads, with a row and a `task-override-changed` notice saying why (`PersonOverrides.directionsChanged`).
+It stands only while that revision does:
+when the direction is revised or retired,
+the host ends each override citing it on a live task,
+or on a closed task a live part of it reads,
+with a row and a `task-override-changed` notice saying why (`PersonOverrides.directionsChanged`).
 That runs on the knowledge store's change hook (`KnowledgeService.onChange`), and once when the studio starts, for a change made while the app was closed.
-The person's own words stand over it: words of theirs recorded on the task replace an override citing a direction, and citing a direction while their own words stand is refused, naming `standing` for more holds.
-`standing` on an override citing a direction carries the direction with it, so the new override ends with that direction too, and is refused once that revision is no longer current; the `direction` line of `app_change` refuses `from: standing` there, and so does `settle_task` done's `person_words`, since those words are not the person's on the task.
-The helper judges first whether the person's reply, click or Helper tab line passes a hold or tells it to go on without asking: if it does, the helper reports those words with `needs_gm`, naming the card or the Helper tab, and the GM records the override in the turn that report starts, with no second card to the person.
+The person's own words stand over it:
+words of theirs recorded on the task replace an override citing a direction,
+and citing a direction while their own words stand is refused,
+naming `standing` for more holds.
+`standing` on an override citing a direction carries the direction with it,
+so the new override ends with that direction too,
+and is refused once that revision is no longer current;
+the `direction` line of `app_change` refuses `from: standing` there,
+and so does `settle_task` done's `person_words`,
+since those words are not the person's on the task.
+The helper judges first whether the person's reply,
+click or Helper tab line passes a hold or tells it to go on without asking:
+if it does,
+the helper reports those words with `needs_gm`,
+naming the card or the Helper tab,
+and the GM records the override in the turn that report starts,
+with no second card to the person.
 A helper never records one itself: its refusal tells it to report the person's words.
 The GM judges which holds the words pass and may record them before any refusal names a hold, when the person's words grant ahead, such as "keep going and don't ask me again on this task".
 Only the person's words take it back; stopping a helper leaves it standing.
@@ -1299,8 +2360,19 @@ Each site reads it with `overridePasses(delivery, kind, head)`: a task-long over
 The person's merge click reads the same record, since the settle boundary is one function for the person's click and the GM's merge.
 The merge card's fact strip shows an Override state naming the holds the person's words pass.
 The GM's task line in its context and `studio_status` show the standing override: what it passes, for how long, and, in `studio_status`, the person's words.
-Every helper turn on the task is served the standing words: the brief carries them when the work starts with one standing, and each new override, or its withdrawal, is a `task-override-changed` notice on the task's lane that rides the next turn, on this computer or another, and starts none of its own.
-The helper reads them as its consent for what they reach among its own consent asks (`RIGOR_SAFETY`), such as the person's plan's allowance or a write the task would keep, which it sends by naming `standing` as `github_write`'s allowance, and judges which those are; keychain or signing access, writes outside the project and browser handoffs still ask.
+Every helper turn on the task is served the standing words:
+the brief carries them when the work starts with one standing,
+and each new override,
+or its withdrawal,
+is a `task-override-changed` notice on the task's lane that rides the next turn,
+on this computer or another,
+and starts none of its own.
+The helper reads them as its consent for what they reach among its own consent asks (`RIGOR_SAFETY`),
+such as the person's plan's allowance or a write the task would keep,
+which it sends by naming `standing` as `github_write`'s allowance,
+and judges which those are;
+keychain or signing access,
+writes outside the project and browser handoffs still ask.
 The reviewer's assignment carries them (`reviewerOverrideWords`), and a later handoff in the same conversation carries them again when they changed (`docs/review-handoffs.md`), so access or a step they cover is not a finding.
 Both arrive as the first entry of the Already allowed list ("What the person already allowed" below).
 A batch branch’s Merge anyway click appears there at its version, as a pull request’s does; the click itself passes only the branch failures the card named.
@@ -1308,8 +2380,15 @@ When they pass the checks, its merge reads Merge the pull request, or Merge in t
 
 **The GM's own cards and a story note.**
 The `decisions` hold on a GM merge counts a helper's question, a write request and a validation question, never a card of the GM's own (an earlier task's question 9).
-Nor does it count a person wait or gate on the task's own story note: the completion of work that merges on its own stays off the stack until the merge has a result ("Work that closed without the person's click" in `docs/card-authoring.md`), so the person reads it after the merge, the same as a wait on a merge offer.
-Nor does it count an allowance gate on started work: only open work's start sweep ends one (`docs/task-graph.md`, "Gates on active rows"), so nothing would end that wait and only the person's words would pass it; on open work it still holds (`decisionsHold` and `gateHoldWords` in `src/core/orchestrator/settleService.ts`).
+Nor does it count a person wait or gate on the task's own story note:
+the completion of work that merges on its own stays off the stack until the merge has a result ("Work that closed without the person's click" in `docs/card-authoring.md`),
+so the person reads it after the merge,
+the same as a wait on a merge offer.
+Nor does it count an allowance gate on started work:
+only open work's start sweep ends one (`docs/task-graph.md`,
+"Gates on active rows"),
+so nothing would end that wait and only the person's words would pass it;
+on open work it still holds (`decisionsHold` and `gateHoldWords` in `src/core/orchestrator/settleService.ts`).
 
 A refusal written with no kind at all is beyond the check; the weekly audit reads each week's changes for one, beside the limits ledger and the override counts (`docs/agents-reach.md`).
 
@@ -1319,10 +2398,18 @@ A yes the person gives on a helper's own consent card is kept and served onward,
 The helper marks the yes action with `emit_card`'s `allows`: an ordinary action with no effect, and `covers`, what a yes allows, in the card's own words.
 The host refuses a mark on an action with an effect, on an action the card lacks, on the validation approval's own action, and with nothing it covers.
 The host draws a strip under the card's body saying what the click is kept as, and keeps the offer on the task beside the card's offer (`delivery.allowanceOffers`); a revision without a mark offers none.
-Only the person's own click on that action, or their spoken yes on a call, records the yes (`delivery.personAllowances`, `PersonAllowance`): their click as words (`choiceWords`), what it covers and the card.
+Only the person's own click on that action,
+or their spoken yes on a call,
+records the yes (`delivery.personAllowances`,
+`PersonAllowance`):
+their click as words (`choiceWords`),
+what it covers and the card.
 A click from the card's own script records nothing, and a click on an older offer of the card is refused, so the card shows its current yes.
 The timeline gets a row quoting the yes.
-The person's own click on Merge records one more kind of yes: what an after-merge step the merge card listed names in `uses`, kept on that step's task with the merge card as its card (`docs/task-graph.md`); a merge the app makes on its own records nothing.
+The person's own click on Merge records one more kind of yes:
+what an after-merge step the merge card listed names in `uses`,
+kept on that step's task with the merge card as its card (`docs/task-graph.md`);
+a merge the app makes on its own records nothing.
 
 Every later helper turn reads one list headed Already allowed (`alreadyAllowedWords`): the standing override, then each recorded yes, oldest first.
 The brief carries it when the work starts.
@@ -1333,23 +2420,62 @@ A fold the host heard serves the current list after its fold line, since the sum
 Each new yes, one taken back, or a `replaced-by` link that brings earlier work's yeses to a task (noticed just after the change, since a change listener writes nothing) is a `task-allowed-changed` notice carrying the whole list, on the lane of every started task whose work includes the changed one, the task itself, a stronger-model retry, a takeover of it or a part its approved plan filed; the notice rides the next turn and starts none of its own.
 The reviewer's brief carries the builder's list, so access or a step it covers is not a finding.
 `RIGOR_SAFETY` points at the list: a yes on it is that consent, and the helper judges whether an ask falls inside it.
-For a write the task would keep, the helper names the entry's card as `github_write`'s allowance, and the write goes once with no card (`kept-write` in "The holds"); a browser handoff and anything no entry names still ask, and the app reads none of the words.
+For a write the task would keep,
+the helper names the entry's card as `github_write`'s allowance,
+and the write goes once with no card (`kept-write` in "The holds");
+a browser handoff and anything no entry names still ask,
+and the app reads none of the words.
 Each entry names the card its yes was given on, so a check request can take its approval from that yes ("Check approval" below).
-The person's Allow on a Secrets card that starts a studio program's run is kept in the same record too, covering the helper's reason for the run, which names the check, its cost and how long the yes lasts (`docs/secrets.md`, "One yes for a check and its key"); the key's permission stays in Secrets.
-The person's yes on a check's own approval card is kept in the same record, covering what the check declares it uses and the cost of one run (`checkYesCovers`), so it is served, carried and taken back like any other yes; its timeline row is the validation answer's.
+The person's Allow on a Secrets card that starts a studio program's run is kept in the same record too,
+covering the helper's reason for the run,
+which names the check,
+its cost and how long the yes lasts (`docs/secrets.md`,
+"One yes for a check and its key");
+the key's permission stays in Secrets.
+The person's yes on a check's own approval card is kept in the same record,
+covering what the check declares it uses and the cost of one run (`checkYesCovers`),
+so it is served,
+carried and taken back like any other yes;
+its timeline row is the validation answer's.
 
-A yes carries to the same work, the person's pick on an earlier task: the task itself, its reviewer, a stronger-model retry (`escalate_from`, or an older `escalated` row) and a takeover of its work (`replaced-by`, or a task that continues its branch with `branch_from`, the person's "Count branch takeovers"), read through the handed-over relation (`TaskCapture.handedOver`) and any number of earlier tasks (`sameWorkLineage`).
-A yes given on a plan also reaches each part that plan's approval filed, the person's pick on an earlier task ("Also the parts its approved plan files"): the part reads it labeled with the plan, whose approved plan filed it, and its helper still judges whether an ask falls inside the yes's words, so anything more asks (`allowedLineage`).
+A yes carries to the same work,
+the person's pick on an earlier task:
+the task itself,
+its reviewer,
+a stronger-model retry (`escalate_from`,
+or an older `escalated` row) and a takeover of its work (`replaced-by`,
+or a task that continues its branch with `branch_from`,
+the person's "Count branch takeovers"),
+read through the handed-over relation (`TaskCapture.handedOver`) and any number of earlier tasks (`sameWorkLineage`).
+A yes given on a plan also reaches each part that plan's approval filed,
+the person's pick on an earlier task ("Also the parts its approved plan files"):
+the part reads it labeled with the plan,
+whose approved plan filed it,
+and its helper still judges whether an ask falls inside the yes's words,
+so anything more asks (`allowedLineage`).
 Only the parts the approval recorded count (the plan's filed chain): a plan saved and deferred or abandoned, a build that only names the plan as its basis, and a yes given on one part, which never reaches the plan or its other parts, carry nothing.
 A follow-up a merge or a part files is new work and asks again.
 
 A close keeps the yeses, so the work that carries the task on still reads them.
 The GM sees each yes in its task line (`allowed`, the card and what it covers) and in the task's by-key read, with the person's words.
-Only the person's words take a yes back: the GM passes the yes's card as `update_task` `take_back_yes`, on the task or on the work that carries it, a part of its approved plan included, and every helper it reached is told to ask again.
+Only the person's words take a yes back:
+the GM passes the yes's card as `update_task` `take_back_yes`,
+on the task or on the work that carries it,
+a part of its approved plan included,
+and every helper it reached is told to ask again.
 
 A part of a task is not the same work, so the override standing on a task it is part of is not on its list.
-Its brief shows the nearest such override as a labeled fact instead (`inheritedOverride`, `inheritedOverrideWords`): the person's words about that task, naming it, never this task's own ask, passing no hold and standing in for no consent ask on the part.
-Where the person's words cover a part, the GM records them on it as its own override, through the ordinary steering path, the person's pick: the answer to an `update_task` `override` names the task's open parts.
+Its brief shows the nearest such override as a labeled fact instead (`inheritedOverride`,
+`inheritedOverrideWords`):
+the person's words about that task,
+naming it,
+never this task's own ask,
+passing no hold and standing in for no consent ask on the part.
+Where the person's words cover a part,
+the GM records them on it as its own override,
+through the ordinary steering path,
+the person's pick:
+the answer to an `update_task` `override` names the task's open parts.
 For its override, a part cites the person's words on a card of a task it is part of, or that task's standing override (`standing`), as well as its own (`citedPersonWords` with `partOf`).
 A click on that task's merge stays a merge click, which the override refuses, and closing a part as done reads only its own words.
 The answer to a withdrawal names the open parts that carry an override of their own, for the GM to take back where the person's words reach them.
@@ -1364,7 +2490,14 @@ An ANSWER task is out of every denominator here (Task B): a task that ships noth
 Its own share is reported instead, as an observational row nobody grades.
 
 Two row types feed it.
-`ObservedDispatch` gains the rigor facts - `rigor` (quick where a shaped row predates the tiers, the same reading the C5 join takes), the delivery posture, whether a PR is on record, `ciRounds`, the holds the caps placed, the overrides the person's words declared, and whether the change's REPORT carried the five headings.
+`ObservedDispatch` gains the rigor facts - `rigor` (quick where a shaped row predates the tiers,
+the same reading the C5 join takes),
+the delivery posture,
+whether a PR is on record,
+`ciRounds`,
+the holds the caps placed,
+the overrides the person's words declared,
+and whether the change's REPORT carried the five headings.
 A review task is shaped too and carries no rigor at all: it read a change rather than shipping one, so it stays out of the mix.
 `ObservedReview` is one row per verdict a reviewer returned, read off the builder's own `review` events; its findings are counted from the reviewer's report by the action each line asks for.
 
@@ -1387,31 +2520,104 @@ Every denominator is the population that could answer its question: a fleet that
 And **unknown is never zero**: a review whose report the record no longer holds - a review task keeps only its latest, so only the newest verdict can be credited with findings - contributes no findings rather than zero findings.
 
 The evidence share follows the contract to where it is required.
-Until contract v3.6 it read the merge card's body through `bodyHeadings`, because that is what the lint refused on; now the headings are the report's, so it reads them with `reportEvidenceHeadings` (`src/shared/rigor.ts`) - a report is plain text, so a heading is a LINE that is the heading and nothing else, however the helper marked it up.
+Until contract v3.6 it read the merge card's body through `bodyHeadings`,
+because that is what the lint refused on;
+now the headings are the report's,
+so it reads them with `reportEvidenceHeadings` (`src/shared/rigor.ts`) - a report is plain text,
+so a heading is a LINE that is the heading and nothing else,
+however the helper marked it up.
 `missingEvidenceHeading` is still the one order check, so the metric can never grade a change by a rule nothing asked for.
 A change that never settled with a merge card is `null`, not a failure: it did not ship.
 
-Observe is the one surface in the app where any of this renders: the helper header carries the rigor, the review verdict and its risk, and the reviewers sit in their own **Review** group with each row's verdict on it (`docs/dev-observe.md`).
+Observe is the one surface in the app where any of this renders:
+the helper header carries the rigor,
+the review verdict and its risk,
+and the reviewers sit in their own **Review** group with each row's verdict on it (`docs/dev-observe.md`).
 
 For a saved story on GitHub or GitLab, a host-accepted repair republishes the same content at its new head after checks pass, before the kept-approval merge.
 Any other push past the published story republishes it the same way, at the merge card or at a merge no kept approval of another version holds.
 It reuses confirmed attachments and the approved content hash.
-Approval follows the code, never the story's words: a story revised at the approved version keeps the person's approval, and the merge carries the newest published story, with one quiet line on the task's record; only another commit needs a new merge card.
+Approval follows the code,
+never the story's words:
+a story revised at the approved version keeps the person's approval,
+and the merge carries the newest published story,
+with one quiet line on the task's record;
+only another commit needs a new merge card.
 The merge validates the published and PR heads without waking the work computer or inspecting its uncommitted files.
 
 ## Notes moved from AGENTS.md
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- Delivery direct-pr (person rule): a helper that opens a PR must babysit CI (`check_change`, through the app's own sign-in) until every check on the head SHA is green before the final report; the local evidence is the standard tier's (the Standing CI rule in `docs/testing.md`), not the full suite; the GM must not present any land/merge/accept decision while CI is red or running.
-- Delivery care (person-approved 2026-09-19; `docs/delivery-rigor.md` is the one home): three care names - quick, standard, reviewed, shown as Quick, Default and Careful - and what each asks is the Rigor levels runbook's.
-  Standard is EVERY repository's default (person ruling 2026-09-19; a task with no gate to land through takes no tier at all), whose Default section the helper prompt serves (`buildHelperSystemPrompt`, every backend) when care is standard, reviewed, or unknown, while the GM's care rule relays the user's words on care as `rigor_ask`.
+- Delivery direct-pr (person rule):
+  a helper that opens a PR must babysit CI (`check_change`,
+  through the app's own sign-in) until every check on the head SHA is green before the final report;
+  the local evidence is the standard tier's (the Standing CI rule in `docs/testing.md`),
+  not the full suite;
+  the GM must not present any land/merge/accept decision while CI is red or running.
+- Delivery care (person-approved 2026-09-19;
+  `docs/delivery-rigor.md` is the one home):
+  three care names - quick,
+  standard,
+  reviewed,
+  shown as Quick,
+  Default and Careful - and what each asks is the Rigor levels runbook's.
+  Standard is EVERY repository's default (person ruling 2026-09-19;
+  a task with no gate to land through takes no tier at all),
+  whose Default section the helper prompt serves (`buildHelperSystemPrompt`,
+  every backend) when care is standard,
+  reviewed,
+  or unknown,
+  while the GM's care rule relays the user's words on care as `rigor_ask`.
   A known quick task is served the Quick section and, when delivery is a pull request, the delivery judgment.
   A task with no gate is not served the direct-pr passage.
-  A helper's session carries the working copy's AGENTS.md (or its CLAUDE.md where it has none) and lists its project skills on every backend (`src/core/session/projectResources.ts`), unless an administrator's policy sets `disableRepositorySkills` ([managed policy](managed-policy.md)), when it lists none and the prompt says so; the prompt sends it FIRST to the instructions its session does not carry (CONTRIBUTING.md, a CLAUDE.md beside the AGENTS.md, and any file they point to), AGENTS.md, CLAUDE.md and CONTRIBUTING.md in that order of authority.
-  At Default its section has it rebase, read its diff against the user's words, update stale docs, validate the change itself evidence-first (the ported no-mistakes evidence instructions: demonstrate the intent end-to-end as an end user would experience it; evidence for each concrete thing an end user would do, as many product-level artifacts as it takes, and unit tests, pass/fail output or reading the code are not evidence on their own; the smallest set of existing tests that would catch a break in what an end user experiences, end-to-end tests over the changed surfaces included and re-run after an overlapping rebase, a relevant test that cannot run named rather than dropped, a test written or improved under the default rule on tests when none produces evidence, and recorded manual checks when automated testing cannot), and report and write its PR body under five headings in order - Intent, What changed, Verified, Risk, Not done; the helper records evidence-backed check judgments, with stopping decisions in its delivery guidance rather than a host counter.
+  A helper's session carries the working copy's AGENTS.md (or its CLAUDE.md where it has none) and lists its project skills on every backend (`src/core/session/projectResources.ts`),
+  unless an administrator's policy sets `disableRepositorySkills` ([managed policy](managed-policy.md)),
+  when it lists none and the prompt says so;
+  the prompt sends it FIRST to the instructions its session does not carry (CONTRIBUTING.md,
+  a CLAUDE.md beside the AGENTS.md,
+  and any file they point to),
+  AGENTS.md,
+  CLAUDE.md and CONTRIBUTING.md in that order of authority.
+  At Default its section has it rebase,
+  read its diff against the user's words,
+  update stale docs,
+  validate the change itself evidence-first (the ported no-mistakes evidence instructions:
+  demonstrate the intent end-to-end as an end user would experience it;
+  evidence for each concrete thing an end user would do,
+  as many product-level artifacts as it takes,
+  and unit tests,
+  pass/fail output or reading the code are not evidence on their own;
+  the smallest set of existing tests that would catch a break in what an end user experiences,
+  end-to-end tests over the changed surfaces included and re-run after an overlapping rebase,
+  a relevant test that cannot run named rather than dropped,
+  a test written or improved under the default rule on tests when none produces evidence,
+  and recorded manual checks when automated testing cannot),
+  and report and write its PR body under five headings in order - Intent,
+  What changed,
+  Verified,
+  Risk,
+  Not done;
+  the helper records evidence-backed check judgments,
+  with stopping decisions in its delivery guidance rather than a host counter.
   `tests/e2e/rigor-standard.spec.ts` is the binding test for Default.
-- Careful (delivery rigor phase 2; `docs/delivery-rigor.md` "The review"): the HOST derives the rigor at the single brief mint (`rigorFor` in `src/shared/rigor.ts`, revised by the person 2026-09-19 - the person's `rigor_ask`, then the repository's own `repos.rigor` column, then STANDARD, full stop; neither the intelligence tier nor an escalation moves it - rejecting a result routes a stronger model, never more ceremony; a task with no gate to land through - one whose deliverable is an ANSWER, a review task, or one on the personal workspace - takes NO tier at all (`RigorInput.gated`), and reviewed on a local-only posture stays reviewed, its review coming before the local merge), stamps it on `WorkShape.rigor` (quiet, like the kind) and appends `renderRigorSection` after the classifier ran; a pre-phase-2 row and a recorded replay spawn read as `quick`.
+- Careful (delivery rigor phase 2;
+  `docs/delivery-rigor.md` "The review"):
+  the HOST derives the rigor at the single brief mint (`rigorFor` in `src/shared/rigor.ts`,
+  revised by the person 2026-09-19 - the person's `rigor_ask`,
+  then the repository's own `repos.rigor` column,
+  then STANDARD,
+  full stop;
+  neither the intelligence tier nor an escalation moves it - rejecting a result routes a stronger model,
+  never more ceremony;
+  a task with no gate to land through - one whose deliverable is an ANSWER,
+  a review task,
+  or one on the personal workspace - takes NO tier at all (`RigorInput.gated`),
+  and reviewed on a local-only posture stays reviewed,
+  its review coming before the local merge),
+  stamps it on `WorkShape.rigor` (quiet,
+  like the kind) and appends `renderRigorSection` after the classifier ran;
+  a pre-phase-2 row and a recorded replay spawn read as `quick`.
   `spawn_helper review_of` (tool count stays 24) commissions the reviewer:
   host-briefed (`renderReviewBrief`,
   read-only by instruction),
@@ -1426,16 +2632,50 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   at any care and reported or not,
   and Review first on a merge card has the app start one itself.
   A `host:*` kind_source makes the row DELIVERY MACHINERY (`TaskService.isDeliveryChild`): it never counts in the children-open close gate (so `proceed_with_open` never speaks for it and an open review refuses no settle), its parent is fixed (`setParent` refuses), and EVERY builder close - discard, drop, supersede, merge, failed turn - retires its live review with it (`TaskClosing.retireDeliveryChildren`: closed dropped/superseded, silent, runtime aborted, worktree gone), so a reviewer never outlives its builder.
-  Careful's guidance orders the review BEFORE the pull request (the no-mistakes ordering, person-approved 2026-09-19): the reviewer reads the commit the builder's working copy has checked out (worktrees share refs; `checkedOutHead`), fix rounds land as local commits, and the push, PR and CI come after the pass on the GM's word - a builder with a pull request already on record is still reviewed at that commit, not that pull request's recorded head.
-  A review task's events bypass the whose-turn sort and go straight to the GM; a Careful builder's go through the same sort, with three typed witnesses for its review (`docs/report-sort.md`): its findings or blocked verdict wakes the GM above a card on the person's screen (row 0c), committed work with no review open and no pass covering it wakes the GM to start one (row 0e), and the open review keeps the idle ladder from nudging the builder while the reviewer reads.
-  The verdict is the typed review record on the reviewer's `report.validation` (`validationReviewSchema`: `code` clear/findings/blocked, typed `findings` with severity and action, `risk` with its why), mapped by `REVIEW_VERDICT_OF_CODE`; nothing is parsed off the report's words.
+  Careful's guidance orders the review BEFORE the pull request (the no-mistakes ordering,
+  person-approved 2026-09-19):
+  the reviewer reads the commit the builder's working copy has checked out (worktrees share refs;
+  `checkedOutHead`),
+  fix rounds land as local commits,
+  and the push,
+  PR and CI come after the pass on the GM's word - a builder with a pull request already on record is still reviewed at that commit,
+  not that pull request's recorded head.
+  A review task's events bypass the whose-turn sort and go straight to the GM;
+  a Careful builder's go through the same sort,
+  with three typed witnesses for its review (`docs/report-sort.md`):
+  its findings or blocked verdict wakes the GM above a card on the person's screen (row 0c),
+  committed work with no review open and no pass covering it wakes the GM to start one (row 0e),
+  and the open review keeps the idle ladder from nudging the builder while the reviewer reads.
+  The verdict is the typed review record on the reviewer's `report.validation` (`validationReviewSchema`:
+  `code` clear/findings/blocked,
+  typed `findings` with severity and action,
+  `risk` with its why),
+  mapped by `REVIEW_VERDICT_OF_CODE`;
+  nothing is parsed off the report's words.
   A report with no typed record records nothing - a reviewer's acknowledgment is not a verdict (the phantom rounds of 2026-09-19), and no pass is recorded regardless; the record refuses a review that contradicts its findings, so info findings ride a clear review and never block (the no-mistakes rule; blocking = error/warning severity or an ask-user action, `findingsBlock`).
-  Findings/blocked leave the reviewer idle and steerable, a pass records verdict, head and risk on the BUILDER's delivery facts as a feed-worthy `review` event, closes the review task silently (done/finished) and wakes the GM with the builder as ref.
+  Findings/blocked leave the reviewer idle and steerable,
+  a pass records verdict,
+  head and risk on the BUILDER's delivery facts as a feed-worthy `review` event,
+  closes the review task silently (done/finished) and wakes the GM with the builder as ref.
   Risk never holds (Q4); no host hold reads the care's name; `SettleFacts.strip`, `studioStatus` and the context studio lines carry `rigor` and the review state.
-  The GM routes findings by instruction only (contract v3.5): auto-fix findings are relayed verbatim and fixed by the ported fixer preamble (double-check legitimacy, smallest root-cause fix, never revert intent), ask-user findings are ONE decision card per round, which the reviewer raises since an earlier task, declined findings ride the review history the app writes and are never re-reported, and a reviewer is steered only to re-review at a named new head, evidence revision or validation state - never to stand by; since an earlier task the steps ride the review wakes, and since an earlier task the preamble rides every findings wake ("The review").
+  The GM routes findings by instruction only (contract v3.5):
+  auto-fix findings are relayed verbatim and fixed by the ported fixer preamble (double-check legitimacy,
+  smallest root-cause fix,
+  never revert intent),
+  ask-user findings are ONE decision card per round,
+  which the reviewer raises since an earlier task,
+  declined findings ride the review history the app writes and are never re-reported,
+  and a reviewer is steered only to re-review at a named new head,
+  evidence revision or validation state - never to stand by;
+  since an earlier task the steps ride the review wakes,
+  and since an earlier task the preamble rides every findings wake ("The review").
   `tests/e2e/rigor-reviewed.spec.ts` is the binding test.
 - The care as a record (delivery rigor phase 3; `docs/delivery-rigor.md` "The record and its holds"): a repository's standing rigor is `repos.rigor` (migration 36; null = derive), set by talking through `app_change project-settings` with `changes.rigor` of `quick`, `standard`, `reviewed`, or `default` (`configure_repo` is retired) or Settings → Projects - the `project settings` feed line names the care only when set.
-  The evidence contract was linted at the helper card boundary (`lintHelperCard` with the task's rigor) until contract v3.6 removed that rule and the rigor option with it (person lock 3: the card was the third copy of a record the report and the PR body already carried); the five headings stay REQUIRED in the report and the PR body, and the task's holds (the personal workspace, the checks) still speak before the shape rules.
+  The evidence contract was linted at the helper card boundary (`lintHelperCard` with the task's rigor) until contract v3.6 removed that rule and the rigor option with it (person lock 3:
+  the card was the third copy of a record the report and the PR body already carried);
+  the five headings stay REQUIRED in the report and the PR body,
+  and the task's holds (the personal workspace,
+  the checks) still speak before the shape rules.
   Reviewer placement (Q5): `Router.decide` takes `avoidProvider` on a review task - the builder's provider off its newest `routing_decisions` row (`Router.servedProvider`) - prefers another signed-in provider at the same tier, falls back with the reason recorded, never descends a tier, and records rule `R9`; the replay scorer keys on `kind_source`, so the new rule id needs no tolerance there.
   Observe's helper header renders rigor, review verdict/risk and the reviewed builder; the C5 join carries `review_of`/`review_verdict`/`review_risk`, null on a pre-phase-2 database.
   Contract v3.5 is the no-mistakes alignment above; `PROTOCOL_VERSION` 1.15.0 since contract v3.8 (the `read-only` constraint in the intent vocabulary and `deliverable` on the task detail, over v3.7's `RepoView.kind`, narrowed delivery enum and `TaskDelivery.mode: in-place`).
@@ -1450,18 +2690,41 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 ## Careful live validation
 
-Careful change work uses the builder to gather proof, with gm coordination when needed, and its existing independent review as the judge of coverage and proof (person's accepted in an earlier task plan, implemented by an earlier task).
-The code is reviewed first and the proof runs once, after the code passes, as no-mistakes runs its Test step after its review (person's an earlier task): code rounds judge the code and the scenario list and record no proof, each fix runs one focused check of what it changed, and one proof read judges the run before the push.
+Careful change work uses the builder to gather proof,
+with gm coordination when needed,
+and its existing independent review as the judge of coverage and proof (person's accepted in an earlier task plan,
+implemented by an earlier task).
+The code is reviewed first and the proof runs once,
+after the code passes,
+as no-mistakes runs its Test step after its review (person's an earlier task):
+code rounds judge the code and the scenario list and record no proof,
+each fix runs one focused check of what it changed,
+and one proof read judges the run before the push.
 A check the project requires before a push runs beside those rounds rather than after them: the builder starts it at each version it commits and states its result at the exact head in the report before the push, and the read that accepts the proof confirms it, as "The review" above says.
 Quick, Default, answer-only and personal-workspace work keep their existing rules.
-A change keeps its validation records and validation questions at every care and every delivery, local-only included, so a raise to Careful mid-task keeps them; the host holds nothing on them, and Careful's guidance is what reads them (person's an earlier task).
+A change keeps its validation records and validation questions at every care and every delivery,
+local-only included,
+so a raise to Careful mid-task keeps them;
+the host holds nothing on them,
+and Careful's guidance is what reads them (person's an earlier task).
 The careful-change skill (`resources/runbooks/care/skills/careful-change/SKILL.md`) carries the contract to both model families, on this computer or a work computer, staged as a runbook skill.
 Beside it, `validation-shape.json` is the JSON Schema of a `report.validation` record, generated from `liveValidationInputSchema` by `node scripts/generate-validation-shape.ts`, which `pnpm check` runs with `--check`; the report tool serves the field open, with a sentence naming that file, and the host parses every record with the same schema.
 A reviewer runs neither the product nor the tests: it reads the person's words, the whole changed-file checklist, the scenario record and the kept proof.
 
 Before editing, the builder records `report.validation` with `kind: plan`.
-Each scenario has a stable identity, the person's words it serves, required or supplementary importance, an action, expected result, adverse case, environment, completion signal and the actual product, service or device boundary the claim requires.
-The careful-change skill asks each scenario to name in `observedBy` the test, journey or manual step that observes it, so a plan says at the start which check reaches each claim, and no run goes to a proof read that could only say inconclusive.
+Each scenario has a stable identity,
+the person's words it serves,
+required or supplementary importance,
+an action,
+expected result,
+adverse case,
+environment,
+completion signal and the actual product,
+service or device boundary the claim requires.
+The careful-change skill asks each scenario to name in `observedBy` the test,
+journey or manual step that observes it,
+so a plan says at the start which check reaches each claim,
+and no run goes to a proof read that could only say inconclusive.
 A required scenario no check the builder can run reaches names no `observedBy`, and its gap goes to the person with the plan, before code ("Required proof that cannot run" below).
 A plan revision compares its previous revision and gives a reason; difficulty never silently downgrades required proof.
 The builder runs the actual product, using the real service or device when that boundary changes and following the general validation resource consent rule above.
@@ -1471,25 +2734,67 @@ A stand-in names exactly what it leaves unproven; a simulator cannot demonstrate
 
 ### Check approval
 
-A check that needs the person's consent under the general rule declares, in its own words, its `resources` (what a run uses or reaches) and `cost` (what one run costs) (person's an earlier task plan, direction B).
+A check that needs the person's consent under the general rule declares,
+in its own words,
+its `resources` (what a run uses or reaches) and `cost` (what one run costs) (person's an earlier task plan,
+direction B).
 The approval is generic: it names no sign-in or provider, only what the check itself declares (the person's written-in answer to that plan).
 The builder records a `request` of kind `check` naming the check and binds it to an ordinary decision through `emit_card.validation_request`.
 The host appends a Check approval panel naming the check, what it uses and the cost of one run, and saying the approval covers every later run while each run stays inside those.
-A card that already asks the person which account, model or option to use carries the check request on its default action, so the person's pick or written-in answer with that click approves it, with no separate approval card.
+A card that already asks the person which account,
+model or option to use carries the check request on its default action,
+so the person's pick or written-in answer with that click approves it,
+with no separate approval card.
 A check approval rests on the person's consent, either through its own card or through a named current source.
-A yes the person already gave on the work approves a check with no card at all: when the helper judges a yes on its Already allowed list covers everything the check declares it uses and the cost of one run, the check request names that yes's card as its `allowance`, or `standing` for the person's standing override ("The holds" above), whose words are on the same list, or a current person-origin direction of the task's project or everywhere heard from the person by its `d:` id (`docs/knowledge.md`, "Heard from the person").
-The host counts an approval only while the very yes it rests on stays on the task's Already allowed list, or remains current as a direction of the task's project or everywhere whose current revision was heard, so taking that yes back, replacing the standing override, or revising or retiring the direction ends it, and refuses an `allowance` that names no kept yes, `standing` when no override stands, or a yes the person declined the same check after.
+A yes the person already gave on the work approves a check with no card at all:
+when the helper judges a yes on its Already allowed list covers everything the check declares it uses and the cost of one run,
+the check request names that yes's card as its `allowance`,
+or `standing` for the person's standing override ("The holds" above),
+whose words are on the same list,
+or a current person-origin direction of the task's project or everywhere heard from the person by its `d:` id (`docs/knowledge.md`,
+"Heard from the person").
+The host counts an approval only while the very yes it rests on stays on the task's Already allowed list,
+or remains current as a direction of the task's project or everywhere whose current revision was heard,
+so taking that yes back,
+replacing the standing override,
+or revising or retiring the direction ends it,
+and refuses an `allowance` that names no kept yes,
+`standing` when no override stands,
+or a yes the person declined the same check after.
 An approval an earlier build kept rests on no yes and counts as before.
 The reviewer judges whether a named yes's words cover what the check declares; one that does not is a finding.
 `TaskService` keeps the approval on the check by its id for every later run and version of the task, including script fixes and reruns, with no limit on runs.
-The person's click on a check's card counts at whatever version the builder has reached while the card waited, so a commit made meanwhile does not void it, as long as the check is still the one the card showed.
-A gap's click counts the same way while the gap stands: its check's whole scenario is unchanged and the newest run still records that check untested with the same missing capability and reason (`standingGap`), so a builder's fix need not wait on its gap card; a rewording of that check, or a newer run that passes, fails or records another gap for it, makes the card ask again.
+The person's click on a check's card counts at whatever version the builder has reached while the card waited,
+so a commit made meanwhile does not void it,
+as long as the check is still the one the card showed.
+A gap's click counts the same way while the gap stands:
+its check's whole scenario is unchanged and the newest run still records that check untested with the same missing capability and reason (`standingGap`),
+so a builder's fix need not wait on its gap card;
+a rewording of that check,
+or a newer run that passes,
+fails or records another gap for it,
+makes the card ask again.
 An effect's click stays bound to the version it was asked at, except a validation write ("Visible validation effects" below), whose click counts at any later version while its own scenario reads as it was asked.
-The check the card showed is its three panel fields, what it does, what it uses and the cost of one run (`SHOWN_CHECK_FIELDS`), so a plan revision that rewords only the check's other fields, such as its signal, leaves the click counting.
-A plan revision that changes one of those three fields, or removes the check, expires its unanswered ask when it is recorded: the host takes that card's buttons away, leaving it up as a note that says the check changed above what it showed, and the plan's answer names the request, the card and the changed fields, so the helper asks again then (`retireCheckQuestions`).
+The check the card showed is its three panel fields,
+what it does,
+what it uses and the cost of one run (`SHOWN_CHECK_FIELDS`),
+so a plan revision that rewords only the check's other fields,
+such as its signal,
+leaves the click counting.
+A plan revision that changes one of those three fields,
+or removes the check,
+expires its unanswered ask when it is recorded:
+the host takes that card's buttons away,
+leaving it up as a note that says the check changed above what it showed,
+and the plan's answer names the request,
+the card and the changed fields,
+so the helper asks again then (`retireCheckQuestions`).
 A gap's or an effect's click compares its whole scenario.
 A plan revision that changes the check's declared resources or cost, or removes the check, expires the approval.
-A later plan revision that declares exactly the resources and cost the person approved restores it with no new question, since the person's answer covers those words; it never restores an ask whose card ended unanswered, or one the person's newer no to the same words declined.
+A later plan revision that declares exactly the resources and cost the person approved restores it with no new question,
+since the person's answer covers those words;
+it never restores an ask whose card ended unanswered,
+or one the person's newer no to the same words declined.
 A record an earlier build left expired with those words declared again heals on its next validation write.
 The host refuses a run that records a check passing while its declared resources lack a current approval or the approved action below, and a check request that a current approval already covers.
 It records a failing check whatever approval stands,
@@ -1502,7 +2807,11 @@ A passing run of the same check at the same version that started before its appr
 The host records a run when it is reported, never when it started, so it holds no clock on this.
 The merge card says how many runs each approval covered.
 An effect someone else can see keeps its single-use request below.
-The person's approval of such an effect at a version also covers the one run of the check it started there, so the run that observed it needs no check approval as well: once the effect's outcome is recorded succeeded or failed, the builder records that run, and its audit names the effect.
+The person's approval of such an effect at a version also covers the one run of the check it started there,
+so the run that observed it needs no check approval as well:
+once the effect's outcome is recorded succeeded or failed,
+the builder records that run,
+and its audit names the effect.
 It covers that one run: a later run carries the observation by `carriedFrom`, and a new live observation of the check needs a new approval.
 It covers no other version, no resources or cost the plan changed since the effect was asked, and no check through a prerequisite publication, whose yes is to publishing the branch.
 For a validation write, that version is the one it started at, kept as its `startHead` when it is not the one it was asked at.
@@ -1518,16 +2827,39 @@ An observation of a scenario unchanged since an earlier run may be carried inste
 A carried observation from a run that was itself carried names the run holding the evidence; carrying from a run that does not exist, or a scenario whose plan entry changed since that run, is refused with what passes.
 Whatever serves, shows or verifies a run's proof - the reviewer's brief, the merge card's rows and the kept-file checks - reads each run a carried observation names beside it (`runWithCarried`), and the reviewer judges a carried observation at its home run's version.
 A scenario's `observedBy` says how it is observed, not what it claims, so naming or changing it keeps carried proof, pending answers and effect starts (`sameScenario`).
-The host holds a run from the proof read while a required scenario in it is neither demonstrated live nor observed failing and has neither an accepted gap nor a gap request the person's answer could still count for (`proofReadHold`, `standingGap`; a no-surface run is never held): acceptance names the builder, not the reviewer, as what is missing, so the idle ladder asks the GM to start no review for it, an open review is not handed the run at the version it already read unless an effect asked at that version waits for its clearance, and the report's answer names each such scenario and what passes, observing it live or asking for its gap.
+The host holds a run from the proof read while a required scenario in it is neither demonstrated live nor observed failing and has neither an accepted gap nor a gap request the person's answer could still count for (`proofReadHold`,
+`standingGap`;
+a no-surface run is never held):
+acceptance names the builder,
+not the reviewer,
+as what is missing,
+so the idle ladder asks the GM to start no review for it,
+an open review is not handed the run at the version it already read unless an effect asked at that version waits for its clearance,
+and the report's answer names each such scenario and what passes,
+observing it live or asking for its gap.
 Recording that gap request releases the hold, so a pending question to the person does not stop the read.
 Go requires completed live proof of each required scenario; its observation has `result: pass`, `live: true` and `unproven: []`.
 `unproven` names missing proof within that scenario's claimed boundary; limits outside that boundary go in `reason`, not in a passed observation's `unproven` list.
 A real required gap stays recorded; never clear it merely to obtain go.
 An observed failure is no-go even with other proof missing; missing proof or omitted coverage alone is inconclusive, and interrupted or unknown work cannot pass.
 This distinction applies to the reviewer's live-proof verdict too; code findings remain separate.
-The record refuses a review whose verdict the run it judges could not carry, by the same rules as that run's own record, judged against the scenarios the run ran (`verdictContradiction`): acceptance needs the two verdicts to match, so such a review could only stall the change.
-A gap the person accepted is still missing proof, so its run and every review of it stay inconclusive, or no-go when another scenario failed, and acceptance shows the gap as Proceeding without live proof; the refusal of a go says so, and the reviewer's brief says it first.
-It is not omitted coverage: the reviewer's brief says to leave its check out of `omitted`, and acceptance reads a review whose only omissions are exactly the ids of required checks left untested under an accepted gap as covering the change; coverage missing with nothing omitted, or any other omission, still goes back to the builder.
+The record refuses a review whose verdict the run it judges could not carry,
+by the same rules as that run's own record,
+judged against the scenarios the run ran (`verdictContradiction`):
+acceptance needs the two verdicts to match,
+so such a review could only stall the change.
+A gap the person accepted is still missing proof,
+so its run and every review of it stay inconclusive,
+or no-go when another scenario failed,
+and acceptance shows the gap as Proceeding without live proof;
+the refusal of a go says so,
+and the reviewer's brief says it first.
+It is not omitted coverage:
+the reviewer's brief says to leave its check out of `omitted`,
+and acceptance reads a review whose only omissions are exactly the ids of required checks left untested under an accepted gap as covering the change;
+coverage missing with nothing omitted,
+or any other omission,
+still goes back to the builder.
 The reviewer records its assigned version and evidence revision, code clearance, coverage with omissions, any inspected effect identities, and its verdict and reason.
 Code clearance is separate from final proof acceptance.
 A missing required scenario goes back to the builder; supplementary gaps remain explained beside the claim.
@@ -1555,7 +2887,13 @@ A new commit, including a check repair or an update from the default branch, kee
 A new commit with the same files as the version a review read keeps both the code review and the proof that review accepted, with no review at the new commit (`reviewSameFilesAt`, `sameFilesOf`): no scenario can tell the two versions apart.
 The same files means git reads the same tree id for both (`TaskDelivery.versionTrees`) and their change readings match, as after rewording, reordering or squashing commits.
 The tree alone is not enough: a squash made with `git reset --soft` onto a moved default branch keeps the reviewed tree but would undo that branch's newer work on merge, and its different change reading asks for a review as before.
-The home stores a version's tree id where it reads the change reading: the builder's computer gives the reviewed version's with its review read (`gm:working-copy:revision`'s `filesTree`), and `carryPassedReview` reads the offered version's, the reviewed one's and the latest run's in the folder it compares them in, with the offered and latest-run versions' change readings, a differing one too, so every gate reads a mismatch.
+The home stores a version's tree id where it reads the change reading:
+the builder's computer gives the reviewed version's with its review read (`gm:working-copy:revision`'s `filesTree`),
+and `carryPassedReview` reads the offered version's,
+the reviewed one's and the latest run's in the folder it compares them in,
+with the offered and latest-run versions' change readings,
+a differing one too,
+so every gate reads a mismatch.
 A version missing either fact, such as one only a computer on an older contract read, carries nothing by its files.
 The merge card's Review fact and the task's Review fact say when a pass covers the offered version because the files are the same.
 Before a person merge approval, an update from the default branch with other files keeps only the code review by its change reading, and the proof waits for a review at that commit.
@@ -1576,14 +2914,17 @@ The story distinguishes the builder's repaired version from the earlier independ
 The repair does not create a reviewer verdict, a proof exception, an attestation or new merge permission.
 Only an unchanged repair can retain the kept permission, after lineage and current checks; changed work needs a replacement offer, and unknown impact requires a bounded independent assessment.
 Revocation, new scope and a different change do not inherit the exemption.
-A standing person approval kept before the host recorded this decision counts only when its clicked offer's version is the one a passed review covered before the click, with proof accepted there; any less certain history keeps the ordinary review path (`adoptCarefulHistory`).
+A standing person approval kept before the host recorded this decision counts only when its clicked offer's version is the one a passed review covered before the click,
+with proof accepted there;
+any less certain history keeps the ordinary review path (`adoptCarefulHistory`).
 A requested review, a current-version attestation a check asked this story for (its `pipelineRecord`), or exact validation effect clearance still needs its own review.
 An independently commissioned fix for a held batch is new work, not a repair of the original approved change.
 
 ### Visible validation effects
 
 The builder declares persistence and audience as typed facts; the host never infers them from a command or report prose.
-A persistent validation effect visible to anyone besides the person needs an action-specific person approval after the reviewer clears its code and effects, or for a diagnostic (below) the effect alone.
+A persistent validation effect visible to anyone besides the person needs an action-specific person approval after the reviewer clears its code and effects,
+or for a diagnostic (below) the effect alone.
 Collaborator-only visibility counts, uncertain visibility asks, and planned deletion is no exemption.
 The request binds its version, scenario, action, destination, audience, purpose, lasting effects, cleanup and required access.
 The approval question covers exactly that recorded action, not follow-on writes described only in its prose.
@@ -1591,7 +2932,10 @@ Further actions need their own review, request and consent.
 A pre-change reproduction still asks; the host checks that the branch has no changed files before accepting that declaration.
 The builder binds an ordinary decision using `emit_card.validation_request`, naming the request and its approval action.
 Without covering consent, only the person's exact shown chrome action grants consent; a frame action, revised offer, reviewer verdict or task approval cannot substitute.
-If a current person-origin direction of the task's project or everywhere heard from the person, a task's standing override or a task-long card yes covers the exact effect, the builder may name its `d:` id, `standing` or the card id in the request's `allowance`.
+If a current person-origin direction of the task's project or everywhere heard from the person,
+a task's standing override or a task-long card yes covers the exact effect,
+the builder may name its `d:` id,
+`standing` or the card id in the request's `allowance`.
 The reviewer clears that effect only if the named words cover it and the exact code and action pass review.
 At the action gate the app rechecks that the same consent still stands, then records its source and consumes the request once, without a card.
 The reviewer leaves an effect that falls outside its named consent out of its clearance, with a reason; the builder submits a new request without an allowance for review and a card.
@@ -1601,18 +2945,34 @@ A stale approval refuses through the ordinary unavailable-choice path, shows its
 A diagnostic is an effect that gathers the evidence an open review finding asks for, such as a check run showing that a repaired test fails against a deliberately broken copy.
 Its request names that finding's id in `diagnosticFor`; the host refuses one whose finding is not a finding that blocks in the review of this version and its current evidence, and one that is also a prerequisite publication.
 A review with code findings that still holds that finding clears the diagnostic when it names it in `effects`; under code findings no other effect counts as cleared (`validationEffectClearance`).
-Clearing a diagnostic clears neither its finding nor the code: code clearance, accepted proof, publication and the merge read the review's code verdict as before, and the diagnostic still needs the person's exact click or a named yes that still stands.
+Clearing a diagnostic clears neither its finding nor the code:
+code clearance,
+accepted proof,
+publication and the merge read the review's code verdict as before,
+and the diagnostic still needs the person's exact click or a named yes that still stands.
 
 A changed version or effect needs a new request and approval, except a later version of a branch an approved prerequisite publication covers (below) and a validation write.
 For `github_write`, `validationEffect` names that request: the gateway rechecks it when sending, including a previously kept write, and consumes it before the call.
 
-A validation write is an effect bound to the exact call the gateway checks (`forgeWrite`: host, method, path and body digest) that is neither a prerequisite publication, a pre-change reproduction nor a diagnostic (`carriedWrite`).
-What it sends cannot change with the code, so its clearance and the person's yes carry across commits, runs and plan revisions while its own scenario reads as it was asked: on an earlier task a commit and then a rewording of another check each voided the same two environment writes, and the person approved them four times.
+A validation write is an effect bound to the exact call the gateway checks (`forgeWrite`:
+host,
+method,
+path and body digest) that is neither a prerequisite publication,
+a pre-change reproduction nor a diagnostic (`carriedWrite`).
+What it sends cannot change with the code,
+so its clearance and the person's yes carry across commits,
+runs and plan revisions while its own scenario reads as it was asked:
+on an earlier task a commit and then a rewording of another check each voided the same two environment writes,
+and the person approved them four times.
 Its clearance is the reviewer's newest review, at whatever version, evidence or plan it read, when it cleared the code and named the write while the write's scenario read as asked; a later review with code findings, or one that leaves the write out, takes it back.
 The card's binding and the person's click count at any version under that clearance.
 The write starts at a version only once the newest review of that version cleared the code there, since a write such as a workflow dispatch runs that version's code; until then it waits for that review (`effectsAwaitingClearance`), with no new request or card.
 A change to the write's own scenario makes it ask again with a new request.
-The same write asked again for the same scenario, with only its id or version changed, is refused while an earlier one is asked or approved, so the person gets no second card; the helper keeps using the earlier request.
+The same write asked again for the same scenario,
+with only its id or version changed,
+is refused while an earlier one is asked or approved,
+so the person gets no second card;
+the helper keeps using the earlier request.
 Other actions record `effect-state: started` before execution and an evidenced outcome afterward.
 An action that is a check's run also covers the observation of that run ("Check approval" above).
 An uncertain result stays unknown and is reconciled, never repeated.
@@ -1624,7 +2984,11 @@ The prerequisite publication permission remains tied to the task's project and b
 A later version of that branch publishes under the same permission once the independent review clears its code at that version, with no new request or card (`branchPublicationRefusal`).
 The current branch is the one the version is published from: the branch the task's working copy has checked out, read beside its head, or the branch `open_change` publishes, not only the task record's branch.
 While nothing is open for the branch and the approval is unused or its publication failed, `open_change` consumes it at the cleared version, so a failed opening is retried without a new request; to push a branch already published, the builder records `effect-state: started` on the earlier request at the new version, pushes, then records the outcome.
-The host checks the current project and branch, the code clearance at that version, and that no publication of the branch is started or unknown; at the version the person was asked about, a failed publication may be retried once its code is cleared.
+The host checks the current project and branch,
+the code clearance at that version,
+and that no publication of the branch is started or unknown;
+at the version the person was asked about,
+a failed publication may be retried once its code is cleared.
 A new prerequisite publication request for the current branch that an approval already covers, at the same destination and audience, is refused with the id to use instead; another branch, project, destination or audience asks with its own request and card.
 A later ready reading settles an unknown readiness result as applied; a later still-draft reading settles it as not applied and permits a new idempotent readiness request.
 Overlapping readiness attempts do not send concurrently, and readiness failures never replace or prevent check readings.
@@ -1637,21 +3001,48 @@ After safe alternatives fail, the builder first records a `run` at the current v
 A failure keeps its run no-go, and a scenario that run left untested still takes a gap, so the proof-read hold that asks for it can be met (`GAP_RUN_VERDICTS`); the gap never covers a failed scenario.
 That observation names the attempted alternatives, `missingCapability` and `reason`.
 Only then does the builder record a `request` of kind `gap`, matching that scenario, missing capability and reason in the latest run; a request before the run is refused.
-A planned gap is the exception: for a required scenario whose plan names no `observedBy`, the builder records the gap request with `planned: true` before any run or code, and asks with the plan; it binds to no run and no version, so the person's click counts at whatever version the builder has reached, while the scenario stays the one the card showed and still names no observer.
+A planned gap is the exception:
+for a required scenario whose plan names no `observedBy`,
+the builder records the gap request with `planned: true` before any run or code,
+and asks with the plan;
+it binds to no run and no version,
+so the person's click counts at whatever version the builder has reached,
+while the scenario stays the one the card showed and still names no observer.
 Its card shows no run, so once a run recorded since the request sees that scenario fail, the host refuses the click and the binding (`standingGap`).
 The host refuses a planned gap for a supplementary scenario or one that names `observedBy`, whose gap is asked from a run.
 The builder promptly asks through the same decision binding, giving the alternatives and their results, and ways to close the gap.
 Every gap of one version goes on one card: `validation_request` names one request and the rest in `gaps` (person's an earlier task plan).
 The GM may ask the same question on its own card: `emit_card` with `task_id` and `validation_request` naming that task's recorded gap requests by id.
-The host refuses it without `task_id`, for a request that is not one of that task's gaps, and beside a merge, settle or write, as it refuses the builder's card; it draws the same panel or checklist, and the person's click records the exceptions on that task exactly as the builder's card does (`gmGapQuestion`, `src/core/orchestrator/validationQuestion.ts`).
+The host refuses it without `task_id`,
+for a request that is not one of that task's gaps,
+and beside a merge,
+settle or write,
+as it refuses the builder's card;
+it draws the same panel or checklist,
+and the person's click records the exceptions on that task exactly as the builder's card does (`gmGapQuestion`,
+`src/core/orchestrator/validationQuestion.ts`).
 The builder never saw that card, so the app tells it which gaps the click accepted and which stay held (`validation-gaps-decided`); a click the host refuses tells it to ask about the current gap on its own card.
-A gap is asked on one card at a time: while a card still up offers a gap's approval, the host refuses that gap on any other card, the builder's or the GM's, naming the card where the person answers it, and tells the asker to revise or close that card only when it is the asker's own (`refuseValidationBinding`).
+A gap is asked on one card at a time:
+while a card still up offers a gap's approval,
+the host refuses that gap on any other card,
+the builder's or the GM's,
+naming the card where the person answers it,
+and tells the asker to revise or close that card only when it is the asker's own (`refuseValidationBinding`).
 No override records a gap: an `update_task override` naming the proof hold answers with this route, whether or not its cited words are recorded, and a click on a card bound to no gap records none.
-The route, also on every refusal of a GM's gap card that names its task, lists the gaps a card can ask now, those still standing and asked on no card still up, by version, and names the gaps already asked on a card still up; only when it has neither does it say the builder records a run leaving the check untested and a gap request first.
+The route,
+also on every refusal of a GM's gap card that names its task,
+lists the gaps a card can ask now,
+those still standing and asked on no card still up,
+by version,
+and names the gaps already asked on a card still up;
+only when it has neither does it say the builder records a run leaving the check untested and a gap request first.
 The builder addresses the person as “you” in the gap record and its card, never “the person”.
 The host appends a send-style panel whose open line names the approval button and untested scenario, followed by the exception's scope and that it records no live pass and merges nothing.
 For several gaps the panel is one checklist instead: a fieldset of checkbox rows, one per gap, each starting unticked, with a Check all control, all reachable by Tab and Space.
-The approval action accepts exactly the ticked rows and keeps the rest held; a checklist names only gaps of one version, and its card carries no script or field of its own, so the ticks are the person's alone.
+The approval action accepts exactly the ticked rows and keeps the rest held;
+a checklist names only gaps of one version,
+and its card carries no script or field of its own,
+so the ticks are the person's alone.
 The frame bridge runs Check all for a `data-gm-check-all` box (`src/shared/plugins/frameFormScript.ts`), without a body script.
 The question keys (⌘J and the Vim preset's }) and the footer stepper reach its first row because the frame reports a reachable question.
 The rows are one required question, so the card holds its main button until a row is ticked, and the core refuses the approval action with no row ticked and records no decision, whichever button carries it.

@@ -562,7 +562,7 @@ describe("a change written before the move", () => {
   }, () => {
     const root = project();
     const view = "ios/HeyGM/HeyGMApp/CardLogView.swift";
-    const comment = "/// HGM-3887: the phone's log reader, the twin of the desktop's.";
+    const comment = "/// The phone's log reader, the twin of the desktop's.";
     write(root, view, read(REPO, view));
     expect(read(root, view)).toContain(comment);
     beforeTheMove(root);
@@ -570,15 +570,11 @@ describe("a change written before the move", () => {
       write(
         root,
         view,
-        read(root, view).replace(comment, "/// HGM-3887: the phone's log reader, as on the Mac."),
+        read(root, view).replace(comment, "/// The phone's log reader, as on the Mac."),
       ),
     );
     mainMoves(root, () =>
-      write(
-        root,
-        view,
-        read(root, view).replace(comment, "/// HGM-3887: the phone's proof log reader."),
-      ),
+      write(root, view, read(root, view).replace(comment, "/// The phone's proof log reader.")),
     );
     rebaseStops(root);
 

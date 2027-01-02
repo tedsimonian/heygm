@@ -508,69 +508,6 @@ describe("a conversation held on a computer that runs work", () => {
     },
   );
 
-  // Review F4: a Claude conversation's token names no folder, and a
-  // home that restarted after this computer's one-time move names the new
-  // one, so nothing an open carries names the older folder; its helper is
-  // still resumes the same conversation after its folders migrate.
-  it("preserves a Claude conversation across the folder migration without injecting a compatibility notice (HGM-416 L)", async () => {
-    const claude = await scriptedClaudeWorld();
-    const at = await placed({ claude, inOlderFolder: true });
-    const spec: PlacedSpec = { ...at.spec, binding: { backend: "claude" }, model: claude.model };
-    let opens = 0;
-    const open = (resume?: string) => {
-      opens += 1;
-      return at.order("gm:session:open", [
-        {
-          orderId: `open:${TASK}:${opens}`,
-          task: TASK,
-          spec: { ...spec, ...(resume ? { resume } : {}) },
-        },
-      ]);
-    };
-    const prompt = async (turn: number, text: string) => {
-      await at.order("gm:session:prompt", [{ orderId: `rows:${turn}`, task: TASK, text }]);
-      await at.ended(turn);
-    };
-    /** The conversation's own id, as its last turn's end named it to the home. */
-    const resumeToken = () => {
-      const ended = at.home.events.filter((record) => record.event.type === "turn_ended").at(-1);
-      return ended?.event.type === "turn_ended" ? ended.event.state?.resume : undefined;
-    };
-    claude.answer({ text: "On it." });
-    expect((await open()).state?.backend).toBe("claude");
-    await prompt(1, "Fix the footer.");
-    const original = resumeToken();
-    expect(original).toBeTruthy();
-
-    await at.moveComputer();
-    // As a home that restarted opens it: its instructions name no older
-    // path, and its token is the conversation's id.
-    await open(resumeToken());
-    await prompt(2, "Fix the header too.");
-    const told = claude.served().at(-1)?.said ?? "";
-    expect(resumeToken()).toBe(original);
-    expect(told).toContain("Fix the header too.");
-    expect(told).not.toContain("Your working copy was");
-
-    // That computer restarts: the conversation opens again, and its helper is not told twice.
-    await at.restartComputer();
-    await open(resumeToken());
-    await prompt(3, "Check the footer again.");
-    const later = claude.served().at(-1)?.said ?? "";
-    expect(later).toContain("Check the footer again.");
-    expect(resumeToken()).toBe(original);
-    expect(later).not.toContain("Your working copy was");
-
-    // A task that began after the move has nothing that moved, and is told nothing.
-    const fresh = "task-after-the-move";
-    await at.order("gm:session:open", [{ orderId: `open:${fresh}:1`, task: fresh, spec }]);
-    await at.order("gm:session:prompt", [
-      { orderId: "rows:fresh", task: fresh, text: "Start the sidebar." },
-    ]);
-    await expect.poll(() => claude.served().at(-1)?.said).toContain("Start the sidebar.");
-    expect(claude.served().at(-1)?.said).not.toContain("Your working copy was");
-  });
-
   it("copies the conversation's record to the home, from where its copy ends", async () => {
     const at = await placed();
     await at.open();

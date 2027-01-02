@@ -28,7 +28,7 @@ import { REPO_ROOT } from "../moduleRunner.ts";
 import { type StudioLogin, seedStudioLogin } from "./studioLogin.ts";
 import { assertIsolatedStateDir, type Care, personMove, RIGOR_FOR_CARE } from "./policy.ts";
 import type { Reward, Verifier } from "./verifier.ts";
-import { SETTING_PREFIXES } from "../../src/shared/envSettings.ts";
+import { SETTING_PREFIX } from "../../src/shared/envSettings.ts";
 import { AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV } from "../../src/core/axi/channel.ts";
 import { forkChildProcess } from "../../src/core/sql/forkChildProcess.ts";
 import { CLIENT_ENDED } from "../evals/runner.ts";
@@ -282,9 +282,8 @@ export function workTree(
       return null;
     }
   };
-  // HeyGM's kept ref, or GM 3000's from before the rename.
   const kept =
-    resolveRef(`refs/heygm/kept/${task.id}`) ?? resolveRef(`refs/fm3000/kept/${task.id}`);
+    resolveRef(`refs/heygm/kept/${task.id}`);
   if (kept) return { tree: kept, source: "kept-ref" };
   const branch = task.branch ? resolveRef(`refs/heads/${task.branch}`) : null;
   if (branch) return { tree: branch, source: "branch" };
@@ -385,7 +384,8 @@ function assertLiveEnvironment(): void {
     "OPENAI_API_KEY",
     "OPENROUTER_API_KEY",
     "PI_OFFLINE",
-    ...SETTING_PREFIXES.flatMap((prefix) => [`${prefix}CLAUDE_CLI`, `${prefix}QUOTA_FIXTURE_DIR`]),
+    `${SETTING_PREFIX}CLAUDE_CLI`,
+    `${SETTING_PREFIX}QUOTA_FIXTURE_DIR`,
   ].filter((key) => process.env[key] !== undefined);
   if (refused.length > 0) {
     throw new Error(`A live attempt refuses these environment variables: ${refused.join(", ")}.`);

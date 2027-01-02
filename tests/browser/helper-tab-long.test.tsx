@@ -1,4 +1,6 @@
-import { HELPER_WORDS, type StudioLine } from "@shared/studioTranscript";
+import { helperName } from "@shared/helperNames";
+import * as m from "@shared/i18n/messages.generated";
+import type { StudioLine } from "@shared/studioTranscript";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { HELPER_FILES_TASK as TASK_ID } from "../fixtures/helperTabFiles";
@@ -74,7 +76,11 @@ test("a 2,000-line Helper tab opens at its newest line, draws a screenful, finds
   await openWindow(bridge);
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.getState().openHelperView(TASK_ID);
-  await expect.element(page.getByRole("textbox", { name: HELPER_WORDS.field })).toBeVisible();
+  await expect
+    .element(
+      page.getByRole("textbox", { name: m.helperFieldNamed({ helper: helperName("random") }) }),
+    )
+    .toBeVisible();
   await stageAtRest();
   const log = () => document.querySelector<HTMLElement>("[data-task-helper] [data-studio-log]");
   const drawn = () => log()?.querySelectorAll("[data-studio-id]").length ?? 0;

@@ -18,8 +18,8 @@ const DEAD_PID = 2147483646;
 describe("the move lock", () => {
   it("sits beside the data folder, never inside it", () => {
     const appData = scratchDir("gm-move-lock-");
-    const data = join(appData, "gm-3000");
-    expect(moveLockPathFor(data)).toBe(join(appData, "gm-3000.move-lock"));
+    const data = join(appData, "heygm");
+    expect(moveLockPathFor(data)).toBe(join(appData, "heygm.move-lock"));
   });
 
   it("is not held when nothing is there", () => {

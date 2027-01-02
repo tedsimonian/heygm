@@ -341,10 +341,4 @@ describe("the endpoint", () => {
     expect(githubOAuthBaseUrl({ packaged: true, env })).toBe(GITHUB_OAUTH_URL);
     expect(githubOAuthBaseUrl({ packaged: false, env: {} })).toBe("https://github.com");
   });
-
-  it("reads the override under the older FM3000_ name too", () => {
-    const env = { FM3000_GITHUB_OAUTH_URL: "http://127.0.0.1:9/" };
-    expect(githubOAuthBaseUrl({ packaged: false, env })).toBe("http://127.0.0.1:9");
-    expect(githubOAuthBaseUrl({ packaged: true, env })).toBe(GITHUB_OAUTH_URL);
-  });
 });

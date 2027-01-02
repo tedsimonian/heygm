@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PassThrough } from "node:stream";
-import { OWN_IDENTITY } from "@shared/codeNames";
+
 import { buildPairingLink } from "@shared/devices";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
@@ -38,11 +38,7 @@ async function joinUnder(kinds: readonly string[], at: string) {
     place: {
       packaged: false,
       flavor: "dev",
-      spelling: OWN_IDENTITY,
       dataDir,
-      folderSpelling: OWN_IDENTITY,
-      move: null,
-      retired: false,
     },
     launcher: { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] },
     serviceManager: { launchctl: async () => ({ ok: true, output: "" }) },

@@ -989,7 +989,7 @@ describe("StudioSupervisor: a card reaches the stage at its author's close-out",
     const replied = Date.now();
     harness.supervisor.cardActions.replyToCard(
       cardId,
-      "but i don't want you to fix it one-off. i need fm3000 to 'just work' for all users. what's the gap?",
+      "but i don't want you to fix it one-off. i need heygm to 'just work' for all users. what's the gap?",
     );
     await tick();
     const shownAfter: number[] = [];

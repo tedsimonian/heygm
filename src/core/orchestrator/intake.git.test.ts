@@ -54,7 +54,7 @@ describe("the task graph (task-system P2)", () => {
     try {
       const helper = fakeHelper();
       const { supervisor, specs, cards, tasks, repos } = setup(helper);
-      const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "gm-3000" });
+      const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "heygm" });
       repos.configure(repo.id, { delivery: "direct-pr", rigor: "quick" });
       // The person asked for standard care on a quick-care project: the
       // completion strip must read the tier stamped on the task, not the
@@ -91,7 +91,7 @@ describe("the task graph (task-system P2)", () => {
       const body = () => cards().find((card) => card.title === "The smoke test is fixed")?.body;
       // Before any CI read the strip says so, instead of inventing a state.
       expect(body()).toContain(
-        `<span data-fact="project"><span class="${SETTLE_FACT_VALUE_CLASS}">gm-3000</span></span>`,
+        `<span data-fact="project"><span class="${SETTLE_FACT_VALUE_CLASS}">heygm</span></span>`,
       );
       // The rigor level shows only when it is not Default (the person's
       // answer on a plan).

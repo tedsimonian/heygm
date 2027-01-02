@@ -67,7 +67,7 @@ import { createClaudeSessionFactory } from "./session";
 /**
  * What the Claude transport actually SERVES of the app's own tools.
  *
- * The visual-density audit (`fm3000-card-visual-density-audit-s1`, section
+ * The visual-density audit (`card-visual-density-audit-s1`, section
  * 4.3a and appendix A) found the vendored client truncating a tool
  * description at 2,048 characters and dropping every nested parameter
  * description - so from contract v2.0 to v3.5 a Claude helper received

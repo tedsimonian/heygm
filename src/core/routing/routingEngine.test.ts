@@ -54,7 +54,7 @@ const slotted = [
 ];
 
 describe("route - the reasoning class is the caller's judgment", () => {
-  it("takes the class Gm judged and says so in the audit trail", () => {
+  it("takes the class GM judged and says so in the audit trail", () => {
     const decision = route({ catalog, available, slotted, pins: [], bucket: "low" });
     expect(decision.bucket).toBe("low");
     expect(decision.choice).toEqual({ provider: "anthropic-claude", id: "gpt-4.1" });

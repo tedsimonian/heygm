@@ -580,7 +580,7 @@ describe("readClaudeStore", () => {
 });
 
 /**
- * A locked store (fm3000-keychain-locked-retry-unlock-fix-r1). macOS settles,
+ * A locked store (keychain-locked-retry-unlock-fix-r1). macOS settles,
  * at a process's first touch of a store, whether that process may ever show
  * the store's unlock dialog, and HeyGM's first touch is the silent startup
  * tick - so an in-process read on Retry fails at once (-25293) and never

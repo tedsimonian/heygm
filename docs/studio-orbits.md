@@ -19,7 +19,9 @@ The pointer does: near it the whole stage slows, and on a helper it pauses and t
 
 ## Approved configuration
 
-The person's submitted settings and answers are preserved in `tests/fixtures/studio-orbits/growing-ring-settings.json`, from an earlier task's Approve and build (person: "let's only allow 2 orbits. just keep packing the two orbits after 48?").
+The person's submitted settings and answers are preserved in `tests/fixtures/studio-orbits/growing-ring-settings.json`,
+from an earlier task's Approve and build (person:
+"let's only allow 2 orbits. just keep packing the two orbits after 48?").
 They supersede an earlier task's three fixed planes.
 `orbitalPlanes.ts` derives both orbits from them (`GROWING_RING`, `CROWDED_PLANES`, `planeRadius`).
 
@@ -52,16 +54,31 @@ Production uses the first orbit even for a small roster; the historical single-r
 Geometry, radius and angular slots follow the existing springs, so an orbit that widens or shrinks glides there.
 A settled boot roster is placed on its planes immediately, without re-emitting already active helpers.
 Waits and tasks with parts come from the board the Tasks panel reads (`tasks.board` through the read executor), so the folded deltas move them as a whole board does, and a gap reads the board again.
-At start the window seats that roster from the first of those boards, so the start asks the GM for the board once, whichever reader subscribes first (`followStageBoard`, `src/renderer/src/app/stageBoard.ts`).
-It reads the roster again on each catch-up and each time its link to the GM comes back, so a window whose first read was refused while the link was down seats the whole studio once the link returns (`readBoard`, `src/renderer/src/app/store.ts`; `tests/browser/studio-link-back.test.tsx`).
-The same board is the roster's last word: a helper it no longer lists as active work drifts away, once the board's `seq` has reached the `task_changed` that sent it out (`reconcileStudio`), so a task a failed start erased, which closes with no event of its own, leaves the ring as it leaves the phone's.
+At start the window seats that roster from the first of those boards,
+so the start asks the GM for the board once,
+whichever reader subscribes first (`followStageBoard`,
+`src/renderer/src/app/stageBoard.ts`).
+It reads the roster again on each catch-up and each time its link to the GM comes back,
+so a window whose first read was refused while the link was down seats the whole studio once the link returns (`readBoard`,
+`src/renderer/src/app/store.ts`;
+`tests/browser/studio-link-back.test.tsx`).
+The same board is the roster's last word:
+a helper it no longer lists as active work drifts away,
+once the board's `seq` has reached the `task_changed` that sent it out (`reconcileStudio`),
+so a task a failed start erased,
+which closes with no event of its own,
+leaves the ring as it leaves the phone's.
 Reduced motion snaps the formation and lifecycle clips to their settled state.
 
 The first orbit fills to 24 studio; the 25th opens the second orbit inside it, which fills to another 24.
 Past 48 each arrival joins whichever orbit has fewer studio, the first on a tie, and both orbits keep their seats: 49 studio are 25/24, 60 are 30/30 and 72 are 36/36.
 Past 48 the formation draws those seats as the large fleet's galaxy, and past 96 as the studio web ("The large fleet" and "The massive fleet" below).
 These are placement seats, never limits on tasks or changes to routing.
-Every orbit keeps its studio evenly spaced: on boot, and again whenever a helper joins or leaves it, the orbit's members keep their order around the circle and glide (on their existing angle springs) to even slots, rotated as little as possible.
+Every orbit keeps its studio evenly spaced:
+on boot,
+and again whenever a helper joins or leaves it,
+the orbit's members keep their order around the circle and glide (on their existing angle springs) to even slots,
+rotated as little as possible.
 Arrivals enter at the widest vacant angular gap in the first orbit below its seats, then the orbit re-spaces.
 When a member of the first orbit leaves while it is below its seats, the oldest member of the second orbit glides out to refill it; the second orbit then shrinks a notch, and closes once it is empty.
 No member changes orbit except by that refill; fast threshold bounces do not reverse the move.
@@ -69,15 +86,21 @@ The member's plane projection follows a spring, like its existing angle and radi
 Reports, steers, launch trails and GM cues use the same projected path as the member; home/away departures, failure nudges and working/idle colors are retained.
 Crowded glyphs use the approved roughly 25-pixel base; idle studio retain the slow spin and cool light rather than moving beyond the outer canvas boundary.
 The far/near canvases also draw members in depth order within each layer.
-At the minimum window height the crowded formation scales uniformly to fit above the activity line and input, preserving the angles and relative radii; explicit historical ring mode stays at its original scale.
+At the minimum window height the crowded formation scales uniformly to fit above the activity line and input,
+preserving the angles and relative radii;
+explicit historical ring mode stays at its original scale.
 The fit remains responsive with reduced motion enabled.
-A move to a display of another density changes only the pixel ratio, so under reduced motion the ring paints its last settled frame again from its own inputs at the new sharpness, and the studio stay where they stood (`onPixelRatioChange` in `src/renderer/src/character/pixelRatio.ts`, shared with the GM).
+A move to a display of another density changes only the pixel ratio,
+so under reduced motion the ring paints its last settled frame again from its own inputs at the new sharpness,
+and the studio stay where they stood (`onPixelRatioChange` in `src/renderer/src/character/pixelRatio.ts`,
+shared with the GM).
 The size control's zoom also changes the window's height in CSS pixels, which restarts the loop and paints the still afresh.
 
 ## The large fleet
 
 Past 48 studio a formation takes the large fleet's look, the person's pick C on a plan ("Galaxy: the orbits unwind into two spiral arms"), as a reward for a large fleet.
-The person's staged `large_fleet` settings and answers are preserved in `tests/fixtures/studio-orbits/large-fleet-settings.json`; `LARGE_FLEET` in `orbitalPlanes.ts` owns the numbers and `largeFleet.ts` (`FleetLook`) the look.
+The person's staged `large_fleet` settings and answers are preserved in `tests/fixtures/studio-orbits/large-fleet-settings.json`;
+`LARGE_FLEET` in `orbitalPlanes.ts` owns the numbers and `largeFleet.ts` (`FleetLook`) the look.
 The home stage and each other computer's cluster switch on their own count: a cluster of 60 takes the galaxy while a home of 10 keeps its orbits.
 
 | Setting | Value |
@@ -93,23 +116,54 @@ The home stage and each other computer's cluster switch on their own count: a cl
 
 The moment plays every time a formation grows past 48 (the person's answer: "Every time the fleet grows past 48").
 The orbits keep their seats, speeds and springs; the galaxy only moves where each seat is drawn.
-Each orbit's studio sit on its own arm in their order round the orbit, evenly by arc length, with the first orbit's program rings among them; the arm starts at the same occupant as before, so a re-spacing never sends one from an arm's start to its end, and each eases to its new place.
-Every clip rides along: sparks, departures, reports, waiting circles and arrows, the warps and the black hole's rush (which speeds the galaxy's turn with the orbits'), and a helper moving orbit moves between the two arms.
-A waiting or reviewing helper's circle and a program's rings shrink with the glyphs of the arm they sit on (`FleetLook.circleShare`), so as the arms fill each circle stays round its own helper (the person's choice, "Scale moon rings and reviewer circles with arm glyphs").
+Each orbit's studio sit on its own arm in their order round the orbit,
+evenly by arc length,
+with the first orbit's program rings among them;
+the arm starts at the same occupant as before,
+so a re-spacing never sends one from an arm's start to its end,
+and each eases to its new place.
+Every clip rides along:
+sparks,
+departures,
+reports,
+waiting circles and arrows,
+the warps and the black hole's rush (which speeds the galaxy's turn with the orbits'),
+and a helper moving orbit moves between the two arms.
+A waiting or reviewing helper's circle and a program's rings shrink with the glyphs of the arm they sit on (`FleetLook.circleShare`),
+so as the arms fill each circle stays round its own helper (the person's choice,
+"Scale moon rings and reviewer circles with arm glyphs").
 The scene's reach grows to the galaxy's rim, so the window fit and the clusters' spacing follow it; a fixed star keeps its place in the sky.
 Hover targets follow the drawn size, and the studio label rule is unchanged, since labels never show past twelve studio.
-Reduced motion paints one settled frame: the galaxy whole from 49 to 96, the orbits at 48 or fewer, with no glide, shimmer or twinkle; past 96 it paints the studio web's settled frame ("The massive fleet" below).
+Reduced motion paints one settled frame:
+the galaxy whole from 49 to 96,
+the orbits at 48 or fewer,
+with no glide,
+shimmer or twinkle;
+past 96 it paints the studio web's settled frame ("The massive fleet" below).
 An unreachable computer's cluster freezes its glide and dust along with its studio, dimmed until it returns.
-The near studio canvas publishes settled galaxies in `data-large-fleet` and formations between looks in `data-gliding-fleets`, both as sorted, space-separated computer ids (`home` for the home stage), compare-before-write.
+The near studio canvas publishes settled galaxies in `data-large-fleet` and formations between looks in `data-gliding-fleets`,
+both as sorted,
+space-separated computer ids (`home` for the home stage),
+compare-before-write.
 The large-fleet journey reads both so a half-finished glide cannot pass as a return to the original orbits.
 
-On iPhone and iPad the scene draws the same galaxy (`PhoneLargeFleet.swift`): `scripts/generate-phone-scene.ts` carries `LARGE_FLEET` to the phone, and `PhoneLargeFleetTests` and `PhoneOrbitSeatsTests` read back the desktop's arm, dust, glyph sizes, switch and seats past 48, and that a waiter's circle shrinks with its arm's glyphs.
+On iPhone and iPad the scene draws the same galaxy (`PhoneLargeFleet.swift`):
+`scripts/generate-phone-scene.ts` carries `LARGE_FLEET` to the phone,
+and `PhoneLargeFleetTests` and `PhoneOrbitSeatsTests` read back the desktop's arm,
+dust,
+glyph sizes,
+switch and seats past 48,
+and that a waiter's circle shrinks with its arm's glyphs.
 
 ## The massive fleet
 
 Past 96 studio a formation takes the studio web in place of the galaxy, the person's picks on a plan: the halo web, with each helper a point of light.
 A fixed star keeps its solid and glint at its sky place past 96, as in the galaxy.
-The person's staged `massive_fleet` settings and answers are preserved in `tests/fixtures/studio-orbits/massive-fleet-settings.json`; `MASSIVE_FLEET` in `orbitalPlanes.ts` owns the numbers, `studioWeb.ts` (`StudioWeb`) the places, links and switch, and `studioWebPaint.ts` the look.
+The person's staged `massive_fleet` settings and answers are preserved in `tests/fixtures/studio-orbits/massive-fleet-settings.json`;
+`MASSIVE_FLEET` in `orbitalPlanes.ts` owns the numbers,
+`studioWeb.ts` (`StudioWeb`) the places,
+links and switch,
+and `studioWebPaint.ts` the look.
 The halo is wider than the staged 190 px, at the person's ask that its lights stop overlapping the GM: "can we increase the radius by a bit to avoid the overlap?"
 The home stage and each other computer's or project's cluster switch on their own count, as for the galaxy; orbits up to 48 and the galaxy from 49 to 96 are unchanged.
 
@@ -128,56 +182,131 @@ The home stage and each other computer's or project's cluster switch on their ow
 | Glide back | 0.6 s at 96 or fewer, with no light |
 
 Each helper's place is seeded by its task id, so the web changes only as studio join, leave or change project, and a new place eases in over 0.45 s.
-A helper's project is the board's (`setProjectOf`, fed from `HomeHelper.tsx`), a task's own change naming it first in a cluster; a helper whose project the board does not name sits with the unnamed project.
+A helper's project is the board's (`setProjectOf`,
+fed from `HomeHelper.tsx`),
+a task's own change naming it first in a cluster;
+a helper whose project the board does not name sits with the unnamed project.
 The web moves only where each seat is drawn, over the galaxy: sparks, departures, reports, the warps (which open the halo toward face-on) and the black hole's rush ride along.
 The formation's edge is the halo's 300 px rim, so the window fit and the clusters' spacing follow it, as they follow the galaxy's.
-A helper circling another, a program's part and a fixed star take no links of their own; waiting and reviewing helpers circle at 11 px, and a program's parts ride a 16 px ring round its mark with spokes to it.
+A helper circling another,
+a program's part and a fixed star take no links of their own;
+waiting and reviewing helpers circle at 11 px,
+and a program's parts ride a 16 px ring round its mark with spokes to it.
 Links take both ends' colours, and each fades as the drift stretches it past its reach.
 The token flicker drives the signals past the threshold, so a helper's request flash is the web's own.
-Under the pointer a light's model solid opens at the orbits' 25 px glyph with its brackets, its links brighten, and its summary lights its project as the project focus does, leaving other projects a quarter of their light ("The project focus"); a light answers the pointer within 12 px, so the pointer moves from light to light.
+Under the pointer a light's model solid opens at the orbits' 25 px glyph with its brackets,
+its links brighten,
+and its summary lights its project as the project focus does,
+leaving other projects a quarter of their light ("The project focus");
+a light answers the pointer within 12 px,
+so the pointer moves from light to light.
 The stage slows near the web and pauses on a helper as it does on the orbits.
 Reduced motion paints one settled frame: the web whole past 96, the galaxy at 96 or fewer, with no turn, drift, pulses or breathing.
 An unreachable computer's cluster keeps its web dimmed and sends no pulses until it returns.
-The near studio canvas publishes settled webs in `data-studio-web` and formations between looks in `data-gliding-webs`, both as sorted, space-separated computer ids, compare-before-write; the large-fleet journey reads them beside the galaxy's.
+The near studio canvas publishes settled webs in `data-studio-web` and formations between looks in `data-gliding-webs`,
+both as sorted,
+space-separated computer ids,
+compare-before-write;
+the large-fleet journey reads them beside the galaxy's.
 
-On iPhone, iPad and Android the scene draws the same web (`PhoneStudioWeb`): `scripts/generate-phone-scene.ts` carries `MASSIVE_FLEET` to the phones, and `PhoneStudioWebTests` (iOS) and `PhoneStudioWebTest` (Android) read back the desktop's seeds, places, links, projection, switch and the home stage at 96 and 97.
+On iPhone,
+iPad and Android the scene draws the same web (`PhoneStudioWeb`):
+`scripts/generate-phone-scene.ts` carries `MASSIVE_FLEET` to the phones,
+and `PhoneStudioWebTests` (iOS) and `PhoneStudioWebTest` (Android) read back the desktop's seeds,
+places,
+links,
+projection,
+switch and the home stage at 96 and 97.
 
 ## The spark out to a helper
 
 The spark out to a helper flies when something sent reaches it, never when a message is only recorded.
 The core announces it as a `task_event` push with `reached: true` (`announceReach` in `studioSteer.ts`), and `applyStudioEvent` draws the spark from it.
-A message sparks when its lane row first goes out into a turn (`deliverRows`), so a message held for an account or a computer, or queued behind a turn, sparks when the helper takes it, and one delivered again sparks only once.
+A message sparks when its lane row first goes out into a turn (`deliverRows`),
+so a message held for an account or a computer,
+or queued behind a turn,
+sparks when the helper takes it,
+and one delivered again sparks only once.
 An interrupt or cancel sparks as it is asked, the GM's or the person's Stop alike; a settle sparks before the task closes, except a superseded one, whose successor's start is its spark.
-An edit the helper never hears also sparks, because its task changed: an `update_task` field edit other than its policies, a withdrawn merge, and a wait added or removed by `link_tasks`; a policy change sparks as its notice lands.
+An edit the helper never hears also sparks,
+because its task changed:
+an `update_task` field edit other than its policies,
+a withdrawn merge,
+and a wait added or removed by `link_tasks`;
+a policy change sparks as its notice lands.
 The helper's own lane rows, a job's result and a renewed conversation's reason, were sent by nobody and draw nothing.
 A helper whose task closes while its spark is still flying leaves on the frame after the spark lands (`leaveAfter` in `orbit.ts`); a settled frame lands it at once.
 
 ## Multiple work computers
 
-With more than one configured work computer, the home stage keeps the home formation as it is and seats every other computer's studio beside it (the person's an earlier task plan, 2026-10-10, built on the person's an earlier task Home constellation).
+With more than one configured work computer,
+the home stage keeps the home formation as it is and seats every other computer's studio beside it (the person's an earlier task plan,
+2026-10-10,
+built on the person's an earlier task Home constellation).
 The home cluster contains the one GM; each other computer's studio use an invisible local center.
 Spacing, local motion and quiet machine names establish the clusters, without plates, outlines, center markers or studio counts.
 A cluster shows its machine name only while it has studio and a computer other than home on the page has studio; an empty cluster never shows one (`ComputerOrbits.labeled`).
 The home orbit keeps its original owner, radius, glyph size, motion, expressions, model names and height-fit transform in every scene, including multiple computers.
 The GM stays at its original 300 px size.
 
-**Every cluster is the home formation at half its size** (`CLUSTER_LAYOUT.sizeShare`): the same growing ring, tilts, seats, directions and degrees per second, only scaled, so one orbit widens from 75 px to 128 px over its first 24 studio and a second opens inside it from the 25th, growing to 105 px, as home does.
+**Every cluster is the home formation at half its size** (`CLUSTER_LAYOUT.sizeShare`):
+the same growing ring,
+tilts,
+seats,
+directions and degrees per second,
+only scaled,
+so one orbit widens from 75 px to 128 px over its first 24 studio and a second opens inside it from the 25th,
+growing to 105 px,
+as home does.
 Remote glyphs start at 23 px (18 px past twelve studio) with home's depth cue, nearer larger; in the galaxy they scale with their arm.
-Studio labels follow the home rule cluster by cluster, under the same Appearance choice: shown while that cluster has one occupied orbit with twelve studio or fewer, hidden past that (`studioModelLabelsVisible` over that cluster's frames); a hidden name stays readable to the keyboard.
+Studio labels follow the home rule cluster by cluster,
+under the same Appearance choice:
+shown while that cluster has one occupied orbit with twelve studio or fewer,
+hidden past that (`studioModelLabelsVisible` over that cluster's frames);
+a hidden name stays readable to the keyboard.
 
 **Seats.**
-The clusters with studio on the page sit in two wings (`ComputerOrbits.targets`): the first computer in pairing order right of the home formation, the second left, the third right again, stacked top to bottom within a wing and centered on the GM's height.
-A wing stands beyond the home formation's edge - its outer occupied orbit or galaxy rim, plus half a glyph - by a 40 px gap plus its widest cluster's radius, and stacked clusters keep that gap plus room for a name between them.
+The clusters with studio on the page sit in two wings (`ComputerOrbits.targets`):
+the first computer in pairing order right of the home formation,
+the second left,
+the third right again,
+stacked top to bottom within a wing and centered on the GM's height.
+A wing stands beyond the home formation's edge - its outer occupied orbit or galaxy rim,
+plus half a glyph - by a 40 px gap plus its widest cluster's radius,
+and stacked clusters keep that gap plus room for a name between them.
 A computer with no studio keeps no seat, so the others close up; its first helper seats it.
-A seat glides on a spring when the formations around it grow or shrink (each of home's first 24 studio moves both wings about 4.6 px out), a new seat appears in place, and reduced motion settles seats at once.
+A seat glides on a spring when the formations around it grow or shrink (each of home's first 24 studio moves both wings about 4.6 px out),
+a new seat appears in place,
+and reduced motion settles seats at once.
 The machine name sits 20 px under the cluster's edge and follows its seat.
 
 **The studio layer is the window.**
-With one computer or several, the two studio canvases grow to the window's width and to its height less the room the activity line and the input keep (`sceneBox` in `studioCanvas.ts`), centered on the GM and never smaller than the home formation's 560 px square or than the scene reaches; they already lie under the rails, their panels, the cards and the message box, and nothing in the app moves or resizes for them.
+With one computer or several,
+the two studio canvases grow to the window's width and to its height less the room the activity line and the input keep (`sceneBox` in `studioCanvas.ts`),
+centered on the GM and never smaller than the home formation's 560 px square or than the scene reaches;
+they already lie under the rails,
+their panels,
+the cards and the message box,
+and nothing in the app moves or resizes for them.
 At rest the scene keeps clear of each rail that reserves room from it (below); a helper under a panel or a card takes no pointer and no hover, since the pointer counts only on the stage itself.
-A rail's empty space is stage: only its panels, the create-your-own-panel slot and More take the pointer (`design/styles.css`), so a helper under the space above collapsed headers at a rail's foot opens its summary and its task as anywhere else (`tests/browser/studio-under-rail.test.tsx`).
-No box holds a helper in (person, an earlier task: "why can't we just let the helpers render anywhere without being bounded? two computers' animations can totally overlap"): a companion's circle and a task's moons keep their formation-scaled radii wherever they ride, so they may pass beyond the window's edge, under the top bar or the input, or over another computer's cluster or the GM, and no cluster's seat moves apart for them.
-The whole scene, the GM included, shrinks only when the window is shorter than the home formation (the existing fit) or shorter than the wings (`sceneHeightFit`; the model publishes how far the scene reaches up and down as `OrbitFrame.scene`), or when it is wider than the room the side panels leave (below), never below 30 percent from that width.
+A rail's empty space is stage:
+only its panels,
+the create-your-own-panel slot and More take the pointer (`design/styles.css`),
+so a helper under the space above collapsed headers at a rail's foot opens its summary and its task as anywhere else (`tests/browser/studio-under-rail.test.tsx`).
+No box holds a helper in (person,
+an earlier task:
+"why can't we just let the helpers render anywhere without being bounded? two computers' animations can totally overlap"):
+a companion's circle and a task's moons keep their formation-scaled radii wherever they ride,
+so they may pass beyond the window's edge,
+under the top bar or the input,
+or over another computer's cluster or the GM,
+and no cluster's seat moves apart for them.
+The whole scene,
+the GM included,
+shrinks only when the window is shorter than the home formation (the existing fit) or shorter than the wings (`sceneHeightFit`;
+the model publishes how far the scene reaches up and down as `OrbitFrame.scene`),
+or when it is wider than the room the side panels leave (below),
+never below 30 percent from that width.
 At 1280 by 800 with no panel expanded, two computers of eight shrink nothing; five computers of twenty-four each fit at about 60 percent.
 
 **The room the panels leave.**
@@ -185,20 +314,50 @@ The room is the window less what each rail reserves (`--studio-stage-rail-left` 
 A rail with an expanded or held panel, or the create-your-own-panel slot, reserves its width; a held panel is one folded only to clear the input (`docs/renderer.md`, "The header-only fallback").
 A card can fold a rail out of sight to borrow its space without changing the studio room (an approved plan, the person's "Fit to the open panels" and "Slide the scene into the room").
 A rail whose collapsed headers hold no held panel reserves nothing without that slot, and neither rail does while both fold to give the message box its width.
-The scene's reach is kept per side from the GM's center, read from its orbits rather than its circling studio so it holds still while they circle, an idle helper's share further out, each fixed star where it stands, half the largest glyph and 24 px of clear air (`sceneReach` in `sceneFrame.ts`).
-The scale is the smaller of the height fit and the room's width over the scene's, never under the floor from the width; then the GM moves from the window's center the least distance that keeps the whole scene inside the room, and the scene centers in the room when even the floor cannot fit it (`frameScene`).
+The scene's reach is kept per side from the GM's center,
+read from its orbits rather than its circling studio so it holds still while they circle,
+an idle helper's share further out,
+each fixed star where it stands,
+half the largest glyph and 24 px of clear air (`sceneReach` in `sceneFrame.ts`).
+The scale is the smaller of the height fit and the room's width over the scene's,
+never under the floor from the width;
+then the GM moves from the window's center the least distance that keeps the whole scene inside the room,
+and the scene centers in the room when even the floor cannot fit it (`frameScene`).
 While neither rail reserves room, the rails inset nothing: the room is the whole window.
-At 960 by 640, 12 studio here and 8 on a second computer, both panels expanded, the scene fits at about 50 percent with the GM about 60 px left of the window's center; with only Tasks expanded it keeps the height fit and the GM moves about 175 px left.
+At 960 by 640,
+12 studio here and 8 on a second computer,
+both panels expanded,
+the scene fits at about 50 percent with the GM about 60 px left of the window's center;
+with only Tasks expanded it keeps the height fit and the GM moves about 175 px left.
 Panels, cards and the message box never move for it; only the scene does.
-The stylesheet holds the same rule (`frameSceneScaleCss`, `FRAME_SCENE_OFFSET_CSS`) over registered lengths for the room and the reach (`scene.css`), so opening or folding a panel, or a helper going out or coming home, glides the fit and the slide over the rails' motion token, reduced motion lands them at once, and a still frame keeps fitting; a warp draws the orbits in for a few seconds and the reach keeps its last value meanwhile, so the scene does not zoom with it.
-The loop writes the reach and reads the room and the reach as the glide has them, re-measures the scene on every pointer move while it glides, and paints a fresh still frame under reduced motion when a panel opens or folds, so hover, summaries, names, sparks and paging follow the moved scene.
+The stylesheet holds the same rule (`frameSceneScaleCss`,
+`FRAME_SCENE_OFFSET_CSS`) over registered lengths for the room and the reach (`scene.css`),
+so opening or folding a panel,
+or a helper going out or coming home,
+glides the fit and the slide over the rails' motion token,
+reduced motion lands them at once,
+and a still frame keeps fitting;
+a warp draws the orbits in for a few seconds and the reach keeps its last value meanwhile,
+so the scene does not zoom with it.
+The loop writes the reach and reads the room and the reach as the glide has them,
+re-measures the scene on every pointer move while it glides,
+and paints a fresh still frame under reduced motion when a panel opens or folds,
+so hover,
+summaries,
+names,
+sparks and paging follow the moved scene.
 One computer follows the same rule.
 
 On the bare desktop stage, scroll or drag to pan, pinch or hold Command while scrolling to zoom at the pointer, and double-click to return to fit.
 On Windows and Linux, hold Ctrl to zoom with the wheel; hold Shift to pan sideways with a vertical wheel.
 The camera stays between fit and full size and stops panning at the room edges, without scroll bars.
 A still press opens the helper under it; a drag does not open one.
-The pointer stays the arrow at rest, since the bare stage is every empty spot of the window; only while a press drags the scene does the whole window show the closed hand, which goes on release, when the pointer leaves the window or when the window loses focus (the person's "arrow at rest, hand only while dragging").
+The pointer stays the arrow at rest,
+since the bare stage is every empty spot of the window;
+only while a press drags the scene does the whole window show the closed hand,
+which goes on release,
+when the pointer leaves the window or when the window loses focus (the person's "arrow at rest,
+hand only while dragging").
 `tests/e2e/studio-camera-cursor.spec.ts` reads the cursor at rest, during a drag, after release and after the pointer leaves mid-drag.
 The panels, cards, message box and top bar keep their own input.
 The untouched view follows the room; after an input, resizing or changing panels preserves the chosen point at the room's middle where the bounds allow.
@@ -206,45 +365,105 @@ Once moved, the camera no longer follows the message box's vertical lift, so ope
 The view is not saved across restarts.
 
 **One path for a remote clip.**
-A remote spark flies one curved screen-space path from the GM's core to its slot (`arcBetween` in `orbitPaths.ts`), re-aimed at the live slot each frame, eased out once and unfolding over its last two thirds like a home spawn; a finished remote helper falls home along the same kind of path, accelerating, and its packets ride the live line as at home.
-Each takes longer the farther it flies (`REMOTE_TRIP`, `remoteTripMs`): the home clip's time over the distance a home spark covers, 147 px, and 280 ms more at 320 px, so a spark takes about a second across the stage; the fall home and a packet add the same extra over their own base.
+A remote spark flies one curved screen-space path from the GM's core to its slot (`arcBetween` in `orbitPaths.ts`),
+re-aimed at the live slot each frame,
+eased out once and unfolding over its last two thirds like a home spawn;
+a finished remote helper falls home along the same kind of path,
+accelerating,
+and its packets ride the live line as at home.
+Each takes longer the farther it flies (`REMOTE_TRIP`,
+`remoteTripMs`):
+the home clip's time over the distance a home spark covers,
+147 px,
+and 280 ms more at 320 px,
+so a spark takes about a second across the stage;
+the fall home and a packet add the same extra over their own base.
 The home spawn's numbers do not change.
 A remote send-off or steer cue carries a unit direction, so the GM glances toward the cluster.
 
 **The black hole stays at home.**
-Remote clusters receive a rush level of zero: their studio keep their pace and show no streak while the home studio race, since a cluster orbits its own center, out of the GM's pull ("The black hole's rush" below).
+Remote clusters receive a rush level of zero:
+their studio keep their pace and show no streak while the home studio race,
+since a cluster orbits its own center,
+out of the GM's pull ("The black hole's rush" below).
 
 **The warps stay at home too.**
 A remote cluster's orbit never takes a warp: its studio keep their own group and pace while the home studio ride ("The warps" below).
 Nor does a supernova's kick reach a remote cluster ("The supernova" below), nor a meteor's light ("The meteors" below).
 
 **Placement arrives with the row.**
-The core creates a placed task's row with its computer in the same write (`CreateTaskInput.deviceId`), so the row's first `task_changed` already carries `executionDeviceId` and the helper spawns on its own cluster.
-A placement that still arrives after the spawn - an older home, or a moved task - takes the helper off the orbit it was on at once (`StudioOrbit.discard`: no departure, and no settled snap of the others, who re-space on their springs) and spawns it on the right one, still as a spark if it was one.
+The core creates a placed task's row with its computer in the same write (`CreateTaskInput.deviceId`),
+so the row's first `task_changed` already carries `executionDeviceId` and the helper spawns on its own cluster.
+A placement that still arrives after the spawn - an older home,
+or a moved task - takes the helper off the orbit it was on at once (`StudioOrbit.discard`:
+no departure,
+and no settled snap of the others,
+who re-space on their springs) and spawns it on the right one,
+still as a spark if it was one.
 
 The existing painter, solids, working/idle colors, review cues, request flickers, summaries and task-record interactions remain the owners.
 Spawns, reports, steers and home departures connect to the one GM, not to a remote invisible character.
 
 `ComputerOrbits` (`character/studio/computers.ts`) retains the original home orbit and adds remote adaptive orbits behind the existing `StudioOrbit` painter.
-The original adaptive orbit remains the unchanged single-computer rendering path, including character size, motion, expressions, model names, empty state, its 560 px formation and its height fit; its width fit and placement follow the room the panels leave, as with several computers.
+The original adaptive orbit remains the unchanged single-computer rendering path,
+including character size,
+motion,
+expressions,
+model names,
+empty state,
+its 560 px formation and its height fit;
+its width fit and placement follow the room the panels leave,
+as with several computers.
 A control-only device contributes no cluster; a device explicitly known to be another user on this Mac shares the home cluster.
 The task board and `task_changed` carry `executionDeviceId`, the task's actual execution placement, with null meaning home.
 Names and the project's current Runs on never determine identity.
 A paired view of an older home that has not published placement keeps the existing stage rather than inventing groups; clustering begins once the home supplies those facts.
 An unreachable peer remains configured, so it never collapses a multi-computer scene into the single-computer path.
 Its last painted studio positions and spin freeze, with cool dim solids and a line under its name; current activity, packets and animated review cues are not guessed.
-That line says why it is away with the word Devices uses (`awayWord`, `docs/devices.md` "Updating"): Updating while its update is followed, Connecting while its connection is being made, both in the name's quiet color, and Out of reach in the warning color otherwise (`tests/browser/studio-remote-away.test.tsx`).
+That line says why it is away with the word Devices uses (`awayWord`,
+`docs/devices.md` "Updating"):
+Updating while its update is followed,
+Connecting while its connection is being made,
+both in the name's quiet color,
+and Out of reach in the warning color otherwise (`tests/browser/studio-remote-away.test.tsx`).
 A removed computer that still owns active work keeps an unavailable cluster until those tasks leave.
 
 Each page shows home and at most five other computers, without limiting tasks or computers.
-Previous computers and Next computers are Tab-reachable controls; Previous work computers and Next work computers are commands in command search, with no default shortcut (`tests/browser/studio-orbit-pages.test.ts`).
+Previous computers and Next computers are Tab-reachable controls;
+Previous work computers and Next work computers are commands in command search,
+with no default shortcut (`tests/browser/studio-orbit-pages.test.ts`).
 Every studio glyph on the page remains keyboard-inspectable even when model names are hidden or unassigned.
 While the studio is browsed from the keyboard, Tab to a helper the camera left outside the room moves the scene until it stands inside (`tests/browser/studio-orbit-browse.test.ts`).
-Such a glyph's keyboard target is at least 24 px, which can cover a neighbour drawn closer than that, as a crowded galaxy draws them, so the pointer over one reads, focuses and opens the nearest painted helper (`studioHit`), which is the target's own unless a neighbour's target covers it (`tests/browser/studio-galaxy-hover.test.tsx`).
+Such a glyph's keyboard target is at least 24 px,
+which can cover a neighbour drawn closer than that,
+as a crowded galaxy draws them,
+so the pointer over one reads,
+focuses and opens the nearest painted helper (`studioHit`),
+which is the target's own unless a neighbour's target covers it (`tests/browser/studio-galaxy-hover.test.tsx`).
 Enter opens its existing task record; Esc releases the summary.
 All clusters and their controls hide with the character frame under cards.
-`computers.test.ts` holds single-computer frame equivalence, local capacities, identity, same-Mac grouping, frozen uncertainty, paging, reviews, directed lifecycle effects, and the stage's rules: the wings' seats and the scene's reach, a seat's glide, the rush boundary, the remote spark's path and trip, the fall home's and a packet's trip, the unit cue, and a late placement.
-`tests/e2e/computer-clusters.spec.ts` drives actual saved placement through boot, keyboard inspection and record opening, minimum-width fitting and overflow paging, with every remote helper clear of the home studio and, at the minimum width, inside the window.
+`computers.test.ts` holds single-computer frame equivalence,
+local capacities,
+identity,
+same-Mac grouping,
+frozen uncertainty,
+paging,
+reviews,
+directed lifecycle effects,
+and the stage's rules:
+the wings' seats and the scene's reach,
+a seat's glide,
+the rush boundary,
+the remote spark's path and trip,
+the fall home's and a packet's trip,
+the unit cue,
+and a late placement.
+`tests/e2e/computer-clusters.spec.ts` drives actual saved placement through boot,
+keyboard inspection and record opening,
+minimum-width fitting and overflow paging,
+with every remote helper clear of the home studio and,
+at the minimum width,
+inside the window.
 `src/renderer/src/character/studio/computers.test.ts` holds the single-computer boundary: one computer draws the stage it drew before, with no names or paging.
 
 ## Visible seats
@@ -255,7 +474,9 @@ A visible program ring remains a first-orbit occupant.
 A fallback helper drawn on its main orbit participates in that orbit's spacing.
 Each orbit preserves its survivors' circular order and turns their spacing as little as possible; a return enters the widest visible gap instead of restoring a reservation.
 Existing easing carries the changed seats, and Reduce Motion resolves placement and any circle fallback in one settled frame.
-Resolution keeps a companion group that cannot circle (a member not yet on its orbit, or a fixed star among them) on its main orbit for the remainder of that frame, so closing a gap cannot cause repeated circle/fallback attempts in one frame.
+Resolution keeps a companion group that cannot circle (a member not yet on its orbit,
+or a fixed star among them) on its main orbit for the remainder of that frame,
+so closing a gap cannot cause repeated circle/fallback attempts in one frame.
 The desktop's `offMain` set and the phone's drawing seat books carry resolved drawing occupancy, separately from logical studio counts.
 Tilt, speed, orbit growth, computer grouping, program rings, inspection and arrows remain unchanged; equal angles still project to unequal screen distances.
 No guide, ghost marker, label or setting is added.
@@ -264,7 +485,13 @@ No guide, ghost marker, label or setting is added.
 
 A host-commissioned review task identifies the builder through its fixed parent edge and its `shape.kind = review`.
 The task board and `task_changed` stream carry that typed `reviewOf` id; an ordinary child cannot trigger the cue.
-While the review task remains active (including an idle reviewer awaiting a re-review), the reviewer helper itself circles the builder it reviews, on the same circle a waiting helper uses ("Waiting on another helper" below): a base radius of 64 scene pixels, scaled with its arm in the galaxy, at 24 degrees per second, spanned by the builder's radial spoke and its main plane's normal.
+While the review task remains active (including an idle reviewer awaiting a re-review),
+the reviewer helper itself circles the builder it reviews,
+on the same circle a waiting helper uses ("Waiting on another helper" below):
+a base radius of 64 scene pixels,
+scaled with its arm in the galaxy,
+at 24 degrees per second,
+spanned by the builder's radial spoke and its main plane's normal.
 Besides the reviewer's own arrow (below), nothing else is drawn around the builder; the review has no electrons.
 The reviewer keeps its own solid, label, working/idle color and logical orbit membership, but reserves no angular space on the main orbit while circling.
 The circle ends as soon as the review closes or the builder departs.
@@ -272,23 +499,62 @@ Closing the review closes the reviewer's task, so the reviewer takes its existin
 Its offset eases out on the springs over the fall, so it leaves from the seat it was drawn at and glides to its normal path; reduced motion settles at once.
 Restart seeds the same relationship from the live board, and two reviews of one builder do not cancel each other when one ends: the other keeps circling.
 `withReviewCues` in `companions.ts` turns each live review into a satellite cue beside the recorded waits.
-The host records no edge from a review onto its builder, so the builder never orbits its own reviewer or points an arrow at it; the orbit layer drops such an edge all the same, the way an earlier release recorded one.
+The host records no edge from a review onto its builder,
+so the builder never orbits its own reviewer or points an arrow at it;
+the orbit layer drops such an edge all the same,
+the way an earlier release recorded one.
 A real dependency keeps its place, and reviewers and waiting helpers of one builder share up to three seats.
-More than three, a builder that is itself a satellite, or a reviewer not yet on its orbit keeps the reviewer on its slot; the builder's position never clips or shrinks the circle ("Waiting on another helper" below).
-Circling or on its slot, the reviewer draws an arrow to the builder at all times, the way a waiting helper does ("Waiting on another helper" below), in the working ember (`--wire-hot`) rather than the gray (person, an earlier task: "for a reviewer relationship, it should use the orange color that we use as active").
+More than three,
+a builder that is itself a satellite,
+or a reviewer not yet on its orbit keeps the reviewer on its slot;
+the builder's position never clips or shrinks the circle ("Waiting on another helper" below).
+Circling or on its slot,
+the reviewer draws an arrow to the builder at all times,
+the way a waiting helper does ("Waiting on another helper" below),
+in the working ember (`--wire-hot`) rather than the gray (person,
+an earlier task:
+"for a reviewer relationship,
+it should use the orange color that we use as active").
 Like a waiting helper, it keeps circling when other studio pass close to it.
-A reviewer and builder on different computers stay where they are, because each computer's orbit holds only its own studio; the reviewer's arrow still crosses the stage to the builder (person, an earlier task: "the same reach as waits"), drawn by `ComputerOrbits` beside each computer's own arrows.
+A reviewer and builder on different computers stay where they are,
+because each computer's orbit holds only its own studio;
+the reviewer's arrow still crosses the stage to the builder (person,
+an earlier task:
+"the same reach as waits"),
+drawn by `ComputerOrbits` beside each computer's own arrows.
 The reviewer's summary names the relation in every placement: a Reviewing row with the builder's key, opening its record, beside any Blocked by row.
 Packets and a steer's send-off aim at where the reviewer is drawn, circle included.
 The circle keeps its formation's radius even when it crosses the GM; the person chose that overlap, so no clearance rule keeps it off the GM.
 Reduced motion paints one settled frame.
 
-`studioSignal.test.ts` checks the live review start/close, the board's own hold, departure on close, packets and send-off, unrelated children, a reviewer of an absent builder, the three seats and the slot fallback with every reviewer's arrow, settled frames and boot; `computers.test.ts` checks a reviewer on a remote computer, another computer's reviewer and its arrow across, waits across computers that move nobody, the builder's hold on a remote reviewer drawing nothing, two reviews, mixed companions with their arrows, and a waiting helper and a reviewer that keep their circles and their arrows through a minute of other studio passing close.
+`studioSignal.test.ts` checks the live review start/close,
+the board's own hold,
+departure on close,
+packets and send-off,
+unrelated children,
+a reviewer of an absent builder,
+the three seats and the slot fallback with every reviewer's arrow,
+settled frames and boot;
+`computers.test.ts` checks a reviewer on a remote computer,
+another computer's reviewer and its arrow across,
+waits across computers that move nobody,
+the builder's hold on a remote reviewer drawing nothing,
+two reviews,
+mixed companions with their arrows,
+and a waiting helper and a reviewer that keep their circles and their arrows through a minute of other studio passing close.
 
 ## A task with parts
 
-A task that runs a program the host runs (`shape.program`, `docs/programs.md`) draws as moons, the person's an earlier task choice among the prototyped looks: its running parts circle its mark on a tilted ring, and a gem inside the mark gains wires as parts finish.
-The settings the person staged on that preview live in `CONSTELLATION` (`constellation.ts`): a first ring of at least 40 px tilted 40 degrees, turning 26 degrees a second, a second ring past ten parts, and a faint ring line.
+A task that runs a program the host runs (`shape.program`,
+`docs/programs.md`) draws as moons,
+the person's an earlier task choice among the prototyped looks:
+its running parts circle its mark on a tilted ring,
+and a gem inside the mark gains wires as parts finish.
+The settings the person staged on that preview live in `CONSTELLATION` (`constellation.ts`):
+a first ring of at least 40 px tilted 40 degrees,
+turning 26 degrees a second,
+a second ring past ten parts,
+and a faint ring line.
 `scripts/generate-phone-scene.ts` carries every number of it, and the gem's wire order, to the iPhone and iPad.
 It draws only the program's running parts, each as its helper on a ring (the person: "i feel 'not started' and 'finished' parts should not be rendered there").
 A finished or unstarted part draws nothing, and the ring's summary counts them.
@@ -297,35 +563,87 @@ A host-commissioned review is the builder's cue and never a part, and nothing is
 Any other parent, such as a task that only holds a plan and its build, or one with a helper of its own, draws no program, and its children orbit as single helpers.
 A home that sends no `program` draws no program on a newer view (`src/shared/contract-changes/task-program.md`).
 
-The mark is a small hollow ring with a seat of its own on the first orbit, the one a lone helper takes, so it never jumps when the second opens: the first orbit's spacing counts each mark as an occupant beside its helpers, so a program first draws at the widest gap, a newcomer enters at the widest gap among studio and marks, and every seat re-spaces evenly as programs come and go, each mark gliding on a spring to its new seat.
-With several work computers a program draws a copy of its mark in the group of each computer that runs its parts, each copy with the helpers running there (the person's choice A), so every helper stays where its work runs.
+The mark is a small hollow ring with a seat of its own on the first orbit,
+the one a lone helper takes,
+so it never jumps when the second opens:
+the first orbit's spacing counts each mark as an occupant beside its helpers,
+so a program first draws at the widest gap,
+a newcomer enters at the widest gap among studio and marks,
+and every seat re-spaces evenly as programs come and go,
+each mark gliding on a spring to its new seat.
+With several work computers a program draws a copy of its mark in the group of each computer that runs its parts,
+each copy with the helpers running there (the person's choice A),
+so every helper stays where its work runs.
 Each copy's gem shows the whole program's share finished, read where the program's parts are all known.
 A computer's copy goes once its parts there finish; with none running anywhere, between stages, the marks stay where they were drawn, or one draws at home.
 Every copy is the same task: pointing at either opens its summary beside it, and the keyboard reaches one (`programMarks`, `markOf`).
-`constellation.test.ts` holds two marks of different tasks on the first orbit more than a glyph's width apart at boot, for a minute of frames, and through a newcomer and a new program; studio on the other planes cross it on screen by design.
+`constellation.test.ts` holds two marks of different tasks on the first orbit more than a glyph's width apart at boot,
+for a minute of frames,
+and through a newcomer and a new program;
+studio on the other planes cross it on screen by design.
 
 `moonRings` gives up to ten running parts one ring, and more two, the first holding the odd one.
-Before the galaxy's arm scale, a ring's radius is at least 40 px, wide enough for 30 px of arc a part, and a second ring sits at least 26 px past the first, tilted 18 degrees less on a different line of nodes.
+Before the galaxy's arm scale,
+a ring's radius is at least 40 px,
+wide enough for 30 px of arc a part,
+and a second ring sits at least 26 px past the first,
+tilted 18 degrees less on a different line of nodes.
 `layoutProgram` places the parts in the order filed, evenly round their ring, the first ring turning one way and the second the other, so the running helpers stay apart without a fan to widen.
 A remote computer's group draws at half the scene's size with its glyphs at nearly full size, so its layout asks for the same room on screen.
 In the galaxy the rings shrink with the first arm's glyphs, but never because of where the mark rides, so a part may pass beyond the window's edge or over another computer's studio.
 A part on the near half of its ring draws in front of the mark and its line brighter, 0.3 against 0.13 in the quiet color, 1 px.
-A live part's helper keeps its spark, solid, heat, label, summary and departure; once it has arrived it glides to its place on the springs a waiting helper's circle uses, without reserving angular space on the main orbit.
+A live part's helper keeps its spark,
+solid,
+heat,
+label,
+summary and departure;
+once it has arrived it glides to its place on the springs a waiting helper's circle uses,
+without reserving angular space on the main orbit.
 A seated part never circles a blocker, and every wait arrow it has stays, to another part or a task outside its parent, so the arrows into a busy blocker count every live waiter.
 
 The gem is the high tier's icosahedron, 10 px, turning half a radian a second inside the mark.
 It has one wire for each thirtieth of the program finished, at least one, in an order that closes faces as it grows (`GEM_WIRES`), and is whole when the program is done.
-A part's report is its result: its packet flies straight from its helper to the mark instead of to the GM, and the mark lights as it lands, the newest wire white-hot for a moment; a part that has just finished starts its packet from its helper as it leaves.
+A part's report is its result:
+its packet flies straight from its helper to the mark instead of to the GM,
+and the mark lights as it lands,
+the newest wire white-hot for a moment;
+a part that has just finished starts its packet from its helper as it leaves.
 The parent's own report, when it has no helper here, is a packet from the mark into the GM.
 When the parent closes done its rings fold into the mark over the fall home's time, the gem whole, and the mark then falls into the GM as the one result home; a dropped parent fades where it stands.
 A program first draws once one of its parts is underway, and keeps the planes while its next parts are filed.
 Reduced motion paints one settled frame, the rings at their start and the gem still, and the pointer's slowdown and pause apply as to every helper.
-Every mark names its task (`marks.ts`): the mark is pointed at, summarised and opened as a helper is, and has a button of its own (`data-studio-mark`) the keyboard reaches, so nothing painted is a mark without a name.
+Every mark names its task (`marks.ts`):
+the mark is pointed at,
+summarised and opened as a helper is,
+and has a button of its own (`data-studio-mark`) the keyboard reaches,
+so nothing painted is a mark without a name.
 A part's summary carries a Part of row naming its program's key, which opens the program's record.
-The mark's summary carries the program's parts (the person: "Add a row such as '20 finished, 5 running, 0 waiting' when pointing at the ring" and "make the hover preview for a ring a bit richer than just the counts"): a Parts row with the count of each state (`programProgress`, `partsCountWords`), one bar with each state's share, and a Running row naming each running part by its key, which opens its record, with the computer it runs on as its Tasks row says it.
+The mark's summary carries the program's parts (the person:
+"Add a row such as '20 finished,
+5 running,
+0 waiting' when pointing at the ring" and "make the hover preview for a ring a bit richer than just the counts"):
+a Parts row with the count of each state (`programProgress`,
+`partsCountWords`),
+one bar with each state's share,
+and a Running row naming each running part by its key,
+which opens its record,
+with the computer it runs on as its Tasks row says it.
 A dropped part counts in none.
 The near studio canvas publishes each program's ring count and gem share as `data-constellation` and the parts circling it as `data-constellation-studio`, compare-before-write.
-`constellation.test.ts` checks the program read from a board, the rings and their room between helpers, the seats, the packets, the gem, the fold home, the settled frame and the summary's counts; `computers.test.ts` checks a mark on each of two computers with only its own helpers and the whole program's gem, a mark kept between stages, and pointing at either copy; `tests/e2e/program-constellation.spec.ts` seeds a review program beside an umbrella task that draws none, reads its ring and gem off the painted stage, and reads a part's Part of row and the mark's own summary with its counts and running keys, and `tests/e2e/studio-board-delta.spec.ts` links two running parts through board deltas and reads the arrow between them.
+`constellation.test.ts` checks the program read from a board,
+the rings and their room between helpers,
+the seats,
+the packets,
+the gem,
+the fold home,
+the settled frame and the summary's counts;
+`computers.test.ts` checks a mark on each of two computers with only its own helpers and the whole program's gem,
+a mark kept between stages,
+and pointing at either copy;
+`tests/e2e/program-constellation.spec.ts` seeds a review program beside an umbrella task that draws none,
+reads its ring and gem off the painted stage,
+and reads a part's Part of row and the mark's own summary with its counts and running keys,
+and `tests/e2e/studio-board-delta.spec.ts` links two running parts through board deltas and reads the arrow between them.
 The phone's `PhoneSceneRosterTests` compares each running part's place on the ring to the desktop's `layoutProgram`.
 
 ## Tier solids
@@ -350,26 +668,55 @@ An idle dependency wait with one visible blocker on the same computer orbits tha
 The circle has a base radius of 64 scene pixels, scaled with the blocker's arm in the galaxy before the stage fit, and travels at 24 degrees per second on the stage clock.
 It is spanned by the blocker's radial spoke and the main plane's normal, so the planes stay at 90 degrees and the spoke turns with the blocker.
 At most three companions share that circle.
-The blocker's position never reduces that radius, so it may pass beyond the window's edge or over another computer's studio (person, an earlier task, which replaced an earlier task's shrinking circle); a waiter never drops back to its main orbit for part of a loop.
+The blocker's position never reduces that radius,
+so it may pass beyond the window's edge or over another computer's studio (person,
+an earlier task,
+which replaced an earlier task's shrinking circle);
+a waiter never drops back to its main orbit for part of a loop.
 A chain, more than one blocker, or a larger group keeps its slot instead.
 A chain is a helper waiting on the waiter: queued work that waits on it has no helper, so it makes no chain and the waiter still circles.
-Circling or on its slot, a waiting helper draws a quiet arrow to its blocker at all times, arrowhead at the blocker (person, an earlier task: the arrows "should be present at all times to make it more clear there's a relationship").
-The arrow keeps clear of both glyphs; as the two close in on screen, such as when the circle passes in front of the blocker, that clearance gives way so a short arrow still shows (`drawDependencyLink`).
-Studio pass close to one another and cross freely: nothing moves a circling helper back to its slot because another helper comes near (person, an earlier task: "we should just not care about collision").
-Each kind of relationship has its own color (person): a wait's arrow is 1 px at 0.28 of the quiet gray (`--fg-3`) and a review's is the same strength in the working ember (`--wire-hot`); pointing at or focusing either helper lights the arrow at 0.7 and 1.4 px, a wait in the accent and a review still in the ember.
-A blocker on another computer keeps its slot there and the waiter keeps its own: the wait is a solid gray arrow across the stage to it, like every other wait (person's an earlier task choice, "Solid gray, like every other wait"; `staffedWaits` feeds `ComputerOrbits`).
+Circling or on its slot,
+a waiting helper draws a quiet arrow to its blocker at all times,
+arrowhead at the blocker (person,
+an earlier task:
+the arrows "should be present at all times to make it more clear there's a relationship").
+The arrow keeps clear of both glyphs;
+as the two close in on screen,
+such as when the circle passes in front of the blocker,
+that clearance gives way so a short arrow still shows (`drawDependencyLink`).
+Studio pass close to one another and cross freely:
+nothing moves a circling helper back to its slot because another helper comes near (person,
+an earlier task:
+"we should just not care about collision").
+Each kind of relationship has its own color (person):
+a wait's arrow is 1 px at 0.28 of the quiet gray (`--fg-3`) and a review's is the same strength in the working ember (`--wire-hot`);
+pointing at or focusing either helper lights the arrow at 0.7 and 1.4 px,
+a wait in the accent and a review still in the ember.
+A blocker on another computer keeps its slot there and the waiter keeps its own:
+the wait is a solid gray arrow across the stage to it,
+like every other wait (person's an earlier task choice,
+"Solid gray,
+like every other wait";
+`staffedWaits` feeds `ComputerOrbits`).
 A builder's merge hold on its own reviewer on another computer draws no arrow back, as on one computer.
 A missing blocker, or one with no helper yet (a queued task), is named in the summary and draws no arrow.
 No helper is invented, and no one is moved onto another computer.
 Continuing, paused and unknown work keep their slots.
-The stage draws no words for a wait beneath a helper (person, an earlier task: "the center animation should be kept as clean as possible"): its task tile and its summary name the wait, and its Tasks row says `waiting` (the design skill's NowPanel, "Naming a wait").
+The stage draws no words for a wait beneath a helper (person,
+an earlier task:
+"the center animation should be kept as clean as possible"):
+its task tile and its summary name the wait,
+and its Tasks row says `waiting` (the design skill's NowPanel,
+"Naming a wait").
 The solid, label, computer and logical orbit membership stay unchanged; angular spacing counts only occupants drawn on the main orbit.
 Clearing the wait removes the cue and inserts a visible seat in the widest gap on its original orbit; the existing springs glide the offset home.
 Reduced motion paints one settled frame.
 Inspecting a Tasks row does not pause the stage.
 `dependencyVisual.ts` is the one projection both surfaces read.
 The near studio canvas publishes each arrow it draws as `data-studio-arrows`, `wait:<waiter>><blocker>` or `review:<reviewer>><builder>`, compare-before-write.
-`helper.test.ts` checks each kind's color at rest and lit; `tests/e2e/computer-clusters.spec.ts` reads a wait's gray and a review's ember off the painted stage between two computers, and `tests/e2e/studio-board-delta.spec.ts` reads a wait's arrow appear and clear through board deltas.
+`helper.test.ts` checks each kind's color at rest and lit;
+`tests/e2e/computer-clusters.spec.ts` reads a wait's gray and a review's ember off the painted stage between two computers,
+and `tests/e2e/studio-board-delta.spec.ts` reads a wait's arrow appear and clear through board deltas.
 `satellites.ts` owns the circle.
 The Tasks gutter is specified in the design skill's NowPanel.
 
@@ -387,7 +734,9 @@ Built after the playable preview with the person's tuned settings (Build it: `pe
 | Speed streak | the arc swept in the last 0.06 s, at most 1.5 rad | |
 
 Both ramps are smoothsteps, so the speed never jumps.
-The character publishes its black hole to `studio/rush.ts`'s shared `studioRush` every frame it plays (the fidget's start in stage time, so a pinned emote moves the rush with it) and that it stopped; the orbit reads the level each frame (`StudioOrbit.update(now, settled, rush)`).
+The character publishes its black hole to `studio/rush.ts`'s shared `studioRush` every frame it plays (the fidget's start in stage time,
+so a pinned emote moves the rush with it) and that it stopped;
+the orbit reads the level each frame (`StudioOrbit.update(now, settled, rush)`).
 A black hole that ends on its own changes nothing, since the settle already began with the unwind; one cut short by attention or a turn starts the settle at once, from wherever the ramp had reached.
 A rush still settling when the next black hole begins carries on from its level.
 
@@ -403,57 +752,130 @@ The rush runs on stage time, so the pointer's slowdown and pause apply to it lik
 Reduced motion plays no black hole and no rush: the settled frame ignores the level.
 The near studio canvas publishes the travel speed as `data-studio-travel` (1 except during a rush), compare-before-write.
 
-`rush.test.ts` covers the schedule (ramp, hold, settle, a cut, a pinned clock, a new black hole mid-settle) and the streak's arc; `orbitalPlanes.test.ts` covers racing travel per orbit at ×36 on evenly spaced slots, the return to the normal pace, the spin share with an arrival unfolding on its usual schedule, streaks only while racing and behind the helper, and reduced motion; `helper.test.ts` the streak's paint under an unchanged solid; `computers.test.ts` the remote clusters' unchanged pace and absent streaks at the top of the rush.
+`rush.test.ts` covers the schedule (ramp,
+hold,
+settle,
+a cut,
+a pinned clock,
+a new black hole mid-settle) and the streak's arc;
+`orbitalPlanes.test.ts` covers racing travel per orbit at ×36 on evenly spaced slots,
+the return to the normal pace,
+the spin share with an arrival unfolding on its usual schedule,
+streaks only while racing and behind the helper,
+and reduced motion;
+`helper.test.ts` the streak's paint under an unchanged solid;
+`computers.test.ts` the remote clusters' unchanged pace and absent streaks at the top of the rush.
 
 ## The warps
 
-Person's ask: "i want this fidget animation to look like the whole studio is traveling through space at warp speed like through a wormhole"; all three prototype treatments were chosen ("add all 3 actually"), and on who rides: "Only the studio circling the GM.
+Person's ask:
+"i want this fidget animation to look like the whole studio is traveling through space at warp speed like through a wormhole";
+all three prototype treatments were chosen ("add all 3 actually"),
+and on who rides:
+"Only the studio circling the GM.
 Helpers working on your other computers stay in their own groups, as they do during the black hole."
 
-The character publishes the warp it plays to `studio/warp.ts`'s shared `studioWarp` every frame (its start in stage time, the GM's radius and its ember) and that it stopped; the orbit reads the frame each frame (`StudioOrbit.update(now, settled, rush, warp)`), and so does the studio's far canvas, which paints the warp's backdrop under every helper.
-Every warp lends the studio a lead on the orbit's clock, as the rush does (`WARP_LEAD` seconds of their own pace per unit of warp distance), so the studio travel faster on their evenly spaced slots and the lead stays where the warp leaves it.
-The tunnel opens every orbit face-on and draws it in a little, and each rider trembles, comes in front and trails light outward; the sphere's riders dive into its wormhole one after another and come back out; the corkscrew's riders peel off into a spiral line behind the GM, through the hourglass's throat.
+The character publishes the warp it plays to `studio/warp.ts`'s shared `studioWarp` every frame (its start in stage time,
+the GM's radius and its ember) and that it stopped;
+the orbit reads the frame each frame (`StudioOrbit.update(now, settled, rush, warp)`),
+and so does the studio's far canvas,
+which paints the warp's backdrop under every helper.
+Every warp lends the studio a lead on the orbit's clock,
+as the rush does (`WARP_LEAD` seconds of their own pace per unit of warp distance),
+so the studio travel faster on their evenly spaced slots and the lead stays where the warp leaves it.
+The tunnel opens every orbit face-on and draws it in a little,
+and each rider trembles,
+comes in front and trails light outward;
+the sphere's riders dive into its wormhole one after another and come back out;
+the corkscrew's riders peel off into a spiral line behind the GM,
+through the hourglass's throat.
 Each of those moves is scaled by the warp's envelope and applied in screen space after a helper is seated, so at the end every helper is back on its own seat.
 A rider is an orbiting helper not circling a program; spawns, departures and other computers' clusters keep their own motion.
 A warp cut short by attention lets the studio go home over 0.6 s (`WARP_RELEASE_MS`).
 Reduced motion plays no warp.
 The near studio canvas publishes the warp it draws as `data-studio-warp`, compare-before-write, and its travel speed as `data-studio-travel`.
 
-`studio/warp.test.ts` covers each warp's ride: the home studio move, the riders end on their own seats, a remote cluster keeps its pace, and a cut warp lets go; on the phone, `PhoneWarpTests` holds the same promises for its scene.
+`studio/warp.test.ts` covers each warp's ride:
+the home studio move,
+the riders end on their own seats,
+a remote cluster keeps its pace,
+and a cut warp lets go;
+on the phone,
+`PhoneWarpTests` holds the same promises for its scene.
 
 ## The supernova
 
 Person's ask: "one more fidget animation added to the pool for the GM character that's somewhat like a supernova explosion"; the approved preview reaches through the studio.
-The character publishes the supernova it plays to `studio/supernova.ts`'s shared `studioSupernova` every frame (its start in stage time, the GM's radius and its ember) and that it stopped; the orbit reads the frame each frame (`StudioOrbit.update(now, settled, rush, warp, supernova)`), and the studio's far canvas paints the blast under every helper.
-The flash lights every rider at once, and the blast's front kicks each one straight out from the center as it passes, by up to `SUPERNOVA.studioKickPx` on a damped swing of about 0.75 s, weaker farther out; the swing ends on the helper's own seat, since it is applied in screen space after the helper is seated.
+The character publishes the supernova it plays to `studio/supernova.ts`'s shared `studioSupernova` every frame (its start in stage time,
+the GM's radius and its ember) and that it stopped;
+the orbit reads the frame each frame (`StudioOrbit.update(now, settled, rush, warp, supernova)`),
+and the studio's far canvas paints the blast under every helper.
+The flash lights every rider at once,
+and the blast's front kicks each one straight out from the center as it passes,
+by up to `SUPERNOVA.studioKickPx` on a damped swing of about 0.75 s,
+weaker farther out;
+the swing ends on the helper's own seat,
+since it is applied in screen space after the helper is seated.
 The riders are the warps' riders: orbiting helpers not circling a program, never a fixed star or another computer's cluster.
 A supernova cut short by attention lets the studio go home over a warp's release, 0.6 s.
 Reduced motion plays no supernova.
 The near studio canvas publishes the supernova it draws as `data-studio-supernova`.
 
-`studio/supernova.test.ts` covers the kick: no helper moves before the front reaches it or after its swing settles, the front reaches every orbit, and a cut supernova lets go; on the phone, `PhoneSupernovaTests` replays the desktop's own readings and holds the same promises for its scene.
+`studio/supernova.test.ts` covers the kick:
+no helper moves before the front reaches it or after its swing settles,
+the front reaches every orbit,
+and a cut supernova lets go;
+on the phone,
+`PhoneSupernovaTests` replays the desktop's own readings and holds the same promises for its scene.
 
 ## The meteors
 
-Person's ask: "a few variants of a meteor shower fidget animation to the pool of GM fidget animations. it should look visually pleasing and inspire a sense of awe"; the approved plan lights only the helpers circling the GM.
-The character publishes the meteor fidget it plays to `studio/meteors.ts`'s shared `studioMeteors` every frame (which one, its start in stage time, the GM's radius, its ember and where it last drew the storm's 16 points) and that it stopped; the orbit reads the frame each frame (`StudioOrbit.update(now, settled, rush, warp, supernova, meteors)`), and the studio's far canvas paints the sky under every helper, the storm's nearest streaks going on the near canvas.
+Person's ask:
+"a few variants of a meteor shower fidget animation to the pool of GM fidget animations. it should look visually pleasing and inspire a sense of awe";
+the approved plan lights only the helpers circling the GM.
+The character publishes the meteor fidget it plays to `studio/meteors.ts`'s shared `studioMeteors` every frame (which one,
+its start in stage time,
+the GM's radius,
+its ember and where it last drew the storm's 16 points) and that it stopped;
+the orbit reads the frame each frame (`StudioOrbit.update(now, settled, rush, warp, supernova, meteors)`),
+and the studio's far canvas paints the sky under every helper,
+the storm's nearest streaks going on the near canvas.
 A meteor passing a rider lights it by the person's studio light, 0.6; nothing moves a helper, and the light is applied in screen space after the helper is seated.
 The storm's points falling home light the riders they pass too, from where the GM last drew them.
 A meteor fidget cut short by attention holds its sky where it stopped and fades it over a warp's release, 0.6 s.
 Reduced motion plays no meteor fidget.
 The near studio canvas publishes the meteor fidget it draws as `data-studio-meteors`.
 
-`studio/meteors.test.ts` covers the light: each fidget lights some riders and not others, moves none, leaves each as it was, lets go when cut short and never reaches a remote cluster; `meteors.test.ts` covers the GM's part; on the phone, `PhoneMeteorsTests` replays the desktop's own readings and holds the same promises for its scene.
+`studio/meteors.test.ts` covers the light:
+each fidget lights some riders and not others,
+moves none,
+leaves each as it was,
+lets go when cut short and never reaches a remote cluster;
+`meteors.test.ts` covers the GM's part;
+on the phone,
+`PhoneMeteorsTests` replays the desktop's own readings and holds the same promises for its scene.
 
 
 ## Fixed stars
 
-A helper whose task the Tasks panel lists under Pinned leaves its orbit and hangs as a fixed star in the sky (person's an earlier task plan, chosen on a playable preview: the constellation, the glint, every listed helper, and the filled pin in its summary).
-`studioSignal.ts`'s `pinnedStudioOf` reads the list from the board the way the Tasks panel does: pins oldest first, each pinned task's open parts under it by priority, and only tasks with a helper in orbit.
+A helper whose task the Tasks panel lists under Pinned leaves its orbit and hangs as a fixed star in the sky (person's an earlier task plan,
+chosen on a playable preview:
+the constellation,
+the glint,
+every listed helper,
+and the filled pin in its summary).
+`studioSignal.ts`'s `pinnedStudioOf` reads the list from the board the way the Tasks panel does:
+pins oldest first,
+each pinned task's open parts under it by priority,
+and only tasks with a helper in orbit.
 A program's running part stays on its ring and is not a star.
 `StudioOrbit.setPinned(ids)` takes that order, and `ComputerOrbits` hands it to every local orbit.
-The places come from `fixedStars.ts`'s `skyPlaces`: a loose zigzag grown both ways from the upper-left diagonal, each star at its own share of the room between the widest reach of either occupied orbit plus 50 px and 240 px from the center on each axis.
-Neighbours in a corner sit 11 to 12 degrees apart and alternate nearer and farther out on both sides of the diagonal; where the arc cannot grow both ways, it slides along the corner to stay in its room.
+The places come from `fixedStars.ts`'s `skyPlaces`:
+a loose zigzag grown both ways from the upper-left diagonal,
+each star at its own share of the room between the widest reach of either occupied orbit plus 50 px and 240 px from the center on each axis.
+Neighbours in a corner sit 11 to 12 degrees apart and alternate nearer and farther out on both sides of the diagonal;
+where the arc cannot grow both ways,
+it slides along the corner to stay in its room.
 A corner whose room runs out hands on to the lower right, then the upper right, then the lower left; past what every corner holds, the two roomiest tighten.
 A hairline in the stars' own light joins neighbours in pin order within one corner, never across two.
 A star keeps its membership of its orbit, so the orbit's radius does not change, but it takes no seat: the seated studio re-space as if it had left, and make room again when it is unpinned.
@@ -467,7 +889,16 @@ The summary of a pinned task wears the filled pin beside its key, named Pinned.
 Reduced motion draws one settled frame: every star at its place, the glint steady.
 The near studio canvas publishes the settled stars as `data-studio-stars`, and `data-plane-studio` leaves them out.
 
-`fixedStars.test.ts` covers the staged settings and their later revision, the places at every studio size, the room between neighbours, the joins, the seat re-spacing, the easing, the rush and the unpin, and who is listed; `tests/e2e/studio-fixed-stars.spec.ts` pins a task by keys and reads its star off the stage; the phone reads the same places and look from the generated scene data.
+`fixedStars.test.ts` covers the staged settings and their later revision,
+the places at every studio size,
+the room between neighbours,
+the joins,
+the seat re-spacing,
+the easing,
+the rush and the unpin,
+and who is listed;
+`tests/e2e/studio-fixed-stars.spec.ts` pins a task by keys and reads its star off the stage;
+the phone reads the same places and look from the generated scene data.
 
 ## Batch gate
 

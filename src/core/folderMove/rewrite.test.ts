@@ -1,12 +1,9 @@
 import { join, posix, sep, win32 } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { watchStatements } from "../../../tests/helpers/statementRuns";
-import { openDatabase, openDatabaseForStart, openInMemoryDatabase } from "../storage/db";
-import { sqliteThread } from "../storage/sqliteThread";
+import { openDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { writeMoveRecord } from "./record";
 import { rewriteDatabases } from "./rewrite";
 
 /**
@@ -92,125 +89,6 @@ describe("the folder move's rewrite of a task's folders", () => {
         session_file: join(from, "helpers", "placed", "sessions", "pi.jsonl"),
       },
     ]);
-  });
-
-  it("repairs a home that already moved, and leaves a folder the person kept", () => {
-    const from = scratchDir("heygm-rewrite-older-");
-    const kept = scratchDir("heygm-rewrite-kept-");
-    const home = scratchDir("heygm-rewrite-home-");
-    seedMovedHome(home, from, home);
-    seedMovedHome(kept, from, kept);
-    const at = "2026-08-01T00:00:00.000Z";
-    writeMoveRecord(home, { schemaVersion: 1, state: "done", from, to: home, at });
-    writeMoveRecord(kept, { schemaVersion: 1, state: "kept-own", from, to: kept, at });
-
-    const repaired = [
-      {
-        id: "here",
-        repo_dir: join(home, "fleet", "site"),
-        worktree_dir: join(home, "worktrees", "here"),
-        session_file: join(home, "helpers", "here", "sessions", "pi.jsonl"),
-      },
-      {
-        id: "placed",
-        repo_dir: join(home, "fleet", "site"),
-        worktree_dir: join(home, "worktrees", "placed"),
-        session_file: join(from, "helpers", "placed", "sessions", "pi.jsonl"),
-      },
-    ];
-    expect(readTasks(home)).toEqual(repaired);
-    // Opening again changes nothing.
-    expect(readTasks(home)).toEqual(repaired);
-    expect(readTasks(kept)).toEqual([
-      {
-        id: "here",
-        repo_dir: join(kept, "fleet", "site"),
-        worktree_dir: join(kept, "worktrees", "here"),
-        session_file: join(kept, "helpers", "here", "sessions", "pi.jsonl"),
-      },
-      {
-        id: "placed",
-        repo_dir: join(from, "fleet", "site"),
-        worktree_dir: join(from, "worktrees", "placed"),
-        session_file: join(from, "helpers", "placed", "sessions", "pi.jsonl"),
-      },
-    ]);
-  });
-
-  // A start holds the main thread under 50 ms at a time while it opens the record, also
-  // when the system's file cache holds none of its pages. The repair reads every task's row, so the
-  // main thread never makes it, and each move is repaired once.
-  it("repairs a moved home once per move at a start, on the database thread", async () => {
-    const from = scratchDir("heygm-rewrite-start-older-");
-    const home = scratchDir("heygm-rewrite-start-home-");
-    seedMovedHome(home, from, home);
-    const moved = (at: string) =>
-      writeMoveRecord(home, { schemaVersion: 1, state: "done", from, to: home, at });
-    const placed = {
-      repo_dir: join(home, "fleet", "site"),
-      worktree_dir: join(home, "worktrees", "placed"),
-    };
-    const write = vi.spyOn(sqliteThread(), "write");
-    const start = async () => {
-      const onMainThread: string[] = [];
-      const probe = openInMemoryDatabase();
-      const restore = watchStatements(probe.prepare("SELECT 1"), ({ source }) =>
-        onMainThread.push(source),
-      );
-      try {
-        (await openDatabaseForStart(home)).close();
-      } finally {
-        restore();
-        probe.close();
-      }
-      expect(onMainThread.filter((sql) => /\b(tasks|task_execution) SET\b/.test(sql))).toEqual([]);
-    };
-
-    moved("2026-08-01T00:00:00.000Z");
-    await start();
-    expect(write).toHaveBeenCalledTimes(1);
-    expect(readTasks(home)[1]).toMatchObject(placed);
-
-    await start();
-    expect(write).toHaveBeenCalledTimes(1);
-
-    // Another move into this folder leaves its own rows to repair.
-    const db = openDatabase(home);
-    seedTask(new TaskService({ db }), {
-      id: "placed-later",
-      title: "Placed later",
-      deviceId: "mini",
-      repoDir: join(from, "fleet", "site"),
-      worktreeDir: join(from, "worktrees", "placed"),
-      status: "idle",
-    });
-    db.close();
-    moved("2026-09-01T00:00:00.000Z");
-    await start();
-    expect(write).toHaveBeenCalledTimes(2);
-    expect(readTasks(home)[2]).toMatchObject({ id: "placed-later", ...placed });
-  });
-
-  it("repairs a moved home at a start whose database thread fails", async () => {
-    const from = scratchDir("heygm-rewrite-lost-older-");
-    const home = scratchDir("heygm-rewrite-lost-home-");
-    seedMovedHome(home, from, home);
-    const at = "2026-08-01T00:00:00.000Z";
-    writeMoveRecord(home, { schemaVersion: 1, state: "done", from, to: home, at });
-    vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(sqliteThread(), "write").mockRejectedValue(new Error("the database thread stopped"));
-
-    const db = await openDatabaseForStart(home);
-    try {
-      expect(
-        db.prepare("SELECT repo_dir, worktree_dir FROM tasks WHERE id = 'placed'").get(),
-      ).toEqual({
-        repo_dir: join(home, "fleet", "site"),
-        worktree_dir: join(home, "worktrees", "placed"),
-      });
-    } finally {
-      db.close();
-    }
   });
 
   // #1550: a home moved from Windows to Linux kept its Windows paths, because the arrive matched

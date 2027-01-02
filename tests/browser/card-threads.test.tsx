@@ -10,7 +10,7 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Cards as threads (person-approved 2026-09-20; R4 of
- * `fm3000-card-close-decision-model-s1`): the person answers a card in
+ * `card-close-decision-model-s1`): the person answers a card in
  * the reply row under it, with the main message's own limits. A reply
  * refuses pictures past the shared count and size and says so with the
  * shared notice, and it takes a second line without hiding the first. One

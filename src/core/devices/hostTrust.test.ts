@@ -58,12 +58,12 @@ describe("host trust", () => {
     const key = preferHostKey([{ type: "ssh-ed25519", publicKey: "AQID" }]);
     if (!key) throw new Error("No key.");
     const options = hostTrustSshOptions(
-      "/Users/sam/Library/Application Support/gm-3000/devices/known_hosts",
+      "/Users/sam/Library/Application Support/heygm/devices/known_hosts",
       "sam@mini.local",
       key,
     );
     expect(options).toContain(
-      'UserKnownHostsFile="/Users/sam/Library/Application Support/gm-3000/devices/known_hosts"',
+      'UserKnownHostsFile="/Users/sam/Library/Application Support/heygm/devices/known_hosts"',
     );
     expect(() => sshPathWord('/a "b"/known_hosts')).toThrow();
   });

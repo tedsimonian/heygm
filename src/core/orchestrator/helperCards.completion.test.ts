@@ -249,7 +249,7 @@ describe("StudioSupervisor", () => {
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     specs[0]?.onCard?.({
       requiredActions: [],
-      title: "gm-3000 heygm/task-ready is done",
+      title: "heygm heygm/task-ready is done",
       body: completionBody(
         "<p>The work is ready to land.</p><p>Keep leaves the worktree; discard drops it.</p>",
       ),
@@ -272,7 +272,7 @@ describe("StudioSupervisor", () => {
 
     expect(cards()).toEqual([]);
     expect(helper.promptCalls.at(-1)).toBe(
-      'Card "gm-3000 heygm/task-ready is done": the user chose "Ask me tomorrow" (later).',
+      'Card "heygm heygm/task-ready is done": the user chose "Ask me tomorrow" (later).',
     );
     expect(tasks.list().filter((record) => record.id.startsWith("park-"))).toEqual([]);
     expect(tasks.list().filter((record) => record.kind === "decision")).toEqual([]);

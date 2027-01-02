@@ -1,7 +1,10 @@
 # Lessons
 
 A learner studies a subject (chess, fractions) across days through one lesson card at a time.
-The app adds no subject or skill type: a teacher helper follows the lessons guide, `resources/runbooks/lessons/skills/lessons`, which the enabled Lessons runbook serves as a studio skill (`docs/runbooks.md`).
+The app adds no subject or skill type:
+a teacher helper follows the lessons guide,
+`resources/runbooks/lessons/skills/lessons`,
+which the enabled Lessons runbook serves as a studio skill (`docs/runbooks.md`).
 This Mac user is one learner, so `lessons/` holds one learner.
 
 ## Subject, skill and round
@@ -22,7 +25,12 @@ The runbook tells the GM to relay the lesson skill and learner records in the br
 The workspace's generic instructions ask the helper to open the skill its brief names, and panel checks apply only when it changes a panel.
 For ongoing personal work every finished turn is committed, with the report as the message or `ongoing work turn` when there is none, without closing the task or waking the GM for routine progress.
 A commit that fails is the one exception: it wakes the GM with git's words, as on any personal task (`docs/personal-panels.md`, "Report, commit, close").
-A report that asks the GM for something, or declares the work finished, routes as any other report once its commit lands; the GM closes a finished subject with `settle_task` done, why `finished`, which keeps the files.
+A report that asks the GM for something,
+or declares the work finished,
+routes as any other report once its commit lands;
+the GM closes a finished subject with `settle_task` done,
+why `finished`,
+which keeps the files.
 `lessons/` is a record folder: it holds no `panel.tsx` or `server.ts`, so a panel build never loads, stamps, lints, places or copies it (`isPanel`, `src/core/personal/liveWorkspace.ts`).
 An active task that builds in place and has a recorded conversation survives a restart; boot recovery returns to the queue only an active task with neither a working copy nor a conversation (`TaskService.releaseUnstartedDispatches`).
 

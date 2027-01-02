@@ -1379,102 +1379,6 @@
       <string>Change %2$@, and it touches %1$ld other things.</string>
     </dict>
   </dict>
-  <key>studioAreaHelpers</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%2$@, %1$ld helper</string>
-      <key>other</key>
-      <string>%2$@, %1$ld helpers</string>
-    </dict>
-  </dict>
-  <key>studioShowAll</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>Show all %1$ld</string>
-      <key>other</key>
-      <string>Show all %1$ld</string>
-    </dict>
-  </dict>
-  <key>helperCut</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld more character is not shown.</string>
-      <key>other</key>
-      <string>%1$ld more characters are not shown.</string>
-    </dict>
-  </dict>
-  <key>helperEarlier</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld earlier line is not shown.</string>
-      <key>other</key>
-      <string>%1$ld earlier lines are not shown.</string>
-    </dict>
-  </dict>
-  <key>helperMoreLines</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>+%1$ld line</string>
-      <key>other</key>
-      <string>+%1$ld lines</string>
-    </dict>
-  </dict>
-  <key>helperPicturesMissing</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>The message to %2$@ is kept, but %1$ld picture past the first four did not reach its folder. Send it again if it is needed.</string>
-      <key>other</key>
-      <string>The message to %2$@ is kept, but %1$ld pictures past the first four did not reach its folder. Send them again if they are needed.</string>
-    </dict>
-  </dict>
   <key>devicesCarryStayed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1825,6 +1729,70 @@
       <string>The judge found this line of your vision broken in %1$ld part. I can add a check that finds it by itself next time.</string>
       <key>other</key>
       <string>The judge found this line of your vision broken in %1$ld parts. I can add a check that finds it by itself next time.</string>
+    </dict>
+  </dict>
+  <key>helperCut</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld more character is not shown.</string>
+      <key>other</key>
+      <string>%1$ld more characters are not shown.</string>
+    </dict>
+  </dict>
+  <key>helperEarlier</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld earlier line is not shown.</string>
+      <key>other</key>
+      <string>%1$ld earlier lines are not shown.</string>
+    </dict>
+  </dict>
+  <key>helperMoreLines</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>+%1$ld line</string>
+      <key>other</key>
+      <string>+%1$ld lines</string>
+    </dict>
+  </dict>
+  <key>helperPicturesMissing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>The message to %2$@ is kept, but %1$ld picture past the first four did not reach its folder. Send it again if it is needed.</string>
+      <key>other</key>
+      <string>The message to %2$@ is kept, but %1$ld pictures past the first four did not reach its folder. Send them again if they are needed.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -2531,22 +2499,6 @@
       <string>%2$@ of %1$ld</string>
     </dict>
   </dict>
-  <key>phoneRecordStudioEarlier</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld earlier entries are not shown.</string>
-      <key>other</key>
-      <string>%1$ld earlier entries are not shown.</string>
-    </dict>
-  </dict>
   <key>phoneRecordDropPartsPlanned</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2721,6 +2673,22 @@
       <string>%1$ld lines · %2$@</string>
       <key>other</key>
       <string>%1$ld lines · %2$@</string>
+    </dict>
+  </dict>
+  <key>phoneRecordStudioEarlier</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld earlier entries are not shown.</string>
+      <key>other</key>
+      <string>%1$ld earlier entries are not shown.</string>
     </dict>
   </dict>
   <key>phoneRowMoveMustFinishFirst</key>
@@ -3459,54 +3427,6 @@
       <string>%1$ld minutes ago</string>
     </dict>
   </dict>
-  <key>recordNoteStudioAnsweringAgain</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>Answering again after %1$ld failed try at its provider</string>
-      <key>other</key>
-      <string>Answering again after %1$ld failed tries at its provider</string>
-    </dict>
-  </dict>
-  <key>recordNoteStudioLintAtCommit</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>lint at commit: %1$ld finding - %2$@</string>
-      <key>other</key>
-      <string>lint at commit: %1$ld findings - %2$@</string>
-    </dict>
-  </dict>
-  <key>recordNoteStudioQuietSteersUnread</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld steer unread</string>
-      <key>other</key>
-      <string>%1$ld steers unread</string>
-    </dict>
-  </dict>
   <key>recordNoteHostKeptCommits</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3569,6 +3489,54 @@
       <string>Sent one change back from the held batch and declared this task's change its fix: %2$@</string>
       <key>other</key>
       <string>Sent %1$ld changes back from the held batch and declared this task's change its fix: %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioAnsweringAgain</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Answering again after %1$ld failed try at its provider</string>
+      <key>other</key>
+      <string>Answering again after %1$ld failed tries at its provider</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioLintAtCommit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>lint at commit: %1$ld finding - %2$@</string>
+      <key>other</key>
+      <string>lint at commit: %1$ld findings - %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioQuietSteersUnread</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld steer unread</string>
+      <key>other</key>
+      <string>%1$ld steers unread</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoverKeepsHanded</key>
@@ -5521,6 +5489,38 @@
       <string>%1$ld thing waits for your OK</string>
       <key>other</key>
       <string>%1$ld things wait for your OK</string>
+    </dict>
+  </dict>
+  <key>studioAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld helper</string>
+      <key>other</key>
+      <string>%2$@, %1$ld helpers</string>
+    </dict>
+  </dict>
+  <key>studioShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Show all %1$ld</string>
+      <key>other</key>
+      <string>Show all %1$ld</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

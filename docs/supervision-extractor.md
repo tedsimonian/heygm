@@ -18,7 +18,12 @@ pnpm extract:supervision --user-data /path/to/pre-S7c/userData --out turns.jsonl
 pnpm export:corpus --user-data /path/to/pre-S7c/userData --out ./corpus
 ```
 
-Every input is a parameter: `--user-data`, `--supervision-sessions` (default `<user-data>/supervision/sessions`), `--db` (default `<user-data>/gm.db`), `--session-file` (repeatable, overrides the directory).
+Every input is a parameter:
+`--user-data`,
+`--supervision-sessions` (default `<user-data>/supervision/sessions`),
+`--db` (default `<user-data>/gm.db`),
+`--session-file` (repeatable,
+overrides the directory).
 The historical rolling-session pointer in `settings` (`supervision-session-file`) is read too, even when it sits outside the sessions directory.
 The default userData path remains supported for retained archives, not for collecting new supervision turns.
 An exported copy of another machine's userData runs identically.
@@ -82,7 +87,17 @@ Every `fleet` outcome row raises a **warning** (stderr, and `manifest.supervisio
   - null - no wake shape, the raw `text` is kept instead.
     Historical reframed segments have no `origin` because none was recorded.
     `text_sha256` fingerprints the served text.
-- **The trajectory**: `studio_status` (each call's id, args and result), `report_outcome` (the call that filed this row), `other_tool_calls` (`steer_helper`, `tasks`, extra reports), `assistant`, `turn_failed`, `error`, `model`.
+- **The trajectory**:
+  `studio_status` (each call's id,
+  args and result),
+  `report_outcome` (the call that filed this row),
+  `other_tool_calls` (`steer_helper`,
+  `tasks`,
+  extra reports),
+  `assistant`,
+  `turn_failed`,
+  `error`,
+  `model`.
 - **Provenance**: `contract` `{version, prompt_sha, tools_sha}` and `prefix_message_count` from the R2 decision - **null before R2, never re-badged** with the version this checkout serves; `row_provenance` is the outcome row's own migration-15 stamp, verbatim (its `tools_sha` is over tool names only, a different thing).
 - **The label**: C3's `missed_escalation` / `missed_note` / `missed_at`, verbatim.
   Null is no label, never a confirmed negative.
@@ -92,7 +107,11 @@ Every `fleet` outcome row raises a **warning** (stderr, and `manifest.supervisio
 
 `tests/extract-supervision-turns.test.ts` drives the **real CLI**:
 
-- over the replay fixtures' independently authored historical-format supervision sessions with their outcome rows loaded into a database built by the app's own migrations - `fleet-mixed` joins 174 of 174 turns `text-exact` with the served wake equal to the stored payload; `fleet-person-only`'s excerpted stored wakes join 18 of 18 as `text-prefix`; the reconstructions' turns, which have no outcome table, are each explained `no-outcome-row`;
+- over the replay fixtures' independently authored historical-format supervision sessions with their outcome rows loaded into a database built by the app's own migrations - `fleet-mixed` joins 174 of 174 turns `text-exact` with the served wake equal to the stored payload;
+  `fleet-person-only`'s excerpted stored wakes join 18 of 18 as `text-prefix`;
+  the reconstructions' turns,
+  which have no outcome table,
+  are each explained `no-outcome-row`;
 - over a synthetic archive built with current migrations and stores: a historical framed session, the `decided` record written through `TaskService.turns.recordDecision`, and the settings row written through `SettingsStore` - the framed turn joins by id with the served fingerprint matching, a pre-R2 turn whose wake quotes `[context]` reframes exactly, a host-sorted repeat joins by id with no transcript, every other row and turn carries its miss reason, a backup copy is excluded, a planted key is redacted, the `fleet` row warns, and a shut gate reads nothing;
 - through C4, which writes the records as `supervision-turns.jsonl` beside `supervision.jsonl`;
 - over a current rule outcome with no supervision directory: both exports retain the row without inventing a transcript.

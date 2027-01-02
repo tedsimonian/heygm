@@ -142,15 +142,15 @@ describe("local direct unit reach", () => {
       "src/core/runbooks/runbooks.test.ts",
     ];
     const readers = [
-      "tests/helper-fixed-context.test.ts",
       "tests/gm-fixed-context.test.ts",
+      "tests/helper-fixed-context.test.ts",
       "tests/served-boundary.test.ts",
       // seat.ts imports piResources.ts: an importer of the importer stays out.
       "src/core/orchestrator/seat.test.ts",
     ];
     expect(directUnitReach(changed, readers, root)).toEqual([
-      "tests/helper-fixed-context.test.ts",
       "tests/gm-fixed-context.test.ts",
+      "tests/helper-fixed-context.test.ts",
       "tests/served-boundary.test.ts",
     ]);
     // A runbook the app loads from its folder reaches the tests that name
@@ -240,19 +240,19 @@ describe("local direct unit reach", () => {
       "src/core/orchestrator/wakes.words.batches.test.ts",
       "src/core/orchestrator/wakes.words.cards.test.ts",
       "src/core/orchestrator/wakes.words.corrections.test.ts",
-      "src/core/orchestrator/wakes.words.helper.person.test.ts",
-      "src/core/orchestrator/wakes.words.helper.checks.test.ts",
-      "src/core/orchestrator/wakes.words.helper.forge.test.ts",
-      "src/core/orchestrator/wakes.words.helper.jobs.test.ts",
-      "src/core/orchestrator/wakes.words.helper.test.ts",
-      "src/core/orchestrator/wakes.words.gm.person.test.ts",
       "src/core/orchestrator/wakes.words.gm.idle.test.ts",
       "src/core/orchestrator/wakes.words.gm.notices.test.ts",
       "src/core/orchestrator/wakes.words.gm.outages.test.ts",
+      "src/core/orchestrator/wakes.words.gm.person.test.ts",
       "src/core/orchestrator/wakes.words.gm.reports.test.ts",
       "src/core/orchestrator/wakes.words.gm.starts.test.ts",
       "src/core/orchestrator/wakes.words.gm.test.ts",
       "src/core/orchestrator/wakes.words.gm.turns.test.ts",
+      "src/core/orchestrator/wakes.words.helper.checks.test.ts",
+      "src/core/orchestrator/wakes.words.helper.forge.test.ts",
+      "src/core/orchestrator/wakes.words.helper.jobs.test.ts",
+      "src/core/orchestrator/wakes.words.helper.person.test.ts",
+      "src/core/orchestrator/wakes.words.helper.test.ts",
     ];
     const pins = [contract, feed, ...wakes];
     // PR 1408 widened the devices requests and regenerated the contract.
@@ -414,8 +414,8 @@ describe("local direct unit reach", () => {
   // The workspace split keeps revision reads in reach through the service, home and helper.
   it("selects workspace review revision readers without selecting unrelated tests", () => {
     const readers = [
-      "src/core/workMode/workingCopies.test.ts",
       "src/core/orchestrator/reviews.version.test.ts",
+      "src/core/workMode/workingCopies.test.ts",
       "src/core/workspace/workspaceService.test.ts",
     ];
     expect(
@@ -539,8 +539,21 @@ describe("local direct unit reach", () => {
       "src/core/devices/packageWorkerUpdate.test.ts",
       "src/core/devices/relay.test.ts",
       "src/core/devices/windowsWorkCopy.test.ts",
-      "src/core/workMode/workMode.test.ts",
-      "src/core/workMode/workModeSsh.test.ts",
+      "src/core/placed/managedBrowserOpen.integration.test.ts",
+      "src/core/placed/placedAccounts.test.ts",
+      "src/core/placed/placedActionReview.integration.test.ts",
+      "src/core/placed/placedClaude.contract.test.ts",
+      "src/core/placed/placedClaudeCost.integration.test.ts",
+      "src/core/placed/placedComputers.test.ts",
+      "src/core/placed/placedCutOff.test.ts",
+      "src/core/placed/placedLostStarts.test.ts",
+      "src/core/placed/placedModelLabel.test.ts",
+      "src/core/placed/placedPi.contract.test.ts",
+      "src/core/placed/placedReach.test.ts",
+      "src/core/placed/placedRestartRecovery.test.ts",
+      "src/core/placed/placedRunsOn.test.ts",
+      "src/core/placed/placedSignIns.test.ts",
+      "src/core/placed/placedUpdateSave.test.ts",
       "src/core/workMode/policyReport.test.ts",
       "src/core/workMode/sessionHost.idleLetGo.test.ts",
       "src/core/workMode/sessionHost.test.ts",
@@ -557,22 +570,9 @@ describe("local direct unit reach", () => {
       "src/core/workMode/signIns.forges.test.ts",
       "src/core/workMode/signIns.test.ts",
       "src/core/workMode/stoppingLink.test.ts",
+      "src/core/workMode/workMode.test.ts",
+      "src/core/workMode/workModeSsh.test.ts",
       "src/core/workMode/workRecordHeld.test.ts",
-      "src/core/placed/managedBrowserOpen.integration.test.ts",
-      "src/core/placed/placedAccounts.test.ts",
-      "src/core/placed/placedActionReview.integration.test.ts",
-      "src/core/placed/placedClaude.contract.test.ts",
-      "src/core/placed/placedClaudeCost.integration.test.ts",
-      "src/core/placed/placedComputers.test.ts",
-      "src/core/placed/placedCutOff.test.ts",
-      "src/core/placed/placedLostStarts.test.ts",
-      "src/core/placed/placedModelLabel.test.ts",
-      "src/core/placed/placedPi.contract.test.ts",
-      "src/core/placed/placedReach.test.ts",
-      "src/core/placed/placedRestartRecovery.test.ts",
-      "src/core/placed/placedRunsOn.test.ts",
-      "src/core/placed/placedSignIns.test.ts",
-      "src/core/placed/placedUpdateSave.test.ts",
       "src/main/shell.signIn.test.ts",
     ];
     const owner = "src/core/connection/deviceRequest.ts";
@@ -621,8 +621,8 @@ describe("local direct unit reach", () => {
         "src/core/devices/computerRestart.test.ts",
         "src/core/devices/pairing.test.ts",
         "src/core/devices/pairingRecords.test.ts",
-        "src/core/workMode/workModeSsh.test.ts",
         "src/core/placed/placedUpdateSave.test.ts",
+        "src/core/workMode/workModeSsh.test.ts",
       ],
       "src/core/devices/pairingSystems.ts": [
         "src/core/devices/pairing.test.ts",
@@ -711,9 +711,9 @@ describe("local direct unit reach", () => {
     [
       "src/core/storage/cardEvidenceStore.ts",
       [
-        "src/core/orchestrator/cardPersonInput.test.ts",
         "src/core/orchestrator/cardEvidence.quiet.test.ts",
         "src/core/orchestrator/cardEvidence.test.ts",
+        "src/core/orchestrator/cardPersonInput.test.ts",
         "src/core/storage/cardStore.test.ts",
       ],
     ],
@@ -845,11 +845,11 @@ describe("local direct unit reach", () => {
       "src/core/placed/placedReach.test.ts",
     ];
     const commits = [
+      "src/core/orchestrator/idleLadder.served.test.ts",
       "src/core/orchestrator/studioSteer.test.ts",
       "src/core/orchestrator/studioToolHooks.test.ts",
       "src/core/orchestrator/studioTurns.failures.test.ts",
       "src/core/orchestrator/studioWatch.quiet.test.ts",
-      "src/core/orchestrator/idleLadder.served.test.ts",
       "src/core/placed/placedReach.test.ts",
     ];
     for (const [imported, readers] of [
@@ -1079,7 +1079,7 @@ describe("local direct unit reach", () => {
         ["tests/gm-fixed-context.test.ts", "tests/helper-fixed-context.test.ts"],
         root,
       ),
-    ).toEqual(["tests/helper-fixed-context.test.ts", "tests/gm-fixed-context.test.ts"]);
+    ).toEqual(["tests/gm-fixed-context.test.ts", "tests/helper-fixed-context.test.ts"]);
     expect(
       directUnitReach(
         ["src/core/orchestrator/gmTools.ts"],
@@ -1192,11 +1192,11 @@ describe("local direct unit reach", () => {
     const [lint = ""] = inFolder("src/core/pi", "cardLint.ts");
     const pins = [
       "src/core/orchestrator/cardActions.merge.test.ts",
-      "src/core/orchestrator/helperCards.completion.test.ts",
       "src/core/orchestrator/gmAgent.actions.test.ts",
       "src/core/orchestrator/gmAgent.capture.test.ts",
       "src/core/orchestrator/gmAgent.delivery.test.ts",
       "src/core/orchestrator/gmAgent.deliveryCards.test.ts",
+      "src/core/orchestrator/helperCards.completion.test.ts",
     ];
     const unrelated = "src/core/storage/cardStore.test.ts";
     expect(directUnitReach([lint], [...pins, unrelated], root)).toEqual(pins);
@@ -1347,8 +1347,8 @@ describe("the read ledger", () => {
     expect(ledger).toEqual(built);
     const readers = [
       "src/shared/actions.test.ts",
-      "src/core/pi/helperTaskTools.test.ts",
       "src/core/pi/gmSession.instructions.contract.test.ts",
+      "src/core/pi/helperTaskTools.test.ts",
       "tests/phone-order.test.ts",
     ];
     expect(directUnitReach(["docs/contract.json"], readers, root, "", ledger)).toEqual([
@@ -1356,8 +1356,8 @@ describe("the read ledger", () => {
     ]);
     // The second test imports the module that loaded the file, so it reads it too.
     expect(directUnitReach(["resources/runbooks/index.json"], readers, root, "", ledger)).toEqual([
-      "src/core/pi/helperTaskTools.test.ts",
       "src/core/pi/gmSession.instructions.contract.test.ts",
+      "src/core/pi/helperTaskTools.test.ts",
     ]);
   });
 

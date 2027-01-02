@@ -26,18 +26,6 @@ export const TEMP_DIR_NAME = "temp";
 /** Beside `temp/`, not inside it. A regular file; a link is not ownership. */
 export const TEMP_MARKER_NAME = ".heygm-temp";
 export const TEMP_OWNERSHIP_TOKEN = "heygm-temp-v1\n";
-/**
- * The marker GM 3000 wrote before the HeyGM rename, with its own
- * token: still ownership, so a folder it provisioned is removed at the close.
- */
-export const OLDER_TEMP_MARKER_NAME = ".fm3000-temp";
-const OLDER_TEMP_OWNERSHIP_TOKEN = "fm3000-temp-v1\n";
-
-/** Each marker name with the token that makes it ownership, HeyGM's first. */
-const MARKERS = [
-  [TEMP_MARKER_NAME, TEMP_OWNERSHIP_TOKEN],
-  [OLDER_TEMP_MARKER_NAME, OLDER_TEMP_OWNERSHIP_TOKEN],
-] as const;
 
 export type TempRemoval =
   | { status: "removed"; bytes: number }
@@ -51,30 +39,27 @@ function pending(reason: string): TempRemoval {
   return { status: "pending", bytes: 0, reason };
 }
 
-function markerIsValidSync(path: string, token: string): boolean {
+function markerIsValidSync(path: string): boolean {
   try {
     const stat = lstatSync(path);
     if (!stat.isFile()) return false;
-    return readFileSync(path, "utf8") === token;
+    return readFileSync(path, "utf8") === TEMP_OWNERSHIP_TOKEN;
   } catch {
     return false;
   }
 }
 
-async function markerIsValid(path: string, token: string): Promise<boolean> {
+async function markerIsValid(path: string): Promise<boolean> {
   const stat = await lstat(path).catch(() => undefined);
   if (!stat?.isFile()) return false;
   const text = await readFile(path, "utf8").catch(() => undefined);
-  return text === token;
+  return text === TEMP_OWNERSHIP_TOKEN;
 }
 
-/** The task folder's ownership marker under either name, or null when it has none of ours. */
+/** The task folder's ownership marker, or null when it has none of ours. */
 async function ownedMarker(taskFolder: string): Promise<string | null> {
-  for (const [name, token] of MARKERS) {
-    const path = join(taskFolder, name);
-    if (await markerIsValid(path, token)) return path;
-  }
-  return null;
+  const path = join(taskFolder, TEMP_MARKER_NAME);
+  return (await markerIsValid(path)) ? path : null;
 }
 
 /**
@@ -86,14 +71,13 @@ export function provisionTaskTemp(taskFolder: string): void {
   mkdirSync(taskFolder, { recursive: true, mode: 0o700 });
   const temp = join(taskFolder, TEMP_DIR_NAME);
   const marker = join(taskFolder, TEMP_MARKER_NAME);
-  if (MARKERS.some(([name, token]) => markerIsValidSync(join(taskFolder, name), token))) {
+  if (markerIsValidSync(marker)) {
     const stat = lstatSync(temp, { throwIfNoEntry: false });
     if (!stat) mkdirSync(temp, { mode: 0o700 });
     return;
   }
-  // A marker that is not ours, under either name, is not followed and not replaced.
-  if (MARKERS.some(([name]) => lstatSync(join(taskFolder, name), { throwIfNoEntry: false })))
-    return;
+  // A marker that is not ours is not followed and not replaced.
+  if (lstatSync(marker, { throwIfNoEntry: false })) return;
   const tempStat = lstatSync(temp, { throwIfNoEntry: false });
   if (tempStat?.isSymbolicLink() || (tempStat && !tempStat.isDirectory())) return;
   if (tempStat) {

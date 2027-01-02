@@ -4,7 +4,6 @@ import { join } from "node:path";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { writeRetiredMarker } from "../folderMove/record";
 import { CONNECT, farFolderArgs, LOOK, REMOVE } from "./farSystems";
 
 /**
@@ -12,7 +11,7 @@ import { CONNECT, farFolderArgs, LOOK, REMOVE } from "./farSystems";
  * "Adding a computer by its address"; docs/work-mode.md, "Under the other
  * name"), run by this system's own `/bin/sh` in a throwaway home folder laid
  * out as that system keeps its data. A computer's work may be in HeyGM's
- * folder or in GM 3000's: the look reads the grant of the first that
+ * folder or in HeyGM's: the look reads the grant of the first that
  * holds one, newest first, and the removal and the controller start the copy
  * kept in the first that keeps one, never in a folder that moved.
  */
@@ -44,8 +43,8 @@ function joinedIn(appData: string, folder: string, homeKey: string, deviceId: st
 function keptIn(appData: string, folder: string): string {
   const app = join(appData, folder, "work", "app");
   const program = LINUX
-    ? join(app, "gm-3000.AppImage")
-    : join(app, "GM 3000.app", "Contents", "MacOS", "GM 3000");
+    ? join(app, "heygm.AppImage")
+    : join(app, "HeyGM.app", "Contents", "MacOS", "HeyGM");
   mkdirSync(join(program, ".."), { recursive: true });
   writeFileSync(program, '#!/bin/sh\nprintf "ran: %s %s\\n" "$0" "$*"\n', { mode: 0o755 });
   return program;
@@ -75,42 +74,12 @@ function look(env: NodeJS.ProcessEnv, flavor: BuildFlavor = "release"): Record<s
 }
 
 describe("the look a home sends to a computer", () => {
-  it("reads the grant in GM 3000's folder, then in HeyGM's, and never in one that moved", () => {
+  it("reads the grant in the app's folder", () => {
     const { appData, env } = home();
     expect(look(env)).toMatchObject({ joined: "no" });
 
-    joinedIn(appData, "gm-3000", "older-home", "device-1");
+    joinedIn(appData, "heygm", "older-home", "device-1");
     expect(look(env)).toMatchObject({ joined: "yes", home: "older-home", device: "device-1" });
-
-    // Moved: HeyGM's folder holds the work, and the older one only its recovery copy.
-    joinedIn(appData, "heygm", "older-home", "device-2");
-    writeRetiredMarker(join(appData, "gm-3000"), join(appData, "heygm"), "x");
-    expect(look(env)).toMatchObject({ joined: "yes", home: "older-home", device: "device-2" });
-
-    // A recovery copy's grant is never read as this computer's.
-    const moved = home();
-    joinedIn(moved.appData, "gm-3000", "older-home", "device-1");
-    writeRetiredMarker(join(moved.appData, "gm-3000"), join(moved.appData, "heygm"), "x");
-    expect(look(moved.env)).toMatchObject({ joined: "no" });
-  });
-
-  it("reads a development stand-in's work folder under either of its names, HeyGM's first", () => {
-    const { appData, env } = home();
-    joinedIn(appData, "older", "older-home", "device-1");
-    joinedIn(appData, "newer", "newer-home", "device-2");
-    const older = join(appData, "older", "work");
-    const newer = join(appData, "newer", "work");
-    expect(look({ ...env, FM3000_HELPER_DATA_DIR: older }, "dev")).toMatchObject({
-      joined: "yes",
-      device: "device-1",
-    });
-    expect(look({ ...env, HEYGM_WORK_MODE_DATA_DIR: newer }, "dev")).toMatchObject({
-      joined: "yes",
-      device: "device-2",
-    });
-    expect(
-      look({ ...env, FM3000_HELPER_DATA_DIR: older, HEYGM_WORK_MODE_DATA_DIR: newer }, "dev"),
-    ).toMatchObject({ joined: "yes", device: "device-2" });
   });
 });
 
@@ -149,7 +118,7 @@ describe("the removal and the controller a home starts on a computer", () => {
 
   it("start the copy kept in whichever folder keeps one, newest first, but one that moved", () => {
     const { appData, env } = home();
-    const older = keptIn(appData, "gm-3000");
+    const older = keptIn(appData, "heygm");
     expect(run(REMOVE, words, env)).toEqual({
       code: 0,
       stdout: `ran: ${older} work remove --from-home --home home-pin --device device-1\n`,
@@ -157,19 +126,10 @@ describe("the removal and the controller a home starts on a computer", () => {
     expect(run(CONNECT, words, env).stdout).toBe(
       `ran: ${older} work connect --from-home --home home-pin --device device-1\n`,
     );
-
-    // HeyGM's folder keeps the copy after the move; the older one keeps its own, retired.
-    const own = keptIn(appData, "heygm");
-    writeRetiredMarker(join(appData, "gm-3000"), join(appData, "heygm"), "x");
-    expect(run(REMOVE, words, env).stdout).toBe(
-      `ran: ${own} work remove --from-home --home home-pin --device device-1\n`,
-    );
   });
 
-  it("say nothing of this home is there when no folder keeps a copy", () => {
-    const { appData, env } = home();
-    keptIn(appData, "gm-3000");
-    writeRetiredMarker(join(appData, "gm-3000"), join(appData, "heygm"), "x");
+  it("say nothing of this home is there when the folder keeps no copy", () => {
+    const { env } = home();
     expect(run(REMOVE, words, env)).toEqual({
       code: 1,
       stdout: '{"gm":"refused","reason":"not-joined"}\n',

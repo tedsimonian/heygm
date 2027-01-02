@@ -1,6 +1,6 @@
 /**
  * C4 - the dev-gated corpus export (PoC-2 capture; design record
- * `fm3000-poc1-finetune-pivot-board-s1/report.md` §A.1.3).
+ * `poc1-finetune-pivot-board-s1/report.md` §A.1.3).
  *
  * The one command that packages everything the app has already captured into
  * an eval/training corpus: the supervision decisions from the tables

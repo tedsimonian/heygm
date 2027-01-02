@@ -143,7 +143,7 @@ re-review at a named new head, because a reviewer's verdict-less
 acknowledgment is no longer a verdict and never a round. The same revision lets the person override delivery for one task (`delivery_ask` on spawn_helper, or a posture-token delivery_note): the host uses it for that task alone and the repository's default is unchanged;
 v3.6 re-homes the card contract by kind and trims the prescribed cards to
 their constraints (person locks 1-3 of 2026-09-19 on the visual-density
-audit `fm3000-card-visual-density-audit-s1`). Authoring policy - what a
+audit `card-visual-density-audit-s1`). Authoring policy - what a
 card is and how it should look - is `CARD_AUTHORING`, which every persona
 includes exactly once and no descriptor repeats; call mechanics stay in a
 short `emit_card` description that fits the Claude transport's 2,048-char
@@ -218,7 +218,7 @@ decision; only a pure fact with no next step is a note.
 
 v4.2 (2026-09-21, cards-as-threads phase 1; the person's "cards-as-threads
 over a decision model - ship it", 2026-09-20, decided in R4 of
-`fm3000-card-close-decision-model-s1`): every card is the head of a thread
+`card-close-decision-model-s1`): every card is the head of a thread
 between the person and the card's AUTHOR. One shared card-reply contract
 - `CARD_REPLY`, stated once the way `CARD_AUTHORING` is and included by
 every persona - tells both agents the same thing: revise the card when the
@@ -362,9 +362,9 @@ The GM's tool count stays 25.
 4.15: helpers keep off the person's keychains and signing material
 (finding R1, answering an earlier task). The helper prompt and spawn_helper's
 description gain one rule: never run security, codesign or any Keychain
-command against the real keychains or ~/.gm-3000/local-codesign,
+command against the real keychains or ~/.heygm/local-codesign,
 never put a secret in a command line, and reproduce keychain behavior only
-under a scratch HOME with FM3000_LOCAL_CODESIGN_DIR. Instruction only; the
+under a scratch HOME with HEYGM_LOCAL_CODESIGN_DIR. Instruction only; the
 persona prompt is unchanged and the GM's tool count stays 25.
 
 4.16: the host watches a change's checks (docs/forge.md, "The check
@@ -390,7 +390,7 @@ No new review round or attachment mechanism; the tool count stays 25.
 delivery posture and autonomy; card authoring names the same host facts.
 
 4.19: a parent only for an ask of more than one step (the root cause of
-the redundant parent-and-child pairs, fm3000-parent-child-split-rootcause-s1).
+the redundant parent-and-child pairs, parent-child-split-rootcause-s1).
 The persona's sequences rule and the sequences seed say an ask that takes
 one step is one spawn_helper with no parent - a clear, small ask skips
 the plan and with it the parent - and an ask of more than
@@ -422,7 +422,7 @@ fails on the untouched main line. A release cut re-verifies filings older
 than the last release before a drop is proposed; nothing is dropped by
 age. The tool count stays 25.
 
-4.22: inline decisions (fm3000-card-decisions-width-s1, proposal 1 under
+4.22: inline decisions (card-decisions-width-s1, proposal 1 under
 the person's Q1 B of 2026-09-28). A decision with several questions asks
 them in its body as ordinary named form controls the author presents as it
 likes - the proposed option checked, required on a question the person
@@ -434,7 +434,7 @@ a footer button is the one send and carries every named field. No new
 emit_card parameter. The tool count stays 25.
 
 4.23: a card as wide as its content (the person's Q5 to Q7 A of
-2026-09-28, proposal 2 of fm3000-card-decisions-width-s1). emit_card
+2026-09-28, proposal 2 of card-decisions-width-s1). emit_card
 gains one top-level parameter, width: wide or full, which can only widen
 what the host already decides from the body's facts (a table of 4+
 columns, a code line over 60 characters, a picture 900 px or wider, a
@@ -442,7 +442,7 @@ picture group, a preview). Its description says prose keeps a
 66-character line and a width="100%" figure draws at its own units at
 most, so the 510-unit figure rule stands. The tool count stays 25.
 
-4.24: the report's own headline (fm3000-task-popup-body-r1, the task
+4.24: the report's own headline (task-popup-body-r1, the task
 popup audit's A2 under the person's picks of 2026-09-28). The helper's
 report tool takes an optional top-level summary - one plain sentence of
 what happened, never a heading or the ask restated - and its description
@@ -450,7 +450,7 @@ asks for it on every call. The record's headline and the feed's report
 line prefer it; without one, the first sentence past a leading Intent
 section stands in. The tool count stays 25.
 
-4.25: the e2e assertion contract (fm3000-e2e-contract-lint-m4-r1, M4 of
+4.25: the e2e assertion contract (e2e-contract-lint-m4-r1, M4 of
 the e2e rigidity proposal the person adopted on 2026-09-28). The
 helper's standard tier says that where a project's end-to-end tests
 read a surface through shared helpers, the tests covering it are those

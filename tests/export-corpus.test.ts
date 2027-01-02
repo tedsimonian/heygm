@@ -365,7 +365,7 @@ describe("corpus export - the hard gate", () => {
     expect(detectPackaged({ moduleUrl: "file:///repo/scripts/export-corpus.ts" })).toBe(false);
     expect(
       detectPackaged({
-        moduleUrl: "/Applications/Gm 3000.app/Contents/Resources/self-source/scripts/x.ts",
+        moduleUrl: "/Applications/HeyGM.app/Contents/Resources/self-source/scripts/x.ts",
       }),
     ).toBe(true);
     expect(

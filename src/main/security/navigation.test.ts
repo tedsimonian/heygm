@@ -3,7 +3,7 @@ import { isExternalUrlAllowed } from "./navigation";
 
 describe("isExternalUrlAllowed", () => {
   it("allows https github.com", () => {
-    expect(isExternalUrlAllowed("https://github.com/kunchenguid/gm-3000/releases")).toBe(true);
+    expect(isExternalUrlAllowed("https://github.com/kunchenguid/heygm/releases")).toBe(true);
   });
 
   it("rejects http, other hosts, lookalikes, and non-urls", () => {

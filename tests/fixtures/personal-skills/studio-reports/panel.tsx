@@ -1,5 +1,5 @@
-import type { PanelFeedLine, PanelProps } from "@gm/contracts";
-import { Empty, FeedLine } from "@gm/ui";
+import type { PanelFeedLine, PanelProps } from "@heygm/contracts";
+import { Empty, FeedLine } from "@heygm/ui";
 import { useEffect, useState } from "react";
 import { relativeAge, reportsOf } from "./lines";
 

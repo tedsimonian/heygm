@@ -697,7 +697,7 @@ describe("ObserveService", () => {
       const { root, tasks, service } = fixture();
       // Its token names the file on that computer, which this Mac cannot read.
       const there =
-        "/Users/builder/Library/Application Support/gm-3000/work/tasks/pl1/sessions/2026-10-04T08-00-00-000Z_pl1.jsonl";
+        "/Users/builder/Library/Application Support/heygm/work/tasks/pl1/sessions/2026-10-04T08-00-00-000Z_pl1.jsonl";
       const copy = join(root, "helpers", "pl1", "sessions", "2026-10-04T08-00-00-000Z_pl1.jsonl");
       mkdirSync(join(copy, ".."), { recursive: true });
       writeFileSync(

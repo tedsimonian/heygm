@@ -242,7 +242,7 @@ describe("a task's short title", () => {
         required_actions: [],
       }),
     ).rejects.toThrow(
-      "parts[0].short_title: The short title is 4 words and 25 characters, and a short title holds at most 3 words and 24 characters",
+      "parts[0].short_title: The short title is 4 words and 27 characters, and a short title holds at most 3 words and 24 characters",
     );
     h.supervisor.cardActions.act(h.plan.id, "build", "chrome", { answers: [] });
     await tick();
