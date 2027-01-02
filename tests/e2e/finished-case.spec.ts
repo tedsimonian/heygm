@@ -29,7 +29,7 @@ const rainEnds: Scenario = () => {
   return ({ body, isFirstmate, wantsStream, hasToolResults }) => {
     // Its helper reports, so nothing holds the job open; the other helpers go on.
     if (!isFirstmate)
-      return body.includes("studio-rain/evidence")
+      return /studio-rain[\\/]+evidence/.test(body)
         ? { text: "The rain runs smoothly." }
         : undefined;
     // Read from the whole request: the helper's report can land after the ask.

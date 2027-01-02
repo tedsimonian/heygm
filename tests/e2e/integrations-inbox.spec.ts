@@ -199,7 +199,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   await expect.poll(async () => (await warnings()).length).toBe(1);
   const [warning] = await warnings();
   expect(warning?.author).toBe("host");
-  expect(warning?.body).toContain(scriptDir);
+  expect(warning?.body).toContain(askedPath(scriptDir));
   expect(warning?.body).toContain(HEYGM_COMMAND);
   expect(
     (await sh(`cd '${scriptDir}' && ${oldLine} receipts`, process.env.PATH ?? "")).exitCode,

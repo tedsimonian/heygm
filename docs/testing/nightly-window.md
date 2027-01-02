@@ -37,6 +37,7 @@ pnpm exec playwright test --no-deps tests/e2e/<file>.spec.ts
 
 `.github/workflows/nightly-window-systems.yml` plays the same tests on GitHub's Windows and Mac machines, in 16 and 8 parts.
 Each system has its own list, `tests/e2e/nightly-known-windows.json` and `tests/e2e/nightly-known-mac.json`, and its own last job, "Nothing new is broken on windows" and "on mac".
+The log of a part that failed also says what each failed test said, and the last words of the apps it started.
 The lists follow the same rule: they only get shorter.
 
 A test file must load on every system, since one that stops while it loads stops the whole part.

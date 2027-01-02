@@ -1,2 +1,0 @@
-windows: action-gate antigravity-one-account antigravity-sign-in claude-crew-cutoff claude-own-folder-resources claude-stopped-report critical-path decision-models finished-case first-launch home-move-secrets integrations-inbox model-lists phase5-quota phase6-voice projects-folder relayed-decision reset-heygm task-card-retirement thread-waiting
-mac: task-card-retirement

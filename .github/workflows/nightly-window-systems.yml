@@ -95,6 +95,9 @@ jobs:
           # Ends in time to write what was played.
           HEYGM_E2E_RUN_MINUTES: 310
           PLAYWRIGHT_JSON_OUTPUT_FILE: nightly/result.json
+      - name: Say what each failed test said
+        if: steps.play.outcome == 'failure'
+        run: node scripts/nightly-words.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:

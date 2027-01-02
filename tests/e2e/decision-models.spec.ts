@@ -537,6 +537,7 @@ test.describe("the surface", () => {
       .click();
     await expect(page.getByRole("dialog", { name: "Turn on Jev" })).toBeVisible();
     await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Turn on Jev" })).toHaveCount(0);
     await page.evaluate(() =>
       window.heygm.models.setDecisions({
         version: 1,

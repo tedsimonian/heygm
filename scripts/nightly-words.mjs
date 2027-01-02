@@ -1,5 +1,5 @@
-// Testing branch only: prints what each failed test of the sample said, since
-// its files cannot be fetched from where they are read.
+// Prints what each failed test of a night said, and the last words of the apps it
+// started, so the job log tells why without downloading its files.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 const plain = (s) => String(s).replace(/\u001b\[[0-9;]*m/g, "");

@@ -6,8 +6,8 @@
       "kind": "fix",
       "area": "other",
       "title": "Long files get written on Windows too",
-      "body": "When a helper wrote a long file in one go on Windows, nothing was written. Now the whole file is there. Your own HeyGM command also runs in Git Bash, and a screen reader calls the talk key by the name on your keyboard.",
-      "noPicture": "Nothing looks different: a file that used to be missing is there, and a screen reader says another word.",
+      "body": "When a helper wrote a long file in one go on Windows, nothing was written. Now the whole file is there. Your own HeyGM command also runs in Git Bash, and the message box calls the talk key by the name on your keyboard.",
+      "noPicture": "Nothing looks different: a file that used to be missing is there, and one key has its right name.",
       "noDocsSite": "A repair of something that should have worked all along.",
       "provenance": {
         "origin": "change"

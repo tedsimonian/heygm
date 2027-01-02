@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAnimationLoop } from "../../character/motion";
 import { prefersReducedMotion } from "../../character/reducedMotion";
 import { readCallLevels } from "../../voice/callLevels";
+import { thisDesktop } from "../core/desktop";
 import { IconButton } from "../core/IconButton";
 import { KeyWords } from "../core/KeyCap";
 import { useOverflowTitle } from "../core/overflowTitle";
@@ -333,7 +334,7 @@ function CallWave({ working }: { working: boolean }) {
 
 /** The words that stand in the voice level's place: connecting, or muted and how to speak again. */
 function RowWords({ words }: { words: string }) {
-  const fit = useOverflowTitle(withoutKeyMarks(words));
+  const fit = useOverflowTitle(withoutKeyMarks(words, thisDesktop().windows));
   return (
     <span className="call-words" data-call-words="" ref={fit.ref} title={fit.title}>
       <KeyWords>{words}</KeyWords>

@@ -51,7 +51,10 @@ describe("a sentence's keys", () => {
       { key: "i" },
       { words: " to write a message" },
     ]);
-    expect(withoutKeyMarks(words)).toBe("press i to write a message");
+    expect(withoutKeyMarks(words, false)).toBe("press i to write a message");
+    const talk = `hold right ${markKey("Super")} to talk`;
+    expect(withoutKeyMarks(talk, true)).toBe("hold right Win to talk");
+    expect(withoutKeyMarks(talk, false)).toBe("hold right Super to talk");
   });
 
   it("finds Enter and Esc in the recorder's hint in every language", () => {
