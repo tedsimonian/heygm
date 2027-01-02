@@ -1,0 +1,42 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "before-pictures-kept-by-the-app",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Helpers no longer redo finished before pictures",
+      "body": "When two helpers change one game, the second one keeps its first before pictures. It spends nothing on taking them again or on finding the old ones.",
+      "noPicture": "The card shows the same before picture as it did.",
+      "noDocsSite": "No page describes this, so none says otherwise.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "prices-stay-whole-in-reports",
+      "kind": "fix",
+      "area": "helpers",
+      "title": "Prices stay whole in a helper’s report",
+      "body": "A price such as $0.04 in a helper’s report stays a price. It could turn into the name of a program.",
+      "noPicture": "Only a price in a report’s own words reads differently.",
+      "noDocsSite": "No page describes this, so none says otherwise.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "one-wish-per-button",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A button on a card asks for one thing",
+      "body": "The GM is told to give a button one wish, such as “I added credits, try again”. An open card already waits for you.",
+      "noPicture": "Only the words on a button read differently.",
+      "noDocsSite": "No page describes this, so none says otherwise.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

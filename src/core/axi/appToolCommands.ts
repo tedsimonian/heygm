@@ -626,13 +626,26 @@ function readUtf8File(rawPath: string, cwd: string, label: string, help: string[
   }
 }
 
+/** The shell's own name where a price's "$0" was: `/usr/bin/bash.04`. */
+const SHELL_NAME_PRICE = /(?:^|[\s(/])(?:ba|z|da)?sh[.,]\d/;
+
 function parseScalar(
   raw: string,
   kind: "string" | "integer" | "number" | "boolean",
   field: FieldDescriptor,
   help: string[],
 ): string | number | boolean {
-  if (kind === "string") return raw;
+  if (kind === "string") {
+    // "$0.04" in double quotes reaches the command as "/usr/bin/bash.04": the
+    // shell put its own name in place of "$0", and the person read that as a price.
+    if (SHELL_NAME_PRICE.test(raw))
+      invalid(
+        // i18n-exempt: served to the studio in English
+        `The shell replaced a dollar sign in ${field.flag}: inside double quotes write \\$0.04, not $0.04`,
+        help,
+      );
+    return raw;
+  }
   if (kind === "boolean") {
     if (raw === "true") return true;
     if (raw === "false") return false;
@@ -822,7 +835,7 @@ export function parseAppToolParams(
       if (field === lead && positional !== undefined) {
         params[field.name] = positional;
       } else if (hasMain) {
-        params[field.name] = String(args.flags[field.flag]);
+        params[field.name] = parseScalar(String(args.flags[field.flag]), "string", field, help);
       } else if (hasFile && field.fileFlag) {
         const path = String(args.flags[field.fileFlag]);
         params[field.name] = readUtf8File(path, cwd, field.fileFlag, help);
@@ -1267,6 +1280,7 @@ function templatePlaceholder(
 /** How each kind of flag is written, said once in a verb's help answer. */
 // i18n-exempt: served to the studio in English
 export const APP_TOOL_FLAG_FORMS = {
+  text: "inside double quotes the shell takes $ and backticks: write \\$0.04 for a price",
   boolean: "--flag, --flag true, --flag=false, or --no-flag for false",
   list: "repeat the flag once per item, or give --flag-json a JSON array",
   json: "inline JSON, @file, or --flag-file with a path",
@@ -1323,6 +1337,8 @@ function verbForms(
 ): Record<string, string> {
   const used = new Set<FlagForm>(full ? ["input"] : []);
   for (const field of fields) {
+    // A seat with files types its commands in a real shell.
+    if (field.kind === "string" && files && full && !field.values) used.add("text");
     if (field.kind === "boolean") used.add("boolean");
     if (field.kind === "scalar-array" || field.schema.type === "array") used.add("list");
     if (field.kind === "json") used.add("json");

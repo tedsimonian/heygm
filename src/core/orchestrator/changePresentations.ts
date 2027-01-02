@@ -66,7 +66,7 @@ import type { PublicationOpening } from "./publicationOpening";
 import { nativeAssets, receiptMatches, StoryAttachments } from "./storyAttachments";
 import { hostWords } from "./storyHostWords";
 import { offerStory, type StoryOffer } from "./storyOffer";
-import { checkRetained, hash, readAsset } from "./storyRetainedMedia";
+import { checkRetained, hash, readAsset, withKeptBefore } from "./storyRetainedMedia";
 import { keptRevisions, sameStoryWords, shownRevision } from "./storyRevisions";
 import { filledSections, type RankedCardSection, unansweredAsk } from "./storySections";
 import { batchSquash, observedSquashSource, publishedSquash, squashReading } from "./storySquash";
@@ -274,6 +274,7 @@ export class ChangePresentations {
               : undefined;
           const story = parseStory({
             ...rest,
+            ...withKeptBefore(prior, rest),
             ...(cardSections ? { cardSections } : {}),
             ...(staged.files
               ? {
@@ -323,20 +324,6 @@ export class ChangePresentations {
             STORY_SHRINK,
           );
           if (tooLarge) throw new Error(tooLarge);
-          // Before media for a surviving view stays the original comparison, never silently refreshed.
-          for (const view of prior?.views ?? []) {
-            const next = story.views.find((candidate) => candidate.id === view.id);
-            if (!next) continue;
-            const identities = (owner: ChangePresentation, entries: typeof view.before) =>
-              entries.map(
-                (entry) => owner.assets.find((asset) => asset.id === entry.asset)?.uploadSha256,
-              );
-            if (
-              JSON.stringify(identities(prior as ChangePresentation, view.before)) !==
-              JSON.stringify(identities(story, next.before))
-            )
-              throw new Error(`Keep the original Before evidence for ${view.id}.`);
-          }
           await this.save(
             taskId,
             branch,
