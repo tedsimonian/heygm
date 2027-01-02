@@ -1,0 +1,49 @@
+---
+title: Tu IA y tus modelos
+description: Mueve el estudio con la IA que ya pagas.
+---
+import Pick from '../../../../components/Pick.astro';
+
+HeyGM no te vende otra suscripción. Conecta la que tienes, y todo tu estudio funciona con ella.
+
+<Pick
+	title="¿Qué tienes?"
+	answers={[
+		{ pick: 'Una suscripción', name: 'Inicia sesión y listo', text: 'Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code u OpenCode Go. Antigravity sirve para los cracks, mientras tu GM funciona con una de las otras.' },
+		{ pick: 'Una cuenta de API', name: 'Paga por lo que usas', text: 'Conecta OpenRouter o Amazon Bedrock, y págale al proveedor lo que uses.' },
+		{ pick: 'Mi propio servidor', name: 'Trae tu propio modelo', text: 'Sirve cualquier servidor que hable una API de IA habitual, incluidos los modelos en tu propia computadora.' },
+		{ pick: 'Varias de estas', name: 'Úsalas juntas', text: 'Cuando una se queda sin cupo, HeyGM pasa a otra el trabajo que espera, o te pregunta antes.' },
+	]}
+/>
+
+Abre **Configuración > IA y gastos > Cuentas de IA** para añadir, pausar o quitar una cuenta.
+
+## El modelo adecuado para cada trabajo
+
+Cambiarle el nombre a un botón no necesita el mismo cerebro que escribir netcode. HeyGM ordena los modelos en niveles, así que los trabajos fáciles salen rápidos y baratos mientras tus modelos más potentes ahorran energía.
+
+<Pick
+	title="¿Qué modelo se lleva el trabajo?"
+	answers={[
+		{ pick: 'Cambiarle el nombre a un botón', name: 'Un modelo Simple', text: 'Cambios pequeños de texto y números, hechos en un momento.' },
+		{ pick: 'Añadir una pantalla de mapa', name: 'Un modelo Normal', text: 'Aquí acaba la mayoría de las funciones y los arreglos.' },
+		{ pick: 'Escribir el netcode', name: 'Un modelo Difícil', text: 'Sistemas grandes, bugs complicados y revisiones a fondo.' },
+		{ pick: 'Lo imposible', name: 'Bajo demanda', text: 'Tu modelo más potente. Los cracks lo usan solo cuando tú lo pides.' },
+	]}
+/>
+
+Arrastra un modelo a otro nivel en **Modelos para las tareas**, o di simplemente cuál quieres: «Que Opus escriba esta escena».
+
+## Una segunda opinión de otro modelo
+
+Cuando un trabajo necesita revisión, HeyGM prefiere un modelo de una empresa distinta de la que lo hizo. Dos modelos con costumbres diferentes detectan más que uno revisándose a sí mismo. El [juez](../../features/playtesting/#the-judge) que compara cada versión con tu visión también es uno de tus modelos, y nunca es el que construyó la versión si tienes otro lo bastante potente.
+
+## Un escritor elegido con los ojos cerrados
+
+Las historias son cuestión de gusto, así que tienen su propio ajuste. En la [prueba a ciegas](../../features/story/), varios modelos escriben el mismo momento, y eliges el que te gusta antes de ver su nombre.
+
+## Siguientes pasos
+
+- [Pon un límite](../costs/) a lo que puede gastar un trabajo
+- [Usa más de una computadora](../computers/)
+- [Conoce el estudio](../../features/studio/)

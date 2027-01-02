@@ -1,0 +1,45 @@
+---
+title: Instala HeyGM
+description: Para Windows, Mac y Linux.
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+## Descargar
+
+**Disponible pronto.** Los instaladores para Windows, Mac y Linux estarán en esta página. Para enterarte antes que nadie, pulsa **Watch** en [la página de GitHub de HeyGM](https://github.com/tedsimonian/heygm).
+
+## Instalar desde la línea de comandos
+
+Ya puedes construir HeyGM a partir de su código fuente. Necesitas [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) 24 o posterior, y [pnpm](https://pnpm.io/) 11.
+
+```sh
+git clone https://github.com/tedsimonian/heygm.git
+cd heygm
+pnpm install
+pnpm dev
+```
+
+## Conecta tu IA
+
+La primera vez que se abre, HeyGM pregunta qué IA va a mover tu estudio.
+
+<Pick
+	title="¿Qué IA tienes?"
+	answers={[
+		{ pick: 'Claude', name: 'Claude', text: '¿Todavía no tienes Claude Code en tu computadora? Un botón lo prepara por ti.' },
+		{ pick: 'Codex, Grok, Copilot o Kimi Code', name: 'Inicia sesión', text: 'Usa la cuenta y el plan que ya tienes.' },
+		{ pick: 'OpenRouter', name: 'Pega tu clave', text: 'Le pagas a OpenRouter lo que uses.' },
+		{ pick: 'Mi propio servidor', name: 'Dale su dirección a HeyGM', text: 'Los modelos en tu propia computadora también funcionan. <a href="../../setup/ai/">Más sobre IA y modelos</a>' },
+	]}
+/>
+
+Después tu GM te hace una pregunta, y a jugar.
+
+<Shot screen="start" alt="La pantalla de inicio de HeyGM pregunta: ¿Qué juego hacemos? El cuadro contiene una idea sobre un pequeño héroe que tiene que llegar a casa antes de que se ponga la luna." />
+
+## Siguientes pasos
+
+- [Haz tu primer juego](../first-game/)
+- [Trae un juego que ya empezaste](../your-own-game/)
+- [Elige qué modelos hacen qué trabajos](../../setup/ai/)

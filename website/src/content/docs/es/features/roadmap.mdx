@@ -1,0 +1,71 @@
+---
+title: La hoja de ruta
+description: Ocho pasos, de una primera idea a un juego que la gente juega, y todo lo que viene después.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Todo juego llega a un punto en el que tienes cuarenta cosas por hacer y ni idea de cuál importa. La hoja de ruta muestra dónde está tu juego, qué viene después y la única decisión que te espera.
+
+<Try
+	scene="road"
+	title="Ocho pasos"
+	alt="Ocho cartuchos a lo largo de un cable. El que pulsas sale de su ranura, y el cable se ilumina hasta él."
+	pick={{ key: 'step', options: ['Idea', 'Prototipo', 'Plan', 'Construir', 'Demo', 'Pulir', 'Lanzamiento', 'New Game+'] }}
+/>
+
+<Look
+	alt="La hoja de ruta en HeyGM: ocho pasos dibujados como cartuchos a lo largo de un cable iluminado, con una línea de puntos que vuelve de Demo a Construir."
+	stops={[
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Tu camino', text: 'Los pasos terminados están encendidos. El GM está en el que te toca ahora.' },
+		{ screen: 'roadmap', area: '7 34 30 27', name: 'El bucle', text: 'Construir y Demo se repiten tantas veces como tu juego necesite. Este va por la ronda 2.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Ahora mismo', text: 'Quién trabaja en qué. Puedes irte, y el GM te llama cuando te toca.' },
+		{ screen: 'roadmap', area: '45 61 54 38', name: 'Lo que espera', text: 'Las siguientes partes de tu juego, en un orden con sentido. Empiezan cuando tú lo dices, o solas con <a href="../keep-building/">Seguir construyendo</a>.' },
+	]}
+/>
+
+## 1. Idea
+
+Dale forma a tu juego con el GM hasta que quepa en una frase, con la sensación que buscas y un tamaño que puedas terminar.
+
+## 2. Prototipo
+
+Construye el bucle principal con formas simples, y juégalo antes de que alguien dedique una hora al arte. Aquí también [eliges un motor](../../guides/engines/), si tu juego lo pide.
+
+## 3. Plan
+
+Decide el tamaño, el aspecto y las partes. HeyGM lo convierte en un plan. En un juego en línea, conectar a dos jugadores va primero. Al aprobar el plan, eliges si quieres jugar cada parte cuando esté lista o dejar que el estudio [siga construyendo](../keep-building/).
+
+## 4. Construir
+
+Haz una parte a la vez, lo bastante terminada como para presumir de ella, y juega cada una en cuanto esté lista.
+
+## 5. Demo
+
+Pon una parte completa del juego delante de la gente. Convierte cada nota en un arreglo, en algo para la siguiente ronda o en un no amable. Luego vuelve a Construir para la siguiente parte. Al final de una ronda, HeyGM te muestra [cómo fue el trabajo](../keep-building/#a-card-after-every-round).
+
+## 6. Pulir
+
+Bugs, equilibrio, dificultad, legibilidad y los cien toques pequeños que hacen que un juego se sienta terminado.
+
+## 7. Lanzamiento
+
+Elige tus tiendas y sigue una lista para cada una. HeyGM también cubre lo que cuesta añadir después, como los informes de fallos y los números de versión. [Prepárate para el lanzamiento](../launch/)
+
+## 8. New Game+
+
+Vuelves a jugar, pero con más fuerza. HeyGM reúne lo que dicen tus jugadores, tú arreglas lo que duele, y cada actualización supera a la anterior. [Después del lanzamiento](../after-launch/)
+
+## Una guía, nunca una barrera
+
+Sáltate un paso, adelántate o vuelve atrás. HeyGM conserva cada respuesta, y marca los pasos posteriores a los que afecta un cambio. También puedes ignorar la hoja de ruta y hablar con el GM.
+
+## Tanta ayuda como quieras
+
+Dile a HeyGM cuánto sabes de diseño de juegos, código, arte y lanzamientos. Un artista que nunca escribió código recibe preguntas cortas sobre arte y muchas explicaciones sobre código. Cámbialo cuando quieras.
+
+## Siguientes pasos
+
+- [Haz tu primer juego](../../start/first-game/)
+- [Arregla un juego que no es divertido](../../guides/not-fun/), antes de construir más
+- [Decide qué dejar fuera](../../learn/what-to-leave-out/)

@@ -1,0 +1,73 @@
+---
+title: El estudio
+description: Un GM con quien hablar, y tantos agentes de IA como tu juego necesite.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+HeyGM es una fábrica de software para juegos, y una fábrica funciona con muchos agentes de IA a la vez. Podrías dirigirlos a todos por tu cuenta. O podrías hablar con uno.
+
+Ese es tu **GM**. En un juego de rol de mesa, el game master escucha a los jugadores y dirige toda la aventura. El tuyo te escucha a ti y dirige el estudio.
+
+<Look
+	alt="El estudio: una consola portátil roja en el centro de una placa de circuito, con cartuchos trabajando en lugares llamados diseño de juego, historia, niveles, interfaz, sonido, arte, animación, código, pruebas y lanzamiento."
+	stops={[
+		{ screen: 'studio', name: 'La placa', text: 'Tu estudio trabajando. Se nota cuánto movimiento hay sin tener que leerlo todo.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'El GM', text: 'Convierte lo que dices en trabajos, los reparte y te trae los resultados.' },
+		{ screen: 'studio', area: '9 45 52 24', name: 'Los cracks', text: 'Un cartucho encendido está trabajando. Uno que sobresale te necesita. Púlsalo para ver qué se le pidió, qué modelo usa y cuánto ha gastado.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Los trabajos', text: 'Cada trabajo tiene un nombre claro, y puedes abrirlo cuando quieras.' },
+	]}
+/>
+
+## Tantos cracks como pida el trabajo
+
+¿Tres programadores, cuatro artistas y un tester en el mismo momento? Tu GM los pone en marcha a todos. Los únicos límites son tu computadora y tu plan de IA, y puedes [añadir otra computadora](../../setup/computers/).
+
+<Try
+	scene="fleet"
+	title="¿Qué tamaño tiene el trabajo?"
+	alt="El GM en el centro de una placa grande. A medida que el trabajo crece, más y más cartuchos encajan a su alrededor."
+	slide={{ key: 'much', label: 'Tamaño del trabajo', from: 0, to: 100, at: 35, low: 'Un arreglo pequeño', high: 'La demo entera' }}
+/>
+
+## Conoce a los cracks
+
+Cada parte de hacer un juego tiene su propio tipo de crack.
+
+<Pick
+	title="¿Quién hace qué?"
+	answers={[
+		{ pick: 'Diseño de juego', name: 'El crack del diseño', text: 'Reglas, sistemas, y cómo el juego se enseña solo sin un muro de texto de tutorial.' },
+		{ pick: 'Historia', name: 'El crack de la historia', text: 'Personajes, escenas, decisiones y diálogos. <a href="../story/">Mira el storyboard</a>' },
+		{ pick: 'Niveles', name: 'El crack de los niveles', text: 'Mapas, ritmo, y dónde debe ir el primer susto.' },
+		{ pick: 'Interfaz', name: 'El crack de la interfaz', text: 'Menús, HUD y todo lo que leen los jugadores.' },
+		{ pick: 'Sonido', name: 'El crack del sonido', text: 'Efectos, música y voces.' },
+		{ pick: 'Arte', name: 'El crack del arte', text: 'Imágenes, sprites, modelos y un estilo que lo une todo. <a href="../art-and-sound/">Arte y sonido</a>' },
+		{ pick: 'Animación', name: 'El crack de la animación', text: 'Movimiento, tiempos y sensaciones. La razón por la que un salto se siente bien.' },
+		{ pick: 'Código', name: 'El crack del código', text: 'El código que hace que todo funcione.' },
+		{ pick: 'Pruebas', name: 'El crack de las pruebas', text: 'Juega las versiones y comprueba el trabajo de los demás. <a href="../playtesting/">Cómo funciona el playtesting</a>' },
+		{ pick: 'Lanzamiento', name: 'El crack del lanzamiento', text: 'Versiones, tiendas y actualizaciones.' },
+	]}
+/>
+
+Nunca tienes que elegir. Di «haz que el jefe dé más miedo», y el GM averigua si es cosa de sonido, de animación o de ambos.
+
+## Qué pasa cuando pides algo
+
+1. **Dices lo que quieres,** escribiendo o [hablando](../../setup/voice-and-shortcuts/).
+2. **El GM lo divide.** Los trabajos que no dependen unos de otros avanzan al mismo tiempo.
+3. **Cada crack trabaja en su propia copia** de tu juego, así que nadie estorba a nadie.
+4. **HeyGM [comprueba el resultado](../playtesting/).** Abre el juego, lo juega y deja que un juez lo compare con tu visión. Una versión que falla vuelve atrás.
+5. **Tú lo juegas.** Quédatelo, pide otra pasada o déjalo.
+
+:::tip[Habla como en un rodaje]
+Di qué debe sentir el jugador. Con «en la cueva hay que sentir que aguantas la respiración» llegas más lejos que con «baja la luz ambiental un 20 %». Si quieres justo un 20 %, dilo, y tendrás justo un 20 %.
+:::
+
+## Siguientes pasos
+
+- [Deja que el estudio siga construyendo](../keep-building/) mientras haces otra cosa
+- [Responde con imágenes](../questions/) cuando no bastan las palabras
+- [Mira cómo el estudio comparte un solo registro](../one-record/) de tu juego
+- [Elige qué modelos hacen qué trabajos](../../setup/ai/)

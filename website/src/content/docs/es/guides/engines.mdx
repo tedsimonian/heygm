@@ -1,0 +1,47 @@
+---
+title: Elige un motor
+description: Deja que decida el juego. HeyGM trabaja con todos.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Pregúntale a internet qué motor usar y te pasarás una semana leyendo. Depende de tu juego, así que empieza por ahí.
+
+<Pick
+	title="¿Qué estás haciendo?"
+	answers={[
+		{ pick: 'Una historia con decisiones', name: 'Ren’Py o Twine', text: 'Están hechos para historias con ramas.' },
+		{ pick: 'Un juego 2D', name: 'Godot o GameMaker', text: 'Buenas herramientas 2D y rápidos de probar. Un buen hogar para plataformas, roguelikes y juegos de supervivencia.' },
+		{ pick: 'Un juego de navegador', name: 'Phaser o Godot', text: 'Phaser está hecho para la web, y Godot exporta a ella.' },
+		{ pick: '2D sin código', name: 'GDevelop o Construct 3', text: 'Construyes con eventos y bloques.' },
+		{ pick: 'Un RPG clásico', name: 'RPG Maker MZ', text: 'Trae mapas, batallas y diálogos incluidos.' },
+		{ pick: 'Un juego 3D pequeño', name: 'Godot o Unity', text: 'Un comienzo más ligero que un gran montaje 3D.' },
+		{ pick: 'Multitudes de unidades', name: 'Unity o Unreal Engine', text: 'Los dos pueden con muchas piezas en movimiento.' },
+		{ pick: 'Un mundo 3D que parece real', name: 'Unreal Engine o Unity', text: 'Las herramientas gráficas más potentes.' },
+	]}
+/>
+
+HeyGM no tiene favorito. En el paso Prototipo mira tu género, tu aspecto, tus funciones y tus dispositivos, y sugiere dos motores con sus motivos. El precio y las licencias nunca influyen en eso. Quédate con uno, elige otro o nombra un motor del que nunca haya oído hablar.
+
+## ¿De verdad necesitas uno?
+
+Muchas veces no. Un juego 2D pequeño para el navegador funciona muy bien sin motor, y así se hace tu primer prototipo. Una historia de texto y decisiones puede vivir en [Twine](https://twinery.org/). Siempre puedes pasar a un motor cuando el juego lo pida.
+
+## Qué cuestan los motores
+
+La mayoría de los juegos nunca le debe nada a un motor. Aun así, conviene saber qué pasa si el tuyo despega.
+
+| Motor | Lo que pagas |
+| --- | --- |
+| **Godot** | Nada, nunca. Incluye [el texto de su licencia](https://godotengine.org/license/) con tu juego |
+| **Unity** | Personal es gratis. Por encima de 200 000 $ al año en ingresos o financiación, necesitas [un plan de pago](https://unity.com/products/pricing-updates) |
+| **Unreal Engine** | Nada por el primer millón de dólares de un juego (1 000 000 $). Después, [el 5 % de lo que gane](https://www.unrealengine.com/license), sin contar las ventas en Epic Games Store, o [el 3,5 % para los juegos del programa Launch Everywhere de Epic](https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9) |
+
+Digamos que tu juego de Unreal gana 1 200 000 $ en Steam. El primer millón es tuyo. Debes el 5 % de los otros 200 000 $, que son 10 000 $.
+
+Los precios se comprobaron el 26 de diciembre de 2026. Lee la página del propio motor antes de empezar a vender.
+
+## Siguientes pasos
+
+- [Prepara tu motor](../../features/engine-setup/)
+- [Conéctalo a tu estudio](../../features/game-tools/)
+- [Elige una tienda](../stores/), que tiene sus propios costes
