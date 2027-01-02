@@ -25,20 +25,16 @@
     "a mouse press on Resume or Start now counts after command search closes back into a card"
   ],
   "tests/e2e/card-annotations.spec.ts": [
-    "a button pressed by key carries the queued notes, the marked picture and a pasted one",
     "the helper receives marks made by pointer and by keys, one marked picture per picture"
   ],
   "tests/e2e/card-demo-gif.spec.ts": [
-    "the host refuses a GIF that loops and keeps the one that plays once, shown as its poster and a Play button"
+    "a GIF made by the demo helper's fallback is one the card check accepts"
   ],
   "tests/e2e/card-demo.spec.ts": [
-    "the host keeps only a recording it could play, and the card shows its poster and a Play button"
+    "a demo of the Play journey, recorded by the demo helper, is one the card check accepts"
   ],
   "tests/e2e/card-facts-link.spec.ts": [
     "a press on the fact strip's pull request link opens it though the strip refreshes under it"
-  ],
-  "tests/e2e/card-find.spec.ts": [
-    "⌘F finds words across a card's title, body, folded section and thread"
   ],
   "tests/e2e/card-gesture-panel-focus.spec.ts": [
     "Play and a picture on a card open on the first press after focus sat in the Tasks panel",
@@ -61,7 +57,8 @@
   ],
   "tests/e2e/card-questions.spec.ts": [
     "a question's Something else row takes the person's own words to the author as their answer",
-    "a required question written already answered is refused, and the card arrives unpicked with its recommendations tagged"
+    "a required question written already answered is refused, and the card arrives unpicked with its recommendations tagged",
+    "tagged recommendations need explicit picks, waiting approval focuses the question, and deferral sends no picks"
   ],
   "tests/e2e/card-reading-place.spec.ts": [
     "paging away from a task record and back keeps its reading place"
@@ -83,28 +80,27 @@
     "sliding into a task key from beside the card opens its summary",
     "the key in a card's head opens its task's record, and Hide returns to the card"
   ],
-  "tests/e2e/card-threads.spec.ts": [
-    "command search follows the chosen revision list and a row expands its own remaining links"
-  ],
   "tests/e2e/card-viewport-height.spec.ts": [
     "min-height:100vh stops resizing in an emitted scripted card, and still grows to be read and shrinks"
+  ],
+  "tests/e2e/character-cinch.spec.ts": [
+    "the GM's screen shows it thinking while it shortens its conversation"
+  ],
+  "tests/e2e/check-refresh.spec.ts": [
+    "unreadable check facts and their hold stay truthful without a separate studio verdict (HGM-1555 F12/F14)"
+  ],
+  "tests/e2e/claude-folder-move.spec.ts": [
+    "Retry on the GM's problem card continues the conversation when the move's first turn failed"
   ],
   "tests/e2e/claude-seat-own-turn.spec.ts": [
     "a message sent as a turn closes shows the GM working until it is answered, handed over once",
     "a message the client never took is handed over again and answered"
-  ],
-  "tests/e2e/computer-work-hours-end.spec.ts": [
-    "work the app started pauses when this computer's saved hours end, keeps a message waiting, and continues once they allow it"
   ],
   "tests/e2e/crash-file.spec.ts": [
     "a worker thread running out of memory leaves a file with the main heap's figures and no answer"
   ],
   "tests/e2e/crash-mid-turn.spec.ts": [
     "a helper turn the app stops under twice in a row is held with its message kept, and the GM is told once"
-  ],
-  "tests/e2e/custom-api.spec.ts": [
-    "a name DNS answers with a reserved address is refused naming the answers, and saved with the person's exception for it",
-    "private-http-no-key: Intelligence creation and explicit Gm/studio use under the guarded transport"
   ],
   "tests/e2e/decision-models.spec.ts": [
     "the surface › a saved choice that cannot answer yet says so, and who answers until when"
@@ -116,6 +112,9 @@
   ],
   "tests/e2e/dev-observe.spec.ts": [
     "tells the main session and every helper apart, then opens the settled task's kept session"
+  ],
+  "tests/e2e/device-sign-ins.spec.ts": [
+    "a computer signs in to GitHub through its own GitHub CLI from Settings -> Games and tools here"
   ],
   "tests/e2e/devices-address.spec.ts": [
     "+ A computer’s address form says when macOS has not allowed the local network, and still takes a typed address"
@@ -135,9 +134,17 @@
   "tests/e2e/discord-events-hold.spec.ts": [
     "a task's hold until a member posts in a Discord channel ends on that member's message, not the bot's or another member's"
   ],
-  "tests/e2e/every-screen.spec.ts": ["every screen opens and can be read, light"],
+  "tests/e2e/every-screen.spec.ts": [
+    "every screen opens and can be read, light"
+  ],
   "tests/e2e/finished-case.spec.ts": [
     "a finished job goes from its place into a case that comes and goes"
+  ],
+  "tests/e2e/forge-signin-reads.spec.ts": [
+    "a helper reads a failed job and downloads measurement evidence with the app's sign-in"
+  ],
+  "tests/e2e/forge-signin.spec.ts": [
+    "an organization that blocks the app: GitHub CLI's sign-in, chosen under the code, carries a helper's change"
   ],
   "tests/e2e/frame-focus.spec.ts": [
     "a card's script cannot take focus back from a panel's field right after the person's own click in the card",
@@ -146,6 +153,10 @@
   "tests/e2e/frame-scrollbar-threshold.spec.ts": [
     "a content-sized panel stops resizing at the width-consuming scrollbar threshold, and still grows to be read and shrinks",
     "the task record stops resizing on both sides of a classic scrollbar threshold, and reads to its end"
+  ],
+  "tests/e2e/gitlab-delivery.spec.ts": [
+    "a helper on gitlab.com reads a failed job's log, saves its artifacts archive, and writes only to its own project",
+    "a helper on gitlab.example.com reads a failed job's log, saves its artifacts archive, and writes only to its own project"
   ],
   "tests/e2e/gm-card-reach.spec.ts": [
     "the GM's card reads live, shows a task's picture and file, and stops once ended"
@@ -225,11 +236,16 @@
   "tests/e2e/personal-panels-hardening.spec.ts": [
     "safe-mode boot after a crash loop (Step 5) › two launches that never settle bring the third up in safe mode, and a clean quit after it is not another crash"
   ],
-  "tests/e2e/personalize.spec.ts": [
-    "hide tasks removes the panel without losing its tasks, and show brings it back"
-  ],
   "tests/e2e/player-messages.spec.ts": [
     "New Game+ gathers what players say into notes, and the GM's card starts work on the worst one"
+  ],
+  "tests/e2e/project-folder-follow.spec.ts": [
+    "a project follows its moved folder with its open tasks, one of them mid-turn"
+  ],
+  "tests/e2e/project-setup-card.spec.ts": [
+    "GM proposes a project with work, and opening Suggested settings changes a setting before Start",
+    "batch project-setup card adds ticked rows with chosen settings, skips unticked, continues past failure, and wakes GM once",
+    "batch project-setup card Not now declines the whole set without adding any project"
   ],
   "tests/e2e/quota-live-sensor.spec.ts": [
     "the real quota sensor, end to end › Sign in after Anthropic refuses runs Claude's own login, and the new sign-in reads"
@@ -267,9 +283,6 @@
   "tests/e2e/run-work-command.spec.ts": [
     "the command for another user on this Mac starts this Mac's app, which asks, joins, runs in the background, and stays in reach when this Mac's address changes"
   ],
-  "tests/e2e/run-work-folder.spec.ts": [
-    "Settings' Add project offers Folder on each computer that runs work, checks the path there, and adds its copy"
-  ],
   "tests/e2e/run-work-ssh.spec.ts": [
     "a computer whose home reaches it over the home's own SSH connection dials only the route that connection keeps"
   ],
@@ -289,9 +302,6 @@
     "removing a work computer preserves unreadable existing work and reports why it stays (reconnect)",
     "the app joins a home from Terminal with a typed yes, runs its work with no window, and ends when removed",
     "the home's address changes: a new command finds it as the same computer, and after the home removed it joins it anew"
-  ],
-  "tests/e2e/runbooks.spec.ts": [
-    "open Runbooks and its folders by keyboard without exposing built-ins for editing"
   ],
   "tests/e2e/secret-bring.spec.ts": [
     "a bring from another tool keeps only the ticked secret, by keys alone",
@@ -315,6 +325,9 @@
     "a GM whose main thread is stuck or busy is never restarted, and one stopped with a signal is not even woken",
     "a computer that runs work is restarted once by its background when it stays paused, left running when started by hand, and the home's Activity names it"
   ],
+  "tests/e2e/source-start.spec.ts": [
+    "the isolated source work entry reports its version"
+  ],
   "tests/e2e/standby-copy.spec.ts": [
     "two computers keep a live copy: one follows, one stops and catches up, all three records compare equal, and a killed home leaves copies that open"
   ],
@@ -327,12 +340,21 @@
   "tests/e2e/status-command.spec.ts": [
     "status observes a live command, its clean stop and its forced stop without starting another app"
   ],
-  "tests/e2e/studio-hover.spec.ts": ["sliding into a Tasks row from either side opens its summary"],
+  "tests/e2e/story.spec.ts": [
+    "the storyboard opens, orders, approves and adds scenes"
+  ],
+  "tests/e2e/studio-hover.spec.ts": [
+    "sliding into a Tasks row from either side opens its summary"
+  ],
+  "tests/e2e/tailscale.spec.ts": [
+    "built-in Tailscale switch, sign-in, link address, caller label, and gm consent card",
+    "controlling computer shows this computer's Tailscale on its own row and signs in separately from the home",
+    "home and controlling apps set built-in Tailscale for every connected desktop computer",
+    "Your devices marks which devices are on Tailscale on the map, the bar and each row",
+    "a phone's own Tailscale marks its line, the count and its row"
+  ],
   "tests/e2e/task-browser-download.spec.ts": [
     "a file the task's browser downloads lands in the task's evidence folder, and the helper is told where"
-  ],
-  "tests/e2e/task-files-tab.spec.ts": [
-    "a task's Files tab gathers what its cards hold, open and past, and opens, saves and plays it"
   ],
   "tests/e2e/task-own-branch.spec.ts": [
     "the GM keeps a task's own branch, refuses one it cannot use, and the details name it"
@@ -353,6 +375,10 @@
   ],
   "tests/e2e/view-home-moved.spec.ts": [
     "a Mac controlling another finds it at its new address by its announcement, and never takes another computer for it"
+  ],
+  "tests/e2e/waiting-move.spec.ts": [
+    "a heavy run that waited half an hour in a full line moves its task to the computer with room, and one whose project names this computer stays",
+    "a move asked for a wait ends where its task is when the other computer's hours close before the turn does"
   ],
   "tests/e2e/window-size.spec.ts": [
     "a header-only rail keeps the create-panel invitation at its top, in reach",
