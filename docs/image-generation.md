@@ -182,8 +182,17 @@ with the asked background,
 the size as an aspect ratio as for Grok,
 and the reference pictures as `data:` addresses in `input_references`.
 It always names `quality` `medium`, because the quality alone can change a picture's price by ten times.
-A status is read by its code only: 401 is a key refused, 402 a balance too low, 403 a prompt declined, 429 a limit, 400, 413 and 422 an unsupported request, and 404 and every 5xx a model that is not available.
-With a 402 or 403, the code in `error.metadata.limit_source` ([its page on limits](https://openrouter.ai/docs/api/reference/limits)) tells a limit set on the key or its workspace from an empty balance, so the person hears which one to raise.
+A status is read by its code only:
+401 is a key refused,
+402 a balance too low,
+403 a prompt declined,
+429 a limit,
+400,
+413 and 422 an unsupported request,
+and 404 and every 5xx a model that is not available.
+With a 402 or 403,
+the code in `error.metadata.limit_source` ([its page on limits](https://openrouter.ai/docs/api/reference/limits)) tells a limit set on the key or its workspace from an empty balance,
+so the person hears which one to raise.
 
 When that model is limited or not available,
 the same call asks the backup,
