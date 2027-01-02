@@ -16,6 +16,7 @@ import {
   recordBar,
   recordBarButton,
   recordCard,
+  sureAct,
 } from "./rails";
 import {
   DEPENDENCY_RESUMED_REPORT,
@@ -148,7 +149,7 @@ test("a task waiting on work underway stays waiting past every idle rung and res
     await openRecord(page, owner.key, owner.id);
     await recordBarButton(page, "end").click();
     await expect(recordBar(page)).toHaveAttribute("data-record-footer", "confirm");
-    await recordBarButton(page, "next").click();
+    await sureAct(page).click();
     await expect.poll(() => tasks.get(owner.id)?.status, { timeout: 30_000 }).toBe("dropped");
     if ((await recordCard(page).count()) > 0) await closeRecord(page);
     await expect

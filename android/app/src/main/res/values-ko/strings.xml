@@ -12718,6 +12718,8 @@
     <string name="uiCardStackShowNew">다음 새 카드 보기</string>
     <string name="uiCardTaskRecord">작업 기록</string>
     <string name="uiCardViews">보기</string>
+    <string name="uiConfirmBack">돌아가기</string>
+    <string name="uiConfirmTitle">정말 진행할까요?</string>
     <string name="uiConsentNotNow">나중에</string>
     <string name="uiDayMonthAfter">다음 달</string>
     <string name="uiDayMonthBefore">이전 달</string>

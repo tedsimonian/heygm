@@ -11604,6 +11604,8 @@
 "uiCardStackShowNew" = "다음 새 카드 보기";
 "uiCardTaskRecord" = "작업 기록";
 "uiCardViews" = "보기";
+"uiConfirmBack" = "돌아가기";
+"uiConfirmTitle" = "정말 진행할까요?";
 "uiConsentNotNow" = "나중에";
 "uiDayMonthAfter" = "다음 달";
 "uiDayMonthBefore" = "이전 달";

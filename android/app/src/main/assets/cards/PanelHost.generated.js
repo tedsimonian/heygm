@@ -408937,6 +408937,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Views`;
   }
+  function uiConfirmBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجوع`;
+      case "cs":
+        return `Zpět`;
+      case "de":
+        return `Zurück`;
+      case "es":
+        return `Volver`;
+      case "fr":
+        return `Retour`;
+      case "ja":
+        return `戻る`;
+      case "ko":
+        return `돌아가기`;
+      case "pl":
+        return `Wróć`;
+      case "pt-BR":
+        return `Voltar`;
+      case "ru":
+        return `Назад`;
+      case "vi":
+        return `Quay lại`;
+      case "zh-Hans":
+        return `返回`;
+      case "zh-Hant":
+        return `返回`;
+      case "en-XA":
+        return `[Ĝö ƀáçķ ~~~]`;
+      case "ar-XB":
+        return `‮Go back‬`;
+    }
+    return `Go back`;
+  }
+  function uiConfirmTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل أنت متأكد؟`;
+      case "cs":
+        return `Opravdu?`;
+      case "de":
+        return `Bist du sicher?`;
+      case "es":
+        return `¿Seguro?`;
+      case "fr":
+        return `Vous êtes sûr ?`;
+      case "ja":
+        return `本当によろしいですか？`;
+      case "ko":
+        return `정말 진행할까요?`;
+      case "pl":
+        return `Na pewno?`;
+      case "pt-BR":
+        return `Tem certeza?`;
+      case "ru":
+        return `Вы уверены?`;
+      case "vi":
+        return `Bạn có chắc không?`;
+      case "zh-Hans":
+        return `确定吗？`;
+      case "zh-Hant":
+        return `確定嗎？`;
+      case "en-XA":
+        return `[Åŕé ýöû šûŕé? ~~~~~]`;
+      case "ar-XB":
+        return `‮Are you sure?‬`;
+    }
+    return `Are you sure?`;
+  }
   function uiConsentNotNow() {
     switch (currentLanguage()) {
       case "ar":
@@ -437241,6 +437311,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardStackShowNew,
     uiCardTaskRecord,
     uiCardViews,
+    uiConfirmBack,
+    uiConfirmTitle,
     uiConsentNotNow,
     uiDayMonthAfter,
     uiDayMonthBefore,
@@ -448268,6 +448340,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardStackShowNew": [],
     "uiCardTaskRecord": [],
     "uiCardViews": [],
+    "uiConfirmBack": [],
+    "uiConfirmTitle": [],
     "uiConsentNotNow": [],
     "uiDayMonthAfter": [],
     "uiDayMonthBefore": [],

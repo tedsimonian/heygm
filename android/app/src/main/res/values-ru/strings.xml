@@ -13831,6 +13831,8 @@
     <string name="uiCardStackShowNew">Показать следующую новую карточку</string>
     <string name="uiCardTaskRecord">Журнал задачи</string>
     <string name="uiCardViews">Виды</string>
+    <string name="uiConfirmBack">Назад</string>
+    <string name="uiConfirmTitle">Вы уверены?</string>
     <string name="uiConsentNotNow">Не сейчас</string>
     <string name="uiDayMonthAfter">Следующий месяц</string>
     <string name="uiDayMonthBefore">Предыдущий месяц</string>

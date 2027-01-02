@@ -11430,6 +11430,8 @@
   {"said":{"m":"uiCardStackShowNew"},"words":"Show the next new card"},
   {"said":{"m":"uiCardTaskRecord"},"words":"Task record"},
   {"said":{"m":"uiCardViews"},"words":"Views"},
+  {"said":{"m":"uiConfirmBack"},"words":"Go back"},
+  {"said":{"m":"uiConfirmTitle"},"words":"Are you sure?"},
   {"said":{"m":"uiConsentNotNow"},"words":"Not now"},
   {"said":{"m":"uiDayMonthAfter"},"words":"The month after"},
   {"said":{"m":"uiDayMonthBefore"},"words":"The month before"},

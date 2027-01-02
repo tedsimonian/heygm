@@ -13089,6 +13089,8 @@
     <string name="uiCardStackShowNew">Nächste neue Karte anzeigen</string>
     <string name="uiCardTaskRecord">Aufgabenprotokoll</string>
     <string name="uiCardViews">Ansichten</string>
+    <string name="uiConfirmBack">Zurück</string>
+    <string name="uiConfirmTitle">Bist du sicher?</string>
     <string name="uiConsentNotNow">Nicht jetzt</string>
     <string name="uiDayMonthAfter">Nächster Monat</string>
     <string name="uiDayMonthBefore">Vorheriger Monat</string>

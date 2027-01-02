@@ -11602,6 +11602,8 @@
 "uiCardStackShowNew" = "Show the next new card";
 "uiCardTaskRecord" = "Task record";
 "uiCardViews" = "Views";
+"uiConfirmBack" = "Go back";
+"uiConfirmTitle" = "Are you sure?";
 "uiConsentNotNow" = "Not now";
 "uiDayMonthAfter" = "The month after";
 "uiDayMonthBefore" = "The month before";

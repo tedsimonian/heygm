@@ -13460,6 +13460,8 @@
     <string name="uiCardStackShowNew">Mostrar o próximo cartão novo</string>
     <string name="uiCardTaskRecord">Registro da tarefa</string>
     <string name="uiCardViews">Visualizações</string>
+    <string name="uiConfirmBack">Voltar</string>
+    <string name="uiConfirmTitle">Tem certeza?</string>
     <string name="uiConsentNotNow">Agora não</string>
     <string name="uiDayMonthAfter">Próximo mês</string>
     <string name="uiDayMonthBefore">Mês anterior</string>

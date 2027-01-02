@@ -12718,6 +12718,8 @@
     <string name="uiCardStackShowNew">次の新着カードを表示</string>
     <string name="uiCardTaskRecord">タスクの記録</string>
     <string name="uiCardViews">表示</string>
+    <string name="uiConfirmBack">戻る</string>
+    <string name="uiConfirmTitle">本当によろしいですか？</string>
     <string name="uiConsentNotNow">今はしない</string>
     <string name="uiDayMonthAfter">次の月</string>
     <string name="uiDayMonthBefore">前の月</string>

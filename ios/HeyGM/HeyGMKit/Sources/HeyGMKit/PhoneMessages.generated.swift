@@ -11978,6 +11978,8 @@ public enum PhoneMessages {
     public static func `uiCardStackShowNew`() -> String { PhoneWords.format("uiCardStackShowNew", []) }
     public static func `uiCardTaskRecord`() -> String { PhoneWords.format("uiCardTaskRecord", []) }
     public static func `uiCardViews`() -> String { PhoneWords.format("uiCardViews", []) }
+    public static func `uiConfirmBack`() -> String { PhoneWords.format("uiConfirmBack", []) }
+    public static func `uiConfirmTitle`() -> String { PhoneWords.format("uiConfirmTitle", []) }
     public static func `uiConsentNotNow`() -> String { PhoneWords.format("uiConsentNotNow", []) }
     public static func `uiDayMonthAfter`() -> String { PhoneWords.format("uiDayMonthAfter", []) }
     public static func `uiDayMonthBefore`() -> String { PhoneWords.format("uiDayMonthBefore", []) }
@@ -24421,6 +24423,8 @@ extension PhoneWords {
         "uiCardStackShowNew": [],
         "uiCardTaskRecord": [],
         "uiCardViews": [],
+        "uiConfirmBack": [],
+        "uiConfirmTitle": [],
         "uiConsentNotNow": [],
         "uiDayMonthAfter": [],
         "uiDayMonthBefore": [],

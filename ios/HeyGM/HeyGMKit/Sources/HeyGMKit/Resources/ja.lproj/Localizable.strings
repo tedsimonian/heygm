@@ -11602,6 +11602,8 @@
 "uiCardStackShowNew" = "次の新着カードを表示";
 "uiCardTaskRecord" = "タスクの記録";
 "uiCardViews" = "表示";
+"uiConfirmBack" = "戻る";
+"uiConfirmTitle" = "本当によろしいですか？";
 "uiConsentNotNow" = "今はしない";
 "uiDayMonthAfter" = "次の月";
 "uiDayMonthBefore" = "前の月";

@@ -11602,6 +11602,8 @@
 "uiCardStackShowNew" = "Pokaż następną nową kartę";
 "uiCardTaskRecord" = "Dziennik zadania";
 "uiCardViews" = "Widoki";
+"uiConfirmBack" = "Wróć";
+"uiConfirmTitle" = "Na pewno?";
 "uiConsentNotNow" = "Nie teraz";
 "uiDayMonthAfter" = "Następny miesiąc";
 "uiDayMonthBefore" = "Poprzedni miesiąc";

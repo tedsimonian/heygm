@@ -12718,6 +12718,8 @@
     <string name="uiCardStackShowNew">显示下一张新卡片</string>
     <string name="uiCardTaskRecord">任务记录</string>
     <string name="uiCardViews">视图</string>
+    <string name="uiConfirmBack">返回</string>
+    <string name="uiConfirmTitle">确定吗？</string>
     <string name="uiConsentNotNow">暂不</string>
     <string name="uiDayMonthAfter">下个月</string>
     <string name="uiDayMonthBefore">上个月</string>
