@@ -6,7 +6,9 @@ Both come from a real test on the owner's computer, 2027-01-02.
 A change sent to one review and nothing more passed it.
 The review's report said that live proof was missing, so the helper planned one, ran it and asked for a second reviewer, $0.58 for a small picture.
 The reviewer's push condition now says that no proof is owed and that its report names none missing, and the handoff of its pass tells the helper to plan none.
-Both are served only where one review is all the change asked for.
+When the reviewer rates such a change low, its warnings are notes and do not block, so they start no second round; errors and questions for the user still do.
+The picture's three warnings about its record cost a second round, about $0.48.
+All of this is served only where one review is all the change asked for.
 
 **Small exact changes start at medium.**
 Asked for one color, the GM declared `implement`, which starts at high: $0.89 and $0.39.

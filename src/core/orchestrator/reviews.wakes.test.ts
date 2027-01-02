@@ -29,6 +29,7 @@ import {
   REVIEWER_IDLE_NEXT,
   reviewFindingsNext,
 } from "./reportWakes";
+import { ONLY_CHECK_NOTES } from "./reviewBrief";
 import { renderReviewHistory } from "./reviewHistory";
 import type { HelperSpec } from "./studioSession";
 import { renderWake } from "./wakes";
@@ -211,6 +212,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         await tick();
         const owed = "and none is owed: this review is the whole check";
         expect(reviewer.promptCalls.join("\n").includes(owed)).toBe(onlyCheck);
+        expect(reviewer.promptCalls.join("\n").includes(ONLY_CHECK_NOTES)).toBe(onlyCheck);
         await reviewTurn(
           { tasks, specs },
           reviewer,

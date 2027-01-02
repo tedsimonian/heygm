@@ -39,6 +39,14 @@ export const PUSH_CONDITION_OWED =
 export const PUSH_CONDITION_CONFIRM =
   "confirm that each such check passed at your assigned head, from the builder's report and evidence. A check whose result there is missing, still running, failed or from another version is a finding that blocks: severity error, action auto-fix, naming the check and the head it must pass at, so the builder runs it and reports again. A check that passed at this exact head needs no word from you.";
 
+/**
+ * One small picture was rated low by its reviewer and still went through a
+ * second round for three warnings about its record.
+ */
+// i18n-exempt: served to the reviewer helper in its brief, stays English
+export const ONLY_CHECK_NOTES =
+  "Each finding that blocks costs the user another round. When you rate this change low, only an error or an ask-user finding blocks: record what would be a warning as an info no-op note, clear the code, and name the note in your report.";
+
 /** The push condition line for a round, by what the host does with its pass. */
 export function pushConditionLine(
   validation: LiveValidation | undefined,
@@ -46,7 +54,7 @@ export function pushConditionLine(
 ): string {
   if (!validation?.scenarioRevision)
     // i18n-exempt: served to the reviewer helper in its brief, stays English
-    return `${PUSH_CONDITION_LEAD} No live proof is planned${onlyCheck ? " and none is owed: this review is the whole check, so your report names no missing proof" : ""}, so a pass in this round hands the change to its delivery: ${PUSH_CONDITION_CONFIRM}`;
+    return `${PUSH_CONDITION_LEAD} No live proof is planned${onlyCheck ? " and none is owed: this review is the whole check, so your report names no missing proof" : ""}, so a pass in this round hands the change to its delivery: ${PUSH_CONDITION_CONFIRM}${onlyCheck ? ` ${ONLY_CHECK_NOTES}` : ""}`;
   // i18n-exempt: served to the reviewer helper in its brief, stays English
   if (!validation.runs.length)
     return `${PUSH_CONDITION_LEAD} Live proof runs after the code passes and its read confirms the check, so in this round ${PUSH_CONDITION_OWED}`;
