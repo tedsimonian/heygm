@@ -23,13 +23,20 @@ The Image generation list in Settings > Intelligence, after Web search, names wh
 
 The Codex and Grok rows start on.
 The OpenRouter row starts off, because each picture costs money: turning it on is the person's yes to that (`imageRowAllowed`).
-`SettingsStore` is the one writer of the choice (`getImageGeneration`, `setImageGenerationRow`) under the key `image-generation`, which keeps only a row the person switched; a row never switched is as it starts, and a row a newer build added is kept as it is.
+`SettingsStore` is the one writer of the choice (`getImageGeneration`,
+`setImageGenerationRow`) under the key `image-generation`,
+which keeps only a row the person switched;
+a row never switched is as it starts,
+and a row a newer build added is kept as it is.
 The renderer reads and writes it through `gm:settings:image-generation:get` and `gm:settings:image-generation:set` (`src/shared/channels/settings.ts`),
 and the list is drawn by `ImageGenerationSection.tsx`,
 read again whenever the accounts or allowance readings here or on a computer that runs work change.
 The rows shown and their switches are one function, `imageGenerationView` (`src/shared/imageGeneration.ts`); with no row the list takes no room.
 Each row is a Settings row with a switch, so Tab reaches it and Space turns it on or off.
-A view from before the `grok-pictures` change (`src/shared/contract-changes/grok-pictures.md`) reads the row ids as a closed set, so it gets the list without the Grok row, and a view from before `openrouter-pictures` without the OpenRouter row (`pictureRowsFor`, `src/core/connection/grokPicturesCompatibility.ts`).
+A view from before the `grok-pictures` change (`src/shared/contract-changes/grok-pictures.md`) reads the row ids as a closed set,
+so it gets the list without the Grok row,
+and a view from before `openrouter-pictures` without the OpenRouter row (`pictureRowsFor`,
+`src/core/connection/grokPicturesCompatibility.ts`).
 
 The phone shows no Image generation list: turning it on or off stays on the computer (`docs/ios.md`).
 
@@ -48,7 +55,11 @@ when it opens and all of these hold (`studioImages`,
   or an OpenRouter account (`imageAccountServes`,
   `src/shared/imageGeneration.ts`);
 - the helper is not an unsafe data reader, which writes no file;
-- on a computer that runs work, that computer's hello lists the `image-generation` change (`src/shared/contract-changes/image-generation.md`), and its Grok subscriptions count only when its hello also lists `grok-pictures`, and its OpenRouter accounts only when it lists `openrouter-pictures`, so an older computer is never served either.
+- on a computer that runs work,
+  that computer's hello lists the `image-generation` change (`src/shared/contract-changes/image-generation.md`),
+  and its Grok subscriptions count only when its hello also lists `grok-pictures`,
+  and its OpenRouter accounts only when it lists `openrouter-pictures`,
+  so an older computer is never served either.
 
 The home reads each computer's accounts and allowance the same way, through the computer port's `signIns` side (`ComputerPort.atMachine`, `src/core/computers/computers.ts`): its own as they stand, another computer's as it last said them.
 After the home restarts, a computer says them again as it connects, and a resume there asks for them first, so a helper opened there again is served as before.
@@ -79,12 +90,32 @@ An OpenRouter account may make a picture until the spending budget the person ga
    then Grok subscriptions,
    then OpenRouter accounts, the helper's own one too, so a plan already paid for is used before a picture costs money. xAI answers only JPEG pictures and has no transparent background,
    so a `.png` path or a transparent background goes to Codex or OpenRouter (`imageRowMakes`).
-   With none it names why for each row in fixed words, OpenRouter only while an account of it is on: the switch is off, the picture is one Grok cannot make, the plan is Free or was refused, the Grok meter was not read, or the allowance is spent; with every switch off, or no account on, it says that alone.
+   With none it names why for each row in fixed words,
+   OpenRouter only while an account of it is on:
+   the switch is off,
+   the picture is one Grok cannot make,
+   the plan is Free or was refused,
+   the Grok meter was not read,
+   or the allowance is spent;
+   with every switch off,
+   or no account on,
+   it says that alone.
    A home that cannot be asked for the switches has words of its own, and nothing is sent.
 3. Before each later account it reads the switches and that account again, so a switch turned off or an allowance spent meanwhile stops it.
-4. On a Codex account it runs one picture session (`runCodexImage`, `src/core/pi/codexImage.ts`), on the cheapest Codex model work may use, at low thinking; on a Grok subscription or an OpenRouter account it sends one request (`runGrokImage`, `runOpenRouterImage`, below).
+4. On a Codex account it runs one picture session (`runCodexImage`,
+   `src/core/pi/codexImage.ts`),
+   on the cheapest Codex model work may use,
+   at low thinking;
+   on a Grok subscription or an OpenRouter account it sends one request (`runGrokImage`,
+   `runOpenRouterImage`,
+   below).
 5. A Codex account with no Codex model in use or no picture session to open is passed over without a request; "no Codex model is in use" stands only when no other account drew.
-   Of the requests sent, only a limit, an OpenRouter balance too low or an OpenRouter key refused passes the call to the next account; any other failure is the picture's own, and the helper reads fixed words for it, never the provider's.
+   Of the requests sent,
+   only a limit,
+   an OpenRouter balance too low or an OpenRouter key refused passes the call to the next account;
+   any other failure is the picture's own,
+   and the helper reads fixed words for it,
+   never the provider's.
 
 The picture is checked to be a whole picture in the path's format and written as a new file that never replaces one (`writeNewFile`),
 and the answer names the service that made it and gives the path,
@@ -130,18 +161,30 @@ Only the prompt and the reference pictures leave the computer, to xAI.
 
 ## The OpenRouter request
 
-`runOpenRouterImage` (`src/core/image/openRouterImage.ts`) sends one request to OpenRouter's images endpoint, `https://openrouter.ai/api/v1/images` ([its guide](https://openrouter.ai/docs/guides/overview/multimodal/image-generation)), with the account's own key.
-Its body (`openRouterImageBody`) asks for one picture from `openai/gpt-image-2.6-flare`, the model OpenRouter's own image tool uses by default, in the path's format, with the asked background, the size as an aspect ratio as for Grok, and the reference pictures as `data:` addresses in `input_references`.
+`runOpenRouterImage` (`src/core/image/openRouterImage.ts`) sends one request to OpenRouter's images endpoint,
+`https://openrouter.ai/api/v1/images` ([its guide](https://openrouter.ai/docs/guides/overview/multimodal/image-generation)),
+with the account's own key.
+Its body (`openRouterImageBody`) asks for one picture from `openai/gpt-image-2.6-flare`,
+the model OpenRouter's own image tool uses by default,
+in the path's format,
+with the asked background,
+the size as an aspect ratio as for Grok,
+and the reference pictures as `data:` addresses in `input_references`.
 It always names `quality` `medium`, because the quality alone can change a picture's price by ten times.
 A status is read by its code only: 401 is a key refused, 402 a balance too low, 403 the key's own limit or a prompt declined, 429 a limit, and 400, 404, 413 and 422 an unsupported request.
-OpenRouter answers 402 while $1 or less is left, whatever the picture costs ([its page on image errors](https://openrouter.ai/blog/tutorials/image-generation-models/)), and the helper's fixed words say so.
+OpenRouter answers 402 while $1 or less is left,
+whatever the picture costs ([its page on image errors](https://openrouter.ai/blog/tutorials/image-generation-models/)),
+and the helper's fixed words say so.
 
 Only the prompt and the reference pictures leave the computer, to OpenRouter and through it to OpenAI.
 
 ## Usage and Activity
 
 What a picture session spent is booked on the account it ran on, under the task that asked (`recordUsage`, `docs/usage.md`): its turns' usage, with the image tool's own tokens, which the Responses API reports apart (`response.tool_usage.image_gen`), added to its input and output.
-A Grok request is booked with the cost xAI reports in its answer's `usage.cost_in_usd_ticks` (ten billion ticks to the dollar, `grokUsage`), and an OpenRouter request with the dollars in its answer's `usage.cost`, which a spending budget on that account counts.
+A Grok request is booked with the cost xAI reports in its answer's `usage.cost_in_usd_ticks` (ten billion ticks to the dollar,
+`grokUsage`),
+and an OpenRouter request with the dollars in its answer's `usage.cost`,
+which a spending budget on that account counts.
 A Codex picture's image tokens' estimated cost is priced at the listed rates of `gpt-image-2.6-sunburst`,
 the API's default picture model,
 which Pi's catalog keeps only among OpenRouter's image models (`openrouter`,

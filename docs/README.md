@@ -146,7 +146,12 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `codex-client.md`: using a saved Codex reset through the Codex CLI the person installed.
 - `web-search.md`: the Web search list, which source a helper's search uses, and what each source receives.
 - `game-assets.md`: a game's art and sound: the asset folder, the checks, license rules, the limit for paid jobs and the import into engines.
-- `image-generation.md`: the Image generation list, which helper is served `generate_image`, and what one picture sends to OpenAI through a Codex plan to xAI through a Grok subscription, or to OpenRouter.
+- `image-generation.md`:
+  the Image generation list,
+  which helper is served `generate_image`,
+  and what one picture sends to OpenAI through a Codex plan,
+  to xAI through a Grok subscription,
+  or to OpenRouter.
 - `account-evaluation.md`: signed-in account evaluations, a developer tool.
 
 ## Devices and other computers
