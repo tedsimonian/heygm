@@ -164,7 +164,7 @@ function Step({
 }
 
 /** Many such buttons stand on one page, so the spoken name adds what each opens after the words it shows. */
-const OpenPage = ({
+export const OpenPage = ({
   page,
   what,
   words = m.gameGuideOpen(),

@@ -646,11 +646,11 @@
   cursor: pointer;
 }
 .fm-store-cut b,
-.fm-store-guide label b,
-.fm-store-guide label small {
+.fm-store-guide li b,
+.fm-store-guide li small {
   display: block;
 }
-.fm-store-guide label small {
+.fm-store-guide li small {
   font-size: var(--text-sm);
   color: var(--fg-2);
 }

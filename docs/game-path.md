@@ -256,6 +256,18 @@ New Game+ has no questions, because it never ends and never shows as done.
 Its page starts the work that comes back again and again (`LIVE_ASKS`): sort what players say, fix a crash, make an update.
 **Build a new part** goes back to Build as after a demo, and marks Polish and Release as needing a look, because the new part is polished and released too.
 
+### An update in each store
+
+Under what players said, each store the person picked has a closed row with the way an update goes there (`StoreUpdates.tsx`): try it, send it, post the patch notes, and go back from a bad one.
+Each step has one line on what this store asks, and a button for the store's own page.
+Nothing is ticked, because every update takes the same steps again.
+
+- The pages are in `src/shared/game/storeUpdates.ts`, read on the date in `STORE_UPDATES_AS_OF`, which the screen shows.
+  Read them all again before moving that date.
+  They are plain text, so they cost no model.
+- Epic's public pages say nothing about patch notes, so Epic has no such step.
+- For a console store the screen points to the maker's own pages, and for a place the person described to the GM.
+
 A step ends with its checks (`stepChecks`).
 A check is done, missing, or not tested: what nobody tried is never called done.
 A step with something missing can still be left, is saved as skipped and stays marked in the bar.

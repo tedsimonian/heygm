@@ -138477,6 +138477,917 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This is too long. Nothing is cut off, so please make it shorter.`;
   }
+  function gameUpdateBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إذا أفسد التحديث شيئًا`;
+      case "cs":
+        return `Když aktualizace něco rozbije`;
+      case "de":
+        return `Wenn das Update etwas kaputt macht`;
+      case "es":
+        return `Si la actualización rompe algo`;
+      case "fr":
+        return `Si la mise à jour casse quelque chose`;
+      case "ja":
+        return `アップデートで何かが壊れたら`;
+      case "ko":
+        return `업데이트가 무언가를 망가뜨렸다면`;
+      case "pl":
+        return `Jeśli aktualizacja coś zepsuje`;
+      case "pt-BR":
+        return `Se a atualização quebrar algo`;
+      case "ru":
+        return `Если обновление что-то сломало`;
+      case "vi":
+        return `Nếu bản cập nhật làm hỏng gì đó`;
+      case "zh-Hans":
+        return `如果更新弄坏了什么`;
+      case "zh-Hant":
+        return `如果更新弄壞了什麼`;
+      case "en-XA":
+        return `[Îƒ ţĥé ûþðáţé ƀŕéáķš šöɱéţĥîñĝ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮If the update breaks something‬`;
+    }
+    return `If the update breaks something`;
+  }
+  function gameUpdateBackEpic() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ارفع النسخة الأقدم مرة أخرى واجعلها النشطة، بالنوع Bugfix.`;
+      case "cs":
+        return `Nahrajte starší sestavení znovu a nastavte ho jako aktivní, s typem Bugfix.`;
+      case "de":
+        return `Lade den älteren Build noch einmal hoch und mach ihn als Bugfix zum aktiven.`;
+      case "es":
+        return `Sube otra vez la build anterior y ponla como activa, como Bugfix.`;
+      case "fr":
+        return `Envoyez à nouveau l’ancien build et rendez-le actif, avec le type Bugfix.`;
+      case "ja":
+        return `前のビルドをもう一度アップロードし、Bugfix として有効にします。`;
+      case "ko":
+        return `이전 빌드를 다시 올리고 Bugfix로 활성 빌드로 만드세요.`;
+      case "pl":
+        return `Wyślij starszą kompilację jeszcze raz i ustaw ją jako aktywną, z typem Bugfix.`;
+      case "pt-BR":
+        return `Envie a build anterior de novo e deixe-a ativa, como Bugfix.`;
+      case "ru":
+        return `Загрузите прошлую сборку ещё раз и сделайте её активной, с типом Bugfix.`;
+      case "vi":
+        return `Tải bản dựng cũ lên lần nữa và đặt làm bản đang dùng, với loại Bugfix.`;
+      case "zh-Hans":
+        return `重新上传旧构建，以 Bugfix 类型设为当前构建。`;
+      case "zh-Hant":
+        return `重新上傳舊組建，以 Bugfix 類型設為目前的組建。`;
+      case "en-XA":
+        return `[Ûþļöáð ţĥé öļðéŕ ƀûîļð áĝáîñ áñð ɱáķé îţ ţĥé áçţîṽé öñé, áš á Ɓûĝƒîẋ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Upload the older build again and make it the active one, as a Bugfix.‬`;
+    }
+    return `Upload the older build again and make it the active one, as a Bugfix.`;
+  }
+  function gameUpdateBackGooglePlay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقف الطرح، فيحصل اللاعبون الجدد على الإصدار السابق. ومن لديه التحديث يبقى عنده حتى ترسل إصلاحًا برقم إصدار أعلى.`;
+      case "cs":
+        return `Zastavte vydávání a noví hráči dostanou předchozí verzi. Kdo už aktualizaci má, tomu zůstane, dokud nepošlete opravu s vyšším číslem verze.`;
+      case "de":
+        return `Halte den Rollout an, dann bekommen neue Spieler die Version davor. Wer das Update schon hat, behält es, bis du eine Korrektur mit höherer Versionsnummer schickst.`;
+      case "es":
+        return `Detén el lanzamiento y los jugadores nuevos recibirán la versión anterior. Quien ya tiene la actualización la conserva hasta que envíes un arreglo con un número de versión más alto.`;
+      case "fr":
+        return `Arrêtez le déploiement, et les nouveaux joueurs reçoivent la version d’avant. Ceux qui ont la mise à jour la gardent jusqu’à ce que vous envoyiez une correction avec un numéro de version plus élevé.`;
+      case "ja":
+        return `公開を止めると、新しいプレイヤーには前のバージョンが届きます。アップデート済みの人には、より大きいバージョン番号の修正を出すまでそのまま残ります。`;
+      case "ko":
+        return `출시를 멈추면 새 플레이어는 이전 버전을 받아요. 이미 업데이트한 사람은 더 높은 버전 번호의 수정을 보낼 때까지 그대로예요.`;
+      case "pl":
+        return `Zatrzymaj wdrażanie, a nowi gracze dostaną poprzednią wersję. Kto ma już aktualizację, zachowa ją, dopóki nie wyślesz poprawki z wyższym numerem wersji.`;
+      case "pt-BR":
+        return `Pare o lançamento, e novos jogadores recebem a versão anterior. Quem já tem a atualização fica com ela até você enviar uma correção com um número de versão maior.`;
+      case "ru":
+        return `Остановите выпуск, и новые игроки получат прошлую версию. У тех, кто уже обновился, обновление останется, пока вы не отправите исправление с номером версии выше.`;
+      case "vi":
+        return `Dừng phát hành, và người chơi mới nhận phiên bản trước đó. Người đã có bản cập nhật vẫn giữ nó cho đến khi bạn gửi bản sửa có số phiên bản cao hơn.`;
+      case "zh-Hans":
+        return `停止发布后，新玩家会得到之前的版本。已经更新的人会一直保留它，直到你发出版本号更高的修复。`;
+      case "zh-Hant":
+        return `停止發布後，新玩家會拿到之前的版本。已經更新的人會一直保留它，直到你送出版本號更高的修復。`;
+      case "en-XA":
+        return `[Šţöþ ţĥé ŕöļļöûţ, áñð ñéŵ þļáýéŕš ĝéţ ţĥé ṽéŕšîöñ ƀéƒöŕé. Þéöþļé ŵĥö ĥáṽé ţĥé ûþðáţé ķééþ îţ ûñţîļ ýöû šéñð á ƒîẋ ŵîţĥ á ĥîĝĥéŕ ṽéŕšîöñ ñûɱƀéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stop the rollout, and new players get the version before. People who have the update keep it until you send a fix with a higher version number.‬`;
+    }
+    return `Stop the rollout, and new players get the version before. People who have the update keep it until you send a fix with a higher version number.`;
+  }
+  function gameUpdateBackItch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد زر للرجوع. ارفع الملف الأقدم مرة أخرى.`;
+      case "cs":
+        return `Tlačítko pro návrat tu není. Nahrajte starší soubor znovu.`;
+      case "de":
+        return `Es gibt keinen Knopf zum Zurückgehen. Lade die ältere Datei noch einmal hoch.`;
+      case "es":
+        return `No hay un botón para volver atrás. Sube otra vez el archivo anterior.`;
+      case "fr":
+        return `Il n’y a pas de bouton pour revenir en arrière. Envoyez à nouveau l’ancien fichier.`;
+      case "ja":
+        return `元に戻すボタンはありません。前のファイルをもう一度アップロードしてください。`;
+      case "ko":
+        return `되돌리는 버튼은 없어요. 이전 파일을 다시 올리세요.`;
+      case "pl":
+        return `Nie ma przycisku powrotu. Wyślij starszy plik jeszcze raz.`;
+      case "pt-BR":
+        return `Não há botão para voltar. Envie o arquivo anterior de novo.`;
+      case "ru":
+        return `Кнопки возврата нет. Загрузите прошлый файл ещё раз.`;
+      case "vi":
+        return `Không có nút quay lại. Hãy tải tệp cũ lên lần nữa.`;
+      case "zh-Hans":
+        return `没有退回按钮。请重新上传旧文件。`;
+      case "zh-Hant":
+        return `沒有退回按鈕。請重新上傳舊檔案。`;
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö ƀûţţöñ ƒöŕ ĝöîñĝ ƀáçķ. Ûþļöáð ţĥé öļðéŕ ƒîļé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no button for going back. Upload the older file again.‬`;
+    }
+    return `There is no button for going back. Upload the older file again.`;
+  }
+  function gameUpdateBackSaves() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأكد أولًا من أن الإصدار الأقدم يفتح الملفات المحفوظة من الإصدار الجديد.`;
+      case "cs":
+        return `Nejdřív ověřte, že starší verze otevře uložené hry z nové.`;
+      case "de":
+        return `Prüfe vorher, dass die ältere Version Spielstände der neuen öffnet.`;
+      case "es":
+        return `Comprueba antes que la versión anterior abre las partidas de la nueva.`;
+      case "fr":
+        return `Vérifiez d’abord que l’ancienne version ouvre les sauvegardes de la nouvelle.`;
+      case "ja":
+        return `先に、前のバージョンで新しいセーブが開けるか確かめてください。`;
+      case "ko":
+        return `먼저 이전 버전에서 새 버전의 저장 파일이 열리는지 확인하세요.`;
+      case "pl":
+        return `Najpierw sprawdź, czy starsza wersja otwiera zapisy z nowej.`;
+      case "pt-BR":
+        return `Confira antes se a versão anterior abre os jogos salvos da nova.`;
+      case "ru":
+        return `Сначала проверьте, что прошлая версия открывает сохранения из новой.`;
+      case "vi":
+        return `Trước hết, kiểm tra phiên bản cũ mở được bản lưu từ bản mới.`;
+      case "zh-Hans":
+        return `先确认旧版本能打开新版本的存档。`;
+      case "zh-Hant":
+        return `先確認舊版本能開啟新版本的存檔。`;
+      case "en-XA":
+        return `[Çĥéçķ ƒîŕšţ ţĥáţ ţĥé öļðéŕ ṽéŕšîöñ öþéñš šáṽéš ƒŕöɱ ţĥé ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Check first that the older version opens saves from the new one.‬`;
+    }
+    return `Check first that the older version opens saves from the new one.`;
+  }
+  function gameUpdateBackSteam() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انشر النسخة الأقدم مرة أخرى على الفرع الافتراضي.`;
+      case "cs":
+        return `Spusťte znovu starší sestavení ve výchozí větvi.`;
+      case "de":
+        return `Schalte den älteren Build im Default-Branch wieder live.`;
+      case "es":
+        return `Activa otra vez la build anterior en la rama predeterminada.`;
+      case "fr":
+        return `Réactivez l’ancien build sur la branche par défaut.`;
+      case "ja":
+        return `前のビルドを、デフォルトブランチでもう一度公開します。`;
+      case "ko":
+        return `이전 빌드를 기본 브랜치에 다시 공개하세요.`;
+      case "pl":
+        return `Ustaw ponownie starszą kompilację w gałęzi domyślnej.`;
+      case "pt-BR":
+        return `Ative de novo a build anterior no branch padrão.`;
+      case "ru":
+        return `Снова сделайте прошлую сборку активной в ветке по умолчанию.`;
+      case "vi":
+        return `Đặt lại bản dựng cũ lên nhánh mặc định.`;
+      case "zh-Hans":
+        return `在默认分支重新上线旧构建。`;
+      case "zh-Hant":
+        return `在預設分支重新上線舊組建。`;
+      case "en-XA":
+        return `[Šéţ ţĥé öļðéŕ ƀûîļð ļîṽé áĝáîñ öñ ţĥé ðéƒáûļţ ƀŕáñçĥ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Set the older build live again on the default branch.‬`;
+    }
+    return `Set the older build live again on the default branch.`;
+  }
+  function gameUpdateBackWebsite() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احتفظ بالإصدار الأقدم في مجلد خاص به، وأعده إلى مكانه.`;
+      case "cs":
+        return `Nechte si starší verzi ve vlastní složce a vraťte ji zpátky.`;
+      case "de":
+        return `Behalte die ältere Version in einem eigenen Ordner und stell sie wieder online.`;
+      case "es":
+        return `Guarda la versión anterior en una carpeta propia y vuelve a ponerla.`;
+      case "fr":
+        return `Gardez l’ancienne version dans un dossier à part et remettez-la en place.`;
+      case "ja":
+        return `前のバージョンを別のフォルダーに残しておき、元に戻してください。`;
+      case "ko":
+        return `이전 버전을 별도 폴더에 보관해 두고 다시 올리세요.`;
+      case "pl":
+        return `Trzymaj starszą wersję w osobnym folderze i przywróć ją.`;
+      case "pt-BR":
+        return `Guarde a versão anterior em uma pasta própria e coloque-a de volta.`;
+      case "ru":
+        return `Храните прошлую версию в отдельной папке и верните её на место.`;
+      case "vi":
+        return `Giữ phiên bản cũ trong một thư mục riêng và đưa nó trở lại.`;
+      case "zh-Hans":
+        return `把旧版本单独放在一个文件夹里，需要时放回去。`;
+      case "zh-Hant":
+        return `把舊版本單獨放在一個資料夾裡，需要時放回去。`;
+      case "en-XA":
+        return `[Ķééþ ţĥé öļðéŕ ṽéŕšîöñ îñ á ƒöļðéŕ öƒ îţš öŵñ, áñð þûţ îţ ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep the older version in a folder of its own, and put it back.‬`;
+    }
+    return `Keep the older version in a folder of its own, and put it back.`;
+  }
+  function gameUpdateChecked(input2) {
+    const date2 = input2.date;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قُرئت من صفحات المتاجر نفسها في ${date2}. تغيّر المتاجر قواعدها، فانظر مرة أخرى قبل أن ترسل أي شيء.`;
+      case "cs":
+        return `Přečteno na stránkách obchodů ${date2}. Obchody svá pravidla mění, proto se před odesláním podívejte znovu.`;
+      case "de":
+        return `Am ${date2} auf den Seiten der Stores gelesen. Stores ändern ihre Regeln, also sieh noch einmal nach, bevor du etwas abschickst.`;
+      case "es":
+        return `Leído en las páginas de las tiendas el ${date2}. Las tiendas cambian sus reglas, así que vuelve a mirar antes de enviar nada.`;
+      case "fr":
+        return `Lu sur les pages des boutiques le ${date2}. Les boutiques changent leurs règles : vérifiez encore avant d’envoyer quoi que ce soit.`;
+      case "ja":
+        return `${date2} にストア自身のページで確かめました。ストアの決まりは変わるので、出す前にもう一度見てください。`;
+      case "ko":
+        return `${date2}에 스토어의 자체 페이지에서 확인했어요. 스토어는 규칙을 바꾸니, 내보내기 전에 다시 확인하세요.`;
+      case "pl":
+        return `Przeczytane na stronach sklepów ${date2}. Sklepy zmieniają zasady, więc sprawdź jeszcze raz, zanim coś wyślesz.`;
+      case "pt-BR":
+        return `Lido nas páginas das lojas em ${date2}. As lojas mudam suas regras, então confira de novo antes de enviar qualquer coisa.`;
+      case "ru":
+        return `Прочитано на страницах магазинов ${date2}. Магазины меняют правила, поэтому проверьте ещё раз перед отправкой.`;
+      case "vi":
+        return `Đọc trên trang của chính các cửa hàng ngày ${date2}. Cửa hàng hay đổi quy định, nên hãy xem lại trước khi gửi bất cứ thứ gì.`;
+      case "zh-Hans":
+        return `${date2} 在商店自己的页面上读到。商店会改规则，发送前请再看一次。`;
+      case "zh-Hant":
+        return `${date2} 在商店自己的頁面上讀到。商店會改規則，傳送前請再看一次。`;
+      case "en-XA":
+        return `[Ŕéáð öñ ţĥé šţöŕéš' öŵñ þáĝéš öñ ${date2}. Šţöŕéš çĥáñĝé ţĥéîŕ ŕûļéš, šö ļööķ áĝáîñ ƀéƒöŕé ýöû šéñð áñýţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read on the stores' own pages on ‬${date2}‮. Stores change their rules, so look again before you send anything.‬`;
+    }
+    return `Read on the stores' own pages on ${date2}. Stores change their rules, so look again before you send anything.`;
+  }
+  function gameUpdateConsole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطوات التحديث موجودة في صفحات صانع جهاز الألعاب.`;
+      case "cs":
+        return `Kroky pro aktualizaci najdete na stránkách výrobce své konzole.`;
+      case "de":
+        return `Die Schritte für ein Update stehen auf den Seiten deines Konsolenherstellers.`;
+      case "es":
+        return `Las páginas del fabricante de tu consola tienen los pasos para una actualización.`;
+      case "fr":
+        return `Les pages du fabricant de votre console donnent les étapes d’une mise à jour.`;
+      case "ja":
+        return `アップデートの手順は、ゲーム機メーカーのページにあります。`;
+      case "ko":
+        return `업데이트 단계는 콘솔 제조사의 페이지에 있어요.`;
+      case "pl":
+        return `Kroki aktualizacji są na stronach producenta twojej konsoli.`;
+      case "pt-BR":
+        return `As páginas do fabricante do seu console têm os passos para uma atualização.`;
+      case "ru":
+        return `Шаги для обновления есть на страницах производителя вашей консоли.`;
+      case "vi":
+        return `Trang của hãng máy chơi game có các bước để cập nhật.`;
+      case "zh-Hans":
+        return `更新的步骤在你的主机厂商自己的页面上。`;
+      case "zh-Hant":
+        return `更新的步驟在你的主機廠商自己的頁面上。`;
+      case "en-XA":
+        return `[Ýöûŕ çöñšöļé ɱáķéŕ'š öŵñ þáĝéš ĥáṽé ţĥé šţéþš ƒöŕ áñ ûþðáţé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your console maker's own pages have the steps for an update.‬`;
+    }
+    return `Your console maker's own pages have the steps for an update.`;
+  }
+  function gameUpdateFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احتفظ أولًا بملفات الإصدار الذي يلعبه الناس الآن. تأكد من أن ملفًا محفوظًا قديمًا يُفتح في الإصدار الجديد.`;
+      case "cs":
+        return `Nejdřív si nechte soubory verze, kterou lidé hrají teď. Ověřte, že se stará uložená hra v nové verzi otevře.`;
+      case "de":
+        return `Behalte zuerst die Dateien der Version, die die Leute jetzt spielen. Prüfe, dass ein alter Spielstand in der neuen aufgeht.`;
+      case "es":
+        return `Guarda primero los archivos de la versión que la gente juega ahora. Comprueba que una partida antigua se abre en la nueva.`;
+      case "fr":
+        return `Gardez d’abord les fichiers de la version que les gens jouent maintenant. Vérifiez qu’une ancienne sauvegarde s’ouvre dans la nouvelle.`;
+      case "ja":
+        return `まず、今遊ばれているバージョンのファイルを残してください。古いセーブが新しいバージョンで開けるか確かめてください。`;
+      case "ko":
+        return `먼저 지금 사람들이 플레이하는 버전의 파일을 보관하세요. 예전 저장 파일이 새 버전에서 열리는지 확인하세요.`;
+      case "pl":
+        return `Najpierw zachowaj pliki wersji, w którą ludzie grają teraz. Sprawdź, czy stary zapis otwiera się w nowej.`;
+      case "pt-BR":
+        return `Guarde primeiro os arquivos da versão que as pessoas jogam agora. Confira se um jogo salvo antigo abre na nova.`;
+      case "ru":
+        return `Сначала сохраните файлы версии, в которую играют сейчас. Проверьте, что старое сохранение открывается в новой.`;
+      case "vi":
+        return `Trước tiên, hãy giữ tệp của phiên bản mọi người đang chơi. Kiểm tra bản lưu cũ mở được trong bản mới.`;
+      case "zh-Hans":
+        return `先保留大家现在在玩的版本的文件。确认旧存档能在新版本里打开。`;
+      case "zh-Hant":
+        return `先保留大家現在在玩的版本的檔案。確認舊存檔能在新版本裡開啟。`;
+      case "en-XA":
+        return `[Ƒîŕšţ ķééþ ţĥé ƒîļéš öƒ ţĥé ṽéŕšîöñ þéöþļé þļáý ñöŵ. Çĥéçķ ţĥáţ áñ öļð šáṽé öþéñš îñ ţĥé ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮First keep the files of the version people play now. Check that an old save opens in the new one.‬`;
+    }
+    return `First keep the files of the version people play now. Check that an old save opens in the new one.`;
+  }
+  function gameUpdateNotes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انشر ملاحظات التحديث`;
+      case "cs":
+        return `Zveřejněte poznámky k vydání`;
+      case "de":
+        return `Veröffentliche die Patch Notes`;
+      case "es":
+        return `Publica las notas del parche`;
+      case "fr":
+        return `Publiez les notes de mise à jour`;
+      case "ja":
+        return `パッチノートを載せる`;
+      case "ko":
+        return `패치 노트 올리기`;
+      case "pl":
+        return `Opublikuj informacje o zmianach`;
+      case "pt-BR":
+        return `Publique as notas da atualização`;
+      case "ru":
+        return `Опубликуйте список изменений`;
+      case "vi":
+        return `Đăng ghi chú cập nhật`;
+      case "zh-Hans":
+        return `发布更新说明`;
+      case "zh-Hant":
+        return `發布更新說明`;
+      case "en-XA":
+        return `[Þöšţ ţĥé þáţçĥ ñöţéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Post the patch notes‬`;
+    }
+    return `Post the patch notes`;
+  }
+  function gameUpdateNotesGooglePlay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `500 حرف على الأكثر في كل لغة.`;
+      case "cs":
+        return `Nejvýš 500 znaků v každém jazyce.`;
+      case "de":
+        return `Höchstens 500 Zeichen in jeder Sprache.`;
+      case "es":
+        return `Como máximo 500 caracteres en cada idioma.`;
+      case "fr":
+        return `Au plus 500 caractères dans chaque langue.`;
+      case "ja":
+        return `1つの言語につき500文字まで。`;
+      case "ko":
+        return `언어마다 최대 500자.`;
+      case "pl":
+        return `Najwyżej 500 znaków w każdym języku.`;
+      case "pt-BR":
+        return `No máximo 500 caracteres em cada idioma.`;
+      case "ru":
+        return `Не больше 500 знаков на каждом языке.`;
+      case "vi":
+        return `Tối đa 500 ký tự cho mỗi ngôn ngữ.`;
+      case "zh-Hans":
+        return `每种语言最多 500 个字符。`;
+      case "zh-Hant":
+        return `每種語言最多 500 個字元。`;
+      case "en-XA":
+        return `[Åţ ɱöšţ 500 çĥáŕáçţéŕš îñ éáçĥ ļáñĝûáĝé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮At most 500 characters in each language.‬`;
+    }
+    return `At most 500 characters in each language.`;
+  }
+  function gameUpdateNotesItch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب منشورًا في devlog. يراه متابعوك.`;
+      case "cs":
+        return `Napište příspěvek do devlogu. Vaši sledující ho uvidí.`;
+      case "de":
+        return `Schreib einen Devlog-Beitrag. Deine Follower sehen ihn.`;
+      case "es":
+        return `Escribe una entrada en el devlog. Tus seguidores la ven.`;
+      case "fr":
+        return `Écrivez un billet de devlog. Vos abonnés le voient.`;
+      case "ja":
+        return `devlog に記事を書きます。フォロワーに表示されます。`;
+      case "ko":
+        return `devlog 글을 쓰세요. 팔로워에게 보여요.`;
+      case "pl":
+        return `Napisz wpis w devlogu. Zobaczą go osoby, które cię obserwują.`;
+      case "pt-BR":
+        return `Escreva um post no devlog. Seus seguidores veem.`;
+      case "ru":
+        return `Напишите запись в девлоге. Её увидят ваши подписчики.`;
+      case "vi":
+        return `Viết một bài devlog. Người theo dõi bạn sẽ thấy.`;
+      case "zh-Hans":
+        return `写一篇 devlog。关注你的人会看到。`;
+      case "zh-Hant":
+        return `寫一篇 devlog。追蹤你的人會看到。`;
+      case "en-XA":
+        return `[Ŵŕîţé á ðéṽļöĝ þöšţ. Ýöûŕ ƒöļļöŵéŕš šéé îţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Write a devlog post. Your followers see it.‬`;
+    }
+    return `Write a devlog post. Your followers see it.`;
+  }
+  function gameUpdateNotesSteam() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اربطها بالنسخة الجديدة ليجدها اللاعبون.`;
+      case "cs":
+        return `Propojte je s novým sestavením, aby je hráči našli.`;
+      case "de":
+        return `Verknüpfe sie mit dem neuen Build, damit Spieler sie finden.`;
+      case "es":
+        return `Enlázalas a la build nueva, para que los jugadores las encuentren.`;
+      case "fr":
+        return `Liez-les au nouveau build, pour que les joueurs les trouvent.`;
+      case "ja":
+        return `新しいビルドにリンクすると、プレイヤーが見つけられます。`;
+      case "ko":
+        return `새 빌드에 연결하면 플레이어가 찾을 수 있어요.`;
+      case "pl":
+        return `Połącz je z nową kompilacją, żeby gracze je znaleźli.`;
+      case "pt-BR":
+        return `Vincule as notas à nova build, para os jogadores as encontrarem.`;
+      case "ru":
+        return `Свяжите его с новой сборкой, чтобы игроки его нашли.`;
+      case "vi":
+        return `Liên kết ghi chú với bản dựng mới để người chơi tìm thấy.`;
+      case "zh-Hans":
+        return `把说明关联到新构建，玩家才能找到。`;
+      case "zh-Hant":
+        return `把說明連結到新組建，玩家才能找到。`;
+      case "en-XA":
+        return `[Ļîñķ ţĥéɱ ţö ţĥé ñéŵ ƀûîļð, šö þļáýéŕš ƒîñð ţĥéɱ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Link them to the new build, so players find them.‬`;
+    }
+    return `Link them to the new build, so players find them.`;
+  }
+  function gameUpdateNotesWebsite() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اعرضها في قائمة اللعبة.`;
+      case "cs":
+        return `Ukažte je v nabídce hry.`;
+      case "de":
+        return `Zeig sie im Menü des Spiels.`;
+      case "es":
+        return `Muéstralas en el menú del juego.`;
+      case "fr":
+        return `Affichez-les dans le menu du jeu.`;
+      case "ja":
+        return `ゲームのメニューに表示してください。`;
+      case "ko":
+        return `게임 메뉴에 보여 주세요.`;
+      case "pl":
+        return `Pokaż je w menu gry.`;
+      case "pt-BR":
+        return `Mostre as notas no menu do jogo.`;
+      case "ru":
+        return `Покажите его в меню игры.`;
+      case "vi":
+        return `Hiện ghi chú trong menu của trò chơi.`;
+      case "zh-Hans":
+        return `显示在游戏的菜单里。`;
+      case "zh-Hant":
+        return `顯示在遊戲的選單裡。`;
+      case "en-XA":
+        return `[Šĥöŵ ţĥéɱ îñ ţĥé ĝáɱé'š ɱéñû. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show them in the game's menu.‬`;
+    }
+    return `Show them in the game's menu.`;
+  }
+  function gameUpdateSend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسله إلى لاعبيك`;
+      case "cs":
+        return `Pošlete ji hráčům`;
+      case "de":
+        return `Schick es an deine Spieler`;
+      case "es":
+        return `Envíala a tus jugadores`;
+      case "fr":
+        return `Envoyez-la à vos joueurs`;
+      case "ja":
+        return `プレイヤーに届ける`;
+      case "ko":
+        return `플레이어에게 보내기`;
+      case "pl":
+        return `Wyślij ją graczom`;
+      case "pt-BR":
+        return `Envie para seus jogadores`;
+      case "ru":
+        return `Отправьте его игрокам`;
+      case "vi":
+        return `Gửi đến người chơi`;
+      case "zh-Hans":
+        return `发给玩家`;
+      case "zh-Hant":
+        return `發給玩家`;
+      case "en-XA":
+        return `[Šéñð îţ ţö ýöûŕ þļáýéŕš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Send it to your players‬`;
+    }
+    return `Send it to your players`;
+  }
+  function gameUpdateSendEpic() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحديث الذي يصلح شيئًا فقط يُنشر دون فحص جديد: اختر النوع Bugfix. أما أي جديد فيُفحص أولًا.`;
+      case "cs":
+        return `Aktualizace, která jen něco opravuje, vyjde bez nové kontroly: jako typ vyberte Bugfix. Vše nové se nejdřív kontroluje.`;
+      case "de":
+        return `Ein Update, das nur etwas repariert, geht ohne neue Prüfung live: Wähle Bugfix als Typ. Alles Neue wird vorher geprüft.`;
+      case "es":
+        return `Una actualización que solo arregla algo sale sin otra revisión: elige Bugfix como tipo. Todo lo nuevo se revisa antes.`;
+      case "fr":
+        return `Une mise à jour qui ne fait que réparer sort sans nouveau contrôle : choisissez le type Bugfix. Toute nouveauté est d’abord contrôlée.`;
+      case "ja":
+        return `直すだけのアップデートは、新しい審査なしで公開されます。種類は Bugfix を選びます。新しいものは先に審査されます。`;
+      case "ko":
+        return `고치기만 하는 업데이트는 새 검토 없이 공개돼요. 유형으로 Bugfix를 고르세요. 새로운 것은 먼저 검토를 받아요.`;
+      case "pl":
+        return `Aktualizacja, która tylko coś naprawia, wychodzi bez nowego sprawdzenia: wybierz typ Bugfix. Wszystko, co nowe, jest najpierw sprawdzane.`;
+      case "pt-BR":
+        return `Uma atualização que só conserta algo sai sem nova verificação: escolha Bugfix como tipo. Tudo que é novo é verificado antes.`;
+      case "ru":
+        return `Обновление, которое только исправляет ошибку, выходит без новой проверки: выберите тип Bugfix. Всё новое сначала проверяют.`;
+      case "vi":
+        return `Bản cập nhật chỉ sửa lỗi được phát hành mà không cần kiểm tra lại: chọn loại Bugfix. Mọi thứ mới đều được kiểm tra trước.`;
+      case "zh-Hans":
+        return `只做修复的更新不用重新审核就能上线：类型选 Bugfix。新内容会先审核。`;
+      case "zh-Hant":
+        return `只做修復的更新不用重新審核就能上線：類型選 Bugfix。新內容會先審核。`;
+      case "en-XA":
+        return `[Åñ ûþðáţé ţĥáţ öñļý ŕéþáîŕš šöɱéţĥîñĝ ĝöéš ļîṽé ŵîţĥöûţ á ñéŵ çĥéçķ: þîçķ Ɓûĝƒîẋ áš îţš ţýþé. Åñýţĥîñĝ ñéŵ îš çĥéçķéð ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮An update that only repairs something goes live without a new check: pick Bugfix as its type. Anything new is checked first.‬`;
+    }
+    return `An update that only repairs something goes live without a new check: pick Bugfix as its type. Anything new is checked first.`;
+  }
+  function gameUpdateSendGooglePlay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ بنسبة صغيرة من اللاعبين، وارفعها بنفسك. يجب أن تستهدف لعبتك Android 16 (مستوى API 36).`;
+      case "cs":
+        return `Začněte malou částí hráčů a zvyšujte ji sami. Hra musí cílit na Android 16 (úroveň API 36).`;
+      case "de":
+        return `Fang mit einem kleinen Teil der Spieler an und erhöhe ihn selbst. Dein Spiel muss auf Android 16 (API-Level 36) ausgerichtet sein.`;
+      case "es":
+        return `Empieza con una parte pequeña de los jugadores y súbela tú. Tu juego debe estar orientado a Android 16 (nivel de API 36).`;
+      case "fr":
+        return `Commencez par une petite part des joueurs et augmentez-la vous-même. Votre jeu doit cibler Android 16 (niveau d’API 36).`;
+      case "ja":
+        return `少ない割合のプレイヤーから始め、自分で増やします。ゲームは Android 16（API レベル 36）を対象にする必要があります。`;
+      case "ko":
+        return `적은 비율의 플레이어로 시작해 직접 늘리세요. 게임은 Android 16(API 수준 36)을 대상으로 해야 해요.`;
+      case "pl":
+        return `Zacznij od małej części graczy i zwiększaj ją samodzielnie. Gra musi być kierowana na Androida 16 (poziom API 36).`;
+      case "pt-BR":
+        return `Comece com uma pequena parte dos jogadores e aumente você mesmo. Seu jogo precisa ser direcionado ao Android 16 (nível de API 36).`;
+      case "ru":
+        return `Начните с небольшой доли игроков и увеличивайте её сами. Игра должна быть рассчитана на Android 16 (уровень API 36).`;
+      case "vi":
+        return `Bắt đầu với một phần nhỏ người chơi và tự tăng dần. Trò chơi phải nhắm đến Android 16 (API cấp 36).`;
+      case "zh-Hans":
+        return `先发给一小部分玩家，再由你自己提高比例。游戏必须以 Android 16（API 级别 36）为目标。`;
+      case "zh-Hant":
+        return `先發給一小部分玩家，再由你自己提高比例。遊戲必須以 Android 16（API 級別 36）為目標。`;
+      case "en-XA":
+        return `[Šţáŕţ ŵîţĥ á šɱáļļ šĥáŕé öƒ þļáýéŕš, áñð ŕáîšé îţ ýöûŕšéļƒ. Ýöûŕ ĝáɱé ɱûšţ ţáŕĝéţ Åñðŕöîð 16 (ÅÞÎ ļéṽéļ 36). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start with a small share of players, and raise it yourself. Your game must target Android 16 (API level 36).‬`;
+    }
+    return `Start with a small share of players, and raise it yourself. Your game must target Android 16 (API level 36).`;
+  }
+  function gameUpdateSendItch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استبدل الملف في صفحة لعبتك. يتحدّث تطبيق itch.io من تلقاء نفسه. ومن نزّل الملف عليه تنزيله مرة أخرى.`;
+      case "cs":
+        return `Vyměňte soubor na stránce své hry. Aplikace itch.io se aktualizuje sama. Kdo si soubor stáhl, musí si ho stáhnout znovu.`;
+      case "de":
+        return `Ersetze die Datei auf der Seite deines Spiels. Die itch.io-App aktualisiert von selbst. Wer die Datei heruntergeladen hat, muss sie neu holen.`;
+      case "es":
+        return `Cambia el archivo en la página de tu juego. La aplicación de itch.io se actualiza sola. Quien descargó el archivo tiene que bajarlo otra vez.`;
+      case "fr":
+        return `Remplacez le fichier sur la page de votre jeu. L’application itch.io se met à jour seule. Ceux qui ont téléchargé le fichier doivent le reprendre.`;
+      case "ja":
+        return `ゲームのページのファイルを入れ替えます。itch.io アプリは自動で更新されます。ファイルをダウンロードした人は、もう一度ダウンロードが必要です。`;
+      case "ko":
+        return `게임 페이지의 파일을 바꾸세요. itch.io 앱은 알아서 업데이트돼요. 파일을 내려받은 사람은 다시 받아야 해요.`;
+      case "pl":
+        return `Podmień plik na stronie gry. Aplikacja itch.io aktualizuje się sama. Kto pobrał plik, musi pobrać go ponownie.`;
+      case "pt-BR":
+        return `Troque o arquivo na página do seu jogo. O aplicativo do itch.io se atualiza sozinho. Quem baixou o arquivo precisa baixar de novo.`;
+      case "ru":
+        return `Замените файл на странице игры. Приложение itch.io обновляется само. Тем, кто скачал файл, нужно скачать его снова.`;
+      case "vi":
+        return `Thay tệp trên trang trò chơi của bạn. Ứng dụng itch.io tự cập nhật. Người đã tải tệp phải tải lại.`;
+      case "zh-Hans":
+        return `替换游戏页面上的文件。itch.io 应用会自动更新。下载过文件的人要重新下载。`;
+      case "zh-Hant":
+        return `替換遊戲頁面上的檔案。itch.io 應用程式會自動更新。下載過檔案的人要重新下載。`;
+      case "en-XA":
+        return `[Ŕéþļáçé ţĥé ƒîļé öñ ýöûŕ ĝáɱé'š þáĝé. Ţĥé îţçĥ.îö áþþ ûþðáţéš ƀý îţšéļƒ. Þéöþļé ŵĥö ðöŵñļöáðéð ţĥé ƒîļé ɱûšţ ĝéţ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Replace the file on your game's page. The itch.io app updates by itself. People who downloaded the file must get it again.‬`;
+    }
+    return `Replace the file on your game's page. The itch.io app updates by itself. People who downloaded the file must get it again.`;
+  }
+  function gameUpdateSendSteam() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انشر النسخة نفسها على الفرع الافتراضي. يطلب منك Steam التأكيد على هاتفك.`;
+      case "cs":
+        return `Spusťte stejné sestavení ve výchozí větvi. Steam vás požádá o potvrzení na telefonu.`;
+      case "de":
+        return `Schalte denselben Build im Default-Branch live. Steam lässt dich das auf dem Handy bestätigen.`;
+      case "es":
+        return `Activa la misma build en la rama predeterminada. Steam te pide confirmarlo en el teléfono.`;
+      case "fr":
+        return `Activez le même build sur la branche par défaut. Steam vous demande de confirmer sur votre téléphone.`;
+      case "ja":
+        return `同じビルドをデフォルトブランチで公開します。Steam がスマートフォンでの確認を求めます。`;
+      case "ko":
+        return `같은 빌드를 기본 브랜치에 공개하세요. Steam이 휴대폰에서 확인을 요청해요.`;
+      case "pl":
+        return `Ustaw tę samą kompilację w gałęzi domyślnej. Steam poprosi o potwierdzenie na telefonie.`;
+      case "pt-BR":
+        return `Ative a mesma build no branch padrão. A Steam pede que você confirme no celular.`;
+      case "ru":
+        return `Сделайте ту же сборку активной в ветке по умолчанию. Steam попросит подтвердить это на телефоне.`;
+      case "vi":
+        return `Đặt đúng bản dựng đó lên nhánh mặc định. Steam yêu cầu bạn xác nhận trên điện thoại.`;
+      case "zh-Hans":
+        return `把同一个构建在默认分支上线。Steam 会请你在手机上确认。`;
+      case "zh-Hant":
+        return `把同一個組建在預設分支上線。Steam 會請你在手機上確認。`;
+      case "en-XA":
+        return `[Šéţ ţĥé šáɱé ƀûîļð ļîṽé öñ ţĥé ðéƒáûļţ ƀŕáñçĥ. Šţéáɱ ášķš ýöû ţö çöñƒîŕɱ öñ ýöûŕ þĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Set the same build live on the default branch. Steam asks you to confirm on your phone.‬`;
+    }
+    return `Set the same build live on the default branch. Steam asks you to confirm on your phone.`;
+  }
+  function gameUpdateSendWebsite() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعطِ الملفات التي تغيّرت أسماء جديدة، حتى لا تخلط المتصفحات بين القديم والجديد.`;
+      case "cs":
+        return `Dejte změněným souborům nové názvy, aby prohlížeče nemíchaly staré a nové.`;
+      case "de":
+        return `Gib geänderten Dateien neue Namen, damit Browser alte und neue nicht mischen.`;
+      case "es":
+        return `Da nombres nuevos a los archivos cambiados, para que los navegadores no mezclen los viejos y los nuevos.`;
+      case "fr":
+        return `Donnez de nouveaux noms aux fichiers modifiés, pour que les navigateurs ne mélangent pas les anciens et les nouveaux.`;
+      case "ja":
+        return `変えたファイルには新しい名前を付けてください。ブラウザーが新旧を混ぜるのを防げます。`;
+      case "ko":
+        return `바뀐 파일에 새 이름을 붙이세요. 그래야 브라우저가 옛 파일과 새 파일을 섞지 않아요.`;
+      case "pl":
+        return `Nadaj zmienionym plikom nowe nazwy, żeby przeglądarki nie mieszały starych i nowych.`;
+      case "pt-BR":
+        return `Dê nomes novos aos arquivos alterados, para os navegadores não misturarem os antigos e os novos.`;
+      case "ru":
+        return `Дайте изменённым файлам новые имена, чтобы браузеры не смешивали старые и новые.`;
+      case "vi":
+        return `Đặt tên mới cho các tệp đã đổi, để trình duyệt không trộn tệp cũ và mới.`;
+      case "zh-Hans":
+        return `给改过的文件换新名字，这样浏览器不会混用新旧文件。`;
+      case "zh-Hant":
+        return `給改過的檔案換新名字，這樣瀏覽器不會混用新舊檔案。`;
+      case "en-XA":
+        return `[Ĝîṽé çĥáñĝéð ƒîļéš ñéŵ ñáɱéš, šö ƀŕöŵšéŕš ðö ñöţ ɱîẋ öļð áñð ñéŵ öñéš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give changed files new names, so browsers do not mix old and new ones.‬`;
+    }
+    return `Give changed files new names, so browsers do not mix old and new ones.`;
+  }
+  function gameUpdateTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل تحديثًا إلى كل متجر`;
+      case "cs":
+        return `Poslat aktualizaci do každého obchodu`;
+      case "de":
+        return `Ein Update an jeden Store schicken`;
+      case "es":
+        return `Envía una actualización a cada tienda`;
+      case "fr":
+        return `Envoyer une mise à jour à chaque boutique`;
+      case "ja":
+        return `ストアごとにアップデートを出す`;
+      case "ko":
+        return `스토어마다 업데이트 내보내기`;
+      case "pl":
+        return `Wyślij aktualizację do każdego sklepu`;
+      case "pt-BR":
+        return `Envie uma atualização para cada loja`;
+      case "ru":
+        return `Отправьте обновление в каждый магазин`;
+      case "vi":
+        return `Gửi bản cập nhật đến từng cửa hàng`;
+      case "zh-Hans":
+        return `向每个商店发送更新`;
+      case "zh-Hant":
+        return `向每個商店傳送更新`;
+      case "en-XA":
+        return `[Šéñð áñ ûþðáţé ţö éáçĥ šţöŕé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Send an update to each store‬`;
+    }
+    return `Send an update to each store`;
+  }
+  function gameUpdateTry() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جرّبه بنفسك أولًا`;
+      case "cs":
+        return `Nejdřív ji vyzkoušejte sami`;
+      case "de":
+        return `Probier es zuerst selbst`;
+      case "es":
+        return `Pruébala tú primero`;
+      case "fr":
+        return `Essayez-la d’abord vous-même`;
+      case "ja":
+        return `まず自分で遊ぶ`;
+      case "ko":
+        return `먼저 직접 해 보기`;
+      case "pl":
+        return `Najpierw wypróbuj ją u siebie`;
+      case "pt-BR":
+        return `Teste você primeiro`;
+      case "ru":
+        return `Сначала попробуйте сами`;
+      case "vi":
+        return `Tự chơi thử trước`;
+      case "zh-Hans":
+        return `先自己试玩`;
+      case "zh-Hant":
+        return `先自己試玩`;
+      case "en-XA":
+        return `[Ţŕý îţ ýöûŕšéļƒ ƒîŕšţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Try it yourself first‬`;
+    }
+    return `Try it yourself first`;
+  }
+  function gameUpdateTryFile() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العب الملف نفسه الذي سترفعه.`;
+      case "cs":
+        return `Zahrajte si přesně ten soubor, který nahrajete.`;
+      case "de":
+        return `Spiel genau die Datei, die du hochlädst.`;
+      case "es":
+        return `Juega con el mismo archivo que vas a subir.`;
+      case "fr":
+        return `Jouez avec le fichier exact que vous allez envoyer.`;
+      case "ja":
+        return `アップロードするファイルそのものを遊んでください。`;
+      case "ko":
+        return `올릴 파일 그대로 플레이해 보세요.`;
+      case "pl":
+        return `Zagraj dokładnie w ten plik, który wyślesz.`;
+      case "pt-BR":
+        return `Jogue exatamente o arquivo que você vai enviar.`;
+      case "ru":
+        return `Сыграйте именно в тот файл, который загрузите.`;
+      case "vi":
+        return `Chơi đúng tệp mà bạn sẽ tải lên.`;
+      case "zh-Hans":
+        return `试玩你要上传的那个文件本身。`;
+      case "zh-Hant":
+        return `試玩你要上傳的那個檔案本身。`;
+      case "en-XA":
+        return `[Þļáý ţĥé éẋáçţ ƒîļé ýöû ŵîļļ ûþļöáð. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Play the exact file you will upload.‬`;
+    }
+    return `Play the exact file you will upload.`;
+  }
+  function gameUpdateTryGooglePlay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضعه في اختبار داخلي، والعبه من Google Play على هاتف حقيقي.`;
+      case "cs":
+        return `Dejte ji do interního testu a zahrajte si ji z Google Play na skutečném telefonu.`;
+      case "de":
+        return `Stell es in einen internen Test und spiel es über Google Play auf einem echten Handy.`;
+      case "es":
+        return `Ponla en una prueba interna y juégala desde Google Play en un teléfono real.`;
+      case "fr":
+        return `Mettez-la dans un test interne et jouez-y depuis Google Play sur un vrai téléphone.`;
+      case "ja":
+        return `内部テストに置き、本物のスマートフォンで Google Play から遊んでください。`;
+      case "ko":
+        return `내부 테스트에 올리고 실제 휴대폰의 Google Play에서 플레이하세요.`;
+      case "pl":
+        return `Umieść ją w teście wewnętrznym i zagraj z Google Play na prawdziwym telefonie.`;
+      case "pt-BR":
+        return `Coloque em um teste interno e jogue pelo Google Play em um celular de verdade.`;
+      case "ru":
+        return `Поместите его во внутреннее тестирование и сыграйте из Google Play на настоящем телефоне.`;
+      case "vi":
+        return `Đưa vào thử nghiệm nội bộ rồi chơi từ Google Play trên điện thoại thật.`;
+      case "zh-Hans":
+        return `放进内部测试，再用真手机从 Google Play 玩。`;
+      case "zh-Hant":
+        return `放進內部測試，再用真手機從 Google Play 玩。`;
+      case "en-XA":
+        return `[Þûţ îţ îñ áñ îñţéŕñáļ ţéšţ, áñð þļáý îţ ƒŕöɱ Ĝööĝļé Þļáý öñ á ŕéáļ þĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put it in an internal test, and play it from Google Play on a real phone.‬`;
+    }
+    return `Put it in an internal test, and play it from Google Play on a real phone.`;
+  }
+  function gameUpdateTrySteam() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضعه في فرع اختبار بكلمة مرور، والعبه من Steam.`;
+      case "cs":
+        return `Dejte ji do testovací větve s heslem a zahrajte si ji ze Steamu.`;
+      case "de":
+        return `Leg es in einen Test-Branch mit Passwort und spiel es über Steam.`;
+      case "es":
+        return `Ponla en una rama de prueba con contraseña y juégala desde Steam.`;
+      case "fr":
+        return `Mettez-la sur une branche de test avec un mot de passe et jouez-y depuis Steam.`;
+      case "ja":
+        return `パスワード付きのテスト用ブランチに置き、Steam から遊んでください。`;
+      case "ko":
+        return `비밀번호가 있는 테스트 브랜치에 올리고 Steam에서 플레이하세요.`;
+      case "pl":
+        return `Umieść ją w gałęzi testowej z hasłem i zagraj przez Steam.`;
+      case "pt-BR":
+        return `Coloque em um branch de teste com senha e jogue pela Steam.`;
+      case "ru":
+        return `Поместите его в тестовую ветку с паролем и сыграйте через Steam.`;
+      case "vi":
+        return `Đưa vào một nhánh thử nghiệm có mật khẩu rồi chơi từ Steam.`;
+      case "zh-Hans":
+        return `放到带密码的测试分支，再从 Steam 里玩。`;
+      case "zh-Hant":
+        return `放到有密碼的測試分支，再從 Steam 裡玩。`;
+      case "en-XA":
+        return `[Þûţ îţ öñ á ţéšţ ƀŕáñçĥ ŵîţĥ á þáššŵöŕð, áñð þļáý îţ ƒŕöɱ Šţéáɱ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put it on a test branch with a password, and play it from Steam.‬`;
+    }
+    return `Put it on a test branch with a password, and play it from Steam.`;
+  }
   function gameWayExisting() {
     switch (currentLanguage()) {
       case "ar":
@@ -420946,6 +421857,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameTellIdea,
     gameTitle,
     gameTooLong,
+    gameUpdateBack,
+    gameUpdateBackEpic,
+    gameUpdateBackGooglePlay,
+    gameUpdateBackItch,
+    gameUpdateBackSaves,
+    gameUpdateBackSteam,
+    gameUpdateBackWebsite,
+    gameUpdateChecked,
+    gameUpdateConsole,
+    gameUpdateFirst,
+    gameUpdateNotes,
+    gameUpdateNotesGooglePlay,
+    gameUpdateNotesItch,
+    gameUpdateNotesSteam,
+    gameUpdateNotesWebsite,
+    gameUpdateSend,
+    gameUpdateSendEpic,
+    gameUpdateSendGooglePlay,
+    gameUpdateSendItch,
+    gameUpdateSendSteam,
+    gameUpdateSendWebsite,
+    gameUpdateTitle,
+    gameUpdateTry,
+    gameUpdateTryFile,
+    gameUpdateTryGooglePlay,
+    gameUpdateTrySteam,
     gameWayExisting,
     gameWayHelp,
     gameWayIdea,
@@ -431728,6 +432665,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameTellIdea": [],
     "gameTitle": [],
     "gameTooLong": [],
+    "gameUpdateBack": [],
+    "gameUpdateBackEpic": [],
+    "gameUpdateBackGooglePlay": [],
+    "gameUpdateBackItch": [],
+    "gameUpdateBackSaves": [],
+    "gameUpdateBackSteam": [],
+    "gameUpdateBackWebsite": [],
+    "gameUpdateChecked": ["date"],
+    "gameUpdateConsole": [],
+    "gameUpdateFirst": [],
+    "gameUpdateNotes": [],
+    "gameUpdateNotesGooglePlay": [],
+    "gameUpdateNotesItch": [],
+    "gameUpdateNotesSteam": [],
+    "gameUpdateNotesWebsite": [],
+    "gameUpdateSend": [],
+    "gameUpdateSendEpic": [],
+    "gameUpdateSendGooglePlay": [],
+    "gameUpdateSendItch": [],
+    "gameUpdateSendSteam": [],
+    "gameUpdateSendWebsite": [],
+    "gameUpdateTitle": [],
+    "gameUpdateTry": [],
+    "gameUpdateTryFile": [],
+    "gameUpdateTryGooglePlay": [],
+    "gameUpdateTrySteam": [],
     "gameWayExisting": [],
     "gameWayHelp": [],
     "gameWayIdea": [],

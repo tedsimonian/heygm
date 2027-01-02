@@ -3650,6 +3650,32 @@ public enum PhoneMessages {
     public static func `gameTellIdea`() -> String { PhoneWords.format("gameTellIdea", []) }
     public static func `gameTitle`() -> String { PhoneWords.format("gameTitle", []) }
     public static func `gameTooLong`() -> String { PhoneWords.format("gameTooLong", []) }
+    public static func `gameUpdateBack`() -> String { PhoneWords.format("gameUpdateBack", []) }
+    public static func `gameUpdateBackEpic`() -> String { PhoneWords.format("gameUpdateBackEpic", []) }
+    public static func `gameUpdateBackGooglePlay`() -> String { PhoneWords.format("gameUpdateBackGooglePlay", []) }
+    public static func `gameUpdateBackItch`() -> String { PhoneWords.format("gameUpdateBackItch", []) }
+    public static func `gameUpdateBackSaves`() -> String { PhoneWords.format("gameUpdateBackSaves", []) }
+    public static func `gameUpdateBackSteam`() -> String { PhoneWords.format("gameUpdateBackSteam", []) }
+    public static func `gameUpdateBackWebsite`() -> String { PhoneWords.format("gameUpdateBackWebsite", []) }
+    public static func `gameUpdateChecked`(`date`: String) -> String { PhoneWords.format("gameUpdateChecked", [`date`]) }
+    public static func `gameUpdateConsole`() -> String { PhoneWords.format("gameUpdateConsole", []) }
+    public static func `gameUpdateFirst`() -> String { PhoneWords.format("gameUpdateFirst", []) }
+    public static func `gameUpdateNotes`() -> String { PhoneWords.format("gameUpdateNotes", []) }
+    public static func `gameUpdateNotesGooglePlay`() -> String { PhoneWords.format("gameUpdateNotesGooglePlay", []) }
+    public static func `gameUpdateNotesItch`() -> String { PhoneWords.format("gameUpdateNotesItch", []) }
+    public static func `gameUpdateNotesSteam`() -> String { PhoneWords.format("gameUpdateNotesSteam", []) }
+    public static func `gameUpdateNotesWebsite`() -> String { PhoneWords.format("gameUpdateNotesWebsite", []) }
+    public static func `gameUpdateSend`() -> String { PhoneWords.format("gameUpdateSend", []) }
+    public static func `gameUpdateSendEpic`() -> String { PhoneWords.format("gameUpdateSendEpic", []) }
+    public static func `gameUpdateSendGooglePlay`() -> String { PhoneWords.format("gameUpdateSendGooglePlay", []) }
+    public static func `gameUpdateSendItch`() -> String { PhoneWords.format("gameUpdateSendItch", []) }
+    public static func `gameUpdateSendSteam`() -> String { PhoneWords.format("gameUpdateSendSteam", []) }
+    public static func `gameUpdateSendWebsite`() -> String { PhoneWords.format("gameUpdateSendWebsite", []) }
+    public static func `gameUpdateTitle`() -> String { PhoneWords.format("gameUpdateTitle", []) }
+    public static func `gameUpdateTry`() -> String { PhoneWords.format("gameUpdateTry", []) }
+    public static func `gameUpdateTryFile`() -> String { PhoneWords.format("gameUpdateTryFile", []) }
+    public static func `gameUpdateTryGooglePlay`() -> String { PhoneWords.format("gameUpdateTryGooglePlay", []) }
+    public static func `gameUpdateTrySteam`() -> String { PhoneWords.format("gameUpdateTrySteam", []) }
     public static func `gameWayExisting`() -> String { PhoneWords.format("gameWayExisting", []) }
     public static func `gameWayHelp`() -> String { PhoneWords.format("gameWayHelp", []) }
     public static func `gameWayIdea`() -> String { PhoneWords.format("gameWayIdea", []) }
@@ -15848,6 +15874,32 @@ extension PhoneWords {
         "gameTellIdea": [],
         "gameTitle": [],
         "gameTooLong": [],
+        "gameUpdateBack": [],
+        "gameUpdateBackEpic": [],
+        "gameUpdateBackGooglePlay": [],
+        "gameUpdateBackItch": [],
+        "gameUpdateBackSaves": [],
+        "gameUpdateBackSteam": [],
+        "gameUpdateBackWebsite": [],
+        "gameUpdateChecked": ["date"],
+        "gameUpdateConsole": [],
+        "gameUpdateFirst": [],
+        "gameUpdateNotes": [],
+        "gameUpdateNotesGooglePlay": [],
+        "gameUpdateNotesItch": [],
+        "gameUpdateNotesSteam": [],
+        "gameUpdateNotesWebsite": [],
+        "gameUpdateSend": [],
+        "gameUpdateSendEpic": [],
+        "gameUpdateSendGooglePlay": [],
+        "gameUpdateSendItch": [],
+        "gameUpdateSendSteam": [],
+        "gameUpdateSendWebsite": [],
+        "gameUpdateTitle": [],
+        "gameUpdateTry": [],
+        "gameUpdateTryFile": [],
+        "gameUpdateTryGooglePlay": [],
+        "gameUpdateTrySteam": [],
         "gameWayExisting": [],
         "gameWayHelp": [],
         "gameWayIdea": [],

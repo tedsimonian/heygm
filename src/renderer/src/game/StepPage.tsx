@@ -65,6 +65,7 @@ import { besideNotes, PlayerNotes } from "./PlayerNotes";
 import { folderWords, ownBox } from "./Question";
 import { SmallChange } from "./SmallChange";
 import { StoreGuides } from "./StoreGuides";
+import { StoreUpdates } from "./StoreUpdates";
 import { FUN_PICTURES, Scene } from "./scenes";
 import { fits, TextBox, useTalking } from "./TextBox";
 import { type GameWork, useGameWork } from "./useGameTasks";
@@ -1549,6 +1550,7 @@ function LivePage({ game, work, all }: PageProps) {
           </Button>
         </div>
       </PlayerNotes>
+      <StoreUpdates game={game} />
       <ul className="fm-game-list">
         <WorkRows work={besideNotes(work, game)} />
       </ul>
