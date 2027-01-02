@@ -656,7 +656,7 @@ test("every question takes the person's own words, and new choices when none fit
       await picture(page, "30-engine-looked-for");
       // A Mac gets the makers' page; the steps are for Windows and Linux (docs/playtest.md).
       if (
-        process.platform !== "darwin" &&
+        ["linux", "win32"].includes(process.platform) &&
         (await page.locator('[data-game-engine-here="missing"]').count()) > 0
       )
         await expect(page.locator('[data-engine-setup="godot"] li')).toHaveCount(3);
