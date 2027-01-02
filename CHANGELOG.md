@@ -2,6 +2,16 @@
 
 Every version of HeyGM, newest first.
 
+## 0.3.4 (2027-01-02)
+
+### Better
+
+- **Branches for new jobs start with heygm/**: When a helper starts a job, HeyGM makes a branch for it in your game's repository. Its name now starts with heygm/, such as heygm/add-loot-drops. Jobs that already have a branch keep their name.
+
+### Fixed
+
+- **The small preview of a job shows its words whole**: Point at a helper and a small preview of its job opens. Beside a long AI model name or a long branch name, the word Difficulty and the checks' time could be cut off. Now they show whole.
+
 ## 0.3.3 (2027-01-02)
 
 Small work behind the scenes. Nothing you use looks or works differently.
