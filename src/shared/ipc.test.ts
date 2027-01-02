@@ -737,6 +737,7 @@ describe("ipc contract", () => {
       "gm:game:mail-gather",
       "gm:game:mail-save",
       "gm:game:memory",
+      "gm:game:name",
       "gm:game:notebook",
       "gm:game:open",
       "gm:game:page-file",

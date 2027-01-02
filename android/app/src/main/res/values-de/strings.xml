@@ -3513,6 +3513,7 @@
     <string name="gameMyPick">Mein Tipp</string>
     <string name="gameNameChange">Namen ändern</string>
     <string name="gameNameDefault">Mein Spiel</string>
+    <string name="gameNameHint">Leer lassen, dann denke ich mir einen aus</string>
     <string name="gameNameLabel">Name deines Spiels</string>
     <string name="gameNameSave">Namen speichern</string>
     <string name="gameNew">Neues Spiel</string>

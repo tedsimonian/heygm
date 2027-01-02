@@ -3074,6 +3074,7 @@
 "gameMyPick" = "Gợi ý của tôi";
 "gameNameChange" = "Đổi tên";
 "gameNameDefault" = "Trò chơi của tôi";
+"gameNameHint" = "Để trống, tôi sẽ nghĩ ra một tên";
 "gameNameLabel" = "Tên trò chơi của bạn";
 "gameNameSave" = "Lưu tên";
 "gameNew" = "Trò chơi mới";

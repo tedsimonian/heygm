@@ -3074,6 +3074,7 @@
 "gameMyPick" = "اقتراحي";
 "gameNameChange" = "تغيير الاسم";
 "gameNameDefault" = "لعبتي";
+"gameNameHint" = "اتركه فارغًا وسأبتكر اسمًا";
 "gameNameLabel" = "اسم لعبتك";
 "gameNameSave" = "احفظ الاسم";
 "gameNew" = "لعبة جديدة";

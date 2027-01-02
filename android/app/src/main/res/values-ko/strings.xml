@@ -3404,6 +3404,7 @@
     <string name="gameMyPick">추천</string>
     <string name="gameNameChange">이름 바꾸기</string>
     <string name="gameNameDefault">제 게임</string>
+    <string name="gameNameHint">비워 두면 제가 지어 드려요</string>
     <string name="gameNameLabel">게임 이름</string>
     <string name="gameNameSave">이름 저장</string>
     <string name="gameNew">새 게임</string>

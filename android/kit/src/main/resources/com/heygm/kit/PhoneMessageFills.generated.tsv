@@ -3182,6 +3182,7 @@ gameMultiplayerNote
 gameMyPick		
 gameNameChange		
 gameNameDefault		
+gameNameHint		
 gameNameLabel		
 gameNameSave		
 gameNew		

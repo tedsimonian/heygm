@@ -3074,6 +3074,7 @@
 "gameMyPick" = "Moja propozycja";
 "gameNameChange" = "Zmień nazwę";
 "gameNameDefault" = "Moja gra";
+"gameNameHint" = "Zostaw puste, a coś wymyślę";
 "gameNameLabel" = "Nazwa twojej gry";
 "gameNameSave" = "Zapisz nazwę";
 "gameNew" = "Nowa gra";

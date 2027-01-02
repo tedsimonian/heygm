@@ -3404,6 +3404,7 @@
     <string name="gameMyPick">我的推荐</string>
     <string name="gameNameChange">修改名称</string>
     <string name="gameNameDefault">我的游戏</string>
+    <string name="gameNameHint">留空的话，我来起一个</string>
     <string name="gameNameLabel">游戏名称</string>
     <string name="gameNameSave">保存名称</string>
     <string name="gameNew">新游戏</string>

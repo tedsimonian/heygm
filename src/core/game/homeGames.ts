@@ -13,6 +13,7 @@ import { FreshChoices } from "./freshChoices";
 import { gameBills } from "./gameBills";
 import { GameDiaries } from "./gameDiary";
 import { GameMemories } from "./gameMemories";
+import { GameNames } from "./gameNames";
 import { GamePaths } from "./gamePaths";
 import { GamePlay } from "./gamePlay";
 import { type GameTurns, startGameTurns } from "./gameTurns";
@@ -112,7 +113,10 @@ export function startHomeGames({
     gameMemories,
     keepBuilding,
     gameTurns,
-    freshChoices: new FreshChoices(gameTurns),
+    smallAsks: {
+      freshChoices: new FreshChoices(gameTurns),
+      gameNames: new GameNames(gameTurns),
+    },
     judgeAsker: homeJudgeAsker(questions, judges),
   };
 }

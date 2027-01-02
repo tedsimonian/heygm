@@ -785,6 +785,7 @@
 .gm-road-desk > form > button {
   align-self: flex-start;
 }
+.gm-start-sheet > .gm-game-namer,
 .gm-road-desk > .gm-game-namer {
   display: grid;
   justify-items: start;
@@ -909,7 +910,8 @@
 }
 .gm-game .gm-start-quote {
   margin: 0;
-  max-height: 30vh;
+  /* The name, the cost and the yes stay in sight under the longest idea. */
+  max-height: 15vh;
   overflow-y: auto;
   padding-inline-start: var(--space-4);
   border-inline-start: 4px solid var(--control-line);

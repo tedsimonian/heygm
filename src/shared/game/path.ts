@@ -105,6 +105,8 @@ export type PastedFile = z.infer<typeof pastedFileSchema>;
  */
 export const JOURNEY_VERSION = 4;
 export const GAME_NAME_MAX = 80;
+/** The longest name the app gives a game itself. */
+export const GAME_GIVEN_NAME_MAX = 40;
 export const gameNameSchema = z.string().trim().min(1).max(GAME_NAME_MAX);
 
 /** `game/journey.json`. The GM's computer alone writes it. */

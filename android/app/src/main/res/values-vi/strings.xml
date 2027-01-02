@@ -3404,6 +3404,7 @@
     <string name="gameMyPick">Gợi ý của tôi</string>
     <string name="gameNameChange">Đổi tên</string>
     <string name="gameNameDefault">Trò chơi của tôi</string>
+    <string name="gameNameHint">Để trống, tôi sẽ nghĩ ra một tên</string>
     <string name="gameNameLabel">Tên trò chơi của bạn</string>
     <string name="gameNameSave">Lưu tên</string>
     <string name="gameNew">Trò chơi mới</string>

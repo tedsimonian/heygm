@@ -414,6 +414,7 @@
   "gameMyPick": "Minha escolha",
   "gameNameChange": "Mudar o nome",
   "gameNameDefault": "Meu jogo",
+  "gameNameHint": "Deixe vazio e eu invento um",
   "gameNameLabel": "Nome do seu jogo",
   "gameNameSave": "Salvar o nome",
   "gameNew": "Novo jogo",

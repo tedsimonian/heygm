@@ -65,8 +65,8 @@ export type GamePathState = {
 };
 
 /** What the person has written on the first screen for a game not started yet. */
-type NewGame = { idea: Idea; files: AddedFile[] };
-export const NO_NEW_GAME: NewGame = { idea: { text: "" }, files: [] };
+type NewGame = { idea: Idea; files: AddedFile[]; name: string };
+export const NO_NEW_GAME: NewGame = { idea: { text: "" }, files: [], name: "" };
 
 /** The box a game's idea is typed in, before the game is there (../app/typedWords.ts). */
 const IDEA_BOX = "new-game";
@@ -238,26 +238,37 @@ export async function readGameAgain(): Promise<void> {
   if (next && read().game?.repoId === next.repoId && !read().busy) set({ game: next });
 }
 
-const IDEA_NAME_MAX = 30;
+/** A longer start of an idea is a sentence about the game, and no name for it. */
+const SHORT_START = { characters: 20, words: 3 };
 
-/** A first name for a game from the first words of its idea; the person can change it. */
-export function nameFromIdea(idea: string): string {
-  const offered = IDEAS.find(({ words }) => words() === idea.trim());
-  if (offered) return offered.name();
-  const phrase = idea.trim().split(/[.,!?;:\n。、，！？]/)[0] ?? "";
-  const words = phrase.split(/\s+/);
-  const whole = words.join(" ");
-  if (whole.length <= IDEA_NAME_MAX) return whole || m.gameNameDefault();
-  while (words.length > 1 && words.join(" ").length >= IDEA_NAME_MAX) words.pop();
-  // The three dots say that this is the start of the idea and not yet a name.
-  return `${[...words.join(" ")]
-    .slice(0, IDEA_NAME_MAX - 1)
-    .join("")
-    .trim()}…`;
+/**
+ * A name without a model: one of our ideas has its own, and an idea that opens
+ * with a few words and a stop most likely opens with its name.
+ */
+export function nameWithoutModel(idea: string): string {
+  const start =
+    idea
+      .trim()
+      .split(/[.,!?;:\n。、，！？]/)[0]
+      ?.trim() ?? "";
+  const short =
+    start.length <= SHORT_START.characters && start.split(/\s+/).length <= SHORT_START.words;
+  return (short && start) || m.gameNameDefault();
 }
 
-// A project made for a game whose path could not start is used by the next try.
-let madeFor: { name: string; repoId: string } | null = null;
+/** The name the person typed, or one the app makes for them. */
+async function nameFor(pitch: string, typed: string): Promise<string> {
+  if (typed) return typed;
+  const offered = IDEAS.find(({ words }) => words() === pitch);
+  if (offered) return offered.name();
+  if (!pitch) return m.gameNameDefault();
+  // A name is never worth a game that does not start.
+  const made = await window.heygm.game.name(pitch).catch(() => null);
+  return made ?? nameWithoutModel(pitch);
+}
+
+// A project made for a game whose path could not start is used by the next try, under the same name.
+let madeFor: { words: string; name: string; repoId: string } | null = null;
 
 /**
  * With no AI that can answer, Home asks for one. What the person was about to
@@ -273,27 +284,30 @@ function connectsFirst(): boolean {
 /** Starts a game from the words and files of the start screen, and its first helper with it. */
 export async function startFromIdea(): Promise<void> {
   if (connectsFirst()) return;
-  const { idea, files } = read().newGame;
+  const { idea, files, name: typed } = read().newGame;
   const pitch = idea.text.trim();
+  const words = JSON.stringify([pitch, typed.trim()]);
   // An idea kept from before the window closed is its words alone.
   const genre = idea.genre ?? IDEAS.find((one) => one.words() === pitch)?.genre;
-  const name = nameFromIdea(pitch).slice(0, GAME_NAME_MAX);
-  const spec: GameStart = {
-    name,
+  const spec: Omit<GameStart, "name"> = {
     way: pitch ? "idea" : "picture",
     ...(pitch ? { pitch } : {}),
     ...(pitch && genre ? { genre } : {}),
   };
   const game = await run(m.gameStartFailed(), async () => {
-    if (madeFor?.name !== name) {
+    if (madeFor?.words !== words) {
+      const name = await nameFor(pitch, typed.trim());
       const taken = (await window.heygm.repos.list()).map((repo) => repo.name);
       const made = await window.heygm.repos.setup({
         kind: "init",
         name: gameFolderName(name, taken),
       });
-      madeFor = { name, repoId: made.repo.id };
+      madeFor = { words, name, repoId: made.repo.id };
     }
-    const started = await window.heygm.game.start(madeFor.repoId, spec);
+    const started = await window.heygm.game.start(madeFor.repoId, {
+      ...spec,
+      name: madeFor.name,
+    });
     madeFor = null;
     return started;
   });

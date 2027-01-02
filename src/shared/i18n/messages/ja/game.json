@@ -408,6 +408,7 @@
   "gameMyPick": "おすすめ",
   "gameNameChange": "名前を変える",
   "gameNameDefault": "マイゲーム",
+  "gameNameHint": "空欄なら、こちらで考えます",
   "gameNameLabel": "ゲームの名前",
   "gameNameSave": "名前を保存",
   "gameNew": "新しいゲーム",

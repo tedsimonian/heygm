@@ -3188,6 +3188,7 @@ public enum PhoneMessages {
     public static func `gameMyPick`() -> String { PhoneWords.format("gameMyPick", []) }
     public static func `gameNameChange`() -> String { PhoneWords.format("gameNameChange", []) }
     public static func `gameNameDefault`() -> String { PhoneWords.format("gameNameDefault", []) }
+    public static func `gameNameHint`() -> String { PhoneWords.format("gameNameHint", []) }
     public static func `gameNameLabel`() -> String { PhoneWords.format("gameNameLabel", []) }
     public static func `gameNameSave`() -> String { PhoneWords.format("gameNameSave", []) }
     public static func `gameNew`() -> String { PhoneWords.format("gameNew", []) }
@@ -15631,6 +15632,7 @@ extension PhoneWords {
         "gameMyPick": [],
         "gameNameChange": [],
         "gameNameDefault": [],
+        "gameNameHint": [],
         "gameNameLabel": [],
         "gameNameSave": [],
         "gameNew": [],

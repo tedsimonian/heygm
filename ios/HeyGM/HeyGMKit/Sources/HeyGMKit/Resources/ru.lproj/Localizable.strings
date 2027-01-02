@@ -3074,6 +3074,7 @@
 "gameMyPick" = "Мой совет";
 "gameNameChange" = "Изменить название";
 "gameNameDefault" = "Моя игра";
+"gameNameHint" = "Оставьте пустым — придумаю название";
 "gameNameLabel" = "Название вашей игры";
 "gameNameSave" = "Сохранить название";
 "gameNew" = "Новая игра";

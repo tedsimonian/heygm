@@ -3074,6 +3074,7 @@
 "gameMyPick" = "추천";
 "gameNameChange" = "이름 바꾸기";
 "gameNameDefault" = "제 게임";
+"gameNameHint" = "비워 두면 제가 지어 드려요";
 "gameNameLabel" = "게임 이름";
 "gameNameSave" = "이름 저장";
 "gameNew" = "새 게임";

@@ -121674,6 +121674,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `My game`;
   }
+  function gameNameHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اتركه فارغًا وسأبتكر اسمًا`;
+      case "cs":
+        return `Nechte prázdné a nějaký vymyslím`;
+      case "de":
+        return `Leer lassen, dann denke ich mir einen aus`;
+      case "es":
+        return `Déjalo vacío y me invento uno`;
+      case "fr":
+        return `Laissez vide et j’en invente un`;
+      case "ja":
+        return `空欄なら、こちらで考えます`;
+      case "ko":
+        return `비워 두면 제가 지어 드려요`;
+      case "pl":
+        return `Zostaw puste, a coś wymyślę`;
+      case "pt-BR":
+        return `Deixe vazio e eu invento um`;
+      case "ru":
+        return `Оставьте пустым — придумаю название`;
+      case "vi":
+        return `Để trống, tôi sẽ nghĩ ra một tên`;
+      case "zh-Hans":
+        return `留空的话，我来起一个`;
+      case "zh-Hant":
+        return `留空的話，我來取一個`;
+      case "en-XA":
+        return `[Ļéáṽé îţ éɱþţý áñð Î’ļļ ɱáķé öñé ûþ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Leave it empty and I’ll make one up‬`;
+    }
+    return `Leave it empty and I’ll make one up`;
+  }
   function gameNameLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -429683,6 +429718,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameMyPick,
     gameNameChange,
     gameNameDefault,
+    gameNameHint,
     gameNameLabel,
     gameNameSave,
     gameNew,
@@ -440710,6 +440746,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameMyPick": [],
     "gameNameChange": [],
     "gameNameDefault": [],
+    "gameNameHint": [],
     "gameNameLabel": [],
     "gameNameSave": [],
     "gameNew": [],

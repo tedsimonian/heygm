@@ -21,6 +21,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { PASTE_PICTURE_PNG_BASE64, pastePictures } from "./prompt";
 import { FRESH, freshAsked, freshChoices, LATER } from "./scenarios/freshChoices";
+import { gameName, MADE_NAME, nameAsked } from "./scenarios/gameName";
 import {
   SMALL_CHANGE_CLOSING,
   SMALL_CHANGE_WORDS,
@@ -766,7 +767,11 @@ const SPOKEN = "and a lighthouse keeper waves";
 
 test("a long idea, spoken words and files all arrive whole", async () => {
   test.setTimeout(170_000);
-  const launched = await launchApp({ withMockProvider: true, voiceTranscript: SPOKEN });
+  const launched = await launchApp({
+    withMockProvider: true,
+    voiceTranscript: SPOKEN,
+    scenarios: [gameName],
+  });
   try {
     const { page } = launched;
     await provideSpeech(page);
@@ -836,13 +841,16 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       }
       await pitch.fill(`${LONG} ${SPOKEN}`);
     });
-    const folder = join(launched.userDataDir, "fleet", "you-steer-a-small-ferry");
+    const folder = join(launched.userDataDir, "fleet", "night-ferry");
     await test.step("start it, and find the files with the game", async () => {
       await page.locator('[data-game-way="idea"]').click();
       await page.locator('[data-game-sure="yes"]').click();
-      await expect(
-        page.getByText(m.gameFirstVersionTask({ name: "You steer a small ferry…" })).first(),
-      ).toBeVisible({ timeout: 30_000 });
+      await expect(page.getByText(m.gameFirstVersionTask({ name: MADE_NAME })).first()).toBeVisible(
+        { timeout: 30_000 },
+      );
+      await expect(page.locator("[data-game-which] b")).toHaveText(MADE_NAME);
+      expect(nameAsked).toHaveLength(1);
+      await picture(page, "42-made-name");
       await page.locator('[data-game-step="idea"]').click();
       await expect(page.locator('[data-game-file="river.png"] img')).toBeVisible();
       await expect(page.locator('[data-game-file="My-notes.txt"]')).toBeVisible();
@@ -1655,6 +1663,40 @@ test("one of our ideas brings its own name, and its first version shows on the p
       page.getByText(m.gameFirstVersionTask({ name: m.gameIdeaName1() })).first(),
     ).toBeVisible({ timeout: 30_000 });
     await picture(page, "60-named-idea");
+  } finally {
+    await launched.close();
+  }
+});
+
+test("a name the person types is the game's name, and no model is asked for one", async () => {
+  const launched = await launchApp({ withMockProvider: true, scenarios: [gameName] });
+  try {
+    const { page } = launched;
+    const pitch = await openStart(page);
+    await pitch.fill("I want a game where you steer a small ferry at night");
+    await pitch.press("Enter");
+    const yes = page.locator('[data-game-sure="yes"]');
+    const name = page.locator('[data-game-text="name"]');
+    await expect(yes).toBeFocused();
+    await expect(name).toHaveAttribute("placeholder", m.gameNameHint());
+    await picture(page, "65-name-empty");
+    await name.fill("x".repeat(81));
+    await expect(yes).toBeDisabled();
+    await expect(page.getByText(m.gameTooLong())).toBeVisible();
+    await picture(page, "66-name-too-long");
+    // Going back to the idea keeps the name that was typed.
+    await name.fill("Last Ferry");
+    await name.press("Escape");
+    await expect(pitch).toBeFocused();
+    await pitch.press("Enter");
+    await expect(name).toHaveValue("Last Ferry");
+    await name.press("Enter");
+    await at(page, "prototype");
+    await expect(
+      page.getByText(m.gameFirstVersionTask({ name: "Last Ferry" })).first(),
+    ).toBeVisible({ timeout: 30_000 });
+    expect(nameAsked).toHaveLength(0);
+    await picture(page, "67-typed-name");
   } finally {
     await launched.close();
   }

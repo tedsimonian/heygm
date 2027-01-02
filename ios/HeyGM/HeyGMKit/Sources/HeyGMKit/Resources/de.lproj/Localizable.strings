@@ -3074,6 +3074,7 @@
 "gameMyPick" = "Mein Tipp";
 "gameNameChange" = "Namen ändern";
 "gameNameDefault" = "Mein Spiel";
+"gameNameHint" = "Leer lassen, dann denke ich mir einen aus";
 "gameNameLabel" = "Name deines Spiels";
 "gameNameSave" = "Namen speichern";
 "gameNew" = "Neues Spiel";

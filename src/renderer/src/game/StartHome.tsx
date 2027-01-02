@@ -1,6 +1,6 @@
 import { engineNameOf, isEngineId } from "@shared/engines";
 import { GAME_PITCH_MAX } from "@shared/game/answers";
-import type { FoundGame, PathStepId } from "@shared/game/path";
+import { type FoundGame, GAME_NAME_MAX, type PathStepId } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import { type ReactNode, type RefObject, useEffect, useId, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
@@ -42,7 +42,7 @@ type Sheet =
  * box, whose place this box takes.
  */
 export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }) {
-  const { idea, files } = useGamePath((s) => s.newGame);
+  const { idea, files, name } = useGamePath((s) => s.newGame);
   const games = useGamePath((s) => s.games);
   const busy = useGamePath((s) => s.busy);
   const error = useGamePath((s) => s.error);
@@ -100,6 +100,10 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
     }
     setSay(null);
     go();
+  };
+  const nameFits = fits(name, GAME_NAME_MAX) && !talking;
+  const startNow = () => {
+    if (nameFits) void startFromIdea();
   };
   const close = () => {
     setSheet(null);
@@ -218,14 +222,28 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                   <blockquote className="gm-start-quote">{idea.text}</blockquote>
                 )}
                 {chips}
+                <div className="gm-game-namer">
+                  <label htmlFor={`${id}-name`}>{m.gameNameLabel()}</label>
+                  <TextBox
+                    id={`${id}-name`}
+                    marker="name"
+                    single
+                    max={GAME_NAME_MAX}
+                    hint={m.gameNameHint()}
+                    value={name}
+                    onChange={(next) => writeNewGame({ name: next })}
+                    onEnter={startNow}
+                  />
+                </div>
                 <CostNote work="first" />
                 {problem}
                 <div className="gm-game-foot">
                   <Button
                     size="lg"
                     pending={busy}
+                    disabled={!nameFits && !busy}
                     data-game-sure="yes"
-                    onClick={() => void startFromIdea()}
+                    onClick={startNow}
                   >
                     {m.gameSureYes()}
                   </Button>
@@ -310,9 +328,9 @@ function SheetFrame({ onClose, children }: { onClose: () => void; children: Reac
   useEffect(() => {
     if (busy || root.current?.contains(document.activeElement)) return;
     const first = (what: string) => root.current?.querySelector<HTMLElement>(what);
-    // The words to correct or the choice already made comes before any button.
+    // The words to correct or the choice already made comes before any button; a name can be left out.
     (
-      first(".gm-game-text, input:checked") ??
+      first('.gm-game-box:not([data-game-box="name"]) .gm-game-text, input:checked') ??
       first(".gm-game-foot button:enabled, .gm-game-option")
     )?.focus();
   }, [busy]);

@@ -4,6 +4,7 @@ import { useShellStore } from "../app/store";
 import {
   askQuestions,
   justTalk,
+  nameWithoutModel,
   openDecisions,
   openGame,
   openGamePath,
@@ -135,4 +136,12 @@ test("with no AI connected, both ways open the page to connect one and keep the 
     expect(submit).not.toHaveBeenCalled();
     expect(useGamePath.getState().newGame.idea.text).toBe(WORDS);
   }
+});
+
+test.each([
+  ["a name and then the idea", "Moth Post. A moth carries letters.", "Moth Post"],
+  ["a sentence", "I want a game where you steer a small ferry", m.gameNameDefault()],
+  ["nothing", "  ", m.gameNameDefault()],
+])("without a model, %s never gives a sentence as the name", (_, idea, name) => {
+  expect(nameWithoutModel(idea)).toBe(name);
 });

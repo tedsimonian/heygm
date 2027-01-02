@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "short-game-names",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A new game gets a short name, not the start of your idea",
+      "body": "When you start a game you can type its name, or leave the box empty and HeyGM makes up a short one that fits your idea. Before, the first words of your idea became the name. You can still change it on the Roadmap's Idea step.",
+      "noPicture": "One new box on the question you already answer before a game starts.",
+      "noDocsSite": "No page of the docs site tells how a new game gets its name.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

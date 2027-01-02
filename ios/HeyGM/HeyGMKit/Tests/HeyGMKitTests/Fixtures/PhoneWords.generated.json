@@ -3263,6 +3263,7 @@
   {"said":{"m":"gameMyPick"},"words":"My pick"},
   {"said":{"m":"gameNameChange"},"words":"Change the name"},
   {"said":{"m":"gameNameDefault"},"words":"My game"},
+  {"said":{"m":"gameNameHint"},"words":"Leave it empty and I’ll make one up"},
   {"said":{"m":"gameNameLabel"},"words":"Name of your game"},
   {"said":{"m":"gameNameSave"},"words":"Save the name"},
   {"said":{"m":"gameNew"},"words":"New Game"},

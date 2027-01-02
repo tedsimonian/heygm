@@ -602,6 +602,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
     "gm:game:fresh-choices": async (repoId, ask) =>
       services.freshChoices.think((await services.gamePaths.open(repoId)).journey, ask),
+    "gm:game:name": (idea) => services.gameNames.make(idea),
     "gm:game:look": (path) => lookAtGame(path),
     "gm:game:look-art": (path) => lookAtArt(path),
     "gm:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),

@@ -3622,6 +3622,7 @@
     <string name="gameMyPick">Mi elección</string>
     <string name="gameNameChange">Cambiar el nombre</string>
     <string name="gameNameDefault">Mi juego</string>
+    <string name="gameNameHint">Déjalo vacío y me invento uno</string>
     <string name="gameNameLabel">Nombre de tu juego</string>
     <string name="gameNameSave">Guardar el nombre</string>
     <string name="gameNew">Juego nuevo</string>
