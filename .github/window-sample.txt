@@ -1,2 +1,2 @@
-windows: action-gate card-places claude-crew-cutoff claude-own-folder-resources claude-stopped-report decision-models finished-case first-launch hooks-gate integrations-inbox organization-hooks phase3-substrate phase6-voice projects-folder relayed-decision reset-heygm run-work-tasks secrets secrets-use task-card-retirement thread-waiting workspace-inference
-mac: integrations-google
+windows: action-gate antigravity-one-account antigravity-sign-in claude-crew-cutoff claude-own-folder-resources claude-stopped-report critical-path decision-models finished-case first-launch home-move-secrets integrations-inbox model-lists phase5-quota phase6-voice projects-folder relayed-decision reset-heygm task-card-retirement thread-waiting
+mac: task-card-retirement
