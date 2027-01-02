@@ -1362,7 +1362,7 @@ test("a story game opens its own story before the work, and a puzzle is not aske
     await pressKey(page.locator("[data-game-story]"), "Enter");
     // Two projects have a story here, and this game's own is the one that opens.
     await expect(page.getByLabel(m.storyProject()).locator("option:checked")).toHaveText(
-      "lost-letters",
+      "Lost Letters",
     );
     await picture(page, "23-its-story");
   } finally {
