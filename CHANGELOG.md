@@ -2,6 +2,10 @@
 
 Every version of HeyGM, newest first.
 
+## 0.3.3 (2027-01-02)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
 ## 0.3.2 (2027-01-02)
 
 Small work behind the scenes. Nothing you use looks or works differently.
