@@ -1,0 +1,45 @@
+---
+title: HeyGM 설치하기
+description: Windows, Mac, Linux용.
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+## 다운로드
+
+**곧 나와요.** Windows, Mac, Linux용 설치 프로그램이 이 페이지에 올라와요. 가장 먼저 소식을 들으려면 [HeyGM의 GitHub 페이지](https://github.com/tedsimonian/heygm)에서 **Watch**를 누르세요.
+
+## 명령줄에서 설치하기
+
+HeyGM은 지금도 소스 코드로 빌드할 수 있어요. [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) 24 이상, [pnpm](https://pnpm.io/) 11이 필요해요.
+
+```sh
+git clone https://github.com/tedsimonian/heygm.git
+cd heygm
+pnpm install
+pnpm dev
+```
+
+## AI 연결하기
+
+HeyGM을 처음 열면 어떤 AI로 스튜디오를 움직일지 물어봐요.
+
+<Pick
+	title="어떤 AI가 있나요?"
+	answers={[
+		{ pick: 'Claude', name: 'Claude', text: '컴퓨터에 아직 Claude Code가 없나요? 버튼 하나로 준비돼요.' },
+		{ pick: 'Codex, Grok, Copilot, Kimi Code', name: '로그인하기', text: '이미 있는 계정과 요금제를 그대로 쓰세요.' },
+		{ pick: 'OpenRouter', name: '키 붙여 넣기', text: '쓴 만큼 OpenRouter에 내요.' },
+		{ pick: '내 서버', name: 'HeyGM에 주소 알려 주기', text: '내 컴퓨터에서 돌아가는 모델도 쓸 수 있어요. <a href="../../setup/ai/">AI와 모델 더 알아보기</a>' },
+	]}
+/>
+
+그다음 GM이 질문 하나를 하면, 바로 출발이에요.
+
+<Shot screen="start" alt="HeyGM의 시작 화면이 묻고 있어요. 어떤 게임을 만들까요? 입력란에는 달이 지기 전에 집에 가야 하는 작은 주인공에 대한 아이디어가 적혀 있어요." />
+
+## 다음 단계
+
+- [첫 게임 만들기](../first-game/)
+- [이미 시작한 게임 가져오기](../your-own-game/)
+- [어떤 모델이 어떤 작업을 할지 고르기](../../setup/ai/)
