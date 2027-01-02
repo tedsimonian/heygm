@@ -5300,6 +5300,14 @@ as an engine's own capture or a cropped picture needs.
 The host judges no picture and no answer: a list entry is a fact, and `takenWith` is the helper's word, which stays with the `prepare_change` call on the task's record.
 A recording and its poster are not asked about.
 
+### Before pictures of a later revision
+
+A view that stays in a later revision, by its id, keeps the Before pictures its first revision showed (`withKeptBefore`, `src/core/orchestrator/storyRetainedMedia.ts`).
+Whatever Before pictures the new revision names, the app puts the first ones back,
+so a helper that brought another job's change in takes only its After pictures again.
+A view that comes back with another kind or another count of Before pictures is another comparison:
+it is refused, and the refusal names the kind and count that pass and the way to start a new one, another id.
+
 ### A map view
 
 A story may carry one map view:

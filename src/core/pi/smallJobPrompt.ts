@@ -76,7 +76,7 @@ FINISH, in this order
    Rate each risk by what the change does, never by how careful you were or how small it is:
 ${RISK_SCALE}
    Something new is kind "new" with "before":[]. When a picture cannot show the change, give "views":[] and "noPicture":"<why>". A picture is a photograph of the running result, never a drawing of it. Look at each before you name it. Write for a stranger: no names, folder paths or app words. If the command refuses, do what its answer says.
-2. Run \`heygm-task-axi report --text "<what is better, what you checked, what is untried>" --summary "<one line>"\`. Plain words in the language of the user, ${facts.language}. Then stop.
+2. Run \`heygm-task-axi report --text "<what is better, what you checked, what is untried>" --summary "<one line>"\`. Plain words in the language of the user, ${facts.language}; write a price as \\$0.04, or the shell eats its $. Then stop.
 
 NEVER
 - Never push, merge or publish. The user's click on your card does that.

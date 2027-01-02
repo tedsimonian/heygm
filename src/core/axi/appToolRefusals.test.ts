@@ -124,6 +124,21 @@ describe("a lone required text given without its flag", () => {
   });
 });
 
+describe("a price the shell broke", () => {
+  it("is refused with how to write it, and a price or a program's name passes", async () => {
+    const broken = await run("heygm-task-axi", ["report", "--text", "It cost /usr/bin/bash.04."]);
+    expect(broken.exitCode).toBe(2);
+    expect(broken.out.error).toBe(
+      "The shell replaced a dollar sign in --text: inside double quotes write \\$0.04, not $0.04",
+    );
+    expect(broken.calls).toEqual([]);
+    for (const text of ["It cost $0.04.", "I ran /usr/bin/bash 5.2 and install.sh. 3 files."]) {
+      const res = await run("heygm-task-axi", ["report", "--text", text]);
+      expect(res.calls.map((call) => call.params)).toEqual([{ text }]);
+    }
+  });
+});
+
 describe("a flag written with underscores", () => {
   it("resolves to the dashed flag of the same field, with a value after a space or =", async () => {
     const spaced = await run("heygm-card-axi", ["reply", "--card_id", "card-1", "--text", "Yes"]);

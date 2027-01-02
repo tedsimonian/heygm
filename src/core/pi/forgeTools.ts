@@ -154,7 +154,7 @@ export function prepareChangeStoryDescription(mode?: AppToolWordsMode): string {
     WHAT_CHANGED_PART_RULE,
     STORY_FILES_RULE,
     `requiredActions entries follow ${appTool("emit_card", mode)}'s required_actions rules; keep helper work in afterMerge.`,
-    "base, head and captureHead are full 40-char git rev-parse commit ids; later revisions keep the first base and kept Before media.",
+    "base, head and captureHead are full 40-char git rev-parse commit ids; later revisions keep the first base, and each view its first Before media: the app puts them back, so never take them again.",
     "Before media name base, After media head; another version needs applicability and is kept, not displayed. Kind new has no Before.",
     "Before and After media photograph the running result, never draw it; one this task's browser did not take needs takenWith, how it was taken.",
     "layout adjacent needs 2 media per state.",
