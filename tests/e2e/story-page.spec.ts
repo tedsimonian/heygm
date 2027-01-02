@@ -12,7 +12,12 @@ import { readSavedData } from "./savedData";
 import { STORY, seedStory } from "./studioStory";
 import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 
-const SAID = { who: "Mara", first: "Every lamp goes out", bridge: "Mara holds the last light" };
+const SAID = {
+  who: "Mara",
+  first: "Every lamp goes out",
+  bridge: "Mara holds the last light",
+  line: "Who put them out?",
+};
 const PLACE = "The end of the pier, level 1";
 
 /**
@@ -87,7 +92,7 @@ test("a story starts with a person, holds together and goes into the game", asyn
       await press(m.storySays({ name: SAID.who }));
       // Somebody who says nothing yet gives the game no words.
       await expect(screen.locator("[data-story-put]")).toHaveCount(0);
-      await typeInto(asks(m.storyLineWords({ name: SAID.who.toUpperCase() })), "Who put them out?");
+      await typeInto(asks(m.storyLineWords({ name: SAID.who.toUpperCase() })), SAID.line);
       const put = screen.locator("[data-story-put]");
       await expect(screen.getByText(m.storyPutAlso({ names: SAID.who }))).toBeVisible();
       await pressKey(put, "Enter");
@@ -95,7 +100,7 @@ test("a story starts with a person, holds together and goes into the game", asyn
         .poll(() => book().pages.map(({ approved }) => approved?.version))
         .toEqual([1, 1]);
       await expect(bubbleWords(yourBubble(page))).toContainText(SAID.first);
-      await expect(bubbleWords(yourBubble(page))).toContainText("Who put them out?");
+      await expect(bubbleWords(yourBubble(page))).toContainText(SAID.line);
       await runFromSearch(app, page, "story.open");
       await pressKey(screen.getByRole("radio", { name: m.storyPlan(), exact: true }), "ArrowLeft");
       await expect(screen.locator('[data-story-met="asked"]')).toContainText(SAID.first);
